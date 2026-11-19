@@ -9,7 +9,7 @@
  * (webpush.ts), to the store app's iPhones through Apple (apns.ts). A device
  * the service calls gone (404 or 410; Apple's BadDeviceToken too) is
  * forgotten (`push_forget`) — otherwise the table fills with phones that
- * were wiped. An Android sender (FCM) would be one more branch in `deliver`.
+ * were wiped. Android uses FCM.
  *
  * Deployed with `verify_jwt = false` (supabase/config.toml): the caller is
  * the database, not a member, and carries the vault's `push_notify_secret`
@@ -29,6 +29,7 @@ import { apnsDevice, apnsGone, apnsKeys, sendApns } from './apns.ts';
 import { compose, type Owed, type PushMessage } from './compose.ts';
 import { type DueChange, eventChangeEmail } from './event-change-email.ts';
 import { EVENTS } from './events.ts';
+import { fcmDevice, fcmSender } from './fcm.ts';
 import { type DueInvite, memberInviteEmail } from './invite-email.ts';
 import { type DueNotifications, notificationEmail } from './notification-email.ts';
 import { type DueEmail, reminderEmail } from './reminder-email.ts';
@@ -50,6 +51,18 @@ const VAPID = {
 // somebody's inbox.
 const SUBJECT = Deno.env.get('VAPID_SUBJECT') ?? 'https://thesciclub.netlify.app';
 const APNS = apnsKeys((name) => Deno.env.get(name));
+const FCM = configuredFcm();
+
+function configuredFcm(): ReturnType<typeof fcmSender> | null {
+  const secret = Deno.env.get('FCM_SERVICE_ACCOUNT_JSON');
+  if (!secret) return null;
+  try {
+    return fcmSender(secret);
+  } catch {
+    console.error('push-notify: invalid FCM service account configuration');
+    return null;
+  }
+}
 // The day-before email (20261028980000): Resend, as send-invite, from the
 // same address. Without them the daily run sends pushes only.
 /** How long a message's push waits before asking who is still owed it. */
@@ -70,6 +83,7 @@ type Delivery = 'sent' | 'gone' | 'failed' | 'skipped';
 function service(endpoint: string): string {
   const app = apnsDevice(endpoint);
   if (app) return `apns ${app.environment}`;
+  if (fcmDevice(endpoint)) return 'fcm';
   try {
     return new URL(endpoint).host;
   } catch {
@@ -95,6 +109,20 @@ async function deliver(
       };
     }
     return { outcome: 'sent' };
+  }
+  const android = fcmDevice(row.endpoint);
+  if (android) {
+    if (!FCM) return { outcome: 'skipped', reason: 'FCM credentials not set' };
+    try {
+      const result = await FCM(android, message);
+      if (result.unregistered) return { outcome: 'gone', reason: 'Device unregistered' };
+      if (result.status === 200) return { outcome: 'sent' };
+      console.error('push-notify: FCM said', result.status);
+      return { outcome: 'failed', reason: `FCM answered ${String(result.status)}` };
+    } catch {
+      console.error('push-notify: FCM request failed');
+      return { outcome: 'failed', reason: 'FCM request failed' };
+    }
   }
   if (!row.endpoint.startsWith('https://') || !row.p256dh || !row.auth) {
     return { outcome: 'failed', reason: 'not a push address' };
