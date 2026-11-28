@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isOlder, updateRequired } from '@/lib/app-update';
+import { isOlder, newerVersion, updateRequired } from '@/lib/app-update';
 
 describe('the iPhone app update check', () => {
   it('compares versions as numbers, part by part', () => {
@@ -18,5 +18,27 @@ describe('the iPhone app update check', () => {
     expect(
       await updateRequired({ version, oldest: () => Promise.reject(new Error('offline')) }),
     ).toBe(false);
+  });
+
+  it('offers a newer store version until Not now, and again for a still newer one', async () => {
+    const version = () => Promise.resolve('1.6.1');
+    const store = (v: string | null) => () => Promise.resolve(v);
+    const none = () => null;
+    expect(await newerVersion({ version, latest: store('1.7.0'), putOff: none })).toBe('1.7.0');
+    expect(await newerVersion({ version, latest: store('1.6.1'), putOff: none })).toBeNull();
+    expect(await newerVersion({ version, latest: store(null), putOff: none })).toBeNull();
+    expect(
+      await newerVersion({ version, latest: store('1.7.0'), putOff: () => '1.7.0' }),
+    ).toBeNull();
+    expect(await newerVersion({ version, latest: store('1.8.0'), putOff: () => '1.7.0' })).toBe(
+      '1.8.0',
+    );
+    expect(
+      await newerVersion({
+        version,
+        latest: () => Promise.reject(new Error('offline')),
+        putOff: none,
+      }),
+    ).toBeNull();
   });
 });

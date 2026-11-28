@@ -185,7 +185,7 @@ describe("the store app's Content-Security-Policy", () => {
     }
   });
 
-  it('reaches Supabase, the geocoder, address suggestions, Google photos, the map tiles and the update file, nothing else of Google', () => {
+  it('reaches Supabase, the geocoder, address suggestions, Google photos, the map tiles, the update file and the App Store lookup, nothing else of Google', () => {
     expect(appDirective('connect-src')).toEqual([
       "'self'",
       'capacitor://localhost',
@@ -196,6 +196,7 @@ describe("the store app's Content-Security-Policy", () => {
       'https://lh3.googleusercontent.com',
       `${TILES_ORIGIN}/`,
       APP_UPDATE_URL,
+      'https://itunes.apple.com/lookup',
     ]);
     expect(app).not.toContain('google.com');
     expect(app).not.toContain('cloudflareinsights');
