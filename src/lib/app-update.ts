@@ -74,3 +74,82 @@ export function useUpdateRequired(): boolean {
   }, []);
   return required;
 }
+
+/**
+ * A gentle nudge when the App Store has a newer version (the owner,
+ * 2026-11-28): unlike the block above, the app keeps working. Apple's lookup
+ * says the store's version, so nothing needs setting after a release.
+ */
+export const STORE_LOOKUP_URL = 'https://itunes.apple.com/lookup?id=6825594961&country=us';
+const NOT_NOW_KEY = 'thesciclub.update-not-now';
+
+async function storeVersion(): Promise<string | null> {
+  const response = await fetch(STORE_LOOKUP_URL);
+  if (!response.ok) return null;
+  const { results } = (await response.json()) as { results?: { version?: unknown }[] };
+  const version = results?.[0]?.version;
+  return typeof version === 'string' ? version : null;
+}
+
+function notNowFor(): string | null {
+  try {
+    return localStorage.getItem(NOT_NOW_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/** Not now hides the nudge until a still newer version comes out. */
+export function updateNotNow(version: string): void {
+  try {
+    localStorage.setItem(NOT_NOW_KEY, version);
+  } catch {
+    // Storage blocked: it comes back next time, which is harmless.
+  }
+}
+
+/** The store's version when it is newer than this copy and not put off; else null. */
+export async function newerVersion({
+  version = installedVersion,
+  latest = storeVersion,
+  putOff = notNowFor,
+}: {
+  version?: () => Promise<string>;
+  latest?: () => Promise<string | null>;
+  putOff?: () => string | null;
+} = {}): Promise<string | null> {
+  try {
+    const [mine, store] = await Promise.all([version(), latest()]);
+    if (store === null || !isOlder(mine, store)) return null;
+    const skipped = putOff();
+    return skipped !== null && !isOlder(skipped, store) ? null : store;
+  } catch {
+    return null;
+  }
+}
+
+/** The newer version to offer, checked on opening and on each return. The iPhone and iPad app only. */
+export function useNewerVersion(): [string | null, () => void] {
+  const [newer, setNewer] = useState<string | null>(null);
+  useEffect(() => {
+    if (Capacitor.getPlatform() !== 'ios') return;
+    let live = true;
+    const check = () => {
+      if (document.visibilityState === 'hidden') return;
+      void newerVersion().then((answer) => {
+        if (live) setNewer(answer);
+      });
+    };
+    check();
+    document.addEventListener('visibilitychange', check);
+    return () => {
+      live = false;
+      document.removeEventListener('visibilitychange', check);
+    };
+  }, []);
+  const notNow = () => {
+    if (newer !== null) updateNotNow(newer);
+    setNewer(null);
+  };
+  return [newer, notNow];
+}

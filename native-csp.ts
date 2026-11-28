@@ -27,6 +27,9 @@ export const APP_FRAMES = 'https://thesciclub.com/embed/';
 /** The oldest app that still works, on the website (src/lib/app-update.ts). */
 export const APP_UPDATE = 'https://thesciclub.com/app-update.json';
 
+/** Apple's App Store lookup: the store's newest version (src/lib/app-update.ts). */
+export const APP_STORE_LOOKUP = 'https://itunes.apple.com/lookup';
+
 export function nativeCsp(webPolicy: string): string {
   return webPolicy
     .split(';')
@@ -34,7 +37,7 @@ export function nativeCsp(webPolicy: string): string {
     .filter(([name]) => name !== undefined && name !== '' && !DROPPED.has(name))
     .map(([name, ...sources]) => {
       if (name === 'frame-src') return `${name} ${APP_FRAMES}`;
-      if (name === 'connect-src') sources.push(APP_UPDATE);
+      if (name === 'connect-src') sources.push(APP_UPDATE, APP_STORE_LOOKUP);
       const kept = sources.filter(
         (source) => !NOT_IN_THE_APP.some((host) => source.includes(host)),
       );

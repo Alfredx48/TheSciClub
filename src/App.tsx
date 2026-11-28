@@ -18,6 +18,7 @@ import { InstallNudge } from '@/components/install-nudge';
 import { InstalledApp } from '@/components/installed-app';
 import { NativeShell } from '@/components/native-shell';
 import { RequireMember } from '@/components/require-member';
+import { UpdateNudge } from '@/components/update-nudge';
 import { UpdateRequired } from '@/components/update-required';
 import { AccessibilityProvider, useForceLight } from '@/lib/accessibility';
 import { AnnounceProvider } from '@/lib/announce';
@@ -404,6 +405,8 @@ function ShellContent() {
           ordered last there): it pushes the screen up rather than covering
           it. Phones' browsers only; see install-nudge.tsx. */}
       <InstallNudge />
+      {/* The store app's: a newer version is in the App Store. */}
+      <UpdateNudge />
       {/* An administrator's request times, when they turned them on in Me. */}
       <DebugPanel />
     </BackLineProvider>
