@@ -21,7 +21,7 @@ import {
 /** Profiles, events and posts are the members' app's: links open it. */
 const APP_ORIGIN = (import.meta.env.VITE_APP_ORIGIN as string | undefined) ?? '';
 
-function AppLink({
+export function AppLink({
   to,
   className,
   children,
@@ -47,7 +47,7 @@ const SHOW: { value: Show; label: string }[] = [
   { value: 'code', label: 'Codes & links' },
 ];
 
-const linkClass = 'underline underline-offset-2';
+export const linkClass = 'underline underline-offset-2';
 
 function Who({ person, gone }: { person: Person | null; gone: string }) {
   if (!person) return <>{gone}</>;
@@ -62,7 +62,7 @@ function Who({ person, gone }: { person: Person | null; gone: string }) {
  * "Nov 20 at 3:05 PM" this year, "Nov 20, 2025 at 3:05 PM" before it, or the
  * bare string if it does not read.
  */
-function when(iso: string, now = new Date()): string {
+export function when(iso: string, now = new Date()): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return iso;
   const day = date.toLocaleDateString('en-US', {
