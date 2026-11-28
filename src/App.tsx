@@ -33,6 +33,7 @@ import { prefetchMap } from '@/lib/map';
 import { afterFirstContent, noteScreen } from '@/lib/page-speed';
 import { FollowNotification } from '@/lib/push/follow-notification';
 import { OpenedNotification } from '@/lib/push/opened-notification';
+import { openedWithRef, takeRef } from '@/lib/share-refs';
 import { countVisit } from '@/lib/web-analytics';
 import { whenIdle } from '@/lib/when-idle';
 import DevLoginPage from '@/routes/dev-login/page';
@@ -431,6 +432,7 @@ export default function App() {
         <RouteChange />
         <ScreenTimer />
         <CountVisit />
+        <ShareRefCapture />
         <FollowNotification />
         <AppRoutes />
       </AnnounceProvider>
@@ -498,6 +500,22 @@ function CountVisit() {
   useEffect(() => {
     countVisit(pathname);
   }, [pathname]);
+  return null;
+}
+
+/**
+ * A share link's ?ref= (share-refs.ts): counted, and taken out of the address,
+ * so a link copied from it later is the reader's own and not the sharer's.
+ */
+function ShareRefCapture() {
+  const { search } = useLocation();
+  useEffect(() => {
+    if (!search) return;
+    const taken = takeRef(window.location.href);
+    if (!taken) return;
+    window.history.replaceState(window.history.state, '', taken.rest);
+    void openedWithRef(taken.ref);
+  }, [search]);
   return null;
 }
 

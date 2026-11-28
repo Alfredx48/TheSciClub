@@ -3,6 +3,7 @@ import { useState } from 'react';
 import { createPortal } from 'react-dom';
 import { shareLinkInChat } from '@/lib/chat/shared-posts';
 import { publicEventUrl } from '@/lib/event-audience';
+import type { SharedThing } from '@/lib/share-refs';
 import { siteOrigin } from '@/lib/site-origin';
 import { ShareSheet } from '@/routes/chat/share-post';
 
@@ -20,6 +21,7 @@ function ShareButton({
   linkNote,
   when,
   className,
+  shareAs,
 }: {
   label: string;
   heading: string;
@@ -30,6 +32,8 @@ function ShareButton({
   when?: string | undefined;
   /** In place of the light-on-dark look of an event's or organization's header. */
   className?: string;
+  /** What is shared, so its link says whose it is (share-refs.ts). */
+  shareAs: SharedThing;
 }) {
   const [open, setOpen] = useState(false);
   return (
@@ -58,6 +62,7 @@ function ShareButton({
               heading={heading}
               what={title}
               link={url}
+              shareAs={shareAs}
               elsewhere
               linkNote={linkNote}
               sendNote="It arrives as a message with its link."
@@ -108,6 +113,7 @@ export function ShareEventButton({
       url={publicEventUrl(eventId, shortLink)}
       linkNote="Anyone can open it and see the event. Members see it in the club."
       when={when}
+      shareAs={{ kind: 'event', target: eventId, title }}
     />
   );
 }
@@ -120,6 +126,7 @@ export function ShareOrganizationButton({ id, name }: { id: string; name: string
       heading="Share organization"
       title={name}
       url={`${siteOrigin()}/events/organizations/${id}`}
+      shareAs={{ kind: 'organization', target: id, title: name }}
       linkNote="Only members can open it. Anyone else is asked to sign in, or ask for an invite, and then sees it."
     />
   );
@@ -137,6 +144,7 @@ export function ShareRoomButton({ id, name }: { id: string; name: string }) {
       heading="Share room"
       title={name}
       url={`${siteOrigin()}/chat/rooms/${id}`}
+      shareAs={{ kind: 'room', target: id, title: name }}
       linkNote="Only members of the club can open it. Anyone else is asked to sign in, or to ask for an invite, first."
       className="inline-flex items-center gap-1 rounded-full border border-line px-[0.85em] py-[0.45em] font-bold font-head text-[0.75rem] text-emphasis leading-[1.3] transition-colors hover:bg-tint"
     />

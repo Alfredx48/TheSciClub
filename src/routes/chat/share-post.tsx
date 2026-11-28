@@ -17,6 +17,7 @@ import { useOrganizations } from '@/lib/organizations';
 import { linkWithCode, shareTopicCode, turnOffQrCode } from '@/lib/qr-codes';
 import { matchesSearch } from '@/lib/search';
 import { canShareElsewhere, copyLink, shareLink } from '@/lib/share-link';
+import { noteShareTap, type SharedThing, useShareRef, withRef } from '@/lib/share-refs';
 import { siteOrigin } from '@/lib/site-origin';
 import { excerpt } from '@/routes/chat/reaction-bar';
 
@@ -128,6 +129,7 @@ function SharePostSheet({
       what={what}
       {...(outside ? { link: outside } : {})}
       {...(invites ? { inviteTopic: invites, inviteChoices: choices } : {})}
+      shareAs={{ kind: 'post', target: postId, title: what }}
       linkHeading="Link, for admins"
       linkNote="Send it only in a private message. Never post it anywhere. Only members can open it."
       sendNote="Only members who can read the post will see it."
@@ -164,6 +166,7 @@ function ShareOutside({
   elsewhere: offerElsewhere,
   inviteTopic,
   inviteChoices = NO_CHOICES,
+  shareAs,
 }: {
   link: string;
   /** What the section is, where only some members see it. */
@@ -174,6 +177,8 @@ function ShareOutside({
   inviteTopic?: string | undefined;
   /** Which organizations the invite may join people to. */
   inviteChoices?: InviteChoices | undefined;
+  /** What is shared, so the link says it was this member's (share-refs.ts). */
+  shareAs?: SharedThing | undefined;
 }) {
   const announce = useAnnounce();
   const [said, setSaid] = useState<string | null>(null);
@@ -196,7 +201,13 @@ function ShareOutside({
   const nameOf = (id: string | null) => (id ? (byId.get(id)?.name ?? 'the organization') : null);
   const switchId = useId();
   const plain = link.startsWith('/') ? `${siteOrigin()}${link}` : link;
-  const url = invite ? linkWithCode(plain, invite.code) : plain;
+  // Whose link it is, and which button (the owner, 2026-11-28), on the
+  // invite too: Copy link and Share elsewhere each have their own ref.
+  const elsewhereShown = offerElsewhere && canShareElsewhere();
+  const copyRef = useShareRef(shareAs, plain, 'copy');
+  const shareRef = useShareRef(elsewhereShown ? shareAs : null, plain, 'share');
+  const base = invite ? linkWithCode(plain, invite.code) : plain;
+  const url = withRef(base, copyRef);
 
   // The owner, 2026-11-16: "a toggle that enables the link to work as an
   // invite link for 24 hours". Off by default, and off again each time the
@@ -271,6 +282,7 @@ function ShareOutside({
 
   async function copy() {
     if (await copyLink(url)) {
+      noteShareTap(copyRef);
       setSaid('Link copied.');
       announce('Link copied.');
     } else {
@@ -279,16 +291,18 @@ function ShareOutside({
   }
 
   async function elsewhere() {
+    const shared = withRef(base, shareRef);
     const outcome = await shareLink({
-      url,
+      url: shared,
       title: 'The SCI Club',
       text: 'Have a look at this on The SCI Club.',
     });
+    if (outcome === 'shared' || outcome === 'copied') noteShareTap(shareRef);
     if (outcome === 'copied') {
       setSaid('Link copied.');
       announce('Link copied.');
     } else if (outcome === 'failed') {
-      setSaid(`Could not share it. The link is ${url}`);
+      setSaid(`Could not share it. The link is ${shared}`);
     }
   }
 
@@ -358,7 +372,7 @@ function ShareOutside({
           <Copy aria-hidden="true" className="h-4 w-4" />
           Copy link
         </button>
-        {offerElsewhere && canShareElsewhere() ? (
+        {elsewhereShown ? (
           <button
             type="button"
             onClick={() => {
@@ -560,6 +574,7 @@ export function ShareSheet({
   elsewhere = false,
   inviteTopic,
   inviteChoices,
+  shareAs,
   sendNote,
   send: deliver,
   onClose,
@@ -574,6 +589,8 @@ export function ShareSheet({
   inviteTopic?: string | undefined;
   /** The organizations that invite may join people to. */
   inviteChoices?: InviteChoices | undefined;
+  /** What is shared, for the ref the link carries (share-refs.ts). */
+  shareAs?: SharedThing | undefined;
   /** A heading over the link, where only some members see it. */
   linkHeading?: string;
   linkNote: string;
@@ -883,6 +900,7 @@ export function ShareSheet({
             elsewhere={elsewhere}
             inviteTopic={inviteTopic}
             inviteChoices={inviteChoices}
+            shareAs={shareAs}
           />
         ) : null}
       </div>

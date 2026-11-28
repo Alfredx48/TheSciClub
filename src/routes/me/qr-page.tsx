@@ -20,6 +20,7 @@ import {
   turnOffQrCode,
 } from '@/lib/qr-codes';
 import { copyWhenReady, shareLink } from '@/lib/share-link';
+import { fetchShareRef, noteShareTap, useShareRef, withRef } from '@/lib/share-refs';
 import { cn } from '@/lib/utils';
 
 /**
@@ -178,9 +179,17 @@ export default function QrCodePage() {
     setError(null);
     setLinkNote(null);
     const making = made('link');
-    void copyWhenReady(making.then((result) => (result.ok ? qrJoinUrl(result.code.code) : null)))
+    // The link says it was this member's (share-refs.ts): its ref, as one press.
+    const linked = making.then(async (result) => {
+      if (!result.ok) return null;
+      const url = qrJoinUrl(result.code.code);
+      const ref = await fetchShareRef({ kind: 'invite', target: result.code.id }, url, 'copy');
+      return { url: withRef(url, ref), ref };
+    });
+    void copyWhenReady(linked.then((link) => link?.url ?? null))
       .then(async (copied) => {
         const result = await making;
+        if (copied?.copied) noteShareTap((await linked)?.ref);
         setBusy(null);
         if (!result.ok || !copied) {
           setError(result.ok ? 'The link was not made.' : result.error);
@@ -547,21 +556,24 @@ function ShowingCode({
   const title = useRef<HTMLHeadingElement>(null);
   useDialogFocus(dialog, title, onClose);
   const url = qrJoinUrl(code.code);
+  // The code itself stays as printed; the link shared says whose it is.
+  const ref = useShareRef({ kind: 'invite', target: code.id }, url, 'share');
   const [shareNote, setShareNote] = useState<string | null>(null);
 
   async function share() {
     const outcome = await shareLink({
-      url,
+      url: withRef(url, ref),
       title: 'The SCI Club',
       text: inviterName
         ? `${inviterName} invited you to The SCI Club.`
         : 'You are invited to The SCI Club.',
     });
+    if (outcome === 'shared' || outcome === 'copied') noteShareTap(ref);
     if (outcome === 'copied') {
       setShareNote('Link copied.');
       announce('Link copied.');
     } else if (outcome === 'failed') {
-      setShareNote(`Could not share it. The link is ${url}`);
+      setShareNote(`Could not share it. The link is ${withRef(url, ref)}`);
     }
   }
 

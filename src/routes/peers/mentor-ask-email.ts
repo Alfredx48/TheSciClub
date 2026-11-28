@@ -31,7 +31,16 @@ export function firstName(displayName: string | null | undefined): string {
   return displayName?.trim().split(/\s+/)[0] ?? '';
 }
 
-export function mentorAskBody({ member, admin }: { member: string; admin: string | null }): string {
+export function mentorAskBody({
+  member,
+  admin,
+  link = ME_TAB_URL,
+}: {
+  member: string;
+  admin: string | null;
+  /** The Me tab, with the administrator's ref (share-refs.ts) when there is one. */
+  link?: string;
+}): string {
   const from = firstName(admin);
   return [
     `Hey ${firstName(member) || 'there'},`,
@@ -44,7 +53,7 @@ export function mentorAskBody({ member, admin }: { member: string; admin: string
     'If you could complete your profile, you could really help us out. The last question, “Topics you are happy to talk about,” is particularly important because it helps us send questions from newly injured people to the right “topic experts.” You can complete your profile here:',
     // On its own line, with nothing after it, so no mail app takes a full stop
     // into the link.
-    ME_TAB_URL,
+    link,
     '',
     "Thank you so much for your help. Let's build this club one wheeler at a time.",
     '',
@@ -61,12 +70,17 @@ export function mentorAskMailto({
   to,
   member,
   admin,
+  link,
 }: {
   to: string;
   member: string;
   admin: string | null;
+  link?: string;
 }): string {
-  const body = mentorAskBody({ member, admin }).replace(/\r?\n/g, '\r\n');
+  const body = mentorAskBody({ member, admin, ...(link ? { link } : {}) }).replace(
+    /\r?\n/g,
+    '\r\n',
+  );
   return `mailto:${encodeURIComponent(to).replace(/%40/g, '@')}?subject=${encodeURIComponent(
     MENTOR_ASK_SUBJECT,
   )}&body=${encodeURIComponent(body)}`;
