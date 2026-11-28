@@ -5,9 +5,15 @@ import { useAccount } from '@/lib/account';
 import { chatDayHeading } from '@/lib/chat/time';
 import { PARTNER_ROLE_NAME } from '@/lib/club-partners';
 import { describeError } from '@/lib/describe-error';
+import { fetchShareRef, noteShareTap, withRef } from '@/lib/share-refs';
 import { getSupabase } from '@/lib/supabase';
 import { madeWhen, methodLabel } from '@/routes/admin/sign-in-methods';
-import { firstName, mentorAskMailto, profileComplete } from '@/routes/peers/mentor-ask-email';
+import {
+  firstName,
+  ME_TAB_URL,
+  mentorAskMailto,
+  profileComplete,
+} from '@/routes/peers/mentor-ask-email';
 import { DetailRow, Section } from '@/routes/peers/profile-parts';
 
 /**
@@ -223,6 +229,70 @@ export function qrMadeLine(code: QrCodeCame): React.ReactNode {
   );
 }
 
+/**
+ * The share link they joined through, when no invite brought them, from
+ * admin_member_share_join (20261128100000).
+ */
+interface ShareJoin {
+  by: { id: string; name: string | null };
+  kind: string;
+  how: string;
+  title: string | null;
+  path: string;
+}
+
+const SHARED_ON: Record<string, string> = {
+  post: 'the post',
+  event: 'the event',
+  room: 'the room',
+  organization: 'the organization',
+};
+
+async function fetchShareJoin(memberId: string): Promise<ShareJoin | null> {
+  try {
+    const { data, error } = (await getSupabase().rpc('admin_member_share_join', {
+      p_member: memberId,
+    })) as { data: unknown; error: unknown };
+    if (error || typeof data !== 'object' || data === null) return null;
+    const j = data as Partial<ShareJoin>;
+    if (typeof j.by?.id !== 'string' || typeof j.kind !== 'string' || typeof j.path !== 'string') {
+      return null;
+    }
+    return data as ShareJoin;
+  } catch {
+    return null;
+  }
+}
+
+function shareJoinSentence(j: ShareJoin): React.ReactNode {
+  const button =
+    j.kind === 'invite'
+      ? j.how === 'share'
+        ? 'Share the link'
+        : 'Make a link'
+      : j.how === 'share'
+        ? 'Share elsewhere'
+        : 'Copy link';
+  const on = SHARED_ON[j.kind];
+  return (
+    <>
+      Through a link{' '}
+      <Link to={`/peers/${j.by.id}`} className="underline underline-offset-2">
+        {j.by.name ?? 'a member'}
+      </Link>{' '}
+      shared ({button})
+      {on ? (
+        <>
+          {` on ${on} `}
+          <Link to={j.path} className="underline underline-offset-2">
+            {j.title ?? j.path}
+          </Link>
+        </>
+      ) : null}
+    </>
+  );
+}
+
 /** Who or what brought them. */
 export function cameSentence(story: MemberStory): React.ReactNode {
   const came = story.came;
@@ -367,7 +437,7 @@ const phrase = (method: string) => METHOD_PHRASE[method] ?? methodLabel(method);
 
 type State =
   | { status: 'loading' }
-  | { status: 'ready'; story: MemberStory }
+  | { status: 'ready'; story: MemberStory; shareJoin: ShareJoin | null }
   | { status: 'hidden' }
   | { status: 'error'; message: string };
 
@@ -378,12 +448,15 @@ export function AdminMemberStory({ memberId, name }: { memberId: string; name: s
     const controller = new AbortController();
     setState({ status: 'loading' });
     void (async () => {
-      const { data, error } = (await getSupabase()
-        .rpc('admin_member_story', { p_member: memberId })
-        .abortSignal(controller.signal)) as {
-        data: MemberStory | null;
-        error: { code?: string; message: string } | null;
-      };
+      const [{ data, error }, shareJoin] = await Promise.all([
+        getSupabase()
+          .rpc('admin_member_story', { p_member: memberId })
+          .abortSignal(controller.signal) as unknown as Promise<{
+          data: MemberStory | null;
+          error: { code?: string; message: string } | null;
+        }>,
+        fetchShareJoin(memberId),
+      ]);
       if (controller.signal.aborted) return;
       // Not there yet (a database before 20261118150000) or not an
       // administrator after all: nothing to show, and nothing to say.
@@ -399,7 +472,7 @@ export function AdminMemberStory({ memberId, name }: { memberId: string; name: s
         return;
       }
       if (!data) return;
-      setState({ status: 'ready', story: data });
+      setState({ status: 'ready', story: data, shareJoin });
     })();
     return () => {
       controller.abort();
@@ -422,13 +495,13 @@ export function AdminMemberStory({ memberId, name }: { memberId: string; name: s
           {state.message}
         </p>
       ) : (
-        <StoryCards story={state.story} />
+        <StoryCards story={state.story} shareJoin={state.shareJoin} />
       )}
     </Section>
   );
 }
 
-function StoryCard({ story }: { story: MemberStory }) {
+function StoryCard({ story, shareJoin }: { story: MemberStory; shareJoin: ShareJoin | null }) {
   const signedUp = story.signIns.signedUpWith;
   const others = story.signIns.linked.filter((m) => m !== signedUp);
   const signIns = story.signIns.count
@@ -443,7 +516,7 @@ function StoryCard({ story }: { story: MemberStory }) {
         label="How they joined"
         value={
           <>
-            {cameSentence(story)}
+            {!story.came && shareJoin ? shareJoinSentence(shareJoin) : cameSentence(story)}
             {story.came?.way === 'qr' && qrMadeLine(story.came.qrCode) ? (
               <span className={note}>{qrMadeLine(story.came.qrCode)}</span>
             ) : null}
@@ -502,10 +575,10 @@ function StoryCard({ story }: { story: MemberStory }) {
   );
 }
 
-function StoryCards({ story }: { story: MemberStory }) {
+function StoryCards({ story, shareJoin }: { story: MemberStory; shareJoin: ShareJoin | null }) {
   return (
     <>
-      <StoryCard story={story} />
+      <StoryCard story={story} shareJoin={shareJoin} />
       {story.did ? <DidCard did={story.did} /> : null}
     </>
   );
@@ -518,46 +591,98 @@ function StoryCards({ story }: { story: MemberStory }) {
  * me. Maybe a mailto link. Something I can do on my phone"). The club sends
  * nothing; they read it over and press Send. The address comes from
  * admin_member_email (20261121010000), as Admin → Members shows it.
+ *
+ * Its link carries the administrator's ref (share-refs.ts), so Admin ›
+ * Invites says whether the member came back through it; and the card says
+ * who already created the email, and when (the owner, 2026-11-28: "notify
+ * admins if someone else clicked that button and when. No need to spam
+ * people"), from admin_member_asks (20261128100000).
  */
 function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
   const account = useAccount();
   const [to, setTo] = useState<string | null | undefined>(undefined);
+  const [link, setLink] = useState<{ url: string; ref: string | null }>({
+    url: ME_TAB_URL,
+    ref: null,
+  });
+  const [asks, setAsks] = useState<Ask[]>([]);
+  const [pressed, setPressed] = useState(0);
 
   useEffect(() => {
     const controller = new AbortController();
     setTo(undefined);
     void (async () => {
       const supabase = getSupabase();
-      const [email, answered] = (await Promise.all([
+      const [email, answered, ref] = (await Promise.all([
         supabase.rpc('admin_member_email', { p_member: memberId }).abortSignal(controller.signal),
         supabase
           .rpc('admin_member_answered', { p_member: memberId })
           .abortSignal(controller.signal),
+        fetchShareRef({ kind: 'ask', target: memberId, title: name }, ME_TAB_URL, 'email'),
       ])) as [
         { data: string | null; error: unknown },
         { data: Record<string, unknown> | null; error: unknown },
+        string | null,
       ];
       if (controller.signal.aborted) return;
       // A complete profile has nothing to ask for. If whether it is cannot be
       // read (a database before 20261121020000), the button stays.
       const complete = !answered.error && answered.data ? profileComplete(answered.data) : false;
       setTo(email.error || complete ? null : (email.data ?? null));
+      setLink({ url: withRef(ME_TAB_URL, ref), ref });
     })();
     return () => {
       controller.abort();
     };
-  }, [memberId]);
+  }, [memberId, name]);
+
+  // Read again a moment after a press, so the card says this one too.
+  useEffect(() => {
+    let live = true;
+    const timer = window.setTimeout(
+      () => {
+        void fetchAsks(memberId).then((read) => {
+          if (live) setAsks(read);
+        });
+      },
+      pressed ? 1500 : 0,
+    );
+    return () => {
+      live = false;
+      window.clearTimeout(timer);
+    };
+  }, [memberId, pressed]);
 
   // Not there yet, no address to write to, or a complete profile: nothing to offer.
   if (!to) return null;
+  const first = firstName(name) || name;
   return (
     <div className="mb-4 rounded-[17px] border border-line bg-paper p-3.5">
       <p className="text-[0.85rem] leading-[1.42]">
-        Ask {firstName(name) || name} to complete their profile, install the app and answer or ask a
-        question.
+        Ask {first} to complete their profile, install the app and answer or ask a question.
       </p>
+      {asks.length ? (
+        <ul className="mt-2 space-y-1 rounded-xl bg-tint px-3 py-2 text-[0.8125rem] text-ink leading-[1.45]">
+          {asks.map((ask) => (
+            <li key={ask.by.id}>
+              <b className="font-bold">
+                {ask.by.id === account.userId ? 'You' : (ask.by.name ?? 'An administrator')}
+              </b>{' '}
+              created this email {askWhen(ask.at)}
+              {ask.times > 1 ? ` (${String(ask.times)} times)` : ''}.
+              {ask.openedAt
+                ? ` ${first} ${ask.came === 'returned' ? 'came back through it' : 'opened its link'} ${askWhen(ask.openedAt)}.`
+                : ''}
+            </li>
+          ))}
+        </ul>
+      ) : null}
       <a
-        href={mentorAskMailto({ to, member: name, admin: account.displayName })}
+        href={mentorAskMailto({ to, member: name, admin: account.displayName, link: link.url })}
+        onClick={() => {
+          noteShareTap(link.ref);
+          setPressed((n) => n + 1);
+        }}
         className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-action px-5 font-bold font-head text-[0.9375rem] text-white"
       >
         <Mail aria-hidden="true" className="h-[18px] w-[18px]" />
@@ -568,4 +693,40 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
       </p>
     </div>
   );
+}
+
+/** An administrator's Create email to this member, as admin_member_asks says it. */
+interface Ask {
+  by: { id: string; name: string | null };
+  at: string;
+  times: number;
+  openedAt: string | null;
+  came: 'joined' | 'returned' | 'opened' | null;
+}
+
+async function fetchAsks(memberId: string): Promise<Ask[]> {
+  try {
+    const { data, error } = (await getSupabase().rpc('admin_member_asks', {
+      p_member: memberId,
+    })) as { data: unknown; error: unknown };
+    if (error || !Array.isArray(data)) return [];
+    return data.filter(
+      (a: unknown): a is Ask =>
+        typeof a === 'object' &&
+        a !== null &&
+        typeof (a as Ask).at === 'string' &&
+        typeof (a as { by?: { id?: unknown } }).by?.id === 'string',
+    );
+  } catch {
+    return [];
+  }
+}
+
+/** "on Nov 26 at 3:10 PM", kept on one line. */
+function askWhen(iso: string): string {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return '';
+  const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  const time = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  return `on ${day} at ${time}`.replace(/\s/g, ' ');
 }

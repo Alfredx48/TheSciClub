@@ -11,6 +11,7 @@ import {
   pendingRegistration,
 } from '@/lib/event-audience';
 import { restoreDeviceNotifications } from '@/lib/push/notifications';
+import { heldShareRef, settleHeldShareRef } from '@/lib/share-refs';
 import { forgetSharedReads } from '@/lib/shared-reads';
 import { signInDoorFor } from '@/lib/sign-in-destination';
 import { LockedPost } from '@/routes/chat/locked-post';
@@ -65,6 +66,16 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
     }
     lastMember.current = now;
   }, [status, account.userId]);
+
+  // A share link opened before its opener was a member (share-refs.ts): now
+  // one, whether it brought them in or back.
+  const settled = useRef(false);
+  useEffect(() => {
+    if (status !== 'member' || account.provisional || settled.current) return;
+    if (!heldShareRef()) return;
+    settled.current = true;
+    void settleHeldShareRef();
+  }, [status, account.provisional]);
 
   // A registration made on a public event's page before signing in or joining
   // (src/lib/event-audience.ts): once a member, it becomes their RSVP, and the

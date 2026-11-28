@@ -5,6 +5,7 @@ import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { StatsSection } from '@/routes/admin/stats-section';
 import { ChangeLog } from './change-log';
 import { InviteLogSection } from './invite-log';
+import { ShareBoardSection } from './share-board';
 import { getSupabase } from './supabase';
 import { Crashes, Health, Releases, Sent } from './watch';
 
@@ -329,7 +330,10 @@ function Views() {
             <StatsSection />
           </div>
         ) : view === 'invites' ? (
-          <InviteLogSection />
+          <>
+            <ShareBoardSection />
+            <InviteLogSection />
+          </>
         ) : view === 'crashes' ? (
           <Crashes />
         ) : view === 'sent' ? (

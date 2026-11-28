@@ -23,6 +23,17 @@ import {
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" updated={PRIVACY_UPDATED}>
+      <Note title="What changed on November 28, 2026">
+        <List>
+          <li>
+            <b>Added:</b> a link you copy or share from the club, and an email an administrator
+            writes you with Create email, carries a code saying it was theirs or yours. The club’s
+            administrators see who shared each link, how often, how many times it was opened, and
+            which members joined or came back through it. The code lets nobody in (see What
+            administrators can see).
+          </li>
+        </List>
+      </Note>
       <Note title="What changed on November 27, 2026">
         <List>
           <li>
@@ -698,6 +709,13 @@ export default function PrivacyPage() {
             read, you included;
           </li>
           <li>who is going to each event, to pass on to its host (see Event hosts);</li>
+          {/* Share links, 2026-11-28 (20261128100000). */}
+          <li>
+            on the club’s admin site, under <b>Invites</b>: who sent each invite email and made each
+            QR code or invite link, who copied or shared each link from the club and how often, how
+            many times each was opened (never by whom, for somebody signed out), and which members
+            joined or came back through it after three days or more away;
+          </li>
           <li>
             in <b>Admin → Stats</b>: counts, such as how many members opened the app this week,
             never who; and, naming members, how each member signs in and came to the club, how each
