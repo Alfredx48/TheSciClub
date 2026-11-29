@@ -4,6 +4,7 @@ import {
   draftFromEvent,
   type EventDraft,
   emptyDraft,
+  halfAfter,
   hostOptions,
   mayChangeEvent,
   NO_ORGANIZATION,
@@ -14,6 +15,7 @@ import {
   repeatLabels,
   timeText,
   wallTimeToIso,
+  withHalf,
 } from '@/routes/events/event-draft';
 import { makeEvent, makeOrganization } from '@/test/factory';
 
@@ -58,6 +60,28 @@ describe('who may', () => {
     const all = [makeOrganization({ id: 'org-1' }), makeOrganization({ id: 'org-2' })];
     expect(hostOptions(all, true, new Set()).map((o) => o.id)).toEqual(['org-1', 'org-2']);
     expect(hostOptions(all, false, new Set(['org-2'])).map((o) => o.id)).toEqual(['org-2']);
+  });
+});
+
+// The owner, 2026-11-28: am and pm are buttons, and an end without one is
+// the first such time after the start.
+describe('the am and pm buttons', () => {
+  it('puts the pressed half in place of any typed', () => {
+    expect(withHalf('6:30', 'pm')).toBe('6:30 pm');
+    expect(withHalf('6:30 a.m.', 'pm')).toBe('6:30 pm');
+    expect(withHalf('7p', 'am')).toBe('7 am');
+    expect(withHalf('', 'pm')).toBe('');
+  });
+
+  it('reads an end left without one as the first time after the start', () => {
+    expect(halfAfter('8', { hour: 18, minute: 30 })).toBe('pm');
+    expect(halfAfter('1', { hour: 11, minute: 0 })).toBe('pm');
+    expect(halfAfter('11:30', { hour: 9, minute: 0 })).toBe('am');
+    expect(halfAfter('12', { hour: 11, minute: 0 })).toBe('pm');
+    // Said already, or nothing after it the same day: left alone.
+    expect(halfAfter('8 am', { hour: 18, minute: 30 })).toBeNull();
+    expect(halfAfter('6', { hour: 19, minute: 0 })).toBeNull();
+    expect(halfAfter('20:00', { hour: 18, minute: 0 })).toBeNull();
   });
 });
 

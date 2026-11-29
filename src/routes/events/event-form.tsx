@@ -51,6 +51,7 @@ import {
   type EventDraft,
   emptyDraft,
   HOST_NAME_MAX,
+  halfAfter,
   hostOptions,
   LOCATION_MAX,
   NO_ORGANIZATION,
@@ -64,6 +65,7 @@ import {
 } from '@/routes/events/event-draft';
 import { useMayChangeEvent } from '@/routes/events/may-change-event';
 import { MorePicturesField } from '@/routes/events/more-pictures-field';
+import { TimeField } from '@/routes/events/time-field';
 import type { Organization } from '@/types/domain';
 import {
   EVENT_FORMAT_LABELS,
@@ -672,41 +674,39 @@ function EventForm({
         />
 
         <div className="mt-1 flex flex-wrap gap-2.5">
-          <div className="min-w-[9em] flex-1">
-            <label htmlFor="event-start" className={LABEL}>
-              Starts
-            </label>
-            <input
-              id="event-start"
-              value={draft.startTime}
-              onChange={(e) => {
-                set('startTime', e.target.value);
-              }}
-              placeholder="6:30 pm"
-              aria-describedby="event-time-hint"
-              aria-invalid={startReading.kind === 'invalid' ? true : undefined}
-              className={FIELD}
-            />
-          </div>
-          <div className="min-w-[9em] flex-1">
-            <label htmlFor="event-end" className={LABEL}>
-              Ends (optional)
-            </label>
-            <input
-              id="event-end"
-              value={draft.endTime}
-              onChange={(e) => {
-                set('endTime', e.target.value);
-              }}
-              placeholder="8 pm"
-              aria-describedby="event-time-hint"
-              aria-invalid={endReading.kind === 'invalid' ? true : undefined}
-              className={FIELD}
-            />
-          </div>
+          <TimeField
+            id="event-start"
+            label="Starts"
+            labelClassName={LABEL}
+            value={draft.startTime}
+            onChange={(text) => {
+              set('startTime', text);
+            }}
+            placeholder="6:30"
+            describedBy="event-time-hint"
+            invalid={startReading.kind === 'invalid'}
+            className={FIELD}
+          />
+          <TimeField
+            id="event-end"
+            label="Ends (optional)"
+            labelClassName={LABEL}
+            value={draft.endTime}
+            onChange={(text) => {
+              set('endTime', text);
+            }}
+            placeholder="8"
+            describedBy="event-time-hint"
+            invalid={endReading.kind === 'invalid'}
+            // Left without am or pm, the first such time after it starts.
+            fallback={() =>
+              startReading.kind === 'time' ? halfAfter(draft.endTime, startReading.time) : null
+            }
+            className={FIELD}
+          />
         </div>
         <p id="event-time-hint" className={HINT}>
-          Pacific time, with am or pm.
+          Pacific time. Type the time, then tap am or pm.
         </p>
 
         {/* --------------------------------------------------- repeats */}
