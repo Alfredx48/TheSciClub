@@ -98,7 +98,8 @@ describe('making somebody an org admin', () => {
   it('chooses one on a press, and makes them org admin', async () => {
     render(<RepresentativesSection />);
     const go = screen.getByRole('button', { name: 'Make org admin' });
-    await userEvent.selectOptions(screen.getByLabelText('Organization'), 'o1');
+    await userEvent.click(screen.getByRole('combobox', { name: 'Organization' }));
+    await userEvent.click(screen.getByRole('option', { name: /^Abilities/ }));
     await search('maya');
     expect(go).toBeDisabled();
     await userEvent.click(await screen.findByRole('button', { name: /Maya Local/ }));

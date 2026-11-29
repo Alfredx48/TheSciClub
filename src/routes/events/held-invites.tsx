@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { OwnBack } from '@/components/back-line';
+import { OrganizationCombobox } from '@/components/organization-combobox';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
 import {
@@ -121,23 +122,19 @@ function HeldCard({ invite, onDecided }: { invite: HeldInvite; onDecided: () => 
       ) : null}
 
       {invite.organizationId === null ? (
-        <label className="mt-3 block font-bold text-[0.8125rem] text-ink">
-          Hosted by
-          <select
-            value={organization}
-            onChange={(e) => {
-              setOrganization(e.target.value);
-            }}
-            className="mt-1.5 w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3 py-2.5 font-normal text-[0.9375rem] text-ink outline-none focus:border-emphasis"
-          >
-            <option value="">{account.isAdmin ? 'The SCI Club' : 'Choose the organization'}</option>
-            {choices.map((o) => (
-              <option key={o.id} value={o.id}>
-                {o.name}
-              </option>
-            ))}
-          </select>
-        </label>
+        // Search and the whole list in one (the owner, 2026-11-28).
+        <OrganizationCombobox
+          id={`held-host-${invite.id}`}
+          label="Hosted by"
+          labelClassName="mt-3 block font-bold text-[0.8125rem] text-ink"
+          yours={choices.filter((o) => mine.ids.has(o.id))}
+          others={choices}
+          value={organization}
+          onChange={setOrganization}
+          none={account.isAdmin ? 'The SCI Club' : undefined}
+          placeholder="Choose the organization"
+          className="mt-1.5 w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3 py-2.5 font-normal text-[0.9375rem] text-ink outline-none focus:border-emphasis"
+        />
       ) : (
         <p className="mt-2 text-[0.8125rem] text-ink2">
           Hosted by{' '}

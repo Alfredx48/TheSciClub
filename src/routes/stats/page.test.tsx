@@ -282,8 +282,9 @@ describe('your organization', () => {
     renderPage();
     const field = screen.getByRole('combobox', { name: 'Organization' });
     // Their own first, though another comes earlier by name.
-    expect(field).toHaveValue('o2');
-    await userEvent.selectOptions(field, 'o1');
+    expect(field).toHaveValue('Zed Club');
+    await userEvent.click(field);
+    await userEvent.click(screen.getByRole('option', { name: /^Abilities/ }));
     await waitFor(() => {
       expect(state.orgAsked.at(-1)).toEqual(['o1', 30]);
     });
@@ -439,9 +440,10 @@ describe('the tabs', () => {
     state.account = { status: 'member', userId: 'bobby', isAdmin: true, displayName: 'Bobby' };
     state.orgIds = new Set(['o2']);
     renderPage();
-    await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Organization' }), 'o1');
+    await userEvent.click(screen.getByRole('combobox', { name: 'Organization' }));
+    await userEvent.click(screen.getByRole('option', { name: /^Abilities/ }));
     await userEvent.click(screen.getByRole('tab', { name: 'Events' }));
-    expect(screen.getByRole('combobox', { name: 'Organization' })).toHaveValue('o1');
+    expect(screen.getByRole('combobox', { name: 'Organization' })).toHaveValue('Abilities');
     await waitFor(() => {
       expect(state.eventsAsked.at(-1)).toEqual(['o1', 30]);
     });

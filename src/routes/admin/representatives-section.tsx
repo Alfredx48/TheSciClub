@@ -1,5 +1,6 @@
 import { Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
+import { OrganizationCombobox } from '@/components/organization-combobox';
 import { describeThrown } from '@/lib/describe-error';
 import {
   addRepresentative,
@@ -144,25 +145,21 @@ export function RepresentativesSection() {
       <div className="rounded-[14px] border border-line bg-paper p-3">
         <div className="flex flex-wrap items-end gap-2.5">
           <div className="min-w-[180px] flex-1">
-            <label htmlFor="rep-organization" className="block font-bold text-[0.75rem] text-ink">
-              Organization
-            </label>
-            <select
+            {/* Search and the whole list in one (the owner, 2026-11-28). */}
+            <OrganizationCombobox
               id="rep-organization"
+              label="Organization"
+              labelClassName="block font-bold text-[0.75rem] text-ink"
+              yours={[]}
+              others={organizations}
               value={organizationId}
+              onChange={setOrganizationId}
+              placeholder={
+                organizationsLoading ? 'Loading organizations…' : 'Choose or type to search'
+              }
               disabled={organizationsLoading}
-              onChange={(e) => {
-                setOrganizationId(e.target.value);
-              }}
               className="mt-1.5 min-h-[44px] w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 text-[0.9375rem] text-ink outline-none focus:border-emphasis"
-            >
-              <option value="">Choose…</option>
-              {organizations.map((o) => (
-                <option key={o.id} value={o.id}>
-                  {o.name}
-                </option>
-              ))}
-            </select>
+            />
           </div>
           <div className="min-w-[180px] flex-1">
             {chosen ? (
