@@ -60,6 +60,16 @@ export function isPrivateAudience(audience: EventAudience): boolean {
  * organization's event opens from its link (the owner, 2026-11-14;
  * 20261114050000).
  */
+/** Whether the audience can let other members see it and ask (20261128200000). */
+export function opensToAsks(audience: EventAudience): boolean {
+  return audience === 'people' || audience === 'groups';
+}
+
+/** Seen by a member who is not a guest, only to ask to join (20261128200000). */
+export function seenToAsk(event: { audience: EventAudience; openToAsks?: boolean }): boolean {
+  return event.openToAsks === true && opensToAsks(event.audience);
+}
+
 export function linkIsClosed(audience: EventAudience): boolean {
   return audience === 'people';
 }
@@ -168,7 +178,14 @@ export async function fetchEventVisibility(
  */
 export function setEventVisibility(
   eventId: string,
-  choice: { audience: EventAudience; groups: string[]; organizations: string[]; people: string[] },
+  choice: {
+    audience: EventAudience;
+    groups: string[];
+    organizations: string[];
+    people: string[];
+    /** Others can ask to join (20261128200000); only kept for Invite only and groups. */
+    openToAsks: boolean;
+  },
 ): Promise<Result<number>> {
   return call<number>(
     'set_event_visibility',
@@ -178,6 +195,7 @@ export function setEventVisibility(
       p_groups: choice.audience === 'groups' ? choice.groups : [],
       p_organizations: choice.audience === 'organizations' ? choice.organizations : [],
       p_people: choice.audience === 'people' ? choice.people : [],
+      p_open_to_asks: opensToAsks(choice.audience) && choice.openToAsks,
     },
     'Who can see the event was not saved.',
   );

@@ -20,7 +20,11 @@ import type { ClubEvent } from '@/types/domain';
  * geometry and the ways out are IntroduceSheet's.
  */
 
-export function choiceFrom(visibility: EventVisibility, hostId: string | null): AudienceChoice {
+export function choiceFrom(
+  visibility: EventVisibility,
+  hostId: string | null,
+  openToAsks = false,
+): AudienceChoice {
   return {
     audience: visibility.audience === 'followers' ? 'organizations' : visibility.audience,
     groups: visibility.groups ?? [],
@@ -29,6 +33,7 @@ export function choiceFrom(visibility: EventVisibility, hostId: string | null): 
         ? [hostId]
         : visibility.organizations.map((o) => o.id),
     people: (visibility.invitees ?? []).map((m) => ({ ...m, photoAlt: null })),
+    openToAsks,
   };
 }
 
@@ -39,7 +44,7 @@ export function VisibilitySheet({
   onCancel,
   onSaved,
 }: {
-  event: Pick<ClubEvent, 'id' | 'title' | 'seriesId' | 'organizationId'>;
+  event: Pick<ClubEvent, 'id' | 'title' | 'seriesId' | 'organizationId' | 'openToAsks'>;
   visibility: EventVisibility;
   /** Whose members it can be for: the organizations they are an org admin of. */
   organizations: AudienceOrganization[];
@@ -51,7 +56,9 @@ export function VisibilitySheet({
   const dialog = useRef<HTMLDivElement | null>(null);
   const heading = useRef<HTMLHeadingElement | null>(null);
   useDialogFocus(dialog, heading, onCancel);
-  const [initial] = useState(() => choiceFrom(visibility, event.organizationId));
+  const [initial] = useState(() =>
+    choiceFrom(visibility, event.organizationId, event.openToAsks === true),
+  );
   const [choice, setChoice] = useState<AudienceChoice>(initial);
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
@@ -72,6 +79,7 @@ export function VisibilitySheet({
       groups: choice.groups,
       organizations: choice.organizations,
       people: choice.people.map((p) => p.id),
+      openToAsks: choice.openToAsks,
     }).then((result) => {
       setBusy(false);
       if (!result.ok) {

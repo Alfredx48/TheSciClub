@@ -92,6 +92,7 @@ const askToJoinEvent = vi.fn(() => Promise.resolve({ ok: true as const, value: '
 vi.mock('@/lib/event-join-requests', () => ({
   askToJoinEvent: () => askToJoinEvent(),
   fetchMyJoinRequest: () => Promise.resolve(false),
+  fetchIsGuest: () => Promise.resolve(false),
 }));
 vi.mock('@/lib/organization-follows', () => ({
   useOrganizationFollows: () => ({
@@ -316,6 +317,20 @@ describe('EventDetailPage', () => {
     // No way into its chat either.
     expect(screen.queryByRole('button', { name: /group chat/i })).toBeNull();
     audience.hint = null;
+  });
+
+  it('shows an event open to asks to a member who is not a guest, with Ask to join for Going', async () => {
+    askToJoinEvent.mockClear();
+    const user = userEvent.setup();
+    state.events = [
+      makeEvent({ id: 'rowing', audience: 'people', openToAsks: true, startTime: aheadByDays(5) }),
+    ];
+    renderDetail('rowing');
+    // Seen, but not answered (20261128200000).
+    await user.click(await screen.findByRole('button', { name: 'Ask to join' }));
+    expect(askToJoinEvent).toHaveBeenCalledOnce();
+    expect(screen.queryByRole('button', { name: /^Going/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Interested/ })).toBeNull();
   });
 
   // Every event, whoever in the club it is for (the owner, 2026-10-29).

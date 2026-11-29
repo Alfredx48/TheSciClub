@@ -11,6 +11,7 @@ import {
   isPrivateAudience,
   linkIsClosed,
   publicEventUrl,
+  seenToAsk,
 } from '@/lib/event-audience';
 import { askToJoinEvent, fetchMyJoinRequest } from '@/lib/event-join-requests';
 import { useOrganizationFollows } from '@/lib/organization-follows';
@@ -178,8 +179,11 @@ export function EventAudienceSection({
           // emailed from a list carries its own link (20261114020000).
           <>
             <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">
-              Private. Only the people invited can see it. To invite people outside the club, send
-              invites from a list or a spreadsheet: each gets their own link.
+              {seenToAsk(event)
+                ? 'Every member can see it and ask to join, but only the people invited can answer it or see who’s going.'
+                : 'Private. Only the people invited can see it.'}{' '}
+              To invite people outside the club, send invites from a list or a spreadsheet: each
+              gets their own link.
             </p>
             {canChange ? <EventInviteList event={event} /> : null}
           </>
@@ -366,7 +370,7 @@ export function OutsideTheAudience({
  * (20261127120000; the owner, 2026-11-27). Its organizers decide; a no is
  * never said, so once asked it reads Asked either way.
  */
-function AskToJoin({ eventId, onInvited }: { eventId: string; onInvited: () => void }) {
+export function AskToJoin({ eventId, onInvited }: { eventId: string; onInvited: () => void }) {
   const announce = useAnnounce();
   const [asked, setAsked] = useState<boolean | null>(null);
   const [busy, setBusy] = useState(false);

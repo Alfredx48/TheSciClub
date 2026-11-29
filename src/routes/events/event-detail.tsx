@@ -7,8 +7,9 @@ import { useRsvpSheet } from '@/components/rsvp-sheet';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
 import { missedCheckInHelpOpen, useCheckInPhase } from '@/lib/check-ins';
-import { isPrivateAudience, linkIsClosed } from '@/lib/event-audience';
+import { isPrivateAudience, linkIsClosed, seenToAsk } from '@/lib/event-audience';
 import { fetchMyEventDeclined, setEventDeclined } from '@/lib/event-declines';
+import { fetchIsGuest } from '@/lib/event-join-requests';
 import { useRecordEventView } from '@/lib/event-views';
 import {
   cancelEvent,
@@ -31,7 +32,11 @@ import { backLabel, backState, backToEvents } from '@/routes/events/back';
 import { CancelledChip } from '@/routes/events/cancelled-chip';
 import { CheckInCard, CheckInClosed, CheckInNotYet } from '@/routes/events/check-in-card';
 import { EventAccessDetails } from '@/routes/events/event-access-details';
-import { EventAudienceSection, OutsideTheAudience } from '@/routes/events/event-audience-parts';
+import {
+  AskToJoin,
+  EventAudienceSection,
+  OutsideTheAudience,
+} from '@/routes/events/event-audience-parts';
 import { EventCohosts } from '@/routes/events/event-cohosts';
 import { EventFiles } from '@/routes/events/event-files';
 import { EventGallery } from '@/routes/events/event-gallery';
@@ -123,6 +128,20 @@ export default function EventDetailPage() {
       cancelled = true;
     };
   }, [memberId, askedId]);
+  // Open to asks, a member who is not a guest sees it only to ask (20261128200000).
+  const openToAsk = event !== null && seenToAsk(event) ? event.id : null;
+  const [guest, setGuest] = useState<boolean | null>(null);
+  useEffect(() => {
+    setGuest(null);
+    if (!memberId || !openToAsk) return;
+    let live = true;
+    void fetchIsGuest(openToAsk).then((value) => {
+      if (live) setGuest(value);
+    });
+    return () => {
+      live = false;
+    };
+  }, [memberId, openToAsk]);
 
   const onRsvp = useCallback(
     (next: RsvpStatus | null) => {
@@ -256,6 +275,8 @@ export default function EventDetailPage() {
   const canSeeCheckIns = canChange || managesHosts;
   // Who sees it: the same people, imported events included (20261106030000).
   const canSetVisibility = canChange || managesHosts;
+  // No answers, guest list or chat: Ask to join in their place.
+  const askOnly = guest === false && !canSetVisibility;
   const adminOf = [...mine.ids, ...(account.isAdmin && organization ? [organization.id] : [])]
     .filter((orgId, index, all) => all.indexOf(orgId) === index)
     .flatMap((orgId) => {
@@ -412,7 +433,10 @@ export default function EventDetailPage() {
             past events became lines rather than cards; this screen kept
             offering it, so the same finished evening answered two different
             ways depending on how you arrived at it. */}
-          {checkInPhase === 'open' && account.status === 'member' && !event.cancelled ? (
+          {checkInPhase === 'open' &&
+          account.status === 'member' &&
+          !event.cancelled &&
+          !askOnly ? (
             <CheckInCard
               eventId={event.id}
               eventTitle={event.title}
@@ -453,6 +477,13 @@ export default function EventDetailPage() {
                     ? 'You said you couldn’t go.'
                     : 'This has already happened.'}
             </p>
+          ) : askOnly ? (
+            <div className="mt-5 rounded-[14px] border border-line bg-paper px-3.5 pt-3 pb-4 text-center">
+              <p className="font-bold text-[0.9375rem] text-ink">
+                {event.audience === 'groups' ? 'For a group' : 'Invite only'}
+              </p>
+              <AskToJoin eventId={event.id} onInvited={() => reload?.()} />
+            </div>
           ) : (
             <div className="mt-5 grid grid-cols-2 gap-2">
               {/* Going, Interested and Can't go (the owner, 2026-11-14), three
@@ -587,31 +618,35 @@ export default function EventDetailPage() {
           {/* Where the mock puts a group chat, and now what it puts there.
             Members only: the read behind it is the viewer's own conversation
             list, and an event page is the one surface that is public. */}
-          {memberId ? (
+          {memberId && !askOnly ? (
             <EventGroupCard eventId={event.id} closed={isPrivateAudience(event.audience)} />
           ) : null}
           {memberId ? (
             <ReviewsSection target={{ kind: 'event', id: event.id }} pageName={event.title} />
           ) : null}
 
-          <AttendeeSection
-            title="Going"
-            attendees={goingList}
-            // The tally counts everyone; this list only names members who let
-            // themselves be browsed, so it can legitimately be shorter.
-            total={event.goingCount}
-            onOpen={(memberId) => {
-              void navigate(`/peers/${memberId}`);
-            }}
-          />
-          <AttendeeSection
-            title="Interested"
-            attendees={interestedList}
-            total={event.interestedCount}
-            onOpen={(memberId) => {
-              void navigate(`/peers/${memberId}`);
-            }}
-          />
+          {askOnly ? null : (
+            <>
+              <AttendeeSection
+                title="Going"
+                attendees={goingList}
+                // The tally counts everyone; this list only names members who let
+                // themselves be browsed, so it can legitimately be shorter.
+                total={event.goingCount}
+                onOpen={(memberId) => {
+                  void navigate(`/peers/${memberId}`);
+                }}
+              />
+              <AttendeeSection
+                title="Interested"
+                attendees={interestedList}
+                total={event.interestedCount}
+                onOpen={(memberId) => {
+                  void navigate(`/peers/${memberId}`);
+                }}
+              />
+            </>
+          )}
 
           {host || event.cohostIds.length > 0 || managesHosts ? (
             <>

@@ -376,7 +376,16 @@ describe('who can see each event', () => {
     ).toBeInTheDocument();
     await userEvent.click(within(sheet).getByRole('button', { name: 'Save' }));
     expect(visibility.saved).toEqual([
-      ['e1', { audience: 'organizations', groups: [], organizations: ['o1'], people: [] }],
+      [
+        'e1',
+        {
+          audience: 'organizations',
+          groups: [],
+          organizations: ['o1'],
+          people: [],
+          openToAsks: false,
+        },
+      ],
     ]);
     expect(screen.queryByRole('dialog')).toBeNull();
   });

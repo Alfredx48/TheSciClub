@@ -184,6 +184,7 @@ export default function EventFormPage() {
       // A new event has a public page unless its organizer says otherwise
       // (the owner, 2026-10-22).
       initialAudience={existing?.audience ?? 'club'}
+      initialOpenToAsks={existing?.openToAsks === true}
       initialFailure={coverFailureFrom(location.state)}
       imported={
         existing && !existing.handAdded
@@ -278,6 +279,7 @@ function EventForm({
   initialCover,
   initialMore,
   initialAudience,
+  initialOpenToAsks,
   initialFailure,
   imported,
   isAdmin,
@@ -306,6 +308,8 @@ function EventForm({
   initialMore: EventPhoto[];
   /** Who can see it before anything is changed (20261022180000). */
   initialAudience: EventAudience;
+  /** Others can ask to join (20261128200000). */
+  initialOpenToAsks: boolean;
   /** A picture that did not go up when the event was saved, said on arrival. */
   initialFailure: string | null;
   isAdmin: boolean;
@@ -334,6 +338,7 @@ function EventForm({
     groups: [],
     organizations: initialAudience === 'followers' && initial.host ? [initial.host] : [],
     people: [],
+    openToAsks: initialOpenToAsks,
   };
   const {
     value: { fields: draft, audience, stateChosen },
@@ -363,6 +368,7 @@ function EventForm({
             ? [initial.host]
             : read.organizations.map((o) => o.id),
         people: (read.invitees ?? []).map((m) => ({ ...m, photoAlt: null })),
+        openToAsks: initialOpenToAsks,
       };
       setInitialChoice(loaded);
       setForm((current) => ({ ...current, audience: loaded }));
@@ -370,7 +376,7 @@ function EventForm({
     return () => {
       cancelled = true;
     };
-  }, [eventId, initialAudience, initial.host, setForm]);
+  }, [eventId, initialAudience, initialOpenToAsks, initial.host, setForm]);
   // A picture pasted into the description becomes the cover (lib/paste-photos.ts).
   const coverTarget = useRef<PhotoTarget | null>(null);
   const [saving, setSaving] = useState(false);
@@ -496,6 +502,7 @@ function EventForm({
           groups: chosenAudience.groups,
           organizations: chosenAudience.organizations,
           people: chosenAudience.people.map((p) => p.id),
+          openToAsks: chosenAudience.openToAsks,
         });
         if (!saved.ok) {
           void navigate(`/events/${result.id}/edit`, {
