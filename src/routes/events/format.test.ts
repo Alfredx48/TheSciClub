@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { dateTileParts, longWhen, timeOfDay, timeRange } from '@/routes/events/format';
+import {
+  dateTileParts,
+  dayHoursLines,
+  longWhen,
+  timeOfDay,
+  timeRange,
+} from '@/routes/events/format';
 
 const PACIFIC = 'America/Los_Angeles';
 
@@ -108,5 +114,28 @@ describe('an all-day event', () => {
     expect(timeRange('2026-11-07T05:00:00Z', '2026-11-09T04:59:00Z', NY, true)).toBe(
       'All day, to Nov 8',
     );
+  });
+});
+
+// The owner, 2026-11-29: eleven days at the same hours were eleven lines.
+describe('each day’s hours', () => {
+  it('puts a run of days with the same hours on one line, a different day on its own', () => {
+    const day = (d: string, starts = '09:00', ends = '20:00') => ({ day: d, starts, ends });
+    expect(
+      dayHoursLines([
+        day('2026-11-30'),
+        day('2026-12-01'),
+        day('2026-12-02'),
+        day('2026-12-03', '10:00', '14:00'),
+        day('2026-12-04'),
+        day('2026-12-06'),
+      ]),
+    ).toEqual([
+      'Mon, Nov 30 – Wed, Dec 2 · 9:00am – 8:00pm',
+      'Thu, Dec 3 · 10:00am – 2:00pm',
+      'Fri, Dec 4 · 9:00am – 8:00pm',
+      // A day left out breaks the run, though the hours match.
+      'Sun, Dec 6 · 9:00am – 8:00pm',
+    ]);
   });
 });

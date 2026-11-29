@@ -66,19 +66,36 @@ export function clockOf(hhmm: string): string {
 }
 
 /**
- * A multi-day event whose days have their own hours (20261128220000), each
- * day a line: "Fri, Dec 4 · 9:00am – 5:00pm".
+ * A multi-day event whose days have their own hours (20261128220000), a line
+ * a run of days with the same hours (the owner, 2026-11-29): "Mon, Nov 30 –
+ * Thu, Dec 10 · 9:00am – 8:00pm", then "Fri, Dec 11 · 10:00am – 2:00pm". A
+ * day that differs, or a day left out, starts a new line.
  */
 export function dayHoursLines(days: readonly EventDay[]): string[] {
-  return days.map((d) => {
-    const [y, m, day] = d.day.split('-').map(Number) as [number, number, number];
-    const name = new Date(Date.UTC(y, m - 1, day)).toLocaleDateString('en-US', {
+  const name = (iso: string) => {
+    const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
+    return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
       timeZone: 'UTC',
       weekday: 'short',
       month: 'short',
       day: 'numeric',
     });
-    return `${name} · ${clockOf(d.starts)} – ${clockOf(d.ends)}`;
+  };
+  const nextDay = (iso: string) => {
+    const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
+    return new Date(Date.UTC(y, m - 1, d + 1)).toISOString().slice(0, 10);
+  };
+  const runs: { first: string; last: string; starts: string; ends: string }[] = [];
+  for (const day of days) {
+    const run = runs[runs.length - 1];
+    if (run?.starts === day.starts && run.ends === day.ends && nextDay(run.last) === day.day) {
+      run.last = day.day;
+    } else runs.push({ first: day.day, last: day.day, starts: day.starts, ends: day.ends });
+  }
+  return runs.map((run) => {
+    const when =
+      run.first === run.last ? name(run.first) : `${name(run.first)} – ${name(run.last)}`;
+    return `${when} · ${clockOf(run.starts)} – ${clockOf(run.ends)}`;
   });
 }
 
