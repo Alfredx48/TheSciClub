@@ -22,6 +22,7 @@ import {
   saveEventCover,
   saveEventSeries,
   saveMorePhotos,
+  setEventAllDay,
   setEventMeetingLink,
   setEventPostalCode,
   useEvents,
@@ -47,6 +48,7 @@ import {
   CITY_MAX,
   DESCRIPTION_MAX,
   describeRepeat,
+  describeWhen,
   draftFromEvent,
   type EventDraft,
   emptyDraft,
@@ -60,6 +62,7 @@ import {
   readDraft,
   readRepeat,
   readTime,
+  readWhen,
   repeatLabels,
   TITLE_MAX,
 } from '@/routes/events/event-draft';
@@ -349,11 +352,16 @@ function EventForm({
     restored,
     discard,
     finish,
-  } = useFormDraft(draftKey, () => ({
-    fields: initial,
-    audience: startingAudience,
-    stateChosen: false,
-  }));
+  } = useFormDraft(
+    draftKey,
+    () => ({
+      fields: initial,
+      audience: startingAudience,
+      stateChosen: false,
+    }),
+    // A draft kept before a field was added takes the field's start.
+    (kept) => ({ ...kept, fields: { ...initial, ...kept.fields } }),
+  );
   const [initialChoice, setInitialChoice] = useState<AudienceChoice>(startingAudience);
   // Which groups, organizations or people it is for, read for the organizer who changes it.
   useEffect(() => {
@@ -389,6 +397,7 @@ function EventForm({
   // cannot disagree about what is missing.
   const reading = useMemo(() => readDraft(draft, { isNew, mayRepeat }), [draft, isNew, mayRepeat]);
   const dateReading = readDate(draft.date, { needs: 'day', future: true });
+  const endDateReading = readDate(draft.endDate, { needs: 'day', future: true });
   const dateIso = dateReading.kind === 'date' ? dateReading.iso : null;
   const startReading = readTime(draft.startTime);
   const endReading = readTime(draft.endTime);
@@ -470,6 +479,17 @@ function EventForm({
       }
       if (moreChanged) {
         const saved = await saveMorePhotos(result.id, more);
+        if (!saved.ok) {
+          void navigate(`/events/${result.id}/edit`, {
+            replace: true,
+            state: { coverFailure: `The event is saved. ${saved.error}` },
+          });
+          return;
+        }
+      }
+      // All day after the dates are made, and before any repeat copies it.
+      if (!imported && reading.allDay !== initial.allDay) {
+        const saved = await setEventAllDay(result.id, reading.allDay);
         if (!saved.ok) {
           void navigate(`/events/${result.id}/edit`, {
             replace: true,
@@ -673,41 +693,99 @@ function EventForm({
           className={FIELD}
         />
 
-        <div className="mt-1 flex flex-wrap gap-2.5">
-          <TimeField
-            id="event-start"
-            label="Starts"
-            labelClassName={LABEL}
-            value={draft.startTime}
-            onChange={(text) => {
-              set('startTime', text);
-            }}
-            placeholder="6:30"
-            describedBy="event-time-hint"
-            invalid={startReading.kind === 'invalid'}
-            className={FIELD}
-          />
-          <TimeField
-            id="event-end"
-            label="Ends (optional)"
-            labelClassName={LABEL}
-            value={draft.endTime}
-            onChange={(text) => {
-              set('endTime', text);
-            }}
-            placeholder="8"
-            describedBy="event-time-hint"
-            invalid={endReading.kind === 'invalid'}
-            // Left without am or pm, the first such time after it starts.
-            fallback={() =>
-              startReading.kind === 'time' ? halfAfter(draft.endTime, startReading.time) : null
-            }
-            className={FIELD}
-          />
+        {/* Over more than one day, or all day (the owner, 2026-11-28). */}
+        <div className="mt-2.5 flex flex-wrap gap-x-5 gap-y-1">
+          {imported ? null : (
+            <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 font-bold text-[0.875rem] text-ink">
+              <input
+                type="checkbox"
+                checked={draft.allDay}
+                onChange={(e) => {
+                  set('allDay', e.target.checked);
+                }}
+                className="h-5 w-5 flex-none accent-[var(--color-action)]"
+              />
+              All day
+            </label>
+          )}
+          <label className="flex min-h-[44px] cursor-pointer items-center gap-2.5 font-bold text-[0.875rem] text-ink">
+            <input
+              type="checkbox"
+              checked={draft.multiDay}
+              onChange={(e) => {
+                set('multiDay', e.target.checked);
+              }}
+              className="h-5 w-5 flex-none accent-[var(--color-action)]"
+            />
+            Ends on a later day
+          </label>
         </div>
-        <p id="event-time-hint" className={HINT}>
-          Pacific time. Type the time, then tap am or pm.
-        </p>
+        {draft.multiDay ? (
+          <>
+            <label htmlFor="event-end-date" className={LABEL}>
+              Last day
+            </label>
+            <input
+              id="event-end-date"
+              type="date"
+              min={dateReading.kind === 'date' ? dateReading.iso : '1900-01-01'}
+              max="9999-12-31"
+              value={endDateReading.kind === 'date' ? endDateReading.iso : ''}
+              onChange={(e) => {
+                set('endDate', partsFromIso(e.target.value));
+              }}
+              className={FIELD}
+            />
+          </>
+        ) : null}
+
+        {draft.allDay ? null : (
+          <div className="mt-1 flex flex-wrap gap-2.5">
+            <TimeField
+              id="event-start"
+              label="Starts"
+              labelClassName={LABEL}
+              value={draft.startTime}
+              onChange={(text) => {
+                set('startTime', text);
+              }}
+              placeholder="6:30"
+              describedBy="event-time-hint"
+              invalid={startReading.kind === 'invalid'}
+              className={FIELD}
+            />
+            <TimeField
+              id="event-end"
+              label={draft.multiDay ? 'Ends, on the last day' : 'Ends (optional)'}
+              labelClassName={LABEL}
+              value={draft.endTime}
+              onChange={(text) => {
+                set('endTime', text);
+              }}
+              placeholder="8"
+              describedBy="event-time-hint"
+              invalid={endReading.kind === 'invalid'}
+              // Left without am or pm, the first such time after it starts.
+              fallback={() =>
+                startReading.kind === 'time' && !draft.multiDay
+                  ? halfAfter(draft.endTime, startReading.time)
+                  : null
+              }
+              className={FIELD}
+            />
+          </div>
+        )}
+        {draft.allDay ? null : (
+          <p id="event-time-hint" className={HINT}>
+            Pacific time. Type the time, then tap am or pm.
+          </p>
+        )}
+        <WhenLine
+          draft={draft}
+          onFix={(endTime) => {
+            set('endTime', endTime);
+          }}
+        />
 
         {/* --------------------------------------------------- repeats */}
         {isNew || mayRepeat ? <RepeatFields draft={draft} dateIso={dateIso} set={set} /> : null}
@@ -1234,4 +1312,36 @@ function calendarSays(
   }
   const text = value.replace(/\s+/g, ' ').trim();
   return text.length > 80 ? `“${text.slice(0, 79)}…”` : `“${text}”`;
+}
+
+/**
+ * Under the times, as they are typed (the owner, 2026-11-28): how long it
+ * lasts and the day it ends, so a wrong am or pm shows before it is saved;
+ * and an evening read as thirteen hours, with the end it likely meant.
+ */
+function WhenLine({ draft, onFix }: { draft: EventDraft; onFix: (endTime: string) => void }) {
+  const reading = readWhen(draft);
+  const said = describeWhen(reading);
+  const doubtful = !reading.ok && /next day|last day|at most|end after/i.test(reading.problem);
+  return (
+    <div role="status" aria-live="polite">
+      {said ? <p className="mt-1.5 text-[0.8125rem] text-ink2 leading-[1.45]">{said}</p> : null}
+      {!reading.ok && doubtful ? (
+        <div className="mt-2 rounded-[12px] border border-destructive/30 bg-destructive/5 px-3.5 py-2.5">
+          <p className="text-[0.8125rem] text-ink leading-[1.45]">{reading.problem}</p>
+          {reading.fix ? (
+            <button
+              type="button"
+              onClick={() => {
+                if (reading.fix) onFix(reading.fix);
+              }}
+              className="mt-2 min-h-[44px] rounded-[11px] bg-action px-4 font-bold font-head text-[0.875rem] text-white hover:bg-action-hi"
+            >
+              Use {reading.fix}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </div>
+  );
 }

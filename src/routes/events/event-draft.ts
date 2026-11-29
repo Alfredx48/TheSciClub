@@ -26,6 +26,11 @@ export interface EventDraft {
   /** As typed: "6:30 pm". */
   startTime: string;
   endTime: string;
+  /** Ends on a later day, `endDate` (the owner, 2026-11-28; 20261128210000). */
+  multiDay: boolean;
+  endDate: DateParts;
+  /** No times: midnight to the last day's 23:59, as a calendar's all-day event. */
+  allDay: boolean;
   format: EventFormat | null;
   location: string;
   city: string;
@@ -106,6 +111,9 @@ export function emptyDraft(onlyHost: string | null, hostState = ''): EventDraft 
     date: EMPTY_DATE_PARTS,
     startTime: '',
     endTime: '',
+    multiDay: false,
+    endDate: EMPTY_DATE_PARTS,
+    allDay: false,
     format: null,
     location: '',
     city: '',
@@ -130,6 +138,13 @@ const NO_REPEAT = {
 /** The form for an event already on the calendar, in its own zone. */
 export function draftFromEvent(event: ClubEvent): EventDraft {
   const start = wallClock(event.startTime, event.timezone);
+  const end = event.endTime ? wallClock(event.endTime, event.timezone) : null;
+  // A later day, unless it is an evening that ends in the small hours.
+  const laterDay =
+    end !== null &&
+    (end.year !== start.year || end.month !== start.month || end.day !== start.day) &&
+    (event.allDay ||
+      Date.parse(event.endTime ?? '') - Date.parse(event.startTime) > OVERNIGHT_MAX_MS);
   return {
     host: event.organizationId ?? NO_ORGANIZATION,
     hostName: event.hostName ?? '',
@@ -137,13 +152,13 @@ export function draftFromEvent(event: ClubEvent): EventDraft {
     description: event.description,
     accessDetails: event.accessDetails ?? '',
     date: { month: String(start.month), day: String(start.day), year: String(start.year) },
-    startTime: timeText(start.hour, start.minute),
-    endTime: event.endTime
-      ? (() => {
-          const end = wallClock(event.endTime, event.timezone);
-          return timeText(end.hour, end.minute);
-        })()
-      : '',
+    endTime: end && !event.allDay ? timeText(end.hour, end.minute) : '',
+    startTime: event.allDay ? '' : timeText(start.hour, start.minute),
+    multiDay: laterDay,
+    endDate: laterDay
+      ? { month: String(end.month), day: String(end.day), year: String(end.year) }
+      : EMPTY_DATE_PARTS,
+    allDay: event.allDay,
     format: event.format,
     location: event.location,
     city: event.city ?? '',
@@ -440,6 +455,216 @@ export function readLink(text: string): { ok: true; url: string } | { ok: false 
   return { ok: false };
 }
 
+/* ----------------------------------------------------------------- when */
+
+/** An end earlier on the clock is the next morning up to this long after the start. */
+export const OVERNIGHT_MAX_MS = 12 * 60 * 60 * 1000;
+/** A multi-day event lasts a month at most. */
+export const MULTI_DAY_MAX_DAYS = 31;
+
+export type WhenReading =
+  | {
+      ok: true;
+      dateIso: string;
+      startTime: string;
+      endTime: string | null;
+      allDay: boolean;
+      /** How long it lasts, or null with no end. */
+      minutes: number | null;
+      /** The wall clock's end, for saying it back. */
+      endWall: { dateIso: string; time: TimeOfDay } | null;
+    }
+  | {
+      ok: false;
+      problem: string;
+      /** An end whose am or pm was likely the wrong one: what it likely meant. */
+      fix?: string;
+    };
+
+const DST_FORWARD =
+  'that time does not exist because the clocks move forward. Choose another time.';
+
+function addDays(iso: string, days: number): { year: number; month: number; day: number } {
+  const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
+  const at = new Date(Date.UTC(y, m - 1, d + days));
+  return { year: at.getUTCFullYear(), month: at.getUTCMonth() + 1, day: at.getUTCDate() };
+}
+
+function isoOf(day: { year: number; month: number; day: number }): string {
+  return `${String(day.year)}-${String(day.month).padStart(2, '0')}-${String(day.day).padStart(2, '0')}`;
+}
+
+function daysBetween(fromIso: string, toIso: string): number {
+  return Math.round(
+    (Date.parse(`${toIso}T00:00:00Z`) - Date.parse(`${fromIso}T00:00:00Z`)) / 86_400_000,
+  );
+}
+
+/**
+ * When the event is, as the form says it (the owner, 2026-11-28): a day and
+ * its times; an evening into the small hours of the next day; a run of days,
+ * timed or all day. An end earlier on the clock than the start is read as the
+ * next morning only up to twelve hours on, where 6:30 pm to "7:20 am" is far
+ * more likely a wrong am than a thirteen-hour evening: it says so, with the
+ * likely end, rather than saving it.
+ */
+export function readWhen(draft: EventDraft, now = new Date()): WhenReading {
+  const date = readDate(draft.date, { needs: 'day', now, future: true });
+  if (date.kind === 'empty') return { ok: false, problem: 'Add the date.' };
+  if (date.kind === 'partial') return { ok: false, problem: date.need };
+  if (date.kind === 'invalid') return { ok: false, problem: date.problem };
+  const first = addDays(date.iso, 0);
+
+  let lastIso = date.iso;
+  if (draft.multiDay) {
+    const last = readDate(draft.endDate, { needs: 'day', now, future: true });
+    if (last.kind === 'empty') return { ok: false, problem: 'Add the last day.' };
+    if (last.kind === 'partial') return { ok: false, problem: `Last day: ${last.need}` };
+    if (last.kind === 'invalid') return { ok: false, problem: `Last day: ${last.problem}` };
+    if (last.iso <= date.iso) {
+      return { ok: false, problem: 'The last day has to be after the first.' };
+    }
+    if (daysBetween(date.iso, last.iso) >= MULTI_DAY_MAX_DAYS) {
+      return { ok: false, problem: `An event can run ${String(MULTI_DAY_MAX_DAYS)} days at most.` };
+    }
+    lastIso = last.iso;
+  }
+
+  if (draft.allDay) {
+    const startTime = wallTimeToIso(first, { hour: 0, minute: 0 }, HAND_ADDED_TIMEZONE);
+    const endDay = addDays(lastIso, 0);
+    const endTime = wallTimeToIso(endDay, { hour: 23, minute: 59 }, HAND_ADDED_TIMEZONE);
+    if (!startTime || !endTime) return { ok: false, problem: 'Choose another date.' };
+    const days = daysBetween(date.iso, lastIso) + 1;
+    return {
+      ok: true,
+      dateIso: date.iso,
+      startTime,
+      endTime,
+      allDay: true,
+      minutes: days * 24 * 60,
+      endWall: { dateIso: lastIso, time: { hour: 23, minute: 59 } },
+    };
+  }
+
+  const start = readTime(draft.startTime);
+  if (start.kind === 'empty') return { ok: false, problem: 'Add the time it starts.' };
+  if (start.kind === 'invalid') return { ok: false, problem: `Starts: ${start.problem}` };
+  const end = readTime(draft.endTime);
+  if (end.kind === 'invalid') return { ok: false, problem: `Ends: ${end.problem}` };
+  const startTime = wallTimeToIso(first, start.time, HAND_ADDED_TIMEZONE);
+  if (!startTime) return { ok: false, problem: `Starts: ${DST_FORWARD}` };
+
+  if (end.kind === 'empty') {
+    if (draft.multiDay) return { ok: false, problem: 'Add the time it ends on the last day.' };
+    return {
+      ok: true,
+      dateIso: date.iso,
+      startTime,
+      endTime: null,
+      allDay: false,
+      minutes: null,
+      endWall: null,
+    };
+  }
+
+  const startMinutes = start.time.hour * 60 + start.time.minute;
+  const endMinutes = end.time.hour * 60 + end.time.minute;
+  if (!draft.multiDay && endMinutes === startMinutes) {
+    return { ok: false, problem: 'It has to end after it starts.' };
+  }
+  // Earlier on the clock than the start is the small hours of the next day:
+  // a 9 pm to 1 am evening, not an event that ends before it begins.
+  const endIso = draft.multiDay
+    ? lastIso
+    : isoOf(addDays(date.iso, endMinutes < startMinutes ? 1 : 0));
+  const endTime = wallTimeToIso(addDays(endIso, 0), end.time, HAND_ADDED_TIMEZONE);
+  if (!endTime) return { ok: false, problem: `Ends: ${DST_FORWARD}` };
+  if (Date.parse(endTime) <= Date.parse(startTime)) {
+    return { ok: false, problem: 'It has to end after it starts.' };
+  }
+  // On the wall clock, as the database keeps a series' length (wall_length):
+  // Friday 9 am to Sunday 5 pm is 2 days 8 hours across a clock change too.
+  const minutes = daysBetween(date.iso, endIso) * 24 * 60 + endMinutes - startMinutes;
+
+  if (!draft.multiDay && endIso !== date.iso && minutes * 60_000 > OVERNIGHT_MAX_MS) {
+    const other =
+      halfOf(draft.endTime) === 'am' ? 'pm' : halfOf(draft.endTime) === 'pm' ? 'am' : null;
+    const meant = other ? withHalf(draft.endTime, other) : null;
+    const meantRead = meant ? readTime(meant) : null;
+    const fix =
+      meant &&
+      meantRead?.kind === 'time' &&
+      meantRead.time.hour * 60 + meantRead.time.minute > startMinutes
+        ? meant
+        : undefined;
+    return {
+      ok: false,
+      problem: `That ends the next day, ${spanText(minutes)} after it starts.${
+        fix ? ` Did you mean ${fix}?` : ''
+      } For an event over more than one day, tick Ends on a later day.`,
+      ...(fix ? { fix } : {}),
+    };
+  }
+
+  return {
+    ok: true,
+    dateIso: date.iso,
+    startTime,
+    endTime,
+    allDay: false,
+    minutes,
+    endWall: { dateIso: endIso, time: end.time },
+  };
+}
+
+/** "2 days 8 hours", "1 hour 30 minutes", "45 minutes". */
+export function spanText(minutes: number): string {
+  const days = Math.floor(minutes / (24 * 60));
+  const hours = Math.floor((minutes % (24 * 60)) / 60);
+  const mins = minutes % 60;
+  const part = (n: number, one: string) =>
+    n === 0 ? null : `${String(n)} ${one}${n === 1 ? '' : 's'}`;
+  return [part(days, 'day'), part(hours, 'hour'), days > 0 ? null : part(mins, 'minute')]
+    .filter((p): p is string => p !== null)
+    .join(' ');
+}
+
+/** The shortest time between a series' dates, as repeat_overlaps takes it (a month as 28 days). */
+export function gapMinutes(rule: RepeatRule): number {
+  const days =
+    rule.unit === 'day' ? rule.every : rule.unit === 'week' ? 7 * rule.every : 28 * rule.every;
+  return days * 24 * 60;
+}
+
+/**
+ * Said back under the times as they are typed: how long it lasts, and the
+ * day it ends when that is not the first.
+ */
+export function describeWhen(reading: WhenReading): string | null {
+  if (!reading.ok || reading.minutes === null || !reading.endWall) return null;
+  const endDay = shortDay(reading.endWall.dateIso);
+  if (reading.allDay) {
+    return reading.endWall.dateIso === reading.dateIso
+      ? 'All day.'
+      : `All day, ${shortDay(reading.dateIso)} to ${endDay}: ${spanText(reading.minutes)}.`;
+  }
+  const endClock = timeText(reading.endWall.time.hour, reading.endWall.time.minute);
+  if (reading.endWall.dateIso === reading.dateIso) return `${spanText(reading.minutes)}.`;
+  const nextDay = isoOf(addDays(reading.dateIso, 1)) === reading.endWall.dateIso;
+  return `Ends ${nextDay ? 'the next day' : endDay} at ${endClock}: ${spanText(reading.minutes)}.`;
+}
+
+function shortDay(iso: string): string {
+  const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
+    timeZone: 'UTC',
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+  });
+}
+
 /* ---------------------------------------------------------------- reading */
 
 export type DraftReading =
@@ -447,6 +672,8 @@ export type DraftReading =
       ok: true;
       payload: Omit<EventDraftPayload, 'id'>;
       repeat: RepeatRule | null;
+      /** Saved on its own after the event (set_event_all_day). */
+      allDay: boolean;
       /** Saved on its own after the event (set_event_meeting_link); '' for none. */
       meetingUrl: string;
       /** Saved on its own after the event (set_event_postal_code); '' for none. */
@@ -479,54 +706,23 @@ export function readDraft(
   }
   if (!draft.title.trim()) return { ok: false, problem: 'Give the event a name.' };
 
-  const date = readDate(draft.date, { needs: 'day', now, future: true });
-  if (date.kind === 'empty') return { ok: false, problem: 'Add the date.' };
-  if (date.kind === 'partial') return { ok: false, problem: date.need };
-  if (date.kind === 'invalid') return { ok: false, problem: date.problem };
-  const [year, month, day] = date.iso.split('-').map(Number) as [number, number, number];
-
-  const start = readTime(draft.startTime);
-  if (start.kind === 'empty') return { ok: false, problem: 'Add the time it starts.' };
-  if (start.kind === 'invalid') return { ok: false, problem: `Starts: ${start.problem}` };
-  const end = readTime(draft.endTime);
-  if (end.kind === 'invalid') return { ok: false, problem: `Ends: ${end.problem}` };
-
-  const startTime = wallTimeToIso({ year, month, day }, start.time, HAND_ADDED_TIMEZONE);
-  if (!startTime)
-    return {
-      ok: false,
-      problem:
-        'Starts: that time does not exist because the clocks move forward. Choose another time.',
-    };
-  let endTime: string | null = null;
-  if (end.kind === 'time') {
-    const startMinutes = start.time.hour * 60 + start.time.minute;
-    const endMinutes = end.time.hour * 60 + end.time.minute;
-    if (endMinutes === startMinutes) {
-      return { ok: false, problem: 'It has to end after it starts.' };
-    }
-    // Earlier on the clock than the start is the small hours of the next day:
-    // a 9 pm to 1 am evening, not an event that ends before it begins.
-    const endDay = new Date(Date.UTC(year, month - 1, day + (endMinutes < startMinutes ? 1 : 0)));
-    endTime = wallTimeToIso(
-      { year: endDay.getUTCFullYear(), month: endDay.getUTCMonth() + 1, day: endDay.getUTCDate() },
-      end.time,
-      HAND_ADDED_TIMEZONE,
-    );
-    if (!endTime)
-      return {
-        ok: false,
-        problem:
-          'Ends: that time does not exist because the clocks move forward. Choose another time.',
-      };
-  }
-  if (isNew && new Date(startTime) < now) {
+  const when = readWhen(draft, now);
+  if (!when.ok) return { ok: false, problem: when.problem };
+  const { startTime, endTime } = when;
+  if (isNew && new Date(when.allDay && endTime ? endTime : startTime) < now) {
     return { ok: false, problem: 'That time has already passed.' };
   }
   // Repeats are asked only when adding; a date already made is changed alone.
   const repeat =
-    isNew || mayRepeat ? readRepeat(draft, date.iso) : ({ ok: true, rule: null } as const);
+    isNew || mayRepeat ? readRepeat(draft, when.dateIso) : ({ ok: true, rule: null } as const);
   if (!repeat.ok) return { ok: false, problem: repeat.problem };
+  // A date as long as the gap to the next would run into it (repeat_overlaps).
+  if (repeat.rule && when.minutes !== null && when.minutes >= gapMinutes(repeat.rule)) {
+    return {
+      ok: false,
+      problem: `It lasts ${spanText(when.minutes)}, longer than the time between its dates. Choose a longer gap in Repeats.`,
+    };
+  }
 
   if (!draft.format)
     return { ok: false, problem: 'Say whether it is in person, online or hybrid.' };
@@ -576,6 +772,7 @@ export function readDraft(
       registrationUrl: registration.url,
     },
     repeat: repeat.rule,
+    allDay: when.allDay,
     meetingUrl: meeting.url,
     postalCode,
   };
