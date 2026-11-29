@@ -415,6 +415,17 @@
   [aria-disabled="true"] {
     cursor: not-allowed;
   }
+
+  /* An iPhone draws a date box at its own minimum width, past the edge of a
+     narrow screen, so the page slid sideways (the owner, 2026-11-28). */
+  input[type="date"] {
+    min-width: 0;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  input[type="date"]::-webkit-date-and-time-value {
+    text-align: left;
+  }
 }
 
 /* ============================================================ accessibility */

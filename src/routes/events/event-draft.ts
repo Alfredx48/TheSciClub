@@ -319,6 +319,41 @@ export function readTime(text: string): TimeReading {
   return { kind: 'invalid', problem: 'Add am or pm.' };
 }
 
+export type Half = 'am' | 'pm';
+
+const HALF_AT_END = /\s*(a\.?\s*m\.?|p\.?\s*m\.?|a|p)\s*$/;
+
+/** The am or pm a typed time ends with, if it has a number and one. */
+export function halfOf(text: string): Half | null {
+  const t = text.trim().toLowerCase();
+  if (!/\d/.test(t)) return null;
+  const found = HALF_AT_END.exec(t)?.[1];
+  return found ? (found.startsWith('a') ? 'am' : 'pm') : null;
+}
+
+/** The typed time with this am or pm in place of any it had (the am/pm buttons). */
+export function withHalf(text: string, half: Half): string {
+  if (!/\d/.test(text)) return text;
+  return `${text.trim().replace(HALF_AT_END, '').trim()} ${half}`;
+}
+
+/**
+ * An end typed without am or pm, after a start that has one (the owner,
+ * 2026-11-28): the half that makes it the first such time after the start.
+ * 6:30 pm to "8" is 8 pm; 11 am to "1" is 1 pm. Null when it cannot be
+ * either, or already says.
+ */
+export function halfAfter(endText: string, start: TimeOfDay): Half | null {
+  if (halfOf(endText) || !/\d/.test(endText)) return null;
+  const minutes = (t: TimeOfDay) => t.hour * 60 + t.minute;
+  const from = minutes(start);
+  for (const half of ['am', 'pm'] as const) {
+    const read = readTime(withHalf(endText, half));
+    if (read.kind === 'time' && minutes(read.time) > from) return half;
+  }
+  return null;
+}
+
 /** "6:30 pm", the way the form shows a time back. */
 export function timeText(hour: number, minute: number): string {
   const half = hour < 12 ? 'am' : 'pm';

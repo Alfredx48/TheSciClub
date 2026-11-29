@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -125,6 +125,24 @@ describe("an event's state on its form", () => {
     expect(screen.getByLabelText('State')).toHaveValue('Oregon');
     await pickHost('High Fives');
     expect(screen.getByLabelText('State')).toHaveValue('Oregon');
+  });
+
+  // The owner, 2026-11-28: am and pm are buttons, not typed.
+  it('adds the am or pm pressed, and gives an end left without one the start’s afternoon', async () => {
+    renderForm();
+    const start = await screen.findByLabelText('Starts');
+    await userEvent.type(start, '6:30');
+    const startHalves = screen.getByRole('group', { name: 'Starts: am or pm' });
+    await userEvent.click(within(startHalves).getByRole('button', { name: 'pm' }));
+    expect(start).toHaveValue('6:30 pm');
+    expect(within(startHalves).getByRole('button', { name: 'pm' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    const end = screen.getByLabelText('Ends (optional)');
+    await userEvent.type(end, '8');
+    await userEvent.tab();
+    expect(end).toHaveValue('8 pm');
   });
 
   // The owner, 2026-11-28: an administrator chooses from every organization.
