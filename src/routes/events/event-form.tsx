@@ -4,6 +4,7 @@ import { AddressField } from '@/components/address-field';
 import { BackLink } from '@/components/back-link';
 import { OrganizationCombobox } from '@/components/organization-combobox';
 import { SegmentPills } from '@/components/segment-pills';
+import { StateCombobox } from '@/components/state-combobox';
 import { TwoWayToggle } from '@/components/two-way-toggle';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
@@ -81,7 +82,6 @@ import {
   type EventAudience,
   type EventDay,
   type EventFormat,
-  US_STATES,
 } from '@/types/domain';
 
 /**
@@ -947,25 +947,15 @@ function EventForm({
           </>
         ) : null}
 
-        <label htmlFor="event-state" className={LABEL}>
-          State
-        </label>
-        <select
+        <StateCombobox
           id="event-state"
+          labelClassName={LABEL}
           value={draft.state}
-          onChange={(e) => {
-            chooseState(e.target.value);
-          }}
-          aria-describedby="event-state-hint"
+          onChange={chooseState}
+          none="Choose a state"
+          describedBy="event-state-hint"
           className={FIELD}
-        >
-          <option value="">Choose a state</option>
-          {US_STATES.map(([code, name]) => (
-            <option key={code} value={code}>
-              {name}
-            </option>
-          ))}
-        </select>
+        />
         <p id="event-state-hint" className={HINT}>
           Where it happens, if not where its host is. Its address is looked up there.
         </p>

@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as NativeSignInModule from '@/lib/native-sign-in';
 import type * as ProgressModule from '@/routes/onboarding/progress';
+import { choose as pickFrom } from '@/test/combobox';
 
 /**
  * Joining and signing in by email.
@@ -2667,7 +2668,8 @@ describe('a photograph the club cannot hold', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Rather not say' }));
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    await userEvent.selectOptions(await screen.findByLabelText('State'), 'CA');
+    await screen.findByLabelText('State');
+    await pickFrom('State', /^California/);
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     // The phone for events is optional, and left empty.
     await screen.findByText('What is your phone number?');
@@ -2775,7 +2777,8 @@ describe("the member's Google photo", () => {
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Rather not say' }));
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    await userEvent.selectOptions(await screen.findByLabelText('State'), 'CA');
+    await screen.findByLabelText('State');
+    await pickFrom('State', /^California/);
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await screen.findByText('What is your phone number?');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
@@ -2870,7 +2873,7 @@ describe('the injury date boxes', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await screen.findByText('Your spinal cord');
     await userEvent.click(screen.getByRole('radio', { name: /Quadriplegic/ }));
-    fireEvent.change(screen.getByLabelText('Level of injury'), { target: { value: 'C5' } });
+    await pickFrom('Level of injury', 'C5');
     // The cursor is not put in the date: it is reached by hand.
     await userEvent.click(screen.getByLabelText('Month'));
   }

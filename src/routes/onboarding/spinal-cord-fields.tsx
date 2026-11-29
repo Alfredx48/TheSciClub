@@ -1,4 +1,5 @@
 import { useId } from 'react';
+import { SearchCombobox } from '@/components/search-combobox';
 import { cn } from '@/lib/utils';
 import { Chip } from '@/routes/onboarding/chrome';
 import {
@@ -131,18 +132,25 @@ export function SpinalCordFields({
 
       {type === 'condition' ? (
         <div className="mt-5">
-          <label htmlFor={`${id}-condition`} className={HEADING}>
-            Which condition?
-          </label>
-          <input
+          {/* The same box as the levels', in place of the browser's own
+              suggestions, which each phone drew its own way (the owner,
+              2026-11-28). The words typed are the answer. */}
+          <SearchCombobox
             id={`${id}-condition`}
-            list={`${id}-conditions`}
+            label="Which condition?"
+            labelClassName={HEADING}
+            freeText
+            sections={[
+              {
+                label: null,
+                choices: SPINAL_CORD_CONDITIONS.map((name) => ({ value: name, name })),
+              },
+            ]}
             value={answer.conditionName}
             maxLength={CONDITION_NAME_MAX}
-            autoComplete="off"
             placeholder="Start typing, or choose one"
-            onChange={(e) => {
-              const name = e.target.value;
+            noun="conditions"
+            onChange={(name) => {
               const patch: Partial<SpinalCordAnswer> = {
                 conditionName: name,
                 completeness: isCentralCord(name) ? 'Incomplete' : 'Do not know',
@@ -153,11 +161,6 @@ export function SpinalCordFields({
             }}
             className={FIELD}
           />
-          <datalist id={`${id}-conditions`}>
-            {SPINAL_CORD_CONDITIONS.map((name) => (
-              <option key={name} value={name} />
-            ))}
-          </datalist>
           <p className="mt-1.5 text-[0.78125rem] text-grey leading-[1.5]">
             In your own words if it is not in the list.
           </p>
@@ -166,36 +169,42 @@ export function SpinalCordFields({
 
       {asksLevel(type) ? (
         <div className="mt-5">
-          <label htmlFor={`${id}-level`} className={HEADING}>
-            {condition ? 'Spinal cord level, if you have one' : 'Level of injury'}
-          </label>
-          <select
+          {/* Typing T6 finds it (the owner, 2026-11-28). */}
+          <SearchCombobox
             id={`${id}-level`}
+            label={condition ? 'Spinal cord level, if you have one' : 'Level of injury'}
+            labelClassName={HEADING}
+            sections={[
+              {
+                label: null,
+                choices: [
+                  // One no longer offered stays, for the member who gave it.
+                  ...(level && !levels.includes(level) ? [level] : []).map((l) => ({
+                    value: l,
+                    name: l,
+                  })),
+                  ...levels.map((l) => ({ value: l, name: l })),
+                  ...NOT_INJURED.map((o) => ({ value: o.type, name: o.text })),
+                ],
+              },
+            ]}
             value={level ?? ''}
-            onChange={(e) => {
-              const notInjured = NOT_INJURED.find((o) => o.type === e.target.value);
+            onChange={(chosen) => {
+              const notInjured = NOT_INJURED.find((o) => o.type === chosen);
               if (notInjured) {
                 // This list is about to go: the answer above is where they are now.
                 document.getElementById(`${id}-type-${notInjured.type}`)?.focus();
                 onChange(withInjuryType(answer, notInjured.type));
                 return;
               }
-              onChange({ exactLevel: (e.target.value || null) as ExactLevel | null });
+              onChange({ exactLevel: (chosen || null) as ExactLevel | null });
             }}
+            none={condition ? 'Not applicable' : 'Select a level'}
+            placeholder="Choose, or type a level like T6"
+            noun="levels"
+            nothingFound="No level matches that."
             className={FIELD}
-          >
-            <option value="">{condition ? 'Not applicable' : 'Select a level'}</option>
-            {levels.map((l) => (
-              <option key={l} value={l}>
-                {l}
-              </option>
-            ))}
-            {NOT_INJURED.map((o) => (
-              <option key={o.type} value={o.type}>
-                {o.text}
-              </option>
-            ))}
-          </select>
+          />
           {level && level !== 'Do not know' ? (
             <p className="mt-2 text-[0.78125rem] text-grey leading-[1.5]">
               {browsedUnder} {rangeForExact(level)}.

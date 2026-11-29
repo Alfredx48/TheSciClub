@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { describe, expect, it, vi } from 'vitest';
 import type { ChatThread } from '@/lib/chat/types';
 import type { AudienceChoice } from '@/routes/events/audience-field';
+import { choose, optionsIn } from '@/test/combobox';
 
 const chats = vi.hoisted(() => ({ threads: [] as Partial<ChatThread>[] }));
 vi.mock('@/lib/chat/threads', () => ({
@@ -199,12 +200,10 @@ describe('Who in the club sees it', () => {
     const seen: AudienceChoice[] = [];
     render(<Harness start={{ ...CLUB_AUDIENCE, audience: 'groups' }} seen={seen} />);
     expect(screen.queryByRole('group', { name: 'Groups' })).toBeNull();
-    await userEvent.selectOptions(screen.getByLabelText('Add a group'), 'g3');
+    await choose('Add a group', 'Group 3');
     expect(seen.at(-1)?.groups).toEqual(['g3']);
     expect(screen.getByRole('button', { name: 'Take Group 3 off' })).toBeInTheDocument();
-    expect(
-      within(screen.getByLabelText('Add a group')).queryByRole('option', { name: 'Group 3' }),
-    ).toBeNull();
+    expect(await optionsIn('Add a group')).not.toContain('Group 3');
     await userEvent.click(screen.getByRole('button', { name: 'Take Group 3 off' }));
     expect(seen.at(-1)?.groups).toEqual([]);
   });

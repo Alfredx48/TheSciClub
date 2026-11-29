@@ -2,6 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { OrganizationEditor } from '@/routes/admin/organization-editor';
+import { choose } from '@/test/combobox';
 
 const rpc = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase', () => ({
@@ -47,7 +48,7 @@ describe('adding an organization', () => {
     await fillIn();
     const location = within(screen.getByRole('group', { name: 'Location 1 (main)' }));
     await userEvent.type(location.getByRole('combobox', { name: 'City' }), 'Oakland');
-    await userEvent.selectOptions(location.getByRole('combobox', { name: 'State' }), 'CA');
+    await choose('State', /^California/);
     first.unmount();
     sessionStorage.clear();
 

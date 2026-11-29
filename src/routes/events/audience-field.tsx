@@ -1,6 +1,7 @@
 import { Lock, X } from 'lucide-react';
 import { useId } from 'react';
 import { MemberChipsField } from '@/components/member-chips-field';
+import { SearchCombobox } from '@/components/search-combobox';
 import { useMyThreads } from '@/lib/chat/threads';
 import { opensToAsks } from '@/lib/event-audience';
 import type { MentionCandidate } from '@/lib/mentions';
@@ -268,29 +269,28 @@ export function AudienceField({
                     ))}
                 </ul>
               ) : null}
-              <label
-                htmlFor={`${id}-add-group`}
-                className="mt-2.5 block font-bold text-[0.8125rem] text-ink"
-              >
-                Add a group
-              </label>
-              <select
+              {/* Search and the whole list in one (the owner, 2026-11-28). */}
+              <SearchCombobox
                 id={`${id}-add-group`}
+                label="Add a group"
+                labelClassName="mt-2.5 block font-bold text-[0.8125rem] text-ink"
+                sections={[
+                  {
+                    label: null,
+                    choices: groups
+                      .filter((group) => !chosen.has(group.id))
+                      .map((group) => ({ value: group.id, name: group.name })),
+                  },
+                ]}
                 value=""
-                onChange={(e) => {
-                  if (e.target.value) toggle(e.target.value);
+                onChange={(groupId) => {
+                  if (groupId) toggle(groupId);
                 }}
+                placeholder="Choose or type to search"
+                noun="groups"
+                nothingFound="No group matches that."
                 className="mt-1.5 w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 py-3 text-[1rem] text-ink outline-none focus:border-emphasis"
-              >
-                <option value="">Choose a group</option>
-                {groups
-                  .filter((group) => !chosen.has(group.id))
-                  .map((group) => (
-                    <option key={group.id} value={group.id}>
-                      {group.name}
-                    </option>
-                  ))}
-              </select>
+              />
             </>
           ) : (
             <fieldset>

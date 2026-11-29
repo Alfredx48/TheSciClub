@@ -1,7 +1,7 @@
 import { ArrowDown, ArrowUp, Plus, Trash2 } from 'lucide-react';
 import { AddressField } from '@/components/address-field';
+import { StateCombobox } from '@/components/state-combobox';
 import type { OrganizationPlaceDraft as OrganizationPlace } from '@/lib/organization-management';
-import { US_STATES } from '@/types/domain';
 
 const field =
   'mt-1 min-h-[44px] w-full rounded-[11px] border border-line bg-paper px-3 py-2 text-[1rem] text-ink';
@@ -144,23 +144,18 @@ export function OrganizationLocations({
                       set(index, { city: found.city.slice(0, 160), state: found.state });
                     }}
                   />
-                  <label className="text-ink">
-                    State
-                    <select
-                      className={field}
+                  <div className="text-ink">
+                    <StateCombobox
+                      id={`place-state-${String(index)}`}
+                      labelClassName="block"
                       value={place.state}
-                      onChange={(e) => {
-                        set(index, { state: e.target.value });
+                      onChange={(state) => {
+                        set(index, { state });
                       }}
-                    >
-                      <option value="">Choose a state</option>
-                      {US_STATES.map(([code, label]) => (
-                        <option key={code} value={code}>
-                          {label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                      none="Choose a state"
+                      className={field}
+                    />
+                  </div>
                   <label className="text-ink">
                     ZIP code <span className="text-grey">(optional)</span>
                     <input

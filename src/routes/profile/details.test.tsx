@@ -7,6 +7,7 @@ import { AnnounceProvider } from '@/lib/announce';
 import { getSupabase } from '@/lib/supabase';
 import type * as DetailsApi from '@/routes/profile/details-api';
 import type { MemberDetails } from '@/routes/profile/details-api';
+import { choose } from '@/test/combobox';
 
 const account = vi.hoisted(() => ({ current: null as Account | null }));
 const api = vi.hoisted(() => ({
@@ -172,8 +173,8 @@ describe('Your details', () => {
     // A quad's list has no T levels: changing to low para offers them, and
     // clears the C6 that no longer fits.
     await userEvent.click(screen.getByRole('radio', { name: /Low para/ }));
-    expect(screen.getByLabelText('Level of injury')).toHaveValue('');
-    await userEvent.selectOptions(screen.getByLabelText('Level of injury'), 'T10');
+    expect(screen.getByLabelText('Level of injury')).toHaveValue('Select a level');
+    await choose('Level of injury', 'T10');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await waitFor(() => {
       expect(api.saves[0]?.levelRange).toBe('T7–T12');

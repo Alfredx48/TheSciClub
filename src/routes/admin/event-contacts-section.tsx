@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { SearchCombobox } from '@/components/search-combobox';
 import { useAnnounce } from '@/lib/announce';
 import { useEvents } from '@/lib/events';
 import { SmallButton } from '@/routes/admin/controls';
@@ -65,25 +66,29 @@ export function EventContactsSection() {
         </p>
       ) : null}
 
-      <label htmlFor="admin-going-event" className="mt-3 block font-bold text-[0.75rem] text-ink">
-        Event
-      </label>
-      <select
+      {/* Search and the whole list in one (the owner, 2026-11-28). */}
+      <SearchCombobox
         id="admin-going-event"
+        label="Event"
+        labelClassName="mt-3 block font-bold text-[0.75rem] text-ink"
+        sections={[
+          {
+            label: null,
+            choices: going.map((e) => ({
+              value: e.id,
+              name: e.title,
+              hint: `${longWhen(e.startTime, e.timezone, e.allDay)} · ${String(e.goingCount)} going`,
+            })),
+          },
+        ]}
         value={eventId}
+        onChange={setEventId}
+        placeholder={loading ? 'Loading events…' : 'Choose or type to search'}
+        noun="events"
+        nothingFound="No event matches that."
         disabled={loading}
-        onChange={(e) => {
-          setEventId(e.target.value);
-        }}
         className="mt-1.5 w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 text-[0.9375rem] outline-none focus:border-emphasis"
-      >
-        <option value="">{loading ? 'Loading events…' : 'Choose an event'}</option>
-        {going.map((e) => (
-          <option key={e.id} value={e.id}>
-            {e.title} — {longWhen(e.startTime, e.timezone, e.allDay)} ({e.goingCount})
-          </option>
-        ))}
-      </select>
+      />
       {!loading && going.length === 0 ? (
         <p className="mt-2.5 text-[0.8125rem] text-grey">Nobody has chosen Going yet.</p>
       ) : null}

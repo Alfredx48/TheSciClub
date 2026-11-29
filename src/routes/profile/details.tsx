@@ -5,6 +5,7 @@ import { AccountProblem } from '@/components/account-problem';
 import { AppNav } from '@/components/app-nav';
 import { BIRTHDAY_ORDER, DateFields } from '@/components/date-fields';
 import { GooglePhotoOffer } from '@/components/google-photo-offer';
+import { StateCombobox } from '@/components/state-combobox';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
 import { type DateParts, EMPTY_DATE_PARTS, partsFromIso, readDate } from '@/lib/date-parts';
@@ -49,7 +50,7 @@ import {
 } from '@/routes/profile/progress';
 import type { Answers } from '@/routes/profile/questions';
 import { StepTop } from '@/routes/profile/step-top';
-import { hasNoInjury, rangeForExact, US_STATES } from '@/types/domain';
+import { hasNoInjury, rangeForExact } from '@/types/domain';
 
 /**
  * One part of what onboarding asked: photo, name, birthday, injury or where
@@ -571,19 +572,15 @@ export default function ProfileDetailsPage() {
                         toggleDecline('state');
                       }}
                     >
-                      <Select
+                      <StateCombobox
                         id="d-state"
+                        labelledElsewhere
                         value={details.state}
-                        onChange={(v) => {
-                          set({ state: v });
+                        onChange={(state) => {
+                          set({ state });
                         }}
-                      >
-                        {US_STATES.map(([code, name]) => (
-                          <option key={code} value={code}>
-                            {name}
-                          </option>
-                        ))}
-                      </Select>
+                        className={CONTROL}
+                      />
                     </Field>
 
                     <Field
@@ -767,31 +764,6 @@ function Input({
       }}
       className={CONTROL}
     />
-  );
-}
-
-function Select({
-  id,
-  value,
-  onChange,
-  children,
-}: {
-  id: string;
-  value: string;
-  onChange: (value: string) => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <select
-      id={id}
-      value={value}
-      onChange={(e) => {
-        onChange(e.target.value);
-      }}
-      className={CONTROL}
-    >
-      {children}
-    </select>
   );
 }
 
