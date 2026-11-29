@@ -212,8 +212,12 @@ function ShareOutside({
 
   useEffect(() => {
     if (!copyNotice) return;
-    const timeout = window.setTimeout(() => setCopyNotice(0), 3000);
-    return () => window.clearTimeout(timeout);
+    const timeout = window.setTimeout(() => {
+      setCopyNotice(0);
+    }, 3000);
+    return () => {
+      window.clearTimeout(timeout);
+    };
   }, [copyNotice]);
 
   function confirmCopy() {
