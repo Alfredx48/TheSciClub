@@ -2,6 +2,7 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { choose } from '@/test/combobox';
 import { makeEvent, makeOrganization } from '@/test/factory';
 import type { ClubEvent } from '@/types/domain';
 
@@ -103,12 +104,12 @@ describe("an event's state on its form", () => {
     await screen.findByLabelText('Who is hosting it?');
     const state = screen.getByLabelText('State');
     await pickHost('BORP');
-    expect(state).toHaveValue('CA');
+    expect(state).toHaveValue('California');
     await pickHost('High Fives');
-    expect(state).toHaveValue('NV');
-    await userEvent.selectOptions(state, 'OR');
+    expect(state).toHaveValue('Nevada');
+    await choose('State', /^Oregon/);
     await pickHost('BORP');
-    expect(state).toHaveValue('OR');
+    expect(state).toHaveValue('Oregon');
   });
 
   it('fills Where, City, ZIP code and State from a picked address, and the host no longer moves the state', async () => {
@@ -121,9 +122,9 @@ describe("an event's state on its form", () => {
     expect(where).toHaveValue('Lakeside Park, 666 Bellevue Avenue');
     expect(screen.getByLabelText('City (optional)')).toHaveValue('Bend');
     expect(screen.getByLabelText('ZIP code (optional)')).toHaveValue('97701');
-    expect(screen.getByLabelText('State')).toHaveValue('OR');
+    expect(screen.getByLabelText('State')).toHaveValue('Oregon');
     await pickHost('High Fives');
-    expect(screen.getByLabelText('State')).toHaveValue('OR');
+    expect(screen.getByLabelText('State')).toHaveValue('Oregon');
   });
 
   // The owner, 2026-11-28: an administrator chooses from every organization.
@@ -136,7 +137,7 @@ describe("an event's state on its form", () => {
     expect(screen.queryByRole('option', { name: /^BORP/ })).toBeNull();
     await userEvent.click(screen.getByRole('option', { name: /^Faraway Rugby/ }));
     expect(host).toHaveValue('Faraway Rugby');
-    expect(screen.getByLabelText('State')).toHaveValue('OR');
+    expect(screen.getByLabelText('State')).toHaveValue('Oregon');
   });
 
   // The owner, 2026-11-06: a video call link, only where there is a call.

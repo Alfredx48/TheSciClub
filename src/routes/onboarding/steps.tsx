@@ -2,6 +2,7 @@ import { Loader2, LocateFixed } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { BIRTHDAY_ORDER, DateFields } from '@/components/date-fields';
 import { GooglePhotoOffer } from '@/components/google-photo-offer';
+import { StateCombobox } from '@/components/state-combobox';
 import { useAnnounce } from '@/lib/announce';
 import { type DateParts, readDate } from '@/lib/date-parts';
 import { canLocate, deviceLocation } from '@/lib/device-location';
@@ -21,7 +22,7 @@ import { Chip, Field, Fine, Question, Sub, useAutoFocus } from '@/routes/onboard
 import { SpinalCordFields } from '@/routes/onboarding/spinal-cord-fields';
 import type { OnboardingData } from '@/routes/onboarding/types';
 import { birthPartsOf, injuryDateOf, injuryPartsOf } from '@/routes/onboarding/types';
-import { hasNoInjury, US_STATES } from '@/types/domain';
+import { hasNoInjury } from '@/types/domain';
 
 /**
  * The questions.
@@ -586,24 +587,16 @@ export function CityStep({ data, set }: StepProps) {
               : 'Fills in the city and state for you. Only you see it: the map counts you at its middle.'}
       </p>
 
-      <label htmlFor="state" className="mt-4 block font-bold text-[0.8125rem] text-ink">
-        State
-      </label>
-      <select
+      <StateCombobox
         id="state"
+        labelClassName="mt-4 block font-bold text-[0.8125rem] text-ink"
         value={data.state}
-        onChange={(e) => {
-          set({ state: e.target.value });
+        onChange={(state) => {
+          set({ state });
         }}
+        none="Select a state"
         className="mt-2.5 w-full rounded-[13px] border-[1.6px] border-line bg-paper px-3.5 py-3 text-[1rem] outline-none focus:border-emphasis"
-      >
-        <option value="">Select a state</option>
-        {US_STATES.map(([code, name]) => (
-          <option key={code} value={code}>
-            {name}
-          </option>
-        ))}
-      </select>
+      />
 
       <label htmlFor="city" className="mt-4 block font-bold text-[0.8125rem] text-ink">
         City or town

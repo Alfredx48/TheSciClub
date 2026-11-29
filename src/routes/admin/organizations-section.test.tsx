@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Grants from '@/lib/grants';
 import { OrganizationsSection } from '@/routes/admin/organizations-section';
+import { choose } from '@/test/combobox';
 import type { Organization } from '@/types/domain';
 
 const db = vi.hoisted(() => ({
@@ -176,8 +177,8 @@ describe('organization management', () => {
     render(<OrganizationsSection />);
     await userEvent.click(screen.getByRole('button', { name: 'Edit Organization org' }));
     const state = await screen.findByLabelText(/^State/);
-    expect(state).toHaveValue('CA');
-    await userEvent.selectOptions(state, 'Connecticut');
+    expect(state).toHaveValue('California');
+    await choose(/^State/, /^Connecticut/);
     await userEvent.click(screen.getByRole('button', { name: 'Save organization' }));
     await waitFor(() => {
       expect(db.rpc).toHaveBeenCalledWith(

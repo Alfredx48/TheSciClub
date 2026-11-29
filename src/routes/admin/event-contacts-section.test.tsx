@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as EventContacts from '@/routes/admin/event-contacts';
 import type { HostContact } from '@/routes/admin/event-contacts';
+import { choose, optionsIn } from '@/test/combobox';
 import { makeEvent } from '@/test/factory';
 import type { ClubEvent } from '@/types/domain';
 
@@ -56,15 +57,16 @@ beforeEach(() => {
 });
 
 describe('who is going', () => {
-  it('lists only events somebody is going to', () => {
+  it('lists only events somebody is going to', async () => {
     render(<EventContactsSection />);
-    expect(screen.getByRole('option', { name: /Wheelchair rugby/ })).toBeInTheDocument();
-    expect(screen.queryByRole('option', { name: /Quiet one/ })).toBeNull();
+    const listed = await optionsIn('Event');
+    expect(listed.some((name) => name.includes('Wheelchair rugby'))).toBe(true);
+    expect(listed.some((name) => name.includes('Quiet one'))).toBe(false);
   });
 
   it('shows each person’s email and phone once an event is chosen', async () => {
     render(<EventContactsSection />);
-    await userEvent.selectOptions(screen.getByLabelText('Event'), 'e1');
+    await choose('Event', /^Wheelchair rugby/);
     expect(await screen.findByText('Dana')).toBeInTheDocument();
     expect(screen.getByText(/dana@example\.com · 14085550112/)).toBeInTheDocument();
     expect(screen.getByText('sam@example.com')).toBeInTheDocument();
@@ -73,7 +75,7 @@ describe('who is going', () => {
 
   it('copies the list as text for the host', async () => {
     render(<EventContactsSection />);
-    await userEvent.selectOptions(screen.getByLabelText('Event'), 'e1');
+    await choose('Event', /^Wheelchair rugby/);
     await userEvent.click(await screen.findByRole('button', { name: 'Copy the list' }));
     await waitFor(() => {
       expect(db.copied).toEqual(['Dana · dana@example.com · 14085550112\nSam · sam@example.com']);
@@ -83,7 +85,7 @@ describe('who is going', () => {
   it('says so, and offers no copy, when the read fails', async () => {
     db.failure = 'Not an administrator';
     render(<EventContactsSection />);
-    await userEvent.selectOptions(screen.getByLabelText('Event'), 'e1');
+    await choose('Event', /^Wheelchair rugby/);
     expect(await screen.findByRole('alert')).toHaveTextContent('Not an administrator');
     expect(screen.queryByRole('button', { name: 'Copy the list' })).toBeNull();
   });

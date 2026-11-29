@@ -1,8 +1,9 @@
-import { render, screen, within } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
 import { type SpinalCordAnswer, SpinalCordFields } from '@/routes/onboarding/spinal-cord-fields';
+import { choose, optionsIn } from '@/test/combobox';
 
 const EMPTY: SpinalCordAnswer = {
   injuryType: null,
@@ -27,11 +28,6 @@ function Harness({ start = EMPTY, seen }: { start?: SpinalCordAnswer; seen: Spin
     />
   );
 }
-
-const optionsOf = (label: string) =>
-  within(screen.getByLabelText(label))
-    .getAllByRole('option')
-    .map((o) => o.textContent);
 
 describe('the spinal cord question', () => {
   // The owner, 2026-10-15.
@@ -60,7 +56,7 @@ describe('the spinal cord question', () => {
   it('offers a high para T1 to T8, and asks complete or incomplete', async () => {
     render(<Harness seen={[]} />);
     await userEvent.click(screen.getByRole('radio', { name: /High para/ }));
-    const levels = optionsOf('Level of injury');
+    const levels = await optionsIn('Level of injury');
     expect(levels[1]).toBe('T1');
     expect(levels.slice(-4)).toEqual([
       'T8',
@@ -74,7 +70,7 @@ describe('the spinal cord question', () => {
   it('offers a low para T9 down', async () => {
     render(<Harness seen={[]} />);
     await userEvent.click(screen.getByRole('radio', { name: /Low para/ }));
-    const levels = optionsOf('Level of injury');
+    const levels = await optionsIn('Level of injury');
     expect(levels[1]).toBe('T9');
     expect(levels).toContain('S5');
     expect(levels).not.toContain('T8');
@@ -84,10 +80,10 @@ describe('the spinal cord question', () => {
     const seen: SpinalCordAnswer[] = [];
     render(<Harness seen={seen} />);
     await userEvent.click(screen.getByRole('radio', { name: /High para/ }));
-    await userEvent.selectOptions(screen.getByLabelText('Level of injury'), 'T6');
+    await choose('Level of injury', 'T6');
     await userEvent.click(screen.getByRole('radio', { name: /Quadriplegic/ }));
-    expect(screen.getByLabelText('Level of injury')).toHaveValue('');
-    expect(optionsOf('Level of injury')).toContain('C5/6');
+    expect(screen.getByLabelText('Level of injury')).toHaveValue('Select a level');
+    expect(await optionsIn('Level of injury')).toContain('C5/6');
     expect(seen.at(-1)?.exactLevel).toBeNull();
   });
 
@@ -95,7 +91,7 @@ describe('the spinal cord question', () => {
     const seen: SpinalCordAnswer[] = [];
     render(<Harness seen={seen} />);
     await userEvent.click(screen.getByRole('radio', { name: /High para/ }));
-    await userEvent.selectOptions(screen.getByLabelText('Level of injury'), 'Do not know');
+    await choose('Level of injury', 'Do not know');
     await userEvent.click(screen.getByRole('radio', { name: /Low para/ }));
     expect(screen.getByLabelText('Level of injury')).toHaveValue('Do not know');
   });
@@ -106,37 +102,34 @@ describe('the spinal cord question', () => {
     const seen: SpinalCordAnswer[] = [];
     render(<Harness seen={seen} />);
     await userEvent.click(screen.getByRole('radio', { name: /Quadriplegic/ }));
-    await userEvent.selectOptions(screen.getByLabelText('Level of injury'), 'Do not know');
-    await userEvent.selectOptions(screen.getByLabelText('Level of injury'), 'Relative / friend');
+    await choose('Level of injury', 'Do not know');
+    await choose('Level of injury', 'Relative / friend');
     expect(screen.getByRole('radio', { name: /Family/ })).toBeChecked();
     expect(screen.getByRole('radio', { name: /Family/ })).toHaveFocus();
     expect(seen.at(-1)).toMatchObject({ injuryType: 'family', exactLevel: null });
     expect(screen.queryByLabelText('Level of injury')).toBeNull();
 
     await userEvent.click(screen.getByRole('radio', { name: /Low para/ }));
-    await userEvent.selectOptions(
-      screen.getByLabelText('Level of injury'),
-      'I work with people with SCI',
-    );
+    await choose('Level of injury', 'I work with people with SCI');
     expect(screen.getByRole('radio', { name: /Staff/ })).toBeChecked();
     expect(seen.at(-1)).toMatchObject({ injuryType: 'professional', exactLevel: null });
   });
 
   it('asks which condition in a box, suggesting the spinal cord conditions', async () => {
     const seen: SpinalCordAnswer[] = [];
-    const { container } = render(<Harness seen={seen} />);
+    render(<Harness seen={seen} />);
     await userEvent.click(screen.getByRole('radio', { name: /Spinal cord or nerve disorder/ }));
     const box = screen.getByLabelText('Which condition?');
     expect(box).toHaveAttribute('placeholder', 'Start typing, or choose one');
-    const suggested = [...container.querySelectorAll('datalist option')].map((o) =>
-      o.getAttribute('value'),
-    );
+    const suggested = await optionsIn('Which condition?');
     expect(suggested).toHaveLength(26);
     expect(suggested).toContain('Transverse myelitis');
     expect(suggested).toContain('Central cord syndrome');
     expect(suggested).toContain('Guillain-Barré syndrome');
     expect(suggested).not.toContain('Cerebral palsy');
-    await userEvent.type(box, 'Transverse myelitis');
+    // Typing narrows the suggestions, and one can be pressed (the owner, 2026-11-28).
+    await userEvent.type(box, 'transv');
+    await userEvent.click(screen.getByRole('option', { name: 'Transverse myelitis' }));
     expect(seen.at(-1)?.conditionName).toBe('Transverse myelitis');
     expect(screen.queryByText('Complete or incomplete?')).toBeNull();
   });
@@ -147,16 +140,15 @@ describe('the spinal cord question', () => {
     render(<Harness seen={seen} />);
     await userEvent.click(screen.getByRole('radio', { name: /Spinal cord or nerve disorder/ }));
     await userEvent.type(screen.getByLabelText('Which condition?'), 'Transverse myelitis');
-    const levels = optionsOf('Spinal cord level, if you have one');
+    const levels = await optionsIn('Spinal cord level, if you have one');
     expect(levels[0]).toBe('Not applicable');
     expect(levels).toContain('C4');
     expect(levels).toContain('T6');
     expect(levels).not.toContain('Do not know');
-    expect(screen.getByLabelText('Spinal cord level, if you have one')).toHaveValue('');
-    await userEvent.selectOptions(
-      screen.getByLabelText('Spinal cord level, if you have one'),
-      'T6',
+    expect(screen.getByLabelText('Spinal cord level, if you have one')).toHaveValue(
+      'Not applicable',
     );
+    await choose('Spinal cord level, if you have one', 'T6');
     expect(seen.at(-1)).toMatchObject({ conditionName: 'Transverse myelitis', exactLevel: 'T6' });
   });
 
@@ -165,7 +157,7 @@ describe('the spinal cord question', () => {
     render(<Harness seen={seen} />);
     await userEvent.click(screen.getByRole('radio', { name: /Spinal cord or nerve disorder/ }));
     await userEvent.type(screen.getByLabelText('Which condition?'), 'Central cord syndrome');
-    const levels = optionsOf('Spinal cord level, if you have one');
+    const levels = await optionsIn('Spinal cord level, if you have one');
     expect(levels[0]).toBe('Not applicable');
     // Between "Not applicable" and the two answers with no level.
     expect(levels.slice(1, -2).every((l) => l.startsWith('C'))).toBe(true);
@@ -198,7 +190,9 @@ describe('the spinal cord question', () => {
       <Harness seen={seen} start={{ ...EMPTY, injuryType: 'quad', exactLevel: 'Do not know' }} />,
     );
     await userEvent.click(screen.getByRole('radio', { name: /Spinal cord or nerve disorder/ }));
-    expect(screen.getByLabelText('Spinal cord level, if you have one')).toHaveValue('');
+    expect(screen.getByLabelText('Spinal cord level, if you have one')).toHaveValue(
+      'Not applicable',
+    );
     expect(seen.at(-1)?.exactLevel).toBeNull();
   });
 
