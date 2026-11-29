@@ -51,7 +51,7 @@ import { memberType } from '@/types/domain';
 export const HAND_ADDED_TIMEZONE = 'America/Los_Angeles';
 
 const EVENT_COLUMNS =
-  'id, short_link, title, description, description_html, detail_summary, start_time, end_time, location, city, url, registration_url, event_format, organization_id, host_name, feed_id, series_id, photo_path, photo_alt, more_photos, timezone, all_day, state, audience, admin_override, feed_values, meeting_url, postal_code, cancelled_at';
+  'id, short_link, title, description, description_html, detail_summary, start_time, end_time, location, city, url, registration_url, event_format, organization_id, host_name, feed_id, series_id, photo_path, photo_alt, more_photos, timezone, all_day, state, audience, admin_override, feed_values, meeting_url, postal_code, cancelled_at, open_to_asks';
 
 /**
  * A list's columns: what a card, a filter and Home draw, without the
@@ -61,7 +61,7 @@ const EVENT_COLUMNS =
  * came back for the first lines on a card (the owner, 2026-10-31).
  */
 const LIST_COLUMNS =
-  'id, title, description, detail_summary, start_time, end_time, location, city, url, registration_url, event_format, organization_id, host_name, feed_id, series_id, photo_path, photo_alt, timezone, all_day, state, audience, cancelled_at';
+  'id, title, description, detail_summary, start_time, end_time, location, city, url, registration_url, event_format, organization_id, host_name, feed_id, series_id, photo_path, photo_alt, timezone, all_day, state, audience, cancelled_at, open_to_asks';
 
 /**
  * Each event's tags and tallies, embedded in the same read. They were two
@@ -124,6 +124,8 @@ interface EventRow {
   series_id: string | null;
   /** When it was cancelled (20261127100000). */
   cancelled_at?: string | null;
+  /** Others can ask to join (20261128200000). */
+  open_to_asks?: boolean | null;
   photo_path: string | null;
   photo_alt: string | null;
   more_photos?: EventPhoto[] | null;
@@ -240,6 +242,7 @@ export function toEvents(inputs: EventJoinInputs): ClubEvent[] {
       handAdded: row.feed_id === null,
       seriesId: row.series_id,
       cancelled: Boolean(row.cancelled_at),
+      openToAsks: row.open_to_asks === true,
       photoPath: row.photo_path,
       photoAlt: row.photo_alt,
       morePhotos: row.more_photos ?? [],

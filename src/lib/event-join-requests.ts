@@ -43,6 +43,23 @@ export async function fetchMyJoinRequest(eventId: string): Promise<boolean> {
   }
 }
 
+/**
+ * Whether the member is a guest: may answer it and see who is going. On an
+ * event open to asks a member who is not sees it only to ask (20261128200000).
+ * Taken as a guest when it cannot be read: the database still refuses.
+ */
+export async function fetchIsGuest(eventId: string): Promise<boolean> {
+  try {
+    const { data, error } = (await getSupabase().rpc('can_see_event', { event: eventId })) as {
+      data: unknown;
+      error: unknown;
+    };
+    return error ? true : data === true;
+  } catch {
+    return true;
+  }
+}
+
 /** The asks not yet answered, for the event's organizers; anyone else is refused. */
 export async function fetchJoinRequests(eventId: string): Promise<Result<JoinRequest[]>> {
   const attempt = 'Could not read who asked to join.';

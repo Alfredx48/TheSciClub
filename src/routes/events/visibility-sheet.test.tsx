@@ -56,7 +56,7 @@ describe('changing who can see an event', () => {
     state.announce.mockReset();
   });
 
-  it('makes it invite only, and says how many were told', async () => {
+  it('makes it invite only, open to asks, and says how many were told', async () => {
     state.save.mockResolvedValue({ ok: true, value: 1 });
     const onSaved = open();
     const save = screen.getByRole('button', { name: 'Save' });
@@ -65,12 +65,15 @@ describe('changing who can see an event', () => {
     expect(save).toBeDisabled();
     await userEvent.type(screen.getByLabelText('Who is invited'), 'dee');
     await userEvent.click(await screen.findByRole('button', { name: /Dee Lopez/ }));
+    // Others can ask to join (20261128200000).
+    await userEvent.click(screen.getByRole('checkbox', { name: /Others can ask to join/ }));
     await userEvent.click(save);
     expect(state.save).toHaveBeenCalledWith('ride', {
       audience: 'people',
       groups: [],
       organizations: [],
       people: ['dee'],
+      openToAsks: true,
     });
     await waitFor(() => {
       expect(onSaved).toHaveBeenCalled();
