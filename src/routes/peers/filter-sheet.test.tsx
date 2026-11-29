@@ -41,7 +41,8 @@ describe('who to look for', () => {
   it('offers the organizations in the list, as a menu', async () => {
     const onChange = vi.fn();
     renderSheet({ organizations: ['BORP', 'NorCal SCI'], onChange });
-    await userEvent.selectOptions(screen.getByLabelText('Member of'), 'BORP');
+    await userEvent.click(screen.getByRole('combobox', { name: 'Member of' }));
+    await userEvent.click(screen.getByRole('option', { name: /^BORP/ }));
     expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ organization: 'BORP' }));
   });
 

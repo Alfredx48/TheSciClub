@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { FilterChip, FilterGroup, FilterSheetShell } from '@/components/filter-sheet-shell';
+import { OrganizationCombobox } from '@/components/organization-combobox';
 import type { NearHomeStatus } from '@/lib/near-home';
+import { useOrganizations } from '@/lib/organizations';
 import { DistanceFilter } from '@/routes/events/distance-filter';
 import { AGE_BANDS, LEAVE_OUT, toggleFilter } from '@/routes/peers/filters';
 import { PEER_SORTS, type PeerSort } from '@/routes/peers/ranking';
-import type { InjuryRegion, MemberFilters } from '@/types/domain';
+import type { InjuryRegion, MemberFilters, Organization } from '@/types/domain';
 
 /**
  * The peers filter sheet.
@@ -78,6 +80,30 @@ export function FilterSheet({
   onClose,
 }: FilterSheetProps) {
   const [allTopics, setAllTopics] = useState(false);
+  // The filter goes by name: each name's entry in the directory, for its town
+  // in the list and in the search, under the name as its value.
+  const { organizations: directory } = useOrganizations();
+  const memberOf = useMemo(() => {
+    const names = [
+      ...new Set([...(filters.organization ? [filters.organization] : []), ...organizations]),
+    ].sort((a, b) => a.localeCompare(b));
+    const byName = new Map(directory.map((o) => [o.name, o]));
+    // One the directory has not read yet is listed by its name alone.
+    return names.map(
+      (name): Organization => ({
+        ...(byName.get(name) ?? {
+          shortCode: '',
+          city: '',
+          description: '',
+          tags: [],
+          canInvite: false,
+          logoPath: null,
+        }),
+        id: name,
+        name,
+      }),
+    );
+  }, [directory, organizations, filters.organization]);
   const topicGroup = useRef<HTMLDivElement | null>(null);
   // A ticked topic is always drawn, wherever it falls in the order.
   const shownTopics = allTopics
@@ -208,33 +234,22 @@ export function FilterSheet({
       ) : null}
 
       {organizations.length > 0 || filters.organization ? (
-        <label className="mb-4 block">
-          <span className="mb-2 block font-extrabold font-head text-[0.71875rem] text-grey uppercase tracking-[0.13em]">
-            Member of
-          </span>
-          <select
+        // Search and the whole list in one (the owner, 2026-11-28).
+        <div className="mb-4">
+          <OrganizationCombobox
+            id="peer-filter-organization"
+            label="Member of"
+            labelClassName="mb-2 block font-extrabold font-head text-[0.71875rem] text-grey uppercase tracking-[0.13em]"
+            yours={[]}
+            others={memberOf}
             value={filters.organization ?? ''}
-            onChange={(event) => {
-              onChange({ ...filters, organization: event.target.value || null });
+            onChange={(name) => {
+              onChange({ ...filters, organization: name || null });
             }}
+            none="Any organization"
             className="min-h-[44px] w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 text-[1rem] text-ink outline-none focus:border-emphasis"
-          >
-            <option value="">Any organization</option>
-            {/* Kept while chosen, though a change elsewhere leaves nobody in it. */}
-            {[
-              ...new Set([
-                ...(filters.organization ? [filters.organization] : []),
-                ...organizations,
-              ]),
-            ]
-              .sort((a, b) => a.localeCompare(b))
-              .map((organization) => (
-                <option key={organization} value={organization}>
-                  {organization}
-                </option>
-              ))}
-          </select>
-        </label>
+          />
+        </div>
       ) : null}
 
       {topics.length > 0 ? (

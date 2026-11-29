@@ -1,5 +1,6 @@
 import { Blend, MapPin, Video } from 'lucide-react';
 import { FilterChip, FilterGroup, FilterSheetShell } from '@/components/filter-sheet-shell';
+import { OrganizationCombobox } from '@/components/organization-combobox';
 import { TypeBadge } from '@/components/type-badge';
 import type { NearHomeStatus } from '@/lib/near-home';
 import { ORGANIZATION_CATEGORIES } from '@/lib/organization-categories';
@@ -235,26 +236,20 @@ export function EventFilterSheet({
                   />
                 ))}
             {organizations.length > MOST_HOST_CHIPS ? (
-              <select
-                aria-label="Hosted by"
+              // Search and the whole list in one (the owner, 2026-11-28).
+              <OrganizationCombobox
+                id="event-filter-host"
+                label="Hosted by"
+                labelClassName="sr-only"
+                yours={[]}
+                others={[...organizations].sort((a, b) => a.name.localeCompare(b.name))}
                 value={oneHost}
-                onChange={(event) => {
-                  const id = event.target.value;
+                onChange={(id) => {
                   onChange({ ...filters, organizations: id ? [id] : [] });
                 }}
+                none={filters.organizations.length > 1 ? yours : 'Any organization'}
                 className="min-h-[44px] w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 text-[1rem] text-ink outline-none focus:border-emphasis"
-              >
-                <option value="">
-                  {filters.organizations.length > 1 ? yours : 'Any organization'}
-                </option>
-                {[...organizations]
-                  .sort((a, b) => a.name.localeCompare(b.name))
-                  .map((organization) => (
-                    <option key={organization.id} value={organization.id}>
-                      {organization.name}
-                    </option>
-                  ))}
-              </select>
+              />
             ) : null}
           </FilterGroup>
         ) : null}
