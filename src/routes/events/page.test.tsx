@@ -456,7 +456,8 @@ describe('EventsPage', () => {
       renderPage();
       await userEvent.click(screen.getByRole('button', { name: 'Filters' }));
       expect(screen.queryByRole('button', { name: 'Host h1' })).toBeNull();
-      await userEvent.selectOptions(screen.getByRole('combobox', { name: 'Hosted by' }), 'h3');
+      await userEvent.click(screen.getByRole('combobox', { name: 'Hosted by' }));
+      await userEvent.click(screen.getByRole('option', { name: /^Host h3/ }));
       await userEvent.click(screen.getByRole('button', { name: 'Show 1' }));
       expect(screen.getByText('Event h3')).toBeInTheDocument();
       expect(screen.queryByText('Event h1')).toBeNull();
