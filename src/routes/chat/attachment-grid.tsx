@@ -2,6 +2,7 @@ import { useContext, useRef, useState } from 'react';
 import { PhotoViewer } from '@/components/photo-viewer';
 import { useSmallCopies } from '@/lib/chat/attachments';
 import { debugMediaLoaded, debugMediaShown } from '@/lib/debug-log';
+import { useNearScreen } from '@/lib/near-screen';
 import { LocalPhotos } from '@/routes/chat/local-photos';
 
 /**
@@ -37,11 +38,14 @@ export function AttachmentGrid({
   onOpen?: (() => void) | undefined;
   openLabel?: string | undefined;
   /**
-   * Home's cards (the owner, 2026-11-22: "I don't like that they lazy load in"): loaded at once
-   * rather than as they near the screen, the first cards' ahead of the rest.
+   * When the photographs load (the owner, 2026-11-22: "I don't like that they lazy load in"):
+   * `first` at once, ahead of the rest; `near` before they are scrolled to (near-screen.ts);
+   * otherwise as the browser's lazy loading finds them.
    */
-  eager?: 'first' | 'later' | undefined;
+  eager?: 'first' | 'near' | undefined;
 }) {
+  const [grid, near] = useNearScreen();
+  const loadNow = eager === 'first' || (eager === 'near' && near);
   // Tiles draw the small copy; the viewer opens the photograph.
   const local = useContext(LocalPhotos);
   const stored = useSmallCopies(paths.filter((path) => !path.startsWith('local:')));
@@ -65,7 +69,10 @@ export function AttachmentGrid({
 
   return (
     <>
-      <div className={`mt-2 grid gap-1.5 ${single ? 'grid-cols-1' : 'grid-cols-2'}`}>
+      <div
+        ref={eager === 'near' ? grid : undefined}
+        className={`mt-2 grid gap-1.5 ${single ? 'grid-cols-1' : 'grid-cols-2'}`}
+      >
         {tiles.map((path, index) => (
           <button
             key={path}
@@ -95,8 +102,8 @@ export function AttachmentGrid({
               onError={(event) => {
                 debugMediaLoaded('photo', fileOf(path), event.currentTarget, false);
               }}
-              loading={eager ? 'eager' : 'lazy'}
-              fetchPriority={eager === 'first' ? 'high' : eager === 'later' ? 'low' : undefined}
+              loading={loadNow ? 'eager' : 'lazy'}
+              fetchPriority={eager === 'first' ? 'high' : eager === 'near' ? 'low' : undefined}
               className={
                 single && !filled
                   ? 'block h-auto max-h-[20rem] w-auto max-w-full'

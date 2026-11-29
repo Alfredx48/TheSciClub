@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { InjuryStageNote } from '@/components/injury-stage-pill';
 import { PartnerLabel } from '@/components/partner-label';
+import { useNearScreen } from '@/lib/near-screen';
 import { organizationByName, useOrganizations } from '@/lib/organizations';
 import { usePhotoUrl } from '@/lib/photos';
 import { usePhoto } from '@/lib/use-photo';
@@ -115,8 +116,6 @@ export interface MemberCardProps {
   onOpen: () => void;
   /** The first cards on screen: the photo is fetched first, not lazily. */
   priority?: boolean;
-  /** The screen is up and idle: the small photo is fetched now, behind the first cards'. */
-  later?: boolean;
   /** About us, for anybody: the age and city blurred (routes/about/blurred.tsx). */
   publicView?: boolean;
   /** About us: a last name was left off, and is drawn blurred after the first. */
@@ -136,7 +135,6 @@ export function MemberCard({
   member,
   onOpen,
   priority = false,
-  later = false,
   publicView = false,
   lastNameHidden = false,
   sortNote = null,
@@ -146,7 +144,6 @@ export function MemberCard({
       member={member}
       onOpen={onOpen}
       priority={priority}
-      later={later}
       publicView={publicView}
       lastNameHidden={lastNameHidden}
       sortNote={sortNote}
@@ -158,7 +155,6 @@ function PersonCard({
   member,
   onOpen,
   priority = false,
-  later = false,
   publicView = false,
   lastNameHidden = false,
   sortNote = null,
@@ -168,6 +164,7 @@ function PersonCard({
   const { url: small, onError: smallFailed } = usePhoto(member.photoPath, 'thumb');
   const photo = usePhotoUrl(member.photoPath);
   const [loaded, setLoaded] = useState<string | null>(null);
+  const [card, near] = useNearScreen();
   const [from, to] = gradientFor(member.id);
   const chips = member.topics.slice(0, 3);
   const mentor = isMentor(member);
@@ -183,6 +180,7 @@ function PersonCard({
 
   return (
     <button
+      ref={card}
       type="button"
       onClick={onOpen}
       className="relative block h-[400px] w-full overflow-hidden rounded-[26px] text-left shadow-[0_10px_26px_rgba(10,20,35,.18)]"
@@ -201,10 +199,10 @@ function PersonCard({
         <img
           src={small}
           alt=""
-          // The first cards are the screen's largest picture; the rest come
-          // once the screen is up and idle (Peers' `later`), else when near.
-          loading={priority || later ? 'eager' : 'lazy'}
-          fetchPriority={priority ? 'high' : later ? 'low' : 'auto'}
+          // The first cards are the screen's largest picture; the rest load
+          // before they are scrolled to (near-screen.ts).
+          loading={priority || near ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : near ? 'low' : 'auto'}
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-[50%_28%]"
           onError={smallFailed}

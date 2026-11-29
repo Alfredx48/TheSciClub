@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AttachmentGrid } from '@/routes/chat/attachment-grid';
@@ -386,5 +386,44 @@ describe('zooming into a photograph', () => {
     fireEvent.touchStart(viewer, { touches: [{ clientX: 300, clientY: 100 }] });
     fireEvent.touchEnd(viewer, { touches: [], changedTouches: [{ clientX: 100, clientY: 100 }] });
     expect(screen.getByRole('img', { name: /Photograph 2/ })).toBeInTheDocument();
+  });
+
+  // The load tests, 2026-11-28: every photograph on Home loaded at once asked the photo store for
+  // about five times as much, and some requests failed.
+  it('holds a photograph further down until it comes near its scrolling pane', () => {
+    let near: (isIntersecting: boolean) => void = () => undefined;
+    let watched: IntersectionObserverInit | undefined;
+    vi.stubGlobal(
+      'IntersectionObserver',
+      class {
+        constructor(callback: IntersectionObserverCallback, options?: IntersectionObserverInit) {
+          watched = options;
+          near = (isIntersecting) => {
+            callback(
+              [{ isIntersecting } as IntersectionObserverEntry],
+              this as unknown as IntersectionObserver,
+            );
+          };
+        }
+        observe = vi.fn();
+        disconnect = vi.fn();
+      },
+    );
+    const { container } = render(
+      <div style={{ overflowY: 'auto' }}>
+        <AttachmentGrid paths={['threads/t/a.webp']} from="Bo" eager="near" />
+      </div>,
+    );
+    const photo = () => container.querySelector('img');
+    expect(watched?.root).toBe(container.firstElementChild);
+    act(() => {
+      near(false);
+    });
+    expect(photo()).toHaveAttribute('loading', 'lazy');
+    act(() => {
+      near(true);
+    });
+    expect(photo()).toHaveAttribute('loading', 'eager');
+    vi.unstubAllGlobals();
   });
 });
