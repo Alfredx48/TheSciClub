@@ -138,7 +138,7 @@ export function PhotoCard({
             paths={opening.attachments}
             from={name}
             fill
-            eager={first ? 'first' : 'later'}
+            eager={first ? 'first' : 'near'}
             onOpen={() => {
               void navigate(to, { state: linkState });
             }}
