@@ -1,7 +1,9 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
-import { MAX_SOURCE_BYTES } from '@/lib/chat/attachments';
+import { MAX_ATTACHMENTS, MAX_SOURCE_BYTES } from '@/lib/chat/attachments';
+import { MAX_MORE_PHOTOS } from '@/lib/events';
 import { usePhotoPicker } from '@/lib/use-photo-picker';
+import swift from '../../ios/App/App/PhotoSelectionPlugin.swift?raw';
 
 const native = vi.hoisted(() => ({ pick: vi.fn(), release: vi.fn() }));
 vi.mock('@capacitor/core', () => ({
@@ -46,4 +48,11 @@ it('passes the open slots to iOS and turns the selection into files before relea
   expect(fetch).toHaveBeenCalledWith('capacitor://localhost/_capacitor_file_/photo.jpg');
   expect(native.release).toHaveBeenCalledWith({ transfer: 'transfer-1' });
   expect(onError).not.toHaveBeenCalled();
+});
+
+// It allowed 6 while a post or chat takes 50, so Photo there said "There are
+// no open photo slots." on iPhone (the owner, 2026-11-28).
+it('the iPhone picker accepts as many photos as a post, a chat or an event takes', () => {
+  const most = Number(/\(1\.\.\.(\d+)\)\.contains\(limit\)/.exec(swift)?.[1]);
+  expect(most).toBeGreaterThanOrEqual(Math.max(MAX_ATTACHMENTS, MAX_MORE_PHOTOS));
 });

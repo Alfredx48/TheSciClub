@@ -39,7 +39,7 @@ final class PhotoSelectionPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewContr
         .appendingPathComponent("ClubPhotoSelection", isDirectory: true)
 
     @objc func pick(_ call: CAPPluginCall) {
-        guard let limit = call.getInt("limit"), (1...6).contains(limit),
+        guard let limit = call.getInt("limit"), (1...50).contains(limit),
               let maxBytes = call.getInt("maxBytes"), (1...10_485_760).contains(maxBytes) else {
             call.reject("There are no open photo slots.")
             return
