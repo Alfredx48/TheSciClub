@@ -13,6 +13,7 @@ import {
 } from '@/lib/events';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { cn } from '@/lib/utils';
+import { OVERNIGHT_MAX_MS } from '@/routes/events/event-draft';
 import { shortDate, shortWeekday, timeRange } from '@/routes/events/format';
 import { useMayChangeEvent } from '@/routes/events/may-change-event';
 import { cadenceOfStarts, repeatsLine } from '@/routes/events/series-groups';
@@ -176,7 +177,16 @@ function DateRow({
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const tz = date.timezone ?? HAND_ADDED_TIMEZONE;
-  const day = `${shortWeekday(date.startTime, tz)}, ${shortDate(date.startTime, tz)}`;
+  const first = `${shortWeekday(date.startTime, tz)}, ${shortDate(date.startTime, tz)}`;
+  // A weekend camp's date is its days (the owner, 2026-11-28), not an
+  // evening that ends in the small hours.
+  const last =
+    date.endTime &&
+    shortDate(date.endTime, tz) !== shortDate(date.startTime, tz) &&
+    (date.allDay || Date.parse(date.endTime) - Date.parse(date.startTime) > OVERNIGHT_MAX_MS)
+      ? `${shortWeekday(date.endTime, tz)}, ${shortDate(date.endTime, tz)}`
+      : null;
+  const day = last ? `${first} – ${last}` : first;
   const answers = date.goingCount + date.interestedCount;
 
   function confirm() {

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   describeRepeat,
+  describeWhen,
   draftFromEvent,
   type EventDraft,
   emptyDraft,
@@ -12,6 +13,7 @@ import {
   readLink,
   readRepeat,
   readTime,
+  readWhen,
   repeatLabels,
   timeText,
   wallTimeToIso,
@@ -159,6 +161,75 @@ describe('readLink', () => {
   });
 });
 
+// The owner, 2026-11-28: events over more than one day, and an evening's
+// end that is likely a wrong am or pm.
+describe('when an event is', () => {
+  it('reads an end earlier on the clock as the small hours, up to twelve hours on', () => {
+    const late = readWhen(draft({ startTime: '9 pm', endTime: '1 am' }), NOW);
+    expect(late).toMatchObject({ ok: true, minutes: 240 });
+    expect(describeWhen(late)).toBe('Ends the next day at 1:00 am: 4 hours.');
+  });
+
+  it('refuses a thirteen-hour evening, offering the pm it likely meant', () => {
+    expect(readWhen(draft({ startTime: '6:30 pm', endTime: '7:20 am' }), NOW)).toMatchObject({
+      ok: false,
+      fix: '7:20 pm',
+    });
+  });
+
+  it('runs Friday to Sunday on the wall clock, across the clocks going back', () => {
+    const weekend = draft({
+      date: { month: '10', day: '30', year: '2026' },
+      startTime: '9 am',
+      endTime: '5 pm',
+      multiDay: true,
+      endDate: { month: '11', day: '1', year: '2026' },
+    });
+    const reading = readWhen(weekend, NOW);
+    expect(reading).toMatchObject({
+      ok: true,
+      startTime: '2026-10-30T16:00:00.000Z',
+      endTime: '2026-11-02T01:00:00.000Z',
+      minutes: (2 * 24 + 8) * 60,
+    });
+    expect(describeWhen(reading)).toBe('Ends Sun, Nov 1 at 5:00 pm: 2 days 8 hours.');
+    expect(
+      readWhen({ ...weekend, endDate: { month: '10', day: '29', year: '2026' } }, NOW),
+    ).toMatchObject({ ok: false, problem: 'The last day has to be after the first.' });
+  });
+
+  it('runs all day from the first midnight to the last day’s 23:59', () => {
+    const camp = draft({
+      allDay: true,
+      multiDay: true,
+      startTime: '',
+      endDate: { month: '10', day: '22', year: '2026' },
+    });
+    const reading = readWhen(camp, NOW);
+    expect(reading).toMatchObject({
+      ok: true,
+      allDay: true,
+      startTime: '2026-10-20T07:00:00.000Z',
+      endTime: '2026-10-23T06:59:00.000Z',
+    });
+    expect(describeWhen(reading)).toBe('All day, Tue, Oct 20 to Thu, Oct 22: 3 days.');
+  });
+
+  it('will not repeat a date more often than it lasts', () => {
+    const camp = draft({
+      endTime: '5 pm',
+      multiDay: true,
+      endDate: { month: '10', day: '22', year: '2026' },
+    });
+    expect(readDraft({ ...camp, repeat: 'daily' }, { isNew: true, now: NOW })).toMatchObject({
+      ok: false,
+    });
+    expect(readDraft({ ...camp, repeat: 'weekly' }, { isNew: true, now: NOW })).toMatchObject({
+      ok: true,
+    });
+  });
+});
+
 describe('readDraft', () => {
   it('turns a filled form into what save_event takes, in Pacific time', () => {
     const reading = readDraft(draft({ endTime: '3 pm', url: 'norcalsci.org' }), {
@@ -182,6 +253,7 @@ describe('readDraft', () => {
         registrationUrl: '',
       },
       repeat: null,
+      allDay: false,
       meetingUrl: '',
       postalCode: '',
     });

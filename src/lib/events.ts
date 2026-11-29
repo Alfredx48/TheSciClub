@@ -879,6 +879,32 @@ export async function setEventPostalCode(
   }
 }
 
+/**
+ * All day, or not (20261128210000): this date and, in a series, the later ones.
+ * The form sends its times as midnight to the last day's 23:59.
+ */
+export async function setEventAllDay(
+  eventId: string,
+  allDay: boolean,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const refusal = {
+    attempt: 'All day was not saved.',
+    refused: 'You cannot change this event.',
+    missing: 'That event is not on the calendar any more.',
+  };
+  try {
+    const { error } = await getSupabase().rpc('set_event_all_day', {
+      event: eventId,
+      all_day: allDay,
+    });
+    if (error) return { ok: false, error: describeError(error, refusal) };
+    calendarChanged();
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: describeThrown(e, refusal) };
+  }
+}
+
 /** How a new event repeats (20261011050000). Null ends: it never does. */
 export interface RepeatRule {
   unit: 'day' | 'week' | 'month';
