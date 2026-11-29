@@ -84,6 +84,26 @@ describe('adding an event to a calendar', () => {
     expect(ics.replace(/\r\n /g, '')).toContain('Bring a towel\\; the lift is on the left.');
   });
 
+  // The owner, 2026-11-28: a weekend whose Sunday runs 10 to 2 is an entry a
+  // day, so the nights between stay free; Google's link takes the first day.
+  it('gives each day its own entry when the days have their own hours', () => {
+    const camp = {
+      ...swim,
+      days: [
+        { day: '2026-12-04', starts: '09:00', ends: '17:00' },
+        { day: '2026-12-05', starts: '09:00', ends: '17:00' },
+        { day: '2026-12-06', starts: '10:00', ends: '14:00' },
+      ],
+    };
+    const ics = icsFor(camp);
+    expect(ics.match(/BEGIN:VEVENT/g)).toHaveLength(3);
+    expect(ics).toContain('DTSTART:20261206T180000Z');
+    expect(ics).toContain('DTEND:20261206T220000Z');
+    expect(new URL(googleCalendarUrl(camp)).searchParams.get('dates')).toBe(
+      '20261204T170000Z/20261205T010000Z',
+    );
+  });
+
   it('marks an all-day event by date', () => {
     const ics = icsFor({ ...swim, allDay: true, endTime: null });
     expect(ics).toContain('DTSTART;VALUE=DATE:20261105');

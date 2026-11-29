@@ -752,6 +752,13 @@ export interface EventTag {
 export const EVENT_AUDIENCES = ['club', 'followers', 'groups', 'organizations', 'people'] as const;
 export type EventAudience = (typeof EVENT_AUDIENCES)[number];
 
+/** One day of a multi-day event, in its zone: "2026-12-06", "10:00", "14:00". */
+export interface EventDay {
+  day: string;
+  starts: string;
+  ends: string;
+}
+
 export interface ClubEvent {
   id: string;
   title: string;
@@ -805,6 +812,8 @@ export interface ClubEvent {
   cancelled?: boolean;
   /** Invite only or for groups, and other members may see it and ask to join (20261128200000). */
   openToAsks?: boolean;
+  /** A multi-day event's own hours for each day, in order; absent when it runs straight through (20261128220000). */
+  days?: EventDay[];
   /** Null means the ingest job could not tell, which is not the same as in person. */
   format: EventFormat | null;
   /** Set only when the host is an organization the club already has. */

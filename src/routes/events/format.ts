@@ -1,3 +1,5 @@
+import type { EventDay } from '@/types/domain';
+
 /**
  * Turning an event's timestamps into the strings the mock shows.
  *
@@ -54,6 +56,30 @@ export function timeOfDay(iso: string, timezone: string): string {
   const parts = partsIn(iso, timezone, { hour: 'numeric', minute: '2-digit', hour12: true });
   const period = (parts.dayPeriod ?? '').toLowerCase();
   return `${parts.hour ?? ''}:${parts.minute ?? ''}${period}`;
+}
+
+/** "14:00" as the cards write a time: "2:00pm". */
+export function clockOf(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number) as [number, number];
+  const hour = h % 12 === 0 ? 12 : h % 12;
+  return `${String(hour)}:${String(m).padStart(2, '0')}${h < 12 ? 'am' : 'pm'}`;
+}
+
+/**
+ * A multi-day event whose days have their own hours (20261128220000), each
+ * day a line: "Fri, Dec 4 · 9:00am – 5:00pm".
+ */
+export function dayHoursLines(days: readonly EventDay[]): string[] {
+  return days.map((d) => {
+    const [y, m, day] = d.day.split('-').map(Number) as [number, number, number];
+    const name = new Date(Date.UTC(y, m - 1, day)).toLocaleDateString('en-US', {
+      timeZone: 'UTC',
+      weekday: 'short',
+      month: 'short',
+      day: 'numeric',
+    });
+    return `${name} · ${clockOf(d.starts)} – ${clockOf(d.ends)}`;
+  });
 }
 
 /**

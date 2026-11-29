@@ -1,6 +1,6 @@
 import { type DateParts, EMPTY_DATE_PARTS, readDate } from '@/lib/date-parts';
 import { type EventDraftPayload, HAND_ADDED_TIMEZONE, type RepeatRule } from '@/lib/events';
-import type { ClubEvent, EventFormat, Organization } from '@/types/domain';
+import type { ClubEvent, EventDay, EventFormat, Organization } from '@/types/domain';
 
 /**
  * The event form's rules, as pure functions: who may add what, how a typed
@@ -31,6 +31,10 @@ export interface EventDraft {
   endDate: DateParts;
   /** No times: midnight to the last day's 23:59, as a calendar's all-day event. */
   allDay: boolean;
+  /** On a run of days, each day its own hours (the owner, 2026-11-28; 20261128220000). */
+  ownHours: boolean;
+  /** Each day's times as typed, from the first day; a day not given takes Starts and Ends. */
+  dayHours: DayHours[];
   format: EventFormat | null;
   location: string;
   city: string;
@@ -55,6 +59,12 @@ export interface EventDraft {
 }
 
 /** The Repeats dropdown, after Google Calendar's (the owner, 2026-10-10). */
+/** One day's times as typed. */
+export interface DayHours {
+  start: string;
+  end: string;
+}
+
 export type RepeatChoice = 'none' | 'daily' | 'weekly' | 'monthly' | 'custom';
 export type RepeatEnd = 'never' | 'on' | 'after';
 
@@ -114,6 +124,8 @@ export function emptyDraft(onlyHost: string | null, hostState = ''): EventDraft 
     multiDay: false,
     endDate: EMPTY_DATE_PARTS,
     allDay: false,
+    ownHours: false,
+    dayHours: [],
     format: null,
     location: '',
     city: '',
@@ -159,6 +171,11 @@ export function draftFromEvent(event: ClubEvent): EventDraft {
       ? { month: String(end.month), day: String(end.day), year: String(end.year) }
       : EMPTY_DATE_PARTS,
     allDay: event.allDay,
+    ownHours: Boolean(event.days?.length),
+    dayHours: (event.days ?? []).map((d) => ({
+      start: clockText(d.starts),
+      end: clockText(d.ends),
+    })),
     format: event.format,
     location: event.location,
     city: event.city ?? '',
@@ -369,6 +386,12 @@ export function halfAfter(endText: string, start: TimeOfDay): Half | null {
   return null;
 }
 
+/** "14:00" as the form shows it back: "2:00 pm". */
+function clockText(hhmm: string): string {
+  const [h, m] = hhmm.split(':').map(Number) as [number, number];
+  return timeText(h, m);
+}
+
 /** "6:30 pm", the way the form shows a time back. */
 export function timeText(hour: number, minute: number): string {
   const half = hour < 12 ? 'am' : 'pm';
@@ -473,6 +496,8 @@ export type WhenReading =
       minutes: number | null;
       /** The wall clock's end, for saying it back. */
       endWall: { dateIso: string; time: TimeOfDay } | null;
+      /** Each day's own hours, when it has them. */
+      days: EventDay[] | null;
     }
   | {
       ok: false;
@@ -544,8 +569,11 @@ export function readWhen(draft: EventDraft, now = new Date()): WhenReading {
       allDay: true,
       minutes: days * 24 * 60,
       endWall: { dateIso: lastIso, time: { hour: 23, minute: 59 } },
+      days: null,
     };
   }
+
+  if (draft.multiDay && draft.ownHours) return readOwnHours(draft, date.iso, lastIso);
 
   const start = readTime(draft.startTime);
   if (start.kind === 'empty') return { ok: false, problem: 'Add the time it starts.' };
@@ -565,6 +593,7 @@ export function readWhen(draft: EventDraft, now = new Date()): WhenReading {
       allDay: false,
       minutes: null,
       endWall: null,
+      days: null,
     };
   }
 
@@ -615,6 +644,68 @@ export function readWhen(draft: EventDraft, now = new Date()): WhenReading {
     allDay: false,
     minutes,
     endWall: { dateIso: endIso, time: end.time },
+    days: null,
+  };
+}
+
+/** The days from the first to the last, as YYYY-MM-DD. */
+export function daysOf(firstIso: string, lastIso: string): string[] {
+  const count = daysBetween(firstIso, lastIso) + 1;
+  return Array.from({ length: Math.max(count, 0) }, (_, i) => isoOf(addDays(firstIso, i)));
+}
+
+/** A day's typed times, or Starts and Ends where that day has none. */
+export function hoursOf(draft: EventDraft, index: number): DayHours {
+  const typed = draft.dayHours[index];
+  return { start: typed?.start ?? draft.startTime, end: typed?.end ?? draft.endTime };
+}
+
+const hhmm = (t: TimeOfDay) =>
+  `${String(t.hour).padStart(2, '0')}:${String(t.minute).padStart(2, '0')}`;
+
+/** A run of days, each with its own hours: from the first's start to the last's end. */
+function readOwnHours(draft: EventDraft, firstIso: string, lastIso: string): WhenReading {
+  const days: EventDay[] = [];
+  const all = daysOf(firstIso, lastIso);
+  for (const [index, iso] of all.entries()) {
+    const typed = hoursOf(draft, index);
+    const name = shortDay(iso);
+    const start = readTime(typed.start);
+    const end = readTime(typed.end);
+    if (start.kind === 'empty') return { ok: false, problem: `${name}: add the time it starts.` };
+    if (start.kind === 'invalid')
+      return { ok: false, problem: `${name}, starts: ${start.problem}` };
+    if (end.kind === 'empty') return { ok: false, problem: `${name}: add the time it ends.` };
+    if (end.kind === 'invalid') return { ok: false, problem: `${name}, ends: ${end.problem}` };
+    if (end.time.hour * 60 + end.time.minute <= start.time.hour * 60 + start.time.minute) {
+      return { ok: false, problem: `${name}: it has to end after it starts.` };
+    }
+    days.push({ day: iso, starts: hhmm(start.time), ends: hhmm(end.time) });
+  }
+  const first = days[0];
+  const last = days[days.length - 1];
+  if (!first || !last) return { ok: false, problem: 'Add the last day.' };
+  const at = (day: EventDay, which: 'starts' | 'ends') => {
+    const [hour, minute] = day[which].split(':').map(Number) as [number, number];
+    return wallTimeToIso(addDays(day.day, 0), { hour, minute }, HAND_ADDED_TIMEZONE);
+  };
+  const startTime = at(first, 'starts');
+  const endTime = at(last, 'ends');
+  if (!startTime || !endTime) return { ok: false, problem: `That time ${DST_FORWARD}` };
+  const clock = (t: string) => {
+    const [h, m] = t.split(':').map(Number) as [number, number];
+    return h * 60 + m;
+  };
+  const [endHour, endMinute] = last.ends.split(':').map(Number) as [number, number];
+  return {
+    ok: true,
+    dateIso: firstIso,
+    startTime,
+    endTime,
+    allDay: false,
+    minutes: daysBetween(firstIso, lastIso) * 24 * 60 + clock(last.ends) - clock(first.starts),
+    endWall: { dateIso: lastIso, time: { hour: endHour, minute: endMinute } },
+    days,
   };
 }
 
@@ -644,6 +735,9 @@ export function gapMinutes(rule: RepeatRule): number {
 export function describeWhen(reading: WhenReading): string | null {
   if (!reading.ok || reading.minutes === null || !reading.endWall) return null;
   const endDay = shortDay(reading.endWall.dateIso);
+  if (reading.days) {
+    return `${String(reading.days.length)} days, ${shortDay(reading.dateIso)} to ${endDay}, each with its own hours.`;
+  }
   if (reading.allDay) {
     return reading.endWall.dateIso === reading.dateIso
       ? 'All day.'
@@ -655,7 +749,7 @@ export function describeWhen(reading: WhenReading): string | null {
   return `Ends ${nextDay ? 'the next day' : endDay} at ${endClock}: ${spanText(reading.minutes)}.`;
 }
 
-function shortDay(iso: string): string {
+export function shortDay(iso: string): string {
   const [y, m, d] = iso.split('-').map(Number) as [number, number, number];
   return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', {
     timeZone: 'UTC',
@@ -674,6 +768,8 @@ export type DraftReading =
       repeat: RepeatRule | null;
       /** Saved on its own after the event (set_event_all_day). */
       allDay: boolean;
+      /** Saved on its own after the event (set_event_days); null runs straight through. */
+      days: EventDay[] | null;
       /** Saved on its own after the event (set_event_meeting_link); '' for none. */
       meetingUrl: string;
       /** Saved on its own after the event (set_event_postal_code); '' for none. */
@@ -773,6 +869,7 @@ export function readDraft(
     },
     repeat: repeat.rule,
     allDay: when.allDay,
+    days: when.days,
     meetingUrl: meeting.url,
     postalCode,
   };

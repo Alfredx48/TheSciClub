@@ -1,5 +1,7 @@
 import { SITE_ORIGIN } from '@/lib/site-origin';
+import { wallTimeToIso } from '@/routes/events/event-draft';
 import { eventMeetingLink } from '@/routes/events/event-meeting-link';
+import { dayHoursLines } from '@/routes/events/format';
 import { descriptionText } from '@/routes/events/rich-text';
 import type { ClubEvent } from '@/types/domain';
 
@@ -10,6 +12,9 @@ import type { ClubEvent } from '@/types/domain';
  *
  * An event with no end lasts an hour. An all-day one is a run of whole days on
  * its own calendar, ending the day after its last (both formats' convention).
+ * One whose days have their own hours (20261128220000) is an entry a day in
+ * the .ics, so the nights between stay free; Google's link takes one entry,
+ * so it is the first day, with every day's hours in its details.
  */
 
 export type CalendarEvent = Pick<
@@ -26,7 +31,8 @@ export type CalendarEvent = Pick<
   | 'city'
   | 'state'
   | 'url'
->;
+> &
+  Partial<Pick<ClubEvent, 'days'>>;
 
 const HOUR_MS = 3_600_000;
 /** Enough to know what it is; the page link has the rest. */
@@ -91,12 +97,28 @@ export function calendarLocation(event: CalendarEvent): string {
   return where;
 }
 
+/** A day's own hours as UTC stamps, in the event's zone. */
+function dayStamps(
+  event: CalendarEvent,
+  day: { day: string; starts: string; ends: string },
+): { start: string; end: string } | null {
+  const [year, month, date] = day.day.split('-').map(Number) as [number, number, number];
+  const at = (hhmm: string) => {
+    const [hour, minute] = hhmm.split(':').map(Number) as [number, number];
+    return wallTimeToIso({ year, month, day: date }, { hour, minute }, event.timezone);
+  };
+  const start = at(day.starts);
+  const end = at(day.ends);
+  return start && end ? { start: utcStamp(new Date(start)), end: utcStamp(new Date(end)) } : null;
+}
+
 /** What the calendar entry says: the start of the description, the call link, the page. */
 export function calendarDetails(event: CalendarEvent): string {
   let text = descriptionText(event.descriptionHtml, event.description);
   if (text.length > DETAILS_MAX) text = `${text.slice(0, DETAILS_MAX).trimEnd()}…`;
   const meeting = eventMeetingLink(event);
   return [
+    event.days?.length ? dayHoursLines(event.days).join('\n') : '',
     text,
     meeting ? `Join online: ${meeting.href}` : '',
     `On The SCI Club: ${SITE_ORIGIN}/events/${event.id}`,
@@ -106,7 +128,8 @@ export function calendarDetails(event: CalendarEvent): string {
 }
 
 export function googleCalendarUrl(event: CalendarEvent): string {
-  const { start, end } = calendarDates(event);
+  const firstDay = event.days?.[0];
+  const { start, end } = (firstDay ? dayStamps(event, firstDay) : null) ?? calendarDates(event);
   const params = new URLSearchParams({
     action: 'TEMPLATE',
     text: event.title,
@@ -145,22 +168,29 @@ function fold(line: string): string {
 export function icsFor(event: CalendarEvent, now: Date = new Date()): string {
   const { start, end, allDay } = calendarDates(event);
   const location = calendarLocation(event);
+  const entry = (uid: string, from: string, to: string, whole: boolean) => [
+    'BEGIN:VEVENT',
+    `UID:${uid}@thesciclub.com`,
+    `DTSTAMP:${utcStamp(now)}`,
+    whole ? `DTSTART;VALUE=DATE:${from}` : `DTSTART:${from}`,
+    whole ? `DTEND;VALUE=DATE:${to}` : `DTEND:${to}`,
+    `SUMMARY:${icsText(event.title)}`,
+    location ? `LOCATION:${icsText(location)}` : '',
+    `DESCRIPTION:${icsText(calendarDetails(event))}`,
+    `URL:${SITE_ORIGIN}/events/${event.id}`,
+    'END:VEVENT',
+  ];
+  const days = (event.days ?? []).flatMap((day) => {
+    const stamps = dayStamps(event, day);
+    return stamps ? [entry(`${event.id}-${day.day}`, stamps.start, stamps.end, false)] : [];
+  });
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
     'PRODID:-//The SCI Club//Events//EN',
     'CALSCALE:GREGORIAN',
     'METHOD:PUBLISH',
-    'BEGIN:VEVENT',
-    `UID:${event.id}@thesciclub.com`,
-    `DTSTAMP:${utcStamp(now)}`,
-    allDay ? `DTSTART;VALUE=DATE:${start}` : `DTSTART:${start}`,
-    allDay ? `DTEND;VALUE=DATE:${end}` : `DTEND:${end}`,
-    `SUMMARY:${icsText(event.title)}`,
-    location ? `LOCATION:${icsText(location)}` : '',
-    `DESCRIPTION:${icsText(calendarDetails(event))}`,
-    `URL:${SITE_ORIGIN}/events/${event.id}`,
-    'END:VEVENT',
+    ...(days.length > 0 ? days.flat() : entry(event.id, start, end, allDay)),
     'END:VCALENDAR',
   ].filter(Boolean);
   return `${lines.map(fold).join('\r\n')}\r\n`;

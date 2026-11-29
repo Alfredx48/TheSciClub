@@ -44,7 +44,7 @@ import { EventGroupCard } from '@/routes/events/event-group-card';
 import { eventMeetingLink } from '@/routes/events/event-meeting-link';
 import { EventViewsLine } from '@/routes/events/event-views';
 import { isOnline, isPastEvent } from '@/routes/events/filters';
-import { longWhen, rsvpReachesHost, timeRange } from '@/routes/events/format';
+import { dayHoursLines, longWhen, rsvpReachesHost, timeRange } from '@/routes/events/format';
 import { InvitationEmails } from '@/routes/events/invitation-emails';
 import { useMayChangeEvent } from '@/routes/events/may-change-event';
 import { MeetingLinkButton } from '@/routes/events/meeting-link-button';
@@ -336,13 +336,27 @@ export default function EventDetailPage() {
             </h1>
 
             <p className="mt-1.5 text-[#B9CADF] text-[0.8125rem] leading-[1.42]">
-              {timeRange(event.startTime, event.endTime, event.timezone, event.allDay)}
+              {/* With each day its own hours, the days say when, below. */}
+              {event.days?.length
+                ? `${String(event.days.length)} days`
+                : timeRange(event.startTime, event.endTime, event.timezone, event.allDay)}
               <Place
                 line={placeLine(event)}
                 href={mapsUrl(event)}
                 className="underline decoration-[#B9CADF]/50 underline-offset-2 hover:text-white"
               />
             </p>
+            {/* Each day its own hours (the owner, 2026-11-28). */}
+            {event.days?.length ? (
+              <ul
+                aria-label="Each day’s hours"
+                className="mt-1 text-[#B9CADF] text-[0.8125rem] leading-[1.5]"
+              >
+                {dayHoursLines(event.days).map((line) => (
+                  <li key={line}>{line}</li>
+                ))}
+              </ul>
+            ) : null}
             <RepeatsLine
               seriesId={event.seriesId}
               startTime={event.startTime}
