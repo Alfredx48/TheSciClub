@@ -1422,12 +1422,13 @@ function DayHoursFields({
         return (
           <fieldset
             key={iso}
-            className="mt-3 rounded-[14px] border border-line bg-paper px-3.5 pb-3"
+            className="mt-3 rounded-[14px] border border-line bg-paper px-3.5 pt-3 pb-3"
           >
-            <legend className="px-1 font-bold font-head text-[0.875rem] text-ink">
+            {/* Floated, so it sits inside the box rather than on its border. */}
+            <legend className="float-left w-full font-bold font-head text-[0.9375rem] text-ink">
               {shortDay(iso)}
             </legend>
-            <div className="flex flex-wrap gap-2.5">
+            <div className="clear-both flex flex-wrap gap-2.5">
               <TimeField
                 id={`event-day-${String(index)}-start`}
                 label="Starts"
