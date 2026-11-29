@@ -91,24 +91,30 @@ it('restores a new event with its restricted audience until the draft is discard
   expect(screen.getByRole('radio', { name: /Everyone in the club/ })).toBeChecked();
 });
 
+/** Chooses the host from the search-and-list box. */
+async function pickHost(name: string) {
+  await userEvent.click(screen.getByRole('combobox', { name: 'Who is hosting it?' }));
+  await userEvent.click(screen.getByRole('option', { name: new RegExp(`^${name}`) }));
+}
+
 describe("an event's state on its form", () => {
   it("follows the host's state until somebody chooses one", async () => {
     renderForm();
-    const host = await screen.findByLabelText('Who is hosting it?');
+    await screen.findByLabelText('Who is hosting it?');
     const state = screen.getByLabelText('State');
-    await userEvent.selectOptions(host, 'borp');
+    await pickHost('BORP');
     expect(state).toHaveValue('CA');
-    await userEvent.selectOptions(host, 'hf');
+    await pickHost('High Fives');
     expect(state).toHaveValue('NV');
     await userEvent.selectOptions(state, 'OR');
-    await userEvent.selectOptions(host, 'borp');
+    await pickHost('BORP');
     expect(state).toHaveValue('OR');
   });
 
   it('fills Where, City, ZIP code and State from a picked address, and the host no longer moves the state', async () => {
     renderForm();
-    const host = await screen.findByLabelText('Who is hosting it?');
-    await userEvent.selectOptions(host, 'borp');
+    await screen.findByLabelText('Who is hosting it?');
+    await pickHost('BORP');
     const where = screen.getByRole('combobox', { name: 'Where' });
     await userEvent.type(where, '666 Bell');
     await userEvent.click(await screen.findByRole('option', { name: /Lakeside Park/ }));
@@ -116,17 +122,20 @@ describe("an event's state on its form", () => {
     expect(screen.getByLabelText('City (optional)')).toHaveValue('Bend');
     expect(screen.getByLabelText('ZIP code (optional)')).toHaveValue('97701');
     expect(screen.getByLabelText('State')).toHaveValue('OR');
-    await userEvent.selectOptions(host, 'hf');
+    await pickHost('High Fives');
     expect(screen.getByLabelText('State')).toHaveValue('OR');
   });
 
-  it('lists the organizations they belong to, and finds the rest by search', async () => {
+  // The owner, 2026-11-28: an administrator chooses from every organization.
+  it('lists every organization for an administrator, and narrows them by search', async () => {
     renderForm();
-    const host = await screen.findByLabelText('Who is hosting it?');
-    expect(screen.queryByRole('option', { name: 'Faraway Rugby' })).toBeNull();
-    await userEvent.type(screen.getByLabelText('Or find another organization'), 'bend');
-    await userEvent.click(screen.getByRole('button', { name: /^Faraway Rugby/ }));
-    expect(host).toHaveValue('far');
+    const host = await screen.findByRole('combobox', { name: 'Who is hosting it?' });
+    await userEvent.click(host);
+    expect(screen.getByRole('option', { name: /^Faraway Rugby/ })).toBeInTheDocument();
+    await userEvent.type(host, 'bend');
+    expect(screen.queryByRole('option', { name: /^BORP/ })).toBeNull();
+    await userEvent.click(screen.getByRole('option', { name: /^Faraway Rugby/ }));
+    expect(host).toHaveValue('Faraway Rugby');
     expect(screen.getByLabelText('State')).toHaveValue('OR');
   });
 

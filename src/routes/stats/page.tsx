@@ -3,6 +3,7 @@ import { Fragment, useCallback, useEffect, useId, useState } from 'react';
 import { Link, Navigate } from 'react-router-dom';
 import { BackLink } from '@/components/back-link';
 import { MemberAvatar } from '@/components/member-avatar';
+import { OrganizationCombobox } from '@/components/organization-combobox';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { SegmentPills } from '@/components/segment-pills';
 import { useAccount } from '@/lib/account';
@@ -179,7 +180,12 @@ function HubTabs({ choices, mine }: { choices: Organization[]; mine: Set<string>
       <div className={COLUMN}>
         <TabPanel id="stats" value={shown} className="space-y-6">
           {forOrganization && chosen ? (
-            <OrganizationChoice choices={choices} chosen={chosen} onChoose={setChosenId} />
+            <OrganizationChoice
+              choices={choices}
+              mine={mine}
+              chosen={chosen}
+              onChoose={setChosenId}
+            />
           ) : null}
           {shown === 'overview' && chosen ? (
             <OrganizationNumbers organization={chosen} days={days} onDays={setDays} />
@@ -224,10 +230,12 @@ function HubTabs({ choices, mine }: { choices: Organization[]; mine: Set<string>
 /** Which organization the Overview, People and Events tabs are about. */
 function OrganizationChoice({
   choices,
+  mine,
   chosen,
   onChoose,
 }: {
   choices: Organization[];
+  mine: Set<string>;
   chosen: Organization;
   onChoose: (id: string) => void;
 }) {
@@ -242,23 +250,16 @@ function OrganizationChoice({
   return (
     <div>
       <h2 className="sr-only">{chosen.name}</h2>
-      <label htmlFor={fieldId} className="block font-bold text-[0.8125rem] text-ink">
-        Organization
-      </label>
-      <select
+      {/* Search and the whole list in one (the owner, 2026-11-28). */}
+      <OrganizationCombobox
         id={fieldId}
+        label="Organization"
+        yours={choices.filter((organization) => mine.has(organization.id))}
+        others={choices}
         value={chosen.id}
-        onChange={(e) => {
-          onChoose(e.target.value);
-        }}
+        onChange={onChoose}
         className="mt-1.5 min-h-[44px] w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 text-[0.9375rem] text-ink"
-      >
-        {choices.map((organization) => (
-          <option key={organization.id} value={organization.id}>
-            {organization.name}
-          </option>
-        ))}
-      </select>
+      />
     </div>
   );
 }

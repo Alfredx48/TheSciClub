@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AddressField } from '@/components/address-field';
 import { BackLink } from '@/components/back-link';
-import { OrganizationPicker } from '@/components/organization-picker';
+import { OrganizationCombobox } from '@/components/organization-combobox';
 import { SegmentPills } from '@/components/segment-pills';
 import { TwoWayToggle } from '@/components/two-way-toggle';
 import { useAccount } from '@/lib/account';
@@ -594,7 +594,9 @@ function EventForm({
 
         {/* ------------------------------------------------------ host */}
         {pickHost ? (
-          <OrganizationPicker
+          // Every organization listed for an administrator, and searchable
+          // (the owner, 2026-11-28).
+          <OrganizationCombobox
             id="event-host"
             label="Who is hosting it?"
             labelClassName={LABEL}
@@ -608,7 +610,7 @@ function EventForm({
                 set('state', stateOfHost(host) ?? draft.state);
               }
             }}
-            placeholder="Choose…"
+            placeholder="Choose or type to search"
             none="No organization — self or community hosted"
             noneValue={NO_ORGANIZATION}
             className={FIELD}
