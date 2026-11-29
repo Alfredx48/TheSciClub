@@ -23,6 +23,7 @@ import {
   saveEventSeries,
   saveMorePhotos,
   setEventAllDay,
+  setEventDays,
   setEventMeetingLink,
   setEventPostalCode,
   useEvents,
@@ -46,7 +47,9 @@ import { DescriptionEditor } from '@/routes/events/description-editor';
 import {
   ACCESS_DETAILS_MAX,
   CITY_MAX,
+  type DayHours,
   DESCRIPTION_MAX,
+  daysOf,
   describeRepeat,
   describeWhen,
   draftFromEvent,
@@ -55,6 +58,7 @@ import {
   HOST_NAME_MAX,
   halfAfter,
   hostOptions,
+  hoursOf,
   LOCATION_MAX,
   NO_ORGANIZATION,
   type RepeatChoice,
@@ -64,6 +68,7 @@ import {
   readTime,
   readWhen,
   repeatLabels,
+  shortDay,
   TITLE_MAX,
 } from '@/routes/events/event-draft';
 import { useMayChangeEvent } from '@/routes/events/may-change-event';
@@ -74,6 +79,7 @@ import {
   EVENT_FORMAT_LABELS,
   EVENT_FORMATS,
   type EventAudience,
+  type EventDay,
   type EventFormat,
   US_STATES,
 } from '@/types/domain';
@@ -190,6 +196,7 @@ export default function EventFormPage() {
       // (the owner, 2026-10-22).
       initialAudience={existing?.audience ?? 'club'}
       initialOpenToAsks={existing?.openToAsks === true}
+      initialDays={existing?.days ?? NO_DAYS}
       initialFailure={coverFailureFrom(location.state)}
       imported={
         existing && !existing.handAdded
@@ -265,6 +272,7 @@ function coverFailureFrom(state: unknown): string | null {
 const BOX =
   'min-h-[44px] rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 py-2.5 text-[0.9375rem] text-ink outline-none focus:border-emphasis';
 const FIELD = `mt-1.5 w-full ${BOX}`;
+const NO_DAYS: readonly EventDay[] = [];
 const LABEL = 'mt-4 block font-bold font-head text-[0.8125rem] text-ink';
 const HINT = 'mt-1 text-[0.71875rem] text-grey leading-[1.45]';
 
@@ -285,6 +293,7 @@ function EventForm({
   initialMore,
   initialAudience,
   initialOpenToAsks,
+  initialDays,
   initialFailure,
   imported,
   isAdmin,
@@ -315,6 +324,8 @@ function EventForm({
   initialAudience: EventAudience;
   /** Others can ask to join (20261128200000). */
   initialOpenToAsks: boolean;
+  /** Its days' own hours as saved (20261128220000); none runs straight through. */
+  initialDays: readonly EventDay[];
   /** A picture that did not go up when the event was saved, said on arrival. */
   initialFailure: string | null;
   isAdmin: boolean;
@@ -438,6 +449,8 @@ function EventForm({
   const chosenAudience = audience;
   const audienceChanged = isNew || !sameAudience(chosenAudience, initialChoice);
   const meetingChanged = reading.ok && reading.meetingUrl !== initial.meetingUrl.trim();
+  const daysChanged =
+    reading.ok && JSON.stringify(reading.days ?? []) !== JSON.stringify(initialDays);
   // An imported event's ZIP code is its calendar's.
   const postalChanged = !imported && reading.ok && reading.postalCode !== initial.postalCode.trim();
 
@@ -541,6 +554,17 @@ function EventForm({
           void navigate(`/events/${result.id}/edit`, {
             replace: true,
             state: { coverFailure: `The changes are saved. ${made.error}` },
+          });
+          return;
+        }
+      }
+      // Each day's hours after the dates are made, so a series' take them too.
+      if (!imported && daysChanged) {
+        const saved = await setEventDays(result.id, reading.days ?? []);
+        if (!saved.ok) {
+          void navigate(`/events/${result.id}/edit`, {
+            replace: true,
+            state: { coverFailure: `The event is saved. ${saved.error}` },
           });
           return;
         }
@@ -739,7 +763,32 @@ function EventForm({
           </>
         ) : null}
 
-        {draft.allDay ? null : (
+        {draft.multiDay && !draft.allDay ? (
+          <label className="mt-1 flex min-h-[44px] cursor-pointer items-center gap-2.5 font-bold text-[0.875rem] text-ink">
+            <input
+              type="checkbox"
+              checked={draft.ownHours}
+              onChange={(e) => {
+                set('ownHours', e.target.checked);
+              }}
+              className="h-5 w-5 flex-none accent-[var(--color-action)]"
+            />
+            Each day has its own hours
+          </label>
+        ) : null}
+
+        {draft.multiDay && !draft.allDay && draft.ownHours ? (
+          <DayHoursFields
+            draft={draft}
+            firstIso={dateReading.kind === 'date' ? dateReading.iso : null}
+            lastIso={endDateReading.kind === 'date' ? endDateReading.iso : null}
+            onChange={(dayHours) => {
+              set('dayHours', dayHours);
+            }}
+          />
+        ) : null}
+
+        {draft.allDay || (draft.multiDay && draft.ownHours) ? null : (
           <div className="mt-1 flex flex-wrap gap-2.5">
             <TimeField
               id="event-start"
@@ -1342,6 +1391,81 @@ function WhenLine({ draft, onFix }: { draft: EventDraft; onFix: (endTime: string
           ) : null}
         </div>
       ) : null}
+    </div>
+  );
+}
+
+/**
+ * Each day of a run its own start and end (the owner, 2026-11-28): Friday
+ * and Saturday 9 to 5, Sunday 10 to 2. Each day starts on the times above
+ * them, so only the days that differ are changed.
+ */
+function DayHoursFields({
+  draft,
+  firstIso,
+  lastIso,
+  onChange,
+}: {
+  draft: EventDraft;
+  firstIso: string | null;
+  lastIso: string | null;
+  onChange: (dayHours: DayHours[]) => void;
+}) {
+  if (!firstIso || !lastIso || lastIso <= firstIso) {
+    return <p className={HINT}>Choose the first and last day, then each day’s hours.</p>;
+  }
+  const days = daysOf(firstIso, lastIso);
+  const change = (index: number, which: keyof DayHours, text: string) => {
+    onChange(
+      days.map((_, at) => {
+        const hours = hoursOf(draft, at);
+        return at === index ? { ...hours, [which]: text } : hours;
+      }),
+    );
+  };
+  return (
+    <div className="mt-1">
+      {days.map((iso, index) => {
+        const hours = hoursOf(draft, index);
+        return (
+          <fieldset
+            key={iso}
+            className="mt-3 rounded-[14px] border border-line bg-paper px-3.5 pb-3"
+          >
+            <legend className="px-1 font-bold font-head text-[0.875rem] text-ink">
+              {shortDay(iso)}
+            </legend>
+            <div className="flex flex-wrap gap-2.5">
+              <TimeField
+                id={`event-day-${String(index)}-start`}
+                label="Starts"
+                labelClassName="mt-1 block font-bold font-head text-[0.8125rem] text-ink"
+                value={hours.start}
+                onChange={(text) => {
+                  change(index, 'start', text);
+                }}
+                placeholder="9"
+                describedBy="event-time-hint"
+                invalid={false}
+                className={FIELD}
+              />
+              <TimeField
+                id={`event-day-${String(index)}-end`}
+                label="Ends"
+                labelClassName="mt-1 block font-bold font-head text-[0.8125rem] text-ink"
+                value={hours.end}
+                onChange={(text) => {
+                  change(index, 'end', text);
+                }}
+                placeholder="5"
+                describedBy="event-time-hint"
+                invalid={false}
+                className={FIELD}
+              />
+            </div>
+          </fieldset>
+        );
+      })}
     </div>
   );
 }

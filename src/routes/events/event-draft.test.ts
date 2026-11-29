@@ -215,6 +215,45 @@ describe('when an event is', () => {
     expect(describeWhen(reading)).toBe('All day, Tue, Oct 20 to Thu, Oct 22: 3 days.');
   });
 
+  it('gives each day of a run its own hours, the event from the first start to the last end', () => {
+    const camp = draft({
+      date: { month: '12', day: '4', year: '2026' },
+      startTime: '9 am',
+      endTime: '5 pm',
+      multiDay: true,
+      endDate: { month: '12', day: '6', year: '2026' },
+      ownHours: true,
+      // Friday and Saturday take Starts and Ends; Sunday is typed.
+      dayHours: [
+        { start: '9 am', end: '5 pm' },
+        { start: '9 am', end: '5 pm' },
+        { start: '10 am', end: '2 pm' },
+      ],
+    });
+    expect(readWhen(camp, NOW)).toMatchObject({
+      ok: true,
+      startTime: '2026-12-04T17:00:00.000Z',
+      endTime: '2026-12-06T22:00:00.000Z',
+      days: [
+        { day: '2026-12-04', starts: '09:00', ends: '17:00' },
+        { day: '2026-12-05', starts: '09:00', ends: '17:00' },
+        { day: '2026-12-06', starts: '10:00', ends: '14:00' },
+      ],
+    });
+    expect(
+      readWhen(
+        {
+          ...camp,
+          dayHours: [
+            { start: '9 am', end: '5 pm' },
+            { start: '3 pm', end: '1 pm' },
+          ],
+        },
+        NOW,
+      ),
+    ).toMatchObject({ ok: false, problem: 'Sat, Dec 5: it has to end after it starts.' });
+  });
+
   it('will not repeat a date more often than it lasts', () => {
     const camp = draft({
       endTime: '5 pm',
@@ -254,6 +293,7 @@ describe('readDraft', () => {
       },
       repeat: null,
       allDay: false,
+      days: null,
       meetingUrl: '',
       postalCode: '',
     });

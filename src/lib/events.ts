@@ -12,6 +12,7 @@ import type {
   ClubEvent,
   EventAttendee,
   EventAudience,
+  EventDay,
   EventFormat,
   EventTag,
   RsvpStatus,
@@ -69,7 +70,7 @@ const LIST_COLUMNS =
  * Home or Events could draw (2026-10-22).
  */
 const EMBEDDED =
-  'event_tags(tag_id), event_rsvp_counts(going_count, interested_count), event_cohosts(organization_id)';
+  'event_tags(tag_id), event_rsvp_counts(going_count, interested_count), event_cohosts(organization_id), event_days(day, starts, ends)';
 
 /**
  * Reads that are the same for every viewer (the tag taxonomy, the calendar
@@ -143,6 +144,8 @@ interface EventRow {
   event_tags?: { tag_id: string }[] | null;
   event_rsvp_counts?: Omit<CountRow, 'event_id'>[] | null;
   event_cohosts?: { organization_id: string }[] | null;
+  /** Each day's own hours (20261128220000); times as "09:00:00". */
+  event_days?: { day: string; starts: string; ends: string }[] | null;
 }
 
 interface TagRow {
@@ -239,6 +242,13 @@ export function toEvents(inputs: EventJoinInputs): ClubEvent[] {
       organizationId: row.organization_id,
       hostName: row.host_name,
       cohostIds: (row.event_cohosts ?? []).map((c) => c.organization_id),
+      ...(row.event_days?.length
+        ? {
+            days: [...row.event_days]
+              .sort((a, b) => a.day.localeCompare(b.day))
+              .map((d) => ({ day: d.day, starts: d.starts.slice(0, 5), ends: d.ends.slice(0, 5) })),
+          }
+        : {}),
       handAdded: row.feed_id === null,
       seriesId: row.series_id,
       cancelled: Boolean(row.cancelled_at),
@@ -897,6 +907,30 @@ export async function setEventAllDay(
       event: eventId,
       all_day: allDay,
     });
+    if (error) return { ok: false, error: describeError(error, refusal) };
+    calendarChanged();
+    return { ok: true };
+  } catch (e) {
+    return { ok: false, error: describeThrown(e, refusal) };
+  }
+}
+
+/**
+ * Each day's own hours for a multi-day event (20261128220000), or none: this
+ * date and, in a series, the later ones. The event then runs from the first
+ * day's start to the last day's end.
+ */
+export async function setEventDays(
+  eventId: string,
+  days: EventDay[],
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const refusal = {
+    attempt: 'Each day’s hours were not saved.',
+    refused: 'You cannot change this event.',
+    missing: 'That event is not on the calendar any more.',
+  };
+  try {
+    const { error } = await getSupabase().rpc('set_event_days', { event: eventId, days });
     if (error) return { ok: false, error: describeError(error, refusal) };
     calendarChanged();
     return { ok: true };

@@ -4,7 +4,13 @@ import { cn } from '@/lib/utils';
 import { CancelledChip } from '@/routes/events/cancelled-chip';
 import { EventCover } from '@/routes/events/event-cover';
 import { isOnline } from '@/routes/events/filters';
-import { dateTileParts, rsvpReachesHost, shortWeekday, timeRange } from '@/routes/events/format';
+import {
+  clockOf,
+  dateTileParts,
+  rsvpReachesHost,
+  shortWeekday,
+  timeRange,
+} from '@/routes/events/format';
 import { GoingCount } from '@/routes/events/going-count';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { OutOfStateMark } from '@/routes/events/out-of-state';
@@ -163,7 +169,12 @@ export function EventCard({
   // printed its city twice, a line apart. "Where" is one line now, and the
   // host has this one to itself.
   const metaLine = organization?.name ?? event.hostName;
-  const whenLine = timeRange(event.startTime, event.endTime, event.timezone, event.allDay);
+  // Each day its own hours (20261128220000): the first day's, and how many.
+  const firstDay = event.days?.[0];
+  const whenLine =
+    firstDay && event.days
+      ? `${clockOf(firstDay.starts)} – ${clockOf(firstDay.ends)} · ${String(event.days.length)} days`
+      : timeRange(event.startTime, event.endTime, event.timezone, event.allDay);
   const whereLine = placeLine(event);
   const registerHref = safeHref(event.registrationUrl);
   // In a message, the card's sentence or else the start of the description,
