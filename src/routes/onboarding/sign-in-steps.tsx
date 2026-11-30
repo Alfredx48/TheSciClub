@@ -251,8 +251,6 @@ export interface PhoneWay {
   phone: string;
   setPhone: (phone: string) => void;
   onSend: () => void;
-  /** Focus in the number box pauses the passkey suggestion, so the phone can offer its own number. */
-  onFocusChange?: (focused: boolean) => void;
 }
 
 const PHONE_FORM = 'signin-phone-form';
@@ -301,20 +299,6 @@ function PhoneWayIn({
         autoComplete="tel"
         placeholder="(408) 555-0112"
         value={way.phone}
-        // Paused at the touch, before the focus: iOS picks the keyboard's
-        // suggestion as the box takes focus, and a request stopped only then
-        // still showed on the first tap; only a return to the app brought the
-        // phone's own number (the owner, 2026-11-30). A touch that does not
-        // end in focus (a scroll) lets it go again.
-        onPointerDown={(e) => {
-          const box = e.currentTarget;
-          way.onFocusChange?.(true);
-          setTimeout(() => {
-            if (document.activeElement !== box) way.onFocusChange?.(false);
-          }, 1000);
-        }}
-        onFocus={() => way.onFocusChange?.(true)}
-        onBlur={() => way.onFocusChange?.(false)}
         onChange={(e) => {
           way.setPhone(formatPhoneInput(e.target.value));
         }}

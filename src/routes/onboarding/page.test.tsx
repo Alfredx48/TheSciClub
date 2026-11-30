@@ -1862,7 +1862,7 @@ describe('Google, Apple and passkeys', () => {
 
     it('are offered in the email box instead of a button, where the browser can', async () => {
       vi.stubEnv('VITE_PASSKEYS', '1');
-      vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+      window.localStorage.setItem('club:passkey-here', '1');
       Object.defineProperty(window, 'PublicKeyCredential', {
         value: Object.assign(() => undefined, {
           isConditionalMediationAvailable: () => Promise.resolve(true),
@@ -1879,16 +1879,26 @@ describe('Google, Apple and passkeys', () => {
         },
         configurable: true,
       });
-      const { unmount } = renderJoin();
+      const first = renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
       await waitFor(() => {
         expect(asked).toHaveLength(1);
       });
       expect(asked[0]?.mediation).toBe('conditional');
       expect(screen.queryByRole('button', { name: /passkey/i })).toBeNull();
-      // The owner, 2026-11-30: on an iPhone the pending request put the
-      // passkey over the number box, hiding the phone's own number. Focus
-      // there pauses it; leaving the box asks again.
+      // Leaving the screen stops the quiet request.
+      first.unmount();
+      expect(asked[0]?.signal?.aborted).toBe(true);
+
+      // The owner, 2026-11-30: with the number box on the screen, the phone's
+      // own number comes first. A pending request put the passkey over it on
+      // an iPhone, even paused at the touch or the focus, so there is none:
+      // the button stands in.
+      vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+      renderJoin();
+      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      expect(await screen.findByRole('button', { name: 'Sign in with a passkey' })).toBeVisible();
+      expect(asked).toHaveLength(1);
       const number = screen.getByLabelText('Mobile number');
       // And it sits in no form with a password, where iOS offered the saved
       // email login over the phone's own number.
@@ -1897,20 +1907,6 @@ describe('Google, Apple and passkeys', () => {
       expect(Array.from(own?.elements ?? []).map((e) => (e as HTMLInputElement).type)).toEqual([
         'tel',
       ]);
-      // Stopped at the touch, before the focus: stopped only at the focus,
-      // the first tap still showed the passkey.
-      fireEvent.pointerDown(number);
-      expect(asked[0]?.signal?.aborted).toBe(true);
-      await userEvent.click(number);
-      await new Promise((resolve) => setTimeout(resolve, 50));
-      expect(asked).toHaveLength(1);
-      number.blur();
-      await waitFor(() => {
-        expect(asked).toHaveLength(2);
-      });
-      // Leaving the screen stops the quiet request.
-      unmount();
-      expect(asked[1]?.signal?.aborted).toBe(true);
       Reflect.deleteProperty(navigator, 'credentials');
     });
 
