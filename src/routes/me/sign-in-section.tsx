@@ -117,7 +117,7 @@ export function SignInSection({
           {phoneSignInEnabled() && details ? (
             <SignInPhoneCard details={details} reload={reload} userId={userId} />
           ) : null}
-          <PhoneCard userId={userId} />
+          <PhoneCard userId={userId} signInPhone={details?.signInPhone?.number ?? null} />
           {userId ? (
             <TextMessages userId={userId} signInPhone={details?.signInPhone?.number ?? null} />
           ) : null}
@@ -445,7 +445,14 @@ function PasskeysCard() {
 
 /* ------------------------------------------------------------------ phone */
 
-function PhoneCard({ userId }: { userId: string | null }) {
+function PhoneCard({
+  userId,
+  signInPhone = null,
+}: {
+  userId: string | null;
+  /** The number the account signs in with: it starts an empty box (the owner, 2026-11-30). */
+  signInPhone?: string | null;
+}) {
   const announce = useAnnounce();
   const fieldId = useId();
   const { phone, error: loadError, save } = useOwnPhone(userId);
@@ -528,7 +535,8 @@ function PhoneCard({ userId }: { userId: string | null }) {
           <button
             type="button"
             onClick={() => {
-              setTyped(phone ? formatPhoneInput(phone) : '');
+              const start = phone ?? signInPhone;
+              setTyped(start ? formatPhoneInput(start) : '');
               setEditing(true);
             }}
             className={CARD_BUTTON}
