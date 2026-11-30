@@ -237,8 +237,8 @@ export default function TermsPage() {
         <P>
           <b>A phone number is optional.</b> If you add one, it is only so the host of an event you
           RSVP to can reach you about that event. It is never used to sign you in, and the club does
-          not text it: texts go only to a number you give for them (see Text messages). How we
-          handle it is in the{' '}
+          not text it unless you also tick the box for texts (see Text messages). How we handle it
+          is in the{' '}
           <Link to="/privacy" className="font-semibold text-emphasis underline">
             Privacy Policy
           </Link>
@@ -258,9 +258,10 @@ export default function TermsPage() {
             profile or connect with members, and notifications of new messages.
           </li>
           <li>
-            <b>Only if you say yes.</b> You ask for texts on Me → Settings by giving a mobile number
-            and ticking the box. Saying yes is not required to be a member, and the club never texts
-            a number you did not give for texts.
+            <b>Only if you say yes.</b> You ask for texts by giving a mobile number and ticking the
+            box yourself, either while joining, on the optional phone-number step, or later on Me →
+            Settings → Text messages. Saying yes is not required to be a member, and the club never
+            texts a number you did not give for texts.
           </li>
           <li>
             <b>How often:</b> message frequency varies.

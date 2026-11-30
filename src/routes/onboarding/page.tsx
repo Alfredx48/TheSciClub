@@ -1112,7 +1112,7 @@ export default function OnboardingPage() {
           {step === 'phone' ? (
             <LinkButton
               onClick={() => {
-                set({ phone: '' });
+                set({ phone: '', smsConsent: false });
                 setStep('photo');
               }}
             >

@@ -13,7 +13,7 @@ import { SmsOptInForm } from '@/routes/me/text-messages';
  */
 export default function TextMessagesPage() {
   return (
-    <LegalPage title="Text messages" updated="November 29, 2026">
+    <LegalPage title="Text messages" updated="November 30, 2026">
       <Section title="What they are">
         <P>
           {SMS_PROGRAM} come from The SCI Club, a private community for adults living with spinal
@@ -25,10 +25,12 @@ export default function TextMessagesPage() {
 
       <Section title="How members say yes">
         <P>
-          After signing in, a member opens Me → Settings, presses Get texts under Text messages, and
-          sees this form. They type their mobile number and tick the box themselves; it is never
-          ticked for them, and Text me stays off until they do. Saying yes is not required to be a
-          member. We keep the number, the time and the words they agreed to.
+          Members can say yes in two places. While joining, the optional phone-number step has a
+          separate box with the same words. Later, a member opens Me → Settings, presses Get texts
+          under Text messages, and sees this form. Either way they type their mobile number and tick
+          the box themselves; it is never ticked for them, and Text me stays off until they do.
+          Saying yes is not required to be a member. We keep the number, the time and the words they
+          agreed to.
         </P>
         <figure className="my-4 rounded-[17px] border border-line bg-paper p-3.5">
           <figcaption className="sr-only">The form on Me → Settings, as members see it</figcaption>

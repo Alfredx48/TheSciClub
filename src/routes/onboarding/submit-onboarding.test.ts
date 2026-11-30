@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { SMS_CONSENT } from '@/lib/sms-consent';
 import type { OnboardingData } from '@/routes/onboarding/types';
 import { INITIAL_ONBOARDING_DATA } from '@/routes/onboarding/types';
 
@@ -16,6 +17,10 @@ const db = vi.hoisted(() => ({
   uploadError: null as { name: string; message: string; code?: string } | null,
   uploads: [] as string[],
   inserts: [] as Record<string, unknown>[],
+  /** Every write in order, so an RPC after the insert can be told apart. */
+  writes: [] as string[],
+  rpcs: [] as { fn: string; args: unknown }[],
+  rpcError: null as { message: string } | null,
 }));
 
 vi.mock('@/lib/image', () => ({
@@ -44,9 +49,15 @@ vi.mock('@/lib/supabase', () => ({
     from: () => ({
       insert: (row: Record<string, unknown>) => {
         db.inserts.push(row);
+        db.writes.push('insert');
         return Promise.resolve({ error: db.insertError });
       },
     }),
+    rpc: (fn: string, args: unknown) => {
+      db.rpcs.push({ fn, args });
+      db.writes.push(fn);
+      return Promise.resolve({ error: db.rpcError });
+    },
   }),
 }));
 
@@ -66,6 +77,9 @@ beforeEach(() => {
   db.uploadError = null;
   db.uploads = [];
   db.inserts = [];
+  db.writes = [];
+  db.rpcs = [];
+  db.rpcError = null;
 });
 
 describe('submitOnboarding and the photograph', () => {
@@ -214,5 +228,32 @@ describe('submitOnboarding and the photograph', () => {
     expect(result).toEqual({ ok: true });
     expect(db.uploads).toEqual([]);
     expect(db.inserts[0]?.photo_path).toBeNull();
+  });
+});
+
+// Carriers' rule: texts only to somebody who ticked the box themselves.
+describe('submitOnboarding and the texts box', () => {
+  it('records a yes to texts only when ticked, with a complete number, after the row', async () => {
+    await submitOnboarding(data({ phone: '(408) 555-0112' }));
+    await submitOnboarding(data({ phone: '408555', smsConsent: true }));
+    await submitOnboarding(data({ phone: '', smsConsent: true }));
+    expect(db.rpcs).toEqual([]);
+
+    await submitOnboarding(data({ phone: '(408) 555-0112', smsConsent: true }));
+    expect(db.rpcs).toEqual([
+      { fn: 'sms_opt_in', args: { p_phone: '+14085550112', p_consent_text: SMS_CONSENT } },
+    ]);
+    expect(db.writes.slice(-2)).toEqual(['insert', 'sms_opt_in']);
+
+    // No member row, no yes; and a refused yes never stops joining.
+    db.rpcs = [];
+    db.insertError = { message: 'refused' };
+    await submitOnboarding(data({ phone: '(408) 555-0112', smsConsent: true }));
+    expect(db.rpcs).toEqual([]);
+    db.insertError = null;
+    db.rpcError = { message: 'Only a member can ask for texts.' };
+    expect(await submitOnboarding(data({ phone: '(408) 555-0112', smsConsent: true }))).toEqual({
+      ok: true,
+    });
   });
 });
