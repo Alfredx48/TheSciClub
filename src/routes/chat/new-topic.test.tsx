@@ -137,6 +137,7 @@ describe('asking, from a room', () => {
     db.organizationIds.add('org-1');
     const user = userEvent.setup();
     renderPage();
+    await user.click(screen.getByRole('button', { name: /Posting as/ }));
     const identity = screen.getByRole('group', { name: 'Post as' });
     expect(within(identity).getByRole('radio', { name: /Your profile/ })).toBeChecked();
     expect(within(identity).queryByRole('radio', { name: /Another organization/ })).toBeNull();
