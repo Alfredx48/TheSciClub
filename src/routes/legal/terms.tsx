@@ -255,7 +255,8 @@ export default function TermsPage() {
           </li>
           <li>
             <b>What we text:</b> reminders for events you are going to, reminders to finish your
-            profile or connect with members, and notifications of new messages.
+            profile, and notifications about your account, such as new messages, introductions to
+            other members and unread notifications.
           </li>
           <li>
             <b>Only if you say yes.</b> You ask for texts by giving a mobile number and ticking the
