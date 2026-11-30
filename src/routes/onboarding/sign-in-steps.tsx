@@ -1,5 +1,6 @@
 import { ChevronDown, KeyRound } from 'lucide-react';
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { BrowserSignInButton } from '@/components/browser-sign-in-button';
 import { GoogleButton } from '@/components/google-button';
@@ -254,6 +255,8 @@ export interface PhoneWay {
   onFocusChange?: (focused: boolean) => void;
 }
 
+const PHONE_FORM = 'signin-phone-form';
+
 /**
  * The number and its button, above every other way in (the owner,
  * 2026-10-13). Its own button, not the footer's, which is the email's. The
@@ -271,11 +274,28 @@ function PhoneWayIn({
   const ready = isCompletePhone(way.phone);
   return (
     <div className="mt-4">
+      {/* The number box belongs to a form of its own (form=), outside the
+          screen's form: inside it, iOS offers the saved email password over
+          the phone's own number (the owner, 2026-11-30). Forms cannot nest,
+          so this one sits on the body. */}
+      {createPortal(
+        <form
+          id={PHONE_FORM}
+          aria-hidden="true"
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (ready && !busy) way.onSend();
+          }}
+        />,
+        document.body,
+      )}
       <label htmlFor="signin-phone" className="block font-bold text-[0.8125rem] text-ink">
         Mobile number
       </label>
       <Field
         id="signin-phone"
+        form={PHONE_FORM}
+        name="tel"
         type="tel"
         inputMode="tel"
         autoComplete="tel"
@@ -285,12 +305,6 @@ function PhoneWayIn({
         onBlur={() => way.onFocusChange?.(false)}
         onChange={(e) => {
           way.setPhone(formatPhoneInput(e.target.value));
-        }}
-        onKeyDown={(e) => {
-          // Enter sends the code, not the email form the footer submits.
-          if (e.key !== 'Enter') return;
-          e.preventDefault();
-          if (ready && !busy) way.onSend();
         }}
       />
       <button
