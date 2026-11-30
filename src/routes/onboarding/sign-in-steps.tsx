@@ -252,7 +252,7 @@ export interface PhoneWay {
   onSend: () => void;
 }
 
-const NO_FORM = 'signin-phone-no-form';
+const NO_FORM = 'mobile-none';
 
 /**
  * The number and its button, above every other way in (the owner,
@@ -271,11 +271,15 @@ function PhoneWayIn({
   const ready = isCompletePhone(way.phone);
   return (
     <div className="mt-4">
-      <label htmlFor="signin-phone" className="block font-bold text-[0.8125rem] text-ink">
+      <label htmlFor="mobile" className="block font-bold text-[0.8125rem] text-ink">
         Mobile number
       </label>
+      {/* No "signin" in its id or name: with it, Safari on an iPhone took the
+          box for a login's user name and offered the saved email or passkey
+          over the phone's own number. A trial of four ways on the test site
+          showed that word was it (the owner, 2026-11-30). */}
       <Field
-        id="signin-phone"
+        id="mobile"
         // In no form at all: an id that names nothing. Inside the screen's
         // form, iOS offered the saved email password; in a form of its own,
         // it took the box for the user name of a username-first login and
@@ -287,7 +291,7 @@ function PhoneWayIn({
           e.preventDefault();
           if (ready && !busy) way.onSend();
         }}
-        name="tel"
+        name="mobile"
         type="tel"
         inputMode="tel"
         autoComplete="tel"

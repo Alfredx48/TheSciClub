@@ -1912,6 +1912,9 @@ describe('Google, Apple and passkeys', () => {
       // password over the phone's own number, and in one of its own, the
       // saved email as a user name.
       expect((number as HTMLInputElement).form).toBeNull();
+      // Nor "signin" in its id or name, which had Safari take it for a
+      // login's user name; without it, the number came first.
+      expect(`${number.id} ${number.getAttribute('name')}`).not.toMatch(/sign.?in|log.?in/i);
       Reflect.deleteProperty(navigator, 'credentials');
     });
 
