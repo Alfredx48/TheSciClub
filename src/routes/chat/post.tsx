@@ -82,6 +82,7 @@ export function Post({
   flash = false,
   hideBody = false,
   opening = false,
+  organizationName,
   photosFirst = false,
   place,
   composer,
@@ -161,6 +162,7 @@ export function Post({
    * not as a card that reads like an answer. The header names who started it.
    */
   opening?: boolean;
+  organizationName?: string | undefined;
   /** One of the topic's first photographs: loaded at once, not as it is scrolled near. */
   photosFirst?: boolean;
   /** The replies, as `<Post nested>` elements. */
@@ -172,11 +174,9 @@ export function Post({
   const hidden = replies > 0 && hiddenAt === replies;
   const repliesId = `replies-${post.id}`;
   const anonymous = post.anonymous === true;
-  const name = anonymous
-    ? anonymousName(post.byAsker)
-    : author
-      ? author.displayName
-      : 'a deleted member';
+  const name =
+    organizationName ??
+    (anonymous ? anonymousName(post.byAsker) : author ? author.displayName : 'a deleted member');
   const note = anonymous ? anonymousNote(writer) : null;
   // The club's own event or topic draws its own card (club-link-card.tsx).
   const clubLink = post.removedAt ? null : firstClubLink(post.body);
@@ -365,16 +365,12 @@ export function Post({
           text={post.body}
           photos={post.attachments}
           eager={photosFirst ? 'first' : undefined}
-          from={anonymous ? name : (author?.displayName ?? 'a deleted member')}
+          from={name}
           className={POST_TEXT}
         />
       ) : null}
       {below.length > 0 ? (
-        <AttachmentGrid
-          paths={below}
-          from={anonymous ? name : (author?.displayName ?? 'a deleted member')}
-          eager={photosFirst ? 'first' : undefined}
-        />
+        <AttachmentGrid paths={below} from={name} eager={photosFirst ? 'first' : undefined} />
       ) : null}
       {clubLink ? (
         <ClubLinkCard link={clubLink} />

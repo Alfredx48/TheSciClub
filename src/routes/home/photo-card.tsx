@@ -21,6 +21,7 @@ import { AttachmentGrid } from '@/routes/chat/attachment-grid';
 import { PostLikes } from '@/routes/chat/like-button';
 import { LinkPreviewCard } from '@/routes/chat/link-preview-card';
 import { ViewCount } from '@/routes/chat/view-count';
+import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { byline, type CardLikes, RoomTag } from '@/routes/home/topic-card';
 
 /**
@@ -67,15 +68,21 @@ export function PhotoCard({
       : topic.opening
         ? { anonymous: topic.opening.anonymous === true, byAsker: false }
         : (found ?? null);
-  const name = byline(topic.authorId, author, anonymity);
   // Read here is read: a view, as opening the topic is (home-views.ts).
   const seenRef = useSeenOnHome(topic.opening?.id);
-  const { organizations } = useOrganizations(topic.title.includes('@'));
+  const organizationId = topic.opening?.organizationAuthorId;
+  const { organizations } = useOrganizations(Boolean(organizationId) || topic.title.includes('@'));
+  const organization = organizations.find(({ id }) => id === organizationId);
+  const name = organizationId
+    ? (organization?.name ?? 'Organization')
+    : byline(topic.authorId, author, anonymity);
 
   return (
     <article ref={seenRef} className="relative rounded-[17px] border border-line bg-paper p-3.5">
       <div className="flex items-center gap-3">
-        {anonymity?.anonymous ? (
+        {organizationId ? (
+          <OrganizationBadge organization={organization ?? null} hostName="Organization" />
+        ) : anonymity?.anonymous ? (
           <AnonymousAvatarLink state={linkState} />
         ) : (
           <AvatarLink
@@ -98,7 +105,15 @@ export function PhotoCard({
         )}
         <span className="min-w-0 flex-1">
           <span className="block font-extrabold font-head text-[0.90625rem] text-ink">
-            {author?.hasProfile ? (
+            {organizationId ? (
+              <Link
+                to={`/events/organizations/${organizationId}`}
+                state={linkState}
+                className="relative z-[1] underline-offset-2 hover:underline"
+              >
+                {name}
+              </Link>
+            ) : author?.hasProfile ? (
               <Link
                 to={`/peers/${author.id}`}
                 state={linkState}
@@ -112,7 +127,7 @@ export function PhotoCard({
             )}
           </span>
           <span className="block text-[0.78125rem] text-grey">
-            {author?.level ? (
+            {!organizationId && author?.level ? (
               <>
                 <LevelHighlight
                   level={author.level}

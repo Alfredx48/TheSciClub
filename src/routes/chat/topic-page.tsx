@@ -58,6 +58,7 @@ import { usePostViews } from '@/lib/chat/views';
 import { describeThrown } from '@/lib/describe-error';
 import { useHoldScroll } from '@/lib/hold-scroll';
 import { photoPaths } from '@/lib/markdown';
+import { useOrganizations } from '@/lib/organizations';
 import { backFromTopic } from '@/routes/chat/back';
 import { ChatBreadcrumb } from '@/routes/chat/breadcrumb';
 import { FlagSheet } from '@/routes/chat/flag-sheet';
@@ -68,6 +69,7 @@ import { Post } from '@/routes/chat/post';
 import { ReactionBar } from '@/routes/chat/reaction-bar';
 import { ReportSheet } from '@/routes/chat/report-sheet';
 import { SharePostButton } from '@/routes/chat/share-post';
+import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { BlockMemberSheet } from '@/routes/peers/block-sheet';
 
 /** How many of the first photographs load at once. */
@@ -228,6 +230,9 @@ export default function TopicPage() {
   const [blocking, setBlocking] = useState<{ id: string; name: string } | null>(null);
   const [blockedCount, setBlockedCount] = useState(0);
   const heading = useRef<HTMLHeadingElement | null>(null);
+  const organizationId = posts[0]?.organizationAuthorId;
+  const { organizations } = useOrganizations(Boolean(organizationId));
+  const organization = organizations.find(({ id }) => id === organizationId);
   // What the reader sees and counts: removed posts are left out, and the
   // rest are filed under the post they answer. See the header.
   const threads = useMemo(
@@ -536,7 +541,7 @@ export default function TopicPage() {
     );
   }
 
-  const starter = topic.authorId ? authors.get(topic.authorId) : null;
+  const starter = !organizationId && topic.authorId ? authors.get(topic.authorId) : null;
   /** Whoever wrote it: its author, or an anonymous writer the reader may know. */
   const writerOf = (post: ChatPost) => post.authorId ?? writers.get(post.id)?.memberId ?? null;
   // An anonymous topic's opening post is anonymous too.
@@ -766,6 +771,9 @@ export default function TopicPage() {
         flash={flashId === thread.post.id}
         hideBody={onlyTitle}
         opening={first}
+        organizationName={
+          first && organizationId ? (organization?.name ?? 'Organization') : undefined
+        }
         answers={first && isQuestion}
         repeatsTitle={first && thread.post.body.trim() === topicTitle}
       >
@@ -817,7 +825,9 @@ export default function TopicPage() {
               linked name, so this line was the only trace of the asker. The
               name links as a post's does: only to a profile Peers will show. */}
             <p className="mt-1.5 flex items-center gap-2 text-[0.78125rem] text-grey leading-[1.45]">
-              {anonymousTopic ? (
+              {organizationId ? (
+                <OrganizationBadge organization={organization ?? null} hostName="Organization" />
+              ) : anonymousTopic ? (
                 <AnonymousAvatarLink className="h-[1.75rem] w-[1.75rem] rounded-[9px]" />
               ) : (
                 <AvatarLink memberId={starter?.id} hasProfile={starter?.hasProfile}>
@@ -836,7 +846,14 @@ export default function TopicPage() {
               )}
               <span className="min-w-0">
                 {counts ? `${counts} · started by ` : 'Started by '}
-                {anonymousTopic ? (
+                {organizationId ? (
+                  <Link
+                    to={`/events/organizations/${organizationId}`}
+                    className="font-semibold text-ink2 underline-offset-2 hover:underline"
+                  >
+                    {organization?.name ?? 'Organization'}
+                  </Link>
+                ) : anonymousTopic ? (
                   <Link
                     to={ANONYMOUS_PAGE}
                     className="font-semibold text-ink2 underline-offset-2 hover:underline"

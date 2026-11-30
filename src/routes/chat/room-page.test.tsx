@@ -29,6 +29,7 @@ const db = vi.hoisted(() => ({
 
 vi.mock('@/lib/chat/opening-posts', () => ({
   useTopicOpeningPosts: (ids: readonly string[]) => ({
+    organizationByTopic: new Map(),
     byTopic: new Map(ids.map((id) => [id, `${id}-post`])),
     reload: () => undefined,
   }),

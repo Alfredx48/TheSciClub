@@ -15,6 +15,7 @@ import { useChatRooms, useRoomStats } from '@/lib/chat/rooms';
 import { sortTopics, useRoomTopics } from '@/lib/chat/topics';
 import { ROOM_SORTS, type RoomCategory, type RoomSort } from '@/lib/chat/types';
 import { useMinute } from '@/lib/chat/use-minute';
+import { useOrganizations } from '@/lib/organizations';
 import { useCoalesced } from '@/lib/use-coalesced';
 import { ChatBreadcrumb } from '@/routes/chat/breadcrumb';
 import { ListingGrid } from '@/routes/chat/listing-grid';
@@ -97,9 +98,12 @@ export default function RoomPage() {
     showMore,
   } = useRoomTopics(roomId, sort === 'top');
   const { stats, reload: reloadStats } = useRoomStats(roomId);
-  const { byTopic: openingPosts, reload: reloadOpeners } = useTopicOpeningPosts(
-    topics.map((topic) => topic.id),
-  );
+  const {
+    byTopic: openingPosts,
+    organizationByTopic,
+    reload: reloadOpeners,
+  } = useTopicOpeningPosts(topics.map((topic) => topic.id));
+  const { byId: organizations } = useOrganizations(organizationByTopic.size > 0);
   const likes = usePostLikes([...openingPosts.values()].filter((id): id is string => id !== null));
 
   // Watching chat_topics catches both halves of what this screen shows: a new
@@ -336,11 +340,14 @@ export default function RoomPage() {
             ) : (
               sorted.map((topic) => {
                 const postId = openingPosts.get(topic.id);
+                const organizationId = organizationByTopic.get(topic.id);
                 return (
                   <TopicRow
                     key={topic.id}
                     topic={topic}
                     authors={authors}
+                    organizationId={organizationId}
+                    organization={organizationId ? organizations.get(organizationId) : undefined}
                     place={topic.authorId ? places.get(topic.authorId) : undefined}
                     likes={
                       postId

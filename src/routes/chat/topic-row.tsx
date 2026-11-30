@@ -4,7 +4,9 @@ import { chatTime } from '@/lib/chat/time';
 import type { ChatAuthor, ChatTopic } from '@/lib/chat/types';
 import { useMinute } from '@/lib/chat/use-minute';
 import { PostLikes } from '@/routes/chat/like-button';
+import { OrganizationBadge } from '@/routes/events/organization-badge';
 import type { CardLikes } from '@/routes/home/topic-card';
+import type { Organization } from '@/types/domain';
 
 /**
  * One topic in a room's list, from the mock's `topicRow()`.
@@ -21,17 +23,23 @@ import type { CardLikes } from '@/routes/home/topic-card';
 export function TopicRow({
   topic,
   authors,
+  organizationId,
+  organization,
   likes,
   place,
 }: {
   topic: ChatTopic;
   authors: Map<string, ChatAuthor>;
+  organizationId?: string | undefined;
+  organization?: Organization | undefined;
   likes?: CardLikes | undefined;
   /** Where whoever started it is, in Classifieds (author-places.ts). */
   place?: string | undefined;
 }) {
   useMinute();
-  const faces = topic.participantIds.slice(0, 4);
+  const faces = topic.participantIds
+    .filter((id) => !organizationId || id !== topic.authorId)
+    .slice(0, organizationId ? 3 : 4);
 
   return (
     <article className="relative mb-2.5 block rounded-[15px] border border-line bg-paper px-3.5 py-[13px]">
@@ -58,6 +66,7 @@ export function TopicRow({
             asking" at a glance and nothing else; their initials read as a run
             of stray letters in the middle of the row's label. */}
         <span aria-hidden="true" className="flex flex-none">
+          {organization ? <OrganizationBadge organization={organization} /> : null}
           {faces.map((id, index) => {
             const author = authors.get(id);
             return (
@@ -79,6 +88,11 @@ export function TopicRow({
         </span>
 
         <span className="flex flex-wrap items-baseline gap-x-1 text-[0.775rem] text-grey">
+          {organizationId ? (
+            <span className="mr-2 font-semibold text-ink2">
+              {organization?.name ?? 'Organization'}
+            </span>
+          ) : null}
           {topic.replyCount > 0 ? (
             <>
               <b className="font-extrabold font-head text-[0.8375rem] text-emphasis">

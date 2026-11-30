@@ -90,10 +90,11 @@ export interface PostRow {
   link_preview: unknown;
   anonymous?: boolean;
   by_asker?: boolean;
+  organization_author_id?: string | null;
 }
 
 export const POST_COLUMNS =
-  'id, topic_id, author_id, body, attachments, created_at, removed_at, removed_by_admin, edited_at, reply_to, link_preview, anonymous, by_asker';
+  'id, topic_id, author_id, body, attachments, created_at, removed_at, removed_by_admin, edited_at, reply_to, link_preview, anonymous, by_asker, organization_author_id';
 
 export function toPost(row: PostRow): ChatPost {
   return {
@@ -110,6 +111,7 @@ export function toPost(row: PostRow): ChatPost {
     linkPreview: toLinkPreview(row.link_preview),
     anonymous: row.anonymous === true,
     byAsker: row.by_asker === true,
+    ...(row.organization_author_id ? { organizationAuthorId: row.organization_author_id } : {}),
   };
 }
 
@@ -648,14 +650,20 @@ export async function createTopic(
   question = false,
   /** Naming nobody (20261120100000): its own function, so a named topic is the same call. */
   anonymous = false,
+  organizationAuthorId?: string,
 ): Promise<ChatWriteResult<string>> {
   const { data, error } = (await getSupabase().rpc(
-    anonymous ? 'chat_create_topic_anonymously' : 'chat_create_topic',
+    organizationAuthorId
+      ? 'chat_create_topic_as_organization'
+      : anonymous
+        ? 'chat_create_topic_anonymously'
+        : 'chat_create_topic',
     {
       room: roomId,
       title,
       body,
       attachments,
+      ...(organizationAuthorId ? { organization: organizationAuthorId } : {}),
       // Only when true, so an ordinary topic is the same call it always was.
       ...(question ? { question: true } : {}),
     },

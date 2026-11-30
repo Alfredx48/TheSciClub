@@ -230,6 +230,7 @@ export interface ChatPost {
   anonymous?: boolean;
   /** Anonymous, by whoever asked the anonymous question it is under. */
   byAsker?: boolean;
+  organizationAuthorId?: string;
 }
 
 /**

@@ -25,6 +25,7 @@ import { ROOM_ICON_COLOUR } from '@/routes/chat/continue-in-room';
 import { PostLikes } from '@/routes/chat/like-button';
 import { LinkPreviewCard } from '@/routes/chat/link-preview-card';
 import { ViewCount } from '@/routes/chat/view-count';
+import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { AnswerBox } from '@/routes/home/answer-box';
 
 /**
@@ -69,7 +70,9 @@ export function TopicCard({
   const eventLink = clubLink?.kind === 'event' ? clubLink : null;
   // Read here is read: a view, as opening the topic is (home-views.ts).
   const seenRef = useSeenOnHome(topic.opening?.id);
-  const { organizations } = useOrganizations(topic.title.includes('@'));
+  const organizationId = topic.opening?.organizationAuthorId;
+  const { organizations } = useOrganizations(Boolean(organizationId) || topic.title.includes('@'));
+  const organization = organizations.find(({ id }) => id === organizationId);
   const mentioned = splitMentions(topic.title, organizations).some((part) => part.kind !== 'text');
   // No author: anonymous, or a member who has left (20261120100000).
   // Home's posts carry the flag; asked for only when the opening post did not come.
@@ -148,7 +151,9 @@ export function TopicCard({
           and shape as the first reply's below so the two read as a pair. */}
       <p className="mt-2 flex items-center gap-[9px] text-[0.8125rem] text-ink2 leading-[1.42]">
         {/* Above the title's stretched link, so a tap on it opens their profile. */}
-        {asking?.anonymous ? (
+        {organizationId ? (
+          <OrganizationBadge organization={organization ?? null} hostName="Organization" />
+        ) : asking?.anonymous ? (
           <AnonymousAvatarLink
             className="h-[1.75rem] w-[1.75rem] rounded-[9px]"
             state={linkState}
@@ -174,13 +179,23 @@ export function TopicCard({
           </AvatarLink>
         )}
         <span className="min-w-0">
-          <BylineName
-            authorId={topic.authorId}
-            author={starter}
-            anonymity={asking}
-            linkState={linkState}
-          />
-          {starter?.level ? (
+          {organizationId ? (
+            <Link
+              to={`/events/organizations/${organizationId}`}
+              state={linkState}
+              className="relative z-[1] font-semibold underline-offset-2 hover:underline"
+            >
+              {organization?.name ?? 'Organization'}
+            </Link>
+          ) : (
+            <BylineName
+              authorId={topic.authorId}
+              author={starter}
+              anonymity={asking}
+              linkState={linkState}
+            />
+          )}
+          {!organizationId && starter?.level ? (
             <>
               {' · '}
               <LevelHighlight
