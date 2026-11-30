@@ -1861,6 +1861,7 @@ describe('Google, Apple and passkeys', () => {
 
     it('are offered in the email box instead of a button, where the browser can', async () => {
       vi.stubEnv('VITE_PASSKEYS', '1');
+      vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
       Object.defineProperty(window, 'PublicKeyCredential', {
         value: Object.assign(() => undefined, {
           isConditionalMediationAvailable: () => Promise.resolve(true),
@@ -1884,9 +1885,21 @@ describe('Google, Apple and passkeys', () => {
       });
       expect(asked[0]?.mediation).toBe('conditional');
       expect(screen.queryByRole('button', { name: /passkey/i })).toBeNull();
+      // The owner, 2026-11-30: on an iPhone the pending request put the
+      // passkey over the number box, hiding the phone's own number. Focus
+      // there pauses it; leaving the box asks again.
+      const number = screen.getByLabelText('Mobile number');
+      await userEvent.click(number);
+      await new Promise((resolve) => setTimeout(resolve, 50));
+      expect(asked[0]?.signal?.aborted).toBe(true);
+      expect(asked).toHaveLength(1);
+      number.blur();
+      await waitFor(() => {
+        expect(asked).toHaveLength(2);
+      });
       // Leaving the screen stops the quiet request.
       unmount();
-      expect(asked[0]?.signal?.aborted).toBe(true);
+      expect(asked[1]?.signal?.aborted).toBe(true);
       Reflect.deleteProperty(navigator, 'credentials');
     });
 

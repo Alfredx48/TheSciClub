@@ -644,7 +644,7 @@ function SignInPhoneCard({ details, reload }: { details: SignInDetails; reload: 
             id={fieldId}
             type="tel"
             inputMode="tel"
-            autoComplete="tel-national"
+            autoComplete="tel"
             value={typed}
             placeholder="(408) 555-0112"
             onChange={(event) => {

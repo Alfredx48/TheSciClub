@@ -250,6 +250,8 @@ export interface PhoneWay {
   phone: string;
   setPhone: (phone: string) => void;
   onSend: () => void;
+  /** Focus in the number box pauses the passkey suggestion, so the phone can offer its own number. */
+  onFocusChange?: (focused: boolean) => void;
 }
 
 /**
@@ -276,9 +278,11 @@ function PhoneWayIn({
         id="signin-phone"
         type="tel"
         inputMode="tel"
-        autoComplete="tel-national"
+        autoComplete="tel"
         placeholder="(408) 555-0112"
         value={way.phone}
+        onFocus={() => way.onFocusChange?.(true)}
+        onBlur={() => way.onFocusChange?.(false)}
         onChange={(e) => {
           way.setPhone(formatPhoneInput(e.target.value));
         }}
