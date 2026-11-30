@@ -350,6 +350,27 @@ function NewTopicForm({
             : 'Every member can read this, including members who join later. Nothing here is public.'}
         </p>
 
+        {postingOrganizations.length > 0 ? (
+          <label className="mt-4 block font-semibold text-[0.875rem] text-ink">
+            Post as
+            <select
+              className="mt-1 block min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink"
+              value={organizationAuthorId ?? ''}
+              onChange={(event) => {
+                setPostingAs(event.target.value);
+                if (event.target.value) set('anonymous', false);
+              }}
+            >
+              <option value="">My profile</option>
+              {postingOrganizations.map((organization) => (
+                <option key={organization.id} value={organization.id}>
+                  {organization.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+
         {other && draftKey ? (
           <div className="mt-2 rounded-[12px] border border-line bg-paper px-3 pt-2">
             <p className="text-[0.8125rem] text-ink2 leading-[1.45]">
@@ -565,27 +586,6 @@ function NewTopicForm({
             pastePhotos(event, photoTarget.current);
           }}
         />
-
-        {postingOrganizations.length > 0 ? (
-          <label className="block font-semibold text-[0.875rem] text-ink">
-            Post as
-            <select
-              className="mt-1 block min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink"
-              value={organizationAuthorId ?? ''}
-              onChange={(event) => {
-                setPostingAs(event.target.value);
-                if (event.target.value) set('anonymous', false);
-              }}
-            >
-              <option value="">My profile</option>
-              {postingOrganizations.map((organization) => (
-                <option key={organization.id} value={organization.id}>
-                  {organization.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        ) : null}
 
         {/* Feedback is not asked as a question of the club. */}
         {/* Nor is a listing. */}
