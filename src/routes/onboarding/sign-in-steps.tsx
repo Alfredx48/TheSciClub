@@ -1,5 +1,5 @@
 import { ChevronDown, KeyRound } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BrowserSignInButton } from '@/components/browser-sign-in-button';
 import { GoogleButton } from '@/components/google-button';
@@ -255,27 +255,6 @@ export interface PhoneWay {
 const NO_FORM = 'signin-phone-no-form';
 
 /**
- * A trial on the test site only (the owner, 2026-11-30): ?box=a|b|c|d picks
- * how the number box is made, to find which one an iPhone's Safari offers
- * the phone's own number in on the first tap. a: as it is; b: no "signin" in
- * its id and name; c: it appears half a second after the screen; d: b and c.
- * Kept for the tab. Comes out once one wins.
- */
-type BoxTrial = 'a' | 'b' | 'c' | 'd';
-function boxTrial(): BoxTrial {
-  if (window.location.hostname !== 'tests.thesciclub.com') return 'a';
-  const ok = (v: string | null): v is BoxTrial => v !== null && /^[abcd]$/.test(v);
-  try {
-    const asked = new URLSearchParams(window.location.search).get('box');
-    if (ok(asked)) window.sessionStorage.setItem('club:box-trial', asked);
-    const kept = window.sessionStorage.getItem('club:box-trial');
-    return ok(kept) ? kept : 'a';
-  } catch {
-    return 'a';
-  }
-}
-
-/**
  * The number and its button, above every other way in (the owner,
  * 2026-10-13). Its own button, not the footer's, which is the email's. The
  * line under it keeps signing in apart from the club's texts.
@@ -290,52 +269,34 @@ function PhoneWayIn({
   mode: 'signin' | 'join';
 }) {
   const ready = isCompletePhone(way.phone);
-  const [trial] = useState(boxTrial);
-  const plain = trial === 'b' || trial === 'd';
-  const late = trial === 'c' || trial === 'd';
-  const boxId = plain ? 'mobile' : 'signin-phone';
-  const [shown, setShown] = useState(!late);
-  useEffect(() => {
-    if (!late) return;
-    const timer = setTimeout(() => {
-      setShown(true);
-    }, 500);
-    return () => {
-      clearTimeout(timer);
-    };
-  }, [late]);
   return (
     <div className="mt-4">
-      <label htmlFor={boxId} className="block font-bold text-[0.8125rem] text-ink">
+      <label htmlFor="signin-phone" className="block font-bold text-[0.8125rem] text-ink">
         Mobile number
       </label>
-      {shown ? (
-        <Field
-          id={boxId}
-          // In no form at all: an id that names nothing. Inside the screen's
-          // form, iOS offered the saved email password; in a form of its own,
-          // it took the box for the user name of a username-first login and
-          // offered the saved email there, both over the phone's own number
-          // (the owner, 2026-11-30). Enter sends, as a form would.
-          form={plain ? 'mobile-none' : NO_FORM}
-          onKeyDown={(e) => {
-            if (e.key !== 'Enter') return;
-            e.preventDefault();
-            if (ready && !busy) way.onSend();
-          }}
-          name={plain ? 'mobile' : 'tel'}
-          type="tel"
-          inputMode="tel"
-          autoComplete="tel"
-          placeholder="(408) 555-0112"
-          value={way.phone}
-          onChange={(e) => {
-            way.setPhone(formatPhoneInput(e.target.value));
-          }}
-        />
-      ) : (
-        <div className="mt-2.5 h-[52px]" aria-hidden="true" />
-      )}
+      <Field
+        id="signin-phone"
+        // In no form at all: an id that names nothing. Inside the screen's
+        // form, iOS offered the saved email password; in a form of its own,
+        // it took the box for the user name of a username-first login and
+        // offered the saved email there, both over the phone's own number
+        // (the owner, 2026-11-30). Enter sends, as a form would.
+        form={NO_FORM}
+        onKeyDown={(e) => {
+          if (e.key !== 'Enter') return;
+          e.preventDefault();
+          if (ready && !busy) way.onSend();
+        }}
+        name="tel"
+        type="tel"
+        inputMode="tel"
+        autoComplete="tel"
+        placeholder="(408) 555-0112"
+        value={way.phone}
+        onChange={(e) => {
+          way.setPhone(formatPhoneInput(e.target.value));
+        }}
+      />
       <button
         type="button"
         disabled={busy || !ready}
@@ -348,9 +309,6 @@ function PhoneWayIn({
         US numbers only. The code is only for {mode === 'signin' ? 'signing in' : 'joining'}: it
         does not sign you up for the club’s texts. Message and data rates may apply.
       </Fine>
-      {window.location.hostname === 'tests.thesciclub.com' ? (
-        <p className="mt-1 text-[0.75rem] text-ink2">Trial box {trial}</p>
-      ) : null}
     </div>
   );
 }
