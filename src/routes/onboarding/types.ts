@@ -122,6 +122,7 @@ export const STEPS = [
   'forgot',
   'join',
   'check-email',
+  'check-phone',
   'checking',
   'agree',
   'name',

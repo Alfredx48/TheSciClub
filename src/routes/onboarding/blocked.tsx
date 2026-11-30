@@ -20,6 +20,7 @@ import { InviteRequestPanel } from '@/routes/request-invite/request-panel';
 export function BlockedScreen({
   onTryAnother,
   email,
+  phone = null,
   name = '',
   signedIn = true,
   fromCode = null,
@@ -29,6 +30,8 @@ export function BlockedScreen({
   onTryAnother: () => void;
   /** The address they signed in with, so they can see which one was refused. */
   email: string | null;
+  /** The number refused, when it was "Text me a code" (lib/phone-sign-in.ts). */
+  phone?: string | null;
   /** To start the request form with. */
   name?: string;
   /** False when the join form was refused: there is no account to sign out of. */
@@ -39,6 +42,7 @@ export function BlockedScreen({
   onProved?: () => void;
 }) {
   const [asking, setAsking] = useState(false);
+  const byNumber = Boolean(phone) && !email;
   return (
     <main className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-canvas">
       <div className="flex-1 overflow-y-auto px-[18px] pt-12">
@@ -46,10 +50,17 @@ export function BlockedScreen({
           <ShieldCheck className="h-6 w-6" />
         </div>
         <h1 className="mt-4 font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">
-          This email isn't on the list
+          {byNumber ? "This number isn't on the list" : "This email isn't on the list"}
         </h1>
         <p className="mt-2.5 text-[0.8875rem] text-ink2 leading-[1.52]">
-          {email ? <b className="text-ink">{email}</b> : 'This account'} has not been invited.
+          {email ? (
+            <b className="text-ink">{email}</b>
+          ) : phone ? (
+            <b className="text-ink">{phone}</b>
+          ) : (
+            'This account'
+          )}{' '}
+          has not been invited.
         </p>
         {/* One form at a time, so the request opens where they are looking. */}
         {signedIn && onProved && !asking ? <InvitedElsewhere onProved={onProved} /> : null}
@@ -65,8 +76,9 @@ export function BlockedScreen({
           <>
             {signedIn ? null : (
               <p className="mt-4 text-[0.8125rem] text-ink2 leading-[1.5]">
-                If you were invited, use the address your invitation was sent to, or open the link
-                in your invitation and join from there.
+                {byNumber
+                  ? 'If you were invited, open the link in your invitation and join from there, or join with the email address it was sent to.'
+                  : 'If you were invited, use the address your invitation was sent to, or open the link in your invitation and join from there.'}
               </p>
             )}
             <p className="mt-4 font-bold text-[0.9375rem] text-ink">If not</p>
@@ -89,7 +101,7 @@ export function BlockedScreen({
         {fromCode && !fromCode.joiningOpen && !fromCode.admits ? null : (
           <p className="mt-4 text-[0.78125rem] text-grey leading-[1.5]">
             A QR code or its link lets you in only until it expires or is turned off. Otherwise
-            someone has to invite your email address.
+            someone has to invite {byNumber ? 'you' : 'your email address'}.
           </p>
         )}
       </div>
@@ -100,7 +112,7 @@ export function BlockedScreen({
           onClick={onTryAnother}
           className="flex min-h-[44px] w-full items-center justify-center font-bold text-[0.875rem] text-emphasis"
         >
-          {signedIn ? 'Sign out' : 'Try another email'}
+          {signedIn ? 'Sign out' : byNumber ? 'Try another number' : 'Try another email'}
         </button>
       </footer>
     </main>

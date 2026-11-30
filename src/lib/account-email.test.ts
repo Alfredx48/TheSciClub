@@ -94,6 +94,25 @@ describe('waysIn', () => {
     expect(waysIn(details, 'google')).toBe(0);
   });
 
+  it('counts a confirmed number only while signing in by text is on (VITE_PHONE_SIGN_IN)', () => {
+    const details = readSignInDetails(
+      user({
+        phone: '14085550112',
+        phone_confirmed_at: '2026-02-01T00:00:00Z',
+        identities: [phone, google] as never,
+      }),
+    );
+    vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+    expect(waysIn(details, 'google')).toBe(1);
+    // Google may come off; the number may not, as the last way in.
+    expect(waysIn(details, 'phone')).toBe(1);
+    expect(waysIn({ ...details, providers: { ...details.providers, google: null } }, 'phone')).toBe(
+      0,
+    );
+    vi.unstubAllEnvs();
+    expect(waysIn(details, 'google')).toBe(0);
+  });
+
   it('counts a confirmed email as a way in beside Google', () => {
     const details = readSignInDetails(
       user({
