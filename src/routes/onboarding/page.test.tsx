@@ -1899,6 +1899,14 @@ describe('Google, Apple and passkeys', () => {
       await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
       expect(await screen.findByRole('button', { name: 'Sign in with a passkey' })).toBeVisible();
       expect(asked).toHaveLength(1);
+      // Nor an email and password on the screen, though this device last
+      // signed in by email: with them, an iPhone opened its "Fill Password"
+      // sheet on arrival. The button opens them.
+      expect(screen.queryByLabelText('Password')).toBeNull();
+      expect(screen.getByRole('button', { name: 'Sign in with email' })).toHaveAttribute(
+        'aria-expanded',
+        'false',
+      );
       const number = screen.getByLabelText('Mobile number');
       // And it sits in no form with a password, where iOS offered the saved
       // email login over the phone's own number.
