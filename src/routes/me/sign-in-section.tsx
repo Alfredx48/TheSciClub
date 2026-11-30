@@ -99,7 +99,7 @@ export function SignInSection({
         ) : null}
         {passkeysAvailable() ? <PasskeysCard /> : null}
         {phoneSignInEnabled() && details ? (
-          <SignInPhoneCard details={details} reload={reload} />
+          <SignInPhoneCard details={details} reload={reload} userId={userId} />
         ) : null}
         <PhoneCard userId={userId} />
         <UsernameCard username={username} onChanged={onUsernameChanged} />
@@ -543,8 +543,20 @@ function PhoneCard({ userId }: { userId: string | null }) {
  * Only a number confirmed this way signs in. It is never the event hosts'
  * number and never a yes to texts: those are their own cards and boxes.
  */
-function SignInPhoneCard({ details, reload }: { details: SignInDetails; reload: () => void }) {
+function SignInPhoneCard({
+  details,
+  reload,
+  userId,
+}: {
+  details: SignInDetails;
+  reload: () => void;
+  userId: string | null;
+}) {
   const announce = useAnnounce();
+  // The number already on the profile starts the box, so linking it is a tap
+  // and a code; it signs in only once the code is typed (the owner,
+  // 2026-11-30).
+  const { phone: onFile } = useOwnPhone(userId);
   const fieldId = useId();
   const codeId = useId();
   const [editing, setEditing] = useState(false);
@@ -702,6 +714,7 @@ function SignInPhoneCard({ details, reload }: { details: SignInDetails; reload: 
           <button
             type="button"
             onClick={() => {
+              if (!current && onFile) setTyped(displayPhone(onFile));
               setEditing(true);
             }}
             className={CARD_BUTTON}

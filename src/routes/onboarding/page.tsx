@@ -746,7 +746,7 @@ export default function OnboardingPage() {
     setBusy(true);
     setError(null);
     setNotice(null);
-    const result = await sendSignInCode(signInPhone);
+    const result = await sendSignInCode(signInPhone, door);
     setBusy(false);
     if (!result.ok && result.notInvited) {
       setBlockedEmail(null);
@@ -779,7 +779,7 @@ export default function OnboardingPage() {
     setBusy(true);
     setError(null);
     setNotice(null);
-    const result = await sendSignInCode(signInPhone);
+    const result = await sendSignInCode(signInPhone, phoneDoor);
     setBusy(false);
     if (!result.ok) {
       setError(result.error);
