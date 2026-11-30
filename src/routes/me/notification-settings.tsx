@@ -11,6 +11,7 @@ import {
 import { cn } from '@/lib/utils';
 import { NotificationVolume } from '@/routes/me/notification-volume';
 import { PauseNotifications } from '@/routes/me/pause-notifications';
+import { TextMessages } from '@/routes/me/text-messages';
 
 /**
  * Notifications, on Me, above Display.
@@ -256,6 +257,7 @@ export function NotificationSettings({
         ) : null}
         {/* By email, whether or not this device notifies (20261028980000). */}
         {userId ? <EmailReminders userId={userId} /> : null}
+        {userId ? <TextMessages userId={userId} /> : null}
       </div>
     </section>
   );

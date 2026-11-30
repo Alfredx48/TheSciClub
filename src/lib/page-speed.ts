@@ -70,6 +70,7 @@ const SCREENS = [
   '/share',
   '/stats',
   '/terms',
+  '/text-messages',
 ];
 
 /** The screen an address is, as its pattern: /events/:id, never which one. */

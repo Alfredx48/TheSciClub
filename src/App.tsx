@@ -115,12 +115,14 @@ const publicPages = {
   '/privacy': publicPage(() => import('@/routes/legal/privacy')),
   '/terms': publicPage(() => import('@/routes/legal/terms')),
   '/delete-account': publicPage(() => import('@/routes/legal/delete-account')),
+  '/text-messages': publicPage(() => import('@/routes/legal/text-messages')),
 } as const;
 
 const OnboardingPage = publicPages['/join'].Page;
 const PrivacyPage = publicPages['/privacy'].Page;
 const TermsPage = publicPages['/terms'].Page;
 const DeleteAccountPage = publicPages['/delete-account'].Page;
+const TextMessagesPage = publicPages['/text-messages'].Page;
 
 export function preloadPublicPage(pathname: string): Promise<unknown> | undefined {
   const path = pathname.replace(/\/$/, '').toLowerCase();
@@ -653,6 +655,7 @@ function AppRoutes() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/delete-account" element={<DeleteAccountPage />} />
+        <Route path="/text-messages" element={<TextMessagesPage />} />
         {/* One membership check for the shell and the two profile pages with
             its tab bar: a tab tapped there keeps it, rather than a blank
             screen while a new one reads (Android check, 2026-11-17). */}

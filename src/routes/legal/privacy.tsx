@@ -23,6 +23,15 @@ import {
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" updated={PRIVACY_UPDATED}>
+      <Note title="What changed on November 29, 2026">
+        <List>
+          <li>
+            <b>Added:</b> text messages, only if you say yes on Me → Settings with a mobile number.
+            That number and your yes are kept apart, seen by nobody else and never shared (see Text
+            messages).
+          </li>
+        </List>
+      </Note>
       <Note title="What changed on November 28, 2026">
         <List>
           <li>
@@ -363,6 +372,10 @@ export default function PrivacyPage() {
             never used to sign you in.
           </li>
           <li>
+            <b>A mobile number for texts, only if you ask for texts</b>, with when you said yes and
+            the words you agreed to, and when you stopped (see Text messages).
+          </li>
+          <li>
             <b>About your injury or condition:</b> which describes you best (or that you are a
             family or a friend of someone with SCI, or staff who work with people with spinal cord
             injuries), its level, whether it is complete, when it began and how, as far as you
@@ -570,6 +583,32 @@ export default function PrivacyPage() {
         </P>
       </Section>
 
+      {/* 20261129100000; the consent is SMS_CONSENT in lib/sms-consent.ts. The
+          two sentences in bold are the carriers' (CTIA) wording: keep them. */}
+      <Section title="Text messages">
+        <P>
+          The club texts you only if you say yes: on Me → Settings, you give a mobile number and
+          tick a box that says what we will text. We keep that number, when you said yes, and the
+          words you agreed to. We text you reminders for events you are going to, reminders to
+          finish your profile or connect with members, and notifications of new messages. Message
+          frequency varies. Message and data rates may apply. Reply HELP for help, or STOP to any
+          text to stop them; you can also turn texts off on Me → Settings. Saying yes is not
+          required to be a member. The texts are sent through our text-message provider.
+        </P>
+        <P>
+          <b>
+            No mobile information will be shared with third parties or affiliates for marketing or
+            promotional purposes. Text messaging originator opt-in data and consent will not be
+            shared with any third parties.
+          </b>{' '}
+          Your number for texts is kept apart from the phone number you may add for event hosts.
+          Nobody else in the club sees it: not other members, not event hosts, not organizations and
+          not the club’s administrators. Every sharing this policy describes, with hosts,
+          organizations, members or anyone else, excludes text messaging originator opt-in data and
+          consent.
+        </P>
+      </Section>
+
       <Section title="How we use it">
         <List>
           <li>
@@ -736,7 +775,7 @@ export default function PrivacyPage() {
           nothing. Hosts agree not to use your details for marketing, fundraising or promotions, and
           not to pass them on. The RSVP button says this, and offers Interested instead. Anybody in
           the club who manages the event sees them on its guest list; for other hosts, an
-          administrator passes them on.
+          administrator passes them on. Hosts never get your number for texts, or your yes to texts.
         </P>
         {/* Public event pages and registrations, 2026-10-22 (20261022190000);
             every event's since 2026-10-29 (20261029110000). */}
@@ -797,7 +836,8 @@ export default function PrivacyPage() {
           </b>{' '}
           They reach the service providers that send the emails and run the app (see Service
           providers, below) and, if you RSVP to an event, that event’s host, for that event only
-          (see Event hosts).
+          (see Event hosts). Your number for texts and your yes to them are never shared with anyone
+          (see Text messages).
         </P>
         <P>
           The{' '}
@@ -817,6 +857,7 @@ export default function PrivacyPage() {
         <List>
           <li>hosting, our database, file storage and sign-in;</li>
           <li>sending email, and receiving calendar invitations and the email you send us;</li>
+          <li>sending text messages, only to members who said yes to them;</li>
           <li>running the nightly job that imports events;</li>
           <li>location lookup (OpenStreetMap);</li>
           <li>

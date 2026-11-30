@@ -236,13 +236,55 @@ export default function TermsPage() {
         </P>
         <P>
           <b>A phone number is optional.</b> If you add one, it is only so the host of an event you
-          RSVP to can reach you about that event. It is never used to sign you in. How we handle it
-          is in the{' '}
+          RSVP to can reach you about that event. It is never used to sign you in, and the club does
+          not text it: texts go only to a number you give for them (see Text messages). How we
+          handle it is in the{' '}
           <Link to="/privacy" className="font-semibold text-emphasis underline">
             Privacy Policy
           </Link>
           .
         </P>
+      </Section>
+
+      {/* The carriers' (CTIA) program terms. Keep in step with SMS_CONSENT in
+          lib/sms-consent.ts and /text-messages. */}
+      <Section title="Text messages">
+        <List>
+          <li>
+            <b>Program:</b> The SCI Club texts, from The SCI Club, operated by Alfred Shaheen.
+          </li>
+          <li>
+            <b>What we text:</b> reminders for events you are going to, reminders to finish your
+            profile or connect with members, and notifications of new messages.
+          </li>
+          <li>
+            <b>Only if you say yes.</b> You ask for texts on Me → Settings by giving a mobile number
+            and ticking the box. Saying yes is not required to be a member, and the club never texts
+            a number you did not give for texts.
+          </li>
+          <li>
+            <b>How often:</b> message frequency varies.
+          </li>
+          <li>
+            <b>Cost:</b> message and data rates may apply.
+          </li>
+          <li>
+            <b>Stopping:</b> reply STOP to any text to stop them at once, and you will get one text
+            saying so. You can also turn texts off on Me → Settings. To start again, reply START or
+            say yes on Me again.
+          </li>
+          <li>
+            <b>Help:</b> reply HELP to any text, or email <ContactEmail subject="Text messages" />.
+          </li>
+          <li>Carriers are not liable for delayed or undelivered messages.</li>
+          <li>
+            How we handle your number is in the{' '}
+            <Link to="/privacy#text-messages" className="font-semibold text-emphasis underline">
+              Privacy Policy
+            </Link>
+            : it is never shared.
+          </li>
+        </List>
       </Section>
 
       <Section title="The club as it is">

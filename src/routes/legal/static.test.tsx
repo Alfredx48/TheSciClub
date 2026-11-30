@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { SMS_CONSENT } from '@/lib/sms-consent';
 import { STATIC_PAGES, withPage } from '@/routes/legal/static';
 import shell from '../../../index.html?raw';
 
@@ -30,9 +31,12 @@ describe('the static Privacy Policy', () => {
     expect(html).not.toContain('run by Able Bodied');
   });
 
-  it('carries what changed, and no text-message sign-in, in the HTML itself', () => {
+  // Twilio refused two campaigns over the policy (30908): carriers read these.
+  it('carries what changed, and the carriers’ text-message sentences, in the HTML itself', () => {
     expect(html).toContain('What changed on');
-    expect(html).not.toContain('Message and data rates may apply.');
+    expect(html).toContain(
+      'No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.',
+    );
   });
 
   it('is not marked noindex, and still starts the app', () => {
@@ -44,11 +48,25 @@ describe('the static Privacy Policy', () => {
 describe('the static Terms of Service', () => {
   const html = withPage(shell, terms.title, terms.Page);
 
-  it('is titled Terms of Service and has no text-message terms', () => {
+  it('is titled Terms of Service and has the carriers’ text-message terms', () => {
     expect(html).toContain('<title>Terms of Service · The Sci Club</title>');
-    expect(html).not.toContain('Carriers are not liable');
-    expect(html).not.toContain('Text STOP');
+    expect(html).toContain('Carriers are not liable for delayed or undelivered messages.');
+    expect(html).toContain('message and data rates may apply.');
+    expect(html).toContain('reply STOP to any text');
+    expect(html).toContain('reply HELP to any text');
     expect(html).toContain('What the club emails you.');
+  });
+});
+
+// The campaign's opt-in proof: Twilio's reviewers cannot sign in.
+describe('the static Text messages page', () => {
+  const page = STATIC_PAGES.find((p) => p.file === 'text-messages.html');
+  if (!page) throw new Error('the text-messages page is missing');
+  const html = withPage(shell, page.title, page.Page);
+
+  it('shows the consent members agree to, with the box not ticked', () => {
+    expect(html).toContain(SMS_CONSENT.slice(0, 40));
+    expect(html).toMatch(/<input type="checkbox"(?![^>]*checked)/);
   });
 });
 

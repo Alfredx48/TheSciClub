@@ -65,6 +65,7 @@ const LEGAL_LINKS = [
   ['/privacy', 'Privacy Policy'],
   ['/terms', 'Terms of Service'],
   ['/delete-account', 'Deleting your account'],
+  ['/text-messages', 'Text messages'],
 ] as const;
 
 const ME_TAB_VALUES = ['profile', 'settings', 'account'] as const;
