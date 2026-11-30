@@ -1,0 +1,137 @@
+import { useId, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { displayPhone } from '@/lib/event-phone';
+import { formatPhoneInput } from '@/lib/phone';
+import { SMS_CONSENT, smsNumber, useSmsConsent } from '@/lib/sms-consent';
+
+/**
+ * The form a member says yes to texts with: a mobile number and a box they
+ * tick themselves. `preview` draws it on /text-messages for Twilio's
+ * reviewers, who cannot sign in, exactly as members see it, doing nothing.
+ */
+export function SmsOptInForm({
+  preview = false,
+  busy = false,
+  onSubmit,
+}: {
+  preview?: boolean;
+  busy?: boolean;
+  onSubmit?: (phone: string) => void;
+}) {
+  const id = useId();
+  const [phone, setPhone] = useState('');
+  const [agreed, setAgreed] = useState(false);
+  const number = smsNumber(phone);
+
+  return (
+    <form
+      onSubmit={(e) => {
+        e.preventDefault();
+        if (!preview && number && agreed) onSubmit?.(number);
+      }}
+    >
+      <label htmlFor={`${id}-phone`} className="block font-semibold text-[0.875rem] text-ink">
+        Mobile number
+      </label>
+      <div className="mt-1 flex items-center gap-2">
+        <span className="text-[0.9375rem] text-ink2">+1</span>
+        <input
+          id={`${id}-phone`}
+          type="tel"
+          inputMode="tel"
+          autoComplete="tel-national"
+          placeholder="(408) 555-0112"
+          value={phone}
+          onChange={(e) => {
+            setPhone(formatPhoneInput(e.target.value));
+          }}
+          className="min-h-[44px] w-full min-w-0 rounded-[11px] border border-line bg-canvas px-3 text-[1em] text-ink"
+        />
+      </div>
+      <label className="mt-3 flex items-start gap-2.5">
+        <input
+          type="checkbox"
+          checked={agreed}
+          onChange={(e) => {
+            setAgreed(e.target.checked);
+          }}
+          className="mt-1 h-5 w-5 flex-none accent-[var(--color-action)]"
+        />
+        <span className="text-[0.8125rem] text-ink2 leading-[1.5]">
+          {SMS_CONSENT} See the{' '}
+          <Link to="/terms#text-messages" className="font-semibold text-emphasis underline">
+            Terms
+          </Link>{' '}
+          and{' '}
+          <Link to="/privacy#text-messages" className="font-semibold text-emphasis underline">
+            Privacy Policy
+          </Link>
+          .
+        </span>
+      </label>
+      <button
+        type="submit"
+        disabled={!number || !agreed || busy}
+        className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint disabled:opacity-50"
+      >
+        {busy ? 'One moment…' : 'Text me'}
+      </button>
+    </form>
+  );
+}
+
+/** On Me, under Notifications: off until the member asks. */
+export function TextMessages({ userId }: { userId: string }) {
+  const { consent, busy, error, optIn, optOut } = useSmsConsent(userId);
+  const [asking, setAsking] = useState(false);
+  if (consent === undefined) return null;
+
+  return (
+    <div className="mt-3 border-line border-t pt-2">
+      <p className="font-bold font-head text-[0.875rem] text-ink">Text messages</p>
+      <p aria-live="polite" className="mt-0.5 text-[0.8125rem] text-ink2 leading-[1.45]">
+        {consent
+          ? `On: texts go to ${displayPhone(consent.phone)}. Reply STOP to any text to stop them.`
+          : 'Off. The club texts you only if you say yes here.'}
+      </p>
+      {consent ? (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            void optOut();
+          }}
+          className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint disabled:opacity-50"
+        >
+          {busy ? 'One moment…' : 'Stop texts'}
+        </button>
+      ) : asking ? (
+        <div className="mt-2">
+          <SmsOptInForm
+            busy={busy}
+            onSubmit={(phone) => {
+              void optIn(phone).then((ok) => {
+                if (ok) setAsking(false);
+              });
+            }}
+          />
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            setAsking(true);
+          }}
+          className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint"
+        >
+          Get texts
+        </button>
+      )}
+      {error ? (
+        <p role="alert" className="mt-1 text-[0.8125rem] text-destructive leading-[1.45]">
+          {error}
+        </p>
+      ) : null}
+    </div>
+  );
+}

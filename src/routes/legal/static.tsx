@@ -3,6 +3,7 @@ import { MemoryRouter } from 'react-router-dom';
 import DeleteAccountPage from '@/routes/legal/delete-account';
 import PrivacyPage from '@/routes/legal/privacy';
 import TermsPage from '@/routes/legal/terms';
+import TextMessagesPage from '@/routes/legal/text-messages';
 import { WelcomeScreen } from '@/routes/onboarding/welcome';
 
 /**
@@ -51,6 +52,8 @@ export const STATIC_PAGES = [
     Page: DeleteAccountPage,
     indexed: true,
   },
+  // The Twilio campaign's opt-in proof: its reviewers' check reads the HTML.
+  { file: 'text-messages.html', title: 'Text messages', Page: TextMessagesPage, indexed: true },
   // Listed since 2026-11-20 (the owner): somebody searching for an SCI
   // community finds the club here and asks for an invite from it.
   {
