@@ -74,21 +74,29 @@ function cleanCode(code: string): string | null {
   return token.length === PHONE_CODE_LENGTH ? token : null;
 }
 
+/** Welcome back, for a number no account signs in with. */
+export const NO_ACCOUNT_FOR_NUMBER =
+  'No account signs in with this number. Joined with email, Google or Apple? Sign in that way, then add your number on Me → Account.';
+
 /**
- * Texts a code, for Sign in and Join alike: a number with an account signs in,
- * a new one becomes an account only if the hook lets it in. As with email, a
- * refusal says the number is not invited (the owner's choice, 20261012040000).
+ * Texts a code. From Join, a number with an account signs in, and a new one
+ * becomes an account only if the hook lets it in; as with email, a refusal
+ * says the number is not invited (the owner's choice, 20261012040000). From
+ * Welcome back, a number makes no account: a member who has not linked theirs
+ * on Me → Account would otherwise get a second, empty one (the owner,
+ * 2026-11-30).
  */
-export async function sendSignInCode(phone: string): Promise<Result> {
+export async function sendSignInCode(phone: string, door: 'signin' | 'join'): Promise<Result> {
   const e164 = toE164(phone);
   if (e164 === null) return { ok: false, error: 'Enter a 10-digit US mobile number.' };
-  const token = heldInviteToken();
-  const code = heldQrCode();
+  const joining = door === 'join';
+  const token = joining ? heldInviteToken() : null;
+  const code = joining ? heldQrCode() : null;
   const { error } = await getSupabase().auth.signInWithOtp({
     phone: plus(e164),
     options: {
       channel: 'sms',
-      shouldCreateUser: true,
+      shouldCreateUser: joining,
       ...(token || code
         ? {
             data: { ...(token ? { invite_token: token } : {}), ...(code ? { qr_code: code } : {}) },
@@ -96,6 +104,13 @@ export async function sendSignInCode(phone: string): Promise<Result> {
         : {}),
     },
   });
+  if (
+    error &&
+    !joining &&
+    (error.code === 'otp_disabled' || /signups not allowed/i.test(error.message))
+  ) {
+    return { ok: false, error: NO_ACCOUNT_FOR_NUMBER };
+  }
   return error ? sendFailure(error, 'The code was not sent. Try again in a minute.') : { ok: true };
 }
 
