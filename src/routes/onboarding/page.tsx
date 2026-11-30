@@ -381,19 +381,18 @@ export default function OnboardingPage() {
    */
   /** Where the wizard goes once "Before you join" is agreed. */
   const resumeAfterAgreeing = useRef<Step>('name');
-  // Joined by text with no address yet: asked for one before the first
-  // question, once, and skippable (the owner, 2026-11-30).
-  const askForEmail = useRef(false);
+  // Joined by text with no address yet: asked for one just before the
+  // phone number for event hosts, once, and skippable (the owner,
+  // 2026-11-30; it was before the first question for a day).
+  const [askForEmail, setAskForEmail] = useState(false);
   const [addedEmail, setAddedEmail] = useState('');
-  /** Into the questions: the email first for a new phone account starting out. */
+  /** Into the questions, at the first or where this account left off. */
   const enterWizard = useCallback((resume: Step) => {
-    if (resume === 'name' && askForEmail.current) {
-      setStep('your-email');
-      return;
-    }
     setStep(resume);
     if (resume !== 'name') setNotice('Welcome back. You are where you left off.');
   }, []);
+  /** After where they live: the email first, for a phone account without one. */
+  const afterCity: Step = askForEmail ? 'your-email' : 'phone';
   const afterSignIn = useCallback(async () => {
     setError(null);
     setNotice(null);
@@ -446,7 +445,7 @@ export default function OnboardingPage() {
     const resume: Step = saved && saved.step !== 'name' ? saved.step : 'name';
     // A phone account's email is '' rather than missing; one waiting for its
     // link (new_email) has been given already.
-    askForEmail.current = Boolean(user?.phone) && !user?.email && !user?.new_email;
+    setAskForEmail(Boolean(user?.phone) && !user?.email && !user?.new_email);
     // "Before you join" first, until this account has agreed to the current
     // terms (src/lib/terms.ts); then on to where it left off.
     if (!(await hasAgreedToTerms())) {
@@ -480,8 +479,8 @@ export default function OnboardingPage() {
       setError(result.error);
       return;
     }
-    askForEmail.current = false;
-    setStep('name');
+    setAskForEmail(false);
+    setStep('phone');
     setNotice(
       `We emailed a link to ${address}. Open it to confirm your email; you can go on meanwhile.`,
     );
@@ -1038,7 +1037,7 @@ export default function OnboardingPage() {
     checking: undefined,
     // Signs out, as Back from the first question does: see leaveForAnotherAccount.
     agree: undefined,
-    'your-email': undefined,
+    'your-email': 'city',
     // Back from the first question signs out, for another account: see
     // leaveForAnotherAccount.
     name: undefined,
@@ -1046,7 +1045,7 @@ export default function OnboardingPage() {
     birthday: 'username',
     injury: 'birthday',
     city: 'injury',
-    phone: 'city',
+    phone: afterCity,
     photo: 'phone',
   };
 
@@ -1111,7 +1110,7 @@ export default function OnboardingPage() {
     if (step === 'your-email') return void submitYourEmail();
     if (step === 'photo') return void finish();
     const order: Step[] = ['name', 'username', 'birthday', 'injury', 'city', 'phone', 'photo'];
-    const next = order[order.indexOf(step) + 1];
+    const next = step === 'city' ? afterCity : order[order.indexOf(step) + 1];
     if (next) {
       setNotice(null);
       setStep(next);
@@ -1144,7 +1143,7 @@ export default function OnboardingPage() {
       totalSteps={COUNTED_STEPS.length}
       onSubmit={advance}
       onBack={
-        step === 'agree' || step === 'your-email' || step === 'name'
+        step === 'agree' || step === 'name'
           ? leaveForAnotherAccount
           : previous
             ? () => {
@@ -1226,7 +1225,7 @@ export default function OnboardingPage() {
                   declined: withCityDeclined(data, declining),
                   ...(declining ? { city: '', state: '', zip: '' } : {}),
                 });
-                if (declining) setStep('phone');
+                if (declining) setStep(afterCity);
               }}
             >
               {cityStepDeclined(data) ? 'Rather not say ✓' : 'Rather not say'}
@@ -1245,9 +1244,9 @@ export default function OnboardingPage() {
           {step === 'your-email' ? (
             <LinkButton
               onClick={() => {
-                askForEmail.current = false;
+                setAskForEmail(false);
                 setError(null);
-                setStep('name');
+                setStep('phone');
               }}
             >
               Skip for now
