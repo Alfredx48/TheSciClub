@@ -37,6 +37,7 @@ import { SignInSection } from '@/routes/me/sign-in-section';
 import { StandingCard } from '@/routes/me/standing';
 import { loadMyStrikes, type MyStrike } from '@/routes/me/standing-api';
 import { MeStats } from '@/routes/me/stats';
+import { TextMessages } from '@/routes/me/text-messages';
 import { loadDetails, type MemberDetails } from '@/routes/profile/details-api';
 import { loadAnswers } from '@/routes/profile/profile-api';
 import { nextStep, profilePercent, stepAction, stepHref } from '@/routes/profile/progress';
@@ -515,30 +516,49 @@ export default function MePage() {
             ) : null}
             {/* Display first: it is what somebody who finds the club hard to
                 read comes here for. Its controls open in the Display sheet. */}
-            <div className="grid items-start gap-x-6 lg:grid-cols-2 [&>section:first-child]:mt-4 lg:[&>section]:mt-4">
-              <DisplaySummary />
-              <NotificationSettings
-                userId={userId}
-                isMentor={member?.type === 'mentor'}
-                isAdmin={isAdmin}
-              />
-              <InstallSettings />
-              {/* Follows the account, not the device, as its own words say. */}
-              <BlockedMembers />
-              {/* How long each request takes, for an administrator; with the
-                  other settings of this device, where the owner asked for it
-                  (2026-11-18; it was among Club tools for a day). */}
-              {isAdmin ? (
-                <section aria-labelledby="debug-mode-heading" className="mt-6">
-                  <h2
-                    id="debug-mode-heading"
-                    className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
-                  >
-                    For administrators
-                  </h2>
-                  <DebugMode />
-                </section>
-              ) : null}
+            {/* Two columns on a desktop, each stacking its own cards so a tall
+                one leaves no hole beside it. On a phone the columns dissolve
+                (contents) and the order classes keep Display, Notifications,
+                Text messages, Home Screen, Blocked, Administrators. */}
+            <div className="grid items-start gap-x-6 lg:grid-cols-2">
+              <div className="contents lg:block">
+                <div className="order-1 lg:contents [&>section]:mt-4">
+                  <DisplaySummary />
+                </div>
+                <div className="order-3 lg:contents">
+                  {userId ? <TextMessages userId={userId} /> : null}
+                </div>
+                <div className="order-4 lg:contents">
+                  <InstallSettings />
+                </div>
+              </div>
+              <div className="contents lg:block">
+                <div className="order-2 lg:contents lg:[&>section]:mt-4">
+                  <NotificationSettings
+                    userId={userId}
+                    isMentor={member?.type === 'mentor'}
+                    isAdmin={isAdmin}
+                  />
+                </div>
+                {/* Follows the account, not the device, as its own words say. */}
+                <div className="order-5 lg:contents">
+                  <BlockedMembers />
+                </div>
+                {/* How long each request takes, for an administrator; with the
+                    other settings of this device, where the owner asked for it
+                    (2026-11-18; it was among Club tools for a day). */}
+                {isAdmin ? (
+                  <section aria-labelledby="debug-mode-heading" className="order-6 mt-6">
+                    <h2
+                      id="debug-mode-heading"
+                      className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
+                    >
+                      For administrators
+                    </h2>
+                    <DebugMode />
+                  </section>
+                ) : null}
+              </div>
             </div>
           </TabPanel>
         ) : null}

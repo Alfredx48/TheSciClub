@@ -80,58 +80,65 @@ export function SmsOptInForm({
   );
 }
 
-/** On Me, under Notifications: off until the member asks. */
+/** On Me → Settings, its own card: off until the member asks. */
 export function TextMessages({ userId }: { userId: string }) {
   const { consent, busy, error, optIn, optOut } = useSmsConsent(userId);
   const [asking, setAsking] = useState(false);
   if (consent === undefined) return null;
 
   return (
-    <div className="mt-3 border-line border-t pt-2">
-      <p className="font-bold font-head text-[0.875rem] text-ink">Text messages</p>
-      <p aria-live="polite" className="mt-0.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-        {consent
-          ? `On: texts go to ${displayPhone(consent.phone)}. Reply STOP to any text to stop them.`
-          : 'Off. The club texts you only if you say yes here.'}
-      </p>
-      {consent ? (
-        <button
-          type="button"
-          disabled={busy}
-          onClick={() => {
-            void optOut();
-          }}
-          className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint disabled:opacity-50"
-        >
-          {busy ? 'One moment…' : 'Stop texts'}
-        </button>
-      ) : asking ? (
-        <div className="mt-2">
-          <SmsOptInForm
-            busy={busy}
-            onSubmit={(phone) => {
-              void optIn(phone).then((ok) => {
-                if (ok) setAsking(false);
-              });
-            }}
-          />
-        </div>
-      ) : (
-        <button
-          type="button"
-          onClick={() => {
-            setAsking(true);
-          }}
-          className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint"
-        >
-          Get texts
-        </button>
-      )}
-      {error ? (
-        <p role="alert" className="mt-1 text-[0.8125rem] text-destructive leading-[1.45]">
-          {error}
+    <section aria-labelledby="text-messages-heading" className="mt-6">
+      <h2
+        id="text-messages-heading"
+        className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
+      >
+        Text messages
+      </h2>
+      <div className="rounded-[17px] border border-line bg-paper p-3.5">
+        <p aria-live="polite" className="text-[0.875rem] text-ink2 leading-[1.45]">
+          {consent
+            ? `On: texts go to ${displayPhone(consent.phone)}. Reply STOP to any text to stop them.`
+            : 'Off. The club texts you only if you say yes here.'}
         </p>
-      ) : null}
-    </div>
+        {consent ? (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              void optOut();
+            }}
+            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint disabled:opacity-50"
+          >
+            {busy ? 'One moment…' : 'Stop texts'}
+          </button>
+        ) : asking ? (
+          <div className="mt-3">
+            <SmsOptInForm
+              busy={busy}
+              onSubmit={(phone) => {
+                void optIn(phone).then((ok) => {
+                  if (ok) setAsking(false);
+                });
+              }}
+            />
+          </div>
+        ) : (
+          <button
+            type="button"
+            onClick={() => {
+              setAsking(true);
+            }}
+            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint"
+          >
+            Get texts
+          </button>
+        )}
+        {error ? (
+          <p role="alert" className="mt-2 text-[0.8125rem] text-destructive leading-[1.45]">
+            {error}
+          </p>
+        ) : null}
+      </div>
+    </section>
   );
 }

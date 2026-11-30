@@ -25,7 +25,7 @@ export default function TextMessagesPage() {
 
       <Section title="How members say yes">
         <P>
-          After signing in, a member opens Me → Settings, presses Get texts under Notifications, and
+          After signing in, a member opens Me → Settings, presses Get texts under Text messages, and
           sees this form. They type their mobile number and tick the box themselves; it is never
           ticked for them, and Text me stays off until they do. Saying yes is not required to be a
           member. We keep the number, the time and the words they agreed to.
