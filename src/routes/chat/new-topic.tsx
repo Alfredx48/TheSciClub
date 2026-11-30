@@ -27,6 +27,7 @@ import { useDraftFiles } from '@/lib/use-draft-media';
 import { DraftStatus } from '@/routes/chat/draft-status';
 import { PhotoPicker, PhotoStrip } from '@/routes/chat/photo-picker';
 import { PlaceAsk } from '@/routes/chat/place-ask';
+import { PostAsPicker } from '@/routes/chat/post-as-picker';
 import { PostOptions } from '@/routes/chat/post-options';
 import { DescriptionEditor } from '@/routes/events/description-editor';
 import { backToHome } from '@/routes/home/back';
@@ -350,25 +351,17 @@ function NewTopicForm({
             : 'Every member can read this, including members who join later. Nothing here is public.'}
         </p>
 
-        {postingOrganizations.length > 0 ? (
-          <label className="mt-4 block font-semibold text-[0.875rem] text-ink">
-            Post as
-            <select
-              className="mt-1 block min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink"
-              value={organizationAuthorId ?? ''}
-              onChange={(event) => {
-                setPostingAs(event.target.value);
-                if (event.target.value) set('anonymous', false);
-              }}
-            >
-              <option value="">My profile</option>
-              {postingOrganizations.map((organization) => (
-                <option key={organization.id} value={organization.id}>
-                  {organization.name}
-                </option>
-              ))}
-            </select>
-          </label>
+        {postingOrganizations.length > 0 && account.status === 'member' && account.userId ? (
+          <PostAsPicker
+            memberId={account.userId}
+            memberName={account.displayName ?? 'You'}
+            organizations={postingOrganizations}
+            value={organizationAuthorId ?? ''}
+            onChange={(next) => {
+              setPostingAs(next);
+              if (next) set('anonymous', false);
+            }}
+          />
         ) : null}
 
         {other && draftKey ? (

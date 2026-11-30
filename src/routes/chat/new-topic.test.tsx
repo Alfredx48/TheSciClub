@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import type * as Router from 'react-router-dom';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
@@ -137,11 +137,11 @@ describe('asking, from a room', () => {
     db.organizationIds.add('org-1');
     const user = userEvent.setup();
     renderPage();
-    const identity = screen.getByRole('combobox', { name: 'Post as' });
-    expect(identity).toHaveValue('');
-    expect(screen.queryByRole('option', { name: 'Another organization' })).toBeNull();
+    const identity = screen.getByRole('group', { name: 'Post as' });
+    expect(within(identity).getByRole('radio', { name: /Your profile/ })).toBeChecked();
+    expect(within(identity).queryByRole('radio', { name: /Another organization/ })).toBeNull();
 
-    await user.selectOptions(identity, 'org-1');
+    await user.click(within(identity).getByRole('radio', { name: /NorCal SCI/ }));
     await user.type(screen.getByLabelText('What is it about?'), 'An update from NorCal SCI');
     await user.click(post());
 
