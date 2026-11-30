@@ -16,7 +16,11 @@ import { choose as pickFrom } from '@/test/combobox';
  */
 
 const calls = vi.hoisted(() => {
-  const account = (): { email: string; user_metadata: Record<string, unknown> } => ({
+  const account = (): {
+    email: string;
+    phone?: string;
+    user_metadata: Record<string, unknown>;
+  } => ({
     email: 'dana@example.com',
     user_metadata: {},
   });
@@ -242,6 +246,10 @@ vi.mock('@/lib/supabase', () => ({
         Promise.resolve({
           data: { session: { user: calls.user } },
         }),
+      updateUser: (attributes: { email?: string }) => {
+        calls.order.push(`updateUser:${attributes.email ?? ''}`);
+        return Promise.resolve({ data: { user: null }, error: null });
+      },
       signInWithPassword: (credentials: { email: string; password: string }) => {
         calls.order.push(`signInWithPassword:${credentials.email}`);
         if (calls.passwordError) return Promise.resolve({ error: calls.passwordError });
@@ -2280,6 +2288,29 @@ describe('before you join', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(await screen.findByText('What is your name?')).toBeInTheDocument();
     expect(calls.agreedTo).toEqual(['2026-11-30']);
+  });
+
+  // The owner, 2026-11-30: joined by text, an address is asked for before the
+  // first question, once; skippable, and never for an account that has one.
+  it('is followed by the email, for an account that joined by text', async () => {
+    calls.user = { email: '', phone: '14155550101', user_metadata: {} };
+    const first = renderJoin();
+    await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    expect(await screen.findByText('What is your email?')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('Email'), 'Dana@Example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Send the link' }));
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(calls.order).toContain('updateUser:dana@example.com');
+    expect(screen.getByRole('status')).toHaveTextContent('We emailed a link to dana@example.com');
+    first.unmount();
+
+    // Skipped, it goes on to the name and sends nothing.
+    calls.order = [];
+    calls.termsAgreed = '2026-11-30';
+    renderJoin();
+    await userEvent.click(await screen.findByRole('button', { name: 'Skip for now' }));
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(calls.order.some((c) => c.startsWith('updateUser'))).toBe(false);
   });
 
   it('is not shown again once agreed', async () => {
