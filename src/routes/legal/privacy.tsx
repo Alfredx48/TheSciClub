@@ -638,8 +638,9 @@ export default function PrivacyPage() {
             If you choose to sign in or join with a mobile number, we text it a one-time code each
             time you ask for one, and you type the code to sign in. The codes are sent by our
             sign-in provider through Twilio Verify, which receives your number to send and check
-            them. We keep the number on your account to sign you in, and use it for nothing else. US
-            numbers only. Message and data rates may apply.
+            them. We keep the number on your account and use it only to sign you in, and to keep out
+            someone removed for breaking the rules. US numbers only. Message and data rates may
+            apply.
           </P>
           <P>
             Signing in by text is not saying yes to the club’s texts. A sign-in code is the only
