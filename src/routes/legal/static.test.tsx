@@ -37,6 +37,10 @@ describe('the static Privacy Policy', () => {
     expect(html).toContain(
       'No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging originator opt-in data and consent will not be shared with any third parties.',
     );
+    // Twilio's campaign form asks for this sentence word for word (2026-11-30).
+    expect(html).toContain(
+      'We do not sell or share your SMS opt-in data or personal information with third parties for marketing purposes.',
+    );
   });
 
   it('is not marked noindex, and still starts the app', () => {
