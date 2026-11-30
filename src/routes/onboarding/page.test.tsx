@@ -1908,13 +1908,10 @@ describe('Google, Apple and passkeys', () => {
         'false',
       );
       const number = screen.getByLabelText('Mobile number');
-      // And it sits in no form with a password, where iOS offered the saved
-      // email login over the phone's own number.
-      const own = (number as HTMLInputElement).form;
-      expect(own).not.toBeNull();
-      expect(Array.from(own?.elements ?? []).map((e) => (e as HTMLInputElement).type)).toEqual([
-        'tel',
-      ]);
+      // And it sits in no form: in the screen's, iOS offered the saved email
+      // password over the phone's own number, and in one of its own, the
+      // saved email as a user name.
+      expect((number as HTMLInputElement).form).toBeNull();
       Reflect.deleteProperty(navigator, 'credentials');
     });
 
