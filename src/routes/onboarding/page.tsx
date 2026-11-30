@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { AccountProblem } from '@/components/account-problem';
 import { signOut, useAccount } from '@/lib/account';
+import { changeEmail } from '@/lib/account-email';
 import { APPLE_RETURN_PARAM, signInWithApple } from '@/lib/apple-sign-in';
 import {
   CONFIRMED_PARAM,
@@ -115,6 +116,7 @@ import {
   PhoneForEventsStep,
   PhotoStep,
   UsernameStep,
+  YourEmailStep,
 } from '@/routes/onboarding/steps';
 import { submitOnboarding } from '@/routes/onboarding/submit-onboarding';
 import {
@@ -385,6 +387,19 @@ export default function OnboardingPage() {
    */
   /** Where the wizard goes once "Before you join" is agreed. */
   const resumeAfterAgreeing = useRef<Step>('name');
+  // Joined by text with no address yet: asked for one before the first
+  // question, once, and skippable (the owner, 2026-11-30).
+  const askForEmail = useRef(false);
+  const [addedEmail, setAddedEmail] = useState('');
+  /** Into the questions: the email first for a new phone account starting out. */
+  const enterWizard = useCallback((resume: Step) => {
+    if (resume === 'name' && askForEmail.current) {
+      setStep('your-email');
+      return;
+    }
+    setStep(resume);
+    if (resume !== 'name') setNotice('Welcome back. You are where you left off.');
+  }, []);
   const afterSignIn = useCallback(async () => {
     setError(null);
     setNotice(null);
@@ -431,6 +446,9 @@ export default function OnboardingPage() {
       };
     });
     const resume: Step = saved && saved.step !== 'name' ? saved.step : 'name';
+    // A phone account's email is '' rather than missing; one waiting for its
+    // link (new_email) has been given already.
+    askForEmail.current = Boolean(user?.phone) && !user?.email && !user?.new_email;
     // "Before you join" first, until this account has agreed to the current
     // terms (src/lib/terms.ts); then on to where it left off.
     if (!(await hasAgreedToTerms())) {
@@ -438,9 +456,8 @@ export default function OnboardingPage() {
       setStep('agree');
       return;
     }
-    setStep(resume);
-    if (resume !== 'name') setNotice('Welcome back. You are where you left off.');
-  }, []);
+    enterWizard(resume);
+  }, [enterWizard]);
 
   async function submitAgree() {
     setBusy(true);
@@ -451,9 +468,25 @@ export default function OnboardingPage() {
       setError(agreed.error);
       return;
     }
-    const resume = resumeAfterAgreeing.current;
-    setStep(resume);
-    if (resume !== 'name') setNotice('Welcome back. You are where you left off.');
+    enterWizard(resumeAfterAgreeing.current);
+  }
+
+  /** The address for a phone account: its link confirms it, and the questions go on meanwhile. */
+  async function submitYourEmail() {
+    setBusy(true);
+    setError(null);
+    const address = cleanEmail(addedEmail);
+    const result = await changeEmail(address);
+    setBusy(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    askForEmail.current = false;
+    setStep('name');
+    setNotice(
+      `We emailed a link to ${address}. Open it to confirm your email; you can go on meanwhile.`,
+    );
   }
 
   // Kept as it is typed on this device, and on the account each time the
@@ -1007,6 +1040,7 @@ export default function OnboardingPage() {
     checking: undefined,
     // Signs out, as Back from the first question does: see leaveForAnotherAccount.
     agree: undefined,
+    'your-email': undefined,
     // Back from the first question signs out, for another account: see
     // leaveForAnotherAccount.
     name: undefined,
@@ -1056,7 +1090,12 @@ export default function OnboardingPage() {
   }
 
   const n = stepNumber(step);
-  const ready = DOORS.includes(step) || step === 'checking' ? doorReady() : canAdvance(step, data);
+  const ready =
+    step === 'your-email'
+      ? looksLikeEmail(addedEmail)
+      : DOORS.includes(step) || step === 'checking'
+        ? doorReady()
+        : canAdvance(step, data);
   const previous = back[step];
   const working = busy || phase === 'submitting';
 
@@ -1071,6 +1110,7 @@ export default function OnboardingPage() {
       return void afterSignIn();
     }
     if (step === 'agree') return void submitAgree();
+    if (step === 'your-email') return void submitYourEmail();
     if (step === 'photo') return void finish();
     const order: Step[] = ['name', 'username', 'birthday', 'injury', 'city', 'phone', 'photo'];
     const next = order[order.indexOf(step) + 1];
@@ -1087,7 +1127,7 @@ export default function OnboardingPage() {
         ? 'Sign in'
         : step === 'join'
           ? 'Create account'
-          : step === 'forgot'
+          : step === 'forgot' || step === 'your-email'
             ? 'Send the link'
             : step === 'checking'
               ? 'Try again'
@@ -1106,7 +1146,7 @@ export default function OnboardingPage() {
       totalSteps={COUNTED_STEPS.length}
       onSubmit={advance}
       onBack={
-        step === 'agree' || step === 'name'
+        step === 'agree' || step === 'your-email' || step === 'name'
           ? leaveForAnotherAccount
           : previous
             ? () => {
@@ -1199,6 +1239,17 @@ export default function OnboardingPage() {
               onClick={() => {
                 set({ phone: '', smsConsent: false });
                 setStep('photo');
+              }}
+            >
+              Skip for now
+            </LinkButton>
+          ) : null}
+          {step === 'your-email' ? (
+            <LinkButton
+              onClick={() => {
+                askForEmail.current = false;
+                setError(null);
+                setStep('name');
               }}
             >
               Skip for now
@@ -1320,6 +1371,7 @@ export default function OnboardingPage() {
         </>
       ) : null}
       {step === 'agree' ? <AgreeStep /> : null}
+      {step === 'your-email' ? <YourEmailStep email={addedEmail} setEmail={setAddedEmail} /> : null}
       {step === 'name' ? <NameStep data={data} set={set} /> : null}
       {step === 'username' ? <UsernameStep data={data} set={set} /> : null}
       {step === 'birthday' ? <BirthdayStep data={data} set={set} /> : null}

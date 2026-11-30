@@ -94,6 +94,9 @@ export async function changeEmail(email: string): Promise<Result> {
     { email: email.trim().toLowerCase() },
     { emailRedirectTo: redirect() },
   );
+  if (error?.code === 'email_exists') {
+    return { ok: false, error: 'That email already belongs to another account.' };
+  }
   return error
     ? { ok: false, error: describeError(error, 'The address was not changed. Try again.') }
     : { ok: true };

@@ -125,6 +125,7 @@ export const STEPS = [
   'check-phone',
   'checking',
   'agree',
+  'your-email',
   'name',
   'username',
   'birthday',
