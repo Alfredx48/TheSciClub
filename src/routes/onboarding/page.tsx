@@ -581,13 +581,13 @@ export default function OnboardingPage() {
 
   // While the email box is showing on Welcome back, a saved passkey is offered
   // in its suggestions; where the browser cannot, or it is not showing, the
-  // button stands in.
+  // button stands in. Not with the number box on the screen: a pending
+  // request makes iOS offer the passkey there instead of the phone's own
+  // number, even stopped at the touch, and the number comes first (the
+  // owner, 2026-11-30).
   const [passkeyAutofillOn, setPasskeyAutofillOn] = useState(false);
-  // Paused while the number box has focus: a pending passkey request makes
-  // iOS offer the passkey there instead of the phone's own number.
-  const [phoneFocused, setPhoneFocused] = useState(false);
   useEffect(() => {
-    if (step !== 'signin' || !emailOpen || phoneFocused) return;
+    if (step !== 'signin' || !emailOpen || phoneSignInEnabled()) return;
     const controller = new AbortController();
     const gone = () => controller.signal.aborted;
     void passkeyAutofillAvailable().then(async (available) => {
@@ -603,7 +603,7 @@ export default function OnboardingPage() {
       controller.abort();
       setPasskeyAutofillOn(false);
     };
-  }, [step, emailOpen, phoneFocused]);
+  }, [step, emailOpen]);
 
   async function continueWithPasskey() {
     setBusy(true);
@@ -788,7 +788,6 @@ export default function OnboardingPage() {
       ? {
           phone: signInPhone,
           setPhone: setSignInPhone,
-          onFocusChange: setPhoneFocused,
           onSend: () => {
             void submitPhone(door);
           },
