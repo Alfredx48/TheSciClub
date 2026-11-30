@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { displayPhone, useOwnPhone } from '@/lib/event-phone';
 import { formatPhoneInput } from '@/lib/phone';
 import { SMS_CONSENT, smsNumber, useSmsConsent } from '@/lib/sms-consent';
+import { SignInCard } from '@/routes/me/sign-in-card';
 
 /**
  * The form a member says yes to texts with: a mobile number and a box they
@@ -83,7 +84,7 @@ export function SmsOptInForm({
   );
 }
 
-/** On Me → Settings, its own card: off until the member asks. */
+/** On Me → Account, with the other numbers under Phone: off until the member asks. */
 export function TextMessages({
   userId,
   signInPhone = null,
@@ -102,59 +103,51 @@ export function TextMessages({
   if (consent === undefined) return null;
 
   return (
-    <section aria-labelledby="text-messages-heading" className="mt-6">
-      <h2
-        id="text-messages-heading"
-        className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
-      >
-        Text messages
-      </h2>
-      <div className="rounded-[17px] border border-line bg-paper p-3.5">
-        <p aria-live="polite" className="text-[0.875rem] text-ink2 leading-[1.45]">
-          {consent
-            ? `On: texts go to ${displayPhone(consent.phone)}. Reply STOP to any text to stop them.`
-            : 'Off. The club texts you only if you say yes here.'}
+    <SignInCard title="Texts from the club">
+      <p aria-live="polite" className="text-[0.875rem] text-ink2 leading-[1.45]">
+        {consent
+          ? `On: texts go to ${displayPhone(consent.phone)}. Reply STOP to any text to stop them.`
+          : 'Off. The club texts you only if you say yes here.'}
+      </p>
+      {consent ? (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            void optOut();
+          }}
+          className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint disabled:opacity-50"
+        >
+          {busy ? 'One moment…' : 'Stop texts'}
+        </button>
+      ) : asking ? (
+        <div className="mt-3">
+          <SmsOptInForm
+            suggested={suggested}
+            busy={busy}
+            onSubmit={(phone) => {
+              void optIn(phone).then((ok) => {
+                if (ok) setAsking(false);
+              });
+            }}
+          />
+        </div>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            setAsking(true);
+          }}
+          className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint"
+        >
+          Get texts
+        </button>
+      )}
+      {error ? (
+        <p role="alert" className="mt-2 text-[0.8125rem] text-destructive leading-[1.45]">
+          {error}
         </p>
-        {consent ? (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              void optOut();
-            }}
-            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint disabled:opacity-50"
-          >
-            {busy ? 'One moment…' : 'Stop texts'}
-          </button>
-        ) : asking ? (
-          <div className="mt-3">
-            <SmsOptInForm
-              suggested={suggested}
-              busy={busy}
-              onSubmit={(phone) => {
-                void optIn(phone).then((ok) => {
-                  if (ok) setAsking(false);
-                });
-              }}
-            />
-          </div>
-        ) : (
-          <button
-            type="button"
-            onClick={() => {
-              setAsking(true);
-            }}
-            className="mt-3 flex min-h-[44px] w-full items-center justify-center rounded-[11px] border-[1.6px] border-emphasis font-bold font-head text-[0.875rem] text-emphasis transition-colors hover:bg-tint"
-          >
-            Get texts
-          </button>
-        )}
-        {error ? (
-          <p role="alert" className="mt-2 text-[0.8125rem] text-destructive leading-[1.45]">
-            {error}
-          </p>
-        ) : null}
-      </div>
-    </section>
+      ) : null}
+    </SignInCard>
   );
 }
