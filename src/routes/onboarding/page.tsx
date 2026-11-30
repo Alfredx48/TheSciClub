@@ -571,12 +571,18 @@ export default function OnboardingPage() {
   const [native] = useState(nativeWaysIn);
 
   // The email box waits behind a button, unless this device last used it, or
-  // the address is already here (an invite's, or one typed before).
+  // the address is already here (an invite's, or one typed before). Not with
+  // the number box above it: an email and password on the screen, even below
+  // it, had an iPhone open its "Fill Password" sheet on arrival and keep the
+  // phone's own number from the number box, which comes first (the owner,
+  // 2026-11-30). The button opens it.
   const [emailOpen, setEmailOpen] = useState(
-    () => !emailWaits(native) || lastWayIn() === 'email' || looksLikeEmail(data.email),
+    () =>
+      !emailWaits(native) ||
+      (!phoneSignInEnabled() && (lastWayIn() === 'email' || looksLikeEmail(data.email))),
   );
   useEffect(() => {
-    if (looksLikeEmail(data.email)) setEmailOpen(true);
+    if (looksLikeEmail(data.email) && !phoneSignInEnabled()) setEmailOpen(true);
   }, [data.email]);
 
   // While the email box is showing on Welcome back, a saved passkey is offered
