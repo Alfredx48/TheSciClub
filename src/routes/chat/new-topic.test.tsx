@@ -26,9 +26,22 @@ const db = vi.hoisted(() => ({
   deleted: [] as string[][],
   navigated: [] as [string, unknown][],
   questions: [] as boolean[],
+  organizationIds: new Set<string>(),
+  postingIdentities: [] as (string | undefined)[],
 }));
 
-vi.mock('@/lib/account', () => ({ useAccount: () => ({ userId: 'member' }) }));
+vi.mock('@/lib/account', () => ({ useAccount: () => ({ status: 'member', userId: 'member' }) }));
+vi.mock('@/lib/organization-representatives', () => ({
+  useMyOrganizations: () => ({ ids: db.organizationIds, loading: false }),
+}));
+vi.mock('@/lib/organizations', () => ({
+  useOrganizations: () => ({
+    organizations: [
+      { id: 'org-1', name: 'NorCal SCI' },
+      { id: 'org-2', name: 'Another organization' },
+    ],
+  }),
+}));
 
 vi.mock('@/lib/chat/rooms', async (importOriginal) => ({
   ...(await importOriginal<typeof ChatRooms>()),
@@ -43,9 +56,12 @@ vi.mock('@/lib/chat/topics', async (importOriginal) => ({
     body: string,
     paths: string[] = [],
     question = false,
+    _anonymous = false,
+    organizationId?: string,
   ) => {
     db.created.push([roomId, title, body, paths]);
     db.questions.push(question);
+    db.postingIdentities.push(organizationId);
     return Promise.resolve(
       db.failure ? { ok: false, error: db.failure } : { ok: true, value: 'topic-1' },
     );
@@ -83,6 +99,8 @@ beforeEach(() => {
   db.deleted = [];
   db.navigated = [];
   db.questions = [];
+  db.organizationIds.clear();
+  db.postingIdentities = [];
 });
 
 function renderPage(state?: unknown, room = 'equip') {
@@ -113,6 +131,23 @@ describe('asking, from a room', () => {
       expect(screen.getByRole('button', { name })).toBeInTheDocument();
     }
     expect(screen.getByRole('button', { name: 'Preview' })).toBeInTheDocument();
+  });
+
+  it('lets an organization admin post as an organization they represent', async () => {
+    db.organizationIds.add('org-1');
+    const user = userEvent.setup();
+    renderPage();
+    const identity = screen.getByRole('combobox', { name: 'Post as' });
+    expect(identity).toHaveValue('');
+    expect(screen.queryByRole('option', { name: 'Another organization' })).toBeNull();
+
+    await user.selectOptions(identity, 'org-1');
+    await user.type(screen.getByLabelText('What is it about?'), 'An update from NorCal SCI');
+    await user.click(post());
+
+    await waitFor(() => {
+      expect(db.postingIdentities).toEqual(['org-1']);
+    });
   });
 
   it('goes back to the room and says New post', () => {

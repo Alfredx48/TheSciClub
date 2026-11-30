@@ -20,6 +20,8 @@ import { categoryName } from '@/lib/chat/types';
 import { describeThrown } from '@/lib/describe-error';
 import { draftMediaGeneration, mayHaveDraftMedia, writeDraftMedia } from '@/lib/draft-media';
 import { useFormDraft } from '@/lib/form-draft';
+import { useMyOrganizations } from '@/lib/organization-representatives';
+import { useOrganizations } from '@/lib/organizations';
 import { type PhotoTarget, pastePhotos } from '@/lib/paste-photos';
 import { noteSent } from '@/lib/push/notifications';
 import { useDraftFiles } from '@/lib/use-draft-media';
@@ -117,6 +119,9 @@ function NewTopicForm({
   onOpenedOther: () => void;
 }) {
   const navigate = useNavigate();
+  const account = useAccount();
+  const myOrganizations = useMyOrganizations(account.status === 'member' ? account.userId : null);
+  const { organizations } = useOrganizations(myOrganizations.ids.size > 0);
   const location = useLocation();
   const home = fromHome(location.state);
   // Opened from Me's Send app feedback (the owner, 2026-10-28): back is Me.
@@ -149,6 +154,7 @@ function NewTopicForm({
     }),
   );
   const { title, body, isQuestion, anonymous, priceText, destination } = draft.value;
+  const [postingAs, setPostingAs] = useState('');
   function set<K extends keyof typeof draft.value>(key: K, value: (typeof draft.value)[K]) {
     draft.setValue((current) => ({ ...current, [key]: value }));
   }
@@ -192,6 +198,11 @@ function NewTopicForm({
   // Classifieds (the owner, 2026-11-12): photographs first, and a price in For sale.
   const listing = room?.category === 'Classifieds';
   const priced = room?.id === PRICED_ROOM;
+  const postingOrganizations =
+    feedback || listing
+      ? []
+      : organizations.filter((organization) => myOrganizations.ids.has(organization.id));
+  const organizationAuthorId = !feedback && !listing ? postingAs || undefined : undefined;
   const price = priced ? parsePrice(priceText) : null;
   const problem =
     topicProblem(title, body, files.length, sharing) ??
@@ -256,7 +267,8 @@ function NewTopicForm({
         !sharing && !feedback && !listing && isQuestion,
         // Never a listing: a buyer has to reach the seller. Nor app feedback,
         // which the club answers.
-        !feedback && !listing && anonymous,
+        !feedback && !listing && anonymous && !organizationAuthorId,
+        ...(organizationAuthorId ? [organizationAuthorId] : []),
       );
       if (!result.ok) void deleteAttachments(paths);
       else {
@@ -555,6 +567,27 @@ function NewTopicForm({
           }}
         />
 
+        {postingOrganizations.length > 0 ? (
+          <label className="block font-semibold text-[0.875rem] text-ink">
+            Post as
+            <select
+              className="mt-1 block min-h-11 w-full rounded-xl border border-line bg-paper px-3 text-ink"
+              value={organizationAuthorId ?? ''}
+              onChange={(event) => {
+                setPostingAs(event.target.value);
+                if (event.target.value) set('anonymous', false);
+              }}
+            >
+              <option value="">My profile</option>
+              {postingOrganizations.map((organization) => (
+                <option key={organization.id} value={organization.id}>
+                  {organization.name}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
+
         {/* Feedback is not asked as a question of the club. */}
         {/* Nor is a listing. */}
         {feedback || listing ? null : (
@@ -570,12 +603,16 @@ function NewTopicForm({
                     },
                   }
             }
-            anonymous={{
-              checked: anonymous,
-              onChange: (value) => {
-                set('anonymous', value);
-              },
-            }}
+            anonymous={
+              organizationAuthorId
+                ? undefined
+                : {
+                    checked: anonymous,
+                    onChange: (value) => {
+                      set('anonymous', value);
+                    },
+                  }
+            }
           />
         )}
 
