@@ -1890,6 +1890,13 @@ describe('Google, Apple and passkeys', () => {
       // passkey over the number box, hiding the phone's own number. Focus
       // there pauses it; leaving the box asks again.
       const number = screen.getByLabelText('Mobile number');
+      // And it sits in no form with a password, where iOS offered the saved
+      // email login over the phone's own number.
+      const own = (number as HTMLInputElement).form;
+      expect(own).not.toBeNull();
+      expect(Array.from(own?.elements ?? []).map((e) => (e as HTMLInputElement).type)).toEqual([
+        'tel',
+      ]);
       await userEvent.click(number);
       await new Promise((resolve) => setTimeout(resolve, 50));
       expect(asked[0]?.signal?.aborted).toBe(true);
