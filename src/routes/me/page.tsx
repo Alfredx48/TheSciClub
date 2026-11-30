@@ -526,7 +526,16 @@ export default function MePage() {
                   <DisplaySummary />
                 </div>
                 <div className="order-3 lg:contents">
-                  {userId ? <TextMessages userId={userId} /> : null}
+                  {userId ? (
+                    <TextMessages
+                      userId={userId}
+                      signInPhone={
+                        signIn.state.status === 'ready'
+                          ? (signIn.state.details.signInPhone?.number ?? null)
+                          : null
+                      }
+                    />
+                  ) : null}
                 </div>
                 <div className="order-4 lg:contents">
                   <InstallSettings />
