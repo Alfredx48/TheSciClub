@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { phoneSignInEnabled } from '@/lib/phone-sign-in';
 import { STRIKE_RULES } from '@/lib/strike-rules';
 import { TERMS_UPDATED } from '@/lib/terms';
 import { ContactEmail, LegalPage, List, P, Section } from '@/routes/legal/legal-page';
@@ -11,6 +12,9 @@ import { ContactEmail, LegalPage, List, P, Section } from '@/routes/legal/legal-
  * Apple (1.2) and Google Play (UGC) ask a club like this to say.
  */
 export default function TermsPage() {
+  // "Text me a code" (lib/phone-sign-in.ts): its wording shows only with the
+  // switch on, awaiting the owner's approval.
+  const byText = phoneSignInEnabled();
   return (
     <LegalPage title="Terms of Service" updated={TERMS_UPDATED}>
       <Section title="The club">
@@ -236,15 +240,29 @@ export default function TermsPage() {
         </P>
         <P>
           <b>A phone number is optional.</b> If you add one, it is only so the host of an event you
-          RSVP to can reach you about that event. It is never used to sign you in, and the club does
-          not text it unless you also tick the box for texts (see Text messages). How we handle it
-          is in the{' '}
+          RSVP to can reach you about that event. It is{' '}
+          {byText ? 'not used to sign you in' : 'never used to sign you in'}, and the club does not
+          text it unless you also tick the box for texts (see Text messages). How we handle it is in
+          the{' '}
           <Link to="/privacy" className="font-semibold text-emphasis underline">
             Privacy Policy
           </Link>
           .
         </P>
       </Section>
+
+      {byText ? (
+        <Section title="Signing in by text">
+          <P>
+            <b>Signing in by text is optional.</b> If you sign in or join with a US mobile number,
+            we text it a one-time code each time you ask for one, sent through Twilio Verify. Asking
+            for a code does not sign you up for the club’s texts, and we text that number nothing
+            else unless you also tick the box for texts (see Text messages). Message and data rates
+            may apply. Anybody who has your phone may receive your codes, so keep it locked. If you
+            lose it, sign in another way and take the number off on Me → Account, or email us.
+          </P>
+        </Section>
+      ) : null}
 
       {/* The carriers' (CTIA) program terms. Keep in step with SMS_CONSENT in
           lib/sms-consent.ts and /text-messages. */}
@@ -262,7 +280,8 @@ export default function TermsPage() {
             <b>Only if you say yes.</b> You ask for texts by giving a mobile number and ticking the
             box yourself, either while joining, on the optional phone-number step, or later on Me →
             Settings → Text messages. Saying yes is not required to be a member, and the club never
-            texts a number you did not give for texts.
+            texts a number you did not give for texts
+            {byText ? ', apart from the sign-in codes you ask for yourself' : ''}.
           </li>
           <li>
             <b>How often:</b> message frequency varies.

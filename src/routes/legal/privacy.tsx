@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { phoneSignInEnabled } from '@/lib/phone-sign-in';
 import { PRIVACY_UPDATED } from '@/lib/terms';
 import {
   ContactEmail,
@@ -18,11 +19,25 @@ import {
  * Event hosts must stay in step with GOING_SHARES_CONTACT.
  *
  * Text-message sign-in was taken out 2026-10-21; its section, with the
- * carriers' wording, is at d4f26ef:src/routes/legal/privacy.tsx.
+ * carriers' wording, is at d4f26ef:src/routes/legal/privacy.tsx. It comes back
+ * through Twilio Verify behind VITE_PHONE_SIGN_IN (lib/phone-sign-in.ts): its
+ * wording shows only with the switch on, awaiting the owner's approval.
  */
 export default function PrivacyPage() {
+  const byText = phoneSignInEnabled();
   return (
     <LegalPage title="Privacy Policy" updated={PRIVACY_UPDATED}>
+      {byText ? (
+        <Note title="What changes with signing in by text">
+          <List>
+            <li>
+              <b>Added:</b> signing in and joining with a code texted to a US mobile number, if you
+              choose to. The number is used to sign you in and is kept apart from the number for
+              event hosts and from texts, which still need their own yes (see Signing in by text).
+            </li>
+          </List>
+        </Note>
+      ) : null}
       <Note title="What changed on November 30, 2026">
         <List>
           <li>
@@ -346,7 +361,8 @@ export default function PrivacyPage() {
             by email.
           </li>
           <li>
-            <b>Removed:</b> signing in by text message, which the club does not offer.
+            <b>Removed:</b> signing in by text message, which the club{' '}
+            {byText ? 'did not offer then' : 'does not offer'}.
           </li>
         </List>
       </Note>
@@ -382,10 +398,23 @@ export default function PrivacyPage() {
             city and state, your ZIP code if you give one, and a photograph with its description if
             you add one.
           </li>
-          <li>
-            <b>A phone number, only if you add one</b>, for the hosts of events you RSVP to. It is
-            never used to sign you in.
-          </li>
+          {byText ? (
+            <>
+              <li>
+                <b>A phone number, only if you add one</b>, for the hosts of events you RSVP to. It
+                is not used to sign you in.
+              </li>
+              <li>
+                <b>A mobile number to sign in with, only if you choose to</b>, and when it was
+                confirmed (see Signing in by text).
+              </li>
+            </>
+          ) : (
+            <li>
+              <b>A phone number, only if you add one</b>, for the hosts of events you RSVP to. It is
+              never used to sign you in.
+            </li>
+          )}
           <li>
             <b>A mobile number for texts, only if you ask for texts</b>, with when you said yes and
             the words you agreed to, and when you stopped (see Text messages).
@@ -598,13 +627,36 @@ export default function PrivacyPage() {
         </P>
       </Section>
 
+      {byText ? (
+        <Section title="Signing in by text">
+          <P>
+            If you choose to sign in or join with a mobile number, we text it a one-time code each
+            time you ask for one, and you type the code to sign in. The codes are sent by our
+            sign-in provider through Twilio Verify, which receives your number to send and check
+            them. We keep the number on your account to sign you in, and use it for nothing else. US
+            numbers only. Message and data rates may apply.
+          </P>
+          <P>
+            Signing in by text is not saying yes to the club’s texts. A sign-in code is the only
+            thing we text a number you sign in with, unless you separately tick the box for texts
+            (see Text messages). The number is not shown to other members, event hosts or
+            organizations, and it is not the phone number you may add for event hosts. You can add,
+            change or take off the number on Me → Account. If an account is removed for breaking the
+            rules, the number it signs in with may be blocked from joining again.
+          </P>
+        </Section>
+      ) : null}
+
       {/* 20261129100000; the consent is SMS_CONSENT in lib/sms-consent.ts. The
           two sentences in bold are the carriers' (CTIA) wording: keep them. The third is the one Twilio's form asks for. */}
       <Section title="Text messages">
         <P>
-          The club texts you only if you say yes: you give a mobile number and tick a box that says
-          what we will text, either while joining, on the optional phone-number step, or later on Me
-          → Settings → Text messages. The box is never ticked for you. We keep that number, when you
+          {byText
+            ? 'Apart from the sign-in codes you ask for (see Signing in by text), the'
+            : 'The'}{' '}
+          club texts you only if you say yes: you give a mobile number and tick a box that says what
+          we will text, either while joining, on the optional phone-number step, or later on Me →
+          Settings → Text messages. The box is never ticked for you. We keep that number, when you
           said yes, and the words you agreed to. We text you reminders for events you are going to,
           reminders to finish your profile, and notifications about your account, such as new
           messages, introductions to other members and unread notifications. Message frequency
@@ -631,8 +683,9 @@ export default function PrivacyPage() {
       <Section title="How we use it">
         <List>
           <li>
-            To sign you in, with your email and password, Google, Apple or a passkey, and to check
-            that you were invited.
+            To sign you in, with your email and password, Google, Apple
+            {byText ? ', a passkey or a code texted to you' : ' or a passkey'}, and to check that
+            you were invited.
           </li>
           <li>
             To show your profile to other members and to suggest peers and mentors to you, using
@@ -875,6 +928,12 @@ export default function PrivacyPage() {
         </P>
         <List>
           <li>hosting, our database, file storage and sign-in;</li>
+          {byText ? (
+            <li>
+              sending sign-in codes by text (Twilio Verify), only to a number you ask to sign in
+              with;
+            </li>
+          ) : null}
           <li>sending email, and receiving calendar invitations and the email you send us;</li>
           <li>sending text messages, only to members who said yes to them;</li>
           <li>running the nightly job that imports events;</li>
