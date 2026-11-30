@@ -85,3 +85,15 @@ export function mentorAskMailto({
     MENTOR_ASK_SUBJECT,
   )}&body=${encodeURIComponent(body)}`;
 }
+
+/** Create email waits this long after anybody confirms one sent (the owner, 2026-11-30). */
+export const SEND_GAP_MS = 72 * 3600_000;
+/** When Create email opens again: 72 hours after the latest Confirm sent, or null. */
+export function sentUntil(asks: readonly { sentAt: string | null }[]): number | null {
+  let latest: number | null = null;
+  for (const ask of asks) {
+    const at = ask.sentAt ? Date.parse(ask.sentAt) : Number.NaN;
+    if (!Number.isNaN(at) && (latest === null || at > latest)) latest = at;
+  }
+  return latest === null ? null : latest + SEND_GAP_MS;
+}

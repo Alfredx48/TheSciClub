@@ -1,4 +1,4 @@
-import { Mail, ShieldCheck } from 'lucide-react';
+import { Check, Mail, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAccount } from '@/lib/account';
@@ -13,6 +13,8 @@ import {
   ME_TAB_URL,
   mentorAskMailto,
   profileComplete,
+  SEND_GAP_MS,
+  sentUntil,
 } from '@/routes/peers/mentor-ask-email';
 import { DetailRow, Section } from '@/routes/peers/profile-parts';
 
@@ -596,7 +598,11 @@ function StoryCards({ story, shareJoin }: { story: MemberStory; shareJoin: Share
  * Invites says whether the member came back through it; and the card says
  * who already created the email, and when (the owner, 2026-11-28: "notify
  * admins if someone else clicked that button and when. No need to spam
- * people"), from admin_member_asks (20261128100000).
+ * people"), from admin_member_asks (20261128100000). After it, Confirm sent;
+ * once anybody confirms one, Create email is grey for 72 hours (the owner,
+ * 2026-11-30: "So we do not have multiple people e-mailing the user the same
+ * day.. Maybe the button should change to confirm sent … Then grey out the
+ * button for 72 hours"), from admin_member_ask_sent (20261130150000).
  */
 function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
   const account = useAccount();
@@ -607,6 +613,10 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
   });
   const [asks, setAsks] = useState<Ask[]>([]);
   const [pressed, setPressed] = useState(0);
+  const [justPressed, setJustPressed] = useState(false);
+  const [confirming, setConfirming] = useState(false);
+  const [confirmError, setConfirmError] = useState<string | null>(null);
+  const [notSent, setNotSent] = useState<string | null>(() => readNotSent(memberId));
 
   useEffect(() => {
     const controller = new AbortController();
@@ -656,20 +666,91 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
   // Not there yet, no address to write to, or a complete profile: nothing to offer.
   if (!to) return null;
   const first = firstName(name) || name;
+  const mailto = mentorAskMailto({ to, member: name, admin: account.displayName, link: link.url });
+  const now = Date.now();
+  const until = sentUntil(asks);
+  const locked = until !== null && until > now;
+  const lastSent = until === null ? null : until - SEND_GAP_MS;
+  const sentByMe = asks.some(
+    (ask) => ask.by.id === account.userId && ask.sentAt && Date.parse(ask.sentAt) === lastSent,
+  );
+  const mine = asks.find((ask) => ask.by.id === account.userId);
+  // After Create email, Confirm sent until they press it, say Not sent, or a day passes.
+  const waiting =
+    !locked &&
+    (justPressed ||
+      (mine !== undefined &&
+        mine.at !== notSent &&
+        now - Date.parse(mine.at) < CONFIRM_FOR_MS &&
+        (!mine.sentAt || Date.parse(mine.at) > Date.parse(mine.sentAt))));
+  // A Create email nobody confirmed, from before the latest one sent, is over.
+  const shown = asks.filter(
+    (ask) => ask.sentAt !== null || lastSent === null || Date.parse(ask.at) > lastSent,
+  );
+  // Somebody else pressed Create email lately and has not said whether it went.
+  const others = locked
+    ? []
+    : shown.filter(
+        (ask) =>
+          ask.by.id !== account.userId && !ask.sentAt && now - Date.parse(ask.at) < SEND_GAP_MS,
+      );
+
+  async function undoSent() {
+    setConfirming(true);
+    setConfirmError(null);
+    try {
+      const { error } = await getSupabase().rpc('admin_member_ask_unsent', {
+        p_member: memberId,
+      });
+      if (error) {
+        setConfirmError(describeError(error, 'Could not undo it. Try again.'));
+        return;
+      }
+      setAsks(await fetchAsks(memberId));
+    } catch {
+      setConfirmError('Could not undo it. Try again.');
+    } finally {
+      setConfirming(false);
+    }
+  }
+
+  async function confirmSent() {
+    setConfirming(true);
+    setConfirmError(null);
+    try {
+      const { error } = await getSupabase().rpc('admin_member_ask_sent', { p_member: memberId });
+      if (error) {
+        setConfirmError(describeError(error, 'Could not confirm it. Try again.'));
+        return;
+      }
+      setJustPressed(false);
+      setAsks(await fetchAsks(memberId));
+    } catch {
+      setConfirmError('Could not confirm it. Try again.');
+    } finally {
+      setConfirming(false);
+    }
+  }
+
+  const button =
+    'mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl px-5 font-bold font-head text-[0.9375rem]';
   return (
     <div className="mb-4 rounded-[17px] border border-line bg-paper p-3.5">
       <p className="text-[0.85rem] leading-[1.42]">
         Ask {first} to complete their profile, install the app and answer or ask a question.
       </p>
-      {asks.length ? (
+      {shown.length ? (
         <ul className="mt-2 space-y-1 rounded-xl bg-tint px-3 py-2 text-[0.8125rem] text-ink leading-[1.45]">
-          {asks.map((ask) => (
+          {shown.map((ask) => (
             <li key={ask.by.id}>
               <b className="font-bold">
                 {ask.by.id === account.userId ? 'You' : (ask.by.name ?? 'An administrator')}
               </b>{' '}
-              created this email {askWhen(ask.at)}
-              {ask.times > 1 ? ` (${String(ask.times)} times)` : ''}.
+              {ask.sentAt
+                ? `sent this email ${askWhen(ask.sentAt)}${ask.sends > 1 ? ` (${String(ask.sends)} times)` : ''}.`
+                : ask.by.id === account.userId && ask.at === notSent
+                  ? `created this email ${askWhen(ask.at)} but did not send it.`
+                  : `created this email ${askWhen(ask.at)} but ${ask.by.id === account.userId ? 'have' : 'has'} not confirmed sending it.`}
               {ask.openedAt
                 ? ` ${first} ${ask.came === 'returned' ? 'came back through it' : 'opened its link'} ${askWhen(ask.openedAt)}.`
                 : ''}
@@ -677,22 +758,136 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
           ))}
         </ul>
       ) : null}
-      <a
-        href={mentorAskMailto({ to, member: name, admin: account.displayName, link: link.url })}
-        onClick={() => {
-          noteShareTap(link.ref);
-          setPressed((n) => n + 1);
-        }}
-        className="mt-3 flex min-h-[48px] items-center justify-center gap-2 rounded-xl bg-action px-5 font-bold font-head text-[0.9375rem] text-white"
-      >
-        <Mail aria-hidden="true" className="h-[18px] w-[18px]" />
-        Create email
-      </a>
-      <p className="mt-2 break-words text-[0.78125rem] text-grey leading-[1.45]">
-        Opens your mail app with the email written to {to}. Nothing goes until you send it.
-      </p>
+      {others.length ? (
+        <p
+          role="note"
+          className="mt-2 flex gap-2 rounded-xl border border-line px-3 py-2 font-bold text-[0.8125rem] text-ink leading-[1.45]"
+        >
+          <TriangleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 flex-none" />
+          <span>
+            Check with {others.map((ask) => ask.by.name ?? 'the administrator').join(' and ')}{' '}
+            before you send, so {first} does not get two emails.
+          </span>
+        </p>
+      ) : null}
+      {confirmError ? (
+        <p role="alert" className="mt-2 text-[0.78125rem] text-destructive">
+          {confirmError}
+        </p>
+      ) : null}
+      {locked ? (
+        <>
+          <button
+            type="button"
+            disabled
+            className={`${button} cursor-not-allowed bg-line text-grey`}
+          >
+            <Mail aria-hidden="true" className="h-[18px] w-[18px]" />
+            Create email
+          </button>
+          <p className="mt-2 text-[0.78125rem] text-grey leading-[1.45]">
+            No second email within 72 hours: Create email works again {askWhen(until)}.
+          </p>
+          {sentByMe ? (
+            <div className="mt-2 flex">
+              <button
+                type="button"
+                disabled={confirming}
+                onClick={() => {
+                  void undoSent();
+                }}
+                className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-line px-3 text-center font-bold text-[0.8125rem] text-ink"
+              >
+                Not sent after all? Undo
+              </button>
+            </div>
+          ) : null}
+        </>
+      ) : waiting ? (
+        <>
+          <button
+            type="button"
+            disabled={confirming}
+            onClick={() => {
+              void confirmSent();
+            }}
+            className={`${button} bg-action text-white disabled:opacity-60`}
+          >
+            <Check aria-hidden="true" className="h-[18px] w-[18px]" />
+            {confirming ? 'Confirming…' : 'Confirm sent'}
+          </button>
+          <p className="mt-2 text-[0.78125rem] text-grey leading-[1.45]">
+            Sent it? Press Confirm sent, so the other administrators know and nobody can create
+            another for 72 hours.
+          </p>
+          <div className="mt-2 flex gap-2">
+            <a
+              href={mailto}
+              onClick={() => {
+                noteShareTap(link.ref);
+              }}
+              className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-line px-3 text-center font-bold text-[0.8125rem] text-ink"
+            >
+              Open again
+            </a>
+            <button
+              type="button"
+              onClick={() => {
+                const at = mine?.at ?? null;
+                setJustPressed(false);
+                setNotSent(at);
+                keepNotSent(memberId, at);
+              }}
+              className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-line px-3 text-center font-bold text-[0.8125rem] text-ink"
+            >
+              Not sent
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <a
+            href={mailto}
+            onClick={() => {
+              noteShareTap(link.ref);
+              setJustPressed(true);
+              setPressed((n) => n + 1);
+            }}
+            className={`${button} bg-action text-white`}
+          >
+            <Mail aria-hidden="true" className="h-[18px] w-[18px]" />
+            Create email
+          </a>
+          <p className="mt-2 break-words text-[0.78125rem] text-grey leading-[1.45]">
+            Opens your mail app with the email written to {to}. The club sends nothing: you send it
+            from there.
+          </p>
+        </>
+      )}
     </div>
   );
+}
+
+/** After Create email, Confirm sent stays offered for a day. */
+const CONFIRM_FOR_MS = 24 * 3600_000;
+
+/** Not sent, on this device only: the Create email press it answers. */
+const notSentKey = (memberId: string) => `sciclub.askNotSent.${memberId}`;
+
+function readNotSent(memberId: string): string | null {
+  try {
+    return window.localStorage.getItem(notSentKey(memberId));
+  } catch {
+    return null;
+  }
+}
+
+function keepNotSent(memberId: string, at: string | null) {
+  try {
+    if (at) window.localStorage.setItem(notSentKey(memberId), at);
+  } catch {
+    // Private browsing: Not sent lasts until the page is left.
+  }
 }
 
 /** An administrator's Create email to this member, as admin_member_asks says it. */
@@ -700,6 +895,9 @@ interface Ask {
   by: { id: string; name: string | null };
   at: string;
   times: number;
+  /** Their latest Confirm sent (20261130150000); absent before it. */
+  sentAt: string | null;
+  sends: number;
   openedAt: string | null;
   came: 'joined' | 'returned' | 'opened' | null;
 }
@@ -710,21 +908,28 @@ async function fetchAsks(memberId: string): Promise<Ask[]> {
       p_member: memberId,
     })) as { data: unknown; error: unknown };
     if (error || !Array.isArray(data)) return [];
-    return data.filter(
-      (a: unknown): a is Ask =>
-        typeof a === 'object' &&
-        a !== null &&
-        typeof (a as Ask).at === 'string' &&
-        typeof (a as { by?: { id?: unknown } }).by?.id === 'string',
-    );
+    return data
+      .filter(
+        (a: unknown): a is Ask =>
+          typeof a === 'object' &&
+          a !== null &&
+          typeof (a as Ask).at === 'string' &&
+          typeof (a as { by?: { id?: unknown } }).by?.id === 'string',
+      )
+      .map((a) => ({
+        ...a,
+        // A database before 20261130150000 says nothing of Confirm sent.
+        sentAt: typeof a.sentAt === 'string' ? a.sentAt : null,
+        sends: typeof a.sends === 'number' ? a.sends : 0,
+      }));
   } catch {
     return [];
   }
 }
 
 /** "on Nov 26 at 3:10 PM", kept on one line. */
-function askWhen(iso: string): string {
-  const date = new Date(iso);
+function askWhen(when: string | number): string {
+  const date = new Date(when);
   if (Number.isNaN(date.getTime())) return '';
   const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const time = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });

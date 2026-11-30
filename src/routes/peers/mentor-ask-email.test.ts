@@ -6,6 +6,8 @@ import {
   mentorAskBody,
   mentorAskMailto,
   profileComplete,
+  SEND_GAP_MS,
+  sentUntil,
 } from './mentor-ask-email';
 
 describe('mentorAskMailto', () => {
@@ -55,5 +57,21 @@ describe('profileComplete', () => {
     // A question added later and not to the function's list would never count
     // as answered, so its button would never go.
     for (const q of QUESTIONS) expect(ANSWERED_SQL).toContain(`'${q.column}'`);
+  });
+});
+
+describe('sentUntil', () => {
+  it('opens Create email 72 hours after the latest Confirm sent, by anybody', () => {
+    // Nothing confirmed, or a database before Confirm sent: never grey.
+    expect(sentUntil([])).toBeNull();
+    expect(sentUntil([{ sentAt: null }])).toBeNull();
+    // The latest of several administrators counts, across a change of day.
+    const until = sentUntil([
+      { sentAt: '2026-11-29T22:00:00Z' },
+      { sentAt: null },
+      { sentAt: '2026-11-30T07:30:00Z' },
+    ]);
+    expect(until).toBe(Date.parse('2026-12-03T07:30:00Z'));
+    expect(SEND_GAP_MS).toBe(72 * 60 * 60 * 1000);
   });
 });
