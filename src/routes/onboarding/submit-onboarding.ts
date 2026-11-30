@@ -2,6 +2,7 @@ import { describeError } from '@/lib/describe-error';
 import { preparePhoto } from '@/lib/image';
 import { toE164 } from '@/lib/phone';
 import { uploadPhoto } from '@/lib/photos';
+import { SMS_CONSENT, smsNumber } from '@/lib/sms-consent';
 import { getSupabase } from '@/lib/supabase';
 import { injuryDateOf, type OnboardingData, spinalCordAnswered } from '@/routes/onboarding/types';
 import { rangeForExact } from '@/types/domain';
@@ -146,6 +147,16 @@ export async function submitOnboarding(data: OnboardingData): Promise<SubmitResu
         constraints: { members_display_name_check: 'A name cannot be blank.' },
       }),
     };
+  }
+  // Texts only if the member ticked the box, and only now: sms_opt_in needs
+  // the row. A failure never stops joining; Me → Settings shows Off and asks.
+  const smsPhone = data.smsConsent ? smsNumber(data.phone) : null;
+  if (smsPhone) {
+    try {
+      await supabase.rpc('sms_opt_in', { p_phone: smsPhone, p_consent_text: SMS_CONSENT });
+    } catch {
+      // As above.
+    }
   }
   return { ok: true };
 }

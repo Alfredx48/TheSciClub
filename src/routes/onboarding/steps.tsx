@@ -10,7 +10,8 @@ import { geocodeZip, reverseGeocode } from '@/lib/geocode';
 import { useGooglePhoto } from '@/lib/google-photo';
 import { ageFrom, dateLabel, isAdult, MINIMUM_AGE } from '@/lib/injury';
 import { MEMBER_TEXT_MAX } from '@/lib/member-limits';
-import { formatPhoneInput } from '@/lib/phone';
+import { formatPhoneInput, isCompletePhone } from '@/lib/phone';
+import { SMS_CONSENT } from '@/lib/sms-consent';
 import {
   isValidUsername,
   normalizeUsername,
@@ -219,15 +220,15 @@ export function UsernameStep({ data, set }: StepProps) {
 /**
  * A number for event hosts, and optional.
  *
- * Not verified and not an account: the club never texts it. The host of an
- * event gets it, with the email, when the member chooses Going.
+ * Not verified and not an account. The host of an event gets it, with the
+ * email, when the member chooses Going. Texts from the club are a separate
+ * yes, the box below (the owner, 2026-11-30), never ticked for them.
  */
 export function PhoneForEventsStep({ data, set }: StepProps) {
   const phoneRef = useAutoFocus();
   return (
     <>
-      {/* The owner, 2026-10-15. Nothing here about texting: the club sends
-          no texts yet (see the privacy policy), so it may not say it will. */}
+      {/* The owner, 2026-10-15. */}
       <Question>What is your phone number?</Question>
       <Sub>
         Optional. Event hosts can see your number if you say you are going to their event. Nobody
@@ -254,6 +255,29 @@ export function PhoneForEventsStep({ data, set }: StepProps) {
         />
       </div>
       <Fine>You can add one later in the “Me” tab.</Fine>
+      {/* Its own box, so the yes to texts reads apart from the hosts' use. */}
+      <div className="mt-5 rounded-[15px] border-[1.6px] border-line bg-paper p-3.5">
+        <p className="font-bold text-[0.8125rem] text-ink">Texts from the club (optional)</p>
+        <label className="mt-2 flex items-start gap-2.5">
+          <input
+            type="checkbox"
+            checked={data.smsConsent}
+            onChange={(e) => {
+              set({ smsConsent: e.target.checked });
+            }}
+            className="mt-1 h-5 w-5 flex-none accent-[var(--color-action)]"
+          />
+          <span className="text-[0.8125rem] text-ink2 leading-[1.5]">
+            {SMS_CONSENT} See the <NewTabLink href="/terms#text-messages">Terms</NewTabLink> and{' '}
+            <NewTabLink href="/privacy#text-messages">Privacy Policy</NewTabLink>.
+          </span>
+        </label>
+        {data.smsConsent && !isCompletePhone(data.phone) ? (
+          <p className="mt-2 text-[0.78125rem] text-grey leading-[1.5]">
+            Add your number above to get texts.
+          </p>
+        ) : null}
+      </div>
     </>
   );
 }

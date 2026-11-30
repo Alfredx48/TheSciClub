@@ -23,6 +23,16 @@ import {
 export default function PrivacyPage() {
   return (
     <LegalPage title="Privacy Policy" updated={PRIVACY_UPDATED}>
+      <Note title="What changed on November 30, 2026">
+        <List>
+          <li>
+            <b>Changed:</b> you can also say yes to texts while joining, with a separate box on the
+            optional phone-number step. If you use the same number for event hosts and for texts,
+            hosts may still get it as your contact number, but never your yes to texts or its record
+            (see Text messages).
+          </li>
+        </List>
+      </Note>
       <Note title="What changed on November 29, 2026">
         <List>
           <li>
@@ -592,13 +602,14 @@ export default function PrivacyPage() {
           two sentences in bold are the carriers' (CTIA) wording: keep them. */}
       <Section title="Text messages">
         <P>
-          The club texts you only if you say yes: on Me → Settings, you give a mobile number and
-          tick a box that says what we will text. We keep that number, when you said yes, and the
-          words you agreed to. We text you reminders for events you are going to, reminders to
-          finish your profile or connect with members, and notifications of new messages. Message
-          frequency varies. Message and data rates may apply. Reply HELP for help, or STOP to any
-          text to stop them; you can also turn texts off on Me → Settings. Saying yes is not
-          required to be a member. The texts are sent through our text-message provider.
+          The club texts you only if you say yes: you give a mobile number and tick a box that says
+          what we will text, either while joining, on the optional phone-number step, or later on Me
+          → Settings → Text messages. The box is never ticked for you. We keep that number, when you
+          said yes, and the words you agreed to. We text you reminders for events you are going to,
+          reminders to finish your profile or connect with members, and notifications of new
+          messages. Message frequency varies. Message and data rates may apply. Reply HELP for help,
+          or STOP to any text to stop them; you can also turn texts off on Me → Settings. Saying yes
+          is not required to be a member. The texts are sent through our text-message provider.
         </P>
         <P>
           <b>
@@ -608,9 +619,10 @@ export default function PrivacyPage() {
           </b>{' '}
           Your number for texts is kept apart from the phone number you may add for event hosts.
           Nobody else in the club sees it: not other members, not event hosts, not organizations and
-          not the club’s administrators. Every sharing this policy describes, with hosts,
-          organizations, members or anyone else, excludes text messaging originator opt-in data and
-          consent.
+          not the club’s administrators. If you use the same number for both, event hosts may get it
+          as your contact number, as Event hosts describes, but never your yes to texts or the
+          record of it. Every sharing this policy describes, with hosts, organizations, members or
+          anyone else, excludes text messaging originator opt-in data and consent.
         </P>
       </Section>
 

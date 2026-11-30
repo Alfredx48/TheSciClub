@@ -37,6 +37,11 @@ export interface OnboardingData {
    */
   phone: string;
   /**
+   * The member ticked the texts box on the phone step themselves. Recorded
+   * (sms_opt_in) after the member row, and only with a complete number.
+   */
+  smsConsent: boolean;
+  /**
    * The ISO date, or '' until the three boxes below make a real one. Kept
    * beside them so everything past the birthday step reads one value.
    */
@@ -84,6 +89,7 @@ export const INITIAL_ONBOARDING_DATA: OnboardingData = {
   username: '',
   usernameChecked: '',
   phone: '',
+  smsConsent: false,
   birthDate: '',
   birthMonth: '',
   birthDay: '',
