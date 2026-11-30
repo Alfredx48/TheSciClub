@@ -18,8 +18,9 @@ export default function TextMessagesPage() {
         <P>
           {SMS_PROGRAM} come from The SCI Club, a private community for adults living with spinal
           cord injury and their families, operated by Alfred Shaheen. We text only members who say
-          yes: reminders for events they are going to, reminders to finish their profile or connect
-          with members, and notifications of new messages.
+          yes: reminders for events they are going to, reminders to finish their profile, and
+          notifications about their account, such as new messages, introductions to other members
+          and unread notifications. The club sends no advertising.
         </P>
       </Section>
 
@@ -39,19 +40,28 @@ export default function TextMessagesPage() {
         </figure>
       </Section>
 
+      {/* The Twilio campaign's sample messages, word for word. */}
       <Section title="What members receive">
         <List>
           <li>
-            “The SCI Club: Reminder, Adaptive Climbing Night is tomorrow at 6:00 PM at the community
-            center. Details: thesciclub.com/events. Reply STOP to opt out.”
+            “The SCI Club: Hi [Name], your profile is almost done. Add your photo and city so
+            members near you can find you: https://thesciclub.com/me. Reply STOP to opt out.”
           </li>
           <li>
-            “The SCI Club: Hi Sam, members near you can’t find you yet. Add your photo and city to
-            finish your profile: thesciclub.com/me. Reply STOP to opt out.”
-          </li>
-          <li>
-            “The SCI Club: You have 2 new messages from Jordan. Read them at thesciclub.com/chat.
+            “The SCI Club: [Name] sent you a message. Read and reply at https://thesciclub.com/chat.
             Reply STOP to opt out.”
+          </li>
+          <li>
+            “The SCI Club: [Admin name] has connected you with [Name]. Say hello:
+            https://thesciclub.com/introductions/[ID]. Reply STOP to opt out.”
+          </li>
+          <li>
+            “The SCI Club: Reminder, [Event] is tomorrow at [Time] at [Place]. Details:
+            https://thesciclub.com/events/[ID]. Reply STOP to opt out.”
+          </li>
+          <li>
+            “The SCI Club: You have [3] unread notifications in the club. See them at
+            https://thesciclub.com/notifications. Reply STOP to opt out.”
           </li>
         </List>
       </Section>

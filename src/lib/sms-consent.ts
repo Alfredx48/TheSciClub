@@ -15,9 +15,10 @@ export const SMS_PROGRAM = 'The SCI Club texts';
 
 export const SMS_CONSENT =
   'Yes, text me at this number from The SCI Club: reminders for events I’m going to, ' +
-  'reminders to finish my profile or connect with members, and notifications of new ' +
-  'messages. Message frequency varies. Message and data rates may apply. Reply HELP for ' +
-  'help or STOP to stop at any time. Saying yes is not required to be a member.';
+  'reminders to finish my profile, and notifications about my account, such as new ' +
+  'messages, introductions to other members and unread notifications. Message frequency ' +
+  'varies. Message and data rates may apply. Reply HELP for help or STOP to stop at any ' +
+  'time. Saying yes is not required to be a member.';
 
 /** "+14085550112", the shape Twilio sends to, or null if not ten US digits. */
 export function smsNumber(input: string): string | null {
