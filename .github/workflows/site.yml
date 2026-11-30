@@ -5,7 +5,8 @@
 #
 # Each site's build settings are variables of a GitHub environment, site-live
 # or site-tests: VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY,
-# VITE_VAPID_PUBLIC_KEY, VITE_PASSKEYS, VITE_APPLE_SIGN_IN, and on site-tests
+# VITE_VAPID_PUBLIC_KEY, VITE_PASSKEYS, VITE_APPLE_SIGN_IN, VITE_PHONE_SIGN_IN
+# ("Text me a code", 2026-11-30), and on site-tests
 # TEST_SUPABASE_REF. All are public (they end up in the browser bundle).
 # CLOUDFLARE_API_TOKEN (Workers Scripts: Edit) and CLOUDFLARE_ACCOUNT_ID are
 # repository secrets. cloudflare/wrangler.toml has the rest.
@@ -87,6 +88,7 @@ jobs:
           VITE_VAPID_PUBLIC_KEY: ${{ vars.VITE_VAPID_PUBLIC_KEY }}
           VITE_PASSKEYS: ${{ vars.VITE_PASSKEYS }}
           VITE_APPLE_SIGN_IN: ${{ vars.VITE_APPLE_SIGN_IN }}
+          VITE_PHONE_SIGN_IN: ${{ vars.VITE_PHONE_SIGN_IN }}
           TEST_SUPABASE_REF: ${{ vars.TEST_SUPABASE_REF }}
         run: |
           set -euo pipefail
