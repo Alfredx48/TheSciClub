@@ -61,8 +61,9 @@ export function NewTabLink({ href, children }: { href: string; children: React.R
 /**
  * After joining by text, an address to go with the number (the owner,
  * 2026-11-30): for getting back in without the phone, and for what the club
- * emails. Asked once, at the start, and skippable: Me keeps asking. Only the
- * address; the emailed link confirms it, and a password can follow on Me.
+ * emails. Asked once, before the phone number for event hosts, and
+ * skippable: Me keeps asking. Only the address; the emailed link confirms
+ * it, and a password can follow on Me.
  */
 export function YourEmailStep({
   email,

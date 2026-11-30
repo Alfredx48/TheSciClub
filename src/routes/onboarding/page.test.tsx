@@ -2293,24 +2293,44 @@ describe('before you join', () => {
 
   // The owner, 2026-11-30: joined by text, an address is asked for before the
   // first question, once; skippable, and never for an account that has one.
-  it('is followed by the email, for an account that joined by text', async () => {
-    calls.user = { email: '', phone: '14155550101', user_metadata: {} };
+  // The owner, 2026-11-30: joined by text, an address is asked for once,
+  // just before the phone number for event hosts; skippable, and never for an
+  // account that has one.
+  it('comes before the phone number, for an account that joined by text', async () => {
+    calls.termsAgreed = '2026-11-30';
+    calls.user = {
+      email: '',
+      phone: '14155550101',
+      user_metadata: {},
+      id: 'user-1',
+    } as typeof calls.user;
+    const atCity = () => {
+      progress.saved = {
+        step: 'city',
+        answers: { displayName: 'Dana', username: 'dana', usernameChecked: 'dana', state: 'CA' },
+        savedAt: '2026-10-15T20:00:00Z',
+      };
+    };
+    atCity();
     const first = renderJoin();
-    await userEvent.click(await screen.findByRole('button', { name: 'Continue' }));
+    await screen.findByText(/Welcome back. You are where you left off/);
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(await screen.findByText('What is your email?')).toBeInTheDocument();
     await userEvent.type(screen.getByLabelText('Email'), 'Dana@Example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Send the link' }));
-    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(await screen.findByText('What is your phone number?')).toBeInTheDocument();
     expect(calls.order).toContain('updateUser:dana@example.com');
     expect(screen.getByRole('status')).toHaveTextContent('We emailed a link to dana@example.com');
     first.unmount();
 
-    // Skipped, it goes on to the name and sends nothing.
+    // Skipped, it goes on to the phone and sends nothing.
     calls.order = [];
-    calls.termsAgreed = '2026-11-30';
+    atCity();
     renderJoin();
+    await screen.findByText(/Welcome back. You are where you left off/);
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await userEvent.click(await screen.findByRole('button', { name: 'Skip for now' }));
-    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(await screen.findByText('What is your phone number?')).toBeInTheDocument();
     expect(calls.order.some((c) => c.startsWith('updateUser'))).toBe(false);
   });
 
