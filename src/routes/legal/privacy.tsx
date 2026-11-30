@@ -604,7 +604,7 @@ export default function PrivacyPage() {
       </Section>
 
       {/* 20261129100000; the consent is SMS_CONSENT in lib/sms-consent.ts. The
-          two sentences in bold are the carriers' (CTIA) wording: keep them. */}
+          two sentences in bold are the carriers' (CTIA) wording: keep them. The third is the one Twilio's form asks for. */}
       <Section title="Text messages">
         <P>
           The club texts you only if you say yes: you give a mobile number and tick a box that says
@@ -621,7 +621,8 @@ export default function PrivacyPage() {
           <b>
             No mobile information will be shared with third parties or affiliates for marketing or
             promotional purposes. Text messaging originator opt-in data and consent will not be
-            shared with any third parties.
+            shared with any third parties. We do not sell or share your SMS opt-in data or personal
+            information with third parties for marketing purposes.
           </b>{' '}
           Your number for texts is kept apart from the phone number you may add for event hosts.
           Nobody else in the club sees it: not other members, not event hosts, not organizations and
