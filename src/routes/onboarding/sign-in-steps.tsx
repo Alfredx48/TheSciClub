@@ -1,6 +1,5 @@
 import { ChevronDown, KeyRound } from 'lucide-react';
 import { useState } from 'react';
-import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { BrowserSignInButton } from '@/components/browser-sign-in-button';
 import { GoogleButton } from '@/components/google-button';
@@ -253,7 +252,7 @@ export interface PhoneWay {
   onSend: () => void;
 }
 
-const PHONE_FORM = 'signin-phone-form';
+const NO_FORM = 'signin-phone-no-form';
 
 /**
  * The number and its button, above every other way in (the owner,
@@ -272,27 +271,22 @@ function PhoneWayIn({
   const ready = isCompletePhone(way.phone);
   return (
     <div className="mt-4">
-      {/* The number box belongs to a form of its own (form=), outside the
-          screen's form: inside it, iOS offers the saved email password over
-          the phone's own number (the owner, 2026-11-30). Forms cannot nest,
-          so this one sits on the body. */}
-      {createPortal(
-        <form
-          id={PHONE_FORM}
-          aria-hidden="true"
-          onSubmit={(e) => {
-            e.preventDefault();
-            if (ready && !busy) way.onSend();
-          }}
-        />,
-        document.body,
-      )}
       <label htmlFor="signin-phone" className="block font-bold text-[0.8125rem] text-ink">
         Mobile number
       </label>
       <Field
         id="signin-phone"
-        form={PHONE_FORM}
+        // In no form at all: an id that names nothing. Inside the screen's
+        // form, iOS offered the saved email password; in a form of its own,
+        // it took the box for the user name of a username-first login and
+        // offered the saved email there, both over the phone's own number
+        // (the owner, 2026-11-30). Enter sends, as a form would.
+        form={NO_FORM}
+        onKeyDown={(e) => {
+          if (e.key !== 'Enter') return;
+          e.preventDefault();
+          if (ready && !busy) way.onSend();
+        }}
         name="tel"
         type="tel"
         inputMode="tel"
