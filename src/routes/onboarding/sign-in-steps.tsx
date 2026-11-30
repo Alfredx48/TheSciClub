@@ -13,6 +13,8 @@ import type { GoogleInBrowser } from '@/lib/google-in-browser';
 import { currentInstallPlatform } from '@/lib/install';
 import type { NativeWaysIn } from '@/lib/native-sign-in';
 import { passkeyRemembered, passkeysAvailable } from '@/lib/passkeys';
+import { formatPhoneInput, isCompletePhone } from '@/lib/phone';
+import { PHONE_CODE_LENGTH } from '@/lib/phone-sign-in';
 import type { QrCodeDetails } from '@/lib/qr-codes';
 import { isNative } from '@/lib/standalone';
 import { cn } from '@/lib/utils';
@@ -34,6 +36,9 @@ import type { OnboardingData } from '@/routes/onboarding/types';
  * (`appleFirst`). The store app signs in to them natively instead
  * (lib/native-sign-in.ts), on an iPhone, Apple first; where it cannot, it
  * shows neither.
+ *
+ * "Text me a code" goes first on both doors when VITE_PHONE_SIGN_IN is on
+ * (lib/phone-sign-in.ts); unset, `phoneWay` is null and nothing changes.
  */
 
 interface FieldsProps {
@@ -240,6 +245,66 @@ function SocialButtons({ mode, ways }: { mode: 'signin' | 'join'; ways: WaysIn }
   );
 }
 
+/** "Text me a code", when VITE_PHONE_SIGN_IN is on. */
+export interface PhoneWay {
+  phone: string;
+  setPhone: (phone: string) => void;
+  onSend: () => void;
+}
+
+/**
+ * The number and its button, above every other way in (the owner,
+ * 2026-10-13). Its own button, not the footer's, which is the email's. The
+ * line under it keeps signing in apart from the club's texts.
+ */
+function PhoneWayIn({
+  way,
+  busy,
+  mode,
+}: {
+  way: PhoneWay;
+  busy: boolean;
+  mode: 'signin' | 'join';
+}) {
+  const ready = isCompletePhone(way.phone);
+  return (
+    <div className="mt-4">
+      <label htmlFor="signin-phone" className="block font-bold text-[0.8125rem] text-ink">
+        Mobile number
+      </label>
+      <Field
+        id="signin-phone"
+        type="tel"
+        inputMode="tel"
+        autoComplete="tel-national"
+        placeholder="(408) 555-0112"
+        value={way.phone}
+        onChange={(e) => {
+          way.setPhone(formatPhoneInput(e.target.value));
+        }}
+        onKeyDown={(e) => {
+          // Enter sends the code, not the email form the footer submits.
+          if (e.key !== 'Enter') return;
+          e.preventDefault();
+          if (ready && !busy) way.onSend();
+        }}
+      />
+      <button
+        type="button"
+        disabled={busy || !ready}
+        onClick={way.onSend}
+        className={`${SOCIAL_BUTTON} bg-action text-white`}
+      >
+        Text me a code
+      </button>
+      <Fine>
+        US numbers only. The code is only for {mode === 'signin' ? 'signing in' : 'joining'}: it
+        does not sign you up for the club’s texts. Message and data rates may apply.
+      </Fine>
+    </div>
+  );
+}
+
 /** What Welcome back says, from the ways in this device offers. */
 function signInHint(native: NativeWaysIn): string {
   if (!isNative() || (native.apple && native.google)) return 'Sign in the way you joined.';
@@ -255,7 +320,13 @@ export function SignInStep({
   ways,
   notice,
   onForgot,
-}: FieldsProps & { ways: WaysIn; notice: string | null; onForgot: () => void }) {
+  phoneWay = null,
+}: FieldsProps & {
+  ways: WaysIn;
+  notice: string | null;
+  onForgot: () => void;
+  phoneWay?: PhoneWay | null;
+}) {
   return (
     <>
       <Question>Welcome back</Question>
@@ -273,6 +344,12 @@ export function SignInStep({
       ) : null}
       {ways.browserSignIn ? (
         <BrowserSignInButton signIn={ways.browserSignIn} disabled={ways.busy} />
+      ) : null}
+      {phoneWay ? (
+        <>
+          <PhoneWayIn way={phoneWay} busy={ways.busy} mode="signin" />
+          <Divider>or</Divider>
+        </>
       ) : null}
       {offersSocial(ways.native) ? (
         <>
@@ -359,8 +436,10 @@ export function JoinStep({
   joiningOpen = false,
   fromCode = null,
   inviteFrom = null,
+  phoneWay = null,
 }: FieldsProps & {
   ways: WaysIn;
+  phoneWay?: PhoneWay | null;
   invited: boolean;
   /** Who the invite is from (20261115170000), once the club has said. */
   inviteFrom?: string | null;
@@ -399,6 +478,12 @@ export function JoinStep({
         By signing up, you agree to our <NewTabLink href="/terms">Terms of Service</NewTabLink> and{' '}
         <NewTabLink href="/privacy">Privacy Policy</NewTabLink>.
       </Fine>
+      {phoneWay ? (
+        <>
+          <PhoneWayIn way={phoneWay} busy={ways.busy} mode="join" />
+          <Divider>or</Divider>
+        </>
+      ) : null}
       {offersSocial(ways.native) ? (
         <>
           <SocialButtons mode="join" ways={ways} />
@@ -591,6 +676,68 @@ export function CheckEmailStep({
         className="mt-1 flex min-h-[44px] w-full items-center justify-center font-bold text-[0.875rem] text-emphasis"
       >
         Use a different address
+      </button>
+    </>
+  );
+}
+
+/** The texted code (lib/phone-sign-in.ts): typed whole, it is checked at once. */
+export function CheckPhoneStep({
+  phone,
+  secondsLeft,
+  busy,
+  onResend,
+  onChangeNumber,
+  onCode,
+}: {
+  phone: string;
+  secondsLeft: number;
+  busy: boolean;
+  onResend: () => void;
+  onChangeNumber: () => void;
+  onCode: (code: string) => void;
+}) {
+  const [code, setCode] = useState('');
+  const codeRef = useAutoFocus();
+  return (
+    <>
+      <Question>Check your texts</Question>
+      <Sub>
+        We texted a {PHONE_CODE_LENGTH}-digit code to <b className="text-ink">{phone}</b>. Type it
+        here to carry on.
+      </Sub>
+      <label htmlFor="phone-code" className="mt-5 block font-bold text-[0.8125rem] text-ink">
+        Code from the text
+      </label>
+      <input
+        ref={codeRef}
+        id="phone-code"
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={PHONE_CODE_LENGTH}
+        value={code}
+        disabled={busy}
+        onChange={(e) => {
+          const next = e.target.value.replace(/\D/g, '').slice(0, PHONE_CODE_LENGTH);
+          setCode(next);
+          if (next.length === PHONE_CODE_LENGTH) onCode(next);
+        }}
+        className={CODE_INPUT}
+      />
+      <button
+        type="button"
+        disabled={busy || secondsLeft > 0}
+        onClick={onResend}
+        className="mt-5 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis disabled:opacity-50"
+      >
+        {busy ? 'Sending…' : secondsLeft > 0 ? `Text it again in ${secondsLeft}s` : 'Text it again'}
+      </button>
+      <button
+        type="button"
+        onClick={onChangeNumber}
+        className="mt-1 flex min-h-[44px] w-full items-center justify-center font-bold text-[0.875rem] text-emphasis"
+      >
+        Use a different number
       </button>
     </>
   );

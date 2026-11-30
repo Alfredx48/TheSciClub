@@ -2,6 +2,7 @@ import type { User, UserIdentity } from '@supabase/supabase-js';
 import { useCallback, useEffect, useState } from 'react';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { useKeptRead } from '@/lib/kept-reads';
+import { phoneSignInEnabled } from '@/lib/phone-sign-in';
 import { siteOrigin } from '@/lib/site-origin';
 import { getSupabase } from '@/lib/supabase';
 
@@ -29,6 +30,8 @@ export interface SignInDetails {
   /** Google's address, when Google is linked and has given one. */
   googleAddress: string | null;
   providers: { google: UserIdentity | null; apple: UserIdentity | null; email: boolean };
+  /** The number Auth has confirmed, for "Text me a code" (lib/phone-sign-in.ts), and its identity. */
+  signInPhone?: { number: string; identity: UserIdentity | null } | null;
 }
 
 function identityEmail(identity: UserIdentity | null): string | null {
@@ -49,7 +52,10 @@ export function readSignInDetails(user: User): SignInDetails {
   const google = identities.find((i) => i.provider === 'google') ?? null;
   const apple = identities.find((i) => i.provider === 'apple') ?? null;
   const confirmed = Boolean(user.email) && Boolean(user.email_confirmed_at);
+  const phone = identities.find((i) => i.provider === 'phone') ?? null;
   return {
+    signInPhone:
+      user.phone && user.phone_confirmed_at ? { number: user.phone, identity: phone } : null,
     email: confirmed ? (user.email ?? null) : null,
     pendingEmail: pendingAddress(user, confirmed),
     googleAddress: identityEmail(google),
@@ -65,9 +71,13 @@ export async function loadSignInDetails(): Promise<
   return { ok: true, details: readSignInDetails(data.user) };
 }
 
-/** How many ways in remain if `without` were taken off. Phone does not count: there is no phone screen. */
-export function waysIn(details: SignInDetails, without?: 'google' | 'apple'): number {
+/**
+ * How many ways in remain if `without` were taken off. A number counts only
+ * while VITE_PHONE_SIGN_IN is on: without it there is no screen to use it on.
+ */
+export function waysIn(details: SignInDetails, without?: 'google' | 'apple' | 'phone'): number {
   let count = 0;
+  if (phoneSignInEnabled() && details.signInPhone && without !== 'phone') count += 1;
   if (details.providers.google && without !== 'google') count += 1;
   if (details.providers.apple && without !== 'apple') count += 1;
   if (details.email) count += 1;

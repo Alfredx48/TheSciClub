@@ -1,0 +1,146 @@
+import type { UserIdentity } from '@supabase/supabase-js';
+import { describeError } from '@/lib/describe-error';
+import { heldInviteToken } from '@/lib/invite-token';
+import { toE164 } from '@/lib/phone';
+import { heldQrCode } from '@/lib/qr-codes';
+import { getSupabase } from '@/lib/supabase';
+
+/**
+ * "Text me a code": signing in and joining by a code texted to a US mobile
+ * (the owner, 2026-11-30). Supabase Auth sends and checks the codes through
+ * its Phone provider, set to Twilio Verify; the club's own texting campaign is
+ * not involved.
+ *
+ * Behind VITE_PHONE_SIGN_IN until the owner has made the Verify service and
+ * set the provider. Unset, nothing here is shown.
+ *
+ * A number used to sign in is never consent to the club's texts: nothing here
+ * writes sms_consents, and the onboarding phone step's box stays unticked.
+ * Joining refuses an uninvited number before any text goes out
+ * (signup_needs_an_invite, 20261130100000); a held invite link's token and a
+ * scanned code travel in the sign-up's data, as an email sign-up's do.
+ */
+
+export function phoneSignInEnabled(): boolean {
+  return Boolean(import.meta.env.VITE_PHONE_SIGN_IN);
+}
+
+/** Verify's default length; the service must keep it at 6. */
+export const PHONE_CODE_LENGTH = 6;
+
+/** What signup_needs_an_invite answers for a phone sign-up, word for word. */
+export const NOT_INVITED_NUMBER = 'This number is not on the invite list.';
+
+export type Result = { ok: true } | { ok: false; error: string; notInvited?: boolean };
+
+interface AuthFailure {
+  status?: number | undefined;
+  code?: string | undefined;
+  message: string;
+}
+
+function plus(e164: string): string {
+  return `+${e164}`;
+}
+
+function sendFailure(error: AuthFailure, attempt: string): Result {
+  if (error.status === 403 && error.message === NOT_INVITED_NUMBER) {
+    return { ok: false, error: NOT_INVITED_NUMBER, notInvited: true };
+  }
+  if (error.status === 429 || error.code === 'over_sms_send_rate_limit') {
+    return { ok: false, error: 'Too many codes asked for. Wait a minute, then try again.' };
+  }
+  if (error.code === 'sms_send_failed') {
+    return { ok: false, error: 'We could not text that number. Check it, or use another way in.' };
+  }
+  if (error.code === 'phone_exists') {
+    return { ok: false, error: 'That number already signs in to another account.' };
+  }
+  return { ok: false, error: describeError(error, attempt) };
+}
+
+function codeFailure(error: AuthFailure): Result {
+  return {
+    ok: false,
+    error:
+      error.code === 'otp_expired'
+        ? 'That code has expired or is not right. Check it, or send a new one.'
+        : describeError(error, 'That code did not work.'),
+  };
+}
+
+function cleanCode(code: string): string | null {
+  const token = code.replace(/\D/g, '');
+  return token.length === PHONE_CODE_LENGTH ? token : null;
+}
+
+/**
+ * Texts a code, for Sign in and Join alike: a number with an account signs in,
+ * a new one becomes an account only if the hook lets it in. As with email, a
+ * refusal says the number is not invited (the owner's choice, 20261012040000).
+ */
+export async function sendSignInCode(phone: string): Promise<Result> {
+  const e164 = toE164(phone);
+  if (e164 === null) return { ok: false, error: 'Enter a 10-digit US mobile number.' };
+  const token = heldInviteToken();
+  const code = heldQrCode();
+  const { error } = await getSupabase().auth.signInWithOtp({
+    phone: plus(e164),
+    options: {
+      channel: 'sms',
+      shouldCreateUser: true,
+      ...(token || code
+        ? {
+            data: { ...(token ? { invite_token: token } : {}), ...(code ? { qr_code: code } : {}) },
+          }
+        : {}),
+    },
+  });
+  return error ? sendFailure(error, 'The code was not sent. Try again in a minute.') : { ok: true };
+}
+
+/** The texted code: a session follows, and onboarding's invite check takes over. */
+export async function verifySignInCode(phone: string, code: string): Promise<Result> {
+  const e164 = toE164(phone);
+  const token = cleanCode(code);
+  if (e164 === null) return { ok: false, error: 'Enter a 10-digit US mobile number.' };
+  if (token === null) return { ok: false, error: `Enter the ${PHONE_CODE_LENGTH}-digit code.` };
+  const { error } = await getSupabase().auth.verifyOtp({
+    phone: plus(e164),
+    token,
+    type: 'sms',
+  });
+  return error ? codeFailure(error) : { ok: true };
+}
+
+/**
+ * Me → Account: a member adds a number to sign in with, or changes it. Auth
+ * texts the new number a code and keeps the old one until it is typed.
+ */
+export async function addSignInPhone(phone: string): Promise<Result> {
+  const e164 = toE164(phone);
+  if (e164 === null) return { ok: false, error: 'Enter a 10-digit US mobile number.' };
+  const { error } = await getSupabase().auth.updateUser({ phone: plus(e164) });
+  return error ? sendFailure(error, 'The code was not sent. Try again in a minute.') : { ok: true };
+}
+
+export async function confirmSignInPhone(phone: string, code: string): Promise<Result> {
+  const e164 = toE164(phone);
+  const token = cleanCode(code);
+  if (e164 === null) return { ok: false, error: 'Enter a 10-digit US mobile number.' };
+  if (token === null) return { ok: false, error: `Enter the ${PHONE_CODE_LENGTH}-digit code.` };
+  const { error } = await getSupabase().auth.verifyOtp({
+    phone: plus(e164),
+    token,
+    type: 'phone_change',
+  });
+  return error ? codeFailure(error) : { ok: true };
+}
+
+/** Takes the number off as a way in; Me offers it only while another way in remains. */
+export async function removeSignInPhone(identity: UserIdentity): Promise<Result> {
+  const { error } = await getSupabase().auth.unlinkIdentity(identity);
+  return error
+    ? { ok: false, error: describeError(error, 'The number was not taken off. Try again.') }
+    : { ok: true };
+}

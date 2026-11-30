@@ -34,7 +34,8 @@ citing a HANDOFF section mean), `932a809` (product decisions). Comments citing
   `calendar-inbound`, `apple-token`, `apple-revoke` and `apple-notifications`
   (all deployed; Apple revocation set up live 2026-10-22).
 - **Sign-in**: email + password, Google, Apple; passkeys built but off
-  (`VITE_PASSKEYS`). No phone sign-in; the Phone provider is off.
+  (`VITE_PASSKEYS`). "Text me a code" built but off (`VITE_PHONE_SIGN_IN`,
+  `lib/phone-sign-in.ts`, `20261130100000`); the Phone provider is off.
   - **Invites**: the hook `signup_needs_an_invite` refuses an uninvited
     sign-up before any email (the owner's choice, knowing it reveals whether
     an address is invited). Admin → Invites → "Anybody can join" opens joining
@@ -458,14 +459,16 @@ citing a HANDOFF section mean), `932a809` (product decisions). Comments citing
 - **Signing in on Stats**: the `oauth` amr was never seen (no Google
   locally). Check the first real Google and Apple sign-ins say google and
   apple. Probe: `supabase/tests/admin-sign-in-methods.sql`.
-- **Text-message sign-in, once Twilio is ready** (the owner, 2026-10-13; not
-  before): "Text me a code" first on Sign in and Join, the rest staying;
-  joining by phone carries the invite token in `signInWithOtp`'s data.
-  **Waiting on Twilio** (Varun, Onboarding and Compliance Support) to confirm
-  Verify's pooled sender (then withdraw the refused A2P campaign; its opt-in
-  proof is `c550eff^:public/sms-opt-in/`) or the campaign with a public
-  opt-in page and SMS terms back in Privacy and Terms (the old section:
-  `d4f26ef:src/routes/legal/privacy.tsx`). Build to their answer.
+- **Text-message sign-in** (the owner, 2026-10-13; codes by Twilio Verify, the
+  owner 2026-11-30): built behind `VITE_PHONE_SIGN_IN`, with its Privacy and
+  Terms wording (not yet approved). "Text me a code" first on Sign in and
+  Join; Me → Account → Sign in by text adds a number by Auth's phone change.
+  The hook admits a US number like an email (`20261130100000`); a sign-in
+  number is never consent to texts. Before switching it on: a Verify service,
+  Supabase's Phone provider set to Twilio Verify with **phone confirmations
+  on** (off, Auth changes a number with no code), the migration on that
+  database, then the variable on that Netlify site. Probe:
+  `supabase/tests/phone-sign-up-needs-an-invite.sql`.
 - **Speed work of 2026-10-22, live** (client only). If not done yet, make the
   small copies for photographs already stored, with
   `pnpm dev` running (it uses the app's own code), dry run first:

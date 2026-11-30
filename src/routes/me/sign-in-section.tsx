@@ -26,6 +26,13 @@ import {
   registerPasskey,
 } from '@/lib/passkeys';
 import { formatPhoneInput, isCompletePhone } from '@/lib/phone';
+import {
+  addSignInPhone,
+  confirmSignInPhone,
+  PHONE_CODE_LENGTH,
+  phoneSignInEnabled,
+  removeSignInPhone,
+} from '@/lib/phone-sign-in';
 import { useRedirectTap } from '@/lib/redirect-tap';
 import { isNative } from '@/lib/standalone';
 import {
@@ -52,9 +59,9 @@ import {
  *
  * The account is the email address. Each card says what it is, changes only
  * that, and never leaves the member with no way in: Google and Apple come off
- * only while another way in remains (`waysIn`). A phone number is no longer a
- * way in at all, so it is not counted, and appears here only as the number
- * event hosts may use.
+ * only while another way in remains (`waysIn`). With VITE_PHONE_SIGN_IN on, a
+ * confirmed number is a way in too (SignInPhoneCard), kept apart from the
+ * number event hosts may use and from the number for texts.
  */
 export function SignInSection({
   userId,
@@ -91,6 +98,9 @@ export function SignInSection({
           <AppleCard details={details} reload={reload} />
         ) : null}
         {passkeysAvailable() ? <PasskeysCard /> : null}
+        {phoneSignInEnabled() && details ? (
+          <SignInPhoneCard details={details} reload={reload} />
+        ) : null}
         <PhoneCard userId={userId} />
         <UsernameCard username={username} onChanged={onUsernameChanged} />
       </div>
@@ -443,7 +453,9 @@ function PhoneCard({ userId }: { userId: string | null }) {
   return (
     <SignInCard title="Phone number for events">
       <p className="text-[0.875rem] text-ink2 leading-[1.45]">
-        Optional, and not a way to sign in. Event hosts get it, with your email, when you RSVP.
+        {phoneSignInEnabled()
+          ? 'Optional, and separate from the number you sign in with. Event hosts get it, with your email, when you RSVP.'
+          : 'Optional, and not a way to sign in. Event hosts get it, with your email, when you RSVP.'}
       </p>
       {phone === undefined ? null : (
         <p className="mt-2 text-[0.875rem] text-ink">
@@ -517,6 +529,196 @@ function PhoneCard({ userId }: { userId: string | null }) {
         </div>
       )}
       {error || loadError ? <CardError>{error ?? loadError}</CardError> : null}
+    </SignInCard>
+  );
+}
+
+/* ---------------------------------------------------- number to sign in */
+
+/**
+ * "Text me a code" for a member who joined another way (lib/phone-sign-in.ts):
+ * Auth texts the new number a code and keeps the old one until it is typed.
+ * Only a number confirmed this way signs in. It is never the event hosts'
+ * number and never a yes to texts: those are their own cards and boxes.
+ */
+function SignInPhoneCard({ details, reload }: { details: SignInDetails; reload: () => void }) {
+  const announce = useAnnounce();
+  const fieldId = useId();
+  const codeId = useId();
+  const [editing, setEditing] = useState(false);
+  const [typed, setTyped] = useState('');
+  const [sentTo, setSentTo] = useState<string | null>(null);
+  const [code, setCode] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const current = details.signInPhone ?? null;
+
+  function close() {
+    setEditing(false);
+    setSentTo(null);
+    setTyped('');
+    setCode('');
+    setError(null);
+  }
+
+  async function send() {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await addSignInPhone(typed);
+      if (result.ok) {
+        setSentTo(typed);
+        announce(`We texted a code to ${typed}.`);
+      } else setError(result.error);
+    } catch (e: unknown) {
+      setError(describeThrown(e, 'The code was not sent. Try again in a minute.'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function confirm(phone: string, entered: string) {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await confirmSignInPhone(phone, entered);
+      if (result.ok) {
+        announce('You can now sign in with a texted code.');
+        close();
+        reload();
+      } else setError(result.error);
+    } catch (e: unknown) {
+      setError(describeThrown(e, 'That code did not work.'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function remove() {
+    if (!current?.identity) return;
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await removeSignInPhone(current.identity);
+      if (result.ok) {
+        announce('Your number no longer signs you in.');
+        reload();
+      } else setError(result.error);
+    } catch (e: unknown) {
+      setError(describeThrown(e, 'The number was not taken off.'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const canRemove = current?.identity && waysIn(details, 'phone') > 0;
+  return (
+    <SignInCard title="Sign in by text">
+      <p aria-live="polite" className="text-[0.875rem] text-ink2 leading-[1.45]">
+        {current ? (
+          <>
+            You can sign in with a code texted to{' '}
+            <strong className="text-ink">{displayPhone(current.number)}</strong>.
+          </>
+        ) : (
+          'Add a US mobile number to sign in with a code we text you.'
+        )}
+      </p>
+      <p className="mt-1 text-[0.78125rem] text-grey leading-[1.45]">
+        Only for signing in. Event hosts never get it, and the club does not text it unless you say
+        yes to texts on Me → Settings.
+      </p>
+      {editing && sentTo === null ? (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!busy && isCompletePhone(typed)) void send();
+          }}
+        >
+          <label htmlFor={fieldId} className={FIELD_LABEL}>
+            Mobile number
+          </label>
+          <input
+            id={fieldId}
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel-national"
+            value={typed}
+            placeholder="(408) 555-0112"
+            onChange={(event) => {
+              setTyped(formatPhoneInput(event.target.value));
+            }}
+            className={FIELD}
+          />
+          <button
+            type="submit"
+            disabled={busy || !isCompletePhone(typed)}
+            className={PRIMARY_BUTTON}
+          >
+            {busy ? 'Sending…' : 'Text me a code'}
+          </button>
+          <button type="button" onClick={close} className={CARD_BUTTON}>
+            Cancel
+          </button>
+        </form>
+      ) : editing && sentTo !== null ? (
+        <form
+          onSubmit={(event) => {
+            event.preventDefault();
+            if (!busy && code.length === PHONE_CODE_LENGTH) void confirm(sentTo, code);
+          }}
+        >
+          <label htmlFor={codeId} className={FIELD_LABEL}>
+            Code texted to {sentTo}
+          </label>
+          <input
+            id={codeId}
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            maxLength={PHONE_CODE_LENGTH}
+            value={code}
+            onChange={(event) => {
+              const next = event.target.value.replace(/\D/g, '').slice(0, PHONE_CODE_LENGTH);
+              setCode(next);
+              if (next.length === PHONE_CODE_LENGTH && !busy) void confirm(sentTo, next);
+            }}
+            className={FIELD}
+          />
+          <button
+            type="submit"
+            disabled={busy || code.length !== PHONE_CODE_LENGTH}
+            className={PRIMARY_BUTTON}
+          >
+            {busy ? 'Checking…' : 'Confirm number'}
+          </button>
+          <button type="button" onClick={close} className={CARD_BUTTON}>
+            Cancel
+          </button>
+        </form>
+      ) : (
+        <div className="grid grid-cols-1 gap-0 sm:grid-cols-2 sm:gap-2.5">
+          <button
+            type="button"
+            onClick={() => {
+              setEditing(true);
+            }}
+            className={CARD_BUTTON}
+          >
+            {current ? 'Change number' : 'Add a number'}
+          </button>
+          {canRemove ? (
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void remove()}
+              className={CARD_BUTTON}
+            >
+              {busy ? 'One moment…' : 'Stop signing in by text'}
+            </button>
+          ) : null}
+        </div>
+      )}
+      {error ? <CardError>{error}</CardError> : null}
     </SignInCard>
   );
 }

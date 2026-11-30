@@ -13,7 +13,8 @@
 --      unclaimed invite's token; Google and Apple, invited or not
 --   2. refused (403, the client's exact sentence): an uninvited address; a
 --      blocked address even with a pending invite or a good token; a used or
---      revoked invite's address; a claimed, used or unknown token; phone,
+--      revoked invite's address; a claimed, used or unknown token; phone (with no
+--      number: phone-sign-up-needs-an-invite.sql has the rest),
 --      anonymous and provider-less sign-ups
 --   3. grants: anon and authenticated cannot call it
 --   4. a live code and open joining (20261102020000): a partner's live code
@@ -82,7 +83,7 @@ union all select 'apple, not invited',               public.signup_needs_an_invi
 union all select 'claimed invite, its own address',  public.signup_needs_an_invite(pg_temp.ev('email', 'claimed@probe.test'));
 
 -- ========================================================== 2. refused (403) --
-\echo '== 2. refused: expect 403 and "This email is not on the invite list." on every line =='
+\echo '== 2. refused: expect 403 and "This email is not on the invite list." on every line, "This number …" on the two phone lines (20261130100000) =='
 select x.case, x.answer -> 'error' ->> 'http_code' as http_code, x.answer -> 'error' ->> 'message' as message
 from (
             select 'uninvited address'                      as case, public.signup_needs_an_invite(pg_temp.ev('email', 'nobody@probe.test')) as answer

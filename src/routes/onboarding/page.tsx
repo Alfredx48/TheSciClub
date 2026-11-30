@@ -61,6 +61,7 @@ import {
   upgradeToPasskeyQuietly,
 } from '@/lib/passkeys';
 import { formatPhoneInput } from '@/lib/phone';
+import { phoneSignInEnabled, sendSignInCode, verifySignInCode } from '@/lib/phone-sign-in';
 import {
   captureQrCode,
   claimHeldQrCode,
@@ -99,6 +100,7 @@ import {
 } from '@/routes/onboarding/progress';
 import {
   CheckEmailStep,
+  CheckPhoneStep,
   emailWaits,
   ForgotStep,
   JoinStep,
@@ -155,7 +157,7 @@ function firstName(name: string | null): string | null {
 type Phase = 'wizard' | 'blocked' | 'submitting' | 'passkey-check' | 'passkey';
 
 /** Where the invite check is run from: the doors, before anybody is through. */
-const DOORS: Step[] = ['welcome', 'signin', 'forgot', 'join', 'check-email'];
+const DOORS: Step[] = ['welcome', 'signin', 'forgot', 'join', 'check-email', 'check-phone'];
 
 const RESEND_WAIT = 60;
 
@@ -187,6 +189,12 @@ export default function OnboardingPage() {
   const [forgotSent, setForgotSent] = useState(false);
   const [resendLeft, setResendLeft] = useState(0);
   const [blockedEmail, setBlockedEmail] = useState<string | null>(null);
+  // "Text me a code" (lib/phone-sign-in.ts): the number to sign in with, kept
+  // apart from data.phone, the event hosts' number with its texts box.
+  const [signInPhone, setSignInPhone] = useState('');
+  // The door the code was asked from, for Back and "Use a different number".
+  const [phoneDoor, setPhoneDoor] = useState<'signin' | 'join'>('signin');
+  const [blockedPhone, setBlockedPhone] = useState<string | null>(null);
   // Refused at the join form (20261012040000): no account, so nothing to sign out of.
   const [blockedAtSignUp, setBlockedAtSignUp] = useState(false);
   // The account's Google photo, if any, for the photo step to offer.
@@ -398,7 +406,10 @@ export default function OnboardingPage() {
     const { data: sessionData } = await supabase.auth.getSession();
     const user = sessionData.session?.user;
     if (!(statusResult.data as { invited: boolean }).invited) {
-      setBlockedEmail(user?.email ?? null);
+      // A phone account's email is '' rather than missing.
+      const address = user?.email === undefined || user.email === '' ? null : user.email;
+      setBlockedEmail(address);
+      setBlockedPhone(address === null && user?.phone ? formatPhoneInput(user.phone) : null);
       // For the request form: a name typed already, else Google's or Apple's.
       setData((d) =>
         d.displayName.trim() ? d : { ...d, displayName: nameFromMetadata(user?.user_metadata) },
@@ -727,6 +738,65 @@ export default function OnboardingPage() {
     forgetAwaiting();
   }
 
+  /** Texts a code from either door; an uninvited number is refused before any text. */
+  async function submitPhone(door: 'signin' | 'join') {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    const result = await sendSignInCode(signInPhone);
+    setBusy(false);
+    if (!result.ok && result.notInvited) {
+      setBlockedEmail(null);
+      setBlockedPhone(signInPhone);
+      setBlockedAtSignUp(true);
+      setPhase('blocked');
+      return;
+    }
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    setPhoneDoor(door);
+    setResendLeft(RESEND_WAIT);
+    setStep('check-phone');
+  }
+
+  /** The texted code: a session follows, and the gate takes over as after an email's. */
+  async function submitPhoneCode(code: string) {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    const result = await verifySignInCode(signInPhone, code);
+    setBusy(false);
+    if (!result.ok) setError(result.error);
+  }
+
+  async function resendPhone() {
+    if (busy || resendLeft > 0) return;
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    const result = await sendSignInCode(signInPhone);
+    setBusy(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    setResendLeft(RESEND_WAIT);
+    setNotice('Texted again.');
+  }
+
+  const phoneWay = (door: 'signin' | 'join') =>
+    phoneSignInEnabled()
+      ? {
+          phone: signInPhone,
+          setPhone: setSignInPhone,
+          onSend: () => {
+            void submitPhone(door);
+          },
+        }
+      : null;
+
   async function submitForgot() {
     setBusy(true);
     setError(null);
@@ -865,6 +935,7 @@ export default function OnboardingPage() {
     return (
       <BlockedScreen
         email={blockedEmail}
+        phone={blockedPhone}
         name={data.displayName}
         signedIn={!blockedAtSignUp}
         fromCode={fromCode}
@@ -880,9 +951,11 @@ export default function OnboardingPage() {
             // address they try next.
             setBlockedAtSignUp(false);
             setBlockedEmail(null);
-            set({ email: '' });
+            if (blockedPhone !== null) setSignInPhone('');
+            else set({ email: '' });
+            setBlockedPhone(null);
             setPhase('wizard');
-            setStep('join');
+            setStep(blockedPhone !== null ? phoneDoor : 'join');
             return;
           }
           void signOut().then(() => {
@@ -890,6 +963,7 @@ export default function OnboardingPage() {
             setPhase('wizard');
             setStep('signin');
             setBlockedEmail(null);
+            setBlockedPhone(null);
             set({ password: '' });
           });
         }}
@@ -919,6 +993,7 @@ export default function OnboardingPage() {
     forgot: 'signin',
     join: 'welcome',
     'check-email': 'join',
+    'check-phone': phoneDoor,
     // No way back past a confirmed account: it already exists.
     checking: undefined,
     // Signs out, as Back from the first question does: see leaveForAnotherAccount.
@@ -1011,6 +1086,7 @@ export default function OnboardingPage() {
 
   const showPrimary =
     step !== 'check-email' &&
+    step !== 'check-phone' &&
     !((step === 'signin' || step === 'join') && !othersOpen) &&
     !(step === 'forgot' && forgotSent) &&
     !(step === 'checking' && !error);
@@ -1160,6 +1236,7 @@ export default function OnboardingPage() {
           data={data}
           set={set}
           ways={ways}
+          phoneWay={phoneWay('signin')}
           notice={notice}
           onForgot={() => {
             setError(null);
@@ -1173,6 +1250,7 @@ export default function OnboardingPage() {
           data={data}
           set={set}
           ways={ways}
+          phoneWay={phoneWay('join')}
           invited={invited || heldInviteToken() !== null}
           inviteFrom={inviteNames.from}
           goingFromInvite={goingFromInvite}
@@ -1205,6 +1283,24 @@ export default function OnboardingPage() {
           }}
           onCode={(code) => {
             void submitCode(code);
+          }}
+        />
+      ) : null}
+      {step === 'check-phone' ? (
+        <CheckPhoneStep
+          phone={signInPhone}
+          secondsLeft={resendLeft}
+          busy={busy}
+          onResend={() => {
+            void resendPhone();
+          }}
+          onChangeNumber={() => {
+            setError(null);
+            setNotice(null);
+            setStep(phoneDoor);
+          }}
+          onCode={(code) => {
+            void submitPhoneCode(code);
           }}
         />
       ) : null}
