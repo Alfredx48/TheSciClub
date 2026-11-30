@@ -683,9 +683,15 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
         mine.at !== notSent &&
         now - Date.parse(mine.at) < CONFIRM_FOR_MS &&
         (!mine.sentAt || Date.parse(mine.at) > Date.parse(mine.sentAt))));
-  // A Create email nobody confirmed, from before the latest one sent, is over.
+  // A Create email nobody confirmed, from before the latest one sent, is over,
+  // unless its link was clicked.
   const shown = asks.filter(
-    (ask) => ask.sentAt !== null || lastSent === null || Date.parse(ask.at) > lastSent,
+    (ask) =>
+      ask.sentAt !== null ||
+      ask.clickedAt !== null ||
+      ask.signedOutAt !== null ||
+      lastSent === null ||
+      Date.parse(ask.at) > lastSent,
   );
   // Somebody else pressed Create email lately and has not said whether it went.
   const others = locked
@@ -750,10 +756,12 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
                 ? `sent this email ${askWhen(ask.sentAt)}${ask.sends > 1 ? ` (${String(ask.sends)} times)` : ''}.`
                 : ask.by.id === account.userId && ask.at === notSent
                   ? `created this email ${askWhen(ask.at)} but did not send it.`
-                  : `created this email ${askWhen(ask.at)} but ${ask.by.id === account.userId ? 'have' : 'has'} not confirmed sending it.`}
-              {ask.openedAt
-                ? ` ${first} ${ask.came === 'returned' ? 'came back through it' : 'opened its link'} ${askWhen(ask.openedAt)}.`
-                : ''}
+                  : ask.clickedAt !== null || ask.signedOutAt !== null
+                    ? `created this email ${askWhen(ask.at)} and did not press Confirm sent.`
+                    : `created this email ${askWhen(ask.at)} but ${ask.by.id === account.userId ? 'have' : 'has'} not confirmed sending it.`}
+              {clickLine(ask, first) ? (
+                <span className="mt-0.5 block">{clickLine(ask, first)}</span>
+              ) : null}
             </li>
           ))}
         </ul>
@@ -900,6 +908,28 @@ interface Ask {
   sends: number;
   openedAt: string | null;
   came: 'joined' | 'returned' | 'opened' | null;
+  /** The member's latest click of this email's link, how many, and the latest that brought them back (20261130150000). */
+  clickedAt: string | null;
+  clicks: number;
+  backAt: string | null;
+  /** Its link opened on a device not signed in. */
+  signedOutAt: string | null;
+}
+
+/** Under the sender's line: whether, when and how often the member clicked the email's link. */
+function clickLine(ask: Ask, first: string): string {
+  const { clickedAt, backAt, signedOutAt } = ask;
+  const more = ask.clicks > 1 ? ` (${String(ask.clicks)} clicks in all)` : '';
+  if (clickedAt && (!signedOutAt || Date.parse(clickedAt) >= Date.parse(signedOutAt))) {
+    if (backAt === clickedAt)
+      return `${first} clicked the link in it and came back to the app ${askWhen(clickedAt)}${more}.`;
+    if (backAt)
+      return `${first} clicked the link in it and came back to the app ${askWhen(backAt)}, and last clicked it ${askWhen(clickedAt)}${more}.`;
+    return `${first} clicked the link in it ${askWhen(clickedAt)}${more}, but had already used the app in the three days before, so it did not bring them back.`;
+  }
+  if (signedOutAt)
+    return `Someone opened the link in it ${askWhen(signedOutAt)} without being signed in, so it is not known whether it was ${first}.`;
+  return '';
 }
 
 async function fetchAsks(memberId: string): Promise<Ask[]> {
@@ -921,17 +951,28 @@ async function fetchAsks(memberId: string): Promise<Ask[]> {
         // A database before 20261130150000 says nothing of Confirm sent.
         sentAt: typeof a.sentAt === 'string' ? a.sentAt : null,
         sends: typeof a.sends === 'number' ? a.sends : 0,
+        // Before 20261130150000: the first opening only.
+        clickedAt: typeof a.clickedAt === 'string' ? a.clickedAt : a.openedAt,
+        clicks: typeof a.clicks === 'number' ? a.clicks : a.openedAt ? 1 : 0,
+        backAt:
+          typeof a.backAt === 'string'
+            ? a.backAt
+            : a.came === 'returned' || a.came === 'joined'
+              ? a.openedAt
+              : null,
+        signedOutAt: typeof a.signedOutAt === 'string' ? a.signedOutAt : null,
       }));
   } catch {
     return [];
   }
 }
 
-/** "on Nov 26 at 3:10 PM", kept on one line. */
+/** "on Nov 26 at 3:10 PM". */
 function askWhen(when: string | number): string {
   const date = new Date(when);
   if (Number.isNaN(date.getTime())) return '';
   const day = date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
   const time = date.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
-  return `on ${day} at ${time}`.replace(/\s/g, ' ');
+  // "Nov 30" and "at 11:58 AM" each kept whole; the line may break between them.
+  return `on ${day.replace(/\s/g, ' ')} ${`at ${time}`.replace(/\s/g, ' ')}`;
 }
