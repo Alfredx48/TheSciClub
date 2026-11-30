@@ -8,6 +8,8 @@
 --   2. two presses in a breath are one
 --   3. another administrator reads who sent it and when; nobody reads the table
 --   4. Undo takes back only one's own Confirm sent
+--   5. every click of the email's link is kept, on its sender's line; a
+--      reload is the same click; nobody reads the table
 --
 --   docker run --rm -i --network host -e PGPASSWORD=postgres postgres:17-alpine \
 --     psql -h 127.0.0.1 -p 54322 -U postgres -d postgres \
@@ -116,5 +118,50 @@ reset role;
 select count(*) as sends from public.share_link_sends s
   join public.share_links l on l.id = s.link_id
  where l.target = 'cccccccc-1130-0000-0000-000000000003';
+
+-- ========================================================== 5. clicks ======
+-- The link's ref, read as postgres: neither role reads share_links.
+select set_config('probe.ref', l.ref, true) is not null as ok from public.share_links l
+ where l.kind = 'ask' and l.target = 'cccccccc-1130-0000-0000-000000000003';
+
+\echo '== 5a. signed out, somebody opens Admin A''s email link (expect held) =='
+select set_config('request.jwt.claims', '{"role":"anon"}', true) is not null as ok;
+set local role anon;
+select public.share_link_opened(current_setting('probe.ref'));
+reset role;
+
+select set_config('request.jwt.claims',
+  '{"sub":"cccccccc-1130-0000-0000-000000000003","role":"authenticated"}', true) is not null as ok;
+set local role authenticated;
+\echo '== 5b. the member clicks it, then reloads (expect returned, returned) =='
+select public.share_link_opened(current_setting('probe.ref'));
+select public.share_link_opened(current_setting('probe.ref'));
+\echo '== 5c. the member reads the table (expect: permission denied) =='
+savepoint s;
+select count(*) from public.share_link_opens;
+rollback to savepoint s;
+reset role;
+
+\echo '== 5d. two days on, the member clicks it again (expect returned, its first answer; 5e shows this one did not bring them back) =='
+update public.share_link_opens set at = at - interval '2 days';
+update public.share_link_visits set at = at - interval '2 days';
+insert into public.sign_ins (session_id, user_id, method, at)
+  values (gen_random_uuid(), 'cccccccc-1130-0000-0000-000000000003', 'password', now() - interval '1 day');
+select set_config('request.jwt.claims',
+  '{"sub":"cccccccc-1130-0000-0000-000000000003","role":"authenticated"}', true) is not null as ok;
+set local role authenticated;
+select public.share_link_opened(current_setting('probe.ref'));
+reset role;
+
+select set_config('request.jwt.claims',
+  '{"sub":"cccccccc-1130-0000-0000-000000000002","role":"authenticated"}', true) is not null as ok;
+set local role authenticated;
+\echo '== 5e. Admin B reads it on Admin A''s line (expect Admin A, clicks 2, clicked now, back 2 days ago, signed out 2 days ago) =='
+select a -> 'by' ->> 'name' as sender, a ->> 'clicks' as clicks,
+       now() - (a ->> 'clickedAt')::timestamptz < interval '1 minute' as clicked_now,
+       date_trunc('hour', now() - (a ->> 'backAt')::timestamptz) as back_ago,
+       date_trunc('hour', now() - (a ->> 'signedOutAt')::timestamptz) as signed_out_ago
+  from jsonb_array_elements(public.admin_member_asks('cccccccc-1130-0000-0000-000000000003')) a;
+reset role;
 
 rollback;
