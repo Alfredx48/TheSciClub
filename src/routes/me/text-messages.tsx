@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { displayPhone } from '@/lib/event-phone';
+import { displayPhone, useOwnPhone } from '@/lib/event-phone';
 import { formatPhoneInput } from '@/lib/phone';
 import { SMS_CONSENT, smsNumber, useSmsConsent } from '@/lib/sms-consent';
 
@@ -13,13 +13,16 @@ export function SmsOptInForm({
   preview = false,
   busy = false,
   onSubmit,
+  suggested = null,
 }: {
   preview?: boolean;
   busy?: boolean;
   onSubmit?: (phone: string) => void;
+  /** A number the account already has, to start the box; the box to tick stays empty. */
+  suggested?: string | null;
 }) {
   const id = useId();
-  const [phone, setPhone] = useState('');
+  const [phone, setPhone] = useState(() => (suggested ? formatPhoneInput(suggested) : ''));
   const [agreed, setAgreed] = useState(false);
   const number = smsNumber(phone);
 
@@ -81,8 +84,20 @@ export function SmsOptInForm({
 }
 
 /** On Me → Settings, its own card: off until the member asks. */
-export function TextMessages({ userId }: { userId: string }) {
+export function TextMessages({
+  userId,
+  signInPhone = null,
+}: {
+  userId: string;
+  /** The number the account signs in with, if any. */
+  signInPhone?: string | null;
+}) {
   const { consent, busy, error, optIn, optOut } = useSmsConsent(userId);
+  // The form starts with a number the account already has, the one it signs
+  // in with or else the one for event hosts (the owner, 2026-11-30). Saying
+  // yes is still the member's own tick.
+  const { phone: forEvents } = useOwnPhone(userId);
+  const suggested = signInPhone ?? forEvents ?? null;
   const [asking, setAsking] = useState(false);
   if (consent === undefined) return null;
 
@@ -114,6 +129,7 @@ export function TextMessages({ userId }: { userId: string }) {
         ) : asking ? (
           <div className="mt-3">
             <SmsOptInForm
+              suggested={suggested}
               busy={busy}
               onSubmit={(phone) => {
                 void optIn(phone).then((ok) => {

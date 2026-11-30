@@ -437,6 +437,10 @@ export default function OnboardingPage() {
       return {
         ...resumed,
         displayName: resumed.displayName.trim() ? resumed.displayName : given,
+        // Joined by text: that number starts the one for event hosts, still
+        // theirs to change or clear (the owner, 2026-11-30).
+        phone:
+          resumed.phone.trim() === '' && user?.phone ? formatPhoneInput(user.phone) : resumed.phone,
       };
     });
     const resume: Step = saved && saved.step !== 'name' ? saved.step : 'name';
