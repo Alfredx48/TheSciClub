@@ -1,5 +1,7 @@
 -- ============================================================================
 -- The store app's device tokens (20261023030000)
+-- Step 1 failed 2026-11-23 to 2026-11-30: the `device` column clashed with
+-- the function's variable (42702); fixed in 20261130200000.
 -- ============================================================================
 -- Ada turns notifications on in the iPhone app; Bo is another member; Pat is
 -- paused.
