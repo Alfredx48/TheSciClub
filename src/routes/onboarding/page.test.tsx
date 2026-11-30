@@ -1897,9 +1897,12 @@ describe('Google, Apple and passkeys', () => {
       expect(Array.from(own?.elements ?? []).map((e) => (e as HTMLInputElement).type)).toEqual([
         'tel',
       ]);
+      // Stopped at the touch, before the focus: stopped only at the focus,
+      // the first tap still showed the passkey.
+      fireEvent.pointerDown(number);
+      expect(asked[0]?.signal?.aborted).toBe(true);
       await userEvent.click(number);
       await new Promise((resolve) => setTimeout(resolve, 50));
-      expect(asked[0]?.signal?.aborted).toBe(true);
       expect(asked).toHaveLength(1);
       number.blur();
       await waitFor(() => {
