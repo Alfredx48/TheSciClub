@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeEach, describe, expect, it, onTestFinished, vi } from 'vitest';
 import { AnnounceProvider } from '@/lib/announce';
 import { MAX_ATTACHMENTS } from '@/lib/chat/attachments';
 import { Composer } from '@/routes/chat/composer';
@@ -52,6 +52,23 @@ describe('the composer', () => {
     await user.type(screen.getByRole('textbox'), 'Hello{Enter}');
     await waitFor(() => {
       expect(onSend).toHaveBeenCalledWith('Hello', []);
+    });
+  });
+
+  // The owner, 2026-11-30: Return on a phone's keyboard sent half-written messages.
+  it('breaks a line on Return with a touch keyboard, and the arrow sends', async () => {
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('coarse') }));
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+    });
+    const onSend = renderComposer();
+    const user = userEvent.setup();
+    await user.type(screen.getByRole('textbox'), 'One{Enter}Two');
+    expect(onSend).not.toHaveBeenCalled();
+    expect(screen.getByRole('textbox')).toHaveValue('One\nTwo');
+    await user.click(screen.getByRole('button', { name: 'Send this message' }));
+    await waitFor(() => {
+      expect(onSend).toHaveBeenCalledWith('One\nTwo', []);
     });
   });
 
