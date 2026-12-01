@@ -90,7 +90,9 @@ export default function EquipmentHistoryPage() {
                     {version.editorName ??
                       (version.changed.includes('imported')
                         ? 'The research sheet'
-                        : 'Deleted member')}
+                        : version.changed.includes('upkeep')
+                          ? 'Wiki upkeep'
+                          : 'Deleted member')}
                   </span>
                 </p>
                 <p className="mt-1 text-[0.9375rem] text-ink">{describe(version)}</p>
@@ -141,9 +143,13 @@ function describe(version: EquipmentVersion): string {
   // The pictures the research found, copied into the club's storage after
   // the products were (2026-12-01).
   if (version.changed.includes('imported')) return 'Picture added from the research sheet.';
-  const names = version.changed.map((field) =>
-    field === 'hidden_at' ? 'hidden or shown' : (FIELD_LABELS[field] ?? field).toLowerCase(),
-  );
+  // A change made by the club's own upkeep, not by a member: "upkeep" marks
+  // it and is not a field (2026-12-01, makers whose sites had gone).
+  const names = version.changed
+    .filter((field) => field !== 'upkeep')
+    .map((field) =>
+      field === 'hidden_at' ? 'hidden or shown' : (FIELD_LABELS[field] ?? field).toLowerCase(),
+    );
   return `${version.restoredFrom ? 'Restored an earlier version: ' : 'Changed '}${names.join(', ')}.`;
 }
 
