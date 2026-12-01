@@ -243,14 +243,25 @@ export default function PublicEventPage() {
             </div>
           )}
 
-          <EventAccessDetails details={event.accessDetails} />
+          {/* In the warm box the members' page has (event-detail.tsx), the
+              accessibility box below it (the owner, 2026-11-30: "push the
+              accessibility box on the events page below the details. Also,
+              details was in a seperate bubble box"). */}
+          {event.descriptionHtml.trim() || event.description.trim() ? (
+            <section className="mt-5 rounded-[18px] border border-gold-dp/60 bg-gold-lt px-4 pt-3.5 pb-4">
+              <h2 className="mb-2 font-extrabold font-head text-[0.75rem] text-gold-ink uppercase tracking-[0.13em]">
+                Details
+              </h2>
+              <EventDescription
+                html={event.descriptionHtml}
+                text={event.description}
+                // Links as on the members' page: underlined, so they read as links.
+                className="text-[1rem] text-ink leading-[1.55] [overflow-wrap:anywhere] [&>*+*]:mt-3 [&_a]:text-emphasis [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_ul]:list-disc"
+              />
+            </section>
+          ) : null}
 
-          <EventDescription
-            html={event.descriptionHtml}
-            text={event.description}
-            // Links as on the members' page: underlined, so they read as links.
-            className="mt-5 text-[0.9375rem] text-ink leading-[1.55] [overflow-wrap:anywhere] [&>*+*]:mt-3 [&_a]:text-emphasis [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_ul]:list-disc"
-          />
+          <EventAccessDetails details={event.accessDetails} />
 
           {moreHref || registerHref ? (
             <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[0.875rem]">
