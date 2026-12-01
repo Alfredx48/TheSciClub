@@ -126,9 +126,11 @@ describe('a kept tab shown again', () => {
   it('asks nothing when switched back to within the minute', async () => {
     const tab = renderTab();
     await settle();
-    // 17 on a show (Home's posts are one, `home_feed`, where the ranking and then
-    // the posts were two; 20261118260000); before, 14 of them again on every switch.
-    expect(db.requests).toHaveLength(17);
+    // 18 on a show (Home's posts are one, `home_feed`, where the ranking and then
+    // the posts were two; 20261118260000; the events a member may only ask to
+    // join are one more, beside the events, 20261201160000); before, 14 of
+    // them again on every switch.
+    expect(db.requests).toHaveLength(18);
     expect(await tab.showAgain()).toBe(0);
   });
 

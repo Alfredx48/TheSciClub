@@ -184,7 +184,13 @@ export function Post({
   const shownBody = !!post.body && !hideBody && !repeatsTitle;
   const placed = shownBody ? new Set(photoPaths(post.body)) : new Set<string>();
   const below = post.attachments.filter((path) => !placed.has(path));
-  const whose = canEdit ? 'your' : anonymous ? 'the anonymous' : `${name}'s`;
+  const whose = canEdit
+    ? 'your'
+    : organizationName
+      ? `${organizationName}'s`
+      : anonymous
+        ? 'the anonymous'
+        : `${name}'s`;
   const control =
     'font-semibold text-[0.75rem] text-grey underline decoration-line underline-offset-2';
 

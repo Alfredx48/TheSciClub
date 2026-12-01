@@ -559,18 +559,23 @@ export default function TopicPage() {
   // Not in the Marketplace, where a buyer has to reach the seller.
   const canGoAnonymous = room?.category !== 'Classifieds';
   // The asker of an anonymous question answers anonymously unless they say
-  // otherwise, so a follow-up never gives them away by accident.
+  // otherwise, so a follow-up never gives them away by accident. An
+  // organization's topic is kept as an anonymous one (20261201160000), but its
+  // writer answers with their name unless they choose otherwise, as before.
   const chosen = anonymousChoice && anonymousChoice.topicId === topicId ? anonymousChoice : null;
-  const replyAnonymously = canGoAnonymous && (chosen ? chosen.on : anonymousTopic && startedByMe);
+  const replyAnonymously =
+    canGoAnonymous && (chosen ? chosen.on : anonymousTopic && !organizationId && startedByMe);
   const chooseAnonymous = (on: boolean) => {
     setAnonymousChoice({ topicId, on });
   };
   const topicTitle = topic.title.trim();
   const counts = topicCounts(topic.replyCount);
   const nameOf = (post: ChatPost) =>
-    post.anonymous
-      ? anonymousName(post.byAsker)
-      : ((post.authorId ? authors.get(post.authorId)?.displayName : null) ?? 'a deleted member');
+    post.organizationAuthorId
+      ? (organization?.name ?? 'Organization')
+      : post.anonymous
+        ? anonymousName(post.byAsker)
+        : ((post.authorId ? authors.get(post.authorId)?.displayName : null) ?? 'a deleted member');
 
   /** Block, on somebody else's post while they are still a member. */
   const blockOffer = (post: ChatPost) => {
