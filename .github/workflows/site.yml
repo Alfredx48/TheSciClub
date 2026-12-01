@@ -51,6 +51,9 @@ jobs:
       # rebuilt, so installed apps do not download a copy and reload for it.
       # Compared with the last release tag, not the previous push, so an app
       # release whose run a quick admin push cancelled still goes out.
+      # CLAUDE.md is on the list too (the owner, 2026-11-30): it is the rules
+      # for whoever works here and no part of the app, so a new rule does not
+      # make installed apps reload. Only the file at the top of the repository.
       - name: What changed
         id: scope
         run: |
@@ -58,8 +61,8 @@ jobs:
           last=$(git describe --tags --abbrev=0 --match 'release-*' HEAD 2>/dev/null || true)
           if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/main ] && [ -n "$last" ] && \
              ! git diff --name-only "$last" HEAD \
-               | grep -qvE '^(admin/|cloudflare/admin/|vite\.admin\.config\.ts$|supabase/templates/magic_link\.html$)'; then
-            echo "Only the admin site changed since $last: the app is not redeployed."
+               | grep -qvE '^(admin/|cloudflare/admin/|vite\.admin\.config\.ts$|supabase/templates/magic_link\.html$|CLAUDE\.md$)'; then
+            echo "Only the admin site or CLAUDE.md changed since $last: the app is not redeployed."
             echo "app=no" >> "$GITHUB_OUTPUT"
           else
             echo "app=yes" >> "$GITHUB_OUTPUT"

@@ -107,7 +107,8 @@ used only by the club's administrators, so it has no test copy: its changes
 go straight to `staging`, and the owner may release them without waiting for
 the day's release. A push that changes only those files does
 not rebuild the app (.github/workflows/site.yml), so installed apps do not
-reload for it. Two exceptions go the usual way, through `tests`: the screens
+reload for it. Neither does a push that changes only this file, CLAUDE.md
+(2026-11-30). Two exceptions go the usual way, through `tests`: the screens
 it shares with the app's Admin tab (src/routes/admin/) and database changes.
 
 ## The change log (owner, 2026-11-25)
