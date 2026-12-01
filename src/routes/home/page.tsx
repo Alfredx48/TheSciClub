@@ -34,6 +34,7 @@ import {
 import { HomeSearchReading } from '@/routes/home/home-search';
 import { PhotoCard } from '@/routes/home/photo-card';
 import { ProfileCard, useProfileAsk } from '@/routes/home/profile-card';
+import { SurveyCard } from '@/routes/home/survey-card';
 import { type CardLikes, TopicCard } from '@/routes/home/topic-card';
 
 /** Drawn first on opening; the rest come a frame later. Enough to fill a tall phone. */
@@ -350,6 +351,8 @@ export default function HomePage() {
                         <li className="mb-[11px]">{draw(item, index)}</li>
                         {/* Below the first card (the owner, 2026-10-28): what
                             members think of the app. */}
+                        {/* A question from the administrators, when one is waiting. */}
+                        {index === 0 ? <SurveyCard className="mb-[11px]" /> : null}
                         {index === 0 ? (
                           <FeedbackCard
                             rooms={rooms.rooms}

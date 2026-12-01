@@ -16,10 +16,10 @@ import {
  * switch the code reads, watch it, and end it keeping A or B. Counts only.
  */
 
-const CARD = 'rounded-[14px] border border-line bg-paper';
-const FIELD =
+export const CARD = 'rounded-[14px] border border-line bg-paper';
+export const FIELD =
   'mt-1.5 min-h-[44px] w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 text-[0.9375rem] text-ink outline-none focus:border-emphasis';
-const LABEL = 'block font-bold text-[0.75rem] text-ink';
+export const LABEL = 'block font-bold text-[0.75rem] text-ink';
 
 export const GOALS = {
   reached_home: 'Finished joining within a week',
@@ -503,7 +503,7 @@ function StartForm({ running, onStarted }: { running: Set<string>; onStarted: ()
   );
 }
 
-function Part({
+export function Part({
   id,
   title,
   lead,
