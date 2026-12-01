@@ -81,7 +81,9 @@ grant execute on function public.admin_member_ask_sent(uuid) to authenticated;
 
 -- ----------------------------------------------------------------------------
 -- Undo: Confirm sent pressed by mistake. Only one's own, and only while it
--- still greys Create email (72 hours).
+-- still greys Create email (72 hours); all of them, so a second press (from
+-- another tab, say) does not keep it grey (the owner, 2026-11-30: "If
+-- someone unconfirms it, then it should no longer be greyed").
 -- ----------------------------------------------------------------------------
 create function public.admin_member_ask_unsent(p_member uuid)
 returns void
@@ -96,20 +98,15 @@ begin
     raise exception 'Not an administrator' using errcode = '42501';
   end if;
   delete from public.share_link_sends s
-   where s.id = (
-     select x.id
-       from public.share_link_sends x
-       join public.share_links l on l.id = x.link_id
-      where l.member_id = me and l.kind = 'ask' and l.how = 'email'
-        and l.target = p_member::text and x.at > now() - interval '72 hours'
-      order by x.at desc
-      limit 1
-   );
+   using public.share_links l
+   where l.id = s.link_id
+     and l.member_id = me and l.kind = 'ask' and l.how = 'email'
+     and l.target = p_member::text and s.at > now() - interval '72 hours';
 end;
 $$;
 
 comment on function public.admin_member_ask_unsent(uuid) is
-  'An administrator takes back their own Confirm sent to this member, within 72 hours. See 20261130150000.';
+  'An administrator takes back their own Confirm sent to this member, every one within 72 hours, so Create email is no longer grey for it. See 20261130150000.';
 
 revoke all on function public.admin_member_ask_unsent(uuid) from public, anon;
 grant execute on function public.admin_member_ask_unsent(uuid) to authenticated;
