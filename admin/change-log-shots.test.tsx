@@ -26,14 +26,14 @@ describe('a change’s screenshots', () => {
       '/shots/a.jpg',
     );
 
-    await user.click(screen.getByRole('button', { name: 'Next photograph' }));
+    await user.click(screen.getByRole('button', { name: 'Next screenshot' }));
     expect(screen.getByRole('img', { name: /^After · 2 of 2/ })).toHaveAttribute(
       'src',
       '/shots/b.jpg',
     );
 
-    // The round close control: the backdrop behind has the same name.
-    const close = screen.getAllByRole('button', { name: 'Close the photograph' }).at(-1);
+    // The round close control, at the top: the area beside the picture has the same name.
+    const close = screen.getAllByRole('button', { name: 'Close' }).at(0);
     if (close) await user.click(close);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(first).toHaveFocus();

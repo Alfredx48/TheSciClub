@@ -9,7 +9,6 @@ import {
 } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
-import { PhotoViewer } from '@/components/photo-viewer';
 import { cn } from '@/lib/utils';
 import {
   ChangeComments,
@@ -19,6 +18,7 @@ import {
   databaseComments,
   useChangeComments,
 } from './change-comments';
+import { ShotViewer } from './shot-viewer';
 import { getSupabase } from './supabase';
 
 /**
@@ -820,7 +820,7 @@ export function Shots({ title, list, from }: { title: string; list: Shot[]; from
         ))}
       </div>
       {open !== null && shown ? (
-        <PhotoViewer
+        <ShotViewer
           url={`${from}${shown.file}`}
           label={`${name(shown, open)}: ${title}`}
           title={`Screenshots: ${title}`}
