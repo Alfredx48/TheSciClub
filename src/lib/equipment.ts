@@ -194,6 +194,69 @@ export function categoriesByGroup(
   return [...groups];
 }
 
+/** A group's address: "Handcycles" is /chat/wiki/g/handcycles. */
+export function groupSlug(groupName: string): string {
+  return groupName
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+// ---------------------------------------------------------------------------
+// Sorting and filtering a category's list
+// ---------------------------------------------------------------------------
+
+/** How a product moves, in the words a member would choose between. */
+export type Drive = 'manual' | 'e-assist' | 'motor' | 'mixed' | 'other';
+
+export const DRIVE_LABELS: Record<Drive, string> = {
+  manual: 'Arm-powered',
+  'e-assist': 'Arm + e-assist',
+  motor: 'Motor only',
+  mixed: 'Mixed',
+  other: 'Other',
+};
+
+/** The sheet's propulsion words, as one of a handful of kinds. */
+export function driveOf(propulsion: string): Drive {
+  const p = propulsion.trim().toLowerCase();
+  if (p === 'mixed') return 'mixed';
+  if (/motor only|^power/.test(p)) return 'motor';
+  if (/e-assist|electric|motor/.test(p)) return 'e-assist';
+  if (/arm|manual|hand/.test(p)) return 'manual';
+  return 'other';
+}
+
+export type EquipmentSort = 'maker' | 'price-low' | 'price-high' | 'model';
+
+export const SORT_LABELS: Record<EquipmentSort, string> = {
+  maker: 'Maker, A to Z',
+  'price-low': 'Price, low to high',
+  'price-high': 'Price, high to low',
+  model: 'Model, A to Z',
+};
+
+/**
+ * A category's products in the order asked for. By price, those without one
+ * come last either way: "no price listed" is not cheap, nor dear.
+ */
+export function sortEquipment<
+  T extends Pick<EquipmentSummary, 'manufacturer' | 'model' | 'priceUsd'>,
+>(products: readonly T[], sort: EquipmentSort): T[] {
+  const byName = (a: T, b: T) =>
+    a.manufacturer.localeCompare(b.manufacturer) || a.model.localeCompare(b.model);
+  return [...products].sort((a, b) => {
+    if (sort === 'model') return a.model.localeCompare(b.model) || byName(a, b);
+    if (sort === 'maker') return byName(a, b);
+    if (a.priceUsd === null || b.priceUsd === null) {
+      if (a.priceUsd === b.priceUsd) return byName(a, b);
+      return a.priceUsd === null ? 1 : -1;
+    }
+    const diff = sort === 'price-low' ? a.priceUsd - b.priceUsd : b.priceUsd - a.priceUsd;
+    return diff || byName(a, b);
+  });
+}
+
 // ---------------------------------------------------------------------------
 // Who may change it
 // ---------------------------------------------------------------------------

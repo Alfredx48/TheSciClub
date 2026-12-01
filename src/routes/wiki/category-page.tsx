@@ -1,21 +1,58 @@
 import { ChevronRight } from 'lucide-react';
-import { Link, useParams } from 'react-router-dom';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { LoadingCards } from '@/components/loading-cards';
-import { priceRange, useCanEditEquipment, useEquipmentIndex } from '@/lib/equipment';
+import { SegmentPills } from '@/components/segment-pills';
+import {
+  DRIVE_LABELS,
+  type Drive,
+  driveOf,
+  type EquipmentSort,
+  groupSlug,
+  priceRange,
+  SORT_LABELS,
+  sortEquipment,
+  useCanEditEquipment,
+  useEquipmentIndex,
+} from '@/lib/equipment';
 import { usePhotoUrls } from '@/lib/photos';
 
 /**
- * One category of the equipment wiki: its products, by maker, each opening
- * its own page. Rows rather than the prototype's table: a table of six
- * columns does not fit a phone, and the phone is the design.
+ * One category of the equipment wiki: its products, each opening its own
+ * page. Rows rather than the prototype's table: a table of six columns does
+ * not fit a phone, and the phone is the design.
+ *
+ * Sorted by maker, price or model, and narrowed to how they move (arm-powered,
+ * e-assist, motor only), the owner, 2026-12-01. Both are in the address, so
+ * Back from a product returns to the same list.
  */
 export default function EquipmentCategoryPage() {
   const { categoryId } = useParams<{ categoryId: string }>();
+  const [params, setParams] = useSearchParams();
   const { value, loading, error } = useEquipmentIndex();
   const canEdit = useCanEditEquipment();
   const category = value?.categories.find((c) => c.id === categoryId) ?? null;
   const products = (value?.products ?? []).filter((p) => p.categoryId === categoryId);
   const shown = products.filter((p) => !p.hidden);
+
+  const asked = params.get('sort');
+  const sortBy: EquipmentSort = asked && asked in SORT_LABELS ? (asked as EquipmentSort) : 'maker';
+  const drives = (Object.keys(DRIVE_LABELS) as Drive[]).filter((drive) =>
+    shown.some((p) => driveOf(p.propulsion) === drive),
+  );
+  const askedDrive = params.get('drive');
+  const drive: Drive | 'all' =
+    askedDrive && drives.includes(askedDrive as Drive) ? (askedDrive as Drive) : 'all';
+  const setParam = (key: string, next: string | null) => {
+    const copy = new URLSearchParams(params);
+    if (next === null) copy.delete(key);
+    else copy.set(key, next);
+    // Replace: a filter is not a place to go back to.
+    setParams(copy, { replace: true });
+  };
+  const listed = sortEquipment(
+    (canEdit ? products : shown).filter((p) => drive === 'all' || driveOf(p.propulsion) === drive),
+    sortBy,
+  );
   const pictures = usePhotoUrls(
     products.map((p) => p.photoPath),
     'thumb',
@@ -50,9 +87,12 @@ export default function EquipmentCategoryPage() {
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-[720px] px-4 pt-3 pb-6 md:px-6">
-        <p className="font-semibold text-[0.78125rem] text-grey uppercase tracking-[0.08em]">
+        <Link
+          to={`/chat/wiki/g/${groupSlug(category.groupName)}`}
+          className="font-semibold text-[0.78125rem] text-emphasis uppercase tracking-[0.08em] hover:underline"
+        >
           {category.groupName}
-        </p>
+        </Link>
         <h1 className="mt-0.5 font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">
           {category.name}
         </h1>
@@ -65,8 +105,49 @@ export default function EquipmentCategoryPage() {
           {range ? ` · ${range} where a price is listed` : ''}
         </p>
 
-        <ul className="mt-4 rounded-[14px] border border-line bg-paper">
-          {(canEdit ? products : shown).map((product) => {
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3">
+          {drives.length > 1 ? (
+            <SegmentPills
+              segments={[
+                ['all', 'All'] as const,
+                ...drives.map((d) => [d, DRIVE_LABELS[d]] as const),
+              ]}
+              value={drive}
+              onChange={(next) => {
+                setParam('drive', next === 'all' ? null : next);
+              }}
+              className="mx-0 w-auto"
+            />
+          ) : (
+            <span />
+          )}
+          <label className="flex items-center gap-2 py-1.5 text-[0.8125rem] text-ink2">
+            <span className="font-semibold">Sort</span>
+            <select
+              value={sortBy}
+              onChange={(e) => {
+                setParam('sort', e.target.value === 'maker' ? null : e.target.value);
+              }}
+              className="min-h-[36px] rounded-[10px] border-[1.6px] border-line bg-paper px-2 text-[0.8125rem] text-ink outline-none focus:border-emphasis"
+            >
+              {(Object.keys(SORT_LABELS) as EquipmentSort[]).map((key) => (
+                <option key={key} value={key}>
+                  {SORT_LABELS[key]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {listed.length === 0 ? (
+          <p className="mt-3 rounded-[14px] border border-line bg-paper px-3.5 py-6 text-center text-[0.875rem] text-grey">
+            None of these is {drive === 'all' ? 'listed' : DRIVE_LABELS[drive].toLowerCase()}.
+          </p>
+        ) : null}
+        <ul
+          className={listed.length ? 'mt-2 rounded-[14px] border border-line bg-paper' : 'hidden'}
+        >
+          {listed.map((product) => {
             const picture = product.photoPath ? pictures.get(product.photoPath) : undefined;
             return (
               <li key={product.id} className="border-line border-b last:border-b-0">

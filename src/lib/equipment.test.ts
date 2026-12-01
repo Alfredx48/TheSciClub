@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { changedFields, type EquipmentRow, missingFields, priceRange } from '@/lib/equipment';
+import {
+  changedFields,
+  driveOf,
+  type EquipmentRow,
+  missingFields,
+  priceRange,
+  sortEquipment,
+} from '@/lib/equipment';
 
 const blank = (over: Partial<EquipmentRow>): EquipmentRow => ({
   id: 'EQ-1',
@@ -59,6 +66,23 @@ describe('the equipment wiki', () => {
     expect(priceRange([{ priceUsd: 2099 }, { priceUsd: null }, { priceUsd: 10295 }])).toBe(
       '$2,099 – $10,295',
     );
+  });
+
+  it('sorts by price with the unpriced last either way, and names how each moves', () => {
+    const items = [
+      { manufacturer: 'B', model: 'x', priceUsd: null },
+      { manufacturer: 'A', model: 'y', priceUsd: 9000 },
+      { manufacturer: 'C', model: 'z', priceUsd: 2000 },
+    ];
+    expect(sortEquipment(items, 'price-low').map((i) => i.priceUsd)).toEqual([2000, 9000, null]);
+    expect(sortEquipment(items, 'price-high').map((i) => i.priceUsd)).toEqual([9000, 2000, null]);
+    expect(sortEquipment(items, 'maker').map((i) => i.manufacturer)).toEqual(['A', 'B', 'C']);
+    expect(['arm-powered', 'arm + e-assist', 'power (motor only)', 'mixed'].map(driveOf)).toEqual([
+      'manual',
+      'e-assist',
+      'motor',
+      'mixed',
+    ]);
   });
 
   it('sends only what changed, so a save names only those fields', () => {

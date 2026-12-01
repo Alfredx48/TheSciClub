@@ -36,6 +36,7 @@ const SCREENS = [
   '/chat/t/:id',
   '/chat/t/:id/members',
   '/chat/wiki/new',
+  '/chat/wiki/g/:id',
   '/chat/wiki/c/:id',
   '/chat/wiki/:id',
   '/chat/wiki/:id/edit',
