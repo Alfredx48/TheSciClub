@@ -137,3 +137,12 @@ export function rsvpReachesHost(
 ): boolean {
   return event.handAdded || organization?.collectsRsvps === true;
 }
+
+/** "norcalsci.org" from its address, for "More details at". */
+export function siteName(href: string): string {
+  try {
+    return new URL(href).hostname.replace(/^www\./, '');
+  } catch {
+    return 'their site';
+  }
+}
