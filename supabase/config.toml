@@ -466,6 +466,12 @@ verify_jwt = false
 [functions.sign-in-reminder]
 verify_jwt = false
 
+# The administrators' Monday email and alerts. Called by the database (pg_net,
+# from admin_digest_send) with the vault's admin_digest_secret, which
+# admin_digest_due checks (20261201140000); no member calls it.
+[functions.admin-digest]
+verify_jwt = false
+
 # Called every 30 minutes by private.copy_request_logs, with the vault's
 # request_logs_secret, which store_request_logs checks (20261122040000).
 [functions.copy-request-logs]

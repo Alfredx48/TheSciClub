@@ -23,6 +23,10 @@ vi.mock('@/lib/supabase', () => ({
     rpc: (name: string, args: { period: string }) => {
       if (name === 'admin_member_devices')
         return Promise.resolve({ data: api.devices, error: null });
+      // Overview's own parts, read apart from the period: overview-extras.tsx.
+      if (name === 'admin_club_lifecycle') return Promise.resolve({ data: [], error: null });
+      if (name === 'admin_digest_preview')
+        return Promise.resolve({ data: null, error: { message: 'not here' } });
       if (name === 'admin_club_comeback')
         return Promise.resolve({
           data: {

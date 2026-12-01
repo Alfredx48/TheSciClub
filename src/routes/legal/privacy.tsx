@@ -46,6 +46,10 @@ export default function PrivacyPage() {
             collect).
           </li>
           <li>
+            <b>Added:</b> administrators sometimes ask one question on Home. Each says whether your
+            answer is anonymous (see What we collect).
+          </li>
+          <li>
             <b>Changed:</b> you can also say yes to texts while joining, with a separate box on the
             optional phone-number step. If you use the same number for event hosts and for texts,
             hosts may still get it as your contact number, but never your yes to texts or its record
@@ -536,6 +540,13 @@ export default function PrivacyPage() {
           works better. We keep which version you were shown and when, only inside the club, and we
           never test anything about privacy, safety or your legal rights.
         </P>
+        {/* Surveys, 20261201130000: awaiting the owner's word, 2026-11-30. */}
+        <P>
+          Sometimes the club’s administrators ask one question on Home. Answering is up to you. Each
+          question says whether it is anonymous: an anonymous answer is kept without your name, with
+          only the day; otherwise administrators see your answer with your name. Either way we keep
+          that you answered or chose Not now, so you are not asked again.
+        </P>
         <P>
           To find what is slow, the app records how long it took to open and how long each request
           to the club took. With each time it records which kind of screen it was (an event, not
@@ -837,6 +848,10 @@ export default function PrivacyPage() {
             read, you included;
           </li>
           <li>who is going to each event, to pass on to its host (see Event hosts);</li>
+          <li>
+            your answers to the club’s questions on Home, with your name unless the question was
+            anonymous;
+          </li>
           {/* Share links, 2026-11-28 (20261128100000). */}
           <li>
             on the club’s admin site, under <b>Invites</b>: who sent each invite email and made each

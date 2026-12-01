@@ -31,6 +31,7 @@ import {
   systemCounts,
   useDeviceReport,
 } from '@/routes/admin/member-devices';
+import { DigestPart, LifecyclePart } from '@/routes/admin/overview-extras';
 import { PageSpeedSection } from '@/routes/admin/page-speed-section';
 import {
   CAME_LABELS,
@@ -42,6 +43,7 @@ import {
   type SignInMethods,
   useSignInMethods,
 } from '@/routes/admin/sign-in-methods';
+import { GroupsSection, RolloutsSection, SurveysSection } from '@/routes/admin/stats-tools';
 
 /**
  * Admin → Stats: how many members use the club and what they do there.
@@ -961,14 +963,33 @@ function Weeks({ stats }: { stats: ClubStats }) {
  * screens. The period is for Overview and Signing in; Devices is since
  * records began, and Page speed has its own.
  */
-type StatsPart = 'overview' | 'sign-in' | 'devices' | 'speed' | 'experiments';
+type StatsPart =
+  | 'overview'
+  | 'sign-in'
+  | 'devices'
+  | 'speed'
+  | 'experiments'
+  | 'rollouts'
+  | 'surveys'
+  | 'groups';
 const STATS_PARTS: readonly StatsPart[] = [
   'overview',
   'sign-in',
   'devices',
   'speed',
   'experiments',
+  'rollouts',
+  'surveys',
+  'groups',
 ];
+/** Parts that load and refresh on their own, apart from the period's numbers. */
+const OWN_PARTS: ReadonlySet<StatsPart> = new Set([
+  'speed',
+  'experiments',
+  'rollouts',
+  'surveys',
+  'groups',
+]);
 
 export function StatsSection() {
   const [part, setPart] = useTabParam(STATS_PARTS, 'overview', undefined, 'part');
@@ -986,7 +1007,7 @@ export function StatsSection() {
         <h2 id="stats-heading" className={HEADING}>
           How the club is used
         </h2>
-        {part === 'speed' || part === 'experiments' ? null : (
+        {OWN_PARTS.has(part) ? null : (
           <SmallButton
             onClick={() => {
               void reload();
@@ -1013,6 +1034,9 @@ export function StatsSection() {
           { value: 'devices', label: 'Devices' },
           { value: 'speed', label: 'Page speed' },
           { value: 'experiments', label: 'Experiments' },
+          { value: 'rollouts', label: 'Rollouts' },
+          { value: 'surveys', label: 'Surveys' },
+          { value: 'groups', label: 'Groups' },
         ]}
       />
       <TabPanel id="admin-stats" value={part} className="pt-3">
@@ -1038,7 +1062,7 @@ export function StatsSection() {
           </div>
         ) : null}
 
-        {part !== 'speed' && part !== 'experiments' && error ? (
+        {!OWN_PARTS.has(part) && error ? (
           <p
             role="alert"
             className="rounded-[11px] border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-[0.8125rem] text-destructive leading-[1.45]"
@@ -1049,6 +1073,12 @@ export function StatsSection() {
 
         {part === 'experiments' ? (
           <ExperimentsSection />
+        ) : part === 'rollouts' ? (
+          <RolloutsSection />
+        ) : part === 'surveys' ? (
+          <SurveysSection />
+        ) : part === 'groups' ? (
+          <GroupsSection />
         ) : part === 'speed' ? (
           <PageSpeedSection />
         ) : part === 'devices' ? (
@@ -1074,7 +1104,9 @@ export function StatsSection() {
               </h3>
               <div className="mt-3">
                 <Weeks stats={stats} />
+                <LifecyclePart />
                 {comeback.comeback ? <Retention comeback={comeback.comeback} /> : null}
+                <DigestPart />
               </div>
             </>
           )
