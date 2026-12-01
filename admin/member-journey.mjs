@@ -6,7 +6,6 @@ const origins = {
   live: 'https://thesciclub.com',
 };
 const reads = new Set([
-  'home_startup',
   'home_feed',
   'home_topics_ranked',
   'home_topics_shown',

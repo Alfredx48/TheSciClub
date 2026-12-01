@@ -781,9 +781,7 @@ All live. Migration headers and the files named say how and why.
 - **Debug mode** (2026-11-18): an administrator's switch in Me's Settings,
   kept in that browser. While on, a pill over every screen opens its request
   times: each request on one time line, and the ones that waited for one
-  another (`lib/debug-log.ts`, `components/debug-panel.tsx`). Home's text
-  timing includes the membership read when it blocks the feed. Copied reports
-  omit query details, and debug mode keeps no push subscription filters.
+  another (`lib/debug-log.ts`, `components/debug-panel.tsx`).
 - **Home startup**: the join screen has its own script. Direct visits to
   `/join` keep the prerendered welcome visible until that script is ready.
   The map warms when Peers or Events opens.
@@ -791,9 +789,6 @@ All live. Migration headers and the files named say how and why.
 - **Reading on Home**: the organization directory waits for a possible
   mention or a screen that needs the directory. Feed responses with room
   labels let Home show cards while the room picker loads.
-- **Test PWA Home startup**: a cold `/home` starts the feed and membership
-  reads in parallel, as on main. The Home startup bot compares card timing
-  with and without room labels in the feed. WebKit medians are in the run summary.
 - **Home is posts alone, read in one request** (2026-11-18, "for now"): no
   event or peer cards, none of their reads, no Events or People under Type
   and no Distance in the filter; members find those in their own tabs. The

@@ -228,11 +228,9 @@ export function timedFetch(base: typeof fetch = (...args) => fetch(...args)): ty
     if (endpoint === `rpc:${LOG_RPC}`) return base(input, { ...init, keepalive: true });
     if (!endpoint) return base(input, init);
     const started = performance.now();
-    // Push subscription filters can carry delivery endpoints.
-    const detail =
-      endpoint.startsWith('table:') && endpoint !== 'table:push_subscriptions'
-        ? whatWasAsked(url)
-        : '';
+    // An administrator's debug mode sees each one too (debug-log.ts), with
+    // what a table was asked: that stays on their device.
+    const detail = endpoint.startsWith('table:') ? whatWasAsked(url) : '';
     try {
       const response = await base(input, init);
       const ms = performance.now() - started;
