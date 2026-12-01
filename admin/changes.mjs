@@ -4,11 +4,11 @@
 //
 //   node admin/changes.mjs log dist-admin/changes.json dist-admin/change-shots
 //     The whole log, in the admin site's build (vite.admin.config.ts): every release of the
-//     last WEEKS weeks and what it brought, what is on tests and not yet staged, each week's
+//     last WEEKS weeks and what it brought, what is on tests and not on main, each week's
 //     summary, and the entries' screenshots copied beside it.
 //   node admin/changes.mjs waiting dist/change-log/on-tests.json dist/change-log/shots
-//     Only what is on tests and not yet staged, in the test site's build (site.yml), which runs
-//     on every push to tests and to staging. The admin site is built only when main is pushed, so it asks the
+//     Only what is on tests and not on main, in the test site's build (site.yml), which runs on
+//     every push to tests. The admin site is built only when main is pushed, so it asks the
 //     test site for this (cloudflare/admin/worker.ts) to say what is waiting now.
 //
 // A release is a release-<build minute> tag (site.yml), so its time is when the app went out.
@@ -214,10 +214,8 @@ function iosBuilds(main) {
 }
 
 /**
- * What is on tests and not on staging or main: a commit of tests whose first line neither has,
- * and that still has something staging lacks. Staging is the queue for main (the owner,
- * 2026-12-01: "only show changes on tests in the change log if they are not in staging or
- * main"), so a staged change leaves On tests and shows again once it is on main.
+ * What is on tests and not on main: a commit of tests whose first line main does not have, and
+ * that still has something main lacks.
  *
  * The first line alone listed twice too many (73 where 36 were waiting, 2026-11-25): work that
  * went to main squashed under another line, and a change and its revert, each stayed listed for
@@ -226,15 +224,9 @@ function iosBuilds(main) {
  * them is not waiting, unless it only took lines out, or changed a picture, in a file where
  * tests still lacks something main has.
  */
-function waiting(main, tests, staging) {
-  const shipped = new Set(git('log', '--format=%s', main).split('\n'));
-  if (staging)
-    for (const subject of git('log', '--format=%s', `${main}..${staging}`).split('\n'))
-      shipped.add(subject);
-  // Staging is main and what is queued for it. A hotfix on main that staging lacks is still
-  // left out: the lines it wrote are blamed on a commit whose first line main has.
-  const base = staging ?? main;
-  const candidates = commits(`${main}..${tests}`).filter((commit) => !shipped.has(commit.subject));
+function waiting(main, tests) {
+  const onMain = new Set(git('log', '--format=%s', main).split('\n'));
+  const candidates = commits(`${main}..${tests}`).filter((commit) => !onMain.has(commit.subject));
   if (candidates.length === 0) return [];
 
   // The lines only tests has, as [first line, how many] by file; and the files where tests
@@ -242,7 +234,7 @@ function waiting(main, tests, staging) {
   const added = new Map();
   const lacking = new Set();
   let file = null;
-  for (const line of git('diff', '-U0', '--no-renames', base, tests).split('\n')) {
+  for (const line of git('diff', '-U0', '--no-renames', main, tests).split('\n')) {
     if (line.startsWith('diff --git ')) {
       file = null;
     } else if (line.startsWith('--- a/')) {
@@ -337,20 +329,19 @@ function weeks() {
 
 const main = ref('main');
 const tests = ref('tests');
-const staging = ref('staging');
 const iosBuilt = main ? iosBuilds(main) : new Map();
 const past = pastPrompts();
 let body;
 if (!main) {
   body = { built: new Date().toISOString(), error: 'This build has no main branch to read.' };
 } else if (mode === 'waiting') {
-  body = { built: new Date().toISOString(), waiting: tests ? waiting(main, tests, staging) : [] };
+  body = { built: new Date().toISOString(), waiting: tests ? waiting(main, tests) : [] };
 } else {
   body = {
     built: new Date().toISOString(),
     surfaces: SURFACES,
     releases: releases(main),
-    waiting: tests ? waiting(main, tests, staging) : [],
+    waiting: tests ? waiting(main, tests) : [],
     weeks: weeks(),
   };
 }

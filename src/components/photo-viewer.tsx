@@ -56,7 +56,6 @@ export function PhotoViewer({
   title,
   index,
   count,
-  caption,
   onStep,
   onClose,
 }: {
@@ -67,8 +66,6 @@ export function PhotoViewer({
   title: string;
   index: number;
   count: number;
-  /** Shown at the top, for pictures that need saying what they are (the change log's). */
-  caption?: string;
   onStep: (to: number) => void;
   onClose: () => void;
 }) {
@@ -288,11 +285,7 @@ export function PhotoViewer({
       // way in.
       aria-label={title}
       // touch-none: every touch in here is the viewer's, not the page's.
-      // With a caption, room above for it and the close control and below for the zoom ones,
-      // so a tall screenshot is not covered by them.
-      className={`fixed inset-0 z-50 grid touch-none place-items-center overflow-hidden bg-[#0A1D36]/92 ${
-        caption ? 'px-3 pt-[max(4rem,calc(env(safe-area-inset-top)+3.25rem))] pb-[4.75rem]' : 'p-3'
-      }`}
+      className="fixed inset-0 z-50 grid touch-none place-items-center overflow-hidden bg-[#0A1D36]/92 p-3"
       onTouchStart={(event) => {
         if (event.touches.length > 1) {
           pinched.current = true;
@@ -333,7 +326,7 @@ export function PhotoViewer({
         // Above the backdrop button, and focusable so Escape has somewhere to
         // land and a screen reader lands on the picture rather than on the
         // close control behind it.
-        className={`relative z-10 max-w-full ${caption ? 'max-h-[calc(100dvh-9rem)]' : 'max-h-[92dvh]'} select-none rounded-[8px] object-contain shadow-[0_18px_48px_rgba(0,0,0,.5)] ${
+        className={`relative z-10 max-h-[92dvh] max-w-full select-none rounded-[8px] object-contain shadow-[0_18px_48px_rgba(0,0,0,.5)] ${
           gesturing ? '' : 'transition-transform duration-200 motion-reduce:transition-none'
         } ${isZoomed(zoom) ? 'cursor-grab' : 'cursor-zoom-in'}`}
         style={{ transform: `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.scale})` }}
@@ -358,14 +351,6 @@ export function PhotoViewer({
       >
         <X className="h-5 w-5" aria-hidden="true" />
       </button>
-      {caption ? (
-        <p
-          aria-hidden="true"
-          className="absolute top-[max(0.75rem,env(safe-area-inset-top))] right-16 left-3 z-20 truncate py-2.5 font-semibold text-[0.875rem] text-white"
-        >
-          {caption}
-        </p>
-      ) : null}
       <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-3">
         <button
           type="button"
