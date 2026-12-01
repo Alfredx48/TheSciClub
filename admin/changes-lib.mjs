@@ -248,6 +248,8 @@ export function parseEntry(text) {
     summary: body.replace(/\s+/g, ' ').trim(),
     shots,
     prompts: parsePrompts(below),
+    // Written after its change went out: the change's commit first line, whole.
+    for: field('for') ?? null,
   };
 }
 

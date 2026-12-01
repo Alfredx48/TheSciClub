@@ -41,6 +41,7 @@ describe('the change log', () => {
         '---',
         'title: Chat scrolls to the message you just sent',
         'surface: chat',
+        'for: Chat scrolls down to a message just sent (the owner, 2026-11-25)',
         '---',
         'Sending a message scrolls down to it.',
         'Before, you had to tap New messages.',
@@ -71,6 +72,8 @@ describe('the change log', () => {
     expect(entry).toMatchObject({
       title: 'Chat scrolls to the message you just sent',
       surface: 'Chat',
+      // Written after its change went out: it names that change's commit.
+      for: 'Chat scrolls down to a message just sent (the owner, 2026-11-25)',
       shots: [
         { label: 'Before', file: '2026-11-25-chat-before.jpg' },
         { label: 'After', file: '2026-11-25-chat-after.jpg' },
