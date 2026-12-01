@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { keyboardScroll } from '@/lib/keyboard-scroll';
+import { keyboardScroll, LINE_PX } from '@/lib/keyboard-scroll';
 
 function scroller(height: number) {
   const box = document.createElement('div');
@@ -37,7 +37,7 @@ describe('keyboardScroll', () => {
 
     main.focus();
     const down = press('PageDown');
-    expect(keyboardScroll(down, null)).toBe(true);
+    expect(keyboardScroll(down, null)).toBe(screen.box);
     expect(down.defaultPrevented).toBe(true);
     expect(screen.scrollBy).toHaveBeenCalledWith(expect.objectContaining({ top: 525 }));
     expect(small.scrollBy).not.toHaveBeenCalled();
@@ -47,11 +47,18 @@ describe('keyboardScroll', () => {
 
     // The box last clicked in wins over the largest.
     keyboardScroll(press('ArrowDown'), small.box);
-    expect(small.scrollBy).toHaveBeenCalledWith(expect.objectContaining({ top: 40 }));
+    expect(small.scrollBy).toHaveBeenCalledWith(expect.objectContaining({ top: LINE_PX }));
+
+    // A held arrow's repeats are left to the glide (2026-12-01: they were choppy).
+    small.scrollBy.mockClear();
+    const held = new KeyboardEvent('keydown', { key: 'ArrowDown', repeat: true, cancelable: true });
+    expect(keyboardScroll(held, small.box)).toBe(small.box);
+    expect(held.defaultPrevented).toBe(true);
+    expect(small.scrollBy).not.toHaveBeenCalled();
 
     field.focus();
     const typed = press('Home');
-    expect(keyboardScroll(typed, null)).toBe(false);
+    expect(keyboardScroll(typed, null)).toBeNull();
     expect(typed.defaultPrevented).toBe(false);
   });
 });
