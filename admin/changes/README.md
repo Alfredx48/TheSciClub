@@ -89,6 +89,11 @@ each, starting with the part of the club ("Events: …"). Written once the week
 
 ## Ready for main
 
+On tests lists only what is on tests and not yet on `staging` or `main`
+(the owner, 2026-12-01): staging is the queue for main, so a staged change
+leaves On tests and shows again under the release that takes it to main. A
+push to staging builds the test site again to bring the list up to date.
+
 On tests has a tick beside each waiting change, "Ready for main": an
 administrator ticks it in the admin site once the change has been tried on the
 test site. The ticks are in the club's database (`change_log_ready`,

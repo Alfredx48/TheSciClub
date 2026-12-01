@@ -18,7 +18,8 @@ name: Site
 
 on:
   push:
-    branches: [main, tests]
+    # staging only asks for a tests build (the staged job, below).
+    branches: [main, tests, staging]
   workflow_dispatch:
 
 # A newer push to the same branch replaces an older one's deploy.
@@ -79,11 +80,12 @@ jobs:
           fi
           pnpm build
           node scripts/cloudflare-site.mjs
-          # What is on tests and not on main, for the admin site's change log, which is built
-          # only when main is pushed and asks the test site for this (admin/changes.mjs).
-          # It compares the two branches' whole histories, which a shallow checkout lacks.
+          # What is on tests and not on staging or main, for the admin site's change log, which
+          # is built only when main is pushed and asks the test site for this (admin/changes.mjs).
+          # It compares the branches' whole histories, which a shallow checkout lacks.
           if [ "$GITHUB_REF" = refs/heads/tests ]; then
-            both=('+refs/heads/main:refs/remotes/origin/main' '+refs/heads/tests:refs/remotes/origin/tests')
+            both=('+refs/heads/main:refs/remotes/origin/main' '+refs/heads/tests:refs/remotes/origin/tests'
+                  '+refs/heads/staging:refs/remotes/origin/staging')
             { git fetch --quiet --no-tags --unshallow origin "${both[@]}" 2>/dev/null \
                 || git fetch --quiet --no-tags origin "${both[@]}"; } \
               && node admin/changes.mjs waiting dist/change-log/on-tests.json dist/change-log/shots \
@@ -177,3 +179,16 @@ jobs:
           [ "$GITHUB_REF" = refs/heads/main ] || site=(--env tests)
           pnpm dlx --allow-build=esbuild --allow-build=workerd wrangler@4.149.0 deploy \
             --config cloudflare/admin/wrangler.toml "${site[@]}"
+
+  # A push to staging takes its changes off the change log's On tests (admin/changes.mjs), whose
+  # list the test site's build writes: so it builds tests again. Nothing is built from staging.
+  staged:
+    if: github.repository == 'Alfredx48/TheSciClub' && github.ref == 'refs/heads/staging'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run site.yml --repo "$GITHUB_REPOSITORY" --ref tests
