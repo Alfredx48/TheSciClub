@@ -30,6 +30,7 @@ import {
   TabReadVersionContext,
   useRequestedTabReadVersion,
 } from '@/lib/kept-reads';
+import { useKeyboardScroll } from '@/lib/keyboard-scroll';
 import { prefetchMap } from '@/lib/map';
 import { afterFirstContent, noteScreen } from '@/lib/page-speed';
 import { FollowNotification } from '@/lib/push/follow-notification';
@@ -435,6 +436,7 @@ export default function App() {
         <LeaveHomeScreenHandoff />
         <BackTrail />
         <RouteChange />
+        <KeyboardScroll />
         <ScreenTimer />
         <CountVisit />
         <ShareRefCapture />
@@ -496,6 +498,12 @@ export function RouteChange() {
       cancelAnimationFrame(frame);
     };
   }, [pathname]);
+  return null;
+}
+
+/** Home, End, Page Up/Down and the arrows scroll the screen (keyboard-scroll.ts). */
+function KeyboardScroll() {
+  useKeyboardScroll();
   return null;
 }
 
