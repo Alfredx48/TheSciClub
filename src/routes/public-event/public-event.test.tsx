@@ -214,10 +214,10 @@ describe('the public event page', () => {
       name: 'Join online, opens Zoom',
     });
     expect(join).toHaveAttribute('href', 'https://us02web.zoom.us/j/123');
-    expect(screen.queryByText('Details on their site')).toBeNull();
+    expect(screen.queryByText(/More details at/)).toBeNull();
   });
 
-  it('offers Join online from the description beside Details on their site', async () => {
+  it('offers Join online from the description beside More details at their site', async () => {
     api.event = {
       ...EVENT,
       format: 'online',
@@ -230,19 +230,18 @@ describe('the public event page', () => {
       'href',
       'https://us02web.zoom.us/j/86004299187',
     );
-    expect(screen.getByRole('link', { name: 'Details on their site' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: 'More details at norcalsci.org' })).toHaveAttribute(
       'href',
       'https://norcalsci.org/happy-hour',
     );
   });
 
-  it('keeps "Details on their site" for any other link', async () => {
+  it('keeps "More details at" their site for any other link', async () => {
     api.event = { ...EVENT, url: 'https://norcalsci.org/happy-hour' };
     renderAt('/e/picnic');
-    expect(await screen.findByRole('link', { name: 'Details on their site' })).toHaveAttribute(
-      'href',
-      'https://norcalsci.org/happy-hour',
-    );
+    expect(
+      await screen.findByRole('link', { name: 'More details at norcalsci.org' }),
+    ).toHaveAttribute('href', 'https://norcalsci.org/happy-hour');
     expect(screen.queryByText('Join online')).toBeNull();
   });
 

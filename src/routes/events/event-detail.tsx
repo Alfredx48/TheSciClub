@@ -44,7 +44,13 @@ import { EventGroupCard } from '@/routes/events/event-group-card';
 import { eventMeetingLink } from '@/routes/events/event-meeting-link';
 import { EventViewsLine } from '@/routes/events/event-views';
 import { isOnline, isPastEvent } from '@/routes/events/filters';
-import { dayHoursLines, longWhen, rsvpReachesHost, timeRange } from '@/routes/events/format';
+import {
+  dayHoursLines,
+  longWhen,
+  rsvpReachesHost,
+  siteName,
+  timeRange,
+} from '@/routes/events/format';
 import { InvitationEmails } from '@/routes/events/invitation-emails';
 import { useMayChangeEvent } from '@/routes/events/may-change-event';
 import { MeetingLinkButton } from '@/routes/events/meeting-link-button';
@@ -770,15 +776,6 @@ export default function EventDetailPage() {
  */
 const CHOSEN = 'bg-gold text-on-gold hover:bg-gold-hi';
 const UNCHOSEN = 'border-[1.6px] border-emphasis text-emphasis hover:bg-tint';
-
-/** "norcalsci.org" from its address, for "More details at". */
-export function siteName(href: string): string {
-  try {
-    return new URL(href).hostname.replace(/^www\./, '');
-  } catch {
-    return 'their site';
-  }
-}
 
 /**
  * One roster.

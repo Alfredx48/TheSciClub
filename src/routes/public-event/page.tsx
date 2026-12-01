@@ -1,4 +1,4 @@
-import { CalendarDays } from 'lucide-react';
+import { CalendarDays, ExternalLink } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { ClubMark } from '@/components/club-mark';
@@ -13,7 +13,7 @@ import { CancelledChip } from '@/routes/events/cancelled-chip';
 import { EventAccessDetails } from '@/routes/events/event-access-details';
 import { EventGallery } from '@/routes/events/event-gallery';
 import { eventMeetingLink } from '@/routes/events/event-meeting-link';
-import { longWhen, timeRange } from '@/routes/events/format';
+import { longWhen, siteName, timeRange } from '@/routes/events/format';
 import { MeetingLinkButton } from '@/routes/events/meeting-link-button';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { mapsUrl, placeLine } from '@/routes/events/place';
@@ -113,6 +113,7 @@ export default function PublicEventPage() {
 
   // A short link that has not resolved can be looked up again after sign-in.
   const signInHref = signInDoor(id ? `/events/${id}` : `/e/${encodeURIComponent(given)}`);
+
   const timezone = event?.timezone ?? HAND_ADDED_TIMEZONE;
   // A cancelled one is as over: no RSVP, no call to join (20261127100000).
   const cancelled = event?.cancelled === true;
@@ -125,17 +126,57 @@ export default function PublicEventPage() {
 
   return (
     <main className="mx-auto min-h-dvh w-full max-w-[560px] bg-canvas pb-[max(28px,env(safe-area-inset-bottom))]">
-      <header className="flex items-center justify-between px-[18px] pt-[max(16px,env(safe-area-inset-top))] pb-3">
-        <Link to="/join" aria-label="The SCI Club">
-          <ClubMark size={44} className="h-11 w-auto" />
-        </Link>
-        <Link
-          to={signInHref}
-          className="font-bold font-head text-[0.875rem] text-emphasis underline"
-        >
-          Sign in
-        </Link>
-      </header>
+      {/* The navy header the members' page has (event-detail.tsx), so the
+          event looks the same from either side of the door (the owner,
+          2026-11-30: "can we make that page look consistent with what we have
+          on main"). */}
+      <div className="bg-plate px-4 pt-[max(16px,env(safe-area-inset-top))] pb-5 text-white">
+        <header className="flex items-center justify-between pb-3">
+          <Link to="/join" aria-label="The SCI Club">
+            <ClubMark size={44} className="h-11 w-auto" />
+          </Link>
+          <Link
+            to={signInHref}
+            className="inline-flex min-h-11 items-center font-bold font-head text-[0.875rem] text-white underline"
+          >
+            Sign in
+          </Link>
+        </header>
+
+        {event ? (
+          <>
+            <EventGallery
+              path={event.photoPath}
+              alt={event.photoAlt}
+              more={event.morePhotos}
+              className="mb-4"
+            />
+            <p className="flex items-center gap-1.5 font-bold text-gold-hi text-[0.71875rem] uppercase tracking-[0.07em]">
+              <CalendarDays className="h-[13px] w-[13px]" aria-hidden="true" />
+              {longWhen(event.startTime, timezone, event.allDay)}
+            </p>
+            {cancelled ? <CancelledChip className="mt-2 inline-block" /> : null}
+            <h1 className="mt-2 font-extrabold font-display text-[1.4375rem] leading-[1.28] tracking-[-0.01em]">
+              {event.title}
+            </h1>
+            <p className="mt-1.5 text-[#B9CADF] text-[0.8125rem] leading-[1.42]">
+              {timeRange(event.startTime, event.endTime, timezone, event.allDay)}
+              <Place
+                line={place}
+                href={mapsUrl(event)}
+                className="underline decoration-[#B9CADF]/50 underline-offset-2 hover:text-white"
+              />
+            </p>
+            {event.format === 'online' || event.format === 'hybrid' ? (
+              <div className="mt-2.5 flex flex-wrap gap-1.5">
+                <span className="rounded-full bg-[#3A2F12] px-2.5 py-[5px] font-semibold text-gold-hi text-[0.7375rem]">
+                  {event.format === 'hybrid' ? 'Hybrid' : 'Online'}
+                </span>
+              </div>
+            ) : null}
+          </>
+        ) : null}
+      </div>
 
       {event === undefined && !error ? (
         <p role="status" className="px-6 py-10 text-center text-[0.875rem] text-grey">
@@ -166,68 +207,87 @@ export default function PublicEventPage() {
       ) : null}
 
       {event ? (
-        <article className="px-[18px]">
-          <EventGallery
-            path={event.photoPath}
-            alt={event.photoAlt}
-            more={event.morePhotos}
-            className="mb-4"
-          />
-          <p className="flex items-center gap-1.5 font-bold text-[0.75rem] text-gold-dp uppercase tracking-[0.07em]">
-            <CalendarDays className="h-[13px] w-[13px]" aria-hidden="true" />
-            {longWhen(event.startTime, timezone, event.allDay)}
-          </p>
-          {cancelled ? <CancelledChip className="mt-2 inline-block" /> : null}
-          <h1 className="mt-2 font-extrabold font-display text-[1.5rem] text-ink leading-[1.25] tracking-[-0.01em]">
-            {event.title}
-          </h1>
-          <p className="mt-1.5 text-[0.875rem] text-ink2 leading-[1.45]">
-            {timeRange(event.startTime, event.endTime, timezone, event.allDay)}
-            <Place
-              line={place}
-              href={mapsUrl(event)}
-              className="underline decoration-ink2/50 underline-offset-2 hover:text-emphasis"
-            />
-          </p>
-
-          {meeting && !over ? (
-            <MeetingLinkButton
-              href={meeting.href}
-              service={meeting.service}
-              tone="page"
-              className="mt-4"
-            />
-          ) : null}
-
+        <article className="px-4">
+          {/* An invite's answer, saved as the email's button was pressed, is
+              said first: it is why they came. */}
           {invite && !over ? (
-            <InviteAccept
-              token={token}
-              invite={invite}
-              linkAnswer={linkAnswer}
-              onLinkAnswered={() => {
-                setParams(
-                  (current) => {
-                    const next = new URLSearchParams(current);
-                    next.delete('rsvp');
-                    return next;
-                  },
-                  { replace: true },
-                );
-              }}
-            />
+            <div className="mt-5">
+              <InviteAccept
+                token={token}
+                invite={invite}
+                linkAnswer={linkAnswer}
+                onLinkAnswered={() => {
+                  setParams(
+                    (current) => {
+                      const next = new URLSearchParams(current);
+                      next.delete('rsvp');
+                      return next;
+                    },
+                    { replace: true },
+                  );
+                }}
+              />
+            </div>
           ) : null}
           {token && invite === null ? (
-            <p role="status" className="mt-4 text-[0.875rem] text-ink2 leading-[1.45]">
+            <p role="status" className="mt-5 text-[0.875rem] text-ink2 leading-[1.45]">
               This invite link has been used or is no longer good. If it was yours, sign in.
             </p>
           ) : null}
 
-          {over ? (
-            <p className="mt-4 text-[0.875rem] text-grey">
-              {cancelled ? 'This event was cancelled by its organizer.' : 'This event is over.'}
+          {/* In its warm box, the accessibility box below it, as on the
+              members' page (the owner, 2026-11-30: "push the accessibility box
+              on the events page below the details. Also, details was in a
+              seperate bubble box"). */}
+          {event.descriptionHtml.trim() || event.description.trim() ? (
+            <section className="mt-5 rounded-[18px] border border-gold-dp/60 bg-gold-lt px-4 pt-3.5 pb-4">
+              <h2 className="mb-2 font-extrabold font-head text-[0.75rem] text-gold-ink uppercase tracking-[0.13em]">
+                Details
+              </h2>
+              <EventDescription
+                html={event.descriptionHtml}
+                text={event.description}
+                // Links as on the members' page: underlined, so they read as links.
+                className="text-[1rem] text-ink leading-[1.55] [overflow-wrap:anywhere] [&_a]:text-emphasis [&_a]:underline [&_h3]:mt-3.5 [&_h3]:font-extrabold [&_h3]:font-head [&_h3]:text-[1.125rem] [&_li]:ml-5 [&_ol]:mt-2 [&_ol]:list-decimal [&_p]:mt-2.5 [&_p:first-child]:mt-0 [&_ul]:mt-2 [&_ul]:list-disc"
+              />
+              {moreHref && moreHref !== registerHref ? (
+                <a
+                  href={moreHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-3 -mb-2.5 inline-flex min-h-11 items-center gap-1.5 font-extrabold font-head text-[0.9375rem] text-emphasis underline underline-offset-[3px]"
+                >
+                  More details at {siteName(moreHref)}
+                  <ExternalLink className="h-[15px] w-[15px] flex-none" aria-hidden="true" />
+                </a>
+              ) : null}
+            </section>
+          ) : moreHref && moreHref !== registerHref ? (
+            <a
+              href={moreHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-4 inline-flex min-h-11 items-center gap-1.5 font-extrabold font-head text-[0.9375rem] text-emphasis underline underline-offset-[3px]"
+            >
+              More details at {siteName(moreHref)}
+              <ExternalLink className="h-[15px] w-[15px] flex-none" aria-hidden="true" />
+            </a>
+          ) : null}
+
+          <EventAccessDetails details={event.accessDetails} />
+
+          {/* Below the details, so they are read first, as on the members' page. */}
+          {cancelled ? (
+            <p
+              role="status"
+              className="mt-5 rounded-[14px] border border-destructive/30 bg-destructive/5 px-3.5 py-3 font-bold text-[0.9375rem] text-ink leading-[1.45]"
+            >
+              This event was cancelled by its organizer.
             </p>
+          ) : over ? (
+            <p className="mt-5 text-[0.8125rem] text-ink2 leading-[1.45]">This event is over.</p>
           ) : invite ? null : (
-            <div className="mt-4 flex gap-2.5">
+            <div className="mt-5 flex gap-2.5">
               {/* Every event, also one whose host takes no RSVPs here: the form
                   says the club's list is not the host's sign-up. */}
               <button
@@ -243,48 +303,26 @@ export default function PublicEventPage() {
             </div>
           )}
 
-          {/* In the warm box the members' page has (event-detail.tsx), the
-              accessibility box below it (the owner, 2026-11-30: "push the
-              accessibility box on the events page below the details. Also,
-              details was in a seperate bubble box"). */}
-          {event.descriptionHtml.trim() || event.description.trim() ? (
-            <section className="mt-5 rounded-[18px] border border-gold-dp/60 bg-gold-lt px-4 pt-3.5 pb-4">
-              <h2 className="mb-2 font-extrabold font-head text-[0.75rem] text-gold-ink uppercase tracking-[0.13em]">
-                Details
-              </h2>
-              <EventDescription
-                html={event.descriptionHtml}
-                text={event.description}
-                // Links as on the members' page: underlined, so they read as links.
-                className="text-[1rem] text-ink leading-[1.55] [overflow-wrap:anywhere] [&>*+*]:mt-3 [&_a]:text-emphasis [&_a]:underline [&_li]:ml-5 [&_ol]:list-decimal [&_ul]:list-disc"
-              />
-            </section>
+          {meeting && !over ? (
+            <MeetingLinkButton
+              href={meeting.href}
+              service={meeting.service}
+              tone="page"
+              className="mt-3"
+            />
           ) : null}
 
-          <EventAccessDetails details={event.accessDetails} />
-
-          {moreHref || registerHref ? (
-            <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-[0.875rem]">
-              {moreHref ? (
-                <a
-                  href={moreHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[44px] items-center font-bold text-emphasis underline"
-                >
-                  Details on their site
-                </a>
-              ) : null}
-              {registerHref ? (
-                <a
-                  href={registerHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex min-h-[44px] items-center font-bold text-emphasis underline"
-                >
-                  The organizer's sign-up
-                </a>
-              ) : null}
+          {registerHref && !over ? (
+            <p className="mt-2 text-[0.875rem]">
+              <a
+                href={registerHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-[44px] items-center gap-1.5 font-bold text-emphasis underline"
+              >
+                The organizer's sign-up
+                <ExternalLink className="h-[14px] w-[14px] flex-none" aria-hidden="true" />
+              </a>
             </p>
           ) : null}
 
@@ -294,7 +332,7 @@ export default function PublicEventPage() {
           <section
             aria-label="Join the club"
             hidden={Boolean(invite)}
-            className="mt-6 rounded-[16px] bg-plate px-4 pt-4 pb-3 text-white"
+            className="mt-5 rounded-[16px] bg-plate px-4 pt-4 pb-3 text-white"
           >
             <p className="font-extrabold font-head text-[1.0625rem] leading-[1.35]">
               Join the club to see who's coming and join the group chat.
