@@ -9,6 +9,7 @@ import {
 } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
+import { PhotoViewer } from '@/components/photo-viewer';
 import { cn } from '@/lib/utils';
 import {
   ChangeComments,
@@ -717,24 +718,7 @@ function ChangeBody({
         <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">{change.entry.summary}</p>
       ) : null}
       {change.entry && change.entry.shots.length > 0 ? (
-        <div className="mt-2 flex flex-wrap gap-3">
-          {change.entry.shots.map((shot) => (
-            <figure key={shot.file} className="m-0">
-              {/* A small picture; the whole one opens on a tap. */}
-              <a href={`${shots}${shot.file}`} target="_blank" rel="noreferrer">
-                <img
-                  src={`${shots}${shot.file}`}
-                  alt={shot.label ? `${shot.label}: ${change.entry?.title ?? ''}` : ''}
-                  loading="lazy"
-                  className="max-h-[220px] max-w-full rounded-[10px] border border-line"
-                />
-              </a>
-              {shot.label ? (
-                <figcaption className="mt-1 text-[0.6875rem] text-grey">{shot.label}</figcaption>
-              ) : null}
-            </figure>
-          ))}
-        </div>
+        <Shots title={change.entry.title} list={change.entry.shots} from={shots} />
       ) : null}
       <p className="mt-0.5 text-[0.6875rem] text-grey">
         {change.surface} · {author ? `${change.by} · ` : ''}
@@ -751,6 +735,62 @@ function ChangeBody({
         <Prompts prompts={change.prompts} by={change.by} />
       ) : null}
       {comments ? <ChangeComments change={commented(change)} /> : null}
+    </>
+  );
+}
+
+/**
+ * A change's screenshots, small. A tap opens them over the page, to step through and close
+ * (the owner, 2026-12-01: a new tab left a phone with no way back).
+ */
+export function Shots({ title, list, from }: { title: string; list: Shot[]; from: string }) {
+  const [open, setOpen] = useState<number | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
+  const shown = open === null ? null : list[open];
+  const name = (shot: Shot, index: number) =>
+    `${shot.label || `Screenshot ${index + 1}`}${list.length > 1 ? ` · ${index + 1} of ${list.length}` : ''}`;
+  return (
+    <>
+      <div className="mt-2 flex flex-wrap gap-3">
+        {list.map((shot, index) => (
+          <figure key={shot.file} className="m-0">
+            <button
+              type="button"
+              aria-label={`Open ${name(shot, index)}: ${title}`}
+              className="block cursor-zoom-in rounded-[10px]"
+              onClick={(event) => {
+                opener.current = event.currentTarget;
+                setOpen(index);
+              }}
+            >
+              <img
+                src={`${from}${shot.file}`}
+                alt=""
+                loading="lazy"
+                className="max-h-[220px] max-w-full rounded-[10px] border border-line"
+              />
+            </button>
+            {shot.label ? (
+              <figcaption className="mt-1 text-[0.6875rem] text-grey">{shot.label}</figcaption>
+            ) : null}
+          </figure>
+        ))}
+      </div>
+      {open !== null && shown ? (
+        <PhotoViewer
+          url={`${from}${shown.file}`}
+          label={`${name(shown, open)}: ${title}`}
+          title={`Screenshots: ${title}`}
+          caption={name(shown, open)}
+          index={open}
+          count={list.length}
+          onStep={setOpen}
+          onClose={() => {
+            setOpen(null);
+            opener.current?.focus();
+          }}
+        />
+      ) : null}
     </>
   );
 }
