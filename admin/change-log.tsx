@@ -75,11 +75,13 @@ export interface ChangeLogData {
   surfaces?: string[];
   releases?: Release[];
   waiting?: Change[];
+  /** On staging and not on main: queued for the next release. */
+  staged?: Change[];
   weeks?: Record<string, string[]>;
 }
 
-type Part = 'tests' | 'main' | 'surface' | 'summary';
-const PARTS: readonly Part[] = ['tests', 'main', 'surface', 'summary'];
+type Part = 'tests' | 'staged' | 'main' | 'surface' | 'summary';
+const PARTS: readonly Part[] = ['tests', 'staged', 'main', 'surface', 'summary'];
 const REPOSITORY = 'https://github.com/Alfredx48/TheSciClub';
 const ZONE = 'America/Los_Angeles';
 const CARD = 'rounded-[14px] border border-line bg-paper px-3 py-2.5';
@@ -170,6 +172,14 @@ const databaseMarks: ReadyMarks = {
   },
 };
 
+/** A list less what main has had since it was written, and less what is staged. */
+export function notYet(list: Change[], releases: Release[], staged: Change[]): Change[] {
+  const done = new Set(
+    [...releases.flatMap((release) => release.changes), ...staged].map((c) => c.key),
+  );
+  return list.filter((change) => !done.has(change.key));
+}
+
 export function ChangeLog({
   marks = databaseMarks,
   comments: commentStore = databaseComments,
@@ -225,18 +235,23 @@ export function ChangeLog({
   }, []);
 
   const releases = useMemo(() => (typeof log === 'object' ? (log.releases ?? []) : []), [log]);
+  // What is staged: rebuilt on every push to staging or main (site.yml), less anything on main.
+  const staged = useMemo(
+    () => (typeof log === 'object' ? notYet(log.staged ?? [], releases, []) : []),
+    [log, releases],
+  );
   const waiting = useMemo(() => {
     if (typeof log !== 'object') return { changes: [], asOf: null, live: false };
-    // The newer of the two lists; and nothing main has had since the test site listed it.
+    // The newer of the two lists; and nothing main has had since the test site listed it, nor
+    // anything staged, which has its own tab (the owner, 2026-12-01).
     const useFresh = fresh !== null && fresh.built > log.built;
-    const onMain = new Set(releases.flatMap((release) => release.changes.map((c) => c.key)));
     const source = useFresh ? fresh.waiting : (log.waiting ?? []);
     return {
-      changes: source.filter((change) => !onMain.has(change.key)),
+      changes: notYet(source, releases, staged),
       asOf: useFresh ? fresh.built : log.built,
       live: fresh !== null,
     };
-  }, [log, fresh, releases]);
+  }, [log, fresh, releases, staged]);
 
   // The change a link asked for is shown where it is now: still waiting on tests, or on main.
   const found = useRef(false);
@@ -247,19 +262,28 @@ export function ChangeLog({
       setPart('tests');
       return;
     }
+    if (staged.some((change) => change.key === asked.key)) {
+      found.current = true;
+      setPart('staged');
+      return;
+    }
     const onMain = releases.flatMap((r) => r.changes).find((change) => change.key === asked.key);
     if (onMain) {
       found.current = true;
       setFocus(onMain.sha);
       setPart('main');
     }
-  }, [asked, log, waiting, releases, setPart]);
+  }, [asked, log, waiting, staged, releases, setPart]);
 
   // What the search and the filters leave of each list.
   const filtered = filtering(filter);
   const shownWaiting = useMemo(
     () => (filtered ? waiting.changes.filter((c) => matchesFilter(c, filter)) : waiting.changes),
     [waiting, filter, filtered],
+  );
+  const shownStaged = useMemo(
+    () => (filtered ? staged.filter((c) => matchesFilter(c, filter)) : staged),
+    [staged, filter, filtered],
   );
   const shownReleases = useMemo(
     () =>
@@ -273,11 +297,11 @@ export function ChangeLog({
   // Who has made changes, most first: the names the filter offers.
   const people = useMemo(() => {
     const made = new Map<string, number>();
-    for (const change of [...waiting.changes, ...releases.flatMap((r) => r.changes)]) {
+    for (const change of [...waiting.changes, ...staged, ...releases.flatMap((r) => r.changes)]) {
       made.set(change.by, (made.get(change.by) ?? 0) + 1);
     }
     return [...made].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
-  }, [waiting, releases]);
+  }, [waiting, staged, releases]);
 
   if (log === 'loading') return <p className="py-3 text-[0.8125rem] text-grey">Loading…</p>;
   if (log === 'failed' || log.error) {
@@ -288,14 +312,29 @@ export function ChangeLog({
     );
   }
 
+  // Staged has no tab while nothing is staged: a link to it shows On tests.
+  const view: Part = part === 'staged' && staged.length === 0 ? 'tests' : part;
+
   // Each part puts it under its own few words of explanation, just above its list.
   const bar = (
     <FilterBar
       filter={filter}
       onChange={setFilter}
       people={people}
-      shown={part === 'tests' ? shownWaiting.length : changesIn(shownReleases)}
-      total={part === 'tests' ? waiting.changes.length : changesIn(releases)}
+      shown={
+        view === 'tests'
+          ? shownWaiting.length
+          : view === 'staged'
+            ? shownStaged.length
+            : changesIn(shownReleases)
+      }
+      total={
+        view === 'tests'
+          ? waiting.changes.length
+          : view === 'staged'
+            ? staged.length
+            : changesIn(releases)
+      }
     />
   );
 
@@ -304,20 +343,22 @@ export function ChangeLog({
       <PageTabs
         id="change-log"
         label="Parts of the change log"
-        value={part}
+        value={view}
         onChange={setPart}
         nested
         fill
         tabs={[
           { value: 'tests', label: 'On tests' },
+          // Only while something is staged.
+          ...(staged.length > 0 ? [{ value: 'staged' as const, label: 'Staged' }] : []),
           { value: 'main', label: 'On main' },
           { value: 'surface', label: 'By surface' },
           { value: 'summary', label: 'Summary' },
         ]}
       />
       <CommentsProvider value={comments}>
-        <TabPanel id="change-log" value={part} className="pt-3">
-          {part === 'tests' ? (
+        <TabPanel id="change-log" value={view} className="pt-3">
+          {view === 'tests' ? (
             <OnTests
               changes={shownWaiting}
               total={waiting.changes.length}
@@ -327,9 +368,11 @@ export function ChangeLog({
               lastPush={releases.find((release) => release.kind === 'release')?.at ?? null}
               marks={marks}
             />
-          ) : part === 'main' ? (
+          ) : view === 'staged' ? (
+            <Staged changes={shownStaged} filtered={filtered} filter={bar} />
+          ) : view === 'main' ? (
             <OnMain releases={shownReleases} focus={focus} filtered={filtered} filter={bar} />
-          ) : part === 'surface' ? (
+          ) : view === 'surface' ? (
             <BySurface
               releases={shownReleases}
               surfaces={log.surfaces ?? []}
@@ -971,9 +1014,8 @@ function OnTests({
   return (
     <div>
       <Note>
-        On the test site and not on the live site yet: what the next push to main will bring. Tick
-        Ready for main once you have tried a change on the test site; every administrator sees the
-        ticks.{' '}
+        On the test site and not staged or live yet. Tick Ready for main once you have tried a
+        change on the test site; every administrator sees the ticks.{' '}
         {asOf
           ? live
             ? `This list was last updated ${when(asOf)} Pacific, and updates whenever the test site or the live site is pushed.`
@@ -984,7 +1026,7 @@ function OnTests({
       {changes.length === 0 ? (
         <p className={cn(CARD, 'mt-3 text-[0.875rem] text-ink')}>
           {total === 0
-            ? 'Nothing is waiting: everything on the test site is live.'
+            ? 'Nothing is waiting: everything on the test site is staged or live.'
             : `None of the ${count(total, 'change')} waiting match the search and filters above.`}
         </p>
       ) : (
@@ -1242,6 +1284,46 @@ function ShowWeek({ onClick, children }: { onClick: () => void; children: ReactN
 
 /** Up to this many changes found, every week of them is open: more would be slow to draw. */
 const OPEN_ALL_UP_TO = 300;
+
+/** What is on staging and not on main yet: the next release, newest first. */
+function Staged({
+  changes,
+  filtered,
+  filter,
+}: {
+  changes: Change[];
+  filtered: boolean;
+  filter: ReactNode;
+}) {
+  return (
+    <div>
+      <Note>
+        On staging and not on main yet: what the next release will bring, newest first. A change
+        leaves On tests once it is staged, and moves to On main once it is released.
+      </Note>
+      {filter}
+      {filtered && changes.length === 0 ? (
+        <p className={cn(CARD, 'mt-3 text-[0.875rem] text-ink')}>
+          No staged change matches the search and filters above.
+        </p>
+      ) : (
+        <div className={cn(CARD, 'mt-3')}>
+          <p className="flex flex-wrap items-baseline justify-between gap-2">
+            <span className="font-semibold text-[0.875rem] text-ink">
+              Waiting for the next release
+            </span>
+            <span className="text-[0.75rem] text-grey">{count(changes.length, 'change')}</span>
+          </p>
+          <ul className="mt-1 divide-y divide-line">
+            {changes.map((change) => (
+              <ChangeRow key={change.sha} change={change} shots="/change-shots/" />
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
+  );
+}
 
 function OnMain({
   releases,
