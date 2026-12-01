@@ -289,8 +289,8 @@ function AfterJoining({ comeback, period }: { comeback: Comeback; period: StatsP
     <>
       <h3 className={`${HEADING} mt-5`}>After joining</h3>
       <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
-        Accounts made {periodPhrase(period)}. The last two steps count only people who joined long
-        enough ago to have had the chance.
+        {period === 'all' ? 'Every account so far' : `Accounts made ${periodPhrase(period)}`}. The
+        last two steps count only people who joined long enough ago to have had the chance.
       </p>
       <ul className={`${CARD} mt-2 px-3.5 py-1`} aria-label="After joining">
         <BarRow label="Made an account" value={f.accounts} of={f.accounts} />
