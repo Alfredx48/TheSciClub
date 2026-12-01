@@ -41,6 +41,11 @@ export default function PrivacyPage() {
       <Note title="What changed on November 30, 2026">
         <List>
           <li>
+            <b>Added:</b> we sometimes show members two versions of a screen, notification or email
+            to learn which works better, and keep which version you were shown and when (see What we
+            collect).
+          </li>
+          <li>
             <b>Changed:</b> you can also say yes to texts while joining, with a separate box on the
             optional phone-number step. If you use the same number for event hosts and for texts,
             hosts may still get it as your contact number, but never your yes to texts or its record
@@ -524,6 +529,12 @@ export default function PrivacyPage() {
           app keeps you signed in and remembers settings such as text size, and, if you open a link
           to a post before you are signed in, which post, for 30 days, so it can take you there once
           you are. It uses no cookies or outside tools for advertising or analytics.
+        </P>
+        {/* Experiments, 20261201100000: the owner's wording, 2026-11-30. */}
+        <P>
+          We sometimes show members two versions of a screen, notification or email to learn which
+          works better. We keep which version you were shown and when, only inside the club, and we
+          never test anything about privacy, safety or your legal rights.
         </P>
         <P>
           To find what is slow, the app records how long it took to open and how long each request
