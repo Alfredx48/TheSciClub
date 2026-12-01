@@ -23,6 +23,23 @@ vi.mock('@/lib/supabase', () => ({
     rpc: (name: string, args: { period: string }) => {
       if (name === 'admin_member_devices')
         return Promise.resolve({ data: api.devices, error: null });
+      if (name === 'admin_club_comeback')
+        return Promise.resolve({
+          data: {
+            period: args.period,
+            funnel: {
+              accounts: 0,
+              reachedHome: 0,
+              weekOld: 0,
+              cameBack: 0,
+              joinedIn: 0,
+              monthOld: 0,
+              stayed: 0,
+            },
+            retention: [],
+          },
+          error: null,
+        });
       api.calls.push([name, args]);
       if (name === 'admin_sign_in_methods')
         return Promise.resolve({
@@ -226,7 +243,7 @@ describe('Admin → Stats', () => {
       ['admin_sign_in_methods', { period: '7d' }],
     ]);
     await openDetails();
-    expect(screen.getByText(/Accounts made in the last 7 days/)).toBeInTheDocument();
+    expect(screen.getByText(/^Accounts made in the last 7 days\.$/)).toBeInTheDocument();
   });
 
   it('says how many opened the app, out of how many members', async () => {
@@ -314,7 +331,9 @@ describe('Admin → Stats', () => {
 
   it('lists the last eight weeks newest first, this one marked as so far', async () => {
     render(<StatsSection />, { wrapper: MemoryRouter });
-    const rows = within(await screen.findByRole('table')).getAllByRole('row');
+    const rows = within(
+      await screen.findByRole('table', { name: /last eight weeks/ }),
+    ).getAllByRole('row');
     // The header, then eight weeks.
     expect(rows).toHaveLength(9);
     expect(rows[1]).toHaveTextContent('Oct 12');

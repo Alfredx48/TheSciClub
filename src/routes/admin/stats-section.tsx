@@ -11,6 +11,12 @@ import {
   useClubStats,
   weekLabel,
 } from '@/routes/admin/club-stats';
+import {
+  type Comeback,
+  monthLabel,
+  type RetentionWeek,
+  useComeback,
+} from '@/routes/admin/comeback';
 import { SmallButton } from '@/routes/admin/controls';
 import {
   byReach,
@@ -195,7 +201,17 @@ const STEP_ROWS: { key: OnboardingStepKey; label: string }[] = [
 ];
 
 /** A labelled count with a bar, as a share of `of`. */
-function BarRow({ label, value, of }: { label: string; value: number; of: number }) {
+function BarRow({
+  label,
+  value,
+  of,
+  note,
+}: {
+  label: string;
+  value: number;
+  of: number;
+  note?: string;
+}) {
   const share = of ? Math.round((value / of) * 100) : 0;
   return (
     <li className="border-line border-b py-2.5 last:border-b-0">
@@ -209,6 +225,7 @@ function BarRow({ label, value, of }: { label: string; value: number; of: number
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-tint" aria-hidden="true">
         <div className="h-full rounded-full bg-gold" style={{ width: `${share}%` }} />
       </div>
+      {note ? <p className="mt-1.5 text-[0.75rem] text-grey leading-[1.35]">{note}</p> : null}
     </li>
   );
 }
@@ -262,6 +279,125 @@ function Profiles({ stats }: { stats: ClubStats }) {
           <BarRow key={row.key} label={row.label} value={stats.profile[row.key]} of={of} />
         ))}
       </ul>
+    </>
+  );
+}
+
+function AfterJoining({ comeback, period }: { comeback: Comeback; period: StatsPeriod }) {
+  const f = comeback.funnel;
+  return (
+    <>
+      <h3 className={`${HEADING} mt-5`}>After joining</h3>
+      <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
+        Accounts made {periodPhrase(period)}. The last two steps count only people who joined long
+        enough ago to have had the chance.
+      </p>
+      <ul className={`${CARD} mt-2 px-3.5 py-1`} aria-label="After joining">
+        <BarRow label="Made an account" value={f.accounts} of={f.accounts} />
+        <BarRow label="Reached Home" value={f.reachedHome} of={f.accounts} />
+        <BarRow
+          label="Came back within their first week"
+          value={f.cameBack}
+          of={f.weekOld}
+          note={`Of the ${plural(f.weekOld, 'member')} who joined a week or more ago.`}
+        />
+        <BarRow
+          label="Still coming in weeks 2 to 4"
+          value={f.stayed}
+          of={f.monthOld}
+          note={`Of the ${plural(f.monthOld, 'member')} above who joined four weeks or more ago.`}
+        />
+      </ul>
+      {f.weekOld ? (
+        <p className="mt-2 text-[0.75rem] text-ink2 leading-[1.45]">
+          {`${f.joinedIn} of ${f.weekOld} posted, messaged, RSVPed or checked in during their first week.`}
+        </p>
+      ) : null}
+    </>
+  );
+}
+
+const RETENTION_LABELS: Record<number, string> = {
+  1: '1 week',
+  2: '2 weeks',
+  4: '4 weeks',
+  8: '8 weeks',
+  12: '12 weeks',
+};
+
+function RetentionCell({ week, joined }: { week: RetentionWeek; joined: number }) {
+  if (!week.of) return <td className="px-2 py-2 text-right text-grey">—</td>;
+  const share = Math.round((week.active / week.of) * 100);
+  return (
+    <td
+      className="px-2 py-2 text-right text-ink tabular-nums"
+      style={{
+        backgroundColor: `color-mix(in srgb, var(--color-gold) ${Math.round(share * 0.4)}%, transparent)`,
+      }}
+    >
+      {share}%
+      {week.of < joined ? (
+        <span className="block text-[0.6875rem] text-grey">of {week.of}</span>
+      ) : null}
+    </td>
+  );
+}
+
+function Retention({ comeback }: { comeback: Comeback }) {
+  const weeks = comeback.retention[0]?.weeks.map((w) => w.week) ?? [];
+  return (
+    <>
+      <h3 className={`${HEADING} mt-5`}>Who stays</h3>
+      <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
+        By the month members joined, the share active in the week that began 1, 2, 4, 8 and 12 weeks
+        after. Whatever the period. A week counts only members who have finished it.
+      </p>
+      <div className={`${CARD} mt-2 overflow-x-auto`}>
+        <table className="w-full min-w-[480px] text-[0.8125rem]">
+          <caption className="sr-only">
+            Share of each month's new members active that many weeks after joining, newest month
+            first
+          </caption>
+          <thead>
+            <tr className="border-line border-b text-grey">
+              <th
+                scope="col"
+                className="sticky left-0 bg-paper px-3.5 py-2 text-left font-semibold"
+              >
+                Joined
+              </th>
+              <th scope="col" className="px-2 py-2 text-right font-semibold">
+                Members
+              </th>
+              {weeks.map((n) => (
+                <th key={n} scope="col" className="px-2 py-2 text-right font-semibold">
+                  {RETENTION_LABELS[n] ?? `${n} weeks`}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {comeback.retention.map((month) => (
+              <tr key={month.month} className="border-line border-b last:border-b-0">
+                <th
+                  scope="row"
+                  className="sticky left-0 bg-paper px-3.5 py-2 text-left font-semibold text-ink"
+                >
+                  {monthLabel(month.month)}
+                </th>
+                <td
+                  className={`px-2 py-2 text-right tabular-nums ${month.joined ? 'text-ink' : 'text-grey'}`}
+                >
+                  {month.joined}
+                </td>
+                {month.weeks.map((week) => (
+                  <RetentionCell key={week.week} week={week} joined={month.joined} />
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
     </>
   );
 }
@@ -655,6 +791,7 @@ export function StatsSection() {
   const [period, setPeriod] = useState<StatsPeriod>('all');
   const { stats, error, loading, reload } = useClubStats(period);
   const signIns = useSignInMethods(period);
+  const comeback = useComeback(period);
   const devices = useDeviceReport();
   const periodShown = part === 'overview' || part === 'sign-in';
 
@@ -669,6 +806,7 @@ export function StatsSection() {
             onClick={() => {
               void reload();
               void signIns.reload();
+              void comeback.reload();
               void devices.reload();
             }}
             disabled={loading}
@@ -733,6 +871,16 @@ export function StatsSection() {
             <>
               <Summary stats={stats} />
               <Joining stats={stats} />
+              {comeback.error ? (
+                <p role="alert" className="mt-5 text-[0.8125rem] text-destructive leading-[1.45]">
+                  {comeback.error}
+                </p>
+              ) : comeback.comeback?.period === period ? (
+                <>
+                  <AfterJoining comeback={comeback.comeback} period={period} />
+                  <Retention comeback={comeback.comeback} />
+                </>
+              ) : null}
               <Weeks stats={stats} />
               <details className="mt-4 text-[0.75rem] text-grey leading-[1.45]">
                 <summary className="min-h-[44px] cursor-pointer py-2.5 font-semibold text-ink2">
@@ -747,7 +895,10 @@ export function StatsSection() {
                   they make it. People who opened the app and left without an account are not
                   counted. A one-time link is a password-reset or emailed sign-in link. When the
                   iPhone Home Screen app takes over a sign-in from Safari or Chrome, it counts as
-                  the way the member signed in there. Weeks start on Monday.
+                  the way the member signed in there. Weeks start on Monday. In After joining and
+                  Who stays, “active” is signing in, seeing a post on Home, opening an event,
+                  posting, messaging, RSVPing or checking in; opening the app and reading nothing
+                  new is not kept, so it doesn’t count.
                 </p>
               </details>
             </>
