@@ -7,6 +7,7 @@ import {
   type OnboardingStepKey,
   PERIODS,
   periodPhrase,
+  previousPeriod,
   type StatsPeriod,
   useClubStats,
   weekLabel,
@@ -60,131 +61,207 @@ function plural(n: number, one: string, many = `${one}s`): string {
   return `${n} ${n === 1 ? one : many}`;
 }
 
-/** "80%": of the step before. */
-function percent(n: number, of: number): string {
-  return `${Math.round((n / of) * 100)}%`;
+/** The previous period's stats, once they are the ones for this period. */
+function matches(previous: ClubStats | null, period: StatsPeriod): ClubStats | null {
+  return previous?.period === previousPeriod(period) ? previous : null;
 }
 
-function Tile({ label, value, detail }: { label: string; value: number | null; detail: string }) {
+/** "+6 on the 7 days before", or null when there is nothing to compare. */
+export function changeLine(now: number | null, before: number | null, period: StatsPeriod) {
+  const span = BEFORE[period];
+  if (now === null || before === null || !span) return null;
+  const diff = now - before;
+  if (diff === 0) return `Same as ${span}`;
+  return `${diff > 0 ? '↑' : '↓'} ${Math.abs(diff)} on ${span}`;
+}
+
+const BEFORE: Partial<Record<StatsPeriod, string>> = {
+  '24h': 'the day before',
+  '7d': 'the 7 days before',
+  '30d': 'the 30 days before',
+};
+
+function Tile({
+  label,
+  value,
+  detail,
+  change,
+}: {
+  label: string;
+  value: number | null;
+  detail?: string;
+  change?: string | null;
+}) {
   return (
     <div className={`${CARD} px-3.5 py-3`}>
       <p className="text-[0.75rem] text-grey leading-[1.35]">{label}</p>
       <p className="mt-1 font-display font-extrabold text-[1.625rem] text-ink leading-none">
         {value === null ? '—' : <CountUp value={value} />}
       </p>
-      <p className="mt-1.5 text-[0.75rem] text-ink2 leading-[1.35]">{detail}</p>
+      {change ? (
+        <p className="mt-1.5 font-semibold text-[0.75rem] text-ink2 leading-[1.35]">{change}</p>
+      ) : null}
+      {detail ? <p className="mt-1 text-[0.75rem] text-grey leading-[1.35]">{detail}</p> : null}
     </div>
   );
 }
 
-function Summary({ stats }: { stats: ClubStats }) {
-  const of = `of ${plural(stats.members, 'member')}`;
+/** A section of Overview: a question as its heading, and what it counts under it. */
+function Part({
+  id,
+  title,
+  lead,
+  children,
+}: {
+  id: string;
+  title: string;
+  lead: string;
+  children: React.ReactNode;
+}) {
   return (
-    <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-4">
-      <Tile
-        label={stats.period === 'all' ? 'Ever signed in' : 'Opened the app'}
-        value={stats.opened}
-        detail={stats.opened === null ? 'Not kept for an earlier period' : of}
-      />
-      <Tile label="New members" value={stats.joined} detail={`${stats.members} members now`} />
-      <Tile
-        label="Active members"
-        value={stats.active}
-        detail="Asked, replied, messaged or RSVPed"
-      />
-      <Tile
-        label="Questions"
-        value={stats.questions}
-        detail={`${plural(stats.replies, 'reply', 'replies')}, ${plural(stats.messages, 'message')}, ${plural(stats.rsvps, 'RSVP')}`}
-      />
-    </div>
+    <section aria-labelledby={id} className="mt-6 first:mt-0">
+      <h3 id={id} className="font-extrabold font-head text-[1rem] text-ink">
+        {title}
+      </h3>
+      <p className="mt-0.5 text-[0.75rem] text-grey leading-[1.45]">{lead}</p>
+      <div className="mt-2.5">{children}</div>
+    </section>
+  );
+}
+
+function JoiningPart({ stats, previous }: { stats: ClubStats; previous: ClubStats | null }) {
+  const p = stats.period;
+  return (
+    <Part
+      id="stats-joining"
+      title="Are people joining?"
+      lead={`Accounts and members made ${periodPhrase(p)}.`}
+    >
+      <div className="grid grid-cols-2 gap-2.5">
+        <Tile
+          label="New accounts"
+          value={stats.accounts}
+          change={changeLine(stats.accounts, previous?.accounts ?? null, p)}
+        />
+        <Tile
+          label="New members"
+          value={stats.joined}
+          change={changeLine(stats.joined, previous?.joined ?? null, p)}
+          detail={`${plural(stats.members, 'member')} now`}
+        />
+      </div>
+    </Part>
   );
 }
 
 /**
- * Two numbers, and the rest behind a button (the owner, 2026-10-15): the
- * funnel, each step and each part of a profile are for when something looks
- * wrong, not for every visit.
+ * One way in, account to still coming a month on (the owner, 2026-11-30).
+ * The onboarding steps and profiles are behind a button, as before.
  */
-function Joining({ stats }: { stats: ClubStats }) {
+function WayInPart({ stats, comeback }: { stats: ClubStats; comeback: Comeback | null }) {
   const [open, setOpen] = useState(false);
+  const f = comeback?.funnel;
+  const unconfirmed = stats.accounts - stats.signedIn;
+  const stopped = stats.signedIn - stats.reachedHome;
   return (
-    <>
-      <h3 className={`${HEADING} mt-5`}>Joining</h3>
-      <div className={`${CARD} mt-2 px-3.5 py-3`}>
-        <dl className="grid grid-cols-2 gap-x-3">
-          <div>
-            <dt className="text-[0.75rem] text-grey">Onboarding starts</dt>
-            <dd className="font-extrabold font-head text-[1.375rem] text-ink">{stats.signedIn}</dd>
-          </div>
-          <div>
-            <dt className="text-[0.75rem] text-grey">New accounts</dt>
-            <dd className="font-extrabold font-head text-[1.375rem] text-ink">{stats.accounts}</dd>
-          </div>
-        </dl>
-        <div className="mt-2.5">
-          <SmallButton
-            aria-expanded={open}
-            aria-controls="onboarding-details"
-            onClick={() => {
-              setOpen((was) => !was);
-            }}
-          >
-            {open ? 'Hide onboarding details' : 'Onboarding details'}
-          </SmallButton>
-        </div>
+    <Part
+      id="stats-way-in"
+      title="Do they get in and come back?"
+      lead={`${stats.period === 'all' ? 'Every account so far' : `The accounts made ${periodPhrase(stats.period)}`}, step by step. Each share is of the step before. Coming back counts only people who joined long enough ago to have had the chance.`}
+    >
+      <ul className={`${CARD} px-3.5 py-1`} aria-label="The way in">
+        <BarRow label="Made an account" value={stats.accounts} of={stats.accounts} />
+        <BarRow
+          label="Signed in"
+          value={stats.signedIn}
+          of={stats.accounts}
+          note={
+            unconfirmed > 0
+              ? `${plural(unconfirmed, 'person', 'people')} never pressed the link in their confirmation email.`
+              : undefined
+          }
+        />
+        <BarRow
+          label="Reached Home"
+          value={stats.reachedHome}
+          of={stats.signedIn}
+          note={
+            stopped > 0
+              ? `${plural(stopped, 'person', 'people')} signed in and stopped before Home.`
+              : undefined
+          }
+        />
+        {f ? (
+          <>
+            <BarRow
+              label="Came back in their first week"
+              value={f.cameBack}
+              of={f.weekOld}
+              note={`Of the ${plural(f.weekOld, 'member')} who joined a week or more ago.`}
+            />
+            <BarRow
+              label="Still coming in weeks 2 to 4"
+              value={f.stayed}
+              of={f.monthOld}
+              note={`Of the ${plural(f.monthOld, 'member')} above who joined four weeks or more ago.`}
+            />
+          </>
+        ) : null}
+      </ul>
+      <p className="mt-2 text-[0.75rem] text-ink2 leading-[1.45]">
+        {`${plural(stats.notificationsOn, 'member')} turned notifications on.`}
+        {f?.weekOld
+          ? ` ${f.joinedIn} of ${f.weekOld} posted, messaged, RSVPed or checked in during their first week.`
+          : ''}
+      </p>
+      <div className="mt-2.5">
+        <SmallButton
+          aria-expanded={open}
+          aria-controls="onboarding-details"
+          onClick={() => {
+            setOpen((was) => !was);
+          }}
+        >
+          {open ? 'Hide onboarding details' : 'Onboarding details'}
+        </SmallButton>
       </div>
       {open ? (
         <div id="onboarding-details">
-          <Funnel stats={stats} />
           <Steps stats={stats} />
           <Profiles stats={stats} />
         </div>
       ) : null}
-    </>
+    </Part>
   );
 }
 
-function Funnel({ stats }: { stats: ClubStats }) {
-  const unconfirmed = stats.accounts - stats.signedIn;
-  const stopped = stats.signedIn - stats.reachedHome;
-  const steps = [
-    { label: 'Started onboarding', value: stats.signedIn, of: null },
-    { label: 'Reached the home screen', value: stats.reachedHome, of: stats.signedIn },
-    { label: 'Notifications on', value: stats.notificationsOn, of: stats.reachedHome },
-  ];
+function DoingPart({ stats, previous }: { stats: ClubStats; previous: ClubStats | null }) {
+  const p = stats.period;
+  const change = (key: 'active' | 'questions' | 'replies' | 'messages' | 'rsvps') =>
+    changeLine(stats[key], previous?.[key] ?? null, p);
   return (
-    <>
-      <h3 className={`${HEADING} mt-5`}>How far they got</h3>
-      <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
-        Accounts made {periodPhrase(stats.period)}.
-      </p>
-      <div className={`${CARD} mt-2 px-3.5 py-3`}>
-        <ol className="grid grid-cols-3 gap-x-3">
-          {steps.map((step) => (
-            <li key={step.label}>
-              <span className="block font-extrabold font-head text-[1.125rem] text-ink">
-                {step.value}
-                {step.of ? (
-                  <span className="ml-1 font-normal font-sans text-[0.75rem] text-grey">
-                    {percent(step.value, step.of)}
-                  </span>
-                ) : null}
-              </span>
-              <span className="block text-[0.75rem] text-grey leading-[1.3]">{step.label}</span>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-3 text-[0.75rem] text-ink2 leading-[1.45]">
-          {stopped > 0
-            ? `${plural(stopped, 'person', 'people')} signed in and stopped before Home. `
-            : ''}
-          {unconfirmed > 0
-            ? `${plural(unconfirmed, 'person', 'people')} filled in the join form but never pressed the link in the confirmation email.`
-            : 'Nobody is stuck waiting on a confirmation email.'}
-        </p>
+    <Part
+      id="stats-doing"
+      title="What are they doing?"
+      lead={`${p === 'all' ? 'Since the club began' : `In ${periodPhrase(p).slice(3)}`}. Active is asking, replying, messaging or RSVPing.`}
+    >
+      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+        <Tile
+          label={p === 'all' ? 'Ever signed in' : 'Opened the app'}
+          value={stats.opened}
+          detail={
+            stats.opened === null
+              ? 'Not kept for an earlier period: the club knows only when each member last used it'
+              : `of ${plural(stats.members, 'member')}`
+          }
+        />
+        <Tile label="Active members" value={stats.active} change={change('active')} />
+        <Tile label="Questions" value={stats.questions} change={change('questions')} />
+        <Tile label="Replies" value={stats.replies} change={change('replies')} />
+        <Tile label="Messages" value={stats.messages} change={change('messages')} />
+        <Tile label="RSVPs" value={stats.rsvps} change={change('rsvps')} />
       </div>
-    </>
+    </Part>
   );
 }
 
@@ -210,9 +287,11 @@ function BarRow({
   label: string;
   value: number;
   of: number;
-  note?: string;
+  note?: string | undefined;
 }) {
   const share = of ? Math.round((value / of) * 100) : 0;
+  // Fake or imported accounts can be members without a sign-in: never past full.
+  const width = Math.min(share, 100);
   return (
     <li className="border-line border-b py-2.5 last:border-b-0">
       <div className="flex items-baseline justify-between gap-3 text-[0.8125rem]">
@@ -223,7 +302,7 @@ function BarRow({
         </span>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-tint" aria-hidden="true">
-        <div className="h-full rounded-full bg-gold" style={{ width: `${share}%` }} />
+        <div className="h-full rounded-full bg-gold" style={{ width: `${width}%` }} />
       </div>
       {note ? <p className="mt-1.5 text-[0.75rem] text-grey leading-[1.35]">{note}</p> : null}
     </li>
@@ -283,40 +362,6 @@ function Profiles({ stats }: { stats: ClubStats }) {
   );
 }
 
-function AfterJoining({ comeback, period }: { comeback: Comeback; period: StatsPeriod }) {
-  const f = comeback.funnel;
-  return (
-    <>
-      <h3 className={`${HEADING} mt-5`}>After joining</h3>
-      <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
-        {period === 'all' ? 'Every account so far' : `Accounts made ${periodPhrase(period)}`}. The
-        last two steps count only people who joined long enough ago to have had the chance.
-      </p>
-      <ul className={`${CARD} mt-2 px-3.5 py-1`} aria-label="After joining">
-        <BarRow label="Made an account" value={f.accounts} of={f.accounts} />
-        <BarRow label="Reached Home" value={f.reachedHome} of={f.accounts} />
-        <BarRow
-          label="Came back within their first week"
-          value={f.cameBack}
-          of={f.weekOld}
-          note={`Of the ${plural(f.weekOld, 'member')} who joined a week or more ago.`}
-        />
-        <BarRow
-          label="Still coming in weeks 2 to 4"
-          value={f.stayed}
-          of={f.monthOld}
-          note={`Of the ${plural(f.monthOld, 'member')} above who joined four weeks or more ago.`}
-        />
-      </ul>
-      {f.weekOld ? (
-        <p className="mt-2 text-[0.75rem] text-ink2 leading-[1.45]">
-          {`${f.joinedIn} of ${f.weekOld} posted, messaged, RSVPed or checked in during their first week.`}
-        </p>
-      ) : null}
-    </>
-  );
-}
-
 const RETENTION_LABELS: Record<number, string> = {
   1: '1 week',
   2: '2 weeks',
@@ -325,12 +370,17 @@ const RETENTION_LABELS: Record<number, string> = {
   12: '12 weeks',
 };
 
+/** On a phone, three columns fit without scrolling: the first week, a month and three months. */
+const PHONE_WEEKS = new Set([1, 4, 12]);
+const weekCell = (n: number) => (PHONE_WEEKS.has(n) ? '' : 'hidden sm:table-cell');
+
 function RetentionCell({ week, joined }: { week: RetentionWeek; joined: number }) {
-  if (!week.of) return <td className="px-2 py-2 text-right text-grey">—</td>;
+  if (!week.of)
+    return <td className={`px-2 py-2 text-right text-grey ${weekCell(week.week)}`}>—</td>;
   const share = Math.round((week.active / week.of) * 100);
   return (
     <td
-      className="px-2 py-2 text-right text-ink tabular-nums"
+      className={`px-2 py-2 text-right text-ink tabular-nums ${weekCell(week.week)}`}
       style={{
         backgroundColor: `color-mix(in srgb, var(--color-gold) ${Math.round(share * 0.4)}%, transparent)`,
       }}
@@ -345,15 +395,17 @@ function RetentionCell({ week, joined }: { week: RetentionWeek; joined: number }
 
 function Retention({ comeback }: { comeback: Comeback }) {
   const weeks = comeback.retention[0]?.weeks.map((w) => w.week) ?? [];
+  // Months before anybody joined say nothing: drop them from the oldest end.
+  const months = [...comeback.retention];
+  while (months.length > 1 && !months[months.length - 1]?.joined) months.pop();
   return (
-    <>
-      <h3 className={`${HEADING} mt-5`}>Who stays</h3>
-      <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
-        By the month members joined, the share active in the week that began 1, 2, 4, 8 and 12 weeks
-        after. Whatever the period. A week counts only members who have finished it.
-      </p>
-      <div className={`${CARD} mt-2 overflow-x-auto`}>
-        <table className="w-full min-w-[480px] text-[0.8125rem]">
+    <Part
+      id="stats-who-stays"
+      title="Who stays?"
+      lead="By the month members joined, the share active in the week that began 1, 2, 4, 8 and 12 weeks after. Active is anything kept with a time: signing in, seeing a post, opening an event, posting, messaging, RSVPing or checking in. A week counts only members who have finished it."
+    >
+      <div className={`${CARD} overflow-x-auto`}>
+        <table className="w-full text-[0.8125rem]">
           <caption className="sr-only">
             Share of each month's new members active that many weeks after joining, newest month
             first
@@ -370,14 +422,18 @@ function Retention({ comeback }: { comeback: Comeback }) {
                 Members
               </th>
               {weeks.map((n) => (
-                <th key={n} scope="col" className="px-2 py-2 text-right font-semibold">
+                <th
+                  key={n}
+                  scope="col"
+                  className={`px-2 py-2 text-right font-semibold ${weekCell(n)}`}
+                >
                   {RETENTION_LABELS[n] ?? `${n} weeks`}
                 </th>
               ))}
             </tr>
           </thead>
           <tbody>
-            {comeback.retention.map((month) => (
+            {months.map((month) => (
               <tr key={month.month} className="border-line border-b last:border-b-0">
                 <th
                   scope="row"
@@ -398,7 +454,10 @@ function Retention({ comeback }: { comeback: Comeback }) {
           </tbody>
         </table>
       </div>
-    </>
+      <p className="mt-2 text-[0.75rem] text-grey leading-[1.45] sm:hidden">
+        Weeks 2 and 8 show on a wider screen.
+      </p>
+    </Part>
   );
 }
 
@@ -721,60 +780,164 @@ const COLUMNS: { key: keyof Omit<ClubStats['weeks'][number], 'week'>; label: str
   { key: 'rsvps', label: 'RSVPs' },
 ];
 
+/**
+ * Active members a week, as bars, oldest on the left. The table below has
+ * every number; the chart is for the shape. Hovering a bar names its week.
+ */
+function WeekChart({ weeks }: { weeks: ClubStats['weeks'] }) {
+  const [hover, setHover] = useState<number | null>(null);
+  const width = 320;
+  const height = 120;
+  const top = 18;
+  const bottom = 20;
+  const max = Math.max(1, ...weeks.map((w) => w.people));
+  const slot = width / Math.max(1, weeks.length);
+  const bar = Math.min(28, slot - 8);
+  const last = weeks.length - 1;
+  const peak = weeks.reduce((best, w, i) => (w.people > (weeks[best]?.people ?? 0) ? i : best), 0);
+  const shown = hover ?? last;
+  const shownWeek = weeks[shown];
+  return (
+    <div className={`${CARD} px-3.5 pt-3 pb-2`}>
+      <p className="min-h-[1.25rem] text-[0.8125rem] text-ink2" aria-live="polite">
+        {shownWeek
+          ? `Week of ${weekLabel(shownWeek.week)}${shown === last ? ' (so far)' : ''}: ${plural(shownWeek.people, 'active member')}`
+          : null}
+      </p>
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        className="mt-1 block h-auto w-full"
+        role="img"
+        aria-label="Active members each week for the last eight weeks; the table has the numbers"
+      >
+        <line
+          x1={0}
+          x2={width}
+          y1={height - bottom}
+          y2={height - bottom}
+          className="stroke-line"
+          strokeWidth={1}
+        />
+        {weeks.map((w, i) => {
+          const h = Math.round(((height - top - bottom) * w.people) / max);
+          const x = i * slot + (slot - bar) / 2;
+          const y = height - bottom - h;
+          const r = Math.min(4, h);
+          return (
+            // biome-ignore lint/a11y/noStaticElementInteractions: the table below carries the same numbers for keyboards and screen readers.
+            <g
+              key={w.week}
+              onMouseEnter={() => {
+                setHover(i);
+              }}
+              onMouseLeave={() => {
+                setHover(null);
+              }}
+            >
+              <rect x={i * slot} y={0} width={slot} height={height} fill="transparent" />
+              {h > 0 ? (
+                <path
+                  d={`M${x},${height - bottom} V${y + r} Q${x},${y} ${x + r},${y} H${x + bar - r} Q${x + bar},${y} ${x + bar},${y + r} V${height - bottom} Z`}
+                  className={i === shown ? 'fill-gold-dp' : 'fill-gold'}
+                />
+              ) : null}
+              {i === last || i === peak ? (
+                <text
+                  x={x + bar / 2}
+                  y={y - 5}
+                  textAnchor="middle"
+                  className="fill-ink font-bold text-[11px]"
+                >
+                  {w.people}
+                </text>
+              ) : null}
+              {i % 2 === last % 2 ? (
+                <text
+                  x={x + bar / 2}
+                  y={height - 5}
+                  textAnchor="middle"
+                  className="fill-grey text-[10px]"
+                >
+                  {weekLabel(w.week)}
+                </text>
+              ) : null}
+            </g>
+          );
+        })}
+      </svg>
+    </div>
+  );
+}
+
 function Weeks({ stats }: { stats: ClubStats }) {
+  const [table, setTable] = useState(false);
   const newestFirst = [...stats.weeks].reverse();
   return (
-    <>
-      <h3 className={`${HEADING} mt-5`}>The last eight weeks</h3>
-      <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
-        Week by week, whatever the period.
-      </p>
-      <div className={`${CARD} mt-2 overflow-x-auto`}>
-        <table className="w-full min-w-[520px] text-[0.8125rem]">
-          <caption className="sr-only">
-            Activity for each of the last eight weeks, newest first
-          </caption>
-          <thead>
-            <tr className="border-line border-b text-grey">
-              <th
-                scope="col"
-                className="sticky left-0 bg-paper px-3.5 py-2 text-left font-semibold"
-              >
-                Week of
-              </th>
-              {COLUMNS.map((column) => (
-                <th key={column.key} scope="col" className="px-2 py-2 text-right font-semibold">
-                  {column.label}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {newestFirst.map((week, index) => (
-              <tr key={week.week} className="border-line border-b last:border-b-0">
+    <Part
+      id="stats-weeks"
+      title="Is it growing?"
+      lead="The last eight weeks, week by week. Weeks start on Monday."
+    >
+      <WeekChart weeks={stats.weeks} />
+      <div className="mt-2.5">
+        <SmallButton
+          aria-expanded={table}
+          aria-controls="stats-weeks-table"
+          onClick={() => {
+            setTable((was) => !was);
+          }}
+        >
+          {table ? 'Hide the numbers' : 'Show every number'}
+        </SmallButton>
+      </div>
+      {table ? (
+        <div id="stats-weeks-table" className={`${CARD} mt-2.5 overflow-x-auto`}>
+          <table className="w-full min-w-[520px] text-[0.8125rem]">
+            <caption className="sr-only">
+              Activity for each of the last eight weeks, newest first
+            </caption>
+            <thead>
+              <tr className="border-line border-b text-grey">
                 <th
-                  scope="row"
-                  className="sticky left-0 bg-paper px-3.5 py-2 text-left font-semibold text-ink"
+                  scope="col"
+                  className="sticky left-0 bg-paper px-3.5 py-2 text-left font-semibold"
                 >
-                  {weekLabel(week.week)}
-                  {index === 0 ? (
-                    <span className="ml-1 font-normal text-grey">(so far)</span>
-                  ) : null}
+                  Week of
                 </th>
                 {COLUMNS.map((column) => (
-                  <td
-                    key={column.key}
-                    className={`px-2 py-2 text-right tabular-nums ${week[column.key] ? 'text-ink' : 'text-grey'}`}
-                  >
-                    {week[column.key]}
-                  </td>
+                  <th key={column.key} scope="col" className="px-2 py-2 text-right font-semibold">
+                    {column.label}
+                  </th>
                 ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </>
+            </thead>
+            <tbody>
+              {newestFirst.map((week, index) => (
+                <tr key={week.week} className="border-line border-b last:border-b-0">
+                  <th
+                    scope="row"
+                    className="sticky left-0 bg-paper px-3.5 py-2 text-left font-semibold text-ink"
+                  >
+                    {weekLabel(week.week)}
+                    {index === 0 ? (
+                      <span className="ml-1 font-normal text-grey">(so far)</span>
+                    ) : null}
+                  </th>
+                  {COLUMNS.map((column) => (
+                    <td
+                      key={column.key}
+                      className={`px-2 py-2 text-right tabular-nums ${week[column.key] ? 'text-ink' : 'text-grey'}`}
+                    >
+                      {week[column.key]}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ) : null}
+    </Part>
   );
 }
 
@@ -790,6 +953,7 @@ export function StatsSection() {
   const [part, setPart] = useTabParam(STATS_PARTS, 'overview', undefined, 'part');
   const [period, setPeriod] = useState<StatsPeriod>('all');
   const { stats, error, loading, reload } = useClubStats(period);
+  const before = useClubStats(previousPeriod(period));
   const signIns = useSignInMethods(period);
   const comeback = useComeback(period);
   const devices = useDeviceReport();
@@ -805,6 +969,7 @@ export function StatsSection() {
           <SmallButton
             onClick={() => {
               void reload();
+              void before.reload();
               void signIns.reload();
               void comeback.reload();
               void devices.reload();
@@ -869,38 +1034,24 @@ export function StatsSection() {
             <SigningIn data={signIns.methods} error={signIns.error} period={period} />
           ) : (
             <>
-              <Summary stats={stats} />
-              <Joining stats={stats} />
+              <JoiningPart stats={stats} previous={matches(before.stats, period)} />
+              <WayInPart
+                stats={stats}
+                comeback={comeback.comeback?.period === period ? comeback.comeback : null}
+              />
+              <DoingPart stats={stats} previous={matches(before.stats, period)} />
               {comeback.error ? (
-                <p role="alert" className="mt-5 text-[0.8125rem] text-destructive leading-[1.45]">
+                <p role="alert" className="mt-6 text-[0.8125rem] text-destructive leading-[1.45]">
                   {comeback.error}
                 </p>
-              ) : comeback.comeback?.period === period ? (
-                <>
-                  <AfterJoining comeback={comeback.comeback} period={period} />
-                  <Retention comeback={comeback.comeback} />
-                </>
               ) : null}
-              <Weeks stats={stats} />
-              <details className="mt-4 text-[0.75rem] text-grey leading-[1.45]">
-                <summary className="min-h-[44px] cursor-pointer py-2.5 font-semibold text-ink2">
-                  What these count
-                </summary>
-                <p>
-                  Counted from what the club keeps, and nothing is sent anywhere. Counts only, never
-                  who, except for who signed in how and who uses what. “Opened the app” means a
-                  member’s app was open and signed in since the period began. The club only knows
-                  when each member last used it, so it can’t be counted for a previous period.
-                  “Started onboarding” is an account that has signed in; Google and Apple sign in as
-                  they make it. People who opened the app and left without an account are not
-                  counted. A one-time link is a password-reset or emailed sign-in link. When the
-                  iPhone Home Screen app takes over a sign-in from Safari or Chrome, it counts as
-                  the way the member signed in there. Weeks start on Monday. In After joining and
-                  Who stays, “active” is signing in, seeing a post on Home, opening an event,
-                  posting, messaging, RSVPing or checking in; opening the app and reading nothing
-                  new is not kept, so it doesn’t count.
-                </p>
-              </details>
+              <h3 className={`${HEADING} mt-8 border-line border-t pt-5`}>
+                Every member, whatever the period
+              </h3>
+              <div className="mt-3">
+                <Weeks stats={stats} />
+                {comeback.comeback ? <Retention comeback={comeback.comeback} /> : null}
+              </div>
             </>
           )
         ) : loading ? (
