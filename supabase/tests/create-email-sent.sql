@@ -7,7 +7,8 @@
 --   1. only an administrator confirms, and only after their own Create email
 --   2. two presses in a breath are one
 --   3. another administrator reads who sent it and when; nobody reads the table
---   4. Undo takes back only one's own Confirm sent
+--   4. Undo takes back only one's own Confirm sent, all of them, so it is no
+--      longer grey
 --   5. every click of the email's link is kept, on its sender's line; a
 --      reload is the same click; nobody reads the table
 --
@@ -109,10 +110,14 @@ select public.admin_member_ask_unsent('cccccccc-1130-0000-0000-000000000003');
 rollback to savepoint s;
 reset role;
 
+-- A second Confirm sent from another tab, an hour before.
+insert into public.share_link_sends (link_id, at)
+  select l.id, now() - interval '1 hour' from public.share_links l
+   where l.kind = 'ask' and l.target = 'cccccccc-1130-0000-0000-000000000003';
 select set_config('request.jwt.claims',
   '{"sub":"cccccccc-1130-0000-0000-000000000001","role":"authenticated"}', true) is not null as ok;
 set local role authenticated;
-\echo '== 4c. Admin A presses Undo (expect no error, then 0 kept) =='
+\echo '== 4c. Admin A, having confirmed twice, presses Undo once (expect no error, then 0 kept: no longer grey) =='
 select public.admin_member_ask_unsent('cccccccc-1130-0000-0000-000000000003');
 reset role;
 select count(*) as sends from public.share_link_sends s
