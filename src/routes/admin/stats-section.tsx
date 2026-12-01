@@ -201,13 +201,21 @@ function WayInPart({ stats, comeback }: { stats: ClubStats; comeback: Comeback |
               label="Came back in their first week"
               value={f.cameBack}
               of={f.weekOld}
-              note={`Of the ${plural(f.weekOld, 'member')} who joined a week or more ago.`}
+              note={
+                f.weekOld
+                  ? `Of the ${plural(f.weekOld, 'member')} who joined a week or more ago.`
+                  : 'Nobody here has been a member for a week yet.'
+              }
             />
             <BarRow
               label="Still coming in weeks 2 to 4"
               value={f.stayed}
               of={f.monthOld}
-              note={`Of the ${plural(f.monthOld, 'member')} above who joined four weeks or more ago.`}
+              note={
+                f.monthOld
+                  ? `Of the ${plural(f.monthOld, 'member')} above who joined four weeks or more ago.`
+                  : 'Nobody here has been a member for four weeks yet.'
+              }
             />
           </>
         ) : null}
@@ -804,7 +812,7 @@ function WeekChart({ weeks }: { weeks: ClubStats['weeks'] }) {
   const shown = hover ?? lastWhole;
   const shownWeek = weeks[shown];
   return (
-    <div className={`${CARD} px-3.5 pt-3 pb-2`}>
+    <div className={`${CARD} max-w-[600px] px-3.5 pt-3 pb-2`}>
       <p className="min-h-[1.25rem] text-[0.8125rem] text-ink2" aria-live="polite">
         {shownWeek
           ? `Week of ${weekLabel(shownWeek.week)}${shown === last ? ' (so far)' : ''}: ${plural(shownWeek.people, 'active member')}`
@@ -812,7 +820,7 @@ function WeekChart({ weeks }: { weeks: ClubStats['weeks'] }) {
       </p>
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="mt-1 block h-auto w-full max-w-[560px]"
+        className="mt-1 block h-auto w-full"
         role="img"
         aria-label="Active members each week for the last eight weeks; the table has the numbers"
       >
