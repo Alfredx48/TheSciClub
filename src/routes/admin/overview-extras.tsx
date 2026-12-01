@@ -60,7 +60,7 @@ export function LifecyclePart() {
     <Part
       id="stats-lifecycle"
       title="Who is coming and going?"
-      lead="Each week: new members; returning, active this week and last; back after a break; and gone quiet, active last week but not this one. Active is anything kept with a time, reading included."
+      lead="Each week: new members; returning, active this week and last; back after a break; and gone quiet, active last week but not this one (counted once the week is over). Active is anything kept with a time, reading included."
     >
       {error ? (
         <p role="alert" className="text-[0.8125rem] text-destructive">
@@ -107,14 +107,21 @@ export function LifecyclePart() {
                         <span className="ml-1 font-normal text-grey">(so far)</span>
                       ) : null}
                     </th>
-                    {LIFE_COLUMNS.map((c) => (
-                      <td
-                        key={c.key}
-                        className={`px-2 py-2 text-right tabular-nums ${w[c.key] ? 'text-ink' : 'text-grey'}`}
-                      >
-                        {w[c.key]}
-                      </td>
-                    ))}
+                    {LIFE_COLUMNS.map((c) =>
+                      // This week has only begun: nobody has gone quiet yet.
+                      i === 0 && c.key === 'quiet' ? (
+                        <td key={c.key} className="px-2 py-2 text-right text-grey">
+                          —
+                        </td>
+                      ) : (
+                        <td
+                          key={c.key}
+                          className={`px-2 py-2 text-right tabular-nums ${w[c.key] ? 'text-ink' : 'text-grey'}`}
+                        >
+                          {w[c.key]}
+                        </td>
+                      ),
+                    )}
                   </tr>
                 ))}
               </tbody>

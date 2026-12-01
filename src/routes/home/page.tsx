@@ -351,14 +351,17 @@ export default function HomePage() {
                         <li className="mb-[11px]">{draw(item, index)}</li>
                         {/* Below the first card (the owner, 2026-10-28): what
                             members think of the app. */}
-                        {/* A question from the administrators, when one is waiting. */}
-                        {index === 0 ? <SurveyCard className="mb-[11px]" /> : null}
                         {index === 0 ? (
                           <FeedbackCard
                             rooms={rooms.rooms}
                             linkState={linkState}
                             className="mb-[11px]"
                           />
+                        ) : null}
+                        {/* A question from the administrators, when one is waiting:
+                            third, apart from the feedback card under the first. */}
+                        {index === Math.min(2, shown.length - 1) ? (
+                          <SurveyCard className="mb-[11px]" />
                         ) : null}
                         {/* Sixth (the owner, 2026-11-01), or last in a shorter feed. */}
                         {profile.ask && index === Math.min(4, shown.length - 1) ? (
