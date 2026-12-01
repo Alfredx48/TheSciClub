@@ -103,6 +103,9 @@ citing a HANDOFF section mean), `932a809` (product decisions). Comments citing
   apple-app-site-association` (`src/universal-links.test.ts` says which
   paths and why). Fake it in a browser with
   `window.CapacitorCustomPlatform = { name: 'ios' }`.
+  The iPhone's Photo Library picker caps selections at the open attachment
+  slots (`PhotoSelectionPlugin.swift`). Draft photos stay on the device
+  until the member submits.
   YouTube cards in the app frame the club's player page
   (`public/embed/youtube.html`, its own headers in `netlify.toml`), since
   YouTube refused capacitor://localhost on 1.0.1; an "Open in YouTube" link
@@ -760,14 +763,12 @@ All live. Migration headers and the files named say how and why.
 - **Debug mode** (2026-11-18): an administrator's switch in Me's Settings,
   kept in that browser. While on, a pill over every screen opens its request
   times: each request on one time line, and the ones that waited for one
-  another (`lib/debug-log.ts`, `components/debug-panel.tsx`).
-- **Home startup**: the join screen has its own script. Direct visits to
-  `/join` keep the prerendered welcome visible until that script is ready.
+  another (`lib/debug-log.ts`, `components/debug-panel.tsx`). `timedFetch`
+  and `cardsShown` in `page-speed.ts` tell it; nothing is sent anywhere.
+- **Home startup**: Join loads in its own script. Direct visits to `/join`
+  keep the prerendered welcome visible until the interactive page loads.
   The map warms when Peers or Events opens.
   Legal pages are also split and keep their prerendered text.
-- **Reading on Home**: the organization directory waits for a possible
-  mention or a screen that needs the directory. Feed responses with room
-  labels let Home show cards while the room picker loads.
 - **Home is posts alone, read in one request** (2026-11-18, "for now"): no
   event or peer cards, none of their reads, no Events or People under Type
   and no Distance in the filter; members find those in their own tabs. The

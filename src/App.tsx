@@ -8,7 +8,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
+import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
 import { AppNav } from '@/components/app-nav';
 import { AskAfterSending } from '@/components/ask-after-sending';
 import { BackLineProvider, BackTrail } from '@/components/back-line';
@@ -185,6 +185,16 @@ function prefetchTabs(): () => void {
   };
 }
 
+/**
+ * A member's screens: the shell and the profile pages with its tab bar. The
+ * tabs' scripts come once one of them is up, so the first tab tapped on Your
+ * answers does not wait for its script either.
+ */
+function MemberScreens() {
+  useEffect(prefetchTabs, []);
+  return <Outlet />;
+}
+
 const TABS = [
   ['/home', HomePage],
   ['/peers', PeersPage],
@@ -244,7 +254,6 @@ export function KeptTabs() {
  * rather than children of it.
  */
 function AppShell() {
-  useEffect(prefetchTabs, []);
   const { pathname } = useLocation();
   const offersMap = /^\/(peers|events)\/?$/.test(pathname);
   useEffect(() => {
@@ -603,8 +612,6 @@ function AppRoutes() {
         />
         {/* Outside the shell: its own footer, no tab bar. */}
         <Route path="/profile" element={<ProfileSurveyPage />} />
-        <Route path="/profile/answers" element={<ProfileAnswersPage />} />
-        <Route path="/profile/details" element={<ProfileDetailsPage />} />
         <Route path="/profile/next" element={<ProfileNextPage />} />
         {/* Development only: signs in the accounts the local seed makes. In a
           build the condition is false, so the route and the page itself are
@@ -649,17 +656,28 @@ function AppRoutes() {
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/delete-account" element={<DeleteAccountPage />} />
         <Route path="/text-messages" element={<TextMessagesPage />} />
+        {/* One membership check for the shell and the two profile pages with
+            its tab bar: a tab tapped there keeps it, rather than a blank
+            screen while a new one reads (Android check, 2026-11-17). */}
         <Route
-          path="/*"
           element={
             <RequireMember>
-              {/* After the first thing a member sends: see AskAfterSending. */}
+              <MemberScreens />
+            </RequireMember>
+          }
+        >
+          <Route path="/profile/answers" element={<ProfileAnswersPage />} />
+          <Route path="/profile/details" element={<ProfileDetailsPage />} />
+          <Route
+            path="/*"
+            element={
+              /* After the first thing a member sends: see AskAfterSending. */
               <AskAfterSending>
                 <AppShell />
               </AskAfterSending>
-            </RequireMember>
-          }
-        />
+            }
+          />
+        </Route>
       </Routes>
     </Suspense>
   );
