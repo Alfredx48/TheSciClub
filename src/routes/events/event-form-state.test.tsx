@@ -153,10 +153,10 @@ describe("an event's state on its form", () => {
     first.unmount();
 
     renderForm();
-    const host = await screen.findByLabelText('Who is hosting it?');
-    await user.selectOptions(host, 'borp');
+    await screen.findByLabelText('Who is hosting it?');
+    await pickHost('BORP');
     expect(screen.getByLabelText('City (optional)')).toHaveValue('Bend');
-    expect(screen.getByLabelText('State')).toHaveValue('OR');
+    expect(screen.getByLabelText('State')).toHaveValue('Oregon');
   });
 
   // The owner, 2026-11-28: an administrator chooses from every organization.
