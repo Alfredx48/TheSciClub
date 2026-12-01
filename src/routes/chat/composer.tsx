@@ -25,7 +25,8 @@ import { PhotoPicker, PhotoStrip } from '@/routes/chat/photo-picker';
  * narrows the box and inflates scrollHeight; auto only at the maximum.
  *
  * `sendOnEnter`: Enter sends in a direct thread, breaks a paragraph in a topic; Shift+Enter is
- * the other. Words and photographs survive a failed send: cleared only after the write returns.
+ * the other. On a touch screen Return always breaks a line; the arrow sends (the owner,
+ * 2026-11-30). Words and photographs survive a failed send: cleared only after the write returns.
  *
  * Photographs go to `onSend` as files; the caller uploads them, as it knows the
  * folder. Words are optional once there is one.
@@ -126,6 +127,14 @@ export function focusAfterEdit(anchor: string, fallback: HTMLElement | null) {
 export function excerpt(text: string): string {
   const line = text.replace(/\s+/g, ' ').trim();
   return line.length > 90 ? `${line.slice(0, 90)}…` : line;
+}
+
+/** A phone or tablet: no hover, a finger to point. */
+function touchKeyboard(): boolean {
+  return (
+    typeof window.matchMedia === 'function' &&
+    window.matchMedia('(hover: none) and (pointer: coarse)').matches
+  );
 }
 
 export function Composer({
@@ -487,7 +496,7 @@ export function Composer({
         // eslint-disable-next-line @typescript-eslint/no-deprecated
         if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
         if (event.key !== 'Enter') return;
-        if (sendOnEnter && !event.shiftKey) {
+        if (sendOnEnter && !event.shiftKey && !touchKeyboard()) {
           event.preventDefault();
           send();
         }
