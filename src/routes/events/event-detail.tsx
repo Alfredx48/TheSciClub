@@ -24,7 +24,6 @@ import {
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
 import { useSession } from '@/lib/session';
-import { isNative } from '@/lib/standalone';
 import { cn } from '@/lib/utils';
 import { PostBody } from '@/routes/chat/post-body';
 import { AttendeeList } from '@/routes/events/attendee-list';
@@ -64,11 +63,6 @@ import { PrivacyChip, privacyLabel } from '@/routes/events/privacy-chip';
 import { RepeatsLine } from '@/routes/events/repeats-line';
 import { EventDescription, safeHref } from '@/routes/events/rich-text';
 import { SAVED_FROM_LINK, useRsvpFromLink } from '@/routes/events/rsvp-from-link';
-import {
-  CancelledEvent,
-  previousSchedule,
-  useScheduleUpdates,
-} from '@/routes/events/schedule-updates';
 import { ShareEventButton } from '@/routes/events/share-event';
 import { ReviewsSection } from '@/routes/reviews/reviews-section';
 import type { EventAttendee, RsvpStatus } from '@/types/domain';
@@ -90,7 +84,6 @@ export default function EventDetailPage() {
   const session = useSession();
   const announce = useAnnounce();
   const memberId = session.status === 'signed-in' ? session.userId : null;
-  const [scheduleUpdate] = useScheduleUpdates(id ? memberId : null, id);
 
   const { events, loading, error, reload } = useEvents({
     id: id ?? '00000000-0000-0000-0000-000000000000',
@@ -223,13 +216,9 @@ export default function EventDetailPage() {
         onFollowed={() => reload?.()}
         missing={
           <div className="px-6 py-10 text-center">
-            {scheduleUpdate?.new_start === null ? (
-              <CancelledEvent update={scheduleUpdate} />
-            ) : (
-              <p className="text-[0.875rem] text-ink2 leading-relaxed">
-                This event is not on the calendar.
-              </p>
-            )}
+            <p className="text-[0.875rem] text-ink2 leading-relaxed">
+              This event is not on the calendar.
+            </p>
             <button
               type="button"
               onClick={() => {
@@ -254,7 +243,6 @@ export default function EventDetailPage() {
   // what scheme it has. The description's links already pass through safeHref;
   // these two are links on the same page from the same source.
   const registerHref = safeHref(event.registrationUrl);
-  const separateRegistration = registerHref !== null && !isNative();
   const pageHref = safeHref(event.url);
   // A call to join, not a page about the event: it goes up with the time, and
   // is not offered once the event is over. The event's link, or failing that
@@ -431,16 +419,6 @@ export default function EventDetailPage() {
               ) : null}
             </section>
           ) : null}
-          {scheduleUpdate?.new_start ? (
-            <aside className="mt-3 rounded-xl bg-tint px-3.5 py-2.5 text-[0.875rem] text-ink">
-              <p className="font-bold">The schedule changed</p>
-              <p>Previously {previousSchedule(scheduleUpdate)}.</p>
-              <p>
-                The event details show the new schedule. Update your personal calendar if you added
-                this date.
-              </p>
-            </aside>
-          ) : null}
           {/* Below the details, which are read first (the owner, 2026-11-30:
               "push the accessibility box on the events page below the details"). */}
           <EventAccessDetails details={event.accessDetails} />
@@ -513,7 +491,7 @@ export default function EventDetailPage() {
                 {/* With a sign-up of the host's own, Register stands for Going
                 (the owner, 2026-10-27): it marks them going here and opens
                 the host's page, in one press. Taking it back is Going ✓. */}
-                {registerHref && !going && !separateRegistration ? (
+                {registerHref && !going ? (
                   <a
                     href={registerHref}
                     target="_blank"
@@ -544,15 +522,7 @@ export default function EventDetailPage() {
                           : 'bg-action text-white hover:bg-action-hi',
                     )}
                   >
-                    {separateRegistration
-                      ? going
-                        ? 'Going in club ✓'
-                        : 'Going in club'
-                      : going
-                        ? 'Going ✓'
-                        : reachesHost
-                          ? 'RSVP'
-                          : 'Going'}
+                    {going ? 'Going ✓' : reachesHost ? 'RSVP' : 'Going'}
                   </button>
                 )}
                 <button
@@ -595,11 +565,9 @@ export default function EventDetailPage() {
                   id={registerNote}
                   className="col-span-2 text-[0.78125rem] text-ink2 leading-[1.45]"
                 >
-                  {going || separateRegistration ? (
+                  {going ? (
                     <>
-                      {separateRegistration
-                        ? 'Going in club does not register you. '
-                        : 'Not signed up with them yet? '}
+                      {'Not signed up with them yet? '}
                       <a
                         href={registerHref}
                         target="_blank"
