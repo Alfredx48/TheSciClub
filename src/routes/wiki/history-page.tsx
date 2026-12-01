@@ -88,7 +88,9 @@ export default function EquipmentHistoryPage() {
                   {when(version.editedAt)} ·{' '}
                   <span className="font-semibold text-ink2">
                     {version.editorName ??
-                      (version.before ? 'Deleted member' : 'The research sheet')}
+                      (version.changed.includes('imported')
+                        ? 'The research sheet'
+                        : 'Deleted member')}
                   </span>
                 </p>
                 <p className="mt-1 text-[0.9375rem] text-ink">{describe(version)}</p>
@@ -136,6 +138,9 @@ function describe(version: EquipmentVersion): string {
   if (!version.before) {
     return version.changed.includes('imported') ? 'Added from the research sheet.' : 'Added.';
   }
+  // The pictures the research found, copied into the club's storage after
+  // the products were (2026-12-01).
+  if (version.changed.includes('imported')) return 'Picture added from the research sheet.';
   const names = version.changed.map((field) =>
     field === 'hidden_at' ? 'hidden or shown' : (FIELD_LABELS[field] ?? field).toLowerCase(),
   );
