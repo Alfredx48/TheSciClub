@@ -18,7 +18,8 @@ name: Site
 
 on:
   push:
-    branches: [main, tests]
+    # staging only rebuilds the admin site, from main, for the change log's Staged tab.
+    branches: [main, tests, staging]
   workflow_dispatch:
 
 # A newer push to the same branch replaces an older one's deploy.
@@ -156,19 +157,27 @@ jobs:
   admin:
     # After the app's job, whatever became of it, so its release tag is there for the list of
     # releases; a failed app deploy still deploys the admin site.
+    # A push to staging builds it again too, always from main: only the change log's list of
+    # what is staged is new (admin/changes.mjs; the owner, 2026-12-01). Nothing of staging's
+    # own code goes out.
     needs: deploy
     if: >-
       always() &&
-      github.repository == 'Alfredx48/TheSciClub' && github.ref == 'refs/heads/main'
+      github.repository == 'Alfredx48/TheSciClub' &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: ${{ github.ref == 'refs/heads/main' && 'site-live' || 'site-tests' }}
+    environment: site-live
+    # The live admin site, whichever branch's push it is for.
+    env:
+      ADMIN_SITE: live
 
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
           fetch-depth: 0
+          ref: main
 
       - uses: pnpm/action-setup@v4
 
@@ -191,7 +200,7 @@ jobs:
           for name in VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY; do
             [ -n "${!name}" ] || { echo "::error::Set the $name variable of this environment"; exit 1; }
           done
-          if [ "$GITHUB_REF" = refs/heads/main ]; then
+          if [ "$ADMIN_SITE" = live ]; then
             [ -z "$TEST_SUPABASE_REF" ] || { echo "::error::site-live has TEST_SUPABASE_REF"; exit 1; }
             export VITE_APP_ORIGIN=https://thesciclub.com
           else
@@ -211,6 +220,6 @@ jobs:
         run: |
           set -euo pipefail
           site=()
-          [ "$GITHUB_REF" = refs/heads/main ] || site=(--env tests)
+          [ "$ADMIN_SITE" = live ] || site=(--env tests)
           pnpm dlx --allow-build=esbuild --allow-build=workerd wrangler@4.149.0 deploy \
             --config cloudflare/admin/wrangler.toml "${site[@]}"

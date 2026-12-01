@@ -87,6 +87,13 @@ says something it should not.
 each, starting with the part of the club ("Events: …"). Written once the week
 (Monday to Sunday, Pacific) is over.
 
+## Staged
+
+Staged lists what is on `staging` and not on `main` (the owner, 2026-12-01),
+and shows only while something is. A staged change leaves On tests, so each
+change is in one place. A push to staging builds the admin site again, from
+`main`, to bring the list up to date (.github/workflows/site.yml).
+
 ## Ready for main
 
 On tests has a tick beside each waiting change, "Ready for main": an

@@ -4,8 +4,9 @@
 //
 //   node admin/changes.mjs log dist-admin/changes.json dist-admin/change-shots
 //     The whole log, in the admin site's build (vite.admin.config.ts): every release of the
-//     last WEEKS weeks and what it brought, what is on tests and not on main, each week's
-//     summary, and the entries' screenshots copied beside it.
+//     last WEEKS weeks and what it brought, what is on tests and not on main, what is on
+//     staging and not on main, each week's summary, and the entries' screenshots copied beside
+//     it. A push to staging builds it again (site.yml), from main, for what is staged.
 //   node admin/changes.mjs waiting dist/change-log/on-tests.json dist/change-log/shots
 //     Only what is on tests and not on main, in the test site's build (site.yml), which runs on
 //     every push to tests. The admin site is built only when main is pushed, so it asks the
@@ -272,6 +273,37 @@ function waiting(main, tests) {
     .map((commit) => change(commit, tests));
 }
 
+/**
+ * What is on staging and not on main, newest first: queued for the next release (the owner,
+ * 2026-12-01: "a tab for staged changes"). Its entries and screenshots are read from staging.
+ */
+function staged(main, staging) {
+  const onMain = new Set(git('log', '--format=%s', main).split('\n'));
+  return commits(`${main}..${staging}`)
+    .filter((commit) => !onMain.has(commit.subject))
+    .map((commit) => change(commit, staging));
+}
+
+/** A staged change's screenshots, from staging: the build's own copy is main's. */
+function copyStagedShots(list, staging, folder) {
+  mkdirSync(folder, { recursive: true });
+  for (const shot of list.flatMap((c) => c.entry?.shots ?? [])) {
+    const to = path.join(folder, shot.file);
+    if (existsSync(to)) continue;
+    try {
+      writeFileSync(
+        to,
+        execFileSync('git', ['show', `${staging}:admin/changes/shots/${shot.file}`], {
+          cwd: here,
+          maxBuffer: 64 * 1024 * 1024,
+        }),
+      );
+    } catch {
+      // Not on staging either: the picture is missing, not the change.
+    }
+  }
+}
+
 function releases(main) {
   const since = new Date(Date.now() - WEEKS * 7 * 86_400_000).toISOString();
   const tags = git('tag', '--list', 'release-*', '--sort=refname', '--merged', main)
@@ -329,6 +361,7 @@ function weeks() {
 
 const main = ref('main');
 const tests = ref('tests');
+const staging = ref('staging');
 const iosBuilt = main ? iosBuilds(main) : new Map();
 const past = pastPrompts();
 let body;
@@ -342,6 +375,7 @@ if (!main) {
     surfaces: SURFACES,
     releases: releases(main),
     waiting: tests ? waiting(main, tests) : [],
+    staged: staging ? staged(main, staging) : [],
     weeks: weeks(),
   };
 }
@@ -350,8 +384,9 @@ writeFileSync(out, JSON.stringify(body));
 
 const shots = path.join(here, 'admin/changes/shots');
 if (shotsOut && existsSync(shots)) cpSync(shots, shotsOut, { recursive: true });
+if (shotsOut && staging && body.staged) copyStagedShots(body.staged, staging, shotsOut);
 
 console.log(
   body.error ??
-    `${path.basename(out)}: ${body.releases ? `${body.releases.length} releases, ` : ''}${body.waiting.length} waiting on tests`,
+    `${path.basename(out)}: ${body.releases ? `${body.releases.length} releases, ` : ''}${body.waiting.length} waiting on tests${body.staged ? `, ${body.staged.length} staged` : ''}`,
 );

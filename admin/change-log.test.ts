@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { type Change, matchesFilter } from './change-log';
+import { type Change, matchesFilter, notYet, type Release } from './change-log';
 
 const change = (over: Partial<Change>): Change => ({
   sha: 'abc1234',
@@ -40,5 +40,21 @@ describe('the change log’s search and filters', () => {
     expect(matchesFilter(large, { ...any, words: 'organizer home' })).toBe(true);
     expect(matchesFilter(large, { ...any, words: 'calendar scrolls' })).toBe(false);
     expect(matchesFilter(large, { words: 'cancel', sizes: [2], by: 'Wojtek' })).toBe(false);
+  });
+});
+
+// Staging is the queue for main (the owner, 2026-12-01): a staged change leaves On tests for the
+// Staged tab, and leaves Staged once it is released.
+describe('the change log’s On tests and Staged', () => {
+  it('lists a change in one place only: On tests, Staged or On main', () => {
+    const testsOnly = change({ key: 'aaaaaaaaaaaa' });
+    const queued = change({ key: 'bbbbbbbbbbbb' });
+    const released = change({ key: 'cccccccccccc' });
+    const releases: Release[] = [
+      { id: 'r', kind: 'release', at: '', day: '', week: '', changes: [released] },
+    ];
+    const staged = notYet([queued, released], releases, []);
+    expect(staged).toEqual([queued]);
+    expect(notYet([testsOnly, queued, released], releases, staged)).toEqual([testsOnly]);
   });
 });
