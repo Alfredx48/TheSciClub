@@ -135,7 +135,11 @@ function JoiningPart({ stats, previous }: { stats: ClubStats; previous: ClubStat
     <Part
       id="stats-joining"
       title="Are people joining?"
-      lead={`Accounts and members made ${periodPhrase(p)}.`}
+      lead={
+        p === 'all'
+          ? 'Every account and member so far.'
+          : `Accounts and members made ${periodPhrase(p)}.`
+      }
     >
       <div className="grid grid-cols-2 gap-2.5">
         <Tile
@@ -298,7 +302,7 @@ function BarRow({
         <span className="text-ink">{label}</span>
         <span className="shrink-0 tabular-nums">
           <b className="font-extrabold font-head text-ink">{value}</b>
-          {of ? <span className="ml-1.5 text-grey">{share}%</span> : null}
+          {of && share <= 100 ? <span className="ml-1.5 text-grey">{share}%</span> : null}
         </span>
       </div>
       <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-tint" aria-hidden="true">
@@ -794,8 +798,10 @@ function WeekChart({ weeks }: { weeks: ClubStats['weeks'] }) {
   const slot = width / Math.max(1, weeks.length);
   const bar = Math.min(28, slot - 8);
   const last = weeks.length - 1;
+  // This week has only just begun: the headline and label start on the last whole one.
+  const lastWhole = Math.max(0, last - 1);
   const peak = weeks.reduce((best, w, i) => (w.people > (weeks[best]?.people ?? 0) ? i : best), 0);
-  const shown = hover ?? last;
+  const shown = hover ?? lastWhole;
   const shownWeek = weeks[shown];
   return (
     <div className={`${CARD} px-3.5 pt-3 pb-2`}>
@@ -806,7 +812,7 @@ function WeekChart({ weeks }: { weeks: ClubStats['weeks'] }) {
       </p>
       <svg
         viewBox={`0 0 ${width} ${height}`}
-        className="mt-1 block h-auto w-full"
+        className="mt-1 block h-auto w-full max-w-[560px]"
         role="img"
         aria-label="Active members each week for the last eight weeks; the table has the numbers"
       >
@@ -841,7 +847,7 @@ function WeekChart({ weeks }: { weeks: ClubStats['weeks'] }) {
                   className={i === shown ? 'fill-gold-dp' : 'fill-gold'}
                 />
               ) : null}
-              {i === last || i === peak ? (
+              {i === lastWhole || i === peak ? (
                 <text
                   x={x + bar / 2}
                   y={y - 5}
