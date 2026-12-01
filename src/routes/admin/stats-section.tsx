@@ -19,6 +19,7 @@ import {
   useComeback,
 } from '@/routes/admin/comeback';
 import { SmallButton } from '@/routes/admin/controls';
+import { ExperimentsSection } from '@/routes/admin/experiments-section';
 import {
   byReach,
   type DeviceReport,
@@ -960,8 +961,14 @@ function Weeks({ stats }: { stats: ClubStats }) {
  * screens. The period is for Overview and Signing in; Devices is since
  * records began, and Page speed has its own.
  */
-type StatsPart = 'overview' | 'sign-in' | 'devices' | 'speed';
-const STATS_PARTS: readonly StatsPart[] = ['overview', 'sign-in', 'devices', 'speed'];
+type StatsPart = 'overview' | 'sign-in' | 'devices' | 'speed' | 'experiments';
+const STATS_PARTS: readonly StatsPart[] = [
+  'overview',
+  'sign-in',
+  'devices',
+  'speed',
+  'experiments',
+];
 
 export function StatsSection() {
   const [part, setPart] = useTabParam(STATS_PARTS, 'overview', undefined, 'part');
@@ -979,7 +986,7 @@ export function StatsSection() {
         <h2 id="stats-heading" className={HEADING}>
           How the club is used
         </h2>
-        {part === 'speed' ? null : (
+        {part === 'speed' || part === 'experiments' ? null : (
           <SmallButton
             onClick={() => {
               void reload();
@@ -1005,6 +1012,7 @@ export function StatsSection() {
           { value: 'sign-in', label: 'Signing in' },
           { value: 'devices', label: 'Devices' },
           { value: 'speed', label: 'Page speed' },
+          { value: 'experiments', label: 'Experiments' },
         ]}
       />
       <TabPanel id="admin-stats" value={part} className="pt-3">
@@ -1030,7 +1038,7 @@ export function StatsSection() {
           </div>
         ) : null}
 
-        {part !== 'speed' && error ? (
+        {part !== 'speed' && part !== 'experiments' && error ? (
           <p
             role="alert"
             className="rounded-[11px] border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-[0.8125rem] text-destructive leading-[1.45]"
@@ -1039,7 +1047,9 @@ export function StatsSection() {
           </p>
         ) : null}
 
-        {part === 'speed' ? (
+        {part === 'experiments' ? (
+          <ExperimentsSection />
+        ) : part === 'speed' ? (
           <PageSpeedSection />
         ) : part === 'devices' ? (
           <Devices report={devices.report} error={devices.error} />
