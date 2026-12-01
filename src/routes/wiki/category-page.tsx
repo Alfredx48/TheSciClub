@@ -15,6 +15,7 @@ import {
   useEquipmentIndex,
 } from '@/lib/equipment';
 import { usePhotoUrls } from '@/lib/photos';
+import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
 
 /**
  * One category of the equipment wiki: its products, each opening its own
@@ -87,12 +88,11 @@ export default function EquipmentCategoryPage() {
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-[720px] px-4 pt-3 pb-6 md:px-6">
-        <Link
-          to={`/chat/wiki/g/${groupSlug(category.groupName)}`}
-          className="font-semibold text-[0.78125rem] text-emphasis uppercase tracking-[0.08em] hover:underline"
-        >
-          {category.groupName}
-        </Link>
+        <WikiBreadcrumbs
+          trail={[
+            { label: category.groupName, to: `/chat/wiki/g/${groupSlug(category.groupName)}` },
+          ]}
+        />
         <h1 className="mt-0.5 font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">
           {category.name}
         </h1>

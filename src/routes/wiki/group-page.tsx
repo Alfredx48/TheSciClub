@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 import { LoadingCards } from '@/components/loading-cards';
 import { categoriesByGroup, groupSlug, priceRange, useEquipmentIndex } from '@/lib/equipment';
+import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
 import { WikiCard } from '@/routes/wiki/cards';
 
 /**
@@ -48,9 +49,7 @@ export default function EquipmentGroupPage() {
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-[720px] px-4 pt-3 pb-6 md:px-6">
-        <p className="font-semibold text-[0.78125rem] text-grey uppercase tracking-[0.08em]">
-          Equipment wiki
-        </p>
+        <WikiBreadcrumbs trail={[]} />
         <h1 className="mt-0.5 font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">
           {name}
         </h1>

@@ -5,6 +5,7 @@ import {
   type EquipmentRow,
   type EquipmentTextField,
   FIELD_LABELS,
+  groupSlug,
   missingFields,
   siteName,
   sourceLinks,
@@ -13,6 +14,7 @@ import {
 } from '@/lib/equipment';
 import { usePhotoUrl } from '@/lib/photos';
 import { EventDescription } from '@/routes/events/rich-text';
+import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
 
 /**
  * One product of the equipment wiki, from the research sheet's row of the
@@ -58,14 +60,19 @@ export default function EquipmentProductPage() {
   return (
     <div className="flex-1 overflow-y-auto">
       <article className="mx-auto w-full max-w-[720px] px-4 pt-3 pb-8 md:px-6">
-        {category ? (
-          <Link
-            to={`/chat/wiki/c/${category.id}`}
-            className="font-semibold text-[0.78125rem] text-emphasis uppercase tracking-[0.08em] hover:underline"
-          >
-            {category.name}
-          </Link>
-        ) : null}
+        <WikiBreadcrumbs
+          trail={
+            category
+              ? [
+                  {
+                    label: category.groupName,
+                    to: `/chat/wiki/g/${groupSlug(category.groupName)}`,
+                  },
+                  { label: category.name, to: `/chat/wiki/c/${category.id}` },
+                ]
+              : []
+          }
+        />
         <h1 className="mt-0.5 font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">
           {row.model}
         </h1>
