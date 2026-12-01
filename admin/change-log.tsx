@@ -1,6 +1,23 @@
-import { type CSSProperties, type ReactNode, useEffect, useMemo, useState } from 'react';
+import {
+  type CSSProperties,
+  Fragment,
+  type ReactNode,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { cn } from '@/lib/utils';
+import {
+  ChangeComments,
+  type CommentFocus,
+  type CommentStore,
+  CommentsProvider,
+  databaseComments,
+  useChangeComments,
+} from './change-comments';
 import { getSupabase } from './supabase';
 
 /**
@@ -152,9 +169,23 @@ const databaseMarks: ReadyMarks = {
   },
 };
 
-export function ChangeLog({ marks = databaseMarks }: { marks?: ReadyMarks }) {
+export function ChangeLog({
+  marks = databaseMarks,
+  comments: commentStore = databaseComments,
+}: {
+  marks?: ReadyMarks;
+  comments?: CommentStore;
+}) {
   const [part, setPart] = useTabParam(PARTS, 'tests', undefined, 'log');
   const [log, setLog] = useState<ChangeLogData | 'loading' | 'failed'>('loading');
+  // The comment a chat message's link asks for (?change=<key>&comment=<id>), read once.
+  const [params] = useSearchParams();
+  const [asked] = useState<CommentFocus | null>(() => {
+    const key = params.get('change');
+    return key && /^[0-9a-f]{12}$/.test(key) ? { key, comment: params.get('comment') } : null;
+  });
+  const comments = useChangeComments(commentStore, asked);
+  const [filter, setFilter] = useState<Filter>(NO_FILTER);
   // What the test site says is waiting now; null until it answers, or if it does not.
   const [fresh, setFresh] = useState<{ built: string; waiting: Change[] } | null>(null);
   // The change By surface was asked to show in On main.
@@ -206,6 +237,47 @@ export function ChangeLog({ marks = databaseMarks }: { marks?: ReadyMarks }) {
     };
   }, [log, fresh, releases]);
 
+  // The change a link asked for is shown where it is now: still waiting on tests, or on main.
+  const found = useRef(false);
+  useEffect(() => {
+    if (!asked || found.current || typeof log !== 'object') return;
+    if (waiting.changes.some((change) => change.key === asked.key)) {
+      found.current = true;
+      setPart('tests');
+      return;
+    }
+    const onMain = releases.flatMap((r) => r.changes).find((change) => change.key === asked.key);
+    if (onMain) {
+      found.current = true;
+      setFocus(onMain.sha);
+      setPart('main');
+    }
+  }, [asked, log, waiting, releases, setPart]);
+
+  // What the search and the filters leave of each list.
+  const filtered = filtering(filter);
+  const shownWaiting = useMemo(
+    () => (filtered ? waiting.changes.filter((c) => matchesFilter(c, filter)) : waiting.changes),
+    [waiting, filter, filtered],
+  );
+  const shownReleases = useMemo(
+    () =>
+      filtered
+        ? releases
+            .map((r) => ({ ...r, changes: r.changes.filter((c) => matchesFilter(c, filter)) }))
+            .filter((r) => r.changes.length > 0)
+        : releases,
+    [releases, filter, filtered],
+  );
+  // Who has made changes, most first: the names the filter offers.
+  const people = useMemo(() => {
+    const made = new Map<string, number>();
+    for (const change of [...waiting.changes, ...releases.flatMap((r) => r.changes)]) {
+      made.set(change.by, (made.get(change.by) ?? 0) + 1);
+    }
+    return [...made].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0])).map(([name]) => name);
+  }, [waiting, releases]);
+
   if (log === 'loading') return <p className="py-3 text-[0.8125rem] text-grey">Loading…</p>;
   if (log === 'failed' || log.error) {
     return (
@@ -214,6 +286,17 @@ export function ChangeLog({ marks = databaseMarks }: { marks?: ReadyMarks }) {
       </p>
     );
   }
+
+  // Each part puts it under its own few words of explanation, just above its list.
+  const bar = (
+    <FilterBar
+      filter={filter}
+      onChange={setFilter}
+      people={people}
+      shown={part === 'tests' ? shownWaiting.length : changesIn(shownReleases)}
+      total={part === 'tests' ? waiting.changes.length : changesIn(releases)}
+    />
+  );
 
   return (
     <div className="pt-3" style={{ '--log-top': `${String(barHeight)}px` } as CSSProperties}>
@@ -231,31 +314,210 @@ export function ChangeLog({ marks = databaseMarks }: { marks?: ReadyMarks }) {
           { value: 'summary', label: 'Summary' },
         ]}
       />
-      <TabPanel id="change-log" value={part} className="pt-3">
-        {part === 'tests' ? (
-          <OnTests
-            changes={waiting.changes}
-            asOf={waiting.asOf}
-            live={waiting.live}
-            lastPush={releases.find((release) => release.kind === 'release')?.at ?? null}
-            marks={marks}
-          />
-        ) : part === 'main' ? (
-          <OnMain releases={releases} focus={focus} />
-        ) : part === 'surface' ? (
-          <BySurface
-            releases={releases}
-            surfaces={log.surfaces ?? []}
-            onShow={(sha) => {
-              setFocus(sha);
-              setPart('main');
-            }}
-          />
-        ) : (
-          <Summary releases={releases} weeks={log.weeks ?? {}} surfaces={log.surfaces ?? []} />
-        )}
-      </TabPanel>
+      <CommentsProvider value={comments}>
+        <TabPanel id="change-log" value={part} className="pt-3">
+          {part === 'tests' ? (
+            <OnTests
+              changes={shownWaiting}
+              total={waiting.changes.length}
+              filter={bar}
+              asOf={waiting.asOf}
+              live={waiting.live}
+              lastPush={releases.find((release) => release.kind === 'release')?.at ?? null}
+              marks={marks}
+            />
+          ) : part === 'main' ? (
+            <OnMain releases={shownReleases} focus={focus} filtered={filtered} filter={bar} />
+          ) : part === 'surface' ? (
+            <BySurface
+              releases={shownReleases}
+              surfaces={log.surfaces ?? []}
+              filtered={filtered}
+              filter={bar}
+              onShow={(sha) => {
+                // Shown in On main whatever the search is: it may be of another list's words.
+                setFilter(NO_FILTER);
+                setFocus(sha);
+                setPart('main');
+              }}
+            />
+          ) : (
+            <Summary releases={releases} weeks={log.weeks ?? {}} surfaces={log.surfaces ?? []} />
+          )}
+        </TabPanel>
+      </CommentsProvider>
     </div>
+  );
+}
+
+/**
+ * The search and the filters over On tests, On main and By surface (the owner, 2026-11-30:
+ * "a search and filter feature ... Filter by change size or author"). They narrow whichever
+ * list is open and stay as the reader moves between the three.
+ */
+export interface Filter {
+  /** What was typed: every word of it must be somewhere in the change. */
+  words: string;
+  /** The sizes wanted (sizeLevel); none chosen is any size. */
+  sizes: readonly Level[];
+  /** Who made it, as the change log names them; null is anybody. */
+  by: string | null;
+}
+
+const NO_FILTER: Filter = { words: '', sizes: [], by: null };
+
+const filtering = (filter: Filter) =>
+  filter.words.trim() !== '' || filter.sizes.length > 0 || filter.by !== null;
+
+/** Everything of a change a search reads, in small letters; worked out once for each. */
+const searchable = new WeakMap<Change, string>();
+function wordsOf(change: Change): string {
+  let text = searchable.get(change);
+  if (text === undefined) {
+    text = [
+      change.title,
+      change.entry?.title,
+      change.entry?.summary,
+      change.surface,
+      ...(change.size?.surfaces ?? []),
+      change.by,
+      change.sha,
+      ...(change.prompts ?? []),
+    ]
+      .filter(Boolean)
+      .join('\n')
+      .toLowerCase();
+    searchable.set(change, text);
+  }
+  return text;
+}
+
+/**
+ * Whether a change is one the search and the filters ask for: made by that person, of one of
+ * those sizes, and with every word typed somewhere in its title, summary, surface, author,
+ * code or prompts. A change whose size is not known is of no size.
+ */
+export function matchesFilter(change: Change, filter: Filter): boolean {
+  if (filter.by !== null && change.by !== filter.by) return false;
+  if (filter.sizes.length > 0) {
+    if (!change.size || !filter.sizes.includes(sizeLevel(change.size))) return false;
+  }
+  const typed = filter.words.toLowerCase().split(/\s+/).filter(Boolean);
+  if (typed.length === 0) return true;
+  const text = wordsOf(change);
+  return typed.every((word) => text.includes(word));
+}
+
+/** "2,069 changes". */
+const many = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'change' : 'changes'}`;
+
+const CHIP =
+  'inline-flex min-h-11 items-center gap-1.5 rounded-full border px-2.5 font-semibold text-[0.8125rem] md:min-h-8 md:px-3';
+const chip = (on: boolean) =>
+  cn(CHIP, on ? 'border-action bg-action text-white' : 'border-line bg-paper text-ink2');
+
+function FilterBar({
+  filter,
+  onChange,
+  people,
+  shown,
+  total,
+}: {
+  filter: Filter;
+  onChange: (next: Filter) => void;
+  people: string[];
+  /** How many of the open list's changes are left, and how many it has. */
+  shown: number;
+  total: number;
+}) {
+  return (
+    <search aria-label="Search and filter the changes" className={cn(CARD, 'mt-3 block')}>
+      <label className="block font-semibold text-[0.75rem] text-grey">
+        Search the changes
+        <input
+          type="search"
+          value={filter.words}
+          placeholder="Title, summary, surface or prompt"
+          onChange={(event) => {
+            onChange({ ...filter, words: event.target.value });
+          }}
+          className="mt-1 block min-h-11 w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 font-normal text-[1rem] text-ink outline-none focus:border-emphasis md:min-h-9 md:text-[0.875rem]"
+        />
+      </label>
+      <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+        <fieldset className="flex flex-wrap items-center gap-1 md:gap-1.5">
+          {/* On a phone the four fit on one line without the word: the dots and names say it. */}
+          <legend className="sr-only font-semibold text-[0.75rem] text-grey md:not-sr-only md:float-left md:mr-2">
+            Size
+          </legend>
+          {SIZE_NAMES.map((name, at) => {
+            const level = at as Level;
+            const on = filter.sizes.includes(level);
+            return (
+              <button
+                key={name}
+                type="button"
+                aria-pressed={on}
+                onClick={() => {
+                  onChange({
+                    ...filter,
+                    sizes: on
+                      ? filter.sizes.filter((other) => other !== level)
+                      : [...filter.sizes, level],
+                  });
+                }}
+                className={chip(on)}
+              >
+                <Dot level={level} />
+                {name}
+              </button>
+            );
+          })}
+        </fieldset>
+        {people.length > 1 ? (
+          <fieldset className="flex flex-wrap items-center gap-1.5">
+            <legend className="float-left mr-2 font-semibold text-[0.75rem] text-grey">
+              Pushed by
+            </legend>
+            {people.map((name) => {
+              const on = filter.by === name;
+              return (
+                <button
+                  key={name}
+                  type="button"
+                  aria-pressed={on}
+                  onClick={() => {
+                    onChange({ ...filter, by: on ? null : name });
+                  }}
+                  className={chip(on)}
+                >
+                  {name}
+                </button>
+              );
+            })}
+          </fieldset>
+        ) : null}
+      </div>
+      {filtering(filter) ? (
+        <p
+          role="status"
+          className="mt-1 flex flex-wrap items-center gap-x-3 text-[0.8125rem] text-ink2"
+        >
+          {shown === 0
+            ? `None of the ${many(total)} match.`
+            : `Showing ${shown.toLocaleString('en-US')} of ${many(total)}.`}
+          <button
+            type="button"
+            onClick={() => {
+              onChange(NO_FILTER);
+            }}
+            className={cn(LINK, 'inline-flex min-h-11 items-center md:min-h-8')}
+          >
+            Clear filters
+          </button>
+        </p>
+      ) : null}
+    </search>
   );
 }
 
@@ -431,12 +693,15 @@ function ChangeBody({
   shots,
   wantsEntry = false,
   author = true,
+  comments = true,
 }: {
   change: Change;
   shots: string;
   wantsEntry?: boolean;
   /** Left out where the row says who pushed it. */
   author?: boolean;
+  /** Left out where the row puts them itself, after its other columns. */
+  comments?: boolean;
 }) {
   return (
     <>
@@ -485,9 +750,17 @@ function ChangeBody({
       {change.prompts && change.prompts.length > 0 ? (
         <Prompts prompts={change.prompts} by={change.by} />
       ) : null}
+      {comments ? <ChangeComments change={commented(change)} /> : null}
     </>
   );
 }
+
+/** A change as its comments know it: its key, what it is called, and who made it. */
+const commented = (change: Change) => ({
+  key: change.key,
+  title: change.entry?.title ?? change.title,
+  by: change.by,
+});
 
 /**
  * What was typed to get a change made (the owner, 2026-11-25: "add all the prompts used for
@@ -585,12 +858,19 @@ const WAITING_COLUMNS = 'md:grid md:grid-cols-[minmax(0,1fr)_15.5rem_8.5rem] md:
 
 function OnTests({
   changes,
+  total,
+  filter,
   asOf,
   live,
   lastPush,
   marks,
 }: {
+  /** The search and the filters, drawn under the note. */
+  filter: ReactNode;
+  /** What is waiting, less what the search and the filters leave out. */
   changes: Change[];
+  /** How many are waiting in all. */
+  total: number;
   asOf: string | null;
   live: boolean;
   /** When main was last pushed, for the summary. */
@@ -660,15 +940,19 @@ function OnTests({
             : `This list is as of ${when(asOf)} Pacific, when this site was last built: the test site did not answer for anything newer.`
           : null}
       </Note>
+      {total > 0 ? filter : null}
       {changes.length === 0 ? (
         <p className={cn(CARD, 'mt-3 text-[0.875rem] text-ink')}>
-          Nothing is waiting: everything on the test site is live.
+          {total === 0
+            ? 'Nothing is waiting: everything on the test site is live.'
+            : `None of the ${count(total, 'change')} waiting match the search and filters above.`}
         </p>
       ) : (
         <>
           <section aria-label="Summary of what is waiting" className={cn(CARD, 'mt-3')}>
             <h3 className="font-bold font-head text-[1rem] text-ink">
-              {count(changes.length, 'change')} waiting for main
+              {count(total, 'change')} waiting for main
+              {changes.length === total ? '' : `, ${String(changes.length)} shown`}
             </h3>
             <dl className="mt-1.5 grid grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 text-[0.8125rem] text-ink leading-[1.45]">
               <dt className="text-grey">Ready for main</dt>
@@ -695,13 +979,16 @@ function OnTests({
                     }))
                       .filter(({ n }) => n > 0)
                       .map(({ name, level, n }, at) => (
-                        <span key={name} className="whitespace-nowrap">
+                        // The comma is outside the piece that stays whole, so the line can turn after it.
+                        <Fragment key={name}>
                           {at > 0 ? ', ' : ''}
-                          <span className="mr-1 inline-flex align-middle">
-                            <Dot level={level} />
+                          <span className="whitespace-nowrap">
+                            <span className="mr-1 inline-flex align-middle">
+                              <Dot level={level} />
+                            </span>
+                            {String(n)} {name.toLowerCase()}
                           </span>
-                          {String(n)} {name.toLowerCase()}
-                        </span>
+                        </Fragment>
                       ))}
                   </dd>
                   <dt className="text-grey">Tests</dt>
@@ -725,13 +1012,16 @@ function OnTests({
                       }))
                       .filter(({ n }) => n > 0)
                       .map(({ level, words, n }, at) => (
-                        <span key={level} className="whitespace-nowrap">
+                        // The comma is outside the piece that stays whole, so the line can turn after it.
+                        <Fragment key={level}>
                           {at > 0 ? ', ' : ''}
-                          <span className="mr-1 inline-flex align-middle">
-                            <Dot level={level} />
+                          <span className="whitespace-nowrap">
+                            <span className="mr-1 inline-flex align-middle">
+                              <Dot level={level} />
+                            </span>
+                            {String(n)} with {words}
                           </span>
-                          {String(n)} with {words}
-                        </span>
+                        </Fragment>
                       ))}
                     {takenOut > 0 ? `; ${count(takenOut, 'test')} taken out` : null}
                   </dd>
@@ -807,6 +1097,7 @@ function OnTests({
                         shots="/on-tests/shots/"
                         wantsEntry
                         author={false}
+                        comments={false}
                       />
                     </div>
                     <p className="mt-1 text-[0.75rem] text-ink2 leading-[1.4] md:mt-0.5">
@@ -838,6 +1129,10 @@ function OnTests({
                         </span>
                       </label>
                     ) : null}
+                    {/* Last in the row, under all three columns: after who pushed it and the tick. */}
+                    <div className="md:col-span-3">
+                      <ChangeComments change={commented(change)} />
+                    </div>
                   </li>
                 );
               })}
@@ -905,9 +1200,25 @@ function ShowWeek({ onClick, children }: { onClick: () => void; children: ReactN
   );
 }
 
-function OnMain({ releases, focus }: { releases: Release[]; focus: string | null }) {
+/** Up to this many changes found, every week of them is open: more would be slow to draw. */
+const OPEN_ALL_UP_TO = 300;
+
+function OnMain({
+  releases,
+  focus,
+  filtered,
+  filter,
+}: {
+  releases: Release[];
+  focus: string | null;
+  /** The search and the filters, drawn under the note. */
+  filter: ReactNode;
+  /** The search or a filter has left some changes out. */
+  filtered: boolean;
+}) {
   const weeks = useMemo(() => byWeek(releases), [releases]);
   const { isOpen, open } = useOpenWeeks(weeks);
+  const openAll = filtered && changesIn(releases) <= OPEN_ALL_UP_TO;
   // The week of the change asked for is opened, then the change is brought into view.
   const focusWeek = focus
     ? (releases.find((release) => release.changes.some((c) => c.sha === focus))?.week ?? null)
@@ -924,12 +1235,18 @@ function OnMain({ releases, focus }: { releases: Release[]; focus: string | null
         November 22, pushes were not timed, so those changes are listed by day. A marker shows where
         each iPhone app version was built.
       </Note>
+      {filter}
+      {filtered && weeks.length === 0 ? (
+        <p className={cn(CARD, 'mt-3 text-[0.875rem] text-ink')}>
+          No change on main matches the search and filters above.
+        </p>
+      ) : null}
       {weeks.map(([week, inWeek], index) => (
         <section key={week} aria-label={`Week of ${weekName(week)}`}>
           <WeekHeading week={week} current={index === 0}>
             {tally(inWeek)}
           </WeekHeading>
-          {isOpen(week, index) || week === focusWeek ? (
+          {isOpen(week, index) || week === focusWeek || openAll ? (
             <ul className="space-y-2">
               {inWeek.map((release) => (
                 <li key={release.id} className={CARD}>
@@ -1013,10 +1330,16 @@ function bySurface(releases: Release[], surfaces: string[]): [string, Dated[]][]
 function BySurface({
   releases,
   surfaces,
+  filtered,
+  filter,
   onShow,
 }: {
   releases: Release[];
   surfaces: string[];
+  /** The search and the filters, drawn under the note. */
+  filter: ReactNode;
+  /** The search or a filter has left some changes out. */
+  filtered: boolean;
   onShow: (sha: string) => void;
 }) {
   // Quarters outside, newest first; each surface opens on its own weeks (the owner,
@@ -1039,6 +1362,12 @@ function BySurface({
         to see its changes week by week, newest first, and tap a change to see it in On main. A
         change’s surface is the one its entry names, or else a guess from the files it touched.
       </Note>
+      {filter}
+      {filtered && quarters.length === 0 ? (
+        <p className={cn(CARD, 'mt-3 text-[0.875rem] text-ink')}>
+          No change on main matches the search and filters above.
+        </p>
+      ) : null}
       {quarters.map(([quarter, inQuarter], index) => (
         <section
           key={quarter}
