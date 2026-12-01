@@ -33,6 +33,9 @@ Before, your own message was announced by New messages ↓ and you had to tap it
   iPhone app, Behind the scenes or Other. Left out, it is worked out from the
   files the commit changed.
 - `type`: `new`, `improved` or `fix`.
+- `for`: only for an entry written after its change was pushed (`tests` is
+  never rewritten): that change's commit first line, whole. Left out, the
+  entry belongs to the commit it came in.
 - Then two lines: what changed, and how it was before.
 - Screenshots only when something looks different: before and after.
 - Last, under `## Prompts`: what the person typed that led to the change, as

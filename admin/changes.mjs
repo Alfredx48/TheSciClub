@@ -124,6 +124,21 @@ function commits(range, ...more) {
     });
 }
 
+/** Entries written after their change (`for:` its first line), by the change's key. */
+const lateEntries = new Map();
+function lateEntry(branch, subject) {
+  if (!lateEntries.has(branch)) {
+    const found = new Map();
+    for (const file of git('ls-tree', '--name-only', branch, ENTRIES).split('\n')) {
+      if (!file.endsWith('.md')) continue;
+      const entry = parseEntry(git('show', `${branch}:${file}`));
+      if (entry?.for) found.set(key(entry.for), entry);
+    }
+    lateEntries.set(branch, found);
+  }
+  return lateEntries.get(branch).get(key(subject)) ?? null;
+}
+
 /** A commit as the log shows it. Its entry is read as the branch has it now. */
 function change(commit, branch) {
   const entryPath = commit.files.find((file) => file.startsWith(ENTRIES) && file.endsWith('.md'));
@@ -135,6 +150,7 @@ function change(commit, branch) {
       // Taken out again since: the commit's first line stands in.
     }
   }
+  entry ??= lateEntry(branch, commit.subject);
   // What was typed for it: its entry says, or for a change from before entries did, the past's
   // list under its key.
   const prompts = entry?.prompts.length ? entry.prompts : (past.get(key(commit.subject)) ?? []);
