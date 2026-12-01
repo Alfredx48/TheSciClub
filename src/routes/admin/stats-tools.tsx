@@ -603,9 +603,10 @@ function GroupRow({
           <button
             type="button"
             onClick={onRemove}
-            className="ml-2 min-h-[32px] font-normal text-[0.75rem] text-grey underline"
+            aria-label={`Remove ${name}`}
+            className="ml-1 inline-grid h-8 w-8 place-items-center rounded-full align-middle font-normal text-[1rem] text-grey hover:bg-tint"
           >
-            Remove
+            ×
           </button>
         ) : null}
       </th>
