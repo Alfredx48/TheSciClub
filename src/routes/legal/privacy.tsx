@@ -673,13 +673,13 @@ export default function PrivacyPage() {
             : 'The'}{' '}
           club texts you only if you say yes: you give a mobile number and tick a box that says what
           we will text, either while joining, on the optional phone-number step, or later on Me →
-          Account → Phone → Texts from the club. The box is never ticked for you. We keep that
-          number, when you said yes, and the words you agreed to. We text you reminders for events
-          you are going to, reminders to finish your profile, and notifications about your account,
-          such as new messages, introductions to other members and unread notifications. Message
-          frequency varies. Message and data rates may apply. Reply HELP for help, or STOP to any
-          text to stop them; you can also turn texts off on Me → Account. Saying yes is not required
-          to be a member. The texts are sent through our text-message provider.
+          Settings → Text messages. The box is never ticked for you. We keep that number, when you
+          said yes, and the words you agreed to. We text you reminders for events you are going to,
+          reminders to finish your profile, and notifications about your account, such as new
+          messages, introductions to other members and unread notifications. Message frequency
+          varies. Message and data rates may apply. Reply HELP for help, or STOP to any text to stop
+          them; you can also turn texts off on Me → Settings. Saying yes is not required to be a
+          member. The texts are sent through our text-message provider.
         </P>
         <P>
           <b>

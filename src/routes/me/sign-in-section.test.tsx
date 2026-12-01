@@ -103,8 +103,6 @@ vi.mock('@/lib/passkeys', () => ({
 // event-phone's hook calls its own functions, so the table is what is faked.
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
-    // Texts from the club, under Phone: off.
-    rpc: () => Promise.resolve({ data: [], error: null }),
     from: () => ({
       select: () => ({
         eq: () => ({

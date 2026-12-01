@@ -291,7 +291,7 @@ export default function TermsPage() {
           </li>
           <li>
             <b>Stopping:</b> reply STOP to any text to stop them at once, and you will get one text
-            saying so. You can also turn texts off on Me → Account. To start again, reply START or
+            saying so. You can also turn texts off on Me → Settings. To start again, reply START or
             say yes on Me again.
           </li>
           <li>

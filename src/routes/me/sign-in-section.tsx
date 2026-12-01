@@ -52,7 +52,6 @@ import {
   PRIMARY_BUTTON,
   SignInCard,
 } from '@/routes/me/sign-in-card';
-import { TextMessages } from '@/routes/me/text-messages';
 
 /**
  * Me → Account → Signing in: every way into this account, and the two
@@ -79,51 +78,33 @@ export function SignInSection({
 }) {
   const details = state.status === 'ready' ? state.details : null;
   return (
-    <>
-      <section aria-labelledby="signing-in-heading" className="mt-6">
-        <h2
-          id="signing-in-heading"
-          className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
-        >
-          Signing in
-        </h2>
-        {state.status === 'error' ? <CardError>{state.error}</CardError> : null}
-        {/* Two to a row on a desktop, so Account is not one long column. */}
-        <div className="grid gap-3 lg:grid-cols-2">
-          <EmailCard details={details} />
-          <PasswordCard email={details?.email ?? null} />
-          <GoogleSignIn
-            canUnlink={details ? waysIn(details, 'google') > 0 : false}
-            onChanged={reload}
-          />
-          {appleSignInEnabled() || nativeWaysIn().apple || details?.providers.apple ? (
-            <AppleCard details={details} reload={reload} />
-          ) : null}
-          {passkeysAvailable() ? <PasskeysCard /> : null}
-          <UsernameCard username={username} onChanged={onUsernameChanged} />
-        </div>
-      </section>
-      <section aria-labelledby="phone-heading" className="mt-6">
-        {/* One number used three ways, together (the owner, 2026-11-30): to sign
-          in, for event hosts, and for the club's texts. Each stays its own
-          choice; texts most of all, a yes of its own. */}
-        <h2
-          id="phone-heading"
-          className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
-        >
-          Phone
-        </h2>
-        <div className="grid gap-3 lg:grid-cols-2">
-          {phoneSignInEnabled() && details ? (
-            <SignInPhoneCard details={details} reload={reload} userId={userId} />
-          ) : null}
-          <PhoneCard userId={userId} signInPhone={details?.signInPhone?.number ?? null} />
-          {userId ? (
-            <TextMessages userId={userId} signInPhone={details?.signInPhone?.number ?? null} />
-          ) : null}
-        </div>
-      </section>
-    </>
+    <section aria-labelledby="signing-in-heading" className="mt-6">
+      <h2
+        id="signing-in-heading"
+        className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
+      >
+        Signing in
+      </h2>
+      {state.status === 'error' ? <CardError>{state.error}</CardError> : null}
+      {/* Two to a row on a desktop, so Account is not one long column. */}
+      <div className="grid gap-3 lg:grid-cols-2">
+        <EmailCard details={details} />
+        <PasswordCard email={details?.email ?? null} />
+        <GoogleSignIn
+          canUnlink={details ? waysIn(details, 'google') > 0 : false}
+          onChanged={reload}
+        />
+        {appleSignInEnabled() || nativeWaysIn().apple || details?.providers.apple ? (
+          <AppleCard details={details} reload={reload} />
+        ) : null}
+        {passkeysAvailable() ? <PasskeysCard /> : null}
+        {phoneSignInEnabled() && details ? (
+          <SignInPhoneCard details={details} reload={reload} userId={userId} />
+        ) : null}
+        <PhoneCard userId={userId} signInPhone={details?.signInPhone?.number ?? null} />
+        <UsernameCard username={username} onChanged={onUsernameChanged} />
+      </div>
+    </section>
   );
 }
 
@@ -665,7 +646,7 @@ function SignInPhoneCard({
       </p>
       <p className="mt-1 text-[0.78125rem] text-grey leading-[1.45]">
         Only for signing in. Event hosts never get it, and the club does not text it unless you say
-        yes to texts below.
+        yes to texts on Me → Settings.
       </p>
       {editing && sentTo === null ? (
         <form
