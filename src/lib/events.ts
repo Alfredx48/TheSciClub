@@ -367,7 +367,14 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
           if (aborted()) return;
           cohosted = (links.data ?? []).map((link) => link.event_id);
         }
-        const readRange = (batch: string[] | null, includeAccessDetails = Boolean(id)) =>
+        // events holds what the reader is a guest of. An invite-only or group
+        // event they may only ask to join is in events_to_ask, without its
+        // meeting, page or sign-up link (20261201160000); read side by side.
+        const readTable = (
+          table: 'events' | 'events_to_ask',
+          batch: string[] | null,
+          includeAccessDetails: boolean,
+        ) =>
           readPages<EventRow>((first, last) => {
             // The row mapper accepts the optional detail fields.
             const columns = (
@@ -378,7 +385,7 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
                   : LIST_COLUMNS
             ) as typeof EVENT_COLUMNS;
             let query = supabase
-              .from('events')
+              .from(table)
               .select(`${columns}, ${EMBEDDED}`)
               .order('start_time')
               .order('id');
@@ -394,6 +401,20 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
             if (batch) query = query.in('id', batch);
             return query.range(first, last).abortSignal(signal);
           });
+        const readRange = async (batch: string[] | null, includeAccessDetails = Boolean(id)) => {
+          const [guest, asking] = await Promise.all([
+            readTable('events', batch, includeAccessDetails),
+            readTable('events_to_ask', batch, includeAccessDetails),
+          ]);
+          // Without the view (a database before it), the lists are as they were.
+          if (guest.error || asking.error || (asking.data ?? []).length === 0) return guest;
+          return {
+            error: null,
+            data: [...(guest.data ?? []), ...(asking.data ?? [])].sort(
+              (a, b) => a.start_time.localeCompare(b.start_time) || a.id.localeCompare(b.id),
+            ),
+          };
+        };
         let events = only
           ? await readInBatches<EventRow>(only, readRange).then((result) => ({
               error: result.error,
@@ -723,14 +744,21 @@ export async function saveEvent(
 export async function fetchSeriesStarts(seriesId: string): Promise<string[]> {
   try {
     const since = new Date(Date.now() - 35 * 86_400_000).toISOString();
-    const { data, error } = (await getSupabase()
-      .from('events')
-      .select('start_time')
-      .eq('series_id', seriesId)
-      .gte('start_time', since)
-      .order('start_time')
-      .limit(30)) as { data: { start_time: string }[] | null; error: Failure | null };
-    return error ? [] : (data ?? []).map((row) => row.start_time);
+    // A member who may only ask reads the dates from events_to_ask (20261201160000).
+    const read = (table: 'events' | 'events_to_ask') =>
+      getSupabase()
+        .from(table)
+        .select('start_time')
+        .eq('series_id', seriesId)
+        .gte('start_time', since)
+        .order('start_time')
+        .limit(30) as PromiseLike<{ data: { start_time: string }[] | null; error: Failure | null }>;
+    const [guest, asking] = await Promise.all([read('events'), read('events_to_ask')]);
+    if (guest.error) return [];
+    return [...(guest.data ?? []), ...(asking.error ? [] : (asking.data ?? []))]
+      .map((row) => row.start_time)
+      .sort()
+      .slice(0, 30);
   } catch {
     return [];
   }
