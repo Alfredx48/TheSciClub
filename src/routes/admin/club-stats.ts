@@ -123,12 +123,29 @@ export async function fetchClubStats(
   return { ok: true, stats: data };
 }
 
-export function useClubStats(period: StatsPeriod) {
+/** The period just before, to compare with; none for all time or a previous one. */
+export function previousPeriod(period: StatsPeriod): StatsPeriod | null {
+  return period === '24h'
+    ? 'prev24h'
+    : period === '7d'
+      ? 'prev7d'
+      : period === '30d'
+        ? 'prev30d'
+        : null;
+}
+
+/** Null asks for nothing and gives nothing. */
+export function useClubStats(period: StatsPeriod | null) {
   const [stats, setStats] = useState<ClubStats | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
+    if (!period) {
+      setStats(null);
+      setLoading(false);
+      return;
+    }
     setLoading(true);
     const result = await fetchClubStats(period);
     if (result.ok) {

@@ -47,7 +47,10 @@ vi.mock('@/lib/supabase', () => ({
           error: api.methodsError,
         });
       const stats = api.stats ? { ...api.stats, period: args.period } : null;
-      if (stats && args.period.startsWith('prev')) stats.opened = null;
+      if (stats && args.period.startsWith('prev')) {
+        stats.opened = null;
+        stats.active -= 4;
+      }
       return Promise.resolve({ data: stats, error: api.error });
     },
   }),
@@ -238,12 +241,17 @@ describe('Admin → Stats', () => {
     await screen.findByText('Ever signed in');
     await userEvent.selectOptions(screen.getByLabelText('Period'), '7d');
     await screen.findByText('Opened the app');
-    expect(api.calls.slice(-2)).toEqual([
+    // The period before too, to compare with.
+    expect(api.calls.slice(-3)).toEqual([
       ['admin_club_stats', { period: '7d' }],
+      ['admin_club_stats', { period: 'prev7d' }],
       ['admin_sign_in_methods', { period: '7d' }],
     ]);
-    await openDetails();
-    expect(screen.getByText(/^Accounts made in the last 7 days\.$/)).toBeInTheDocument();
+    expect(
+      screen.getByText(/^The accounts made in the last 7 days, step by step/),
+    ).toBeInTheDocument();
+    const active = within(screen.getByText('Active members').parentElement ?? document.body);
+    expect(await active.findByText('↑ 4 on the 7 days before')).toBeInTheDocument();
   });
 
   it('says how many opened the app, out of how many members', async () => {
@@ -263,18 +271,16 @@ describe('Admin → Stats', () => {
     const label = await screen.findByText('Opened the app');
     const tile = within(label.parentElement ?? label);
     expect(tile.getByText('—')).toBeInTheDocument();
-    expect(tile.getByText('Not kept for an earlier period')).toBeInTheDocument();
+    expect(tile.getByText(/^Not kept for an earlier period/)).toBeInTheDocument();
   });
 
-  it('shows onboarding starts and new accounts, and keeps the rest behind a button', async () => {
+  it('shows new accounts, and keeps the onboarding steps behind a button', async () => {
     render(<StatsSection />, { wrapper: MemoryRouter });
-    const starts = await screen.findByText('Onboarding starts');
-    expect(starts.parentElement).toHaveTextContent('26');
-    expect(screen.getByText('New accounts').parentElement).toHaveTextContent('29');
+    const accounts = await screen.findByText('New accounts');
+    expect(accounts.parentElement).toHaveTextContent('29');
     const button = screen.getByRole('button', { name: 'Onboarding details' });
     expect(button).toHaveAttribute('aria-expanded', 'false');
     expect(screen.queryByText('Step by step')).toBeNull();
-    expect(screen.queryByText('Reached the home screen')).toBeNull();
     expect(screen.queryByText('Added a profile picture')).toBeNull();
     await userEvent.click(button);
     expect(screen.getByRole('button', { name: 'Hide onboarding details' })).toHaveAttribute(
@@ -287,22 +293,19 @@ describe('Admin → Stats', () => {
 
   it('says where people stop on the way in', async () => {
     render(<StatsSection />, { wrapper: MemoryRouter });
-    await openDetails();
     expect(
       await screen.findByText(/2 people signed in and stopped before Home/),
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/3 people filled in the join form but never pressed the link/),
+      screen.getByText(/3 people never pressed the link in their confirmation email/),
     ).toBeInTheDocument();
   });
 
   it('gives each step of the way in as a share of the one before', async () => {
     render(<StatsSection />, { wrapper: MemoryRouter });
-    await openDetails();
-    const home = (await screen.findByText('Reached the home screen')).parentElement;
+    const home = (await screen.findByText('Reached Home')).parentElement;
     expect(home).toHaveTextContent('24');
     expect(home).toHaveTextContent('92%');
-    expect(screen.getByText('Notifications on').parentElement).toHaveTextContent('63%');
   });
 
   it('says how many members added each part of a profile', async () => {
@@ -331,6 +334,7 @@ describe('Admin → Stats', () => {
 
   it('lists the last eight weeks newest first, this one marked as so far', async () => {
     render(<StatsSection />, { wrapper: MemoryRouter });
+    await userEvent.click(await screen.findByRole('button', { name: 'Show every number' }));
     const rows = within(
       await screen.findByRole('table', { name: /last eight weeks/ }),
     ).getAllByRole('row');
