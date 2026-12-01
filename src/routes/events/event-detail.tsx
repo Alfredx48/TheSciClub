@@ -337,8 +337,6 @@ export default function EventDetailPage() {
         </div>
 
         <div className="mx-auto w-full max-w-[var(--events-measure)] px-4 pb-5">
-          <EventAccessDetails details={event.accessDetails} />
-
           {/* In a warm box of its own, a size up, so it is read (the owner,
               2026-11-17: "make the details section on the event page pop out
               more ... a different color bubble ... up the font one size"). */}
@@ -377,6 +375,9 @@ export default function EventDetailPage() {
               ) : null}
             </section>
           ) : null}
+          {/* Below the details, which are read first (the owner, 2026-11-30:
+              "push the accessibility box on the events page below the details"). */}
+          <EventAccessDetails details={event.accessDetails} />
           {account.status === 'member' ? <EventFiles eventId={event.id} /> : null}
 
           {/* Below the details, so they are read first (the owner,
