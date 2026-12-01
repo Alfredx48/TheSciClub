@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { SegmentPills } from '@/components/segment-pills';
+import { andList, plainCrash, plainScreen } from './crash-words';
 import { type PlatformSpeedRow, ReleasePlatformSpeed } from './release-platform-speed';
 import { getSupabase } from './supabase';
 
@@ -349,8 +350,8 @@ interface CrashRow {
 }
 
 const CRASH_KINDS: Record<string, string> = {
-  error: 'Error',
-  promise: 'Unfinished request',
+  error: 'Something broke',
+  promise: 'Something in the background failed',
   render: 'A screen failed to draw',
 };
 
@@ -409,19 +410,29 @@ export function Crashes() {
                       {c.times} {c.times === 1 ? 'time' : 'times'}
                     </span>
                   </p>
-                  <p className="mt-0.5 break-words font-mono text-[0.75rem] text-ink">
-                    {c.message}
+                  <p className="mt-1 text-[0.875rem] text-ink leading-[1.45]">
+                    {plainCrash(c.kind, c.message)}
                   </p>
-                  <p className="mt-1 text-[0.71875rem] text-grey leading-[1.45]">
-                    {c.source ? `${c.source} · ` : ''}
-                    {(c.screens ?? []).join(', ') || 'no screen'} ·{' '}
-                    {(c.devices ?? []).map((d) => DEVICE_NAMES[d] ?? d).join(', ')}
-                    <br />
-                    Releases {(c.releases ?? []).join(', ') || 'unknown'}
-                    {c.app_versions?.length ? ` · app ${c.app_versions.join(', ')}` : ''} · last{' '}
+                  <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">
+                    On {andList((c.screens ?? []).map(plainScreen)) || 'a screen not known'}, in the{' '}
+                    {andList((c.devices ?? []).map((d) => DEVICE_NAMES[d] ?? d)) || 'app'}. Last{' '}
                     {when(c.last_at)}
-                    {c.first_at !== c.last_at ? `, first ${when(c.first_at)}` : ''}
+                    {c.first_at !== c.last_at ? `, first ${when(c.first_at)}` : ''}.
                   </p>
+                  <details className="mt-0.5">
+                    {/* The whole line is pressed, and on a phone it is as tall as a finger needs. */}
+                    <summary className="min-h-11 cursor-pointer content-center font-semibold text-[0.75rem] text-ink2 md:min-h-8">
+                      Technical details
+                    </summary>
+                    <p className="break-words font-mono text-[0.75rem] text-ink">{c.message}</p>
+                    <p className="mt-1 text-[0.71875rem] text-grey leading-[1.45]">
+                      {c.source ? `${c.source} · ` : ''}
+                      {(c.screens ?? []).join(', ') || 'no screen'}
+                      <br />
+                      Releases {(c.releases ?? []).join(', ') || 'unknown'}
+                      {c.app_versions?.length ? ` · app ${c.app_versions.join(', ')}` : ''}
+                    </p>
+                  </details>
                 </li>
               ))}
             </ul>
