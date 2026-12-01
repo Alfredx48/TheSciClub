@@ -1,0 +1,116 @@
+-- ============================================================================
+-- The equipment wiki (20261201200000)
+-- ============================================================================
+-- Every member reads it; only administrators and org admins change it, and
+-- only through equipment_save, which keeps what each product was. A hidden
+-- product is read by editors only. Restore puts an earlier version back and
+-- is itself kept.
+--
+--   psql "<database url>" -f supabase/tests/the-equipment-wiki.sql
+--
+-- Rolls back.
+-- ============================================================================
+
+\set ON_ERROR_STOP off
+\pset pager off
+
+begin;
+
+insert into public.members (id, type, status, display_name, phone, birth_date, level_range, state, is_admin) values
+  ('aaaaaaaa-1201-0000-0000-00000000000a', 'peer', 'active', 'Ana (a member)',   '19991201100', '1980-01-01', 'C5–C8', 'CA', false),
+  ('bbbbbbbb-1201-0000-0000-00000000000b', 'peer', 'active', 'Bo (org admin)',   '19991201101', '1981-01-01', 'C5–C8', 'CA', false),
+  ('cccccccc-1201-0000-0000-00000000000c', 'peer', 'active', 'Cy (admin)',       '19991201102', '1982-01-01', 'C5–C8', 'CA', true),
+  ('dddddddd-1201-0000-0000-00000000000d', 'peer', 'suspended', 'Di (suspended)','19991201103', '1983-01-01', 'C5–C8', 'CA', false);
+
+insert into public.organizations (id, short_code, name, city) values
+  ('99999999-1201-0000-0000-000000000001', 'EQP', 'Equipment Probe', 'San Jose');
+insert into public.organization_representatives (organization_id, member_id) values
+  ('99999999-1201-0000-0000-000000000001', 'bbbbbbbb-1201-0000-0000-00000000000b');
+
+set local role authenticated;
+
+\echo ''
+\echo '== 1. a member reads the handcycles (expect 109 | 4) =='
+select set_config('request.jwt.claims',
+  '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+select (select count(*) from public.equipment) as products,
+       (select count(*) from public.equipment_categories) as categories;
+
+\echo ''
+\echo '== 2. a member cannot change one (expect ERROR: Only administrators and org admins can change the equipment wiki.) =='
+savepoint s2;
+select public.equipment_save('EQ-133', '{"model":"Probe"}');
+rollback to savepoint s2;
+
+\echo ''
+\echo '== 3. nor write the table, nor read the history (expect ERROR: permission denied, then 0) =='
+savepoint s3;
+update public.equipment set model = 'Probe' where id = 'EQ-133';
+rollback to savepoint s3;
+select count(*) as history_rows from public.equipment_edits;
+
+\echo ''
+\echo '== 4. a suspended member reads nothing (expect 0) =='
+select set_config('request.jwt.claims',
+  '{"sub":"dddddddd-1201-0000-0000-00000000000d","role":"authenticated"}', true) is not null as ok;
+select count(*) as products from public.equipment;
+
+\echo ''
+\echo '== 5. an org admin changes a product it is not the maker of (expect EQ-133) =='
+select set_config('request.jwt.claims',
+  '{"sub":"bbbbbbbb-1201-0000-0000-00000000000b","role":"authenticated"}', true) is not null as ok;
+select public.equipment_save('EQ-133', '{"model":"Probe model","price_usd":123.5}') as saved;
+
+\echo ''
+\echo '== 6. the history kept what it was (expect 2 | {model,price_usd} | Batec Hibrid 2 (Hybrid 2 Plus)) =='
+select count(*) as versions,
+       (array_agg(changed order by edited_at desc))[1] as last_changed,
+       (array_agg(before ->> 'model' order by edited_at desc))[1] as model_before
+  from public.equipment_edits where equipment_id = 'EQ-133';
+
+\echo ''
+\echo '== 7. saving the same again leaves no version (expect 2) =='
+select public.equipment_save('EQ-133', '{"model":"Probe model"}') is not null as ok;
+select count(*) as versions from public.equipment_edits where equipment_id = 'EQ-133';
+
+\echo ''
+\echo '== 8. an unknown field is refused (expect ERROR: Not a field of a product: id) =='
+savepoint s8;
+select public.equipment_save('EQ-133', '{"id":"EQ-999"}');
+rollback to savepoint s8;
+
+\echo ''
+\echo '== 9. restore puts the model back, and is kept too (expect Batec Hibrid 2 (Hybrid 2 Plus) | 3 | t) =='
+select public.equipment_restore(
+  (select id from public.equipment_edits where equipment_id = 'EQ-133' order by edited_at desc limit 1)
+) is not null as ok;
+select (select model from public.equipment where id = 'EQ-133') as model,
+       (select count(*) from public.equipment_edits where equipment_id = 'EQ-133') as versions,
+       (select restored_from is not null from public.equipment_edits
+         where equipment_id = 'EQ-133' order by edited_at desc limit 1) as marked_restore;
+
+\echo ''
+\echo '== 10. an administrator adds one; it takes the next number (expect EQ-583) =='
+select set_config('request.jwt.claims',
+  '{"sub":"cccccccc-1201-0000-0000-00000000000c","role":"authenticated"}', true) is not null as ok;
+select public.equipment_save(null,
+  '{"category_id":"racing-handcycle","manufacturer":"Probe Works","model":"Probe One"}') as added;
+
+\echo ''
+\echo '== 11. hidden, a member no longer reads it; an editor still does (expect 0 | 1) =='
+select public.equipment_save('EQ-583', '{"hidden":true}') is not null as ok;
+select set_config('request.jwt.claims',
+  '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+select count(*) as member_sees from public.equipment where id = 'EQ-583';
+select set_config('request.jwt.claims',
+  '{"sub":"bbbbbbbb-1201-0000-0000-00000000000b","role":"authenticated"}', true) is not null as ok;
+select count(*) as editor_sees from public.equipment where id = 'EQ-583';
+
+\echo ''
+\echo '== 12. a picture: an editor may upload one, a member may not (expect t | f) =='
+select public.equipment_photo_is_writable('equipment/EQ-133/a.webp') as editor;
+select set_config('request.jwt.claims',
+  '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+select public.equipment_photo_is_writable('equipment/EQ-133/a.webp') as member;
+
+rollback;

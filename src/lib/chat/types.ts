@@ -92,7 +92,7 @@ export interface ChatRoom {
  * The mock's, from `chatPage()`. `all` is first and is the default: it is the
  * one that answers "what is there", and the other three are narrowings of it.
  */
-export const CHAT_SEGMENTS = ['all', 'direct', 'groups', 'rooms'] as const;
+export const CHAT_SEGMENTS = ['all', 'direct', 'groups', 'rooms', 'wiki'] as const;
 export type ChatSegment = (typeof CHAT_SEGMENTS)[number];
 
 /**

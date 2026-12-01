@@ -23,6 +23,7 @@ import { matchesChatSearch, splitShown } from '@/routes/chat/conversation-filter
 import { MessageResults } from '@/routes/chat/message-results';
 import { RoomCard, RoomCategoryLabel } from '@/routes/chat/room-card';
 import { ThreadRow } from '@/routes/chat/thread-row';
+import { EquipmentIndex } from '@/routes/wiki/equipment-index';
 
 /**
  * Chat — direct messages, event groups, and topic rooms.
@@ -58,6 +59,8 @@ const SEGMENTS: [ChatSegment, string][] = [
   ['direct', 'Direct'],
   ['groups', 'Groups'],
   ['rooms', 'Rooms'],
+  // The equipment wiki, beside the rooms (the owner, 2026-12-01).
+  ['wiki', 'Wiki'],
 ];
 
 /** A first subscribe that needs no read of its own. */
@@ -184,7 +187,7 @@ export default function ChatPage() {
     const other = thread.otherMemberId ? authors.get(thread.otherMemberId) : undefined;
     return threadTitle(thread, other?.displayName ?? null);
   };
-  const showConversations = segment !== 'rooms';
+  const showConversations = segment !== 'rooms' && segment !== 'wiki';
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
@@ -215,7 +218,9 @@ export default function ChatPage() {
 
       <div className="flex-1 overflow-y-auto px-4 pt-3.5 pb-[18px] md:px-6">
         <div className="mx-auto w-full max-w-[720px]">
-          <label className="relative mb-3.5 block">
+          {/* The wiki is not a chat: no search of chats above it. */}
+          {segment === 'wiki' ? <EquipmentIndex /> : null}
+          <label className={segment === 'wiki' ? 'hidden' : 'relative mb-3.5 block'}>
             <span className="sr-only">Search your chats</span>
             <Search
               aria-hidden="true"

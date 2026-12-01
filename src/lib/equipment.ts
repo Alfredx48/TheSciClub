@@ -1,0 +1,477 @@
+import { useCallback, useEffect, useState } from 'react';
+import { useAccount } from '@/lib/account';
+import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
+import { useMyOrganizations } from '@/lib/organization-representatives';
+import { getSupabase } from '@/lib/supabase';
+
+/**
+ * The equipment wiki (20261201200000): adaptive sports equipment, one page
+ * per product, reached from the Wiki pill on Chat.
+ *
+ * Every member reads it. Club administrators and org admins change it, through
+ * `equipment_save`, which keeps each earlier version; nothing here is the
+ * permission check, `useCanEditEquipment` only chooses what to draw.
+ */
+
+export interface EquipmentCategory {
+  id: string;
+  name: string;
+  groupName: string;
+  description: string;
+  position: number;
+}
+
+/** What a list needs of a product. */
+export interface EquipmentSummary {
+  id: string;
+  categoryId: string;
+  manufacturer: string;
+  model: string;
+  subType: string;
+  propulsion: string;
+  price: string;
+  priceUsd: number | null;
+  photoPath: string | null;
+  hidden: boolean;
+}
+
+/** A product's text fields, by the database's names, in the order a page shows them. */
+export const EQUIPMENT_TEXT_FIELDS = [
+  'sub_type',
+  'propulsion',
+  'e_assist',
+  'motor',
+  'battery',
+  'top_speed',
+  'range_text',
+  'price',
+  'currency',
+  'price_source',
+  'weight_kg',
+  'weight_lb',
+  'length_text',
+  'width_text',
+  'height_text',
+  'seat_height',
+  'wheel_size',
+  'gearing',
+  'brakes',
+  'frame',
+  'max_rider_weight',
+  'suits',
+  'transport',
+  'country',
+  'product_url',
+  'source_urls',
+  'notes',
+  'summary',
+  'photo_alt',
+  'photo_found_at',
+] as const;
+
+export type EquipmentTextField = (typeof EQUIPMENT_TEXT_FIELDS)[number];
+
+/** One product, whole: the row as the database has it. */
+export type EquipmentRow = Record<EquipmentTextField, string> & {
+  id: string;
+  category_id: string;
+  manufacturer: string;
+  model: string;
+  price_usd: number | null;
+  prices_checked_on: string | null;
+  photo_path: string | null;
+  hidden_at: string | null;
+  updated_at: string;
+};
+
+/** A field's name on the page and in the form. */
+export const FIELD_LABELS: Record<string, string> = {
+  category_id: 'Category',
+  manufacturer: 'Maker',
+  model: 'Model',
+  summary: 'Summary',
+  sub_type: 'Type',
+  propulsion: 'Propulsion',
+  e_assist: 'E-assist',
+  motor: 'Motor',
+  battery: 'Battery',
+  top_speed: 'Top speed',
+  range_text: 'Range',
+  price: 'Price',
+  currency: 'Currency',
+  price_usd: 'Price in US dollars',
+  price_source: 'Price source',
+  prices_checked_on: 'Prices checked',
+  weight_kg: 'Weight (kg)',
+  weight_lb: 'Weight (lb)',
+  length_text: 'Length',
+  width_text: 'Width',
+  height_text: 'Height',
+  seat_height: 'Seat height',
+  wheel_size: 'Wheels',
+  gearing: 'Gearing',
+  brakes: 'Brakes',
+  frame: 'Frame',
+  max_rider_weight: 'Max rider weight',
+  suits: 'Who it suits',
+  transport: 'Transport and storage',
+  country: 'Made in',
+  product_url: 'Product page',
+  source_urls: 'Sources',
+  notes: 'Notes',
+  photo_path: 'Picture',
+  photo_alt: 'Picture description',
+  photo_found_at: 'Picture found at',
+  hidden_at: 'Hidden',
+  imported: 'Added from the research sheet',
+};
+
+/**
+ * What a page lists as not yet known: the specifications a reader would look
+ * for, and only those that apply. Motor, battery, speed and range are asked
+ * only of a product with a motor.
+ */
+export function missingFields(row: EquipmentRow): string[] {
+  // "arm-powered" has no motor; "arm + e-assist" and "power (motor only)" do.
+  const motorised =
+    !/^(no|n\/a|)$/i.test(row.e_assist.trim()) || /motor|e-assist/i.test(row.propulsion);
+  const wanted: (keyof EquipmentRow)[] = [
+    'price',
+    'weight_kg',
+    'wheel_size',
+    'max_rider_weight',
+    'suits',
+    'transport',
+    ...(motorised ? (['motor', 'battery', 'range_text'] as const) : []),
+  ];
+  return wanted
+    .filter((field) => {
+      if (field === 'weight_kg') return !row.weight_kg.trim() && !row.weight_lb.trim();
+      if (field === 'price') return !row.price.trim() && row.price_usd === null;
+      const value = row[field];
+      return typeof value !== 'string' || !value.trim();
+    })
+    .map((field) => FIELD_LABELS[field] ?? field);
+}
+
+/** "$1,449 – $12,699", "From $2,099", or null when nothing has a price. */
+export function priceRange(items: readonly { priceUsd: number | null }[]): string | null {
+  const prices = items.flatMap((item) => (item.priceUsd === null ? [] : [item.priceUsd]));
+  if (prices.length === 0) return null;
+  const low = Math.min(...prices);
+  const high = Math.max(...prices);
+  const dollars = (n: number) => `$${Math.round(n).toLocaleString('en-US')}`;
+  return low === high ? dollars(low) : `${dollars(low)} – ${dollars(high)}`;
+}
+
+/** The addresses in a sources field, which may hold several separated by ";". */
+export function sourceLinks(text: string): string[] {
+  return text
+    .split(/[;\s]+/)
+    .map((part) => part.trim())
+    .filter((part) => /^https?:\/\/\S+$/i.test(part));
+}
+
+/** "batec-mobility.com" for a link's words. */
+export function siteName(url: string): string {
+  try {
+    return new URL(url).hostname.replace(/^www\./, '');
+  } catch {
+    return url;
+  }
+}
+
+/** The categories under their group headings, in order. */
+export function categoriesByGroup(
+  categories: readonly EquipmentCategory[],
+): [string, EquipmentCategory[]][] {
+  const groups = new Map<string, EquipmentCategory[]>();
+  for (const category of [...categories].sort((a, b) => a.position - b.position)) {
+    const list = groups.get(category.groupName) ?? [];
+    list.push(category);
+    groups.set(category.groupName, list);
+  }
+  return [...groups];
+}
+
+// ---------------------------------------------------------------------------
+// Who may change it
+// ---------------------------------------------------------------------------
+
+/** An administrator or an org admin of any organization. The server decides. */
+export function useCanEditEquipment(): boolean {
+  const account = useAccount();
+  const memberId = account.status === 'member' ? account.userId : null;
+  const mine = useMyOrganizations(memberId);
+  return account.status === 'member' && (account.isAdmin || mine.ids.size > 0);
+}
+
+// ---------------------------------------------------------------------------
+// Reading
+// ---------------------------------------------------------------------------
+
+interface CategoryRow {
+  id: string;
+  name: string;
+  group_name: string;
+  description: string;
+  position: number;
+}
+
+interface SummaryRow {
+  id: string;
+  category_id: string;
+  manufacturer: string;
+  model: string;
+  sub_type: string;
+  propulsion: string;
+  price: string;
+  price_usd: number | string | null;
+  photo_path: string | null;
+  hidden_at: string | null;
+}
+
+const SUMMARY_COLUMNS =
+  'id, category_id, manufacturer, model, sub_type, propulsion, price, price_usd, photo_path, hidden_at';
+
+function toCategory(row: CategoryRow): EquipmentCategory {
+  return {
+    id: row.id,
+    name: row.name,
+    groupName: row.group_name,
+    description: row.description,
+    position: row.position,
+  };
+}
+
+function toSummary(row: SummaryRow): EquipmentSummary {
+  return {
+    id: row.id,
+    categoryId: row.category_id,
+    manufacturer: row.manufacturer,
+    model: row.model,
+    subType: row.sub_type,
+    propulsion: row.propulsion,
+    price: row.price,
+    priceUsd: row.price_usd === null ? null : Number(row.price_usd),
+    photoPath: row.photo_path,
+    hidden: row.hidden_at !== null,
+  };
+}
+
+/** The PostgREST price column comes back as a string for numeric; a number here. */
+function toRow(
+  row: Omit<EquipmentRow, 'price_usd'> & { price_usd: number | string | null },
+): EquipmentRow {
+  return { ...row, price_usd: row.price_usd === null ? null : Number(row.price_usd) };
+}
+
+export interface Loaded<T> {
+  value: T | null;
+  loading: boolean;
+  error: string | null;
+  reload: () => void;
+}
+
+function useRead<T>(
+  read: () => Promise<{ ok: true; value: T } | { ok: false; error: string }>,
+  key: string,
+): Loaded<T> {
+  const [state, setState] = useState<{ value: T | null; loading: boolean; error: string | null }>({
+    value: null,
+    loading: true,
+    error: null,
+  });
+  const [version, setVersion] = useState(0);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `read` is rebuilt every render; the key says what it reads.
+  useEffect(() => {
+    let live = true;
+    setState((was) => ({ ...was, loading: true }));
+    void read().then((result) => {
+      if (!live) return;
+      setState(
+        result.ok
+          ? { value: result.value, loading: false, error: null }
+          : { value: null, loading: false, error: result.error },
+      );
+    });
+    return () => {
+      live = false;
+    };
+  }, [key, version]);
+  const reload = useCallback(() => {
+    setVersion((n) => n + 1);
+  }, []);
+  return { ...state, reload };
+}
+
+/** Every category, and every product as a list draws it. */
+export function useEquipmentIndex(): Loaded<{
+  categories: EquipmentCategory[];
+  products: EquipmentSummary[];
+}> {
+  return useRead(async () => {
+    try {
+      const supabase = getSupabase();
+      const [categories, products] = await Promise.all([
+        supabase.from('equipment_categories').select('id, name, group_name, description, position'),
+        supabase.from('equipment').select(SUMMARY_COLUMNS).order('manufacturer').order('model'),
+      ]);
+      const failure = (categories.error ?? products.error) as Failure | null;
+      if (failure) return { ok: false, error: describeError(failure, 'Could not load the wiki.') };
+      return {
+        ok: true,
+        value: {
+          categories: ((categories.data ?? []) as CategoryRow[]).map(toCategory),
+          products: ((products.data ?? []) as SummaryRow[]).map(toSummary),
+        },
+      };
+    } catch (e) {
+      return { ok: false, error: describeThrown(e, 'Could not load the wiki.') };
+    }
+  }, 'index');
+}
+
+/** One product, whole, and its category. */
+export function useEquipment(id: string | undefined): Loaded<{
+  row: EquipmentRow;
+  category: EquipmentCategory | null;
+}> {
+  return useRead(
+    async () => {
+      try {
+        if (!id) return { ok: false, error: 'No such product.' };
+        const supabase = getSupabase();
+        const { data, error } = (await supabase
+          .from('equipment')
+          .select('*')
+          .eq('id', id)
+          .maybeSingle()) as { data: EquipmentRow | null; error: Failure | null };
+        if (error)
+          return { ok: false, error: describeError(error, 'Could not load this product.') };
+        if (!data) return { ok: false, error: 'No such product.' };
+        const category = (await supabase
+          .from('equipment_categories')
+          .select('id, name, group_name, description, position')
+          .eq('id', data.category_id)
+          .maybeSingle()) as { data: CategoryRow | null };
+        return {
+          ok: true,
+          value: { row: toRow(data), category: category.data ? toCategory(category.data) : null },
+        };
+      } catch (e) {
+        return { ok: false, error: describeThrown(e, 'Could not load this product.') };
+      }
+    },
+    `product:${id ?? ''}`,
+  );
+}
+
+export interface EquipmentVersion {
+  id: string;
+  /** The product as it was before this change; null for its first version. */
+  before: Partial<EquipmentRow> | null;
+  changed: string[];
+  editedAt: string;
+  restoredFrom: string | null;
+  editorName: string | null;
+}
+
+interface HistoryRow {
+  id: string;
+  before: Partial<EquipmentRow> | null;
+  changed: string[];
+  edited_at: string;
+  restored_from: string | null;
+  editor_id: string | null;
+  editor_name: string;
+}
+
+/** Every change to a product, newest first. Editors only; others get nothing. */
+export function useEquipmentHistory(id: string | undefined): Loaded<EquipmentVersion[]> {
+  return useRead(
+    async () => {
+      try {
+        const { data, error } = (await getSupabase().rpc('equipment_history', {
+          p_id: id ?? '',
+        })) as {
+          data: HistoryRow[] | null;
+          error: Failure | null;
+        };
+        if (error) return { ok: false, error: describeError(error, 'Could not load the history.') };
+        return {
+          ok: true,
+          value: (data ?? []).map((row) => ({
+            id: row.id,
+            before: row.before,
+            changed: row.changed,
+            editedAt: row.edited_at,
+            restoredFrom: row.restored_from,
+            editorName: row.editor_id ? row.editor_name : null,
+          })),
+        };
+      } catch (e) {
+        return { ok: false, error: describeThrown(e, 'Could not load the history.') };
+      }
+    },
+    `history:${id ?? ''}`,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Writing
+// ---------------------------------------------------------------------------
+
+/** What a save sends: only the fields that changed, plus `hidden` to hide or show. */
+export type EquipmentChanges = Partial<
+  Omit<EquipmentRow, 'id' | 'hidden_at' | 'updated_at'> & { hidden: boolean }
+>;
+
+/** Adds a product (id null) or changes one. Resolves to its id. */
+export async function saveEquipment(
+  id: string | null,
+  changes: EquipmentChanges,
+): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
+  const refusal = { attempt: 'Nothing was saved.', missing: 'That product is gone.' };
+  try {
+    const { data, error } = (await getSupabase().rpc('equipment_save', {
+      p_id: id,
+      p_fields: changes,
+    })) as { data: string | null; error: Failure | null };
+    if (error) return { ok: false, error: describeError(error, refusal) };
+    if (!data) return { ok: false, error: 'Nothing was saved.' };
+    return { ok: true, id: data };
+  } catch (e) {
+    return { ok: false, error: describeThrown(e, refusal) };
+  }
+}
+
+/** Puts a product back as it was before the given change. */
+export async function restoreEquipment(
+  editId: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const refusal = { attempt: 'Nothing was restored.', missing: 'That version is gone.' };
+  try {
+    const { error } = await getSupabase().rpc('equipment_restore', { p_edit: editId });
+    return error ? { ok: false, error: describeError(error, refusal) } : { ok: true };
+  } catch (e) {
+    return { ok: false, error: describeThrown(e, refusal) };
+  }
+}
+
+/**
+ * The fields that differ between what the form started with and what it
+ * holds now, so a save sends only those and history names only those.
+ */
+export function changedFields(
+  before: Partial<Record<string, unknown>>,
+  after: Partial<Record<string, unknown>>,
+): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(after)) {
+    const was = before[key] ?? (typeof value === 'string' ? '' : null);
+    const now = value ?? (typeof was === 'string' ? '' : null);
+    if (was !== now) out[key] = value;
+  }
+  return out;
+}

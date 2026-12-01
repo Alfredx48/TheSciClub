@@ -63,6 +63,10 @@ const NewTopicPage = lazy(() => import('@/routes/chat/new-topic'));
 const RoomPage = lazy(() => import('@/routes/chat/room-page'));
 const SharePage = lazy(() => import('@/routes/chat/share-page'));
 const ThreadPage = lazy(() => import('@/routes/chat/thread-page'));
+const EquipmentCategoryPage = lazy(() => import('@/routes/wiki/category-page'));
+const EquipmentEditPage = lazy(() => import('@/routes/wiki/edit-page'));
+const EquipmentHistoryPage = lazy(() => import('@/routes/wiki/history-page'));
+const EquipmentProductPage = lazy(() => import('@/routes/wiki/product-page'));
 const TopicPage = lazy(() => import('@/routes/chat/topic-page'));
 const EventDetailPage = lazy(() => import('@/routes/events/event-detail'));
 const EventFormPage = lazy(() => import('@/routes/events/event-form'));
@@ -351,6 +355,14 @@ function ShellContent() {
             than a panel on the conversation: all three are things somebody
             does once, and none of them belongs beside a composer. */}
             <Route path="/chat/t/:threadId/members" element={<GroupMembersPage />} />
+            {/* The equipment wiki, from the Wiki pill on Chat (2026-12-01).
+            Under /chat so Chat stays lit and back goes there. /new and /c/ sit
+            above :id; a product id is always EQ-<number>. */}
+            <Route path="/chat/wiki/new" element={<EquipmentEditPage />} />
+            <Route path="/chat/wiki/c/:categoryId" element={<EquipmentCategoryPage />} />
+            <Route path="/chat/wiki/:id" element={<EquipmentProductPage />} />
+            <Route path="/chat/wiki/:id/edit" element={<EquipmentEditPage />} />
+            <Route path="/chat/wiki/:id/history" element={<EquipmentHistoryPage />} />
             <Route path="/chat/new-group" element={<NewGroupPage />} />
             {/* A conversation with one person, from Chat rather than only from
             their profile (2026-10-10). */}
