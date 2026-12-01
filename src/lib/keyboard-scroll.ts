@@ -15,9 +15,18 @@ import { motionReduced } from '@/lib/accessibility';
  * screen's largest scrolling box, inside the open sheet when there is one.
  * Never while typing, or in a control that has its own use for the keys (a
  * list of suggestions, the tabs, a slider, the map, the photograph viewer).
+ *
+ * An arrow held down glides at a steady speed until it is let go, rather
+ * than jumping a step at each of the keyboard's repeats, which read as choppy
+ * (2026-12-01).
  */
 
-const LINE_PX = 40;
+/** One arrow press. 60 rather than the browser's 40 (2026-12-01: a little further). */
+export const LINE_PX = 60;
+/** A held arrow, in pixels a second: about what the repeats came to. */
+const GLIDE_PX_PER_S = LINE_PX * 25;
+/** At most this much of a frame's time is moved for, so a stall does not leap. */
+const LONGEST_FRAME_MS = 50;
 const PAGE_SHARE = 0.875;
 
 const OWN_KEYS =
@@ -95,24 +104,37 @@ export function boxToScroll(within: Element, lastClicked: Element | null): HTMLE
   return best;
 }
 
-export function keyboardScroll(event: KeyboardEvent, lastClicked: Element | null): boolean {
-  if (!KEYS.has(event.key) || event.defaultPrevented) return false;
-  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return false;
+function isArrow(key: string): boolean {
+  return key === 'ArrowDown' || key === 'ArrowUp';
+}
+
+/**
+ * Scrolls for one of the keys, and returns the box it moved, or null when the
+ * key is not ours. A held arrow's repeats move nothing here: the box is
+ * returned for useKeyboardScroll to glide.
+ */
+export function keyboardScroll(
+  event: KeyboardEvent,
+  lastClicked: Element | null,
+): HTMLElement | null {
+  if (!KEYS.has(event.key) || event.defaultPrevented) return null;
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return null;
   const focused = document.activeElement;
-  if (focused?.closest(OWN_KEYS)) return false;
+  if (focused?.closest(OWN_KEYS)) return null;
   // The browser scrolls the box focus is in (the page included) by itself.
   if (
     focused &&
     focused !== document.body &&
     scrollingAncestor(focused, document.documentElement)
   ) {
-    return false;
+    return null;
   }
   const box = boxToScroll(scope(), lastClicked);
-  if (!box) return false;
+  if (!box) return null;
   const move = moveFor(event.key, box);
-  if (!move) return false;
+  if (!move) return null;
   event.preventDefault();
+  if (event.repeat && isArrow(event.key)) return box;
   const behavior: ScrollBehavior = motionReduced() || event.repeat ? 'instant' : 'smooth';
   if ('by' in move) {
     box.scrollBy({ top: move.by, behavior });
@@ -121,23 +143,59 @@ export function keyboardScroll(event: KeyboardEvent, lastClicked: Element | null
     // negative; going past either end stops at it, so both kinds are right.
     box.scrollTo({ top: move.to === 'top' ? -box.scrollHeight : box.scrollHeight, behavior });
   }
-  return true;
+  return box;
+}
+
+/** A steady scroll of one box, one way, until stopped. */
+function glide(box: HTMLElement, down: boolean): () => void {
+  let frame = 0;
+  let last: number | null = null;
+  const step = (now: number) => {
+    const elapsed = last === null ? 16 : Math.min(now - last, LONGEST_FRAME_MS);
+    last = now;
+    // scrollTop, not scrollBy: it stops a smooth scroll still under way
+    // from the first press, rather than fighting it.
+    box.scrollTop += ((down ? 1 : -1) * GLIDE_PX_PER_S * elapsed) / 1000;
+    frame = requestAnimationFrame(step);
+  };
+  frame = requestAnimationFrame(step);
+  return () => {
+    cancelAnimationFrame(frame);
+  };
 }
 
 export function useKeyboardScroll(): void {
   useEffect(() => {
     let lastClicked: Element | null = null;
+    let gliding: { key: string; stop: () => void } | null = null;
+    function stopGliding() {
+      gliding?.stop();
+      gliding = null;
+    }
     function onPointer(event: PointerEvent) {
       lastClicked = event.target instanceof Element ? event.target : null;
     }
     function onKey(event: KeyboardEvent) {
-      keyboardScroll(event, lastClicked?.isConnected ? lastClicked : null);
+      if (gliding && event.key !== gliding.key) stopGliding();
+      const box = keyboardScroll(event, lastClicked?.isConnected ? lastClicked : null);
+      if (box && event.repeat && isArrow(event.key) && !gliding) {
+        gliding = { key: event.key, stop: glide(box, event.key === 'ArrowDown') };
+      }
+    }
+    function onKeyUp(event: KeyboardEvent) {
+      if (gliding?.key === event.key) stopGliding();
     }
     window.addEventListener('pointerdown', onPointer, true);
     window.addEventListener('keydown', onKey);
+    window.addEventListener('keyup', onKeyUp);
+    // A key let go in another window sends no keyup here.
+    window.addEventListener('blur', stopGliding);
     return () => {
+      stopGliding();
       window.removeEventListener('pointerdown', onPointer, true);
       window.removeEventListener('keydown', onKey);
+      window.removeEventListener('keyup', onKeyUp);
+      window.removeEventListener('blur', stopGliding);
     };
   }, []);
 }
