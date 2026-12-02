@@ -193,6 +193,18 @@ describe('the composer', () => {
     expect(screen.getByRole('textbox')).toHaveValue('Still here');
     expect(screen.getByRole('button', { name: 'Take back a.jpg' })).toBeInTheDocument();
   });
+
+  // The owner, 2026-12-01: a send that threw did nothing at all when Send was pressed.
+  it('says so when the send throws, and keeps the words', async () => {
+    const onSend = vi.fn<OnSend>(() => Promise.reject(new Error('NotReadableError')));
+    renderComposer(onSend);
+    await userEvent.setup().type(screen.getByRole('textbox'), 'Still here{Enter}');
+    await waitFor(() => {
+      expect(screen.getByRole('alert')).toHaveTextContent(/not sent.*words are still here/);
+    });
+    expect(screen.getByRole('textbox')).toHaveValue('Still here');
+    expect(screen.getByRole('button', { name: 'Send this message' })).toBeEnabled();
+  });
 });
 
 describe('editing in the composer', () => {

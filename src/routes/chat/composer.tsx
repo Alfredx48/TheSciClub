@@ -1,6 +1,7 @@
 import { Maximize2, Minimize2, SendHorizontal, X } from 'lucide-react';
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useAnnounce } from '@/lib/announce';
+import { noteError } from '@/lib/app-errors';
 import { MAX_ATTACHMENTS } from '@/lib/chat/attachments';
 import { forgetHandedPhotos, handedPhotos, readKeptDraft, writeDraft } from '@/lib/chat/drafts';
 import type { MentionScope } from '@/lib/mentions';
@@ -11,6 +12,9 @@ import { useDraftFiles } from '@/lib/use-draft-media';
 import { DraftStatus, type DraftStorage } from '@/routes/chat/draft-status';
 import { useMentionSuggestions } from '@/routes/chat/mention-suggestions';
 import { PhotoPicker, PhotoStrip } from '@/routes/chat/photo-picker';
+
+/** When a send throws rather than saying what went wrong. */
+export const NOT_SENT = 'It was not sent: something went wrong.';
 
 /**
  * The box at the foot of a topic or a thread; it also edits a post or message there.
@@ -380,6 +384,12 @@ export function Composer({
     !editing.shared;
   const cannotSend = sending || loadingPhotos || (editing ? blank : empty);
 
+  /** A send that threw rather than saying why: once silent (the owner, 2026-12-01). */
+  function notSent(thrown: unknown) {
+    noteError('promise', thrown);
+    setFailure(NOT_SENT);
+  }
+
   function finishEdit(current: ComposerEditing, message: string) {
     setEditFiles([]);
     current.onClose();
@@ -411,6 +421,9 @@ export function Composer({
           return;
         }
         finishEdit(current, 'Changes saved.');
+      })
+      .catch((thrown: unknown) => {
+        notSent(thrown);
       })
       .finally(() => {
         setSending(false);
@@ -449,6 +462,9 @@ export function Composer({
         setFull(false);
         // The box shrinks back only once the words have actually gone.
         requestAnimationFrame(resize);
+      })
+      .catch((thrown: unknown) => {
+        notSent(thrown);
       })
       .finally(() => {
         setSending(false);

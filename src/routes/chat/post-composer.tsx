@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { type ReactNode, useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useAnnounce } from '@/lib/announce';
+import { noteError } from '@/lib/app-errors';
 import {
   attachmentProblem,
   deleteAttachments,
@@ -34,6 +35,7 @@ import {
   type ComposerReplyingTo,
   excerpt,
   focusAfterEdit,
+  NOT_SENT,
 } from '@/routes/chat/composer';
 import { DraftStatus, type DraftStorage } from '@/routes/chat/draft-status';
 import { LocalPhotos } from '@/routes/chat/local-photos';
@@ -507,6 +509,10 @@ export function PostComposer({
         setDraft('');
         setPreview(false);
         noteSent();
+      })
+      .catch((thrown: unknown) => {
+        noteError('promise', thrown);
+        setFailure(NOT_SENT);
       })
       .finally(() => {
         setSending(false);

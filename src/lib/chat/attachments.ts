@@ -90,7 +90,18 @@ export async function uploadAttachments(
   const storage = getSupabase().storage.from(CHAT_BUCKET);
   const uploaded: string[] = [];
   for (const file of files) {
-    const { blob, ext } = await preparePhoto(file, maxEdge);
+    let prepared: Awaited<ReturnType<typeof preparePhoto>>;
+    try {
+      prepared = await preparePhoto(file, maxEdge);
+    } catch {
+      // An iPhone can lose a draft's saved photograph: it shows, but cannot be read.
+      await deleteAttachments(uploaded);
+      return {
+        ok: false,
+        error: `${file.name || 'A photograph'} could not be read. Take it out and add it again.`,
+      };
+    }
+    const { blob, ext } = prepared;
     const path = `${folder}/${crypto.randomUUID()}.${ext}`;
     // The small copy beside it, best effort: a tile draws the photograph without one.
     const thumb = await prepareThumb(blob, CHAT_THUMB_EDGE);
