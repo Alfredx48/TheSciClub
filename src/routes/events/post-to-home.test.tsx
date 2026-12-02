@@ -6,7 +6,7 @@ import { firstClubLink } from '@/lib/chat/club-links';
 import type * as ChatRooms from '@/lib/chat/rooms';
 import type { ChatRoom } from '@/lib/chat/types';
 import { makeEvent, makeRoom } from '@/test/factory';
-import { PostToHome } from './post-to-home';
+import { defaultHeadline, PostToHome } from './post-to-home';
 
 /**
  * Post on Home (the owner, 2026-11-25). The RSVP on Home is the card Home
@@ -55,7 +55,7 @@ describe('posting an event on Home', () => {
     await userEvent.click(screen.getByRole('button', { name: /Post on Home/ }));
     expect(screen.getByRole('combobox', { name: 'Room' })).toHaveValue('events-1a2b');
     expect(screen.queryByRole('option', { name: 'App Feedback' })).toBeNull();
-    await userEvent.type(screen.getByRole('textbox', { name: /A few words/ }), 'All levels');
+    await userEvent.type(screen.getByRole('textbox', { name: /Headline/ }), 'All levels');
     await userEvent.click(screen.getByRole('button', { name: 'Post' }));
 
     await waitFor(() => {
@@ -73,17 +73,25 @@ describe('posting an event on Home', () => {
     );
     unmount();
 
-    // Nothing written: a topic needs a title, so it is the event's name.
+    // Nothing written: the headline shown in grey, which names the event.
     render(
       <MemoryRouter>
         <PostToHome event={event} />
       </MemoryRouter>,
     );
     await userEvent.click(screen.getByRole('button', { name: /Post on Home/ }));
+    expect(screen.getByRole('textbox', { name: /Headline/ })).toHaveAttribute(
+      'placeholder',
+      'Check out “Sled hockey”',
+    );
     await userEvent.click(screen.getByRole('button', { name: 'Post' }));
     await waitFor(() => {
       expect(db.created).toHaveLength(2);
     });
-    expect(db.created[1]?.[1]).toBe('Sled hockey');
+    expect(db.created[1]?.[1]).toBe('Check out “Sled hockey”');
+    // A title is at most 140 characters: a very long name is cut, and still closed.
+    const long = defaultHeadline(`${'Adaptive '.repeat(20)}games`);
+    expect(long).toHaveLength(140);
+    expect(long.endsWith('…”')).toBe(true);
   });
 });

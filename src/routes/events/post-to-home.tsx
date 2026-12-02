@@ -10,6 +10,17 @@ import type { ClubEvent } from '@/types/domain';
 /** A topic's title is at most this long (chat_topics_title_check). */
 const TITLE_MAX = 140;
 
+/**
+ * The headline a post has when its writer gives none (2026-12-02: "Should we make the text,
+ * Check out [the event's title]?"). It names the event, as the post is also read where no
+ * card is drawn: the room's list and a notification. A very long name is cut to fit a title.
+ */
+export function defaultHeadline(eventTitle: string): string {
+  const name = eventTitle.replace(/\s+/g, ' ').trim();
+  const room = TITLE_MAX - 'Check out “”'.length;
+  return `Check out “${name.length > room ? `${name.slice(0, room - 1).trimEnd()}…` : name}”`;
+}
+
 /** As Home's Ask (routes/home/new.tsx), without loading that screen here. */
 const GENERAL_ROOM = 'general';
 
@@ -28,11 +39,11 @@ const EVENTS_ROOM_NAME = /^events$/i;
  *
  * It is a topic like any other, in a room that shows on Home (Events, or
  * General while there is none, unless another is picked): its title the
- * organizer's own words, or the event's name when they write none, and its
- * first post the event's link (2026-12-02: "make the note the title of the
- * post. The event itself already has the event title"; until then the title
- * was always the event's name, said twice, and the words were in the post,
- * which Home did not show). Home and Chat draw a post that links
+ * organizer's own headline, or "Check out" and the event's name when they
+ * write none, and its first post the event's link (2026-12-02: "make the note
+ * the title of the post. The event itself already has the event title"; until
+ * then the title was always the event's name alone, said twice, and the words
+ * were in the post, which Home did not show). Home and Chat draw a post that links
  * the club's own event as the event's card, RSVP and all (club-link-card.tsx),
  * so nothing new is kept in the database and replies, reports and removal work
  * as they do for every post.
@@ -69,7 +80,7 @@ export function PostToHome({ event }: { event: ClubEvent }) {
     const link = `${SITE_ORIGIN}/events/${event.id}`;
     // One line, as a title is.
     const said = words.replace(/\s+/g, ' ').trim();
-    const title = (said || event.title.trim()).slice(0, TITLE_MAX);
+    const title = said ? said.slice(0, TITLE_MAX) : defaultHeadline(event.title);
     const target = room;
     createTopic(target.id, title, link)
       .then((result) => {
@@ -127,7 +138,7 @@ export function PostToHome({ event }: { event: ClubEvent }) {
             htmlFor="post-to-home-words"
             className="mt-3 block font-bold font-head text-[0.875rem] text-ink"
           >
-            A few words <span className="font-normal text-grey">(optional)</span>
+            Headline <span className="font-normal text-grey">(optional)</span>
           </label>
           <textarea
             id="post-to-home-words"
@@ -137,13 +148,13 @@ export function PostToHome({ event }: { event: ClubEvent }) {
             onChange={(e) => {
               setWords(e.target.value);
             }}
-            placeholder="Who it is for, what to bring…"
+            // In grey: the headline the post gets if this is left empty.
+            placeholder={defaultHeadline(event.title)}
             aria-describedby="post-to-home-words-hint"
-            className="mt-1.5 w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 py-2.5 text-[1rem] text-ink outline-none focus:border-emphasis"
+            className="mt-1.5 w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 py-2.5 text-[1rem] text-ink outline-none placeholder:text-grey focus:border-emphasis"
           />
           <p id="post-to-home-words-hint" className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
-            This becomes the post’s title, above the event’s card. Left empty, the title is “
-            {event.title}”.
+            The post’s title on Home, above the event’s card. Leave it empty to use the one in grey.
           </p>
           {onHome.length > 1 ? (
             <>
