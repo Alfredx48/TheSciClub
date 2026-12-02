@@ -91,6 +91,23 @@ export function TopicCard({
 
   return (
     <article ref={seenRef} className="relative rounded-[17px] border border-line bg-paper p-3.5">
+      {/* An organization's post leads with the organization, as a photo post
+          leads with its member (the owner, 2026-12-01). */}
+      {organizationId ? (
+        <div className="mb-2.5 flex items-center gap-3">
+          <OrganizationBadge organization={organization ?? null} hostName="Organization" />
+          <span className="min-w-0 flex-1">
+            <Link
+              to={`/events/organizations/${organizationId}`}
+              state={linkState}
+              className="relative z-[1] block font-extrabold font-head text-[0.90625rem] text-ink underline-offset-2 hover:underline"
+            >
+              {organization?.name ?? 'Organization'}
+            </Link>
+            <span className="block text-[0.78125rem] text-grey">{chatTime(topic.createdAt)}</span>
+          </span>
+        </div>
+      ) : null}
       <RoomTag room={topic.room} linkState={linkState} />
 
       {mentioned ? (
@@ -154,66 +171,56 @@ export function TopicCard({
 
       {/* Who asked, with their picture (owner, 2026-10-10), the same size
           and shape as the first reply's below so the two read as a pair. */}
-      <p className="mt-2 flex items-center gap-[9px] text-[0.8125rem] text-ink2 leading-[1.42]">
-        {/* Above the title's stretched link, so a tap on it opens their profile. */}
-        {organizationId ? (
-          <OrganizationBadge organization={organization ?? null} hostName="Organization" />
-        ) : asking?.anonymous ? (
-          <AnonymousAvatarLink
-            className="h-[1.75rem] w-[1.75rem] rounded-[9px]"
-            state={linkState}
-          />
-        ) : (
-          <AvatarLink
-            memberId={starter?.id}
-            hasProfile={starter?.hasProfile}
-            state={linkState}
-            className="relative z-[1]"
-          >
-            {starter ? (
-              <MemberAvatar
-                id={starter.id}
-                displayName={starter.displayName}
-                photoPath={starter.photoPath}
-                photoAlt={starter.photoAlt}
-                className="h-[1.75rem] w-[1.75rem] rounded-[9px] text-[0.6875rem]"
-              />
-            ) : (
-              <FormerMemberAvatar className="h-[1.75rem] w-[1.75rem] rounded-[9px] text-[0.6875rem]" />
-            )}
-          </AvatarLink>
-        )}
-        <span className="min-w-0">
-          {organizationId ? (
-            <Link
-              to={`/events/organizations/${organizationId}`}
+      {organizationId ? null : (
+        <p className="mt-2 flex items-center gap-[9px] text-[0.8125rem] text-ink2 leading-[1.42]">
+          {/* Above the title's stretched link, so a tap on it opens their profile. */}
+          {asking?.anonymous ? (
+            <AnonymousAvatarLink
+              className="h-[1.75rem] w-[1.75rem] rounded-[9px]"
               state={linkState}
-              className="relative z-[1] font-semibold underline-offset-2 hover:underline"
-            >
-              {organization?.name ?? 'Organization'}
-            </Link>
+            />
           ) : (
+            <AvatarLink
+              memberId={starter?.id}
+              hasProfile={starter?.hasProfile}
+              state={linkState}
+              className="relative z-[1]"
+            >
+              {starter ? (
+                <MemberAvatar
+                  id={starter.id}
+                  displayName={starter.displayName}
+                  photoPath={starter.photoPath}
+                  photoAlt={starter.photoAlt}
+                  className="h-[1.75rem] w-[1.75rem] rounded-[9px] text-[0.6875rem]"
+                />
+              ) : (
+                <FormerMemberAvatar className="h-[1.75rem] w-[1.75rem] rounded-[9px] text-[0.6875rem]" />
+              )}
+            </AvatarLink>
+          )}
+          <span className="min-w-0">
             <BylineName
               authorId={topic.authorId}
               author={starter}
               anonymity={asking}
               linkState={linkState}
             />
-          )}
-          {!organizationId && starter?.level ? (
-            <>
-              {' · '}
-              <LevelHighlight
-                level={starter.level}
-                stage={starter.stage}
-                band={starter.band}
-                injuryType={starter.injuryType}
-              />
-            </>
-          ) : null}{' '}
-          · {chatTime(topic.createdAt)}
-        </span>
-      </p>
+            {starter?.level ? (
+              <>
+                {' · '}
+                <LevelHighlight
+                  level={starter.level}
+                  stage={starter.stage}
+                  band={starter.band}
+                  injuryType={starter.injuryType}
+                />
+              </>
+            ) : null}{' '}
+            · {chatTime(topic.createdAt)}
+          </span>
+        </p>
+      )}
 
       {/* `relative`, like the Like control: above the title's stretched
           link, so the card's own link and play button can be pressed. An
