@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AccountContext } from '@/lib/account-context';
 import type * as Events from '@/lib/events';
 import type * as Grants from '@/lib/grants';
+import { TabReadVersionContext } from '@/lib/kept-reads';
 import type { MapData } from '@/lib/map-data';
 import type { NearHome } from '@/lib/near-home';
 import type { ClubMapProps } from '@/routes/map/club-map';
@@ -305,6 +306,28 @@ describe('EventsPage', () => {
       expect(screen.getByText('Wheelchair rugby')).toBeInTheDocument();
       expect(screen.queryByText('Newly injured coffee')).toBeNull();
       await userEvent.click(screen.getByRole('button', { name: 'Clear the search' }));
+      expect(screen.getByText('Newly injured coffee')).toBeInTheDocument();
+    });
+
+    // The owner, 2026-12-02: Events tapped in the tab bar clears the search;
+    // Back keeps it. The tab stays mounted, and only the bar's tap moves its
+    // read version (lib/kept-reads.ts).
+    it('clears the search when Events is tapped in the tab bar, and keeps it otherwise', async () => {
+      const page = (tapped: number) => (
+        <MemoryRouter initialEntries={['/events']}>
+          <TabReadVersionContext.Provider value={tapped}>
+            <EventsPage />
+          </TabReadVersionContext.Provider>
+        </MemoryRouter>
+      );
+      const { rerender } = render(page(0));
+      const search = screen.getByRole('searchbox', { name: 'Search events' });
+      await userEvent.type(search, 'rugby');
+      rerender(page(0));
+      expect(search).toHaveValue('rugby');
+      expect(screen.queryByText('Newly injured coffee')).toBeNull();
+      rerender(page(1));
+      expect(screen.getByRole('searchbox', { name: 'Search events' })).toHaveValue('');
       expect(screen.getByText('Newly injured coffee')).toBeInTheDocument();
     });
 

@@ -12,6 +12,7 @@ import { isEventOver } from '@/lib/event-over';
 import { setRsvp, useEvents, useViewerEvents } from '@/lib/events';
 import { useFilterPlace } from '@/lib/filter-place';
 import { useHome } from '@/lib/home-state';
+import { useTabReadVersion } from '@/lib/kept-reads';
 import { useMapData } from '@/lib/map-data';
 import { useNearHome } from '@/lib/near-home';
 import { useOrganizationFollows } from '@/lib/organization-follows';
@@ -178,6 +179,19 @@ export default function EventsPage() {
   const [directorySheetOpen, setDirectorySheetOpen] = useState(false);
   const [filters, setFilters] = useState<EventFilters>(EMPTY_EVENT_FILTERS);
   const [eventSearch, setEventSearch] = useState('');
+  // Events tapped in the tab bar starts the search over; Back from an event
+  // finds it as it was left (the owner, 2026-12-02: "When you click on
+  // events, the search field should clear. Only when you hit back should
+  // search continue to be filled out"). The tab stays mounted (App.tsx
+  // KeptTabs), so only the bar's tap, which reads the tab again
+  // (lib/kept-reads.ts), says which of the two it was.
+  const tabTap = useTabReadVersion();
+  const [searchSince, setSearchSince] = useState(tabTap);
+  if (searchSince !== tabTap) {
+    setSearchSince(tabTap);
+    setEventSearch('');
+    if (directory.query) setDirectory({ ...directory, query: '' });
+  }
   // A search looks through everything (the owner, 2026-11-01): no filter, no
   // distance and no dates hide what somebody typed the name of.
   const searching = eventSearch.trim() !== '';
