@@ -127,6 +127,8 @@ jobs:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
           VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
           VITE_GOOGLE_IOS_CLIENT_ID: ${{ vars.VITE_GOOGLE_IOS_CLIENT_ID }}
+          # "Text me a code", as on the website (the app-store environment's variable).
+          VITE_PHONE_SIGN_IN: ${{ vars.VITE_PHONE_SIGN_IN }}
         run: |
           set -euo pipefail
           for name in VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY VITE_GOOGLE_IOS_CLIENT_ID; do
