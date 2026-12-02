@@ -4,6 +4,7 @@
  */
 
 import { eventInviteEmail, withRsvp } from '../_shared/event-invite-email.ts';
+import { stopUrl } from '../_shared/unsubscribe.ts';
 import { eventInviteLink, type InviteEmail, inviteEmail, inviteLink } from './compose.ts';
 
 export interface InviteRow {
@@ -52,6 +53,11 @@ export interface Deps {
   saveTokenHash(id: string, hash: string): Promise<boolean>;
   markSent(id: string, at: string): Promise<void>;
   sendEmail(to: string, email: InviteEmail): Promise<boolean>;
+  /**
+   * The address's one-tap stop (email_stop_for, 20261202140000): its id for
+   * the link, and whether it said stop. Null when it could not be read.
+   */
+  emailStop?(email: string): Promise<{ id: string; stopped: boolean } | null>;
   now(): Date;
   /** 32 random bytes as base64url. */
   newToken(): string;
@@ -109,6 +115,17 @@ export async function sendInvite(
     return { status: 429, body: { error: 'Sent a moment ago. Wait a minute to send it again.' } };
   }
 
+  // An address that said stop on an earlier email gets no more
+  // (20261202140000); the inviter is told why.
+  const stop = deps.emailStop ? await deps.emailStop(invite.email) : null;
+  if (stop?.stopped) {
+    return {
+      status: 409,
+      body: { error: 'This address asked not to get emails from The SCI Club.' },
+    };
+  }
+  const unsubscribe = stop ? stopUrl(deps.siteUrl, stop.id) : null;
+
   // The new hash goes in before the email goes out, so a link that was
   // emailed is always one that works. A failed send leaves the old link dead;
   // pressing Resend makes another.
@@ -159,6 +176,7 @@ export async function sendInvite(
       reader: 'guest',
       joinsWith: withOrganization,
       pixel,
+      unsubscribe,
     });
   } else {
     email = inviteEmail(
@@ -170,6 +188,7 @@ export async function sendInvite(
       },
       inviteLink(token, deps.siteUrl),
       pixel,
+      unsubscribe,
     );
   }
   if (!(await deps.sendEmail(invite.email, email))) {

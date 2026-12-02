@@ -20,6 +20,8 @@
  * body's own padding.
  */
 
+import { unsubscribeHeaders } from './unsubscribe.ts';
+
 export interface EventCard {
   title: string;
   start: string | null;
@@ -61,6 +63,11 @@ export interface EventInviteInput {
   joinsWith?: string | null;
   /** The open picture (invite-opened), when there is one. */
   pixel?: string | null;
+  /**
+   * Where this reader stops these (20261202140000): Me › Settings for a
+   * member, the one-tap stop page for a guest.
+   */
+  unsubscribe?: string | null;
 }
 
 export interface EventInviteEmail {
@@ -69,6 +76,8 @@ export interface EventInviteEmail {
   html: string;
   /** "Maya via The SCI Club". */
   senderName: string;
+  /** List-Unsubscribe, for the mail app's own button, when there is a link. */
+  headers?: Record<string, string>;
 }
 
 const ZONE = 'America/Los_Angeles';
@@ -248,6 +257,7 @@ export function eventInviteEmail(input: EventInviteInput): EventInviteEmail {
     ...(guest && links.join ? ['', joinLine, club, `Join: ${links.join}`] : []),
     '',
     footer,
+    ...(input.unsubscribe ? [`Unsubscribe: ${input.unsubscribe}`] : []),
   ].join('\n');
 
   const p = `margin:0 0 20px;font-family:${FONT};font-size:20px;line-height:1.5;color:${INK};`;
@@ -337,7 +347,7 @@ ${whenWhere ? `                        <p style="margin:8px 0 0;font-family:${FO
                     </td>
                   </tr>
                 </table>${joinHtml}
-                <p style="margin:0;font-family:${FONT};font-size:18px;line-height:1.5;color:${INK2};">${escapeHtml(footer)}</p>
+                <p style="margin:0;font-family:${FONT};font-size:18px;line-height:1.5;color:${INK2};">${escapeHtml(footer)}${input.unsubscribe ? ` <a href="${escapeHtml(input.unsubscribe)}" style="color:${INK2};">Unsubscribe</a>` : ''}</p>
               </td>
             </tr>
           </table>
@@ -347,7 +357,13 @@ ${whenWhere ? `                        <p style="margin:8px 0 0;font-family:${FO
   </body>
 </html>
 `;
-  return { subject, text, html, senderName };
+  return {
+    subject,
+    text,
+    html,
+    senderName,
+    ...(input.unsubscribe ? { headers: unsubscribeHeaders(input.unsubscribe) } : {}),
+  };
 }
 
 /** The event's page with an answer to save: ?rsvp=going|interested|no, after what is there. */

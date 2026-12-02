@@ -77,6 +77,20 @@ describe('send-invite', () => {
     expect(log.marked).toBe(1);
   });
 
+  it('sends nothing to an address that said stop, and gives the others its stop link', async () => {
+    const stopped = setup();
+    stopped.deps.emailStop = () => Promise.resolve({ id: 'stop-1', stopped: true });
+    const refused = await sendInvite('Bearer maya', { invite_id: INVITE_ID }, stopped.deps);
+    expect(refused.status).toBe(409);
+    expect(stopped.log.sent).toHaveLength(0);
+    expect(stopped.log.hashes).toHaveLength(0);
+
+    const open = setup();
+    open.deps.emailStop = () => Promise.resolve({ id: 'stop-2', stopped: false });
+    await sendInvite('Bearer maya', { invite_id: INVITE_ID }, open.deps);
+    expect(open.log.sent[0]?.text).toContain('https://thesciclub.com/stop/stop-2');
+  });
+
   it('refuses a caller who is not signed in', async () => {
     const { deps, log } = setup();
     for (const bearer of [null, 'Bearer nobody']) {

@@ -28,6 +28,7 @@ import { DebugMode } from '@/routes/me/debug-mode';
 import { DeckVisibility } from '@/routes/me/deck-visibility';
 import { DeleteAccount } from '@/routes/me/delete-account';
 import { DisplaySummary } from '@/routes/me/display-summary';
+import { EmailSettings } from '@/routes/me/email-settings';
 import { MeHero } from '@/routes/me/hero';
 import { MapVisibility } from '@/routes/me/map-visibility';
 import { NotificationSettings } from '@/routes/me/notification-settings';
@@ -548,6 +549,9 @@ export default function MePage() {
                     isMentor={member?.type === 'mentor'}
                     isAdmin={isAdmin}
                   />
+                  {/* The account's, not this device's: where every email's
+                      Unsubscribe opens (the owner, 2026-12-02). */}
+                  {userId ? <EmailSettings userId={userId} isAdmin={isAdmin} /> : null}
                 </div>
                 {/* Follows the account, not the device, as its own words say. */}
                 <div className="order-5 lg:contents">

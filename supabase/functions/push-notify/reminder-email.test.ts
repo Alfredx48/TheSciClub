@@ -20,7 +20,7 @@ describe('the day-before reminder email', () => {
     expect(email.text).toContain('When: Thursday, October 30 at 9:00 am');
     expect(email.text).toContain('Where: Shoreline Lake Boathouse, Mountain View');
     expect(email.text).toContain('https://thesciclub.com/events/abc');
-    expect(email.text).toContain('Email me the day before');
+    expect(email.text).toContain('https://thesciclub.com/me?tab=settings');
     expect(email.html).toContain('<a href="https://thesciclub.com/events/abc">');
   });
 

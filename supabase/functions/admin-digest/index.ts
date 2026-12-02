@@ -13,6 +13,7 @@
  * SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
 
+import { settingsUrl, unsubscribeHeaders } from '../_shared/unsubscribe.ts';
 import { type Due, digestEmail } from './compose.ts';
 
 declare const Deno: {
@@ -24,6 +25,7 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const FROM = Deno.env.get('DIGEST_FROM') ?? 'The SCI Club <hello@thesciclub.com>';
+const SITE = Deno.env.get('SITE_URL') ?? 'https://thesciclub.com';
 
 function reply(status: number, body: Record<string, unknown>): Response {
   return new Response(JSON.stringify(body), {
@@ -57,7 +59,7 @@ Deno.serve(async (request) => {
     return reply(502, { error: 'could not read what is due' });
   }
   const due = (await dueResponse.json()) as Due;
-  const email = digestEmail(due);
+  const email = digestEmail(due, SITE);
   if (!email || !due.recipients.length) return reply(200, { sent: 0 });
 
   let sent = 0;
@@ -65,7 +67,13 @@ Deno.serve(async (request) => {
     const sendResponse = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({ from: FROM, to: [to], subject: email.subject, text: email.text }),
+      body: JSON.stringify({
+        from: FROM,
+        to: [to],
+        subject: email.subject,
+        text: email.text,
+        headers: unsubscribeHeaders(settingsUrl(SITE)),
+      }),
     });
     if (sendResponse.ok) sent += 1;
     else

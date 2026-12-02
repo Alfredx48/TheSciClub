@@ -56,6 +56,8 @@ export function memberInviteEmail(
       no: withRsvp(page, 'no'),
       page,
     },
+    // No Unsubscribe: an invitation by name is somebody's own, and stays on
+    // (the owner, 2026-12-02).
     reader: 'member',
   });
 }

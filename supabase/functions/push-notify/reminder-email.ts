@@ -5,6 +5,8 @@
  * Plain words, a link to the event, and where to switch these off.
  */
 
+import { memberUnsubscribeText, settingsUrl, unsubscribeHeaders } from '../_shared/unsubscribe.ts';
+
 export interface DueEmail {
   email: string;
   name: string | null;
@@ -21,9 +23,9 @@ export interface ReminderEmail {
   subject: string;
   text: string;
   html: string;
+  /** List-Unsubscribe, for the mail app's own button. */
+  headers: Record<string, string>;
 }
-
-const SETTINGS_URL = 'https://thesciclub.com/me';
 
 function escapeHtml(text: string): string {
   return text
@@ -34,7 +36,8 @@ function escapeHtml(text: string): string {
     .replaceAll("'", '&#39;');
 }
 
-export function reminderEmail(due: DueEmail): ReminderEmail {
+export function reminderEmail(due: DueEmail, site = 'https://thesciclub.com'): ReminderEmail {
+  const settings = settingsUrl(site);
   const first = due.name?.trim().split(/\s+/)[0] ?? '';
   const hello = first ? `Hi ${first},` : 'Hi,';
   const where = due.place ? `\nWhere: ${due.place}` : '';
@@ -47,7 +50,7 @@ export function reminderEmail(due: DueEmail): ReminderEmail {
     '',
     `See the details: ${due.url}`,
     '',
-    `You get this because you said you're going. To stop these emails, switch off "Email me the day before" on Me: ${SETTINGS_URL}`,
+    `You get this because you said you're going. ${memberUnsubscribeText(settings)}`,
     '',
     'The SCI Club',
   ].join('\n');
@@ -55,7 +58,13 @@ export function reminderEmail(due: DueEmail): ReminderEmail {
 <p>A reminder that you're going to <strong>${escapeHtml(due.title)}</strong> tomorrow.</p>
 <p>When: ${escapeHtml(due.starts)}${due.place ? `<br>Where: ${escapeHtml(due.place)}` : ''}</p>
 <p><a href="${escapeHtml(due.url)}">See the details</a></p>
-<p style="color:#6b7280;font-size:13px">You get this because you said you're going. To stop these emails, switch off "Email me the day before" on <a href="${SETTINGS_URL}">Me</a>.</p>
+<p style="color:#6b7280;font-size:13px">You get this because you said you're going. <a href="${escapeHtml(settings)}">Unsubscribe</a>, or choose which emails you get.</p>
 <p>The SCI Club</p>`;
-  return { to: due.email, subject: `Tomorrow: ${due.title}`, text, html };
+  return {
+    to: due.email,
+    subject: `Tomorrow: ${due.title}`,
+    text,
+    html,
+    headers: unsubscribeHeaders(settings),
+  };
 }

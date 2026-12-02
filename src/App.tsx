@@ -74,6 +74,7 @@ const EventFormPage = lazy(() => import('@/routes/events/event-form'));
 const OrganizationDetailPage = lazy(() => import('@/routes/events/organization-detail'));
 const HomeNewPage = lazy(() => import('@/routes/home/new'));
 const PublicEventPage = lazy(() => import('@/routes/public-event/page'));
+const StopEmailsPage = lazy(() => import('@/routes/stop-emails/page'));
 const RegisterForEventPage = lazy(() => import('@/routes/public-event/register'));
 const GuestListPage = lazy(() => import('@/routes/events/guest-list'));
 const SeriesDatesPage = lazy(() => import('@/routes/events/series-dates'));
@@ -646,6 +647,15 @@ function AppRoutes() {
           element={
             <InLight>
               <PublicEventPage />
+            </InLight>
+          }
+        />
+        {/* A guest's Unsubscribe, for anybody with the link (20261202140000). */}
+        <Route
+          path="/stop/:id"
+          element={
+            <InLight>
+              <StopEmailsPage />
             </InLight>
           }
         />
