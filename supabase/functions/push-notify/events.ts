@@ -38,4 +38,6 @@ export const EVENTS: ReadonlySet<string> = new Set([
   'staff_verified',
   // A member asked to join an invite-only event (20261127120000).
   'event_join_request',
+  // An event's change, emailed to its guests outside the club (20261202120000).
+  'event_change_email',
 ]);
