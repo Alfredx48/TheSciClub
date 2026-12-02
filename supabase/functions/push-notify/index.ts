@@ -27,6 +27,7 @@
 import { fromWithName, signedPhotoUrl } from '../_shared/event-invite-email.ts';
 import { apnsDevice, apnsGone, apnsKeys, sendApns } from './apns.ts';
 import { compose, type Owed, type PushMessage } from './compose.ts';
+import { type DueChange, eventChangeEmail } from './event-change-email.ts';
 import { EVENTS } from './events.ts';
 import { type DueInvite, memberInviteEmail } from './invite-email.ts';
 import { type DueEmail, reminderEmail } from './reminder-email.ts';
@@ -239,7 +240,9 @@ Deno.serve(async (request) => {
         ? await emailInvites(secret, key)
         : event === 'waiting'
           ? await emailWaiting(secret, key)
-          : 0;
+          : event === 'event_change_email'
+            ? await emailEventChanges(secret, key)
+            : 0;
 
   return reply(200, { owed: owed.length, sent, skipped, forgotten: gone.length, emailed });
 });
@@ -319,6 +322,45 @@ async function emailWaiting(secret: string, key: unknown): Promise<number> {
       else console.error('push-notify: a waiting email was refused', sendResponse.status);
     } catch (e) {
       console.error('push-notify: a waiting email failed', e);
+    }
+  }
+  return emailed;
+}
+
+/**
+ * An event's change, to the guests outside the club who answered it
+ * (20261202120000), ten quiet minutes after it: event_change_emails records
+ * each one it returns, so a second run sends nothing. One that Resend
+ * refuses is logged, not retried.
+ */
+async function emailEventChanges(secret: string, key: unknown): Promise<number> {
+  if (!RESEND_API_KEY || !EMAIL_FROM) {
+    console.log('push-notify: RESEND_API_KEY or INVITE_FROM is not set; no event change emails');
+    return 0;
+  }
+  const dueResponse = await rpc('event_change_emails', { p_secret: secret, p_key: key });
+  if (!dueResponse.ok) {
+    console.error(
+      'push-notify: event_change_emails failed',
+      dueResponse.status,
+      await dueResponse.text(),
+    );
+    return 0;
+  }
+  const due = (await dueResponse.json()) as DueChange[];
+  let emailed = 0;
+  for (const row of due) {
+    const message = eventChangeEmail(row, SITE);
+    try {
+      const sendResponse = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: EMAIL_FROM, ...message }),
+      });
+      if (sendResponse.ok) emailed++;
+      else console.error('push-notify: an event change email was refused', sendResponse.status);
+    } catch (e) {
+      console.error('push-notify: an event change email failed', e);
     }
   }
   return emailed;
