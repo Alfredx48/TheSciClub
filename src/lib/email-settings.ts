@@ -7,7 +7,7 @@ import { getSupabase } from '@/lib/supabase';
  * one that can be switched off, on unless switched off on Me › Settings, where
  * every email's Unsubscribe link opens.
  *
- * Three are the member's own row, as Map visibility is; an administrator's
+ * The others are the member's own row, as Map visibility is; an administrator's
  * Monday email is admin_digest_set's (20261201140000). All of these is not
  * stored: it is on while every one is, and switches every one at once.
  *
@@ -16,9 +16,11 @@ import { getSupabase } from '@/lib/supabase';
  * event invites easily. These are from individuals").
  */
 
-export type EmailKind = 'reminders' | 'waiting' | 'digest';
+export type EmailKind = 'messages' | 'roundup' | 'reminders' | 'waiting' | 'digest';
 
 const COLUMNS = {
+  messages: 'email_messages',
+  roundup: 'email_roundup',
   reminders: 'email_event_reminders',
   waiting: 'email_waiting',
 } as const;
@@ -60,12 +62,14 @@ export function useEmailSettings(userId: string | null, isAdmin: boolean) {
     void (async () => {
       const { data, error: readError } = await getSupabase()
         .from('members')
-        .select('email_event_reminders, email_waiting')
+        .select('email_messages, email_roundup, email_event_reminders, email_waiting')
         .eq('id', userId)
         .maybeSingle();
       const row = (readError ? null : data) as Record<string, unknown> | null;
       // A failure reads as on, the default, and the switches still work.
       const next: EmailSettings = {
+        messages: row?.email_messages !== false,
+        roundup: row?.email_roundup !== false,
         reminders: row?.email_event_reminders !== false,
         waiting: row?.email_waiting !== false,
       };

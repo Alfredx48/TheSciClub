@@ -13,9 +13,19 @@ import { cn } from '@/lib/utils';
 
 const KINDS: { kind: EmailKind; label: string; hint: string }[] = [
   {
+    kind: 'messages',
+    label: 'Messages and mentions',
+    hint: 'While notifications are off on all your devices: within 10 minutes, 8 am to 9 pm your time. At most two a day, except Important messages; the rest arrive in your morning roundup.',
+  },
+  {
+    kind: 'roundup',
+    label: 'Morning roundup',
+    hint: 'At 8 am your time, only when something is waiting: replies and anything you haven’t opened. You’re emailed about each thing only once.',
+  },
+  {
     kind: 'reminders',
-    label: 'Event reminders',
-    hint: 'The day before an event you are going to.',
+    label: 'Event reminders and changes',
+    hint: 'The day before an event you’re going to. If your notifications are off, also when its time or place changes.',
   },
   {
     kind: 'waiting',
@@ -115,8 +125,8 @@ export function EmailSettings({ userId, isAdmin }: { userId: string; isAdmin: bo
           ))}
         </div>
         <p className="mt-1.5 mb-1 text-[0.78125rem] text-grey leading-[1.45]">
-          An invitation from a person to an event still comes, and so do sign-in links and codes you
-          ask for.
+          You’ll still get event invitations from other members, and sign-in links and codes you ask
+          for.
         </p>
         {error ? (
           <p role="alert" className="mb-1.5 text-[0.8125rem] text-destructive leading-[1.45]">

@@ -30,6 +30,7 @@ import { compose, type Owed, type PushMessage } from './compose.ts';
 import { type DueChange, eventChangeEmail } from './event-change-email.ts';
 import { EVENTS } from './events.ts';
 import { type DueInvite, memberInviteEmail } from './invite-email.ts';
+import { type DueNotifications, notificationEmail } from './notification-email.ts';
 import { type DueEmail, reminderEmail } from './reminder-email.ts';
 import { type DueWaiting, waitingEmail } from './waiting-email.ts';
 import { sendPush } from './webpush.ts';
@@ -242,7 +243,9 @@ Deno.serve(async (request) => {
           ? await emailWaiting(secret, key)
           : event === 'event_change_email'
             ? await emailEventChanges(secret, key)
-            : 0;
+            : event === 'notification_email'
+              ? await emailNotifications(secret, key)
+              : 0;
 
   return reply(200, { owed: owed.length, sent, skipped, forgotten: gone.length, emailed });
 });
@@ -322,6 +325,46 @@ async function emailWaiting(secret: string, key: unknown): Promise<number> {
       else console.error('push-notify: a waiting email was refused', sendResponse.status);
     } catch (e) {
       console.error('push-notify: a waiting email failed', e);
+    }
+  }
+  return emailed;
+}
+
+/**
+ * A member's notifications by email (20261202160000), every five minutes:
+ * right away while no device can notify them, and the morning roundup.
+ * notification_emails records and returns each one due, so a second run
+ * sends nothing. One that Resend refuses is logged, not retried.
+ */
+async function emailNotifications(secret: string, key: unknown): Promise<number> {
+  if (!RESEND_API_KEY || !EMAIL_FROM) {
+    console.log('push-notify: RESEND_API_KEY or INVITE_FROM is not set; no notification emails');
+    return 0;
+  }
+  const dueResponse = await rpc('notification_emails', { p_secret: secret, p_key: key });
+  if (!dueResponse.ok) {
+    console.error(
+      'push-notify: notification_emails failed',
+      dueResponse.status,
+      await dueResponse.text(),
+    );
+    return 0;
+  }
+  const due = (await dueResponse.json()) as DueNotifications[];
+  let emailed = 0;
+  for (const row of due) {
+    if (row.items.length === 0) continue;
+    const message = notificationEmail(row, SITE);
+    try {
+      const sendResponse = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ from: EMAIL_FROM, ...message }),
+      });
+      if (sendResponse.ok) emailed++;
+      else console.error('push-notify: a notification email was refused', sendResponse.status);
+    } catch (e) {
+      console.error('push-notify: a notification email failed', e);
     }
   }
   return emailed;
