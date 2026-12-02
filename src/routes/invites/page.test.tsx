@@ -4,7 +4,11 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Account } from '@/lib/account';
 import type * as MentorInvites from '@/routes/invites/mentor-invites';
-import { MENTOR_ALLOWANCE, type MentorInvite } from '@/routes/invites/mentor-invites';
+import {
+  type ListedInvite,
+  MENTOR_ALLOWANCE,
+  type MentorInvite,
+} from '@/routes/invites/mentor-invites';
 
 const account = vi.hoisted(() => ({ current: null as Account | null }));
 const own = vi.hoisted(() => ({ type: 'mentor', loading: false }));
@@ -15,6 +19,8 @@ const api = vi.hoisted(() => ({
   resent: [] as string[],
   sendError: null as string | null,
   failWith: null as string | null,
+  /** Set: the address is already on the list, with this invite behind it. */
+  listed: null as ListedInvite | null,
 }));
 
 const privileges = vi.hoisted(() => ({ representative: false }));
@@ -51,10 +57,17 @@ vi.mock('@/routes/invites/mentor-invites', async (importOriginal) => ({
   ...(await importOriginal<typeof MentorInvites>()),
   fetchMyInvites: () => Promise.resolve({ ok: true as const, invites: api.invites }),
   createMyInvite: (input: unknown) => {
+    if (api.listed)
+      return Promise.resolve({
+        ok: false,
+        error: 'That email address is already on the club’s list.',
+        duplicate: true,
+      });
     if (api.failWith) return Promise.resolve({ ok: false, error: api.failWith });
     api.created.push(input);
     return Promise.resolve(api.sendError ? { ok: true, sendError: api.sendError } : { ok: true });
   },
+  findListedInvite: () => Promise.resolve(api.listed),
   resendMyInvite: (id: string) => {
     if (api.failWith) return Promise.resolve({ ok: false, error: api.failWith });
     api.resent.push(id);
@@ -138,6 +151,7 @@ beforeEach(() => {
   api.resent = [];
   api.sendError = null;
   api.failWith = null;
+  api.listed = null;
   requests.received = [];
   requests.memberOf = [];
 });
@@ -312,6 +326,31 @@ describe('a request for an invite', () => {
     await waitFor(() => {
       expect(api.created[0]).toMatchObject({ organizationId: 'far' });
     });
+  });
+
+  // A request from somebody whose earlier invite went unused was refused as
+  // "already on the club's list" (2026-12-02). Now it offers that link again.
+  it('offers to resend an unused invite already on the list', async () => {
+    account.current = { status: 'member', userId: 'me', isAdmin: true, displayName: 'Todd' };
+    api.listed = {
+      id: 'old-invite',
+      status: 'pending',
+      sentAt: '2026-11-02T06:00:00Z',
+      createdAt: '2026-10-11T18:00:00Z',
+      invitedBy: 'Maya',
+      joinedAs: null,
+    };
+    renderInvites();
+    await userEvent.click(await screen.findByRole('button', { name: 'Send invite' }));
+    expect(await screen.findByText(/already has an invite from Maya/)).toBeInTheDocument();
+    expect(screen.queryByText(/already on the club’s list/)).toBeNull();
+
+    await userEvent.click(screen.getByRole('button', { name: 'Resend their link' }));
+    expect(
+      await screen.findByText(/new link is on its way to sam@example.com/),
+    ).toBeInTheDocument();
+    expect(api.resent).toEqual(['old-invite']);
+    expect(api.created).toEqual([]);
   });
 
   it('leaves an org admin with the organization that was asked', async () => {

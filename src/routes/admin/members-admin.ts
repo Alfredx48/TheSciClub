@@ -285,6 +285,8 @@ export interface AdminInvite {
    * administrator.
    */
   heldBy: string | null | undefined;
+  /** That member's id, for a link to their profile (20261202200000). */
+  heldById?: string | null;
   heldByStatus: 'active' | 'suspended' | 'removed' | null | undefined;
   /**
    * Whether an account exists for this invite: one that claimed its link, or a
@@ -323,6 +325,8 @@ interface AdminInviteRow {
   invited_by_member: string | null;
   invited_by_member_is_admin: boolean | null;
   held_by: string | null;
+  /** Absent before 20261202200000. */
+  held_by_id?: string | null;
   held_by_status: string | null;
   has_account: boolean | null;
   /** Absent before 20261014010000. */
@@ -352,6 +356,7 @@ function toAdminInvite(row: AdminInviteRow): AdminInvite {
     invitedByMember: row.invited_by_member,
     invitedByMemberIsAdmin: row.invited_by_member_is_admin ?? undefined,
     heldBy: row.held_by,
+    heldById: row.held_by_id ?? null,
     heldByStatus: row.held_by_status as AdminInvite['heldByStatus'],
     hasAccount: row.has_account ?? undefined,
     joinedWhileOpen: row.joined_while_open === true,
@@ -372,15 +377,21 @@ export async function fetchInvitePage({
   part,
   offset = 0,
   limit = INVITE_PAGE,
+  search = '',
 }: {
   part: 'listed' | 'withdrawn';
   offset?: number;
   limit?: number;
+  /** Name, number or email (20261202200000); blank is every invite. */
+  search?: string;
 }): Promise<{ ok: true; rows: WithdrawnInvite[]; total: number } | { ok: false; error: string }> {
+  const query = search.trim();
   const result = await getSupabase().rpc('admin_invite_page', {
     p_part: part,
     p_limit: limit,
     p_offset: offset,
+    // Left out when blank, so a database without 20261202200000 still answers.
+    ...(query ? { p_search: query } : {}),
   });
   if (result.error)
     return { ok: false, error: describeError(result.error, 'Could not load the invites.') };
