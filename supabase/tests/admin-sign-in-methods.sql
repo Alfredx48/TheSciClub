@@ -114,6 +114,18 @@ select pg_temp.report('aaaaaaaa-1600-0000-0000-000000000002', 'bbbbbbbb-1600-000
 select pg_temp.report('aaaaaaaa-1600-0000-0000-000000000003', 'bbbbbbbb-1600-0000-0000-000000000031', 'oauth', 'apple');
 
 \echo ''
+\echo '== 1b. a texted code is a phone sign-in, only for an account with a number (20261202000000) =='
+\echo '   expect: phone   (Eve, a code hinted phone)'
+\echo '           link    (Ana, a code hinted phone: she has no number, so an emailed one)'
+savepoint texted;
+insert into auth.sessions (id, user_id, created_at, updated_at) values
+  ('bbbbbbbb-1600-0000-0000-000000000051', 'aaaaaaaa-1600-0000-0000-000000000005', now() - interval '2 hours', now()),
+  ('bbbbbbbb-1600-0000-0000-000000000015', 'aaaaaaaa-1600-0000-0000-000000000001', now() - interval '2 hours', now());
+select pg_temp.report('aaaaaaaa-1600-0000-0000-000000000005', 'bbbbbbbb-1600-0000-0000-000000000051', 'otp', 'phone');
+select pg_temp.report('aaaaaaaa-1600-0000-0000-000000000001', 'bbbbbbbb-1600-0000-0000-000000000015', 'otp', 'phone');
+rollback to savepoint texted;
+
+\echo ''
 \echo '== 2. one row a session, at the time it began =='
 \echo '   expect: apple, then 8 rows, Ana''s first at 40 days ago | t'
 select pg_temp.report('aaaaaaaa-1600-0000-0000-000000000003', 'bbbbbbbb-1600-0000-0000-000000000031', 'password');
@@ -166,8 +178,8 @@ rollback to savepoint bad_period;
 \echo '== 4. Stats for 30 to 60 days ago, as Dee =='
 create temp table r on commit drop as select public.admin_sign_in_methods('prev30d') as j;
 
-\echo '   expect: {"apple": 1, "email": 2, "google": 1}'
-\echo '   (Ana is email though she linked Google; Eve is email, not phone; Fay has no way in; Dee is older)'
+\echo '   expect: {"apple": 1, "email": 1, "phone": 2, "google": 1}'
+\echo '   (Ana is email though she linked Google; Eve and Fay joined by phone; Dee is older)'
 select j -> 'signUps' from r;
 
 \echo '   expect: apple  | 2 | 2'
@@ -185,10 +197,10 @@ select j -> 'homeScreen' from r;
 \echo '   expect: Ben Probe | (null)        | google | ["apple", "google"] | email  | f | 2'
 \echo '           Ana Probe | (null)        | email  | ["email", "google"] | google | t | 4'
 \echo '           (null)    | cy@probe.test | apple  | ["apple"]           | apple  | f | 1'
-\echo '           Fay Probe | (null)        | (null) | []                  | (null) | f | 0'
-\echo '           Eve Probe | (null)        | email  | ["email"]           | (null) | f | 0'
+\echo '           Fay Probe | (null)        | phone  | ["phone"]           | (null) | f | 0'
+\echo '           Eve Probe | (null)        | phone  | ["email", "phone"]  | (null) | f | 0'
 \echo '   (Ben first: his latest, an hour ago, is newest; then those never signed in, newest first;'
-\echo '    no phone anywhere; Dee is not listed)'
+\echo '    a number is a way in, since 20261202000000; Dee is not listed)'
 select a ->> 'name' as name, a ->> 'email' as email, a ->> 'signedUpWith' as signed_up_with,
        a -> 'methods' as methods, a ->> 'lastSignInMethod' as last_method,
        (a ->> 'lastSignInHomeScreen')::boolean as home_screen, (a ->> 'signIns')::int as sign_ins

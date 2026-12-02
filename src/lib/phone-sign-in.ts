@@ -3,6 +3,7 @@ import { describeError } from '@/lib/describe-error';
 import { heldInviteToken } from '@/lib/invite-token';
 import { toE164 } from '@/lib/phone';
 import { heldQrCode } from '@/lib/qr-codes';
+import { hintSignIn } from '@/lib/sign-in-record';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -120,6 +121,8 @@ export async function verifySignInCode(phone: string, code: string): Promise<Res
   const token = cleanCode(code);
   if (e164 === null) return { ok: false, error: 'Enter a 10-digit US mobile number.' };
   if (token === null) return { ok: false, error: `Enter the ${PHONE_CODE_LENGTH}-digit code.` };
+  // A texted code begins a session as `otp`, as an emailed one does (20261202000000).
+  hintSignIn({ provider: 'phone' });
   const { error } = await getSupabase().auth.verifyOtp({
     phone: plus(e164),
     token,
