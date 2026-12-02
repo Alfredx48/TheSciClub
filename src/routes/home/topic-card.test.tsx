@@ -12,6 +12,11 @@ vi.mock('@/lib/organizations', () => ({
   useOrganizations: () => ({ organizations: [{ id: 'o1', name: 'NorCal SCI' }] }),
 }));
 
+// The event's card stands in for itself: the real one reads the event from the database.
+vi.mock('@/routes/chat/club-link-card', () => ({
+  ClubLinkCard: ({ link }: { link: { ref: string } }) => <p>The card of event {link.ref}</p>,
+}));
+
 const sent = vi.hoisted(() => ({ calls: [] as unknown[][], failure: null as string | null }));
 vi.mock('@/lib/chat/topics', async (importOriginal) => ({
   ...(await importOriginal<typeof Topics>()),
@@ -286,6 +291,36 @@ describe('likes on a topic card', () => {
       likes: likes({ likedBy: ['jan'] }),
     });
     expect(screen.queryByRole('button')).toBeNull();
+  });
+
+  // 2026-12-02: an event posted on Home with a note showed its card and not the note.
+  it('shows what was written with an event above the event’s card, without the link’s address', () => {
+    const event = '4f9644cd-1b2a-4c3d-8e9f-0a1b2c3d4e5f';
+    const link = `https://thesciclub.com/events/${event}`;
+    const { unmount } = renderCard({
+      topic: makeHomeTopic({
+        id: 't1',
+        title: 'Board dinner',
+        opening: makePost({ id: 'p1', body: `Bring a friend.\nDoors at **six**.\n\n${link}` }),
+      }),
+    });
+    const note = screen.getByText(/Bring a friend\./);
+    expect(note).toHaveTextContent('Bring a friend. Doors at six.');
+    expect(note.textContent).not.toContain('thesciclub.com');
+    const card = screen.getByText(`The card of event ${event}`);
+    expect(note.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    unmount();
+
+    // Nothing written: the card alone, and no empty line above it.
+    renderCard({
+      topic: makeHomeTopic({
+        id: 't1',
+        title: 'Board dinner',
+        opening: makePost({ id: 'p1', body: link }),
+      }),
+    });
+    expect(screen.getByText(`The card of event ${event}`)).toBeInTheDocument();
+    expect(screen.queryByText(/thesciclub\.com/)).toBeNull();
   });
 });
 

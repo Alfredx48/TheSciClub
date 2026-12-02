@@ -10,7 +10,7 @@ import {
   MemberAvatar,
 } from '@/components/member-avatar';
 import { type Anonymity, anonymousName, useAnonymity } from '@/lib/chat/anonymous';
-import { firstClubLink } from '@/lib/chat/club-links';
+import { firstClubLink, wordsBesideClubLink } from '@/lib/chat/club-links';
 import { useSeenOnHome } from '@/lib/chat/home-views';
 import type { PostVote } from '@/lib/chat/likes';
 import { chatTime } from '@/lib/chat/time';
@@ -68,6 +68,11 @@ export function TopicCard({
   const opening = topic.opening;
   const clubLink = opening ? firstClubLink(opening.body) : null;
   const eventLink = clubLink?.kind === 'event' ? clubLink : null;
+  // What was written with the event when it was posted, shown above its card (2026-12-02:
+  // "the note does not come through in the post. It should be above the event").
+  const eventNote = eventLink
+    ? wordsBesideClubLink(markdownToPlain(opening?.body ?? ''), eventLink)
+    : null;
   // Read here is read: a view, as opening the topic is (home-views.ts).
   const seenRef = useSeenOnHome(topic.opening?.id);
   const organizationId = topic.opening?.organizationAuthorId;
@@ -222,9 +227,16 @@ export function TopicCard({
           event's link is the event's card, with its RSVP, as in Chat (the
           owner, 2026-11-25: "people can RSVP from the home feed"). */}
       {eventLink ? (
-        <div className="relative">
-          <ClubLinkCard link={eventLink} />
-        </div>
+        <>
+          {eventNote ? (
+            <p className="mt-2.5 line-clamp-6 whitespace-pre-line text-[0.9375rem] text-ink leading-[1.5] [overflow-wrap:anywhere] [&_a]:relative [&_a]:z-[1]">
+              <LinkedText text={eventNote} />
+            </p>
+          ) : null}
+          <div className="relative">
+            <ClubLinkCard link={eventLink} />
+          </div>
+        </>
       ) : opening?.linkPreview ? (
         <LinkPreviewCard preview={opening.linkPreview} className="relative" />
       ) : null}

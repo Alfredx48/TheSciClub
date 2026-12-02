@@ -45,9 +45,9 @@ beforeEach(() => {
 });
 
 describe('posting an event on Home', () => {
-  it('writes a post in the Events room, titled with the event, that Home draws as the event with its RSVP', async () => {
+  it('writes a post in the Events room, titled with the organizer’s words, that Home draws as the event with its RSVP', async () => {
     const event = makeEvent({ id: '5d3c1a2b-0e4f-4a6b-8c9d-1e2f3a4b5c6d', title: 'Sled hockey' });
-    render(
+    const { unmount } = render(
       <MemoryRouter>
         <PostToHome event={event} />
       </MemoryRouter>,
@@ -63,12 +63,27 @@ describe('posting an event on Home', () => {
     });
     const [roomId, title, body] = db.created[0] ?? ['', '', ''];
     expect(roomId).toBe('events-1a2b');
-    expect(title).toBe('Sled hockey');
-    expect(body.startsWith('All levels\n\n')).toBe(true);
+    // 2026-12-02: the words are the title, as the event's card already says its name.
+    expect(title).toBe('All levels');
+    expect(body).not.toContain('All levels');
     expect(firstClubLink(body)).toMatchObject({ kind: 'event', ref: event.id });
     expect(await screen.findByRole('link', { name: 'See the post' })).toHaveAttribute(
       'href',
       '/chat/rooms/events-1a2b/topics/new-topic',
     );
+    unmount();
+
+    // Nothing written: a topic needs a title, so it is the event's name.
+    render(
+      <MemoryRouter>
+        <PostToHome event={event} />
+      </MemoryRouter>,
+    );
+    await userEvent.click(screen.getByRole('button', { name: /Post on Home/ }));
+    await userEvent.click(screen.getByRole('button', { name: 'Post' }));
+    await waitFor(() => {
+      expect(db.created).toHaveLength(2);
+    });
+    expect(db.created[1]?.[1]).toBe('Sled hockey');
   });
 });

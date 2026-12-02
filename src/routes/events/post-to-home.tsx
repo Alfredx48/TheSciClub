@@ -1,12 +1,14 @@
 import { House } from 'lucide-react';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { POST_MAX } from '@/lib/chat/post-length';
 import { roomsByCategory, useChatRooms } from '@/lib/chat/rooms';
 import { createTopic } from '@/lib/chat/topics';
 import { describeThrown } from '@/lib/describe-error';
 import { SITE_ORIGIN } from '@/lib/site-origin';
 import type { ClubEvent } from '@/types/domain';
+
+/** A topic's title is at most this long (chat_topics_title_check). */
+const TITLE_MAX = 140;
 
 /** As Home's Ask (routes/home/new.tsx), without loading that screen here. */
 const GENERAL_ROOM = 'general';
@@ -25,8 +27,12 @@ const EVENTS_ROOM_NAME = /^events$/i;
  * that people can RSVP from the home feed").
  *
  * It is a topic like any other, in a room that shows on Home (Events, or
- * General while there is none, unless another is picked): its title the event's name, its first post the
- * organizer's words and the event's link. Home and Chat draw a post that links
+ * General while there is none, unless another is picked): its title the
+ * organizer's own words, or the event's name when they write none, and its
+ * first post the event's link (2026-12-02: "make the note the title of the
+ * post. The event itself already has the event title"; until then the title
+ * was always the event's name, said twice, and the words were in the post,
+ * which Home did not show). Home and Chat draw a post that links
  * the club's own event as the event's card, RSVP and all (club-link-card.tsx),
  * so nothing new is kept in the database and replies, reports and removal work
  * as they do for every post.
@@ -61,10 +67,11 @@ export function PostToHome({ event }: { event: ClubEvent }) {
     // The club's address, as Share uses, so every copy of the app (and the test
     // site) reads it as the event's link and draws its card.
     const link = `${SITE_ORIGIN}/events/${event.id}`;
-    const said = words.trim();
-    const title = event.title.trim().slice(0, 140);
+    // One line, as a title is.
+    const said = words.replace(/\s+/g, ' ').trim();
+    const title = (said || event.title.trim()).slice(0, TITLE_MAX);
     const target = room;
-    createTopic(target.id, title, said ? `${said}\n\n${link}` : link)
+    createTopic(target.id, title, link)
       .then((result) => {
         if (!result.ok) {
           setFailure(result.error);
@@ -113,8 +120,8 @@ export function PostToHome({ event }: { event: ClubEvent }) {
           }}
         >
           <p className="text-[0.8125rem] text-ink2 leading-[1.45]">
-            This makes a post titled “{event.title}” in the room below, in your name. It shows on
-            Home with the event’s card, so members can RSVP from there.
+            This makes a post in the room below, in your name. It shows on Home with the event’s
+            card, so members can RSVP from there.
           </p>
           <label
             htmlFor="post-to-home-words"
@@ -124,8 +131,8 @@ export function PostToHome({ event }: { event: ClubEvent }) {
           </label>
           <textarea
             id="post-to-home-words"
-            rows={3}
-            maxLength={POST_MAX - 200}
+            rows={2}
+            maxLength={TITLE_MAX}
             value={words}
             onChange={(e) => {
               setWords(e.target.value);
@@ -135,7 +142,8 @@ export function PostToHome({ event }: { event: ClubEvent }) {
             className="mt-1.5 w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 py-2.5 text-[1rem] text-ink outline-none focus:border-emphasis"
           />
           <p id="post-to-home-words-hint" className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
-            Shown when someone opens the post. Home shows its title and the event’s card.
+            This becomes the post’s title, above the event’s card. Left empty, the title is “
+            {event.title}”.
           </p>
           {onHome.length > 1 ? (
             <>
