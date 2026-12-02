@@ -38,7 +38,6 @@ import { SignInSection } from '@/routes/me/sign-in-section';
 import { StandingCard } from '@/routes/me/standing';
 import { loadMyStrikes, type MyStrike } from '@/routes/me/standing-api';
 import { MeStats } from '@/routes/me/stats';
-import { TextMessages } from '@/routes/me/text-messages';
 import { loadDetails, type MemberDetails } from '@/routes/profile/details-api';
 import { loadAnswers } from '@/routes/profile/profile-api';
 import { nextStep, profilePercent, stepAction, stepHref } from '@/routes/profile/progress';
@@ -520,23 +519,12 @@ export default function MePage() {
             {/* Two columns on a desktop, each stacking its own cards so a tall
                 one leaves no hole beside it. On a phone the columns dissolve
                 (contents) and the order classes keep Display, Notifications,
-                Text messages, Home Screen, Blocked, Administrators. */}
+                Home Screen, Blocked, Administrators. Texts are on Account,
+                under Phone (the owner, 2026-11-30). */}
             <div className="grid items-start gap-x-6 lg:grid-cols-2">
               <div className="contents lg:block">
                 <div className="order-1 lg:contents [&>section]:mt-4">
                   <DisplaySummary />
-                </div>
-                <div className="order-3 lg:contents">
-                  {userId ? (
-                    <TextMessages
-                      userId={userId}
-                      signInPhone={
-                        signIn.state.status === 'ready'
-                          ? (signIn.state.details.signInPhone?.number ?? null)
-                          : null
-                      }
-                    />
-                  ) : null}
                 </div>
                 <div className="order-4 lg:contents">
                   <InstallSettings />
