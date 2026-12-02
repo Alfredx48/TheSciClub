@@ -31,6 +31,21 @@ push. The Check workflow runs it on every push to `main` and every PR.
 No `Co-Authored-By: Claude` line (or any Claude trailer) in commit
 messages, for everyone working here.
 
+## The repository is public (owner, 2026-12-01)
+
+Anyone can read it, and scrapers do within days. Commit messages, branch
+names, PR text, code comments and committed files must not carry:
+
+- anything that identifies a member or user: names, emails, phone numbers,
+  or details that point to one person. Write "a member", "an organizer".
+- one person's sign-in, account, health or support details
+- business that is not public yet: carrier or vendor registrations,
+  applications, grants, deals, board or legal decisions in progress
+- secrets: keys, tokens, account or project IDs, private URLs
+
+Describe the change itself as fully as before. Who asked and anything
+private goes in a private doc or the session's memory instead.
+
 ## Tests, then staging, then live (owner, 2026-11-10; staging 2026-11-26)
 
 Every change goes `tests` → `staging` → `main`. Never push `main` without
