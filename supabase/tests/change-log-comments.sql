@@ -57,7 +57,7 @@ begin
   end;
 
   -- Zebedee comments on Quillon's change: Quillon is told, in their direct chat, by Zebedee,
-  -- with the change's key and the comment's id in the link.
+  -- with a link that names the comment.
   perform set_config('request.jwt.claim.sub', first_admin::text, true);
   select * into strict written
     from public.admin_comment_on_change('0123456789ab', '  Does this cover the iPad?  ', 'A   change', 'quillon');
@@ -68,10 +68,10 @@ begin
    where t.direct_key = least(first_admin, second_admin)::text || ':' || greatest(first_admin, second_admin)::text;
   select m.body into strict sent from public.chat_messages m
    where m.thread_id = thread and m.author_id = first_admin
-     and m.body like '%&comment=' || written.id::text;
+     and m.body like '%/comment/' || left(written.id::text, 8);
   if sent not like 'Comment on a change in the change log: “A change”%'
      or sent not like '%Does this cover the iPad?%'
-     or sent not like '%https://admin.thesciclub.com/?view=changes&change=0123456789ab&comment=%' then
+     or sent not like '%Read and answer it on the admin site: https://admin.thesciclub.com/comment/' || left(written.id::text, 8) then
     raise exception 'The chat message does not say what, or where: %', sent;
   end if;
 
