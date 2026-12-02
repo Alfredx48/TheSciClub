@@ -4,6 +4,7 @@ import { FLAGS, forgetFlags } from '@/lib/flags';
 import { getSupabase } from '@/lib/supabase';
 import { SmallButton } from '@/routes/admin/controls';
 import { CARD, FIELD, LABEL, Part } from '@/routes/admin/experiments-section';
+import { INJURY_TYPE_TEXT, stateNameFor } from '@/types/domain';
 
 /**
  * Admin → Stats → Rollouts, Surveys and Groups (20261201110000,
@@ -236,20 +237,39 @@ export function RolloutsSection() {
 // ---------------------------------------------------------------------------
 
 type SurveyKind = 'choice' | 'scale' | 'text';
-type Audience = 'all' | 'new' | 'sci' | 'family' | 'professional' | 'mentor' | 'group';
-const AUDIENCES: Record<Exclude<Audience, 'group'>, string> = {
+type Audience =
+  | 'all'
+  | 'new'
+  | 'sci'
+  | 'quad'
+  | 'high_para'
+  | 'low_para'
+  | 'condition'
+  | 'family'
+  | 'professional'
+  | 'mentor'
+  | 'state'
+  | 'group';
+// The level wording is what members chose from (INJURY_TYPE_TEXT).
+const AUDIENCES: Record<Exclude<Audience, 'state' | 'group'>, string> = {
   all: 'Every member',
   new: 'Members who joined in the last 30 days',
   sci: 'People with SCI',
-  family: 'Relatives and spouses',
-  professional: 'Professionals',
+  quad: INJURY_TYPE_TEXT.quad.title,
+  high_para: INJURY_TYPE_TEXT.high_para.title,
+  low_para: INJURY_TYPE_TEXT.low_para.title,
+  condition: INJURY_TYPE_TEXT.condition.title,
+  family: INJURY_TYPE_TEXT.family.title,
+  professional: INJURY_TYPE_TEXT.professional.title,
   mentor: 'Mentors',
 };
 
-function audienceOf(survey: Pick<Survey, 'audience' | 'groupName'>): string {
-  return survey.audience === 'group'
-    ? `The group ${survey.groupName ?? ''}`
-    : AUDIENCES[survey.audience];
+function audienceOf(survey: Pick<Survey, 'audience' | 'groupName' | 'state'>): string {
+  if (survey.audience === 'group') return `The group ${survey.groupName ?? ''}`;
+  if (survey.audience === 'state') {
+    return `Members in ${stateNameFor(survey.state ?? '') ?? survey.state ?? ''}`;
+  }
+  return AUDIENCES[survey.audience];
 }
 
 interface Survey {
@@ -259,6 +279,7 @@ interface Survey {
   choices: string[] | null;
   audience: Audience;
   groupName: string | null;
+  state: string | null;
   anonymous: boolean;
   status: 'running' | 'ended';
   startedAt: string;
@@ -390,6 +411,11 @@ function NewSurvey({ onStarted }: { onStarted: () => void }) {
   const [audience, setAudience] = useState('all');
   const groups = useAdminRead<Compare>('admin_cohorts_compare', 'Could not load your groups.');
   const saved = groups.data?.groups ?? [];
+  // A state is 'state:<code>'.
+  const states = useAdminRead<{ state: string; members: number }[]>(
+    'admin_member_states',
+    'Could not load the states.',
+  ).data;
   const [anonymous, setAnonymous] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -404,9 +430,10 @@ function NewSurvey({ onStarted }: { onStarted: () => void }) {
         p_question: question.trim(),
         p_kind: kind,
         p_choices: kind === 'choice' ? filled : null,
-        p_audience: audience.startsWith('group:') ? 'group' : audience,
+        p_audience: audience.split(':')[0],
         p_anonymous: anonymous,
         p_group: audience.startsWith('group:') ? audience.slice('group:'.length) : null,
+        p_state: audience.startsWith('state:') ? audience.slice('state:'.length) : null,
       },
       'Could not start the survey.',
     );
@@ -464,6 +491,15 @@ function NewSurvey({ onStarted }: { onStarted: () => void }) {
                 {label}
               </option>
             ))}
+            {states?.length ? (
+              <optgroup label="Members in one state">
+                {states.map((st) => (
+                  <option key={st.state} value={`state:${st.state}`}>
+                    {`${stateNameFor(st.state) ?? st.state} (${plural(st.members, 'member')})`}
+                  </option>
+                ))}
+              </optgroup>
+            ) : null}
             {saved.length ? (
               <optgroup label="Your groups (Stats → Groups)">
                 {saved.map((g) => (
