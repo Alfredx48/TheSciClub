@@ -214,6 +214,27 @@ rollback to savepoint anon_backfill;
 reset role;
 
 \echo ''
+\echo '== 10e. the retry asks once about links with no card from 5–10 minutes before, by whole minutes (expect 4, then 1, then 0) =='
+\echo '   At 12:05:30: 11:55:00, 11:59:59, one edited at 11:57 and a post; not 11:54:59, 12:00:00, a card or a removed row.'
+\echo '   At 12:10:02 only the 12:00:00 one, and the hour after asks nothing.'
+insert into public.chat_messages (thread_id, author_id, body, created_at, edited_at, removed_at, link_preview) values
+  ('11111111-8888-0000-0000-000000000001', 'aaaaaaaa-8888-0000-0000-00000000000a', 'retry https://a.co/1', '2020-01-01 11:55:00Z', null, null, null),
+  ('11111111-8888-0000-0000-000000000001', 'aaaaaaaa-8888-0000-0000-00000000000a', 'retry https://a.co/2', '2020-01-01 11:59:59Z', null, null, null),
+  ('11111111-8888-0000-0000-000000000001', 'aaaaaaaa-8888-0000-0000-00000000000a', 'retry https://a.co/3', '2020-01-01 11:40:00Z', '2020-01-01 11:57:00Z', null, null),
+  ('11111111-8888-0000-0000-000000000001', 'aaaaaaaa-8888-0000-0000-00000000000a', 'retry https://a.co/4', '2020-01-01 11:54:59Z', null, null, null),
+  ('11111111-8888-0000-0000-000000000001', 'aaaaaaaa-8888-0000-0000-00000000000a', 'retry https://a.co/5', '2020-01-01 12:00:00Z', null, null, null),
+  ('11111111-8888-0000-0000-000000000001', 'aaaaaaaa-8888-0000-0000-00000000000a', 'retry https://a.co/6', '2020-01-01 11:57:00Z', null, null,
+   jsonb_build_object('url', 'https://a.co/6', 'title', 'Already')),
+  ('11111111-8888-0000-0000-000000000001', 'aaaaaaaa-8888-0000-0000-00000000000a', 'retry https://a.co/7', '2020-01-01 11:57:00Z', null, '2020-01-01 11:58:00Z', null);
+insert into public.chat_posts (topic_id, author_id, body, created_at) values
+  ('22222222-8888-0000-0000-000000000001', 'aaaaaaaa-8888-0000-0000-00000000000a', 'retry https://a.co/8', '2020-01-01 11:58:00Z');
+set local role service_role;
+select public.link_preview_retry('2020-01-01 12:05:30Z') as asked;
+select public.link_preview_retry('2020-01-01 12:10:02Z') as asked;
+select public.link_preview_retry('2020-01-01 13:10:00Z') as asked;
+reset role;
+
+\echo ''
 \echo '== 10d. switched off, it says so rather than asking nothing (expect ERROR: Link previews are switched off: set link_preview_url first.) =='
 delete from vault.secrets where name = 'link_preview_url';
 savepoint switched_off;
