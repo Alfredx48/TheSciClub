@@ -8,6 +8,7 @@ import { describeError } from '@/lib/describe-error';
 import { fetchShareRef, noteShareTap, withRef } from '@/lib/share-refs';
 import { getSupabase } from '@/lib/supabase';
 import { madeWhen, methodLabel } from '@/routes/admin/sign-in-methods';
+import { AdminMemberEmails } from '@/routes/peers/admin-member-emails';
 import {
   firstName,
   ME_TAB_URL,
@@ -497,7 +498,10 @@ export function AdminMemberStory({ memberId, name }: { memberId: string; name: s
           {state.message}
         </p>
       ) : (
-        <StoryCards story={state.story} shareJoin={state.shareJoin} />
+        <>
+          <StoryCards story={state.story} shareJoin={state.shareJoin} />
+          <AdminMemberEmails memberId={memberId} />
+        </>
       )}
     </Section>
   );
