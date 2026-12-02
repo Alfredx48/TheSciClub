@@ -1,11 +1,15 @@
 /** What the invite email says, kept apart from sending so it can be tested. */
 
+import { unsubscribeHeaders } from '../_shared/unsubscribe.ts';
+
 export interface InviteEmail {
   subject: string;
   text: string;
   html: string;
   /** Who it shows as from: "Maya via The SCI Club". */
   senderName: string;
+  /** List-Unsubscribe, for the mail app's own button, when there is a link. */
+  headers?: Record<string, string>;
 }
 
 export interface InviteDetails {
@@ -96,6 +100,8 @@ export function inviteEmail(
   link: string,
   /** The open picture's address (invite-opened, 20261114030000), when there is one. */
   pixel?: string | null,
+  /** The address's one-tap stop page (20261202140000). */
+  unsubscribe?: string | null,
 ): InviteEmail {
   const d: InviteDetails = typeof details === 'string' ? { inviter: details } : details;
   const who = d.inviter.trim() || 'Someone in the club';
@@ -132,6 +138,7 @@ export function inviteEmail(
     link,
     '',
     once,
+    ...(unsubscribe ? [`Unsubscribe: ${unsubscribe}`] : []),
   ].join('\n');
 
   // Tables, not divs, and the button a filled cell: Outlook ignores max-width,
@@ -186,7 +193,7 @@ ${
                 </table>
                 <p style="margin:0 0 8px;font-size:20px;line-height:1.5;color:#111111;">Or open this link:</p>
                 <p style="margin:0 0 28px;font-size:18px;line-height:1.5;word-break:break-all;overflow-wrap:anywhere;"><a href="${href}" style="color:#0b3d91;">${href}</a></p>
-                <p style="margin:0;font-size:18px;line-height:1.5;color:#333333;">${once}</p>
+                <p style="margin:0;font-size:18px;line-height:1.5;color:#333333;">${once}${unsubscribe ? ` <a href="${escapeHtml(unsubscribe)}" style="color:#333333;">Unsubscribe</a>` : ''}</p>
               </td>
             </tr>
           </table>
@@ -196,7 +203,13 @@ ${
   </body>
 </html>
 `;
-  return { subject, text, html, senderName };
+  return {
+    subject,
+    text,
+    html,
+    senderName,
+    ...(unsubscribe ? { headers: unsubscribeHeaders(unsubscribe) } : {}),
+  };
 }
 
 /** `"Maya via The SCI Club" <invites@thesciclub.com>`, from the configured sender. */

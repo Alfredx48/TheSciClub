@@ -6,6 +6,7 @@
  */
 
 import { eventChangePhrase } from '../_shared/event-change.ts';
+import { stopUrl, unsubscribeHeaders } from '../_shared/unsubscribe.ts';
 
 export interface DueChange {
   email: string;
@@ -22,6 +23,8 @@ export interface DueChange {
   cancelled: boolean;
   /** How many dates of a repeating event it was. */
   dates: number;
+  /** Their address's one-tap stop (20261202140000). */
+  stop_id: string;
 }
 
 export interface ChangeEmail {
@@ -29,6 +32,8 @@ export interface ChangeEmail {
   subject: string;
   text: string;
   html: string;
+  /** List-Unsubscribe, for the mail app's own button. */
+  headers: Record<string, string>;
 }
 
 function escapeHtml(text: string): string {
@@ -49,6 +54,7 @@ export function eventChangeEmail(due: DueChange, site: string): ChangeEmail {
   const hello = first ? `Hi ${first},` : 'Hi,';
   const link = due.url ? `${site}${due.url}` : null;
   const many = due.dates > 1;
+  const stop = stopUrl(site, due.stop_id);
 
   const news = due.cancelled
     ? many
@@ -73,6 +79,7 @@ export function eventChangeEmail(due: DueChange, site: string): ChangeEmail {
     ...(link ? ['', `See the event: ${link}`] : []),
     '',
     why,
+    `Unsubscribe: ${stop}`,
     '',
     'The SCI Club',
   ].join('\n');
@@ -81,7 +88,7 @@ export function eventChangeEmail(due: DueChange, site: string): ChangeEmail {
 <p>${escapeHtml(news)}</p>
 ${now ? `<p>${escapeHtml(now).replace('\n', '<br>')}</p>\n` : ''}${
   link ? `<p><a href="${escapeHtml(link)}">See the event</a></p>\n` : ''
-}<p style="color:#6b7280;font-size:13px">${escapeHtml(why)}</p>
+}<p style="color:#6b7280;font-size:13px">${escapeHtml(why)} <a href="${escapeHtml(stop)}">Unsubscribe</a></p>
 <p>The SCI Club</p>`;
 
   return {
@@ -89,5 +96,6 @@ ${now ? `<p>${escapeHtml(now).replace('\n', '<br>')}</p>\n` : ''}${
     subject: `${due.cancelled ? 'Cancelled' : 'Changed'}: ${due.title}`,
     text,
     html,
+    headers: unsubscribeHeaders(stop),
   };
 }

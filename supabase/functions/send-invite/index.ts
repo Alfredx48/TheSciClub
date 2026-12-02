@@ -169,10 +169,24 @@ const deps: Deps = {
         subject: email.subject,
         text: email.text,
         html: email.html,
+        ...(email.headers ? { headers: email.headers } : {}),
       }),
     });
     if (!response.ok) console.error('send-invite: Resend refused', response.status);
     return response.ok;
+  },
+  async emailStop(email) {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/email_stop_for`, {
+      method: 'POST',
+      headers: serviceHeaders,
+      body: JSON.stringify({ p_email: email }),
+    });
+    if (!response.ok) {
+      console.error('send-invite: email_stop_for failed', response.status);
+      return null;
+    }
+    const row = ((await response.json()) as { id: string; stopped: boolean }[])[0];
+    return row ? { id: row.id, stopped: row.stopped } : null;
   },
   now: () => new Date(),
   newToken() {

@@ -1,5 +1,7 @@
 /** The administrators' email (20261201140000): Monday's numbers, and any alerts. */
 
+import { memberUnsubscribeText, settingsUrl } from '../_shared/unsubscribe.ts';
+
 export interface WeekCounts {
   accounts: number;
   members: number;
@@ -44,7 +46,10 @@ function weekLabel(iso: string): string {
 }
 
 /** Null when there is nothing to send today. */
-export function digestEmail(due: Due): { subject: string; text: string } | null {
+export function digestEmail(
+  due: Due,
+  site = 'https://thesciclub.com',
+): { subject: string; text: string } | null {
   if (!due.digest && due.alerts.length === 0) return null;
   const lines: string[] = [];
   if (due.alerts.length) {
@@ -57,9 +62,7 @@ export function digestEmail(due: Due): { subject: string; text: string } | null 
     }
     lines.push('');
   }
-  lines.push(
-    'More in Admin → Stats. To stop these emails, turn them off at the bottom of Stats → Overview.',
-  );
+  lines.push('More in Admin → Stats.', memberUnsubscribeText(settingsUrl(site)));
   const subject = due.digest
     ? `The club last week: ${due.last.active} active members (${change(due.last.active, due.before.active)})`
     : `The club needs a look: ${due.alerts[0]?.text ?? ''}`;

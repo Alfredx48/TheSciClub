@@ -270,7 +270,7 @@ async function emailReminders(secret: string, key: unknown): Promise<number> {
   const due = (await dueResponse.json()) as DueEmail[];
   let emailed = 0;
   for (const row of due) {
-    const message = reminderEmail(row);
+    const message = reminderEmail(row, SITE);
     try {
       const sendResponse = await fetch('https://api.resend.com/emails', {
         method: 'POST',
@@ -410,6 +410,7 @@ async function emailInvites(secret: string, key: unknown): Promise<number> {
           subject: message.subject,
           text: message.text,
           html: message.html,
+          headers: message.headers,
         }),
       });
       if (sendResponse.ok) emailed++;

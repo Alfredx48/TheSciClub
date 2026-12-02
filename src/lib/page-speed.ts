@@ -69,6 +69,7 @@ const SCREENS = [
   '/reset-password',
   '/share',
   '/stats',
+  '/stop/:id',
   '/terms',
   '/text-messages',
 ];

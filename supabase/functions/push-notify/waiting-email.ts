@@ -8,6 +8,8 @@
  * src/lib/notifications.ts) for these kinds.
  */
 
+import { memberUnsubscribeText, settingsUrl, unsubscribeHeaders } from '../_shared/unsubscribe.ts';
+
 export interface WaitingItem {
   kind: string;
   count: number;
@@ -30,6 +32,8 @@ export interface WaitingEmail {
   subject: string;
   text: string;
   html: string;
+  /** List-Unsubscribe, for the mail app's own button. */
+  headers: Record<string, string>;
 }
 
 export function waitingSentence(item: WaitingItem): string {
@@ -95,6 +99,7 @@ export function waitingEmail(due: DueWaiting, site: string, now: Date = new Date
     ? 'This is waiting for you in The SCI Club:'
     : `These ${lines.length} things are waiting for you in The SCI Club:`;
   const notifications = `${site}/notifications`;
+  const settings = settingsUrl(site);
   const text = [
     hello,
     '',
@@ -105,6 +110,7 @@ export function waitingEmail(due: DueWaiting, site: string, now: Date = new Date
     `They stay at the top of your notifications until they're done: ${notifications}`,
     '',
     'You get this when something has waited a day for you. Each one is emailed about once.',
+    memberUnsubscribeText(settings),
     '',
     'The SCI Club',
   ].join('\n');
@@ -119,10 +125,10 @@ ${lines
   .join('\n')}
 </ul>
 <p>They stay at the top of your <a href="${escapeHtml(notifications)}">notifications</a> until they're done.</p>
-<p style="color:#6b7280;font-size:13px">You get this when something has waited a day for you. Each one is emailed about once.</p>
+<p style="color:#6b7280;font-size:13px">You get this when something has waited a day for you. Each one is emailed about once. <a href="${escapeHtml(settings)}">Unsubscribe</a>, or choose which emails you get.</p>
 <p>The SCI Club</p>`;
   const subject = one
     ? `Waiting for you: ${lines[0]?.sentence ?? ''}`
     : `${lines.length} things are waiting for you in The SCI Club`;
-  return { to: due.email, subject, text, html };
+  return { to: due.email, subject, text, html, headers: unsubscribeHeaders(settings) };
 }
