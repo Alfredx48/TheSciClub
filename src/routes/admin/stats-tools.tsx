@@ -236,12 +236,29 @@ export function RolloutsSection() {
 // ---------------------------------------------------------------------------
 
 type SurveyKind = 'choice' | 'scale' | 'text';
+type Audience = 'all' | 'new' | 'sci' | 'family' | 'professional' | 'mentor' | 'group';
+const AUDIENCES: Record<Exclude<Audience, 'group'>, string> = {
+  all: 'Every member',
+  new: 'Members who joined in the last 30 days',
+  sci: 'People with SCI',
+  family: 'Relatives and spouses',
+  professional: 'Professionals',
+  mentor: 'Mentors',
+};
+
+function audienceOf(survey: Pick<Survey, 'audience' | 'groupName'>): string {
+  return survey.audience === 'group'
+    ? `The group ${survey.groupName ?? ''}`
+    : AUDIENCES[survey.audience];
+}
+
 interface Survey {
   id: string;
   question: string;
   kind: SurveyKind;
   choices: string[] | null;
-  audience: 'all' | 'new';
+  audience: Audience;
+  groupName: string | null;
   anonymous: boolean;
   status: 'running' | 'ended';
   startedAt: string;
@@ -273,7 +290,7 @@ function SurveyCard({ survey, onChanged }: { survey: Survey; onChanged: () => vo
     <article className={`${CARD} mt-2.5 px-3.5 py-3`} aria-label={survey.question}>
       <h4 className="font-bold text-[0.9375rem] text-ink leading-[1.35]">{survey.question}</h4>
       <p className="mt-0.5 text-[0.75rem] text-grey leading-[1.45]">
-        {`${KINDS[survey.kind]}. ${survey.audience === 'new' ? 'Members who joined in the last 30 days' : 'Every member'}. ${survey.anonymous ? 'Anonymous' : 'Named'}. `}
+        {`${KINDS[survey.kind]}. ${audienceOf(survey)}. ${survey.anonymous ? 'Anonymous' : 'Named'}. `}
         {running
           ? `Asking since ${dateOf(survey.startedAt)}.`
           : `Asked ${dateOf(survey.startedAt)} to ${dateOf(survey.endedAt ?? survey.startedAt)}.`}
@@ -369,7 +386,10 @@ function NewSurvey({ onStarted }: { onStarted: () => void }) {
   const [question, setQuestion] = useState('');
   const [kind, setKind] = useState<SurveyKind>('choice');
   const [choices, setChoices] = useState(['', '']);
-  const [audience, setAudience] = useState<'all' | 'new'>('all');
+  // A saved group is 'group:<id>'.
+  const [audience, setAudience] = useState('all');
+  const groups = useAdminRead<Compare>('admin_cohorts_compare', 'Could not load your groups.');
+  const saved = groups.data?.groups ?? [];
   const [anonymous, setAnonymous] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -384,8 +404,9 @@ function NewSurvey({ onStarted }: { onStarted: () => void }) {
         p_question: question.trim(),
         p_kind: kind,
         p_choices: kind === 'choice' ? filled : null,
-        p_audience: audience,
+        p_audience: audience.startsWith('group:') ? 'group' : audience,
         p_anonymous: anonymous,
+        p_group: audience.startsWith('group:') ? audience.slice('group:'.length) : null,
       },
       'Could not start the survey.',
     );
@@ -435,11 +456,23 @@ function NewSurvey({ onStarted }: { onStarted: () => void }) {
             className={FIELD}
             value={audience}
             onChange={(e) => {
-              setAudience(e.target.value as 'all' | 'new');
+              setAudience(e.target.value);
             }}
           >
-            <option value="all">Every member</option>
-            <option value="new">Members who joined in the last 30 days</option>
+            {Object.entries(AUDIENCES).map(([value, label]) => (
+              <option key={value} value={value}>
+                {label}
+              </option>
+            ))}
+            {saved.length ? (
+              <optgroup label="Your groups (Stats → Groups)">
+                {saved.map((g) => (
+                  <option key={g.id} value={`group:${g.id}`}>
+                    {g.name}
+                  </option>
+                ))}
+              </optgroup>
+            ) : null}
           </select>
         </label>
       </div>
