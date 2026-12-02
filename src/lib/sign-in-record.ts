@@ -25,7 +25,7 @@ const HINT = 'club:sign-in-hint';
 export const HINT_LIFE_MS = 15 * 60_000;
 
 export interface SignInHint {
-  provider?: 'google' | 'apple';
+  provider?: 'google' | 'apple' | 'phone';
   homeScreen?: boolean;
 }
 
@@ -45,7 +45,7 @@ function readHint(now: number): SignInHint | null {
       | null;
     if (typeof value?.at !== 'number' || now - value.at > HINT_LIFE_MS) return null;
     const homeScreen = value.homeScreen === true;
-    return value.provider === 'google' || value.provider === 'apple'
+    return value.provider === 'google' || value.provider === 'apple' || value.provider === 'phone'
       ? { provider: value.provider, homeScreen }
       : { homeScreen };
   } catch {
@@ -105,7 +105,8 @@ export function watchSignIns(client: SupabaseClient): void {
   client.auth.onAuthStateChange((event, session) => {
     if (!session || (event !== 'SIGNED_IN' && event !== 'INITIAL_SESSION')) return;
     noteSignedInHere();
-    rememberWayIn(wayInOf(session, readHint(Date.now())?.provider ?? null));
+    const provider = readHint(Date.now())?.provider;
+    rememberWayIn(wayInOf(session, provider === 'phone' ? null : (provider ?? null)));
     // The iPhone app tells the club it is here, once a launch, so the website's
     // nudge offers Open in the app only to members who have it (20261115130000).
     if (isNative() && !notedInApp) {

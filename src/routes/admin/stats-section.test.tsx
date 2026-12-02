@@ -377,6 +377,7 @@ describe('Admin → Stats', () => {
       'Email and password',
       'Google',
       'Apple',
+      'Phone number',
       'One-time link',
     ]);
     expect(rows[1]).toHaveTextContent('2 people3 sign-ins');
@@ -428,19 +429,24 @@ describe('Admin → Stats', () => {
     expect(cy).not.toHaveTextContent('Can also');
   });
 
-  // Phone signs nobody in now: an account with nothing else says so, and no
-  // phone is named anywhere.
-  it('says when an account has no way to sign in', async () => {
+  // The owner, 2026-12-01: Izzy joined with a texted code and read "no way to sign in now".
+  it('names a phone number as a way in, and says when an account has none', async () => {
     api.methods = {
       ...METHODS,
-      accounts: [account({ id: 'fay', name: 'Fay Old', signedUpWith: null, methods: [] })],
+      accounts: [
+        account({ id: 'izzy', name: 'Izzy', signedUpWith: 'phone', methods: ['phone'] }),
+        account({ id: 'fay', name: 'Fay Old', signedUpWith: null, methods: [] }),
+      ],
     };
     renderStats('sign-in');
     await userEvent.click(await screen.findByRole('button', { name: 'Who signed in how' }));
-    const fay = screen.getByText('Fay Old').closest('li');
-    expect(fay).toHaveTextContent('Made on Sep 1, 2026, with no way to sign in now.');
-    expect(fay).not.toHaveTextContent(/phone/i);
-    expect(screen.getByRole('list', { name: 'Signed up with' })).not.toHaveTextContent(/phone/i);
+    expect(screen.getByText('Izzy').closest('li')).toHaveTextContent(
+      'Signed up with a phone number on Sep 1, 2026.',
+    );
+    expect(screen.getByText('Fay Old').closest('li')).toHaveTextContent(
+      'Made on Sep 1, 2026, with no way to sign in now.',
+    );
+    expect(screen.getByRole('list', { name: 'Signed up with' })).toHaveTextContent('Phone number');
   });
 
   it('keeps the rest of Stats when how members sign in cannot be read', async () => {

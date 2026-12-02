@@ -85,22 +85,23 @@ const LABELS: Record<string, string> = {
   link: 'One-time link',
   oauth: 'Google or Apple',
   passkey: 'Passkey',
+  phone: 'Phone number',
 };
 
 export function methodLabel(method: SignInMethod | null): string {
   return method ? (LABELS[method] ?? method) : 'Unknown';
 }
 
-const PHRASES: Record<string, string> = { link: 'a one-time link' };
+const PHRASES: Record<string, string> = { link: 'a one-time link', phone: 'a phone number' };
 
 /** In a sentence: "signed in with a one-time link". */
 export function methodPhrase(method: SignInMethod | null): string {
   return (method ? PHRASES[method] : undefined) ?? methodLabel(method);
 }
 
-const ORDER = ['email', 'google', 'apple'];
+const ORDER = ['email', 'google', 'apple', 'phone'];
 
-/** Today's three always, with nothing as 0; then any other, a link last. */
+/** Today's four always, with nothing as 0; then any other, a link last. */
 export function methodOrder(present: SignInMethod[]): SignInMethod[] {
   const others = present
     .filter((m) => !ORDER.includes(m) && m !== 'link')
