@@ -167,6 +167,31 @@ select (c -> 'numbers' ->> 'members')::int as relatives,
        (public.admin_cohorts_compare() -> 'everybody' ->> 'members')::int >= 104 as everybody
   from jsonb_array_elements(public.admin_cohorts_compare() -> 'groups') c
  where c ->> 'name' = 'Relatives';
+\echo '   expect: a survey for the saved group Relatives and one for mentors: F is asked the group one,'
+\echo '           M and N neither (null null), and the listing names the group'
+set local role postgres;
+select id as relatives_id from public.admin_cohorts where name = 'Relatives' \gset
+set local role authenticated;
+select public.admin_survey_start('Relatives only?', 'scale', null, 'group', false, :'relatives_id') is not null as group_survey;
+select public.admin_survey_start('Mentors only?', 'scale', null, 'mentor', false) is not null as mentor_survey;
+select s ->> 'groupName' as group_name from jsonb_array_elements(public.admin_surveys()) s
+ where s ->> 'question' = 'Relatives only?';
+set local role postgres;
+set local request.jwt.claims = '{"sub":"dddddddd-f1f1-0000-0000-00000000000d","role":"authenticated"}';
+set local role authenticated;
+select public.survey_dismiss((public.my_survey() ->> 'id')::uuid);
+select public.my_survey() ->> 'question' as f_asked;
+set local role postgres;
+set local request.jwt.claims = '{"sub":"aaaaaaaa-f1f1-0000-0000-00000000000a","role":"authenticated"}';
+set local role authenticated;
+select public.my_survey() ->> 'question' as m_asked;
+set local role postgres;
+set local request.jwt.claims = '{"sub":"bbbbbbbb-f1f1-0000-0000-00000000000b","role":"authenticated"}';
+set local role authenticated;
+select public.my_survey() ->> 'question' as n_asked;
+set local role postgres;
+set local request.jwt.claims = '{"sub":"ffffffff-f1f1-0000-0000-00000000000f","role":"authenticated"}';
+set local role authenticated;
 
 \echo ''
 \echo '== 5. lifecycle: M active last week and this, F only last week, N new this week =='
