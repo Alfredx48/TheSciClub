@@ -36,7 +36,8 @@ export const LABEL_LENGTH = 48;
 
 export type Piece = { kind: 'text'; text: string } | { kind: 'link'; href: string; label: string };
 
-const CANDIDATE = /\b(?:https?:\/\/|www\.)[^\s<>"]+/gi;
+// Stops at [ and ]: the post editor saves a pasted link as [url](url).
+const CANDIDATE = /\b(?:https?:\/\/|www\.)[^\s<>"[\]]+/gi;
 
 /** Web endings a bare address must end in. Not `it`, `me` or `in`: "got.it". */
 const ENDINGS =

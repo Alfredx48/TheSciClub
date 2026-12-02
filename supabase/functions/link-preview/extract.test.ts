@@ -24,6 +24,16 @@ describe('firstLink', () => {
     const drawn = findLinks(body).flatMap((piece) => (piece.kind === 'link' ? [piece.href] : []));
     expect(firstLink(body)).toBe(drawn[0] ?? null);
   });
+
+  // The post editor saves a pasted link as [url](url); read whole, it was
+  // fetched as "url](url)" and got no card (2026-12-02).
+  it('reads the address out of a Markdown link whose text is the address', () => {
+    const body = 'a tool ([https://a.co/d/05evTSLO](https://a.co/d/05evTSLO) if anyone';
+    expect(firstLink(body)).toBe('https://a.co/d/05evTSLO');
+    expect(findLinks(body)).toContainEqual(
+      expect.objectContaining({ kind: 'link', href: 'https://a.co/d/05evTSLO' }),
+    );
+  });
 });
 
 describe('youtubeId', () => {

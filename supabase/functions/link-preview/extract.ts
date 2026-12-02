@@ -10,7 +10,8 @@
 // link: a preview must never be for an address the message does not show as
 // one. Copied rather than imported because an Edge Function is deployed from
 // its own folder; extract.test.ts holds the two together.
-const CANDIDATE = /\b(?:https?:\/\/|www\.)[^\s<>"]+/gi;
+// Stops at [ and ]: the post editor saves a pasted link as [url](url).
+const CANDIDATE = /\b(?:https?:\/\/|www\.)[^\s<>"[\]]+/gi;
 const TRAILING = /[.,;:!?'"’”)\]}>]$/;
 
 function trimEnd(candidate: string): string {
