@@ -279,8 +279,8 @@ export default function TermsPage() {
           <li>
             <b>Only if you say yes.</b> You ask for texts by giving a mobile number and ticking the
             box yourself, either while joining, on the optional phone-number step, or later on Me →
-            Settings → Text messages. Saying yes is not required to be a member, and the club never
-            texts a number you did not give for texts
+            Account → Phone → Texts from the club. Saying yes is not required to be a member, and
+            the club never texts a number you did not give for texts
             {byText ? ', apart from the sign-in codes you ask for yourself' : ''}.
           </li>
           <li>
@@ -291,7 +291,7 @@ export default function TermsPage() {
           </li>
           <li>
             <b>Stopping:</b> reply STOP to any text to stop them at once, and you will get one text
-            saying so. You can also turn texts off on Me → Settings. To start again, reply START or
+            saying so. You can also turn texts off on Me → Account. To start again, reply START or
             say yes on Me again.
           </li>
           <li>
