@@ -44,6 +44,27 @@ export function toClubLink(href: string): ClubLink | null {
   return null;
 }
 
+/**
+ * The words of a post beside its link to the club's own event or topic, which is drawn as a
+ * card: what somebody wrote when they posted an event on Home ("Who it is for, what to
+ * bring…"), without the address the card stands for. Null when the link is all there is.
+ */
+export function wordsBesideClubLink(
+  text: string | null | undefined,
+  link: ClubLink,
+): string | null {
+  if (!text) return null;
+  const words = text
+    .replace(/https?:\/\/[^\s<>"]+/gi, (address) => {
+      const found = toClubLink(address.replace(/[.,;:!?)\]]+$/, ''));
+      return found?.kind === link.kind && found.href === link.href ? '' : address;
+    })
+    .replace(/[ \t]+\n/g, '\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+  return words === '' ? null : words;
+}
+
 /** The first link in the words that is the club's own event or topic. */
 export function firstClubLink(text: string | null | undefined): ClubLink | null {
   if (!text) return null;
