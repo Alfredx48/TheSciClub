@@ -13,6 +13,7 @@ import { describeThrown } from '@/lib/describe-error';
 import { inviteListToEvent } from '@/lib/event-invite';
 import { type ReadSheet, SHEET_LIMIT } from '@/lib/invite-sheet';
 import type { ClubEvent } from '@/types/domain';
+import { greetingName } from '../../../supabase/functions/_shared/event-invite-email';
 import { eventWhen, inviteEmail } from '../../../supabase/functions/send-invite/compose';
 
 /**
@@ -63,7 +64,8 @@ export function EventInviteList({ event, onSent }: { event: ClubEvent; onSent?: 
       inviteEmail(
         {
           inviter: account.displayName ?? 'You',
-          name: people[0]?.name ?? null,
+          // As the email itself greets them: by first name.
+          name: greetingName(people[0]?.name),
           message: message.trim() || null,
           event: {
             title: event.title,
