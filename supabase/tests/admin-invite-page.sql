@@ -323,6 +323,39 @@ begin
     'one account lookup per row of the page');
 end $$;
 
+
+-- Search (20261202200000): by address, by the invite's name, by a number
+-- however it is typed, by the joined member's name; total counts the matches.
+update public.invites set invitee_name = 'Nicola Searchable' where email = 'invited-42@page.test';
+update public.members set invite_id = (select id from public.invites where email = 'invited-43@page.test')
+ where id = 'aaaaaaaa-1303-0000-0000-000000000002';
+do $$
+declare
+  n bigint;
+  total_n bigint;
+  holder uuid;
+begin
+  perform pg_temp.as_member('aaaaaaaa-1303-0000-0000-000000000001');
+  set local role authenticated;
+  select count(*), max(p.total) into n, total_n from public.admin_invite_page('listed', 50, 0, 'INVITED-1@PAGE') p;
+  perform pg_temp.check_true(n = 1 and total_n = 1, 'search by address, any case');
+  select count(*) into n from public.admin_invite_page('listed', 50, 0, 'searchable')
+   where email = 'invited-42@page.test';
+  perform pg_temp.check_true(n = 1, 'search by the invite''s name');
+  select count(*) into n from public.admin_invite_page('listed', 50, 0, '408-555-1303');
+  perform pg_temp.check_true(n = 1, 'search by a number typed differently');
+  select p.held_by_id into holder from public.admin_invite_page('listed', 50, 0, 'page peer') p where p.held_by_id is not null limit 1;
+  perform pg_temp.check_true(holder = 'aaaaaaaa-1303-0000-0000-000000000002',
+    'search by the joined member''s name, with their id');
+  select count(*) into n from public.admin_invite_page('listed', 50, 0, '%');
+  perform pg_temp.check_true(n = 0, 'a % is a character, not a wildcard');
+  select count(*) into n from public.admin_invite_page('withdrawn', 50, 0, 'w-cycles');
+  perform pg_temp.check_true(n = 1, 'search the withdrawn too');
+  select count(*) into n from public.admin_invite_page('listed', 50, 0, '  ');
+  perform pg_temp.check_true(n = 50, 'blank search is every row');
+  reset role;
+end $$;
+
 \echo ''
 \echo 'PASS: admin invites a page at a time'
 rollback;

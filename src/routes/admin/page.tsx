@@ -156,6 +156,9 @@ export default function AdminPage() {
   const [pendingCount, setPendingCount] = useState(0);
   const [tally, setTally] = useState<TallyRow[]>([]);
   const [moreInvites, setMoreInvites] = useState<InvitePart | null>(null);
+  // Searching the invites by name, number or email (the owner, 2026-12-02).
+  const [inviteSearch, setInviteSearch] = useState('');
+  const [inviteAsked, setInviteAsked] = useState('');
   const sideBySide = useSideBySide();
   const [blocked, setBlocked] = useState<BlockedEmail[]>([]);
   const [organizationRevision, setOrganizationRevision] = useState(0);
@@ -228,8 +231,12 @@ export default function AdminPage() {
 
   // How many of each invite list are drawn, so a reload reads the same rows.
   const invitesShown = useRef<Record<InvitePart, number>>({ listed: 0, withdrawn: 0 });
+  // The invite search now, so an answer to an older one is dropped.
+  const invitesAsk = useRef('');
   const readInvites = useCallback(async (part: InvitePart, limit: number) => {
-    const result = await fetchInvitePage({ part, limit });
+    const search = invitesAsk.current;
+    const result = await fetchInvitePage({ part, limit, search });
+    if (invitesAsk.current !== search) return null;
     if (!result.ok) return result.error;
     invitesShown.current[part] = result.rows.length;
     if (part === 'listed') {
@@ -302,6 +309,32 @@ export default function AdminPage() {
     };
   }, [search]);
 
+  useEffect(() => {
+    const wait = setTimeout(() => {
+      setInviteAsked(inviteSearch.trim());
+    }, 250);
+    return () => {
+      clearTimeout(wait);
+    };
+  }, [inviteSearch]);
+
+  // A new invite search reads the first page of both lists again.
+  const askingInvites = useRef(false);
+  useEffect(() => {
+    invitesAsk.current = inviteAsked;
+    if (!askingInvites.current) {
+      askingInvites.current = true;
+      return;
+    }
+    void Promise.all([
+      readInvites('listed', INVITE_PAGE),
+      readInvites('withdrawn', INVITE_PAGE),
+    ]).then(([listedError, withdrawnError]) => {
+      const failure = listedError ?? withdrawnError;
+      if (failure) setError(failure);
+    });
+  }, [inviteAsked, readInvites]);
+
   // A new question reads the first page again; the first one is load's.
   const asking = useRef(false);
   useEffect(() => {
@@ -354,9 +387,11 @@ export default function AdminPage() {
 
   function showMoreInvites(part: InvitePart) {
     const drawn = part === 'listed' ? listed : withdrawn;
+    const search = invitesAsk.current;
     setMoreInvites(part);
-    fetchInvitePage({ part, offset: drawn.length })
+    fetchInvitePage({ part, offset: drawn.length, search })
       .then((result) => {
+        if (invitesAsk.current !== search) return;
         if (!result.ok) {
           setError(result.error);
           return;
@@ -734,6 +769,41 @@ export default function AdminPage() {
                   >
                     <InviteTrackingSection />
                   </Section>
+                  <div className="mt-4 mb-1">
+                    <label
+                      htmlFor="admin-invite-search"
+                      className="block font-bold text-[0.8125rem] text-ink"
+                    >
+                      Search invites
+                    </label>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                      <input
+                        id="admin-invite-search"
+                        type="search"
+                        value={inviteSearch}
+                        onChange={(event) => {
+                          setInviteSearch(event.target.value);
+                        }}
+                        placeholder="Name, phone number or email"
+                        className="min-h-[44px] min-w-0 flex-1 basis-[14rem] rounded-[10px] border border-line bg-canvas px-3 text-[0.875rem] text-ink outline-none focus:border-emphasis"
+                      />
+                      {inviteSearch ? (
+                        <SmallButton
+                          onClick={() => {
+                            setInviteSearch('');
+                          }}
+                        >
+                          Clear search
+                        </SmallButton>
+                      ) : null}
+                    </div>
+                    {inviteAsked ? (
+                      <p role="status" className="mt-2 text-[0.8125rem] text-grey">
+                        {listedTotal} on the list
+                        {withdrawnTotal > 0 ? `, ${withdrawnTotal} withdrawn` : ''} match
+                      </p>
+                    ) : null}
+                  </div>
                   <Section
                     title="The list"
                     subtitle="An invite nobody has used can be taken off the list, or its link sent again."
@@ -760,7 +830,9 @@ export default function AdminPage() {
                     ))}
                     {listed.length === 0 ? (
                       <p className="py-6 text-center text-[0.8125rem] text-grey">
-                        Nobody is on the list yet.
+                        {inviteAsked
+                          ? 'No invites on the list match your search.'
+                          : 'Nobody is on the list yet.'}
                       </p>
                     ) : null}
                   </Section>
@@ -1173,7 +1245,17 @@ function Row({
           was there for. */}
       <span className="min-w-0 flex-1 basis-[13rem]">
         <span className="block font-extrabold font-head text-[0.90625rem]">
-          {member.displayName}
+          {/* Their profile (the owner, 2026-12-02). A directory row has none to open. */}
+          {member.isSeed ? (
+            member.displayName
+          ) : (
+            <Link
+              to={`/peers/${member.id}`}
+              className="text-ink underline decoration-line underline-offset-2 hover:decoration-emphasis"
+            >
+              {member.displayName}
+            </Link>
+          )}
           {!member.isAdmin ? (
             <span className="ml-2 text-[0.75rem] text-grey">
               {member.type === 'organization'
@@ -1902,6 +1984,23 @@ function PanelButton({
   );
 }
 
+/** inviteState, with the member's name a link to their profile. */
+function InviteStateText({ invite }: { invite: AdminInvite }) {
+  const state = inviteState(invite);
+  const name = invite.heldBy;
+  const at = name && invite.heldById ? state.indexOf(name) : -1;
+  if (!name || at < 0) return <>{state}</>;
+  return (
+    <>
+      {state.slice(0, at)}
+      <Link to={`/peers/${invite.heldById}`} className="underline underline-offset-2">
+        {name}
+      </Link>
+      {state.slice(at + name.length)}
+    </>
+  );
+}
+
 function InviteRow({
   invite,
   times = 1,
@@ -1953,7 +2052,7 @@ function InviteRow({
               invite.status === 'pending' && invite.hasAccount === true && 'font-bold text-gold-dp',
             )}
           >
-            {inviteState(invite)}
+            <InviteStateText invite={invite} />
           </span>
           {delivery ? ` · ${delivery}` : ''}
           {invite.note ? ` · ${invite.note}` : ''}

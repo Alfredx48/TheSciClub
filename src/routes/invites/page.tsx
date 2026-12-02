@@ -21,7 +21,9 @@ import {
   canWithdraw,
   createMyInvite,
   fetchMyInvites,
+  findListedInvite,
   inviteState,
+  type ListedInvite,
   MENTOR_ALLOWANCE,
   type MentorInvite,
   resendMyInvite,
@@ -123,6 +125,13 @@ export default function InvitesPage() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // An address already on the list, with the invite behind it when this
+  // member may see it, so its link can be sent again (the owner, 2026-12-02).
+  const [already, setAlready] = useState<{
+    email: string;
+    invite: ListedInvite | null;
+    requestId: string | null;
+  } | null>(null);
 
   const load = useCallback(async () => {
     const [result, asked] = await Promise.all([fetchMyInvites(), fetchMyInviteRequests()]);
@@ -175,9 +184,14 @@ export default function InvitesPage() {
    * and an async handler's rejection there goes unhandled — so a dropped
    * connection would leave a row spinning with no error shown.
    */
-  function act(id: string, run: () => Promise<{ ok: boolean; error?: string }>) {
+  function act(
+    id: string,
+    run: () => Promise<{ ok: boolean; error?: string }>,
+    keepAlready = false,
+  ) {
     setBusyId(id);
     setNotice(null);
+    if (!keepAlready) setAlready(null);
     run()
       .then(async (result) => {
         if (!result.ok) {
@@ -193,6 +207,43 @@ export default function InvitesPage() {
       .finally(() => {
         setBusyId(null);
       });
+  }
+
+  /** In place of "already on the club's list": what is there, and Resend. */
+  async function offerResend(email: string, requestId: string | null) {
+    const invite = await findListedInvite(email, isAdmin);
+    setAlready({ email, invite, requestId });
+    return { ok: true };
+  }
+
+  function resendExisting() {
+    if (!already?.invite) return;
+    const { email, invite, requestId } = already;
+    act(
+      invite.id,
+      async () => {
+        const sent = await resendMyInvite(invite.id);
+        if (!sent.ok) return sent;
+        if (requestId) {
+          const answered = await answerInviteRequest(requestId, 'invited');
+          if (!answered.ok) return answered;
+        }
+        if (email === emailTyped()) {
+          setEmail('');
+          setName('');
+          setNote('');
+          setMessage('');
+        }
+        setAlready(null);
+        setNotice(`A new link is on its way to ${email}. The old link no longer works.`);
+        return sent;
+      },
+      true,
+    );
+  }
+
+  function emailTyped() {
+    return email.trim().toLowerCase();
   }
 
   function add() {
@@ -216,6 +267,7 @@ export default function InvitesPage() {
               ? { organizationId }
               : {}),
       });
+      if (result.duplicate) return offerResend(address, null);
       if (result.ok) {
         setEmail('');
         setName('');
@@ -242,6 +294,7 @@ export default function InvitesPage() {
         ...(permissions.unlimited ? { unlimited: true } : {}),
         organizationId: invitingFor[request.id] ?? request.organizationId,
       });
+      if (result.duplicate) return offerResend(request.email, request.id);
       if (!result.ok) return result;
       const answered = await answerInviteRequest(request.id, 'invited');
       setNotice(result.sendError ?? `The link is on its way to ${request.email}.`);
@@ -279,6 +332,26 @@ export default function InvitesPage() {
             >
               {error}
             </p>
+          ) : null}
+
+          {already ? (
+            <AlreadyListed
+              email={already.email}
+              invite={already.invite}
+              busy={busyId !== null}
+              onResend={resendExisting}
+              onDismissRequest={
+                already.requestId
+                  ? () => {
+                      const id = already.requestId ?? '';
+                      act(id, () => answerInviteRequest(id, 'dismissed'));
+                    }
+                  : null
+              }
+              onClose={() => {
+                setAlready(null);
+              }}
+            />
           ) : null}
 
           {notice ? (
@@ -619,6 +692,78 @@ export default function InvitesPage() {
             </ul>
           )}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function shortDate(iso: string): string {
+  return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+}
+
+/** An address already on the list, said plainly, with its link to send again. */
+function AlreadyListed({
+  email,
+  invite,
+  busy,
+  onResend,
+  onDismissRequest,
+  onClose,
+}: {
+  email: string;
+  invite: ListedInvite | null;
+  busy: boolean;
+  onResend: () => void;
+  /** Set when it came from a request, which joining already answers. */
+  onDismissRequest: (() => void) | null;
+  onClose: () => void;
+}) {
+  const from = invite?.invitedBy ? ` from ${invite.invitedBy}` : '';
+  const sentence =
+    invite === null
+      ? `${email} already has an invite from somebody else. Ask them, or a club administrator, to send the link again.`
+      : invite.status === 'consumed'
+        ? `${email} has already joined the club${invite.joinedAs ? ` as ${invite.joinedAs}` : ''}.`
+        : `${email} already has an invite${from}, made ${shortDate(invite.createdAt)}${
+            invite.sentAt ? ` and last emailed ${shortDate(invite.sentAt)}` : ''
+          }. They have not used it yet.`;
+  const canResend = invite?.status === 'pending';
+  return (
+    <div
+      role="status"
+      className="mb-3 rounded-[11px] border border-gold/40 bg-gold-lt px-3 py-2.5 text-[0.8125rem] text-gold-ink leading-[1.45]"
+    >
+      <p className="[overflow-wrap:anywhere]">{sentence}</p>
+      {canResend ? <p className="mt-1">Send them a new link? The old one stops working.</p> : null}
+      <div className="mt-2.5 flex flex-wrap gap-2">
+        {canResend ? (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={onResend}
+            className="min-h-[40px] rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white disabled:opacity-40"
+          >
+            {busy ? 'Sending…' : 'Resend their link'}
+          </button>
+        ) : null}
+        {!canResend && onDismissRequest ? (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={onDismissRequest}
+            className="min-h-[40px] rounded-full bg-paper px-3.5 font-bold font-head text-[0.8125rem] text-ink2 disabled:opacity-40"
+          >
+            Dismiss the request
+          </button>
+        ) : null}
+        <button
+          type="button"
+          disabled={busy}
+          onClick={onClose}
+          className="min-h-[40px] rounded-full bg-paper px-3.5 font-bold font-head text-[0.8125rem] text-ink2 disabled:opacity-40"
+        >
+          {canResend ? 'Not now' : 'OK'}
+        </button>
       </div>
     </div>
   );

@@ -111,7 +111,7 @@ export async function createMyInvite(input: {
   message?: string | null;
   /** Whoever joins on it becomes a mentor of its organization (20261119200000). */
   asMentor?: boolean;
-}): Promise<{ ok: boolean; error?: string; sendError?: string }> {
+}): Promise<{ ok: boolean; error?: string; sendError?: string; duplicate?: boolean }> {
   const name = input.name?.trim() ? input.name.trim() : null;
   const message = input.message?.trim() ? input.message.trim() : null;
   // Not destructured: the client types rpc data as `any`. The version with
@@ -146,6 +146,8 @@ export async function createMyInvite(input: {
     return {
       ok: false,
       error: describeFailure(result.error, 'The invite was not added.', input.unlimited),
+      // Already on the list: the screen offers to send that invite again.
+      ...(result.error.code === '23505' ? { duplicate: true } : {}),
     };
   const created: unknown = result.data;
   const id = (created as { id?: unknown } | null)?.id;
@@ -162,6 +164,82 @@ export async function createMyInvite(input: {
   }
   const sent = await sendInvite(id);
   return sent.ok ? { ok: true } : { ok: true, sendError: addedButNotSent(sent.error) };
+}
+
+/** The invite already on the list for an address, as far as the caller may see it. */
+export interface ListedInvite {
+  id: string;
+  status: 'pending' | 'consumed';
+  sentAt: string | null;
+  createdAt: string;
+  /** Who sent it; null when it was the caller or is not known. */
+  invitedBy: string | null;
+  /** The member who joined on it. */
+  joinedAs: string | null;
+}
+
+/**
+ * Finds why an address was refused as already on the list (the owner,
+ * 2026-12-02: "prompt to resend an invite"). An administrator sees every
+ * invite (admin_invite_page); anybody else only their own, so null means
+ * somebody else's invite, which only they or an administrator can resend.
+ */
+export async function findListedInvite(
+  email: string,
+  asAdmin: boolean,
+): Promise<ListedInvite | null> {
+  const address = email.trim().toLowerCase();
+  if (asAdmin) {
+    const result = await getSupabase().rpc('admin_invite_page', {
+      p_part: 'listed',
+      p_limit: 20,
+      p_offset: 0,
+      p_search: address,
+    });
+    if (result.error) return null;
+    const rows = (result.data ?? []) as {
+      id: string;
+      email: string | null;
+      status: string;
+      sent_at: string | null;
+      created_at: string;
+      invited_by_member: string | null;
+      invited_by_organization: string | null;
+      held_by: string | null;
+    }[];
+    const row = rows.find(
+      (r) =>
+        r.email?.toLowerCase() === address && (r.status === 'pending' || r.status === 'consumed'),
+    );
+    if (!row) return null;
+    return {
+      id: row.id,
+      status: row.status as ListedInvite['status'],
+      sentAt: row.sent_at,
+      createdAt: row.created_at,
+      invitedBy: row.invited_by_member ?? row.invited_by_organization,
+      joinedAs: row.held_by,
+    };
+  }
+  const result = await getSupabase()
+    .from('invites')
+    .select('id, status, sent_at, created_at')
+    .eq('email', address)
+    .in('status', ['pending', 'consumed'])
+    .limit(1);
+  const data: unknown = result.data;
+  const row = (
+    data as { id: string; status: string; sent_at: string | null; created_at: string }[] | null
+  )?.[0];
+  if (result.error || !row) return null;
+  return {
+    id: row.id,
+    status: row.status as ListedInvite['status'],
+    sentAt: row.sent_at,
+    createdAt: row.created_at,
+    invitedBy: null,
+    joinedAs: null,
+  };
 }
 
 /** A new link to the same address; the old link stops working. */
