@@ -34,7 +34,12 @@ vi.mock('@/lib/supabase', () => ({
 }));
 
 beforeEach(() => {
-  db.row = { email_event_reminders: false, email_waiting: true };
+  db.row = {
+    email_messages: true,
+    email_roundup: true,
+    email_event_reminders: false,
+    email_waiting: true,
+  };
   db.optedOut = false;
   db.updates = [];
   db.digestSet = [];
@@ -48,7 +53,12 @@ describe('EmailSettings', () => {
     expect(all).toHaveAttribute('aria-pressed', 'mixed');
 
     await userEvent.click(all);
-    expect(db.updates).toEqual([{ email_event_reminders: true }, { email_waiting: true }]);
+    expect(db.updates).toEqual([
+      { email_messages: true },
+      { email_roundup: true },
+      { email_event_reminders: true },
+      { email_waiting: true },
+    ]);
     expect(db.digestSet).toEqual([true]);
     expect(all).toHaveAttribute('aria-pressed', 'true');
   });
