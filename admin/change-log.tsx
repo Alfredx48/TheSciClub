@@ -16,6 +16,8 @@ import {
   type CommentStore,
   CommentsProvider,
   databaseComments,
+  UnansweredComments,
+  unanswered,
   useChangeComments,
 } from './change-comments';
 import { ShotViewer } from './shot-viewer';
@@ -183,19 +185,44 @@ export function notYet(list: Change[], releases: Release[], staged: Change[]): C
 export function ChangeLog({
   marks = databaseMarks,
   comments: commentStore = databaseComments,
+  reader = null,
 }: {
   marks?: ReadyMarks;
   comments?: CommentStore;
+  /** Who is reading, as the club names them: which unanswered comments are theirs to answer. */
+  reader?: string | null;
 }) {
   const [part, setPart] = useTabParam(PARTS, 'tests', undefined, 'log');
   const [log, setLog] = useState<ChangeLogData | 'loading' | 'failed'>('loading');
-  // The comment a chat message's link asks for (?change=<key>&comment=<id>), read once.
+  // The comment asked for: at first the one a chat message's link names, then whichever
+  // Unanswered comments is asked to open.
   const [params] = useSearchParams();
-  const [asked] = useState<CommentFocus | null>(() => {
+  const [asked, setAsked] = useState<CommentFocus | null>(() => {
     const key = params.get('change');
     return key && /^[0-9a-f]{12}$/.test(key) ? { key, comment: params.get('comment') } : null;
   });
   const comments = useChangeComments(commentStore, asked);
+  const { byChange: commentsByChange } = comments;
+  // A link names its comment by the first eight of its id (?comment=, from /comment/<those>:
+  // site.tsx), so which change it is under is known once the comments are read. The links of
+  // the first days named the change too (?change=<key>&comment=<id>), read above.
+  const [named] = useState(() => {
+    const comment = params.get('comment') ?? '';
+    return !params.get('change') && /^[0-9a-f]{8}/.test(comment) ? comment : null;
+  });
+  const looked = useRef(false);
+  useEffect(() => {
+    if (!named || looked.current) return;
+    if (commentsByChange === null || commentsByChange === 'reading') return;
+    looked.current = true;
+    for (const under of commentsByChange.values()) {
+      const one = under.find((comment) => comment.id.startsWith(named));
+      if (one) {
+        setAsked({ key: one.key, comment: one.id });
+        return;
+      }
+    }
+  }, [named, commentsByChange]);
   const [filter, setFilter] = useState<Filter>(NO_FILTER);
   // What the test site says is waiting now; null until it answers, or if it does not.
   const [fresh, setFresh] = useState<{ built: string; waiting: Change[] } | null>(null);
@@ -253,27 +280,42 @@ export function ChangeLog({
     };
   }, [log, fresh, releases, staged]);
 
-  // The change a link asked for is shown where it is now: still waiting on tests, or on main.
-  const found = useRef(false);
+  // The change asked for is shown where it is now: waiting on tests, staged, or on main. Once
+  // for each asking, so a list read again later does not take the reader back to it.
+  const found = useRef<CommentFocus | null>(null);
   useEffect(() => {
-    if (!asked || found.current || typeof log !== 'object') return;
+    if (!asked || found.current === asked || typeof log !== 'object') return;
     if (waiting.changes.some((change) => change.key === asked.key)) {
-      found.current = true;
+      found.current = asked;
       setPart('tests');
       return;
     }
     if (staged.some((change) => change.key === asked.key)) {
-      found.current = true;
+      found.current = asked;
       setPart('staged');
       return;
     }
     const onMain = releases.flatMap((r) => r.changes).find((change) => change.key === asked.key);
     if (onMain) {
-      found.current = true;
+      found.current = asked;
       setFocus(onMain.sha);
       setPart('main');
     }
   }, [asked, log, waiting, staged, releases, setPart]);
+
+  // Unanswered comments: the changes whose last comment whoever made the change has not answered.
+  const waitingForAnswer = useMemo(() => {
+    const byChange = commentsByChange;
+    if (byChange === null || byChange === 'reading') return [];
+    const changes = new Map(
+      // The newest list last, so a change listed twice is named as it is now.
+      [...releases.flatMap((r) => r.changes), ...staged, ...waiting.changes].map((change) => [
+        change.key,
+        commented(change),
+      ]),
+    );
+    return unanswered(byChange, changes, reader);
+  }, [commentsByChange, releases, staged, waiting, reader]);
 
   // What the search and the filters leave of each list.
   const filtered = filtering(filter);
@@ -340,6 +382,14 @@ export function ChangeLog({
 
   return (
     <div className="pt-3" style={{ '--log-top': `${String(barHeight)}px` } as CSSProperties}>
+      <UnansweredComments
+        list={waitingForAnswer}
+        onOpen={(wanted) => {
+          // Shown whatever the search is, as a change By surface is asked to show.
+          setFilter(NO_FILTER);
+          setAsked(wanted);
+        }}
+      />
       <PageTabs
         id="change-log"
         label="Parts of the change log"

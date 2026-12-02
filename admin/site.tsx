@@ -1,6 +1,6 @@
 import type { Session } from '@supabase/supabase-js';
 import { useEffect, useState } from 'react';
-import { Route, Routes, useParams } from 'react-router-dom';
+import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { StatsSection } from '@/routes/admin/stats-section';
 import { ChangeLog } from './change-log';
@@ -36,6 +36,8 @@ export function AdminSite() {
     <Routes>
       {/* Stats links a member's name to their profile: that is in the app. */}
       <Route path="/peers/:id" element={<ToTheApp />} />
+      {/* The link in a chat message about a comment in the change log. */}
+      <Route path="/comment/:comment" element={<ToTheComment />} />
       <Route path="*" element={<Door />} />
     </Routes>
   );
@@ -47,6 +49,20 @@ function ToTheApp() {
     window.location.replace(`${APP_ORIGIN}/peers/${encodeURIComponent(id)}`);
   }, [id]);
   return <Shell>Opening the profile in the app…</Shell>;
+}
+
+/**
+ * A comment in the change log, by the address its chat message carries (the owner, 2026-12-02:
+ * "a link that takes the user back to the comment inside the admin site"): /comment/ and the
+ * first eight of the comment's id. Short and plain, so that a chat shows all of it: the club
+ * cuts a long address down to its site, and the link of the first days read as one to the
+ * front page. Turned here into the address the change log reads, before the door, so signing
+ * in keeps it.
+ */
+function ToTheComment() {
+  const { comment = '' } = useParams();
+  const search = new URLSearchParams({ view: 'changes', comment }).toString();
+  return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
 }
 
 /** Each try is a fresh DoorRound: Try again starts one. */
@@ -141,6 +157,9 @@ function SignIn({ refused }: { refused: boolean }) {
   const [problem, setProblem] = useState<string | null>(
     refused ? 'This site is for the club’s administrators only.' : null,
   );
+  // Here by a comment's link: say that signing in leads to it, not to the front page.
+  const [params] = useSearchParams();
+  const forComment = params.get('view') === 'changes' && params.has('comment');
 
   const send = async (event: { preventDefault: () => void }) => {
     event.preventDefault();
@@ -189,7 +208,12 @@ function SignIn({ refused }: { refused: boolean }) {
             void send(event);
           }}
         >
-          <p className="text-ink2">For the club’s administrators. Sign in with your email.</p>
+          <p className="text-ink2">
+            For the club’s administrators.{' '}
+            {forComment
+              ? 'Sign in with your email to see the comment in the change log.'
+              : 'Sign in with your email.'}
+          </p>
           <label className="mt-4 block font-bold text-[0.8125rem]">
             Email
             <input
@@ -284,7 +308,7 @@ function Dashboard({ name }: { name: string | null }) {
       </header>
       <main className="mx-auto w-full max-w-[960px] px-4 pt-3">
         <AppCheck />
-        <Views />
+        <Views name={name} />
       </main>
     </div>
   );
@@ -302,7 +326,7 @@ const VIEWS: readonly View[] = [
 ];
 
 /** The site's parts: its own (admin/watch.tsx) and the Stats it shares with the app. */
-function Views() {
+function Views({ name }: { name: string | null }) {
   const [view, setView] = useTabParam(VIEWS, 'health', undefined, 'view');
   return (
     <>
@@ -341,7 +365,7 @@ function Views() {
         ) : view === 'releases' ? (
           <Releases />
         ) : (
-          <ChangeLog />
+          <ChangeLog reader={name} />
         )}
       </TabPanel>
     </>

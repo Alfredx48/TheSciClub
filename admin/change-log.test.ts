@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { type ChangeComment, unanswered } from './change-comments';
 import { type Change, matchesFilter, notYet, type Release } from './change-log';
 
 const change = (over: Partial<Change>): Change => ({
@@ -56,5 +57,68 @@ describe('the change log’s On tests and Staged', () => {
     const staged = notYet([queued, released], releases, []);
     expect(staged).toEqual([queued]);
     expect(notYet([testsOnly, queued, released], releases, staged)).toEqual([testsOnly]);
+  });
+});
+
+// The owner, 2026-12-02: "add a section of unanswered comments". Whose answer a comment waits
+// for is worked out from who made the change and who wrote last.
+describe('the change log’s unanswered comments', () => {
+  it('lists a change until whoever made it answers, the reader’s own to answer first', () => {
+    let minute = 0;
+    const said = (key: string, author: string, mine = false): ChangeComment => {
+      minute += 1;
+      const at = `2026-12-02T18:${String(minute).padStart(2, '0')}:00.000Z`;
+      return { id: `${key}-${String(minute)}`, key, author, mine, body: 'Words', at };
+    };
+    const made = (key: string, by: string) => [key, { key, title: key, by }] as const;
+    const changes = new Map([
+      made('asked', 'Wojtek'),
+      made('answered', 'Wojtek'),
+      made('thanked', 'Alfred'),
+      made('mine', 'Alfred'),
+      made('note', 'Alfred'),
+    ]);
+    const comments = new Map([
+      // Somebody asked about the reader's change.
+      ['asked', [said('asked', 'Alfred Example')]],
+      // The reader answered under their own change: settled. "You" is what a comment just
+      // written is called, so the reader's own are known by `mine`, not by name.
+      ['answered', [said('answered', 'Alfred Example'), said('answered', 'You', true)]],
+      // Answered, then written under again: waiting on whoever made it once more.
+      [
+        'thanked',
+        [
+          said('thanked', 'Wojtek Example', true),
+          said('thanked', 'alfred example'),
+          said('thanked', 'Wojtek Example', true),
+        ],
+      ],
+      // The reader asked about somebody else's change.
+      ['mine', [said('mine', 'Wojtek Example', true)]],
+      // Whoever made the change is the only one to have written under it.
+      ['note', [said('note', 'Alfred Example')]],
+      // A change the change log no longer lists.
+      ['gone', [said('gone', 'Alfred Example')]],
+    ]);
+
+    const list = unanswered(comments, changes, ' Wojtek Example ');
+    expect(list.map((each) => [each.change.key, each.yours, each.waitingOn])).toEqual([
+      ['asked', true, 'Wojtek'],
+      ['note', false, null],
+      ['mine', false, 'Alfred'],
+      ['thanked', false, 'Alfred'],
+    ]);
+    expect(list.find((each) => each.change.key === 'thanked')?.count).toBe(3);
+
+    // To the one who made the other changes, those are theirs to answer; their own note is not.
+    const other = unanswered(
+      new Map([...comments].map(([key, all]) => [key, all.map((c) => ({ ...c, mine: !c.mine }))])),
+      changes,
+      'Alfred Example',
+    );
+    expect(other.filter((each) => each.yours).map((each) => each.change.key)).toEqual([
+      'mine',
+      'thanked',
+    ]);
   });
 });
