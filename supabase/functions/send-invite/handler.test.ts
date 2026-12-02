@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { greetingName } from '../_shared/event-invite-email.ts';
 import { fromHeader, inviteEmail, inviteLink } from './compose.ts';
 import {
   type Deps,
@@ -210,12 +211,28 @@ describe('the invite email', () => {
   // 20261114070000: the event as its page shows it, and each answer a link that saves it.
   it('sends an event invite as the event, with Going, Maybe and Can’t go, in its own time zone', async () => {
     const eventId = '55555555-5555-4555-8555-555555555555';
-    const { deps, log } = setup(invite({ event_id: eventId }));
+    const { deps, log } = setup(invite({ event_id: eventId, invitee_name: 'Ana Ruiz' }));
     expect((await sendInvite('Bearer maya', { invite_id: INVITE_ID }, deps)).status).toBe(200);
     const sent = log.sent[0];
     const page = `https://thesciclub.com/e/${eventId}?invite=token-1`;
     expect(sent?.subject).toBe('Maya invited you to Board dinner');
     const text = sent?.text ?? '';
+    // A list gives the whole name, kept for the guest list; the email greets by the first.
+    expect(text).toContain('Hi Ana,\n');
+    expect(sent?.html).toContain('Hi Ana,</p>');
+    expect(`${text}${sent?.html ?? ''}`).not.toContain('Ruiz');
+    expect(
+      ['  Ana   Ruiz ', 'Ruiz, Ana Maria', 'Dr. Ana Ruiz', 'Ana Ruiz, PhD', 'Ana'].map(
+        greetingName,
+      ),
+    ).toEqual(['Ana', 'Ana', 'Ana', 'Ana', 'Ana']);
+    // No first name to use: the name as given, or no greeting at all.
+    expect(['Dr. Ruiz', 'A. Ruiz', '  ', null].map(greetingName)).toEqual([
+      'Dr. Ruiz',
+      'A. Ruiz',
+      null,
+      null,
+    ]);
     expect(text).toContain('Sunday, November 22\n2:00 PM PST');
     expect(text).toContain(`Going: ${page}&rsvp=going`);
     expect(text).toContain(`Maybe: ${page}&rsvp=interested`);

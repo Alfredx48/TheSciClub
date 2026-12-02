@@ -50,7 +50,7 @@ export interface RsvpLinks {
 export interface EventInviteInput {
   /** "Maya", or the organization for an organization's invite; empty when nobody is named. */
   inviter: string;
-  /** What to call them: "Hi Ana,". */
+  /** Their name as the list or the club has it; the greeting uses the first name: "Hi Ana,". */
   name?: string | null;
   /** The inviter's own words. */
   message?: string | null;
@@ -96,6 +96,33 @@ function escapeHtml(value: string): string {
 function filled(value: string | null | undefined): string | null {
   const trimmed = value?.trim() ?? '';
   return trimmed === '' ? null : trimmed;
+}
+
+/** A title before a name, and what can follow a comma after one: neither is what to call somebody. */
+const TITLE = /^(dr|mr|mrs|ms|mx|miss|prof|professor|rev|sir)\.?$/i;
+const AFTER_A_NAME = /^(jr|sr|ii|iii|iv|phd|md|rn|esq)\.?$/i;
+
+/**
+ * What the greeting calls them: the first name of the name a list gave, "Ana" of "Ana Ruiz",
+ * so "Hi Ana," (2026-12-02: "For the e-mail, pull just the first name"). A list often has
+ * only whole names (a Name column, addresses copied from Gmail's To line), and the whole
+ * name is kept for the event's page and its guest list, so it is shortened here and nowhere
+ * else.
+ *
+ * "Ruiz, Ana" is read as last name first. A title is passed over ("Dr. Ana Ruiz" is Ana),
+ * but "Dr. Ruiz" and "A. Ruiz" have no first name to use and stay whole.
+ */
+export function greetingName(name: string | null | undefined): string | null {
+  const whole = filled(name)?.replace(/\s+/g, ' ') ?? null;
+  if (!whole) return null;
+  const [before = '', after = ''] = whole.split(',', 2).map((part) => part.trim());
+  const lastFirst = after !== '' && !AFTER_A_NAME.test(after.replaceAll('.', ''));
+  const words = (lastFirst ? after : before).split(' ').filter(Boolean);
+  const titled = TITLE.test(words[0] ?? '');
+  // After a title, a first name only when a last name follows it.
+  const first = titled ? (words.length > 2 ? words[1] : null) : words[0];
+  if (!first || /^\p{L}\.?$/u.test(first)) return whole;
+  return first;
 }
 
 /** One line, nothing a mail header could be split or spoofed with. */
@@ -178,7 +205,7 @@ function button(href: string, label: string): string {
 export function eventInviteEmail(input: EventInviteInput): EventInviteEmail {
   const who = input.inviter.trim();
   const named = who || 'Someone in the club';
-  const name = filled(input.name);
+  const name = greetingName(input.name);
   const message = filled(input.message);
   const event = input.event;
   const title = event.title.trim() || 'An event';
