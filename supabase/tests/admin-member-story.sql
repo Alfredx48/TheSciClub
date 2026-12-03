@@ -8,10 +8,14 @@
 -- (admin_member_email, 20261121010000): Men is refused it, as is Ivy her own.
 -- Whether her profile is complete (admin_member_answered, 20261121020000)
 -- tells Adm that she answered how she was injured, never what she said.
+-- The number she signs in with, for an administrator’s own text
+-- (admin_member_phone, 20261203140000), is Adm’s too and nobody else’s: the
+-- one Auth confirmed, never the one she gave for events.
 -- Run against the test project on 2026-11-18:
 --   "adm: member/Men/See you Saturday/2 days; men: refused; ivy: refused",
 --   and on 2026-11-20 "...; email adm: allowed, men: refused, ivy: refused;
---   answered adm: x/["x", "x"], men: refused".
+--   answered adm: x/["x", "x"], men: refused",
+--   and on 2026-12-03 "...; phone adm: 14085550113, men: refused, ivy: refused".
 --
 --   node --env-file=.env.local <runner> supabase/tests/admin-member-story.sql
 --
@@ -33,6 +37,9 @@ declare
   email_ivy text := 'allowed';
   answered_adm text;
   answered_men text := 'allowed';
+  phone_adm text := 'refused';
+  phone_men text := 'allowed';
+  phone_ivy text := 'allowed';
 begin
   insert into public.members (id, type, status, display_name, phone, birth_date, level_range, state, is_admin) values
     (adm, 'peer',   'active', 'Adm', '19991118111', '1980-01-01', 'T1–T6', 'CA', true),
@@ -46,6 +53,11 @@ begin
     (ivy, now() - interval '3 days', 'browser', 'Safari', 'iOS', null),
     (ivy, now(), 'home_screen', 'Safari', 'iOS', 'allowed');
 
+  -- Ivy signs in with a number Auth confirmed; the one on her row is for events.
+  insert into auth.users (id, instance_id, aud, role, phone, phone_confirmed_at)
+    values (ivy, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '14085550113', now())
+    on conflict (id) do update set phone = excluded.phone, phone_confirmed_at = excluded.phone_confirmed_at;
+
   perform set_config('role', 'authenticated', true);
 
   perform set_config('request.jwt.claims', json_build_object('sub', adm, 'role', 'authenticated')::text, true);
@@ -53,6 +65,10 @@ begin
   begin
     perform public.admin_member_email(ivy);
     email_adm := 'allowed';
+  exception when others then null;
+  end;
+  begin
+    phone_adm := public.admin_member_phone(ivy);
   exception when others then null;
   end;
   answered_adm := (public.admin_member_answered(ivy) ->> 'how_injured') || '/'
@@ -70,6 +86,10 @@ begin
   exception when others then email_men := 'refused';
   end;
   begin
+    perform public.admin_member_phone(ivy);
+  exception when others then phone_men := 'refused';
+  end;
+  begin
     perform public.admin_member_answered(ivy);
   exception when others then answered_men := 'refused';
   end;
@@ -83,8 +103,13 @@ begin
     perform public.admin_member_email(ivy);
   exception when others then email_ivy := 'refused';
   end;
+  begin
+    perform public.admin_member_phone(ivy);
+  exception when others then phone_ivy := 'refused';
+  end;
 
-  raise exception 'RESULT adm: %; men: %; ivy: %; email adm: %, men: %, ivy: %; answered adm: %, men: %',
-    read_adm, read_men, read_ivy, email_adm, email_men, email_ivy, answered_adm, answered_men;
+  raise exception 'RESULT adm: %; men: %; ivy: %; email adm: %, men: %, ivy: %; answered adm: %, men: %; phone adm: %, men: %, ivy: %',
+    read_adm, read_men, read_ivy, email_adm, email_men, email_ivy, answered_adm, answered_men,
+    phone_adm, phone_men, phone_ivy;
 end;
 $$;
