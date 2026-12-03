@@ -168,7 +168,7 @@ describe('the way out', () => {
   it('refused at sign-up: no signing out, and points at the invited address or the link', async () => {
     const onTryAnother = vi.fn();
     render(<BlockedScreen onTryAnother={onTryAnother} email="dana@example.com" signedIn={false} />);
-    expect(screen.getByText(/use the address your invitation was sent to/)).toBeInTheDocument();
+    expect(screen.getByText('Tap the link in your invite email to join.')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Sign out/ })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Try another email' }));
     expect(onTryAnother).toHaveBeenCalledOnce();
