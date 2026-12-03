@@ -105,11 +105,10 @@ function Journey({
       </div>
 
       <p className="mt-4 text-[0.8125rem] text-ink2 leading-[1.5]">
+        {/* History first on the reader's own, now that the page is called History (the owner, 2026-12-03). */}
+        {own ? 'Look back on your posts and the events you went to. ' : null}
         Members earn Wheelie points for taking part in the club. Tap a row to see where{' '}
         {own ? 'yours' : `${first ?? 'their'}’s`} came from.
-        {own
-          ? ' It’s also a good place to look back on your history, like your posts and the events you went to.'
-          : null}
       </p>
 
       <div className="mt-3 overflow-hidden rounded-[17px] border border-line bg-paper">
