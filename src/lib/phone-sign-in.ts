@@ -110,9 +110,67 @@ export async function sendSignInCode(phone: string, door: 'signin' | 'join'): Pr
     !joining &&
     (error.code === 'otp_disabled' || /signups not allowed/i.test(error.message))
   ) {
+    return sendClaimCode(e164);
+  }
+  if (!error) claiming = null;
+  return error ? sendFailure(error, 'The code was not sent. Try again in a minute.') : { ok: true };
+}
+
+/**
+ * The number Welcome back texted through claim-number: no account signs in
+ * with it yet, but a member may have given it on their profile before numbers
+ * could sign in (20261204010000). Its code goes back there, not to Auth.
+ */
+let claiming: string | null = null;
+
+/**
+ * Any US number gets the code, member's or not: who gave it is said only to
+ * whoever types the code, so Welcome back cannot be used to find out which
+ * numbers are members' (the owner, 2026-12-03).
+ */
+async function sendClaimCode(e164: string): Promise<Result> {
+  const answer = await getSupabase().functions.invoke<{ sent?: unknown }>('claim-number', {
+    body: { phone: e164 },
+  });
+  if (answer.data?.sent === true) {
+    claiming = e164;
+    return { ok: true };
+  }
+  const status = (answer.error as { context?: { status?: number } } | null)?.context?.status;
+  return {
+    ok: false,
+    error:
+      status === 429
+        ? 'Too many codes asked for. Wait an hour, or use another way in.'
+        : 'The code was not sent. Try again in a minute.',
+  };
+}
+
+async function claimWithCode(e164: string, token: string): Promise<Result> {
+  const answer = await getSupabase().functions.invoke<{
+    wrong?: unknown;
+    claimed?: unknown;
+    token?: unknown;
+  }>('claim-number', { body: { phone: e164, code: token } });
+  const data = answer.data;
+  if (answer.error || !data) return { ok: false, error: 'That code did not work. Try again.' };
+  if (data.wrong === true) {
+    return {
+      ok: false,
+      error: 'That code has expired or is not right. Check it, or send a new one.',
+    };
+  }
+  if (data.claimed !== true) {
+    claiming = null;
     return { ok: false, error: NO_ACCOUNT_FOR_NUMBER };
   }
-  return error ? sendFailure(error, 'The code was not sent. Try again in a minute.') : { ok: true };
+  claiming = null;
+  if (typeof data.token !== 'string') {
+    // The number is on the account now; the usual code signs in by it.
+    return { ok: false, error: 'Your number is added. Press Send a new code to sign in.' };
+  }
+  const { error } = await getSupabase().auth.verifyOtp({ token_hash: data.token, type: 'email' });
+  return error ? codeFailure(error) : { ok: true };
 }
 
 /** The texted code: a session follows, and onboarding's invite check takes over. */
@@ -123,6 +181,7 @@ export async function verifySignInCode(phone: string, code: string): Promise<Res
   if (token === null) return { ok: false, error: `Enter the ${PHONE_CODE_LENGTH}-digit code.` };
   // A texted code begins a session as `otp`, as an emailed one does (20261202000000).
   hintSignIn({ provider: 'phone' });
+  if (claiming === e164) return claimWithCode(e164, token);
   const { error } = await getSupabase().auth.verifyOtp({
     phone: plus(e164),
     token,

@@ -6,6 +6,8 @@ const calls = vi.hoisted(() => [] as string[]);
 const failWith = vi.hoisted(() => ({
   error: null as null | { status: number; code: string; message: string },
 }));
+// What claim-number answers, in turn.
+const answers = vi.hoisted(() => [] as Record<string, unknown>[]);
 
 vi.mock('@/lib/supabase', () => {
   const record =
@@ -20,6 +22,12 @@ vi.mock('@/lib/supabase', () => {
       auth: new Proxy({}, { get: (_t, fn: string) => record('auth.')(fn) }),
       rpc: (...args: unknown[]) => record('rpc')('')(...args),
       from: (...args: unknown[]) => record('from')('')(...args),
+      functions: {
+        invoke: (...args: unknown[]) => {
+          calls.push(`functions.invoke:${JSON.stringify(args)}`);
+          return Promise.resolve({ data: answers.shift() ?? null, error: null });
+        },
+      },
     }),
   };
 });
@@ -34,6 +42,7 @@ const { addSignInPhone, confirmSignInPhone, sendSignInCode, verifySignInCode } =
 beforeEach(() => {
   calls.length = 0;
   failWith.error = null;
+  answers.length = 0;
 });
 
 describe('signing in by text', () => {
@@ -58,15 +67,33 @@ describe('signing in by text', () => {
 
   // The owner, 2026-11-30: a member whose number is not linked yet, texting it
   // on Welcome back, got a second, empty account. Only Join makes one.
-  it('makes no account from Welcome back, and says how to link the number', async () => {
+  // 2026-12-03: the code goes through claim-number instead, which signs in to
+  // the one account that gave the number before numbers could sign in, and
+  // says nothing about the number until its code is typed.
+  it('makes no account from Welcome back: the code goes to claim-number', async () => {
     failWith.error = { status: 422, code: 'otp_disabled', message: 'Signups not allowed for otp' };
-    const result = await sendSignInCode('(415) 555-0101', 'signin');
+    answers.push({ sent: true });
+    expect(await sendSignInCode('(415) 555-0101', 'signin')).toEqual({ ok: true });
     expect(calls[0]).toContain('"shouldCreateUser":false');
     expect(calls[0]).not.toContain('invite_token');
-    expect(result.ok).toBe(false);
-    expect(result.ok ? '' : result.error).toContain('add your number on Me → Account');
+    expect(calls[1]).toBe('functions.invoke:["claim-number",{"body":{"phone":"14155550101"}}]');
+
+    // No account takes it: told only now, and Auth is never asked.
+    answers.push({ claimed: false });
+    const nobody = await verifySignInCode('(415) 555-0101', '123456');
+    expect(nobody.ok ? '' : nobody.error).toContain('add your number on Me → Account');
+    expect(calls.some((c) => c.startsWith('auth.verifyOtp'))).toBe(false);
+
+    // One account takes it: its one-time token signs in.
+    answers.push({ sent: true }, { claimed: true, token: 'hash' });
+    await sendSignInCode('(415) 555-0101', 'signin');
+    failWith.error = null;
+    expect(await verifySignInCode('(415) 555-0101', '123456')).toEqual({ ok: true });
+    expect(calls.at(-1)).toBe('auth.verifyOtp:[{"token_hash":"hash","type":"email"}]');
+
     calls.length = 0;
     await sendSignInCode('(415) 555-0101', 'join');
     expect(calls[0]).toContain('"shouldCreateUser":true');
+    expect(calls).toHaveLength(1);
   });
 });
