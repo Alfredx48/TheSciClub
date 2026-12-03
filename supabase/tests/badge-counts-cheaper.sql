@@ -270,6 +270,26 @@ select pg_temp.notify(11, 101, 'profile_reminder', age => '31 days');
 select pg_temp.notify(12, i, 'group', 2, 108, age => make_interval(mins => i)) from generate_series(1, 100) i;
 select pg_temp.notify(12, i, 'profile_reminder', age => make_interval(mins => i)) from generate_series(101, 120) i;
 
+-- More than the 300 newest rows the bell reads first (20261202230000):
+-- Wes: 350 from a group he is not in, then 100 reminders. Nothing shown among the newest 300.
+-- Xan: 400 reminders, the newest 350 seen: the newest 100 hold nothing unseen.
+-- Yul: 320 messages in G4, then 30 reminders: the bell is all messages, Me the reminders.
+-- Zed: 320 from a group he is not in, then 150 reminders, only the oldest 50 unseen.
+insert into public.members (id, type, status, display_name, phone, birth_date, level_range, state, is_admin)
+select pg_temp.id(i), 'peer', 'active', 'Probe ' || i, '1997' || lpad(i::text, 7, '0'), '1980-01-01', 'T1–T6', 'CA', false
+  from generate_series(16, 19) i;
+insert into public.chat_thread_members (thread_id, member_id, last_read_at)
+values (pg_temp.id(108), pg_temp.id(18), now());
+select pg_temp.notify(16, i, 'group', 2, 104, age => make_interval(mins => i)) from generate_series(1, 350) i;
+select pg_temp.notify(16, i, 'profile_reminder', age => make_interval(mins => i)) from generate_series(351, 450) i;
+select pg_temp.notify(17, i, 'profile_reminder', age => make_interval(mins => i), seen => i <= 350)
+  from generate_series(1, 400) i;
+select pg_temp.notify(18, i, 'group', 2, 108, age => make_interval(mins => i)) from generate_series(1, 320) i;
+select pg_temp.notify(18, i, 'profile_reminder', age => make_interval(mins => i)) from generate_series(321, 350) i;
+select pg_temp.notify(19, i, 'group', 2, 104, age => make_interval(mins => i)) from generate_series(1, 320) i;
+select pg_temp.notify(19, i, 'profile_reminder', age => make_interval(mins => i), seen => i <= 420)
+  from generate_series(321, 470) i;
+
 -- Su (suspended) and Rex (removed): a reminder and an unread conversation each. Le left G3.
 select pg_temp.notify(13, 1, 'profile_reminder');
 select pg_temp.notify(14, 1, 'profile_reminder');
@@ -284,7 +304,7 @@ select pg_temp.id(i), case when i in (1003, 1017) then 'mentor' else 'peer' end,
        'Probe ' || i, '1997' || lpad(i::text, 7, '0'), '1980-01-01', 'T1–T6', 'CA', i in (1003, 1017)
   from generate_series(1001, 1040) i;
 create temp table people (id int primary key);
-insert into people select i from generate_series(1, 15) i union select i from generate_series(1001, 1040) i;
+insert into people select i from generate_series(1, 19) i union select i from generate_series(1001, 1040) i;
 
 create function pg_temp.someone() returns int language sql volatile as
 $$ select 1000 + 1 + floor(random() * 40)::int $$;
@@ -421,6 +441,10 @@ select pg_temp.check_member(13, '0/0/0/0',   'Su, suspended');
 select pg_temp.check_member(14, '0/0/0/0',   'Rex, removed');
 select pg_temp.check_member(15, '0/1/1/1',   'Le, left a group');
 select pg_temp.check_member(2,  '4/0/0/0',   'Bo: four conversations with something new');
+select pg_temp.check_member(16, '0/100/100/1', 'Wes, 350 hidden then 100 reminders: all 30 days are read');
+select pg_temp.check_member(17, '0/0/0/1',   'Xan, 400 with the newest 350 seen');
+select pg_temp.check_member(18, '0/100/30/2', 'Yul, 320 messages then 30 reminders');
+select pg_temp.check_member(19, '0/0/0/1',   'Zed, 320 hidden, the unseen older than the newest 100 shown');
 
 \echo ''
 \echo '== the 40 at random =='
@@ -437,7 +461,7 @@ end $$;
 
 \echo ''
 \echo '== everyone, then after each change =='
-\echo 'expect: PASS on every line, 55 people each time'
+\echo 'expect: PASS on every line, 59 people each time'
 select pg_temp.check_everyone('as made');
 
 insert into public.member_blocks (blocker_id, blocked_id) values (pg_temp.id(1), pg_temp.id(2));
