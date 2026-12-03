@@ -168,9 +168,10 @@ export default function LeaderboardsPage() {
             <p className="mt-4 rounded-[14px] border border-line bg-paper px-3.5 py-3 text-[0.875rem] leading-[1.45]">
               {found.me ? (
                 <>
-                  You’re <span className="font-bold">#{found.me.rank}</span> in {whoName}{' '}
-                  {span === 'lifetime' ? 'of all time' : when}, with{' '}
-                  {pointsInWords(found.me.points)} Wheelie points.
+                  You’re <span className="font-bold">#{found.me.rank}</span> in {whoName}
+                  {span === 'lifetime'
+                    ? `, with ${pointsInWords(found.me.points)} Wheelie points in all.`
+                    : ` ${when}, with ${pointsInWords(found.me.points)} Wheelie points.`}
                 </>
               ) : span === 'lifetime' ? (
                 'You haven’t earned Wheelie points yet.'
