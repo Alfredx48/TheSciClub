@@ -1,2 +1,5 @@
 /build/*
 !/build/.npmkeep
+
+# Firebase settings: not in the public repo.
+google-services.json
