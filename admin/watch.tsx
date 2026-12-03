@@ -571,10 +571,27 @@ const EMAIL_KINDS: Record<string, string> = {
   calendar_reply: 'Calendar reply',
 };
 
-/** "3 (25%)": of the emails sent, or a dash for none. */
-function share(n: number, of: number): string {
-  if (n === 0) return '–';
-  return of > 0 ? `${String(n)} (${String(Math.round((n / of) * 100))}%)` : String(n);
+/** Emails that only go to people who are members already: nobody can join from one. */
+const TO_MEMBERS = new Set([
+  'notification',
+  'roundup',
+  'reminder',
+  'waiting',
+  'event_change',
+  'member_event_invite',
+  'calendar_reply',
+]);
+
+/** A count with its share of the emails sent under it. */
+function Share({ n, of }: { n: number; of: number }) {
+  return (
+    <>
+      <span className={n === 0 ? 'text-grey' : undefined}>{n}</span>
+      {of > 0 ? (
+        <span className="block text-[0.6875rem] text-grey">{Math.round((n / of) * 100)}%</span>
+      ) : null}
+    </>
+  );
 }
 
 /**
@@ -592,8 +609,8 @@ function EmailClicks({ days }: { days: string }) {
   );
   // Not there yet: a database before 20261203110000.
   if (read && !read.ok && read.code === 'PGRST202') return null;
-  const head = 'px-2 py-1.5 text-right font-semibold text-ink2';
-  const cell = 'px-2 py-1.5 text-right tabular-nums';
+  const head = 'whitespace-nowrap px-2 py-1.5 text-right align-bottom font-semibold text-ink2';
+  const cell = 'px-2 py-1.5 text-right align-top tabular-nums';
   return (
     <>
       <p className="mt-3 font-semibold text-[0.8125rem] text-ink">Clicks on emails</p>
@@ -607,36 +624,56 @@ function EmailClicks({ days }: { days: string }) {
                 <table className="w-full text-[0.78125rem]">
                   <thead>
                     <tr>
-                      <th className="px-2 py-1.5 text-left font-semibold text-ink2">Email</th>
+                      <th className="px-2 py-1.5 text-left align-bottom font-semibold text-ink2">
+                        Email
+                      </th>
                       <th className={head}>Sent</th>
                       <th className={head}>Clicked</th>
                       <th className={head}>Joined</th>
                       <th className={head}>Active</th>
-                      <th className={head}>Notifications on</th>
-                      <th className={head}>Get the app</th>
+                      <th className={head}>
+                        Alerts
+                        <span className="block">on</span>
+                      </th>
+                      <th className={head}>
+                        Get the
+                        <span className="block">app</span>
+                      </th>
                     </tr>
                   </thead>
                   <tbody>
                     {rows.map((r) => (
                       <tr key={r.kind} className="border-line border-t">
-                        <td className="px-2 py-1.5 text-ink">
+                        <td className="whitespace-nowrap px-2 py-1.5 align-top text-ink">
                           {EMAIL_KINDS[r.kind] ?? r.kind.replace(/_/g, ' ')}
                         </td>
                         <td className={`${cell} font-bold`}>{r.sent}</td>
                         <td className={cell}>
-                          {share(r.clicked, r.sent)}
+                          <Share n={r.clicked} of={r.sent} />
                           {r.guestClicks > 0 ? (
-                            <span className="block text-[0.6875rem] text-grey">
+                            <span className="block whitespace-nowrap text-[0.6875rem] text-grey">
                               {r.guestClicks === 1
-                                ? '1 click signed out'
-                                : `${String(r.guestClicks)} clicks signed out`}
+                                ? '1 guest click'
+                                : `${String(r.guestClicks)} guest clicks`}
                             </span>
                           ) : null}
                         </td>
-                        <td className={cell}>{share(r.joined, r.sent)}</td>
-                        <td className={cell}>{share(r.active, r.sent)}</td>
-                        <td className={cell}>{share(r.notifications, r.sent)}</td>
-                        <td className={cell}>{share(r.install, r.sent)}</td>
+                        <td className={cell}>
+                          {TO_MEMBERS.has(r.kind) ? (
+                            <span className="text-grey">–</span>
+                          ) : (
+                            <Share n={r.joined} of={r.sent} />
+                          )}
+                        </td>
+                        <td className={cell}>
+                          <Share n={r.active} of={r.sent} />
+                        </td>
+                        <td className={cell}>
+                          <Share n={r.notifications} of={r.sent} />
+                        </td>
+                        <td className={cell}>
+                          <Share n={r.install} of={r.sent} />
+                        </td>
                       </tr>
                     ))}
                   </tbody>
@@ -644,10 +681,13 @@ function EmailClicks({ days }: { days: string }) {
               </div>
               <div className="mt-1">
                 <Note>
-                  Clicked: emails with at least one link opened, by a member or by a guest before
-                  signing in. The other columns count emails whose click was followed, within 24
-                  hours, by joining, a message, post or RSVP, turning notifications on, or a tap on
-                  Get the app or Add to Home Screen. Opens are not tracked.
+                  Clicked: emails with at least one link clicked, by the member or, before they
+                  joined, by a guest (guest clicks counts those clicks). The other columns count
+                  emails whose click was followed within 24 hours by joining; activity (a message,
+                  post or RSVP); turning notifications on (Alerts on); or a tap on the nudge to get
+                  the app. Percentages are of the emails sent; – means it cannot happen, as those
+                  emails go to members. Sign-in codes are not counted: their links only sign in.
+                  Opens are not tracked.
                 </Note>
               </div>
             </>
@@ -721,7 +761,7 @@ export function Sent() {
             {email ? null : (
               <>
                 <EmailClicks days={days} />
-                <p className="mt-3 font-semibold text-[0.8125rem] text-ink">By kind</p>
+                <p className="mt-3 font-semibold text-[0.8125rem] text-ink">Delivery, by subject</p>
                 {d.by_outcome.length === 0 ? (
                   <Note>Nothing recorded in this time yet.</Note>
                 ) : (

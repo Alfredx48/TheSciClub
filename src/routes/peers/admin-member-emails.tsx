@@ -41,9 +41,9 @@ interface EmailLogRow {
 /** What a click led to, as the page says it. */
 const LED_TO: Record<string, string> = {
   joined: 'joined',
-  active: 'was active',
+  active: 'sent a message, post or RSVP',
   notifications: 'turned notifications on',
-  install: 'tapped Get the app',
+  install: 'tapped the nudge to get the app',
 };
 
 /** "Clicked 2 times · then joined, turned notifications on". */
@@ -205,8 +205,9 @@ export function AdminMemberEmails({ memberId }: { memberId: string }) {
         {state.status === 'ready' && state.address ? (
           <span className="block break-words text-ink2">{state.address}</span>
         ) : null}{' '}
-        The status is what the mail service reported. A click counts what the member did in the 24
-        hours after it. To read one, open{' '}
+        The status is what the mail service reported. After a click, the line says what the member
+        did in the next 24 hours; emails sent before clicks were counted have no click line. To read
+        one, open{' '}
         <a
           href={`${ADMIN_SITE}?view=sent`}
           target="_blank"
