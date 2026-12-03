@@ -268,7 +268,8 @@ export function ChangeComments({
   // What was asked for, if it is this change: a link from a chat, or Unanswered comments. A
   // new one each time it is asked for, so asking again for the same comment shows it again.
   const asked = focus?.key === change.key ? focus : null;
-  const [open, setOpen] = useState(startOpen || asked !== null);
+  // A link to a comment opens them; a link to the change itself (Share) leaves them as they are.
+  const [open, setOpen] = useState(startOpen || (asked !== null && asked.comment !== null));
   const [words, setWords] = useState('');
   const [busy, setBusy] = useState(false);
   // What happened to the last one written or taken back.
@@ -279,13 +280,18 @@ export function ChangeComments({
   const ready = byChange !== null && byChange !== 'reading';
   useEffect(() => {
     if (!asked || !ready) return;
-    setOpen(true);
+    if (asked.comment) setOpen(true);
     const show = () => {
       // All of the comments, with the box to answer in and its button, when a screen holds
       // them; of more than that, the comment asked for.
       const whole = document.getElementById(`comments-${change.key}`);
       const one = asked.comment ? document.getElementById(`comment-${asked.comment}`) : null;
       const fits = (whole?.getBoundingClientRect().height ?? 0) < window.innerHeight - 160;
+      // A link to the change itself (its Share link) shows the change, from its title down.
+      if (!asked.comment) {
+        (whole?.closest('[id^="change-"]') ?? whole)?.scrollIntoView({ block: 'start' });
+        return;
+      }
       ((fits ? whole : one) ?? whole)?.scrollIntoView({ block: 'center' });
     };
     // At once, and again each time the page grows in its first seconds: the rows above get

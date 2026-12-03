@@ -1,3 +1,4 @@
+import { Share2 } from 'lucide-react';
 import {
   type CSSProperties,
   Fragment,
@@ -956,12 +957,75 @@ function ChangeBody({
         >
           code
         </a>
+        {' · '}
+        <ShareChange change={change} />
       </p>
       <SizeAndTests change={change} />
       {change.prompts && change.prompts.length > 0 ? (
         <Prompts prompts={change.prompts} by={change.by} />
       ) : null}
       {comments ? <ChangeComments change={commented(change)} /> : null}
+    </>
+  );
+}
+
+/**
+ * A link to this one change, to send in a chat (the owner, 2026-12-03): /change/<key>, which
+ * opens the change log where the change is now (site.tsx). A phone offers its share sheet; a
+ * computer copies the link, to paste where it is wanted.
+ */
+function ShareChange({ change }: { change: Change }) {
+  // Copied, or the link to copy by hand where copying was refused.
+  const [said, setSaid] = useState<'copied' | 'by-hand' | null>(null);
+  const url = `${window.location.origin}/change/${change.key}`;
+  const title = change.entry?.title ?? change.title;
+  const share = async () => {
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    if (touch && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (thrown) {
+        // Closing the sheet is a choice, not a failure; anything else falls back to copying.
+        if (thrown instanceof DOMException && thrown.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setSaid('copied');
+    } catch {
+      // Copying refused (an older browser, or one that asks first).
+      setSaid('by-hand');
+    }
+  };
+  return (
+    <>
+      {/* As tall as a finger needs on a phone, without making the grey line taller. */}
+      <button
+        type="button"
+        onClick={() => {
+          void share();
+        }}
+        aria-label={`Share a link to this change: ${title}`}
+        className="-my-3 inline-flex min-h-11 items-center gap-1 px-1.5 align-middle font-semibold text-ink2 underline underline-offset-2 md:-my-1 md:min-h-6"
+      >
+        <Share2 aria-hidden="true" className="h-3.5 w-3.5" />
+        share
+      </button>
+      <span role="status">{said === 'copied' ? ' Link copied' : ''}</span>
+      {said === 'by-hand' ? (
+        <label className="mt-1.5 block text-[0.75rem] text-ink2">
+          Copy this link:
+          <input
+            readOnly
+            value={url}
+            onFocus={(event) => {
+              event.currentTarget.select();
+            }}
+            className="mt-0.5 block min-h-11 w-full rounded-[8px] border border-line bg-paper px-2 text-[1rem] text-ink md:min-h-8 md:text-[0.8125rem]"
+          />
+        </label>
+      ) : null}
     </>
   );
 }

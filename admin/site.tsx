@@ -53,6 +53,8 @@ export function AdminSite() {
       <Route path="/comment/:comment" element={<ToTheComment />} />
       {/* The link in a daily digest: what changed since the time it names. */}
       <Route path="/new/:since" element={<ToWhatsNew />} />
+      {/* A change's Share link (change-log.tsx, ShareChange). */}
+      <Route path="/change/:key" element={<ToTheChange />} />
       <Route path="*" element={<Door />} />
     </Routes>
   );
@@ -88,6 +90,18 @@ function ToTheComment() {
 function ToWhatsNew() {
   const { since = '' } = useParams();
   const search = new URLSearchParams({ view: 'changes', since }).toString();
+  return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
+}
+
+/**
+ * One change in the change log, by its Share link (the owner, 2026-12-03: "a share button to
+ * admin changes so we can link to a specific change and send it in chat"): /change/ and its key,
+ * the same on tests, staged and live. Short for the same reason as /comment/. The change log
+ * opens where the change is now (ChangeLog, ?change=).
+ */
+function ToTheChange() {
+  const { key = '' } = useParams();
+  const search = new URLSearchParams({ view: 'changes', change: key }).toString();
   return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
 }
 
