@@ -10,6 +10,11 @@ import { cn } from '@/lib/utils';
  * peer pages"): the emails the club sent to their sign-in address in the
  * last 90 days, each once as it last stood, from admin_member_emails
  * (20261202170000), which reads what Resend reported (delivery_log).
+ *
+ * Since 20261203110000 (the owner, 2026-12-03: "track clicks on all the
+ * e-mails … if that click resulted in activity, turning notifications on, or
+ * clicking the nudge to install the app"), admin_member_email_log adds each
+ * email's clicks and what the member did in the 24 hours after one.
  */
 
 export interface MemberEmail {
@@ -17,6 +22,61 @@ export interface MemberEmail {
   subject: string | null;
   outcome: string;
   reason: string | null;
+  /** Clicks on its links; undefined before 20261203110000 or for an older email. */
+  clicks?: number;
+  led_to?: string[];
+}
+
+interface EmailLogRow {
+  sentAt: string;
+  subject: string | null;
+  outcome: string;
+  reason: string | null;
+  kind: string | null;
+  clicks: number;
+  firstClickAt: string | null;
+  ledTo: string[];
+}
+
+/** What a click led to, as the page says it. */
+const LED_TO: Record<string, string> = {
+  joined: 'joined',
+  active: 'was active',
+  notifications: 'turned notifications on',
+  install: 'tapped Get the app',
+};
+
+/** "Clicked 2 times · then joined, turned notifications on". */
+export function clickLine(email: MemberEmail): string | null {
+  if (email.clicks === undefined) return null;
+  if (email.clicks === 0) return 'Not clicked';
+  const times = email.clicks === 1 ? 'Clicked' : `Clicked ${String(email.clicks)} times`;
+  const after = (email.led_to ?? []).map((o) => LED_TO[o] ?? o);
+  return after.length > 0 ? `${times} · then ${after.join(', ')}` : times;
+}
+
+type Rpc<T> = Promise<{ data: T | null; error: { code?: string; message: string } | null }>;
+
+/** The emails with their clicks, or as before on a database without them. */
+async function loadEmails(memberId: string, signal: AbortSignal): Rpc<MemberEmail[]> {
+  const withClicks = await (getSupabase()
+    .rpc('admin_member_email_log', { p_member: memberId })
+    .abortSignal(signal) as unknown as Rpc<EmailLogRow[]>);
+  if (withClicks.error?.code !== 'PGRST202') {
+    return {
+      error: withClicks.error,
+      data:
+        withClicks.data?.map((row) => ({
+          sent_at: row.sentAt,
+          subject: row.subject,
+          outcome: row.outcome,
+          reason: row.reason,
+          // An email from before its links were counted says nothing about clicks.
+          ...(row.kind ? { clicks: row.clicks, led_to: row.ledTo } : {}),
+        })) ?? null,
+    };
+  }
+  return getSupabase().rpc('admin_member_emails', { p_member: memberId }).abortSignal(signal);
 }
 
 const OUTCOME: Record<string, string> = {
@@ -63,12 +123,7 @@ export function AdminMemberEmails({ memberId }: { memberId: string }) {
     setState({ status: 'loading' });
     void (async () => {
       const [{ data, error }, address] = await Promise.all([
-        getSupabase()
-          .rpc('admin_member_emails', { p_member: memberId })
-          .abortSignal(controller.signal) as unknown as Promise<{
-          data: MemberEmail[] | null;
-          error: { code?: string; message: string } | null;
-        }>,
+        loadEmails(memberId, controller.signal),
         getSupabase()
           .rpc('admin_member_email', { p_member: memberId })
           .abortSignal(controller.signal)
@@ -117,6 +172,16 @@ export function AdminMemberEmails({ memberId }: { memberId: string }) {
                     {email.subject ?? 'No subject'}
                   </span>
                   <span className="block text-[0.75rem] text-grey">{when(email.sent_at)}</span>
+                  {clickLine(email) ? (
+                    <span
+                      className={cn(
+                        'block text-[0.75rem]',
+                        email.clicks ? 'font-semibold text-ink2' : 'text-grey',
+                      )}
+                    >
+                      {clickLine(email)}
+                    </span>
+                  ) : null}
                 </span>
                 <span
                   className={cn(
@@ -140,7 +205,8 @@ export function AdminMemberEmails({ memberId }: { memberId: string }) {
         {state.status === 'ready' && state.address ? (
           <span className="block break-words text-ink2">{state.address}</span>
         ) : null}{' '}
-        The status is what the mail service reported. To read one, open{' '}
+        The status is what the mail service reported. A click counts what the member did in the 24
+        hours after it. To read one, open{' '}
         <a
           href={`${ADMIN_SITE}?view=sent`}
           target="_blank"

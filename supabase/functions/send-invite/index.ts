@@ -16,6 +16,7 @@
  * by the platform.
  */
 
+import { sendTrackedEmail } from '../_shared/email-clicks.ts';
 import { signedPhotoUrl } from '../_shared/event-invite-email.ts';
 import { fromHeader, SITE_URL } from './compose.ts';
 import { type Deps, type InviteRow, sendInvite } from './handler.ts';
@@ -159,19 +160,24 @@ const deps: Deps = {
       body: JSON.stringify({ sent_at: at }),
     });
   },
-  async sendEmail(to, email) {
-    const response = await fetch('https://api.resend.com/emails', {
-      method: 'POST',
-      headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+  async sendEmail(to, email, kind) {
+    const response = await sendTrackedEmail(
+      {
+        apiKey: RESEND_API_KEY,
+        supabaseUrl: SUPABASE_URL,
+        serviceKey: SERVICE_KEY,
+        site: SITE,
+        kind,
+      },
+      {
         from: fromHeader(INVITE_FROM, email.senderName),
         to: [to],
         subject: email.subject,
         text: email.text,
         html: email.html,
         ...(email.headers ? { headers: email.headers } : {}),
-      }),
-    });
+      },
+    );
     if (!response.ok) console.error('send-invite: Resend refused', response.status);
     return response.ok;
   },

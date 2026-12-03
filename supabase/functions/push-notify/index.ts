@@ -24,6 +24,7 @@
  * SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
 
+import { sendTrackedEmail } from '../_shared/email-clicks.ts';
 import { fromWithName, signedPhotoUrl } from '../_shared/event-invite-email.ts';
 import { apnsDevice, apnsGone, apnsKeys, sendApns } from './apns.ts';
 import { compose, type Owed, type PushMessage } from './compose.ts';
@@ -275,10 +276,9 @@ async function emailReminders(secret: string, key: unknown): Promise<number> {
   for (const row of due) {
     const message = reminderEmail(row, SITE);
     try {
-      const sendResponse = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: EMAIL_FROM, ...message }),
+      const sendResponse = await sendTrackedEmail(tracking('reminder'), {
+        from: EMAIL_FROM,
+        ...message,
       });
       if (sendResponse.ok) emailed++;
       else console.error('push-notify: a reminder email was refused', sendResponse.status);
@@ -290,6 +290,17 @@ async function emailReminders(secret: string, key: unknown): Promise<number> {
 }
 
 const SITE = Deno.env.get('SITE_URL') ?? 'https://thesciclub.com';
+
+/** Each email's links carry its own code, and the send is kept (20261203110000). */
+function tracking(kind: string) {
+  return {
+    apiKey: RESEND_API_KEY,
+    supabaseUrl: SUPABASE_URL,
+    serviceKey: SERVICE_KEY,
+    site: SITE,
+    kind,
+  };
+}
 
 /**
  * What has waited a day on a member (20261119100000), hourly in the day:
@@ -316,10 +327,9 @@ async function emailWaiting(secret: string, key: unknown): Promise<number> {
     if (row.items.length === 0) continue;
     const message = waitingEmail(row, SITE);
     try {
-      const sendResponse = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: EMAIL_FROM, ...message }),
+      const sendResponse = await sendTrackedEmail(tracking('waiting'), {
+        from: EMAIL_FROM,
+        ...message,
       });
       if (sendResponse.ok) emailed++;
       else console.error('push-notify: a waiting email was refused', sendResponse.status);
@@ -356,11 +366,13 @@ async function emailNotifications(secret: string, key: unknown): Promise<number>
     if (row.items.length === 0) continue;
     const message = notificationEmail(row, SITE);
     try {
-      const sendResponse = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: EMAIL_FROM, ...message }),
-      });
+      const sendResponse = await sendTrackedEmail(
+        tracking(row.which === 'roundup' ? 'roundup' : 'notification'),
+        {
+          from: EMAIL_FROM,
+          ...message,
+        },
+      );
       if (sendResponse.ok) emailed++;
       else console.error('push-notify: a notification email was refused', sendResponse.status);
     } catch (e) {
@@ -395,10 +407,9 @@ async function emailEventChanges(secret: string, key: unknown): Promise<number> 
   for (const row of due) {
     const message = eventChangeEmail(row, SITE);
     try {
-      const sendResponse = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ from: EMAIL_FROM, ...message }),
+      const sendResponse = await sendTrackedEmail(tracking('event_change'), {
+        from: EMAIL_FROM,
+        ...message,
       });
       if (sendResponse.ok) emailed++;
       else console.error('push-notify: an event change email was refused', sendResponse.status);
@@ -444,17 +455,13 @@ async function emailInvites(secret: string, key: unknown): Promise<number> {
       }
       const imageUrl = row.photo_path ? ((await pictures.get(row.photo_path)) ?? null) : null;
       const message = memberInviteEmail(row, SITE, imageUrl);
-      const sendResponse = await fetch('https://api.resend.com/emails', {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: fromWithName(EMAIL_FROM, message.senderName),
-          to: [row.email],
-          subject: message.subject,
-          text: message.text,
-          html: message.html,
-          headers: message.headers,
-        }),
+      const sendResponse = await sendTrackedEmail(tracking('member_event_invite'), {
+        from: fromWithName(EMAIL_FROM, message.senderName),
+        to: [row.email],
+        subject: message.subject,
+        text: message.text,
+        html: message.html,
+        headers: message.headers,
       });
       if (sendResponse.ok) emailed++;
       else console.error('push-notify: an invite email was refused', sendResponse.status);

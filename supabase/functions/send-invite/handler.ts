@@ -50,7 +50,8 @@ export interface Deps {
   /** Stores the hash if the invite is still pending; false when it no longer is. */
   saveTokenHash(id: string, hash: string): Promise<boolean>;
   markSent(id: string, at: string): Promise<void>;
-  sendEmail(to: string, email: InviteEmail): Promise<boolean>;
+  /** `kind` is what the club calls this email for its clicks (email-clicks.ts). */
+  sendEmail(to: string, email: InviteEmail, kind: 'invite' | 'event_invite'): Promise<boolean>;
   /**
    * The address's one-tap stop (email_stop_for, 20261202140000): its id for
    * the link, and whether it said stop. Null when it could not be read.
@@ -183,7 +184,8 @@ export async function sendInvite(
       unsubscribe,
     );
   }
-  if (!(await deps.sendEmail(invite.email, email))) {
+  const kind = invite.event_id && event ? 'event_invite' : 'invite';
+  if (!(await deps.sendEmail(invite.email, email, kind))) {
     return { status: 502, body: { error: 'The email could not be sent. Try again.' } };
   }
   await deps.markSent(invite.id, deps.now().toISOString());
