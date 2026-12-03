@@ -8,6 +8,7 @@ import {
   driveOf,
   type EquipmentSort,
   groupSlug,
+  kindsOf,
   priceRange,
   SORT_LABELS,
   sortEquipment,
@@ -90,7 +91,11 @@ export default function EquipmentCategoryPage() {
       <div className="mx-auto w-full max-w-[720px] px-4 pt-3 pb-6 md:px-6">
         <WikiBreadcrumbs
           trail={[
-            { label: category.groupName, to: `/chat/wiki/g/${groupSlug(category.groupName)}` },
+            {
+              label: category.groupName,
+              to: `/chat/wiki/g/${groupSlug(category.groupName)}`,
+              menu: kindsOf(value?.categories ?? [], category.groupName),
+            },
           ]}
         />
         <h1 className="mt-0.5 font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">

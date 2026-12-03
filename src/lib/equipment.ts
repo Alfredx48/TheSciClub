@@ -194,6 +194,17 @@ export function categoriesByGroup(
   return [...groups];
 }
 
+/** A group's kinds as links, for its breadcrumb's menu. */
+export function kindsOf(
+  categories: readonly EquipmentCategory[],
+  groupName: string,
+): { label: string; to: string }[] {
+  return [...categories]
+    .filter((category) => category.groupName === groupName)
+    .sort((a, b) => a.position - b.position)
+    .map((category) => ({ label: category.name, to: `/chat/wiki/c/${category.id}` }));
+}
+
 /** A group's address: "Handcycles" is /chat/wiki/g/handcycles. */
 export function groupSlug(groupName: string): string {
   return groupName

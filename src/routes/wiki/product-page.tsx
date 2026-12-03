@@ -6,11 +6,13 @@ import {
   type EquipmentTextField,
   FIELD_LABELS,
   groupSlug,
+  kindsOf,
   missingFields,
   siteName,
   sourceLinks,
   useCanEditEquipment,
   useEquipment,
+  useEquipmentIndex,
 } from '@/lib/equipment';
 import { usePhotoUrl } from '@/lib/photos';
 import { EventDescription } from '@/routes/events/rich-text';
@@ -27,6 +29,8 @@ import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
 export default function EquipmentProductPage() {
   const { id } = useParams<{ id: string }>();
   const { value, loading, error } = useEquipment(id);
+  // The group's kinds, for the breadcrumb's menu: the same read as the lists.
+  const index = useEquipmentIndex();
   const canEdit = useCanEditEquipment();
   const picture = usePhotoUrl(value?.row.photo_path);
 
@@ -67,6 +71,7 @@ export default function EquipmentProductPage() {
                   {
                     label: category.groupName,
                     to: `/chat/wiki/g/${groupSlug(category.groupName)}`,
+                    menu: kindsOf(index.value?.categories ?? [], category.groupName),
                   },
                   { label: category.name, to: `/chat/wiki/c/${category.id}` },
                 ]
