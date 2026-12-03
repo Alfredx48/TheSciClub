@@ -87,7 +87,8 @@ function Journey({
   const wheel = wheelOf(breakdown.total);
   const [search, setSearch] = useState('');
   const searching = search.trim() !== '';
-  const rows = rowsOf(breakdown, own, first);
+  const bringers = useChatAuthors((breakdown.brought ?? []).map((b) => b.memberId));
+  const rows = rowsOf(breakdown, own, first, bringers);
   // Searching finds what is listed, by its title or what is said under it
   // (the owner, 2026-12-03): only the rows with a match, opened and in full.
   const shown = searching
@@ -126,8 +127,8 @@ function Journey({
           </h2>
           <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
             {own
-              ? 'You earn Wheelie points for taking part in the club: going to events, asking and answering questions, posting, reacting and filling in your profile.'
-              : 'Members earn Wheelie points for taking part in the club: going to events, asking and answering questions, posting, reacting and filling in their profile.'}
+              ? 'You earn Wheelie points for taking part in the club: going to events, asking and answering questions, posting, reacting, filling in your profile and bringing new members in.'
+              : 'Members earn Wheelie points for taking part in the club: going to events, asking and answering questions, posting, reacting, filling in their profile and bringing new members in.'}
           </p>
           <p className="mt-1.5 text-[0.8125rem] text-ink2 leading-[1.5]">
             Points fill the {SPOKES} spokes of the wheel one at a time. When all are filled, the
@@ -275,7 +276,13 @@ function partInWords(part: string): string {
 }
 
 /** The 2-pager's seven rows in its order, with what the member gave (2026-11-21), each with its history. */
-function rowsOf(b: WheelieBreakdown, own: boolean, first: string | undefined): RowData[] {
+function rowsOf(
+  b: WheelieBreakdown,
+  own: boolean,
+  first: string | undefined,
+  /** The members they brought in, by id, for their names. */
+  names: ReturnType<typeof useChatAuthors>,
+): RowData[] {
   const n = (kind: string) => b.kinds[kind]?.count ?? 0;
   const p = (...kinds: string[]) =>
     kinds.reduce((sum, kind) => sum + (b.kinds[kind]?.points ?? 0), 0);
@@ -403,6 +410,32 @@ function rowsOf(b: WheelieBreakdown, own: boolean, first: string | undefined): R
         ],
         points: given.points,
       })),
+    },
+    {
+      // The owner, 2026-12-03: 300 for each member brought into the club
+      // (20261203150000). Who, to the member themselves only.
+      label: 'Members brought in',
+      detail: many(n('brought_in'), 'member', 'members'),
+      points: p('brought_in'),
+      how: `300 for each member ${own ? 'you' : (first ?? 'they')} brought into the club, by ${whose} invite or a link ${own ? 'you' : (first ?? 'they')} shared, for as long as they stay a member.`,
+      none: own
+        ? 'Nobody yet. Invite someone from Me.'
+        : `${n('brought_in')} ${n('brought_in') === 1 ? 'member' : 'members'}. Only ${first ?? 'they'} can see who.`,
+      items: (b.brought ?? []).map((brought, i) => {
+        const author = brought.memberId ? names.get(brought.memberId) : undefined;
+        return {
+          key: brought.memberId ?? `link-${i}`,
+          title: brought.memberId
+            ? (author?.displayName ?? 'A member')
+            : 'Someone who joined through a link you shared',
+          to: author?.hasProfile ? `/peers/${author.id}` : null,
+          meta: pieces([
+            brought.how === 'invite' ? 'Your invite' : null,
+            `Joined ${shortDate(brought.at, 'America/Los_Angeles')}`,
+          ]),
+          points: brought.points,
+        };
+      }),
     },
     {
       label: 'Profile parts completed',

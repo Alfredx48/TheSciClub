@@ -114,7 +114,8 @@ export interface WheelieBreakdown {
   total: number;
   /** Points and how many times, by kind: 'rsvp', 'check_in', 'review', 'question', 'post',
    * 'first_question', 'reply', 'upvote', 'response', 'profile', 'streak', and given:
-   * 'voted' (up or down, never said which to anybody else) and 'reacted'. */
+   * 'voted' (up or down, never said which to anybody else) and 'reacted'; and 'brought_in'
+   * (20261203150000). */
   kinds: Partial<Record<string, { count: number; points: number }>>;
   /** Days in a row up to today or yesterday. */
   streak: number;
@@ -129,6 +130,18 @@ export interface WheelieBreakdown {
   /** Their votes and reactions on others' posts, to the member themselves; null to anybody
    * else, and from a database before 20261121080000. */
   given: WheelieGiven[] | null;
+  /** The members they brought into the club, to the member themselves; null to anybody
+   * else, and from a database before 20261203150000. */
+  brought: WheelieBrought[] | null;
+}
+
+/** One member they brought in: named when their own invite brought them, not when it was
+ * a link they shared. */
+export interface WheelieBrought {
+  memberId: string | null;
+  how: 'invite' | 'link';
+  at: string;
+  points: number;
 }
 
 interface GivenRow {
@@ -184,6 +197,9 @@ export async function loadWheelieBreakdown(memberId: string): Promise<WheelieBre
       events?: EventRow[];
       parts?: string[] | null;
       given?: GivenRow[] | null;
+      brought?:
+        | { member_id: string | null; how: 'invite' | 'link'; at: string; points: number }[]
+        | null;
     } | null;
     error: unknown;
   };
@@ -230,6 +246,13 @@ export async function loadWheelieBreakdown(memberId: string): Promise<WheelieBre
         emoji: g.emoji,
         at: g.at,
         points: g.points,
+      })) ?? null,
+    brought:
+      data.brought?.map((b) => ({
+        memberId: b.member_id,
+        how: b.how,
+        at: b.at,
+        points: b.points,
       })) ?? null,
   };
 }
