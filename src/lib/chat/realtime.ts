@@ -55,6 +55,25 @@ export interface RealtimeRowsOptions {
   onDelete?: (old: Record<string, unknown>) => void;
 }
 
+/** The most values one `in` narrowing may hold (a `postgres_changes` limit). */
+export const IN_FILTER_MAX = 100;
+
+/**
+ * `column=in.(…)` for a set of ids: the same string for the same set in any
+ * order, so a re-read that changes nothing does not resubscribe. No ids: null,
+ * nothing to watch. Over IN_FILTER_MAX: undefined, unfiltered (RLS alone).
+ *
+ * Narrowing matters for load (2026-12-03): Realtime checks a change against
+ * the select policy once for every subscription whose filter it passes, so an
+ * unfiltered table costs one policy check per change per listener.
+ */
+export function inFilter(column: string, ids: readonly string[]): string | null | undefined {
+  const unique = [...new Set(ids)].sort();
+  if (unique.length === 0) return null;
+  if (unique.length > IN_FILTER_MAX) return undefined;
+  return `${column}=in.(${unique.join(',')})`;
+}
+
 /**
  * Channels are named per subscription, not per table: with a shared name, one watcher
  * unsubscribing would take the other's events with it.

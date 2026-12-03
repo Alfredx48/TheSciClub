@@ -4,6 +4,8 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Attachments from '@/lib/chat/attachments';
 import type * as MessageSearch from '@/lib/chat/message-search';
+import type * as Realtime from '@/lib/chat/realtime';
+import { IN_FILTER_MAX } from '@/lib/chat/realtime';
 import type * as ChatRooms from '@/lib/chat/rooms';
 import type * as Threads from '@/lib/chat/threads';
 import type { ChatAuthor, ChatRoom, ChatThread, RoomStats } from '@/lib/chat/types';
@@ -23,6 +25,8 @@ import ChatPage from '@/routes/chat/page';
 
 const db = vi.hoisted(() => ({
   subscribed: [] as string[],
+  /** Each subscription's narrowing, by table (the last one heard). */
+  filters: new Map<string, string | undefined>(),
   rooms: [] as ChatRoom[],
   loading: false,
   error: null as string | null,
@@ -86,9 +90,12 @@ vi.mock('@/lib/chat/authors', () => ({
 // Stubbed, and it has to be: `.env.local` points at the hosted project, so an
 // unmocked subscription in a test opens a websocket to production. What the
 // hook does is its own concern — the screen's job here is to hand it a refetch.
-vi.mock('@/lib/chat/realtime', () => ({
-  useRealtimeRows: ({ table }: { table: string }) => {
+vi.mock('@/lib/chat/realtime', async (importOriginal) => ({
+  ...(await importOriginal<typeof Realtime>()),
+  useRealtimeRows: ({ table, filter, enabled = true }: Realtime.RealtimeRowsOptions) => {
+    if (!enabled) return;
     db.subscribed.push(table);
+    db.filters.set(table, filter);
   },
 }));
 
@@ -164,6 +171,7 @@ beforeEach(() => {
   db.threadsError = null;
   db.authors = new Map([['jan', author({ id: 'jan' })]]);
   db.subscribed = [];
+  db.filters.clear();
   db.hits = [];
 });
 
@@ -358,10 +366,23 @@ describe('the chat screen', () => {
   // reloading, which is the reason chat_rooms is in the realtime publication
   // at all. The conversations and the topic counts were already live.
   it('listens for rooms as well as messages and topics', () => {
+    db.threads = [thread({ id: 'th2' }), thread({ id: 'th1' })];
     renderPage();
     expect(db.subscribed).toContain('chat_rooms');
     expect(db.subscribed).toContain('chat_messages');
     expect(db.subscribed).toContain('chat_topics');
+    // Load (2026-12-03): messages in this member's conversations only, and
+    // their own rows for a conversation they are added to.
+    expect(db.filters.get('chat_messages')).toBe('thread_id=in.(th1,th2)');
+    expect(db.filters.get('chat_thread_members')).toBe('member_id=eq.me');
+  });
+
+  // Unfiltered for a member with more conversations than one narrowing holds.
+  it('hears every message it may see past IN_FILTER_MAX conversations', () => {
+    db.threads = Array.from({ length: IN_FILTER_MAX + 1 }, (_, i) => thread({ id: `t${i}` }));
+    renderPage();
+    expect(db.subscribed).toContain('chat_messages');
+    expect(db.filters.get('chat_messages')).toBeUndefined();
   });
 
   it('names who started a member room, and nobody on a seeded one', () => {

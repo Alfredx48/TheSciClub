@@ -2,6 +2,7 @@ import { act, render } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type * as Attachments from '@/lib/chat/attachments';
+import type * as Realtime from '@/lib/chat/realtime';
 import type * as ChatRooms from '@/lib/chat/rooms';
 import type * as Threads from '@/lib/chat/threads';
 import { RECOUNT_MS } from '@/lib/coalesce';
@@ -28,7 +29,8 @@ vi.mock('@/lib/chat/attachments', async (importOriginal) => ({
   ...(await importOriginal<typeof Attachments>()),
   useAttachmentUrls: () => new Map(),
 }));
-vi.mock('@/lib/chat/realtime', () => ({
+vi.mock('@/lib/chat/realtime', async (importOriginal) => ({
+  ...(await importOriginal<typeof Realtime>()),
   useRealtimeRows: (options: Channel) => {
     db.channels = [...db.channels.filter((c) => c.table !== options.table), options];
   },
