@@ -187,4 +187,14 @@ select set_config('request.jwt.claims',
   '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
 select status, decision_note from public.equipment_suggestions where equipment_id = 'EQ-136';
 
+\echo ''
+\echo '== 20. and her bell says both, nobody named (20261204000000) (expect approved | Thanks | /chat/wiki/EQ-135 | (null), then declined | Already listed | /chat/wiki/EQ-136 | (null)) =='
+select detail, excerpt, url, actor_name from public.my_notifications() where kind = 'wiki_suggestion' order by detail;
+
+\echo ''
+\echo '== 21. nobody else reads them (expect 0) =='
+select set_config('request.jwt.claims',
+  '{"sub":"cccccccc-1201-0000-0000-00000000000c","role":"authenticated"}', true) is not null as ok;
+select count(*) as admin_sees from public.my_notifications() where kind = 'wiki_suggestion';
+
 rollback;

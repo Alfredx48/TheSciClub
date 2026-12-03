@@ -70,7 +70,8 @@ export type NotificationKind =
   | 'strike_message'
   | 'strike_withdrawn'
   | 'staff_verified'
-  | 'event_join_request';
+  | 'event_join_request'
+  | 'wiki_suggestion';
 
 interface Row {
   id: string;
@@ -428,6 +429,14 @@ export function notificationSentence(n: AppNotification): string {
       return n.place
         ? `You’re verified as staff of ${n.place}. Add your profession on Me.`
         : 'You’re verified as staff. Add your profession on Me.';
+    // An editor decided the reader's wiki suggestion (20261204000000): detail
+    // 'approved' or 'declined', place the product; the excerpt is their note.
+    case 'wiki_suggestion': {
+      const product = n.place ?? 'a wiki page';
+      return n.detail === 'approved'
+        ? `Your suggestion for ${product} was added to the wiki`
+        : `Your suggestion for ${product} was not added to the wiki`;
+    }
     // An administrator flagged the reader's anonymous post (20261120110000):
     // detail is what it cost them and the reason.
     case 'anonymous_flagged': {
