@@ -8,7 +8,15 @@ import { getSupabase } from '@/lib/supabase';
  *
  * Kept as "account|day", so a second account signed in on the same device the
  * same day is noted too. Silent: a failure tries again on the next press.
+ *
+ * Somebody signed in who is not an active member yet is answered "no", and is
+ * asked for again no sooner than NOT_YET_MS later: until 2026-12-02 every
+ * keystroke of the joining form was a request (a thousand in one week, most
+ * within three seconds of the last).
  */
+
+/** How long a "no" stands. Short, so a member's first day is noted soon after they join. */
+export const NOT_YET_MS = 60_000;
 
 const KEY = 'club:active-day';
 
@@ -36,17 +44,20 @@ function remember(value: string | null) {
 /** Started once from main.tsx, outside React, beside the device check. */
 export function startActiveDay(now: () => Date = () => new Date()): () => void {
   let asking = false;
+  let notBefore = 0;
   const supabase = getSupabase();
   // Another account: its day has not been noted, whatever this device says.
-  const { data: watch } = supabase.auth.onAuthStateChange((_event, session) => {
+  const { data: watch } = supabase.auth.onAuthStateChange((event, session) => {
     const who = session?.user.id ?? null;
     const was = noted();
     if (was && (!who || !was.startsWith(`${who}|`))) remember(null);
+    // Another account, or the same one signed in again: asked on its next press.
+    if (event === 'SIGNED_IN' || event === 'SIGNED_OUT') notBefore = 0;
   });
 
   function onAction() {
     const day = pacificDay(now());
-    if (asking || noted()?.endsWith(`|${day}`)) return;
+    if (asking || now().getTime() < notBefore || noted()?.endsWith(`|${day}`)) return;
     asking = true;
     void (async () => {
       const { data } = await supabase.auth.getSession();
@@ -54,6 +65,7 @@ export function startActiveDay(now: () => Date = () => new Date()): () => void {
       if (!who) return;
       const result = (await supabase.rpc('note_active_day')) as { data: unknown; error: unknown };
       if (!result.error && result.data === true) remember(`${who}|${day}`);
+      else if (!result.error && result.data === false) notBefore = now().getTime() + NOT_YET_MS;
     })()
       .catch(() => undefined)
       .finally(() => {

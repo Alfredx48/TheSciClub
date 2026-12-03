@@ -68,6 +68,9 @@ export function toThreadImportant(row: ThreadImportantRow | null): ThreadImporta
   };
 }
 
+/** Asks from the two watched tables this close together are one read. */
+const RELOAD_TOGETHER_MS = 250;
+
 /**
  * A group's Important messages, kept current: a marking, an unmarking or an
  * acknowledgement anywhere in the group reads them again. Nothing for a pair,
@@ -97,10 +100,33 @@ export function useThreadImportant(
     reload();
   }, [reload]);
 
+  // The two tables are watched apart and say the same things together (both connect, both hear
+  // a return), so what they ask for at once is read once.
+  const soon = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const reloadSoon = useCallback(() => {
+    if (soon.current) return;
+    soon.current = setTimeout(() => {
+      soon.current = null;
+      reload();
+    }, RELOAD_TOGETHER_MS);
+  }, [reload]);
+  useEffect(
+    () => () => {
+      if (soon.current) clearTimeout(soon.current);
+      soon.current = null;
+    },
+    [],
+  );
+
   const live = Boolean(threadId) && isGroup;
   const filter = threadId ? `thread_id=eq.${threadId}` : undefined;
-  useRealtimeRows({ table: 'chat_important_messages', filter, onChange: reload, enabled: live });
-  useRealtimeRows({ table: 'chat_important_acks', filter, onChange: reload, enabled: live });
+  useRealtimeRows({
+    table: 'chat_important_messages',
+    filter,
+    onChange: reloadSoon,
+    enabled: live,
+  });
+  useRealtimeRows({ table: 'chat_important_acks', filter, onChange: reloadSoon, enabled: live });
 
   return { ...state, reload };
 }
