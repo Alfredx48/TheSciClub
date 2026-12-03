@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
 import { useDialogFocus } from '@/lib/dialog-focus';
+import { useMemberOrganizations } from '@/lib/organization-members';
 import { grantMentor, revokeMentor } from '@/lib/organization-mentors';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
@@ -19,17 +20,25 @@ export interface MentorAction {
  * for each organization the viewer is an org admin of, in the profile's •••
  * (the owner asked for it out of the page); none for anybody else, or on
  * their own profile. The database decides again (grant_mentor).
+ *
+ * A club administrator may make mentors for any organization, so their •••
+ * also offers the organizations they belong to and the ones this member
+ * belongs to (the owner, 2026-12-03).
  */
 export function useMentorActions({
   memberId,
   displayName,
   mentorOf,
   onChange,
+  memberOrganizations = [],
 }: {
   memberId: string | null;
   displayName: string;
   mentorOf: RepresentedOrganization[];
   onChange: (next: RepresentedOrganization[]) => void;
+  /** The organizations this member belongs to (member_organizations), offered to a club
+   * administrator. */
+  memberOrganizations?: readonly string[];
 }): {
   actions: MentorAction[];
   run: (action: MentorAction) => void;
@@ -38,6 +47,13 @@ export function useMentorActions({
   const account = useAccount();
   const viewerId = account.status === 'member' ? account.userId : null;
   const mine = useMyOrganizations(viewerId);
+  const admin = account.status === 'member' && account.isAdmin;
+  const myMemberships = useMemberOrganizations(admin ? (viewerId ?? undefined) : undefined);
+  const offered = new Set<string>(mine.ids);
+  if (admin) {
+    for (const id of myMemberships) offered.add(id);
+    for (const id of memberOrganizations) offered.add(id);
+  }
   const { byId } = useOrganizations();
   const announce = useAnnounce();
   const [error, setError] = useState<string | null>(null);
@@ -45,7 +61,7 @@ export function useMentorActions({
   const actions: MentorAction[] =
     !viewerId || !memberId || viewerId === memberId
       ? []
-      : [...mine.ids]
+      : [...offered]
           .map((id) => byId.get(id))
           .filter((organization) => organization !== undefined)
           .sort((a, b) => a.name.localeCompare(b.name))
