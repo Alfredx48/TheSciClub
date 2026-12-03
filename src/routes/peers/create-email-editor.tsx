@@ -39,7 +39,7 @@ import {
  * (20261203100000). The names and the link stay {first name}, {my name} and
  * {profile link} here and are filled in for the member as it goes.
  *
- * Create text (2026-12-03) opens the administrator’s Messages app with the
+ * Create SMS text (2026-12-03) opens the administrator’s Messages app with the
  * message, without the subject, to the number the member signs in with. A
  * member with no address has no Create email and no subject to write.
  */
@@ -82,7 +82,7 @@ export function CreateEmailEditor({
   link: string;
   /** Create email pressed: the words as written, to open the mail app with. */
   onEmail: (message: { subject: string; body: string }) => void;
-  /** Create text pressed: the same, to open Messages with. */
+  /** Create SMS text pressed: the same, to open Messages with. */
   onText: (message: { subject: string; body: string }) => void;
   /** Sent as a direct message: the conversation's id. */
   onSentInApp: (threadId: string) => Promise<void>;
@@ -357,7 +357,7 @@ export function CreateEmailEditor({
         >
           {busy
             ? 'Saving…'
-            : `${replacing ? 'Replace' : 'Save'} and ${asking === 'email' ? 'create email' : asking === 'text' ? 'create text' : 'send'}`}
+            : `${replacing ? 'Replace' : 'Save'} and ${asking === 'email' ? 'create email' : asking === 'text' ? 'create SMS text' : 'send'}`}
         </button>
         <div className="mt-2 flex flex-col gap-2">
           <button
@@ -372,7 +372,7 @@ export function CreateEmailEditor({
             {asking === 'email'
               ? 'Create email without saving'
               : asking === 'text'
-                ? 'Create text without saving'
+                ? 'Create SMS text without saving'
                 : 'Send without saving'}
           </button>
           <button
@@ -488,7 +488,7 @@ export function CreateEmailEditor({
             )}
           >
             <MessageSquare aria-hidden="true" className="h-[18px] w-[18px]" />
-            Create text
+            Create SMS text
           </button>
           <p className="mt-1.5 text-[0.78125rem] text-grey leading-[1.45]">
             Opens your Messages app with this text addressed to{' '}

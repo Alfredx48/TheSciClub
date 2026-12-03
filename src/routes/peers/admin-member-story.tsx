@@ -668,7 +668,7 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
           ? null
           : {
               email: email.data ?? null,
-              // A database before 20261203140000 has no number to give: no Create text.
+              // A database before 20261203140000 has no number to give: no Create SMS text.
               phone:
                 !phone.error && typeof phone.data === 'string' && phone.data ? phone.data : null,
             },
@@ -712,9 +712,9 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
   const again = hrefFor(opened ?? (to ? 'email' : 'text'), written);
   // What went from outside the app: the club cannot tell an email from a text.
   const noun = to && phone ? 'email or text' : phone ? 'text' : to ? 'email' : 'message';
-  const label = to ? 'Create email' : phone ? 'Create text' : 'Create message';
+  const label = to ? 'Create email' : phone ? 'Create SMS text' : 'Create message';
   const LabelIcon = to ? Mail : MessageSquare;
-  /** Create email or Create text pressed in the editor: open it, then Confirm sent. */
+  /** Create email or Create SMS text pressed in the editor: open it, then Confirm sent. */
   const openOutside = (how: 'email' | 'text', message: { subject: string; body: string }) => {
     const href = hrefFor(how, message);
     if (!href) return;
