@@ -11,6 +11,7 @@ import {
   pointsInWords,
   SPOKES,
   useWheelieBreakdown,
+  useWheeliesCatchUp,
   WHEEL_LEVELS,
   type WheelieBreakdown,
   type WheeliePost,
@@ -33,6 +34,9 @@ export default function JourneyPage() {
   const memberId = id ?? me;
   const own = memberId !== null && memberId === me;
   const breakdown = useWheelieBreakdown(memberId);
+  // Opening their own counts the club's stored totals (Me's card, the leaderboards), which
+  // are otherwise counted once a night (20261203210000).
+  useWheeliesCatchUp(own);
   const author = useChatAuthors(own || !memberId ? [] : [memberId]).get(memberId ?? '');
   const first = author?.displayName.trim().split(/\s+/)[0];
 
