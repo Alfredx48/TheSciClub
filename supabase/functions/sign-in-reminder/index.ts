@@ -1,6 +1,6 @@
 /**
  * sign-in-reminder: emails the owner before anything the club renews runs
- * out: Apple sign-in's secret and every dated item on Admin → Keys & renewals.
+ * out: Apple sign-in's secret and every dated item on the admin site's Keys & renewals.
  *
  * Called each morning through pg_net by `sign_in_secret_remind`
  * (20261011080000) with the vault's `sign_in_reminder_secret`. It asks

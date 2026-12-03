@@ -62,7 +62,7 @@ export function digestEmail(
     }
     lines.push('');
   }
-  lines.push('More in Admin → Stats.', memberUnsubscribeText(settingsUrl(site)));
+  lines.push('More at admin.thesciclub.com → Stats.', memberUnsubscribeText(settingsUrl(site)));
   const subject = due.digest
     ? `The club last week: ${due.last.active} active members (${change(due.last.active, due.before.active)})`
     : `The club needs a look: ${due.alerts[0]?.text ?? ''}`;

@@ -48,7 +48,7 @@ export function reminderEmail(due: DueSecret): ReminderEmail {
     'To renew it (five minutes):',
     '1. On your computer, in the project folder: node scripts/apple-secret.mjs <path to your AuthKey_….p8>',
     '2. Supabase → Authentication → Sign In / Providers → Apple → paste it into Secret Key (for OAuth) → Save.',
-    '3. The SCI Club → Admin → Keys & renewals → Sign in with Apple secret → enter the date the script printed → Save the date.',
+    '3. admin.thesciclub.com → Keys & renewals → Sign in with Apple secret → enter the date the script printed → Save the date.',
     '',
     'You will get this email again on the next reminder day until the date is updated.',
   ].join('\n');
@@ -67,7 +67,7 @@ function renewalEmail(due: DueSecret): ReminderEmail {
         : `${name} runs out in ${due.days_left} day${due.days_left === 1 ? '' : 's'}`;
   const steps = [
     ...(due.steps ?? []),
-    'The SCI Club → Admin → Keys & renewals → enter the date it now runs out → Save the date.',
+    'admin.thesciclub.com → Keys & renewals → enter the date it now runs out → Save the date.',
   ].map((step, index) => `${index + 1}. ${step.replaceAll('`', '')}`);
   const text = [
     due.days_left < 0 ? `${name} ran out on ${when}.` : `${name} runs out on ${when}.`,
