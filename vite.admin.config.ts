@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { copyFileSync, cpSync } from 'node:fs';
+import { cpSync } from 'node:fs';
 import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
@@ -13,7 +13,11 @@ import { defineConfig, loadEnv, type Plugin } from 'vite';
  */
 const root = import.meta.dirname;
 
-/** The app's fonts and icons, which the shared stylesheet and the manifest name. */
+/**
+ * The app's fonts, which the shared stylesheet names. The icons are the admin site's own, in
+ * admin/public: the app's drawing (public/brand/sci-club-app-icon.svg) on red rather than navy,
+ * so its tab is told from the app's (the owner, 2026-12-02).
+ */
 function sharedFiles(): Plugin {
   let outDir = '';
   return {
@@ -24,16 +28,6 @@ function sharedFiles(): Plugin {
     },
     closeBundle() {
       cpSync(path.join(root, 'public/fonts'), path.join(outDir, 'fonts'), { recursive: true });
-      for (const icon of [
-        'favicon.ico',
-        'favicon-192x192.png',
-        'favicon-512x512.png',
-        'maskable-192x192.png',
-        'maskable-512x512.png',
-        'apple-touch-icon.png',
-      ]) {
-        copyFileSync(path.join(root, 'public', icon), path.join(outDir, icon));
-      }
     },
   };
 }
