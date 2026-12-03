@@ -70,7 +70,7 @@
 /*
  * Design tokens for The SCI Club.
  *
- * The brand half (--navy … --tint, --head, --body) follows sci-club-logo/tokens.json (2026-09-28);
+ * The brand half (--navy … --tint, --head, --body) follows owner-files/brand/sci-club-logo/tokens.json (2026-09-28);
  * where a token kept the design mock's value, its comment says why. The mock is at
  * `git show 3a9ddd0:docs/index.html`; the look before the brand is tag `brand-before-outfit`.
  * The shadcn half maps them to shadcn's names. Nothing reads them yet (src/components/ui/ is
