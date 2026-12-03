@@ -62,6 +62,59 @@ export interface Load {
   unknown: number;
   /** Measured: whole days of requests since its release. */
   days?: number;
+  /** Saved a week after its release (admin_keep_change_load), and shown as saved since. */
+  kept?: boolean;
+}
+
+/**
+ * The request counts reach back 21 days and a change's calls are listed for 14, so a released
+ * change's figure is saved once it has this many whole days of requests (the owner, 2026-12-03:
+ * "keep a permanent record"), and shown as saved from then on.
+ */
+export const KEEP_AFTER_DAYS = 7;
+
+/** A saved figure, as admin_change_loads gives it. */
+export interface KeptLoad {
+  change_key: string;
+  sha: string;
+  released_at: string;
+  per_day: number;
+  share: number;
+  days: number;
+  calls: CallLoad[];
+}
+
+/** A saved figure as a load to show. */
+export function keptLoad(row: KeptLoad): Load {
+  return {
+    how: 'measured',
+    tooEarly: false,
+    perDay: row.per_day,
+    share: row.share,
+    calls: row.calls,
+    flagged: row.per_day >= FLAG_PER_DAY || row.share >= FLAG_SHARE,
+    unknown: 0,
+    days: row.days,
+    kept: true,
+  };
+}
+
+/** The figure to save for a released change, once it has KEEP_AFTER_DAYS of requests. */
+export function toKeep(
+  change: { key: string; sha: string },
+  releasedAt: string,
+  load: Load,
+): KeptLoad | null {
+  if (load.how !== 'measured' || load.tooEarly || (load.days ?? 0) < KEEP_AFTER_DAYS) return null;
+  return {
+    change_key: change.key,
+    sha: change.sha,
+    released_at: releasedAt,
+    per_day: load.perDay,
+    share: load.share,
+    days: load.days ?? KEEP_AFTER_DAYS,
+    calls: load.calls.map((call) => ({ ...call, perDay: Math.round(call.perDay) })),
+  };
 }
 
 const DAY = 86_400_000;

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { estimateLoad, measureLoad, type RequestCounts } from './load';
+import { estimateLoad, keptLoad, measureLoad, type RequestCounts, toKeep } from './load';
 
 // 10 days of 6-hour stretches from 1 December: 400 requests a day in all; home_feed 100 a day
 // throughout; events_to_ask new from the release on 6 December, 80 a day; events 200 a day.
@@ -37,6 +37,15 @@ describe('database load', () => {
     const guess = estimateLoad(calls, counts);
     expect(guess?.calls[0]).toMatchObject({ kind: 'more', perDay: 200 });
     expect(guess?.flagged).toBe(true);
+
+    // Kept once it has a week of requests since its release, and shown as kept.
+    const change = { key: 'abcdefabcdef', sha: 'abcdef12' };
+    expect(measured?.days).toBe(4);
+    expect(measured && toKeep(change, release, measured)).toBeNull();
+    const week = measureLoad(calls, '2026-12-01T03:00:00Z', counts);
+    expect(week?.days).toBe(9);
+    const row = week ? toKeep(change, '2026-12-01T03:00:00Z', week) : null;
+    expect(row && keptLoad(row)).toMatchObject({ perDay: week?.perDay, kept: true, days: 9 });
 
     // Released under a day ago: no figure yet.
     expect(measureLoad(calls, '2026-12-10T12:00:00Z', counts)?.tooEarly).toBe(true);

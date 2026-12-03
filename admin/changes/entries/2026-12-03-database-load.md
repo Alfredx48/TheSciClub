@@ -3,7 +3,7 @@ title: Every change shows the database load it adds, measured once released and 
 surface: Admin
 type: new
 ---
-Each change in the change log has a Database load pill beside its size and tests: for a released change, the extra requests a day its database calls brought since the release, from the request logs; for one on tests or staged, a guess from the busiest live call beside each new one in the code. A tap lists each call and how its figure was come by, and a card at the top lists the changes that add 200 or more requests a day, 1% of all, or a call made once for each item.
+Each change in the change log has a Database load pill beside its size and tests: for a released change, the extra requests a day its database calls brought since the release, from the request logs; for one on tests or staged, a guess from the busiest live call beside each new one in the code. A week after a release the figure is saved for good, so it stays after the request logs move on. A tap lists each call and how its figure was come by, and a card at the top lists the changes that add 200 or more requests a day, 1% of all, or a call made once for each item.
 Before, nobody could see what a change cost the database without reading the request logs by hand.
 
 ## Prompts
@@ -13,3 +13,5 @@ Before, nobody could see what a change cost the database without reading the req
 > Can we also estimate RPC count impact before a change is pushed, so we can flag and figure out what is up?
 
 > Let's put all these estimates on admin for everyone to see.
+
+> Yes, keep a permanent record, and stage it

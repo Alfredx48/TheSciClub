@@ -27,6 +27,8 @@ import {
   estimateLoad,
   FLAG_PER_DAY,
   FLAG_SHARE,
+  type KeptLoad,
+  keptLoad,
   type Load,
   measurable,
   measureLoad,
@@ -34,6 +36,7 @@ import {
   type RequestCounts,
   shortName,
   signed,
+  toKeep,
 } from './load';
 import { ShotViewer } from './shot-viewer';
 import { getSupabase } from './supabase';
@@ -210,21 +213,57 @@ const databaseCounts: ReadCounts = async () => {
     : null;
 };
 
-/** What a change's row needs to show its load: the counts, and when each released change went out. */
+/** The released changes' saved load figures (load.ts, KEEP_AFTER_DAYS). */
+export interface KeptLoads {
+  /** Every saved figure, by change key; null when they could not be read. */
+  load: () => Promise<Map<string, KeptLoad> | null>;
+  /** Saves one; a change's first saved figure stays. */
+  keep: (row: KeptLoad) => Promise<void>;
+}
+
+const databaseKept: KeptLoads = {
+  async load() {
+    const { data, error } = (await getSupabase().rpc('admin_change_loads')) as {
+      data: KeptLoad[] | null;
+      error: { message: string } | null;
+    };
+    if (error || !Array.isArray(data)) return null;
+    return new Map(data.map((row) => [row.change_key, row]));
+  },
+  async keep(row) {
+    await getSupabase().rpc('admin_keep_change_load', {
+      p_key: row.change_key,
+      p_sha: row.sha,
+      p_released_at: row.released_at,
+      p_per_day: row.per_day,
+      p_share: row.share,
+      p_days: row.days,
+      p_calls: row.calls,
+    });
+  },
+};
+
+/**
+ * What a change's row needs to show its load: the counts, when each released change went out,
+ * and the saved figures.
+ */
 interface LoadSource {
   counts: RequestCounts | null;
   releasedAt: ReadonlyMap<string, string>;
+  kept: ReadonlyMap<string, KeptLoad> | null;
 }
-const LoadContext = createContext<LoadSource>({ counts: null, releasedAt: new Map() });
+const LoadContext = createContext<LoadSource>({ counts: null, releasedAt: new Map(), kept: null });
 
-/** A change's load: measured once released (and the counts reach back to it), else estimated. */
-export function loadOf(
-  change: Change,
-  counts: RequestCounts | null,
-  releasedAt: ReadonlyMap<string, string>,
-): Load | null {
+/**
+ * A change's load: its saved figure once it has one; measured once released (and the counts
+ * reach back to it); else estimated.
+ */
+export function loadOf(change: Change, source: LoadSource): Load | null {
+  const saved = source.kept?.get(change.key);
+  if (saved && source.releasedAt.has(change.sha)) return keptLoad(saved);
+  const { counts } = source;
   if (!counts || !change.calls || change.calls.length === 0) return null;
-  const released = releasedAt.get(change.sha);
+  const released = source.releasedAt.get(change.sha);
   if (released === undefined) return estimateLoad(change.calls, counts);
   return measurable(released, counts) ? measureLoad(change.calls, released, counts) : null;
 }
@@ -242,10 +281,13 @@ export function ChangeLog({
   comments: commentStore = databaseComments,
   shared = null,
   counts: readCounts = databaseCounts,
+  kept: keptStore = databaseKept,
 }: {
   marks?: ReadyMarks;
   /** The request counts the load figures come from. */
   counts?: ReadCounts;
+  /** The saved load figures of released changes. */
+  kept?: KeptLoads;
   comments?: CommentStore;
   /**
    * The admin site's own comments, read once for it and for Discussion, so a comment written
@@ -314,15 +356,20 @@ export function ChangeLog({
 
   // How many requests each endpoint took lately, for each change's load: read once.
   const [counts, setCounts] = useState<RequestCounts | null>(null);
+  // The released changes' saved figures: null until read, or if they cannot be.
+  const [kept, setKept] = useState<ReadonlyMap<string, KeptLoad> | null>(null);
   useEffect(() => {
     let live = true;
     void readCounts().then((read) => {
       if (live) setCounts(read);
     });
+    void keptStore.load().then((read) => {
+      if (live) setKept(read);
+    });
     return () => {
       live = false;
     };
-  }, [readCounts]);
+  }, [readCounts, keptStore]);
 
   useEffect(() => {
     let live = true;
@@ -411,8 +458,27 @@ export function ChangeLog({
         releasedAt.set(change.sha, release.kind === 'pending' ? change.at : release.at);
       }
     }
-    return { counts, releasedAt };
-  }, [counts, releases]);
+    return { counts, releasedAt, kept };
+  }, [counts, releases, kept]);
+
+  // A released change with a week of requests since and no saved figure: saved now, once, by
+  // whichever administrator opens the change log first (the owner, 2026-12-03: "keep a
+  // permanent record"). Only once the saved ones are read, so none is saved twice over.
+  const keeping = useRef(new Set<string>());
+  useEffect(() => {
+    if (!counts || !kept) return;
+    for (const release of releases) {
+      for (const change of release.changes) {
+        if (kept.has(change.key) || keeping.current.has(change.key)) continue;
+        const releasedAt = loadSource.releasedAt.get(change.sha);
+        const load = releasedAt ? loadOf(change, loadSource) : null;
+        const row = releasedAt && load ? toKeep(change, releasedAt, load) : null;
+        if (!row) continue;
+        keeping.current.add(change.key);
+        void keptStore.keep(row);
+      }
+    }
+  }, [counts, kept, releases, loadSource, keptStore]);
 
   // Who has made changes, most first: the names the filter offers.
   const people = useMemo(() => {
@@ -1018,7 +1084,9 @@ export function loadWords(load: Load): string {
       : '';
   const when =
     load.how === 'measured'
-      ? `over ${count(load.days ?? 1, 'day')} since its release`
+      ? load.kept
+        ? `in the ${count(load.days ?? 1, 'day')} after its release, saved`
+        : `over ${count(load.days ?? 1, 'day')} since its release`
       : 'once released, a guess';
   const plural = Math.abs(load.perDay) === 1 ? 'request' : 'requests';
   const rest = unknown ? `; ${unknown}` : '';
@@ -1037,7 +1105,22 @@ type CallKind = Load['calls'][number]['kind'];
 /** What the list under a load pill ends with: how its figures were come by. */
 function loadNote(load: Load): string {
   if (load.how === 'measured') {
-    return 'Measured from the request logs. A new call: its requests a day since the release. A call made before: how its share of the club’s other requests changed, as requests a day at today’s traffic.';
+    const notes = [
+      load.kept
+        ? `Saved for good, from the ${count(load.days ?? 7, 'day')} after the release.`
+        : 'Measured from the request logs.',
+    ];
+    if (load.calls.some((call) => call.kind === 'new')) {
+      notes.push(
+        `A new call: its requests a day ${load.kept ? 'in those days' : 'since the release'}.`,
+      );
+    }
+    if (load.calls.some((call) => call.kind !== 'new')) {
+      notes.push(
+        `A call made before: how its share of the club’s other requests changed, as requests a day at ${load.kept ? 'that week’s' : 'today’s'} traffic.`,
+      );
+    }
+    return notes.join(' ');
   }
   const notes: string[] = [];
   if (load.calls.some((call) => call.kind !== 'rewritten' && !call.unknown && call.perDay > 0)) {
@@ -1060,8 +1143,8 @@ function loadNote(load: Load): string {
 
 /** A change's load pill; a tap shows each call and how its figure was come by. */
 function ChangeLoad({ change }: { change: Change }) {
-  const { counts, releasedAt } = useContext(LoadContext);
-  const load = useMemo(() => loadOf(change, counts, releasedAt), [change, counts, releasedAt]);
+  const source = useContext(LoadContext);
+  const load = useMemo(() => loadOf(change, source), [change, source]);
   if (!load) return null;
   return (
     <details className="group mt-1.5">
@@ -1123,7 +1206,7 @@ function HeavyChanges({
     const flagged: { change: Change; load: Load; where: string }[] = [];
     const unknown: { change: Change; load: Load; where: string }[] = [];
     const add = (change: Change, where: string) => {
-      const load = loadOf(change, source.counts, source.releasedAt);
+      const load = loadOf(change, source);
       if (load?.flagged) flagged.push({ change, load, where });
       else if (load?.how === 'estimated' && load.unknown > 0) {
         unknown.push({ change, load, where });
