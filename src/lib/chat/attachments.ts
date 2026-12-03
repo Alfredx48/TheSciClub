@@ -19,7 +19,7 @@ import { getSupabase } from '@/lib/supabase';
  *                        which cannot write webp (image.ts); the old fallback broke phone uploads
  *
  * The bucket is private; there must never be a public URL (20260918200000). URLs are signed
- * under the member's token and cached just under their hour.
+ * under the member's token and cached for just under the time they are signed for.
  *
  * Upload first, then the row; if the row is refused, the files are deleted. A file surviving a
  * failed delete is still behind the read policy: bytes, not disclosure.
@@ -32,9 +32,18 @@ export const MAX_SOURCE_BYTES = 10 * 1024 * 1024;
 /** A chat photograph's small copy: a tile in a topic or on Home, not the viewer. */
 export const CHAT_THUMB_EDGE = 800;
 
-/** Not quite the hour storage signs for, so nothing is drawn on its last second. */
-const SIGNED_FOR_SECONDS = 3600;
-const CACHE_FOR_MS = 50 * 60 * 1000;
+/**
+ * How long storage signs a URL for. A chat photograph's is an hour. A face, a logo and a link
+ * card's picture are a day (2026-12-02): every member can read those, and each signing is a
+ * request and a database read that a phone opened every few hours need not make again.
+ */
+const SIGNED_FOR_SECONDS: Record<SignedBucket, number> = {
+  chat: 3600,
+  photos: 24 * 3600,
+  'link-previews': 24 * 3600,
+};
+/** Used for not quite that long, so nothing is drawn on its last minutes. */
+const SPARE_MS = 10 * 60 * 1000;
 
 export type AttachmentResult<T> = { ok: true; value: T } | { ok: false; error: string };
 
@@ -147,19 +156,22 @@ const signed = new Map<string, { url: string; until: number }>();
 const cacheKey = (bucket: SignedBucket, path: string) => `${bucket}\n${path}`;
 
 /**
- * The photos bucket's URLs outlive a reload; chat's do not.
+ * The photos and link-previews buckets' URLs outlive a reload; chat's do not.
  *
  * A re-signed URL is a new URL, so the browser downloaded every face again (Peers reload 1,060ms
- * vs 580ms; HANDOFF.md, "Home, step 6"). Only `photos`, readable by every member anyway; a chat
- * URL opens a private photo, so it stays in memory. Both cleared on sign-out (account.tsx).
+ * vs 580ms; HANDOFF.md, "Home, step 6"). `photos` is readable by every member anyway, and a link
+ * card's picture is its page's public one (2026-12-02); a chat URL opens a private photo, so it
+ * stays in memory. All cleared on sign-out (account.tsx).
  */
-const KEPT_BUCKET: SignedBucket = 'photos';
-const KEPT_KEY = 'thesciclub.signed-photos';
+const KEPT_KEYS: Partial<Record<SignedBucket, string>> = {
+  photos: 'thesciclub.signed-photos',
+  'link-previews': 'thesciclub.signed-link-previews',
+};
 
-function restoreKept(): void {
+function restoreKept(bucket: SignedBucket, storedUnder: string): void {
   let stored: string | null = null;
   try {
-    stored = localStorage.getItem(KEPT_KEY);
+    stored = localStorage.getItem(storedUnder);
   } catch {
     // Private mode, or storage blocked: faces are signed again, as before.
   }
@@ -169,7 +181,7 @@ function restoreKept(): void {
     const kept = JSON.parse(stored) as Record<string, { url?: unknown; until?: unknown }>;
     for (const [path, hit] of Object.entries(kept)) {
       if (typeof hit.url === 'string' && typeof hit.until === 'number' && hit.until > now) {
-        signed.set(cacheKey(KEPT_BUCKET, path), { url: hit.url, until: hit.until });
+        signed.set(cacheKey(bucket, path), { url: hit.url, until: hit.until });
       }
     }
   } catch {
@@ -177,21 +189,25 @@ function restoreKept(): void {
   }
 }
 
-function saveKept(): void {
+function saveKept(bucket: SignedBucket): void {
+  const storedUnder = KEPT_KEYS[bucket];
+  if (!storedUnder) return;
   const now = Date.now();
-  const prefix = cacheKey(KEPT_BUCKET, '');
+  const prefix = cacheKey(bucket, '');
   const kept: Record<string, { url: string; until: number }> = {};
   for (const [key, hit] of signed) {
     if (key.startsWith(prefix) && hit.until > now) kept[key.slice(prefix.length)] = hit;
   }
   try {
-    localStorage.setItem(KEPT_KEY, JSON.stringify(kept));
+    localStorage.setItem(storedUnder, JSON.stringify(kept));
   } catch {
     // Storage full or blocked. The URLs still serve this page.
   }
 }
 
-restoreKept();
+for (const [bucket, storedUnder] of Object.entries(KEPT_KEYS)) {
+  restoreKept(bucket as SignedBucket, storedUnder);
+}
 
 /**
  * A small copy's path: same folder, so the same storage rules cover it
@@ -237,7 +253,7 @@ export function resetAttachmentUrls(): void {
   queued.clear();
   inFlight.clear();
   try {
-    localStorage.removeItem(KEPT_KEY);
+    for (const storedUnder of Object.values(KEPT_KEYS)) localStorage.removeItem(storedUnder);
   } catch {
     // Nothing was kept where storage is blocked.
   }
@@ -251,7 +267,7 @@ export function forgetSignedUrls(bucket: SignedBucket, paths: readonly string[])
     signed.delete(cacheKey(bucket, path));
     missingCopies.delete(cacheKey(bucket, path));
   }
-  if (bucket === KEPT_BUCKET) saveKept();
+  saveKept(bucket);
 }
 
 /** What the cache already holds for these paths, unexpired. */
@@ -298,16 +314,19 @@ async function sign(bucket: SignedBucket, paths: string[]): Promise<void> {
   try {
     const { data } = await getSupabase()
       .storage.from(bucket)
-      .createSignedUrls(paths, SIGNED_FOR_SECONDS);
+      .createSignedUrls(paths, SIGNED_FOR_SECONDS[bucket]);
     for (const row of data ?? []) {
       // A refused path has no URL and is not drawn, as if deleted.
       if (row.signedUrl && row.path) {
-        signed.set(cacheKey(bucket, row.path), { url: row.signedUrl, until: now + CACHE_FOR_MS });
+        signed.set(cacheKey(bucket, row.path), {
+          url: row.signedUrl,
+          until: now + SIGNED_FOR_SECONDS[bucket] * 1000 - SPARE_MS,
+        });
       } else if (row.path && isCopy(row.path)) {
         missingCopies.add(cacheKey(bucket, row.path));
       } else if (
         row.path &&
-        bucket === KEPT_BUCKET &&
+        bucket === 'photos' &&
         isMemberPhoto(row.path) &&
         !refusedPhotos.has(row.path)
       ) {
@@ -322,7 +341,7 @@ async function sign(bucket: SignedBucket, paths: string[]): Promise<void> {
   } finally {
     for (const path of paths) inFlight.delete(cacheKey(bucket, path));
   }
-  if (bucket === KEPT_BUCKET) saveKept();
+  saveKept(bucket);
 }
 
 async function signUrls(bucket: SignedBucket, paths: string[]): Promise<Map<string, string>> {
