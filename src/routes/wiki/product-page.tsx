@@ -82,8 +82,9 @@ export default function EquipmentProductPage() {
           {row.model}
         </h1>
         <p className="mt-0.5 text-[0.875rem] text-ink2">
+          {/* No EQ number: it means nothing to a member (the owner,
+              2026-12-03). It stays in the address and on the Edit screen. */}
           by <b className="font-semibold text-ink">{row.manufacturer}</b>
-          <span className="text-grey"> · {row.id}</span>
         </p>
 
         {row.hidden_at ? (
