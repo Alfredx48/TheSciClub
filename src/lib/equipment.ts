@@ -1,16 +1,15 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAccount } from '@/lib/account';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
-import { useMyOrganizations } from '@/lib/organization-representatives';
 import { getSupabase } from '@/lib/supabase';
 
 /**
  * The equipment wiki (20261201200000): adaptive sports equipment, one page
  * per product, reached from the Wiki pill on Chat.
  *
- * Every member reads it. Club administrators and org admins change it, through
- * `equipment_save`, which keeps each earlier version; nothing here is the
- * permission check, `useCanEditEquipment` only chooses what to draw.
+ * Every member reads it. Club administrators, org admins and mentors change
+ * it, through `equipment_save`, which keeps each earlier version; nothing here
+ * is the permission check, `useEquipmentRole` only chooses what to draw.
  */
 
 export interface EquipmentCategory {
@@ -272,12 +271,50 @@ export function sortEquipment<
 // Who may change it
 // ---------------------------------------------------------------------------
 
-/** An administrator or an org admin of any organization. The server decides. */
-export function useCanEditEquipment(): boolean {
+/**
+ * What the viewer may do with the wiki: an editor (an administrator, an org
+ * admin or a mentor, 20261203220000) saves changes; any other member suggests
+ * them. Null until known. Asked of the server's own check,
+ * `can_edit_equipment()`, once per member per page load, so the screens and
+ * the database never disagree about who an editor is.
+ */
+export type EquipmentRole = 'editor' | 'member';
+
+const roles = new Map<string, Promise<EquipmentRole>>();
+
+export function useEquipmentRole(): EquipmentRole | null {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
-  const mine = useMyOrganizations(memberId);
-  return account.status === 'member' && (account.isAdmin || mine.ids.size > 0);
+  const [role, setRole] = useState<{ for: string; role: EquipmentRole } | null>(null);
+  useEffect(() => {
+    if (!memberId) return;
+    let asked = roles.get(memberId);
+    if (!asked) {
+      asked = (async () => {
+        const { data, error } = (await getSupabase().rpc('can_edit_equipment')) as {
+          data: boolean | null;
+          error: Failure | null;
+        };
+        // A failure draws the member's view; the server still decides.
+        if (error) roles.delete(memberId);
+        return data === true ? 'editor' : 'member';
+      })();
+      roles.set(memberId, asked);
+    }
+    let live = true;
+    void asked.then((r) => {
+      if (live) setRole({ for: memberId, role: r });
+    });
+    return () => {
+      live = false;
+    };
+  }, [memberId]);
+  return memberId && role?.for === memberId ? role.role : null;
+}
+
+/** Whether the viewer is one of the wiki's editors; false until known. */
+export function useCanEditEquipment(): boolean {
+  return useEquipmentRole() === 'editor';
 }
 
 // ---------------------------------------------------------------------------

@@ -89,7 +89,7 @@ export default function EquipmentProductPage() {
 
         {row.hidden_at ? (
           <p className="mt-3 rounded-[12px] bg-tint px-3.5 py-2.5 text-[0.8125rem] text-ink2">
-            Hidden: only administrators and org admins see this page.
+            Hidden: only administrators, org admins and mentors see this page.
           </p>
         ) : null}
 

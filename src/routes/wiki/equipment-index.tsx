@@ -25,7 +25,7 @@ export function EquipmentIndex() {
       </h2>
       <p className="mt-1 text-[0.78125rem] text-grey leading-[1.45]">
         Adaptive sports equipment: what it is, what it costs and who it suits, from the makers' and
-        sellers' own pages. Kept up to date by the club's administrators and org admins.
+        sellers' own pages. Kept up to date by the club's administrators, org admins and mentors.
       </p>
 
       {loading && !value ? (

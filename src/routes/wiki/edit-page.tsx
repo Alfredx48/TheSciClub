@@ -6,16 +6,16 @@ import {
   type EquipmentRow,
   FIELD_LABELS,
   saveEquipment,
-  useCanEditEquipment,
   useEquipment,
   useEquipmentIndex,
+  useEquipmentRole,
 } from '@/lib/equipment';
 import { preparePhoto } from '@/lib/image';
 import { uploadPhoto, usePhotoUrl } from '@/lib/photos';
 
 /**
  * Adding a product to the equipment wiki, or changing one (2026-12-01).
- * Administrators and org admins; `equipment_save` refuses anybody else and
+ * Administrators, org admins and mentors; `equipment_save` refuses anybody else and
  * keeps the product as it was before every change.
  *
  * Every field is the source's words, kept as text: "27-40 km (280 Wh)" is a
@@ -102,16 +102,20 @@ export default function EquipmentEditPage() {
   const adding = id === undefined;
   const product = useEquipment(adding ? undefined : id);
   const index = useEquipmentIndex();
-  const canEdit = useCanEditEquipment();
+  const role = useEquipmentRole();
 
-  if (!canEdit) {
+  if (role === 'member') {
     return (
       <p className="px-6 py-10 text-center text-[0.875rem] text-ink2">
-        Only the club's administrators and org admins can change the wiki.
+        Only the club's administrators, org admins and mentors can change the wiki.
       </p>
     );
   }
-  if ((!adding && product.loading && !product.value) || (index.loading && !index.value)) {
+  if (
+    role === null ||
+    (!adding && product.loading && !product.value) ||
+    (index.loading && !index.value)
+  ) {
     return (
       <p role="status" className="px-6 py-10 text-center text-[0.875rem] text-grey">
         Loading…

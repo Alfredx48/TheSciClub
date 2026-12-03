@@ -20,7 +20,8 @@ insert into public.members (id, type, status, display_name, phone, birth_date, l
   ('aaaaaaaa-1201-0000-0000-00000000000a', 'peer', 'active', 'Ana (a member)',   '19991201100', '1980-01-01', 'C5–C8', 'CA', false),
   ('bbbbbbbb-1201-0000-0000-00000000000b', 'peer', 'active', 'Bo (org admin)',   '19991201101', '1981-01-01', 'C5–C8', 'CA', false),
   ('cccccccc-1201-0000-0000-00000000000c', 'peer', 'active', 'Cy (admin)',       '19991201102', '1982-01-01', 'C5–C8', 'CA', true),
-  ('dddddddd-1201-0000-0000-00000000000d', 'peer', 'suspended', 'Di (suspended)','19991201103', '1983-01-01', 'C5–C8', 'CA', false);
+  ('dddddddd-1201-0000-0000-00000000000d', 'peer', 'suspended', 'Di (suspended)','19991201103', '1983-01-01', 'C5–C8', 'CA', false),
+  ('eeeeeeee-1201-0000-0000-00000000000e', 'mentor', 'active', 'Ed (mentor)',    '19991201104', '1984-01-01', 'C5–C8', 'CA', false);
 
 insert into public.organizations (id, short_code, name, city) values
   ('99999999-1201-0000-0000-000000000001', 'EQP', 'Equipment Probe', 'San Jose');
@@ -62,16 +63,20 @@ select set_config('request.jwt.claims',
 select public.equipment_save('EQ-133', '{"model":"Probe model","price_usd":123.5}') as saved;
 
 \echo ''
-\echo '== 6. the history kept what it was (expect 2 | {model,price_usd} | Batec Hibrid 2 (Hybrid 2 Plus)) =='
+-- Counted by who made them: the product already has versions of its own (its
+-- import, a picture added later), however many a database holds.
+\echo '== 6. the history kept what it was (expect 1 | {model,price_usd} | Batec Hibrid 2 (Hybrid 2 Plus)) =='
 select count(*) as versions,
        (array_agg(changed order by edited_at desc))[1] as last_changed,
        (array_agg(before ->> 'model' order by edited_at desc))[1] as model_before
-  from public.equipment_edits where equipment_id = 'EQ-133';
+  from public.equipment_edits
+ where equipment_id = 'EQ-133' and edited_by = 'bbbbbbbb-1201-0000-0000-00000000000b';
 
 \echo ''
-\echo '== 7. saving the same again leaves no version (expect 2) =='
+\echo '== 7. saving the same again leaves no version (expect 1) =='
 select public.equipment_save('EQ-133', '{"model":"Probe model"}') is not null as ok;
-select count(*) as versions from public.equipment_edits where equipment_id = 'EQ-133';
+select count(*) as versions from public.equipment_edits
+ where equipment_id = 'EQ-133' and edited_by = 'bbbbbbbb-1201-0000-0000-00000000000b';
 
 \echo ''
 \echo '== 8. an unknown field is refused (expect ERROR: Not a field of a product: id) =='
@@ -80,12 +85,13 @@ select public.equipment_save('EQ-133', '{"id":"EQ-999"}');
 rollback to savepoint s8;
 
 \echo ''
-\echo '== 9. restore puts the model back, and is kept too (expect Batec Hibrid 2 (Hybrid 2 Plus) | 3 | t) =='
+\echo '== 9. restore puts the model back, and is kept too (expect Batec Hibrid 2 (Hybrid 2 Plus) | 2 | t) =='
 select public.equipment_restore(
   (select id from public.equipment_edits where equipment_id = 'EQ-133' order by edited_at desc limit 1)
 ) is not null as ok;
 select (select model from public.equipment where id = 'EQ-133') as model,
-       (select count(*) from public.equipment_edits where equipment_id = 'EQ-133') as versions,
+       (select count(*) from public.equipment_edits
+         where equipment_id = 'EQ-133' and edited_by = 'bbbbbbbb-1201-0000-0000-00000000000b') as versions,
        (select restored_from is not null from public.equipment_edits
          where equipment_id = 'EQ-133' order by edited_at desc limit 1) as marked_restore;
 
@@ -112,5 +118,12 @@ select public.equipment_photo_is_writable('equipment/EQ-133/a.webp') as editor;
 select set_config('request.jwt.claims',
   '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
 select public.equipment_photo_is_writable('equipment/EQ-133/a.webp') as member;
+
+\echo ''
+\echo '== 13. a mentor saves directly (20261203220000) (expect t | EQ-134) =='
+select set_config('request.jwt.claims',
+  '{"sub":"eeeeeeee-1201-0000-0000-00000000000e","role":"authenticated"}', true) is not null as ok;
+select public.can_edit_equipment() as mentor_edits,
+       public.equipment_save('EQ-134', '{"notes":"Probe note"}') as saved;
 
 rollback;

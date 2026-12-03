@@ -116,6 +116,7 @@ const QUIET_RPCS = new Set([
   'i_am_partner',
   'i_can_connect',
   'equipment_history',
+  'can_edit_equipment',
 ]);
 
 /** Reads by their names: my_*, map_*, and chat's and events' readers. */

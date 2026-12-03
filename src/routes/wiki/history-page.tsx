@@ -4,9 +4,9 @@ import {
   type EquipmentVersion,
   FIELD_LABELS,
   restoreEquipment,
-  useCanEditEquipment,
   useEquipment,
   useEquipmentHistory,
+  useEquipmentRole,
 } from '@/lib/equipment';
 
 /**
@@ -15,20 +15,28 @@ import {
  * was before that change; the restore is itself a change, kept like any other,
  * so nothing is ever lost by pressing it.
  *
- * Administrators and org admins only, as the history is theirs to answer for.
+ * The wiki's editors only (administrators, org admins and mentors), as the
+ * history is theirs to answer for.
  */
 export default function EquipmentHistoryPage() {
   const { id } = useParams<{ id: string }>();
-  const canEdit = useCanEditEquipment();
+  const role = useEquipmentRole();
   const product = useEquipment(id);
   const history = useEquipmentHistory(id);
   const [busy, setBusy] = useState<string | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
 
-  if (!canEdit) {
+  if (role === null) {
+    return (
+      <p role="status" className="px-6 py-10 text-center text-[0.875rem] text-grey">
+        Loading…
+      </p>
+    );
+  }
+  if (role !== 'editor') {
     return (
       <p className="px-6 py-10 text-center text-[0.875rem] text-ink2">
-        Only the club's administrators and org admins can see a product's history.
+        Only the club's administrators, org admins and mentors can see a product's history.
       </p>
     );
   }
