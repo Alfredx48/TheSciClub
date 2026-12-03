@@ -39,7 +39,7 @@ const EARNING: readonly { what: string; points: string }[] = [
   },
   {
     // The owner, 2026-12-03 (20261203150000).
-    what: 'Bring a member into the club: they join by your invite or a link you shared',
+    what: 'Bring a new member in, by your invite or a link you shared',
     points: '300 for each',
   },
   {
