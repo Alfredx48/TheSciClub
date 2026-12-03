@@ -4,7 +4,11 @@
     "target": {
       "namespace": "android_app",
       "package_name": "com.thesciclub.app",
-      "sha256_cert_fingerprints": ["REPLACE_WITH_PLAY_APP_SIGNING_CERTIFICATE_SHA256"]
+      "sha256_cert_fingerprints": [
+        "04:7F:7E:AE:62:96:04:46:72:E8:5E:CC:50:D9:85:68:7A:B0:F9:B3:87:2F:29:74:D8:2E:41:09:B0:80:F0:5A",
+        "33:E5:57:B4:E8:D7:26:E2:96:65:69:7E:80:B0:FE:40:C5:77:43:01:32:B0:28:EB:7D:89:EA:C1:58:8F:14:85",
+        "A5:27:59:10:B8:D8:D8:00:83:A7:01:EA:EB:94:19:15:0E:2E:0E:C8:06:01:C3:0E:AC:8C:D7:42:79:D4:09:2F"
+      ]
     }
   }
 ]
