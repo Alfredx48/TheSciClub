@@ -13,10 +13,6 @@ import { InviteRequestPanel } from '@/routes/request-invite/request-panel';
  * The owner, 2026-11-02: the other-address box is open from the start, and the main button
  * opens the request form here (20261102050000). Sign out stays as a small link: with no invite
  * it is the only way back. "Ask somebody you know" was removed (the owner, 2026-10-10).
- * A number refused at sign-up (the owner, 2026-12-02): first and in large type, the email its
- * invite may have gone to, with Request an invite under it as the plainer button. People open
- * an emailed invite's link in one place and join by text in another, usually the iPhone app,
- * so the link is not with them and the number is on no invite.
  * Until 2026-11-02 this screen listed inviting organizations from invite_request_choices()
  * (20261029030000); never hardcode such a list, it goes stale and names the wrong body.
  */
@@ -29,7 +25,6 @@ export function BlockedScreen({
   signedIn = true,
   fromCode = null,
   onProved,
-  onNumberProved,
 }: {
   /** Signs them out (when signed in) and goes back to the doors. */
   onTryAnother: () => void;
@@ -45,13 +40,9 @@ export function BlockedScreen({
   fromCode?: QrCodeDetails | null;
   /** The invite at another address is now this account's. Needs a session. */
   onProved?: () => void;
-  /** Refused at sign-up: the number is on the invite now, so text it a code to join. */
-  onNumberProved?: () => void;
 }) {
   const [asking, setAsking] = useState(false);
   const byNumber = Boolean(phone) && !email;
-  /** The email box comes first, and Request an invite is the plainer button. */
-  const numberProof = byNumber && !signedIn && Boolean(onNumberProved);
   return (
     <main className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-canvas">
       <div className="flex-1 overflow-y-auto px-[18px] pt-12">
@@ -73,9 +64,6 @@ export function BlockedScreen({
         </p>
         {/* One form at a time, so the request opens where they are looking. */}
         {signedIn && onProved && !asking ? <InvitedElsewhere onProved={onProved} /> : null}
-        {numberProof && onNumberProved && !asking ? (
-          <InvitedElsewhere phone={phone} onProved={onNumberProved} />
-        ) : null}
         {/* Only while joining is closed: open, the code would have let them
             in, so whatever refused them is not something to ask about. */}
         {fromCode && !fromCode.joiningOpen && !fromCode.admits ? (
@@ -86,28 +74,22 @@ export function BlockedScreen({
         {/* Up here under "If not" (the owner, 2026-11-03), not in the footer. */}
         {asking ? null : (
           <>
-            {signedIn || numberProof ? null : (
+            {signedIn ? null : (
               <p className="mt-4 text-[0.8125rem] text-ink2 leading-[1.5]">
                 {byNumber
                   ? 'If you were invited, open the link in your invitation and join from there, or join with the email address it was sent to.'
                   : 'If you were invited, use the address your invitation was sent to, or open the link in your invitation and join from there.'}
               </p>
             )}
-            {numberProof ? null : (
-              <p className="mt-4 font-bold text-[0.9375rem] text-ink">If not</p>
-            )}
+            <p className="mt-4 font-bold text-[0.9375rem] text-ink">If not</p>
             <button
               type="button"
               onClick={() => {
                 setAsking(true);
               }}
-              className={
-                numberProof
-                  ? 'mt-3 flex min-h-[44px] w-full items-center justify-center font-bold text-[0.9375rem] text-emphasis underline underline-offset-4'
-                  : 'mt-2 flex min-h-[48px] w-full items-center justify-center rounded-[13px] bg-gold font-bold font-head text-on-gold text-[0.9375rem]'
-              }
+              className="mt-2 flex min-h-[48px] w-full items-center justify-center rounded-[13px] bg-gold font-bold font-head text-on-gold text-[0.9375rem]"
             >
-              {numberProof ? 'Not invited yet? Request an invite' : 'Request an invite'}
+              Request an invite
             </button>
           </>
         )}
