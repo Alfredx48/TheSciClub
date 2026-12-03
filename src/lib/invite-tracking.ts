@@ -41,7 +41,6 @@ export interface InviteGroup {
   invites: TrackedInvite[];
   counts: {
     sent: number;
-    opened: number;
     viewed: number;
     started: number;
     going: number;
@@ -149,7 +148,7 @@ export function groupInvites(invites: TrackedInvite[], timeZone?: string): Invit
         when: isEvent ? (invite.eventStart ? day(invite.eventStart, timeZone) : null) : sentDay,
         isEvent,
         invites: [],
-        counts: { sent: 0, opened: 0, viewed: 0, started: 0, going: 0, joined: 0 },
+        counts: { sent: 0, viewed: 0, started: 0, going: 0, joined: 0 },
       };
       groups.set(key, group);
     }
@@ -165,11 +164,10 @@ export function groupInvites(invites: TrackedInvite[], timeZone?: string): Invit
  * is listed but not counted.
  */
 export function countInvites(invites: TrackedInvite[]): InviteGroup['counts'] {
-  const counts = { sent: 0, opened: 0, viewed: 0, started: 0, going: 0, joined: 0 };
+  const counts = { sent: 0, viewed: 0, started: 0, going: 0, joined: 0 };
   for (const invite of invites) {
-    const { opened, viewed, started, joined } = inviteSteps(invite);
+    const { viewed, started, joined } = inviteSteps(invite);
     if (invite.sentAt !== null) counts.sent += 1;
-    if (opened) counts.opened += 1;
     if (viewed) counts.viewed += 1;
     if (started) counts.started += 1;
     if (invite.rsvp === 'going') counts.going += 1;
@@ -178,9 +176,12 @@ export function countInvites(invites: TrackedInvite[]): InviteGroup['counts'] {
   return counts;
 }
 
-/** Which steps an invite reached; a later one counts as the earlier ones too. */
+/**
+ * Which steps an invite reached; a later one counts as the earlier ones too.
+ * Not whether the email was opened: its picture is gone (the owner,
+ * 2026-12-03), and it was a guess.
+ */
 export function inviteSteps(invite: TrackedInvite): {
-  opened: boolean;
   viewed: boolean;
   started: boolean;
   joined: boolean;
@@ -188,6 +189,5 @@ export function inviteSteps(invite: TrackedInvite): {
   const joined = invite.joinedAt !== null;
   const started = invite.startedAt !== null || joined;
   const viewed = invite.linkOpenedAt !== null || invite.rsvp !== null || started;
-  const opened = invite.openedAt !== null || viewed;
-  return { opened, viewed, started, joined };
+  return { viewed, started, joined };
 }

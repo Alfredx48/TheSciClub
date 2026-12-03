@@ -61,8 +61,6 @@ export interface EventInviteInput {
   reader: 'guest' | 'member';
   /** The organization a guest joins with, when it is not the inviter. */
   joinsWith?: string | null;
-  /** The open picture (invite-opened), when there is one. */
-  pixel?: string | null;
   /**
    * Where this reader stops these (20261202140000): Me › Settings for a
    * member, the one-tap stop page for a guest.
@@ -353,7 +351,7 @@ ${whenWhere ? `                        <p style="margin:8px 0 0;font-family:${FO
           </table>
         </td>
       </tr>
-    </table>${input.pixel ? `\n    <img src="${escapeHtml(input.pixel)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0;" />` : ''}
+    </table>
   </body>
 </html>
 `;

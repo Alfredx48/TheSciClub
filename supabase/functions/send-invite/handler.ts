@@ -21,8 +21,6 @@ export interface InviteRow {
   message?: string | null;
   /** The event it was sent for (20261114020000). */
   event_id?: string | null;
-  /** Names it in the email's open picture (20261114030000). */
-  open_key?: string | null;
 }
 
 export interface EventSummary {
@@ -62,8 +60,6 @@ export interface Deps {
   /** 32 random bytes as base64url. */
   newToken(): string;
   siteUrl: string;
-  /** Where invite-opened answers: https://<ref>.supabase.co/functions/v1/invite-opened. */
-  openPixelUrl?: string;
 }
 
 export interface Reply {
@@ -142,10 +138,8 @@ export async function sendInvite(
   // An invite sent for an event (20261114020000) is the event as its page
   // shows it, with Going, Maybe and Can't go (20261114070000).
   const event = invite.event_id ? await deps.eventFor(invite.event_id) : null;
-  const pixel =
-    invite.open_key && deps.openPixelUrl
-      ? `${deps.openPixelUrl}?k=${encodeURIComponent(invite.open_key)}`
-      : null;
+  // No open picture (the owner, 2026-12-03): a tracking picture is a sign of
+  // marketing mail, and can send an invite to Promotions or spam.
   const inviter = await deps.inviterName(invite);
   let email: InviteEmail;
   if (invite.event_id && event) {
@@ -175,7 +169,6 @@ export async function sendInvite(
       },
       reader: 'guest',
       joinsWith: withOrganization,
-      pixel,
       unsubscribe,
     });
   } else {
@@ -187,7 +180,6 @@ export async function sendInvite(
         message: invite.message ?? null,
       },
       inviteLink(token, deps.siteUrl),
-      pixel,
       unsubscribe,
     );
   }
