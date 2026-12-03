@@ -150,7 +150,8 @@ export function DisplayControls() {
         </Row>
 
         <Row title="Text size">
-          <div className="flex flex-wrap gap-2">
+          {/* Two by two; one a row at Larger and Largest, where two do not fit a small phone. */}
+          <div className="grid in-data-[text-size=larger]:grid-cols-1 in-data-[text-size=largest]:grid-cols-1 grid-cols-2 gap-2">
             {TEXT_SIZES.map((size: TextSize) => (
               <button
                 key={size}
@@ -160,12 +161,13 @@ export function DisplayControls() {
                   setPreference('textSize', size);
                 }}
                 className={cn(
-                  'min-h-[48px] min-w-[88px] rounded-xl px-4 font-bold font-head',
+                  'min-h-[48px] rounded-xl px-4 font-bold font-head',
                   // Each option is drawn at the size it applies, so the choice
                   // is legible without reading the label.
                   size === 'normal' && 'text-[0.9375rem]',
                   size === 'large' && 'text-[1.0625rem]',
                   size === 'larger' && 'text-[1.25rem]',
+                  size === 'largest' && 'text-[1.5rem]',
                   preferences.textSize === size
                     ? 'bg-action text-white'
                     : 'border-[1.6px] border-line bg-paper text-ink2',
