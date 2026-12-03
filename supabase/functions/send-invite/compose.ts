@@ -98,8 +98,6 @@ function headerSafe(value: string): string {
 export function inviteEmail(
   details: InviteDetails | string,
   link: string,
-  /** The open picture's address (invite-opened, 20261114030000), when there is one. */
-  pixel?: string | null,
   /** The address's one-tap stop page (20261202140000). */
   unsubscribe?: string | null,
 ): InviteEmail {
@@ -199,7 +197,7 @@ ${
           </table>
         </td>
       </tr>
-    </table>${pixel ? `\n    <img src="${escapeHtml(pixel)}" width="1" height="1" alt="" style="display:block;width:1px;height:1px;border:0;" />` : ''}
+    </table>
   </body>
 </html>
 `;

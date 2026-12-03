@@ -1,3 +1,4 @@
+import { Share2 } from 'lucide-react';
 import {
   type CSSProperties,
   Fragment,
@@ -14,10 +15,9 @@ import {
   ChangeComments,
   type CommentFocus,
   type CommentStore,
+  type Comments,
   CommentsProvider,
   databaseComments,
-  UnansweredComments,
-  unanswered,
   useChangeComments,
 } from './change-comments';
 import { ShotViewer } from './shot-viewer';
@@ -185,12 +185,15 @@ export function notYet(list: Change[], releases: Release[], staged: Change[]): C
 export function ChangeLog({
   marks = databaseMarks,
   comments: commentStore = databaseComments,
-  reader = null,
+  shared = null,
 }: {
   marks?: ReadyMarks;
   comments?: CommentStore;
-  /** Who is reading, as the club names them: which unanswered comments are theirs to answer. */
-  reader?: string | null;
+  /**
+   * The admin site's own comments, read once for it and for Discussion, so a comment written
+   * in either is in both. Without it, the change log reads its own from `comments`.
+   */
+  shared?: Comments | null;
 }) {
   const [part, setPart] = useTabParam(PARTS, 'tests', undefined, 'log');
   const [log, setLog] = useState<ChangeLogData | 'loading' | 'failed'>('loading');
@@ -201,7 +204,11 @@ export function ChangeLog({
     const key = params.get('change');
     return key && /^[0-9a-f]{12}$/.test(key) ? { key, comment: params.get('comment') } : null;
   });
-  const comments = useChangeComments(commentStore, asked);
+  const own = useChangeComments(shared ? NO_COMMENTS : commentStore, asked);
+  const comments = useMemo(
+    () => (shared ? { ...shared, focus: asked } : own),
+    [shared, own, asked],
+  );
   const { byChange: commentsByChange } = comments;
   // A link names its comment by the first eight of its id (?comment=, from /comment/<those>:
   // site.tsx), so which change it is under is known once the comments are read. The links of
@@ -223,6 +230,9 @@ export function ChangeLog({
       }
     }
   }, [named, commentsByChange]);
+  // The time a daily digest's link names (/new/<when>: site.tsx), whose changes since then are
+  // shown above the tabs until closed.
+  const [since, setSince] = useState(() => sinceOf(params.get('since')));
   const [filter, setFilter] = useState<Filter>(NO_FILTER);
   // What the test site says is waiting now; null until it answers, or if it does not.
   const [fresh, setFresh] = useState<{ built: string; waiting: Change[] } | null>(null);
@@ -303,20 +313,6 @@ export function ChangeLog({
     }
   }, [asked, log, waiting, staged, releases, setPart]);
 
-  // Unanswered comments: the changes whose last comment whoever made the change has not answered.
-  const waitingForAnswer = useMemo(() => {
-    const byChange = commentsByChange;
-    if (byChange === null || byChange === 'reading') return [];
-    const changes = new Map(
-      // The newest list last, so a change listed twice is named as it is now.
-      [...releases.flatMap((r) => r.changes), ...staged, ...waiting.changes].map((change) => [
-        change.key,
-        commented(change),
-      ]),
-    );
-    return unanswered(byChange, changes, reader);
-  }, [commentsByChange, releases, staged, waiting, reader]);
-
   // What the search and the filters leave of each list.
   const filtered = filtering(filter);
   const shownWaiting = useMemo(
@@ -382,14 +378,19 @@ export function ChangeLog({
 
   return (
     <div className="pt-3" style={{ '--log-top': `${String(barHeight)}px` } as CSSProperties}>
-      <UnansweredComments
-        list={waitingForAnswer}
-        onOpen={(wanted) => {
-          // Shown whatever the search is, as a change By surface is asked to show.
-          setFilter(NO_FILTER);
-          setAsked(wanted);
-        }}
-      />
+      {since ? (
+        <CommentsProvider value={comments}>
+          <NewSince
+            since={since}
+            releases={releases}
+            staged={staged}
+            waiting={waiting.changes}
+            onClose={() => {
+              setSince(null);
+            }}
+          />
+        </CommentsProvider>
+      ) : null}
       <PageTabs
         id="change-log"
         label="Parts of the change log"
@@ -441,6 +442,140 @@ export function ChangeLog({
         </TabPanel>
       </CommentsProvider>
     </div>
+  );
+}
+
+/** Read nothing: the change log is handed the site's comments instead. */
+const NO_COMMENTS: CommentStore = {
+  load: () => Promise.resolve(null),
+  add: () => Promise.resolve('Comments are not available.'),
+  remove: () => Promise.resolve('Comments are not available.'),
+};
+
+/**
+ * The moment a digest's link names: twelve digits, year to minute, in UTC (202612031507 is
+ * 3:07 PM UTC on 3 December 2026). Null for anything else, or a time not yet come.
+ */
+export function sinceOf(text: string | null, now = Date.now()): Date | null {
+  const parts = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(text ?? '');
+  if (!parts) return null;
+  const [year = 0, month = 0, day = 0, hour = 0, minute = 0] = parts.slice(1).map(Number);
+  const at = new Date(Date.UTC(year, month - 1, day, hour, minute));
+  // A date the calendar does not have (31 February) rolls over: not one asked for.
+  if (at.getUTCMonth() !== month - 1 || at.getUTCDate() !== day || hour > 23 || minute > 59) {
+    return null;
+  }
+  return at.getTime() > now ? null : at;
+}
+
+/**
+ * What changed since a moment, from a daily digest's link (the owner, 2026-12-03: "a link to
+ * admin with the changes made highlighted ... I like the short summary, but might want to dive
+ * in"): released to live since then, staged and pushed to tests since then, each change open to
+ * read as it is in its own tab.
+ */
+export function changesSince(
+  since: Date,
+  releases: readonly Release[],
+  staged: readonly Change[],
+  waiting: readonly Change[],
+): { live: Change[]; staged: Change[]; tests: Change[] } {
+  const after = (at: string) => new Date(at).getTime() > since.getTime();
+  const seen = new Set<string>();
+  const once = (change: Change) => {
+    if (seen.has(change.key)) return false;
+    seen.add(change.key);
+    return true;
+  };
+  // Main since the last release is live too, by its own commits' times.
+  const live = releases
+    .flatMap((release) =>
+      release.kind === 'pending'
+        ? release.changes.filter((change) => after(change.at))
+        : after(release.at)
+          ? release.changes
+          : [],
+    )
+    .filter(once);
+  return {
+    live,
+    staged: staged.filter((change) => after(change.at)).filter(once),
+    tests: waiting.filter((change) => after(change.at)).filter(once),
+  };
+}
+
+function NewSince({
+  since,
+  releases,
+  staged,
+  waiting,
+  onClose,
+}: {
+  since: Date;
+  releases: readonly Release[];
+  staged: readonly Change[];
+  waiting: readonly Change[];
+  onClose: () => void;
+}) {
+  const lists = useMemo(
+    () => changesSince(since, releases, staged, waiting),
+    [since, releases, staged, waiting],
+  );
+  const when = since.toLocaleString('en-US', {
+    timeZone: 'America/Los_Angeles',
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  const total = lists.live.length + lists.staged.length + lists.tests.length;
+  const groups = [
+    { name: 'Released to live', list: lists.live, shots: '/change-shots/' },
+    { name: 'Staged for the next release', list: lists.staged, shots: '/change-shots/' },
+    { name: 'Pushed to tests', list: lists.tests, shots: '/on-tests/shots/' },
+  ].filter((group) => group.list.length > 0);
+  return (
+    <section
+      aria-labelledby="new-since"
+      className="mb-4 rounded-[14px] border-[1.6px] border-emphasis bg-tint px-3 py-2.5"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+        <h2 id="new-since" className="font-semibold text-[0.875rem] text-ink">
+          New since {when} Pacific
+        </h2>
+        <span className="flex items-center gap-x-3">
+          <span className="text-[0.75rem] text-grey">{count(total, 'change')}</span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-9 rounded-[9px] border-[1.6px] border-line bg-paper px-3 font-semibold text-[0.75rem] text-ink"
+          >
+            Close
+          </button>
+        </span>
+      </div>
+      {total === 0 ? (
+        <p className="mt-0.5 text-[0.75rem] text-ink2">Nothing has changed since then.</p>
+      ) : (
+        groups.map((group) => (
+          <details key={group.name} open className="mt-2 rounded-[10px] bg-paper px-2.5 py-1.5">
+            <summary className="cursor-pointer py-1 font-semibold text-[0.8125rem] text-ink">
+              {group.name}
+              <span className="font-normal text-[0.75rem] text-grey">
+                {' · '}
+                {count(group.list.length, 'change')}
+              </span>
+            </summary>
+            <ul className="divide-y divide-line">
+              {group.list.map((change) => (
+                <ChangeRow key={change.sha} change={change} shots={group.shots} />
+              ))}
+            </ul>
+          </details>
+        ))
+      )}
+    </section>
   );
 }
 
@@ -822,12 +957,75 @@ function ChangeBody({
         >
           code
         </a>
+        {' · '}
+        <ShareChange change={change} />
       </p>
       <SizeAndTests change={change} />
       {change.prompts && change.prompts.length > 0 ? (
         <Prompts prompts={change.prompts} by={change.by} />
       ) : null}
       {comments ? <ChangeComments change={commented(change)} /> : null}
+    </>
+  );
+}
+
+/**
+ * A link to this one change, to send in a chat (the owner, 2026-12-03): /change/<key>, which
+ * opens the change log where the change is now (site.tsx). A phone offers its share sheet; a
+ * computer copies the link, to paste where it is wanted.
+ */
+function ShareChange({ change }: { change: Change }) {
+  // Copied, or the link to copy by hand where copying was refused.
+  const [said, setSaid] = useState<'copied' | 'by-hand' | null>(null);
+  const url = `${window.location.origin}/change/${change.key}`;
+  const title = change.entry?.title ?? change.title;
+  const share = async () => {
+    const touch = window.matchMedia('(pointer: coarse)').matches;
+    if (touch && typeof navigator.share === 'function') {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (thrown) {
+        // Closing the sheet is a choice, not a failure; anything else falls back to copying.
+        if (thrown instanceof DOMException && thrown.name === 'AbortError') return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setSaid('copied');
+    } catch {
+      // Copying refused (an older browser, or one that asks first).
+      setSaid('by-hand');
+    }
+  };
+  return (
+    <>
+      {/* As tall as a finger needs on a phone, without making the grey line taller. */}
+      <button
+        type="button"
+        onClick={() => {
+          void share();
+        }}
+        aria-label={`Share a link to this change: ${title}`}
+        className="-my-3 inline-flex min-h-11 items-center gap-1 px-1.5 align-middle font-semibold text-ink2 underline underline-offset-2 md:-my-1 md:min-h-6"
+      >
+        <Share2 aria-hidden="true" className="h-3.5 w-3.5" />
+        share
+      </button>
+      <span role="status">{said === 'copied' ? ' Link copied' : ''}</span>
+      {said === 'by-hand' ? (
+        <label className="mt-1.5 block text-[0.75rem] text-ink2">
+          Copy this link:
+          <input
+            readOnly
+            value={url}
+            onFocus={(event) => {
+              event.currentTarget.select();
+            }}
+            className="mt-0.5 block min-h-11 w-full rounded-[8px] border border-line bg-paper px-2 text-[1rem] text-ink md:min-h-8 md:text-[0.8125rem]"
+          />
+        </label>
+      ) : null}
     </>
   );
 }

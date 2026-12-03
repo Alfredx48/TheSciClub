@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { type ChangeComment, unanswered } from './change-comments';
-import { type Change, matchesFilter, notYet, type Release } from './change-log';
+import {
+  type Change,
+  changesSince,
+  matchesFilter,
+  notYet,
+  type Release,
+  sinceOf,
+} from './change-log';
 
 const change = (over: Partial<Change>): Change => ({
   sha: 'abc1234',
@@ -120,5 +127,48 @@ describe('the change log’s unanswered comments', () => {
       'mine',
       'thanked',
     ]);
+  });
+});
+
+describe('the change log’s New since, from a digest’s link', () => {
+  it('reads the link’s UTC minute and lists what went live, staged and to tests after it once', () => {
+    const now = Date.UTC(2026, 11, 3, 18, 0);
+    expect(sinceOf('202612031507', now)?.toISOString()).toBe('2026-12-03T15:07:00.000Z');
+    // Not a date the calendar has, not twelve digits, or not yet come.
+    expect(sinceOf('202602310800', now)).toBeNull();
+    expect(sinceOf('202612032460', now)).toBeNull();
+    expect(sinceOf('2026120315', now)).toBeNull();
+    expect(sinceOf(null, now)).toBeNull();
+    expect(sinceOf('202612041507', now)).toBeNull();
+
+    const since = new Date('2026-12-03T08:00:00Z');
+    const old = change({ key: 'aaaaaaaaaaaa', sha: 'a1', at: '2026-12-02T20:00:00Z' });
+    const released = change({ key: 'bbbbbbbbbbbb', sha: 'b1', at: '2026-12-02T21:00:00Z' });
+    const onMain = change({ key: 'cccccccccccc', sha: 'c1', at: '2026-12-03T09:00:00Z' });
+    const release = (over: Partial<Release>): Release => ({
+      id: 'r',
+      kind: 'release',
+      at: '2026-12-02T23:00:00Z',
+      day: '2026-12-02',
+      week: '2026-11-30',
+      changes: [],
+      ...over,
+    });
+    const releases = [
+      // Main since the release: by its own commits' times.
+      release({ kind: 'pending', at: '2026-12-03T09:00:00Z', changes: [onMain, old] }),
+      // Released after the digest, though made before it: all of it.
+      release({ at: '2026-12-03T10:00:00Z', changes: [released] }),
+      release({ at: '2026-12-02T23:00:00Z', changes: [old] }),
+    ];
+    const staged = change({ key: 'dddddddddddd', sha: 'd1', at: '2026-12-03T11:00:00Z' });
+    const newOnTests = change({ key: 'eeeeeeeeeeee', sha: 'e1', at: '2026-12-03T12:00:00Z' });
+    const oldOnTests = change({ key: 'ffffffffffff', sha: 'f1', at: '2026-12-01T12:00:00Z' });
+
+    const lists = changesSince(since, releases, [staged], [newOnTests, oldOnTests, onMain]);
+    expect(lists.live.map((c) => c.sha)).toEqual(['c1', 'b1']);
+    expect(lists.staged.map((c) => c.sha)).toEqual(['d1']);
+    // A change already listed as live is not listed again.
+    expect(lists.tests.map((c) => c.sha)).toEqual(['e1']);
   });
 });

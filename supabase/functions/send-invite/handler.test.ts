@@ -29,7 +29,7 @@ function invite(overrides: Partial<InviteRow> = {}): InviteRow {
 function setup(row: InviteRow | null = invite(), admins: string[] = []) {
   const log = {
     hashes: [] as string[],
-    sent: [] as { to: string; text: string; subject: string; html: string }[],
+    sent: [] as { to: string; text: string; subject: string; html: string; kind: string }[],
     marked: 0,
   };
   const deps: Deps = {
@@ -53,8 +53,8 @@ function setup(row: InviteRow | null = invite(), admins: string[] = []) {
       log.marked += 1;
       return Promise.resolve();
     },
-    sendEmail: (to, email) => {
-      log.sent.push({ to, text: email.text, subject: email.subject, html: email.html });
+    sendEmail: (to, email, kind) => {
+      log.sent.push({ to, text: email.text, subject: email.subject, html: email.html, kind });
       return Promise.resolve(true);
     },
     now: () => NOW,
@@ -230,6 +230,7 @@ describe('the invite email', () => {
     const sent = log.sent[0];
     const page = `https://thesciclub.com/e/${eventId}?invite=token-1`;
     expect(sent?.subject).toBe('Maya invited you to Board dinner');
+    expect(sent?.kind).toBe('event_invite');
     const text = sent?.text ?? '';
     // A list gives the whole name, kept for the guest list; the email greets by the first.
     expect(text).toContain('Hi Ana,\n');
