@@ -8,6 +8,8 @@ function deps(overrides: Partial<Deps> = {}) {
     callerId: () => Promise.resolve('account'),
     start: () => Promise.resolve(true),
     finish: () => Promise.resolve(true),
+    startForNumber: () => Promise.resolve(true),
+    finishForNumber: () => Promise.resolve(true),
     sendEmail: (to, email) => {
       sent.push(`${to}: ${email.text}`);
       return Promise.resolve(true);
@@ -86,5 +88,52 @@ describe('giving the code', () => {
     const reply = await proveInvite('Bearer jwt', { code: '012345' }, all);
     expect(reply).toEqual({ status: 200, body: { proved: false } });
     expect(finish).toHaveBeenCalledWith('account', await sha256Hex('account:012345'));
+  });
+});
+
+describe('a number refused at sign-up (20261202233000)', () => {
+  it('needs no session, and keeps only a hash salted with the number', async () => {
+    const startForNumber = vi.fn(() => Promise.resolve(true));
+    const callerId = vi.fn(() => Promise.resolve(null));
+    const { all, sent } = deps({ startForNumber, callerId });
+    const reply = await proveInvite(null, { phone: '(555) 010-2030', email: ' a@b.co ' }, all);
+    expect(reply).toEqual({ status: 200, body: { sent: true } });
+    expect(callerId).not.toHaveBeenCalled();
+    expect(sent[0]).toContain('012345');
+    expect(sent[0]).toContain('ending in 2030');
+    expect(startForNumber).toHaveBeenCalledWith(
+      '15550102030',
+      'a@b.co',
+      await sha256Hex('number:15550102030:012345'),
+    );
+  });
+
+  it('answers alike, in the same time, when the address has no invite', async () => {
+    const listed = deps();
+    const unlisted = deps({ startForNumber: () => Promise.resolve(false) });
+    const body = { phone: '5550102030', email: 'a@b.co' };
+    expect(await proveInvite(null, body, unlisted.all)).toEqual(
+      await proveInvite(null, body, listed.all),
+    );
+    expect(unlisted.sent).toEqual([]);
+    expect(unlisted.waits).toEqual([SLOWEST_SEND_MS]);
+  });
+
+  it('puts the number on the invite only through the code it was sent', async () => {
+    const finishForNumber = vi.fn((_n: string, hash: string) =>
+      sha256Hex('number:15550102030:012345').then((right) => right === hash),
+    );
+    const { all } = deps({ finishForNumber });
+    const right = await proveInvite(null, { phone: '5550102030', code: '012345' }, all);
+    const wrong = await proveInvite(null, { phone: '5550102030', code: '999999' }, all);
+    expect(right.body).toEqual({ proved: true });
+    expect(wrong.body).toEqual({ proved: false });
+  });
+
+  it('takes only a US number', async () => {
+    const { all, sent } = deps();
+    const reply = await proveInvite(null, { phone: '+44 20 7946 0958', email: 'a@b.co' }, all);
+    expect(reply.status).toBe(400);
+    expect(sent).toEqual([]);
   });
 });
