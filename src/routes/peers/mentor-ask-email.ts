@@ -116,6 +116,31 @@ export function mentorAskMailto({
   )}&body=${encodeURIComponent(body)}`;
 }
 
+/**
+ * The sms: link, for a member whose account is a phone number and has no
+ * address (2026-12-03): the administrator's own Messages app opens on the
+ * message, written and addressed, without the subject. `to` is the number as
+ * Auth keeps it, 1 and ten digits. "?&body=" is the one spelling both iPhone
+ * and Android read, and the body is percent-encoded, so an "&" in a name
+ * cannot end it early.
+ */
+export function mentorAskSms({
+  to,
+  member,
+  admin,
+  link,
+  message = CLUB_MESSAGE,
+}: {
+  to: string;
+  member: string;
+  admin: string | null;
+  link?: string;
+  message?: { body: string };
+}): string {
+  const body = fillMessage(message.body, { member, admin, ...(link ? { link } : {}) });
+  return `sms:+${to.replace(/\D/g, '')}?&body=${encodeURIComponent(body)}`;
+}
+
 /** Create email waits this long after anybody confirms one sent (the owner, 2026-11-30). */
 export const SEND_GAP_MS = 72 * 3600_000;
 /** When Create email opens again: 72 hours after the latest Confirm sent, or null. */
