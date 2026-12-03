@@ -1,4 +1,4 @@
-import { ChevronDown } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import { useId, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { BackLink } from '@/components/back-link';
@@ -6,6 +6,7 @@ import { WheelIcon } from '@/components/wheel-icon';
 import { useAccount } from '@/lib/account';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { chatTime } from '@/lib/chat/time';
+import { matchesSearch } from '@/lib/search';
 import {
   pointsInWords,
   SPOKES,
@@ -84,56 +85,112 @@ function Journey({
   admin: boolean;
 }) {
   const wheel = wheelOf(breakdown.total);
+  const [search, setSearch] = useState('');
+  const searching = search.trim() !== '';
+  const rows = rowsOf(breakdown, own, first);
+  // Searching finds what is listed, by its title or what is said under it
+  // (the owner, 2026-12-03): only the rows with a match, opened and in full.
+  const shown = searching
+    ? rows
+        .filter((row) => row.label !== 'Streaks')
+        .map((row) => ({
+          ...row,
+          items: row.items.filter((item) => matchesSearch([item.title, ...item.meta], search)),
+        }))
+        .filter((row) => row.items.length > 0)
+    : rows;
   return (
     <>
-      <div className="flex items-center gap-4 rounded-[17px] border border-line bg-paper p-4">
-        <WheelIcon wheel={wheel} className="h-16 w-16 flex-none" />
-        <div className="min-w-0">
-          <p className="font-extrabold font-head text-[1.625rem] leading-none">
-            {pointsInWords(breakdown.total)}{' '}
-            <span className="font-semibold text-[0.9375rem] text-ink2">Wheelie points</span>
+      <div className="rounded-[17px] border border-line bg-paper p-4">
+        <div className="flex items-center gap-4">
+          <WheelIcon wheel={wheel} className="h-16 w-16 flex-none" />
+          <div className="min-w-0">
+            <p className="font-extrabold font-head text-[1.625rem] leading-none">
+              {pointsInWords(breakdown.total)}{' '}
+              <span className="font-semibold text-[0.9375rem] text-ink2">Wheelie points</span>
+            </p>
+            <p className="mt-1 text-[0.8125rem] text-grey">
+              Level {wheel.level.level} of {WHEEL_LEVELS.length} · {wheel.level.name}
+            </p>
+            <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.4]">
+              {wheel.next
+                ? `${wheel.spokes} of ${SPOKES} spokes filled. ${pointsInWords(wheel.next.from - wheel.points)} more to level ${wheel.next.level}, ${wheel.next.name}.`
+                : `All ${SPOKES} spokes filled: the top level.`}
+            </p>
+          </div>
+        </div>
+        {/* How they work, in the card with the wheel (the owner, 2026-12-03). */}
+        <div className="mt-4 border-line border-t pt-3">
+          <h2 className="font-extrabold font-head text-[0.875rem] text-ink">
+            How Wheelie points work
+          </h2>
+          <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
+            Members earn Wheelie points for taking part in the club: going to events, asking and
+            answering questions, posting, reacting and filling in their profile.
           </p>
-          <p className="mt-1 text-[0.8125rem] text-grey">
-            Level {wheel.level.level} of {WHEEL_LEVELS.length} · {wheel.level.name}
+          <p className="mt-1.5 text-[0.8125rem] text-ink2 leading-[1.5]">
+            Points fill the {SPOKES} spokes of the wheel one at a time. When all are filled, the
+            wheel turns the next colour and starts again, across {WHEEL_LEVELS.length} levels.
           </p>
-          <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.4]">
-            {wheel.next
-              ? `${wheel.spokes} of ${SPOKES} spokes filled. ${pointsInWords(wheel.next.from - wheel.points)} more to level ${wheel.next.level}, ${wheel.next.name}.`
-              : `All ${SPOKES} spokes filled: the top level.`}
-          </p>
+          <Link
+            to="/wheelie-points"
+            className="inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
+          >
+            More about Wheelie points
+          </Link>
         </div>
       </div>
 
       <p className="mt-4 text-[0.8125rem] text-ink2 leading-[1.5]">
         {/* History first on the reader's own, now that the page is called History (the owner, 2026-12-03). */}
-        {own ? 'Look back on your posts and the events you went to. ' : null}
-        Members earn Wheelie points for taking part in the club. Tap a row to see where{' '}
-        {own ? 'yours' : `${first ?? 'their'}’s`} came from.
+        {own
+          ? 'Look back on your posts and the events you went to. Tap a row to see them and the points each earned.'
+          : `Tap a row to see where ${first ?? 'their'}’s points came from.`}
       </p>
 
-      <div className="mt-3 overflow-hidden rounded-[17px] border border-line bg-paper">
-        {rowsOf(breakdown, own, first).map((row) => (
-          <Row key={row.label} row={row} />
-        ))}
-      </div>
+      <label className="relative mt-3 block">
+        <span className="sr-only">
+          {own ? 'Search your history' : `Search ${first ?? 'their'}’s history`}
+        </span>
+        <Search
+          aria-hidden="true"
+          className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-grey"
+        />
+        <input
+          type="search"
+          autoComplete="off"
+          value={search}
+          onChange={(e) => {
+            setSearch(e.target.value);
+          }}
+          placeholder="Search posts, events and more"
+          className="min-h-[46px] w-full rounded-[13px] border-[1.6px] border-line bg-paper py-2 pr-3 pl-10 text-[0.9375rem] text-ink outline-none focus:border-emphasis"
+        />
+      </label>
 
-      {/* Under the table (the owner, 2026-11-21). */}
-      <p className="mt-2 flex flex-wrap gap-x-5">
-        <Link
-          to="/wheelie-points"
-          className="inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
-        >
-          How Wheelie points work
-        </Link>
-        {admin ? (
+      {shown.length === 0 ? (
+        <p role="status" className="mt-3 py-4 text-center text-[0.875rem] text-grey">
+          Nothing matches “{search.trim()}”.
+        </p>
+      ) : (
+        <div className="mt-3 overflow-hidden rounded-[17px] border border-line bg-paper">
+          {shown.map((row) => (
+            <Row key={row.label} row={row} searching={searching} />
+          ))}
+        </div>
+      )}
+
+      {/* Under the table (the owner, 2026-11-21); How Wheelie points work moved into the top card (2026-12-03). */}
+      {admin ? (
+        <p className="mt-2 flex flex-wrap gap-x-5">
           <Link
             to="/wheelie-points/leaderboard"
             className="inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
           >
             Leaderboard (admins only)
           </Link>
-        ) : null}
-      </p>
+        </p>
+      ) : null}
     </>
   );
 }
@@ -375,10 +432,13 @@ function rowsOf(b: WheelieBreakdown, own: boolean, first: string | undefined): R
 
 const SHOWN = 10;
 
-function Row({ row }: { row: RowData }) {
-  const [open, setOpen] = useState(false);
-  const [all, setAll] = useState(false);
+function Row({ row, searching }: { row: RowData; searching: boolean }) {
+  const [opened, setOpen] = useState(false);
+  const [showAll, setAll] = useState(false);
   const panelId = useId();
+  // While searching, every row with a match is open and lists all its matches.
+  const open = searching || opened;
+  const all = searching || showAll;
   const items = all ? row.items : row.items.slice(0, SHOWN);
   const streaks = row.label === 'Streaks';
 
