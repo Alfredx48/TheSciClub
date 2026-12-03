@@ -269,16 +269,21 @@ describe('across a reload', () => {
     });
   });
 
-  it('never keeps a chat photograph’s URL', async () => {
+  it('never keeps a chat photograph’s URL, and keeps a link card’s picture', async () => {
     renderHook(() => useAttachmentUrls(['threads/t1/x.webp']));
+    renderHook(() => useAttachmentUrls(['0a1b.jpg'], 'link-previews'));
     render(<Face path="seed/a.webp" />);
     await waitFor(() => {
-      expect(storage.calls).toHaveLength(2);
+      expect(storage.calls).toHaveLength(3);
     });
     await waitFor(() => {
       expect(localStorage.getItem(KEPT)).toContain('seed/a.webp');
     });
-    expect(localStorage.getItem(KEPT)).not.toContain('threads/t1/x.webp');
+    expect(localStorage.getItem('thesciclub.signed-link-previews')).toContain('0a1b.jpg');
+    const everythingKept = Object.keys(localStorage)
+      .map((key) => localStorage.getItem(key))
+      .join('\n');
+    expect(everythingKept).not.toContain('threads/t1/x.webp');
   });
 
   it('forgets every kept URL on a reset, which is what signing out does', async () => {
