@@ -1,0 +1,4 @@
+# Commits on tests that will never go to main, so On tests leaves them out.
+# One commit first line per line, exactly as git shows it.
+Tests takes back the two change-log commits of 2026-12-01 (On tests leaves out what is staged; screenshots open over the page): admin-site changes go straight to staging, not tests (the owner, 2026-12-01)
+Deliver Android notifications through FCM
