@@ -28,7 +28,6 @@ import { cn } from '@/lib/utils';
 import { ReasonField, SmallButton } from '@/routes/admin/controls';
 import { EventContactsSection } from '@/routes/admin/event-contacts-section';
 import { InviteForm } from '@/routes/admin/invite-form';
-import { InviteTrackingSection } from '@/routes/admin/invite-tracking-section';
 import { JoinTally } from '@/routes/admin/join-tally';
 import { JoiningSection } from '@/routes/admin/joining-section';
 import {
@@ -78,13 +77,9 @@ import {
 } from '@/routes/admin/members-admin';
 import { OrganizationSuggestions } from '@/routes/admin/organization-suggestions';
 import { OrganizationsSection } from '@/routes/admin/organizations-section';
-import { renewalsDue, useRenewals } from '@/routes/admin/renewals';
 import { ReportsSection } from '@/routes/admin/reports-section';
 import { RepresentativesSection } from '@/routes/admin/representatives-section';
 import { RoomsSection } from '@/routes/admin/rooms-section';
-import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
-import { SignInSection } from '@/routes/admin/sign-in-section';
-import { StatsSection } from '@/routes/admin/stats-section';
 import { StrikeThreadsSection } from '@/routes/admin/strike-threads-section';
 import { MENTOR_ALLOWANCE } from '@/routes/invites/mentor-invites';
 import { ReportedReviews } from '@/routes/reviews/reported-reviews';
@@ -92,13 +87,17 @@ import { ReportedReviews } from '@/routes/reviews/reported-reviews';
 const ADMIN_TAB_VALUES = [
   'members',
   'invites',
-  'stats',
   'organizations',
   'reports',
   'going',
   'rooms',
-  'sign-in',
 ] as const;
+
+/**
+ * Stats, Keys & renewals and how the invites did are on the admin site only
+ * (the owner, 2026-12-02): desk work, kept out of the app.
+ */
+const ADMIN_SITE = 'https://admin.thesciclub.com/';
 
 type MemberFilter = 'all' | 'joined' | 'directory' | 'attention' | 'unfinished';
 
@@ -162,19 +161,6 @@ export default function AdminPage() {
   const [organizationsPart, setOrganizationsPart] = useState<'directory' | 'admins'>('directory');
   const [inviters, setInviters] = useState<InvitingOrganization[]>([]);
   const [tab, setTab] = useTabParam(ADMIN_TAB_VALUES, 'members');
-  // Read here, not in the panel, so the tab itself can say what needs
-  // renewing: the reminder an administrator sees without opening it. Apple
-  // switched off counts too; its date is in the list.
-  const apple = useAppleHealth();
-  const renewals = useRenewals();
-  const toRenew =
-    renewalsDue(renewals.renewals, todayIso()) + (apple.health?.enabled === false ? 1 : 0);
-  const reloadApple = apple.reload;
-  const reloadRenewals = renewals.reload;
-  const onRenewed = useCallback(() => {
-    reloadApple();
-    reloadRenewals();
-  }, [reloadApple, reloadRenewals]);
   const [filter, setFilter] = useState<MemberFilter>('all');
   // One row open at a time. Every row carrying all seven of its controls made
   // the roster six phone screens long, to find one person; closed, each is a
@@ -499,12 +485,24 @@ export default function AdminPage() {
             {pendingCount} invite
             {pendingCount === 1 ? '' : 's'} waiting
           </p>
+          <p className="mt-1 text-[0.78125rem] text-grey">
+            Stats, keys and renewals, and how invites did are on{' '}
+            <a
+              href={ADMIN_SITE}
+              target="_blank"
+              rel="noreferrer"
+              className="font-semibold text-ink2 underline underline-offset-2"
+            >
+              the admin site
+            </a>
+            .
+          </p>
         </div>
       </header>
       {/* Out of the header so it can stick: on a long roster or a long list
           of reports the other tabs stay one tap away. In the owner's order
-          (2026-11-21): Members, Invites, Stats, Organizations, Reports, Going,
-          Rooms, Keys & renewals. Reports' count still shows wherever it sits. */}
+          (2026-11-21): Members, Invites, Organizations, Reports, Going, Rooms.
+          Reports' count still shows wherever it sits. */}
       <PageTabs
         id="admin"
         label="Admin sections"
@@ -514,18 +512,10 @@ export default function AdminPage() {
         tabs={[
           { value: 'members', label: 'Members' },
           { value: 'invites', label: 'Invites' },
-          { value: 'stats', label: 'Stats' },
           { value: 'organizations', label: 'Organizations' },
           { value: 'reports', label: 'Reports', count: reports.openCount, countLabel: 'waiting' },
           { value: 'going', label: 'Going' },
           { value: 'rooms', label: 'Rooms' },
-          {
-            // The value stays: old ?tab=sign-in links still land here.
-            value: 'sign-in',
-            label: 'Keys & renewals',
-            count: toRenew,
-            countLabel: 'to renew',
-          },
         ]}
       />
 
@@ -629,10 +619,6 @@ export default function AdminPage() {
 
             {tab === 'going' ? <EventContactsSection /> : null}
             {tab === 'rooms' ? <RoomsSection /> : null}
-            {tab === 'stats' ? <StatsSection /> : null}
-            {tab === 'sign-in' ? (
-              <SignInSection health={apple.health} renewals={renewals} onRenewed={onRenewed} />
-            ) : null}
 
             {tab === 'organizations' ? (
               // The directory is long and linking a member was below all of it:
@@ -728,12 +714,6 @@ export default function AdminPage() {
                 </section>
                 <div className="min-w-0">
                   <JoinTally rows={tally} />
-                  <Section
-                    title="How the invites did"
-                    subtitle="Club invites, one card per sender and day. Tap a card for each person. An event’s invites are on its guest list. “Opened” is approximate: some mail apps open every email automatically, and others never report it."
-                  >
-                    <InviteTrackingSection />
-                  </Section>
                   <Section
                     title="The list"
                     subtitle="An invite nobody has used can be taken off the list, or its link sent again."

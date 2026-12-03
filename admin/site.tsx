@@ -1,7 +1,11 @@
 import type { Session } from '@supabase/supabase-js';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
+import { InviteTrackingSection } from '@/routes/admin/invite-tracking-section';
+import { renewalsDue, useRenewals } from '@/routes/admin/renewals';
+import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
+import { SignInSection } from '@/routes/admin/sign-in-section';
 import { StatsSection } from '@/routes/admin/stats-section';
 import { ChangeLog } from './change-log';
 import { InviteLogSection } from './invite-log';
@@ -314,11 +318,12 @@ function Dashboard({ name }: { name: string | null }) {
   );
 }
 
-type View = 'health' | 'stats' | 'invites' | 'crashes' | 'sent' | 'releases' | 'changes';
+type View = 'health' | 'stats' | 'invites' | 'keys' | 'crashes' | 'sent' | 'releases' | 'changes';
 const VIEWS: readonly View[] = [
   'health',
   'stats',
   'invites',
+  'keys',
   'crashes',
   'sent',
   'releases',
@@ -328,11 +333,25 @@ const VIEWS: readonly View[] = [
 /** The site's parts: its own (admin/watch.tsx) and the Stats it shares with the app. */
 function Views({ name }: { name: string | null }) {
   const [view, setView] = useTabParam(VIEWS, 'health', undefined, 'view');
+  // Read here, not in the panel, so the tab can say what needs renewing
+  // without being opened. Apple switched off counts too.
+  const apple = useAppleHealth();
+  const renewals = useRenewals();
+  const toRenew =
+    renewalsDue(renewals.renewals, todayIso()) + (apple.health?.enabled === false ? 1 : 0);
+  const reloadApple = apple.reload;
+  const reloadRenewals = renewals.reload;
+  const onRenewed = useCallback(() => {
+    reloadApple();
+    reloadRenewals();
+  }, [reloadApple, reloadRenewals]);
   return (
     <>
       <PageTabs
         id="admin-site"
         label="Parts of the admin site"
+        // The page's width, not the app's narrower one: eight tabs fit on a computer.
+        measure="max-w-none"
         value={view}
         onChange={setView}
         tabs={[
@@ -340,6 +359,8 @@ function Views({ name }: { name: string | null }) {
           { value: 'stats', label: 'Stats' },
           // Every invite email, QR code and invite link (the owner, 2026-11-25).
           { value: 'invites', label: 'Invites' },
+          // Moved from the app's Admin with Stats (the owner, 2026-12-02).
+          { value: 'keys', label: 'Keys & renewals', count: toRenew, countLabel: 'to renew' },
           { value: 'crashes', label: 'Crashes' },
           { value: 'sent', label: 'Sent' },
           { value: 'releases', label: 'Releases' },
@@ -356,8 +377,13 @@ function Views({ name }: { name: string | null }) {
         ) : view === 'invites' ? (
           <>
             <ShareBoardSection />
+            <InviteResults />
             <InviteLogSection />
           </>
+        ) : view === 'keys' ? (
+          <div className="pt-3">
+            <SignInSection health={apple.health} renewals={renewals} onRenewed={onRenewed} />
+          </div>
         ) : view === 'crashes' ? (
           <Crashes />
         ) : view === 'sent' ? (
@@ -369,6 +395,28 @@ function Views({ name }: { name: string | null }) {
         )}
       </TabPanel>
     </>
+  );
+}
+
+/** The club's emailed invites, as the app's Admin › Invites had them until 2026-12-02. */
+function InviteResults() {
+  return (
+    <section aria-labelledby="invite-results-heading" className="mt-4">
+      <h2
+        id="invite-results-heading"
+        className="font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
+      >
+        How the invites did
+      </h2>
+      <p className="mt-1 mb-2 text-[0.8125rem] text-ink2 leading-[1.5]">
+        Club invites, one card per sender and day. Tap a card for each person. An event’s invites
+        are on its guest list. “Opened” is approximate: some mail apps open every email
+        automatically, and others never report it.
+      </p>
+      <div className="overflow-hidden rounded-[14px] border border-line bg-paper">
+        <InviteTrackingSection />
+      </div>
+    </section>
   );
 }
 

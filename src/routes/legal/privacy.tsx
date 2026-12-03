@@ -860,11 +860,11 @@ export default function PrivacyPage() {
             joined or came back through it after three days or more away;
           </li>
           <li>
-            in <b>Admin → Stats</b>: counts, such as how many members opened the app this week,
-            never who; and, naming members, how each member signs in and came to the club, how each
-            is seeing the club, whether each has notifications on and on how many devices, and who
-            has read each post and when, including reads from before October 20, 2026, with whether
-            each read was on a phone or tablet, or a computer.
+            on the club’s admin site, under <b>Stats</b>: counts, such as how many members opened
+            the app this week, never who; and, naming members, how each member signs in and came to
+            the club, how each is seeing the club, whether each has notifications on and on how many
+            devices, and who has read each post and when, including reads from before October 20,
+            2026, with whether each read was on a phone or tablet, or a computer.
           </li>
         </List>
       </Section>

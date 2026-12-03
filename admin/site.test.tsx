@@ -1,11 +1,13 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Renewal } from '@/routes/admin/renewals';
 import { AdminSite } from './site';
 
 const state = vi.hoisted(() => ({
   row: null as { is_admin: boolean; display_name: string } | null,
   signOut: vi.fn(),
+  renewals: [] as Renewal[],
 }));
 
 vi.mock('./supabase', () => ({
@@ -32,6 +34,11 @@ vi.mock('./supabase', () => ({
 vi.mock('@/routes/admin/stats-section', () => ({
   StatsSection: () => <p>The club’s stats</p>,
 }));
+// Read on every render for the tab's count; renewals-section.test.tsx tests the list.
+vi.mock('@/routes/admin/renewals', async (importOriginal) => ({
+  ...(await importOriginal<object>()),
+  useRenewals: () => ({ renewals: state.renewals, error: null, reload: () => undefined }),
+}));
 vi.mock('./watch', () => ({
   Health: () => <p>The club’s health</p>,
   Crashes: () => null,
@@ -41,6 +48,7 @@ vi.mock('./watch', () => ({
 
 beforeEach(() => {
   state.signOut.mockClear();
+  state.renewals = [];
   vi.stubGlobal(
     'fetch',
     vi.fn(() => Promise.resolve(new Response('{}', { status: 500 }))),
@@ -71,5 +79,35 @@ describe('the admin site', () => {
       });
       expect(screen.queryByText('The club’s health')).toBeNull();
     }
+  });
+
+  // Moved here from the app's Admin (the owner, 2026-12-02).
+  it('counts on Keys & renewals what wants renewing', async () => {
+    const inDays = (days: number) =>
+      new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
+    const renewal = (id: string, expiresOn: string | null): Renewal => ({
+      id,
+      name: id,
+      purpose: '',
+      steps: [],
+      expires: true,
+      expiresOn,
+      signInProvider: null,
+    });
+    state.row = { is_admin: true, display_name: 'Admin' };
+    state.renewals = [
+      renewal('soon', inDays(10)),
+      renewal('gone', inDays(-3)),
+      renewal('later', inDays(200)),
+      renewal('undated', null),
+    ];
+    render(
+      <MemoryRouter>
+        <AdminSite />
+      </MemoryRouter>,
+    );
+    expect(
+      await screen.findByRole('tab', { name: 'Keys & renewals, 2 to renew' }),
+    ).toBeInTheDocument();
   });
 });

@@ -7,7 +7,9 @@ describe('the sign-in reminder', () => {
     expect(email.subject).toBe('Sign in with Apple stops working in 30 days');
     expect(email.text).toContain('runs out on April 9, 2027');
     expect(email.text).toContain('node scripts/apple-secret.mjs');
-    expect(email.text).toContain('Admin → Keys & renewals → Sign in with Apple secret');
+    expect(email.text).toContain(
+      'admin.thesciclub.com → Keys & renewals → Sign in with Apple secret',
+    );
   });
 
   it('says one day, and the day itself, plainly', () => {
@@ -46,7 +48,7 @@ describe('the reminder for anything else the club renews', () => {
     expect(email.text).toContain('runs out on October 26, 2027');
     expect(email.text).toContain('Kept in the vault as geocode_github_token.');
     expect(email.text).toContain('1. Make a new token.\n2. Run select vault.update_secret(…);.');
-    expect(email.text).toContain('3. The SCI Club → Admin → Keys & renewals');
+    expect(email.text).toContain('3. admin.thesciclub.com → Keys & renewals');
     expect(email.text).not.toContain('Apple');
   });
 
