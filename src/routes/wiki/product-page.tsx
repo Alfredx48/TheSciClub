@@ -85,43 +85,49 @@ export default function EquipmentProductPage() {
               : []
           }
         />
-        <h1 className="mt-0.5 font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">
-          {row.model}
-        </h1>
-        <p className="mt-0.5 text-[0.875rem] text-ink2">
-          {/* No EQ number: it means nothing to a member (the owner,
-              2026-12-03). It stays in the address and on the Edit screen. */}
-          by <b className="font-semibold text-ink">{row.manufacturer}</b>
-        </p>
+        <div className="flex items-start gap-3">
+          <div className="min-w-0 flex-1">
+            <h1 className="mt-0.5 font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">
+              {row.model}
+            </h1>
+            <p className="mt-0.5 text-[0.875rem] text-ink2">
+              {/* No EQ number: it means nothing to a member (the owner,
+                  2026-12-03). It stays in the address and on the Edit screen. */}
+              by <b className="font-semibold text-ink">{row.manufacturer}</b>
+            </p>
+          </div>
+
+          {/* Edit for every member, as on any wiki (the owner, 2026-12-03): an
+              editor's saves, anybody else's is a suggestion an editor reads
+              first. History is the editors'. Off to the right of the title,
+              out of the way of reading (the owner, 2026-12-03). */}
+          {role !== null ? (
+            <div className="flex shrink-0 items-center gap-1.5 pt-1">
+              <Link
+                to={`/chat/wiki/${row.id}/edit`}
+                className="flex min-h-[40px] items-center gap-1.5 rounded-full border border-line bg-paper px-3.5 font-bold font-head text-[0.8125rem] text-ink2 transition-colors hover:bg-tint"
+              >
+                <Pencil aria-hidden="true" className="h-4 w-4" />
+                Edit
+              </Link>
+              {canEdit ? (
+                <Link
+                  to={`/chat/wiki/${row.id}/history`}
+                  aria-label="History"
+                  title="History"
+                  className="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-paper text-ink2 transition-colors hover:bg-tint"
+                >
+                  <History aria-hidden="true" className="h-4 w-4" />
+                </Link>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
 
         {row.hidden_at ? (
           <p className="mt-3 rounded-[12px] bg-tint px-3.5 py-2.5 text-[0.8125rem] text-ink2">
             Hidden: only administrators, org admins and mentors see this page.
           </p>
-        ) : null}
-
-        {/* Edit for every member, as on any wiki (the owner, 2026-12-03): an
-            editor's saves, anybody else's is a suggestion an editor reads
-            first. History is the editors'. */}
-        {role !== null ? (
-          <div className="mt-3 flex flex-wrap gap-2">
-            <Link
-              to={`/chat/wiki/${row.id}/edit`}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-full bg-action px-4 font-bold font-head text-[0.875rem] text-white transition-colors hover:bg-action-hi"
-            >
-              <Pencil aria-hidden="true" className="h-4 w-4" />
-              Edit
-            </Link>
-            {canEdit ? (
-              <Link
-                to={`/chat/wiki/${row.id}/history`}
-                className="flex min-h-[40px] items-center gap-1.5 rounded-full bg-tint px-4 font-bold font-head text-[0.875rem] text-ink2 transition-colors hover:bg-line"
-              >
-                <History aria-hidden="true" className="h-4 w-4" />
-                History
-              </Link>
-            ) : null}
-          </div>
         ) : null}
 
         <MySuggestions equipmentId={row.id} memberId={memberId} />
