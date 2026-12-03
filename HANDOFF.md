@@ -161,8 +161,9 @@ citing a HANDOFF section mean), `932a809` (product decisions). Comments citing
   App Store Connect and the owner's password manager). Don't use the demo
   accounts during review; after release run `scripts/demo-reviewers.mjs
   --live --reset`, and keep them for every update. A rejection arrives in
-  App Store Connect → App Review. Owner-side sheet: `app-store-submission.md`
-  (untracked).
+  App Store Connect → App Review. Owner-side sheet:
+  `owner-files/app-store/CURRENT/submission-guide-click-by-click.md`
+  (untracked; `owner-files/app-store/README.md` lists the rest).
 
 - **Keys & renewals, live** (the owner, 2026-10-27): Admin's Sign-in
   tab is renamed (`?tab=sign-in` still opens it) and lists everything the
@@ -448,7 +449,7 @@ citing a HANDOFF section mean), `932a809` (product decisions). Comments citing
     addresses. Blocked: note it there and close. Not: the owner picks accepting
     it (members only; only a title and picture come back) or an outbound
     proxy. Never probe internal addresses from a function to find out.
-- **`SPEED-PLAN.md`: Steps 1 to 7 live** (2026-10-29). Step 1 `19a6ed6`
+- **`docs/SPEED-PLAN.md`: Steps 1 to 7 live** (2026-10-29). Step 1 `19a6ed6`
   (badges recount at most once per 1.5 s, app only); Steps 2 to 6
   `20261029140000` to `20261029180000`, released in two rounds (2 to 5, then
   6) with clean Postgres logs between; Step 7 `20261029230000` (Admin's
