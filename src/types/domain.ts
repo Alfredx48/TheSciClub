@@ -559,6 +559,12 @@ export interface BrowseMember {
   representedOrganizations: RepresentedOrganization[];
   /** The organizations that made this member a mentor (20261028000000), the club's last. */
   mentorOrganizations: RepresentedOrganization[];
+  /**
+   * The organizations they belong to (organization_members: joined, invited,
+   * by code, checked in, added), for Peers' organization filter
+   * (20261203120000). Missing where a list does not read it.
+   */
+  memberOrganizations?: RepresentedOrganization[];
   /** Null until the survey asks. Not the same as a no. */
   wantsToMentor: boolean | null;
   /** Seeded from the NorCal SCI directory rather than entered by the member. */
