@@ -281,9 +281,30 @@ export function useWheelieBreakdown(
   return found?.id === memberId ? found.breakdown : undefined;
 }
 
-/** A member's total as the five-minute refresh stored it (public.member_wheelies): one row,
- * so the Me card shows fast. With no row yet (a new member, or nobody who earns), the
- * breakdown's total, or null when there is nothing to show. */
+/** Who shows a stored total, to read it again once the totals have been counted. */
+const countedListeners = new Set<() => void>();
+
+/** Counts everybody's stored totals now (public.wheelies_catch_up, 20261203210000): they are
+ * counted once a night, and when a member opens their own History, at most once in five
+ * minutes. A database from before it, or a count that fails, changes nothing here. */
+export async function catchUpWheelies(): Promise<void> {
+  const { error } = (await getSupabase().rpc('wheelies_catch_up')) as {
+    error: { message: string } | null;
+  };
+  if (error) return;
+  for (const read of countedListeners) read();
+}
+
+/** catchUpWheelies when the page is the reader's own History. */
+export function useWheeliesCatchUp(own: boolean): void {
+  useEffect(() => {
+    if (own) void catchUpWheelies().catch(() => undefined);
+  }, [own]);
+}
+
+/** A member's total as it was last counted (public.member_wheelies; nightly, and when a
+ * member opens History): one row, so the Me card shows fast. With no row yet (a new member,
+ * or nobody who earns), the breakdown's total, or null when there is nothing to show. */
 export async function loadWheeliePoints(memberId: string): Promise<number | null> {
   const { data } = (await getSupabase()
     .from('member_wheelies')
@@ -297,6 +318,18 @@ export async function loadWheeliePoints(memberId: string): Promise<number | null
 /** loadWheeliePoints as a hook: undefined while it is read. */
 export function useWheeliePoints(memberId: string | null | undefined): number | null | undefined {
   const [found, setFound] = useState<{ id: string; points: number | null } | null>(null);
+  // Counted since it was read (History was opened): read again, keeping what is shown.
+  const [counted, setCounted] = useState(0);
+  useEffect(() => {
+    const read = () => {
+      setCounted((n) => n + 1);
+    };
+    countedListeners.add(read);
+    return () => {
+      countedListeners.delete(read);
+    };
+  }, []);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `counted` is the reason to read again.
   useEffect(() => {
     if (!memberId) return;
     let live = true;
@@ -308,7 +341,7 @@ export function useWheeliePoints(memberId: string | null | undefined): number | 
     return () => {
       live = false;
     };
-  }, [memberId]);
+  }, [memberId, counted]);
   if (!memberId) return null;
   return found?.id === memberId ? found.points : undefined;
 }
