@@ -1,10 +1,11 @@
-import { Check, Mail, ShieldCheck, TriangleAlert } from 'lucide-react';
+import { Check, Mail, MessageSquare, ShieldCheck, TriangleAlert } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAccount } from '@/lib/account';
 import { chatDayHeading } from '@/lib/chat/time';
 import { PARTNER_ROLE_NAME } from '@/lib/club-partners';
 import { describeError } from '@/lib/describe-error';
+import { displayPhone } from '@/lib/event-phone';
 import { fetchShareRef, noteShareTap, withRef } from '@/lib/share-refs';
 import { getSupabase } from '@/lib/supabase';
 import { madeWhen, methodLabel } from '@/routes/admin/sign-in-methods';
@@ -14,6 +15,7 @@ import {
   firstName,
   ME_TAB_URL,
   mentorAskMailto,
+  mentorAskSms,
   profileComplete,
   SEND_GAP_MS,
   sentUntil,
@@ -608,10 +610,23 @@ function StoryCards({ story, shareJoin }: { story: MemberStory; shareJoin: Share
  * 2026-11-30: "So we do not have multiple people e-mailing the user the same
  * day.. Maybe the button should change to confirm sent … Then grey out the
  * button for 72 hours"), from admin_member_ask_sent (20261130150000).
+ *
+ * A member whose account is a phone number has no address, and had no card.
+ * Now the card is there for every profile not complete (2026-12-03): Create
+ * text opens the administrator’s own Messages app on the same message, to the
+ * number Auth confirmed (admin_member_phone, 20261203140000), and Send in the
+ * app needs neither. A text is kept, confirmed and waited for as an email is,
+ * under the same ref: the club cannot tell which of the two an administrator
+ * sent, so where a member has both the lines say "email or text".
  */
 function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
   const account = useAccount();
-  const [to, setTo] = useState<string | null | undefined>(undefined);
+  // Where to write to. Null: nothing to offer. Undefined: not read yet.
+  const [contact, setContact] = useState<
+    { email: string | null; phone: string | null } | null | undefined
+  >(undefined);
+  // Which of the two this administrator opened last, for Open again.
+  const [opened, setOpened] = useState<'email' | 'text' | null>(null);
   const [link, setLink] = useState<{ url: string; ref: string | null }>({
     url: ME_TAB_URL,
     ref: null,
@@ -628,16 +643,18 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
 
   useEffect(() => {
     const controller = new AbortController();
-    setTo(undefined);
+    setContact(undefined);
     void (async () => {
       const supabase = getSupabase();
-      const [email, answered, ref] = (await Promise.all([
+      const [email, phone, answered, ref] = (await Promise.all([
         supabase.rpc('admin_member_email', { p_member: memberId }).abortSignal(controller.signal),
+        supabase.rpc('admin_member_phone', { p_member: memberId }).abortSignal(controller.signal),
         supabase
           .rpc('admin_member_answered', { p_member: memberId })
           .abortSignal(controller.signal),
         fetchShareRef({ kind: 'ask', target: memberId, title: name }, ME_TAB_URL, 'email'),
       ])) as [
+        { data: string | null; error: unknown },
         { data: string | null; error: unknown },
         { data: Record<string, unknown> | null; error: unknown },
         string | null,
@@ -646,7 +663,16 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
       // A complete profile has nothing to ask for. If whether it is cannot be
       // read (a database before 20261121020000), the button stays.
       const complete = !answered.error && answered.data ? profileComplete(answered.data) : false;
-      setTo(email.error || complete ? null : (email.data ?? null));
+      setContact(
+        email.error || complete
+          ? null
+          : {
+              email: email.data ?? null,
+              // A database before 20261203140000 has no number to give: no Create text.
+              phone:
+                !phone.error && typeof phone.data === 'string' && phone.data ? phone.data : null,
+            },
+      );
       setLink({ url: withRef(ME_TAB_URL, ref), ref });
     })();
     return () => {
@@ -671,16 +697,35 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
     };
   }, [memberId, pressed]);
 
-  // Not there yet, no address to write to, or a complete profile: nothing to offer.
-  if (!to) return null;
+  // Not there yet, or a complete profile: nothing to offer.
+  if (!contact) return null;
+  const { email: to, phone } = contact;
   const first = firstName(name) || name;
-  const mailto = mentorAskMailto({
-    to,
-    member: name,
-    admin: account.displayName,
-    link: link.url,
-    ...(written ? { message: written } : {}),
-  });
+  const names = { member: name, admin: account.displayName, link: link.url };
+  /** The mail app or Messages, on the message as written. */
+  const hrefFor = (how: 'email' | 'text', message?: { subject: string; body: string }) =>
+    how === 'email' && to
+      ? mentorAskMailto({ to, ...names, ...(message ? { message } : {}) })
+      : phone
+        ? mentorAskSms({ to: phone, ...names, ...(message ? { message } : {}) })
+        : null;
+  const again = hrefFor(opened ?? (to ? 'email' : 'text'), written);
+  // What went from outside the app: the club cannot tell an email from a text.
+  const noun = to && phone ? 'email or text' : phone ? 'text' : to ? 'email' : 'message';
+  const label = to ? 'Create email' : phone ? 'Create text' : 'Create message';
+  const LabelIcon = to ? Mail : MessageSquare;
+  /** Create email or Create text pressed in the editor: open it, then Confirm sent. */
+  const openOutside = (how: 'email' | 'text', message: { subject: string; body: string }) => {
+    const href = hrefFor(how, message);
+    if (!href) return;
+    setWritten(message);
+    setOpened(how);
+    setEditing(false);
+    noteShareTap(link.ref);
+    setJustPressed(true);
+    setPressed((n) => n + 1);
+    window.location.href = href;
+  };
   const now = Date.now();
   const until = sentUntil(asks);
   const locked = until !== null && until > now;
@@ -787,12 +832,12 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
                 {ask.by.id === account.userId ? 'You' : (ask.by.name ?? 'An administrator')}
               </b>{' '}
               {ask.sentAt
-                ? `${ask.sentHow === 'app' ? 'sent this as a message in the app' : 'sent this email'} ${askWhen(ask.sentAt)}${ask.sends > 1 ? ` (${String(ask.sends)} times)` : ''}.`
+                ? `${ask.sentHow === 'app' ? 'sent this as a message in the app' : `sent this ${noun}`} ${askWhen(ask.sentAt)}${ask.sends > 1 ? ` (${String(ask.sends)} times)` : ''}.`
                 : ask.by.id === account.userId && ask.at === notSent
-                  ? `created this email ${askWhen(ask.at)} but did not send it.`
+                  ? `created this ${noun} ${askWhen(ask.at)} but did not send it.`
                   : ask.clickedAt !== null || ask.signedOutAt !== null
-                    ? `created this email ${askWhen(ask.at)} and did not press Confirm sent.`
-                    : `created this email ${askWhen(ask.at)} but ${ask.by.id === account.userId ? 'have' : 'has'} not confirmed sending it.`}
+                    ? `created this ${noun} ${askWhen(ask.at)} and did not press Confirm sent.`
+                    : `created this ${noun} ${askWhen(ask.at)} but ${ask.by.id === account.userId ? 'have' : 'has'} not confirmed sending it.`}
               {clickLine(ask, first) ? (
                 <span className="mt-0.5 block">{clickLine(ask, first)}</span>
               ) : null}
@@ -808,7 +853,7 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
           <TriangleAlert aria-hidden="true" className="mt-0.5 h-4 w-4 flex-none" />
           <span>
             Check with {others.map((ask) => ask.by.name ?? 'the administrator').join(' and ')}{' '}
-            before you send, so {first} does not get two emails.
+            before you send, so {first} does not get {to && !phone ? 'two emails' : 'it twice'}.
           </span>
         </p>
       ) : null}
@@ -824,11 +869,12 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
             disabled
             className={`${button} cursor-not-allowed bg-line text-grey`}
           >
-            <Mail aria-hidden="true" className="h-[18px] w-[18px]" />
-            Create email
+            <LabelIcon aria-hidden="true" className="h-[18px] w-[18px]" />
+            {label}
           </button>
           <p className="mt-2 text-[0.78125rem] text-grey leading-[1.45]">
-            No second email within 72 hours: Create email works again {askWhen(until)}.
+            No second {to && phone ? 'message' : noun} within 72 hours: {label} works again{' '}
+            {askWhen(until)}.
           </p>
           {sentThread ? (
             <Link
@@ -871,15 +917,17 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
             another for 72 hours.
           </p>
           <div className="mt-2 flex gap-2">
-            <a
-              href={mailto}
-              onClick={() => {
-                noteShareTap(link.ref);
-              }}
-              className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-line px-3 text-center font-bold text-[0.8125rem] text-ink"
-            >
-              Open again
-            </a>
+            {again ? (
+              <a
+                href={again}
+                onClick={() => {
+                  noteShareTap(link.ref);
+                }}
+                className="flex min-h-[44px] flex-1 items-center justify-center rounded-xl border border-line px-3 text-center font-bold text-[0.8125rem] text-ink"
+              >
+                Open again
+              </a>
+            ) : null}
             <button
               type="button"
               onClick={() => {
@@ -899,22 +947,15 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
           memberId={memberId}
           member={name}
           to={to}
+          phone={phone}
           admin={account.displayName}
           me={account.userId}
           link={link.url}
           onEmail={(message) => {
-            setWritten(message);
-            setEditing(false);
-            noteShareTap(link.ref);
-            setJustPressed(true);
-            setPressed((n) => n + 1);
-            window.location.href = mentorAskMailto({
-              to,
-              member: name,
-              admin: account.displayName,
-              link: link.url,
-              message,
-            });
+            openOutside('email', message);
+          }}
+          onText={(message) => {
+            openOutside('text', message);
           }}
           onSentInApp={sentInApp}
           onCancel={() => {
@@ -930,12 +971,19 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
             }}
             className={`${button} bg-action text-white`}
           >
-            <Mail aria-hidden="true" className="h-[18px] w-[18px]" />
-            Create email
+            <LabelIcon aria-hidden="true" className="h-[18px] w-[18px]" />
+            {label}
           </button>
           <p className="mt-2 break-words text-[0.78125rem] text-grey leading-[1.45]">
-            Shows the message first, to change or swap for a saved one. Then send it from your mail
-            app to {to}, or as a message in the app.
+            Shows the message first, to change or swap for a saved one. Then send it{' '}
+            {[
+              to ? `from your mail app to ${to},` : '',
+              phone ? `as a text from your Messages app to ${displayPhone(phone)},` : '',
+              to || phone ? 'or' : '',
+              'as a message in the app.',
+            ]
+              .filter(Boolean)
+              .join(' ')}
           </p>
         </>
       )}

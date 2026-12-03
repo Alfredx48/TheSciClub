@@ -1,6 +1,14 @@
-import { FolderOpen, Mail, MessageCircle, Trash2, TriangleAlert } from 'lucide-react';
+import {
+  FolderOpen,
+  Mail,
+  MessageCircle,
+  MessageSquare,
+  Trash2,
+  TriangleAlert,
+} from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { openDirect, sendMessage } from '@/lib/chat/threads';
+import { displayPhone } from '@/lib/event-phone';
 import { cn } from '@/lib/utils';
 import {
   FIRST_NAME,
@@ -30,12 +38,16 @@ import {
  * changed, first asks whether to save them, by name, for future emails
  * (20261203100000). The names and the link stay {first name}, {my name} and
  * {profile link} here and are filled in for the member as it goes.
+ *
+ * Create text (2026-12-03) opens the administrator’s Messages app with the
+ * message, without the subject, to the number the member signs in with. A
+ * member with no address has no Create email and no subject to write.
  */
 
 /** A direct message holds at most this many characters (chat_messages_check). */
 const MESSAGE_MAX = 4000;
 
-type Then = 'email' | 'app';
+type Then = 'email' | 'text' | 'app';
 
 const FIELD =
   'mt-1.5 w-full rounded-xl border-[1.6px] border-line bg-paper px-3 py-2.5 text-[0.9375rem] text-ink outline-none focus:border-emphasis';
@@ -48,18 +60,21 @@ export function CreateEmailEditor({
   memberId,
   member,
   to,
+  phone,
   admin,
   me,
   link,
   onEmail,
+  onText,
   onSentInApp,
   onCancel,
 }: {
   memberId: string;
   /** The member's name, as on their page. */
   member: string;
-  /** Their email address. */
-  to: string;
+  /** Their email address, and the number they sign in with: either may be missing. */
+  to: string | null;
+  phone: string | null;
   /** The administrator's name, and id. */
   admin: string | null;
   me: string | null;
@@ -67,6 +82,8 @@ export function CreateEmailEditor({
   link: string;
   /** Create email pressed: the words as written, to open the mail app with. */
   onEmail: (message: { subject: string; body: string }) => void;
+  /** Create text pressed: the same, to open Messages with. */
+  onText: (message: { subject: string; body: string }) => void;
   /** Sent as a direct message: the conversation's id. */
   onSentInApp: (threadId: string) => Promise<void>;
   onCancel: () => void;
@@ -134,7 +151,7 @@ export function CreateEmailEditor({
       setError('Write a message first.');
       return;
     }
-    const unknown = unknownPlaceholder(`${subject}\n${body}`);
+    const unknown = unknownPlaceholder(to ? `${subject}\n${body}` : body);
     if (unknown) {
       setError(
         `${unknown} would go out as typed: use ${FIRST_NAME}, ${MY_NAME} or ${PROFILE_LINK}.`,
@@ -152,6 +169,10 @@ export function CreateEmailEditor({
   async function finish(then: Then) {
     if (then === 'email') {
       onEmail({ subject, body });
+      return;
+    }
+    if (then === 'text') {
+      onText({ subject, body });
       return;
     }
     if (tooLong) {
@@ -336,7 +357,7 @@ export function CreateEmailEditor({
         >
           {busy
             ? 'Saving…'
-            : `${replacing ? 'Replace' : 'Save'} and ${asking === 'email' ? 'create email' : 'send'}`}
+            : `${replacing ? 'Replace' : 'Save'} and ${asking === 'email' ? 'create email' : asking === 'text' ? 'create text' : 'send'}`}
         </button>
         <div className="mt-2 flex flex-col gap-2">
           <button
@@ -348,7 +369,11 @@ export function CreateEmailEditor({
             }}
             className={QUIET}
           >
-            {asking === 'email' ? 'Create email without saving' : 'Send without saving'}
+            {asking === 'email'
+              ? 'Create email without saving'
+              : asking === 'text'
+                ? 'Create text without saving'
+                : 'Send without saving'}
           </button>
           <button
             type="button"
@@ -387,19 +412,23 @@ export function CreateEmailEditor({
           </button>
         ) : null}
       </div>
-      <label htmlFor="ask-subject" className="mt-2 block font-bold text-[0.8125rem] text-ink">
-        Subject
-      </label>
-      <input
-        id="ask-subject"
-        value={subject}
-        maxLength={200}
-        onChange={(e) => {
-          touched.current = true;
-          setSubject(e.target.value);
-        }}
-        className={FIELD}
-      />
+      {to ? (
+        <>
+          <label htmlFor="ask-subject" className="mt-2 block font-bold text-[0.8125rem] text-ink">
+            Subject
+          </label>
+          <input
+            id="ask-subject"
+            value={subject}
+            maxLength={200}
+            onChange={(e) => {
+              touched.current = true;
+              setSubject(e.target.value);
+            }}
+            className={FIELD}
+          />
+        </>
+      ) : null}
       <label htmlFor="ask-body" className="mt-3 block font-bold text-[0.8125rem] text-ink">
         Message
       </label>
@@ -416,8 +445,8 @@ export function CreateEmailEditor({
         className={cn(FIELD, 'resize-none overflow-hidden leading-[1.45]')}
       />
       <p className="mt-1.5 text-[0.78125rem] text-grey leading-[1.45]">
-        In the subject and message, {FIRST_NAME} becomes {first}, {MY_NAME} becomes{' '}
-        {firstName(admin) || 'your first name'}, and {PROFILE_LINK} is the link to {first}’s
+        In the {to ? 'subject and message' : 'message'}, {FIRST_NAME} becomes {first}, {MY_NAME}{' '}
+        becomes {firstName(admin) || 'your first name'}, and {PROFILE_LINK} is the link to {first}’s
         profile.
       </p>
       {error ? (
@@ -425,21 +454,49 @@ export function CreateEmailEditor({
           {error}
         </p>
       ) : null}
-      <button
-        type="button"
-        disabled={busy}
-        onClick={() => {
-          go('email');
-        }}
-        className={cn(BUTTON, 'mt-3 bg-action text-white disabled:opacity-60')}
-      >
-        <Mail aria-hidden="true" className="h-[18px] w-[18px]" />
-        Create email
-      </button>
-      <p className="mt-1.5 break-words text-[0.78125rem] text-grey leading-[1.45]">
-        Opens your mail app with this email addressed to {to}. Nothing is sent until you press Send
-        there.
-      </p>
+      {to ? (
+        <>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              go('email');
+            }}
+            className={cn(BUTTON, 'mt-3 bg-action text-white disabled:opacity-60')}
+          >
+            <Mail aria-hidden="true" className="h-[18px] w-[18px]" />
+            Create email
+          </button>
+          <p className="mt-1.5 break-words text-[0.78125rem] text-grey leading-[1.45]">
+            Opens your mail app with this email addressed to {to}. Nothing is sent until you press
+            Send there.
+          </p>
+        </>
+      ) : null}
+      {phone ? (
+        <>
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              go('text');
+            }}
+            className={cn(
+              BUTTON,
+              'mt-3 disabled:opacity-60',
+              to ? 'border-[1.6px] border-emphasis text-emphasis' : 'bg-action text-white',
+            )}
+          >
+            <MessageSquare aria-hidden="true" className="h-[18px] w-[18px]" />
+            Create text
+          </button>
+          <p className="mt-1.5 text-[0.78125rem] text-grey leading-[1.45]">
+            Opens your Messages app with this text addressed to{' '}
+            <span className="whitespace-nowrap">{displayPhone(phone)}</span>
+            {to ? ', without the subject' : ''}. Nothing is sent until you press Send there.
+          </p>
+        </>
+      ) : null}
       <button
         type="button"
         disabled={busy}
@@ -455,8 +512,11 @@ export function CreateEmailEditor({
         {busy ? 'Sending…' : 'Send in the app'}
       </button>
       <p className="mt-1.5 text-[0.78125rem] text-grey leading-[1.45]">
-        Sends right away as a chat message from you, without the subject. {first} gets a
-        notification, or an email saying they have a message if their notifications are off.
+        Sends right away as a chat message from you{to ? ', without the subject' : ''}. {first} gets
+        a notification
+        {to
+          ? ', or an email saying they have a message if their notifications are off.'
+          : ' if theirs are on; with no email address, nothing else tells them.'}
       </p>
       <div className="mt-2 flex">
         <button type="button" disabled={busy} onClick={onCancel} className={QUIET}>

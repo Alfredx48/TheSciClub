@@ -7,6 +7,7 @@ import {
   MENTOR_ASK_SUBJECT,
   mentorAskBody,
   mentorAskMailto,
+  mentorAskSms,
   profileComplete,
   SEND_GAP_MS,
   sentUntil,
@@ -52,6 +53,24 @@ describe('a saved message (20261203100000)', () => {
     // A mistyped one would go out as typed, so the editor stops it.
     expect(unknownPlaceholder('Hi {first name}, {profile link} {my name}')).toBeNull();
     expect(unknownPlaceholder('Hi {firstname}')).toBe('{firstname}');
+  });
+});
+
+describe('mentorAskSms', () => {
+  it('opens Messages on the number with the whole message and no subject', () => {
+    const link = mentorAskSms({
+      to: '14085550112',
+      member: 'Lake&Jo Thompson',
+      admin: 'Wojtek Poppe',
+    });
+    // "?&body=" is the spelling iPhone and Android both read.
+    const start = 'sms:+14085550112?&body=';
+    expect(link.startsWith(start)).toBe(true);
+    const sent = link.slice(start.length);
+    // An "&" in a name must not end the body early.
+    expect(sent).not.toContain('&');
+    expect(decodeURIComponent(sent)).toBe(mentorAskBody({ member: 'Lake&Jo', admin: 'Wojtek' }));
+    expect(decodeURIComponent(sent)).not.toContain(MENTOR_ASK_SUBJECT);
   });
 });
 
