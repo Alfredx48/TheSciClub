@@ -198,7 +198,7 @@ describe('an org admin of more than one organization', () => {
   it('ticks the organizations they mentor for, and ticking one makes them its mentor', async () => {
     state.mine = new Set(['ncs', 'blz']);
     render(<SheetHarness mentorOf={[NCS]} />);
-    expect(screen.getByRole('heading', { name: 'Nicole is a mentor for' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Make Nicole a mentor for' })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'NorCal SCI' })).toBeChecked();
     const blaze = screen.getByRole('checkbox', { name: 'BlazeSports' });
     expect(blaze).not.toBeChecked();
