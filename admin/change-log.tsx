@@ -223,6 +223,9 @@ export function ChangeLog({
       }
     }
   }, [named, commentsByChange]);
+  // The time a daily digest's link names (/new/<when>: site.tsx), whose changes since then are
+  // shown above the tabs until closed.
+  const [since, setSince] = useState(() => sinceOf(params.get('since')));
   const [filter, setFilter] = useState<Filter>(NO_FILTER);
   // What the test site says is waiting now; null until it answers, or if it does not.
   const [fresh, setFresh] = useState<{ built: string; waiting: Change[] } | null>(null);
@@ -390,6 +393,19 @@ export function ChangeLog({
           setAsked(wanted);
         }}
       />
+      {since ? (
+        <CommentsProvider value={comments}>
+          <NewSince
+            since={since}
+            releases={releases}
+            staged={staged}
+            waiting={waiting.changes}
+            onClose={() => {
+              setSince(null);
+            }}
+          />
+        </CommentsProvider>
+      ) : null}
       <PageTabs
         id="change-log"
         label="Parts of the change log"
@@ -441,6 +457,133 @@ export function ChangeLog({
         </TabPanel>
       </CommentsProvider>
     </div>
+  );
+}
+
+/**
+ * The moment a digest's link names: twelve digits, year to minute, in UTC (202612031507 is
+ * 3:07 PM UTC on 3 December 2026). Null for anything else, or a time not yet come.
+ */
+export function sinceOf(text: string | null, now = Date.now()): Date | null {
+  const parts = /^(\d{4})(\d{2})(\d{2})(\d{2})(\d{2})$/.exec(text ?? '');
+  if (!parts) return null;
+  const [year = 0, month = 0, day = 0, hour = 0, minute = 0] = parts.slice(1).map(Number);
+  const at = new Date(Date.UTC(year, month - 1, day, hour, minute));
+  // A date the calendar does not have (31 February) rolls over: not one asked for.
+  if (at.getUTCMonth() !== month - 1 || at.getUTCDate() !== day || hour > 23 || minute > 59) {
+    return null;
+  }
+  return at.getTime() > now ? null : at;
+}
+
+/**
+ * What changed since a moment, from a daily digest's link (the owner, 2026-12-03: "a link to
+ * admin with the changes made highlighted ... I like the short summary, but might want to dive
+ * in"): released to live since then, staged and pushed to tests since then, each change open to
+ * read as it is in its own tab.
+ */
+export function changesSince(
+  since: Date,
+  releases: readonly Release[],
+  staged: readonly Change[],
+  waiting: readonly Change[],
+): { live: Change[]; staged: Change[]; tests: Change[] } {
+  const after = (at: string) => new Date(at).getTime() > since.getTime();
+  const seen = new Set<string>();
+  const once = (change: Change) => {
+    if (seen.has(change.key)) return false;
+    seen.add(change.key);
+    return true;
+  };
+  // Main since the last release is live too, by its own commits' times.
+  const live = releases
+    .flatMap((release) =>
+      release.kind === 'pending'
+        ? release.changes.filter((change) => after(change.at))
+        : after(release.at)
+          ? release.changes
+          : [],
+    )
+    .filter(once);
+  return {
+    live,
+    staged: staged.filter((change) => after(change.at)).filter(once),
+    tests: waiting.filter((change) => after(change.at)).filter(once),
+  };
+}
+
+function NewSince({
+  since,
+  releases,
+  staged,
+  waiting,
+  onClose,
+}: {
+  since: Date;
+  releases: readonly Release[];
+  staged: readonly Change[];
+  waiting: readonly Change[];
+  onClose: () => void;
+}) {
+  const lists = useMemo(
+    () => changesSince(since, releases, staged, waiting),
+    [since, releases, staged, waiting],
+  );
+  const when = since.toLocaleString('en-US', {
+    timeZone: 'America/Los_Angeles',
+    weekday: 'short',
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+  const total = lists.live.length + lists.staged.length + lists.tests.length;
+  const groups = [
+    { name: 'Released to live', list: lists.live, shots: '/change-shots/' },
+    { name: 'Staged for the next release', list: lists.staged, shots: '/change-shots/' },
+    { name: 'Pushed to tests', list: lists.tests, shots: '/on-tests/shots/' },
+  ].filter((group) => group.list.length > 0);
+  return (
+    <section
+      aria-labelledby="new-since"
+      className="mb-4 rounded-[14px] border-[1.6px] border-emphasis bg-tint px-3 py-2.5"
+    >
+      <div className="flex flex-wrap items-baseline justify-between gap-x-2">
+        <h2 id="new-since" className="font-semibold text-[0.875rem] text-ink">
+          New since {when} Pacific
+        </h2>
+        <span className="flex items-center gap-x-3">
+          <span className="text-[0.75rem] text-grey">{count(total, 'change')}</span>
+          <button
+            type="button"
+            onClick={onClose}
+            className="min-h-9 rounded-[9px] border-[1.6px] border-line bg-paper px-3 font-semibold text-[0.75rem] text-ink"
+          >
+            Close
+          </button>
+        </span>
+      </div>
+      {total === 0 ? (
+        <p className="mt-0.5 text-[0.75rem] text-ink2">Nothing has changed since then.</p>
+      ) : (
+        groups.map((group) => (
+          <details key={group.name} open className="mt-2 rounded-[10px] bg-paper px-2.5 py-1.5">
+            <summary className="cursor-pointer py-1 font-semibold text-[0.8125rem] text-ink">
+              {group.name}
+              <span className="font-normal text-[0.75rem] text-grey">
+                {' · '}
+                {count(group.list.length, 'change')}
+              </span>
+            </summary>
+            <ul className="divide-y divide-line">
+              {group.list.map((change) => (
+                <ChangeRow key={change.sha} change={change} shots={group.shots} />
+              ))}
+            </ul>
+          </details>
+        ))
+      )}
+    </section>
   );
 }
 

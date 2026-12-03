@@ -42,6 +42,8 @@ export function AdminSite() {
       <Route path="/peers/:id" element={<ToTheApp />} />
       {/* The link in a chat message about a comment in the change log. */}
       <Route path="/comment/:comment" element={<ToTheComment />} />
+      {/* The link in a daily digest: what changed since the time it names. */}
+      <Route path="/new/:since" element={<ToWhatsNew />} />
       <Route path="*" element={<Door />} />
     </Routes>
   );
@@ -66,6 +68,17 @@ function ToTheApp() {
 function ToTheComment() {
   const { comment = '' } = useParams();
   const search = new URLSearchParams({ view: 'changes', comment }).toString();
+  return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
+}
+
+/**
+ * A daily digest's link (the owner, 2026-12-03): /new/ and a time, year to minute in UTC. The
+ * change log opens with what changed since then (ChangeLog, sinceOf). Short for the same reason
+ * as /comment/.
+ */
+function ToWhatsNew() {
+  const { since = '' } = useParams();
+  const search = new URLSearchParams({ view: 'changes', since }).toString();
   return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
 }
 
