@@ -123,24 +123,29 @@ describe('filters', () => {
     expect(names('peers')).toEqual(['P']);
   });
 
-  it("keeps the members of one organization, by their words or the club's records", () => {
+  // 2026-12-03: it showed the directory's badges, org admins and mentors, and left out
+  // most of an organization's members. Now it is its members, and only them.
+  it('keeps the members of one organization, and only them', () => {
     const deck = [
-      makeMember({ displayName: 'Said', affiliations: ['BORP'] }),
+      makeMember({ displayName: 'Badge only', affiliations: ['BORP'] }),
       makeMember({
-        displayName: 'Mentor',
+        displayName: 'Mentor only',
         affiliations: [],
         mentorOrganizations: [{ id: 'b', name: 'BORP' }] as never,
       }),
-      // 2026-12-03: one who only belongs to it (pressed Join, came on its invite) was left out.
       makeMember({
         displayName: 'Joined',
         affiliations: [],
         memberOrganizations: [{ id: 'b', name: 'BORP' }] as never,
       }),
-      makeMember({ displayName: 'Other', affiliations: ['NorCal SCI'] }),
+      makeMember({
+        displayName: 'Other',
+        affiliations: [],
+        memberOrganizations: [{ id: 'n', name: 'NorCal SCI' }] as never,
+      }),
     ];
     const kept = filterMembers(deck, { ...none, organization: 'BORP' }, 'everyone');
-    expect(kept.map((m) => m.displayName)).toEqual(['Said', 'Mentor', 'Joined']);
+    expect(kept.map((m) => m.displayName)).toEqual(['Joined']);
     expect(organizationsIn(deck)).toEqual(['BORP', 'NorCal SCI']);
   });
 

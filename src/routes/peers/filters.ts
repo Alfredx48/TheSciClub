@@ -168,18 +168,14 @@ function matchesSegment(member: BrowseMember, segment: PeersSegment): boolean {
 }
 
 /**
- * Every organization a member is part of, by name: their own words and the
- * club's records, the organizations they belong to included (a member found
- * filtering by an organization showed only its org admins and mentors,
- * 2026-12-03).
+ * The organizations a member belongs to, by name (organization_members:
+ * joined, invited, by code, checked in, added; org admins and mentors are
+ * members too). Only that: the filter is "members of" (the owner, 2026-12-03:
+ * "The filter should only check if they are a member of an org"), not the
+ * directory's old badges.
  */
 function organizationsOf(member: BrowseMember): string[] {
-  return [
-    ...member.affiliations,
-    ...member.representedOrganizations.map((organization) => organization.name),
-    ...member.mentorOrganizations.map((organization) => organization.name),
-    ...(member.memberOrganizations ?? []).map((organization) => organization.name),
-  ];
+  return (member.memberOrganizations ?? []).map((organization) => organization.name);
 }
 
 /** The organizations of the members given, for the sheet's list, by name. */
