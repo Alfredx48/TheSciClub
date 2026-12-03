@@ -8,7 +8,7 @@ import { useAccount } from '@/lib/account';
 import { useAttachmentUrls } from '@/lib/chat/attachments';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { useMessageSearch } from '@/lib/chat/message-search';
-import { useRealtimeRows } from '@/lib/chat/realtime';
+import { inFilter, useRealtimeRows } from '@/lib/chat/realtime';
 import { roomsByCategory, useChatRooms, useRoomStats } from '@/lib/chat/rooms';
 import { threadTitle, useMyThreads } from '@/lib/chat/threads';
 import {
@@ -95,14 +95,41 @@ export default function ChatPage() {
     reload: reloadThreads,
   } = useMyThreads();
 
-  // Two unfiltered subscriptions, both scoped by RLS to what this member can
-  // already see: every message in a conversation they are in, and every topic
-  // in a room they can read. Unfiltered is the point — the list is about all of
-  // them at once, and a subscription per row would be a socket per
-  // conversation.
+  // Messages in this member's own conversations, one subscription for all of
+  // them: `thread_id=in.(…)`, not RLS alone (2026-12-03). Unfiltered, every
+  // message anyone sent was checked against the policy once for every member
+  // with Chat open, the database's biggest cost. Past IN_FILTER_MAX
+  // conversations it is unfiltered again, as before.
   // A busy group re-reads the list at most once per 1.5 s, the last kept.
   const reloadThreadsSoon = useCoalesced(reloadThreads);
-  useRealtimeRows({ table: 'chat_messages', onChange: reloadThreadsSoon });
+  const threadIds = useMemo(() => threads.map((t) => t.id), [threads]);
+  const messagesFilter = inFilter('thread_id', threadIds);
+  useRealtimeRows({
+    table: 'chat_messages',
+    filter: messagesFilter ?? undefined,
+    onChange: reloadThreadsSoon,
+    enabled: messagesFilter !== null,
+  });
+  // A conversation this member is added to is outside that filter until the
+  // list has it: their own row arriving re-reads the list, and the new filter's
+  // subscribe reads it again for anything said in between. Their read marks
+  // (updates) leave the list alone. With no conversations to watch, this one
+  // also catches the return.
+  const readerId =
+    account.status === 'member' || account.status === 'suspended' ? account.userId : null;
+  useRealtimeRows({
+    table: 'chat_thread_members',
+    filter: readerId ? `member_id=eq.${readerId}` : undefined,
+    onChange: reloadThreadsSoon,
+    onFirstSubscribe: nothing,
+    onReturn: messagesFilter === null ? reloadThreadsSoon : nothing,
+    onRow: (_row, event) => {
+      if (event === 'INSERT') reloadThreadsSoon();
+    },
+    enabled: Boolean(readerId),
+  });
+  // Every topic in a room they can read, unfiltered: rooms are the club's, so
+  // a narrowing would leave out next to nothing.
   // Every reply in every room changes a topic: recount at most once per 1.5 s.
   const reloadStatsSoon = useCoalesced(reloadStats);
   // Counts, not messages: the first subscribe reads nothing, as the screen has
