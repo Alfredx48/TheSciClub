@@ -136,10 +136,16 @@ describe('filters', () => {
         affiliations: [],
         mentorOrganizations: [{ id: 'b', name: 'BORP' }] as never,
       }),
+      // 2026-12-03: one who only belongs to it (pressed Join, came on its invite) was left out.
+      makeMember({
+        displayName: 'Joined',
+        affiliations: [],
+        memberOrganizations: [{ id: 'b', name: 'BORP' }] as never,
+      }),
       makeMember({ displayName: 'Other', affiliations: ['NorCal SCI'] }),
     ];
     const kept = filterMembers(deck, { ...none, organization: 'BORP' }, 'everyone');
-    expect(kept.map((m) => m.displayName)).toEqual(['Said', 'Mentor']);
+    expect(kept.map((m) => m.displayName)).toEqual(['Said', 'Mentor', 'Joined']);
     expect(organizationsIn(deck)).toEqual(['BORP', 'NorCal SCI']);
   });
 

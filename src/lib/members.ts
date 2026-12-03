@@ -89,6 +89,7 @@ export interface BrowseMemberRow {
       }[]
     | null;
   mentor_organizations?: OrganizationRow[] | null;
+  member_organizations?: OrganizationRow[] | null;
   wants_to_mentor?: boolean | null;
   is_seed?: boolean;
   is_admin: boolean;
@@ -116,7 +117,7 @@ export function toOrganizationMark(row: OrganizationRow): RepresentedOrganizatio
  * these columns and no others are used there.
  */
 const DECK_COLUMNS =
-  'id, type, display_name, username, photo_path, photo_alt, city, state, level_range, exact_level, injury_type, condition_name, completeness, injury_date, injury_date_precision, injury_stage, injury_band, region, age, field_of_work, interests, topics, affiliations, is_admin, created_at, represented_organizations, mentor_organizations';
+  'id, type, display_name, username, photo_path, photo_alt, city, state, level_range, exact_level, injury_type, condition_name, completeness, injury_date, injury_date_precision, injury_stage, injury_band, region, age, field_of_work, interests, topics, affiliations, is_admin, created_at, represented_organizations, mentor_organizations, member_organizations';
 
 /** A picker (new message, groups, share) draws a face, a name and a line. */
 const NAMES_COLUMNS =
@@ -166,6 +167,7 @@ export function toMember(row: BrowseMemberRow): BrowseMember {
     affiliations: row.affiliations ?? [],
     representedOrganizations: (row.represented_organizations ?? []).map(toOrganizationMark),
     mentorOrganizations: (row.mentor_organizations ?? []).map(toOrganizationMark),
+    memberOrganizations: (row.member_organizations ?? []).map(toOrganizationMark),
     wantsToMentor: row.wants_to_mentor ?? null,
     // Read on a member's own page only.
     isSeed: row.is_seed ?? false,

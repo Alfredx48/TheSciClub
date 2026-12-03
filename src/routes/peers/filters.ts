@@ -167,12 +167,18 @@ function matchesSegment(member: BrowseMember, segment: PeersSegment): boolean {
   return segment !== 'mentors' || member.type === 'mentor';
 }
 
-/** Every organization a member is part of, by name: their own words and the club's records. */
+/**
+ * Every organization a member is part of, by name: their own words and the
+ * club's records, the organizations they belong to included (a member found
+ * filtering by an organization showed only its org admins and mentors,
+ * 2026-12-03).
+ */
 function organizationsOf(member: BrowseMember): string[] {
   return [
     ...member.affiliations,
     ...member.representedOrganizations.map((organization) => organization.name),
     ...member.mentorOrganizations.map((organization) => organization.name),
+    ...(member.memberOrganizations ?? []).map((organization) => organization.name),
   ];
 }
 
