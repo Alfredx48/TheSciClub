@@ -370,3 +370,56 @@ export function monthAfterStarts(month: string): string {
     day: 'numeric',
   });
 }
+
+// --------------------------------------------- the leaderboards for all --
+
+/** How far back a board counts (20261203130000): rolling days, or every point. */
+export type BoardWindow = 'week' | 'days30' | 'lifetime';
+
+export const BOARD_WINDOWS: readonly { id: BoardWindow; label: string }[] = [
+  { id: 'week', label: 'Last 7 days' },
+  { id: 'days30', label: 'Last 30 days' },
+  { id: 'lifetime', label: 'Lifetime' },
+];
+
+export interface BoardOrganization {
+  id: string;
+  name: string;
+  members: number;
+}
+
+/** The reader's organizations, largest first: the first is the board they open on. */
+export async function loadBoardOrganizations(): Promise<BoardOrganization[]> {
+  const { data, error } = (await getSupabase().rpc('wheelie_board_organizations')) as {
+    data: { organization_id: string; name: string; members: number }[] | null;
+    error: { message: string } | null;
+  };
+  if (error) throw new Error(error.message);
+  return (data ?? []).map((row) => ({
+    id: row.organization_id,
+    name: row.name,
+    members: row.members,
+  }));
+}
+
+/** One board: everyone in the club (organization null) or one organization's members. */
+export async function loadBoard(
+  window: BoardWindow,
+  organization: string | null,
+): Promise<{ top: Placing[]; me: { rank: number; points: number } | null }> {
+  const { data, error } = (await getSupabase().rpc('wheelie_board', {
+    p_window: window,
+    p_organization: organization,
+  })) as {
+    data: {
+      top: { member_id: string; rank: number; points: number }[];
+      me: { rank: number; points: number } | null;
+    } | null;
+    error: { message: string } | null;
+  };
+  if (error || !data) throw new Error(error?.message ?? 'No leaderboard.');
+  return {
+    top: data.top.map((row) => ({ memberId: row.member_id, rank: row.rank, points: row.points })),
+    me: data.me,
+  };
+}
