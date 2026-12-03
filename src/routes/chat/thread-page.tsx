@@ -554,13 +554,32 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
           {title}
         </h1>
         {thread.kind === 'group' ? (
-          <Link
-            to={`/chat/t/${thread.id}/members`}
-            data-target="small"
-            className="block truncate text-[0.78125rem] text-emphasis underline"
-          >
-            {thread.memberCount} {thread.memberCount === 1 ? 'member' : 'members'}
-          </Link>
+          // Each link taller to tap than it is drawn (-my, py); on a narrow phone the second
+          // wraps rather than running under the buttons.
+          <p className="flex flex-wrap items-center gap-x-2.5 text-[0.78125rem]">
+            <Link
+              to={`/chat/t/${thread.id}/members`}
+              data-target="small"
+              className="-my-2 truncate py-2 text-emphasis underline"
+            >
+              {thread.memberCount} {thread.memberCount === 1 ? 'member' : 'members'}
+            </Link>
+            {/* An event's group chat leads back to its event (the owner, 2026-12-03). */}
+            {thread.eventId ? (
+              <>
+                <span aria-hidden="true" className="text-grey">
+                  ·
+                </span>
+                <Link
+                  to={`/events/${thread.eventId}`}
+                  data-target="small"
+                  className="-my-2 py-2 text-emphasis underline"
+                >
+                  Event details
+                </Link>
+              </>
+            ) : null}
+          </p>
         ) : (
           <p className="truncate text-[0.78125rem] text-grey">
             {other?.level ? (
