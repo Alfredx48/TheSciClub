@@ -14,10 +14,9 @@ import {
   ChangeComments,
   type CommentFocus,
   type CommentStore,
+  type Comments,
   CommentsProvider,
   databaseComments,
-  UnansweredComments,
-  unanswered,
   useChangeComments,
 } from './change-comments';
 import { ShotViewer } from './shot-viewer';
@@ -185,12 +184,15 @@ export function notYet(list: Change[], releases: Release[], staged: Change[]): C
 export function ChangeLog({
   marks = databaseMarks,
   comments: commentStore = databaseComments,
-  reader = null,
+  shared = null,
 }: {
   marks?: ReadyMarks;
   comments?: CommentStore;
-  /** Who is reading, as the club names them: which unanswered comments are theirs to answer. */
-  reader?: string | null;
+  /**
+   * The admin site's own comments, read once for it and for Discussion, so a comment written
+   * in either is in both. Without it, the change log reads its own from `comments`.
+   */
+  shared?: Comments | null;
 }) {
   const [part, setPart] = useTabParam(PARTS, 'tests', undefined, 'log');
   const [log, setLog] = useState<ChangeLogData | 'loading' | 'failed'>('loading');
@@ -201,7 +203,11 @@ export function ChangeLog({
     const key = params.get('change');
     return key && /^[0-9a-f]{12}$/.test(key) ? { key, comment: params.get('comment') } : null;
   });
-  const comments = useChangeComments(commentStore, asked);
+  const own = useChangeComments(shared ? NO_COMMENTS : commentStore, asked);
+  const comments = useMemo(
+    () => (shared ? { ...shared, focus: asked } : own),
+    [shared, own, asked],
+  );
   const { byChange: commentsByChange } = comments;
   // A link names its comment by the first eight of its id (?comment=, from /comment/<those>:
   // site.tsx), so which change it is under is known once the comments are read. The links of
@@ -306,20 +312,6 @@ export function ChangeLog({
     }
   }, [asked, log, waiting, staged, releases, setPart]);
 
-  // Unanswered comments: the changes whose last comment whoever made the change has not answered.
-  const waitingForAnswer = useMemo(() => {
-    const byChange = commentsByChange;
-    if (byChange === null || byChange === 'reading') return [];
-    const changes = new Map(
-      // The newest list last, so a change listed twice is named as it is now.
-      [...releases.flatMap((r) => r.changes), ...staged, ...waiting.changes].map((change) => [
-        change.key,
-        commented(change),
-      ]),
-    );
-    return unanswered(byChange, changes, reader);
-  }, [commentsByChange, releases, staged, waiting, reader]);
-
   // What the search and the filters leave of each list.
   const filtered = filtering(filter);
   const shownWaiting = useMemo(
@@ -385,14 +377,6 @@ export function ChangeLog({
 
   return (
     <div className="pt-3" style={{ '--log-top': `${String(barHeight)}px` } as CSSProperties}>
-      <UnansweredComments
-        list={waitingForAnswer}
-        onOpen={(wanted) => {
-          // Shown whatever the search is, as a change By surface is asked to show.
-          setFilter(NO_FILTER);
-          setAsked(wanted);
-        }}
-      />
       {since ? (
         <CommentsProvider value={comments}>
           <NewSince
@@ -459,6 +443,13 @@ export function ChangeLog({
     </div>
   );
 }
+
+/** Read nothing: the change log is handed the site's comments instead. */
+const NO_COMMENTS: CommentStore = {
+  load: () => Promise.resolve(null),
+  add: () => Promise.resolve('Comments are not available.'),
+  remove: () => Promise.resolve('Comments are not available.'),
+};
 
 /**
  * The moment a digest's link names: twelve digits, year to minute, in UTC (202612031507 is

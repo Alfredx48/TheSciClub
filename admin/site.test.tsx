@@ -29,6 +29,8 @@ vi.mock('./supabase', () => ({
       };
       return query;
     },
+    // The change log's comments, which the site reads for its banner and Discussion: none.
+    rpc: () => Promise.resolve({ data: [], error: null }),
   }),
 }));
 vi.mock('@/routes/admin/stats-section', () => ({

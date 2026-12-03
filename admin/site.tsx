@@ -1,5 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { InviteTrackingSection } from '@/routes/admin/invite-tracking-section';
@@ -7,7 +7,16 @@ import { renewalsDue, useRenewals } from '@/routes/admin/renewals';
 import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
 import { SignInSection } from '@/routes/admin/sign-in-section';
 import { StatsSection } from '@/routes/admin/stats-section';
+import { databaseComments, useChangeComments } from './change-comments';
 import { ChangeLog } from './change-log';
+import {
+  ALL_TALK,
+  AnswerBanner,
+  Discussion,
+  type DiscussionFilter,
+  forYouToAnswer,
+  useKnownChanges,
+} from './discussion';
 import { InviteLogSection } from './invite-log';
 import { ShareBoardSection } from './share-board';
 import { getSupabase } from './supabase';
@@ -331,7 +340,16 @@ function Dashboard({ name }: { name: string | null }) {
   );
 }
 
-type View = 'health' | 'stats' | 'invites' | 'keys' | 'crashes' | 'sent' | 'releases' | 'changes';
+type View =
+  | 'health'
+  | 'stats'
+  | 'invites'
+  | 'keys'
+  | 'crashes'
+  | 'sent'
+  | 'releases'
+  | 'changes'
+  | 'discussion';
 const VIEWS: readonly View[] = [
   'health',
   'stats',
@@ -341,6 +359,7 @@ const VIEWS: readonly View[] = [
   'sent',
   'releases',
   'changes',
+  'discussion',
 ];
 
 /** The site's parts: its own (admin/watch.tsx) and the Stats it shares with the app. */
@@ -358,8 +377,28 @@ function Views({ name }: { name: string | null }) {
     reloadApple();
     reloadRenewals();
   }, [reloadApple, reloadRenewals]);
+  // The change log's comments, read once for the whole site: the banner above every part says
+  // when some wait on the reader (the owner, 2026-12-03), and Discussion lists them all.
+  const comments = useChangeComments(databaseComments, null);
+  const known = useKnownChanges();
+  const toAnswer = useMemo(
+    () => forYouToAnswer(comments.byChange, known, name),
+    [comments.byChange, known, name],
+  );
+  const [talk, setTalk] = useState<DiscussionFilter>(ALL_TALK);
   return (
     <>
+      <AnswerBanner
+        count={view === 'discussion' && talk.unansweredOnly ? 0 : toAnswer}
+        onOpen={() => {
+          setTalk({
+            unansweredOnly: true,
+            to: name?.trim().split(/\s+/)[0]?.toLowerCase() ?? null,
+            by: null,
+          });
+          setView('discussion');
+        }}
+      />
       <PageTabs
         id="admin-site"
         label="Parts of the admin site"
@@ -378,6 +417,8 @@ function Views({ name }: { name: string | null }) {
           { value: 'sent', label: 'Sent' },
           { value: 'releases', label: 'Releases' },
           { value: 'changes', label: 'Change log' },
+          // Every comment on a change, and who it waits on (the owner, 2026-12-03).
+          { value: 'discussion', label: 'Discussion', count: toAnswer, countLabel: 'to answer' },
         ]}
       />
       <TabPanel id="admin-site" value={view} className="pt-1 pb-6">
@@ -403,8 +444,16 @@ function Views({ name }: { name: string | null }) {
           <Sent />
         ) : view === 'releases' ? (
           <Releases />
+        ) : view === 'changes' ? (
+          <ChangeLog shared={comments} />
         ) : (
-          <ChangeLog reader={name} />
+          <Discussion
+            comments={comments}
+            known={known}
+            reader={name}
+            filter={talk}
+            onFilter={setTalk}
+          />
         )}
       </TabPanel>
     </>
