@@ -20,6 +20,7 @@
  *   SITE_URL                      optional
  */
 
+import { sendTrackedEmail } from '../_shared/email-clicks.ts';
 import { type Deps, handle, type ReceivedEmail, type ReceiveResult } from './handler.ts';
 import type { InviteEvent } from './ics.ts';
 
@@ -80,10 +81,16 @@ const deps: Deps = {
   },
   async send(mail) {
     if (!FROM) return;
-    const response = await resend('/emails', {
-      method: 'POST',
-      body: JSON.stringify({ from: FROM, to: [mail.to], subject: mail.subject, text: mail.text }),
-    });
+    const response = await sendTrackedEmail(
+      {
+        apiKey: RESEND_API_KEY,
+        supabaseUrl: SUPABASE_URL,
+        serviceKey: SERVICE_KEY,
+        site: SITE,
+        kind: 'calendar_reply',
+      },
+      { from: FROM, to: [mail.to], subject: mail.subject, text: mail.text },
+    );
     if (!response.ok) console.error('send', response.status, await response.text());
   },
   now: () => Date.now(),

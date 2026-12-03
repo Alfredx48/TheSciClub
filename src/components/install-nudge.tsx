@@ -31,6 +31,20 @@ import { isNative } from '@/lib/standalone';
 import { getSupabase } from '@/lib/supabase';
 
 /**
+ * A tap on the nudge, kept so Admin can say an email led to it (the owner,
+ * 2026-12-03; note_install_nudge, 20261203110000). Gives up quietly.
+ */
+function noteNudge(action: 'home_screen' | 'app_store' | 'open_in_app') {
+  try {
+    void Promise.resolve(getSupabase().rpc('note_install_nudge', { p_action: action })).catch(
+      () => undefined,
+    );
+  } catch {
+    // Nothing to do: the tap still does what it says.
+  }
+}
+
+/**
  * A nudge to put the club on the Home Screen, for somebody using it in a
  * browser (the owner, 2026-10-10).
  *
@@ -164,6 +178,7 @@ function BrowserInstallNudge() {
             <button
               type="button"
               onClick={() => {
+                noteNudge('home_screen');
                 if (canPrompt) {
                   void prompt().then((outcome) => {
                     if (outcome === 'unavailable') setShowing(true);
@@ -355,16 +370,36 @@ function AppNudge({
           </p>
           {hasApp ? (
             <>
-              <OpenInAppButton path={path} signedIn onOpen={onOpen} className={primary}>
+              <OpenInAppButton
+                path={path}
+                signedIn
+                onOpen={() => {
+                  noteNudge('open_in_app');
+                  onOpen?.();
+                }}
+                className={primary}
+              >
                 Open in the app, signed in
               </OpenInAppButton>
-              <a href={APP_STORE_PAGE} className={secondary}>
+              <a
+                href={APP_STORE_PAGE}
+                onClick={() => {
+                  noteNudge('app_store');
+                }}
+                className={secondary}
+              >
                 Not installed? Get it from the App Store
               </a>
             </>
           ) : (
             <>
-              <a href={APP_STORE_PAGE} className={primary}>
+              <a
+                href={APP_STORE_PAGE}
+                onClick={() => {
+                  noteNudge('app_store');
+                }}
+                className={primary}
+              >
                 Install the app
               </a>
               <p className="mt-1.5 text-[0.75rem] text-grey leading-[1.4]">
