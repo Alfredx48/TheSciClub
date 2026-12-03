@@ -1,4 +1,4 @@
-import { Copy, Send, Share, X } from 'lucide-react';
+import { Check, Copy, Send, Share, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
@@ -168,11 +168,28 @@ function ShareOutside({
 }) {
   const announce = useAnnounce();
   const [said, setSaid] = useState<string | null>(null);
+  const [copyNotice, setCopyNotice] = useState(0);
   const [invite, setInvite] = useState<{ id: string; code: string; until: Date } | null>(null);
   const [making, setMaking] = useState(false);
   const switchId = useId();
   const plain = link.startsWith('/') ? `${siteOrigin()}${link}` : link;
   const url = invite ? linkWithCode(plain, invite.code) : plain;
+
+  useEffect(() => {
+    if (!copyNotice) return;
+    const timeout = window.setTimeout(() => {
+      setCopyNotice(0);
+    }, 3000);
+    return () => {
+      window.clearTimeout(timeout);
+    };
+  }, [copyNotice]);
+
+  function confirmCopy() {
+    setSaid(null);
+    setCopyNotice((count) => count + 1);
+    announce('Link copied.');
+  }
 
   // The owner, 2026-11-16: "a toggle that enables the link to work as an
   // invite link for 24 hours". Off by default, and off again each time the
@@ -208,8 +225,7 @@ function ShareOutside({
 
   async function copy() {
     if (await copyLink(url)) {
-      setSaid('Link copied.');
-      announce('Link copied.');
+      confirmCopy();
     } else {
       setSaid(`Could not copy it. The link is ${url}`);
     }
@@ -222,8 +238,7 @@ function ShareOutside({
       text: 'Have a look at this on The SCI Club.',
     });
     if (outcome === 'copied') {
-      setSaid('Link copied.');
-      announce('Link copied.');
+      confirmCopy();
     } else if (outcome === 'failed') {
       setSaid(`Could not share it. The link is ${url}`);
     }
@@ -306,6 +321,20 @@ function ShareOutside({
           {said}
         </p>
       ) : null}
+      {copyNotice > 0
+        ? createPortal(
+            <div
+              aria-hidden="true"
+              className="pointer-events-none fixed inset-x-4 top-[calc(env(safe-area-inset-top)+1rem)] z-[82] flex justify-center"
+            >
+              <div className="flex items-center gap-2 rounded-xl bg-action px-5 py-3 font-bold text-white shadow-xl">
+                <Check className="h-5 w-5 shrink-0" />
+                Link copied.
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </div>
   );
 }

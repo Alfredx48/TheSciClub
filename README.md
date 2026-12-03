@@ -203,6 +203,22 @@ public/            Static assets, fonts and icons
 - **Event import**: the `Event ingest` GitHub Actions workflow runs every night
   from `main`. See [`jobs/event-ingest/README.md`](jobs/event-ingest/README.md).
 
+### Twilio SMS
+
+Supabase Edge Functions can import `sendTwilioSms` from
+`supabase/functions/_shared/twilio-sms.ts`. Configure these Supabase Edge
+Function secrets when deploying a feature that sends SMS.
+
+- `TWILIO_ACCOUNT_SID`
+- `TWILIO_API_KEY_SID`
+- `TWILIO_API_KEY_SECRET`
+- `TWILIO_MESSAGING_SERVICE_SID`
+
+Use a Twilio Messaging Service with a sender approved for the intended traffic.
+The calling feature checks the recipient's opt-in for its message type. The
+helper accepts an E.164 phone number and returns Twilio's message SID when the
+API accepts the request. Delivery is tracked separately in Twilio.
+
 ## Tools
 
 ### Screenshots
