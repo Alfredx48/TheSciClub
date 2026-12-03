@@ -457,6 +457,7 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
     memberId: member?.id ?? null,
     displayName: member?.displayName ?? '',
     mentorOf: member?.mentorOrganizations ?? [],
+    memberOrganizations,
     onChange: (organizations) => {
       if (member) setMentorOf({ memberId: member.id, organizations });
     },
