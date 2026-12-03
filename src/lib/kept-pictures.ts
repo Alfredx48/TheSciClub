@@ -9,17 +9,18 @@
  *
  * Who may see a picture is unchanged. The page still has to be signed a URL before it draws
  * anything, so a picture the club no longer shows a member is not drawn from here either; the
- * copy is cleared when they sign out, like the kept URLs. A file's name is new whenever its
- * picture changes, so a kept copy is the picture; KEPT_FOR_MS is for the few that are not.
+ * copy is cleared when they sign out, like the kept URLs.
+ *
+ * Kept until it changes, with no limit of time (2026-12-02): a changed or
+ * removed picture is a new file name or none on its row, which the page reads again when it is
+ * shown (shared-reads.ts), so the old copy is simply never asked for and leaves when newer
+ * pictures push it out.
  *
  * The store app has no service worker (its files are in the app), so nothing is kept there.
  */
 export const PICTURE_CACHE = 'club:pictures';
 /** About 50 MB at the sizes the club stores; the oldest go first. */
 export const MAX_KEPT_PICTURES = 600;
-export const KEPT_FOR_MS = 7 * 24 * 60 * 60 * 1000;
-/** When the copy was made, on the kept response. */
-export const KEPT_AT = 'x-kept-at';
 
 const SIGNED = /^\/storage\/v1\/object\/sign\/(?:chat|photos|link-previews)\/./;
 

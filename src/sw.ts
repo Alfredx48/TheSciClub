@@ -32,13 +32,7 @@ import {
   precacheAndRoute,
 } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
-import {
-  KEPT_AT,
-  KEPT_FOR_MS,
-  MAX_KEPT_PICTURES,
-  PICTURE_CACHE,
-  pictureKey,
-} from './lib/kept-pictures';
+import { MAX_KEPT_PICTURES, PICTURE_CACHE, pictureKey } from './lib/kept-pictures';
 import {
   NAVIGATE,
   PENDING,
@@ -142,28 +136,28 @@ export async function keptPicture({ request, url }: { request: Request; url: URL
   if (!key) return fetch(request);
   const cache = await caches.open(PICTURE_CACHE).catch(() => undefined);
   const kept = await cache?.match(key).catch(() => undefined);
-  if (kept && Date.now() - Number(kept.headers.get(KEPT_AT)) < KEPT_FOR_MS) return kept;
+  if (kept) return kept;
   let response: Response;
   try {
     // Asked for as the worker's own request, so the answer can be read and kept: what an <img>
     // asks for comes back opaque, and an opaque copy is counted as megabytes against the phone.
     response = await fetch(url.href, { mode: 'cors', credentials: 'omit' });
   } catch {
-    // Offline, or storage would not answer the worker: an old copy, or the page's own request.
-    return kept ?? fetch(request);
+    // Offline, or storage would not answer the worker: the page's own request.
+    return fetch(request);
   }
   const type = response.headers.get('content-type') ?? '';
   // A refusal or anything that is not a picture is handed on, never kept.
   if (!cache || response.status !== 200 || !type.startsWith('image/')) return response;
   try {
     const picture = await response.arrayBuffer();
-    const headers = { 'content-type': type, [KEPT_AT]: String(Date.now()) };
+    const headers = { 'content-type': type };
     await cache.put(key, new Response(picture, { headers })).catch(() => undefined);
     const keys = await cache.keys().catch(() => []);
     for (const old of keys.slice(0, Math.max(0, keys.length - MAX_KEPT_PICTURES))) {
       await cache.delete(old).catch(() => false);
     }
-    return new Response(picture, { headers: { 'content-type': type } });
+    return new Response(picture, { headers });
   } catch {
     // The download broke part-way: the page asks for itself.
     return fetch(request);
