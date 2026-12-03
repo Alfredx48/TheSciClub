@@ -984,6 +984,14 @@ export default function OnboardingPage() {
           setPhase('wizard');
           void afterSignIn();
         }}
+        onNumberProved={() => {
+          // The number is on the invite now: text it a code to join, as if
+          // they had pressed Text me a code again.
+          setBlockedAtSignUp(false);
+          setBlockedPhone(null);
+          setPhase('wizard');
+          void submitPhone('join');
+        }}
         onTryAnother={() => {
           if (blockedAtSignUp) {
             // The invite link, if any, stays held: it may still be good for the

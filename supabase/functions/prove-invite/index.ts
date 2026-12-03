@@ -6,6 +6,11 @@
  * an invite. The answer is the same if it has none. `POST { code }` claims the
  * invite for the caller, answering `{ proved }`. The rules are in handler.ts.
  *
+ * With `phone` and no session (20261202233000): a number refused at sign-up
+ * proves the address its invite went to the same way, and the right code puts
+ * the number on that invite. So the gateway checks no JWT (config.toml): the
+ * signed-in kind checks its own.
+ *
  * Secrets, shared with send-invite: RESEND_API_KEY and INVITE_FROM. SUPABASE_URL,
  * SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
@@ -67,6 +72,10 @@ const deps: Deps = {
     rpc('start_invite_proof', { p_account: account, p_email: email, p_code_hash: codeHash }),
   finish: (account, codeHash) =>
     rpc('finish_invite_proof', { p_account: account, p_code_hash: codeHash }),
+  startForNumber: (number, email, codeHash) =>
+    rpc('start_number_invite_proof', { p_number: number, p_email: email, p_code_hash: codeHash }),
+  finishForNumber: (number, codeHash) =>
+    rpc('finish_number_invite_proof', { p_number: number, p_code_hash: codeHash }),
   async sendEmail(to, email) {
     const response = await fetch('https://api.resend.com/emails', {
       method: 'POST',

@@ -496,6 +496,12 @@ verify_jwt = false
 [functions.calendar-inbound]
 verify_jwt = false
 
+# A number refused at sign-up has no session when it proves the address its
+# invite went to (20261202233000); the signed-in kind checks its own JWT
+# (prove-invite/handler.ts).
+[functions.prove-invite]
+verify_jwt = false
+
 # The open picture in an invite email: a mail app has no JWT. The key in its
 # address can only mark that one invite opened. 20261114030000.
 [functions.invite-opened]
