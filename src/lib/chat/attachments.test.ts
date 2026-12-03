@@ -1,11 +1,13 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import {
   attachmentFolder,
   attachmentProblem,
   isMemberPhoto,
   MAX_ATTACHMENTS,
   MAX_SOURCE_BYTES,
+  resetAttachmentUrls,
 } from '@/lib/chat/attachments';
+import { PICTURE_CACHE } from '@/lib/kept-pictures';
 
 /**
  * The limits, held here so the picker cannot quietly loosen one. The row and
@@ -67,5 +69,15 @@ describe('isMemberPhoto', () => {
     expect(isMemberPhoto('organizations/o1/5c1e.webp')).toBe(false);
     expect(isMemberPhoto('events/e1/9f2a.webp')).toBe(false);
     expect(isMemberPhoto('reviews/r1/77aa.jpg')).toBe(false);
+  });
+});
+
+describe('signing out', () => {
+  it('clears the pictures the phone kept, so the next member here starts with none', () => {
+    const cleared = vi.fn(() => Promise.resolve(true));
+    vi.stubGlobal('caches', { delete: cleared });
+    resetAttachmentUrls();
+    expect(cleared).toHaveBeenCalledWith(PICTURE_CACHE);
+    vi.unstubAllGlobals();
   });
 });

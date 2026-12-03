@@ -12,6 +12,8 @@ vi.mock('workbox-routing', () => ({ NavigationRoute: vi.fn(), registerRoute: vi.
 const origin = 'https://thesciclub.com';
 const kept = new Map<string, Response>();
 const storage = { full: false };
+/** The map's files are kept by request, a picture by its address without the signature. */
+const urlOf = (key: Request | string) => (typeof key === 'string' ? key : key.url);
 
 vi.stubGlobal('self', {
   location: { origin },
@@ -23,11 +25,11 @@ vi.stubGlobal('self', {
 vi.stubGlobal('caches', {
   open: () =>
     Promise.resolve({
-      match: (request: Request) => Promise.resolve(kept.get(request.url)?.clone()),
-      put: (request: Request, response: Response) => {
+      match: (request: Request | string) => Promise.resolve(kept.get(urlOf(request))?.clone()),
+      put: (request: Request | string, response: Response) => {
         if (storage.full)
           return Promise.reject(new DOMException('Quota exceeded', 'QuotaExceededError'));
-        kept.set(request.url, response);
+        kept.set(urlOf(request), response);
         return Promise.resolve();
       },
       keys: () => Promise.resolve([...kept.keys()].map((url) => new Request(url))),
@@ -35,7 +37,7 @@ vi.stubGlobal('caches', {
     }),
 });
 
-const { isMapFile, mapFile } = await import('./sw');
+const { isMapFile, keptPicture, mapFile } = await import('./sw');
 
 const OLD = `${origin}/assets/maplibre-AAAAAAAA.js`;
 const NEW = `${origin}/assets/maplibre-BBBBBBBB.js`;
@@ -98,5 +100,43 @@ describe("the map's files in the service worker", () => {
     await mapFile({ request: new Request(v2), url: new URL(v2) });
     expect([...kept.keys()]).toContain(v2);
     expect([...kept.keys()]).not.toContain(v1);
+  });
+});
+
+describe('a signed picture in the service worker', () => {
+  const storageSite = 'https://project.supabase.co/storage/v1/object/sign';
+  const face = `${storageSite}/photos/u1/profile-1a2b.thumb.webp`;
+  const ask = (address: string) =>
+    keptPicture({ request: new Request(address), url: new URL(address) });
+
+  it('is downloaded once, however often its URL is signed again, and a refusal is never kept', async () => {
+    const downloads = vi.fn(() =>
+      Promise.resolve(
+        new Response('a face', { status: 200, headers: { 'content-type': 'image/webp' } }),
+      ),
+    );
+    vi.stubGlobal('fetch', downloads);
+    const first = await ask(`${face}?token=one`);
+    const second = await ask(`${face}?token=two`);
+    expect(await first.text()).toBe('a face');
+    expect(await second.text()).toBe('a face');
+    expect(downloads).toHaveBeenCalledTimes(1);
+
+    // The same name in another bucket is another file.
+    await ask(`${storageSite}/chat/u1/profile-1a2b.thumb.webp?token=three`);
+    expect(downloads).toHaveBeenCalledTimes(2);
+
+    // Storage's "no" for a photograph the reader may not see is JSON: handed on, not kept.
+    const refused = `${storageSite}/chat/threads/t1/secret.webp`;
+    vi.stubGlobal('fetch', () =>
+      Promise.resolve(
+        new Response('{"error":"InvalidJWT"}', {
+          status: 400,
+          headers: { 'content-type': 'application/json' },
+        }),
+      ),
+    );
+    expect((await ask(`${refused}?token=bad`)).status).toBe(400);
+    expect([...kept.keys()]).not.toContain(refused);
   });
 });

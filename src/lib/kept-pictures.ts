@@ -1,0 +1,38 @@
+/**
+ * Pictures a phone keeps once it has downloaded them (2026-12-02).
+ *
+ * A face, a chat photograph and a link card's picture are read through signed URLs
+ * (src/lib/chat/attachments.ts), and a URL signed again is a new address, so the browser's own
+ * cache never knew the picture and downloaded it again: a week of logs had about 560 pictures
+ * downloaded 11,600 times, a hundred of them 200 times each. The service worker (src/sw.ts) now
+ * keeps each picture under its address without the signature and answers the next ask from there.
+ *
+ * Who may see a picture is unchanged. The page still has to be signed a URL before it draws
+ * anything, so a picture the club no longer shows a member is not drawn from here either; the
+ * copy is cleared when they sign out, like the kept URLs. A file's name is new whenever its
+ * picture changes, so a kept copy is the picture; KEPT_FOR_MS is for the few that are not.
+ *
+ * The store app has no service worker (its files are in the app), so nothing is kept there.
+ */
+export const PICTURE_CACHE = 'club:pictures';
+/** About 50 MB at the sizes the club stores; the oldest go first. */
+export const MAX_KEPT_PICTURES = 600;
+export const KEPT_FOR_MS = 7 * 24 * 60 * 60 * 1000;
+/** When the copy was made, on the kept response. */
+export const KEPT_AT = 'x-kept-at';
+
+const SIGNED = /^\/storage\/v1\/object\/sign\/(?:chat|photos|link-previews)\/./;
+
+/** A signed picture's address without its signature; null for anything else. */
+export function pictureKey(url: URL): string | null {
+  return SIGNED.test(url.pathname) ? `${url.origin}${url.pathname}` : null;
+}
+
+/** Sign-out: nothing one member downloaded is left for the next on this phone. */
+export async function forgetKeptPictures(): Promise<void> {
+  try {
+    await caches.delete(PICTURE_CACHE);
+  } catch {
+    // No cache storage here (the store app, a test, a blocked browser): nothing was kept.
+  }
+}
