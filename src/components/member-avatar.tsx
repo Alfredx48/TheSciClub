@@ -1,5 +1,6 @@
 import { HatGlasses } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import type { PhotoSize } from '@/lib/photos';
 import { usePhoto } from '@/lib/use-photo';
 import { cn } from '@/lib/utils';
 import { gradientFor, initialsOf } from '@/routes/peers/member-card';
@@ -24,15 +25,18 @@ export function MemberAvatar({
   photoPath,
   photoAlt,
   className,
+  photoSize = 'tiny',
 }: {
   id: string;
   displayName: string;
   photoPath?: string | null | undefined;
   photoAlt?: string | null | undefined;
   className?: string | undefined;
+  /** `thumb` where the tile is drawn larger than about 44px. */
+  photoSize?: Exclude<PhotoSize, 'full'> | undefined;
 }) {
-  // A face beside a name is small: the small copy, not the 800px photograph.
-  const { url: photo, onError } = usePhoto(photoPath, 'thumb');
+  // A face beside a name is a tile: the tiny copy (160px), not the 800px photograph.
+  const { url: photo, onError } = usePhoto(photoPath, photoSize);
   const [from, to] = gradientFor(id);
 
   return (

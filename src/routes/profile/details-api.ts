@@ -1,7 +1,7 @@
 import { describeError } from '@/lib/describe-error';
 import { preparePhoto } from '@/lib/image';
 import { columnsOf, readOwnRow } from '@/lib/own-row';
-import { thumbPath, uploadPhoto } from '@/lib/photos';
+import { thumbPath, tinyPath, uploadPhoto } from '@/lib/photos';
 import { directoryChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import {
@@ -355,7 +355,7 @@ export async function savePhoto(
 
 /**
  * Delete every other object in this member's photo folder (the new one's small
- * copy stays too).
+ * and tiny copies stay too).
  *
  * Each upload is a new object, so the old ones are left behind: the row moves,
  * the file does not. Found on the live bucket, a member with both
@@ -369,7 +369,7 @@ async function removeOtherPhotos(userId: string, keep: string): Promise<void> {
   const supabase = getSupabase();
   const listed = await supabase.storage.from('photos').list(userId);
   if (listed.error) return;
-  const kept = new Set([keep, thumbPath(keep)]);
+  const kept = new Set([keep, thumbPath(keep), tinyPath(keep)]);
   const stale = listed.data.map((o) => `${userId}/${o.name}`).filter((full) => !kept.has(full));
   if (stale.length > 0) await supabase.storage.from('photos').remove(stale);
 }

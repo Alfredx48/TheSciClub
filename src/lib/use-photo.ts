@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react';
-import { forgetSignedUrls, isMemberPhoto, thumbPath } from '@/lib/chat/attachments';
+import { forgetSignedUrls, isMemberPhoto, thumbPath, tinyPath } from '@/lib/chat/attachments';
 import { PHOTOS_BUCKET, type PhotoSize, usePhotoUrl } from '@/lib/photos';
 import { photoBroke } from '@/lib/shared-reads';
 
@@ -17,7 +17,7 @@ export function usePhoto(
   const onError = useCallback(() => {
     if (!url || !path) return;
     setBroken(url);
-    forgetSignedUrls(PHOTOS_BUCKET, [path, thumbPath(path)]);
+    forgetSignedUrls(PHOTOS_BUCKET, [path, thumbPath(path), tinyPath(path)]);
     if (isMemberPhoto(path)) photoBroke();
   }, [url, path]);
   return { url: url === broken ? null : url, onError };

@@ -9,6 +9,11 @@
  *
  *   SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… pnpm reprocess-photos --thumbs [--dry-run]
  *
+ * With --tiny, instead: make the tiny copy (`TINY_EDGE`, 2026-12-02) beside every member
+ * photograph that has none, as an upload now does. It only adds files too.
+ *
+ *   SUPABASE_URL=… SUPABASE_SERVICE_ROLE_KEY=… pnpm reprocess-photos --tiny [--dry-run]
+ *
  * ---------------------------------------------------------------------------
  * Why it drives a browser
  * ---------------------------------------------------------------------------
@@ -39,6 +44,7 @@ const KEY = process.env.SUPABASE_SERVICE_ROLE_KEY;
 const BASE = process.env.SHOOT_BASE ?? 'http://localhost:5173';
 const DRY = process.argv.includes('--dry-run');
 const THUMBS = process.argv.includes('--thumbs');
+const TINY = process.argv.includes('--tiny');
 
 if (!URL_ || !KEY) {
   console.error('Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.');
@@ -64,6 +70,14 @@ const OWN_PATH = /^[0-9a-f-]{36}\/[A-Za-z0-9_-]{1,80}\.[a-z0-9]{1,5}$/;
 const own = (m) => OWN_PATH.test(m.photo_path) && m.photo_path.startsWith(`${m.id}/`);
 for (const m of members.filter((m) => !own(m))) {
   console.log(`  ${m.display_name}: ${m.photo_path} is not in their own folder; left alone`);
+}
+
+if (TINY) {
+  await makeThumbs(
+    members.filter(own).map((m) => ({ bucket: 'photos', path: m.photo_path, who: m.display_name })),
+    'tiny',
+  );
+  process.exit(0);
 }
 
 if (THUMBS) {
@@ -100,18 +114,21 @@ async function chatPhotographs() {
 }
 
 /** The small copies, made by the app's own code in a page (see above). */
-async function makeThumbs(list) {
+async function makeThumbs(list, copy = 'thumb') {
   const browser = await chromium.launch();
   const page = await (await browser.newContext()).newPage();
   await page.goto(`${BASE}/join`, { waitUntil: 'domcontentloaded' });
   const names = new Map();
   let made = 0;
   for (const { bucket, path, who } of list) {
-    if (path.includes('.thumb.')) continue;
-    const thumb = await page.evaluate(async (p) => {
-      const { thumbPath } = await import('/src/lib/chat/attachments.ts');
-      return thumbPath(p);
-    }, path);
+    if (path.includes('.thumb.') || path.includes('.tiny.')) continue;
+    const thumb = await page.evaluate(
+      async ([p, which]) => {
+        const { thumbPath, tinyPath } = await import('/src/lib/chat/attachments.ts');
+        return which === 'tiny' ? tinyPath(p) : thumbPath(p);
+      },
+      [path, copy],
+    );
     // What is already in the folder, listed once per folder.
     const folder = path.slice(0, path.lastIndexOf('/'));
     if (!names.has(`${bucket}/${folder}`)) {
@@ -129,18 +146,19 @@ async function makeThumbs(list) {
     }
     const bytes = Buffer.from(await full.data.arrayBuffer());
     const small = await page.evaluate(
-      async ([data, type, isChat]) => {
+      async ([data, type, isChat, which]) => {
         const { prepareThumb, THUMB_EDGE } = await import('/src/lib/image.ts');
+        const { TINY_EDGE } = await import('/src/lib/photos.ts');
         const { CHAT_THUMB_EDGE } = await import('/src/lib/chat/attachments.ts');
         const blob = await prepareThumb(
           new Blob([new Uint8Array(data)], { type }),
-          isChat ? CHAT_THUMB_EDGE : THUMB_EDGE,
+          which === 'tiny' ? TINY_EDGE : isChat ? CHAT_THUMB_EDGE : THUMB_EDGE,
         );
         return blob
           ? { bytes: [...new Uint8Array(await blob.arrayBuffer())], type: blob.type }
           : null;
       },
-      [[...bytes], full.data.type, bucket === 'chat'],
+      [[...bytes], full.data.type, bucket === 'chat', copy],
     );
     if (!small) {
       console.log(`  ${who}: ${path} no copy (already small, or not webp or JPEG)`);

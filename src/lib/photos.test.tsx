@@ -219,6 +219,46 @@ describe('small copies', () => {
   });
 });
 
+describe('tiny copies', () => {
+  function Tile({ path }: { path: string }) {
+    const url = usePhotoUrl(path, 'tiny');
+    return <span data-testid={path}>{url ?? 'initials'}</span>;
+  }
+
+  // A photograph from before tiny copies, then one from before any copy.
+  it('draws the tiny copy, the small one where there is none, the photograph where there is neither', async () => {
+    storage.refuse = new Set([
+      'u2/profile.tiny.webp',
+      'u3/profile.tiny.webp',
+      'u3/profile.thumb.webp',
+    ]);
+    render(
+      <>
+        <Tile path="u1/profile.webp" />
+        <Tile path="u2/profile.webp" />
+        <Tile path="u3/profile.webp" />
+      </>,
+    );
+    await waitFor(() => {
+      expect(screen.getByTestId('u3/profile.webp')).toHaveTextContent(
+        'https://signed.test/photos/u3/profile.webp?token=t',
+      );
+    });
+    expect(screen.getByTestId('u1/profile.webp')).toHaveTextContent(
+      'https://signed.test/photos/u1/profile.tiny.webp?token=t',
+    );
+    expect(screen.getByTestId('u2/profile.webp')).toHaveTextContent(
+      'https://signed.test/photos/u2/profile.thumb.webp?token=t',
+    );
+    // The 800px photograph is signed only for the one with no copy at all.
+    expect(
+      storage.calls.flatMap((call) => call.paths).filter((path) => !path.includes('.t')),
+    ).toEqual(['u3/profile.webp']);
+    // A missing copy is not a changed photo.
+    expect(broke.count).toBe(0);
+  });
+});
+
 describe('across a reload', () => {
   const KEPT = 'thesciclub.signed-photos';
 

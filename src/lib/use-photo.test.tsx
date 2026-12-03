@@ -32,6 +32,7 @@ describe('a face whose file is gone', () => {
     expect(spies.forget).toHaveBeenCalledWith('photos', [
       'm1/profile-old.webp',
       'm1/profile-old.thumb.webp',
+      'm1/profile-old.tiny.webp',
     ]);
     expect(spies.broke).toHaveBeenCalledTimes(1);
   });
