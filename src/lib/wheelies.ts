@@ -258,6 +258,38 @@ export function useWheelieBreakdown(
   return found?.id === memberId ? found.breakdown : undefined;
 }
 
+/** A member's total as the five-minute refresh stored it (public.member_wheelies): one row,
+ * so the Me card shows fast. With no row yet (a new member, or nobody who earns), the
+ * breakdown's total, or null when there is nothing to show. */
+export async function loadWheeliePoints(memberId: string): Promise<number | null> {
+  const { data } = (await getSupabase()
+    .from('member_wheelies')
+    .select('points')
+    .eq('member_id', memberId)
+    .maybeSingle()) as { data: { points: number } | null };
+  if (data) return data.points;
+  return (await loadWheelieBreakdown(memberId))?.total ?? null;
+}
+
+/** loadWheeliePoints as a hook: undefined while it is read. */
+export function useWheeliePoints(memberId: string | null | undefined): number | null | undefined {
+  const [found, setFound] = useState<{ id: string; points: number | null } | null>(null);
+  useEffect(() => {
+    if (!memberId) return;
+    let live = true;
+    void loadWheeliePoints(memberId)
+      .catch(() => null)
+      .then((points) => {
+        if (live) setFound({ id: memberId, points });
+      });
+    return () => {
+      live = false;
+    };
+  }, [memberId]);
+  if (!memberId) return null;
+  return found?.id === memberId ? found.points : undefined;
+}
+
 // ------------------------------------------------------- the leaderboard --
 
 export interface Placing {

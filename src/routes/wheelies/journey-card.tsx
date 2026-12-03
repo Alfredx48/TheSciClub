@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { WheelIcon } from '@/components/wheel-icon';
-import { pointsInWords, useWheelieBreakdown, wheelOf } from '@/lib/wheelies';
+import { pointsInWords, useWheeliePoints, wheelOf } from '@/lib/wheelies';
 
 /**
  * A member's journey in the club: their wheel with their Wheelie points beside
@@ -20,9 +20,9 @@ export function JourneyCard({
   /** The reader's own: "Your journey in the club", opening /me/journey. */
   own: boolean;
 }) {
-  const breakdown = useWheelieBreakdown(memberId);
-  if (breakdown === null) return null;
-  const wheel = breakdown ? wheelOf(breakdown.total) : null;
+  const points = useWheeliePoints(memberId);
+  if (points === null) return null;
+  const wheel = points === undefined ? null : wheelOf(points);
   const first = name?.trim().split(/\s+/)[0];
   const title = own ? 'Your journey in the club' : `${first ?? 'Their'}’s journey in the club`;
 
@@ -44,7 +44,7 @@ export function JourneyCard({
       <span className="min-w-0 flex-1">
         <span className="block font-extrabold font-head text-[0.96875rem] text-ink">{title}</span>
         <span className="mt-1 block text-[0.8125rem] text-ink2 leading-[1.5]">
-          {breakdown ? `${pointsInWords(breakdown.total)} Wheelie points` : 'Wheelie points'}
+          {points === undefined ? 'Wheelie points' : `${pointsInWords(points)} Wheelie points`}
         </span>
       </span>
       <ChevronRight aria-hidden="true" className="h-5 w-5 flex-none text-emphasis" />
