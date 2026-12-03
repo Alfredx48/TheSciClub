@@ -20,11 +20,12 @@
 //
 // Needs the whole history and both branches (a full fetch, as site.yml's checkouts are). The
 // repository is public, so this is what anybody can read there.
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import {
+  databaseCalls,
   pacificDay,
   parseEntry,
   parsePastPrompts,
@@ -42,6 +43,8 @@ const WEEKS = 26;
 const ENTRIES = 'admin/changes/entries/';
 // Commits kept on tests on purpose, never for main: one first line per line (the owner, 2026-12-03).
 const TESTS_ONLY = 'admin/changes/tests-only.txt';
+// How far back a change has its database calls listed (callsOf): the estimates read 14 days.
+const CALLS_DAYS = 14;
 const here = path.dirname(import.meta.dirname);
 const [mode = 'log', out = 'dist-admin/changes.json', shotsOut] = process.argv.slice(2);
 
@@ -101,6 +104,29 @@ function commits(range, ...more) {
     const hash = block.slice(0, 40);
     if (/^[0-9a-f]{40}$/.test(hash)) tests.set(hash, testsAdded(block.slice(40)));
   }
+  // The recent commits' app code, for their database calls (callsOf): one read for the range.
+  const code = new Map();
+  for (const block of git(
+    'log',
+    '--no-merges',
+    '--no-renames',
+    '-p',
+    '-U0',
+    `--since=${String(CALLS_DAYS + 1)} days ago`,
+    '--format=%x01%H',
+    ...more,
+    range,
+    '--',
+    'src',
+    'admin',
+    // Magic words go in one pair of brackets: :(exclude,glob)**/*.test.*.
+    ...TEST_PATHS.map((test) =>
+      test.startsWith(':(') ? test.replace(':(', ':(exclude,') : `:(exclude)${test}`,
+    ),
+  ).split('\x01')) {
+    const hash = block.slice(0, 40);
+    if (/^[0-9a-f]{40}$/.test(hash)) code.set(hash, block.slice(40));
+  }
   return text
     .split('\x01')
     .filter(Boolean)
@@ -123,6 +149,7 @@ function commits(range, ...more) {
         files: numstat.map((file) => file.path),
         numstat,
         tests: tests.get(hash) ?? 0,
+        code: code.get(hash) ?? null,
       };
     });
 }
@@ -158,6 +185,7 @@ function change(commit, branch) {
   // list under its key.
   const prompts = entry?.prompts.length ? entry.prompts : (past.get(key(commit.subject)) ?? []);
   const surface = entry?.surface ?? surfaceOf(commit.files, commit.subject);
+  const calls = callsOf(commit, branch);
   return {
     sha: commit.hash.slice(0, 8),
     key: key(commit.subject),
@@ -179,7 +207,56 @@ function change(commit, branch) {
       : {}),
     ...(prompts.length > 0 ? { prompts } : {}),
     ...(iosBuilt.has(commit.hash) ? { ios: iosBuilt.get(commit.hash) } : {}),
+    ...(calls.length > 0 ? { calls } : {}),
   };
+}
+
+const APP_CODE = /^(src|admin)\/.*\.(ts|tsx|js|mjs)$/;
+const MIGRATION = /^supabase\/migrations\/.*\.sql$/;
+
+/**
+ * The database calls a change adds, takes out or rewrites (changes-lib, databaseCalls): for
+ * what is not on main yet, and for main's last CALLS_DAYS days. Admin › Change log turns them
+ * into how many requests a day each change adds, from the request logs.
+ */
+function callsOf(commit, branch) {
+  if (branch === 'main' && Date.parse(commit.at) < Date.now() - CALLS_DAYS * 86_400_000) return [];
+  const code = commit.files.filter(
+    (file) => APP_CODE.test(file) && !/\.test\.|__tests__/.test(file),
+  );
+  const migrations = commit.files.filter((file) => MIGRATION.test(file));
+  if (code.length === 0 && migrations.length === 0) return [];
+  const diff =
+    commit.code ??
+    (code.length > 0 ? git('show', '--format=', '-U0', commit.hash, '--', ...code) : '');
+  // Most changes touch no call: then nothing more is read.
+  if (migrations.length === 0 && !/^[+-].*\.(rpc|from)\(/m.test(diff)) return [];
+  // The migrations, and every code file the diff has, as the change leaves them: one read.
+  const texts = blobs(commit.hash, [...migrations, ...code]);
+  const sql = migrations.map((file) => texts.get(file)).filter((text) => text !== undefined);
+  return databaseCalls(diff, sql, (file) => (texts.get(file) ?? '').split('\n'));
+}
+
+/** Files as a commit has them, by path, in one `git cat-file --batch`; one taken out is missing. */
+function blobs(hash, files) {
+  const out = spawnSync('git', ['cat-file', '--batch'], {
+    cwd: here,
+    input: `${files.map((file) => `${hash}:${file}`).join('\n')}\n`,
+    maxBuffer: 512 * 1024 * 1024,
+  }).stdout;
+  const found = new Map();
+  let at = 0;
+  for (const file of files) {
+    const end = out.indexOf(10, at);
+    const head = out.subarray(at, end).toString();
+    at = end + 1;
+    const size = /^\S+ blob (\d+)$/.exec(head);
+    if (!size) continue; // "<name> missing"
+    const length = Number(size[1]);
+    found.set(file, out.subarray(at, at + length).toString());
+    at += length + 1;
+  }
+  return found;
 }
 
 /** The past changes' prompts, by key: every file of admin/changes/prompts/. */

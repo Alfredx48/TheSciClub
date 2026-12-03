@@ -1,8 +1,10 @@
 import { Share2 } from 'lucide-react';
 import {
   type CSSProperties,
+  createContext,
   Fragment,
   type ReactNode,
+  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -20,6 +22,19 @@ import {
   databaseComments,
   useChangeComments,
 } from './change-comments';
+import {
+  type DatabaseCall,
+  estimateLoad,
+  FLAG_PER_DAY,
+  FLAG_SHARE,
+  type Load,
+  measurable,
+  measureLoad,
+  percent,
+  type RequestCounts,
+  shortName,
+  signed,
+} from './load';
 import { ShotViewer } from './shot-viewer';
 import { getSupabase } from './supabase';
 
@@ -58,6 +73,8 @@ export interface Change {
   size?: { lines: number; surfaces: string[] };
   /** Tests it added, less any it took out. */
   tests?: number;
+  /** The database calls it adds, takes out or rewrites (load.ts). */
+  calls?: DatabaseCall[];
 }
 
 export interface Release {
@@ -174,6 +191,44 @@ const databaseMarks: ReadyMarks = {
   },
 };
 
+/** How many requests each endpoint took lately (load.ts): null when they could not be read. */
+export type ReadCounts = () => Promise<RequestCounts | null>;
+
+const databaseCounts: ReadCounts = async () => {
+  const { data, error } = (await getSupabase().rpc('admin_request_counts', { p_days: 21 })) as {
+    data: unknown;
+    error: { message: string } | null;
+  };
+  if (error || !data || typeof data !== 'object') return null;
+  const counts = data as Partial<RequestCounts>;
+  return typeof counts.from === 'string' &&
+    typeof counts.hours === 'number' &&
+    Array.isArray(counts.total) &&
+    counts.endpoints &&
+    typeof counts.endpoints === 'object'
+    ? (counts as RequestCounts)
+    : null;
+};
+
+/** What a change's row needs to show its load: the counts, and when each released change went out. */
+interface LoadSource {
+  counts: RequestCounts | null;
+  releasedAt: ReadonlyMap<string, string>;
+}
+const LoadContext = createContext<LoadSource>({ counts: null, releasedAt: new Map() });
+
+/** A change's load: measured once released (and the counts reach back to it), else estimated. */
+export function loadOf(
+  change: Change,
+  counts: RequestCounts | null,
+  releasedAt: ReadonlyMap<string, string>,
+): Load | null {
+  if (!counts || !change.calls || change.calls.length === 0) return null;
+  const released = releasedAt.get(change.sha);
+  if (released === undefined) return estimateLoad(change.calls, counts);
+  return measurable(released, counts) ? measureLoad(change.calls, released, counts) : null;
+}
+
 /** A list less what main has had since it was written, and less what is staged. */
 export function notYet(list: Change[], releases: Release[], staged: Change[]): Change[] {
   const done = new Set(
@@ -186,8 +241,11 @@ export function ChangeLog({
   marks = databaseMarks,
   comments: commentStore = databaseComments,
   shared = null,
+  counts: readCounts = databaseCounts,
 }: {
   marks?: ReadyMarks;
+  /** The request counts the load figures come from. */
+  counts?: ReadCounts;
   comments?: CommentStore;
   /**
    * The admin site's own comments, read once for it and for Discussion, so a comment written
@@ -253,6 +311,18 @@ export function ChangeLog({
       window.removeEventListener('resize', measure);
     };
   }, []);
+
+  // How many requests each endpoint took lately, for each change's load: read once.
+  const [counts, setCounts] = useState<RequestCounts | null>(null);
+  useEffect(() => {
+    let live = true;
+    void readCounts().then((read) => {
+      if (live) setCounts(read);
+    });
+    return () => {
+      live = false;
+    };
+  }, [readCounts]);
 
   useEffect(() => {
     let live = true;
@@ -332,6 +402,18 @@ export function ChangeLog({
         : releases,
     [releases, filter, filtered],
   );
+  // When each change on main went out: a release's time, or for main since the last release,
+  // when it was pushed.
+  const loadSource = useMemo<LoadSource>(() => {
+    const releasedAt = new Map<string, string>();
+    for (const release of releases) {
+      for (const change of release.changes) {
+        releasedAt.set(change.sha, release.kind === 'pending' ? change.at : release.at);
+      }
+    }
+    return { counts, releasedAt };
+  }, [counts, releases]);
+
   // Who has made changes, most first: the names the filter offers.
   const people = useMemo(() => {
     const made = new Map<string, number>();
@@ -378,69 +460,77 @@ export function ChangeLog({
 
   return (
     <div className="pt-3" style={{ '--log-top': `${String(barHeight)}px` } as CSSProperties}>
-      {since ? (
-        <CommentsProvider value={comments}>
-          <NewSince
-            since={since}
-            releases={releases}
-            staged={staged}
-            waiting={waiting.changes}
-            onClose={() => {
-              setSince(null);
-            }}
-          />
-        </CommentsProvider>
-      ) : null}
-      <PageTabs
-        id="change-log"
-        label="Parts of the change log"
-        value={view}
-        onChange={setPart}
-        nested
-        fill
-        tabs={[
-          { value: 'tests', label: 'On tests' },
-          // Only while something is staged.
-          ...(staged.length > 0 ? [{ value: 'staged' as const, label: 'Staged' }] : []),
-          { value: 'main', label: 'On main' },
-          { value: 'surface', label: 'By surface' },
-          { value: 'summary', label: 'Summary' },
-        ]}
-      />
-      <CommentsProvider value={comments}>
-        <TabPanel id="change-log" value={view} className="pt-3">
-          {view === 'tests' ? (
-            <OnTests
-              changes={shownWaiting}
-              total={waiting.changes.length}
-              filter={bar}
-              asOf={waiting.asOf}
-              live={waiting.live}
-              lastPush={releases.find((release) => release.kind === 'release')?.at ?? null}
-              marks={marks}
-            />
-          ) : view === 'staged' ? (
-            <Staged changes={shownStaged} filtered={filtered} filter={bar} />
-          ) : view === 'main' ? (
-            <OnMain releases={shownReleases} focus={focus} filtered={filtered} filter={bar} />
-          ) : view === 'surface' ? (
-            <BySurface
-              releases={shownReleases}
-              surfaces={log.surfaces ?? []}
-              filtered={filtered}
-              filter={bar}
-              onShow={(sha) => {
-                // Shown in On main whatever the search is: it may be of another list's words.
-                setFilter(NO_FILTER);
-                setFocus(sha);
-                setPart('main');
+      <LoadContext.Provider value={loadSource}>
+        {since ? (
+          <CommentsProvider value={comments}>
+            <NewSince
+              since={since}
+              releases={releases}
+              staged={staged}
+              waiting={waiting.changes}
+              onClose={() => {
+                setSince(null);
               }}
             />
-          ) : (
-            <Summary releases={releases} weeks={log.weeks ?? {}} surfaces={log.surfaces ?? []} />
-          )}
-        </TabPanel>
-      </CommentsProvider>
+          </CommentsProvider>
+        ) : null}
+        <HeavyChanges
+          source={loadSource}
+          waiting={waiting.changes}
+          staged={staged}
+          releases={releases}
+        />
+        <PageTabs
+          id="change-log"
+          label="Parts of the change log"
+          value={view}
+          onChange={setPart}
+          nested
+          fill
+          tabs={[
+            { value: 'tests', label: 'On tests' },
+            // Only while something is staged.
+            ...(staged.length > 0 ? [{ value: 'staged' as const, label: 'Staged' }] : []),
+            { value: 'main', label: 'On main' },
+            { value: 'surface', label: 'By surface' },
+            { value: 'summary', label: 'Summary' },
+          ]}
+        />
+        <CommentsProvider value={comments}>
+          <TabPanel id="change-log" value={view} className="pt-3">
+            {view === 'tests' ? (
+              <OnTests
+                changes={shownWaiting}
+                total={waiting.changes.length}
+                filter={bar}
+                asOf={waiting.asOf}
+                live={waiting.live}
+                lastPush={releases.find((release) => release.kind === 'release')?.at ?? null}
+                marks={marks}
+              />
+            ) : view === 'staged' ? (
+              <Staged changes={shownStaged} filtered={filtered} filter={bar} />
+            ) : view === 'main' ? (
+              <OnMain releases={shownReleases} focus={focus} filtered={filtered} filter={bar} />
+            ) : view === 'surface' ? (
+              <BySurface
+                releases={shownReleases}
+                surfaces={log.surfaces ?? []}
+                filtered={filtered}
+                filter={bar}
+                onShow={(sha) => {
+                  // Shown in On main whatever the search is: it may be of another list's words.
+                  setFilter(NO_FILTER);
+                  setFocus(sha);
+                  setPart('main');
+                }}
+              />
+            ) : (
+              <Summary releases={releases} weeks={log.weeks ?? {}} surfaces={log.surfaces ?? []} />
+            )}
+          </TabPanel>
+        </CommentsProvider>
+      </LoadContext.Provider>
     </div>
   );
 }
@@ -883,7 +973,201 @@ function SizeKey() {
         {item(2, '6 or more')}
         {item(null, 'None, or taken out')}
       </p>
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="font-semibold text-grey">Database load</span>
+        {item(0, 'Under 50 a day, or fewer')}
+        {item(1, '50 to 199')}
+        {item(2, `${String(FLAG_PER_DAY)}+, ${percent(FLAG_SHARE)} of all, or per item`)}
+        {item(3, `${String(FLAG_PER_DAY * 5)}+`)}
+        {item(null, 'No figure yet')}
+      </p>
+      <p className="text-grey">
+        Extra requests a day: measured once released, guessed before. No pill: the change adds or
+        takes out no database call.
+      </p>
     </div>
+  );
+}
+
+/**
+ * How loud a change's load is: green for little or fewer requests, yellow for some, orange from
+ * the flag (FLAG_PER_DAY a day, FLAG_SHARE of all, or a call made once per item), red for five
+ * times that.
+ */
+export function loadLevel(load: Load): Level | null {
+  if (load.tooEarly || (load.unknown > 0 && load.perDay === 0)) return null;
+  if (load.perDay >= FLAG_PER_DAY * 5 || load.share >= FLAG_SHARE * 5) return 3;
+  if (load.flagged) return 2;
+  return load.perDay >= 50 ? 1 : 0;
+}
+
+/** "+380 requests a day since its release (0.4% of all)", and the like. */
+export function loadWords(load: Load): string {
+  if (load.tooEarly) return 'Database load · too early to measure, under a day since its release';
+  if (load.calls.every((call) => call.kind === 'rewritten')) {
+    return 'Database load · same calls as before';
+  }
+  const unknown = load.unknown > 0 ? `no estimate for ${count(load.unknown, 'new call')}` : '';
+  if (load.unknown > 0 && load.calls.every((call) => call.unknown === true || call.perDay === 0)) {
+    return `Database load · ${unknown}`;
+  }
+  const share = load.perDay !== 0 ? ` (${percent(load.share)} of all requests)` : '';
+  const each =
+    load.how === 'estimated' && load.calls.some((call) => call.perItem)
+      ? ', more for each item in a list'
+      : '';
+  const when =
+    load.how === 'measured'
+      ? `over ${count(load.days ?? 1, 'day')} since its release`
+      : 'once released, a guess';
+  const plural = Math.abs(load.perDay) === 1 ? 'request' : 'requests';
+  const rest = unknown ? `; ${unknown}` : '';
+  return `Database load · ${signed(load.perDay)} ${plural} a day${share}${each}, ${when}${rest}`;
+}
+
+const CALL_KIND: Record<CallKind, string> = {
+  new: 'new call',
+  more: 'called more',
+  fewer: 'called less',
+  'taken out': 'taken out',
+  rewritten: 'rewritten function',
+};
+type CallKind = Load['calls'][number]['kind'];
+
+/** What the list under a load pill ends with: how its figures were come by. */
+function loadNote(load: Load): string {
+  if (load.how === 'measured') {
+    return 'Measured from the request logs. A new call: its requests a day since the release. A call made before: how its share of the club’s other requests changed, as requests a day at today’s traffic.';
+  }
+  const notes: string[] = [];
+  if (load.calls.some((call) => call.kind !== 'rewritten' && !call.unknown && call.perDay > 0)) {
+    notes.push(
+      'A guess: a new call runs about as often as the busiest live call beside it in the code, so it may be less.',
+    );
+  }
+  if (load.unknown > 0) {
+    notes.push(
+      `No live call sits near ${load.unknown === 1 ? 'the new call' : 'these new calls'} in the code, so there is nothing to estimate from: look again once it is released.`,
+    );
+  }
+  if (load.calls.some((call) => call.kind === 'rewritten')) {
+    notes.push(
+      'A rewritten function is called as often as before; each call may cost more or less.',
+    );
+  }
+  return notes.join(' ');
+}
+
+/** A change's load pill; a tap shows each call and how its figure was come by. */
+function ChangeLoad({ change }: { change: Change }) {
+  const { counts, releasedAt } = useContext(LoadContext);
+  const load = useMemo(() => loadOf(change, counts, releasedAt), [change, counts, releasedAt]);
+  if (!load) return null;
+  return (
+    <details className="group mt-1.5">
+      <summary className="inline-flex max-w-full cursor-pointer list-none [&::-webkit-details-marker]:hidden">
+        <Pill level={loadLevel(load)}>
+          {loadWords(load)}
+          <span aria-hidden="true" className="text-grey group-open:rotate-90">
+            ›
+          </span>
+        </Pill>
+      </summary>
+      <ul className="mt-1.5 space-y-1 border-line border-l-2 pl-2.5 text-[0.75rem] text-ink2 leading-[1.45]">
+        {load.calls.map((call) => (
+          <li key={call.endpoint}>
+            <span className="font-semibold text-ink">{shortName(call.endpoint)}</span>{' '}
+            <span className="whitespace-nowrap text-grey">
+              {call.endpoint.startsWith('rpc:') ? 'function' : 'table read'}
+            </span>{' '}
+            <span className="whitespace-nowrap">
+              · {CALL_KIND[call.kind]}
+              {call.kind === 'rewritten' || load.tooEarly
+                ? ''
+                : call.unknown
+                  ? ' · no estimate'
+                  : ` · ${signed(call.perDay)} a day`}
+            </span>
+            {call.perItem ? <span className="whitespace-nowrap"> · once for each item</span> : null}
+            {/* For a call with nothing to go by, that is said once, below. */}
+            {call.unknown && !call.at ? null : (
+              <span className="block text-grey">
+                {[call.unknown ? null : call.basis, call.at].filter(Boolean).join(' · ')}
+              </span>
+            )}
+          </li>
+        ))}
+        <li className="text-grey">{loadNote(load)}</li>
+      </ul>
+    </details>
+  );
+}
+
+/**
+ * Above the change log's tabs: the changes whose database load is flagged, waiting, staged or
+ * lately released, the heaviest first, then any not released yet whose new calls could not be
+ * guessed at, each a link to it. Nothing while there are none.
+ */
+function HeavyChanges({
+  source,
+  waiting,
+  staged,
+  releases,
+}: {
+  source: LoadSource;
+  waiting: Change[];
+  staged: Change[];
+  releases: Release[];
+}) {
+  const heavy = useMemo(() => {
+    const flagged: { change: Change; load: Load; where: string }[] = [];
+    const unknown: { change: Change; load: Load; where: string }[] = [];
+    const add = (change: Change, where: string) => {
+      const load = loadOf(change, source.counts, source.releasedAt);
+      if (load?.flagged) flagged.push({ change, load, where });
+      else if (load?.how === 'estimated' && load.unknown > 0) {
+        unknown.push({ change, load, where });
+      }
+    };
+    for (const change of waiting) add(change, 'On tests');
+    for (const change of staged) add(change, 'Staged');
+    for (const release of releases) for (const change of release.changes) add(change, 'Released');
+    return [
+      ...flagged.sort((a, b) => b.load.perDay - a.load.perDay).slice(0, 5),
+      ...unknown.slice(0, 3),
+    ];
+  }, [source, waiting, staged, releases]);
+  if (heavy.length === 0) return null;
+  return (
+    <section aria-labelledby="heavy-changes" className={cn(CARD, 'mb-3')}>
+      <h3 id="heavy-changes" className="font-semibold text-[0.875rem] text-ink">
+        Changes that add database load
+      </h3>
+      <p className="mt-0.5 text-[0.75rem] text-grey leading-[1.45]">
+        {String(FLAG_PER_DAY)} or more requests a day, {percent(FLAG_SHARE)} of all requests, or a
+        call made once for each item in a list; and changes on their way with new calls nothing can
+        be guessed from. Released changes are measured, the rest guessed. Tap one to open it.
+      </p>
+      <ul className="mt-2 space-y-2">
+        {heavy.map(({ change, load, where }) => (
+          <li key={change.sha} className="text-[0.8125rem] leading-[1.4]">
+            <a
+              href={`/change/${change.key}`}
+              className="font-semibold text-ink underline-offset-2 hover:underline"
+            >
+              {change.entry?.title ?? change.title}
+            </a>
+            <span className="text-[0.75rem] text-grey">
+              {' '}
+              · {where} · {change.by}
+            </span>
+            <span className="mt-1 block">
+              <Pill level={loadLevel(load)}>{loadWords(load)}</Pill>
+            </span>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 
@@ -961,6 +1245,7 @@ function ChangeBody({
         <ShareChange change={change} />
       </p>
       <SizeAndTests change={change} />
+      <ChangeLoad change={change} />
       {change.prompts && change.prompts.length > 0 ? (
         <Prompts prompts={change.prompts} by={change.by} />
       ) : null}

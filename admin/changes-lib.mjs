@@ -309,3 +309,119 @@ export function parseWeek(text) {
     .filter((line) => line && !line.startsWith('#'))
     .slice(0, 7);
 }
+
+/** How far around a new call its neighbours are looked for, in lines. */
+const NEAR = 25;
+/** A quoted name that could be a function or table: snake_case, small letters. */
+const NAME = /['"`]([a-z][a-z0-9_]{2,62})['"`]/g;
+const CALLS = /\.(rpc|from)\(\s*['"`](\w+)/g;
+const LOOP = /\.map\(|\.flatMap\(|\.forEach\(|\bfor\s*\(/;
+
+/**
+ * The database calls a change adds, takes out or rewrites (the owner, 2026-12-03: "estimate RPC
+ * count impact before a change is pushed ... put all these estimates on admin for everyone to
+ * see"). Endpoints are named as the request logs name them: rpc:<function>, table:<name>.
+ *
+ *   added      a call its app code now makes: .rpc('x'), .from('x'), or the quoted name of a
+ *              function or view its own migrations create (a read through a variable). With
+ *              `near`, the quoted names within NEAR lines of it, as the file is left: whichever
+ *              of them is a live call is the guess at how often the new one runs. `perItem` when
+ *              it is made inside a loop.
+ *   removed    a call a file no longer makes anywhere.
+ *   rewritten  a function its migrations replace that its code does not newly call: the same
+ *              calls, each perhaps costing more or less.
+ *
+ * `diff` is the change's app code as `git show -U0` gives it, `sql` its migrations' text, and
+ * `after(path)` a file's lines as the change leaves it. A name alone on its line is an entry in a
+ * list (the kept reads), not a call.
+ */
+export function databaseCalls(diff, sql, after) {
+  const fns = new Set();
+  const views = new Set();
+  for (const text of sql) {
+    const plain = text.replace(/--.*$/gm, '');
+    for (const m of plain.matchAll(
+      /create\s+(?:or\s+replace\s+)?function\s+(?:(\w+)\.)?"?(\w+)"?\s*\(/gi,
+    )) {
+      if (!m[1] || m[1].toLowerCase() === 'public') fns.add(m[2]);
+    }
+    for (const m of plain.matchAll(
+      /create\s+(?:or\s+replace\s+)?(?:materialized\s+)?(?:view|table)\s+(?:if\s+not\s+exists\s+)?public\.(\w+)/gi,
+    )) {
+      views.add(m[1]);
+    }
+  }
+  const made = (name) => (views.has(name) ? `table:${name}` : fns.has(name) ? `rpc:${name}` : null);
+
+  const added = new Map();
+  const gone = new Map();
+  let file = null;
+  let loaded = null;
+  // The file as the change leaves it, read only once a line of it needs it.
+  const lines = () => {
+    loaded ??= file ? after(file) : [];
+    return loaded;
+  };
+  let at = 0;
+  for (const line of diff.split('\n')) {
+    if (line.startsWith('+++ ')) {
+      file = line === '+++ /dev/null' ? null : line.slice(6);
+      loaded = null;
+      continue;
+    }
+    if (line.startsWith('--- ') || line.startsWith('diff --git')) continue;
+    const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)/.exec(line);
+    if (hunk) {
+      at = Number(hunk[1]);
+      continue;
+    }
+    if (line.startsWith('-')) {
+      for (const m of line.matchAll(CALLS)) {
+        const endpoint = `${m[1] === 'rpc' ? 'rpc' : 'table'}:${m[2]}`;
+        // Still made somewhere in the file: only moved.
+        if (file && !lines().some((l) => l.includes(`'${m[2]}'`) || l.includes(`"${m[2]}"`)))
+          gone.set(endpoint, file);
+      }
+      continue;
+    }
+    if (!line.startsWith('+') || !file) continue;
+    const index = at - 1;
+    at++;
+    const names = new Set();
+    for (const m of line.matchAll(CALLS)) names.add(`${m[1] === 'rpc' ? 'rpc' : 'table'}:${m[2]}`);
+    if (!/^\+\s*['"`]\w+['"`],?\s*$/.test(line)) {
+      for (const m of line.matchAll(NAME)) {
+        const endpoint = made(m[1]);
+        if (endpoint) names.add(endpoint);
+      }
+    }
+    if (names.size === 0) continue;
+    const text = lines();
+    const near = new Set();
+    for (let i = Math.max(0, index - NEAR); i < Math.min(text.length, index + NEAR); i++) {
+      for (const m of text[i].matchAll(NAME)) near.add(m[1]);
+    }
+    const perItem = LOOP.test(text.slice(Math.max(0, index - 3), index + 1).join('\n'));
+    for (const endpoint of names) {
+      const own = endpoint.split(':')[1];
+      const before = added.get(endpoint);
+      const merged = new Set([...(before?.near ?? []), ...near]);
+      merged.delete(own);
+      added.set(endpoint, {
+        endpoint,
+        kind: 'added',
+        near: [...merged].sort(),
+        perItem: perItem || (before?.perItem ?? false),
+        at: before?.at ?? `${file}:${String(index + 1)}`,
+      });
+    }
+  }
+  const calls = [...added.values()];
+  for (const [endpoint, where] of gone) {
+    if (!added.has(endpoint)) calls.push({ endpoint, kind: 'removed', at: where });
+  }
+  for (const fn of fns) {
+    if (!added.has(`rpc:${fn}`)) calls.push({ endpoint: `rpc:${fn}`, kind: 'rewritten' });
+  }
+  return calls;
+}
