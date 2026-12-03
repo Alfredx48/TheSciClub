@@ -31,6 +31,52 @@ export function firstName(displayName: string | null | undefined): string {
   return displayName?.trim().split(/\s+/)[0] ?? '';
 }
 
+/** Filled in for each email: the member's first name, the administrator's, the member's link. */
+export const FIRST_NAME = '{first name}';
+export const MY_NAME = '{my name}';
+export const PROFILE_LINK = '{profile link}';
+
+/**
+ * The club's own message, as Create email starts with until an administrator
+ * saves one (20261203100000). The owner's words of 2026-11-21, for members
+ * whose profile is not complete (the only ones offered the button). The link
+ * is written out, as a mailto: body can carry no more, and the mail app
+ * makes it tappable; it is on its own line, with nothing after it, so no
+ * mail app takes a full stop into the link.
+ */
+export const CLUB_MESSAGE = {
+  subject: MENTOR_ASK_SUBJECT,
+  body: [
+    `Hey ${FIRST_NAME},`,
+    '',
+    'Thank you for joining the SCI Club. We need your help to build our team of mentors before we launch! You are definitely mentor material, but your profile isn’t finished yet.',
+    '',
+    'If you could complete your profile, you could really help us out. The last question, “Topics you are happy to talk about,” is particularly important because it helps us send questions from newly injured people to the right “topic experts.” You can complete your profile here:',
+    PROFILE_LINK,
+    '',
+    "Thank you so much for your help. Let's build this club one wheeler at a time.",
+    '',
+    `Best,\n${MY_NAME}`,
+  ].join('\n'),
+};
+
+/**
+ * A message with its names and link filled in. With no name for the
+ * administrator, "Best," before it loses its comma.
+ */
+export function fillMessage(
+  text: string,
+  { member, admin, link = ME_TAB_URL }: { member: string; admin: string | null; link?: string },
+): string {
+  const from = firstName(admin);
+  const filled = text
+    .split(FIRST_NAME)
+    .join(firstName(member) || 'there')
+    .split(PROFILE_LINK)
+    .join(link);
+  return from ? filled.split(MY_NAME).join(from) : filled.replace(/,?\s*\{my name\}/g, '');
+}
+
 export function mentorAskBody({
   member,
   admin,
@@ -41,24 +87,7 @@ export function mentorAskBody({
   /** The Me tab, with the administrator's ref (share-refs.ts) when there is one. */
   link?: string;
 }): string {
-  const from = firstName(admin);
-  return [
-    `Hey ${firstName(member) || 'there'},`,
-    '',
-    // The owner's words of 2026-11-21, for members whose profile is not complete
-    // (the only ones offered the button). The link is written out, as a
-    // mailto: body can carry no more, and the mail app makes it tappable.
-    'Thank you for joining the SCI Club. We need your help to build our team of mentors before we launch! You are definitely mentor material, but your profile isn’t finished yet.',
-    '',
-    'If you could complete your profile, you could really help us out. The last question, “Topics you are happy to talk about,” is particularly important because it helps us send questions from newly injured people to the right “topic experts.” You can complete your profile here:',
-    // On its own line, with nothing after it, so no mail app takes a full stop
-    // into the link.
-    link,
-    '',
-    "Thank you so much for your help. Let's build this club one wheeler at a time.",
-    '',
-    from ? `Best,\n${from}` : 'Best',
-  ].join('\n');
+  return fillMessage(CLUB_MESSAGE.body, { member, admin, link });
 }
 
 /**
@@ -71,18 +100,19 @@ export function mentorAskMailto({
   member,
   admin,
   link,
+  message = CLUB_MESSAGE,
 }: {
   to: string;
   member: string;
   admin: string | null;
   link?: string;
+  /** The words, as written on the card (20261203100000); the club's own by default. */
+  message?: { subject: string; body: string };
 }): string {
-  const body = mentorAskBody({ member, admin, ...(link ? { link } : {}) }).replace(
-    /\r?\n/g,
-    '\r\n',
-  );
+  const names = { member, admin, ...(link ? { link } : {}) };
+  const body = fillMessage(message.body, names).replace(/\r?\n/g, '\r\n');
   return `mailto:${encodeURIComponent(to).replace(/%40/g, '@')}?subject=${encodeURIComponent(
-    MENTOR_ASK_SUBJECT,
+    fillMessage(message.subject, names),
   )}&body=${encodeURIComponent(body)}`;
 }
 

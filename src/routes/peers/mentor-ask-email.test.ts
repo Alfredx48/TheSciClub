@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
+import { unknownPlaceholder } from '@/routes/peers/create-email-editor';
 import { QUESTIONS } from '@/routes/profile/questions';
 import ANSWERED_SQL from '../../../supabase/migrations/20261121020000_an_admin_sees_whether_a_profile_is_complete.sql?raw';
 import {
+  fillMessage,
   MENTOR_ASK_SUBJECT,
   mentorAskBody,
   mentorAskMailto,
@@ -26,6 +28,30 @@ describe('mentorAskMailto', () => {
     expect(body.startsWith('Hey Lake&Jo,\r\n\r\nThank you for joining')).toBe(true);
     expect(body.endsWith('Best,\r\nWojtek')).toBe(true);
     expect(body.replace(/\r\n/g, '\n')).toBe(mentorAskBody({ member: 'Lake&Jo', admin: 'Wojtek' }));
+  });
+});
+
+describe('a saved message (20261203100000)', () => {
+  it('fills in every name and the link, in the subject too, and drops "Best," without a name', () => {
+    const link = mentorAskMailto({
+      to: 'lake@example.com',
+      member: 'Lake Thompson',
+      admin: 'Wojtek Poppe',
+      link: 'https://thesciclub.com/me?ref=abc',
+      message: {
+        subject: '{first name}, a minute?',
+        body: 'Hi {first name}, {first name}!\n{profile link}\nBest,\n{my name}',
+      },
+    });
+    const url = new URL(link);
+    expect(url.searchParams.get('subject')).toBe('Lake, a minute?');
+    expect(url.searchParams.get('body')).toBe(
+      'Hi Lake, Lake!\r\nhttps://thesciclub.com/me?ref=abc\r\nBest,\r\nWojtek',
+    );
+    expect(fillMessage('Best,\n{my name}', { member: '', admin: null })).toBe('Best');
+    // A mistyped one would go out as typed, so the editor stops it.
+    expect(unknownPlaceholder('Hi {first name}, {profile link} {my name}')).toBeNull();
+    expect(unknownPlaceholder('Hi {firstname}')).toBe('{firstname}');
   });
 });
 

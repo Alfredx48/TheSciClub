@@ -9,6 +9,7 @@ import { fetchShareRef, noteShareTap, withRef } from '@/lib/share-refs';
 import { getSupabase } from '@/lib/supabase';
 import { madeWhen, methodLabel } from '@/routes/admin/sign-in-methods';
 import { AdminMemberEmails } from '@/routes/peers/admin-member-emails';
+import { CreateEmailEditor } from '@/routes/peers/create-email-editor';
 import {
   firstName,
   ME_TAB_URL,
@@ -621,6 +622,9 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
   const [confirming, setConfirming] = useState(false);
   const [confirmError, setConfirmError] = useState<string | null>(null);
   const [notSent, setNotSent] = useState<string | null>(() => readNotSent(memberId));
+  const [editing, setEditing] = useState(false);
+  const [written, setWritten] = useState<{ subject: string; body: string } | undefined>(undefined);
+  const [sentThread, setSentThread] = useState<string | null>(null);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -670,7 +674,13 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
   // Not there yet, no address to write to, or a complete profile: nothing to offer.
   if (!to) return null;
   const first = firstName(name) || name;
-  const mailto = mentorAskMailto({ to, member: name, admin: account.displayName, link: link.url });
+  const mailto = mentorAskMailto({
+    to,
+    member: name,
+    admin: account.displayName,
+    link: link.url,
+    ...(written ? { message: written } : {}),
+  });
   const now = Date.now();
   const until = sentUntil(asks);
   const locked = until !== null && until > now;
@@ -704,6 +714,26 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
         (ask) =>
           ask.by.id !== account.userId && !ask.sentAt && now - Date.parse(ask.at) < SEND_GAP_MS,
       );
+
+  /** Send in the app went: kept as sent, as Confirm sent is (20261203100000). */
+  async function sentInApp(threadId: string) {
+    setSentThread(threadId);
+    setEditing(false);
+    setJustPressed(false);
+    try {
+      const { error } = await getSupabase().rpc('admin_member_ask_sent_in_app', {
+        p_member: memberId,
+      });
+      if (error) {
+        setConfirmError(
+          `${describeError(error, 'The message went, but it was not kept as sent.')} Press Confirm sent if it shows.`,
+        );
+      }
+    } catch {
+      setConfirmError('The message went, but it was not kept as sent.');
+    }
+    setAsks(await fetchAsks(memberId));
+  }
 
   async function undoSent() {
     setConfirming(true);
@@ -757,7 +787,7 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
                 {ask.by.id === account.userId ? 'You' : (ask.by.name ?? 'An administrator')}
               </b>{' '}
               {ask.sentAt
-                ? `sent this email ${askWhen(ask.sentAt)}${ask.sends > 1 ? ` (${String(ask.sends)} times)` : ''}.`
+                ? `${ask.sentHow === 'app' ? 'sent this as a message in the app' : 'sent this email'} ${askWhen(ask.sentAt)}${ask.sends > 1 ? ` (${String(ask.sends)} times)` : ''}.`
                 : ask.by.id === account.userId && ask.at === notSent
                   ? `created this email ${askWhen(ask.at)} but did not send it.`
                   : ask.clickedAt !== null || ask.signedOutAt !== null
@@ -800,6 +830,14 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
           <p className="mt-2 text-[0.78125rem] text-grey leading-[1.45]">
             No second email within 72 hours: Create email works again {askWhen(until)}.
           </p>
+          {sentThread ? (
+            <Link
+              to={`/chat/t/${sentThread}`}
+              className="mt-2 flex min-h-[44px] items-center justify-center rounded-xl border border-line px-3 text-center font-bold text-[0.8125rem] text-ink"
+            >
+              Sent in the app: open the conversation
+            </Link>
+          ) : null}
           {sentByMe ? (
             <div className="mt-2 flex">
               <button
@@ -856,23 +894,48 @@ function MentorAskCard({ memberId, name }: { memberId: string; name: string }) {
             </button>
           </div>
         </>
+      ) : editing ? (
+        <CreateEmailEditor
+          memberId={memberId}
+          member={name}
+          to={to}
+          admin={account.displayName}
+          me={account.userId}
+          link={link.url}
+          onEmail={(message) => {
+            setWritten(message);
+            setEditing(false);
+            noteShareTap(link.ref);
+            setJustPressed(true);
+            setPressed((n) => n + 1);
+            window.location.href = mentorAskMailto({
+              to,
+              member: name,
+              admin: account.displayName,
+              link: link.url,
+              message,
+            });
+          }}
+          onSentInApp={sentInApp}
+          onCancel={() => {
+            setEditing(false);
+          }}
+        />
       ) : (
         <>
-          <a
-            href={mailto}
+          <button
+            type="button"
             onClick={() => {
-              noteShareTap(link.ref);
-              setJustPressed(true);
-              setPressed((n) => n + 1);
+              setEditing(true);
             }}
             className={`${button} bg-action text-white`}
           >
             <Mail aria-hidden="true" className="h-[18px] w-[18px]" />
             Create email
-          </a>
+          </button>
           <p className="mt-2 break-words text-[0.78125rem] text-grey leading-[1.45]">
-            Opens your mail app with the email written to {to}. The club sends nothing: you send it
-            from there.
+            Shows the message first, to change or swap for a saved one. Then send it from your mail
+            app to {to}, or as a message in the app.
           </p>
         </>
       )}
@@ -910,6 +973,8 @@ interface Ask {
   /** Their latest Confirm sent (20261130150000); absent before it. */
   sentAt: string | null;
   sends: number;
+  /** How the latest went: Confirm sent after an email, or Send in the app (20261203100000). */
+  sentHow: 'email' | 'app' | null;
   openedAt: string | null;
   came: 'joined' | 'returned' | 'opened' | null;
   /** The member's latest click of this email's link, how many, and the latest that brought them back (20261130150000). */
@@ -955,6 +1020,7 @@ async function fetchAsks(memberId: string): Promise<Ask[]> {
         // A database before 20261130150000 says nothing of Confirm sent.
         sentAt: typeof a.sentAt === 'string' ? a.sentAt : null,
         sends: typeof a.sends === 'number' ? a.sends : 0,
+        sentHow: a.sentHow === 'app' || a.sentHow === 'email' ? a.sentHow : null,
         // Before 20261130150000: the first opening only.
         clickedAt: typeof a.clickedAt === 'string' ? a.clickedAt : a.openedAt,
         clicks: typeof a.clicks === 'number' ? a.clicks : a.openedAt ? 1 : 0,
