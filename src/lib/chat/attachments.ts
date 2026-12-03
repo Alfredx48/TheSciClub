@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
 import { preparePhoto, prepareThumb } from '@/lib/image';
+import { forgetKeptPictures } from '@/lib/kept-pictures';
 import { photoBroke } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
@@ -240,6 +241,8 @@ export function resetAttachmentUrls(): void {
   } catch {
     // Nothing was kept where storage is blocked.
   }
+  // The pictures themselves, which the service worker keeps (src/lib/kept-pictures.ts).
+  void forgetKeptPictures();
 }
 
 /** Drop these paths' URLs, so the next ask signs again (or finds no file). */

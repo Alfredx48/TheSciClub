@@ -33,6 +33,13 @@ import {
 } from 'workbox-precaching';
 import { NavigationRoute, registerRoute } from 'workbox-routing';
 import {
+  KEPT_AT,
+  KEPT_FOR_MS,
+  MAX_KEPT_PICTURES,
+  PICTURE_CACHE,
+  pictureKey,
+} from './lib/kept-pictures';
+import {
   NAVIGATE,
   PENDING,
   PENDING_FOR_MS,
@@ -126,6 +133,46 @@ registerRoute(
   ({ url, request }) =>
     url.origin === self.location.origin && request.method === 'GET' && MAP_FILE.test(url.pathname),
   mapFile,
+);
+
+// Faces, chat photographs and link cards' pictures: downloaded once, then answered from the
+// phone, whatever the signature on the URL (src/lib/kept-pictures.ts has why).
+export async function keptPicture({ request, url }: { request: Request; url: URL }) {
+  const key = pictureKey(url);
+  if (!key) return fetch(request);
+  const cache = await caches.open(PICTURE_CACHE).catch(() => undefined);
+  const kept = await cache?.match(key).catch(() => undefined);
+  if (kept && Date.now() - Number(kept.headers.get(KEPT_AT)) < KEPT_FOR_MS) return kept;
+  let response: Response;
+  try {
+    // Asked for as the worker's own request, so the answer can be read and kept: what an <img>
+    // asks for comes back opaque, and an opaque copy is counted as megabytes against the phone.
+    response = await fetch(url.href, { mode: 'cors', credentials: 'omit' });
+  } catch {
+    // Offline, or storage would not answer the worker: an old copy, or the page's own request.
+    return kept ?? fetch(request);
+  }
+  const type = response.headers.get('content-type') ?? '';
+  // A refusal or anything that is not a picture is handed on, never kept.
+  if (!cache || response.status !== 200 || !type.startsWith('image/')) return response;
+  try {
+    const picture = await response.arrayBuffer();
+    const headers = { 'content-type': type, [KEPT_AT]: String(Date.now()) };
+    await cache.put(key, new Response(picture, { headers })).catch(() => undefined);
+    const keys = await cache.keys().catch(() => []);
+    for (const old of keys.slice(0, Math.max(0, keys.length - MAX_KEPT_PICTURES))) {
+      await cache.delete(old).catch(() => false);
+    }
+    return new Response(picture, { headers: { 'content-type': type } });
+  } catch {
+    // The download broke part-way: the page asks for itself.
+    return fetch(request);
+  }
+}
+
+registerRoute(
+  ({ url, request }) => request.method === 'GET' && pictureKey(url) !== null,
+  keptPicture,
 );
 
 // "Share to The SCI Club" (manifest share_target, Android). The share is a
