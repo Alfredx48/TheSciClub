@@ -133,12 +133,20 @@ function Journey({
             Points fill the {SPOKES} spokes of the wheel one at a time. When all are filled, the
             wheel turns the next colour and starts again, across {WHEEL_LEVELS.length} levels.
           </p>
-          <Link
-            to="/wheelie-points"
-            className="-mb-2.5 inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
-          >
-            More about Wheelie points
-          </Link>
+          <p className="-mb-2.5 flex flex-wrap gap-x-5">
+            <Link
+              to="/wheelie-points"
+              className="inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
+            >
+              More about Wheelie points
+            </Link>
+            <Link
+              to="/wheelie-points/leaderboards"
+              className="inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
+            >
+              Leaderboards
+            </Link>
+          </p>
         </div>
       </div>
 
@@ -188,7 +196,7 @@ function Journey({
             to="/wheelie-points/leaderboard"
             className="inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
           >
-            Leaderboard (admins only)
+            Monthly leaderboard (admins only)
           </Link>
         </p>
       ) : null}

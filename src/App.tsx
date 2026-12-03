@@ -85,6 +85,7 @@ const QrCodePage = lazy(() => import('@/routes/me/qr-page'));
 const StatsPage = lazy(() => import('@/routes/stats/page'));
 const WheeliePointsPage = lazy(() => import('@/routes/wheelies/page'));
 const LeaderboardPage = lazy(() => import('@/routes/wheelies/leaderboard-page'));
+const LeaderboardsPage = lazy(() => import('@/routes/wheelies/leaderboards-page'));
 const JourneyPage = lazy(() => import('@/routes/wheelies/journey-page'));
 const NotificationsPage = lazy(() => import('@/routes/notifications/page'));
 const MemberDetailPage = lazy(() => import('@/routes/peers/member-detail'));
@@ -393,6 +394,7 @@ function ShellContent() {
             <Route path="/stats" element={<StatsPage />} />
             <Route path="/wheelie-points" element={<WheeliePointsPage />} />
             <Route path="/wheelie-points/leaderboard" element={<LeaderboardPage />} />
+            <Route path="/wheelie-points/leaderboards" element={<LeaderboardsPage />} />
             {/* The page's old address, in notifications already sent. */}
             <Route path="/partner" element={<Navigate to="/stats" replace />} />
             {/* Unlisted in the tab bar; the page redirects a non-admin away. */}
