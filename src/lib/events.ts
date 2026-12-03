@@ -367,11 +367,11 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
           if (aborted()) return;
           cohosted = (links.data ?? []).map((link) => link.event_id);
         }
-        // events holds what the reader is a guest of. An invite-only or group
-        // event they may only ask to join is in events_to_ask, without its
-        // meeting, page or sign-up link (20261201160000); read side by side.
-        const readTable = (
-          table: 'events' | 'events_to_ask',
+        // visible_events() is events and the ones the reader may only ask to
+        // join, without their links, in one read (20261203200000). A database
+        // before it reads events, as before asking came.
+        const readFrom = (
+          source: 'visible_events' | 'events',
           batch: string[] | null,
           includeAccessDetails: boolean,
         ) =>
@@ -384,8 +384,9 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
                   ? EVENT_COLUMNS
                   : LIST_COLUMNS
             ) as typeof EVENT_COLUMNS;
-            let query = supabase
-              .from(table)
+            let query = (
+              source === 'events' ? supabase.from('events') : supabase.rpc('visible_events')
+            )
               .select(`${columns}, ${EMBEDDED}`)
               .order('start_time')
               .order('id');
@@ -399,21 +400,17 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
                   : query.eq('organization_id', organizationId);
             }
             if (batch) query = query.in('id', batch);
-            return query.range(first, last).abortSignal(signal);
+            // An rpc's rows are typed as one or many; these are many.
+            return query.range(first, last).abortSignal(signal) as PromiseLike<{
+              data: EventRow[] | null;
+              error: Failure | null;
+            }>;
           });
         const readRange = async (batch: string[] | null, includeAccessDetails = Boolean(id)) => {
-          const [guest, asking] = await Promise.all([
-            readTable('events', batch, includeAccessDetails),
-            readTable('events_to_ask', batch, includeAccessDetails),
-          ]);
-          // Without the view (a database before it), the lists are as they were.
-          if (guest.error || asking.error || (asking.data ?? []).length === 0) return guest;
-          return {
-            error: null,
-            data: [...(guest.data ?? []), ...(asking.data ?? [])].sort(
-              (a, b) => a.start_time.localeCompare(b.start_time) || a.id.localeCompare(b.id),
-            ),
-          };
+          const seen = await readFrom('visible_events', batch, includeAccessDetails);
+          return seen.error?.code === 'PGRST202'
+            ? readFrom('events', batch, includeAccessDetails)
+            : seen;
         };
         let events = only
           ? await readInBatches<EventRow>(only, readRange).then((result) => ({
@@ -744,21 +741,17 @@ export async function saveEvent(
 export async function fetchSeriesStarts(seriesId: string): Promise<string[]> {
   try {
     const since = new Date(Date.now() - 35 * 86_400_000).toISOString();
-    // A member who may only ask reads the dates from events_to_ask (20261201160000).
-    const read = (table: 'events' | 'events_to_ask') =>
-      getSupabase()
-        .from(table)
+    // Dates the reader may only ask to join included (20261203200000).
+    const read = (source: 'visible_events' | 'events') =>
+      (source === 'events' ? getSupabase().from('events') : getSupabase().rpc('visible_events'))
         .select('start_time')
         .eq('series_id', seriesId)
         .gte('start_time', since)
         .order('start_time')
         .limit(30) as PromiseLike<{ data: { start_time: string }[] | null; error: Failure | null }>;
-    const [guest, asking] = await Promise.all([read('events'), read('events_to_ask')]);
-    if (guest.error) return [];
-    return [...(guest.data ?? []), ...(asking.error ? [] : (asking.data ?? []))]
-      .map((row) => row.start_time)
-      .sort()
-      .slice(0, 30);
+    let result = await read('visible_events');
+    if (result.error?.code === 'PGRST202') result = await read('events');
+    return result.error ? [] : (result.data ?? []).map((row) => row.start_time);
   } catch {
     return [];
   }

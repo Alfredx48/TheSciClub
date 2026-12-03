@@ -9,7 +9,8 @@
 --
 -- Since 20261201160000 the member outside reads it from events_to_ask, never
 -- from events, and how to join is not in it: no meeting, event or sign-up
--- link, not from its page by link either (section 12).
+-- link, not from its page by link either (section 12). Since 20261203200000
+-- the app reads both through visible_events() (section 13).
 --
 --   psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -f supabase/tests/others-can-ask-to-join.sql
 --
@@ -205,6 +206,43 @@ set local role anon;
 select set_config('request.jwt.claims', '{"role":"anon"}', true) is not null as ok;
 select url is null as no_page, registration_url is null as no_signup
   from public.public_event('eeeeeeee-1128-0000-0000-000000000004');
+reset role;
+
+\echo ''
+\echo '== 13. visible_events() is both in one read, and the rules check once (20261203200000) =='
+insert into public.event_days (event_id, day, starts, ends) values
+  ('eeeeeeee-1128-0000-0000-000000000004', (now() + interval '11 days')::date, '09:00', '10:00');
+set local role authenticated;
+\echo '-- Ned, who may only ask: one row, no links; its day and series read (expect 1 | t | t | t | t, then 1 | 1)'
+select set_config('request.jwt.claims', '{"sub":"bbbbbbbb-1128-0000-0000-0000000000b2","role":"authenticated"}', true) is not null as ok;
+select count(*) as rows, bool_and(meeting_url is null) as no_call, bool_and(url is null) as no_page,
+       bool_and(registration_url is null) as no_signup, bool_and(access_details is null) as no_dial_in
+  from public.visible_events() where id = 'eeeeeeee-1128-0000-0000-000000000004';
+select (select count(*) from public.event_days where event_id = 'eeeeeeee-1128-0000-0000-000000000004') as days,
+       (select count(*) from public.event_series where id = 'eeeeeeee-1128-0000-0000-0000000000e9') as series;
+\echo '-- Mia, a guest: one row, every link (expect 1 | https://example.com/probe-call | https://example.com/probe-page)'
+select set_config('request.jwt.claims', '{"sub":"bbbbbbbb-1128-0000-0000-0000000000b1","role":"authenticated"}', true) is not null as ok;
+select count(*) over () as rows, meeting_url, url from public.visible_events() where id = 'eeeeeeee-1128-0000-0000-000000000004';
+\echo '-- Ed, blocked by its organizer: nothing, not its day or series either (expect 0 | 0 | 0)'
+select set_config('request.jwt.claims', '{"sub":"cccccccc-1128-0000-0000-0000000000c1","role":"authenticated"}', true) is not null as ok;
+select (select count(*) from public.visible_events() where id = 'eeeeeeee-1128-0000-0000-000000000004') as events,
+       (select count(*) from public.event_days where event_id = 'eeeeeeee-1128-0000-0000-000000000004') as days,
+       (select count(*) from public.event_series where id = 'eeeeeeee-1128-0000-0000-0000000000e9') as series;
+\echo '-- switched off: Ned no longer sees it, its day or series (expect 0 | 0 | 0)'
+reset role;
+update public.events set open_to_asks = false where series_id = 'eeeeeeee-1128-0000-0000-0000000000e9';
+set local role authenticated;
+select set_config('request.jwt.claims', '{"sub":"bbbbbbbb-1128-0000-0000-0000000000b2","role":"authenticated"}', true) is not null as ok;
+select (select count(*) from public.visible_events() where id = 'eeeeeeee-1128-0000-0000-000000000004') as events,
+       (select count(*) from public.event_days where event_id = 'eeeeeeee-1128-0000-0000-000000000004') as days,
+       (select count(*) from public.event_series where id = 'eeeeeeee-1128-0000-0000-0000000000e9') as series;
+\echo '-- signed out (expect ERROR: permission denied for function visible_events)'
+reset role;
+set local role anon;
+select set_config('request.jwt.claims', '{"role":"anon"}', true) is not null as ok;
+savepoint s13;
+select count(*) from public.visible_events();
+rollback to savepoint s13;
 reset role;
 
 rollback;
