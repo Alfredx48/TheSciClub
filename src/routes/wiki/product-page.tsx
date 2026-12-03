@@ -1,6 +1,7 @@
 import { ExternalLink, History, Pencil } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { useAccount } from '@/lib/account';
 import {
   type EquipmentRow,
   type EquipmentTextField,
@@ -10,11 +11,14 @@ import {
   missingFields,
   siteName,
   sourceLinks,
-  useCanEditEquipment,
   useEquipment,
   useEquipmentIndex,
+  useEquipmentRole,
+  useMySuggestions,
+  withdrawSuggestion,
 } from '@/lib/equipment';
 import { usePhotoUrl } from '@/lib/photos';
+import { cn } from '@/lib/utils';
 import { EventDescription } from '@/routes/events/rich-text';
 import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
 
@@ -31,7 +35,10 @@ export default function EquipmentProductPage() {
   const { value, loading, error } = useEquipment(id);
   // The group's kinds, for the breadcrumb's menu: the same read as the lists.
   const index = useEquipmentIndex();
-  const canEdit = useCanEditEquipment();
+  const role = useEquipmentRole();
+  const canEdit = role === 'editor';
+  const account = useAccount();
+  const memberId = account.status === 'member' ? account.userId : null;
   const picture = usePhotoUrl(value?.row.photo_path);
 
   if (loading && !value) {
@@ -93,7 +100,10 @@ export default function EquipmentProductPage() {
           </p>
         ) : null}
 
-        {canEdit ? (
+        {/* Edit for every member, as on any wiki (the owner, 2026-12-03): an
+            editor's saves, anybody else's is a suggestion an editor reads
+            first. History is the editors'. */}
+        {role !== null ? (
           <div className="mt-3 flex flex-wrap gap-2">
             <Link
               to={`/chat/wiki/${row.id}/edit`}
@@ -102,15 +112,19 @@ export default function EquipmentProductPage() {
               <Pencil aria-hidden="true" className="h-4 w-4" />
               Edit
             </Link>
-            <Link
-              to={`/chat/wiki/${row.id}/history`}
-              className="flex min-h-[40px] items-center gap-1.5 rounded-full bg-tint px-4 font-bold font-head text-[0.875rem] text-ink2 transition-colors hover:bg-line"
-            >
-              <History aria-hidden="true" className="h-4 w-4" />
-              History
-            </Link>
+            {canEdit ? (
+              <Link
+                to={`/chat/wiki/${row.id}/history`}
+                className="flex min-h-[40px] items-center gap-1.5 rounded-full bg-tint px-4 font-bold font-head text-[0.875rem] text-ink2 transition-colors hover:bg-line"
+              >
+                <History aria-hidden="true" className="h-4 w-4" />
+                History
+              </Link>
+            ) : null}
           </div>
         ) : null}
+
+        <MySuggestions equipmentId={row.id} memberId={memberId} />
 
         <div className="mt-4 overflow-hidden rounded-[14px] border border-line bg-paper">
           {picture ? (
@@ -187,7 +201,7 @@ export default function EquipmentProductPage() {
               Not known yet
             </h2>
             <p className="mt-1 text-[0.8125rem]">{missing.join(' · ')}</p>
-            {canEdit ? (
+            {role !== null ? (
               <Link
                 to={`/chat/wiki/${row.id}/edit`}
                 className="mt-1.5 inline-block font-semibold text-[0.8125rem] underline"
@@ -222,6 +236,78 @@ export default function EquipmentProductPage() {
           or a dealer before you buy.
         </p>
       </article>
+    </div>
+  );
+}
+
+/**
+ * What became of the viewer's own suggestions for this product: waiting (and
+ * a way to take it back), added, or not added with the editor's words. Only
+ * the viewer sees theirs; the editors' list is /chat/wiki/suggestions.
+ */
+function MySuggestions({
+  equipmentId,
+  memberId,
+}: {
+  equipmentId: string;
+  memberId: string | null;
+}) {
+  const mine = useMySuggestions(equipmentId, memberId);
+  const [busy, setBusy] = useState(false);
+  const shown = (mine.value ?? []).filter(
+    // A decided one says so for a fortnight, then makes way.
+    (s) =>
+      s.status === 'waiting' || Date.now() - Date.parse(s.decidedAt ?? s.createdAt) < 14 * 864e5,
+  );
+  if (shown.length === 0) return null;
+  return (
+    <div className="mt-3 space-y-2">
+      {shown.map((s) => {
+        const fields = Object.keys(s.fields)
+          .map((f) => (FIELD_LABELS[f] ?? f).toLowerCase())
+          .join(', ');
+        return (
+          <div
+            key={s.id}
+            role="status"
+            className={cn(
+              'rounded-[12px] px-3.5 py-2.5 text-[0.8125rem]',
+              s.status === 'approved'
+                ? 'bg-[#E7F4EC] text-[#1D4D2E]'
+                : s.status === 'declined'
+                  ? 'bg-tint text-ink2'
+                  : 'bg-[#FFF7DF] text-[#4A3B0B]',
+            )}
+          >
+            {s.status === 'waiting' ? (
+              <>
+                Your suggestion ({fields}) is waiting for an administrator, org admin or mentor.{' '}
+                <button
+                  type="button"
+                  disabled={busy}
+                  onClick={() => {
+                    setBusy(true);
+                    void withdrawSuggestion(s.id).then(() => {
+                      setBusy(false);
+                      mine.reload();
+                    });
+                  }}
+                  className="font-semibold underline disabled:opacity-60"
+                >
+                  Take it back
+                </button>
+              </>
+            ) : s.status === 'approved' ? (
+              <>Thank you: your suggestion ({fields}) is on the page.</>
+            ) : (
+              <>
+                Your suggestion ({fields}) was not added
+                {s.decisionNote ? `: "${s.decisionNote}"` : '.'}
+              </>
+            )}
+          </div>
+        );
+      })}
     </div>
   );
 }

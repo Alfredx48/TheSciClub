@@ -126,4 +126,65 @@ select set_config('request.jwt.claims',
 select public.can_edit_equipment() as mentor_edits,
        public.equipment_save('EQ-134', '{"notes":"Probe note"}') as saved;
 
+-- ---------------------------------------------- suggestions (20261203230000)
+\echo ''
+\echo '== 14. a member suggests a change; only what differs is kept (expect {summary}) =='
+select set_config('request.jwt.claims',
+  '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+select public.equipment_suggest('EQ-135',
+  jsonb_build_object('summary', 'Probe summary', 'model', (select model from public.equipment where id = 'EQ-135')),
+  'From the maker''s brochure') is not null as ok;
+select array(select jsonb_object_keys(fields)) as kept
+  from public.equipment_suggestions where suggested_by = 'aaaaaaaa-1201-0000-0000-00000000000a';
+
+\echo ''
+\echo '== 15. nor the picture, nor hiding, nor nothing (expect three ERRORs) =='
+savepoint s15a; select public.equipment_suggest('EQ-135', '{"hidden":true}'); rollback to savepoint s15a;
+savepoint s15b; select public.equipment_suggest('EQ-135', '{"photo_path":null}'); rollback to savepoint s15b;
+savepoint s15c;
+select public.equipment_suggest('EQ-135',
+  jsonb_build_object('summary', (select summary from public.equipment where id = 'EQ-135')));
+rollback to savepoint s15c;
+
+\echo ''
+\echo '== 16. the member cannot decide it, nor see the waiting list (expect ERROR, then 0) =='
+savepoint s16;
+select public.equipment_decide((select id from public.equipment_suggestions
+  where suggested_by = 'aaaaaaaa-1201-0000-0000-00000000000a' limit 1), true);
+rollback to savepoint s16;
+select count(*) as waiting_seen from public.equipment_suggestions_waiting();
+
+\echo ''
+\echo '== 17. a mentor approves: saved as theirs, History names Ana (expect Probe summary | Ana (a member) | approved) =='
+select set_config('request.jwt.claims',
+  '{"sub":"eeeeeeee-1201-0000-0000-00000000000e","role":"authenticated"}', true) is not null as ok;
+select public.equipment_decide((select id from public.equipment_suggestions_waiting() limit 1), true, 'Thanks');
+select (select summary from public.equipment where id = 'EQ-135') as summary,
+       (select h.suggester_name from public.equipment_history('EQ-135') h limit 1) as suggested_by,
+       (select status from public.equipment_suggestions
+         where suggested_by = 'aaaaaaaa-1201-0000-0000-00000000000a' limit 1) as status;
+
+\echo ''
+\echo '== 18. a mentor Ana blocked does not see her next one; an administrator does (expect 0 | 1) =='
+reset role;
+insert into public.member_blocks (blocker_id, blocked_id) values
+  ('aaaaaaaa-1201-0000-0000-00000000000a', 'eeeeeeee-1201-0000-0000-00000000000e');
+set local role authenticated;
+select set_config('request.jwt.claims',
+  '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+select public.equipment_suggest('EQ-136', '{"notes":"Probe 2"}') is not null as ok;
+select set_config('request.jwt.claims',
+  '{"sub":"eeeeeeee-1201-0000-0000-00000000000e","role":"authenticated"}', true) is not null as ok;
+select count(*) as mentor_sees from public.equipment_suggestions_waiting();
+select set_config('request.jwt.claims',
+  '{"sub":"cccccccc-1201-0000-0000-00000000000c","role":"authenticated"}', true) is not null as ok;
+select count(*) as admin_sees from public.equipment_suggestions_waiting();
+
+\echo ''
+\echo '== 19. declined, Ana reads the word (expect declined | Already listed) =='
+select public.equipment_decide((select id from public.equipment_suggestions_waiting() limit 1), false, 'Already listed');
+select set_config('request.jwt.claims',
+  '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+select status, decision_note from public.equipment_suggestions where equipment_id = 'EQ-136';
+
 rollback;

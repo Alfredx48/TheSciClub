@@ -5,6 +5,7 @@ import {
   groupSlug,
   useCanEditEquipment,
   useEquipmentIndex,
+  useWaitingSuggestions,
 } from '@/lib/equipment';
 import { WikiCard } from '@/routes/wiki/cards';
 
@@ -17,6 +18,9 @@ import { WikiCard } from '@/routes/wiki/cards';
 export function EquipmentIndex() {
   const { value, loading, error } = useEquipmentIndex();
   const canEdit = useCanEditEquipment();
+  // Editors see how many members' suggestions are waiting (20261203230000).
+  const waiting = useWaitingSuggestions(canEdit);
+  const waitingCount = waiting.value?.length ?? 0;
 
   return (
     <div>
@@ -25,8 +29,21 @@ export function EquipmentIndex() {
       </h2>
       <p className="mt-1 text-[0.78125rem] text-grey leading-[1.45]">
         Adaptive sports equipment: what it is, what it costs and who it suits, from the makers' and
-        sellers' own pages. Kept up to date by the club's administrators, org admins and mentors.
+        sellers' own pages. Kept up to date by the club's administrators, org admins and mentors,
+        and any member can suggest a change.
       </p>
+
+      {canEdit && waitingCount > 0 ? (
+        <Link
+          to="/chat/wiki/suggestions"
+          className="mt-3 flex min-h-[44px] items-center justify-between rounded-[13px] border border-[#E9D79A] bg-[#FFF7DF] px-3.5 font-bold font-head text-[0.875rem] text-[#4A3B0B] hover:bg-[#FFF0C7]"
+        >
+          <span>Suggested changes waiting</span>
+          <span className="rounded-full bg-[#4A3B0B] px-2 py-0.5 text-[0.75rem] text-white">
+            {waitingCount}
+          </span>
+        </Link>
+      ) : null}
 
       {loading && !value ? (
         <LoadingCards label="Loading the wiki…" count={2} height={84} className="mt-3" />

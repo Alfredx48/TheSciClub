@@ -66,6 +66,7 @@ const ThreadPage = lazy(() => import('@/routes/chat/thread-page'));
 const EquipmentCategoryPage = lazy(() => import('@/routes/wiki/category-page'));
 const EquipmentEditPage = lazy(() => import('@/routes/wiki/edit-page'));
 const EquipmentGroupPage = lazy(() => import('@/routes/wiki/group-page'));
+const EquipmentSuggestionsPage = lazy(() => import('@/routes/wiki/suggestions-page'));
 const EquipmentHistoryPage = lazy(() => import('@/routes/wiki/history-page'));
 const EquipmentProductPage = lazy(() => import('@/routes/wiki/product-page'));
 const TopicPage = lazy(() => import('@/routes/chat/topic-page'));
@@ -362,6 +363,7 @@ function ShellContent() {
             Under /chat so Chat stays lit and back goes there. /new and /c/ sit
             above :id; a product id is always EQ-<number>. */}
             <Route path="/chat/wiki/new" element={<EquipmentEditPage />} />
+            <Route path="/chat/wiki/suggestions" element={<EquipmentSuggestionsPage />} />
             <Route path="/chat/wiki/g/:group" element={<EquipmentGroupPage />} />
             <Route path="/chat/wiki/c/:categoryId" element={<EquipmentCategoryPage />} />
             <Route path="/chat/wiki/:id" element={<EquipmentProductPage />} />

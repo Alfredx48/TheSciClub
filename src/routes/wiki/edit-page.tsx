@@ -6,6 +6,7 @@ import {
   type EquipmentRow,
   FIELD_LABELS,
   saveEquipment,
+  suggestEquipment,
   useEquipment,
   useEquipmentIndex,
   useEquipmentRole,
@@ -104,10 +105,13 @@ export default function EquipmentEditPage() {
   const index = useEquipmentIndex();
   const role = useEquipmentRole();
 
-  if (role === 'member') {
+  // Any other member edits too, as a suggestion (20261203230000), but adds
+  // nothing: a new product is an editor's.
+  if (role === 'member' && adding) {
     return (
       <p className="px-6 py-10 text-center text-[0.875rem] text-ink2">
-        Only the club's administrators, org admins and mentors can change the wiki.
+        Only the club's administrators, org admins and mentors add products. You can suggest a
+        change to any product that is here.
       </p>
     );
   }
@@ -135,6 +139,7 @@ export default function EquipmentEditPage() {
       row={product.value?.row ?? null}
       categories={index.value?.categories ?? []}
       startCategory={params.get('category')}
+      suggest={role === 'member'}
     />
   );
 }
@@ -143,14 +148,19 @@ function EditForm({
   row,
   categories,
   startCategory,
+  suggest,
 }: {
   row: EquipmentRow | null;
   categories: { id: string; name: string; groupName: string }[];
   startCategory: string | null;
+  /** A member who is not an editor: Save sends a suggestion, and the
+      category, the picture and hiding are not offered. */
+  suggest: boolean;
 }) {
   const navigate = useNavigate();
   const [start] = useState(() => draftOf(row, startCategory));
   const [draft, setDraft] = useState<Draft>(start);
+  const [note, setNote] = useState('');
   const [photoPath, setPhotoPath] = useState<string | null>(row?.photo_path ?? null);
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -179,6 +189,17 @@ function EditForm({
     }
     setSaving(true);
     setProblem(null);
+    if (suggest && row) {
+      // The product page then says it is waiting (useMySuggestions).
+      const sent = await suggestEquipment(row.id, changes, note);
+      setSaving(false);
+      if (!sent.ok) {
+        setProblem(sent.error);
+        return;
+      }
+      void navigate(`/chat/wiki/${row.id}`, { replace: true });
+      return;
+    }
     const result = await saveEquipment(row?.id ?? null, changes);
     setSaving(false);
     if (!result.ok) {
@@ -213,35 +234,43 @@ function EditForm({
         }}
       >
         <h1 className="font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">
-          {row ? `Edit ${row.model}` : 'Add a product'}
+          {row
+            ? suggest
+              ? `Suggest a change to ${row.model}`
+              : `Edit ${row.model}`
+            : 'Add a product'}
         </h1>
         <p className="mt-1 text-[0.8125rem] text-grey leading-snug">
-          {row
-            ? `${row.id}. Every change is kept: the history can put back any earlier version.`
-            : 'It gets the next number after the last one. Add a picture once it is saved.'}
+          {suggest
+            ? 'Change whatever you know is wrong or missing. An administrator, org admin or mentor looks at it before it shows, and this page will say what happened.'
+            : row
+              ? `${row.id}. Every change is kept: the history can put back any earlier version.`
+              : 'It gets the next number after the last one. Add a picture once it is saved.'}
         </p>
 
-        <Group title="Category">
-          <label className="block">
-            <span className="mb-1 block font-semibold text-[0.8125rem] text-ink2">
-              Category <span className="text-grey">(required)</span>
-            </span>
-            <select
-              value={String(draft.category_id)}
-              onChange={(e) => {
-                set('category_id', e.target.value);
-              }}
-              className={INPUT}
-            >
-              <option value="">Choose one…</option>
-              {categories.map((c) => (
-                <option key={c.id} value={c.id}>
-                  {c.groupName}: {c.name}
-                </option>
-              ))}
-            </select>
-          </label>
-        </Group>
+        {suggest ? null : (
+          <Group title="Category">
+            <label className="block">
+              <span className="mb-1 block font-semibold text-[0.8125rem] text-ink2">
+                Category <span className="text-grey">(required)</span>
+              </span>
+              <select
+                value={String(draft.category_id)}
+                onChange={(e) => {
+                  set('category_id', e.target.value);
+                }}
+                className={INPUT}
+              >
+                <option value="">Choose one…</option>
+                {categories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.groupName}: {c.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </Group>
+        )}
 
         {GROUPS.map((group) => (
           <Group key={group.title} title={group.title} hint={group.hint}>
@@ -284,7 +313,25 @@ function EditForm({
           />
         </Group>
 
-        {row ? (
+        {suggest ? (
+          <Group
+            title="Where this comes from"
+            hint="Optional: how you know, or a link to the maker's page. Only the editors read it."
+          >
+            <textarea
+              aria-label="Where this comes from"
+              value={note}
+              maxLength={500}
+              onChange={(e) => {
+                setNote(e.target.value);
+              }}
+              rows={3}
+              className={`${INPUT} py-2.5`}
+            />
+          </Group>
+        ) : null}
+
+        {row && !suggest ? (
           <Group
             title="Picture"
             hint="Kept by the club, so a reader's phone never contacts the maker's site."
@@ -345,7 +392,7 @@ function EditForm({
           </Group>
         ) : null}
 
-        {row ? (
+        {row && !suggest ? (
           <Group title="Shown to members">
             <label className="flex min-h-[44px] items-center gap-3 text-[0.9375rem] text-ink">
               <input
@@ -373,7 +420,15 @@ function EditForm({
             disabled={saving || uploading}
             className="min-h-[48px] rounded-full bg-action px-6 font-bold font-head text-[0.9375rem] text-white hover:bg-action-hi disabled:opacity-60"
           >
-            {saving ? 'Saving…' : row ? 'Save changes' : 'Add product'}
+            {saving
+              ? suggest
+                ? 'Sending…'
+                : 'Saving…'
+              : suggest
+                ? 'Suggest this change'
+                : row
+                  ? 'Save changes'
+                  : 'Add product'}
           </button>
           <Link
             to={row ? `/chat/wiki/${row.id}` : '/chat?segment=wiki'}

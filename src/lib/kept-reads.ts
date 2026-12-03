@@ -117,6 +117,7 @@ const QUIET_RPCS = new Set([
   'i_can_connect',
   'equipment_history',
   'can_edit_equipment',
+  'equipment_suggestions_waiting',
 ]);
 
 /** Reads by their names: my_*, map_*, and chat's and events' readers. */

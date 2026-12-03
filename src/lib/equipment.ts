@@ -486,6 +486,8 @@ export interface EquipmentVersion {
   editedAt: string;
   restoredFrom: string | null;
   editorName: string | null;
+  /** Whose suggestion it was, when an editor approved one. */
+  suggesterName: string | null;
 }
 
 interface HistoryRow {
@@ -496,6 +498,7 @@ interface HistoryRow {
   restored_from: string | null;
   editor_id: string | null;
   editor_name: string;
+  suggester_name: string | null;
 }
 
 /** Every change to a product, newest first. Editors only; others get nothing. */
@@ -519,6 +522,7 @@ export function useEquipmentHistory(id: string | undefined): Loaded<EquipmentVer
             editedAt: row.edited_at,
             restoredFrom: row.restored_from,
             editorName: row.editor_id ? row.editor_name : null,
+            suggesterName: row.suggester_name,
           })),
         };
       } catch (e) {
@@ -568,6 +572,207 @@ export async function restoreEquipment(
   } catch (e) {
     return { ok: false, error: describeThrown(e, refusal) };
   }
+}
+
+// ---------------------------------------------------------------------------
+// Suggestions (20261203230000): a member who is not an editor suggests a
+// change; an editor approves or declines it.
+// ---------------------------------------------------------------------------
+
+/** The fields a member's suggestion may change: not the category, the picture or hiding. */
+export const SUGGESTABLE_FIELDS = new Set<string>([
+  'manufacturer',
+  'model',
+  'summary',
+  ...EQUIPMENT_TEXT_FIELDS.filter((f) => !['photo_alt', 'photo_found_at'].includes(f)),
+  'price_usd',
+  'prices_checked_on',
+]);
+
+export type SuggestionStatus = 'waiting' | 'approved' | 'declined' | 'withdrawn';
+
+/** One of the viewer's own suggestions, as they see it. */
+export interface MySuggestion {
+  id: string;
+  equipmentId: string;
+  fields: Record<string, unknown>;
+  status: SuggestionStatus;
+  decisionNote: string;
+  createdAt: string;
+  decidedAt: string | null;
+}
+
+/** A suggestion waiting for an editor, with the product as it is now. */
+export interface WaitingSuggestion {
+  id: string;
+  equipmentId: string;
+  manufacturer: string;
+  model: string;
+  fields: Record<string, unknown>;
+  before: Record<string, unknown>;
+  nowIs: Record<string, unknown>;
+  note: string;
+  suggesterName: string;
+  createdAt: string;
+}
+
+/** A member suggests a change. Sends only suggestable fields. */
+export async function suggestEquipment(
+  id: string,
+  changes: Record<string, unknown>,
+  note: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const fields = Object.fromEntries(
+    Object.entries(changes).filter(([key]) => SUGGESTABLE_FIELDS.has(key)),
+  );
+  const refusal = { attempt: 'Your suggestion was not sent.', missing: 'That product is gone.' };
+  try {
+    const { error } = await getSupabase().rpc('equipment_suggest', {
+      p_id: id,
+      p_fields: fields,
+      p_note: note,
+    });
+    return error ? { ok: false, error: describeError(error, refusal) } : { ok: true };
+  } catch (e) {
+    return { ok: false, error: describeThrown(e, refusal) };
+  }
+}
+
+/** The viewer takes back a suggestion still waiting. */
+export async function withdrawSuggestion(
+  id: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const refusal = { attempt: 'It was not taken back.' };
+  try {
+    const { error } = await getSupabase().rpc('equipment_withdraw', { p_suggestion: id });
+    return error ? { ok: false, error: describeError(error, refusal) } : { ok: true };
+  } catch (e) {
+    return { ok: false, error: describeThrown(e, refusal) };
+  }
+}
+
+/** An editor approves (saves it) or declines a suggestion. */
+export async function decideSuggestion(
+  id: string,
+  approve: boolean,
+  note: string,
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  const refusal = { attempt: 'Nothing was decided.' };
+  try {
+    const { error } = await getSupabase().rpc('equipment_decide', {
+      p_suggestion: id,
+      p_approve: approve,
+      p_note: note,
+    });
+    return error ? { ok: false, error: describeError(error, refusal) } : { ok: true };
+  } catch (e) {
+    return { ok: false, error: describeThrown(e, refusal) };
+  }
+}
+
+interface MySuggestionRow {
+  id: string;
+  equipment_id: string;
+  fields: Record<string, unknown>;
+  status: SuggestionStatus;
+  decision_note: string;
+  created_at: string;
+  decided_at: string | null;
+}
+
+/** The viewer's own suggestions for one product, newest first. */
+export function useMySuggestions(
+  equipmentId: string | undefined,
+  memberId: string | null,
+): Loaded<MySuggestion[]> {
+  return useRead(
+    async () => {
+      try {
+        if (!equipmentId || !memberId) return { ok: true, value: [] };
+        const { data, error } = (await getSupabase()
+          .from('equipment_suggestions')
+          .select('id, equipment_id, fields, status, decision_note, created_at, decided_at')
+          .eq('equipment_id', equipmentId)
+          .eq('suggested_by', memberId)
+          .neq('status', 'withdrawn')
+          .order('created_at', { ascending: false })
+          .limit(5)) as { data: MySuggestionRow[] | null; error: Failure | null };
+        if (error)
+          return { ok: false, error: describeError(error, 'Could not load your suggestions.') };
+        return {
+          ok: true,
+          value: (data ?? []).map((row) => ({
+            id: row.id,
+            equipmentId: row.equipment_id,
+            fields: row.fields,
+            status: row.status,
+            decisionNote: row.decision_note,
+            createdAt: row.created_at,
+            decidedAt: row.decided_at,
+          })),
+        };
+      } catch (e) {
+        return { ok: false, error: describeThrown(e, 'Could not load your suggestions.') };
+      }
+    },
+    `mine:${equipmentId ?? ''}:${memberId ?? ''}`,
+  );
+}
+
+interface WaitingRow {
+  id: string;
+  equipment_id: string;
+  manufacturer: string;
+  model: string;
+  fields: Record<string, unknown>;
+  before: Record<string, unknown>;
+  now_is: Record<string, unknown> | null;
+  note: string;
+  suggester_name: string;
+  created_at: string;
+}
+
+/** Every suggestion waiting for an editor, oldest first. Empty for anybody else. */
+export function useWaitingSuggestions(enabled: boolean): Loaded<WaitingSuggestion[]> {
+  return useRead(
+    async () => {
+      try {
+        if (!enabled) return { ok: true, value: [] };
+        const { data, error } = (await getSupabase().rpc('equipment_suggestions_waiting')) as {
+          data: WaitingRow[] | null;
+          error: Failure | null;
+        };
+        if (error)
+          return { ok: false, error: describeError(error, 'Could not load the suggestions.') };
+        return {
+          ok: true,
+          value: (data ?? []).map((row) => ({
+            id: row.id,
+            equipmentId: row.equipment_id,
+            manufacturer: row.manufacturer,
+            model: row.model,
+            fields: row.fields,
+            before: row.before,
+            nowIs: row.now_is ?? {},
+            note: row.note,
+            suggesterName: row.suggester_name,
+            createdAt: row.created_at,
+          })),
+        };
+      } catch (e) {
+        return { ok: false, error: describeThrown(e, 'Could not load the suggestions.') };
+      }
+    },
+    `waiting:${enabled ? 'yes' : 'no'}`,
+  );
+}
+
+/** A field's value as words, for a suggestion or a version: "(empty)" for nothing. */
+export function fieldText(value: unknown): string {
+  if (typeof value === 'string') return value.trim() === '' ? '(empty)' : value;
+  if (typeof value === 'number') return String(value);
+  if (typeof value === 'boolean') return value ? 'yes' : 'no';
+  return '(empty)';
 }
 
 /**

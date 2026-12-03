@@ -104,6 +104,9 @@ export default function EquipmentHistoryPage() {
                   </span>
                 </p>
                 <p className="mt-1 text-[0.9375rem] text-ink">{describe(version)}</p>
+                {version.suggesterName ? (
+                  <p className="text-[0.8125rem] text-grey">Suggested by {version.suggesterName}</p>
+                ) : null}
                 {version.before ? (
                   <details className="mt-1.5">
                     <summary className="cursor-pointer font-semibold text-[0.8125rem] text-emphasis">
