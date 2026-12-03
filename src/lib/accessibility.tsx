@@ -20,13 +20,14 @@ import {
  * and a head pointer on a desktop, and it applies before any session exists (events are public).
  */
 
-export const TEXT_SIZES = ['normal', 'large', 'larger'] as const;
+export const TEXT_SIZES = ['normal', 'large', 'larger', 'largest'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
 
 export const TEXT_SIZE_LABELS: Record<TextSize, string> = {
   normal: 'Normal',
   large: 'Large',
   larger: 'Larger',
+  largest: 'Largest',
 };
 
 /** Light or dark; "system" is the default. Colours are in src/index.css, under "dark". */
@@ -57,6 +58,7 @@ export const TEXT_SIZE_SCALE: Record<TextSize, number> = {
   normal: 1,
   large: 1.15,
   larger: 1.35,
+  largest: 1.6,
 };
 
 export interface AccessibilityPreferences {
