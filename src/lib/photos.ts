@@ -1,8 +1,10 @@
 import {
   type SignedBucket,
   thumbPath,
+  tinyPath,
   useAttachmentUrls,
   useSmallCopies,
+  useTinyCopies,
 } from '@/lib/chat/attachments';
 import { prepareThumb } from '@/lib/image';
 import { getSupabase } from '@/lib/supabase';
@@ -20,7 +22,14 @@ import { getSupabase } from '@/lib/supabase';
  */
 export const PHOTOS_BUCKET: SignedBucket = 'photos';
 
-export { thumbPath };
+/**
+ * The long edge of the tiny copy of a face (2026-12-02), drawn where a face is a tile beside a
+ * name: 24 to 44px, in every list, post and bubble. A 3x screen fills a 40px square from its
+ * 120px short edge, in about a fifth of the small copy’s bytes.
+ */
+export const TINY_EDGE = 160;
+
+export { thumbPath, tinyPath };
 
 /**
  * Upload a fitted photograph and, beside it, its small copy (2026-10-22).
@@ -28,12 +37,17 @@ export { thumbPath };
  */
 export async function uploadPhoto(path: string, photo: Blob) {
   const storage = getSupabase().storage.from(PHOTOS_BUCKET);
-  const thumb = await prepareThumb(photo);
+  const [thumb, tiny] = await Promise.all([prepareThumb(photo), prepareThumb(photo, TINY_EDGE)]);
   const [upload] = await Promise.all([
     storage.upload(path, photo, { upsert: true, contentType: photo.type }),
     thumb
       ? storage
           .upload(thumbPath(path), thumb, { upsert: true, contentType: thumb.type })
+          .catch(() => null)
+      : null,
+    tiny
+      ? storage
+          .upload(tinyPath(path), tiny, { upsert: true, contentType: tiny.type })
           .catch(() => null)
       : null,
   ]);
@@ -45,7 +59,8 @@ export async function uploadPhoto(path: string, photo: Blob) {
  * itself once storage says there is no copy (one uploaded before copies were
  * made). Both are signed in the one request.
  */
-export type PhotoSize = 'full' | 'thumb';
+/** `tiny` where a face is a tile beside a name: the tiny copy, or the small one until it is made. */
+export type PhotoSize = 'full' | 'thumb' | 'tiny';
 
 /** Signed URLs for the photographs and logos given, keyed by path. */
 export function usePhotoUrls(
@@ -54,8 +69,9 @@ export function usePhotoUrls(
 ): Map<string, string> {
   const given = paths.filter((path): path is string => Boolean(path));
   const copies = useSmallCopies(size === 'thumb' ? given : [], PHOTOS_BUCKET);
-  const urls = useAttachmentUrls(size === 'thumb' ? [] : given, PHOTOS_BUCKET);
-  return size === 'thumb' ? copies.small : urls;
+  const tiny = useTinyCopies(size === 'tiny' ? given : [], PHOTOS_BUCKET);
+  const urls = useAttachmentUrls(size === 'full' ? given : [], PHOTOS_BUCKET);
+  return size === 'thumb' ? copies.small : size === 'tiny' ? tiny : urls;
 }
 
 /**

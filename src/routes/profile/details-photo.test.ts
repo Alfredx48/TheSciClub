@@ -58,12 +58,17 @@ describe('savePhoto', () => {
     const file = new File(['x'], 'me.png', { type: 'image/png' });
     const first = await savePhoto('u1', file);
     const second = await savePhoto('u1', file);
-    // Each photograph with its small copy beside it.
-    const photos = db.uploads.filter((path) => !path.includes('.thumb.'));
+    // Each photograph with its small and its tiny copy beside it.
+    const photos = db.uploads.filter(
+      (path) => !path.includes('.thumb.') && !path.includes('.tiny.'),
+    );
     expect(photos).toHaveLength(2);
     for (const path of photos) expect(path).toMatch(/^u1\/profile-[0-9a-f]{8}\.webp$/);
     expect(db.uploads.filter((path) => path.includes('.thumb.'))).toEqual(
       photos.map((path) => path.replace('.webp', '.thumb.webp')),
+    );
+    expect(db.uploads.filter((path) => path.includes('.tiny.'))).toEqual(
+      photos.map((path) => path.replace('.webp', '.tiny.webp')),
     );
     expect(photos[0]).not.toBe(photos[1]);
     expect(first).toEqual({ ok: true, path: photos[0] });

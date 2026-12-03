@@ -36,6 +36,8 @@ export function PersonCard({ member, linkState }: { member: BrowseMember; linkSt
             photoAlt={member.photoAlt}
             // In em off its own initials, so the tile grows with the text size.
             className="h-[2.75em] w-[2.75em] rounded-[0.85em] text-[1.1875rem]"
+            // 52px and up: past what the tiny copy fills on a 3x screen.
+            photoSize="thumb"
           />
         </span>
         <span className="min-w-0 flex-1">

@@ -220,9 +220,17 @@ export function thumbPath(path: string): string {
     : `${path}.thumb`;
 }
 
+/** A face’s tiny copy, beside its small one (`u1/profile-1a2b.tiny.webp`). */
+export function tinyPath(path: string): string {
+  const dot = path.lastIndexOf('.');
+  return dot > path.lastIndexOf('/')
+    ? `${path.slice(0, dot)}.tiny${path.slice(dot)}`
+    : `${path}.tiny`;
+}
+
 /** Small copies storage refused (not made yet); not asked for again while the page lives. */
 const missingCopies = new Set<string>();
-const isCopy = (path: string) => path.includes('.thumb.');
+const isCopy = (path: string) => path.includes('.thumb.') || path.includes('.tiny.');
 /** Photographs storage refused, each counted as broken once (a changed photo). */
 const refusedPhotos = new Set<string>();
 
@@ -412,4 +420,33 @@ export function useSmallCopies(
     if (url) small.set(path, url);
   }
   return { small, full };
+}
+
+/**
+ * Each photograph’s tiny copy, for a face drawn as a tile. The tiny and the small copy are
+ * signed in one request; a photograph with no tiny copy yet (uploaded before 2026-12-02 and
+ * not remade) is drawn from its small one, and one with neither from the photograph, which is
+ * signed only then.
+ */
+export function useTinyCopies(
+  paths: readonly string[],
+  bucket: SignedBucket = CHAT_BUCKET,
+): Map<string, string> {
+  const copies = useAttachmentUrls(
+    paths.flatMap((path) => [tinyPath(path), thumbPath(path)]),
+    bucket,
+  );
+  const neither = paths.filter(
+    (path) => copyMissing(bucket, tinyPath(path)) && copyMissing(bucket, thumbPath(path)),
+  );
+  const photographs = useAttachmentUrls(neither, bucket);
+  const tiny = new Map<string, string>();
+  for (const path of paths) {
+    const url =
+      copies.get(tinyPath(path)) ??
+      (copyMissing(bucket, tinyPath(path)) ? copies.get(thumbPath(path)) : undefined) ??
+      photographs.get(path);
+    if (url) tiny.set(path, url);
+  }
+  return tiny;
 }
