@@ -152,7 +152,7 @@ export function MentorSheet({
           tabIndex={-1}
           className="font-bold font-head text-lg outline-none"
         >
-          {displayName} is a mentor for
+          Make {displayName} a mentor for
         </h2>
         <ul className="mt-2">
           {actions.map((action) => (

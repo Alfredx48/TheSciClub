@@ -593,7 +593,7 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
                       setChoosingMentor(true);
                     }}
                   >
-                    Mentor for which organization…
+                    Make {member.displayName} a mentor…
                   </button>
                 ) : (
                   mentoring.actions.map((action) => (
