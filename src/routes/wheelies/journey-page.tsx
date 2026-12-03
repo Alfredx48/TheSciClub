@@ -125,8 +125,9 @@ function Journey({
             How Wheelie points work
           </h2>
           <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
-            Members earn Wheelie points for taking part in the club: going to events, asking and
-            answering questions, posting, reacting and filling in their profile.
+            {own
+              ? 'You earn Wheelie points for taking part in the club: going to events, asking and answering questions, posting, reacting and filling in your profile.'
+              : 'Members earn Wheelie points for taking part in the club: going to events, asking and answering questions, posting, reacting and filling in their profile.'}
           </p>
           <p className="mt-1.5 text-[0.8125rem] text-ink2 leading-[1.5]">
             Points fill the {SPOKES} spokes of the wheel one at a time. When all are filled, the
@@ -134,7 +135,7 @@ function Journey({
           </p>
           <Link
             to="/wheelie-points"
-            className="inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
+            className="-mb-2.5 inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
           >
             More about Wheelie points
           </Link>
@@ -144,7 +145,7 @@ function Journey({
       <p className="mt-4 text-[0.8125rem] text-ink2 leading-[1.5]">
         {/* History first on the reader's own, now that the page is called History (the owner, 2026-12-03). */}
         {own
-          ? 'Look back on your posts and the events you went to. Tap a row to see them and the points each earned.'
+          ? 'Look back on what you’ve done in the club: posts, events, answers and more. Tap a row to see them and the points each earned.'
           : `Tap a row to see where ${first ?? 'their'}’s points came from.`}
       </p>
 
@@ -455,15 +456,22 @@ function Row({ row, searching }: { row: RowData; searching: boolean }) {
       >
         <span className="min-w-0 flex-1">
           <span className="block font-semibold text-[0.90625rem]">{row.label}</span>
-          {row.detail ? (
+          {/* While searching, what it found rather than the row's totals. */}
+          {searching ? (
+            <span className="block text-[0.75rem] text-grey leading-[1.4]">
+              {row.items.length === 1 ? '1 match' : `${row.items.length} matches`}
+            </span>
+          ) : row.detail ? (
             <span className="block text-[0.75rem] text-grey leading-[1.4]">{row.detail}</span>
           ) : null}
         </span>
-        <span
-          className={`flex-none font-semibold text-[0.9375rem] tabular-nums ${row.points ? 'text-ink' : 'text-grey'}`}
-        >
-          {pointsInWords(row.points)}
-        </span>
+        {searching ? null : (
+          <span
+            className={`flex-none font-semibold text-[0.9375rem] tabular-nums ${row.points ? 'text-ink' : 'text-grey'}`}
+          >
+            {pointsInWords(row.points)}
+          </span>
+        )}
         <ChevronDown
           aria-hidden="true"
           className={`h-4 w-4 flex-none text-grey transition-transform ${open ? 'rotate-180' : ''}`}
