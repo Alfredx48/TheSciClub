@@ -161,7 +161,7 @@ export default defineConfig(({ mode }) => ({
         // Two sets. The icon fills its square with a gold keyline inset from the
         // edge, which a launcher's mask would cut at the corners. The maskable
         // pair is the same figure on navy with no keyline, inside the 80% safe
-        // circle. Both come from sci-club-logo/sci-club-app-icon.svg (2026-10-22).
+        // circle. Both come from owner-files/brand/sci-club-logo/sci-club-app-icon.svg (2026-10-22).
         icons: [
           { src: '/favicon-192x192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
           { src: '/favicon-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },

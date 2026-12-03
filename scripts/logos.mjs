@@ -6,7 +6,7 @@
  *   pnpm logos --sheet                      render what has been pulled, at badge size
  *   pnpm logos --upload SC=sc.png           put a chosen file in the bucket
  *
- * Candidates land in .logo-candidates/ (gitignored). The sheet is the point:
+ * Candidates land in owner-files/org-logos/candidates/ (gitignored). The sheet is the point:
  * it draws each one into the real badge at 96px and at the 38px an event card
  * actually uses, on the gold tile, so a person can see what they are choosing.
  *
@@ -33,7 +33,7 @@
 import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
 import { chromium } from 'playwright';
 
-const DIR = '.logo-candidates';
+const DIR = 'owner-files/org-logos/candidates';
 const URL_BASE = process.env.SUPABASE_URL ?? process.env.VITE_SUPABASE_URL;
 const ANON = process.env.VITE_SUPABASE_ANON_KEY;
 const SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY;

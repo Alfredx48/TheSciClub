@@ -1,5 +1,5 @@
 /**
- * The club's logo: the owner's app icon (sci-club-logo/sci-club-app-icon.svg,
+ * The club's logo: the owner's app icon (owner-files/brand/sci-club-logo/sci-club-app-icon.svg,
  * 2026-10-22), drawn from public/brand/ as it is rather than redrawn here.
  * An <img> rather than inline SVG keeps the file's gradient ids ("key",
  * "chrome") to itself. Before this the full badge was drawn; see the git tag

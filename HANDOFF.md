@@ -688,8 +688,8 @@ All live. Migration headers and the files named say how and why.
 ## Rules the owner set
 
 - **Push only at the owner's word**, gated on `pnpm check`'s exit status run
-  alone (never piped). `sci-club-logo/` and `logos-from-you/` are the owner's
-  untracked folders.
+  alone (never piped). `owner-files/` (with `brand/sci-club-logo/` and
+  `brand/logos-from-you/`) is the owner's untracked folder.
 - **Live database and functions only at the owner's word**: `pnpm exec
   supabase db push` lists what it will apply and asks first. Migrations go
   live before the client that needs them, or the client falls back (as the
