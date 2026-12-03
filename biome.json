@@ -26,6 +26,7 @@
       "!.claude",
       "!.netlify",
       "!docs",
+      "!owner-files",
       "!.logo-candidates",
       "!screenshots",
       "!logos-from-you",

@@ -17,6 +17,7 @@ export default tseslint.config(
       'node_modules',
       'public',
       'map-tiles-out',
+      'owner-files',
       'src/components/ui/**',
       '.claude/worktrees/**',
     ],
