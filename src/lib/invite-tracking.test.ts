@@ -29,8 +29,9 @@ describe('how the invites did', () => {
     };
     const groups = groupInvites(
       [
+        // An open, from before the picture went (2026-12-03), counts for nothing.
         { ...base, id: '1', ...dinner, openedAt: '2026-11-14T19:00:00Z' },
-        // Joined without the picture ever loading: opened, viewed and joined.
+        // Joined: viewed and joined too.
         { ...base, id: '2', ...dinner, rsvp: 'going', joinedAt: '2026-11-15T01:00:00Z' },
         // Made an account from the link and stopped at the city step: started, not joined.
         {
@@ -54,7 +55,6 @@ describe('how the invites did', () => {
     ]);
     expect(groups[0]?.counts).toEqual({
       sent: 3,
-      opened: 3,
       viewed: 2,
       started: 2,
       going: 1,

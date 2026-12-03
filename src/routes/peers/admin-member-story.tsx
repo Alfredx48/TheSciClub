@@ -347,7 +347,7 @@ export function cameSentence(story: MemberStory): React.ReactNode {
   );
 }
 
-/** "Sent Nov 3 · email opened Nov 3 · link used Nov 4 · joined Nov 4": the one join date. */
+/** "Sent Nov 3 · link used Nov 4 · joined Nov 4": the one join date. Opens are not kept (2026-12-03). */
 function cameSteps(story: MemberStory): string {
   const came = story.came;
   // A code's invite is written as they arrive, so nothing was sent; the line
@@ -355,7 +355,6 @@ function cameSteps(story: MemberStory): string {
   const sent = came && came.way !== 'qr' ? (came.sentAt ?? came.invitedAt) : null;
   const steps = [
     sent ? `sent ${shortDate(sent)}` : null,
-    came?.emailOpenedAt ? `email opened ${shortDate(came.emailOpenedAt)}` : null,
     came?.linkOpenedAt ? `link used ${shortDate(came.linkOpenedAt)}` : null,
     `joined ${shortDate(story.joinedAt)}`,
     story.askedForInvite && came ? 'had asked for an invite' : null,

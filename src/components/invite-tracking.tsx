@@ -41,7 +41,7 @@ export function InvitePerson({
   isEvent: boolean;
   className?: string;
 }) {
-  const { opened, viewed, started, joined } = inviteSteps(invite);
+  const { viewed, started, joined } = inviteSteps(invite);
   const step = !joined && invite.reachedStep ? STEP_NAMES[invite.reachedStep] : undefined;
   return (
     <li className={`${className} text-[0.8125rem] leading-[1.4]`}>
@@ -53,7 +53,6 @@ export function InvitePerson({
         {invite.sentAt === null ? (
           <span className="px-1 py-0.5 font-bold text-danger-ink">Email not sent</span>
         ) : null}
-        <Step on={opened}>Opened</Step>
         <Step on={viewed}>{isEvent ? 'Viewed the event' : 'Clicked the link'}</Step>
         {isEvent && invite.rsvp === 'no' ? (
           <span className="px-1 py-0.5 font-bold text-ink2">Can’t go</span>
@@ -110,14 +109,13 @@ export function InviteFunnel({
   return (
     <>
       <span className="sr-only">
-        {`${String(c.sent)} sent, ${String(c.opened)} opened, ${String(c.viewed)} ${viewed}, ${String(c.started)} started joining${isEvent ? `, ${String(c.going)} going` : ''}, ${String(c.joined)} joined`}
+        {`${String(c.sent)} sent, ${String(c.viewed)} ${viewed}, ${String(c.started)} started joining${isEvent ? `, ${String(c.going)} going` : ''}, ${String(c.joined)} joined`}
       </span>
       <span
         aria-hidden="true"
-        className={`grid gap-1 ${isEvent ? 'grid-cols-6' : 'grid-cols-5'} ${className}`}
+        className={`grid gap-1 ${isEvent ? 'grid-cols-5' : 'grid-cols-4'} ${className}`}
       >
         <Count n={c.sent} of={c.sent} label="sent" />
-        <Count n={c.opened} of={c.sent} label="opened" />
         <Count n={c.viewed} of={c.sent} label={viewed} />
         <Count n={c.started} of={c.sent} label="started" />
         {isEvent ? <Count n={c.going} of={c.sent} label="going" /> : null}

@@ -78,8 +78,8 @@ export function when(iso: string, now = new Date()): string {
 /** The steps an invite email can reach, in order. */
 function emailSteps(entry: EmailEntry): { label: string; reached: boolean }[] {
   return [
-    // Clicking the link means they opened it, even when the mail app never said.
-    { label: 'Opened', reached: entry.openedAt !== null || entry.linkOpenedAt !== null },
+    // Not "Opened": invite emails carry no picture since 2026-12-03 (the owner),
+    // as it can send them to Promotions or spam.
     { label: 'Clicked the link', reached: entry.linkOpenedAt !== null },
     { label: 'Made an account', reached: entry.accountAt !== null },
     { label: 'Joined', reached: entry.member !== null },
@@ -125,7 +125,7 @@ function EmailRow({ entry }: { entry: EmailEntry }) {
             </span>
           ))
         ) : (
-          <span className="text-grey">No sign it was opened yet</span>
+          <span className="text-grey">Link not clicked yet</span>
         )}
         {reached.length && notYet.length && halfJoinedAt === null ? (
           <span className="text-grey">
@@ -269,9 +269,8 @@ export function InviteLogSection() {
         </h2>
         <p className="mt-1 mb-2 text-[0.75rem] text-grey leading-[1.45]">
           Every invite email, QR code and invite link, newest first. Underlined names and events
-          open in the app. “Joined” means they set up a profile, not just an account. “Opened” is
-          approximate: some mail apps never report it. “All” leaves out shared post links nobody
-          joined from.
+          open in the app. “Joined” means they set up a profile, not just an account. Whether an
+          email was opened is not tracked. “All” leaves out shared post links nobody joined from.
         </p>
       </div>
       <fieldset className="mb-2 flex flex-wrap gap-1.5">
