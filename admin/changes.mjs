@@ -40,6 +40,8 @@ import {
 
 const WEEKS = 26;
 const ENTRIES = 'admin/changes/entries/';
+// Commits kept on tests on purpose, never for main: one first line per line (the owner, 2026-12-03).
+const TESTS_ONLY = 'admin/changes/tests-only.txt';
 const here = path.dirname(import.meta.dirname);
 const [mode = 'log', out = 'dist-admin/changes.json', shotsOut] = process.argv.slice(2);
 
@@ -227,7 +229,18 @@ function iosBuilds(main) {
  */
 function waiting(main, tests) {
   const onMain = new Set(git('log', '--format=%s', main).split('\n'));
-  const candidates = commits(`${main}..${tests}`).filter((commit) => !onMain.has(commit.subject));
+  const listed = path.join(here, TESTS_ONLY);
+  const testsOnly = new Set(
+    existsSync(listed)
+      ? readFileSync(listed, 'utf8')
+          .split('\n')
+          .map((line) => line.trim())
+          .filter((line) => line && !line.startsWith('#'))
+      : [],
+  );
+  const candidates = commits(`${main}..${tests}`).filter(
+    (commit) => !onMain.has(commit.subject) && !testsOnly.has(commit.subject),
+  );
   if (candidates.length === 0) return [];
 
   // The lines only tests has, as [first line, how many] by file; and the files where tests
