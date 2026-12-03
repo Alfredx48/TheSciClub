@@ -13,6 +13,10 @@ import { InviteRequestPanel } from '@/routes/request-invite/request-panel';
  * The owner, 2026-11-02: the other-address box is open from the start, and the main button
  * opens the request form here (20261102050000). Sign out stays as a small link: with no invite
  * it is the only way back. "Ask somebody you know" was removed (the owner, 2026-10-10).
+ * Refused at sign-up (the owner, 2026-12-02): "If you received an invite, click the invite link
+ * to join", first and in large type, since people do not read small print; Request an invite stays
+ * the gold button under "If not" (the owner, 2026-12-02). Those refused that day had a shared join link and joined in the iPhone app,
+ * where the link was not.
  * Until 2026-11-02 this screen listed inviting organizations from invite_request_choices()
  * (20261029030000); never hardcode such a list, it goes stale and names the wrong body.
  */
@@ -53,14 +57,15 @@ export function BlockedScreen({
           {byNumber ? "This number isn't on the list" : "This email isn't on the list"}
         </h1>
         <p className="mt-2.5 text-[0.8875rem] text-ink2 leading-[1.52]">
+          {signedIn ? null : 'You tried '}
           {email ? (
-            <b className="text-ink">{email}</b>
+            <b className="break-all text-ink">{email}</b>
           ) : phone ? (
             <b className="text-ink">{phone}</b>
           ) : (
             'This account'
-          )}{' '}
-          has not been invited.
+          )}
+          {signedIn ? ' has not been invited.' : '.'}
         </p>
         {/* One form at a time, so the request opens where they are looking. */}
         {signedIn && onProved && !asking ? <InvitedElsewhere onProved={onProved} /> : null}
@@ -75,11 +80,14 @@ export function BlockedScreen({
         {asking ? null : (
           <>
             {signedIn ? null : (
-              <p className="mt-4 text-[0.8125rem] text-ink2 leading-[1.5]">
-                {byNumber
-                  ? 'If you were invited, open the link in your invitation and join from there, or join with the email address it was sent to.'
-                  : 'If you were invited, use the address your invitation was sent to, or open the link in your invitation and join from there.'}
-              </p>
+              <div className="mt-4 rounded-[14px] border-[1.6px] border-gold-dp bg-gold-lt p-4">
+                <p className="font-bold font-display text-[1.1875rem] text-ink leading-snug">
+                  Got an invite?
+                </p>
+                <p className="mt-1.5 font-bold text-[1rem] text-ink leading-[1.5]">
+                  Tap the link in your invite email to join.
+                </p>
+              </div>
             )}
             <p className="mt-4 font-bold text-[0.9375rem] text-ink">If not</p>
             <button
@@ -98,7 +106,7 @@ export function BlockedScreen({
         {/* No consultation call here for now (the owner, 2026-10-25); it may
             come back, with CONSULTATION_URL as on the welcome screen. */}
 
-        {fromCode && !fromCode.joiningOpen && !fromCode.admits ? null : (
+        {!signedIn || (fromCode && !fromCode.joiningOpen && !fromCode.admits) ? null : (
           <p className="mt-4 text-[0.78125rem] text-grey leading-[1.5]">
             A QR code or its link lets you in only until it expires or is turned off. Otherwise
             someone has to invite {byNumber ? 'you' : 'your email address'}.
@@ -112,7 +120,7 @@ export function BlockedScreen({
           onClick={onTryAnother}
           className="flex min-h-[44px] w-full items-center justify-center font-bold text-[0.875rem] text-emphasis"
         >
-          {signedIn ? 'Sign out' : byNumber ? 'Try another number' : 'Try another email'}
+          {signedIn ? 'Sign out' : byNumber ? 'Try another number or email' : 'Try another email'}
         </button>
       </footer>
     </main>
