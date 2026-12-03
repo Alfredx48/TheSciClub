@@ -44,7 +44,7 @@ export default function JourneyPage() {
             label={own ? 'Me' : (author?.displayName ?? 'Profile')}
           />
           <h1 className="mt-1 font-display font-extrabold text-[1.5625rem] text-ink tracking-[-0.01em]">
-            {own ? 'Your journey in the club' : `${first ?? 'Their'}’s journey in the club`}
+            {own ? 'History' : `${first ?? 'Their'}’s history`}
           </h1>
         </div>
       </header>
