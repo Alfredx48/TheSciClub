@@ -5,7 +5,7 @@ import { shareLinkInChat } from '@/lib/chat/shared-posts';
 import { publicEventUrl } from '@/lib/event-audience';
 import type { SharedThing } from '@/lib/share-refs';
 import { siteOrigin } from '@/lib/site-origin';
-import { ShareSheet } from '@/routes/chat/share-post';
+import { ShareSheet } from '@/routes/chat/share-post-sheet';
 
 /**
  * Share, small, across from Back at the top of an event or an organization

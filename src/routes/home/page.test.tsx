@@ -303,7 +303,7 @@ describe('likes on Home', () => {
 /** What the pills did: through the filter now. */
 async function show(user: ReturnType<typeof userEvent.setup>, name: string) {
   await user.click(screen.getByRole('button', { name: /^Filters/ }));
-  await user.click(screen.getByRole('button', { name }));
+  await user.click(await screen.findByRole('button', { name }));
   await user.click(screen.getByRole('button', { name: /^Show \d/ }));
 }
 
@@ -330,7 +330,7 @@ describe('Home', () => {
     // Search still finds both: it reads them itself, once it is opened.
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'Search' }));
-    await user.type(screen.getByRole('searchbox', { name: 'Search the club' }), 'swim');
+    await user.type(await screen.findByRole('searchbox', { name: 'Search the club' }), 'swim');
     expect(screen.getByRole('link', { name: /Adaptive swim night/ })).toBeInTheDocument();
   });
 

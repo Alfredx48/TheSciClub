@@ -104,15 +104,13 @@ export default defineConfig(({ mode }) => ({
         'apple-touch-icon.png',
       ],
       // A classic script, not a module: iOS came late to module workers.
-      // The default precaches js, css and html only. The fonts and the logo
-      // files are in public/, not imported, so they are named here — without
-      // them an installed app opened offline draws in the fallback face.
+      // Precache only the app shell (index.html, initial entry JS/CSS, fonts,
+      // brand marks and icons). Lazy screens and heavy tools (TipTap editor,
+      // Admin, legal pages, emoji data) are cached on demand in src/sw.ts so
+      // installs and daily updates don't download 200+ files upfront.
       injectManifest: {
         rollupFormat: 'iife',
-        globPatterns: ['**/*.{js,css,html,woff2,svg}'],
-        // A domain-ownership file for a checker, not a page: never opened in
-        // the app, so not downloaded by every first install.
-        // Nor the store app's YouTube page, which the website never opens.
+        globPatterns: ['index.html', 'assets/index-*.{js,css}', 'fonts/*.woff2', 'brand/*.svg'],
         globIgnores: [
           '**/node_modules/**',
           'sw.js',

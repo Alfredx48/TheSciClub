@@ -1,21 +1,11 @@
 import { MessageSquare } from 'lucide-react';
-import { useState } from 'react';
-import { createPortal } from 'react-dom';
-import { Link, useNavigate } from 'react-router-dom';
-import { useRsvpSheet } from '@/components/rsvp-sheet';
-import { useAccount } from '@/lib/account';
-import {
-  type ClubLink,
-  type ClubTopic,
-  useClubTopic,
-  useEventIdOf,
-  useOwnRsvp,
-} from '@/lib/chat/club-links';
-import { isEventOver } from '@/lib/event-over';
-import { setRsvp, useEvents } from '@/lib/events';
-import { useOrganizations } from '@/lib/organizations';
-import { EventCard } from '@/routes/events/event-card';
-import type { RsvpStatus } from '@/types/domain';
+import { lazy, Suspense } from 'react';
+import { Link } from 'react-router-dom';
+import { type ClubLink, type ClubTopic, useClubTopic, useEventIdOf } from '@/lib/chat/club-links';
+
+// Events' card and RSVP sheet are only needed when a post actually links to an
+// event: lazy-loaded so Home's initial bundle carries none of Events' code.
+const SharedEventCard = lazy(() => import('@/routes/chat/shared-event-card'));
 
 /**
  * The card under a link to the club's own event or topic (club-links.ts), in
@@ -36,73 +26,11 @@ export function ClubLinkCard({ link }: { link: ClubLink }) {
 
 function SharedEventLink({ linkRef }: { linkRef: string }) {
   const eventId = useEventIdOf(linkRef);
-  return eventId ? <SharedEventCard eventId={eventId} /> : null;
-}
-
-function SharedEventCard({ eventId }: { eventId: string }) {
-  const navigate = useNavigate();
-  const { userId } = useAccount();
-  const memberId = userId ?? null;
-  const read = useEvents({ id: eventId });
-  const own = useOwnRsvp(eventId, memberId);
-  const { byId } = useOrganizations();
-  const { saved, sheet } = useRsvpSheet(memberId);
-  const [failure, setFailure] = useState<string | null>(null);
-  const event = read.events.find((found) => found.id === eventId) ?? read.events[0];
-  if (!event || own.status === undefined) return null;
-  const organization = event.organizationId ? (byId.get(event.organizationId) ?? null) : null;
-
-  const answer = (next: RsvpStatus | null) => {
-    if (!memberId) return;
-    setFailure(null);
-    void setRsvp(event.id, memberId, next).then((result) => {
-      if (!result.ok) {
-        setFailure(result.error ?? 'Could not save that.');
-        return;
-      }
-      own.set(next);
-      // The going count comes from the database.
-      read.reload?.();
-      saved(event, next, answer);
-    });
-  };
-
-  return (
-    <div className="mt-2 text-left text-ink">
-      <EventCard
-        event={event}
-        status={own.status}
-        organization={organization}
-        past={isEventOver(event)}
-        attached
-        inMessage
-        onOpen={() => {
-          void navigate(`/events/${event.id}`);
-        }}
-        onOpenOrganization={(id) => {
-          void navigate(`/events/organizations/${id}`);
-        }}
-        onOpenMember={(id) => {
-          void navigate(`/peers/${id}`);
-        }}
-        onRsvp={answer}
-      />
-      {failure ? (
-        <p role="alert" className="mt-1.5 text-[0.78125rem] text-danger">
-          {failure}
-        </p>
-      ) : null}
-      {/* The sheet places itself in the app's frame, as it does on Events.
-          Drawn here, a card that is \`relative\` (Home's, above its stretched
-          link) held it inside the card (2026-11-25). */}
-      {sheet ? createPortal(sheet, appFrame()) : null}
-    </div>
-  );
-}
-
-/** Where a sheet is drawn: the app's frame, or the page while there is none. */
-function appFrame(): Element {
-  return document.querySelector('.app-shell') ?? document.body;
+  return eventId ? (
+    <Suspense fallback={null}>
+      <SharedEventCard eventId={eventId} />
+    </Suspense>
+  ) : null;
 }
 
 function SharedTopicCard({ topicId, href }: { topicId: string; href: string }) {

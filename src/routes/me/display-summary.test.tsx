@@ -33,7 +33,7 @@ describe('Display on Me → Settings', () => {
     expect(screen.queryByRole('group', { name: 'Text size' })).toBeNull();
 
     await user.click(screen.getByRole('button', { name: 'Change display settings' }));
-    const sheet = screen.getByRole('dialog', { name: 'Display' });
+    const sheet = await screen.findByRole('dialog', { name: 'Display' });
     const size = within(within(sheet).getByRole('group', { name: 'Text size' }));
     await user.click(size.getByRole('button', { name: 'Larger' }));
     const contrast = within(within(sheet).getByRole('group', { name: 'Higher contrast' }));

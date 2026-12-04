@@ -41,6 +41,8 @@ export interface ReactionRow {
 }
 export interface ReactionsState {
   rows: readonly ReactionRow[];
+  /** Reactions grouped by target_id for O(1) lookup per card or message. */
+  byTarget?: ReadonlyMap<string, readonly ReactionRow[]> | undefined;
   loading: boolean;
   error: string | null;
   pending: ReadonlySet<string>;
@@ -293,17 +295,23 @@ export function useReactions(
   const own = store.scope === scope ? store.byTarget : null;
   const rows = useMemo(() => (own ? wanted.flatMap((t) => own.get(t) ?? []) : []), [own, wanted]);
   const unread = useMemo(() => new Set(wanted.filter((t) => !own?.has(t))), [own, wanted]);
+  const pendingForScope = useMemo(
+    () =>
+      new Set(
+        [...pending]
+          .filter((token) => token.startsWith(`${scope}:`))
+          .map((token) => token.slice(scope.length + 1)),
+      ),
+    [pending, scope],
+  );
   return {
     rows,
+    ...(own ? { byTarget: own } : {}),
     // Some target not read yet. Nothing waits on this: React stays usable.
     loading: Boolean(memberId) && error === null && wanted.some((t) => !own?.has(t)),
     error,
     failure,
-    pending: new Set(
-      [...pending]
-        .filter((token) => token.startsWith(`${scope}:`))
-        .map((token) => token.slice(scope.length + 1)),
-    ),
+    pending: pendingForScope,
     choose,
     reload,
     unread,

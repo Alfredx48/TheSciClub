@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react';
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { CardsShown } from '@/components/cards-shown';
 import { FilterButton } from '@/components/filter-button';
@@ -19,9 +19,7 @@ import { QuickAsk } from '@/routes/chat/quick-ask';
 import { ReactionBar } from '@/routes/chat/reaction-bar';
 import { SharePostButton } from '@/routes/chat/share-post';
 import { ComposeCard } from '@/routes/home/compose-card';
-import { inSegment } from '@/routes/home/feed';
 import { FeedbackCard } from '@/routes/home/feedback-card';
-import { HomeFilterSheet } from '@/routes/home/filter-sheet';
 import {
   activeFilterCount,
   chipsFor,
@@ -31,11 +29,22 @@ import {
   matchesFeedFilters,
   openRoomsById,
 } from '@/routes/home/filters';
-import { HomeSearchReading } from '@/routes/home/home-search';
 import { PhotoCard } from '@/routes/home/photo-card';
 import { ProfileCard, useProfileAsk } from '@/routes/home/profile-card';
 import { SurveyCard } from '@/routes/home/survey-card';
 import { type CardLikes, TopicCard } from '@/routes/home/topic-card';
+import { topicsInSegment } from '@/routes/home/topic-segment';
+
+// Search (pulls Events + Peers) and Filter sheet (pulls Events' DistanceFilter)
+// load only when opened, keeping Home's first script focused on posts.
+const loadHomeSearch = () => import('@/routes/home/home-search');
+const HomeSearchReading = lazy(() =>
+  loadHomeSearch().then((module) => ({ default: module.HomeSearchReading })),
+);
+const loadHomeFilterSheet = () => import('@/routes/home/filter-sheet');
+const HomeFilterSheet = lazy(() =>
+  loadHomeFilterSheet().then((module) => ({ default: module.HomeFilterSheet })),
+);
 
 /** Drawn first on opening; the rest come a frame later. Enough to fill a tall phone. */
 const FIRST_CARDS = 6;
@@ -65,8 +74,6 @@ const TYPES: [HomeSegment, string][] = [
   ['topics', 'Posts'],
   ['photos', 'Photos'],
 ];
-const NO_EVENTS: never[] = [];
-const NO_PEOPLE: never[] = [];
 
 /**
  * What the posts ask the club for, by debug mode's names for them: what the
@@ -119,12 +126,15 @@ export default function HomePage() {
     () => toHomeTopics(topicRead.topics, topicRead.posts, cardRooms),
     [topicRead.topics, topicRead.posts, cardRooms],
   );
-  const authors = useChatAuthors(
-    topics.flatMap((topic) => [
-      topic.authorId,
-      ...topic.replies.map((reply) => reply.post.authorId),
-    ]),
+  const authorIds = useMemo(
+    () =>
+      topics.flatMap((topic) => [
+        topic.authorId,
+        ...topic.replies.map((reply) => reply.post.authorId),
+      ]),
+    [topics],
   );
+  const authors = useChatAuthors(authorIds);
   // Likes on every topic and photograph: one read for every opening post,
   // whichever pill is showing, so switching pills does not read again.
   const openingPostIds = useMemo(
@@ -139,10 +149,7 @@ export default function HomePage() {
   const failure = topicRead.error ?? rooms.error;
   const failures = failure ? [failure] : [];
 
-  const items = useMemo(
-    () => inSegment(segment, { topics, events: NO_EVENTS, people: NO_PEOPLE }),
-    [segment, topics],
-  );
+  const items = useMemo(() => topicsInSegment(segment, topics), [segment, topics]);
   const filterContext = useMemo<FeedFilterContext>(
     () => ({
       openRooms: openRoomsById(cardRooms),
@@ -284,14 +291,16 @@ export default function HomePage() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       {searching ? (
-        <HomeSearchReading
-          topics={topics}
-          memberId={memberId}
-          linkState={linkState}
-          onClose={() => {
-            setSearching(false);
-          }}
-        />
+        <Suspense fallback={null}>
+          <HomeSearchReading
+            topics={topics}
+            memberId={memberId}
+            linkState={linkState}
+            onClose={() => {
+              setSearching(false);
+            }}
+          />
+        </Suspense>
       ) : null}
       {/* All of it for the content (the owner, 2026-11-01): the lit tab says this is
           Home, and what the pills chose is in the filter. */}
@@ -300,6 +309,8 @@ export default function HomePage() {
         <div className="mx-auto flex w-full max-w-[var(--events-measure)] items-center gap-2">
           <button
             type="button"
+            onPointerDown={() => void loadHomeSearch()}
+            onFocus={() => void loadHomeSearch()}
             onClick={() => {
               setSearching(true);
             }}
@@ -311,6 +322,7 @@ export default function HomePage() {
           <FilterButton
             count={filterCount}
             onClick={() => {
+              void loadHomeFilterSheet();
               setSheetOpen(true);
             }}
           />
@@ -390,24 +402,26 @@ export default function HomePage() {
       </div>
 
       {sheetOpen ? (
-        <HomeFilterSheet
-          chips={chipsFor(items, filters, filterContext)}
-          segments={TYPES}
-          segment={segment}
-          onSegment={setSegment}
-          filters={filters}
-          matchCount={shown.length}
-          total={items.length}
-          activeCount={filterCount}
-          onChange={setFilters}
-          onClear={() => {
-            setFilters(EMPTY_FEED_FILTERS);
-            setSegment('everything');
-          }}
-          onClose={() => {
-            setSheetOpen(false);
-          }}
-        />
+        <Suspense fallback={null}>
+          <HomeFilterSheet
+            chips={chipsFor(items, filters, filterContext)}
+            segments={TYPES}
+            segment={segment}
+            onSegment={setSegment}
+            filters={filters}
+            matchCount={shown.length}
+            total={items.length}
+            activeCount={filterCount}
+            onChange={setFilters}
+            onClear={() => {
+              setFilters(EMPTY_FEED_FILTERS);
+              setSegment('everything');
+            }}
+            onClose={() => {
+              setSheetOpen(false);
+            }}
+          />
+        </Suspense>
       ) : null}
     </div>
   );

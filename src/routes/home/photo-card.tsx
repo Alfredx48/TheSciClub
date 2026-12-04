@@ -71,8 +71,10 @@ export function PhotoCard({
   // Read here is read: a view, as opening the topic is (home-views.ts).
   const seenRef = useSeenOnHome(topic.opening?.id);
   const organizationId = topic.opening?.organizationAuthorId;
-  const { organizations } = useOrganizations(Boolean(organizationId) || topic.title.includes('@'));
-  const organization = organizations.find(({ id }) => id === organizationId);
+  const { organizations, byId: organizationsById } = useOrganizations(
+    Boolean(organizationId) || topic.title.includes('@'),
+  );
+  const organization = organizationId ? organizationsById.get(organizationId) : undefined;
   const name = organizationId
     ? (organization?.name ?? 'Organization')
     : byline(topic.authorId, author, anonymity);

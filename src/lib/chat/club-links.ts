@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import { clubPath } from '@/components/linked-text';
 import { describeError, describeThrown } from '@/lib/describe-error';
-import { fetchEventIdByShortLink } from '@/lib/event-audience';
 import { findLinks } from '@/lib/links';
 import { markdownToPlain } from '@/lib/markdown';
 import { getSupabase } from '@/lib/supabase';
@@ -163,9 +162,11 @@ export function useEventIdOf(ref: string): string | null | undefined {
   useEffect(() => {
     if (direct) return;
     let cancelled = false;
-    void fetchEventIdByShortLink(ref).then((result) => {
-      if (!cancelled) setFound({ ref, id: result.ok ? result.value : null });
-    });
+    void import('@/lib/event-audience').then(({ fetchEventIdByShortLink }) =>
+      fetchEventIdByShortLink(ref).then((result) => {
+        if (!cancelled) setFound({ ref, id: result.ok ? result.value : null });
+      }),
+    );
     return () => {
       cancelled = true;
     };

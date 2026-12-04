@@ -231,8 +231,8 @@ export default function TopicPage() {
   const [blockedCount, setBlockedCount] = useState(0);
   const heading = useRef<HTMLHeadingElement | null>(null);
   const organizationId = posts[0]?.organizationAuthorId;
-  const { organizations } = useOrganizations(Boolean(organizationId));
-  const organization = organizations.find(({ id }) => id === organizationId);
+  const { byId: organizationsById } = useOrganizations(Boolean(organizationId));
+  const organization = organizationId ? organizationsById.get(organizationId) : undefined;
   // What the reader sees and counts: removed posts are left out, and the
   // rest are filed under the post they answer. See the header.
   const threads = useMemo(
@@ -304,10 +304,44 @@ export default function TopicPage() {
 
   useTopicRealtime(topicId, topicPosts, edits, likes);
 
-  const authors = useChatAuthors([topic?.authorId ?? null, ...posts.map((post) => post.authorId)]);
+  const authorIds = useMemo(
+    () => [topic?.authorId ?? null, ...posts.map((post) => post.authorId)],
+    [topic?.authorId, posts],
+  );
+  const authors = useChatAuthors(authorIds);
   // Which anonymous posts are the reader's, or, to an administrator, whose
   // (20261120100000).
   const writers = useAnonymousWriters(topicId, posts);
+  // Once somebody else has replied, a post is only added to and stays
+  // (20261029260000): a reply to it, or for the opening post, anybody else's
+  // post. Precomputed in O(N) instead of scanning all posts per rendered post.
+  const openingId = posts[0]?.id ?? null;
+  const { answeredIds, hasOtherWriter } = useMemo(() => {
+    const byId = new Map<string, string | null>();
+    for (const p of posts) {
+      byId.set(p.id, p.authorId ?? writers.get(p.id)?.memberId ?? null);
+    }
+    const openingWriterId = openingId ? (byId.get(openingId) ?? null) : null;
+    const answeredSet = new Set<string>();
+    let otherWriter = false;
+    for (const p of posts) {
+      if (p.removedAt !== null) continue;
+      const writer = byId.get(p.id) ?? null;
+      if (writer !== account.userId) otherWriter = true;
+      if (openingId && p.id !== openingId && writer !== openingWriterId) {
+        answeredSet.add(openingId);
+      }
+      if (
+        p.replyTo &&
+        p.replyTo !== p.id &&
+        byId.has(p.replyTo) &&
+        writer !== byId.get(p.replyTo)
+      ) {
+        answeredSet.add(p.replyTo);
+      }
+    }
+    return { answeredIds: answeredSet, hasOtherWriter: otherWriter };
+  }, [posts, writers, openingId, account.userId]);
   // "Reply anonymously", for this topic; null until the reader chooses.
   const [anonymousChoice, setAnonymousChoice] = useState<{
     topicId: string | undefined;
@@ -325,10 +359,8 @@ export default function TopicPage() {
   );
   const room = rooms.find((r) => r.id === roomId) ?? null;
   // In Classifieds, each post says where its author is (the owner, 2026-11-12).
-  const places = useAuthorPlaces(
-    posts.map((post) => post.authorId),
-    room?.category === 'Classifieds',
-  );
+  const placeAuthorIds = useMemo(() => posts.map((post) => post.authorId), [posts]);
+  const places = useAuthorPlaces(placeAuthorIds, room?.category === 'Classifieds');
   // Home, when the topic was opened from a card there; the room otherwise.
   const location = useLocation();
   const back = backFromTopic(location.state, room);
@@ -591,27 +623,13 @@ export default function TopicPage() {
     ? posts.find((p) => p.id === editingId && p.removedAt === null)
     : undefined;
 
-  // Once somebody else has replied, a post is only added to and stays
-  // (20261029260000): a reply to it, or for the opening post, anybody else's
-  // post. The database decides; this only chooses what to offer.
-  const openingId = posts[0]?.id ?? null;
-  const answered = (post: ChatPost) =>
-    posts.some(
-      (p) =>
-        p.id !== post.id &&
-        p.removedAt === null &&
-        writerOf(p) !== writerOf(post) &&
-        (p.replyTo === post.id || post.id === openingId),
-    );
+  const answered = (post: ChatPost) => answeredIds.has(post.id);
   // A topic posted with only its title: editing it edits the title.
   const titleOnly = (post: ChatPost) =>
     post.id === openingId && post.attachments.length === 0 && post.body.trim() === topicTitle;
 
   const wholeTopic = (post: ChatPost) =>
-    post.id === openingId &&
-    startedByMe &&
-    writerOf(post) === account.userId &&
-    !posts.some((p) => p.removedAt === null && writerOf(p) !== account.userId);
+    post.id === openingId && startedByMe && writerOf(post) === account.userId && !hasOtherWriter;
 
   /** An anonymous post's writer, as far as the reader knows: only ever themselves. */
   const writerShown = (post: ChatPost) => {

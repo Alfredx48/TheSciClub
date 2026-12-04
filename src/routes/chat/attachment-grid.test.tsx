@@ -62,6 +62,7 @@ describe('the photographs on a message', () => {
     });
     expect(last).toHaveTextContent('+8');
     await user.click(last);
+    await screen.findByRole('img', { name: 'Photograph 4 of 12 from Bo' });
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('img', { name: 'Photograph 5 of 12 from Bo' })).toHaveAttribute(
       'src',
@@ -81,7 +82,7 @@ describe('the photographs on a message', () => {
     const { container } = render(<AttachmentGrid paths={['threads/t/a.webp']} from="Bo" />);
     expect(container.querySelector('button img')).toHaveAttribute('src', 'https://signed/a-small');
     await user.click(screen.getByRole('button', { name: /Open it/ }));
-    expect(screen.getByRole('img', { name: 'Photograph 1 of 1 from Bo' })).toHaveAttribute(
+    expect(await screen.findByRole('img', { name: 'Photograph 1 of 1 from Bo' })).toHaveAttribute(
       'src',
       'https://signed/a',
     );
@@ -91,7 +92,7 @@ describe('the photographs on a message', () => {
     const user = userEvent.setup();
     render(<AttachmentGrid paths={['threads/t/a.webp']} from="Bo" />);
     await user.click(screen.getByRole('button', { name: /Open it/ }));
-    expect(screen.getByRole('img', { name: 'Photograph 1 of 1 from Bo' })).toHaveAttribute(
+    expect(await screen.findByRole('img', { name: 'Photograph 1 of 1 from Bo' })).toHaveAttribute(
       'src',
       'https://signed/a',
     );

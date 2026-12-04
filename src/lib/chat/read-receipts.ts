@@ -128,6 +128,8 @@ export function useThreadReadReceipts(threadId: string | undefined) {
     onChange: () => {
       void reload();
     },
+    // The screen has just read the roster on mount; reconnects and returns still reload.
+    onFirstSubscribe: () => undefined,
     onRow,
   });
   return reads;

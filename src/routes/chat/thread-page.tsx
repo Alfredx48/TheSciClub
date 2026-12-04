@@ -100,44 +100,57 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     loadEarlier,
     reveal,
     reload,
+    catchUp,
     changed,
     send,
     edit,
     remove,
   } = useThreadMessages(threadId);
-  const reactions = useReactions(
-    'message',
-    messages.filter((m) => !m.pending && !m.notice && m.removedAt === null).map((m) => m.id),
-    account.userId,
-    { within: threadId },
+  const reactionMessageIds = useMemo(
+    () => messages.filter((m) => !m.pending && !m.notice && m.removedAt === null).map((m) => m.id),
+    [messages],
   );
+  const reactions = useReactions('message', reactionMessageIds, account.userId, {
+    within: threadId,
+  });
   const reads = useThreadReadReceipts(threadId);
   // Important messages (20261113140000): the gold ones, the banner, who acknowledged.
   const important = useThreadImportant(threadId, thread?.kind === 'group');
-  const importantById = new Map(important.items.map((item) => [item.messageId, item]));
-  const waiting = account.userId
-    ? important.items.filter(
-        (item) =>
-          item.asked.includes(account.userId ?? '') &&
-          !item.acknowledged.includes(account.userId ?? ''),
-      )
-    : [];
+  const importantById = useMemo(
+    () => new Map(important.items.map((item) => [item.messageId, item])),
+    [important.items],
+  );
+  const waiting = useMemo(
+    () =>
+      account.userId
+        ? important.items.filter(
+            (item) =>
+              item.asked.includes(account.userId ?? '') &&
+              !item.acknowledged.includes(account.userId ?? ''),
+          )
+        : [],
+    [account.userId, important.items],
+  );
   const [acknowledging, setAcknowledging] = useState(false);
   const [acknowledgeError, setAcknowledgeError] = useState<string | null>(null);
   /** The Important message whose "who acknowledged" is open, or null. */
   const [whoFor, setWhoFor] = useState<string | null>(null);
   // Read again with every reload: a block or a removal changes what a card may show.
-  const shared = useSharedPosts(
-    messages.filter((m) => m.sharedPostId && !m.pending && m.removedAt === null).map((m) => m.id),
-    messages,
+  const sharedMessageIds = useMemo(
+    () =>
+      messages.filter((m) => m.sharedPostId && !m.pending && m.removedAt === null).map((m) => m.id),
+    [messages],
   );
+  const shared = useSharedPosts(sharedMessageIds, messages);
 
   // Live: a changed row fetches just that message (a removal arrives as an
-  // UPDATE); a reconnect reads the newest page again. Either marks it read.
+  // UPDATE); first subscribe only checks for messages newer than what just
+  // loaded; a reconnect or return reads the newest page again.
   useRealtimeRows({
     table: 'chat_messages',
     filter: threadId ? `thread_id=eq.${threadId}` : undefined,
     onChange: reload,
+    onFirstSubscribe: catchUp,
     onRow: changed,
     enabled: Boolean(threadId),
   });
@@ -193,6 +206,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   // Who an "@" can suggest here: the conversation's own members (the owner,
   // 2026-10-29).
   const roster = useThreadRoster(threadId);
+  const rosterSet = useMemo(() => new Set(roster.memberIds), [roster.memberIds]);
   const mentionScope = useMemo(() => ({ among: roster.memberIds }), [roster.memberIds]);
 
   // Who else is writing now (lib/chat/typing.ts). Nobody to write to in a pair
@@ -202,15 +216,27 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     thread?.kind === 'direct' && thread.otherMemberId === null ? undefined : threadId,
     account.userId,
   );
-  const typers = typing.typing.filter(
-    (id) => roster.memberIds.includes(id) && !blocks.ids.has(id) && !blockedHere.has(id),
+  const typers = useMemo(
+    () =>
+      typing.typing.filter(
+        (id) => rosterSet.has(id) && !blocks.ids.has(id) && !blockedHere.has(id),
+      ),
+    [typing.typing, rosterSet, blocks.ids, blockedHere],
   );
 
-  const authors = useChatAuthors([
-    thread?.otherMemberId ?? null,
-    ...messages.map((message) => message.authorId),
-    ...typers,
-  ]);
+  const authorIds = useMemo(
+    () => [
+      thread?.otherMemberId ?? null,
+      ...messages.map((message) => message.authorId),
+      ...typers,
+    ],
+    [thread?.otherMemberId, messages, typers],
+  );
+  const authors = useChatAuthors(authorIds);
+  const messagesById = useMemo(
+    () => new Map(messages.map((message) => [message.id, message])),
+    [messages],
+  );
   const typingWho = typers.map((id) => authors.get(id) ?? null);
   const other = thread?.otherMemberId ? (authors.get(thread.otherMemberId) ?? null) : null;
   // Signed under the reader's token: a group's picture is as private as its
@@ -411,10 +437,10 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     );
   };
 
-  /** The quote over a reply: the message it answers, found in the list. */
+  /** The quote over a reply: the message it answers, found in O(1) via messagesById. */
   const quoteOf = (message: ChatMessage): Quote | null => {
     if (!message.replyTo) return null;
-    const target = messages.find((candidate) => candidate.id === message.replyTo);
+    const target = messagesById.get(message.replyTo);
     // "You" as a heading over the quote, where the reply bar says "you".
     const name = target ? nameOf(target) : 'Earlier message';
     return {

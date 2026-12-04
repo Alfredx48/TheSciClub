@@ -80,7 +80,8 @@
         const data = document.querySelector('meta[name="club-data"]');
         const url = data && data.content;
         const key = data && data.dataset.key;
-        const home = location.pathname.replace(/\/+$/, '') === '/home';
+        const path = location.pathname.replace(/\/+$/, '');
+        const home = path === '' || path === '/home';
         if (home && url && key && url.indexOf('%') < 0 && window.fetch) {
           const ref = new URL(url).hostname.split('.')[0];
           const session = JSON.parse(localStorage.getItem('sb-' + ref + '-auth-token') || 'null');

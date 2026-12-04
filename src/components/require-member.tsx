@@ -1,20 +1,23 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
-import { AccountProblem } from '@/components/account-problem';
-import { SuspendedScreen } from '@/components/suspended-screen';
 import { AccountProvider, useOwnAccount } from '@/lib/account';
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
-import {
-  claimEventRegistrations,
-  fetchPublicEvent,
-  forgetPendingRegistration,
-  pendingRegistration,
-} from '@/lib/event-audience';
 import { restoreDeviceNotifications } from '@/lib/push/notifications';
 import { heldShareRef, settleHeldShareRef } from '@/lib/share-refs';
 import { forgetSharedReads } from '@/lib/shared-reads';
 import { signInDoorFor } from '@/lib/sign-in-destination';
-import { LockedPost } from '@/routes/chat/locked-post';
+
+// Rarely rendered doors: lazy-loaded so ordinary signed-in members don't load
+// suspended/error/signed-out views or event-audience helpers on first paint.
+const AccountProblem = lazy(() =>
+  import('@/components/account-problem').then((m) => ({ default: m.AccountProblem })),
+);
+const SuspendedScreen = lazy(() =>
+  import('@/components/suspended-screen').then((m) => ({ default: m.SuspendedScreen })),
+);
+const LockedPost = lazy(() =>
+  import('@/routes/chat/locked-post').then((m) => ({ default: m.LockedPost })),
+);
 
 /**
  * The door.
@@ -84,16 +87,31 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
   const claimed = useRef(false);
   useEffect(() => {
     if (status !== 'member' || claimed.current) return;
-    const pending = pendingRegistration();
-    if (!pending) return;
-    claimed.current = true;
-    void claimEventRegistrations().then(() => {
-      forgetPendingRegistration();
-      void navigate(`/events/${pending.eventId}`, { replace: true });
-    });
+    let active = true;
+    void import('@/lib/event-audience').then(
+      ({ claimEventRegistrations, forgetPendingRegistration, pendingRegistration }) => {
+        if (!active || claimed.current) return;
+        const pending = pendingRegistration();
+        if (!pending) return;
+        claimed.current = true;
+        void claimEventRegistrations().then(() => {
+          forgetPendingRegistration();
+          void navigate(`/events/${pending.eventId}`, { replace: true });
+        });
+      },
+    );
+    return () => {
+      active = false;
+    };
   }, [status, navigate]);
 
-  if (status === 'error') return <AccountProblem account={account} />;
+  if (status === 'error') {
+    return (
+      <Suspense fallback={<div className="min-h-dvh bg-canvas" />}>
+        <AccountProblem account={account} />
+      </Suspense>
+    );
+  }
 
   if (status === 'loading') {
     return <div className="min-h-dvh bg-canvas" />;
@@ -106,7 +124,11 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
     if (eventId) return <ToPublicEvent eventId={eventId} door={door} />;
     // A shared link to a post, for somebody signed out: see LockedPost.
     if (status === 'signed-out' && TOPIC_PATH.test(location.pathname)) {
-      return <LockedPost door={door} />;
+      return (
+        <Suspense fallback={<div className="min-h-dvh bg-canvas" />}>
+          <LockedPost door={door} />
+        </Suspense>
+      );
     }
     // Someone part-way through signup goes back to finish it, not to a wall.
     return <Navigate to={door} replace />;
@@ -115,7 +137,11 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
   // bouncing a suspended member around the app while every screen comes back
   // empty is the behaviour this replaces.
   if (status === 'suspended') {
-    return <SuspendedScreen />;
+    return (
+      <Suspense fallback={<div className="min-h-dvh bg-canvas" />}>
+        <SuspendedScreen />
+      </Suspense>
+    );
   }
   return (
     <AccountProvider account={account}>
@@ -140,9 +166,11 @@ function ToPublicEvent({ eventId, door }: { eventId: string; door: string }) {
   const [to, setTo] = useState<string | null>(null);
   useEffect(() => {
     let cancelled = false;
-    void fetchPublicEvent(eventId).then((result) => {
-      if (!cancelled) setTo(result.ok && result.value ? `/e/${eventId}` : door);
-    });
+    void import('@/lib/event-audience').then(({ fetchPublicEvent }) =>
+      fetchPublicEvent(eventId).then((result) => {
+        if (!cancelled) setTo(result.ok && result.value ? `/e/${eventId}` : door);
+      }),
+    );
     return () => {
       cancelled = true;
     };

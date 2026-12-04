@@ -235,7 +235,11 @@ async function keepPicture(imageUrl: string): Promise<string | null> {
   const path = `${await sha256Hex(imageUrl)}.${extension}`;
   const upload = await fetch(`${SUPABASE_URL}/storage/v1/object/${BUCKET}/${path}`, {
     method: 'POST',
-    headers: serviceHeaders({ 'Content-Type': type, 'x-upsert': 'true' }),
+    headers: serviceHeaders({
+      'Content-Type': type,
+      'x-upsert': 'true',
+      'cache-control': 'max-age=604800',
+    }),
     body: picture.bytes,
   });
   if (!upload.ok) {
@@ -292,25 +296,23 @@ Deno.serve(async (request) => {
 
   // When the first link is a video, the other videos in the words come too,
   // drawn side by side like photographs (the owner, 2026-11-25).
-  const videos: {
-    url: string;
-    title: string | null;
-    imagePath: string | null;
-    youtubeId: string;
-  }[] = [];
-  if (video) {
-    for (const more of youtubeLinks(body ?? '').filter((v) => v.id !== video)) {
-      const moreMeta = await youtubeMeta(more.href, more.id);
-      const picture = moreMeta.image ? await keepPicture(moreMeta.image) : null;
-      videos.push({
-        url: more.href,
-        title: moreMeta.title,
-        imagePath: picture,
-        youtubeId: more.id,
-      });
-      if (videos.length === MAX_VIDEOS - 1) break;
-    }
-  }
+  const videos = video
+    ? await Promise.all(
+        youtubeLinks(body ?? '')
+          .filter((v) => v.id !== video)
+          .slice(0, MAX_VIDEOS - 1)
+          .map(async (more) => {
+            const moreMeta = await youtubeMeta(more.href, more.id);
+            const picture = moreMeta.image ? await keepPicture(moreMeta.image) : null;
+            return {
+              url: more.href,
+              title: moreMeta.title,
+              imagePath: picture,
+              youtubeId: more.id,
+            };
+          }),
+      )
+    : [];
 
   const preview = {
     url: link,

@@ -14,7 +14,6 @@ import { AskAfterSending } from '@/components/ask-after-sending';
 import { BackLineProvider, BackTrail } from '@/components/back-line';
 import { DebugPanel } from '@/components/debug-panel';
 import { DisplaySheetProvider, useOpenDisplaySheet } from '@/components/display-sheet';
-import { InstallNudge } from '@/components/install-nudge';
 import { InstalledApp } from '@/components/installed-app';
 import { NativeShell } from '@/components/native-shell';
 import { RequireMember } from '@/components/require-member';
@@ -25,6 +24,7 @@ import { AnnounceProvider } from '@/lib/announce';
 import { useUpdateRequired } from '@/lib/app-update';
 import { nameScreen } from '@/lib/back-trail';
 import { LeaveHomeScreenHandoff } from '@/lib/home-screen-handoff';
+import { currentInstallPlatform, isHandheld } from '@/lib/install';
 import {
   keptReadsStale,
   TabReadVersionContext,
@@ -36,11 +36,17 @@ import { afterFirstContent, noteScreen } from '@/lib/page-speed';
 import { FollowNotification } from '@/lib/push/follow-notification';
 import { OpenedNotification } from '@/lib/push/opened-notification';
 import { openedWithRef, takeRef } from '@/lib/share-refs';
+import { isNative } from '@/lib/standalone';
 import { countVisit } from '@/lib/web-analytics';
 import { whenIdle } from '@/lib/when-idle';
 import DevLoginPage from '@/routes/dev-login/page';
 import HomePage from '@/routes/home/page';
 import NotFoundPage from '@/routes/not-found/page';
+
+// Handheld mobile browsers only: desktop and store apps never download it.
+const InstallNudge = lazy(() =>
+  import('@/components/install-nudge').then((m) => ({ default: m.InstallNudge })),
+);
 
 /*
  * Every screen but the doors is fetched when it is first opened, not with the
@@ -408,7 +414,11 @@ function ShellContent() {
       {/* After the screen and before the tab bar on a phone (the nav is
           ordered last there): it pushes the screen up rather than covering
           it. Phones' browsers only; see install-nudge.tsx. */}
-      <InstallNudge />
+      {!isNative() && isHandheld(currentInstallPlatform()) ? (
+        <Suspense fallback={null}>
+          <InstallNudge />
+        </Suspense>
+      ) : null}
       {/* The store app's: a newer version is in the App Store. */}
       <UpdateNudge />
       {/* An administrator's request times, when they turned them on in Me. */}
@@ -471,22 +481,33 @@ export function RouteChange() {
   const last = useRef(pathname);
   // Once per screen: the path is what changes, the heading is what is read.
   useEffect(() => {
+    let lastHeading: string | undefined;
+    let scheduled = 0;
     // The heading is not there on the first frame of most screens — the
     // account resolves, the read lands, then the h1 draws — so the title is
     // set from whatever the document holds now and again as it changes,
     // until the next screen.
     const name = () => {
+      scheduled = 0;
       // A kept tab hides with display: none, and its h1 is still there.
       // A heading with a stand-in in it says what to call it: About us blurs a made-up last
       // name, which is not the member's ("Hannah Johnsonhidden").
       const h1 = [...document.querySelectorAll('main h1, h1')].find((h) => !hidden(h));
       const heading = (h1?.getAttribute('data-title') ?? h1?.textContent)?.trim();
+      if (heading === lastHeading) return;
+      lastHeading = heading;
       document.title = heading ? `${heading} · The Sci Club` : 'The Sci Club';
       // And what the line on the next screen calls this one (back-trail.ts).
       nameScreen(heading);
     };
     name();
-    const observer = new MutationObserver(name);
+    // Only re-check when a mutation could actually add, remove or change an <h1>,
+    // coalesced to at most once per animation frame to avoid forced style recalc
+    // during typing, scrolling and live message updates.
+    const observer = new MutationObserver((mutations) => {
+      if (scheduled || !touchesHeading(mutations)) return;
+      scheduled = requestAnimationFrame(name);
+    });
     observer.observe(document.body, { childList: true, subtree: true, characterData: true });
 
     const changed = last.current !== pathname;
@@ -496,6 +517,7 @@ export function RouteChange() {
     });
     return () => {
       observer.disconnect();
+      if (scheduled) cancelAnimationFrame(scheduled);
       cancelAnimationFrame(frame);
     };
   }, [pathname]);
@@ -542,8 +564,33 @@ function ScreenTimer() {
   return null;
 }
 
+function touchesHeading(mutations: MutationRecord[]): boolean {
+  for (const m of mutations) {
+    if (m.type === 'characterData') {
+      if (m.target.parentElement?.closest('h1')) return true;
+      continue;
+    }
+    if (m.target instanceof Element && m.target.closest('h1')) return true;
+    for (const node of m.addedNodes) {
+      if (node instanceof Element && (node.tagName === 'H1' || node.querySelector('h1') !== null)) {
+        return true;
+      }
+    }
+    for (const node of m.removedNodes) {
+      if (node instanceof Element && (node.tagName === 'H1' || node.querySelector('h1') !== null)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
 function hidden(element: Element): boolean {
   for (let node: Element | null = element; node; node = node.parentElement) {
+    if (node instanceof HTMLElement) {
+      if (node.style.display === 'none' || node.hidden) return true;
+    }
+    if (node.classList.contains('hidden')) return true;
     if (getComputedStyle(node).display === 'none') return true;
   }
   return false;

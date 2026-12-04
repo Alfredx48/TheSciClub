@@ -98,8 +98,13 @@ export default function ChatPage() {
   // them at once, and a subscription per row would be a socket per
   // conversation.
   // A busy group re-reads the list at most once per 1.5 s, the last kept.
+  // Opening the screen already called chat_my_threads(), so first subscribe does not double-read.
   const reloadThreadsSoon = useCoalesced(reloadThreads);
-  useRealtimeRows({ table: 'chat_messages', onChange: reloadThreadsSoon });
+  useRealtimeRows({
+    table: 'chat_messages',
+    onChange: reloadThreadsSoon,
+    onFirstSubscribe: nothing,
+  });
   // Every reply in every room changes a topic: recount at most once per 1.5 s.
   const reloadStatsSoon = useCoalesced(reloadStats);
   // Counts, not messages: the first subscribe reads nothing, as the screen has

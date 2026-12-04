@@ -25,6 +25,12 @@ import { INJURY_STAGES, type InjuryType, injuryLabel } from '@/types/domain';
  */
 
 const cache = new Map<string, ChatAuthor>();
+/** Immutable snapshot shared across callers; replaced only when `cache` mutates. */
+let cacheSnapshot = new Map<string, ChatAuthor>();
+const publishSnapshot = () => {
+  cacheSnapshot = new Map(cache);
+  return cacheSnapshot;
+};
 /** Ids asked for and answered with nothing: a member row that no longer exists.
  *  Remembered so a missing author is not re-requested on every render. */
 const missing = new Set<string>();
@@ -33,6 +39,7 @@ export function resetChatAuthors(): void {
   cache.clear();
   missing.clear();
   stale.clear();
+  cacheSnapshot = new Map();
 }
 // At sign-out too: the next member on the phone reads authors as themselves.
 onForgetSharedReads(resetChatAuthors);
@@ -120,6 +127,7 @@ function toAuthor(row: ChatAuthorRow): ChatAuthor {
 
 /** Authors that came embedded in another read (Home's topics). */
 export function rememberChatAuthors(rows: readonly ChatAuthorRow[]): void {
+  if (rows.length === 0) return;
   let moved = false;
   for (const row of rows) {
     const before = cache.get(row.id);
@@ -127,6 +135,7 @@ export function rememberChatAuthors(rows: readonly ChatAuthorRow[]): void {
     cache.set(row.id, toAuthor(row));
     stale.delete(row.id);
   }
+  publishSnapshot();
   // A face changed in another read: open screens redraw it, reading nothing.
   if (moved) tellAuthorWatchers();
 }
@@ -154,9 +163,10 @@ export async function fetchChatAuthors(ids: string[]): Promise<Map<string, ChatA
       }
       for (const row of data ?? []) cache.set(row.id, toAuthor(row));
       for (const id of wanted) if (!cache.has(id)) missing.add(id);
+      return publishSnapshot();
     }
   }
-  return new Map(cache);
+  return cacheSnapshot;
 }
 
 /**
@@ -166,7 +176,7 @@ export async function fetchChatAuthors(ids: string[]): Promise<Map<string, ChatA
  * and unknowns are the same thing to them: both render as "Deleted member".
  */
 export function useChatAuthors(ids: (string | null)[]): Map<string, ChatAuthor> {
-  const [byId, setById] = useState<Map<string, ChatAuthor>>(() => new Map(cache));
+  const [byId, setById] = useState<Map<string, ChatAuthor>>(() => cacheSnapshot);
   const [round, setRound] = useState(0);
   useEffect(() => {
     const watcher = () => {
@@ -195,9 +205,15 @@ export function useChatAuthors(ids: (string | null)[]): Map<string, ChatAuthor> 
 
   useEffect(() => {
     if (!key || round < 0) return;
+    const list = key.split(',');
+    const needsRead = list.some((id) => (!cache.has(id) || stale.has(id)) && !missing.has(id));
+    if (!needsRead) {
+      setById((current) => (current === cacheSnapshot ? current : cacheSnapshot));
+      return;
+    }
     let live = true;
-    void fetchChatAuthors(key.split(',')).then((map) => {
-      if (live) setById(map);
+    void fetchChatAuthors(list).then((map) => {
+      if (live) setById((current) => (current === map ? current : map));
     });
     return () => {
       live = false;

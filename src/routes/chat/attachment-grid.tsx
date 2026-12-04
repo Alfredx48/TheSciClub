@@ -1,9 +1,13 @@
-import { useContext, useRef, useState } from 'react';
-import { PhotoViewer } from '@/components/photo-viewer';
+import { lazy, Suspense, useContext, useRef, useState } from 'react';
 import { useSmallCopies } from '@/lib/chat/attachments';
 import { debugMediaLoaded, debugMediaShown } from '@/lib/debug-log';
 import { useNearScreen } from '@/lib/near-screen';
 import { LocalPhotos } from '@/routes/chat/local-photos';
+
+const loadPhotoViewer = () => import('@/components/photo-viewer');
+const PhotoViewer = lazy(() =>
+  loadPhotoViewer().then((module) => ({ default: module.PhotoViewer })),
+);
 
 /**
  * The photographs on a message or a post, opened in PhotoViewer (src/components/photo-viewer.tsx).
@@ -77,6 +81,9 @@ export function AttachmentGrid({
           <button
             key={path}
             type="button"
+            onPointerDown={() => {
+              if (!onOpen) void loadPhotoViewer();
+            }}
             onClick={(event) => {
               if (onOpen) {
                 onOpen();
@@ -103,6 +110,7 @@ export function AttachmentGrid({
                 debugMediaLoaded('photo', fileOf(path), event.currentTarget, false);
               }}
               loading={loadNow ? 'eager' : 'lazy'}
+              decoding="async"
               fetchPriority={eager === 'first' ? 'high' : eager === 'near' ? 'low' : undefined}
               className={
                 single && !filled
@@ -122,20 +130,22 @@ export function AttachmentGrid({
         ))}
       </div>
       {open !== null && shown[open] ? (
-        <PhotoViewer
-          url={full.get(shown[open]) ?? small.get(shown[open]) ?? ''}
-          label={`Photograph ${open + 1} of ${shown.length} from ${from}`}
-          title={`Photographs from ${from}`}
-          index={open}
-          count={shown.length}
-          onStep={(to) => {
-            setOpen(to);
-          }}
-          onClose={() => {
-            setOpen(null);
-            opener.current?.focus();
-          }}
-        />
+        <Suspense fallback={null}>
+          <PhotoViewer
+            url={full.get(shown[open]) ?? small.get(shown[open]) ?? ''}
+            label={`Photograph ${open + 1} of ${shown.length} from ${from}`}
+            title={`Photographs from ${from}`}
+            index={open}
+            count={shown.length}
+            onStep={(to) => {
+              setOpen(to);
+            }}
+            onClose={() => {
+              setOpen(null);
+              opener.current?.focus();
+            }}
+          />
+        </Suspense>
       ) : null}
     </>
   );
