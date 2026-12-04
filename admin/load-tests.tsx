@@ -128,9 +128,45 @@ function EffectChip({ effect }: { effect: Effect }) {
   );
 }
 
-function PlanCard({ plan, night, before }: { plan: Plan; night: Night; before?: Night }) {
+/**
+ * A night that handled none of its groups is not "the plan handles nobody" (the owner,
+ * 2026-12-03): it starts at 10 robots. Its best night of the last week says what it can carry.
+ */
+export function bestRecent(nights: Night[], plan: Plan, days = 7): Night | undefined {
+  const last = nights.at(-1);
+  if (!last) return undefined;
+  const since = new Date(`${last.date}T00:00:00Z`).getTime() - days * 86_400_000;
+  let best: Night | undefined;
+  for (const night of nights) {
+    const carried = night.plans[plan]?.carried ?? 0;
+    if (new Date(`${night.date}T00:00:00Z`).getTime() <= since || carried === 0) continue;
+    if (!best || carried >= (best.plans[plan]?.carried ?? 0)) best = night;
+  }
+  return best;
+}
+
+function PlanCard({
+  plan,
+  night,
+  before,
+  nights,
+}: {
+  plan: Plan;
+  night: Night;
+  before?: Night;
+  nights: Night[];
+}) {
   const p = night.plans[plan];
   if (!p) return null;
+  const best = p.carried === 0 ? bestRecent(nights, plan) : undefined;
+  const bestPlan = best?.plans[plan];
+  const lasted = p.stages
+    .map(
+      (s) =>
+        `${String(s.members)} robots lasted ${String(s.minutes)} of ${s.tour ? '10' : '15'} minutes`,
+    )
+    .join(', ');
+  const club = bestPlan?.clubSize ?? p.clubSize;
   const top = topStage(p);
   const was = before?.plans[plan];
   const wasTop = was ? was.stages.find((s) => s.members === top?.members && s.passed) : undefined;
@@ -144,13 +180,19 @@ function PlanCard({ plan, night, before }: { plan: Plan; night: Night; before?: 
         <Verdict text={p.direction} />
       </div>
       <p className="mt-2 font-display font-semibold text-[2rem] text-ink leading-none tabular-nums">
-        {p.carried}
+        {bestPlan ? bestPlan.carried : p.carried}
         <span className="font-body font-normal text-[0.875rem] text-ink2">
           {' '}
-          of {p.most} robots handled
+          {best
+            ? `robots handled, its best night this week (${best.label})`
+            : `of ${String(p.most)} robots handled`}
         </span>
       </p>
-      {was ? (
+      {bestPlan ? (
+        <p className="mt-1 text-[0.75rem] text-ink2">
+          On {night.label} it hit server errors before any group finished: {lasted}.
+        </p>
+      ) : was ? (
         <p className="mt-1 text-[0.75rem] text-ink2">
           {was.carried === p.carried
             ? `Same as ${before.label}.`
@@ -199,13 +241,13 @@ function PlanCard({ plan, night, before }: { plan: Plan; night: Night; before?: 
           </>
         ) : null}
       </dl>
-      {p.clubSize ? (
+      {club ? (
         <p className="mt-3 rounded-[10px] bg-tint px-2.5 py-2 text-[0.8125rem] text-ink">
           Enough for a club of about{' '}
           <strong>
-            {n0(p.clubSize[0])} to {n0(p.clubSize[1])} members
+            {n0(club[0])} to {n0(club[1])} members
           </strong>{' '}
-          <span className="text-ink2">(a rough estimate)</span>
+          <span className="text-ink2">({best ? `from ${best.label}, ` : ''}a rough estimate)</span>
         </p>
       ) : (
         <p className="mt-3 rounded-[10px] bg-danger-lt px-2.5 py-2 text-[0.8125rem] text-danger-ink">
@@ -249,7 +291,7 @@ function HandledChart({ nights }: { nights: Night[] }) {
   const y = (v: number) => pad.top + plotH - (v / top) * plotH;
   const step = Math.max(1, Math.ceil(nights.length / Math.max(1, Math.floor(plotW / 56))));
   const shown = hover === null ? null : nights[hover];
-  const plans: Plan[] = ['pro', 'free'];
+  const plans: Plan[] = ['free', 'pro'];
   // The night nearest the pointer.
   const pick = (clientX: number, target: SVGRectElement) => {
     const box = target.getBoundingClientRect();
@@ -528,7 +570,7 @@ function Nights({ nights }: { nights: Night[] }) {
             <details className={cn(CARD, 'py-1.5')}>
               <summary className="flex min-h-11 cursor-pointer flex-wrap items-center gap-x-3 gap-y-1 text-[0.8125rem] md:min-h-8">
                 <span className="font-semibold text-ink">{night.label}</span>
-                {(['pro', 'free'] as const).map((plan) => {
+                {(['free', 'pro'] as const).map((plan) => {
                   const p = night.plans[plan];
                   return p ? (
                     <span key={plan} className="text-ink2 tabular-nums">
@@ -546,7 +588,7 @@ function Nights({ nights }: { nights: Night[] }) {
               {night.release ? (
                 <p className="mt-1 text-[0.71875rem] text-grey">Tested {night.release}</p>
               ) : null}
-              {(['pro', 'free'] as const).map((plan) => {
+              {(['free', 'pro'] as const).map((plan) => {
                 const p = night.plans[plan];
                 return p ? <StageTable key={plan} plan={plan} p={p} /> : null;
               })}
@@ -600,8 +642,14 @@ export function LoadTests() {
         </p>
       ) : null}
       <div className="mt-2 flex flex-wrap gap-3">
-        {(['pro', 'free'] as const).map((plan) => (
-          <PlanCard key={plan} plan={plan} night={last} {...(before ? { before } : {})} />
+        {(['free', 'pro'] as const).map((plan) => (
+          <PlanCard
+            key={plan}
+            plan={plan}
+            night={last}
+            nights={nights}
+            {...(before ? { before } : {})}
+          />
         ))}
       </div>
       <HandledChart nights={nights} />
