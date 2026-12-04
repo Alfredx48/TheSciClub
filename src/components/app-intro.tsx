@@ -5,8 +5,9 @@ import { markIntroPending, markTabSeen, tabTipsDue, tipsFor } from '@/lib/app-in
 
 /** How long a step waits for what it circles before showing its words alone. */
 const WAIT_MS = 6000;
-/** Room between what is circled and the ring. */
+/** Room between what is circled and the ring: less round a button, which has neighbours close by. */
 const PAD = 8;
+const SMALL_PAD = 3;
 const CARD_WIDTH = 340;
 
 interface Box {
@@ -152,6 +153,7 @@ export function AppIntro() {
   };
   const last = showing.index === tips.length - 1;
 
+  const pad = box && box.height < 80 ? SMALL_PAD : PAD;
   // The card below what is ringed when there is room, else above it.
   const viewWidth = window.innerWidth;
   const viewHeight = window.innerHeight;
@@ -160,11 +162,11 @@ export function AppIntro() {
   if (box) {
     const middle = box.left + box.width / 2;
     const left = Math.max(12, Math.min(middle - cardWidth / 2, viewWidth - cardWidth - 12));
-    const below = box.top + box.height + PAD + 14;
+    const below = box.top + box.height + pad + 14;
     cardStyle =
       viewHeight - below > 190
         ? { top: below, left, width: cardWidth }
-        : { bottom: viewHeight - (box.top - PAD - 14), left, width: cardWidth };
+        : { bottom: viewHeight - (box.top - pad - 14), left, width: cardWidth };
   } else {
     cardStyle = {
       top: '50%',
@@ -176,11 +178,11 @@ export function AppIntro() {
   // A pill round a button, rounded corners round a card.
   const hole: Hole | null = box
     ? {
-        top: box.top - PAD,
-        left: box.left - PAD,
-        width: box.width + PAD * 2,
-        height: box.height + PAD * 2,
-        radius: box.height < 80 ? (box.height + PAD * 2) / 2 : 20,
+        top: box.top - pad,
+        left: box.left - pad,
+        width: box.width + pad * 2,
+        height: box.height + pad * 2,
+        radius: box.height < 80 ? (box.height + pad * 2) / 2 : 20,
       }
     : null;
 
@@ -202,7 +204,7 @@ export function AppIntro() {
       <svg aria-hidden="true" className="absolute inset-0 h-full w-full">
         <path
           fillRule="evenodd"
-          fill="rgba(10,20,35,0.66)"
+          fill="rgba(10,20,35,0.74)"
           d={`M0 0H${viewWidth}V${viewHeight}H0Z${hole ? roundedRect(hole) : ''}`}
         />
       </svg>
