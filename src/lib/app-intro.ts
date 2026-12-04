@@ -1,6 +1,6 @@
 /**
- * The app's walkthrough for a new member (the owner, 2026-12-03): one thing
- * circled on each of the five tabs, with a line on what it is for. It waits
+ * The app's walkthrough for a new member (the owner, 2026-12-03): one or two
+ * things circled on each of the five tabs, with a line on what it is for. It waits
  * for the member's first visit to Home after signing up, and shows once.
  *
  * Kept on the device, under the member's id: a member who joins on a phone and
@@ -25,6 +25,11 @@ export const INTRO_STEPS: readonly IntroStep[] = [
     path: '/peers',
     target: 'peers-map',
     text: 'Click the map to see peers in your area.',
+  },
+  {
+    path: '/chat',
+    target: 'chat-kinds',
+    text: 'You can have private discussions with individual members or groups, or explore public discussions in topic-based rooms.',
   },
   {
     path: '/chat',
