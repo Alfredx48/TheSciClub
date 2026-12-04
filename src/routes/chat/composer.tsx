@@ -231,6 +231,8 @@ export function Composer({
   const [long, setLong] = useState(false);
   /** Writing full screen: the box covers the conversation until shrunk or sent. */
   const [full, setFull] = useState(false);
+  /** Opened out, the words above and the buttons under them; empty, one line (see the card). */
+  const wide = full || !!editing || draft !== '';
   /** The visible screen, which the full-screen box covers exactly (above a phone's keyboard). */
   const [screen, setScreen] = useState<{ top: number; height: number } | null>(null);
   const cover = useRef<HTMLDivElement | null>(null);
@@ -689,34 +691,41 @@ export function Composer({
       )}
       {/* The words take the whole width and the two buttons sit under them, in one card, as in
           the T3 Code app (the owner, 2026-12-03: between the buttons the box was a narrow
-          column, first full screen and then always). */}
+          column, first full screen and then always). Empty, it is one line, the buttons either
+          side of it, and it opens out with the first letter (the owner, 2026-12-04: "1 line with
+          no text then when it has text in it, it expands"). The same elements either way, only
+          placed differently, so the keyboard stays up. */}
       <div
         className={`mx-auto grid w-full max-w-[720px] grid-cols-[auto_1fr_auto] gap-x-[9px] gap-y-3 rounded-[22px] border-[1.6px] border-line bg-canvas p-1.5 focus-within:border-emphasis focus-within:bg-paper ${
-          full ? 'min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto]' : ''
+          full ? 'min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto]' : wide ? '' : 'items-center'
         }`}
       >
-        {editing ? (
-          editing.addPhotos ? (
+        <div className={wide ? 'col-start-1 row-start-2' : 'col-start-1 row-start-1'}>
+          {editing ? (
+            editing.addPhotos ? (
+              <PhotoPicker
+                files={editFiles}
+                onChange={setEditFiles}
+                disabled={sending}
+                already={editing.photos}
+                onProblem={setPhotoProblem}
+                compact
+              />
+            ) : null
+          ) : (
             <PhotoPicker
-              files={editFiles}
-              onChange={setEditFiles}
-              disabled={sending}
-              already={editing.photos}
+              ref={photos}
+              files={files}
+              onChange={setFiles}
+              disabled={sending || loadingPhotos}
               onProblem={setPhotoProblem}
               compact
             />
-          ) : null
-        ) : (
-          <PhotoPicker
-            ref={photos}
-            files={files}
-            onChange={setFiles}
-            disabled={sending || loadingPhotos}
-            onProblem={setPhotoProblem}
-            compact
-          />
-        )}
-        <div className={`relative col-span-3 row-start-1 min-w-0 ${full ? 'h-full' : ''}`}>
+          )}
+        </div>
+        <div
+          className={`relative row-start-1 min-w-0 ${wide ? 'col-span-3' : 'col-start-2'} ${full ? 'h-full' : ''}`}
+        >
           {textarea}
           {long && !full ? (
             <button
@@ -742,7 +751,9 @@ export function Composer({
           aria-label={editing ? 'Save changes' : sendLabel}
           // 44px, and never data-target="small": this is the control the whole
           // screen exists for.
-          className="col-start-3 row-start-2 grid h-11 w-11 flex-none place-items-center rounded-full bg-action text-white transition-opacity disabled:opacity-35"
+          className={`col-start-3 grid h-11 w-11 flex-none place-items-center rounded-full bg-action text-white transition-opacity disabled:opacity-35 ${
+            wide ? 'row-start-2' : 'row-start-1'
+          }`}
         >
           <SendHorizontal className="h-[19px] w-[19px]" aria-hidden="true" />
         </button>
