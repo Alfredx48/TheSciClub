@@ -3,6 +3,7 @@ import { type Ref, useEffect, useImperativeHandle, useRef, useState } from 'reac
 import { PhotoViewer } from '@/components/photo-viewer';
 import { attachmentProblem, MAX_ATTACHMENTS, photosFromLibrary } from '@/lib/chat/attachments';
 import type { PhotoTarget } from '@/lib/paste-photos';
+import { useShownError } from '@/lib/use-shown-error';
 
 /**
  * Choosing photographs to go with a message, a reply or a new topic.
@@ -67,6 +68,7 @@ export function PhotoPicker({
   const [ownProblem, setOwnProblem] = useState<string | null>(null);
   const setProblem = onProblem ?? setOwnProblem;
   const problem = onProblem ? null : ownProblem;
+  useShownError('photos', problem);
 
   const remaining = Math.max(0, MAX_ATTACHMENTS - files.length - already);
   const full = remaining === 0;

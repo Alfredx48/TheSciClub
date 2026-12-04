@@ -1,5 +1,12 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { noteError, resetAppErrors, scrub, sourceOf, startAppErrors } from '@/lib/app-errors';
+import {
+  noteError,
+  noteShown,
+  resetAppErrors,
+  scrub,
+  sourceOf,
+  startAppErrors,
+} from '@/lib/app-errors';
 
 afterEach(() => {
   resetAppErrors();
@@ -30,6 +37,24 @@ describe('the app reports its crashes', () => {
     expect(sent).toHaveBeenCalledTimes(1);
     expect(sent.mock.calls[0]?.[0]).toMatchObject([
       { kind: 'error', message: 'TypeError: x is undefined', source: 'assets/home-abc.js:12:34' },
+    ]);
+  });
+
+  // The owner, 2026-12-04: errors members saw, counted too. A file's name is
+  // the member's words, so it never leaves the phone.
+  it('counts an error shown to a member, without the file’s name', () => {
+    vi.useFakeTimers();
+    const sent = vi.fn((_errors: unknown[]) => Promise.resolve());
+    startAppErrors(sent);
+    noteShown('photos', 'My scan for Dr Lee.pdf is not a photograph. Photographs only.');
+    noteShown('photos', 'IMG_2041.HEIC is over 10MB. Try a smaller one.');
+    noteShown('photos', 'There are no open photo slots.');
+    noteShown('photos', 'There are no open photo slots.');
+    vi.advanceTimersByTime(3000);
+    expect(sent.mock.calls[0]?.[0]).toMatchObject([
+      { kind: 'shown', source: 'photos', message: '<file> is not a photograph. Photographs only.' },
+      { kind: 'shown', source: 'photos', message: '<file> is over 10MB. Try a smaller one.' },
+      { kind: 'shown', source: 'photos', message: 'There are no open photo slots.' },
     ]);
   });
 
