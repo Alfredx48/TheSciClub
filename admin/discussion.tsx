@@ -10,7 +10,7 @@ import {
   type Unanswered,
   unanswered,
 } from './change-comments';
-import type { Change, ChangeLogData } from './change-log';
+import { type Change, type ChangeLogData, weekKey, weekOfKey, weekTitle } from './change-log';
 
 /**
  * Discussion (the owner, 2026-12-03: "highlight unanswered comments at the top of the admin
@@ -22,8 +22,8 @@ import type { Change, ChangeLogData } from './change-log';
  * by first name as the database matches them (admin_comment_on_change).
  */
 
-/** Where a change is now, as the change log lists it. */
-export type Where = 'tests' | 'staged' | 'main';
+/** Where a change is now, as the change log lists it; or a week's summary. */
+export type Where = 'tests' | 'staged' | 'main' | 'week';
 export type Known = Commented & { where: Where };
 
 async function readJson<T>(path: string): Promise<T | null> {
@@ -61,6 +61,11 @@ export function useKnownChanges(): ReadonlyMap<string, Known> | null {
       for (const change of log?.staged ?? []) put(change, 'staged');
       for (const release of log?.releases ?? [])
         for (const change of release.changes) put(change, 'main');
+      // Each week's summary, talked about under it in Summary.
+      for (const monday of Object.keys(log?.weeks ?? {})) {
+        const key = weekKey(monday);
+        found.set(key, { key, title: weekTitle(monday), by: '', where: 'week' });
+      }
       setKnown(found);
     });
     return () => {
@@ -160,7 +165,12 @@ export function AnswerBanner({ count, onOpen }: { count: number; onOpen: () => v
   );
 }
 
-const WHERE: Record<Where, string> = { tests: 'On tests', staged: 'Staged', main: 'On main' };
+const WHERE: Record<Where, string> = {
+  tests: 'On tests',
+  staged: 'Staged',
+  main: 'On main',
+  week: 'Week summary',
+};
 
 const SELECT =
   'mt-1 block min-h-11 w-full rounded-[11px] border-[1.6px] border-line bg-paper px-2.5 font-normal text-[1rem] text-ink outline-none focus:border-emphasis md:min-h-9 md:text-[0.875rem]';
@@ -325,7 +335,11 @@ export function Discussion({
                   ) : null}
                   {change.where ? <span>{WHERE[change.where]}</span> : null}
                   <a
-                    href={`/?view=changes&change=${change.key}`}
+                    href={
+                      weekOfKey(change.key)
+                        ? `/week/${weekOfKey(change.key) ?? ''}`
+                        : `/?view=changes&change=${change.key}`
+                    }
                     className="font-semibold text-ink2 underline underline-offset-2 sm:ml-auto"
                   >
                     In the change log

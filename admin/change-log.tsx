@@ -122,6 +122,22 @@ export function weekName(monday: string): string {
   return `${month(first)} ${String(first.getUTCDate())} to ${end}`;
 }
 
+/**
+ * A week's summary is talked about like a change (the owner, 2026-12-03: "Allow people to leave
+ * comments and discuss"), under a key of its own: eeee and its Monday's digits, twelve
+ * characters as a change's key is, and never one, since a change's comes from a hash.
+ */
+export const weekKey = (monday: string) => `eeee${monday.replaceAll('-', '')}`;
+
+/** The Monday a week's key names, or null for a change's key. */
+export function weekOfKey(key: string): string | null {
+  const m = /^eeee(\d{4})(\d{2})(\d{2})$/.exec(key);
+  return m ? `${m[1] ?? ''}-${m[2] ?? ''}-${m[3] ?? ''}` : null;
+}
+
+/** What a week's summary is called where it is talked about. */
+export const weekTitle = (monday: string) => `Summary of the week of ${weekName(monday)}`;
+
 const count = (n: number, one: string, many = `${one}s`) => `${String(n)} ${n === 1 ? one : many}`;
 
 function Note({ children }: { children: ReactNode }) {
@@ -233,6 +249,11 @@ export function ChangeLog({
   // The time a daily digest's link names (/new/<when>: site.tsx), whose changes since then are
   // shown above the tabs until closed.
   const [since, setSince] = useState(() => sinceOf(params.get('since')));
+  // The week a summary's link names (/week/<its Monday>: site.tsx), or a comment under one.
+  const [week, setWeek] = useState(() => {
+    const asked = params.get('week') ?? '';
+    return /^\d{4}-\d{2}-\d{2}$/.test(asked) ? asked : null;
+  });
   const [filter, setFilter] = useState<Filter>(NO_FILTER);
   // What the test site says is waiting now; null until it answers, or if it does not.
   const [fresh, setFresh] = useState<{ built: string; waiting: Change[] } | null>(null);
@@ -295,6 +316,13 @@ export function ChangeLog({
   const found = useRef<CommentFocus | null>(null);
   useEffect(() => {
     if (!asked || found.current === asked || typeof log !== 'object') return;
+    const monday = weekOfKey(asked.key);
+    if (monday) {
+      found.current = asked;
+      setWeek(monday);
+      setPart('summary');
+      return;
+    }
     if (waiting.changes.some((change) => change.key === asked.key)) {
       found.current = asked;
       setPart('tests');
@@ -437,7 +465,12 @@ export function ChangeLog({
               }}
             />
           ) : (
-            <Summary releases={releases} weeks={log.weeks ?? {}} surfaces={log.surfaces ?? []} />
+            <Summary
+              releases={releases}
+              weeks={log.weeks ?? {}}
+              surfaces={log.surfaces ?? []}
+              focus={week}
+            />
           )}
         </TabPanel>
       </CommentsProvider>
@@ -1905,17 +1938,25 @@ function Summary({
   releases,
   weeks: written,
   surfaces,
+  focus = null,
 }: {
   releases: Release[];
   weeks: Record<string, string[]>;
   surfaces: string[];
+  /** The week a link asked for, by its Monday: brought into view. */
+  focus?: string | null;
 }) {
   const weeks = useMemo(() => byWeek(releases), [releases]);
+  useEffect(() => {
+    if (!focus) return;
+    document.getElementById(`week-${focus}`)?.scrollIntoView({ block: 'start' });
+  }, [focus]);
   return (
     <div>
       <Note>
-        Each week in seven lines at most, written once the week is over (admin/changes/weeks/ in the
-        repository). The counts under each are worked out from the pushes.
+        Each week in seven lines at most: what went live, what is staged and what is on the test
+        site. Written on Thursday afternoon for Friday’s meeting and sent to the founders’ group
+        chat; comment under a week to talk about it. The counts are worked out from the releases.
       </Note>
       {weeks.map(([week, inWeek], index) => {
         const lines = written[week] ?? [];
@@ -1924,7 +1965,12 @@ function Summary({
           .slice(0, 5)
           .map(([surface, changes]) => `${surface} ${String(changes.length)}`);
         return (
-          <section key={week} aria-label={`Week of ${weekName(week)}`}>
+          <section
+            key={week}
+            id={`week-${week}`}
+            aria-label={`Week of ${weekName(week)}`}
+            className="scroll-mt-24"
+          >
             <WeekHeading week={week} current={index === 0} />
             <div className={CARD}>
               {lines.length > 0 ? (
@@ -1936,13 +1982,19 @@ function Summary({
               ) : (
                 <p className="text-[0.875rem] text-ink2">
                   {index === 0
-                    ? 'This week’s summary is written when the week is over.'
+                    ? 'This week’s summary is written on Thursday afternoon, for Friday’s meeting.'
                     : 'No summary was written for this week.'}
                 </p>
               )}
               <p className="mt-2 border-line border-t pt-2 text-[0.75rem] text-grey">
                 {tally(inWeek)}. Most in: {parts.join(' · ')}.
               </p>
+              {lines.length > 0 ? (
+                <ChangeComments
+                  change={{ key: weekKey(week), title: weekTitle(week), by: '' }}
+                  startOpen={focus === week}
+                />
+              ) : null}
             </div>
           </section>
         );
