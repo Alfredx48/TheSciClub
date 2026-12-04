@@ -222,6 +222,7 @@ export function Composer({
   const photos = useRef<PhotoTarget | null>(null);
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
+  const [photoProblem, setPhotoProblem] = useState<string | null>(null);
   const box = useRef<HTMLTextAreaElement | null>(null);
   /** Whether the words run long enough to offer full screen. */
   const [long, setLong] = useState(false);
@@ -256,6 +257,7 @@ export function Composer({
     const from = loaded.current;
     loaded.current = editingId;
     setFailure(null);
+    setPhotoProblem(null);
     if (editingId !== null) {
       if (from === null) setAside.current = { text: draft, version: draftVersion.current };
       draftVersion.current += 1;
@@ -423,6 +425,7 @@ export function Composer({
     }
     setSending(true);
     setFailure(null);
+    setPhotoProblem(null);
     void current
       .onSave(body, editFiles)
       .then((problem) => {
@@ -450,6 +453,7 @@ export function Composer({
     onTyping?.(false);
     setSending(true);
     setFailure(null);
+    setPhotoProblem(null);
     void (replyId ? onSend(body, files, replyId) : onSend(body, files))
       .then((problem) => {
         if (problem) {
@@ -648,6 +652,25 @@ export function Composer({
       {mentions ? (
         <div className="relative mx-auto w-full max-w-[720px]">{mention.list}</div>
       ) : null}
+      {photoProblem ? (
+        <div
+          role="alert"
+          className="mx-auto mb-2 flex w-full max-w-[720px] items-start gap-2 rounded-[11px] border border-destructive/30 bg-destructive/5 py-1 pr-1 pl-3 text-[0.78125rem] text-destructive leading-[1.45]"
+        >
+          <p className="min-w-0 flex-1 py-1 [overflow-wrap:anywhere]">{photoProblem}</p>
+          <button
+            type="button"
+            onClick={() => {
+              setPhotoProblem(null);
+            }}
+            aria-label="Dismiss"
+            data-target="small"
+            className="grid h-7 w-7 flex-none place-items-center rounded-full hover:bg-destructive/10"
+          >
+            <X className="h-4 w-4" aria-hidden="true" />
+          </button>
+        </div>
+      ) : null}
       {editing && !editing.addPhotos ? null : (
         <div className="mx-auto w-full max-w-[720px]">
           <PhotoStrip
@@ -676,6 +699,7 @@ export function Composer({
               onChange={setEditFiles}
               disabled={sending}
               already={editing.photos}
+              onProblem={setPhotoProblem}
               compact
             />
           ) : null
@@ -685,6 +709,7 @@ export function Composer({
             files={files}
             onChange={setFiles}
             disabled={sending || loadingPhotos}
+            onProblem={setPhotoProblem}
             compact
           />
         )}
