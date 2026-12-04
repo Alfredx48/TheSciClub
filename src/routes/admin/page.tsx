@@ -2208,29 +2208,43 @@ function MoreFilters({
       <summary className="min-h-[44px] cursor-pointer content-center font-semibold text-[0.8125rem] text-ink2">
         More filters{on > 0 ? ` · ${String(on)} on` : ''}
       </summary>
-      <div className="grid grid-cols-2 gap-x-3 gap-y-2 pt-1 sm:grid-cols-3 lg:grid-cols-4">
+      {/* Chips, not menus: several can be on in one filter (the owner, 2026-12-04). */}
+      <div className="grid gap-x-6 gap-y-3 pt-1 sm:grid-cols-2">
         {keys.map((key) => {
           const { label, options } = MEMBER_FILTER_CHOICES[key];
+          const chosen: readonly string[] = value[key];
           return (
-            <label key={key} className="block min-w-0 text-[0.75rem] text-grey">
-              {label}
-              <select
-                value={value[key]}
-                onChange={(event) => {
-                  onChange({ ...value, [key]: event.target.value });
-                }}
-                className={cn(
-                  'mt-1 block min-h-[44px] w-full min-w-0 rounded-[10px] border bg-canvas px-2 text-[0.8125rem] text-ink',
-                  value[key] === 'any' ? 'border-line' : 'border-emphasis font-semibold',
-                )}
-              >
-                {options.map(([option, words]) => (
-                  <option key={option} value={option}>
-                    {words}
-                  </option>
-                ))}
-              </select>
-            </label>
+            <fieldset key={key} className="min-w-0">
+              <legend className="text-[0.75rem] text-grey">{label}</legend>
+              <div className="mt-1 flex flex-wrap gap-1.5">
+                {options.map(([option, words]) => {
+                  const pressed = chosen.includes(option);
+                  return (
+                    <button
+                      key={option}
+                      type="button"
+                      aria-pressed={pressed}
+                      onClick={() => {
+                        onChange({
+                          ...value,
+                          [key]: pressed ? chosen.filter((c) => c !== option) : [...chosen, option],
+                        });
+                      }}
+                      // As SegmentPills: small, in a wrapped row with room between.
+                      data-target="small"
+                      className={cn(
+                        'whitespace-nowrap rounded-full px-3 py-[7px] font-semibold text-[0.8125rem] transition-colors',
+                        pressed
+                          ? 'bg-action text-white hover:bg-action-hi'
+                          : 'bg-tint text-ink2 hover:bg-line',
+                      )}
+                    >
+                      {words}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
           );
         })}
       </div>
