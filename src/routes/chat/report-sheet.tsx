@@ -43,7 +43,9 @@ export function ReportSheet({
 
   const noun = kind;
   const title = kind === 'profile' ? 'Report this member' : `Report this ${noun}`;
-  const place = overPage ? 'fixed' : 'absolute';
+  // Over the page, it is held to the screen, so it ends at the keyboard (index.css);
+  // within it, the app's frame already does.
+  const place = overPage ? 'sheet-above-keyboard fixed' : 'absolute';
   const layer = overPage ? ['z-[80]', 'z-[81]'] : ['z-[70]', 'z-[71]'];
   const problem = reportNoteProblem(note);
 

@@ -747,7 +747,7 @@ export default function ClubMap({
   return (
     <div
       ref={frame}
-      className={full ? 'fixed inset-0 z-50 bg-canvas' : 'absolute inset-0'}
+      className={full ? 'screen-above-keyboard fixed inset-0 z-50 bg-canvas' : 'absolute inset-0'}
       data-pins={drawn ? 'shown' : 'none'}
     >
       {layers.has('events') && !events ? <OwnEvents onRead={setOwnEvents} /> : null}

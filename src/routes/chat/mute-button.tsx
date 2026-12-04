@@ -193,7 +193,7 @@ function ThreadNotifySheet({
         aria-modal="true"
         aria-labelledby={`${id}-title`}
         className={cn(
-          'fixed z-[81] flex flex-col bg-canvas',
+          'sheet-above-keyboard fixed z-[81] flex flex-col bg-canvas',
           'inset-x-0 bottom-0 max-h-[88%] rounded-t-3xl shadow-[0_-14px_40px_rgba(10,20,35,.3)]',
           'lg:inset-x-auto lg:bottom-auto lg:top-1/2 lg:left-1/2 lg:max-h-[82%] lg:w-[480px]',
           'lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-3xl',

@@ -58,7 +58,7 @@ export function BlockSheet({
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          'fixed z-[81] flex flex-col bg-paper text-ink',
+          'sheet-above-keyboard fixed z-[81] flex flex-col bg-paper text-ink',
           'inset-x-0 bottom-0 max-h-[88dvh] rounded-t-3xl shadow-[0_-14px_40px_rgba(10,20,35,.3)]',
           'lg:inset-x-auto lg:bottom-auto lg:top-1/2 lg:left-1/2 lg:max-h-[82dvh] lg:w-[520px]',
           'lg:-translate-x-1/2 lg:-translate-y-1/2 lg:rounded-3xl',

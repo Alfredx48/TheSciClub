@@ -583,7 +583,7 @@ function ShowingCode({
       role="dialog"
       aria-modal="true"
       aria-labelledby="qr-showing-title"
-      className="fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white text-[#111111]"
+      className="screen-above-keyboard fixed inset-0 z-50 flex flex-col overflow-y-auto bg-white text-[#111111]"
     >
       <div className="mx-auto flex w-full max-w-[560px] flex-1 flex-col items-center px-4 pt-[max(16px,env(safe-area-inset-top))] pb-[max(20px,env(safe-area-inset-bottom))]">
         <div className="flex w-full justify-end">

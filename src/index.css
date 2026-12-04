@@ -969,22 +969,55 @@ a[href]:not([class^="rounded"]):not([class*=" rounded"]):not(:has(div, p, img, h
     display: none;
   }
 }
-/* A sheet held to the bottom of the screen ends at the keyboard instead, and
- * no taller than what is left above it, so the box being typed in is never
- * under it (the owner, 2026-12-04, sharing an event: "the keyboard covers
- * over the text box"). The store app knows the keyboard's height; the Home
- * Screen app knows where its top is, and `100%` is the screen whether or not
- * Safari shortened it for the keyboard. */
+/* Anything held to the screen itself (`fixed`), outside the app's frame, which
+ * the rules above already end at the keyboard, ends there too (the owner,
+ * 2026-12-04, sharing an event: "the keyboard covers over the text box"). A
+ * sheet at the bottom: `sheet-above-keyboard`, no taller than what is left; a
+ * whole screen: `screen-above-keyboard`. keyboard-cover.test.ts holds every
+ * such element to one or the other, and `pnpm check:keyboard` tries them in a
+ * browser. The store app knows the keyboard's height; the Home Screen app
+ * knows where its top is, and `100%` is the screen whether or not Safari
+ * shortened it for the keyboard. keep-typing-in-view.ts then scrolls the box
+ * being typed in, with its Send, into what is left. */
+:root[data-native-app][data-keyboard] .screen-above-keyboard {
+  bottom: var(--keyboard-height, 0px);
+}
+:root[data-installed-app]:not([data-native-app])[data-keyboard] .screen-above-keyboard {
+  bottom: calc(100% - var(--keyboard-top, 100%));
+}
+/* A sheet at the bottom on a phone. Some become a panel in the middle of the
+ * screen from 48rem (`md:bottom-auto`), others from 64rem (`lg:bottom-auto`):
+ * a panel moves to the middle of what is left above the keyboard instead, as
+ * on an iPad its lower half was under it. */
+:root[data-native-app][data-keyboard] .sheet-above-keyboard {
+  --keyboard-room: var(--keyboard-height, 0px);
+  --above-keyboard: calc(100dvh - var(--keyboard-height, 0px));
+}
+:root[data-installed-app]:not([data-native-app])[data-keyboard] .sheet-above-keyboard {
+  --keyboard-room: calc(100% - var(--keyboard-top, 100%));
+  --above-keyboard: var(--keyboard-top, 100dvh);
+}
+:root[data-keyboard][data-keyboard] .sheet-above-keyboard {
+  bottom: var(--keyboard-room);
+  max-height: calc(var(--above-keyboard) - env(safe-area-inset-top) - 0.5rem);
+}
+@media (width >= 48rem) {
+  :root[data-keyboard][data-keyboard] .sheet-above-keyboard[class*="md:bottom-auto"] {
+    top: calc(var(--above-keyboard) / 2);
+    bottom: auto;
+    max-height: calc(var(--above-keyboard) - 2rem);
+  }
+}
+@media (width >= 64rem) {
+  :root[data-keyboard][data-keyboard] .sheet-above-keyboard[class*="lg:bottom-auto"] {
+    top: calc(var(--above-keyboard) / 2);
+    bottom: auto;
+    max-height: calc(var(--above-keyboard) - 2rem);
+  }
+}
+/* The share sheet's list of people gives up room meanwhile, so more of the
+ * sheet is in sight. */
 @media (width < 48rem) {
-  :root[data-native-app][data-keyboard] .sheet-above-keyboard {
-    bottom: var(--keyboard-height, 0px);
-    max-height: calc(100dvh - var(--keyboard-height, 0px) - env(safe-area-inset-top) - 0.5rem);
-  }
-  :root[data-installed-app]:not([data-native-app])[data-keyboard] .sheet-above-keyboard {
-    bottom: calc(100% - var(--keyboard-top, 100%));
-    max-height: calc(var(--keyboard-top, 100dvh) - env(safe-area-inset-top) - 0.5rem);
-  }
-  /* Its list of people gives up room meanwhile, so more of the sheet is in sight. */
   :root[data-keyboard] .sheet-above-keyboard .share-list {
     height: auto;
     max-height: 6.5em;

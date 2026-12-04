@@ -84,7 +84,7 @@ function ActionsSheet({
         role="dialog"
         aria-modal="true"
         aria-label={`Actions for ${what}`}
-        className="fixed inset-x-0 bottom-0 z-[81] max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-paper p-5 text-ink shadow-xl md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[360px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl"
+        className="sheet-above-keyboard fixed inset-x-0 bottom-0 z-[81] max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-paper p-5 text-ink shadow-xl md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[360px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl"
       >
         <h2 ref={heading} tabIndex={-1} className="font-bold font-head text-lg outline-none">
           {title}

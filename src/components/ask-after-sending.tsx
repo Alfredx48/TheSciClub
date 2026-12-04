@@ -63,7 +63,7 @@ function Asking({ reason, onDone }: { reason: AskReason; onDone: () => void }) {
   useForceLight();
   const { userId } = useAccount();
   return (
-    <div className="fixed inset-0 z-50 flex flex-col bg-canvas">
+    <div className="screen-above-keyboard fixed inset-0 z-50 flex flex-col bg-canvas">
       <NotificationsStep userId={userId} reason={reason} onDone={onDone} />
     </div>
   );

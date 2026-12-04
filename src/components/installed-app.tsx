@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { startKeepTypingInView } from '@/lib/keep-typing-in-view';
 import { startKeyboardRoom } from '@/lib/keyboard-room';
 import { isNative, isStandalone } from '@/lib/standalone';
 
@@ -32,8 +33,11 @@ export function InstalledApp() {
       document.addEventListener('gesturechange', gesture, { passive: false });
       // The store app has the keyboard's own height (native-shell.ts).
       const stopKeyboardRoom = isNative() ? () => undefined : startKeyboardRoom();
+      // Either way, a box typed in over the page stays in sight (keep-typing-in-view.ts).
+      const stopTypingInView = startKeepTypingInView();
       remove = () => {
         stopKeyboardRoom();
+        stopTypingInView();
         delete document.documentElement.dataset.installedApp;
         document.removeEventListener('touchmove', move);
         document.removeEventListener('gesturestart', gesture);
