@@ -937,11 +937,7 @@ export default function AdminPage() {
               </div>
             ) : null}
 
-            <Section
-              title="Joined"
-              subtitle="Manage account types and membership for people who signed up."
-              hidden={tab !== 'members' || !showJoined}
-            >
+            <Section title="Joined" hidden={tab !== 'members' || !showJoined}>
               {matching.map((m) => (
                 <Row
                   key={m.id}
@@ -1145,7 +1141,7 @@ function Section({
   action,
 }: {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   children: React.ReactNode;
   hidden?: boolean;
   /** A control belonging to the section as a whole rather than to a row. */
@@ -1160,7 +1156,11 @@ function Section({
         </h2>
         {action}
       </div>
-      <p className="mt-1 mb-2 text-[0.75rem] text-grey leading-[1.45]">{subtitle}</p>
+      {subtitle ? (
+        <p className="mt-1 mb-2 text-[0.75rem] text-grey leading-[1.45]">{subtitle}</p>
+      ) : (
+        <div className="mb-2" />
+      )}
       <div className="overflow-hidden rounded-[14px] border border-line bg-paper">{children}</div>
     </>
   );

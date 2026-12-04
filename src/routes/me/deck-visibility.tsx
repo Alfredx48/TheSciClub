@@ -53,13 +53,9 @@ export function DeckVisibility({
         {showInBrowse ? null : <EyeOff className="h-5 w-5 flex-none text-gold-dp" />}
         <div className="min-w-0 flex-1">
           <p className="font-extrabold font-head text-[0.96875rem] text-ink">
-            {showInBrowse ? 'Visible' : 'Hidden'}
-          </p>
-          {/* "Visible" alone leaves the question of to whom. */}
-          <p className="mt-0.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-            {showInBrowse
-              ? 'Other members can find you in Peers.'
-              : 'Other members cannot find you in Peers.'}
+            {/* "Visible" alone leaves the question of to whom: the title says it, with no
+                line under it restating it (the owner, 2026-12-04). */}
+            {showInBrowse ? 'Visible in Peers' : 'Hidden from Peers'}
           </p>
         </div>
         <button

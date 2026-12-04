@@ -86,7 +86,7 @@ function ProfileLink({
 }: {
   to: string;
   title: string;
-  description?: string;
+  description?: string | undefined;
   percent?: number | null;
   state?: { from: string };
 }) {
@@ -363,7 +363,6 @@ export default function MePage() {
                       <ProfileLink
                         to="/profile/answers"
                         title={profileDone === 100 ? 'Profile complete' : 'Complete your profile'}
-                        description="Your name, photo, injury, location, interests and experience."
                         percent={profileDone}
                       />
                     )}
@@ -374,7 +373,6 @@ export default function MePage() {
                       to={`/peers/${userId}`}
                       state={{ from: 'me' }}
                       title="My profile view"
-                      description="See how your profile looks to other members."
                     />
                   ) : null}
                 </div>
@@ -396,45 +394,22 @@ export default function MePage() {
                   <section aria-labelledby="me-club-heading">
                     <SectionHeading id="me-club-heading">Club tools</SectionHeading>
                     <div className="space-y-2.5">
-                      {isAdmin ? (
-                        <ProfileLink
-                          to="/admin"
-                          title="Admin"
-                          description="Members, invites, organizations and moderation."
-                        />
-                      ) : null}
-                      {canConnect ? (
-                        <ProfileLink
-                          to="/stats"
-                          title="Stats & controls"
-                          description="Your organization's numbers, your people, and connecting members."
-                        />
-                      ) : null}
+                      {isAdmin ? <ProfileLink to="/admin" title="Admin" /> : null}
+                      {canConnect ? <ProfileLink to="/stats" title="Stats & controls" /> : null}
                       {isAdmin || orgAdmin || partner ? (
-                        <ProfileLink
-                          to="/me/qr"
-                          title="Create QR code or invite link"
-                          description={
-                            isAdmin
-                              ? 'A code or link: people who scan it and join are invited by you.'
-                              : 'A code or link your people can join with, until it expires.'
-                          }
-                        />
+                        <ProfileLink to="/me/qr" title="Create QR code or invite link" />
                       ) : null}
                       {member?.type === 'organization' ? (
-                        <ProfileLink
-                          to="/organizations/manage"
-                          title="Manage your organizations"
-                          description="Update the organizations linked to your account."
-                        />
+                        <ProfileLink to="/organizations/manage" title="Manage your organizations" />
                       ) : null}
                       {invitePermissions.canInvite ? (
                         <ProfileLink
                           to="/invites"
                           title="Invite new members"
                           description={
+                            // Only the limit: "Invite new members" says the rest.
                             invitePermissions.unlimited
-                              ? 'You can invite people without a limit.'
+                              ? undefined
                               : `As a mentor you can invite ${MENTOR_ALLOWANCE} people by email.`
                           }
                         />
@@ -464,7 +439,6 @@ export default function MePage() {
                       to={`/chat/rooms/${feedbackRoom.id}/new`}
                       state={{ from: 'me' }}
                       title="Send app feedback"
-                      description="What works, what doesn't, what you'd like. It's posted in the App Feedback room, with a screenshot if you add one."
                     />
                   </section>
                 ) : null}
