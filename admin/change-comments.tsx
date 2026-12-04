@@ -350,7 +350,7 @@ export function ChangeComments({
     <details
       id={`comments-${change.key}`}
       open={open}
-      className="scroll-mt-24"
+      className="scroll-mt-32"
       onToggle={(event) => {
         setOpen(event.currentTarget.open);
       }}
@@ -370,7 +370,7 @@ export function ChangeComments({
                   key={comment.id}
                   id={`comment-${comment.id}`}
                   className={cn(
-                    'scroll-mt-24 rounded-[8px] border-line border-l-[3px] bg-canvas px-2.5 py-1.5',
+                    'scroll-mt-32 rounded-[8px] border-line border-l-[3px] bg-canvas px-2.5 py-1.5',
                     comment.id === wanted && 'border-emphasis bg-tint',
                   )}
                 >

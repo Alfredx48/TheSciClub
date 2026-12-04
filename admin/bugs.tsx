@@ -17,6 +17,52 @@ const BUGS: Bug[] = Object.entries(FILES)
   .map(([file, text]) => parseBug(file, text))
   .sort((a, b) => b.found.localeCompare(a.found));
 
+/** A bug's place on the Bugs page, for a change's tag to open. */
+export function bugAnchor(bug: Bug): string {
+  return `bug-${bug.file.replace(/^.*\//, '').replace(/\.md$/, '')}`;
+}
+
+export interface BugTag {
+  bug: Bug;
+  /** The change brought the bug in, or fixed it. */
+  role: 'brought' | 'fixed';
+}
+
+let tagsMade: Promise<Map<string, BugTag[]>> | null = null;
+
+/**
+ * The bugs each change brought in or fixed, by the change log's key (the owner, 2026-12-04:
+ * "We want to tag bugs with changes"), so the change log can say so on the change.
+ */
+export function useBugTags(): Map<string, BugTag[]> {
+  const [tags, setTags] = useState<Map<string, BugTag[]>>(() => new Map());
+  useEffect(() => {
+    let live = true;
+    tagsMade ??= (async () => {
+      const made = new Map<string, BugTag[]>();
+      for (const bug of BUGS) {
+        for (const [role, subjects] of [
+          ['brought', bug.introduced],
+          ['fixed', bug.fixed],
+        ] as const) {
+          for (const subject of subjects) {
+            const key = await changeKey(subject);
+            made.set(key, [...(made.get(key) ?? []), { bug, role }]);
+          }
+        }
+      }
+      return made;
+    })();
+    void tagsMade.then((made) => {
+      if (live) setTags(made);
+    });
+    return () => {
+      live = false;
+    };
+  }, []);
+  return tags;
+}
+
 const STATUS: Record<BugStatus, { label: string; className: string }> = {
   open: { label: 'Open', className: 'bg-destructive/10 text-destructive' },
   'fixed, not released': {
@@ -27,6 +73,12 @@ const STATUS: Record<BugStatus, { label: string; className: string }> = {
 };
 
 export function Bugs() {
+  // A change's tag opens its bug (/?view=bugs#bug-…): drawn after the page loads, so brought
+  // into view here rather than by the browser.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (id) document.getElementById(id)?.scrollIntoView({ block: 'start' });
+  }, []);
   return (
     <div>
       <h2 className="mt-5 mb-2 font-bold font-head text-[1rem] text-ink">Bugs</h2>
@@ -49,8 +101,13 @@ export function Bugs() {
 
 function BugCard({ bug }: { bug: Bug }) {
   const status = STATUS[bug.status];
+  // Lit when a change's tag opened it, as an opened change is on the change log.
+  const lit = typeof window !== 'undefined' && window.location.hash === `#${bugAnchor(bug)}`;
   return (
-    <li className="rounded-[14px] border border-line bg-paper px-3.5 py-3">
+    <li
+      id={bugAnchor(bug)}
+      className={`scroll-mt-32 rounded-[14px] border px-3.5 py-3 ${lit ? 'border-emphasis/40 bg-tint' : 'border-line bg-paper'}`}
+    >
       <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[0.75rem] text-ink2">
         <span className={`rounded-full px-2 py-0.5 font-semibold ${status.className}`}>
           {status.label}

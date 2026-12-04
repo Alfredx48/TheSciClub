@@ -13,6 +13,7 @@ import {
 import { useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { cn } from '@/lib/utils';
+import { bugAnchor, useBugTags } from './bugs';
 import {
   ChangeComments,
   type CommentFocus,
@@ -1306,7 +1307,7 @@ function ChangeRow({
   return (
     <li
       id={`change-${change.sha}`}
-      className={cn('scroll-mt-24 py-2', lit && '-mx-2 rounded-[10px] bg-tint px-2')}
+      className={cn('scroll-mt-32 py-2', lit && '-mx-2 rounded-[10px] bg-tint px-2')}
     >
       {change.ios ? (
         <p className="mb-2.5 rounded-[8px] border border-line bg-canvas px-2 py-1.5 font-semibold text-[0.75rem] text-ink">
@@ -1334,9 +1335,28 @@ function ChangeBody({
   /** Left out where the row puts them itself, after its other columns. */
   comments?: boolean;
 }) {
+  const bugs = useBugTags().get(change.key) ?? [];
   return (
     <>
       <p className={cn('text-[0.875rem] text-ink leading-[1.4]', change.entry && 'font-semibold')}>
+        {/* Tagged with the bugs it brought in or fixed (Admin › Bugs, the owner, 2026-12-04). */}
+        {bugs.map(({ bug, role }) => (
+          <a
+            key={`${role}-${bug.file}`}
+            href={`/?view=bugs#${bugAnchor(bug)}`}
+            title={bug.title}
+            aria-label={`${role === 'brought' ? 'Brought in a bug' : 'Fixed a bug'}: ${bug.title}`}
+            className={cn(
+              TAG,
+              'underline underline-offset-2 hover:bg-tint',
+              role === 'brought'
+                ? 'border-destructive/40 text-destructive'
+                : 'border-emphasis/40 text-emphasis',
+            )}
+          >
+            {role === 'brought' ? 'Brought in a bug' : 'Fixed a bug'} ›
+          </a>
+        ))}
         {change.entry?.type ? (
           <span className={cn(TAG, 'text-ink2')}>{TYPES[change.entry.type]}</span>
         ) : wantsEntry && !change.entry && change.at >= ENTRIES_FROM ? (
@@ -2339,7 +2359,7 @@ function Summary({
             key={week}
             id={`week-${week}`}
             aria-label={`Week of ${weekName(week)}`}
-            className="scroll-mt-24"
+            className="scroll-mt-32"
           >
             <WeekHeading week={week} current={index === 0} />
             <div className={CARD}>
