@@ -1,7 +1,8 @@
 import { ImagePlus } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
+import { type Ref, useEffect, useId, useImperativeHandle, useRef, useState } from 'react';
 import { attachmentProblem, photosFromLibrary } from '@/lib/chat/attachments';
 import { MAX_MORE_PHOTOS, type MorePhotoChange } from '@/lib/events';
+import type { PhotoTarget } from '@/lib/paste-photos';
 import { usePhotoUrl } from '@/lib/photos';
 import { useShownError } from '@/lib/use-shown-error';
 
@@ -20,6 +21,7 @@ export function MorePicturesField({
   labelClassName,
   hintClassName,
   fieldClassName,
+  ref,
 }: {
   value: MorePhotoChange[];
   onChange: (next: MorePhotoChange[]) => void;
@@ -31,6 +33,8 @@ export function MorePicturesField({
   labelClassName: string;
   hintClassName: string;
   fieldClassName: string;
+  /** For pictures pasted into the Accessibility box (the owner, 2026-12-04). */
+  ref?: Ref<PhotoTarget>;
 }) {
   const input = useRef<HTMLInputElement | null>(null);
   const slotsId = useId();
@@ -54,6 +58,17 @@ export function MorePicturesField({
       })),
     ]);
   }
+
+  useImperativeHandle(ref, () => ({
+    add: (files: File[]) => {
+      if (remaining === 0) {
+        setProblem(`It takes up to ${max} pictures. Remove one to add another.`);
+        return;
+      }
+      const photos = files.slice(0, remaining);
+      add(photos, files.length > photos.length ? 'Only the photos that fit were added.' : null);
+    },
+  }));
 
   return (
     <>

@@ -400,6 +400,8 @@ function EventForm({
   }, [eventId, initialAudience, initialOpenToAsks, initial.host, setForm]);
   // A picture pasted into the description becomes the cover (lib/paste-photos.ts).
   const coverTarget = useRef<PhotoTarget | null>(null);
+  // A picture pasted into Accessibility (a step-free entrance, a ramp) joins More pictures.
+  const moreTarget = useRef<PhotoTarget | null>(null);
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<string | null>(initialFailure);
   const isNew = eventId === null;
@@ -987,17 +989,25 @@ function EventForm({
             ? 'Share what you know about captions, dial-in, or how to request accommodations.'
             : draft.format === 'hybrid'
               ? 'Share what you know about step-free access, restrooms, parking, captions, or how to request accommodations.'
-              : 'Share what you know about step-free entrances, accessible restrooms, parking or drop-off, and how to request accommodations.'}
+              : 'Share what you know about step-free entrances, accessible restrooms, parking or drop-off, and how to request accommodations.'}{' '}
+          A picture pasted here joins More pictures below, where you can describe it.
         </p>
-        <textarea
+        {/* Formatted and linked as About it is (the owner, 2026-12-04: "In case people want to
+            add links or paste in pictures"). */}
+        <DescriptionEditor
           id="event-access-details"
-          aria-describedby="event-access-hint"
-          className={FIELD}
-          rows={3}
-          maxLength={ACCESS_DETAILS_MAX}
+          describedBy="event-access-hint"
+          rows={5}
           value={draft.accessDetails}
-          onChange={(event) => {
-            set('accessDetails', event.target.value);
+          maxLength={ACCESS_DETAILS_MAX}
+          countFrom={200}
+          onChange={(next) => {
+            set('accessDetails', next);
+          }}
+          placeholder=""
+          hintClassName={HINT}
+          onPaste={(event) => {
+            pastePhotos(event, moreTarget.current);
           }}
         />
 
@@ -1016,6 +1026,7 @@ function EventForm({
           fieldClassName={FIELD}
         />
         <MorePicturesField
+          ref={moreTarget}
           value={more}
           onChange={(next) => {
             photoDraft.setValue((current) => ({ ...current, more: next }));
