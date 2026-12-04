@@ -83,6 +83,13 @@ import { RoomsSection } from '@/routes/admin/rooms-section';
 import { StrikeThreadsSection } from '@/routes/admin/strike-threads-section';
 import { MENTOR_ALLOWANCE } from '@/routes/invites/mentor-invites';
 import { ReportedReviews } from '@/routes/reviews/reported-reviews';
+import {
+  MEMBER_FILTER_CHOICES,
+  type MemberFilters,
+  memberFiltersOn,
+  NO_MEMBER_FILTERS,
+  passesMemberFilters,
+} from './member-filters';
 
 const ADMIN_TAB_VALUES = [
   'members',
@@ -165,6 +172,10 @@ export default function AdminPage() {
   const [inviters, setInviters] = useState<InvitingOrganization[]>([]);
   const [tab, setTab] = useTabParam(ADMIN_TAB_VALUES, 'members');
   const [filter, setFilter] = useState<MemberFilter>('all');
+  // Who uses what, notifications, profile, last seen… (the owner, 2026-12-03): over every
+  // joined member at once, as Profile unfinished.
+  const [extra, setExtra] = useState<MemberFilters>(NO_MEMBER_FILTERS);
+  const extraOn = memberFiltersOn(extra);
   // One row open at a time. Every row carrying all seven of its controls made
   // the roster six phone screens long, to find one person; closed, each is a
   // name and a line, and the controls are a tap on the row you mean.
@@ -190,7 +201,12 @@ export default function AdminPage() {
   // The roster's question now, and how many rows are drawn, so a reload after
   // an action reads the same rows and an answer to an older question is
   // dropped.
-  const rosterAsk = useRef<{ query: string; filter: MemberFilter; only: string | null }>({
+  const rosterAsk = useRef<{
+    query: string;
+    filter: MemberFilter;
+    only: string | null;
+    everyone?: boolean;
+  }>({
     query: '',
     filter: 'all',
     only: null,
@@ -198,10 +214,10 @@ export default function AdminPage() {
   const shown = useRef(0);
   const readRoster = useCallback(async (limit: number) => {
     const ask = rosterAsk.current;
-    const unfinished = !ask.only && ask.filter === 'unfinished';
+    const unfinished = !ask.only && (ask.filter === 'unfinished' || ask.everyone === true);
     const result = await fetchMemberPage({
       query: ask.only ? '' : ask.query,
-      filter: ask.only ? 'all' : searchFilter(ask.filter),
+      filter: ask.only ? 'all' : unfinished ? 'joined' : searchFilter(ask.filter),
       memberId: ask.only,
       limit: unfinished ? UNFINISHED_READ : limit,
     });
@@ -324,7 +340,7 @@ export default function AdminPage() {
   // A new question reads the first page again; the first one is load's.
   const asking = useRef(false);
   useEffect(() => {
-    rosterAsk.current = { query: asked, filter, only };
+    rosterAsk.current = { query: asked, filter, only, everyone: extraOn > 0 };
     if (!asking.current) {
       asking.current = true;
       return;
@@ -332,7 +348,7 @@ export default function AdminPage() {
     void readRoster(ROSTER_PAGE).then((failure) => {
       if (failure) setError(failure);
     });
-  }, [asked, filter, only, readRoster]);
+  }, [asked, filter, only, extraOn, readRoster]);
 
   // A report's member, once their row is drawn.
   useEffect(() => {
@@ -492,12 +508,16 @@ export default function AdminPage() {
             (a, b) => (progress?.get(a.id)?.percent ?? 100) - (progress?.get(b.id)?.percent ?? 100),
           )
       : joinedRows;
+  const matching =
+    extraOn > 0 && !only
+      ? real.filter((m) => passesMemberFilters(m, reach?.get(m.id), progress?.get(m.id), extra))
+      : real;
   const unfinishedCount = progress
     ? [...progress.values()].filter((p) => p.percent < 100).length
     : 0;
   const seeded = members.filter((m) => m.isSeed);
   const showJoined = filter !== 'directory';
-  const showDirectory = filter === 'all' || filter === 'directory';
+  const showDirectory = (filter === 'all' || filter === 'directory') && extraOn === 0;
   const joinedCount = counts.joined;
   // Zero on the live club since 20261010020000; the directory's filter,
   // section and count are drawn only where there are seeded rows (a local
@@ -648,6 +668,14 @@ export default function AdminPage() {
                           ['unfinished', `Profile unfinished · ${unfinishedCount}`],
                         ]
                   }
+                />
+                <MoreFilters
+                  value={extra}
+                  onChange={(next) => {
+                    setExtra(next);
+                    setOnly(null);
+                  }}
+                  matching={extraOn > 0 && !only ? matching.length : null}
                 />
               </div>
             ) : null}
@@ -912,7 +940,7 @@ export default function AdminPage() {
               subtitle="Manage account types and membership for people who signed up."
               hidden={tab !== 'members' || !showJoined}
             >
-              {real.map((m) => (
+              {matching.map((m) => (
                 <Row
                   key={m.id}
                   member={m}
@@ -972,15 +1000,17 @@ export default function AdminPage() {
                   }}
                 />
               ))}
-              {real.length === 0 ? (
+              {matching.length === 0 ? (
                 <p className="py-6 text-center text-[0.8125rem] text-grey">
-                  {query
-                    ? 'No joined members match your search.'
-                    : filter === 'attention'
-                      ? 'Nobody is paused or on a strike.'
-                      : filter === 'unfinished'
-                        ? 'Every profile is complete.'
-                        : 'Nobody has joined yet.'}
+                  {extraOn > 0
+                    ? 'Nobody matches these filters.'
+                    : query
+                      ? 'No joined members match your search.'
+                      : filter === 'attention'
+                        ? 'Nobody is paused or on a strike.'
+                        : filter === 'unfinished'
+                          ? 'Every profile is complete.'
+                          : 'Nobody has joined yet.'}
                 </p>
               ) : null}
             </Section>
@@ -1036,7 +1066,11 @@ export default function AdminPage() {
               ))}
             </Section>
 
-            {tab === 'members' && !only && filter !== 'unfinished' && members.length < found ? (
+            {tab === 'members' &&
+            !only &&
+            filter !== 'unfinished' &&
+            extraOn === 0 &&
+            members.length < found ? (
               <div className="mt-3 flex flex-col items-center gap-1.5">
                 <p className="text-[0.8125rem] text-grey">
                   Showing {members.length} of {found}
@@ -2152,6 +2186,72 @@ function InviteRow({
   );
 }
 
+/**
+ * The filters Peers has not (member-filters.ts): closed until wanted, so the search and the
+ * three pills stay the first thing on a phone. Says how many are on while closed.
+ */
+function MoreFilters({
+  value,
+  onChange,
+  matching,
+}: {
+  value: MemberFilters;
+  onChange: (next: MemberFilters) => void;
+  matching: number | null;
+}) {
+  const on = memberFiltersOn(value);
+  const keys = Object.keys(MEMBER_FILTER_CHOICES) as (keyof MemberFilters)[];
+  return (
+    <details className="mt-2" open={on > 0 ? true : undefined}>
+      <summary className="min-h-[44px] cursor-pointer content-center font-semibold text-[0.8125rem] text-ink2">
+        More filters{on > 0 ? ` · ${String(on)} on` : ''}
+      </summary>
+      <div className="grid grid-cols-2 gap-x-3 gap-y-2 pt-1 sm:grid-cols-3 lg:grid-cols-4">
+        {keys.map((key) => {
+          const { label, options } = MEMBER_FILTER_CHOICES[key];
+          return (
+            <label key={key} className="block min-w-0 text-[0.75rem] text-grey">
+              {label}
+              <select
+                value={value[key]}
+                onChange={(event) => {
+                  onChange({ ...value, [key]: event.target.value });
+                }}
+                className={cn(
+                  'mt-1 block min-h-[44px] w-full min-w-0 rounded-[10px] border bg-canvas px-2 text-[0.8125rem] text-ink',
+                  value[key] === 'any' ? 'border-line' : 'border-emphasis font-semibold',
+                )}
+              >
+                {options.map(([option, words]) => (
+                  <option key={option} value={option}>
+                    {words}
+                  </option>
+                ))}
+              </select>
+            </label>
+          );
+        })}
+      </div>
+      {on > 0 ? (
+        <p className="mt-2 flex flex-wrap items-center gap-2 text-[0.8125rem] text-grey">
+          <span role="status">
+            {matching === null
+              ? null
+              : `${String(matching)} member${matching === 1 ? '' : 's'} match`}
+          </span>
+          <SmallButton
+            onClick={() => {
+              onChange(NO_MEMBER_FILTERS);
+            }}
+          >
+            Clear filters
+          </SmallButton>
+        </p>
+      ) : null}
+    </details>
+  );
+}
+
 /** "Notifications on, 2 devices · Home Screen app, Oct 20 · iPhone app, last opened Nov 14" */
 export function reachInWords(reach: MemberReach): string {
   const notifications =
@@ -2168,6 +2268,15 @@ export function reachInWords(reach: MemberReach): string {
     : 'No Home Screen app seen';
   const day = (at: string) =>
     new Date(at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  // Told apart from the Android app where the club knows how (20261204140000).
+  if (reach.ways) {
+    const { iPhoneApp, androidApp } = reach.ways;
+    const apps = [
+      iPhoneApp ? `iPhone app, last opened ${day(iPhoneApp)}` : null,
+      androidApp ? `Android app, last opened ${day(androidApp)}` : null,
+    ].filter(Boolean);
+    return [notifications, app, ...(apps.length ? apps : ['No phone app'])].join(' · ');
+  }
   const iPhone =
     reach.iPhoneApp === undefined
       ? null
