@@ -35,7 +35,7 @@ describe('a part of the app kept as the site’s page', () => {
       asked.push(`${path} ${init.cache}`);
       return Promise.resolve(path === '/assets/chat-Gh4.js' ? page() : script());
     });
-    const sent: { message: string }[][] = [];
+    const sent: { message: string; source: string | null }[][] = [];
     startAppErrors((errors) => {
       sent.push(errors);
       return Promise.resolve();
@@ -48,10 +48,13 @@ describe('a part of the app kept as the site’s page', () => {
     await reportFilesKeptAsPages(failure);
 
     expect(sent).toHaveLength(1);
-    const message = sent[0]?.[0]?.message ?? '';
-    expect(message).toBe(
-      'Error: A part of the app was kept as the site’s page: /assets/chat-Gh4.js, /assets/home-Ab1.js',
+    // What was being loaded, and where each wrong copy was kept.
+    expect(sent[0]?.[0]?.message).toBe(
+      'Error: A part of the app was kept as the site’s page while loading /assets/chat-Gh4.js: ' +
+        '/assets/chat-Gh4.js (in the browser’s copy), ' +
+        '/assets/home-Ab1.js (in the installed app’s store)',
     );
+    expect(sent[0]?.[0]?.source).toBe('assets/chat-Gh4.js');
     // Never from the network: only what the phone already kept.
     expect(asked.every((line) => line.endsWith('only-if-cached'))).toBe(true);
   });

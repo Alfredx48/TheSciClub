@@ -6,7 +6,8 @@
  *
  * When a part fails to load (main.tsx, vite:preloadError), this looks through the copies the
  * phone kept (the installed app's own store, then the browser's) for a script or style that is
- * a page, so Admin › Crashes says plainly that this happened, and which files.
+ * a page, so Admin › Crashes says plainly that this happened, which part was being loaded, and
+ * which files were kept wrong and where.
  */
 
 import { noteError, sendAppErrorsNow } from '@/lib/app-errors';
@@ -31,11 +32,19 @@ function isPage(response: Response | undefined | null): boolean {
   return (response?.headers.get('content-type') ?? '').startsWith('text/html');
 }
 
-/** The app's scripts and styles kept as a page, as paths. */
-export async function filesKeptAsPages(named: string | null): Promise<string[]> {
+/** Where the phone kept the wrong copy. */
+export type KeptIn = 'installed app' | 'browser';
+
+export interface KeptAsPage {
+  path: string;
+  in: KeptIn;
+}
+
+/** The app's scripts and styles kept as a page, and where each was kept. */
+export async function filesKeptAsPages(named: string | null): Promise<KeptAsPage[]> {
   const origin = window.location.origin;
   const paths = new Set<string>(named ? [named] : []);
-  const bad: string[] = [];
+  const bad: KeptAsPage[] = [];
 
   // The installed app's store (sw.ts precaches every script and style of its release).
   if (typeof caches !== 'undefined') {
@@ -46,37 +55,48 @@ export async function filesKeptAsPages(named: string | null): Promise<string[]> 
         const url = new URL(request.url);
         if (url.origin !== origin || !FILE.test(url.pathname)) continue;
         paths.add(url.pathname);
-        if (isPage(await cache.match(request))) bad.push(url.pathname);
+        if (isPage(await cache.match(request))) {
+          bad.push({ path: url.pathname, in: 'installed app' });
+        }
       }
     }
   }
 
   // The browser's own copy, asked without going to the network.
   for (const path of paths) {
-    if (bad.includes(path)) continue;
+    if (bad.some((kept) => kept.path === path)) continue;
     const kept = await fetch(path, { cache: 'only-if-cached', mode: 'same-origin' }).catch(
       () => null,
     );
-    if (isPage(kept)) bad.push(path);
+    if (isPage(kept)) bad.push({ path, in: 'browser' });
   }
-  return bad.sort();
+  return bad.sort((a, b) => a.path.localeCompare(b.path));
 }
 
 let looked = false;
 
 /**
  * Once a load: look for kept pages and, if any, send that crash at once (the app reloads next).
+ * Its place in Admin › Crashes is the part that failed to load (or, when Safari does not name
+ * it, the first file kept wrong); the screen, release and device are added as for any crash.
  * Gives up after `ms`, so a slow phone still reloads.
  */
 export function reportFilesKeptAsPages(failure: unknown, ms = 2000): Promise<void> {
   if (looked) return Promise.resolve();
   looked = true;
+  const origin = window.location.origin;
   const message =
     failure instanceof Error ? failure.message : typeof failure === 'string' ? failure : '';
-  const report = filesKeptAsPages(fileIn(message, window.location.origin))
-    .then(async (paths) => {
-      if (paths.length === 0) return;
-      noteError('error', new Error(fileAsPageMessage(paths)));
+  const failed = fileIn(message, origin);
+  const report = filesKeptAsPages(failed)
+    .then(async (kept) => {
+      if (kept.length === 0) return;
+      const place = failed ?? kept[0]?.path;
+      noteError(
+        'error',
+        new Error(fileAsPageMessage(failed, kept)),
+        place ? origin + place : undefined,
+      );
       await sendAppErrorsNow();
     })
     .catch(() => undefined);
@@ -88,9 +108,21 @@ export function resetFilesAsPages(): void {
   looked = false;
 }
 
-/** The crash's message: what happened, then the files (the first three, and how many more). */
-export function fileAsPageMessage(paths: string[]): string {
-  const names = paths.slice(0, 3).join(', ');
-  const more = paths.length > 3 ? ` and ${paths.length - 3} more` : '';
-  return `${FILE_AS_PAGE}: ${names}${more}`;
+const KEPT_IN: Record<KeptIn, string> = {
+  'installed app': 'in the installed app’s store',
+  browser: 'in the browser’s copy',
+};
+
+/**
+ * The crash's message: what happened, which part was being loaded, then each wrong copy and
+ * where it was kept (the first five, and how many more).
+ */
+export function fileAsPageMessage(failed: string | null, kept: KeptAsPage[]): string {
+  const loading = failed ? ` while loading ${failed}` : '';
+  const files = kept
+    .slice(0, 5)
+    .map((file) => `${file.path} (${KEPT_IN[file.in]})`)
+    .join(', ');
+  const more = kept.length > 5 ? ` and ${kept.length - 5} more` : '';
+  return `${FILE_AS_PAGE}${loading}: ${files}${more}`;
 }
