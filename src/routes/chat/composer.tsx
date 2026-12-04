@@ -527,12 +527,9 @@ export function Composer({
           send();
         }
       }}
-      className={`block min-h-[44px] w-full resize-none border-[1.6px] border-line bg-canvas py-[11px] pl-[15px] text-[0.9375rem] text-ink leading-[1.45] outline-none focus:border-emphasis focus:bg-paper ${
-        full
-          ? 'overscroll-contain rounded-[16px] pr-[15px]'
-          : long
-            ? 'rounded-[22px] pr-11'
-            : 'rounded-[22px] pr-[15px]'
+      // The card round it draws the border, so the words and the buttons read as one box.
+      className={`block min-h-[40px] w-full resize-none bg-transparent px-[9px] py-[9px] text-[0.9375rem] text-ink leading-[1.45] outline-none ${
+        full ? 'h-full overscroll-contain' : long ? 'pr-10' : ''
       }`}
     />
   );
@@ -664,14 +661,12 @@ export function Composer({
           />
         </div>
       )}
-      {/* Full screen, the words take the whole width and the two buttons sit under them (the
-          owner, 2026-12-03: between the buttons the box was a narrow column). The same elements
-          either way, only placed differently, so the keyboard stays up. */}
+      {/* The words take the whole width and the two buttons sit under them, in one card, as in
+          the T3 Code app (the owner, 2026-12-03: between the buttons the box was a narrow
+          column, first full screen and then always). */}
       <div
-        className={`mx-auto w-full max-w-[720px] ${
-          full
-            ? 'grid min-h-0 flex-1 grid-cols-[auto_1fr_auto] grid-rows-[minmax(0,1fr)_auto] gap-x-[9px] gap-y-2'
-            : 'flex items-end gap-[9px]'
+        className={`mx-auto grid w-full max-w-[720px] grid-cols-[auto_1fr_auto] gap-x-[9px] gap-y-1 rounded-[22px] border-[1.6px] border-line bg-canvas p-1.5 focus-within:border-emphasis focus-within:bg-paper ${
+          full ? 'min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto]' : ''
         }`}
       >
         {editing ? (
@@ -693,7 +688,7 @@ export function Composer({
             compact
           />
         )}
-        <div className={`relative min-w-0 ${full ? 'col-span-3 row-start-1 h-full' : 'flex-1'}`}>
+        <div className={`relative col-span-3 row-start-1 min-w-0 ${full ? 'h-full' : ''}`}>
           {textarea}
           {long && !full ? (
             <button
@@ -719,9 +714,7 @@ export function Composer({
           aria-label={editing ? 'Save changes' : sendLabel}
           // 44px, and never data-target="small": this is the control the whole
           // screen exists for.
-          className={`grid h-11 w-11 flex-none place-items-center rounded-full bg-action text-white transition-opacity disabled:opacity-35 ${
-            full ? 'col-start-3 row-start-2' : ''
-          }`}
+          className="col-start-3 row-start-2 grid h-11 w-11 flex-none place-items-center rounded-full bg-action text-white transition-opacity disabled:opacity-35"
         >
           <SendHorizontal className="h-[19px] w-[19px]" aria-hidden="true" />
         </button>
