@@ -74,7 +74,16 @@ describe('passesMemberFilters', () => {
     expect(pass({ profile: 'half-up' }, undefined, member(), 50)).toBe(true);
     expect(pass({ profile: 'under-half' }, undefined, member(), 49)).toBe(true);
     expect(pass({ profile: 'complete' }, undefined, member(), 99)).toBe(false);
-    expect(pass({ signIn: 'phone' }, undefined, member({ email: null }))).toBe(true);
+    // Signed up with Google, added Apple later; a phone member has no address.
+    const google = {
+      ...reach({}),
+      signIn: { signedUpWith: 'google', linked: ['apple', 'google'] },
+    };
+    expect(pass({ signIn: 'apple' }, google)).toBe(true);
+    expect(pass({ signedUp: 'google' }, google)).toBe(true);
+    expect(pass({ signedUp: 'apple' }, google)).toBe(false);
+    expect(pass({ signIn: 'apple' }, reach({}))).toBe(false);
+    expect(pass({ signIn: 'email' }, undefined, member({ email: null }))).toBe(false);
     expect(pass({ account: 'admin' }, undefined, member({ isAdmin: true, type: 'mentor' }))).toBe(
       true,
     );
