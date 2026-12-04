@@ -132,6 +132,9 @@
   </head>
   <body>
     <div id="root"></div>
+    <!-- The screen shown in place of a blank one when the app fails, even before it starts
+         (public/failure.js): first, so it is listening before the app's script loads. -->
+    <script src="/failure.js"></script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

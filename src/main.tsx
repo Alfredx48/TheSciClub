@@ -66,9 +66,12 @@ const mount = root;
 function render() {
   createRoot(mount, {
     // A screen that failed to draw: reported as well as logged as before.
+    // React has taken the whole app off the page by then: the failure screen
+    // (public/failure.js) says so, rather than leaving it blank.
     onUncaughtError: (error, info) => {
       noteError('render', error);
       console.error(error, info.componentStack);
+      window.__clubFailed?.();
     },
   }).render(
     <StrictMode>
@@ -77,6 +80,7 @@ function render() {
       </BrowserRouter>
     </StrictMode>,
   );
+  window.__clubStarted?.();
 }
 
 // The iPhone Home Screen app's first open after being added from a signed-in

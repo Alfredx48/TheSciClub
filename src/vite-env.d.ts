@@ -1,6 +1,13 @@
 /// <reference types="vite/client" />
 /// <reference types="vite-plugin-pwa/client" />
 
+interface Window {
+  /** public/failure.js: show the failure screen in place of a blank page. */
+  __clubFailed?: () => void;
+  /** public/failure.js: the app has started; its own errors no longer show the screen. */
+  __clubStarted?: () => void;
+}
+
 interface ImportMetaEnv {
   /** The map's tiles folder (src/lib/map/tiles.ts); /tiles/ when unset. */
   readonly VITE_MAP_TILES_BASE?: string;
