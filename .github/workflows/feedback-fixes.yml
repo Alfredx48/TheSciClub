@@ -38,10 +38,13 @@ jobs:
           fetch-depth: 0
           fetch-tags: true
 
+      # Plain node, no packages: setup-node v5 would cache pnpm's store because package.json
+      # names pnpm, and stops ("Unable to locate executable file: pnpm") without it installed.
       - uses: actions/setup-node@v5
         with:
           node-version: 24
           check-latest: true
+          package-manager-cache: false
 
       - name: Post what is out
         env:
