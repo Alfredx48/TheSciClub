@@ -6,6 +6,11 @@
 /** What happened, then what it means for the member. First match wins. */
 const PLAIN: [RegExp, string][] = [
   [
+    // src/lib/files-as-pages.ts
+    /A part of the app was kept as the site’s page/,
+    'Right after a release, the phone asked for a piece of the app before Cloudflare had it, got the club’s start page instead, and kept that. Every screen that needs that piece stays blank, and reloading or reopening does not fix it; the files are named below.',
+  ],
+  [
     /React error #185\b|Maximum update depth exceeded/i,
     'A screen got stuck redrawing itself over and over, so the app stopped it. The member probably saw that screen go blank or show an error; opening it again usually works.',
   ],
