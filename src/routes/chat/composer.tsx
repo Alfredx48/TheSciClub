@@ -1,5 +1,5 @@
 import { Maximize2, Minimize2, SendHorizontal, X } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useAnnounce } from '@/lib/announce';
 import { noteError } from '@/lib/app-errors';
 import { MAX_ATTACHMENTS } from '@/lib/chat/attachments';
@@ -139,6 +139,16 @@ function touchKeyboard(): boolean {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(hover: none) and (pointer: coarse)').matches
   );
+}
+
+/**
+ * A button beside the message box leaves the box focused (the owner, 2026-12-03).
+ * Losing focus closes a phone's keyboard and brings the tab bar back, which
+ * moves the button out from under the finger before the tap lands: the first
+ * tap on Send or full screen only closed the keyboard, and it took a second.
+ */
+function keepFocus(event: MouseEvent) {
+  event.preventDefault();
 }
 
 export function Composer({
@@ -561,6 +571,7 @@ export function Composer({
       </div>
       <button
         type="button"
+        onMouseDown={keepFocus}
         onClick={() => {
           finishEdit(editing, 'Edit cancelled.');
         }}
@@ -599,6 +610,7 @@ export function Composer({
           </p>
           <button
             type="button"
+            onMouseDown={keepFocus}
             onClick={() => {
               setFull(false);
             }}
@@ -618,6 +630,7 @@ export function Composer({
           </span>
           <button
             type="button"
+            onMouseDown={keepFocus}
             onClick={reply.onCancel}
             aria-label="Stop replying"
             data-target="small"
@@ -678,6 +691,7 @@ export function Composer({
           {long && !full ? (
             <button
               type="button"
+              onMouseDown={keepFocus}
               onClick={() => {
                 setFull(true);
               }}
@@ -692,13 +706,7 @@ export function Composer({
         </div>
         <button
           type="button"
-          // The box keeps its focus (the owner, 2026-12-03). Losing it closes the
-          // keyboard and brings the tab bar back, which moves this button out
-          // from under the finger before the tap lands: the first tap only
-          // closed the keyboard and the message went on the second.
-          onMouseDown={(event) => {
-            event.preventDefault();
-          }}
+          onMouseDown={keepFocus}
           onClick={send}
           disabled={cannotSend}
           aria-label={editing ? 'Save changes' : sendLabel}
