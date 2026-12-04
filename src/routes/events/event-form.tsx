@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { AddressField } from '@/components/address-field';
 import { BackLink } from '@/components/back-link';
@@ -9,14 +9,22 @@ import { TwoWayToggle } from '@/components/two-way-toggle';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
 import { EVENTS_ADDRESS } from '@/lib/calendar-invites';
+import { attachmentProblem } from '@/lib/chat/attachments';
 import { memberDraftKey } from '@/lib/chat/drafts';
 import { partsFromIso, readDate } from '@/lib/date-parts';
 import { describeThrown } from '@/lib/describe-error';
 import { fetchEventVisibility, setEventVisibility } from '@/lib/event-audience';
 import {
+  inlinePhotoId,
+  inlinePhotoIds,
+  inlinePhotoRef,
+  withoutUnknownInlinePhotos,
+} from '@/lib/event-inline-photos';
+import {
   adminChangeImportedEvent,
   type CoverChange,
   type EventPhoto,
+  MAX_INLINE_PHOTOS,
   type MorePhotoChange,
   makeEventRepeat,
   saveEvent,
@@ -33,10 +41,10 @@ import { useFormDraft } from '@/lib/form-draft';
 import { useMemberOrganizations } from '@/lib/organization-members';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
-import { type PhotoTarget, pastePhotos } from '@/lib/paste-photos';
 import { useDraftMedia } from '@/lib/use-draft-media';
 import { OrganizationEditor } from '@/routes/admin/organization-editor';
 import { DraftStatus } from '@/routes/chat/draft-status';
+import { LocalPhotos } from '@/routes/chat/local-photos';
 import {
   type AudienceChoice,
   AudienceField,
@@ -44,7 +52,6 @@ import {
   sameAudience,
 } from '@/routes/events/audience-field';
 import { CoverField } from '@/routes/events/cover-field';
-import { DescriptionEditor } from '@/routes/events/description-editor';
 import {
   ACCESS_DETAILS_MAX,
   CITY_MAX,
@@ -72,6 +79,7 @@ import {
   shortDay,
   TITLE_MAX,
 } from '@/routes/events/event-draft';
+import { EventTextEditor, useInlinePhotoUrls } from '@/routes/events/event-text-editor';
 import { useMayChangeEvent } from '@/routes/events/may-change-event';
 import { MorePicturesField } from '@/routes/events/more-pictures-field';
 import { TimeField } from '@/routes/events/time-field';
@@ -279,10 +287,17 @@ const HINT = 'mt-1 text-[0.71875rem] text-grey leading-[1.45]';
 interface EventDraftPhotos {
   cover: CoverChange;
   more: MorePhotoChange[];
+  /** Pictures in About it and Accessibility (20261204210000); absent from a draft kept before. */
+  inline?: MorePhotoChange[];
 }
 
-function hasEventDraftPhotos({ cover, more }: EventDraftPhotos) {
-  return cover.kind === 'new' || more.some((photo) => photo.kind === 'new');
+function hasEventDraftPhotos({ cover, more, inline = [] }: EventDraftPhotos) {
+  return cover.kind === 'new' || [...more, ...inline].some((photo) => photo.kind === 'new');
+}
+
+/** What a picture's name in the words is: its id, chosen when it was pasted. */
+function inlineItemId(item: MorePhotoChange): string {
+  return item.kind === 'new' ? item.id : inlinePhotoId(item.path);
 }
 
 function EventForm({
@@ -343,11 +358,20 @@ function EventForm({
     draftKey,
     () => ({
       cover: { kind: 'keep', ...initialCover },
-      more: initialMore.map((photo) => ({ kind: 'keep', ...photo })),
+      more: initialMore
+        .filter((photo) => !photo.inline)
+        .map((photo) => ({ kind: 'keep', ...photo })),
+      inline: initialMore
+        .filter((photo) => photo.inline)
+        .map((photo) => ({ kind: 'keep', ...photo, inline: true })),
     }),
     hasEventDraftPhotos,
   );
   const { cover, more } = photoDraft.value;
+  const inline = photoDraft.value.inline ?? [];
+  const drawInline = useInlinePhotoUrls(inline);
+  // Why a picture did not go into About it or Accessibility, under that box.
+  const [inlineProblem, setInlineProblem] = useState<{ box: string; text: string } | null>(null);
   // An old event for its host's followers reads as that one organization.
   const startingAudience: AudienceChoice = {
     audience: initialAudience === 'followers' ? 'organizations' : initialAudience,
@@ -398,10 +422,6 @@ function EventForm({
       cancelled = true;
     };
   }, [eventId, initialAudience, initialOpenToAsks, initial.host, setForm]);
-  // A picture pasted into the description becomes the cover (lib/paste-photos.ts).
-  const coverTarget = useRef<PhotoTarget | null>(null);
-  // A picture pasted into Accessibility (a step-free entrance, a ramp) joins More pictures.
-  const moreTarget = useRef<PhotoTarget | null>(null);
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<string | null>(initialFailure);
   const isNew = eventId === null;
@@ -436,12 +456,59 @@ function EventForm({
     (cover.kind === 'remove' && initialCover.path !== null) ||
     (cover.kind === 'keep' && cover.path !== null && cover.alt !== initialCover.alt);
 
+  // The pictures to keep: the row under the cover, then those the words still name, in that
+  // order (a picture taken out of the words goes when the event is saved).
+  const named = inlinePhotoIds(draft.description, draft.accessDetails);
+  const photosToSave = [...more, ...inline.filter((item) => named.has(inlineItemId(item)))];
   const moreChanged =
-    more.length !== initialMore.length ||
-    more.some((item, index) => {
+    photosToSave.length !== initialMore.length ||
+    photosToSave.some((item, index) => {
       const was = initialMore[index];
-      return item.kind === 'new' || item.path !== was?.path || item.alt !== was.alt;
+      return (
+        item.kind === 'new' ||
+        item.path !== was?.path ||
+        item.alt !== was.alt ||
+        Boolean(item.inline) !== Boolean(was.inline)
+      );
     });
+
+  /**
+   * Pictures pasted or chosen into About it or Accessibility: their names in the words, or null
+   * when they may not go in (said under that box).
+   */
+  function addInlinePhotos(box: string, files: File[]): string[] | null {
+    const kept = inline.filter((item) => named.has(inlineItemId(item))).length;
+    if (kept + files.length > MAX_INLINE_PHOTOS) {
+      setInlineProblem({
+        box,
+        text: `About it and Accessibility can hold up to ${MAX_INLINE_PHOTOS} pictures together. Take one out to add another.`,
+      });
+      return null;
+    }
+    for (const file of files) {
+      const problem = attachmentProblem([file], 0);
+      if (problem) {
+        setInlineProblem({ box, text: problem.replace('photograph', 'picture') });
+        return null;
+      }
+    }
+    const added = files.map(
+      (file): MorePhotoChange => ({
+        kind: 'new',
+        id: crypto.randomUUID(),
+        file,
+        alt: '',
+        inline: true,
+      }),
+    );
+    photoDraft.setValue((current) => ({
+      ...current,
+      inline: [...(current.inline ?? []), ...added],
+    }));
+    setInlineProblem(null);
+    setFailure(null);
+    return added.map((item) => inlinePhotoRef(inlineItemId(item)));
+  }
 
   // Whose members it can be for: the organizations they are an org admin of,
   // and for a club administrator the host too.
@@ -460,11 +527,16 @@ function EventForm({
     if (!reading.ok || saving || photoDraft.loading || !audienceReady(chosenAudience)) return;
     setSaving(true);
     const repeat = reading.repeat;
-    const accessDetails = draft.accessDetails.trim();
-    const payload =
-      accessDetails === initial.accessDetails.trim()
+    // Lines naming a picture whose file did not come back with a restored draft go.
+    const known = new Set(inline.map(inlineItemId));
+    const accessDetails = withoutUnknownInlinePhotos(draft.accessDetails, known).trim();
+    const description = withoutUnknownInlinePhotos(reading.payload.description, known);
+    const withWords =
+      description === reading.payload.description
         ? reading.payload
-        : { ...reading.payload, accessDetails };
+        : { ...reading.payload, description };
+    const payload =
+      accessDetails === initial.accessDetails.trim() ? withWords : { ...withWords, accessDetails };
     void (async () => {
       const result =
         repeat && isNew
@@ -493,7 +565,7 @@ function EventForm({
         }
       }
       if (moreChanged) {
-        const saved = await saveMorePhotos(result.id, more);
+        const saved = await saveMorePhotos(result.id, photosToSave);
         if (!saved.ok) {
           void navigate(`/events/${result.id}/edit`, {
             replace: true,
@@ -963,59 +1035,47 @@ function EventForm({
         </p>
 
         {/* ----------------------------------------------------- about */}
-        <label htmlFor="event-description" className={LABEL}>
-          About it (optional)
-        </label>
-        <DescriptionEditor
-          id="event-description"
-          mentions
-          value={draft.description}
-          maxLength={DESCRIPTION_MAX}
-          onChange={(next) => {
-            set('description', next);
-          }}
-          placeholder="What happens, who it is for, and what to bring."
-          hintClassName={HINT}
-          onPaste={(event) => {
-            pastePhotos(event, coverTarget.current);
-          }}
-        />
-
-        <label htmlFor="event-access-details" className={LABEL}>
-          Accessibility (optional)
-        </label>
-        <p id="event-access-hint" className={HINT}>
-          {draft.format === 'online'
-            ? 'Share what you know about captions, dial-in, or how to request accommodations.'
-            : draft.format === 'hybrid'
-              ? 'Share what you know about step-free access, restrooms, parking, captions, or how to request accommodations.'
-              : 'Share what you know about step-free entrances, accessible restrooms, parking or drop-off, and how to request accommodations.'}{' '}
-          A picture pasted here joins More pictures below, where you can describe it.
-        </p>
-        {/* Formatted and linked as About it is (the owner, 2026-12-04: "In case people want to
-            add links or paste in pictures"). */}
-        <DescriptionEditor
-          id="event-access-details"
-          describedBy="event-access-hint"
-          rows={5}
-          value={draft.accessDetails}
-          maxLength={ACCESS_DETAILS_MAX}
-          countFrom={200}
-          onChange={(next) => {
-            set('accessDetails', next);
-          }}
-          placeholder=""
-          hintClassName={HINT}
-          onPaste={(event) => {
-            pastePhotos(event, moreTarget.current);
-          }}
-        />
+        {/* Both written as they will look, a picture where it was pasted (the owner,
+            2026-12-04: "make both the details and accessibility rich text boxes that allow for
+            inline pictures to be pasted in"). */}
+        <LocalPhotos.Provider value={drawInline}>
+          <EventTextEditor
+            id="event-description"
+            label="About it (optional)"
+            value={draft.description}
+            maxLength={DESCRIPTION_MAX}
+            placeholder="What happens, who it is for, and what to bring."
+            problem={inlineProblem?.box === 'description' ? inlineProblem.text : null}
+            onChange={(next) => {
+              set('description', next);
+            }}
+            onPhotos={(files) => addInlinePhotos('description', files)}
+          />
+          <EventTextEditor
+            id="event-access-details"
+            label="Accessibility (optional)"
+            hint={
+              draft.format === 'online'
+                ? 'Share what you know about captions, dial-in, or how to request accommodations.'
+                : draft.format === 'hybrid'
+                  ? 'Share what you know about step-free access, restrooms, parking, captions, or how to request accommodations.'
+                  : 'Share what you know about step-free entrances, accessible restrooms, parking or drop-off, and how to request accommodations. A picture of the way in helps.'
+            }
+            value={draft.accessDetails}
+            maxLength={ACCESS_DETAILS_MAX}
+            placeholder=""
+            problem={inlineProblem?.box === 'access' ? inlineProblem.text : null}
+            onChange={(next) => {
+              set('accessDetails', next);
+            }}
+            onPhotos={(files) => addInlinePhotos('access', files)}
+          />
+        </LocalPhotos.Provider>
 
         {/* ----------------------------------------------------- cover */}
         {/* On an imported event too, for an administrator (20261012070000);
             the import never writes the cover, so it stays. */}
         <CoverField
-          ref={coverTarget}
           value={cover}
           onChange={(next) => {
             photoDraft.setValue((current) => ({ ...current, cover: next }));
@@ -1026,7 +1086,6 @@ function EventForm({
           fieldClassName={FIELD}
         />
         <MorePicturesField
-          ref={moreTarget}
           value={more}
           onChange={(next) => {
             photoDraft.setValue((current) => ({ ...current, more: next }));

@@ -1,5 +1,6 @@
 import { ExternalLink } from 'lucide-react';
 import { seenToAsk } from '@/lib/event-audience';
+import { markdownToPlain } from '@/lib/markdown';
 import { cn } from '@/lib/utils';
 import { CancelledChip } from '@/routes/events/cancelled-chip';
 import { EventCover } from '@/routes/events/event-cover';
@@ -180,7 +181,10 @@ export function EventCard({
   // In a message, the card's sentence or else the start of the description,
   // cut short; elsewhere the sentence only, as before.
   const summary = inMessage
-    ? capWords(event.detailSummary?.trim() ? event.detailSummary : event.description, MESSAGE_WORDS)
+    ? capWords(
+        event.detailSummary?.trim() ? event.detailSummary : markdownToPlain(event.description),
+        MESSAGE_WORDS,
+      )
     : event.detailSummary;
 
   // A past event is a line, not a card. Everything the full card carries is
