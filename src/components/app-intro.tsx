@@ -122,14 +122,28 @@ export function AppIntro() {
   }, [current, pathname]);
 
   const ready = current !== null && (box !== null || gaveUp);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: each step's Next takes the focus anew.
+  // Next takes the focus once; the card stays up between steps, so it keeps it.
+  const focused = useRef(false);
   useEffect(() => {
-    if (ready) next.current?.focus({ preventScroll: true });
-  }, [ready, step]);
+    if (!ready || focused.current) return;
+    focused.current = true;
+    next.current?.focus({ preventScroll: true });
+  }, [ready]);
+
+  // The Home Screen banner steps aside meanwhile (install-nudge.tsx).
+  const running = step !== null;
+  useEffect(() => {
+    if (!running) return;
+    document.documentElement.dataset.intro = '';
+    return () => {
+      delete document.documentElement.dataset.intro;
+    };
+  }, [running]);
 
   if (!current || step === null || !memberId) return null;
 
   const finish = () => {
+    focused.current = false;
     markIntroDone(memberId);
     setStep(null);
     setBox(null);
@@ -202,43 +216,43 @@ export function AppIntro() {
           }}
         />
       ) : null}
-      {ready ? (
-        <div
-          className="absolute rounded-[16px] border border-line bg-paper p-4 shadow-2xl"
-          style={cardStyle}
-        >
-          <p id={titleId} className="font-semibold text-[0.78125rem] text-grey">
-            Getting started · {step + 1} of {INTRO_STEPS.length}
-          </p>
-          <p id={textId} className="mt-1 font-head text-[1rem] text-ink leading-[1.45]">
-            {current.text}
-          </p>
-          <div className="mt-3 flex items-center justify-between gap-3">
-            {last ? (
-              <span />
-            ) : (
-              <button
-                type="button"
-                onClick={finish}
-                className="min-h-[44px] px-1 font-semibold text-[0.875rem] text-ink2 underline decoration-line underline-offset-2"
-              >
-                Skip
-              </button>
-            )}
+      {/* Kept up between steps, see-through while the next one is found (still focusable, where hidden is not), so Next
+          keeps the focus. */}
+      <div
+        className={`absolute rounded-[16px] border border-line bg-paper p-4 shadow-2xl ${ready ? '' : 'opacity-0'}`}
+        style={cardStyle}
+      >
+        <p id={titleId} className="font-semibold text-[0.78125rem] text-grey">
+          Getting started · {step + 1} of {INTRO_STEPS.length}
+        </p>
+        <p id={textId} className="mt-1 font-head text-[1rem] text-ink leading-[1.45]">
+          {current.text}
+        </p>
+        <div className="mt-3 flex items-center justify-between gap-3">
+          {last ? (
+            <span />
+          ) : (
             <button
-              ref={next}
               type="button"
-              onClick={() => {
-                if (last) finish();
-                else setStep(step + 1);
-              }}
-              className="min-h-[44px] rounded-full bg-action px-5 font-bold text-[0.9375rem] text-white hover:bg-action-hi"
+              onClick={finish}
+              className="min-h-[44px] px-1 font-semibold text-[0.875rem] text-ink2 underline decoration-line underline-offset-2"
             >
-              {last ? 'Done' : 'Next'}
+              Skip
             </button>
-          </div>
+          )}
+          <button
+            ref={next}
+            type="button"
+            onClick={() => {
+              if (last) finish();
+              else setStep(step + 1);
+            }}
+            className="min-h-[44px] rounded-full bg-action px-5 font-bold text-[0.9375rem] text-white hover:bg-action-hi"
+          >
+            {last ? 'Done' : 'Next'}
+          </button>
         </div>
-      ) : null}
+      </div>
     </div>
   );
 }
