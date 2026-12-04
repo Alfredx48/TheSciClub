@@ -7,8 +7,11 @@ import {
   type Comments,
   CommentsProvider,
   firstName,
+  isResolved,
+  type Resolution,
   type Unanswered,
   unanswered,
+  when,
 } from './change-comments';
 import { type Change, type ChangeLogData, weekKey, weekOfKey, weekTitle } from './change-log';
 
@@ -90,6 +93,8 @@ export interface Thread {
   comments: ChangeComment[];
   /** Set while its last comment waits for an answer. */
   waiting: Unanswered | null;
+  /** Set while its comments are resolved: marked so, and nothing written since. */
+  resolution: Resolution | null;
 }
 
 /** Who wrote a comment, by first name in small letters: the reader's own is theirs. */
@@ -105,9 +110,10 @@ export function discussionThreads(
   known: ReadonlyMap<string, Known>,
   reader: string | null,
   filter: DiscussionFilter,
+  resolved: ReadonlyMap<string, Resolution> | null = null,
 ): Thread[] {
   const waiting = new Map(
-    unanswered(byChange, known, reader).map((each) => [each.change.key, each]),
+    unanswered(byChange, known, reader, resolved).map((each) => [each.change.key, each]),
   );
   const threads: Thread[] = [];
   for (const [key, comments] of byChange) {
@@ -118,7 +124,13 @@ export function discussionThreads(
       by: '',
       where: null,
     };
-    const thread = { change, comments, waiting: waiting.get(key) ?? null };
+    const marked = resolved?.get(key);
+    const thread = {
+      change,
+      comments,
+      waiting: waiting.get(key) ?? null,
+      resolution: marked && isResolved(comments, marked) ? marked : null,
+    };
     if (filter.unansweredOnly && !thread.waiting) continue;
     if (filter.to !== null && firstName(change.by) !== filter.to) continue;
     if (filter.by !== null && !comments.some((c) => writer(c, reader) === filter.by)) continue;
@@ -133,9 +145,10 @@ export function forYouToAnswer(
   byChange: Comments['byChange'],
   known: ReadonlyMap<string, Known> | null,
   reader: string | null,
+  resolved: ReadonlyMap<string, Resolution> | null = null,
 ): number {
   if (!known || byChange === null || byChange === 'reading') return 0;
-  return unanswered(byChange, known, reader).filter((each) => each.yours).length;
+  return unanswered(byChange, known, reader, resolved).filter((each) => each.yours).length;
 }
 
 /**
@@ -191,15 +204,15 @@ export function Discussion({
   filter: DiscussionFilter;
   onFilter: (filter: DiscussionFilter) => void;
 }) {
-  const { byChange } = comments;
+  const { byChange, resolved } = comments;
   const ready = known !== null && byChange !== null && byChange !== 'reading';
   const everything = useMemo(
-    () => (ready ? discussionThreads(byChange, known, reader, ALL_TALK) : []),
-    [ready, byChange, known, reader],
+    () => (ready ? discussionThreads(byChange, known, reader, ALL_TALK, resolved) : []),
+    [ready, byChange, known, reader, resolved],
   );
   const threads = useMemo(
-    () => (ready ? discussionThreads(byChange, known, reader, filter) : []),
-    [ready, byChange, known, reader, filter],
+    () => (ready ? discussionThreads(byChange, known, reader, filter, resolved) : []),
+    [ready, byChange, known, reader, filter, resolved],
   );
   // The names the filters offer: whoever made a change with comments, whoever wrote one.
   const me = firstName(reader);
@@ -221,7 +234,13 @@ export function Discussion({
   if (!ready) return <p className="py-3 text-[0.8125rem] text-grey">Loading…</p>;
 
   // The two counts follow To and By, so they agree with the list below them.
-  const counted = discussionThreads(byChange, known, reader, { ...filter, unansweredOnly: false });
+  const counted = discussionThreads(
+    byChange,
+    known,
+    reader,
+    { ...filter, unansweredOnly: false },
+    resolved,
+  );
   const waitingCount = counted.filter((t) => t.waiting).length;
   const person = (name: string) => (name === me ? `${shown(name)} (you)` : shown(name));
 
@@ -298,62 +317,143 @@ export function Discussion({
         </p>
       ) : (
         <CommentsProvider value={comments}>
-          <ul className="space-y-3">
-            {threads.map(({ change, waiting }) => (
-              <li
-                key={change.key}
-                className={cn(
-                  'rounded-[14px] border bg-paper px-3 pt-2.5',
-                  waiting?.yours ? 'border-[1.6px] border-emphasis' : 'border-line',
+          {/* Open talk, then what is resolved (the owner, 2026-12-04: "two sections. Open
+              comments and resolved"). A comment written after it was resolved opens it again. */}
+          {[
+            { title: 'Open', list: threads.filter((t) => !t.resolution) },
+            { title: 'Resolved', list: threads.filter((t) => t.resolution) },
+          ].map(({ title, list }) =>
+            list.length === 0 && title === 'Resolved' ? null : (
+              <section key={title} aria-labelledby={`talk-${title}`} className="mb-5">
+                <h2
+                  id={`talk-${title}`}
+                  className="mb-2 font-bold font-head text-[0.9375rem] text-ink"
+                >
+                  {title} ({String(list.length)})
+                </h2>
+                {list.length === 0 ? (
+                  <p className="py-1 text-[0.8125rem] text-ink2">
+                    Nothing open: every comment here is resolved.
+                  </p>
+                ) : (
+                  <ul className="space-y-3">
+                    {list.map((thread) => (
+                      <ThreadCard
+                        key={thread.change.key}
+                        thread={thread}
+                        me={me}
+                        mayResolve={resolved !== null}
+                        onResolve={comments.resolve}
+                      />
+                    ))}
+                  </ul>
                 )}
-              >
-                <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[0.75rem] text-grey">
-                  {waiting ? (
-                    <span
-                      className={cn(
-                        'rounded-full border px-1.5 py-px font-semibold text-[0.6875rem]',
-                        waiting.yours
-                          ? 'border-emphasis bg-tint text-ink'
-                          : 'border-line text-ink2',
-                      )}
-                    >
-                      {waiting.yours
-                        ? 'For you to answer'
-                        : waiting.waitingOn
-                          ? `Waiting on ${waiting.waitingOn}`
-                          : 'No answer yet'}
-                    </span>
-                  ) : (
-                    <span className="rounded-full border border-line px-1.5 py-px font-semibold text-[0.6875rem] text-grey">
-                      Answered
-                    </span>
-                  )}
-                  {change.by ? (
-                    <span>
-                      {firstName(change.by) === me ? 'Your change' : `${change.by}’s change`}
-                    </span>
-                  ) : null}
-                  {change.where ? <span>{WHERE[change.where]}</span> : null}
-                  <a
-                    href={
-                      weekOfKey(change.key)
-                        ? `/week/${weekOfKey(change.key) ?? ''}`
-                        : `/?view=changes&change=${change.key}`
-                    }
-                    className="font-semibold text-ink2 underline underline-offset-2 sm:ml-auto"
-                  >
-                    In the change log
-                  </a>
-                </p>
-                <h3 className="mt-1 font-semibold text-[0.875rem] text-ink leading-[1.35]">
-                  {change.title}
-                </h3>
-                <ChangeComments change={change} startOpen />
-              </li>
-            ))}
-          </ul>
+              </section>
+            ),
+          )}
         </CommentsProvider>
       )}
     </div>
+  );
+}
+
+function ThreadCard({
+  thread: { change, waiting, resolution },
+  me,
+  mayResolve,
+  onResolve,
+}: {
+  thread: Thread;
+  me: string;
+  /** Resolving can be had: the database says which are resolved. */
+  mayResolve: boolean;
+  onResolve: Comments['resolve'];
+}) {
+  const [busy, setBusy] = useState(false);
+  const [refused, setRefused] = useState<string | null>(null);
+  const toggle = async () => {
+    setBusy(true);
+    setRefused(null);
+    const problem = await onResolve(change.key, !resolution);
+    setBusy(false);
+    if (problem) setRefused(problem);
+  };
+  return (
+    <li
+      className={cn(
+        'rounded-[14px] border bg-paper px-3 pt-2.5',
+        waiting?.yours ? 'border-[1.6px] border-emphasis' : 'border-line',
+      )}
+    >
+      <p className="flex flex-wrap items-baseline gap-x-2 gap-y-1 text-[0.75rem] text-grey">
+        {resolution ? (
+          <span className="rounded-full border border-line px-1.5 py-px font-semibold text-[0.6875rem] text-grey">
+            Resolved
+            {resolution.by
+              ? ` by ${resolution.by === 'You' || firstName(resolution.by) === me ? 'you' : resolution.by}`
+              : ''}
+            , {when(resolution.at)}
+          </span>
+        ) : waiting ? (
+          <span
+            className={cn(
+              'rounded-full border px-1.5 py-px font-semibold text-[0.6875rem]',
+              waiting.yours ? 'border-emphasis bg-tint text-ink' : 'border-line text-ink2',
+            )}
+          >
+            {waiting.yours
+              ? 'For you to answer'
+              : waiting.waitingOn
+                ? `Waiting on ${waiting.waitingOn}`
+                : 'No answer yet'}
+          </span>
+        ) : (
+          <span className="rounded-full border border-line px-1.5 py-px font-semibold text-[0.6875rem] text-grey">
+            Answered
+          </span>
+        )}
+        {change.by ? (
+          <span>{firstName(change.by) === me ? 'Your change' : `${change.by}’s change`}</span>
+        ) : null}
+        {change.where ? <span>{WHERE[change.where]}</span> : null}
+        <a
+          href={
+            weekOfKey(change.key)
+              ? `/week/${weekOfKey(change.key) ?? ''}`
+              : `/?view=changes&change=${change.key}`
+          }
+          className="font-semibold text-ink2 underline underline-offset-2 sm:ml-auto"
+        >
+          In the change log
+        </a>
+      </p>
+      <div className="mt-1 flex items-start gap-3">
+        <h3 className="min-w-0 flex-1 font-semibold text-[0.875rem] text-ink leading-[1.35]">
+          {change.title}
+        </h3>
+        {mayResolve ? (
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => {
+              void toggle();
+            }}
+            className={cn(
+              'min-h-11 flex-none rounded-full border-[1.6px] px-3.5 font-semibold text-[0.8125rem] disabled:opacity-40 md:min-h-8',
+              resolution ? 'border-ink2 bg-paper text-ink' : 'border-emphasis bg-paper text-ink',
+            )}
+          >
+            {busy ? 'Saving…' : resolution ? 'Reopen' : 'Resolve'}
+          </button>
+        ) : null}
+      </div>
+      {refused ? (
+        <p role="alert" className="mt-1 text-[0.8125rem] text-destructive">
+          That was not saved: {refused}
+        </p>
+      ) : null}
+      {/* A resolved one's comments stay a tap away, closed. */}
+      <ChangeComments change={change} startOpen={!resolution} />
+    </li>
   );
 }

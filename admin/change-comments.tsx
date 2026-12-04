@@ -40,6 +40,17 @@ export interface Commented {
   by: string;
 }
 
+/**
+ * A change's comments marked resolved (the owner, 2026-12-04: "add a resolved button on the
+ * comments discussion. We can have two sections. Open comments and resolved"), as of a time:
+ * a comment written later opens them again (change_log_resolved, 20261204220000).
+ */
+export interface Resolution {
+  /** Who resolved them, by the name they go by on the club; null if they have since left. */
+  by: string | null;
+  at: string;
+}
+
 export interface CommentStore {
   /** Every comment, oldest first. Null when the database could not say (no table yet, say). */
   load: () => Promise<ChangeComment[] | null>;
@@ -50,6 +61,10 @@ export interface CommentStore {
   ) => Promise<{ comment: ChangeComment; told: string[] } | string>;
   /** Takes back one of the reader's own. A sentence if it was refused. */
   remove: (id: string) => Promise<string | null>;
+  /** The changes whose comments are resolved, by key; null when the database could not say. */
+  loadResolved: () => Promise<Map<string, Resolution> | null>;
+  /** Resolves a change's comments as of now, or opens them: when, or a sentence if refused. */
+  resolve: (key: string, resolved: boolean) => Promise<{ at: string | null } | string>;
 }
 
 interface Refusal {
@@ -111,7 +126,36 @@ export const databaseComments: CommentStore = {
     })) as { error: Refusal | null };
     return error ? error.message : null;
   },
+  async loadResolved() {
+    const { data, error } = (await getSupabase().rpc('admin_change_log_resolved')) as {
+      data: { change_key: string; resolved_by: string | null; resolved_at: string }[] | null;
+      error: Refusal | null;
+    };
+    if (error || !data) return null;
+    return new Map(
+      data.map((row) => [row.change_key, { by: row.resolved_by, at: row.resolved_at }]),
+    );
+  },
+  async resolve(key, resolved) {
+    const { data, error } = (await getSupabase().rpc('admin_resolve_change', {
+      change: key,
+      resolved,
+    })) as { data: string | null; error: Refusal | null };
+    return error ? error.message : { at: data };
+  },
 };
+
+/**
+ * Whether a change's comments are resolved: marked so, and nothing written since. A change
+ * with no comments is never resolved.
+ */
+export function isResolved(
+  comments: readonly ChangeComment[],
+  resolution: Resolution | null | undefined,
+): boolean {
+  const last = comments.at(-1);
+  return Boolean(resolution && last && Date.parse(last.at) <= Date.parse(resolution.at));
+}
 
 /** The comment a link from a chat message asks for: its change, and the comment itself. */
 export interface CommentFocus {
@@ -124,6 +168,10 @@ export interface Comments {
   byChange: ReadonlyMap<string, ChangeComment[]> | 'reading' | null;
   add: (change: Commented, body: string) => Promise<{ told: string[] } | string>;
   remove: (comment: ChangeComment) => Promise<string | null>;
+  /** Which changes' comments are marked resolved; null when that cannot be had (nothing is). */
+  resolved: ReadonlyMap<string, Resolution> | null;
+  /** Resolves a change's comments, or opens them. A sentence if it was refused. */
+  resolve: (key: string, resolved: boolean) => Promise<string | null>;
   focus: CommentFocus | null;
 }
 
@@ -131,6 +179,8 @@ const CommentsContext = createContext<Comments>({
   byChange: null,
   add: () => Promise.resolve('Comments are not available.'),
   remove: () => Promise.resolve('Comments are not available.'),
+  resolved: null,
+  resolve: () => Promise.resolve('Comments are not available.'),
   focus: null,
 });
 
@@ -139,10 +189,14 @@ export const CommentsProvider = CommentsContext.Provider;
 /** The comments for the whole change log: read once, then kept in step with what is written. */
 export function useChangeComments(store: CommentStore, focus: CommentFocus | null): Comments {
   const [all, setAll] = useState<ChangeComment[] | 'reading' | null>('reading');
+  const [resolved, setResolved] = useState<ReadonlyMap<string, Resolution> | null>(null);
   useEffect(() => {
     let live = true;
     void store.load().then((found) => {
       if (live) setAll(found);
+    });
+    void store.loadResolved().then((found) => {
+      if (live) setResolved(found);
     });
     return () => {
       live = false;
@@ -177,12 +231,30 @@ export function useChangeComments(store: CommentStore, focus: CommentFocus | nul
     [store],
   );
 
-  return useMemo(() => ({ byChange, add, remove, focus }), [byChange, add, remove, focus]);
+  const resolve = useCallback(
+    async (key: string, yes: boolean) => {
+      const result = await store.resolve(key, yes);
+      if (typeof result === 'string') return result;
+      setResolved((current) => {
+        const next = new Map(current ?? []);
+        if (yes && result.at) next.set(key, { by: 'You', at: result.at });
+        else next.delete(key);
+        return next;
+      });
+      return null;
+    },
+    [store],
+  );
+
+  return useMemo(
+    () => ({ byChange, add, remove, resolved, resolve, focus }),
+    [byChange, add, remove, resolved, resolve, focus],
+  );
 }
 
 const MOST = 2000;
 
-function when(iso: string): string {
+export function when(iso: string): string {
   return new Date(iso).toLocaleString('en-US', {
     month: 'short',
     day: 'numeric',
@@ -226,13 +298,15 @@ export function unanswered(
   byChange: ReadonlyMap<string, ChangeComment[]>,
   changes: ReadonlyMap<string, Commented>,
   reader: string | null,
+  /** Resolved ones wait for nobody. */
+  resolved: ReadonlyMap<string, Resolution> | null = null,
 ): Unanswered[] {
   const me = firstName(reader);
   const found: Unanswered[] = [];
   for (const [key, comments] of byChange) {
     const change = changes.get(key);
     const last = comments.at(-1);
-    if (!change || !last) continue;
+    if (!change || !last || isResolved(comments, resolved?.get(key))) continue;
     const maker = firstName(change.by);
     const makerReads = me !== '' && me === maker;
     const byMaker = (comment: ChangeComment) =>

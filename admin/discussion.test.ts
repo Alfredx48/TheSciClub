@@ -52,4 +52,24 @@ describe('Discussion', () => {
     expect(forYouToAnswer(byChange, known, reader)).toBe(1);
     expect(forYouToAnswer('reading', known, reader)).toBe(0);
   });
+
+  // The owner, 2026-12-04: a resolve button, with open and resolved comments apart.
+  it('takes a resolved change out of what waits, until somebody writes after it', () => {
+    const resolved = new Map([['bbbbbbbbbbbb', { by: 'You', at: '2026-12-03T13:00:00Z' }]]);
+    const thread = () =>
+      discussionThreads(byChange, known, reader, ALL_TALK, resolved).find(
+        (t) => t.change.key === 'bbbbbbbbbbbb',
+      );
+    expect(thread()?.resolution).not.toBeNull();
+    expect(thread()?.waiting).toBeNull();
+    expect(forYouToAnswer(byChange, known, reader, resolved)).toBe(0);
+
+    // A comment written after it was resolved opens it again, waiting on the reader.
+    byChange.set('bbbbbbbbbbbb', [
+      ...(byChange.get('bbbbbbbbbbbb') ?? []),
+      comment('bbbbbbbbbbbb', 'Claude', '2026-12-03T14:00:00Z'),
+    ]);
+    expect(thread()?.resolution).toBeNull();
+    expect(forYouToAnswer(byChange, known, reader, resolved)).toBe(1);
+  });
 });

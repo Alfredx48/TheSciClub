@@ -642,6 +642,8 @@ const NO_COMMENTS: CommentStore = {
   load: () => Promise.resolve(null),
   add: () => Promise.resolve('Comments are not available.'),
   remove: () => Promise.resolve('Comments are not available.'),
+  loadResolved: () => Promise.resolve(null),
+  resolve: () => Promise.resolve('Comments are not available.'),
 };
 
 /**

@@ -455,8 +455,8 @@ function Views({ name }: { name: string | null }) {
   const comments = useChangeComments(databaseComments, null);
   const known = useKnownChanges();
   const toAnswer = useMemo(
-    () => forYouToAnswer(comments.byChange, known, name),
-    [comments.byChange, known, name],
+    () => forYouToAnswer(comments.byChange, known, name, comments.resolved),
+    [comments.byChange, known, name, comments.resolved],
   );
   const [talk, setTalk] = useState<DiscussionFilter>(ALL_TALK);
   const area = areaOf(view);
