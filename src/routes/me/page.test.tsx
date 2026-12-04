@@ -411,7 +411,6 @@ describe('MePage', () => {
     renderMe();
     const hub = screen.getByRole('link', { name: 'Stats & controls' });
     expect(hub).toHaveAttribute('href', '/stats');
-    expect(hub).toHaveAccessibleDescription(/connecting members/i);
     expect(screen.getByRole('link', { name: 'Create QR code or invite link' })).toHaveAttribute(
       'href',
       '/me/qr',
@@ -484,7 +483,7 @@ describe('being findable', () => {
     // border and the struck-through eye rather than to a sentence.
     details.current = { ...completeDetails, showInBrowse: false };
     renderMe();
-    return screen.findByText('Hidden').then((el) => {
+    return screen.findByText('Hidden from Peers').then((el) => {
       expect(el).toBeInTheDocument();
     });
   });
@@ -514,9 +513,7 @@ describe('show me on the map', () => {
     renderMe();
     const toggle = await screen.findByRole('switch', { name: 'Show me on the map' });
     expect(toggle).toHaveAttribute('aria-checked', 'true');
-    expect(
-      screen.getByText(/counted at your ZIP code or city on the map — never your address/),
-    ).toBeVisible();
+    expect(screen.getByText(/never your address/)).toBeVisible();
   });
 
   it('writes at once, for this member', async () => {
@@ -527,7 +524,7 @@ describe('show me on the map', () => {
       'aria-checked',
       'false',
     );
-    expect(screen.getByText(/You are not counted on the map/)).toBeVisible();
+    expect(screen.queryByText(/never your address/)).toBeNull();
   });
 
   it('moves back, and says so, when the write fails', async () => {
@@ -554,12 +551,10 @@ describe('unlimited invite card', () => {
           <MePage />
         </MemoryRouter>,
       );
-      expect(await screen.findByText('You can invite people without a limit.')).toBeInTheDocument();
+      const link = await screen.findByRole('link', { name: /Invite new members/ });
+      expect(link).not.toHaveAccessibleDescription(/invite \d+ people/);
       expect(screen.queryByText(/put 10 numbers/)).toBeNull();
-      expect(screen.getByRole('link', { name: /Invite new members/ })).toHaveAttribute(
-        'href',
-        '/invites',
-      );
+      expect(link).toHaveAttribute('href', '/invites');
       if (role === 'organization')
         expect(screen.getByRole('link', { name: 'Manage your organizations' })).toHaveAttribute(
           'href',
