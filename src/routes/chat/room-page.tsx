@@ -121,6 +121,8 @@ export default function RoomPage() {
     table: 'chat_topics',
     filter: roomId ? `room_id=eq.${roomId}` : undefined,
     onChange: reloadAll,
+    // Opening the room already loaded topics, stats, openers and likes; reconnects and returns still reload.
+    onFirstSubscribe: () => undefined,
     enabled: Boolean(roomId),
   });
 

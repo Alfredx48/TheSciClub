@@ -19,6 +19,9 @@ class FakeObserver {
   observe(element: Element) {
     watching.set(element, this.callback);
   }
+  unobserve(element: Element) {
+    watching.delete(element);
+  }
   disconnect() {
     for (const [element, callback] of watching)
       if (callback === this.callback) watching.delete(element);
@@ -34,6 +37,7 @@ function show(element: Element, ratio: number, cardHeight = 400) {
   act(() => {
     watching.get(element)?.([
       {
+        target: element,
         isIntersecting: ratio > 0,
         intersectionRatio: ratio,
         intersectionRect: { height: ratio * cardHeight } as DOMRectReadOnly,

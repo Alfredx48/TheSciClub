@@ -19,6 +19,47 @@ const sent = new Set<string>();
 const waiting = new Set<string>();
 let timer: ReturnType<typeof setTimeout> | null = null;
 
+// One shared IntersectionObserver for all Home cards instead of one per card.
+type EntryHandler = (entry: IntersectionObserverEntry) => void;
+let sharedObserver: {
+  ctor: typeof IntersectionObserver;
+  observer: IntersectionObserver;
+  handlers: Map<Element, EntryHandler>;
+} | null = null;
+
+function getSharedObserver() {
+  if (sharedObserver?.ctor === IntersectionObserver) return sharedObserver;
+  const handlers = new Map<Element, EntryHandler>();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const target = (entry as { target?: Element }).target;
+        const handler = target
+          ? handlers.get(target)
+          : handlers.size === 1
+            ? handlers.values().next().value
+            : undefined;
+        handler?.(entry);
+      }
+    },
+    { threshold: [0, 0.25, 0.5, 0.75, 1] },
+  );
+  sharedObserver = { ctor: IntersectionObserver, observer, handlers };
+  return sharedObserver;
+}
+
+function unwatch(element: Element) {
+  if (!sharedObserver) return;
+  sharedObserver.handlers.delete(element);
+  if (typeof sharedObserver.observer.unobserve === 'function') {
+    sharedObserver.observer.unobserve(element);
+  }
+  if (sharedObserver.handlers.size === 0) {
+    sharedObserver.observer.disconnect();
+    sharedObserver = null;
+  }
+}
+
 function send() {
   timer = null;
   const ids = [...waiting];
@@ -57,16 +98,20 @@ export function resetHomeViews() {
   waiting.clear();
   if (timer) clearTimeout(timer);
   timer = null;
+  sharedObserver?.observer.disconnect();
+  sharedObserver = null;
 }
 
 /** A ref for a Home card: records its post as seen once it has been read. */
 export function useSeenOnHome(postId: string | null | undefined) {
-  const observer = useRef<IntersectionObserver | null>(null);
+  const watched = useRef<Element | null>(null);
   const dwell = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const stop = useCallback(() => {
-    observer.current?.disconnect();
-    observer.current = null;
+    if (watched.current) {
+      unwatch(watched.current);
+      watched.current = null;
+    }
     if (dwell.current) clearTimeout(dwell.current);
     dwell.current = null;
   }, []);
@@ -78,21 +123,20 @@ export function useSeenOnHome(postId: string | null | undefined) {
       stop();
       if (!element || !postId || sent.has(postId) || typeof IntersectionObserver === 'undefined')
         return;
-      observer.current = new IntersectionObserver(
-        ([entry]) => {
-          if (entry && enough(entry)) {
-            dwell.current ??= setTimeout(() => {
-              stop();
-              seen(postId);
-            }, SEEN_AFTER_MS);
-          } else if (dwell.current) {
-            clearTimeout(dwell.current);
-            dwell.current = null;
-          }
-        },
-        { threshold: [0, 0.25, 0.5, 0.75, 1] },
-      );
-      observer.current.observe(element);
+      watched.current = element;
+      const pool = getSharedObserver();
+      pool.handlers.set(element, (entry) => {
+        if (enough(entry)) {
+          dwell.current ??= setTimeout(() => {
+            stop();
+            seen(postId);
+          }, SEEN_AFTER_MS);
+        } else if (dwell.current) {
+          clearTimeout(dwell.current);
+          dwell.current = null;
+        }
+      });
+      pool.observer.observe(element);
     },
     [postId, stop],
   );

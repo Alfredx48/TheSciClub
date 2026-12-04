@@ -70,6 +70,7 @@ export default function GuestListPage() {
     onChange: () => {
       setVersion((v) => v + 1);
     },
+    onFirstSubscribe: () => undefined,
   });
 
   // A page opened before the start shows its boxes at the start.

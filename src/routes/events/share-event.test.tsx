@@ -13,7 +13,7 @@ const sheet = vi.hoisted(() => ({
   },
   sent: [] as unknown[],
 }));
-vi.mock('@/routes/chat/share-post', () => ({
+vi.mock('@/routes/chat/share-post-sheet', () => ({
   ShareSheet: (props: typeof sheet.props) => {
     sheet.props = props;
     return <p>{props?.heading}</p>;

@@ -1,13 +1,11 @@
 /**
  * biome-ignore-all lint/complexity/noImportantStyles: the reduced-motion block
  * at the bottom of this file is a kill-switch, and it has to beat both inline
- * styles and Tailwind's own animation utilities — `.data-[state=open]:animate-in`
- * compiles to a higher specificity than any plain selector here can reach.
- * Losing that race means an animation plays for somebody who asked for none,
- * which is why every published reduced-motion reset uses !important too.
+ * styles and Tailwind's own animation utilities. Losing that race means an
+ * animation plays for somebody who asked for none, which is why every
+ * published reduced-motion reset uses !important too.
  */
 @import "tailwindcss";
-@import "tw-animate-css";
 
 /*
  * Two faces, self-hosted rather than Google Fonts: a font request to Google from every member's

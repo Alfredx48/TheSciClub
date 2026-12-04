@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
 import { preparePhoto, prepareThumb } from '@/lib/image';
 import { forgetKeptPictures } from '@/lib/kept-pictures';
@@ -370,6 +370,25 @@ async function signUrls(bucket: SignedBucket, paths: string[]): Promise<Map<stri
 
 const NONE = new Map<string, string>();
 
+/** True if every path already has an unexpired URL or is known missing. */
+function allResolved(bucket: SignedBucket, paths: readonly string[]): boolean {
+  const now = Date.now();
+  for (const path of paths) {
+    const key = cacheKey(bucket, path);
+    const hit = signed.get(key);
+    if ((hit && hit.until > now) || missingCopies.has(key)) continue;
+    return false;
+  }
+  return true;
+}
+
+function sameUrls(a: Map<string, string>, b: Map<string, string>): boolean {
+  if (a === b) return true;
+  if (a.size !== b.size) return false;
+  for (const [k, v] of a) if (b.get(k) !== v) return false;
+  return true;
+}
+
 /**
  * Signed URLs for the paths given, as they arrive; a path with no URL is absent. Cached URLs are
  * there on the first render, so a face does not blink to its initials.
@@ -387,8 +406,17 @@ export function useAttachmentUrls(
 
   useEffect(() => {
     if (!key) return;
+    const list = key.split('\n');
+    // 100% cache hit: no signing request and no redundant re-render.
+    if (allResolved(bucket, list)) {
+      const urls = cachedUrls(bucket, list);
+      setArrived((current) =>
+        current.key === key && sameUrls(current.urls, urls) ? current : { key, urls },
+      );
+      return;
+    }
     let live = true;
-    void signUrls(bucket, key.split('\n')).then((urls) => {
+    void signUrls(bucket, list).then((urls) => {
       if (live) setArrived({ key, urls });
     });
     return () => {
@@ -409,17 +437,22 @@ export function useSmallCopies(
   paths: readonly string[],
   bucket: SignedBucket = CHAT_BUCKET,
 ): { small: Map<string, string>; full: Map<string, string> } {
-  const full = useAttachmentUrls(
-    paths.flatMap((path) => [thumbPath(path), path]),
-    bucket,
+  const pathKey = paths.join('\n');
+  const expanded = useMemo(
+    () => (pathKey ? pathKey.split('\n').flatMap((path) => [thumbPath(path), path]) : []),
+    [pathKey],
   );
-  const small = new Map<string, string>();
-  for (const path of paths) {
-    const copy = thumbPath(path);
-    const url = full.get(copy) ?? (copyMissing(bucket, copy) ? full.get(path) : undefined);
-    if (url) small.set(path, url);
-  }
-  return { small, full };
+  const full = useAttachmentUrls(expanded, bucket);
+  return useMemo(() => {
+    if (!pathKey) return { small: NONE, full };
+    const small = new Map<string, string>();
+    for (const path of pathKey.split('\n')) {
+      const copy = thumbPath(path);
+      const url = full.get(copy) ?? (copyMissing(bucket, copy) ? full.get(path) : undefined);
+      if (url) small.set(path, url);
+    }
+    return { small, full };
+  }, [pathKey, full, bucket]);
 }
 
 /**
@@ -432,21 +465,35 @@ export function useTinyCopies(
   paths: readonly string[],
   bucket: SignedBucket = CHAT_BUCKET,
 ): Map<string, string> {
-  const copies = useAttachmentUrls(
-    paths.flatMap((path) => [tinyPath(path), thumbPath(path)]),
-    bucket,
+  const pathKey = paths.join('\n');
+  const expanded = useMemo(
+    () => (pathKey ? pathKey.split('\n').flatMap((path) => [tinyPath(path), thumbPath(path)]) : []),
+    [pathKey],
   );
-  const neither = paths.filter(
-    (path) => copyMissing(bucket, tinyPath(path)) && copyMissing(bucket, thumbPath(path)),
-  );
+  const copies = useAttachmentUrls(expanded, bucket);
+  const neither = useMemo(() => {
+    if (!pathKey) return [];
+    return pathKey
+      .split('\n')
+      .filter(
+        (path) =>
+          !copies.has(tinyPath(path)) &&
+          !copies.has(thumbPath(path)) &&
+          copyMissing(bucket, tinyPath(path)) &&
+          copyMissing(bucket, thumbPath(path)),
+      );
+  }, [pathKey, bucket, copies]);
   const photographs = useAttachmentUrls(neither, bucket);
-  const tiny = new Map<string, string>();
-  for (const path of paths) {
-    const url =
-      copies.get(tinyPath(path)) ??
-      (copyMissing(bucket, tinyPath(path)) ? copies.get(thumbPath(path)) : undefined) ??
-      photographs.get(path);
-    if (url) tiny.set(path, url);
-  }
-  return tiny;
+  return useMemo(() => {
+    if (!pathKey) return NONE;
+    const tiny = new Map<string, string>();
+    for (const path of pathKey.split('\n')) {
+      const url =
+        copies.get(tinyPath(path)) ??
+        (copyMissing(bucket, tinyPath(path)) ? copies.get(thumbPath(path)) : undefined) ??
+        photographs.get(path);
+      if (url) tiny.set(path, url);
+    }
+    return tiny;
+  }, [pathKey, copies, photographs, bucket]);
 }

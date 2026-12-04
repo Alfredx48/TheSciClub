@@ -66,7 +66,11 @@ export function ReactionBar({
   // Short, so a long message is not printed again in the picker or read out
   // whole in every button's name (the owner, 2026-10-10).
   const what = quoted ? `“${excerpt(words)}”` : excerpt(words);
-  const rows = state.rows.filter((r) => r.target_id === target && r.emoji !== null);
+  const rows = (
+    state.byTarget
+      ? (state.byTarget.get(target) ?? [])
+      : state.rows.filter((r) => r.target_id === target)
+  ).filter((r) => r.emoji !== null);
   const mine = rows.find((r) => r.member_id === readerId)?.emoji ?? null;
   const pending = state.pending.has(target);
   // Until read, the reader's own reaction is unknown: the picker waits, React does not.

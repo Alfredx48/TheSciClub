@@ -37,7 +37,7 @@ vi.stubGlobal('caches', {
     }),
 });
 
-const { isMapFile, keptPicture, mapFile } = await import('./sw');
+const { builtAsset, isAssetFile, isMapFile, keptPicture, mapFile } = await import('./sw');
 
 const OLD = `${origin}/assets/maplibre-AAAAAAAA.js`;
 const NEW = `${origin}/assets/maplibre-BBBBBBBB.js`;
@@ -138,5 +138,30 @@ describe('a signed picture in the service worker', () => {
     );
     expect((await ask(`${refused}?token=bad`)).status).toBe(400);
     expect([...kept.keys()]).not.toContain(refused);
+  });
+});
+
+describe('lazy built assets in the service worker', () => {
+  const OLD_CHUNK = `${origin}/assets/topic-page-AAAAAAAA.js`;
+  const NEW_CHUNK = `${origin}/assets/topic-page-BBBBBBBB.js`;
+
+  it('caches hashed assets on first fetch, replaces old builds, and never caches HTML fallbacks', async () => {
+    kept.clear();
+    kept.set(OLD_CHUNK, new Response('old', { headers: { 'content-type': 'text/javascript' } }));
+    serve('new chunk', 'text/javascript');
+    const first = await builtAsset({ request: new Request(NEW_CHUNK), url: new URL(NEW_CHUNK) });
+    expect(await first.text()).toBe('new chunk');
+    // Allow background cache.put + cleanup microtasks to settle.
+    await new Promise((r) => setTimeout(r, 0));
+    expect([...kept.keys()]).toEqual([NEW_CHUNK]);
+
+    // Never caches text/html SPA fallback returned for a gone chunk.
+    const GONE = `${origin}/assets/gone-CCCCCCCC.js`;
+    serve('<!doctype html>', 'text/html; charset=utf-8');
+    await builtAsset({ request: new Request(GONE), url: new URL(GONE) });
+    await new Promise((r) => setTimeout(r, 0));
+    expect([...kept.keys()]).not.toContain(GONE);
+    expect(isAssetFile('/assets/data-12345678.json', 'application/json')).toBe(true);
+    expect(isAssetFile('/assets/page-12345678.js', 'text/html')).toBe(false);
   });
 });

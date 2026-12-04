@@ -109,13 +109,19 @@ export async function mapFile({ request, url }: { request: Request; url: URL }) 
       await cache.put(request, response.clone());
       const name = builtName(url.pathname);
       const folder = mapFolder(url.pathname);
-      for (const old of await cache.keys()) {
-        const path = new URL(old.url).pathname;
-        const replaced = builtName(path) === name;
-        const otherFolder =
-          folder !== undefined && mapFolder(path) !== undefined && mapFolder(path) !== folder;
-        if (old.url !== request.url && (replaced || otherFolder)) await cache.delete(old);
-      }
+      const existing = await cache.keys();
+      await Promise.all(
+        existing
+          .filter((old) => {
+            if (old.url === request.url) return false;
+            const path = new URL(old.url).pathname;
+            const replaced = builtName(path) === name;
+            const otherFolder =
+              folder !== undefined && mapFolder(path) !== undefined && mapFolder(path) !== folder;
+            return replaced || otherFolder;
+          })
+          .map((old) => cache.delete(old)),
+      );
     } catch {
       // Kept as it was.
     }
@@ -128,6 +134,80 @@ registerRoute(
     url.origin === self.location.origin && request.method === 'GET' && MAP_FILE.test(url.pathname),
   mapFile,
 );
+
+// Lazy route scripts, styles and JSON data (e.g. TipTap, emoji data, Admin):
+// left out of the install precache and cached on first use here, since every
+// built /assets/* filename carries a content hash and is immutable.
+export const ASSETS_CACHE = 'club:assets';
+const ASSET_FILE = /^\/assets\/[\w.-]+\.(?:js|css|json)$/;
+
+export function isAssetFile(path: string, contentType: string | null): boolean {
+  const type = (contentType ?? '').toLowerCase();
+  if (type.includes('text/html')) return false;
+  if (path.endsWith('.js')) return type.includes('javascript');
+  if (path.endsWith('.css')) return type.includes('text/css');
+  if (path.endsWith('.json')) return type.includes('json');
+  return false;
+}
+
+export async function builtAsset({ request, url }: { request: Request; url: URL }) {
+  const cache = await caches.open(ASSETS_CACHE).catch(() => undefined);
+  const kept = await cache?.match(request).catch(() => undefined);
+  if (kept) return kept;
+  const response = await fetch(request);
+  if (
+    cache &&
+    response.status === 200 &&
+    isAssetFile(url.pathname, response.headers.get('content-type'))
+  ) {
+    const copy = response.clone();
+    const name = builtName(url.pathname);
+    void cache
+      .put(request, copy)
+      .then(() => cache.keys())
+      .then((existing) =>
+        Promise.all(
+          existing
+            .filter(
+              (old) => old.url !== request.url && builtName(new URL(old.url).pathname) === name,
+            )
+            .map((old) => cache.delete(old)),
+        ),
+      )
+      .catch(() => undefined);
+  }
+  return response;
+}
+
+registerRoute(
+  ({ url, request }) =>
+    url.origin === self.location.origin &&
+    request.method === 'GET' &&
+    ASSET_FILE.test(url.pathname) &&
+    !MAP_FILE.test(url.pathname),
+  builtAsset,
+);
+
+// Evict oldest kept pictures periodically in the background rather than
+// scanning all 600 cache keys before returning every single image.
+const TRIM_EVERY = 20;
+let picturePuts = 0;
+
+function trimPictures(cache: Cache): void {
+  picturePuts += 1;
+  if (picturePuts < TRIM_EVERY) return;
+  picturePuts = 0;
+  void cache
+    .keys()
+    .then((keys) => {
+      const overflow = keys.length - MAX_KEPT_PICTURES;
+      if (overflow <= 0) return;
+      return Promise.all(
+        keys.slice(0, overflow).map((old) => cache.delete(old).catch(() => false)),
+      );
+    })
+    .catch(() => undefined);
+}
 
 // Faces, chat photographs and link cards' pictures: downloaded once, then answered from the
 // phone, whatever the signature on the URL (src/lib/kept-pictures.ts has why).
@@ -153,10 +233,7 @@ export async function keptPicture({ request, url }: { request: Request; url: URL
     const picture = await response.arrayBuffer();
     const headers = { 'content-type': type };
     await cache.put(key, new Response(picture, { headers })).catch(() => undefined);
-    const keys = await cache.keys().catch(() => []);
-    for (const old of keys.slice(0, Math.max(0, keys.length - MAX_KEPT_PICTURES))) {
-      await cache.delete(old).catch(() => false);
-    }
+    trimPictures(cache);
     return new Response(picture, { headers });
   } catch {
     // The download broke part-way: the page asks for itself.

@@ -72,7 +72,9 @@ function mayForce(release: string): boolean {
 async function emptySiteCopy(): Promise<void> {
   const names = await caches.keys();
   await Promise.all(
-    names.filter((name) => name.startsWith('workbox-precache')).map((name) => caches.delete(name)),
+    names
+      .filter((name) => name.startsWith('workbox-precache') || name === 'club:assets')
+      .map((name) => caches.delete(name)),
   );
 }
 

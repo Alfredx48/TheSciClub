@@ -379,6 +379,11 @@ export interface ThreadMessagesState {
   /** Load back to one message (a link to it); false if it cannot be found. */
   reveal: (messageId: string) => Promise<boolean>;
   reload: () => void;
+  /**
+   * First realtime subscribe catch-up: skips if the initial read is still in
+   * flight, otherwise checks only for messages newer than the newest loaded.
+   */
+  catchUp: () => void;
   /** A live change to one row: fetch just that message. */
   changed: (row: Record<string, unknown>) => void;
   /**
@@ -544,6 +549,35 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
   const reload = useCallback(() => {
     void refresh();
   }, [refresh]);
+
+  const catchUp = useCallback(() => {
+    const signal = life.current?.signal;
+    if (!threadId || !signal || refreshing.current || !shown.current) return;
+    const newest = split(now.current.messages).confirmed.at(-1);
+    void (async () => {
+      try {
+        const query = newest
+          ? messagesQuery(signal)
+              .gt('created_at', newest.createdAt)
+              .order('created_at', { ascending: true })
+              .order('id', { ascending: true })
+          : messagesQuery(signal)
+              .order('created_at', { ascending: false })
+              .order('id', { ascending: false })
+              .range(0, MESSAGE_PAGE);
+        const { data, error: failure } = (await query) as Result<MessageRow[]>;
+        if (signal.aborted || failure || !data || data.length === 0) return;
+        const incoming = (newest ? data : data.slice(0, MESSAGE_PAGE).reverse()).map(toMessage);
+        setLoaded((current) =>
+          incoming.reduce((acc, message) => upsertMessage(acc, message), current),
+        );
+        const latest = incoming.at(-1);
+        if (latest) markThrough(latest.id);
+      } catch {
+        // Silent: reconnects still do a full reload.
+      }
+    })();
+  }, [threadId, messagesQuery, markThrough]);
 
   const changed = useCallback(
     (row: Record<string, unknown>) => {
@@ -765,6 +799,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     loadEarlier,
     reveal,
     reload,
+    catchUp,
     changed,
     send,
     edit,

@@ -49,7 +49,7 @@ describe('debug mode', () => {
   it('lists a screen’s requests with when each started and how long it took', async () => {
     aVisit();
     render(<DebugPanel />);
-    await userEvent.click(screen.getByRole('button', { name: /^Debug/ }));
+    await userEvent.click(await screen.findByRole('button', { name: /^Debug/ }));
     const lists = screen.getAllByRole('list');
     const list = lists[lists.length - 1];
     if (!list) throw new Error('no list');

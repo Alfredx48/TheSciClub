@@ -76,8 +76,10 @@ export function TopicCard({
   // Read here is read: a view, as opening the topic is (home-views.ts).
   const seenRef = useSeenOnHome(topic.opening?.id);
   const organizationId = topic.opening?.organizationAuthorId;
-  const { organizations } = useOrganizations(Boolean(organizationId) || topic.title.includes('@'));
-  const organization = organizations.find(({ id }) => id === organizationId);
+  const { organizations, byId: organizationsById } = useOrganizations(
+    Boolean(organizationId) || topic.title.includes('@'),
+  );
+  const organization = organizationId ? organizationsById.get(organizationId) : undefined;
   const mentioned = splitMentions(topic.title, organizations).some((part) => part.kind !== 'text');
   // No author: anonymous, or a member who has left (20261120100000).
   // Home's posts carry the flag; asked for only when the opening post did not come.
