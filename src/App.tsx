@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { AppIntro } from '@/components/app-intro';
 import { AppNav } from '@/components/app-nav';
 import { AskAfterSending } from '@/components/ask-after-sending';
 import { BackLineProvider, BackTrail } from '@/components/back-line';
@@ -319,6 +320,8 @@ function ShellContent() {
       <AppNav />
       {/* A pressed notification clears itself (opened-notification.tsx). */}
       <OpenedNotification />
+      {/* A new member's walkthrough of the five tabs, once (src/lib/app-intro.ts). */}
+      <AppIntro />
       {/* The one main landmark, so a screen reader can jump past the nav to
           the screen ("main" in the rotor). A flex column the size of the slot
           the routes already filled, so nothing about the layout moves.

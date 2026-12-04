@@ -342,6 +342,7 @@ export default function ChatPage() {
                         room={room}
                         starter={room.createdBy ? (roomStarters.get(room.createdBy) ?? null) : null}
                         stats={stats.get(room.id)}
+                        intro={room.id === 'bowel' ? 'chat-room' : undefined}
                       />
                     ))}
                   </section>

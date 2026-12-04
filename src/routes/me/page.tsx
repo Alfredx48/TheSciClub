@@ -351,20 +351,23 @@ export default function MePage() {
               <section aria-labelledby="me-profile-heading" className="min-w-0">
                 <SectionHeading id="me-profile-heading">Your profile</SectionHeading>
                 <div className="space-y-2.5">
-                  {next && profileDone !== null ? (
-                    <ProfileNextCard
-                      to={stepHref(next, true)}
-                      next={stepAction(next)}
-                      percent={profileDone}
-                    />
-                  ) : (
-                    <ProfileLink
-                      to="/profile/answers"
-                      title={profileDone === 100 ? 'Profile complete' : 'Complete your profile'}
-                      description="Your name, photo, injury, location, interests and experience."
-                      percent={profileDone}
-                    />
-                  )}
+                  {/* Ringed by the new member's walkthrough (src/lib/app-intro.ts). */}
+                  <div data-intro="me-profile">
+                    {next && profileDone !== null ? (
+                      <ProfileNextCard
+                        to={stepHref(next, true)}
+                        next={stepAction(next)}
+                        percent={profileDone}
+                      />
+                    ) : (
+                      <ProfileLink
+                        to="/profile/answers"
+                        title={profileDone === 100 ? 'Profile complete' : 'Complete your profile'}
+                        description="Your name, photo, injury, location, interests and experience."
+                        percent={profileDone}
+                      />
+                    )}
+                  </div>
                   {userId ? <JourneyCard memberId={userId} own /> : null}
                   {userId ? (
                     <ProfileLink
