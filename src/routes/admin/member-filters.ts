@@ -15,8 +15,19 @@ export interface MemberFilters {
   seen: 'any' | 'week' | 'month' | 'quiet';
   account: 'any' | 'peer' | 'mentor' | 'organization' | 'admin';
   joined: 'any' | 'week' | 'month';
-  signIn: 'any' | 'email' | 'phone';
+  signIn: 'any' | Way;
+  signedUp: 'any' | Way;
 }
+
+/** The ways into an account, as Supabase names its identities. */
+type Way = 'email' | 'phone' | 'google' | 'apple';
+
+const WAYS: readonly (readonly [Way, string])[] = [
+  ['email', 'Email'],
+  ['phone', 'Phone'],
+  ['google', 'Google'],
+  ['apple', 'Apple'],
+];
 
 export const NO_MEMBER_FILTERS: MemberFilters = {
   uses: 'any',
@@ -26,6 +37,7 @@ export const NO_MEMBER_FILTERS: MemberFilters = {
   account: 'any',
   joined: 'any',
   signIn: 'any',
+  signedUp: 'any',
 };
 
 type Options<K extends keyof MemberFilters> = readonly (readonly [MemberFilters[K], string])[];
@@ -90,11 +102,11 @@ export const MEMBER_FILTER_CHOICES: {
   },
   signIn: {
     label: 'Signs in with',
-    options: [
-      ['any', 'Email or phone'],
-      ['email', 'Email'],
-      ['phone', 'Phone only'],
-    ],
+    options: [['any', 'Any way'], ...WAYS],
+  },
+  signedUp: {
+    label: 'Signed up with',
+    options: [['any', 'Any way'], ...WAYS],
   },
 };
 
@@ -163,6 +175,12 @@ export function passesMemberFilters(
   ) {
     return false;
   }
-  if (filters.signIn !== 'any' && (filters.signIn === 'phone') !== !member.email) return false;
+  if (filters.signIn !== 'any') {
+    // Anybody with an address can be sent a code by email, whatever else they linked.
+    if (filters.signIn === 'email') {
+      if (!member.email) return false;
+    } else if (!reach?.signIn?.linked.includes(filters.signIn)) return false;
+  }
+  if (filters.signedUp !== 'any' && reach?.signIn?.signedUpWith !== filters.signedUp) return false;
   return true;
 }
