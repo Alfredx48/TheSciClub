@@ -8,6 +8,7 @@ import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
 import { SignInSection } from '@/routes/admin/sign-in-section';
 import { StatsSection } from '@/routes/admin/stats-section';
 import { AppFeedbackSection } from './app-feedback';
+import { Bugs } from './bugs';
 import { databaseComments, useChangeComments } from './change-comments';
 import { ChangeLog } from './change-log';
 import {
@@ -375,6 +376,7 @@ type View =
   | 'invites'
   | 'keys'
   | 'crashes'
+  | 'bugs'
   | 'sent'
   | 'releases'
   | 'changes'
@@ -387,6 +389,7 @@ const VIEWS: readonly View[] = [
   'invites',
   'keys',
   'crashes',
+  'bugs',
   'sent',
   'releases',
   'changes',
@@ -448,6 +451,8 @@ function Views({ name }: { name: string | null }) {
           // Moved from the app's Admin with Stats (the owner, 2026-12-02).
           { value: 'keys', label: 'Keys & renewals', count: toRenew, countLabel: 'to renew' },
           { value: 'crashes', label: 'Crashes' },
+          // The bugs members met and how we will catch the next one (the owner, 2026-12-04).
+          { value: 'bugs', label: 'Bugs' },
           { value: 'sent', label: 'Sent' },
           { value: 'releases', label: 'Releases' },
           { value: 'changes', label: 'Change log' },
@@ -478,6 +483,8 @@ function Views({ name }: { name: string | null }) {
           </div>
         ) : view === 'crashes' ? (
           <Crashes />
+        ) : view === 'bugs' ? (
+          <Bugs />
         ) : view === 'sent' ? (
           <Sent />
         ) : view === 'releases' ? (
