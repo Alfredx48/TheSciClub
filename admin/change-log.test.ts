@@ -75,7 +75,7 @@ describe('the change log’s unanswered comments', () => {
     const said = (key: string, author: string, mine = false): ChangeComment => {
       minute += 1;
       const at = `2026-12-02T18:${String(minute).padStart(2, '0')}:00.000Z`;
-      return { id: `${key}-${String(minute)}`, key, author, mine, body: 'Words', at };
+      return { id: `${key}-${String(minute)}`, key, author, mine, body: 'Words', at, photos: [] };
     };
     const made = (key: string, by: string) => [key, { key, title: key, by }] as const;
     const changes = new Map([

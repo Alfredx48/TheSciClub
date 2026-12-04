@@ -1,5 +1,17 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { ImagePlus, X } from 'lucide-react';
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
+import { preparePhoto } from '@/lib/image';
+import { pastedImages } from '@/lib/paste-photos';
 import { cn } from '@/lib/utils';
+import { ShotViewer } from './shot-viewer';
 import { getSupabase } from './supabase';
 
 /**
@@ -29,7 +41,19 @@ export interface ChangeComment {
   mine: boolean;
   body: string;
   at: string;
+  /** Its pictures, by path in the change-comments bucket (20261204230000). */
+  photos: string[];
 }
+
+/**
+ * Pictures in comments (the owner, 2026-12-04: "add a photo button on the comments and allow
+ * pasting photos into the text box ... We might want to add screenshots"): a bucket only
+ * administrators read, each file <a uuid>.<ext> at its top.
+ */
+const PICTURES = 'change-comments';
+export const MAX_COMMENT_PICTURES = 6;
+/** Long enough an edge for a screenshot's words to stay sharp. */
+const PICTURE_EDGE = 2400;
 
 /** What the database needs to know of a change to keep a comment and say whom it is about. */
 export interface Commented {
@@ -58,9 +82,10 @@ export interface CommentStore {
   add: (
     change: Commented,
     body: string,
+    pictures?: readonly File[],
   ) => Promise<{ comment: ChangeComment; told: string[] } | string>;
-  /** Takes back one of the reader's own. A sentence if it was refused. */
-  remove: (id: string) => Promise<string | null>;
+  /** Takes back one of the reader's own, and its pictures. A sentence if it was refused. */
+  remove: (id: string, photos?: readonly string[]) => Promise<string | null>;
   /** The changes whose comments are resolved, by key; null when the database could not say. */
   loadResolved: () => Promise<Map<string, Resolution> | null>;
   /** Resolves a change's comments as of now, or opens them: when, or a sentence if refused. */
@@ -82,6 +107,7 @@ export const databaseComments: CommentStore = {
             mine: boolean;
             body: string;
             created_at: string;
+            photos?: string[] | null;
           }[]
         | null;
       error: Refusal | null;
@@ -94,20 +120,52 @@ export const databaseComments: CommentStore = {
       mine: row.mine,
       body: row.body,
       at: row.created_at,
+      photos: row.photos ?? [],
     }));
   },
-  async add(change, body) {
-    const { data, error } = (await getSupabase().rpc('admin_comment_on_change', {
-      change: change.key,
-      words: body,
-      title: change.title,
-      made_by: change.by,
-    })) as {
+  async add(change, body, pictures = []) {
+    const supabase = getSupabase();
+    // The pictures first, so the comment can name them; none left behind if it is refused.
+    const photos: string[] = [];
+    const takeBack = async () => {
+      if (photos.length) await supabase.storage.from(PICTURES).remove(photos);
+    };
+    for (const picture of pictures) {
+      const prepared = await preparePhoto(picture, PICTURE_EDGE);
+      const path = `${crypto.randomUUID()}.${prepared.ext}`;
+      const { error } = await supabase.storage
+        .from(PICTURES)
+        .upload(path, prepared.blob, { contentType: prepared.blob.type });
+      if (error) {
+        await takeBack();
+        return `A picture did not go up: ${error.message}`;
+      }
+      photos.push(path);
+    }
+    // Without pictures, the call the admin site always made, so a comment can still be written
+    // where the database is older than this.
+    const { data, error } = (await (photos.length
+      ? supabase.rpc('admin_comment_on_change_with_pictures', {
+          change: change.key,
+          words: body,
+          title: change.title,
+          made_by: change.by,
+          pictures: photos,
+        })
+      : supabase.rpc('admin_comment_on_change', {
+          change: change.key,
+          words: body,
+          title: change.title,
+          made_by: change.by,
+        }))) as {
       data: { id: string; created_at: string; told: string[] | null }[] | null;
       error: Refusal | null;
     };
     const row = data?.[0];
-    if (error || !row) return error?.message ?? 'The comment was not saved.';
+    if (error || !row) {
+      await takeBack();
+      return error?.message ?? 'The comment was not saved.';
+    }
     return {
       comment: {
         id: row.id,
@@ -116,15 +174,21 @@ export const databaseComments: CommentStore = {
         mine: true,
         body: body.trim(),
         at: row.created_at,
+        photos,
       },
       told: row.told ?? [],
     };
   },
-  async remove(id) {
+  async remove(id, photos = []) {
     const { error } = (await getSupabase().rpc('admin_delete_change_comment', {
       comment: id,
     })) as { error: Refusal | null };
-    return error ? error.message : null;
+    if (error) return error.message;
+    if (photos.length)
+      await getSupabase()
+        .storage.from(PICTURES)
+        .remove([...photos]);
+    return null;
   },
   async loadResolved() {
     const { data, error } = (await getSupabase().rpc('admin_change_log_resolved')) as {
@@ -166,7 +230,11 @@ export interface CommentFocus {
 export interface Comments {
   /** By change; being read; or null when they are not to be had, and nothing is drawn. */
   byChange: ReadonlyMap<string, ChangeComment[]> | 'reading' | null;
-  add: (change: Commented, body: string) => Promise<{ told: string[] } | string>;
+  add: (
+    change: Commented,
+    body: string,
+    pictures?: readonly File[],
+  ) => Promise<{ told: string[] } | string>;
   remove: (comment: ChangeComment) => Promise<string | null>;
   /** Which changes' comments are marked resolved; null when that cannot be had (nothing is). */
   resolved: ReadonlyMap<string, Resolution> | null;
@@ -211,8 +279,8 @@ export function useChangeComments(store: CommentStore, focus: CommentFocus | nul
   }, [all]);
 
   const add = useCallback(
-    async (change: Commented, body: string) => {
-      const result = await store.add(change, body);
+    async (change: Commented, body: string, pictures: readonly File[] = []) => {
+      const result = await store.add(change, body, pictures);
       if (typeof result === 'string') return result;
       setAll((current) => (Array.isArray(current) ? [...current, result.comment] : current));
       return { told: result.told };
@@ -221,7 +289,7 @@ export function useChangeComments(store: CommentStore, focus: CommentFocus | nul
   );
   const remove = useCallback(
     async (comment: ChangeComment) => {
-      const refused = await store.remove(comment.id);
+      const refused = await store.remove(comment.id, comment.photos);
       if (refused) return refused;
       setAll((current) =>
         Array.isArray(current) ? current.filter((other) => other.id !== comment.id) : current,
@@ -326,6 +394,37 @@ export function unanswered(
   );
 }
 
+/** Signed addresses for comments' pictures, good for an hour, by path. */
+function usePictureUrls(paths: readonly string[]): ReadonlyMap<string, string> {
+  const key = paths.join('|');
+  const [urls, setUrls] = useState<ReadonlyMap<string, string>>(() => new Map());
+  useEffect(() => {
+    if (!key) return;
+    let live = true;
+    void getSupabase()
+      .storage.from(PICTURES)
+      .createSignedUrls(key.split('|'), 3600)
+      .then(({ data }) => {
+        if (!live || !data) return;
+        setUrls(
+          new Map(
+            data.flatMap((row) => (row.path && row.signedUrl ? [[row.path, row.signedUrl]] : [])),
+          ),
+        );
+      });
+    return () => {
+      live = false;
+    };
+  }, [key]);
+  return urls;
+}
+
+/** A picture chosen or pasted, not yet posted. */
+interface Pending {
+  file: File;
+  url: string;
+}
+
 /**
  * A change's comments: closed, how many (or the offer to write the first); open, each with who
  * wrote it and when, then a box to write one. Drawn only once opened, as its prompts are.
@@ -345,6 +444,11 @@ export function ChangeComments({
   // A link to a comment opens them; a link to the change itself (Share) leaves them as they are.
   const [open, setOpen] = useState(startOpen || (asked !== null && asked.comment !== null));
   const [words, setWords] = useState('');
+  const [pending, setPending] = useState<Pending[]>([]);
+  const chooser = useRef<HTMLInputElement | null>(null);
+  // The picture open over the page: whose comment, and which of its pictures.
+  const [viewing, setViewing] = useState<{ comment: ChangeComment; index: number } | null>(null);
+  const opener = useRef<HTMLElement | null>(null);
   const [busy, setBusy] = useState(false);
   // What happened to the last one written or taken back.
   const [said, setSaid] = useState<{ text: string; bad: boolean } | null>(null);
@@ -390,21 +494,63 @@ export function ChangeComments({
     };
   }, [asked, ready, change.key]);
 
+  // The pending pictures' addresses are let go with the box.
+  const held = useRef<Pending[]>([]);
+  held.current = pending;
+  useEffect(
+    () => () => {
+      for (const picture of held.current) URL.revokeObjectURL(picture.url);
+    },
+    [],
+  );
+  const shown = byChange !== null && byChange !== 'reading' ? (byChange.get(change.key) ?? []) : [];
+  const urls = usePictureUrls(useMemo(() => shown.flatMap((c) => c.photos), [shown]));
+
   if (byChange === null || byChange === 'reading') return null;
-  const comments = byChange.get(change.key) ?? [];
+  const comments = shown;
+
+  const addPictures = (files: readonly File[]) => {
+    const pictures = files.filter((file) => file.type.startsWith('image/'));
+    if (pictures.length === 0) return;
+    // A new comment begun: the last one's "Posted" no longer fits.
+    if (said && !said.bad) setSaid(null);
+    const room = MAX_COMMENT_PICTURES - pending.length;
+    const taken = pictures.slice(0, Math.max(0, room));
+    if (taken.length < pictures.length) {
+      setSaid({
+        text: `A comment can have up to ${String(MAX_COMMENT_PICTURES)} pictures.`,
+        bad: true,
+      });
+    }
+    if (taken.length === 0) return;
+    setPending((current) => [
+      ...current,
+      ...taken.map((file) => ({ file, url: URL.createObjectURL(file) })),
+    ]);
+  };
+  const dropPicture = (picture: Pending) => {
+    URL.revokeObjectURL(picture.url);
+    setPending((current) => current.filter((other) => other !== picture));
+  };
 
   const post = async () => {
     const body = words.trim();
-    if (!body || busy) return;
+    if ((!body && pending.length === 0) || busy) return;
     setBusy(true);
     setSaid(null);
-    const result = await add(change, body);
+    const result = await add(
+      change,
+      body,
+      pending.map((picture) => picture.file),
+    );
     setBusy(false);
     if (typeof result === 'string') {
       setSaid({ text: `That comment was not saved: ${result}`, bad: true });
       return;
     }
     setWords('');
+    for (const picture of pending) URL.revokeObjectURL(picture.url);
+    setPending([]);
     setSaid({
       text:
         result.told.length > 0
@@ -466,9 +612,39 @@ export function ChangeComments({
                     ) : null}
                   </p>
                   {/* As typed, line breaks and all. */}
-                  <p className="mt-0.5 whitespace-pre-line break-words text-[0.8125rem] text-ink leading-[1.45]">
-                    {comment.body}
-                  </p>
+                  {comment.body ? (
+                    <p className="mt-0.5 whitespace-pre-line break-words text-[0.8125rem] text-ink leading-[1.45]">
+                      {comment.body}
+                    </p>
+                  ) : null}
+                  {comment.photos.length > 0 ? (
+                    <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                      {comment.photos.map((path, index) => {
+                        const url = urls.get(path);
+                        return (
+                          <li key={path}>
+                            <button
+                              type="button"
+                              aria-label={`Picture ${String(index + 1)} of ${String(comment.photos.length)}, larger`}
+                              onClick={(event) => {
+                                opener.current = event.currentTarget;
+                                setViewing({ comment, index });
+                              }}
+                              className="block h-24 w-32 overflow-hidden rounded-[8px] border border-line bg-tint"
+                            >
+                              {url ? (
+                                <img
+                                  src={url}
+                                  alt=""
+                                  className="h-full w-full object-cover object-top"
+                                />
+                              ) : null}
+                            </button>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  ) : null}
                 </li>
               ))}
             </ul>
@@ -481,27 +657,89 @@ export function ChangeComments({
               rows={3}
               onChange={(event) => {
                 setWords(event.target.value);
+                if (said && !said.bad) setSaid(null);
+              }}
+              onPaste={(event) => {
+                // A screenshot pasted joins the comment's pictures; words paste as ever.
+                const pictures = pastedImages(event.clipboardData);
+                if (pictures.length === 0) return;
+                event.preventDefault();
+                addPictures(pictures);
               }}
               className="mt-1 block w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 font-normal text-[1rem] text-ink leading-[1.4] outline-none focus:border-emphasis md:text-[0.875rem]"
             />
           </label>
           <p className="mt-1 text-[0.75rem] text-ink2 leading-[1.45]">
+            Paste a screenshot into the box, or use Add a picture (up to{' '}
+            {String(MAX_COMMENT_PICTURES)}).
+          </p>
+          {pending.length > 0 ? (
+            <ul aria-label="Pictures to post" className="mt-3 flex flex-wrap gap-3">
+              {pending.map((picture, index) => (
+                <li key={picture.url} className="relative">
+                  <img
+                    src={picture.url}
+                    alt={`To post, ${String(index + 1)} of ${String(pending.length)}`}
+                    className="block h-24 w-32 rounded-[8px] border border-line bg-tint object-cover object-top"
+                  />
+                  <button
+                    type="button"
+                    aria-label={`Remove picture ${String(index + 1)}`}
+                    onClick={() => {
+                      dropPicture(picture);
+                    }}
+                    className="absolute -top-2.5 -right-2.5 grid h-11 w-11 place-items-center"
+                  >
+                    <span className="grid h-7 w-7 place-items-center rounded-full border-[1.6px] border-line bg-paper text-ink shadow-sm">
+                      <X className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <p className="mt-2 text-[0.75rem] text-ink2 leading-[1.45]">
             Every administrator can read comments.{' '}
             {change.by
               ? `${change.by}, and anyone who has commented here, gets`
               : 'Anyone who has commented here gets'}{' '}
-            a chat message on The SCI Club with a link to yours.
+            a chat message on The SCI Club with a link to your comment.
           </p>
-          <button
-            type="button"
-            disabled={busy || words.trim() === ''}
-            onClick={() => {
-              void post();
-            }}
-            className="mt-2 min-h-11 rounded-full bg-action px-5 font-bold text-[0.875rem] text-white disabled:opacity-40 md:min-h-9"
-          >
-            {busy ? 'Posting…' : 'Post comment'}
-          </button>
+          <div className="mt-2 flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              disabled={busy || (words.trim() === '' && pending.length === 0)}
+              onClick={() => {
+                void post();
+              }}
+              className="min-h-11 rounded-full bg-action px-5 font-bold text-[0.875rem] text-white disabled:opacity-40 md:min-h-9"
+            >
+              {busy ? 'Posting…' : 'Post comment'}
+            </button>
+            <button
+              type="button"
+              disabled={busy || pending.length >= MAX_COMMENT_PICTURES}
+              onClick={() => chooser.current?.click()}
+              className="flex min-h-11 items-center gap-1.5 rounded-full border-[1.6px] border-line bg-paper px-3.5 font-semibold text-[0.8125rem] text-ink disabled:opacity-40 md:min-h-9"
+            >
+              <ImagePlus className="h-4 w-4" aria-hidden="true" />
+              Add a picture
+            </button>
+            <input
+              ref={chooser}
+              type="file"
+              accept="image/*"
+              multiple
+              className="sr-only"
+              tabIndex={-1}
+              aria-hidden="true"
+              onChange={(event) => {
+                const chosen = Array.from(event.target.files ?? []);
+                event.target.value = '';
+                addPictures(chosen);
+              }}
+            />
+          </div>
           {said ? (
             <p
               role={said.bad ? 'alert' : 'status'}
@@ -514,6 +752,23 @@ export function ChangeComments({
             </p>
           ) : null}
         </div>
+      ) : null}
+      {viewing && urls.get(viewing.comment.photos[viewing.index] ?? '') ? (
+        <ShotViewer
+          url={urls.get(viewing.comment.photos[viewing.index] ?? '') ?? ''}
+          label={`Picture ${String(viewing.index + 1)} in a comment on ${change.title}`}
+          title={`Pictures: ${change.title}`}
+          caption={`Picture ${String(viewing.index + 1)} of ${String(viewing.comment.photos.length)}`}
+          index={viewing.index}
+          count={viewing.comment.photos.length}
+          onStep={(to) => {
+            setViewing((current) => (current ? { ...current, index: to } : current));
+          }}
+          onClose={() => {
+            setViewing(null);
+            opener.current?.focus();
+          }}
+        />
       ) : null}
     </details>
   );

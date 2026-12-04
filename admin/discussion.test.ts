@@ -9,6 +9,7 @@ const comment = (key: string, author: string, at: string, mine = false): ChangeC
   mine,
   body: 'words',
   at,
+  photos: [],
 });
 
 // The owner, 2026-12-03: Discussion lists every change's comments, filtered by unanswered, to
