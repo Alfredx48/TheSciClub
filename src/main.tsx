@@ -5,6 +5,7 @@ import App, { preloadPublicPage, preloadScreen } from '@/App';
 import { startActiveDay } from '@/lib/active-day';
 import { noteError, startAppErrors } from '@/lib/app-errors';
 import { startDeviceCheck } from '@/lib/device-check';
+import { startHere } from '@/lib/here';
 import { takeHandoff } from '@/lib/home-screen-handoff';
 import { currentAppleDevice } from '@/lib/install';
 import { startPageSpeed } from '@/lib/page-speed';
@@ -38,6 +39,8 @@ registerWorker();
 startDeviceCheck();
 // Each day a member uses the club, for Wheelie points' streaks.
 startActiveDay();
+// Who has the club open now, for Admin → Members (here.ts).
+startHere();
 // How long this load and each request take, for administrators (page-speed.ts).
 startPageSpeed((samples) => Promise.resolve(getSupabase().rpc('log_page_speed', { samples })));
 // The app's crashes, for administrators (app-errors.ts): never who.
