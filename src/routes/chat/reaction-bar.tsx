@@ -437,7 +437,7 @@ function WhoReactedSheet({
         className={
           style
             ? 'fixed z-[81] flex max-h-[360px] w-[360px] flex-col rounded-2xl border border-line bg-paper text-ink shadow-[0_18px_48px_rgba(10,20,35,.28)]'
-            : 'fixed inset-x-0 bottom-0 z-[81] flex max-h-[75dvh] flex-col rounded-t-3xl bg-paper pb-[max(1rem,env(safe-area-inset-bottom))] text-ink shadow-xl'
+            : 'sheet-above-keyboard fixed inset-x-0 bottom-0 z-[81] flex max-h-[75dvh] flex-col rounded-t-3xl bg-paper pb-[max(1rem,env(safe-area-inset-bottom))] text-ink shadow-xl'
         }
       >
         {style ? null : <SheetGrip sheet={dialog} onClose={onClose} />}
@@ -615,7 +615,7 @@ function ReactionSheet({
         role="dialog"
         aria-modal="true"
         aria-label={`React to ${what}`}
-        className="fixed inset-x-0 bottom-0 z-[81] max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-paper px-5 pt-4 pb-6 text-ink shadow-xl md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[440px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl"
+        className="sheet-above-keyboard fixed inset-x-0 bottom-0 z-[81] max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-paper px-5 pt-4 pb-6 text-ink shadow-xl md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[440px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl"
       >
         <div className="flex items-start gap-3">
           <p

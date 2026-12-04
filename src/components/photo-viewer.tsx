@@ -285,7 +285,7 @@ export function PhotoViewer({
       // way in.
       aria-label={title}
       // touch-none: every touch in here is the viewer's, not the page's.
-      className="fixed inset-0 z-50 grid touch-none place-items-center overflow-hidden bg-[#0A1D36]/92 p-3"
+      className="screen-above-keyboard fixed inset-0 z-50 grid touch-none place-items-center overflow-hidden bg-[#0A1D36]/92 p-3"
       onTouchStart={(event) => {
         if (event.touches.length > 1) {
           pinched.current = true;

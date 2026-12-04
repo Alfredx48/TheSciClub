@@ -696,23 +696,6 @@ export function ShareSheet({
   const row =
     'flex min-h-[56px] w-full cursor-pointer items-center gap-3 border-line border-b py-2 last:border-b-0 [&:has(+p)]:border-b-0';
 
-  // The sheet ends at the keyboard (sheet-above-keyboard in index.css); once
-  // the keyboard is up, the box being typed in is scrolled into what is left,
-  // the message with Send under it (the owner, 2026-12-04: "the keyboard
-  // covers over the text box").
-  const showAboveKeyboard = (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const box = event.currentTarget;
-    const send =
-      box instanceof HTMLTextAreaElement
-        ? box.form?.querySelector<HTMLElement>('button[type="submit"]')
-        : null;
-    for (const wait of [80, 400]) {
-      setTimeout(() => {
-        if (document.activeElement === box) (send ?? box).scrollIntoView({ block: 'nearest' });
-      }, wait);
-    }
-  };
-
   return (
     <>
       <button
@@ -808,7 +791,6 @@ export function ShareSheet({
                   onChange={(event) => {
                     setSearch(event.target.value);
                   }}
-                  onFocus={showAboveKeyboard}
                   onKeyDown={(event) => {
                     // Not Send: the keyboard's Enter ends a search.
                     if (event.key === 'Enter') event.preventDefault();
@@ -900,7 +882,6 @@ export function ShareSheet({
               onChange={(event) => {
                 setLine(event.target.value);
               }}
-              onFocus={showAboveKeyboard}
               className="mt-1.5 w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 py-2.5 text-[1rem] text-ink leading-[1.5] outline-none focus:border-emphasis"
             />
 

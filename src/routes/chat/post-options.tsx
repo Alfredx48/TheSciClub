@@ -193,7 +193,7 @@ function ExplainSheet({ explainers, onClose }: { explainers: Explainer[]; onClos
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          'fixed z-[71] flex flex-col bg-canvas',
+          'sheet-above-keyboard fixed z-[71] flex flex-col bg-canvas',
           'inset-x-0 bottom-0 mx-auto max-h-[88%] max-w-[480px] rounded-t-3xl shadow-[0_-14px_40px_rgba(10,20,35,.3)]',
           'lg:bottom-auto lg:top-1/2 lg:max-h-[82%] lg:w-[520px] lg:max-w-none',
           'lg:-translate-y-1/2 lg:rounded-3xl lg:shadow-[0_24px_60px_rgba(10,20,35,.35)]',
