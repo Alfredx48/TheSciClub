@@ -66,6 +66,27 @@ export async function appStatus(origin: string, fetcher: typeof fetch = fetch): 
   }
 }
 
+/**
+ * The iPhone app's version in the App Store, for Admin › App feedback (admin/feedback-fix.ts):
+ * whether a fix's version is out yet. Apple's public lookup, as the app's own update nudge reads
+ * it (src/lib/app-update.ts); fetched here because the site's pages may only reach Supabase.
+ */
+const STORE_LOOKUP_URL = 'https://itunes.apple.com/lookup?id=6825594961&country=us';
+
+export async function storeVersion(fetcher: typeof fetch = fetch): Promise<string | null> {
+  try {
+    const response = await fetcher(STORE_LOOKUP_URL, { signal: AbortSignal.timeout(8000) });
+    if (!response.ok) return null;
+    const body = (await response.json().catch(() => null)) as {
+      results?: { version?: unknown }[];
+    } | null;
+    const version = body?.results?.[0]?.version;
+    return typeof version === 'string' && /^\d+(\.\d+){1,2}$/.test(version) ? version : null;
+  } catch {
+    return null;
+  }
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
@@ -73,6 +94,12 @@ export default {
       return Response.json(await appStatus(env.APP_ORIGIN), {
         headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' },
       });
+    }
+    if (url.pathname === '/app-store') {
+      return Response.json(
+        { version: await storeVersion() },
+        { headers: { 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex, nofollow' } },
+      );
     }
     if (url.pathname.startsWith('/on-tests/')) {
       const target = request.method === 'GET' ? onTestsUrl(url.pathname, env.TESTS_ORIGIN) : null;

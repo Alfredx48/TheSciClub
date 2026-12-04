@@ -55,6 +55,8 @@ export interface Change {
   size?: { lines: number; surfaces: string[] };
   /** Tests it added, less any it took out. */
   tests?: number;
+  /** Whether the iPhone app gets it only in a new App Store version (feedback-fix.ts). */
+  app?: boolean;
 }
 
 export interface Release {
