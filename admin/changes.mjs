@@ -38,6 +38,7 @@ import {
   testsAdded,
   weekOf,
 } from './changes-lib.mjs';
+import { inTheApp } from './feedback-fix.ts';
 
 const WEEKS = 26;
 const ENTRIES = 'admin/changes/entries/';
@@ -195,6 +196,8 @@ function change(commit, branch) {
     surface,
     size: sizeOf(commit.numstat, surface),
     tests: commit.tests,
+    // Whether the iPhone app gets it only in a new App Store version (feedback-fix.ts).
+    app: inTheApp(commit.files),
     ...(entry
       ? {
           entry: {

@@ -1,0 +1,51 @@
+# Tells an app feedback thread when its fix is out (scripts/feedback-fix-updates.mjs): on the
+# website once the fix is on main, in the iPhone app once a version with it is in the App Store.
+# After each Site run on main, when the website has just changed, and hourly for the App Store,
+# whose releases nothing here is told of.
+#
+# Needs the same two repository secrets as Event ingest: SUPABASE_URL and
+# SUPABASE_SERVICE_ROLE_KEY. Runs in Alfredx48/TheSciClub only.
+
+name: Feedback fixes
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: [Site]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '50 * * * *'
+
+concurrency:
+  group: feedback-fixes
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  tell:
+    if: github.repository == 'Alfredx48/TheSciClub'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      # The whole history and the ios-v tags: which version first had a fix.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          check-latest: true
+
+      - name: Post what is out
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MAIN_REF: HEAD
+        run: node scripts/feedback-fix-updates.mjs

@@ -7,6 +7,7 @@ import { renewalsDue, useRenewals } from '@/routes/admin/renewals';
 import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
 import { SignInSection } from '@/routes/admin/sign-in-section';
 import { StatsSection } from '@/routes/admin/stats-section';
+import { AppFeedbackSection } from './app-feedback';
 import { databaseComments, useChangeComments } from './change-comments';
 import { ChangeLog } from './change-log';
 import {
@@ -370,6 +371,7 @@ function Dashboard({ name }: { name: string | null }) {
 type View =
   | 'health'
   | 'stats'
+  | 'feedback'
   | 'invites'
   | 'keys'
   | 'crashes'
@@ -381,6 +383,7 @@ type View =
 const VIEWS: readonly View[] = [
   'health',
   'stats',
+  'feedback',
   'invites',
   'keys',
   'crashes',
@@ -438,6 +441,8 @@ function Views({ name }: { name: string | null }) {
         tabs={[
           { value: 'health', label: 'Health' },
           { value: 'stats', label: 'Stats' },
+          // Every post in the App Feedback room, triaged and answered here (the owner, 2026-12-03).
+          { value: 'feedback', label: 'App feedback' },
           // Every invite email, QR code and invite link (the owner, 2026-11-25).
           { value: 'invites', label: 'Invites' },
           // Moved from the app's Admin with Stats (the owner, 2026-12-02).
@@ -459,6 +464,8 @@ function Views({ name }: { name: string | null }) {
           <div className="pt-3">
             <StatsSection />
           </div>
+        ) : view === 'feedback' ? (
+          <AppFeedbackSection />
         ) : view === 'invites' ? (
           <>
             <ShareBoardSection />

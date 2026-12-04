@@ -78,6 +78,8 @@ export interface Change {
   tests?: number;
   /** The database calls it adds, takes out or rewrites (load.ts). */
   calls?: DatabaseCall[];
+  /** Whether the iPhone app gets it only in a new App Store version (feedback-fix.ts). */
+  app?: boolean;
 }
 
 export interface Release {
