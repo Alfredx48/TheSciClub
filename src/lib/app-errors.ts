@@ -12,7 +12,8 @@ import { screenOf } from '@/lib/page-speed';
  */
 
 export interface AppError {
-  kind: 'error' | 'promise' | 'render';
+  /** 'shown': not a crash but an error the app showed a member (noteShown). */
+  kind: 'error' | 'promise' | 'render' | 'shown';
   message: string;
   source: string | null;
   screen: string;
@@ -108,6 +109,34 @@ export function noteError(kind: AppError['kind'], thrown: unknown, filename?: st
     kind,
     message,
     source,
+    screen: screenOf(window.location.pathname),
+    release: RELEASE,
+    device: thisDevice(),
+    app_version: installed,
+  });
+  timer ??= setTimeout(flush, WAIT_MS);
+}
+
+/** A file's name, which can be anybody's words: "IMG_2041.HEIC", "my scan.pdf". */
+const FILE_NAME = /^.+? (?=is (?:not a photograph|over \d+MB))|[^\s/]+\.[a-z0-9]{2,5}\b/gi;
+
+/**
+ * An error the app showed a member rather than a crash: "There are no open photo
+ * slots.", "Not sent." (the owner, 2026-12-04: "We should have stats of these
+ * errors in admin"). `where` says which control showed it ("chat: photos"); the
+ * screen is added as for a crash. File names are taken out with the rest.
+ * Counted once a page load, like a crash, and the same ten a load at most.
+ */
+export function noteShown(where: string, message: string): void {
+  if (!send || seen.size >= MAX_A_LOAD) return;
+  const said = scrub(message.replace(FILE_NAME, '<file> '));
+  const key = `shown|${said}|${where}`;
+  if (!said || seen.has(key)) return;
+  seen.add(key);
+  waiting.push({
+    kind: 'shown',
+    message: said,
+    source: where.slice(0, 200),
     screen: screenOf(window.location.pathname),
     release: RELEASE,
     device: thisDevice(),

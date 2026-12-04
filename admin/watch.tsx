@@ -397,49 +397,89 @@ export function Crashes() {
       </Note>
       <SegmentPills segments={PERIODS} value={days} onChange={setDays} className="pt-1" />
       <Waiting read={crashes}>
-        {(rows) =>
-          rows.length === 0 ? (
-            <p className="py-2 text-[0.8125rem] text-ink2">No crashes in this time.</p>
-          ) : (
-            <ul className="mt-1 space-y-2">
-              {rows.map((c) => (
-                <li key={`${c.kind}|${c.message}|${c.source ?? ''}`} className={CARD}>
-                  <p className="flex items-baseline justify-between gap-2 text-[0.75rem]">
-                    <span className="font-semibold text-ink2">{CRASH_KINDS[c.kind] ?? c.kind}</span>
-                    <span className="font-bold tabular-nums text-ink">
-                      {c.times} {c.times === 1 ? 'time' : 'times'}
-                    </span>
-                  </p>
-                  <p className="mt-1 text-[0.875rem] text-ink leading-[1.45]">
-                    {plainCrash(c.kind, c.message)}
-                  </p>
-                  <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">
-                    On {andList((c.screens ?? []).map(plainScreen)) || 'a screen not known'}, in the{' '}
-                    {andList((c.devices ?? []).map((d) => DEVICE_NAMES[d] ?? d)) || 'app'}. Last{' '}
-                    {when(c.last_at)}
-                    {c.first_at !== c.last_at ? `, first ${when(c.first_at)}` : ''}.
-                  </p>
-                  <details className="mt-0.5">
-                    {/* The whole line is pressed, and on a phone it is as tall as a finger needs. */}
-                    <summary className="min-h-11 cursor-pointer content-center font-semibold text-[0.75rem] text-ink2 md:min-h-8">
-                      Technical details
-                    </summary>
-                    <p className="break-words font-mono text-[0.75rem] text-ink">{c.message}</p>
-                    <p className="mt-1 text-[0.71875rem] text-grey leading-[1.45]">
-                      {c.source ? `${c.source} · ` : ''}
-                      {(c.screens ?? []).join(', ') || 'no screen'}
-                      <br />
-                      Releases {(c.releases ?? []).join(', ') || 'unknown'}
-                      {c.app_versions?.length ? ` · app ${c.app_versions.join(', ')}` : ''}
-                    </p>
-                  </details>
-                </li>
-              ))}
-            </ul>
-          )
-        }
+        {(rows) => (
+          <>
+            <CrashList
+              rows={rows.filter((c) => c.kind !== 'shown')}
+              empty="No crashes in this time."
+            />
+            {/* The owner, 2026-12-04: "We should have stats of these errors in admin". */}
+            <h3 className="mt-5 font-bold font-head text-[0.9375rem] text-ink">
+              Errors members saw
+            </h3>
+            <p className="mt-0.5 text-[0.8125rem] text-ink2 leading-[1.45]">
+              Not crashes: what the app told a member went wrong, such as a photo that could not be
+              added or a message that was not sent. Each is counted once a visit, and file names are
+              removed. From the App Store and Play Store apps, the app’s version is shown too, so an
+              error only an old version has stands out.
+            </p>
+            <CrashList
+              rows={rows.filter((c) => c.kind === 'shown')}
+              empty="No errors shown to members in this time."
+            />
+          </>
+        )}
       </Waiting>
     </div>
+  );
+}
+
+/** The control that showed an error to a member (useShownError in the app). */
+const SHOWN_WHERE: Record<string, string> = {
+  photos: 'Adding photos',
+  send: 'Sending',
+};
+
+function CrashList({ rows, empty }: { rows: CrashRow[]; empty: string }) {
+  if (rows.length === 0) return <p className="py-2 text-[0.8125rem] text-ink2">{empty}</p>;
+  return (
+    <ul className="mt-1 space-y-2">
+      {rows.map((c) => {
+        const shown = c.kind === 'shown';
+        return (
+          <li key={`${c.kind}|${c.message}|${c.source ?? ''}`} className={CARD}>
+            <p className="flex items-baseline justify-between gap-2 text-[0.75rem]">
+              <span className="font-semibold text-ink2">
+                {shown
+                  ? (SHOWN_WHERE[c.source ?? ''] ?? c.source ?? 'Shown')
+                  : (CRASH_KINDS[c.kind] ?? c.kind)}
+              </span>
+              <span className="font-bold tabular-nums text-ink">
+                {c.times} {c.times === 1 ? 'time' : 'times'}
+              </span>
+            </p>
+            <p className="mt-1 text-[0.875rem] text-ink leading-[1.45]">
+              {shown
+                ? `“${c.message.replace(/<file>/g, '[file name]')}”`
+                : plainCrash(c.kind, c.message)}
+            </p>
+            <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">
+              On {andList((c.screens ?? []).map(plainScreen)) || 'a screen not known'}, in the{' '}
+              {andList((c.devices ?? []).map((d) => DEVICE_NAMES[d] ?? d)) || 'app'}
+              {shown && c.app_versions?.length ? `, version ${c.app_versions.join(', ')}` : ''}.
+              Last {when(c.last_at)}
+              {c.first_at !== c.last_at ? `, first ${when(c.first_at)}` : ''}.
+            </p>
+            {shown ? null : (
+              <details className="mt-0.5">
+                {/* The whole line is pressed, and on a phone it is as tall as a finger needs. */}
+                <summary className="min-h-11 cursor-pointer content-center font-semibold text-[0.75rem] text-ink2 md:min-h-8">
+                  Technical details
+                </summary>
+                <p className="break-words font-mono text-[0.75rem] text-ink">{c.message}</p>
+                <p className="mt-1 text-[0.71875rem] text-grey leading-[1.45]">
+                  {c.source ? `${c.source} · ` : ''}
+                  {(c.screens ?? []).join(', ') || 'no screen'}
+                  <br />
+                  Releases {(c.releases ?? []).join(', ') || 'unknown'}
+                  {c.app_versions?.length ? ` · app ${c.app_versions.join(', ')}` : ''}
+                </p>
+              </details>
+            )}
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

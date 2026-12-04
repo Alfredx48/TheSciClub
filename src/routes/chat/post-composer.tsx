@@ -29,6 +29,7 @@ import { pastedImages } from '@/lib/paste-photos';
 import { noteSent } from '@/lib/push/notifications';
 import { useDraftMedia } from '@/lib/use-draft-media';
 import { usePhotoPicker } from '@/lib/use-photo-picker';
+import { useShownError } from '@/lib/use-shown-error';
 import { cn } from '@/lib/utils';
 import {
   type ComposerEditing,
@@ -172,6 +173,8 @@ export function PostComposer({
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [photoProblem, setPhotoProblem] = useState<string | null>(null);
+  useShownError('send', failure);
+  useShownError('photos', photoProblem);
   // An edited post's photographs below its words, taken out (the owner,
   // 2026-11-19: "make it possible to delete images when someone edits").
   const [takenOut, setTakenOut] = useState<ReadonlySet<string>>(new Set());

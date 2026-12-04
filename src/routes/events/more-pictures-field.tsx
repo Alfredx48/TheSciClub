@@ -4,6 +4,7 @@ import { attachmentProblem } from '@/lib/chat/attachments';
 import { MAX_MORE_PHOTOS, type MorePhotoChange } from '@/lib/events';
 import { usePhotoUrl } from '@/lib/photos';
 import { usePhotoPicker } from '@/lib/use-photo-picker';
+import { useShownError } from '@/lib/use-shown-error';
 
 /**
  * The event form's other pictures (the owner, 2026-10-31), under the cover and
@@ -34,6 +35,7 @@ export function MorePicturesField({
 }) {
   const slotsId = useId();
   const [problem, setProblem] = useState<string | null>(null);
+  useShownError('photos', problem);
 
   const remaining = Math.max(0, max - value.length);
 

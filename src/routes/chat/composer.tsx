@@ -9,6 +9,7 @@ import { linkedPaste, pasteInto } from '@/lib/paste-links';
 import { type PhotoTarget, pastePhotos } from '@/lib/paste-photos';
 import { noteSent } from '@/lib/push/notifications';
 import { useDraftFiles } from '@/lib/use-draft-media';
+import { useShownError } from '@/lib/use-shown-error';
 import { DraftStatus, type DraftStorage } from '@/routes/chat/draft-status';
 import { useMentionSuggestions } from '@/routes/chat/mention-suggestions';
 import { PhotoPicker, PhotoStrip } from '@/routes/chat/photo-picker';
@@ -223,6 +224,8 @@ export function Composer({
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
   const [photoProblem, setPhotoProblem] = useState<string | null>(null);
+  useShownError('send', failure);
+  useShownError('photos', photoProblem);
   const box = useRef<HTMLTextAreaElement | null>(null);
   /** Whether the words run long enough to offer full screen. */
   const [long, setLong] = useState(false);
