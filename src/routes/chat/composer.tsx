@@ -590,7 +590,7 @@ export function Composer({
       ref={cover}
       className={
         full
-          ? 'fixed inset-x-0 z-[70] flex flex-col bg-paper px-3.5 pt-2 pb-2.5'
+          ? 'fixed inset-x-0 z-[70] flex flex-col bg-paper px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2.5'
           : 'flex-none border-line border-t bg-paper px-3.5 py-2.5'
       }
       style={full ? { top: screen?.top ?? 0, height: screen?.height ?? '100dvh' } : undefined}
@@ -664,8 +664,15 @@ export function Composer({
           />
         </div>
       )}
+      {/* Full screen, the words take the whole width and the two buttons sit under them (the
+          owner, 2026-12-03: between the buttons the box was a narrow column). The same elements
+          either way, only placed differently, so the keyboard stays up. */}
       <div
-        className={`mx-auto flex w-full max-w-[720px] items-end gap-[9px] ${full ? 'min-h-0 flex-1' : ''}`}
+        className={`mx-auto w-full max-w-[720px] ${
+          full
+            ? 'grid min-h-0 flex-1 grid-cols-[auto_1fr_auto] grid-rows-[minmax(0,1fr)_auto] gap-x-[9px] gap-y-2'
+            : 'flex items-end gap-[9px]'
+        }`}
       >
         {editing ? (
           editing.addPhotos ? (
@@ -686,7 +693,7 @@ export function Composer({
             compact
           />
         )}
-        <div className={`relative min-w-0 flex-1 ${full ? 'h-full' : ''}`}>
+        <div className={`relative min-w-0 ${full ? 'col-span-3 row-start-1 h-full' : 'flex-1'}`}>
           {textarea}
           {long && !full ? (
             <button
@@ -712,7 +719,9 @@ export function Composer({
           aria-label={editing ? 'Save changes' : sendLabel}
           // 44px, and never data-target="small": this is the control the whole
           // screen exists for.
-          className="grid h-11 w-11 flex-none place-items-center rounded-full bg-action text-white transition-opacity disabled:opacity-35"
+          className={`grid h-11 w-11 flex-none place-items-center rounded-full bg-action text-white transition-opacity disabled:opacity-35 ${
+            full ? 'col-start-3 row-start-2' : ''
+          }`}
         >
           <SendHorizontal className="h-[19px] w-[19px]" aria-hidden="true" />
         </button>
