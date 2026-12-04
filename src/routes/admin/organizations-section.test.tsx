@@ -304,6 +304,21 @@ describe('organization management', () => {
           p_organization: 'created',
         });
       });
+      // Asking for an organization is not speaking for it: only a tick makes them its org admin.
+      expect(db.rpc).not.toHaveBeenCalledWith('admin_add_representative', expect.anything());
+    });
+
+    it('makes the member who asked its org admin when that is ticked', async () => {
+      render(<OrganizationsSection />);
+      await userEvent.click(await screen.findByRole('button', { name: 'Review' }));
+      await userEvent.click(screen.getByLabelText('Make Maya Ruiz an org admin of Rolling Hikers'));
+      await userEvent.click(screen.getByRole('button', { name: 'Approve and save' }));
+      await waitFor(() => {
+        expect(db.rpc).toHaveBeenCalledWith('admin_add_representative', {
+          organization: 'created',
+          member: 'm1',
+        });
+      });
     });
 
     it('can be declined without saving anything', async () => {
