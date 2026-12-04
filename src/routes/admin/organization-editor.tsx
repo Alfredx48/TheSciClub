@@ -12,6 +12,7 @@ import {
   saveOrganizationLogo,
   saveOrganizationPlaces,
 } from '@/lib/organization-management';
+import { addRepresentative } from '@/lib/organization-representatives';
 import {
   decideOrganizationRequest,
   type OrganizationRequest,
@@ -98,6 +99,10 @@ export function OrganizationEditor({
   }
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // Approving a member's request can make them its org admin in the same step (the owner,
+  // 2026-12-04). Off unless ticked: asking for an organization is not speaking for it.
+  const [asOrgAdmin, setAsOrgAdmin] = useState(false);
+  const asker = request?.memberId ? { id: request.memberId, name: request.memberName } : null;
   const logoDraft = useDraftMedia<LogoChange>(
     asking ? undefined : newDraftKey,
     () => ({ kind: 'keep' }),
@@ -200,6 +205,15 @@ export function OrganizationEditor({
       const decided = await decideOrganizationRequest(request.id, true, result.id);
       if (!decided.ok) {
         onSaved(`${draft.name.trim()} was saved, but: ${decided.error}`);
+        return;
+      }
+    }
+    if (asker && asOrgAdmin) {
+      const made = await addRepresentative(result.id, asker.id);
+      if (!made.ok) {
+        onSaved(
+          `${draft.name.trim()} was approved, but ${asker.name ?? 'the member who asked'} was not made its org admin: ${made.error ?? 'try again from Org admins.'}`,
+        );
         return;
       }
     }
@@ -436,6 +450,29 @@ export function OrganizationEditor({
               />
               Can vouch for members
             </label>
+          ) : null}
+          {administrator && asker ? (
+            <div>
+              <label className="flex min-h-[44px] items-center gap-2 text-ink">
+                <input
+                  type="checkbox"
+                  aria-describedby="organization-org-admin-hint"
+                  checked={asOrgAdmin}
+                  onChange={(event) => {
+                    setAsOrgAdmin(event.target.checked);
+                  }}
+                />
+                Make {asker.name ?? 'the member who asked'} an org admin of{' '}
+                {draft.name.trim() || 'it'}
+              </label>
+              <span
+                id="organization-org-admin-hint"
+                className="mb-1 block text-[0.8125rem] text-grey leading-[1.45]"
+              >
+                They can then add and change its events, make members its mentors and invite people.
+                You can remove them later in the Org admins tab.
+              </span>
+            </div>
           ) : null}
           {error ? (
             <p role="alert" className="text-destructive">
