@@ -1,5 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { InviteTrackingSection } from '@/routes/admin/invite-tracking-section';
@@ -8,6 +8,7 @@ import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
 import { SignInSection } from '@/routes/admin/sign-in-section';
 import { StatsSection } from '@/routes/admin/stats-section';
 import { AppFeedbackSection } from './app-feedback';
+import { Bugs } from './bugs';
 import { databaseComments, useChangeComments } from './change-comments';
 import { ChangeLog } from './change-log';
 import {
@@ -375,6 +376,7 @@ type View =
   | 'invites'
   | 'keys'
   | 'crashes'
+  | 'bugs'
   | 'sent'
   | 'releases'
   | 'changes'
@@ -387,11 +389,50 @@ const VIEWS: readonly View[] = [
   'invites',
   'keys',
   'crashes',
+  'bugs',
   'sent',
   'releases',
   'changes',
   'load',
   'discussion',
+];
+
+/**
+ * The parts in three areas, each a question an administrator comes with (the owner,
+ * 2026-12-04: "Group the tabs or something. Have some nesting"): is anything broken, how is
+ * the club doing, what is changing. Bugs is with the changes that bring them in and fix them
+ * ("We want to tag bugs with changes"). The address still names the part (?view=crashes), so
+ * every link made before keeps working and opens its area too.
+ */
+type Area = 'health' | 'members' | 'building';
+const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
+  { value: 'health', label: 'Health', views: ['health', 'crashes', 'load', 'keys'] },
+  { value: 'members', label: 'Members', views: ['stats', 'invites', 'feedback', 'sent'] },
+  { value: 'building', label: 'Building', views: ['changes', 'releases', 'bugs', 'discussion'] },
+];
+const areaOf = (view: View): Area =>
+  AREAS.find((area) => area.views.includes(view))?.value ?? 'health';
+
+/** Each part's tab, in its area's order. */
+const PARTS: readonly { value: View; label: string }[] = [
+  { value: 'health', label: 'Overview' },
+  { value: 'crashes', label: 'Crashes & errors' },
+  // Each night's load test, for a reader who is not an engineer (the owner, 2026-12-03).
+  { value: 'load', label: 'Load tests' },
+  // Moved from the app's Admin with Stats (the owner, 2026-12-02).
+  { value: 'keys', label: 'Keys & renewals' },
+  { value: 'stats', label: 'Stats' },
+  // Every invite email, QR code and invite link (the owner, 2026-11-25).
+  { value: 'invites', label: 'Invites' },
+  // Every post in the App Feedback room, triaged and answered here (the owner, 2026-12-03).
+  { value: 'feedback', label: 'App feedback' },
+  { value: 'sent', label: 'Sent' },
+  { value: 'changes', label: 'Change log' },
+  { value: 'releases', label: 'Releases' },
+  // The bugs members ran into and how we will catch the next one (the owner, 2026-12-04).
+  { value: 'bugs', label: 'Bugs' },
+  // Every comment on a change, and who it waits on (the owner, 2026-12-03).
+  { value: 'discussion', label: 'Discussion' },
 ];
 
 /** The site's parts: its own (admin/watch.tsx) and the Stats it shares with the app. */
@@ -418,6 +459,18 @@ function Views({ name }: { name: string | null }) {
     [comments.byChange, known, name],
   );
   const [talk, setTalk] = useState<DiscussionFilter>(ALL_TALK);
+  const area = areaOf(view);
+  // Back to an area opens the part last open there.
+  const lastIn = useRef<Partial<Record<Area, View>>>({});
+  lastIn.current[area] = view;
+  // Both rows of tabs stay at the top together, so a part is a tap away however far down the
+  // page is. Somebody far down who opens another part starts at its top, under the tabs.
+  const above = useRef<HTMLDivElement>(null);
+  const open = (next: View) => {
+    setView(next);
+    const mark = above.current;
+    if (mark && mark.getBoundingClientRect().top < 0) mark.scrollIntoView({ block: 'start' });
+  };
   return (
     <>
       <AnswerBanner
@@ -431,32 +484,45 @@ function Views({ name }: { name: string | null }) {
           setView('discussion');
         }}
       />
-      <PageTabs
-        id="admin-site"
-        label="Parts of the admin site"
-        // The page's width, not the app's narrower one: eight tabs fit on a computer.
-        measure="max-w-none"
-        value={view}
-        onChange={setView}
-        tabs={[
-          { value: 'health', label: 'Health' },
-          { value: 'stats', label: 'Stats' },
-          // Every post in the App Feedback room, triaged and answered here (the owner, 2026-12-03).
-          { value: 'feedback', label: 'App feedback' },
-          // Every invite email, QR code and invite link (the owner, 2026-11-25).
-          { value: 'invites', label: 'Invites' },
-          // Moved from the app's Admin with Stats (the owner, 2026-12-02).
-          { value: 'keys', label: 'Keys & renewals', count: toRenew, countLabel: 'to renew' },
-          { value: 'crashes', label: 'Crashes' },
-          { value: 'sent', label: 'Sent' },
-          { value: 'releases', label: 'Releases' },
-          { value: 'changes', label: 'Change log' },
-          // Each night's load test, for a reader who is not an engineer (the owner, 2026-12-03).
-          { value: 'load', label: 'Load tests' },
-          // Every comment on a change, and who it waits on (the owner, 2026-12-03).
-          { value: 'discussion', label: 'Discussion', count: toAnswer, countLabel: 'to answer' },
-        ]}
-      />
+      <div ref={above} aria-hidden="true" />
+      <div className="sticky top-0 z-20 bg-canvas">
+        <PageTabs
+          id="admin-area"
+          label="Areas of the admin site"
+          measure="max-w-none"
+          value={area}
+          onChange={(next) => {
+            open(lastIn.current[next] ?? AREAS.find((a) => a.value === next)?.views[0] ?? 'health');
+          }}
+          tabs={AREAS.map((a) => ({
+            value: a.value,
+            label: a.label,
+            // What waits inside an area is counted on the area too, so it is seen unopened.
+            ...(a.value === 'health'
+              ? { count: toRenew, countLabel: 'to renew' }
+              : a.value === 'building'
+                ? { count: toAnswer, countLabel: 'to answer' }
+                : {}),
+          }))}
+        />
+        <TabPanel id="admin-area" value={area} className="pt-2">
+          <PageTabs
+            id="admin-site"
+            label={`Parts of ${AREAS.find((a) => a.value === area)?.label ?? 'the admin site'}`}
+            nested
+            value={view}
+            onChange={open}
+            tabs={PARTS.filter((part) => areaOf(part.value) === area).map((part) => ({
+              ...part,
+              ...(part.value === 'keys'
+                ? { count: toRenew, countLabel: 'to renew' }
+                : part.value === 'discussion'
+                  ? { count: toAnswer, countLabel: 'to answer' }
+                  : {}),
+            }))}
+          />
+        </TabPanel>
+      </div>
       <TabPanel id="admin-site" value={view} className="pt-1 pb-6">
         {view === 'health' ? (
           <Health />
@@ -478,6 +544,8 @@ function Views({ name }: { name: string | null }) {
           </div>
         ) : view === 'crashes' ? (
           <Crashes />
+        ) : view === 'bugs' ? (
+          <Bugs />
         ) : view === 'sent' ? (
           <Sent />
         ) : view === 'releases' ? (
