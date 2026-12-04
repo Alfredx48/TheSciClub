@@ -76,13 +76,18 @@ let waiting: AppError[] = [];
 const seen = new Set<string>();
 let timer: ReturnType<typeof setTimeout> | null = null;
 
-function flush(): void {
+function flush(): Promise<unknown> {
   if (timer) clearTimeout(timer);
   timer = null;
-  if (!send || waiting.length === 0) return;
+  if (!send || waiting.length === 0) return Promise.resolve();
   const batch = waiting;
   waiting = [];
-  void send(batch).catch(() => undefined);
+  return send(batch).catch(() => undefined);
+}
+
+/** Send what is waiting now, not in a few seconds: the page is about to reload. */
+export async function sendAppErrorsNow(): Promise<void> {
+  await flush();
 }
 
 /** Keep one crash for sending, unless it is noise or already kept this load. */
@@ -114,7 +119,7 @@ export function noteError(kind: AppError['kind'], thrown: unknown, filename?: st
     device: thisDevice(),
     app_version: installed,
   });
-  timer ??= setTimeout(flush, WAIT_MS);
+  timer ??= setTimeout(() => void flush(), WAIT_MS);
 }
 
 /** A file's name, which can be anybody's words: "IMG_2041.HEIC", "my scan.pdf". */
@@ -157,7 +162,7 @@ export function startAppErrors(sender: Sender): void {
   window.addEventListener('unhandledrejection', (event) => {
     noteError('promise', event.reason);
   });
-  window.addEventListener('pagehide', flush);
+  window.addEventListener('pagehide', () => void flush());
 }
 
 /** For tests. */

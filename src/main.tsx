@@ -5,6 +5,7 @@ import App, { preloadPublicPage, preloadScreen } from '@/App';
 import { startActiveDay } from '@/lib/active-day';
 import { noteError, startAppErrors } from '@/lib/app-errors';
 import { startDeviceCheck } from '@/lib/device-check';
+import { reportFilesKeptAsPages } from '@/lib/files-as-pages';
 import { startHere } from '@/lib/here';
 import { takeHandoff } from '@/lib/home-screen-handoff';
 import { currentAppleDevice } from '@/lib/install';
@@ -23,16 +24,22 @@ if (currentAppleDevice() === 'iPad') document.documentElement.dataset.ipad = '';
 // deploy the old file names are gone, and a page still running the old
 // script would ask for one that no longer exists; reloading brings the new
 // one. Once a minute at most, so a script that really is missing cannot loop.
+// First, if the phone kept a part of the app as the site's page, that is
+// reported to Admin › Crashes by name (files-as-pages.ts): reloading cannot
+// fix that one.
 window.addEventListener('vite:preloadError', (event) => {
+  let reload = true;
   try {
     const last = Number(sessionStorage.getItem('thesciclub.chunk-reload') ?? 0);
-    if (Date.now() - last < 60_000) return;
-    sessionStorage.setItem('thesciclub.chunk-reload', String(Date.now()));
+    if (Date.now() - last < 60_000) reload = false;
+    else sessionStorage.setItem('thesciclub.chunk-reload', String(Date.now()));
   } catch {
     // Storage blocked: reload anyway; the browser's own cache decides.
   }
-  event.preventDefault();
-  window.location.reload();
+  if (reload) event.preventDefault();
+  void reportFilesKeptAsPages((event as Event & { payload?: unknown }).payload).then(() => {
+    if (reload) window.location.reload();
+  });
 });
 
 registerWorker();
