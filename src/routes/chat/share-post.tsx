@@ -694,16 +694,21 @@ export function ShareSheet({
   }
 
   const row =
-    'flex min-h-[56px] w-full cursor-pointer items-center gap-3 border-line border-b py-2 last:border-b-0';
+    'flex min-h-[56px] w-full cursor-pointer items-center gap-3 border-line border-b py-2 last:border-b-0 [&:has(+p)]:border-b-0';
 
   // The sheet ends at the keyboard (sheet-above-keyboard in index.css); once
-  // the keyboard is up, the box being typed in is scrolled into what is left
-  // (the owner, 2026-12-04: "the keyboard covers over the text box").
-  const showAboveKeyboard = (event: React.FocusEvent<HTMLElement>) => {
+  // the keyboard is up, the box being typed in is scrolled into what is left,
+  // the message with Send under it (the owner, 2026-12-04: "the keyboard
+  // covers over the text box").
+  const showAboveKeyboard = (event: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const box = event.currentTarget;
+    const send =
+      box instanceof HTMLTextAreaElement
+        ? box.form?.querySelector<HTMLElement>('button[type="submit"]')
+        : null;
     for (const wait of [80, 400]) {
       setTimeout(() => {
-        if (document.activeElement === box) box.scrollIntoView({ block: 'nearest' });
+        if (document.activeElement === box) (send ?? box).scrollIntoView({ block: 'nearest' });
       }, wait);
     }
   };
@@ -818,7 +823,7 @@ export function ShareSheet({
               ) : threads.error ? (
                 <p className="py-4 text-[0.875rem] text-ink2">{threads.error}</p>
               ) : (
-                <div className="mt-2 max-h-[min(20em,42dvh)] overflow-y-auto rounded-[14px] border border-line px-3.5">
+                <div className="share-list mt-2 h-[min(20em,40dvh)] overflow-y-auto rounded-[14px] border border-line px-3.5">
                   {shownThreads.length > 0 ? (
                     <p className="pt-2.5 pb-1 font-bold text-[0.75rem] text-grey uppercase tracking-[0.04em]">
                       Your conversations
@@ -993,7 +998,7 @@ function MemberChoices({
           <p
             className={`pb-1 font-bold text-[0.75rem] text-grey uppercase tracking-[0.04em] ${foundConversation ? 'pt-4' : 'pt-2.5'}`}
           >
-            {foundConversation ? 'Everyone else' : 'Members'}
+            {conversations.length > 0 ? 'Everyone else' : 'Members'}
           </p>
           {shown.map((member) => {
             const value = `member:${member.id}`;
