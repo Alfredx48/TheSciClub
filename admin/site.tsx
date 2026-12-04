@@ -18,6 +18,7 @@ import {
   useKnownChanges,
 } from './discussion';
 import { InviteLogSection } from './invite-log';
+import { LoadTests } from './load-tests';
 import { ShareBoardSection } from './share-board';
 import { getSupabase } from './supabase';
 import { Crashes, Health, Releases, Sent } from './watch';
@@ -375,6 +376,7 @@ type View =
   | 'sent'
   | 'releases'
   | 'changes'
+  | 'load'
   | 'discussion';
 const VIEWS: readonly View[] = [
   'health',
@@ -385,6 +387,7 @@ const VIEWS: readonly View[] = [
   'sent',
   'releases',
   'changes',
+  'load',
   'discussion',
 ];
 
@@ -443,6 +446,8 @@ function Views({ name }: { name: string | null }) {
           { value: 'sent', label: 'Sent' },
           { value: 'releases', label: 'Releases' },
           { value: 'changes', label: 'Change log' },
+          // Each night's load test, for a reader who is not an engineer (the owner, 2026-12-03).
+          { value: 'load', label: 'Load tests' },
           // Every comment on a change, and who it waits on (the owner, 2026-12-03).
           { value: 'discussion', label: 'Discussion', count: toAnswer, countLabel: 'to answer' },
         ]}
@@ -470,6 +475,8 @@ function Views({ name }: { name: string | null }) {
           <Sent />
         ) : view === 'releases' ? (
           <Releases />
+        ) : view === 'load' ? (
+          <LoadTests />
         ) : view === 'changes' ? (
           <ChangeLog shared={comments} />
         ) : (
