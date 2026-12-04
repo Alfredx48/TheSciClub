@@ -1,65 +1,61 @@
-# Nightly load-test notes — `perf-a`
+# Nightly load-test notes — `perf-b` (`perf-a` + per-member Broadcast)
 
 For the Free and Pro nightly load-test projects only. Do not merge or deploy to `main`, `tests`, `staging`, or live.
 
-## Commits on `perf-a`
+## Commits on `perf-b`
 
-Base: `origin/main` (`8fcddc87`), with the four required commits cherry-picked in order, then Branch A's changes on top:
+Base: `perf-a` (`3c571ffa`, which itself starts from `origin/main` `8fcddc87` + the four required cherry-picks + Branch A `2438fd0f`), plus Broadcast on top:
 
 | Commit | Origin | Summary |
 | --- | --- | --- |
-| `fe9204d5` | cherry-picked `6658e778` (`db-load-relief`) | Query snapshot delta + 15 min cadence, staggered 5-min cron jobs, Chat `thread_id=in.(…)` filter (`20261204120000`) |
+| `fe9204d5` | cherry-picked `6658e778` (`db-load-relief`) | Query snapshot delta + 15 min cadence, staggered cron jobs, Chat `thread_id=in.(…)` filter (`20261204120000`) |
 | `34566d12` | cherry-picked `693c1ea2` (`staging`) | Wheelie points counted nightly and when History opens (`20261203210000`) |
 | `ba2f75fa` | cherry-picked `951239b9` (`staging`) | PL/pgSQL plan caching on `member_sees_event`, `is_member`, `is_admin`, `speaks_for` (`20261203235000`) |
 | `4d0b3f6c` | cherry-picked `0bb69260` (`staging`) | Single-read `visible_events()` (`20261203200000`) |
-| `2438fd0f` | `perf-a` | Branch A SQL (`20261204130000`, `20261204140000`), Edge Function log filter, client caches, quiet hidden tabs, single-call Home post metadata, own-row reuse, single `notifications` subscription, badge jitter, 1-in-10 page-speed sampling |
+| `2438fd0f` | `perf-a` | Branch A SQL (`20261204130000`, `20261204140000`), log filter, caches, quiet hidden tabs, single-call Home meta, own-row reuse, single `notifications` subscription, badge jitter, 1-in-10 page-speed sampling |
+| `3c571ffa` | `perf-a` | `perf-a` `NIGHT-NOTES.md` |
+| `29aea660` | `perf-b` | Per-member private Broadcast (`member:<uid>`), `{"k":"paused"}` / `{"k":"blocks"}` control frames, `chat_send_typing` RPC, `private.chat_topic_watchers` open-topic watchers, live read receipts capped to direct & groups `<= 10`, return-only `/chat` room & topic counts (`20261204150000`) |
 
 ## Migrations and undo files
 
-Newest migrations in this branch (strictly after `20261204120000`, which is the newest across `origin/main`, `origin/tests`, and `origin/staging` as of 2026-12-03):
+Includes both `perf-a` migrations plus `perf-b`'s Broadcast migration (all strictly after `20261204120000`, newest across `origin/main`, `origin/tests`, and `origin/staging` as of 2026-12-03):
 
-1. `supabase/migrations/20261204130000_faster_badges_home_and_chat.sql`
-   - Undo: `supabase/undo/20261204130000.sql`
-   - Changes:
-     - `public.chat_authors`: wrap `public.is_member()` and `auth.uid()` in `(select ...)` initplans.
-     - `private.my_badge_counts_pass(integer)` + `public.my_badge_counts()`: single `SECURITY DEFINER` pass computing `chat_unread`, `unseen`, `unseen_outside_chat`, and `icon_kinds` (preserving exact fallback when the 300-row window is full).
-     - `public.chat_post_scores(uuid[])`: set-based aggregation instead of per-row `private.chat_post_score(p.id)`.
-     - `public.chat_mark_posts_seen(uuid[], text)`: single materialized join for both `chat_post_views` and `chat_post_view_devices`.
-     - `public.chat_my_threads()`: `SECURITY DEFINER` with explicit active-member and two-way block checks (keeping the exact `my_blocked_member_ids()` vs `my_hidden_member_ids()` distinction for direct threads).
-     - `public.home_topics_ranked(integer)`: set-based ranking and reply scoring replacing per-row `private.chat_topic_rank` and `private.chat_post_score`.
-     - `public.home_feed(text, text, integer)`: single `chat_authors` join instead of correlated per-topic/per-reply subqueries.
-     - `public.chat_post_home_meta(uuid[])`: new `SECURITY DEFINER` RPC returning Home's likes, scores, reactions, and view counts in one call (client falls back on `PGRST202` for older schemas).
+1. `supabase/migrations/20261204130000_faster_badges_home_and_chat.sql` — Undo: `supabase/undo/20261204130000.sql`
+2. `supabase/migrations/20261204140000_background_jobs_storage_and_initplans.sql` — Undo: `supabase/undo/20261204140000.sql`
+3. `supabase/migrations/20261204150000_live_updates_by_member_broadcast.sql` — Undo: `supabase/undo/20261204150000.sql`
+   - `realtime.messages` SELECT policy (`private.live_update_may_join`): allows joining **only** `member:<auth.uid()>` when `public.is_active_member()`. No shared `thread:*`, `topic:*`, `room:*`, or `rooms` channels.
+   - `private.live_member_sees_actor`: exact match for `private.my_hidden_member_ids()` (blocks both ways, keeping the admin exception when a member blocks an admin).
+   - `private.chat_topic_watchers` + `public.chat_watch_topic(uuid)` / `public.chat_unwatch_topic(uuid)`: explicit open-topic registration (3-minute TTL refreshed every 2 minutes while visible, removed on hide/unmount/pause).
+   - `public.chat_send_typing(uuid, text)`: sends typing frames on `member:<uid>` using the same active-member and two-way block recipient rules.
+   - `z_live_update_*` `AFTER` triggers on `members` (`{"k":"paused"}` + watcher cleanup), `member_blocks` (`{"k":"blocks"}` to both sides), `notifications`, `chat_messages`, `chat_message_reactions`, `chat_important_messages`, `chat_important_acks`, `chat_thread_members` (live read receipts fanned out only for direct chats and groups of `<= 10`), `chat_posts` (resolves anonymous authors via `private.chat_anonymous_posts` because `z_live_update_chat_posts` runs alphabetically after `chat_posts_anonymous_writer`), `chat_post_reactions`, `club_partners` (including `DELETE` without unfiltered leak), and `event_check_ins`.
+   - All tables stay in the `supabase_realtime` publication and the `typing:<thread_id>` policies stay in place so older store apps continue receiving `postgres_changes` updates undisturbed.
 
-2. `supabase/migrations/20261204140000_background_jobs_storage_and_initplans.sql`
-   - Undo: `supabase/undo/20261204140000.sql`
-   - Changes:
-     - Reschedules `notification-emails` (`1-59/15 * * * *`) and `watch-the-app` (`4-59/15 * * * *`) to every 15 minutes; adds early exit in `public.notification_emails_send()` and already-emailed pre-filter in `private.notification_emails_due()`.
-     - Adds `private.uptime_checks(asked_at desc)` index.
-     - Trims raw `public.request_log` retention in `private.tidy_request_logs()` from 7 days to 3 days (`request_log_5min` stays 90 days; `query_stats` stays 30 days).
-     - Adds `events_photo_path_idx` (partial btree) and `events_more_photos_idx` (partial GIN `jsonb_path_ops`), replaces `e.id::text = split_part(...)` with UUID PK lookup in `public.event_photo_is_mine_to_see(text)`, and short-circuits `name not like 'events/%'` inline on `storage.objects`'s `"a signed-in account reads the photographs it may see"` policy.
-     - Wraps `auth.uid()` and `is_active_member()` in `(select ...)` on all 6 remaining `auth_rls_initplan` policies (`chat_listing_prices` and `chat_thread_mention_only`).
+## Build flag and project settings for the night (NOT applied)
 
-Also redeploy the `copy-request-logs` Edge Function on the test project if you want the log-copy filter (`OPTIONS` and `GET storage:sign` skipped) active during the run.
+### 1. Client build switch (required for `perf-b` to use Broadcast)
 
-## Project settings to change for the night (NOT applied)
-
-Connection limits are Supabase project settings, not migrations. Measured on live (2026-12-03 via Management API): PostgREST `db_pool: null` (default — 11 idle backends observed) and Auth `db_max_pool_size: 10`.
-
-Recommended test-night settings (Free-size test project; on Pro-size, you can keep `db_pool: 10`, `db_max_pool_size: 6` or match Free to compare apples to apples):
-
-- **PostgREST (`db_pool`):** `6` (Free) / `10` (Pro)
-- **Auth (`db_max_pool_size`):** `4` (Free) / `6` (Pro)
-
-Apply via the Supabase Management API (replace `<project-ref>` with the test project ref; never run against live):
+Build the test frontend with:
 
 ```bash
-# 1. Inspect current values first so you can restore them after the night
+VITE_LIVE_UPDATES=broadcast pnpm build
+```
+
+Without `VITE_LIVE_UPDATES=broadcast`, the client stays on `postgres_changes` (identical to `perf-a`, preserving backwards compatibility for older store apps).
+
+### 2. Supabase project connection limits (same as `perf-a`, not applied)
+
+Measured on live (2026-12-03 via Management API): PostgREST `db_pool: null` (default — 11 idle backends observed) and Auth `db_max_pool_size: 10`.
+
+Recommended test-night values (Free-size test project; Pro-size can use `db_pool: 10`, `db_max_pool_size: 6` or match Free for apples-to-apples comparison):
+
+```bash
+# Inspect current settings first
 curl -sS -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
   "https://api.supabase.com/v1/projects/<project-ref>/postgrest" | jq '{db_pool}'
 curl -sS -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
   "https://api.supabase.com/v1/projects/<project-ref>/config/auth" | jq '{db_max_pool_size}'
 
-# 2. Set Free-size connection limits for the night
+# Set Free-size pool limits for the night
 curl -sS -X PATCH \
   -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
@@ -72,7 +68,7 @@ curl -sS -X PATCH \
   -d '{"db_max_pool_size": 4}' \
   "https://api.supabase.com/v1/projects/<project-ref>/config/auth"
 
-# 3. Restore defaults after the night
+# Restore defaults after the night
 curl -sS -X PATCH \
   -H "Authorization: Bearer $SUPABASE_ACCESS_TOKEN" \
   -H "Content-Type: application/json" \
@@ -86,27 +82,36 @@ curl -sS -X PATCH \
   "https://api.supabase.com/v1/projects/<project-ref>/config/auth"
 ```
 
+Also redeploy `copy-request-logs` if testing log-copy filtering during the night.
+
 ## What the robots won't show
 
-- **Quiet hidden tabs (`HIDDEN_CLOSE_MS = 60_000`):** Simulated robots keep their tabs foregrounded/active, so the load test will not show the real-world reduction in idle Realtime subscriptions from backgrounded browser tabs or phone lock screens.
-- **`organizations` `localStorage` persistence (`15 min`):** Robots that start each session with a fresh browser profile won't get cross-reload hits from `localStorage`, only in-session hits across tab switches.
-- **`install-nudge.tsx` duplicate `notifications` subscription removal:** Only affected iPhone mobile-browser sessions (where `InstallNudge` watched `notifications`); desktop/headless robots won't show that extra channel saved unless emulating iPhone Safari.
-- **15-minute cron interval relief (`notification-emails`, `watch-the-app`) and 3-day `request_log` retention:** Short load-test runs (~15–30 min) will see fewer cron spikes, while the smaller `request_log` table and lower vacuum/WAL churn show up over multi-day operation.
-- **Page-speed sampling (`1 in 10`, down from `1 in 3`):** Visible on longer runs as ~70% fewer `log_page_speed` writes (estimated from the sampling ratio).
+- **Mixed-fleet transition (`postgres_changes` still in publication):** Because all tables stay in `supabase_realtime` for older store apps, Realtime's `realtime.list_changes` polling only drops to near-zero once **zero** connected clients hold `postgres_changes` subscriptions. During a `perf-b` night where every simulated robot runs the `VITE_LIVE_UPDATES=broadcast` build, zero `postgres_changes` subscriptions will be attached, so the test **will** measure the post-migration steady state; remember that on live, the full drop arrives only after older store apps upgrade (or are retired).
+- **Quiet hidden tabs (`60 s` close on `member:<uid>`):** Simulated robots keep tabs foregrounded and won't show background-tab channel teardown.
+- **Pause and block instant cut-off UX (`{"k":"paused"}`, `{"k":"blocks"}`):** Load-test robots don't pause/block live sessions mid-run; verified instead by SQL privacy probe and unit tests.
+- **`organizations` `localStorage` persistence, `install-nudge.tsx` single `notifications` subscription, 15-min cron spacing, 3-day `request_log` retention, 1-in-10 page-speed sampling:** Same notes as `perf-a`.
 
 ## Probes and verification (all measured on local Docker Supabase + Vitest)
 
-No hosted database (test or live) was touched. All SQL probes and storage policy checks ran against the local Docker Supabase stack (`127.0.0.1:54322` / `127.0.0.1:54321`) after `pnpm exec supabase db reset --local`:
+No hosted database (test or live) was touched. All SQL probes and storage policy checks ran against local Docker Supabase (`127.0.0.1:54322` / `127.0.0.1:54321`) after `pnpm exec supabase db reset --local`:
 
-- **`supabase/tests/perf-a-sql-equivalence.sql`:** **28/28 PASS.** Verified exact row-for-row NEW = OLD equivalence (running both `supabase/undo/20261204130000.sql` and `supabase/undo/20261204140000.sql` inside the rolled-back transaction) across an active member, a paused (`suspended`) member (0 rows / empty), both sides of a block (including a shared group, direct chat, and anonymous post), an administrator (closed room + admin block exception), and `anon` (refused with `42501` on all 9 functions/views). Also verified `chat_post_home_meta(uuid[])` matches the 4 separate Home calls row-for-row, and `chat_mark_posts_seen(uuid[], text)` writes both tables with identical visibility rules.
-- **Existing SQL probes:** `unread-count-matches-list.sql` (all PASS), `unseen-count-matches-list.sql` (all PASS), `badge-counts-in-one.sql` (all PASS), `badge-counts-cheaper.sql` (all 59 personas PASS across every mutation), `a-ranking-for-home-and-rooms.sql`, `suspended-reads-nothing.sql`, `private-event-cover-and-title.sql` — all passed.
+- **`supabase/tests/perf-b-broadcast-privacy.sql`:** **28/28 PASS.**
+  - Verified `realtime.messages` RLS join policy (active joins only own `member:<uid>`; other members, shared `thread:*`/`rooms`, paused members, and `anon` all refused).
+  - Verified active-member delivery carries IDs only (no message/post body text in `realtime.messages.payload`).
+  - Verified pausing a member sends `{"k":"paused"}`, clears `private.chat_topic_watchers`, causes `realtime.messages` RLS to refuse `member:<uid>`, and from that moment delivers **0 frames** for messages, message reactions, posts, post reactions, notifications, read receipts, and typing (and paused member cannot emit typing).
+  - Verified two-way block sends `{"k":"blocks"}` to both sides and from that moment delivers **0 frames** in both directions (shared group messages, reactions, normal AND anonymous posts in a watched topic, notifications, and typing), while unblocked group/topic members and an administrator blocked by a member (preserving `private.my_hidden_member_ids()` admin exception) still receive frames.
+  - Verified open-topic watchers (`chat_watch_topic`) deliver only to active watchers of readable rooms (not to members who only have a recent `chat_topic_reads` row, and never closed-room posts to non-admins).
+  - Verified read receipts fan out in direct chats and groups `<= 10`, and do NOT fan out to other members in an 11-member group (only the reader's own channel for badges).
+  - Verified `supabase/undo/20261204150000.sql` applies cleanly inside the rolled-back transaction.
+- **`supabase/tests/perf-a-sql-equivalence.sql`:** **28/28 PASS.**
 - **`scripts/check-photo-policy.mjs`:** **33/33 PASS** (`All passed.`).
 - **`scripts/check-chat-photo-policy.mjs`:** **19/19 PASS** (`All passed.`).
 - **`pnpm check` (`biome ci . && eslint . --max-warnings 0 && tsc -b --noEmit`):** **PASS** (0 errors, 0 warnings).
-- **`pnpm test`:** **427/427 test files, 5,139/5,139 tests PASS.**
+- **`pnpm test`:** **427/427 test files, 5,143/5,143 tests PASS** (including new Broadcast routing, `{"k":"paused"}` / `{"k":"blocks"}`, unauthorized channel leave, return-only `chat_topics`/`chat_rooms`, and Broadcast `useTyping` RPC tests).
 
 ## Notes & caveats
 
-- **Local Docker storage-api mismatch:** During local verification, `postgres:17.6.1.171` initialized with `storage.migrations` #72 (`drop-bucketid-objname-index`) while `storage-api:v1.73.1` runs with `DB_MIGRATIONS_FREEZE_AT=objects-null-version-index` and emits `ON CONFLICT (name, bucket_id)`. Recreating `bucketid_objname` in local Docker Postgres (not in any migration) was needed solely so the local `storage-api` container could accept uploads for `check-photo-policy.mjs` and `check-chat-photo-policy.mjs`. Hosted Supabase keeps its Postgres and `storage-api` versions in sync.
-- **Paused member UX delay vs DB enforcement:** Reusing `members` own-row in `RequireMember` for 60 s (`OWN_ROW_FRESH_MS`) saves one `members` read on every tab switch. Every database read still enforces `is_member()` / `is_active_member()` immediately with 0 delay, and `RequireMember` now clears `forgetSharedReads()` + `resetAttachmentUrls()` as soon as `status !== 'member'`. The Pause screen itself may wait up to 60 s on `perf-a` until the next stale own-row read; `perf-b` closes that UI delay to <1 s via the `{"k":"paused"}` push on `member:<uid>`.
-- **`postgres_changes` still active on `perf-a`:** This branch keeps all `postgres_changes` subscriptions (with separate `INSERT` and `UPDATE` bindings — no `event: '*'`) so `perf-a` isolates every non-Broadcast gain. Branch `perf-b` adds per-member Broadcast on top.
+- **Realtime `realtime.messages` partitions:** `realtime.send` writes to daily partitions of `realtime.messages` managed by Supabase Realtime (and emits a `WARNING` rather than failing a write if a partition is missing). Ensure Realtime is enabled/warmed on the test project before the load test starts so today's `realtime.messages` partition exists.
+- **`chat_posts` / `chat_messages` refetch cost under Broadcast:** Because payloads carry IDs only, every active listener in a thread or open topic issues one PK/RLS read on arrival (`chat_messages` by `id`, `chat_posts` refresh, `reactions` by `target_id`). For a 50-member group or 50 concurrent topic watchers, that is up to 50 lightweight PK/index reads per write — replacing continuous `realtime.list_changes` WAL polling across all writes (measured 58% of DB time on live). The nightly run will directly measure the net tradeoff between `perf-a` and `perf-b`.
+- **Typing RPC load:** Moving typing onto `chat_send_typing` trades shared `typing:<threadId>` Broadcast channels (which leaked typing frames across blocks/pauses) for one `SECURITY DEFINER` RPC per active typist every `SAY_EVERY = 3 s`. If a future stress test sees heavy concurrent typing in very large groups, raising `SAY_EVERY` to 4–5 s or capping typing fanout to groups `<= 25` is a one-line follow-up.
+- **Local Docker storage-api note:** Same local Docker `bucketid_objname` index note as `perf-a` (local test harness only, not in any migration).
