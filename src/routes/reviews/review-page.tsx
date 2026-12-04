@@ -16,6 +16,7 @@ import {
   saveReview,
   useReviews,
 } from '@/lib/reviews';
+import { earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 import { MorePicturesField } from '@/routes/events/more-pictures-field';
 import { StarPicker } from '@/routes/reviews/stars';
 
@@ -170,8 +171,13 @@ function Form({
     setFailure(null);
     void saveReview(target, { rating, body, anonymous, onlyOrganization, photos }).then((done) => {
       setSaving(false);
-      if (done.ok) finish('Your review is saved.');
-      else setFailure(done.error);
+      if (done.ok) {
+        // A signed review earns 100, once: a new one, or one that was anonymous.
+        if (!anonymous && (!mine || mine.anonymous)) {
+          earnedWheelies(WHEELIE_POINTS.review, 'for your review');
+        }
+        finish('Your review is saved.');
+      } else setFailure(done.error);
     });
   }
 

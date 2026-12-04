@@ -620,6 +620,31 @@
   animation: step-in 0.3s cubic-bezier(0.23, 1, 0.32, 1) backwards;
 }
 
+/*
+ * Wheelie points just earned rise out of the Me tab (components/wheelie-toast.tsx),
+ * or drop from it on a computer's top bar. `translate`, not `transform`, so
+ * the point keeps its rotate.
+ */
+@keyframes wheelie-toast-in {
+  from {
+    opacity: 0;
+    translate: 0 var(--wheelie-toast-from, 6px);
+  }
+}
+.wheelie-toast {
+  animation: wheelie-toast-in 0.22s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+}
+@media (min-width: 44rem) {
+  .wheelie-toast {
+    --wheelie-toast-from: -6px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-reduce-motion="off"]) .wheelie-toast {
+    --wheelie-toast-from: 0;
+  }
+}
+
 /* The kill switch shortens an animation but not its delay. */
 @media (prefers-reduced-motion: reduce) {
   :root:not([data-reduce-motion="off"]) .arrive > * {

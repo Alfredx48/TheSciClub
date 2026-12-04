@@ -1,9 +1,10 @@
 import { Bell } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { Link, type Location, useLocation } from 'react-router-dom';
+import { Link, type Location, useLocation, useNavigate } from 'react-router-dom';
 import { litTab } from '@/components/lit-tab';
 import { ChatIcon, EventsIcon, HomeIcon, MeIcon, PeersIcon } from '@/components/nav-icons';
 import { NotificationBell, useWideLayout } from '@/components/notification-bell';
+import { PointsInTheTab, useShownWheelies, WheelieToast } from '@/components/wheelie-toast';
 import { sayNext } from '@/lib/back-trail';
 import { useBadgeRealtime } from '@/lib/badges';
 import { useUnreadThreads } from '@/lib/chat/unread';
@@ -182,10 +183,14 @@ export function AppNav() {
   // And while their email waits to be confirmed (the owner, 2026-11-04).
   const unproven = useUnprovenEmail() !== null;
   const location = useLocation();
+  const navigate = useNavigate();
   const wide = useWideLayout();
   const lit = litTab(location.pathname, location.state);
   const { spinning, tapped } = useTabSpinner(location);
   const typing = useTyping();
+  // Wheelie points just earned, at Me (components/wheelie-toast.tsx). A phone's
+  // waits while its bar is out of the keyboard's way.
+  const wheelies = useShownWheelies(typing && wide !== true);
   // The bar stays still on every screen, Home's feed included, while people
   // get used to the app (the owner, 2026-11-15). It slid away on a scroll
   // from 2026-11-01, on Home's feed only from 2026-11-09.
@@ -236,12 +241,21 @@ export function AppNav() {
           // conversation it was left in). A message half written is still in
           // its conversation (lib/chat/drafts.ts).
           const destination = to;
-          return (
+          // On a phone the Me tab itself says them for a moment, and opens History
+          // (the owner, 2026-12-03: "replace the Me button with the +50 points").
+          const points = to === '/me' && wide === false ? wheelies : null;
+          const link = (
             <Link
               key={to}
-              to={destination}
+              to={points ? '/me/journey' : destination}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+                if (points) {
+                  event.preventDefault();
+                  points.done();
+                  void navigate('/me/journey');
+                  return;
+                }
                 if (!tapped(to, destination)) {
                   event.preventDefault();
                   return;
@@ -255,13 +269,15 @@ export function AppNav() {
               // starts with the visible word, so what is said and what is shown
               // still agree.
               aria-label={
-                to === '/chat' && count > 0
-                  ? 'Chat, something new'
-                  : to === '/home' && unseen > 0
-                    ? 'Home, new notifications'
-                    : to === '/me' && unproven
-                      ? 'Me, confirm your email'
-                      : undefined
+                points
+                  ? points.label
+                  : to === '/chat' && count > 0
+                    ? 'Chat, something new'
+                    : to === '/home' && unseen > 0
+                      ? 'Home, new notifications'
+                      : to === '/me' && unproven
+                        ? 'Me, confirm your email'
+                        : undefined
               }
               className={cn(
                 'relative flex flex-col items-center gap-0.5 rounded-xl pt-1 pb-0.5 font-bold text-[0.625rem]',
@@ -281,48 +297,61 @@ export function AppNav() {
             >
               {/* Every item gets the same row height, so the five labels sit
                   on one line. */}
-              <span className="relative grid h-7 w-7 place-items-center rounded-[10px] md:h-6 md:w-6 md:tablet:h-7 md:tablet:w-7">
-                <Icon
-                  className={cn(
-                    'h-[20px] w-[20px] md:h-[18px] md:w-[18px] md:tablet:h-[22px] md:tablet:w-[22px]',
-                    isActive && '[stroke-width:2.3]',
-                  )}
-                />
-                {spinning === to ? (
-                  // A ring turning round the icon while the tab reads again.
-                  // Still for somebody who asks for less motion: the ring
-                  // with its one bright arc still says it is busy.
-                  <span
-                    aria-hidden="true"
-                    data-testid="tab-spinner"
-                    className="-inset-[3px] -translate-y-px pointer-events-none absolute rounded-full border-2 border-line border-t-emphasis border-r-emphasis motion-safe:animate-spin"
+              {points ? (
+                <PointsInTheTab key={points.earned.id} points={points.earned.points} />
+              ) : (
+                <span className="relative grid h-7 w-7 place-items-center rounded-[10px] md:h-6 md:w-6 md:tablet:h-7 md:tablet:w-7">
+                  <Icon
+                    className={cn(
+                      'h-[20px] w-[20px] md:h-[18px] md:w-[18px] md:tablet:h-[22px] md:tablet:w-[22px]',
+                      isActive && '[stroke-width:2.3]',
+                    )}
                   />
-                ) : null}
-                {to === '/home' && unseen > 0 ? (
-                  <span
-                    aria-hidden="true"
-                    className="-top-0.5 -right-1 absolute grid h-[16px] w-[16px] place-items-center rounded-full bg-destructive-fill ring-2 ring-paper"
-                  >
-                    <Bell className="h-[10px] w-[10px] fill-white text-white" strokeWidth={2.4} />
-                  </span>
-                ) : null}
-                {to === '/me' && unproven ? (
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0.5 right-0.5 h-[9px] w-[9px] rounded-full bg-destructive-fill ring-2 ring-paper"
-                  />
-                ) : null}
-                {to === '/chat' && count > 0 ? (
-                  // Ringed in the bar's own colour so it reads as a dot on
-                  // the icon rather than as part of it.
-                  <span
-                    aria-hidden="true"
-                    className="absolute top-0.5 right-0.5 h-[9px] w-[9px] rounded-full bg-destructive-fill ring-2 ring-paper"
-                  />
-                ) : null}
-              </span>
-              <span>{label}</span>
+                  {spinning === to ? (
+                    // A ring turning round the icon while the tab reads again.
+                    // Still for somebody who asks for less motion: the ring
+                    // with its one bright arc still says it is busy.
+                    <span
+                      aria-hidden="true"
+                      data-testid="tab-spinner"
+                      className="-inset-[3px] -translate-y-px pointer-events-none absolute rounded-full border-2 border-line border-t-emphasis border-r-emphasis motion-safe:animate-spin"
+                    />
+                  ) : null}
+                  {to === '/home' && unseen > 0 ? (
+                    <span
+                      aria-hidden="true"
+                      className="-top-0.5 -right-1 absolute grid h-[16px] w-[16px] place-items-center rounded-full bg-destructive-fill ring-2 ring-paper"
+                    >
+                      <Bell className="h-[10px] w-[10px] fill-white text-white" strokeWidth={2.4} />
+                    </span>
+                  ) : null}
+                  {to === '/me' && unproven ? (
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0.5 right-0.5 h-[9px] w-[9px] rounded-full bg-destructive-fill ring-2 ring-paper"
+                    />
+                  ) : null}
+                  {to === '/chat' && count > 0 ? (
+                    // Ringed in the bar's own colour so it reads as a dot on
+                    // the icon rather than as part of it.
+                    <span
+                      aria-hidden="true"
+                      className="absolute top-0.5 right-0.5 h-[9px] w-[9px] rounded-full bg-destructive-fill ring-2 ring-paper"
+                    />
+                  ) : null}
+                </span>
+              )}
+              <span className={cn(points && 'text-gold-ink')}>{points ? 'Points' : label}</span>
             </Link>
+          );
+          // Wheelie points just earned point at Me, where History lists them.
+          return to === '/me' ? (
+            <div key={to} className="relative grid">
+              {link}
+              {wide && wheelies ? <WheelieToast shown={wheelies} /> : null}
+            </div>
+          ) : (
+            link
           );
         })}
         {/* Desktop only, at the far end: on a phone the bell is in Home's

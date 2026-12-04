@@ -8,6 +8,7 @@ import { noteSent } from '@/lib/push/notifications';
 import { readInBatches, readPages } from '@/lib/read-pages';
 import { calendarChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
+import { earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 import type {
   ClubEvent,
   EventAttendee,
@@ -654,7 +655,10 @@ export async function setRsvp(
       );
     if (error) return { ok: false, error: describeError(error, RSVP_REFUSAL) };
     // Going: "Get a reminder before it starts?" (AskAfterSending).
-    if (status === 'going') noteSent('going');
+    if (status === 'going') {
+      noteSent('going');
+      earnedWheelies(WHEELIE_POINTS.going, 'for saying you’re going');
+    }
     return { ok: true };
   } catch (e) {
     return { ok: false, error: describeThrown(e, RSVP_REFUSAL) };

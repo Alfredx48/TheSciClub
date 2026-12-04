@@ -1,6 +1,7 @@
 import { onKeptReadsStale } from '@/lib/kept-reads';
 import { onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
+import { ownRowRead } from '@/lib/wheelie-toast';
 
 /**
  * The signed-in member's own `members` row, one read shared by the door
@@ -103,7 +104,10 @@ async function readRow(): Promise<SharedRow> {
       if (result.error && missingColumn(result.error)) return undefined;
     }
     if (result.error) return { row: null, error: result.error };
-    return { row: (result.data as OwnRow | null) ?? null, error: null };
+    const row = (result.data as OwnRow | null) ?? null;
+    // A part of the profile filled in since the last read earns Wheelie points.
+    ownRowRead(row);
+    return { row, error: null };
   } catch (error) {
     return { row: null, error: error instanceof Error ? error : new Error(String(error)) };
   }
