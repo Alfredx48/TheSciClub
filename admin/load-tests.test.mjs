@@ -56,3 +56,20 @@ describe('load-tests.json', () => {
     );
   });
 });
+
+describe('bestRecent', () => {
+  const night = (date, carried) => ({ date, label: date, plans: { free: { carried } } });
+
+  it("takes the plan's best night in the last week, the latest on a tie, and nothing older", async () => {
+    const { bestRecent } = await import('./load-tests.tsx');
+    const nights = [
+      night('2026-11-25', 15), // eight days before: too old
+      night('2026-11-27', 10),
+      night('2026-12-01', 10),
+      night('2026-12-02', 0),
+      night('2026-12-03', 0),
+    ];
+    expect(bestRecent(nights, 'free')?.date).toBe('2026-12-01');
+    expect(bestRecent(nights.slice(0, 1).concat(nights.slice(3)), 'free')).toBeUndefined();
+  });
+});
