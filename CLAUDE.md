@@ -153,9 +153,13 @@ week in seven lines. Most of it is read from git; what git cannot say is in
   people, never with a real member's name, face, words or place.
 - Before a release, open On tests: a change marked "No entry" gets one
   first.
-- The first release of a new week: whoever makes it writes last week's
-  summary, `admin/changes/weeks/<that week's Monday>.md`, seven lines at
-  most.
+- Each week's summary, `admin/changes/weeks/<that week's Monday>.md`,
+  seven lines at most, is written on Thursday afternoon for the Friday
+  meeting (2026-12-03): what was released that week, what is staged and
+  what is on tests. It goes straight to `main` (admin-only), and a link to
+  it (admin.thesciclub.com/week/<Monday>), where it can be commented on,
+  goes to the founders' group chat. The first release of the next week
+  may add what came after Thursday.
 
 ## Installed apps must keep updating (owner, 2026-11-21)
 

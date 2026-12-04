@@ -55,6 +55,7 @@ export function AdminSite() {
       <Route path="/new/:since" element={<ToWhatsNew />} />
       {/* A change's Share link (change-log.tsx, ShareChange). */}
       <Route path="/change/:key" element={<ToTheChange />} />
+      <Route path="/week/:monday" element={<ToTheWeek />} />
       <Route path="*" element={<Door />} />
     </Routes>
   );
@@ -102,6 +103,17 @@ function ToWhatsNew() {
 function ToTheChange() {
   const { key = '' } = useParams();
   const search = new URLSearchParams({ view: 'changes', change: key }).toString();
+  return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
+}
+
+/**
+ * A week's summary, by the link the Thursday message carries (the owner, 2026-12-03: a summary
+ * every Thursday afternoon for Friday's meeting, to comment on): /week/ and its Monday. The
+ * change log opens on Summary, at that week.
+ */
+function ToTheWeek() {
+  const { monday = '' } = useParams();
+  const search = new URLSearchParams({ view: 'changes', log: 'summary', week: monday }).toString();
   return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
 }
 

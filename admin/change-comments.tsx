@@ -412,8 +412,11 @@ export function ChangeComments({
             />
           </label>
           <p className="mt-1 text-[0.75rem] text-ink2 leading-[1.45]">
-            Every administrator can read comments. {change.by}, and anyone who has commented here,
-            gets a chat message on The SCI Club with a link to yours.
+            Every administrator can read comments.{' '}
+            {change.by
+              ? `${change.by}, and anyone who has commented here, gets`
+              : 'Anyone who has commented here gets'}{' '}
+            a chat message on The SCI Club with a link to yours.
           </p>
           <button
             type="button"
