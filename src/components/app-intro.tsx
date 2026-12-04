@@ -122,13 +122,16 @@ export function AppIntro() {
   }, [current, pathname]);
 
   const ready = current !== null && (box !== null || gaveUp);
-  // Next takes the focus once; the card stays up between steps, so it keeps it.
-  const focused = useRef(false);
+  // Each step takes the focus back: a change of tab hands it to the screen
+  // (App.tsx's main). Next when the last step was moved on by keyboard, so
+  // Enter goes on; else the card itself, with no ring drawn for a tap.
+  const dialog = useRef<HTMLDivElement>(null);
+  const byKeyboard = useRef(false);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each step takes the focus anew.
   useEffect(() => {
-    if (!ready || focused.current) return;
-    focused.current = true;
-    next.current?.focus({ preventScroll: true });
-  }, [ready]);
+    if (!ready) return;
+    (byKeyboard.current ? next.current : dialog.current)?.focus({ preventScroll: true });
+  }, [ready, step]);
 
   // The Home Screen banner steps aside meanwhile (install-nudge.tsx).
   const running = step !== null;
@@ -143,7 +146,6 @@ export function AppIntro() {
   if (!current || step === null || !memberId) return null;
 
   const finish = () => {
-    focused.current = false;
     markIntroDone(memberId);
     setStep(null);
     setBox(null);
@@ -185,6 +187,8 @@ export function AppIntro() {
 
   return (
     <div
+      ref={dialog}
+      tabIndex={-1}
       role="dialog"
       aria-modal="true"
       aria-labelledby={titleId}
@@ -192,7 +196,7 @@ export function AppIntro() {
       onKeyDown={(event) => {
         if (event.key === 'Escape') finish();
       }}
-      className="fixed inset-0 z-[80]"
+      className="fixed inset-0 z-[80] outline-none"
     >
       {/* The screen dimmed with a hole cut where the ring is: a path drawn
           the same in every browser, where a vast box-shadow was not. */}
@@ -243,7 +247,9 @@ export function AppIntro() {
           <button
             ref={next}
             type="button"
-            onClick={() => {
+            onClick={(event) => {
+              // A click by Enter or Space has no pointer, so detail is 0.
+              byKeyboard.current = event.detail === 0;
               if (last) finish();
               else setStep(step + 1);
             }}
