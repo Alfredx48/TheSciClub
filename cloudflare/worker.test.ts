@@ -26,4 +26,32 @@ describe('the site on Cloudflare', () => {
     expect(response.status).toBe(200);
     expect(asked).toEqual(['/']);
   });
+
+  // 2026-12-04: a new build's files asked for a moment before they were everywhere came back as
+  // the app's page, marked to be kept for a year, and Cloudflare kept them: blank screens.
+  it('answers a file it does not have with a 404 kept nowhere, not the app’s page', async () => {
+    const page = () =>
+      new Response('<!doctype html>', {
+        headers: {
+          'content-type': 'text/html',
+          'cache-control': 'public, max-age=31536000, immutable',
+        },
+      });
+    const script = () =>
+      new Response('export {}', { headers: { 'content-type': 'text/javascript' } });
+    const env = (answer: () => Response): Env => ({
+      ASSETS: { fetch: () => Promise.resolve(answer()) },
+    });
+    const ask = (path: string, answer: () => Response) =>
+      worker.fetch(new Request(`https://thesciclub.com${path}`), env(answer));
+
+    const missing = await ask('/assets/page-CdIPbr0M.js', page);
+    expect(missing.status).toBe(404);
+    expect(missing.headers.get('cache-control')).toBe('no-store');
+    expect((await ask('/assets/index-CeGQ7EyS.css', page)).status).toBe(404);
+
+    // A file it has, and a screen of the app, are answered as they were.
+    expect((await ask('/assets/page-CdIPbr0M.js', script)).status).toBe(200);
+    expect((await ask('/peers/somebody', page)).status).toBe(200);
+  });
 });
