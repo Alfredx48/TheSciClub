@@ -525,7 +525,7 @@ export default function EventsPage() {
               {showingList ? 'Event' : 'Organization'}
             </Link>
           ) : null}
-          <ViewSwitch view={view} onChange={setView} className="ml-auto" />
+          <ViewSwitch view={view} onChange={setView} className="ml-auto" intro="events-map" />
         </div>
 
         <div className="mx-auto flex w-full max-w-[var(--events-measure)] items-center gap-2 py-2">

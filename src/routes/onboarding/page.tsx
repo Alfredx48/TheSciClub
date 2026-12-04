@@ -4,6 +4,7 @@ import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-route
 import { AccountProblem } from '@/components/account-problem';
 import { signOut, useAccount } from '@/lib/account';
 import { changeEmail } from '@/lib/account-email';
+import { markIntroPending } from '@/lib/app-intro';
 import { APPLE_RETURN_PARAM, signInWithApple } from '@/lib/apple-sign-in';
 import {
   CONFIRMED_PARAM,
@@ -918,7 +919,11 @@ export default function OnboardingPage() {
       setError(result.error ?? 'Could not finish signing up.');
       return;
     }
-    if (account.userId) forgetOnDevice(account.userId);
+    if (account.userId) {
+      forgetOnDevice(account.userId);
+      // Home then walks them through the five tabs (the owner, 2026-12-03).
+      markIntroPending(account.userId);
+    }
     // No notifications question here (the owner, 2026-10-14): most people
     // join in a browser before they install the app, so asking now asks the
     // wrong place. The installed app asks once as it opens (AskOnOpening), and

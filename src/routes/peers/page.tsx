@@ -202,7 +202,7 @@ export default function PeersPage() {
             text size; they keep to the right (the owner, 2026-11-06). */}
         <div className="mx-auto flex w-full max-w-[1100px] flex-wrap items-center justify-between gap-2">
           <TwoWayToggle label="Show" options={SEGMENTS} value={segment} onChange={setSegment} />
-          <ViewSwitch view={view} onChange={setView} className="ml-auto" />
+          <ViewSwitch view={view} onChange={setView} className="ml-auto" intro="peers-map" />
         </div>
         <div className="mx-auto flex w-full max-w-[1100px] items-center gap-2 py-2">
           <HeaderSearch
