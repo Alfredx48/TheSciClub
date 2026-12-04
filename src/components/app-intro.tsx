@@ -16,6 +16,23 @@ interface Box {
   height: number;
 }
 
+interface Hole extends Box {
+  radius: number;
+}
+
+/** A rounded rectangle as a path, for the hole in the dimmed screen. */
+function roundedRect({ top, left, width, height, radius }: Hole): string {
+  const r = Math.min(radius, width / 2, height / 2);
+  const right = left + width;
+  const bottom = top + height;
+  return (
+    `M${left + r} ${top}H${right - r}A${r} ${r} 0 0 1 ${right} ${top + r}` +
+    `V${bottom - r}A${r} ${r} 0 0 1 ${right - r} ${bottom}` +
+    `H${left + r}A${r} ${r} 0 0 1 ${left} ${bottom - r}` +
+    `V${top + r}A${r} ${r} 0 0 1 ${left + r} ${top}Z`
+  );
+}
+
 /** The one on screen: the five tabs stay mounted, hidden ones too. */
 function shownTarget(target: string): HTMLElement | null {
   for (const element of document.querySelectorAll<HTMLElement>(`[data-intro="${target}"]`)) {
@@ -142,7 +159,15 @@ export function AppIntro() {
     };
   }
   // A pill round a button, rounded corners round a card.
-  const small = box !== null && box.height < 80;
+  const hole: Hole | null = box
+    ? {
+        top: box.top - PAD,
+        left: box.left - PAD,
+        width: box.width + PAD * 2,
+        height: box.height + PAD * 2,
+        radius: box.height < 80 ? (box.height + PAD * 2) / 2 : 20,
+      }
+    : null;
 
   return (
     <div
@@ -155,20 +180,28 @@ export function AppIntro() {
       }}
       className="fixed inset-0 z-[80]"
     >
-      {box ? (
+      {/* The screen dimmed with a hole cut where the ring is: a path drawn
+          the same in every browser, where a vast box-shadow was not. */}
+      <svg aria-hidden="true" className="absolute inset-0 h-full w-full">
+        <path
+          fillRule="evenodd"
+          fill="rgba(10,20,35,0.66)"
+          d={`M0 0H${viewWidth}V${viewHeight}H0Z${hole ? roundedRect(hole) : ''}`}
+        />
+      </svg>
+      {hole ? (
         <div
           aria-hidden="true"
-          className={`pointer-events-none absolute border-[3px] border-gold shadow-[0_0_0_9999px_rgba(10,20,35,0.62)] transition-all duration-200 ${small ? 'rounded-full' : 'rounded-[20px]'}`}
+          className="pointer-events-none absolute border-[3px] border-gold"
           style={{
-            top: box.top - PAD,
-            left: box.left - PAD,
-            width: box.width + PAD * 2,
-            height: box.height + PAD * 2,
+            top: hole.top,
+            left: hole.left,
+            width: hole.width,
+            height: hole.height,
+            borderRadius: hole.radius,
           }}
         />
-      ) : (
-        <div aria-hidden="true" className="absolute inset-0 bg-[rgba(10,20,35,0.62)]" />
-      )}
+      ) : null}
       {ready ? (
         <div
           className="absolute rounded-[16px] border border-line bg-paper p-4 shadow-2xl"
