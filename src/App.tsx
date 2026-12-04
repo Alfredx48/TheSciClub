@@ -320,7 +320,7 @@ function ShellContent() {
       <AppNav />
       {/* A pressed notification clears itself (opened-notification.tsx). */}
       <OpenedNotification />
-      {/* A new member's walkthrough of the five tabs, once (src/lib/app-intro.ts). */}
+      {/* A new member's tips, on each tab the first time it opens (src/lib/app-intro.ts). */}
       <AppIntro />
       {/* The one main landmark, so a screen reader can jump past the nav to
           the screen ("main" in the rotor). A flex column the size of the slot

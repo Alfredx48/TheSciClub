@@ -351,7 +351,7 @@ export default function MePage() {
               <section aria-labelledby="me-profile-heading" className="min-w-0">
                 <SectionHeading id="me-profile-heading">Your profile</SectionHeading>
                 <div className="space-y-2.5">
-                  {/* Ringed by the new member's walkthrough (src/lib/app-intro.ts). */}
+                  {/* Ringed by the new member's tips (src/lib/app-intro.ts). */}
                   <div data-intro="me-profile">
                     {next && profileDone !== null ? (
                       <ProfileNextCard

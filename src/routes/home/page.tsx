@@ -327,7 +327,7 @@ export default function HomePage() {
           {segment === 'photos' ? (
             <ComposeCard segment={segment} linkState={linkState} />
           ) : (
-            // Ringed by the new member's walkthrough (src/lib/app-intro.ts).
+            // Ringed by the new member's tips (src/lib/app-intro.ts).
             <div data-intro="home-ask" className="mb-[11px]">
               <QuickAsk
                 key={memberId}

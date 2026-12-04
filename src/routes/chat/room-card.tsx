@@ -54,7 +54,7 @@ export function RoomCard({
   intro,
 }: {
   room: ChatRoom;
-  /** `data-intro`, for the new member's walkthrough (src/lib/app-intro.ts). */
+  /** `data-intro`, for the new member's tips (src/lib/app-intro.ts). */
   intro?: string | undefined;
   /** Who started it, for a member room. Null for the seeded twelve, for a
       starter who has left the club, and while the name is still loading. */

@@ -235,7 +235,7 @@ export default function ChatPage() {
             </Link>
           </span>
         </div>
-        {/* Ringed by the new member's walkthrough (src/lib/app-intro.ts). */}
+        {/* Ringed by the new member's tips (src/lib/app-intro.ts). */}
         <div data-intro="chat-kinds">
           <SegmentPills
             segments={SEGMENTS}
