@@ -1,4 +1,4 @@
-import { Check, Copy, Send, Share, X } from 'lucide-react';
+import { Check, Copy, Search, Send, Share, X } from 'lucide-react';
 import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
@@ -26,17 +26,18 @@ import { excerpt } from '@/routes/chat/reaction-bar';
  * to share posts in group chats and DMs."
  *
  * A visible button beside React and Reply, as every action on a post is: no
- * long press. It opens a sheet of the member's conversations, newest first,
- * and "Someone else" for a member they have no conversation with yet. A search
- * above them finds either by name or @username (the owner, 2026-10-31). A line
+ * long press. It opens a sheet of one list: the member's conversations, newest
+ * first, then everybody they have no direct conversation with yet (the owner,
+ * 2026-12-04). A search above it finds either by name or @username (the owner,
+ * 2026-10-31). A line
  * of their own is optional. What arrives is a message carrying a card of the
  * post, which each reader sees only if they may read the post themselves
  * (shared-posts.ts).
  *
- * The destinations are radio buttons, one group across both lists, with the
- * whole row as the label, so a switch or a head pointer gets the platform's
- * own control and a large target. The lists scroll in a box measured in `em`,
- * so Send stays near at a large text size.
+ * The destinations are radio buttons, one group, with the whole row as the
+ * label, so a switch or a head pointer gets the platform's own control and a
+ * large target. The list scrolls in a box measured in `em`, so Send stays near
+ * at a large text size.
  */
 export function SharePostButton({
   postId,
@@ -637,9 +638,11 @@ export function ShareSheet({
 
   const threads = useMyThreads();
   // A direct conversation whose other member has left has nobody to send to.
-  const offered = threads.threads.filter((t) => t.kind === 'group' || t.otherMemberId !== null);
+  // The people messaged most lately first.
+  const offered = threads.threads
+    .filter((t) => t.kind === 'group' || t.otherMemberId !== null)
+    .sort((a, b) => (b.lastAt ?? b.lastMessageAt).localeCompare(a.lastAt ?? a.lastMessageAt));
   const authors = useChatAuthors(offered.map((t) => t.otherMemberId));
-  const [picking, setPicking] = useState(false);
   const [search, setSearch] = useState('');
   const [target, setTarget] = useState<{ value: ShareTarget; name: string } | null>(null);
   const [line, setLine] = useState('');
@@ -693,6 +696,18 @@ export function ShareSheet({
   const row =
     'flex min-h-[56px] w-full cursor-pointer items-center gap-3 border-line border-b py-2 last:border-b-0';
 
+  // The sheet ends at the keyboard (sheet-above-keyboard in index.css); once
+  // the keyboard is up, the box being typed in is scrolled into what is left
+  // (the owner, 2026-12-04: "the keyboard covers over the text box").
+  const showAboveKeyboard = (event: React.FocusEvent<HTMLElement>) => {
+    const box = event.currentTarget;
+    for (const wait of [80, 400]) {
+      setTimeout(() => {
+        if (document.activeElement === box) box.scrollIntoView({ block: 'nearest' });
+      }, wait);
+    }
+  };
+
   return (
     <>
       <button
@@ -707,7 +722,7 @@ export function ShareSheet({
         role="dialog"
         aria-modal="true"
         aria-labelledby="share-post-heading"
-        className="fixed inset-x-0 bottom-0 z-[81] max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-paper px-5 pt-4 pb-6 text-ink shadow-xl md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[440px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl"
+        className="sheet-above-keyboard fixed inset-x-0 bottom-0 z-[81] max-h-[88dvh] overflow-y-auto rounded-t-3xl bg-paper px-5 pt-4 pb-6 text-ink shadow-xl md:inset-x-auto md:top-1/2 md:bottom-auto md:left-1/2 md:w-[440px] md:-translate-x-1/2 md:-translate-y-1/2 md:rounded-3xl"
       >
         <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1 pt-2">
@@ -765,43 +780,50 @@ export function ShareSheet({
               send();
             }}
           >
-            <label
-              htmlFor="share-post-search"
-              className="block font-bold font-head text-[0.875rem] text-ink"
-            >
-              Search
-            </label>
-            <input
-              id="share-post-search"
-              type="search"
-              autoComplete="off"
-              autoCapitalize="none"
-              value={search}
-              placeholder="Name or @username"
-              onChange={(event) => {
-                setSearch(event.target.value);
-              }}
-              onKeyDown={(event) => {
-                // Not Send: the keyboard's Enter ends a search.
-                if (event.key === 'Enter') event.preventDefault();
-              }}
-              className="mt-1.5 mb-3 min-h-[44px] w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 py-2.5 text-[1rem] text-ink outline-none focus:border-emphasis"
-            />
             <fieldset>
               <legend className="font-bold font-head text-[0.875rem] text-ink">Send to</legend>
               <p className="mt-0.5 text-[0.78125rem] text-grey leading-[1.45]">{sendNote}</p>
+              {/* One list, a search over it (the owner, 2026-12-04: "put the
+                  users that we have messaged in the past on top and add a
+                  search box"): conversations first, newest first, then
+                  everybody else in the club. */}
+              <div className="relative mt-2">
+                <Search
+                  aria-hidden="true"
+                  className="pointer-events-none absolute top-1/2 left-3.5 h-[18px] w-[18px] -translate-y-1/2 text-grey"
+                />
+                <input
+                  id="share-post-search"
+                  type="search"
+                  aria-label="Search"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  value={search}
+                  placeholder="Search by name or @username"
+                  onChange={(event) => {
+                    setSearch(event.target.value);
+                  }}
+                  onFocus={showAboveKeyboard}
+                  onKeyDown={(event) => {
+                    // Not Send: the keyboard's Enter ends a search.
+                    if (event.key === 'Enter') event.preventDefault();
+                  }}
+                  className="min-h-[44px] w-full rounded-[12px] border-[1.6px] border-line bg-paper py-2.5 pr-3.5 pl-10 text-[1rem] text-ink outline-none focus:border-emphasis"
+                />
+              </div>
               {threads.loading ? (
                 <p role="status" className="py-4 text-[0.875rem] text-grey">
                   Loading your conversations…
                 </p>
               ) : threads.error ? (
                 <p className="py-4 text-[0.875rem] text-ink2">{threads.error}</p>
-              ) : offered.length === 0 && needle === '' ? (
-                <p className="py-4 text-[0.875rem] text-grey">
-                  No conversations yet. Choose someone below.
-                </p>
-              ) : shownThreads.length === 0 ? null : (
-                <div className="mt-2 max-h-[16em] overflow-y-auto rounded-[14px] border border-line px-3.5">
+              ) : (
+                <div className="mt-2 max-h-[min(20em,42dvh)] overflow-y-auto rounded-[14px] border border-line px-3.5">
+                  {shownThreads.length > 0 ? (
+                    <p className="pt-2.5 pb-1 font-bold text-[0.75rem] text-grey uppercase tracking-[0.04em]">
+                      Your conversations
+                    </p>
+                  ) : null}
                   {shownThreads.map((thread) => {
                     const other = thread.otherMemberId
                       ? (authors.get(thread.otherMemberId) ?? null)
@@ -845,28 +867,6 @@ export function ShareSheet({
                       </label>
                     );
                   })}
-                </div>
-              )}
-
-              {/* A search reaches every member, so the list is already open. */}
-              {needle === '' ? (
-                <button
-                  type="button"
-                  aria-expanded={picking}
-                  aria-controls="share-post-members"
-                  onClick={() => {
-                    // A member chosen from the list goes with it, so Send never
-                    // names somebody whose choice is no longer on screen.
-                    if (picking && target && 'memberId' in target.value) setTarget(null);
-                    setPicking(!picking);
-                  }}
-                  className="mt-2 inline-flex min-h-11 items-center font-semibold text-[0.875rem] text-emphasis underline underline-offset-2"
-                >
-                  {picking ? 'Hide the members' : 'Someone else'}
-                </button>
-              ) : null}
-              <div id="share-post-members" hidden={!picking && needle === ''}>
-                {picking || needle !== '' ? (
                   <MemberChoices
                     viewerId={memberId}
                     chosen={chosen}
@@ -875,12 +875,10 @@ export function ShareSheet({
                     foundConversation={shownThreads.length > 0}
                     onChoose={(id, name) => {
                       setTarget({ value: { memberId: id }, name });
-                      // Stays on screen once the search is cleared.
-                      setPicking(true);
                     }}
                   />
-                ) : null}
-              </div>
+                </div>
+              )}
             </fieldset>
 
             <label
@@ -897,6 +895,7 @@ export function ShareSheet({
               onChange={(event) => {
                 setLine(event.target.value);
               }}
+              onFocus={showAboveKeyboard}
               className="mt-1.5 w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 py-2.5 text-[1rem] text-ink leading-[1.5] outline-none focus:border-emphasis"
             />
 
@@ -938,9 +937,9 @@ export function ShareSheet({
 }
 
 /**
- * Members to start a direct conversation with: the people Peers shows, as
- * New message offers them, narrowed by the sheet's search. A member with a
- * direct conversation is found there instead, not twice.
+ * Everybody else, below the conversations in the same list: the people Peers
+ * shows, as New message offers them, narrowed by the sheet's search. A member
+ * with a direct conversation is found there instead, not twice.
  */
 function MemberChoices({
   viewerId,
@@ -966,9 +965,10 @@ function MemberChoices({
         (member) =>
           // The chosen one stays, so the choice never vanishes from the group.
           `member:${member.id}` === chosen ||
-          needle === '' ||
-          (!direct.has(member.id) && matchesNeedle(needle, member.displayName, member.username)),
-      );
+          (!direct.has(member.id) &&
+            (needle === '' || matchesNeedle(needle, member.displayName, member.username))),
+      )
+      .sort((a, b) => a.displayName.localeCompare(b.displayName));
   }, [members, viewerId, needle, conversations, chosen]);
 
   if (loading) {
@@ -989,7 +989,12 @@ function MemberChoices({
           </p>
         )
       ) : (
-        <div className="mt-2 max-h-[16em] overflow-y-auto rounded-[14px] border border-line px-3.5">
+        <>
+          <p
+            className={`pb-1 font-bold text-[0.75rem] text-grey uppercase tracking-[0.04em] ${foundConversation ? 'pt-4' : 'pt-2.5'}`}
+          >
+            {foundConversation ? 'Everyone else' : 'Members'}
+          </p>
           {shown.map((member) => {
             const value = `member:${member.id}`;
             return (
@@ -1026,7 +1031,7 @@ function MemberChoices({
               </label>
             );
           })}
-        </div>
+        </>
       )}
     </>
   );

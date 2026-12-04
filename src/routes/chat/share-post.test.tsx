@@ -163,14 +163,28 @@ describe('sharing a post into a conversation', () => {
     expect(within(sheet).getByRole('heading', { name: 'Share post' })).toHaveFocus();
   });
 
-  it('lists the conversations as choices, and not one with nobody left in it', async () => {
+  it('lists the conversations newest first, then everybody else, and nobody twice', async () => {
     const user = userEvent.setup();
+    db.threads = [
+      ...db.threads,
+      thread({ id: 'dm-sam', otherMemberId: 'sam', lastAt: '2026-10-21T10:00:00Z' }),
+    ];
+    db.members = [
+      ...db.members,
+      makeMember({ id: 'jan', displayName: 'Jan' }),
+      makeMember({ id: 'ada', displayName: 'Ada' }),
+    ];
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
     const choices = within(screen.getByRole('group', { name: 'Send to' })).getAllByRole('radio');
+    // Sam, messaged most lately, first; Jan and Sam not again below; a
+    // conversation with somebody who has left not at all.
     expect(choices.map((c) => c.closest('label')?.textContent)).toEqual([
+      // (Sam's name comes from the authors, which this test knows only Jan of.)
+      '…Direct message',
       'JanDirect message',
       'Wheel fixersGroup · 5 members',
+      'AdaMember',
     ]);
     expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
   });
@@ -197,9 +211,6 @@ describe('sharing a post into a conversation', () => {
     const user = userEvent.setup();
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
-    const more = screen.getByRole('button', { name: 'Someone else' });
-    expect(more).toHaveAttribute('aria-expanded', 'false');
-    await user.click(more);
     expect(screen.queryByRole('radio', { name: /^Me/ })).toBeNull();
     await user.click(screen.getByRole('radio', { name: /Sam/ }));
     await user.click(screen.getByRole('button', { name: 'Send to Sam' }));
@@ -208,17 +219,13 @@ describe('sharing a post into a conversation', () => {
     expect(await screen.findByText('Shared with Sam.')).toBeInTheDocument();
   });
 
-  it('keeps a chosen member while searching, and lets go of them when the list is hidden', async () => {
+  it('keeps a chosen member while searching', async () => {
     const user = userEvent.setup();
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
-    await user.click(screen.getByRole('button', { name: 'Someone else' }));
     await user.click(screen.getByRole('radio', { name: /Sam/ }));
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'zz');
     expect(screen.getByRole('radio', { name: /Sam/ })).toBeChecked();
-    await user.clear(screen.getByRole('searchbox', { name: 'Search' }));
-    await user.click(screen.getByRole('button', { name: 'Hide the members' }));
-    expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
   });
 
   it('finds a conversation by name, and hides the rest', async () => {
@@ -232,7 +239,7 @@ describe('sharing a post into a conversation', () => {
     expect(screen.queryByText(/Nobody matches/)).toBeNull();
   });
 
-  it('finds somebody with no conversation by @username, without opening Someone else', async () => {
+  it('finds somebody with no conversation by @username', async () => {
     const user = userEvent.setup();
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));

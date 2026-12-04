@@ -969,6 +969,22 @@ a[href]:not([class^="rounded"]):not([class*=" rounded"]):not(:has(div, p, img, h
     display: none;
   }
 }
+/* A sheet held to the bottom of the screen ends at the keyboard instead, and
+ * no taller than what is left above it, so the box being typed in is never
+ * under it (the owner, 2026-12-04, sharing an event: "the keyboard covers
+ * over the text box"). The store app knows the keyboard's height; the Home
+ * Screen app knows where its top is, and `100%` is the screen whether or not
+ * Safari shortened it for the keyboard. */
+@media (width < 48rem) {
+  :root[data-native-app][data-keyboard] .sheet-above-keyboard {
+    bottom: var(--keyboard-height, 0px);
+    max-height: calc(100dvh - var(--keyboard-height, 0px) - env(safe-area-inset-top) - 0.5rem);
+  }
+  :root[data-installed-app]:not([data-native-app])[data-keyboard] .sheet-above-keyboard {
+    bottom: calc(100% - var(--keyboard-top, 100%));
+    max-height: calc(var(--keyboard-top, 100dvh) - env(safe-area-inset-top) - 0.5rem);
+  }
+}
 
 /*
  * The circle on Apple's button after a tap (opening-icon.tsx). Its timing is
