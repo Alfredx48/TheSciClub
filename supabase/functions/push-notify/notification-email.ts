@@ -104,6 +104,27 @@ function escapeHtml(text: string): string {
 
 const LINK = 'color:#1a3a6b;text-decoration:underline';
 
+/**
+ * The subject says what is waiting when it is one thing, roundup or not (the
+ * owner, 2026-12-04: "Instead of saying morning round up in the title, say You
+ * have a message from Wojtek in The SCI Club ... If there are multiple
+ * notifications, then say morning round up").
+ */
+export function notificationSubject(due: Pick<DueNotifications, 'which' | 'items'>): string {
+  const [only] = due.items;
+  if (due.items.length === 1 && only) {
+    if (only.kind === 'direct') {
+      const name = named(only.actor) ?? 'a member';
+      const what = only.count > 1 ? `${only.count} messages` : 'a message';
+      return `You have ${what} from ${name} in The SCI Club`;
+    }
+    return notificationLine(only);
+  }
+  return due.which === 'roundup'
+    ? `Your morning roundup: ${due.items.length} things waiting in The SCI Club`
+    : `${due.items.length} new things in The SCI Club`;
+}
+
 export function notificationEmail(due: DueNotifications, site: string): NotificationEmail {
   const base = site.replace(/\/+$/, '');
   const first = due.name?.trim().split(/\s+/)[0] ?? '';
@@ -132,9 +153,7 @@ export function notificationEmail(due: DueNotifications, site: string): Notifica
           ? ' We send at most two of these emails a day; anything after that arrives in your morning roundup.'
           : ''
       }`;
-  const subject = roundup
-    ? `Your morning roundup: ${lines.length === 1 ? (one?.line ?? '') : `${lines.length} things waiting in The SCI Club`}`
-    : (one?.line ?? `${lines.length} new things in The SCI Club`);
+  const subject = notificationSubject(due);
 
   const text = [
     hello,
