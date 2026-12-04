@@ -1,7 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
-import { useLocation, useNavigate, useSearchParams } from 'react-router-dom';
+import { useLocation, useSearchParams } from 'react-router-dom';
 import { useAccount } from '@/lib/account';
-import { INTRO_STEPS, introPending, markIntroDone, markIntroPending } from '@/lib/app-intro';
+import { markIntroPending, markTabSeen, tabTipsDue, tipsFor } from '@/lib/app-intro';
 
 /** How long a step waits for what it circles before showing its words alone. */
 const WAIT_MS = 6000;
@@ -42,49 +42,49 @@ function shownTarget(target: string): HTMLElement | null {
 }
 
 /**
- * The walkthrough for a new member (src/lib/app-intro.ts): each tab in turn,
- * the rest of the screen dimmed and one thing ringed, with Next and Skip.
- * `/home?intro=1` shows it again.
+ * A new member's tips (src/lib/app-intro.ts): the first time they open a tab,
+ * the rest of the screen dimmed and one thing on it ringed, with a line on what
+ * it is for and Got it (Next between Chats' two). `?intro=1` on any tab shows
+ * them all again.
  */
 export function AppIntro() {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
   const { pathname } = useLocation();
   const [searchParams, setSearchParams] = useSearchParams();
-  const navigate = useNavigate();
-  const [step, setStep] = useState<number | null>(null);
+  // The tab whose tips are up, and which of them.
+  const [showing, setShowing] = useState<{ path: string; index: number } | null>(null);
   const [box, setBox] = useState<Box | null>(null);
   const [gaveUp, setGaveUp] = useState(false);
   const next = useRef<HTMLButtonElement>(null);
   const titleId = useId();
   const textId = useId();
 
-  const onHome = pathname === '/home' || pathname === '/home/';
-  const again = onHome && searchParams.get('intro') === '1';
+  const again = searchParams.get('intro') === '1';
 
-  // Starts on Home, after signing up or when asked for again.
+  // Asked for again: every tab's tips wait once more.
   useEffect(() => {
-    if (!memberId || step !== null || !onHome) return;
-    if (again) {
-      markIntroPending(memberId);
-      setSearchParams(
-        (current) => {
-          current.delete('intro');
-          return current;
-        },
-        { replace: true },
-      );
-    }
-    if (introPending(memberId)) setStep(0);
-  }, [memberId, step, onHome, again, setSearchParams]);
+    if (!memberId || !again) return;
+    markIntroPending(memberId);
+    setSearchParams(
+      (current) => {
+        current.delete('intro');
+        return current;
+      },
+      { replace: true },
+    );
+  }, [memberId, again, setSearchParams]);
 
-  const current = step === null ? null : INTRO_STEPS[step];
-
-  // Onto the step's tab.
+  // A tab opened whose tips have not shown yet. Left by the back button
+  // meanwhile: put away, to show the next time it opens.
   useEffect(() => {
-    if (!current) return;
-    if (pathname !== current.path) void navigate(current.path);
-  }, [current, pathname, navigate]);
+    if (!memberId || again) return;
+    if (showing && showing.path !== pathname) setShowing(null);
+    else if (!showing && tabTipsDue(memberId, pathname)) setShowing({ path: pathname, index: 0 });
+  }, [memberId, again, pathname, showing]);
+
+  const tips = showing ? tipsFor(showing.path) : [];
+  const current = showing ? (tips[showing.index] ?? null) : null;
 
   // Finds what it circles once it is drawn, then follows it as the page moves.
   useLayoutEffect(() => {
@@ -95,7 +95,7 @@ export function AppIntro() {
     let scrolled = false;
     const started = performance.now();
     const follow = () => {
-      const element = pathname === current.path ? shownTarget(current.target) : null;
+      const element = shownTarget(current.target);
       if (element) {
         if (!scrolled) {
           element.scrollIntoView({ block: 'center', inline: 'nearest' });
@@ -119,22 +119,21 @@ export function AppIntro() {
     return () => {
       cancelAnimationFrame(frame);
     };
-  }, [current, pathname]);
+  }, [current]);
 
   const ready = current !== null && (box !== null || gaveUp);
-  // Each step takes the focus back: a change of tab hands it to the screen
-  // (App.tsx's main). Next when the last step was moved on by keyboard, so
-  // Enter goes on; else the card itself, with no ring drawn for a tap.
+  // The card takes the focus: Next after a keypress, so Enter goes on; else
+  // the card itself, with no ring drawn for a tap.
   const dialog = useRef<HTMLDivElement>(null);
   const byKeyboard = useRef(false);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: each step takes the focus anew.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: each tip takes the focus anew.
   useEffect(() => {
     if (!ready) return;
     (byKeyboard.current ? next.current : dialog.current)?.focus({ preventScroll: true });
-  }, [ready, step]);
+  }, [ready, showing?.index]);
 
   // The Home Screen banner steps aside meanwhile (install-nudge.tsx).
-  const running = step !== null;
+  const running = current !== null;
   useEffect(() => {
     if (!running) return;
     document.documentElement.dataset.intro = '';
@@ -143,15 +142,15 @@ export function AppIntro() {
     };
   }, [running]);
 
-  if (!current || step === null || !memberId) return null;
+  if (!current || !showing || !memberId) return null;
 
-  const finish = () => {
-    markIntroDone(memberId);
-    setStep(null);
+  const close = () => {
+    markTabSeen(memberId, showing.path);
+    byKeyboard.current = false;
+    setShowing(null);
     setBox(null);
-    void navigate('/home');
   };
-  const last = step === INTRO_STEPS.length - 1;
+  const last = showing.index === tips.length - 1;
 
   // The card below what is ringed when there is room, else above it.
   const viewWidth = window.innerWidth;
@@ -194,7 +193,7 @@ export function AppIntro() {
       aria-labelledby={titleId}
       aria-describedby={textId}
       onKeyDown={(event) => {
-        if (event.key === 'Escape') finish();
+        if (event.key === 'Escape') close();
       }}
       className="fixed inset-0 z-[80] outline-none"
     >
@@ -220,42 +219,31 @@ export function AppIntro() {
           }}
         />
       ) : null}
-      {/* Kept up between steps, see-through while the next one is found (still focusable, where hidden is not), so Next
-          keeps the focus. */}
+      {/* See-through while a tip's target is found, not hidden: it stays
+          focusable, so Next keeps the focus. */}
       <div
         className={`absolute rounded-[16px] border border-line bg-paper p-4 shadow-2xl ${ready ? '' : 'opacity-0'}`}
         style={cardStyle}
       >
         <p id={titleId} className="font-semibold text-[0.78125rem] text-grey">
-          Getting started · {step + 1} of {INTRO_STEPS.length}
+          {tips.length > 1 ? `Tip ${showing.index + 1} of ${tips.length}` : 'Tip'}
         </p>
         <p id={textId} className="mt-1 font-head text-[1rem] text-ink leading-[1.45]">
           {current.text}
         </p>
-        <div className="mt-3 flex items-center justify-between gap-3">
-          {last ? (
-            <span />
-          ) : (
-            <button
-              type="button"
-              onClick={finish}
-              className="min-h-[44px] px-1 font-semibold text-[0.875rem] text-ink2 underline decoration-line underline-offset-2"
-            >
-              Skip
-            </button>
-          )}
+        <div className="mt-3 flex justify-end">
           <button
             ref={next}
             type="button"
             onClick={(event) => {
               // A click by Enter or Space has no pointer, so detail is 0.
               byKeyboard.current = event.detail === 0;
-              if (last) finish();
-              else setStep(step + 1);
+              if (last) close();
+              else setShowing({ path: showing.path, index: showing.index + 1 });
             }}
             className="min-h-[44px] rounded-full bg-action px-5 font-bold text-[0.9375rem] text-white hover:bg-action-hi"
           >
-            {last ? 'Done' : 'Next'}
+            {last ? 'Got it' : 'Next'}
           </button>
         </div>
       </div>

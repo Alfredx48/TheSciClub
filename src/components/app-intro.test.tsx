@@ -1,8 +1,8 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppIntro } from '@/components/app-intro';
-import { introPending, markIntroPending } from '@/lib/app-intro';
+import { markIntroPending } from '@/lib/app-intro';
 
 vi.mock('@/lib/account', () => {
   const member = { status: 'member', userId: 'u1', isAdmin: false, displayName: 'Test' };
@@ -10,19 +10,29 @@ vi.mock('@/lib/account', () => {
 });
 
 function Screens() {
+  const navigate = useNavigate();
   return (
-    <Routes>
-      <Route path="/home" element={<div data-intro="home-ask">Ask</div>} />
-      <Route
-        path="/peers"
-        element={
-          <button type="button" data-intro="peers-map">
-            Map
-          </button>
-        }
-      />
-      <Route path="*" element={null} />
-    </Routes>
+    <>
+      <Routes>
+        <Route path="/home" element={<div data-intro="home-ask">Ask</div>} />
+        <Route
+          path="/chat"
+          element={
+            <>
+              <div data-intro="chat-kinds">Kinds</div>
+              <div data-intro="chat-room">Room</div>
+            </>
+          }
+        />
+        <Route path="*" element={null} />
+      </Routes>
+      <button type="button" onClick={() => void navigate('/chat')}>
+        Open Chats
+      </button>
+      <button type="button" onClick={() => void navigate('/home')}>
+        Open Home
+      </button>
+    </>
   );
 }
 
@@ -46,7 +56,7 @@ afterEach(() => {
 });
 
 describe('AppIntro', () => {
-  it('walks a new member through from Home once, and not again after Skip', async () => {
+  it("shows a new member each tab's tips the first time it opens, and only then", async () => {
     // Nothing for a member who did not just sign up.
     const before = show();
     await act(() => Promise.resolve());
@@ -54,22 +64,24 @@ describe('AppIntro', () => {
     before.unmount();
 
     markIntroPending('u1');
-    // Waits for Home: not on another tab.
-    const elsewhere = show('/peers');
-    await act(() => Promise.resolve());
-    expect(screen.queryByRole('dialog')).toBeNull();
-    elsewhere.unmount();
-
     const first = show();
     expect(await screen.findByText(/Ask a question and get answers/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-    expect(await screen.findByText(/Click the map to see peers/)).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Skip' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
     expect(screen.queryByRole('dialog')).toBeNull();
-    expect(introPending('u1')).toBe(false);
+
+    // Chats has two, one after the other; Home's do not come back.
+    fireEvent.click(screen.getByRole('button', { name: 'Open Chats' }));
+    expect(await screen.findByText(/private discussions/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+    expect(await screen.findByText(/topic-based rooms. You can start/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Got it' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Open Home' }));
+    await act(() => Promise.resolve());
+    expect(screen.queryByRole('dialog')).toBeNull();
     first.unmount();
 
-    show();
+    // Nor after a reload.
+    show('/chat');
     await act(() => Promise.resolve());
     expect(screen.queryByRole('dialog')).toBeNull();
   });

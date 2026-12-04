@@ -1,13 +1,13 @@
 /**
- * The app's walkthrough for a new member (the owner, 2026-12-03): one or two
- * things circled on each of the five tabs, with a line on what it is for. It waits
- * for the member's first visit to Home after signing up, and shows once.
+ * Tips for a new member (the owner, 2026-12-03): the first time they open each
+ * of the five tabs after signing up, one thing on it is circled with a line on
+ * what it is for (two on Chats). Each tab's tips show once.
  *
  * Kept on the device, under the member's id: a member who joins on a phone and
  * later opens the club in a browser is told nothing new there, which is fine.
  */
 
-export interface IntroStep {
+export interface IntroTip {
   /** The tab it shows on. */
   path: string;
   /** `data-intro` on the thing it circles. */
@@ -15,7 +15,7 @@ export interface IntroStep {
   text: string;
 }
 
-export const INTRO_STEPS: readonly IntroStep[] = [
+export const INTRO_TIPS: readonly IntroTip[] = [
   {
     path: '/home',
     target: 'home-ask',
@@ -49,28 +49,48 @@ export const INTRO_STEPS: readonly IntroStep[] = [
 ];
 
 const key = (memberId: string) => `club:intro:${memberId}`;
+const tabKey = (memberId: string, path: string) => `club:intro:${memberId}:${path}`;
 
-/** Signing up finished: the walkthrough waits for Home. */
+/** The tips for one tab, in order; none for any other screen. */
+export function tipsFor(path: string): IntroTip[] {
+  const tab = path.endsWith('/') && path.length > 1 ? path.slice(0, -1) : path;
+  return INTRO_TIPS.filter((tip) => tip.path === tab);
+}
+
+/** Signing up finished (or the tips were asked for again): every tab's tips wait. */
 export function markIntroPending(memberId: string): void {
   try {
     localStorage.setItem(key(memberId), 'pending');
+    for (const tip of INTRO_TIPS) localStorage.removeItem(tabKey(memberId, tip.path));
   } catch {
-    // Private browsing: no walkthrough, which is no harm.
+    // Private browsing: no tips, which is no harm.
   }
 }
 
-export function introPending(memberId: string): boolean {
+/** Whether this tab's tips are still to show. */
+export function tabTipsDue(memberId: string, path: string): boolean {
+  const tips = tipsFor(path);
+  if (tips.length === 0) return false;
   try {
-    return localStorage.getItem(key(memberId)) === 'pending';
+    return (
+      localStorage.getItem(key(memberId)) === 'pending' &&
+      localStorage.getItem(tabKey(memberId, tips[0]?.path ?? path)) === null
+    );
   } catch {
     return false;
   }
 }
 
-/** Finished or skipped: never again on this device. */
-export function markIntroDone(memberId: string): void {
+/** This tab's tips were read: not again, and none at all once every tab's were. */
+export function markTabSeen(memberId: string, path: string): void {
+  const tab = tipsFor(path)[0]?.path;
+  if (!tab) return;
   try {
-    localStorage.setItem(key(memberId), 'done');
+    localStorage.setItem(tabKey(memberId, tab), 'seen');
+    if (INTRO_TIPS.every((tip) => localStorage.getItem(tabKey(memberId, tip.path)) !== null)) {
+      localStorage.setItem(key(memberId), 'done');
+      for (const tip of INTRO_TIPS) localStorage.removeItem(tabKey(memberId, tip.path));
+    }
   } catch {
     // As above.
   }

@@ -78,7 +78,7 @@ export function ViewSwitch({
   view: ListOrMap;
   onChange: (next: ListOrMap) => void;
   className?: string;
-  /** `data-intro` on Map, for the new member's walkthrough (src/lib/app-intro.ts). */
+  /** `data-intro` on Map, for the new member's tips (src/lib/app-intro.ts). */
   intro?: string | undefined;
 }) {
   const option = (value: ListOrMap, label: string, Icon: typeof List) => (

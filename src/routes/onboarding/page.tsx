@@ -921,7 +921,7 @@ export default function OnboardingPage() {
     }
     if (account.userId) {
       forgetOnDevice(account.userId);
-      // Home then walks them through the five tabs (the owner, 2026-12-03).
+      // Each tab then shows its tips the first time it opens (the owner, 2026-12-03).
       markIntroPending(account.userId);
     }
     // No notifications question here (the owner, 2026-10-14): most people
