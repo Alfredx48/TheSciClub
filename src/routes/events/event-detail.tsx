@@ -25,7 +25,6 @@ import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
 import { useSession } from '@/lib/session';
 import { cn } from '@/lib/utils';
-import { PostBody } from '@/routes/chat/post-body';
 import { AttendeeList } from '@/routes/events/attendee-list';
 import { backLabel, backState, backToEvents } from '@/routes/events/back';
 import { CancelledChip } from '@/routes/events/cancelled-chip';
@@ -42,6 +41,7 @@ import { EventGallery } from '@/routes/events/event-gallery';
 import { EventGroupCard } from '@/routes/events/event-group-card';
 import { eventMeetingLink } from '@/routes/events/event-meeting-link';
 import { EventViewsLine } from '@/routes/events/event-views';
+import { EventWords } from '@/routes/events/event-words';
 import { isOnline, isPastEvent } from '@/routes/events/filters';
 import {
   dayHoursLines,
@@ -398,8 +398,10 @@ export default function EventDetailPage() {
                   className="text-[1rem] text-ink leading-[1.55] [&_a]:text-emphasis [&_a]:underline [&_h3]:mt-3.5 [&_h3]:font-extrabold [&_h3]:font-head [&_h3]:text-[1.125rem] [&_li]:ml-5 [&_ol]:mt-2 [&_ol]:list-decimal [&_p]:mt-2.5 [&_p:first-child]:mt-0 [&_ul]:mt-2 [&_ul]:list-disc"
                 />
               ) : (
-                <PostBody
+                <EventWords
                   text={event.description}
+                  photos={event.morePhotos}
+                  title={event.title}
                   className="text-[1rem] text-ink leading-[1.55] [&_a]:text-emphasis [&_a]:underline [&_h3]:mt-3.5 [&_h3]:font-extrabold [&_h3]:font-head [&_h3]:text-[1.125rem] [&_li]:ml-5 [&_ol]:mt-2 [&_ol]:list-decimal [&_p]:mt-2.5 [&_p:first-child]:mt-0 [&_ul]:mt-2 [&_ul]:list-disc"
                 />
               )}
@@ -421,7 +423,11 @@ export default function EventDetailPage() {
           ) : null}
           {/* Below the details, which are read first (the owner, 2026-11-30:
               "push the accessibility box on the events page below the details"). */}
-          <EventAccessDetails details={event.accessDetails} />
+          <EventAccessDetails
+            details={event.accessDetails}
+            photos={event.morePhotos}
+            title={event.title}
+          />
           {account.status === 'member' ? <EventFiles eventId={event.id} /> : null}
 
           {/* Below the details, so they are read first (the owner,

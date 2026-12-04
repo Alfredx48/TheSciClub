@@ -1,7 +1,9 @@
 import { render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { useImperativeHandle } from 'react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type * as RichEditorModule from '@/routes/chat/rich-editor';
 import { choose } from '@/test/combobox';
 import { makeEvent, makeOrganization } from '@/test/factory';
 import type { ClubEvent } from '@/types/domain';
@@ -36,7 +38,34 @@ vi.mock('@/lib/event-audience', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   fetchEventVisibility: () => Promise.resolve({ ok: true, value: null }),
 }));
-vi.mock('@/lib/photos', () => ({ usePhotoUrl: () => null }));
+// jsdom cannot type into TipTap's contenteditable: About it's and Accessibility's editor stands
+// in as a text box with the same label and value (as in topic-page.test.tsx).
+vi.mock('@/routes/chat/rich-editor', async (importOriginal) => ({
+  ...(await importOriginal<typeof RichEditorModule>()),
+  RichEditor: ({
+    value,
+    onChange,
+    label,
+    ref,
+  }: Parameters<typeof RichEditorModule.RichEditor>[0]) => {
+    useImperativeHandle(ref, () => ({
+      focus: () => undefined,
+      format: () => undefined,
+      link: () => undefined,
+      insertPhotos: () => undefined,
+    }));
+    return (
+      <textarea
+        aria-label={label}
+        value={value}
+        onChange={(event) => {
+          onChange(event.target.value);
+        }}
+      />
+    );
+  },
+}));
+vi.mock('@/lib/photos', () => ({ usePhotoUrl: () => null, usePhotoUrls: () => new Map() }));
 vi.mock('@/lib/address-suggestions', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   suggestAddresses: () =>

@@ -1133,14 +1133,18 @@ export async function saveEventCover(
 export interface EventPhoto {
   path: string;
   alt: string;
+  /** In the words, named there as `photo:<id>`, not in the row (20261204210000). */
+  inline?: boolean;
 }
 
 export const MAX_MORE_PHOTOS = 6;
+/** Pictures pasted into an event's words, About it and Accessibility together. */
+export const MAX_INLINE_PHOTOS = 20;
 
 /** One of an event's other pictures on the form: one it has, or one chosen. */
 export type MorePhotoChange =
-  | { kind: 'keep'; path: string; alt: string }
-  | { kind: 'new'; id: string; file: File; alt: string };
+  | { kind: 'keep'; path: string; alt: string; inline?: boolean }
+  | { kind: 'new'; id: string; file: File; alt: string; inline?: boolean };
 
 /**
  * Sets an event's other pictures, the cover's order and rules: upload, point
@@ -1159,19 +1163,21 @@ export async function saveMorePhotos(
   try {
     const photos: EventPhoto[] = [];
     for (const change of changes) {
+      const inline = change.inline ? { inline: true } : {};
       if (change.kind === 'keep') {
-        photos.push({ path: change.path, alt: change.alt });
+        photos.push({ path: change.path, alt: change.alt, ...inline });
         continue;
       }
       const { blob, ext } = await preparePhoto(change.file, COVER_EDGE, '#ffffff');
-      const path = `events/${eventId}/${crypto.randomUUID()}.${ext}`;
+      // Named by the id the words already use for it (lib/event-inline-photos.ts).
+      const path = `events/${eventId}/${change.id}.${ext}`;
       const upload = await storage.upload(path, blob, { upsert: false, contentType: blob.type });
       if (upload.error) {
         await undo();
         return { ok: false, error: describeError(upload.error, COVER_REFUSAL) };
       }
       uploaded.push(path);
-      photos.push({ path, alt: change.alt });
+      photos.push({ path, alt: change.alt, ...inline });
     }
     const { data, error } = (await getSupabase().rpc('set_event_more_photos', {
       event: eventId,

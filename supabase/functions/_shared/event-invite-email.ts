@@ -194,7 +194,13 @@ export function timeLine(
 
 /** At most DESCRIPTION_MAX characters, cut at a word, with an ellipsis when cut. */
 export function shortDescription(text: string | null): string | null {
-  const clean = filled(text?.replace(/\r\n/g, '\n').replace(/\n{3,}/g, '\n\n'));
+  // A picture put in the words (`![Photo](photo:<id>)`, 20261204210000) is not drawn here.
+  const clean = filled(
+    text
+      ?.replace(/\r\n/g, '\n')
+      .replace(/^[ \t]*!\[[^\]\n]*\]\([^)\s]+\)[ \t]*$/gm, '')
+      .replace(/\n{3,}/g, '\n\n'),
+  );
   if (!clean) return null;
   if (clean.length <= DESCRIPTION_MAX) return clean;
   const cut = clean.slice(0, DESCRIPTION_MAX);

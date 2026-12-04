@@ -13,6 +13,7 @@ import { CancelledChip } from '@/routes/events/cancelled-chip';
 import { EventAccessDetails } from '@/routes/events/event-access-details';
 import { EventGallery } from '@/routes/events/event-gallery';
 import { eventMeetingLink } from '@/routes/events/event-meeting-link';
+import { EventWords } from '@/routes/events/event-words';
 import { longWhen, siteName, timeRange } from '@/routes/events/format';
 import { MeetingLinkButton } from '@/routes/events/meeting-link-button';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
@@ -21,6 +22,8 @@ import { Place } from '@/routes/events/place-link';
 import { EventDescription, safeHref } from '@/routes/events/rich-text';
 import { InviteAccept } from '@/routes/public-event/invite-accept';
 
+const PUBLIC_DETAILS =
+  'text-[1rem] text-ink leading-[1.55] [overflow-wrap:anywhere] [&_a]:text-emphasis [&_a]:underline [&_h3]:mt-3.5 [&_h3]:font-extrabold [&_h3]:font-head [&_h3]:text-[1.125rem] [&_li]:ml-5 [&_ol]:mt-2 [&_ol]:list-decimal [&_p]:mt-2.5 [&_p:first-child]:mt-0 [&_ul]:mt-2 [&_ul]:list-disc';
 /**
  * An event's page, for anybody with the link (the owner, 2026-10-22;
  * public_event, 20261022180000; every event since 20261029110000).
@@ -243,12 +246,22 @@ export default function PublicEventPage() {
               <h2 className="mb-2 font-extrabold font-head text-[0.75rem] text-gold-ink uppercase tracking-[0.13em]">
                 Details
               </h2>
-              <EventDescription
-                html={event.descriptionHtml}
-                text={event.description}
-                // Links as on the members' page: underlined, so they read as links.
-                className="text-[1rem] text-ink leading-[1.55] [overflow-wrap:anywhere] [&_a]:text-emphasis [&_a]:underline [&_h3]:mt-3.5 [&_h3]:font-extrabold [&_h3]:font-head [&_h3]:text-[1.125rem] [&_li]:ml-5 [&_ol]:mt-2 [&_ol]:list-decimal [&_p]:mt-2.5 [&_p:first-child]:mt-0 [&_ul]:mt-2 [&_ul]:list-disc"
-              />
+              {/* An imported event keeps its own HTML; one written here, its pictures too. */}
+              {event.descriptionHtml.trim() ? (
+                <EventDescription
+                  html={event.descriptionHtml}
+                  text={event.description}
+                  // Links as on the members' page: underlined, so they read as links.
+                  className={PUBLIC_DETAILS}
+                />
+              ) : (
+                <EventWords
+                  text={event.description}
+                  photos={event.morePhotos}
+                  title={event.title}
+                  className={PUBLIC_DETAILS}
+                />
+              )}
               {moreHref && moreHref !== registerHref ? (
                 <a
                   href={moreHref}
@@ -273,7 +286,11 @@ export default function PublicEventPage() {
             </a>
           ) : null}
 
-          <EventAccessDetails details={event.accessDetails} />
+          <EventAccessDetails
+            details={event.accessDetails}
+            photos={event.morePhotos}
+            title={event.title}
+          />
 
           {/* Below the details, so they are read first, as on the members' page. */}
           {cancelled ? (

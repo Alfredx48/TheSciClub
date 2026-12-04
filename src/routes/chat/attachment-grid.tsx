@@ -1,6 +1,6 @@
 import { useContext, useRef, useState } from 'react';
 import { PhotoViewer } from '@/components/photo-viewer';
-import { useSmallCopies } from '@/lib/chat/attachments';
+import { type SignedBucket, useSmallCopies } from '@/lib/chat/attachments';
 import { debugMediaLoaded, debugMediaShown } from '@/lib/debug-log';
 import { useNearScreen } from '@/lib/near-screen';
 import { LocalPhotos } from '@/routes/chat/local-photos';
@@ -29,6 +29,7 @@ export function AttachmentGrid({
   onOpen,
   openLabel,
   eager,
+  bucket,
 }: {
   paths: readonly string[];
   from: string;
@@ -43,12 +44,17 @@ export function AttachmentGrid({
    * otherwise as the browser's lazy loading finds them.
    */
   eager?: 'first' | 'near' | undefined;
+  /** An event's pictures are in the photos bucket; a post's in the chat's. */
+  bucket?: SignedBucket;
 }) {
   const [grid, near] = useNearScreen();
   const loadNow = eager === 'first' || (eager === 'near' && near);
   // Tiles draw the small copy; the viewer opens the photograph.
   const local = useContext(LocalPhotos);
-  const stored = useSmallCopies(paths.filter((path) => !path.startsWith('local:')));
+  const stored = useSmallCopies(
+    paths.filter((path) => !path.startsWith('local:')),
+    bucket,
+  );
   const small = new Map(stored.small);
   for (const path of paths) {
     const url = path.startsWith('local:') ? local(path) : undefined;

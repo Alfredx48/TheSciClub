@@ -1,5 +1,6 @@
 import { type MouseEvent, useContext } from 'react';
 import { useNavigate } from 'react-router-dom';
+import type { SignedBucket } from '@/lib/chat/attachments';
 import { markdownToHtml, splitPhotos } from '@/lib/markdown';
 import { useMentionedMembers } from '@/lib/mentions';
 import { useOrganizations } from '@/lib/organizations';
@@ -29,11 +30,20 @@ export function PostBody({
   photos = [],
   from = '',
   eager,
+  photoPath,
+  bucket,
 }: {
   text: string;
   className?: string;
   /** The post's attachments: the only photographs its words may show. */
   photos?: readonly string[];
+  /**
+   * The stored path a line in the words names, where the words name a picture by something
+   * else: an event's `photo:<id>` (lib/event-inline-photos.ts). It must still be one of `photos`.
+   */
+  photoPath?: (named: string) => string | undefined;
+  /** Where `photos` are kept: the chat's own, or an event's (the photos bucket). */
+  bucket?: SignedBucket;
   /** Whose post, for a photograph's description. */
   from?: string;
   /** Its photographs load at once: one of the topic's first (AttachmentGrid). */
@@ -87,8 +97,12 @@ export function PostBody({
   for (const piece of pieces) {
     const last = runs.at(-1);
     if (piece.kind === 'words') runs.push(piece);
-    else if (last?.kind === 'photos') last.paths.push(piece.path);
-    else runs.push({ kind: 'photos', paths: [piece.path] });
+    else {
+      const named = piece.path.startsWith('local:') ? undefined : photoPath?.(piece.path);
+      const path = named ?? piece.path;
+      if (last?.kind === 'photos') last.paths.push(path);
+      else runs.push({ kind: 'photos', paths: [path] });
+    }
   }
 
   return (
@@ -112,7 +126,12 @@ export function PostBody({
         return shown.length > 0 ? (
           // biome-ignore lint/suspicious/noArrayIndexKey: see above.
           <div key={index} className="[&>div]:mt-0">
-            <AttachmentGrid paths={shown} from={from} eager={eager} />
+            <AttachmentGrid
+              paths={shown}
+              from={from}
+              eager={eager}
+              {...(bucket ? { bucket } : {})}
+            />
           </div>
         ) : null;
       })}

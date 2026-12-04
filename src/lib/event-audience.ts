@@ -274,7 +274,7 @@ export interface PublicEvent {
   url: string | null;
   registrationUrl: string | null;
   photoPath: string | null;
-  morePhotos?: { path: string; alt: string }[];
+  morePhotos?: { path: string; alt: string; inline?: boolean }[];
   photoAlt: string | null;
   organization: { id: string; name: string; shortCode: string; logoPath: string | null } | null;
 }
@@ -299,7 +299,7 @@ export interface PublicEventRow {
   registration_url: string | null;
   photo_path: string | null;
   photo_alt: string | null;
-  more_photos?: { path: string; alt: string }[] | null;
+  more_photos?: { path: string; alt: string; inline?: boolean }[] | null;
   organization_id: string | null;
   organization_name: string | null;
   organization_short_code: string | null;

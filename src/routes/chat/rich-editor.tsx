@@ -291,6 +291,28 @@ function insertPhotoNodes(at: number, paths: string[], editor: Editor | null) {
       paths.map((path) => ({ type: 'image', attrs: { path } })),
     )
     .run();
+  // The caret goes on the line after the last one, so what is typed next follows it: left on the
+  // picture, the next key replaced it (found 2026-12-04). A line is made when nothing follows.
+  const last = paths.at(-1);
+  let after = -1;
+  editor.state.doc.descendants((node, pos) => {
+    if (node.type.name === 'image' && node.attrs.path === last) after = pos + node.nodeSize;
+    return after < 0;
+  });
+  if (after < 0) return;
+  const next = editor.state.doc.resolve(after).nodeAfter;
+  if (next?.isTextblock) {
+    editor
+      .chain()
+      .setTextSelection(after + 1)
+      .run();
+  } else {
+    editor
+      .chain()
+      .insertContentAt(after, { type: 'paragraph' })
+      .setTextSelection(after + 1)
+      .run();
+  }
 }
 
 /**
@@ -328,8 +350,10 @@ const Photo = Image.extend({
 function PhotoView({ node, selected, deleteNode, editor }: ReactNodeViewProps) {
   const path = typeof node.attrs.path === 'string' ? node.attrs.path : '';
   const local = useContext(LocalPhotos);
-  const stored = useSmallCopies(path && !path.startsWith('local:') ? [path] : []);
-  const url = path.startsWith('local:') ? local(path) : stored.small.get(path);
+  // "local:…" and an event's "photo:…" are named by the form, which draws them (LocalPhotos).
+  const named = path.includes(':');
+  const stored = useSmallCopies(path && !named ? [path] : []);
+  const url = named ? local(path) : stored.small.get(path);
   return (
     <NodeViewWrapper
       className={`relative aspect-square w-full rounded-[10px] ${selected ? 'outline-2 outline-emphasis outline-offset-2' : ''}`}

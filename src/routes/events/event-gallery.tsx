@@ -21,7 +21,11 @@ export function EventGallery({
   more?: readonly EventPhoto[] | undefined;
   className?: string | undefined;
 }) {
-  const pictures: EventPhoto[] = [...(path ? [{ path, alt: alt ?? '' }] : []), ...more];
+  // A picture in the words is drawn there, not in the row (20261204210000).
+  const pictures: EventPhoto[] = [
+    ...(path ? [{ path, alt: alt ?? '' }] : []),
+    ...more.filter((picture) => !picture.inline),
+  ];
   const [chosen, setChosen] = useState(0);
   const urls = useAttachmentUrls(
     pictures.map((picture) => picture.path),
