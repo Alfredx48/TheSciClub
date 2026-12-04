@@ -39,6 +39,8 @@ export function DescriptionEditor({
   onPaste,
   mentions = false,
   countFrom,
+  describedBy,
+  rows = 7,
 }: {
   id: string;
   value: string;
@@ -52,6 +54,9 @@ export function DescriptionEditor({
   mentions?: boolean;
   /** Say how many characters are left only once it is this few. Always, without it. */
   countFrom?: number;
+  /** A hint of the form's own, read before the editor's (Accessibility's, by format). */
+  describedBy?: string;
+  rows?: number;
 }) {
   const box = useRef<HTMLTextAreaElement | null>(null);
   const linkField = useRef<HTMLInputElement | null>(null);
@@ -237,7 +242,7 @@ export function DescriptionEditor({
         id={id}
         ref={box}
         value={value}
-        rows={7}
+        rows={rows}
         maxLength={maxLength}
         onChange={(e) => {
           onChange(e.target.value);
@@ -255,7 +260,7 @@ export function DescriptionEditor({
         onKeyDown={(e) => {
           mention.onKeyDown(e);
         }}
-        aria-describedby={`${id}-hint`}
+        aria-describedby={describedBy ? `${describedBy} ${id}-hint` : `${id}-hint`}
         placeholder={placeholder}
         className="w-full rounded-b-[12px] border-[1.6px] border-line bg-paper px-3.5 py-2.5 text-[0.9375rem] text-ink leading-[1.5] outline-none focus:border-emphasis"
       />
