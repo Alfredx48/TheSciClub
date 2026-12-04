@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { RequireMember } from '@/components/require-member';
 import { useAccount } from '@/lib/account';
 import { useOwnMember } from '@/lib/members';
+import { OWN_ROW_FRESH_MS, ownRowChanged } from '@/lib/own-row';
 import { loadDetails, saveDetails } from '@/routes/profile/details-api';
 import { hasPhoto, loadAnswers } from '@/routes/profile/profile-api';
 
@@ -101,13 +102,14 @@ function renderClub() {
 }
 
 beforeEach(() => {
+  ownRowChanged();
   db.row = { id: 'me', status: 'active', display_name: 'Dana', state: 'CA' };
   db.reads = [];
   db.writes = 0;
 });
 
 describe("the member's own row", () => {
-  it('is read once per screen, by the door, not by each part of it', async () => {
+  it('is reused across route changes while fresh, not re-read on every screen', async () => {
     renderClub();
     await screen.findByText('Shown for Dana');
     // Was 5: the door, useOwnMember, the answers, the details, the photo.
@@ -115,16 +117,23 @@ describe("the member's own row", () => {
     fireEvent.click(screen.getByRole('button', { name: 'Next' }));
     await settle();
     await screen.findByText('Shown for Dana');
-    // Was 10 after two screens.
-    expect(db.reads).toHaveLength(2);
+    // Reused within OWN_ROW_FRESH_MS across route changes.
+    expect(db.reads).toHaveLength(1);
   });
 
-  it('still shows a pause on the very next screen', async () => {
-    renderClub();
-    await screen.findByText('Shown for Dana');
-    db.row = { ...db.row, status: 'suspended' };
-    fireEvent.click(screen.getByRole('button', { name: 'Next' }));
-    await screen.findByText('Your membership is paused');
+  it('re-reads once stale and shows a pause on the next screen', async () => {
+    const start = Date.now();
+    const now = vi.spyOn(Date, 'now').mockReturnValue(start);
+    try {
+      renderClub();
+      await screen.findByText('Shown for Dana');
+      db.row = { ...db.row, status: 'suspended' };
+      now.mockReturnValue(start + OWN_ROW_FRESH_MS + 1);
+      fireEvent.click(screen.getByRole('button', { name: 'Next' }));
+      await screen.findByText('Your membership is paused');
+    } finally {
+      now.mockRestore();
+    }
   });
 
   it('is read again after the member saves their own details', async () => {

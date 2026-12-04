@@ -250,4 +250,17 @@ describe('one badge request', () => {
     expect(db.calls).toHaveLength(2);
     expect(result.current).toEqual({ chat: 0, bell: 1, loaded: true, me: 1 });
   });
+
+  it('adds jitter when asked so a group burst does not recount in the same millisecond', async () => {
+    renderHook(useEveryBadge);
+    await wait(0);
+    await wait(10_000);
+    act(() => {
+      badgesChanged(1200);
+    });
+    await wait(2199);
+    expect(db.calls).toHaveLength(1);
+    await wait(1);
+    expect(db.calls).toHaveLength(2);
+  });
 });

@@ -51,6 +51,12 @@ export interface ReactionsState {
   unread?: ReadonlySet<string>;
 }
 
+export interface PreloadedReactions {
+  status: 'idle' | 'pending' | 'ready' | 'fallback';
+  key?: string | undefined;
+  rows?: readonly ReactionRow[] | undefined;
+}
+
 /** One read/subscription per screen, shared by all its posts or messages.
  * Each target is read once; a longer list reads only the new ones, and a live
  * change updates just its row. Writes are serialized per target and counts
@@ -61,7 +67,15 @@ export function useReactions(
   memberId: string | null,
   /** Off for Home, which reads once and does not follow the club live. `within`
    * is the conversation or topic on screen: only its reactions are heard. */
-  { live = true, within }: { live?: boolean; within?: string | undefined } = {},
+  {
+    live = true,
+    within,
+    preloaded,
+  }: {
+    live?: boolean;
+    within?: string | undefined;
+    preloaded?: PreloadedReactions | undefined;
+  } = {},
 ): ReactionsState {
   const key = [...new Set(ids)].sort().join(',');
   const wanted = useMemo(() => (key ? key.split(',') : []), [key]);
@@ -154,6 +168,10 @@ export function useReactions(
     [memberId, scope, table],
   );
 
+  const preloadStatus = preloaded?.status;
+  const preloadKey = preloaded?.key;
+  const preloadRows = preloaded?.rows;
+
   // Only targets not yet read; a new scope drops everything first.
   useEffect(() => {
     if (asked.current.scope !== scope) {
@@ -165,8 +183,29 @@ export function useReactions(
       setError(null);
     }
     catchUp.current = false;
+    if (preloadStatus === 'pending') return;
+    if (preloadStatus === 'ready' && preloadKey === key && preloadRows && memberId) {
+      const missing = wanted.filter((t) => !asked.current.ids.has(t));
+      if (missing.length === 0) return;
+      for (const target of missing) asked.current.ids.add(target);
+      setError(null);
+      setStore((old) => {
+        if (old.scope !== scope) return old;
+        const next = new Map(old.byTarget);
+        for (const target of missing) {
+          if ((written.current.get(target) ?? 0) === 0) next.set(target, []);
+        }
+        for (const row of preloadRows) {
+          if ((written.current.get(row.target_id) ?? 0) === 0) {
+            next.get(row.target_id)?.push(row);
+          }
+        }
+        return { scope, byTarget: next };
+      });
+      return;
+    }
     void read(wanted.filter((t) => !asked.current.ids.has(t)));
-  }, [scope, wanted, read]);
+  }, [scope, wanted, read, key, memberId, preloadStatus, preloadKey, preloadRows]);
 
   useEffect(
     () => () => {

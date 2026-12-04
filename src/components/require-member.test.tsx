@@ -178,6 +178,11 @@ describe('RequireMember', () => {
     expect(mounts).toBe(2);
     expect(forgotten.urls).toHaveBeenCalledTimes(1);
     expect(forgotten.reads).toHaveBeenCalledTimes(1);
+
+    account.current = { status: 'suspended', userId: 'u2', isAdmin: false, displayName: 'Other' };
+    rerender(tree());
+    expect(forgotten.urls).toHaveBeenCalledTimes(2);
+    expect(forgotten.reads).toHaveBeenCalledTimes(2);
   });
 
   it('forgets what was signed and read when the member signs out', () => {

@@ -109,8 +109,8 @@ function renderTab() {
   };
 }
 
-/** Kept five minutes by their own cache, not by the tab. */
-const ELSEWHERE = new Set(['tags', 'data_feeds']);
+/** Kept 10–15 minutes by their own caches, not by the 60 s tab cache. */
+const ELSEWHERE = new Set(['tags', 'data_feeds', 'rpc:visible_events', 'chat_rooms']);
 
 async function readsAgain(tab: ReturnType<typeof renderTab>, first: string[]) {
   await tab.showAgain();
@@ -177,6 +177,7 @@ describe('what counts as a write', () => {
     expect(isWrite('GET', at('/rest/v1/chat_rooms'))).toBe(false);
     expect(isWrite('HEAD', at('/rest/v1/chat_rooms'))).toBe(false);
     expect(isWrite('POST', at('/rest/v1/rpc/chat_my_threads'))).toBe(false);
+    expect(isWrite('POST', at('/rest/v1/rpc/chat_post_home_meta'))).toBe(false);
     expect(isWrite('POST', at('/rest/v1/rpc/chat_post_scores'))).toBe(false);
     expect(isWrite('POST', at('/rest/v1/rpc/home_feed'))).toBe(false);
     // Notes this device's kind on opening; no tab shows it (2026-11-23).

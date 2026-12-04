@@ -86,11 +86,13 @@ export function useKeptRead() {
 /** Asked of the server that change nothing a tab shows. */
 const QUIET_RPCS = new Set([
   'chat_mark_posts_seen',
+  'chat_post_home_meta',
   'chat_post_scores',
   'home_feed',
   'home_topics_ranked',
   'home_topics_shown',
   'log_page_speed',
+  'visible_events',
   'note_device',
   'note_my_push_device',
   'record_sign_in',

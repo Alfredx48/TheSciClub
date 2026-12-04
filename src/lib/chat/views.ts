@@ -14,6 +14,12 @@ export function announcePostViewsChanged() {
 /** How long a topic waits for its visit to be counted before reading anyway. */
 export const VISIT_WAIT_MS = 3000;
 
+export interface PreloadedPostViews {
+  status: 'idle' | 'pending' | 'ready' | 'fallback';
+  key?: string | undefined;
+  rows?: readonly { post_id: string; view_count: number | string }[] | undefined;
+}
+
 /**
  * Counts only: private reader identities never leave the database.
  * `afterVisit` (a topic): the first read waits for this visit's read-through
@@ -22,7 +28,10 @@ export const VISIT_WAIT_MS = 3000;
  */
 export function usePostViews(
   postIds: readonly string[],
-  { afterVisit = false }: { afterVisit?: boolean } = {},
+  {
+    afterVisit = false,
+    preloaded,
+  }: { afterVisit?: boolean; preloaded?: PreloadedPostViews | undefined } = {},
 ) {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
@@ -70,12 +79,25 @@ export function usePostViews(
     };
   }, []);
 
+  const preloadStatus = preloaded?.status;
+  const preloadKey = preloaded?.key;
+  const preloadRows = preloaded?.rows;
+
   useEffect(() => {
     if (attempt < 0) return;
     const controller = new AbortController();
     if (!memberId || !key) {
       shown.current = null;
       setState({ byPost: new Map(), loading: false });
+      return;
+    }
+    if (attempt === 0 && preloadStatus === 'pending') return;
+    if (attempt === 0 && preloadStatus === 'ready' && preloadKey === key && preloadRows) {
+      shown.current = key;
+      setState({
+        byPost: new Map(preloadRows.map((row) => [row.post_id, Number(row.view_count)])),
+        loading: false,
+      });
       return;
     }
     const again = shown.current === key;
@@ -122,7 +144,7 @@ export function usePostViews(
     return () => {
       controller.abort();
     };
-  }, [memberId, key, attempt, visited, kept]);
+  }, [memberId, key, attempt, visited, kept, preloadStatus, preloadKey, preloadRows]);
 
   return state;
 }

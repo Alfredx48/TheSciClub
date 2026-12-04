@@ -20,7 +20,7 @@
  * SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
 
-import { keep, type LogRow } from './shape.ts';
+import { keep, type LogRow, shouldStore } from './shape.ts';
 
 declare const Deno: {
   env: { get(name: string): string | undefined };
@@ -50,7 +50,8 @@ select id, timestamp,
        log_attributes['request.headers.user_agent'] as agent,
        log_attributes['request.cf.colo'] as colo
   from logs
- where source = 'edge_logs'${after ? `\n   and timestamp >= parseDateTime64BestEffort('${after.replace(/[^0-9T:.\-Z ]/g, '')}', 6)` : ''}
+ where source = 'edge_logs'
+   and coalesce(log_attributes['request.method'], '') != 'OPTIONS'${after ? `\n   and timestamp >= parseDateTime64BestEffort('${after.replace(/[^0-9T:.\-Z ]/g, '')}', 6)` : ''}
  order by timestamp, id
  limit ${PAGE}`;
 }
@@ -111,11 +112,12 @@ Deno.serve(async (request) => {
     const fresh = body.result.filter((row) => !seen.has(row.id));
     for (const row of fresh) seen.add(row.id);
     read += fresh.length;
-    if (fresh.length > 0) {
+    const kept = fresh.map(keep).filter(shouldStore);
+    if (kept.length > 0) {
       const stored = await fetch(`${SUPABASE_URL}/rest/v1/rpc/store_request_logs`, {
         method: 'POST',
         headers,
-        body: JSON.stringify({ p_secret: secret, p_rows: fresh.map(keep) }),
+        body: JSON.stringify({ p_secret: secret, p_rows: kept }),
       });
       if (!stored.ok) {
         if (stored.status === 401 || stored.status === 403)

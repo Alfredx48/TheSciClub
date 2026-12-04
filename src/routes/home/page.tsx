@@ -6,6 +6,7 @@ import { FilterButton } from '@/components/filter-button';
 import { LoadingCards } from '@/components/loading-cards';
 import { NotificationBell, useWideLayout } from '@/components/notification-bell';
 import { useChatAuthors } from '@/lib/chat/authors';
+import { useHomePostMeta } from '@/lib/chat/home-meta';
 import { usePostLikes, voteFor } from '@/lib/chat/likes';
 import { useReactions } from '@/lib/chat/reactions';
 import { useChatRooms } from '@/lib/chat/rooms';
@@ -131,9 +132,28 @@ export default function HomePage() {
     () => topics.flatMap((topic) => (topic.opening ? [topic.opening.id] : [])),
     [topics],
   );
-  const reactions = useReactions('post', openingPostIds, memberId, { live: false });
-  const likes = usePostLikes(openingPostIds);
-  const views = usePostViews(openingPostIds);
+  const homeMeta = useHomePostMeta(openingPostIds);
+  const reactions = useReactions('post', openingPostIds, memberId, {
+    live: false,
+    preloaded: {
+      status: homeMeta.status,
+      key: homeMeta.data?.key,
+      rows: homeMeta.data?.reactions,
+    },
+  });
+  const likes = usePostLikes(openingPostIds, {
+    status: homeMeta.status,
+    key: homeMeta.data?.key,
+    likes: homeMeta.data?.likes,
+    scores: homeMeta.data?.scores,
+  });
+  const views = usePostViews(openingPostIds, {
+    preloaded: {
+      status: homeMeta.status,
+      key: homeMeta.data?.key,
+      rows: homeMeta.data?.views,
+    },
+  });
 
   const settled = !(topicRead.loading || (topicRead.rooms === undefined && rooms.loading));
   const failure = topicRead.error ?? rooms.error;

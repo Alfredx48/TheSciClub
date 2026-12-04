@@ -1,6 +1,7 @@
 import { renderHook } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { useRealtimeRows } from '@/lib/chat/realtime';
+import { HIDDEN_CLOSE_MS, useRealtimeRows } from '@/lib/chat/realtime';
+import { resetPageReturnForTest } from '@/lib/page-return';
 
 /**
  * What can and cannot be proved here.
@@ -71,6 +72,7 @@ vi.mock('@/lib/supabase', () => ({
 beforeEach(() => {
   bus.channels = [];
   bus.removed = [];
+  resetPageReturnForTest();
 });
 
 const only = () => {
@@ -258,5 +260,44 @@ describe('useRealtimeRows', () => {
     only().status('SUBSCRIBED');
     expect(stale).not.toHaveBeenCalled();
     expect(fresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('closes the channel after HIDDEN_CLOSE_MS hidden, and does one catch-up on return', () => {
+    vi.useFakeTimers();
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    try {
+      const onChange = vi.fn();
+      renderHook(() => {
+        useRealtimeRows({ table: 'chat_messages', onChange });
+      });
+      only().status('SUBSCRIBED');
+      expect(onChange).toHaveBeenCalledTimes(1);
+
+      visibility.mockReturnValue('hidden');
+      document.dispatchEvent(new Event('visibilitychange'));
+      vi.advanceTimersByTime(HIDDEN_CLOSE_MS - 1);
+      expect(bus.removed).toHaveLength(0);
+
+      vi.advanceTimersByTime(1);
+      expect(bus.removed).toEqual([only().topic]);
+
+      // Returning reopens a new channel and catches up once (not twice on SUBSCRIBED).
+      visibility.mockReturnValue('visible');
+      document.dispatchEvent(new Event('visibilitychange'));
+      window.dispatchEvent(new Event('focus'));
+      expect(bus.channels).toHaveLength(2);
+      expect(onChange).toHaveBeenCalledTimes(2);
+
+      bus.channels[1]?.status('SUBSCRIBED');
+      expect(onChange).toHaveBeenCalledTimes(2);
+
+      // A later socket drop and reconnect still catches up.
+      bus.channels[1]?.status('CLOSED');
+      bus.channels[1]?.status('SUBSCRIBED');
+      expect(onChange).toHaveBeenCalledTimes(3);
+    } finally {
+      visibility.mockRestore();
+      vi.useRealTimers();
+    }
   });
 });

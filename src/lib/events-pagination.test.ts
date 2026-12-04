@@ -3,6 +3,7 @@ import { Activity, createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { useAttendeesByEvent, useEvents } from '@/lib/events';
 import { keptReadsStale } from '@/lib/kept-reads';
+import { calendarChanged } from '@/lib/shared-reads';
 import { pagedDatabase } from '@/test/paged-database';
 
 const state = vi.hoisted(() => {
@@ -128,8 +129,9 @@ describe('a kept tab showing again', () => {
     seen.length = 0;
     tab.mode = 'hidden';
     rerender();
-    // Another screen was open meanwhile, so the tab reads again (lib/kept-reads.ts).
+    // Another screen was open meanwhile (or a calendar write invalidated the 10-min event cache).
     keptReadsStale();
+    calendarChanged();
     tab.mode = 'visible';
     rerender();
     await waitFor(() => {

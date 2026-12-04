@@ -98,6 +98,30 @@ async function load() {
 export const BADGE_MS = 5000;
 /** A change waits this long, so its echoes (the read it caused) ask once. */
 export const SETTLE_MS = 1000;
+/** Spread Realtime-triggered recounts so a group message does not hit Postgres in one millisecond. */
+export const BADGE_JITTER_MS = 1500;
+
+export type NotificationRowListener = (
+  row: Record<string, unknown>,
+  event: 'INSERT' | 'UPDATE',
+) => void;
+const notificationRowListeners = new Set<NotificationRowListener>();
+
+/** Hear rows from the shell's notifications subscription without opening a second one. */
+export function onNotificationRow(listener: NotificationRowListener): () => void {
+  notificationRowListeners.add(listener);
+  return () => {
+    notificationRowListeners.delete(listener);
+  };
+}
+
+function notifyNotificationRow(row: Record<string, unknown>, event: 'INSERT' | 'UPDATE'): void {
+  for (const listener of notificationRowListeners) listener(row, event);
+}
+
+function realtimeJitter(): number {
+  return Math.floor(Math.random() * BADGE_JITTER_MS);
+}
 
 let timer: ReturnType<typeof setTimeout> | null = null;
 let lastRun = Number.NEGATIVE_INFINITY;
@@ -113,9 +137,10 @@ function run() {
 }
 
 /** Recount every badge: once per BADGE_MS, the last change always counted. */
-export function badgesChanged(): void {
+export function badgesChanged(jitterMs = 0): void {
   if (timer || mounted === 0 || pageHidden() || !reader.key) return;
-  timer = setTimeout(run, Math.max(SETTLE_MS, lastRun + BADGE_MS - Date.now()));
+  const extra = Number.isFinite(jitterMs) && jitterMs > 0 ? jitterMs : 0;
+  timer = setTimeout(run, Math.max(SETTLE_MS, lastRun + BADGE_MS - Date.now()) + extra);
 }
 
 /** A read of this member's own is under way: the recount waits for it. */
@@ -154,10 +179,16 @@ function onReturn(held: boolean) {
 let stopHearing: (() => void) | null = null;
 let stopReturn: (() => void) | null = null;
 
+const onNotificationsEvent = () => {
+  badgesChanged();
+};
+
 function start() {
   // A read in another tab (src/lib/read-elsewhere.ts).
-  stopHearing = onReadElsewhere(badgesChanged);
-  window.addEventListener(NOTIFICATIONS_CHANGED, badgesChanged);
+  stopHearing = onReadElsewhere(() => {
+    badgesChanged();
+  });
+  window.addEventListener(NOTIFICATIONS_CHANGED, onNotificationsEvent);
   stopReturn = onReturnSettled(onReturn);
   // At once on opening; hidden, on the return.
   if (!pageHidden()) {
@@ -167,7 +198,7 @@ function start() {
 }
 
 function stop() {
-  window.removeEventListener(NOTIFICATIONS_CHANGED, badgesChanged);
+  window.removeEventListener(NOTIFICATIONS_CHANGED, onNotificationsEvent);
   stopHearing?.();
   stopHearing = null;
   stopReturn?.();
@@ -232,18 +263,28 @@ export function useBadgeRealtime(): void {
   const readerId =
     account.status === 'member' || account.status === 'suspended' ? account.userId : null;
 
+  const onRealtimeChange = () => {
+    badgesChanged(realtimeJitter());
+  };
+
   useRealtimeRows({
     table: 'notifications',
     filter: memberId ? `member_id=eq.${memberId}` : undefined,
-    onChange: badgesChanged,
-    // The return's own recount covers it.
+    onChange: onRealtimeChange,
+    onRow: (row, event) => {
+      notifyNotificationRow(row, event);
+      onRealtimeChange();
+    },
+    // Opening's start() and the return's own recount already cover these.
+    onFirstSubscribe: ignore,
     onReturn: ignore,
     enabled: Boolean(memberId),
   });
   useRealtimeRows({
     table: 'chat_thread_members',
     filter: readerId ? `member_id=eq.${readerId}` : undefined,
-    onChange: badgesChanged,
+    onChange: onRealtimeChange,
+    onFirstSubscribe: ignore,
     onReturn: ignore,
     enabled: Boolean(readerId),
   });
@@ -260,6 +301,7 @@ export function resetBadgesForTest(): void {
   reader = { key: null, notifications: false };
   generation += 1;
   subscribers.clear();
+  notificationRowListeners.clear();
   stopHearing?.();
   stopHearing = null;
   mounted = 0;

@@ -113,6 +113,14 @@ export function useAccount(): Account {
 
 const GUARD_COLUMNS = ['id', 'is_admin', 'display_name', 'status'];
 
+const recheckListeners = new Set<() => void>();
+
+/** Force RequireMember / useOwnAccount to re-read the own member row right away. */
+export function recheckOwnAccount(): void {
+  ownRowChanged();
+  for (const listener of recheckListeners) listener();
+}
+
 function same(a: Account, b: Account): boolean {
   return (
     a.status === b.status &&
@@ -160,9 +168,17 @@ export function useOwnAccount({
   // A good answer is in hand, so a failed refresh need not replace it.
   const known = useRef(false);
   const [attempt, setAttempt] = useState(0);
-  // When this screen was asked for: the door's read must be no older.
-  const [opened, setOpened] = useState(() => ({ refresh, at: Date.now() }));
-  if (opened.refresh !== refresh) setOpened({ refresh, at: Date.now() });
+
+  useEffect(() => {
+    if (!enabled) return;
+    const trigger = () => {
+      setAttempt((current) => current + 1);
+    };
+    recheckListeners.add(trigger);
+    return () => {
+      recheckListeners.delete(trigger);
+    };
+  }, [enabled]);
 
   const retry = useCallback(() => {
     ownRowChanged();
@@ -196,8 +212,10 @@ export function useOwnAccount({
     };
 
     let revision = attempt;
-    // This run's screen: a row read before it is not enough for the door.
-    let since = opened.at;
+    // Reuse the shared own-row cache (OWN_ROW_FRESH_MS = 60 s) across route
+    // changes; auth state changes and explicit retries still force a fresh read.
+    // RLS enforces suspension on every database read with zero delay.
+    let since: number | undefined;
     // Whose membership this run has read or is reading.
     let reading: string | null | undefined;
     // getSession waits for the client to restore its session, and answers
@@ -231,9 +249,9 @@ export function useOwnAccount({
         const membership: Promise<SharedRow> = early
           ? early.member.then(
               (row): SharedRow => ({ row, error: null }),
-              () => readOwnRow(GUARD_COLUMNS, { since }),
+              () => readOwnRow(GUARD_COLUMNS, since === undefined ? undefined : { since }),
             )
-          : readOwnRow(GUARD_COLUMNS, { since });
+          : readOwnRow(GUARD_COLUMNS, since === undefined ? undefined : { since });
         // First Home only. The feed obeys RLS and the shell still waits for membership.
         let initialHomeFeed: Promise<unknown[] | null> | undefined;
         if (refresh === '/home' && !known.current && session?.access_token) {
@@ -348,7 +366,7 @@ export function useOwnAccount({
       earlyFeed?.abort();
       sub.subscription.unsubscribe();
     };
-  }, [attempt, enabled, opened, refresh]);
+  }, [attempt, enabled, refresh]);
 
   return useMemo(() => ({ ...account, retry }), [account, retry]);
 }

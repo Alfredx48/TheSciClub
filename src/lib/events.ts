@@ -6,7 +6,12 @@ import { useKeptRead } from '@/lib/kept-reads';
 import { PHOTOS_BUCKET } from '@/lib/photos';
 import { noteSent } from '@/lib/push/notifications';
 import { readInBatches, readPages } from '@/lib/read-pages';
-import { calendarChanged, onForgetSharedReads } from '@/lib/shared-reads';
+import {
+  calendarChanged,
+  onCalendarChanged,
+  onDirectoryChanged,
+  onForgetSharedReads,
+} from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import type {
   ClubEvent,
@@ -74,13 +79,14 @@ const EMBEDDED =
 
 /**
  * Reads that are the same for every viewer (the tag taxonomy, the calendar
- * feeds' time zones), kept five minutes and shared by every screen that asks,
- * so each Events or Home visit does not read them again. A failed read is not
- * kept.
+ * feeds' time zones), kept 15 minutes and shared by every screen that asks.
  */
-const SHARED_FOR_MS = 5 * 60_000;
+const SHARED_FOR_MS = 15 * 60_000;
+/** Event list reads kept 10 minutes per query; cleared on sign-out, pause, block, or calendar write. */
+export const EVENTS_FRESH_MS = 10 * 60_000;
 type SharedRead<T> = Promise<{ data: T[] | null; error: Failure | null }>;
 const sharedReads = new Map<string, { at: number; read: SharedRead<unknown> }>();
+const eventsCache = new Map<string, { at: number; events: ClubEvent[] }>();
 
 function shared<T>(key: string, read: () => SharedRead<T>): SharedRead<T> {
   const held = sharedReads.get(key);
@@ -96,9 +102,16 @@ function shared<T>(key: string, read: () => SharedRead<T>): SharedRead<T> {
   return next;
 }
 
+function forgetEventLists() {
+  eventsCache.clear();
+}
+
 onForgetSharedReads(() => {
   sharedReads.clear();
+  forgetEventLists();
 });
+onCalendarChanged(forgetEventLists);
+onDirectoryChanged(forgetEventLists);
 
 interface EventRow {
   id: string;
@@ -301,16 +314,23 @@ export interface EventQuery {
 export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}): EventsState {
   // A stable key, so a new array of the same ids does not read again.
   const idsKey = ids === undefined ? undefined : ids === null ? null : [...ids].sort().join(',');
-  const [state, setState] = useState<EventsState>({ events: [], loading: true, error: null });
+  const query = JSON.stringify([from, to, id, organizationId, idsKey]);
+  const cached = !id ? eventsCache.get(query) : undefined;
+  const freshCached = cached && Date.now() - cached.at < EVENTS_FRESH_MS ? cached : undefined;
+  const [state, setState] = useState<EventsState>(() =>
+    freshCached
+      ? { events: freshCached.events, loading: false, error: null }
+      : { events: [], loading: true, error: null },
+  );
   // The query whose events are drawn. Read again (a kept tab showing, a
   // reload), they stay up until the new read lands.
-  const shown = useRef<string | null>(null);
-  const query = JSON.stringify([from, to, id, organizationId, idsKey]);
+  const shown = useRef<string | null>(freshCached ? query : null);
   // Bumped to read again; part of the effect's dependencies for that reason.
   const [round, setRound] = useState(0);
   const reload = useCallback(() => {
+    eventsCache.delete(query);
     setRound((n) => n + 1);
-  }, []);
+  }, [query]);
   const kept = useKeptRead();
 
   useEffect(() => {
@@ -318,6 +338,14 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
       shown.current = null;
       setState({ events: [], loading: true, error: null });
       return;
+    }
+    if (!id && round === 0) {
+      const held = eventsCache.get(query);
+      if (held && Date.now() - held.at < EVENTS_FRESH_MS) {
+        shown.current = query;
+        setState({ events: held.events, loading: false, error: null });
+        return;
+      }
     }
     // A kept tab shown again within the minute (lib/kept-reads.ts).
     const read = `${query}#${round}`;
@@ -442,24 +470,26 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
           return;
         }
 
+        const built = toEvents({
+          events: rows,
+          eventTags: rows.flatMap((row) =>
+            (row.event_tags ?? []).map(({ tag_id }) => ({ event_id: row.id, tag_id })),
+          ),
+          taxonomy: buildTaxonomy(tags.data ?? []),
+          counts: rows.flatMap((row) =>
+            (row.event_rsvp_counts ?? []).map((count) => ({ event_id: row.id, ...count })),
+          ),
+          timezones: new Map(
+            ((feeds.data ?? []) as { id: string; timezone: string }[]).map((f) => [
+              f.id,
+              f.timezone,
+            ]),
+          ),
+        });
+        if (!id) eventsCache.set(query, { at: Date.now(), events: built });
         shown.current = query;
         setState({
-          events: toEvents({
-            events: rows,
-            eventTags: rows.flatMap((row) =>
-              (row.event_tags ?? []).map(({ tag_id }) => ({ event_id: row.id, tag_id })),
-            ),
-            taxonomy: buildTaxonomy(tags.data ?? []),
-            counts: rows.flatMap((row) =>
-              (row.event_rsvp_counts ?? []).map((count) => ({ event_id: row.id, ...count })),
-            ),
-            timezones: new Map(
-              ((feeds.data ?? []) as { id: string; timezone: string }[]).map((f) => [
-                f.id,
-                f.timezone,
-              ]),
-            ),
-          }),
+          events: built,
           loading: false,
           error: null,
         });

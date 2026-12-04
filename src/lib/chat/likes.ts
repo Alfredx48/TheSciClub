@@ -88,11 +88,18 @@ export interface PostScore {
   boost: number | null;
 }
 
-interface ScoreRow {
+export interface ScoreRow {
   post_id: string;
   score: number;
   my_vote: number;
   boost: number | null;
+}
+
+export interface PreloadedPostLikes {
+  status: 'idle' | 'pending' | 'ready' | 'fallback';
+  key?: string | undefined;
+  likes?: readonly LikeRow[] | undefined;
+  scores?: readonly ScoreRow[] | undefined;
 }
 
 /** The scores with one reader's vote on one post moved from `from` to `to`. A new map. */
@@ -264,7 +271,10 @@ const EMPTY: LikesByPost = new Map();
 const NO_SCORES: ReadonlyMap<string, PostScore> = new Map();
 const NONE: ReadonlySet<string> = new Set();
 
-export function usePostLikes(postIds: readonly string[]): PostLikesState {
+export function usePostLikes(
+  postIds: readonly string[],
+  preloaded?: PreloadedPostLikes,
+): PostLikesState {
   const account = useAccount();
   const announce = useAnnounce();
   const memberId = account.status === 'member' ? account.userId : null;
@@ -292,6 +302,11 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
   const shown = useRef<string | null>(null);
   const kept = useKeptRead();
 
+  const preloadStatus = preloaded?.status;
+  const preloadKey = preloaded?.key;
+  const preloadLikes = preloaded?.likes;
+  const preloadScores = preloaded?.scores;
+
   useEffect(() => {
     // Read so biome does not flag `attempt` as an unused dependency.
     if (attempt < 0) return;
@@ -302,6 +317,29 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
       setKnown(NONE);
       setSettled(null);
       setError(null);
+      return;
+    }
+    if (attempt === 0 && preloadStatus === 'pending') return;
+    if (attempt === 0 && preloadStatus === 'ready' && preloadKey === key && preloadLikes) {
+      shown.current = key;
+      setByPost(groupLikes(preloadLikes));
+      setScores(
+        preloadScores
+          ? new Map(
+              preloadScores.map((row) => [
+                row.post_id,
+                {
+                  score: row.score,
+                  myVote: Math.sign(row.my_vote) as Vote,
+                  boost: row.boost,
+                },
+              ]),
+            )
+          : NO_SCORES,
+      );
+      setKnown(new Set(key.split(',')));
+      setError(null);
+      setSettled(key);
       return;
     }
     // A kept tab shown again within the minute (lib/kept-reads.ts).
@@ -383,7 +421,7 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
     return () => {
       controller.abort();
     };
-  }, [memberId, key, attempt, kept]);
+  }, [memberId, key, attempt, kept, preloadStatus, preloadKey, preloadLikes, preloadScores]);
 
   const scoreOf = useCallback(
     (postId: string): PostScore => {

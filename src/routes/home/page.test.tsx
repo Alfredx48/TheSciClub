@@ -40,6 +40,10 @@ const db = vi.hoisted(() => ({
   likesLoading: new Set<string>(),
 }));
 
+vi.mock('@/lib/chat/home-meta', () => ({
+  useHomePostMeta: () => ({ status: 'fallback', data: null }),
+}));
+
 // Likes are a read and a write of the club; the hook has its own test.
 // The bell reads its number from the database; stubbed so this test reads nothing.
 vi.mock('@/lib/chat/views', () => ({
