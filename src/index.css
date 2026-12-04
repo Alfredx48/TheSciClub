@@ -984,6 +984,11 @@ a[href]:not([class^="rounded"]):not([class*=" rounded"]):not(:has(div, p, img, h
     bottom: calc(100% - var(--keyboard-top, 100%));
     max-height: calc(var(--keyboard-top, 100dvh) - env(safe-area-inset-top) - 0.5rem);
   }
+  /* Its list of people gives up room meanwhile, so more of the sheet is in sight. */
+  :root[data-keyboard] .sheet-above-keyboard .share-list {
+    height: auto;
+    max-height: 6.5em;
+  }
 }
 
 /*

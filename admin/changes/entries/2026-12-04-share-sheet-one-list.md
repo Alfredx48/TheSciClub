@@ -3,8 +3,13 @@ title: Sharing: one list with a search, the people you've messaged on top, and t
 surface: Chat
 type: improved
 ---
-Sharing an event, a post or an organization now shows one list under a search box: your conversations first, the people messaged most lately on top, then everyone else in the club in alphabetical order, nobody twice. In the app on a phone, the sheet ends at the keyboard, so the message box stays in sight while you type.
+Sharing an event, a post or an organization now shows one list under a search box: your conversations first, the people messaged most lately on top, then everyone else in the club in alphabetical order, nobody twice. In the app on a phone, the sheet ends at the keyboard, so the message box and Send stay in sight while you type.
 Before, everyone else was behind a "Someone else" button in a second list, which repeated people you had already messaged, and the keyboard could cover the message box.
+
+![Before](shots/2026-12-04-share-sheet-before.jpg)
+![After](shots/2026-12-04-share-sheet-after.jpg)
+![Before: typing, the keyboard up](shots/2026-12-04-share-sheet-typing-before.jpg)
+![After: typing, the keyboard up](shots/2026-12-04-share-sheet-typing-after.jpg)
 
 ## Prompts
 
