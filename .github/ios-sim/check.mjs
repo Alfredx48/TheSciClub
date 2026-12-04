@@ -123,7 +123,10 @@ try {
   await signIn.click();
   // The tab bar is read from the page source, one call: on Nov 21 a predicate query over a long feed timed out while the
   // screenshot showed Home and its tab bar (the check said "no tab bar" at 10:44 with the app signed in).
-  const tabBar = await waitFor(async () => /name="Peers"/.test(await driver.getPageSource()), 60000);
+  const tabBar = await waitFor(
+    async () => /name="Peers"/.test(await driver.getPageSource()),
+    60000,
+  );
   if (!tabBar) {
     await shot('01-sign-in-failed');
     throw new Error('the tab bar did not appear within 30 s of signing in');
@@ -141,25 +144,24 @@ try {
   // element lookup (the tab bar's Peers link by accessibility id, a card's Upvote / Score / React button by predicate), which is cheap
   // while the tree is small, and the time is taken at the middle of the read that found it. The slowest read of each opening is kept:
   // an opening whose slowest read took over 2 s is marked 'coarse' and the report says the timing is good only to that read.
-  const FEED = "name BEGINSWITH 'Upvote ' OR name MATCHES 'Score [0-9]+' OR name BEGINSWITH 'React to '";
+  // 2026-12-03: the feed is no longer timed. Its predicate lookup took 35 to 75 s an opening on a full Home (the robot's slow
+  // way of looking, not the app), which pushed the run past GitHub's 60-minute limit. Only the tab bar is timed.
   const timeOpen = async (how) => {
     const t0 = Date.now();
     await driver.activateApp(BUNDLE);
     let bar = null;
-    let feed = null;
+    const feed = null;
     let slowest = 0;
-    while (Date.now() - t0 < 60000 && (bar === null || feed === null)) {
+    while (Date.now() - t0 < 60000 && bar === null) {
       const r0 = Date.now();
-      const found = bar === null
-        ? await driver.$$('~Peers').then((e) => e.length > 0).catch(() => false)
-        : await driver.$$(`-ios predicate string:${FEED}`).then((e) => e.length > 0).catch(() => false);
+      const found = await driver
+        .$$('~Peers')
+        .then((e) => e.length > 0)
+        .catch(() => false);
       const r1 = Date.now();
       slowest = Math.max(slowest, r1 - r0);
-      if (found) {
-        const at = Math.round((r0 + r1) / 2 - t0);
-        if (bar === null) bar = at; else feed = at;
-      }
-      if (bar !== null && feed === null) { /* look for the feed at once, no pause */ } else await sleep(100);
+      if (found) bar = Math.round((r0 + r1) / 2 - t0);
+      else await sleep(100);
     }
     const coarse = slowest > 2000;
     openings[how].push({ tabBar: bar, feed, slowestReadMs: slowest, coarse });
@@ -172,12 +174,16 @@ try {
     await driver.terminateApp(BUNDLE).catch(() => {});
     await sleep(2500);
     const c = await timeOpen('cold');
-    note(`opening ${i} cold: tab bar ${c.bar ?? 'not seen'} ms, feed ${c.feed ?? 'not seen'} ms (slowest read ${c.slowest} ms${c.coarse ? ', COARSE' : ''})`);
+    note(
+      `opening ${i} cold: tab bar ${c.bar ?? 'not seen'} ms, feed not timed (slowest read ${c.slowest} ms${c.coarse ? ', COARSE' : ''})`,
+    );
     await sleep(3000); // the app settles and (one visit in three) reports
     await driver.execute('mobile: pressButton', { name: 'home' }).catch(() => {});
     await sleep(2500);
     const w = await timeOpen('warm');
-    note(`opening ${i} warm: tab bar ${w.bar ?? 'not seen'} ms, feed ${w.feed ?? 'not seen'} ms (slowest read ${w.slowest} ms${w.coarse ? ', COARSE' : ''})`);
+    note(
+      `opening ${i} warm: tab bar ${w.bar ?? 'not seen'} ms, feed not timed (slowest read ${w.slowest} ms${w.coarse ? ', COARSE' : ''})`,
+    );
     await sleep(2000);
   }
   const med = (xs) => {
@@ -242,7 +248,9 @@ try {
       let home = await visible(byLabel('XCUIElementTypeLink', `${tab}(,.*)?`));
       if (!home) {
         // A sheet closes with Back, Close or Done, or with its "Show 12 posts" (Home's and Peers' filters).
-        const back = await visible(byLabel('XCUIElementTypeButton', '(Back|Close.*|Done|Show [0-9]+.*)'));
+        const back = await visible(
+          byLabel('XCUIElementTypeButton', '(Back|Close.*|Done|Show [0-9]+.*)'),
+        );
         if (back) await back.click().catch(() => {});
         home = await waitFor(() => visible(byLabel('XCUIElementTypeLink', `${tab}(,.*)?`)), 8000);
       }
