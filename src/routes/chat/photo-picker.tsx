@@ -42,6 +42,7 @@ export function PhotoPicker({
   compact = false,
   addLabel = 'Add a photograph',
   already = 0,
+  onProblem,
   ref,
 }: {
   files: File[];
@@ -53,11 +54,19 @@ export function PhotoPicker({
   addLabel?: string;
   /** Photographs the post already has, which count towards the most it may have. */
   already?: number;
+  /**
+   * Why a photograph could not be added, for the caller to say on its own line.
+   * The composer's row is the button, the box and Send side by side, and the
+   * sentence beside them squeezed the box to a sliver (the owner, 2026-12-04).
+   */
+  onProblem?: (problem: string | null) => void;
   /** For pictures pasted into the text beside it. */
   ref?: Ref<PhotoTarget>;
 }) {
   const input = useRef<HTMLInputElement | null>(null);
-  const [problem, setProblem] = useState<string | null>(null);
+  const [ownProblem, setOwnProblem] = useState<string | null>(null);
+  const setProblem = onProblem ?? setOwnProblem;
+  const problem = onProblem ? null : ownProblem;
 
   const remaining = Math.max(0, MAX_ATTACHMENTS - files.length - already);
   const full = remaining === 0;
