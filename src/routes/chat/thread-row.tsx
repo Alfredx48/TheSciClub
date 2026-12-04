@@ -36,11 +36,17 @@ import { useMinute } from '@/lib/chat/use-minute';
  * A change to the group reads as one — "Jan renamed the group" — and not as
  * its bare body, which for a rename is the new name and would look like Jan
  * had said it. The new name is already the row's title.
+ *
+ * A reaction newer than the last message takes the line — "You reacted ❤️ to
+ * "Downloaded"" — because a heart is how a conversation is often answered,
+ * and a row still showing the words reacted to looks unanswered. The same
+ * rule for names: "You", nobody in a pair, the reactor's name in a group.
  */
 export function ThreadRow({
   thread,
   other,
   lastAuthor,
+  reactor = null,
   viewerId,
   pictureUrl,
 }: {
@@ -49,6 +55,8 @@ export function ThreadRow({
   other: ChatAuthor | null;
   /** Whoever wrote the last message; null for a former member or a group. */
   lastAuthor: ChatAuthor | null;
+  /** Whoever made the reaction the row shows, where it shows one. */
+  reactor?: ChatAuthor | null;
   viewerId: string | null;
   /** A signed URL for a group's picture, made by the list for every row at once. */
   pictureUrl?: string | null | undefined;
@@ -64,18 +72,20 @@ export function ThreadRow({
       ? `${lastAuthor?.displayName ?? 'Deleted member'}: `
       : '';
 
-  const last = thread.lastRemoved
-    ? 'Message removed'
-    : thread.lastNotice
-      ? noticeText(
-          thread.lastNotice,
-          mine ? 'You' : (lastAuthor?.displayName ?? 'A deleted member'),
-          thread.lastBody ?? '',
-          false,
-        )
-      : thread.lastBody === null
-        ? 'Nothing said yet'
-        : `${who}${thread.lastBody}`;
+  const last = thread.lastReaction
+    ? reactionLine(thread, reactor, viewerId)
+    : thread.lastRemoved
+      ? 'Message removed'
+      : thread.lastNotice
+        ? noticeText(
+            thread.lastNotice,
+            mine ? 'You' : (lastAuthor?.displayName ?? 'A deleted member'),
+            thread.lastBody ?? '',
+            false,
+          )
+        : thread.lastBody === null
+          ? 'Nothing said yet'
+          : `${who}${thread.lastBody}`;
 
   return (
     <Link
@@ -143,4 +153,17 @@ export function ThreadRow({
       </span>
     </Link>
   );
+}
+
+/** "You reacted ❤️ to "Downloaded"", by the row's rule for names. */
+function reactionLine(thread: ChatThread, reactor: ChatAuthor | null, viewerId: string | null) {
+  const reaction = thread.lastReaction;
+  if (!reaction) return '';
+  const words = reaction.body.trim();
+  const to = words ? `“${words}”` : 'a message';
+  if (reaction.memberId === viewerId) return `You reacted ${reaction.emoji} to ${to}`;
+  if (thread.kind === 'group') {
+    return `${reactor?.displayName ?? 'A deleted member'} reacted ${reaction.emoji} to ${to}`;
+  }
+  return `Reacted ${reaction.emoji} to ${to}`;
 }
