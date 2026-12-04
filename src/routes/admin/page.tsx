@@ -75,6 +75,7 @@ import {
   type WithdrawnInvite,
   withdrawStrike,
 } from '@/routes/admin/members-admin';
+import { OnlineNow } from '@/routes/admin/online-now';
 import { OrganizationSuggestions } from '@/routes/admin/organization-suggestions';
 import { OrganizationsSection } from '@/routes/admin/organizations-section';
 import { ReportsSection } from '@/routes/admin/reports-section';
@@ -595,6 +596,7 @@ export default function AdminPage() {
           <p className="py-10 text-center text-[0.875rem] text-grey">Loading the roster…</p>
         ) : (
           <TabPanel id="admin" value={tab}>
+            {tab === 'members' ? <OnlineNow /> : null}
             {tab === 'members' ? (
               <div className="rounded-[14px] border border-line bg-paper p-3.5">
                 <label
