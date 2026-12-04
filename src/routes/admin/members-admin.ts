@@ -169,24 +169,66 @@ export interface MemberReach {
    * when that could not be read, and then nothing is said about it.
    */
   iPhoneApp?: { lastSeen: string | null } | null;
+  /**
+   * When they last came each way (admin_member_ways, 20261204140000), which tells the Android
+   * app from the iPhone app. Undefined where that could not be read (a database without it).
+   */
+  ways?: MemberWays;
+}
+
+export interface MemberWays {
+  iPhoneApp: string | null;
+  androidApp: string | null;
+  homeScreen: string | null;
+  browser: string | null;
+  lastSeen: string | null;
 }
 
 /** By member id. Null when it cannot be read, and then nothing is shown. */
 export async function fetchMemberReach(): Promise<Map<string, MemberReach> | null> {
   const supabase = getSupabase();
-  const [reach, app] = (await Promise.all([
+  const [reach, app, ways] = (await Promise.all([
     supabase.rpc('admin_member_reach'),
     supabase.rpc('admin_members_with_the_app'),
+    supabase.rpc('admin_member_ways'),
   ])) as [
     {
       data: { member_id: string; push_devices: number; home_screen_at: string | null }[] | null;
       error: unknown;
     },
     { data: { member_id: string; last_seen: string | null }[] | null; error: unknown },
+    {
+      data:
+        | {
+            member_id: string;
+            iphone_app_at: string | null;
+            android_app_at: string | null;
+            home_screen_at: string | null;
+            browser_at: string | null;
+            last_seen_at: string | null;
+          }[]
+        | null;
+      error: unknown;
+    },
   ];
   if (reach.error || !reach.data) return null;
   const apps =
     app.error || !app.data ? null : new Map(app.data.map((row) => [row.member_id, row.last_seen]));
+  const wayOf =
+    ways.error || !ways.data
+      ? null
+      : new Map(
+          ways.data.map((row): [string, MemberWays] => [
+            row.member_id,
+            {
+              iPhoneApp: row.iphone_app_at,
+              androidApp: row.android_app_at,
+              homeScreen: row.home_screen_at,
+              browser: row.browser_at,
+              lastSeen: row.last_seen_at,
+            },
+          ]),
+        );
   return new Map(
     reach.data.map((row) => [
       row.member_id,
@@ -200,10 +242,19 @@ export async function fetchMemberReach(): Promise<Map<string, MemberReach> | nul
                 : null,
             }
           : {}),
+        ...(wayOf ? { ways: wayOf.get(row.member_id) ?? NO_WAYS } : {}),
       },
     ]),
   );
 }
+
+const NO_WAYS: MemberWays = {
+  iPhoneApp: null,
+  androidApp: null,
+  homeScreen: null,
+  browser: null,
+  lastSeen: null,
+};
 
 /** The database's own refusal is passed through verbatim — it says why. */
 export async function setMemberStatus(
