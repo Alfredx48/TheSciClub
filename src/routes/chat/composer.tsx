@@ -692,6 +692,13 @@ export function Composer({
         </div>
         <button
           type="button"
+          // The box keeps its focus (the owner, 2026-12-03). Losing it closes the
+          // keyboard and brings the tab bar back, which moves this button out
+          // from under the finger before the tap lands: the first tap only
+          // closed the keyboard and the message went on the second.
+          onMouseDown={(event) => {
+            event.preventDefault();
+          }}
           onClick={send}
           disabled={cannotSend}
           aria-label={editing ? 'Save changes' : sendLabel}
