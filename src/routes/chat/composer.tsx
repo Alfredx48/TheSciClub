@@ -665,7 +665,7 @@ export function Composer({
           the T3 Code app (the owner, 2026-12-03: between the buttons the box was a narrow
           column, first full screen and then always). */}
       <div
-        className={`mx-auto grid w-full max-w-[720px] grid-cols-[auto_1fr_auto] gap-x-[9px] gap-y-1 rounded-[22px] border-[1.6px] border-line bg-canvas p-1.5 focus-within:border-emphasis focus-within:bg-paper ${
+        className={`mx-auto grid w-full max-w-[720px] grid-cols-[auto_1fr_auto] gap-x-[9px] gap-y-3 rounded-[22px] border-[1.6px] border-line bg-canvas p-1.5 focus-within:border-emphasis focus-within:bg-paper ${
           full ? 'min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto]' : ''
         }`}
       >

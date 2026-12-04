@@ -14,3 +14,5 @@ Before, the box was a narrow column between the two buttons; only full screen wa
 > Can you expand the text in the text box, it expands when you go full screen but it should wider like [a screenshot of the T3 Code app's text box] this text box in the t3 code iOS app
 
 > Like T3, always
+
+> can you add a little bit of buffer between the photo button and the text
