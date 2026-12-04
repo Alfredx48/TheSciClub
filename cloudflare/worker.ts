@@ -56,6 +56,31 @@ export default {
           : request;
     const next = () => env.ASSETS.fetch(asset);
     const handler = handlerFor(url.pathname);
-    return handler ? await handler(request, { next }) : await next();
+    if (handler) return await handler(request, { next });
+    const response = await next();
+    return missingFile(url.pathname, response) ? notFound() : response;
   },
 };
+
+/**
+ * A file the site does not have, answered with the app's page instead.
+ *
+ * Any path with no file is the app's page (wrangler.toml, single-page-application), and a request
+ * for a file that is not a page comes here. Under /assets/ that page went out marked to be kept
+ * for a year (netlify.toml's /assets/* header), and Cloudflare kept it: on 2026-12-04, an
+ * installed app asking for a new build's files a moment before they were everywhere left about
+ * thirty of them as the page on tests.thesciclub.com, and every screen that needed one was blank.
+ */
+export function missingFile(path: string, response: Response): boolean {
+  const last = path.slice(path.lastIndexOf('/') + 1);
+  const isFile = last.includes('.') && !/\.html?$/.test(last);
+  return isFile && (response.headers.get('content-type') ?? '').startsWith('text/html');
+}
+
+/** Not found, and kept nowhere: the file may be there a moment later. */
+function notFound(): Response {
+  return new Response('Not found', {
+    status: 404,
+    headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
+  });
+}
