@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
 import { MAX_ATTACHMENTS } from '@/lib/chat/attachments';
 import { toLinkPreview } from '@/lib/chat/link-preview';
+import { liveByBroadcast } from '@/lib/chat/live-broadcast';
 import { POST_MAX_WORDS } from '@/lib/chat/post-length';
 import { useRealtimeRows } from '@/lib/chat/realtime';
 import { flushTopicRead, markTopicRead } from '@/lib/chat/topic-read-mark';
@@ -601,9 +602,14 @@ export function useTopicPosts(
   return { topic, posts, lastReadAt, loading, error, reload, refresh, catchUp, movedTo };
 }
 
+/** Refresh open-topic watcher TTL (3 min server-side) every 2 minutes while visible. */
+export const TOPIC_WATCH_HEARTBEAT_MS = 120_000;
+
 /**
  * A topic's posts, live. A change (and a reconnect or return) reads the posts
  * again; the likes go after them, so new posts and missed likes are one read.
+ * In Broadcast mode, registers this member as watching the open topic so the
+ * database only sends post/reaction frames to whoever actually has it open.
  */
 export function useTopicRealtime(
   topicId: string | undefined,
@@ -611,6 +617,33 @@ export function useTopicRealtime(
   edits: { reload: () => void },
   likes: { reload: () => void },
 ): void {
+  useEffect(() => {
+    if (!topicId || !liveByBroadcast()) return;
+    const watch = () => {
+      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      void Promise.resolve(getSupabase().rpc('chat_watch_topic', { p_topic: topicId })).catch(
+        () => undefined,
+      );
+    };
+    const unwatch = () => {
+      void Promise.resolve(getSupabase().rpc('chat_unwatch_topic', { p_topic: topicId })).catch(
+        () => undefined,
+      );
+    };
+    watch();
+    const heartbeat = setInterval(watch, TOPIC_WATCH_HEARTBEAT_MS);
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') unwatch();
+      else watch();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => {
+      clearInterval(heartbeat);
+      document.removeEventListener('visibilitychange', onVisibility);
+      unwatch();
+    };
+  }, [topicId]);
+
   useRealtimeRows({
     table: 'chat_posts',
     filter: topicId ? `topic_id=eq.${topicId}` : undefined,

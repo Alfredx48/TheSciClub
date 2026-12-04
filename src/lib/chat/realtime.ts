@@ -1,5 +1,11 @@
 import { REALTIME_SUBSCRIBE_STATES } from '@supabase/supabase-js';
 import { useEffect, useRef } from 'react';
+import {
+  isReturnOnlyInBroadcast,
+  liveByBroadcast,
+  reconnectBroadcastOnReturn,
+  watchLiveRows,
+} from '@/lib/chat/live-broadcast';
 import { onPageReturn, pageHidden } from '@/lib/page-return';
 import { getSupabase } from '@/lib/supabase';
 
@@ -109,13 +115,6 @@ export function useRealtimeRows({
   useEffect(() => {
     if (!enabled) return;
 
-    const supabase = getSupabase();
-    type Channel = ReturnType<typeof supabase.channel>;
-    let activeChannel: Channel | null = null;
-    let closeTimer: ReturnType<typeof setTimeout> | null = null;
-    let hadFirstSubscribe = false;
-    let skipReopenSubscribe = false;
-
     const fire = () => {
       if (!pageHidden()) latest.current();
     };
@@ -124,6 +123,53 @@ export function useRealtimeRows({
       if (latestReturn.current) latestReturn.current();
       else latest.current();
     };
+
+    // Per-member Broadcast mode (VITE_LIVE_UPDATES=broadcast, 20261204150000):
+    // one private `member:<uid>` channel instead of per-table postgres_changes.
+    if (liveByBroadcast()) {
+      // Room and topic counts on /chat refresh on return instead of live.
+      if (isReturnOnlyInBroadcast(table)) {
+        return onPageReturn(fireReturn);
+      }
+      let hadFirstSubscribe = false;
+      const stopWatch = watchLiveRows({
+        table,
+        filter,
+        row: (record, event) => {
+          if (pageHidden()) return;
+          if (event === 'DELETE') {
+            if (hearDeletes && record) latestDelete.current?.(record);
+            return;
+          }
+          if (latestRow.current && record) latestRow.current(record, event);
+          else latest.current();
+        },
+        subscribed: () => {
+          const first = !hadFirstSubscribe;
+          hadFirstSubscribe = true;
+          if (first && latestFirst.current) {
+            if (!pageHidden()) latestFirst.current();
+          } else fire();
+        },
+        blocksChanged: fire,
+      });
+      const stopReturn = onPageReturn(() => {
+        reconnectBroadcastOnReturn();
+        fireReturn();
+      });
+      return () => {
+        stopReturn();
+        stopWatch();
+      };
+    }
+
+    const supabase = getSupabase();
+    type Channel = ReturnType<typeof supabase.channel>;
+    let activeChannel: Channel | null = null;
+    let closeTimer: ReturnType<typeof setTimeout> | null = null;
+    let hadFirstSubscribe = false;
+    let skipReopenSubscribe = false;
+
     const changed =
       (event: 'INSERT' | 'UPDATE') => (payload?: { new?: Record<string, unknown> }) => {
         if (pageHidden()) return;

@@ -1,5 +1,6 @@
-import { renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resetLiveBroadcastForTest } from '@/lib/chat/live-broadcast';
 import { HIDDEN_CLOSE_MS, useRealtimeRows } from '@/lib/chat/realtime';
 import { resetPageReturnForTest } from '@/lib/page-return';
 
@@ -22,32 +23,46 @@ import { resetPageReturnForTest } from '@/lib/page-return';
 interface Handler {
   event: string;
   filter: string | undefined;
-  fire: (payload?: { new?: Record<string, unknown>; old?: Record<string, unknown> }) => void;
+  fire: (payload?: {
+    new?: Record<string, unknown>;
+    old?: Record<string, unknown>;
+    payload?: Record<string, unknown>;
+  }) => void;
 }
 
 interface FakeChannel {
   topic: string;
+  config?: unknown;
   handlers: Handler[];
   /** The callback `subscribe` was given, so a test can push a state at it. */
-  status: (state: string) => void;
+  status: (state: string, err?: { message?: string }) => void;
   on: (
     kind: string,
     config: { event: string; filter?: string },
     fire: Handler['fire'],
   ) => FakeChannel;
-  subscribe: (callback: (state: string) => void) => FakeChannel;
+  subscribe: (callback: (state: string, err?: { message?: string }) => void) => FakeChannel;
 }
 
 const bus = vi.hoisted(() => ({
   channels: [] as FakeChannel[],
   removed: [] as string[],
+  userId: '11111111-1111-1111-1111-111111111111',
 }));
 
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
-    channel(topic: string): FakeChannel {
+    auth: {
+      getSession: () =>
+        Promise.resolve({ data: { session: { user: { id: bus.userId } } }, error: null }),
+    },
+    realtime: {
+      setAuth: () => Promise.resolve(),
+    },
+    channel(topic: string, params?: { config?: unknown }): FakeChannel {
       const channel: FakeChannel = {
         topic,
+        config: params?.config,
         handlers: [],
         status: () => undefined,
         on(_kind, config, fire) {
@@ -72,7 +87,13 @@ vi.mock('@/lib/supabase', () => ({
 beforeEach(() => {
   bus.channels = [];
   bus.removed = [];
+  resetLiveBroadcastForTest();
   resetPageReturnForTest();
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  resetLiveBroadcastForTest();
 });
 
 const only = () => {
@@ -299,5 +320,93 @@ describe('useRealtimeRows', () => {
       visibility.mockRestore();
       vi.useRealTimers();
     }
+  });
+});
+
+describe('per-member Broadcast mode (VITE_LIVE_UPDATES=broadcast)', () => {
+  const flush = async () => {
+    for (let i = 0; i < 6; i += 1) {
+      await act(() => Promise.resolve());
+    }
+  };
+
+  it('shares one private member:<uid> channel, routes by table+filter, and leaves chat_topics/chat_rooms to return-only', async () => {
+    vi.stubEnv('VITE_LIVE_UPDATES', 'broadcast');
+    const msgRow = vi.fn();
+    const otherMsg = vi.fn();
+    const roomsReturn = vi.fn();
+
+    renderHook(() => {
+      useRealtimeRows({
+        table: 'chat_messages',
+        filter: 'thread_id=eq.t1',
+        onChange: () => undefined,
+        onRow: msgRow,
+      });
+      useRealtimeRows({
+        table: 'chat_messages',
+        filter: 'thread_id=eq.t2',
+        onChange: otherMsg,
+      });
+      useRealtimeRows({
+        table: 'chat_topics',
+        onChange: roomsReturn,
+      });
+    });
+
+    await flush();
+    expect(bus.channels).toHaveLength(1);
+    expect(only().topic).toBe(`member:${bus.userId}`);
+    expect(only().config).toEqual({ private: true });
+
+    const insert = only().handlers.find((h) => h.event === 'INSERT');
+    insert?.fire({
+      payload: {
+        k: 'row',
+        table: 'chat_messages',
+        op: 'INSERT',
+        record: { id: 'm1', thread_id: 't1' },
+      },
+    });
+    expect(msgRow).toHaveBeenCalledWith({ id: 'm1', thread_id: 't1' }, 'INSERT');
+    expect(otherMsg).not.toHaveBeenCalled();
+
+    // Return-only table refreshes on focus without opening a live channel.
+    window.dispatchEvent(new Event('focus'));
+    expect(roomsReturn).toHaveBeenCalledTimes(1);
+  });
+
+  it('drops the channel immediately on {"k":"paused"} and refetches screens on {"k":"blocks"}', async () => {
+    vi.stubEnv('VITE_LIVE_UPDATES', 'broadcast');
+    const refetch = vi.fn();
+
+    renderHook(() => {
+      useRealtimeRows({
+        table: 'chat_messages',
+        filter: 'thread_id=eq.t1',
+        onChange: refetch,
+      });
+    });
+
+    await flush();
+    only().status('SUBSCRIBED');
+    expect(refetch).toHaveBeenCalledTimes(1);
+
+    const control = only().handlers.find((h) => h.event === 'control');
+    control?.fire({ payload: { k: 'blocks' } });
+    expect(refetch).toHaveBeenCalledTimes(2);
+
+    control?.fire({ payload: { k: 'paused' } });
+    expect(bus.removed).toContain(`member:${bus.userId}`);
+  });
+
+  it('leaves the channel when Realtime refuses it as unauthorized', async () => {
+    vi.stubEnv('VITE_LIVE_UPDATES', 'broadcast');
+    renderHook(() => {
+      useRealtimeRows({ table: 'notifications', onChange: () => undefined });
+    });
+    await flush();
+    only().status('CHANNEL_ERROR', { message: 'Unauthorized' });
+    expect(bus.removed).toContain(`member:${bus.userId}`);
   });
 });

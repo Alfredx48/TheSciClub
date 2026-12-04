@@ -1,5 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resetLiveBroadcastForTest } from '@/lib/chat/live-broadcast';
 import { FORGET_AFTER, QUIET_AFTER, SAY_EVERY, useTyping } from '@/lib/chat/typing';
 
 /**
@@ -8,7 +9,7 @@ import { FORGET_AFTER, QUIET_AFTER, SAY_EVERY, useTyping } from '@/lib/chat/typi
  * Who may join the channel is the database's (supabase/tests/who-is-typing.sql).
  */
 
-type Hear = (message: { payload?: { member?: unknown } }) => void;
+type Hear = (message: { payload?: Record<string, unknown> }) => void;
 
 interface FakeChannel {
   topic: string;
@@ -20,10 +21,21 @@ interface FakeChannel {
   send: (message: { event: string; payload: { member: unknown } }) => Promise<string>;
 }
 
-const bus = vi.hoisted(() => ({ channels: [] as FakeChannel[] }));
+const bus = vi.hoisted(() => ({
+  channels: [] as FakeChannel[],
+  rpcs: [] as { name: string; args: Record<string, unknown> }[],
+}));
 
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
+    auth: {
+      getSession: () => Promise.resolve({ data: { session: { user: { id: 'me' } } }, error: null }),
+    },
+    realtime: { setAuth: () => Promise.resolve() },
+    rpc(name: string, args: Record<string, unknown>) {
+      bus.rpcs.push({ name, args });
+      return Promise.resolve({ data: null, error: null });
+    },
     channel(topic: string, params: { config: unknown }): FakeChannel {
       const channel: FakeChannel = {
         topic,
@@ -53,8 +65,12 @@ vi.mock('@/lib/supabase', () => ({
 beforeEach(() => {
   vi.useFakeTimers();
   bus.channels = [];
+  bus.rpcs = [];
+  resetLiveBroadcastForTest();
 });
 afterEach(() => {
+  vi.unstubAllEnvs();
+  resetLiveBroadcastForTest();
   vi.useRealTimers();
 });
 
@@ -117,5 +133,36 @@ describe('useTyping', () => {
       result.current.typed(false);
     });
     expect(channel.sent.slice(-2).map((s) => s.event)).toEqual(['typing', 'stopped']);
+  });
+
+  it('uses member:<uid> and chat_send_typing RPC in Broadcast mode without opening typing:<thread>', async () => {
+    vi.stubEnv('VITE_LIVE_UPDATES', 'broadcast');
+    const { result } = renderHook(() => useTyping('thread-1', 'me'));
+    for (let i = 0; i < 6; i += 1) {
+      await act(() => Promise.resolve());
+    }
+
+    expect(bus.channels).toHaveLength(1);
+    expect(only().topic).toBe('member:me');
+
+    act(() => {
+      only().hear.typing?.({
+        payload: { k: 'typing', thread_id: 'thread-1', member: 'ben', said: 'typing' },
+      });
+      // Typing for another thread is ignored.
+      only().hear.typing?.({
+        payload: { k: 'typing', thread_id: 'thread-other', member: 'ann', said: 'typing' },
+      });
+    });
+    expect(result.current.typing).toEqual(['ben']);
+
+    act(() => {
+      result.current.typed(true);
+      result.current.typed(false);
+    });
+    expect(bus.rpcs).toEqual([
+      { name: 'chat_send_typing', args: { p_thread: 'thread-1', p_said: 'typing' } },
+      { name: 'chat_send_typing', args: { p_thread: 'thread-1', p_said: 'stopped' } },
+    ]);
   });
 });
