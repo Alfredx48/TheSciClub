@@ -51,6 +51,9 @@ interface ThreadRow {
   unread: boolean;
   photo_path: string | null;
   last_notice: string | null;
+  last_reaction?: string | null;
+  last_reaction_by?: string | null;
+  last_reaction_to?: string | null;
 }
 
 /**
@@ -86,6 +89,15 @@ function toThread(row: ThreadRow): ChatThread {
     unread: row.unread,
     photoPath: row.photo_path ?? null,
     lastNotice: toNotice(row.last_notice),
+    // A database before 20261204160000 has no such columns: no reaction line.
+    lastReaction:
+      row.last_reaction && row.last_reaction_by
+        ? {
+            emoji: row.last_reaction,
+            memberId: row.last_reaction_by,
+            body: row.last_reaction_to ?? '',
+          }
+        : null,
   };
 }
 

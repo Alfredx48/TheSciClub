@@ -284,6 +284,21 @@ export interface ChatThread {
   photoPath: string | null;
   /** Set when the last thing in the conversation was a change to the group. */
   lastNotice: ChatNotice | null;
+  /**
+   * The newest reaction, when it came after the last message: a heart on
+   * somebody's words is the answer, and the row says so. Absent or null
+   * otherwise, and for a reaction this reader may not see.
+   */
+  lastReaction?: ChatLastReaction | null;
+}
+
+/** A reaction as the conversation list shows it. */
+export interface ChatLastReaction {
+  emoji: string;
+  /** Who reacted. */
+  memberId: string;
+  /** The words reacted to; blank for a message that was only photos. */
+  body: string;
 }
 
 /**
