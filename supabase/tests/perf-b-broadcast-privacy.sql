@@ -42,8 +42,20 @@
 --      - `chat_thread_members` UPDATE fans out to other members in a direct
 --        chat and in a group of <= 10 members, and does NOT fan out to other
 --        members in a group of 11 members (only the reader's own channel).
---   7. Undo script (`supabase/undo/20261204210000.sql`) runs cleanly inside
---      this rolled-back transaction.
+--   7. Bulk statement-level updates & no-op guards (20261204230000):
+--      - Bulk INSERT / UPDATE on `notifications` and `chat_thread_members`
+--        emits at most 1 frame per (member, table) per statement.
+--      - No-op UPDATEs (values unchanged) emit 0 frames.
+--      - Paused and blocked members receive 0 frames from bulk writes.
+--      - Payloads stay IDs-only (no detail/body text) with matching row id.
+--   8. Set-based big-group broadcast & > 25 typing cap (20261204231000):
+--      - 26-member group `chat_messages` INSERT delivers private broadcast
+--        frames with IDs-only payloads to active unblocked members (including
+--        admin exception), and 0 frames to paused or blocked members.
+--      - `chat_send_typing` sends 0 frames in a 26-member group and resumes
+--        sending at 25 members (still excluding paused and blocked members).
+--   9. Undo chain (`20261204231000.sql`, `20261204230000.sql`,
+--      `20261204210000.sql`) runs cleanly inside this rolled-back transaction.
 --
 -- Run from repository root against local Supabase ONLY:
 --   psql "postgresql://postgres:postgres@127.0.0.1:54322/postgres" \
@@ -516,7 +528,278 @@ begin
 end;
 $$;
 
--- ----------------------------------------- 7. Verify undo script applies cleanly
+-- ----------------------------------------- 7. Bulk updates & no-op guard (20261204230000)
+-- At this point: Su is suspended, Kit blocked Bo, Bo blocked admin Al.
+select pg_temp.mark_baseline();
+
+-- Bulk INSERT: 3 notifications for active Ana (from Cy), 2 for paused Su, 2 for Kit from blocked Bo.
+insert into public.notifications (id, member_id, kind, tag, actor_id, detail) values
+  ('41504000-0000-0000-0000-000000000101', 'aaaaaaaa-4150-0000-0000-00000000000a', 'reply', 'probe:4150:bulk:1', '33333333-4150-0000-0000-000000000003', 'Secret bulk detail 1'),
+  ('41504000-0000-0000-0000-000000000102', 'aaaaaaaa-4150-0000-0000-00000000000a', 'reply', 'probe:4150:bulk:2', '33333333-4150-0000-0000-000000000003', 'Secret bulk detail 2'),
+  ('41504000-0000-0000-0000-000000000103', 'aaaaaaaa-4150-0000-0000-00000000000a', 'reply', 'probe:4150:bulk:3', '33333333-4150-0000-0000-000000000003', 'Secret bulk detail 3'),
+  ('41504000-0000-0000-0000-000000000104', '11111111-4150-0000-0000-000000000001', 'reply', 'probe:4150:bulk:4', '33333333-4150-0000-0000-000000000003', 'Paused bulk detail 4'),
+  ('41504000-0000-0000-0000-000000000105', '11111111-4150-0000-0000-000000000001', 'reply', 'probe:4150:bulk:5', '33333333-4150-0000-0000-000000000003', 'Paused bulk detail 5'),
+  ('41504000-0000-0000-0000-000000000106', '22222222-4150-0000-0000-000000000002', 'reply', 'probe:4150:bulk:6', 'bbbbbbbb-4150-0000-0000-00000000000b', 'Blocked bulk detail 6'),
+  ('41504000-0000-0000-0000-000000000107', '22222222-4150-0000-0000-000000000002', 'reply', 'probe:4150:bulk:7', 'bbbbbbbb-4150-0000-0000-00000000000b', 'Blocked bulk detail 7');
+
+do $$
+begin
+  perform pg_temp.check_true(
+    (select count(*) from pg_temp.new_frames('aaaaaaaa-4150-0000-0000-00000000000a'::uuid)
+      where event = 'INSERT' and payload ->> 'table' = 'notifications') = 1,
+    'bulk notification INSERT sends exactly 1 frame to active Ana (not 3)'
+  );
+  perform pg_temp.check_true(
+    not exists (
+      select 1 from pg_temp.new_frames('aaaaaaaa-4150-0000-0000-00000000000a'::uuid)
+       where payload::text like '%Secret bulk detail%'
+    ),
+    'bulk notification INSERT payload carries IDs only, no detail text'
+  );
+  perform pg_temp.check_true(
+    exists (
+      select 1 from realtime.messages m
+       where m.topic = 'member:aaaaaaaa-4150-0000-0000-00000000000a'
+         and m.extension = 'broadcast' and m.private is true
+         and not exists (select 1 from pg_temp.seen_ids s where s.id = m.id)
+         and (m.payload ->> 'id')::uuid = m.id
+    ),
+    'bulk notification INSERT matches realtime.send() row shape (id = payload.id, private, broadcast)'
+  );
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('11111111-4150-0000-0000-000000000001'::uuid)),
+    'paused Su receives 0 frames from bulk notification INSERT'
+  );
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('22222222-4150-0000-0000-000000000002'::uuid)),
+    'blocker Kit receives 0 frames from bulk notification INSERT by blocked Bo'
+  );
+end;
+$$;
+
+-- Bulk UPDATE: mark all 7 rows seen at once.
+select pg_temp.mark_baseline();
+update public.notifications
+   set seen_at = now()
+ where tag like 'probe:4150:bulk:%';
+
+do $$
+begin
+  perform pg_temp.check_true(
+    (select count(*) from pg_temp.new_frames('aaaaaaaa-4150-0000-0000-00000000000a'::uuid)
+      where event = 'UPDATE' and payload ->> 'table' = 'notifications') = 1,
+    'bulk notification UPDATE sends exactly 1 frame to active Ana (not 3)'
+  );
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('11111111-4150-0000-0000-000000000001'::uuid)),
+    'paused Su receives 0 frames from bulk notification UPDATE'
+  );
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('22222222-4150-0000-0000-000000000002'::uuid)),
+    'blocker Kit receives 0 frames from bulk notification UPDATE by blocked Bo'
+  );
+end;
+$$;
+
+-- No-op UPDATE on notifications (identical values): must emit 0 frames.
+select pg_temp.mark_baseline();
+update public.notifications
+   set seen_at = seen_at
+ where tag like 'probe:4150:bulk:%';
+
+do $$
+begin
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('aaaaaaaa-4150-0000-0000-00000000000a'::uuid)),
+    'no-op notification UPDATE emits 0 frames'
+  );
+end;
+$$;
+
+-- Bulk UPDATE on chat_thread_members across multiple threads for Ana and paused Su.
+select pg_temp.mark_baseline();
+update public.chat_thread_members
+   set last_read_at = now() + interval '5 seconds'
+ where member_id in (
+         'aaaaaaaa-4150-0000-0000-00000000000a',
+         '11111111-4150-0000-0000-000000000001'
+       )
+   and thread_id in (
+         '41500000-0000-0000-0000-000000000001',
+         '41500000-0000-0000-0000-000000000002',
+         '41500000-0000-0000-0000-000000000003'
+       );
+
+do $$
+begin
+  perform pg_temp.check_true(
+    (select count(*) from pg_temp.new_frames('aaaaaaaa-4150-0000-0000-00000000000a'::uuid)
+      where event = 'UPDATE' and payload ->> 'table' = 'chat_thread_members') = 1,
+    'bulk multi-thread chat_thread_members UPDATE sends exactly 1 frame to Ana'
+  );
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('11111111-4150-0000-0000-000000000001'::uuid)),
+    'paused Su receives 0 frames from bulk chat_thread_members UPDATE'
+  );
+end;
+$$;
+
+-- No-op UPDATE on chat_thread_members (identical values): must emit 0 frames.
+select pg_temp.mark_baseline();
+update public.chat_thread_members
+   set last_read_at = last_read_at
+ where member_id = 'aaaaaaaa-4150-0000-0000-00000000000a'
+   and thread_id in (
+         '41500000-0000-0000-0000-000000000001',
+         '41500000-0000-0000-0000-000000000002'
+       );
+
+do $$
+begin
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('aaaaaaaa-4150-0000-0000-00000000000a'::uuid))
+    and not exists (select 1 from pg_temp.new_frames('bbbbbbbb-4150-0000-0000-00000000000b'::uuid)),
+    'no-op chat_thread_members UPDATE emits 0 frames'
+  );
+end;
+$$;
+
+-- ----------------------------------------- 8. Set-based big group & >25 typing cap (20261204231000)
+-- Create 21 extra active members + a 26-member group (Ana, Bo, Kit, Su, Al + 21 extras).
+insert into public.members (id, type, status, display_name, phone, birth_date, level_range, state, is_admin)
+select ('41508888-0000-0000-0000-0000000000' || lpad(g::text, 2, '0'))::uuid,
+       'peer', 'active', 'Big' || g,
+       '199900418' || lpad(g::text, 2, '0'), '1980-01-01', 'T1–T6', 'CA', false
+  from generate_series(1, 21) g;
+
+insert into public.chat_threads (id, kind, name, direct_key) values
+  ('41500000-0000-0000-0000-000000000004', 'group', 'Big Group 26', null);
+
+select pg_temp.mark_baseline();
+-- Clear leftover JWT claims from earlier as_member() calls before admin fixture setup.
+select set_config('request.jwt.claim.sub', '', true), set_config('request.jwt.claims', '', true);
+-- Bulk INSERT all 26 members in one statement.
+insert into public.chat_thread_members (thread_id, member_id)
+select '41500000-0000-0000-0000-000000000004'::uuid, m_id
+  from (
+    values
+      ('aaaaaaaa-4150-0000-0000-00000000000a'::uuid),
+      ('bbbbbbbb-4150-0000-0000-00000000000b'::uuid),
+      ('22222222-4150-0000-0000-000000000002'::uuid),
+      ('11111111-4150-0000-0000-000000000001'::uuid),
+      ('99999999-4150-0000-0000-000000000009'::uuid)
+    union all
+    select ('41508888-0000-0000-0000-0000000000' || lpad(g::text, 2, '0'))::uuid
+      from generate_series(1, 21) g
+  ) t(m_id);
+
+do $$
+begin
+  perform pg_temp.check_true(
+    (select count(*) from pg_temp.new_frames('aaaaaaaa-4150-0000-0000-00000000000a'::uuid)
+      where event = 'INSERT' and payload ->> 'table' = 'chat_thread_members') = 1,
+    'bulk 26-member chat_thread_members INSERT sends exactly 1 frame to Ana'
+  );
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('11111111-4150-0000-0000-000000000001'::uuid)),
+    'paused Su receives 0 frames from bulk chat_thread_members INSERT'
+  );
+end;
+$$;
+
+-- Bo posts in the 26-member group: set-based INSERT into realtime.messages.
+select pg_temp.mark_baseline();
+insert into public.chat_messages (id, thread_id, author_id, body) values
+  ('41501000-0000-0000-0000-000000000026', '41500000-0000-0000-0000-000000000004', 'bbbbbbbb-4150-0000-0000-00000000000b', 'Big group secret body 26');
+
+do $$
+begin
+  -- 26 members - Kit (blocked Bo) - Su (paused) = 24 active unblocked recipients (Ana, Bo, Al + 21 extras)
+  perform pg_temp.check_true(
+    (select count(*) from realtime.messages m
+      where m.extension = 'broadcast' and m.private is true
+        and not exists (select 1 from pg_temp.seen_ids s where s.id = m.id)
+        and m.payload ->> 'table' = 'chat_messages'
+        and m.payload -> 'record' ->> 'id' = '41501000-0000-0000-0000-000000000026'
+        and (m.payload ->> 'id')::uuid = m.id) = 24,
+    'set-based 26-member group message sends to all 24 active unblocked members with valid row ids'
+  );
+  perform pg_temp.check_true(
+    not exists (
+      select 1 from realtime.messages m
+       where not exists (select 1 from pg_temp.seen_ids s where s.id = m.id)
+         and m.payload::text like '%Big group secret body 26%'
+    ),
+    'set-based big-group message payloads stay IDs-only (no body text)'
+  );
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('22222222-4150-0000-0000-000000000002'::uuid)),
+    'blocker Kit receives 0 frames from set-based 26-member group message by Bo'
+  );
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('11111111-4150-0000-0000-000000000001'::uuid)),
+    'paused Su receives 0 frames from set-based 26-member group message'
+  );
+  perform pg_temp.check_true(
+    exists (
+      select 1 from pg_temp.new_frames('99999999-4150-0000-0000-000000000009'::uuid)
+       where payload ->> 'table' = 'chat_messages'
+         and payload -> 'record' ->> 'id' = '41501000-0000-0000-0000-000000000026'
+    ),
+    'admin Al still receives set-based big-group message from Bo (admin exception)'
+  );
+end;
+$$;
+
+-- Typing in 26-member group (> 25): 0 frames emitted.
+select pg_temp.mark_baseline();
+do $$
+begin
+  perform pg_temp.as_member('aaaaaaaa-4150-0000-0000-00000000000a'::uuid);
+  perform public.chat_send_typing('41500000-0000-0000-0000-000000000004'::uuid, 'typing');
+  execute 'reset role';
+
+  perform pg_temp.check_true(
+    not exists (
+      select 1 from realtime.messages m
+       where not exists (select 1 from pg_temp.seen_ids s where s.id = m.id)
+         and m.event = 'typing'
+    ),
+    'typing in a 26-member group (> 25) emits 0 frames'
+  );
+end;
+$$;
+
+-- Drop 1 member so group size = 25 (<= 25): typing resumes via set-based insert, respecting pause & blocks.
+delete from public.chat_thread_members
+ where thread_id = '41500000-0000-0000-0000-000000000004'
+   and member_id = '41508888-0000-0000-0000-000000000021';
+
+select pg_temp.mark_baseline();
+do $$
+begin
+  perform pg_temp.as_member('bbbbbbbb-4150-0000-0000-00000000000b'::uuid);
+  perform public.chat_send_typing('41500000-0000-0000-0000-000000000004'::uuid, 'typing');
+  execute 'reset role';
+
+  perform pg_temp.check_true(
+    exists (
+      select 1 from pg_temp.new_frames('aaaaaaaa-4150-0000-0000-00000000000a'::uuid)
+       where event = 'typing' and payload ->> 'thread_id' = '41500000-0000-0000-0000-000000000004'
+    ),
+    'typing in a 25-member group (<= 25) delivers to active unblocked member Ana'
+  );
+  perform pg_temp.check_true(
+    not exists (select 1 from pg_temp.new_frames('22222222-4150-0000-0000-000000000002'::uuid))
+    and not exists (select 1 from pg_temp.new_frames('11111111-4150-0000-0000-000000000001'::uuid)),
+    'typing in a 25-member group sends 0 frames to blocker Kit and paused Su'
+  );
+end;
+$$;
+
+-- ----------------------------------------- 9. Verify undo chain applies cleanly
+\i supabase/undo/20261204231000.sql
+\i supabase/undo/20261204230000.sql
 \i supabase/undo/20261204210000.sql
 
 rollback;
