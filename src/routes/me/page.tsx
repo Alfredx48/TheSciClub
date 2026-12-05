@@ -81,12 +81,15 @@ function ProfileLink({
   to,
   title,
   description,
+  tag,
   percent,
   state,
 }: {
   to: string;
   title: string;
   description?: string | undefined;
+  /** A few words in a pill beside the arrow, such as a mentor's invite limit. */
+  tag?: string | undefined;
   percent?: number | null;
   state?: { from: string };
 }) {
@@ -94,7 +97,7 @@ function ProfileLink({
   return (
     <Link
       aria-label={title}
-      aria-describedby={description ? descriptionId : undefined}
+      aria-describedby={description || tag ? descriptionId : undefined}
       to={to}
       state={state}
       className="flex min-h-[64px] items-center gap-3 rounded-[14px] border border-line bg-paper p-3.5 transition-colors hover:bg-tint"
@@ -110,6 +113,14 @@ function ProfileLink({
           </span>
         ) : null}
       </span>
+      {tag ? (
+        <span
+          id={descriptionId}
+          className="flex-none rounded-full bg-tint px-2.5 py-1 font-bold text-[0.75rem] text-ink2"
+        >
+          {tag}
+        </span>
+      ) : null}
       <ChevronRight aria-hidden="true" className="h-5 w-5 flex-none text-emphasis" />
     </Link>
   );
@@ -406,11 +417,9 @@ export default function MePage() {
                         <ProfileLink
                           to="/invites"
                           title="Invite new members"
-                          description={
-                            // Only the limit: "Invite new members" says the rest.
-                            invitePermissions.unlimited
-                              ? undefined
-                              : `As a mentor you can invite ${MENTOR_ALLOWANCE} people by email.`
+                          // Only the limit, as a pill beside the arrow (the owner, 2026-12-05).
+                          tag={
+                            invitePermissions.unlimited ? undefined : `${MENTOR_ALLOWANCE} invites`
                           }
                         />
                       ) : null}
