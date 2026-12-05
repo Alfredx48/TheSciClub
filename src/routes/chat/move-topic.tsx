@@ -47,10 +47,12 @@ export function MoveTopic({
             setMoved(null);
           }}
           data-target="small"
+          // "Move" to see (2026-12-05), the whole of it to hear.
+          aria-label="Move to another room"
           // A transparent border, so it is exactly Mute's height beside it.
           className="rounded-full border border-transparent bg-tint px-[0.85em] py-[0.45em] font-bold font-head text-[0.75rem] text-emphasis leading-[1.3] transition-colors hover:bg-line"
         >
-          Move to another room
+          Move
         </button>
         {moved ? (
           <span role="status" className="self-center font-semibold text-[0.75rem] text-emphasis">

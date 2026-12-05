@@ -59,6 +59,7 @@ export function Post({
   depth = 1,
   canEdit,
   repeatsTitle = false,
+  inHeader = false,
   removeLabel,
   editing,
   onEdit,
@@ -116,6 +117,12 @@ export function Post({
   depth?: number;
   /** The reader's own standing post. */
   canEdit: boolean;
+  /**
+   * A topic's opening post: its Edit and Delete are in the topic's header
+   * (2026-12-05), so its menu leaves them out, and has no ••• when nothing
+   * else is in it.
+   */
+  inHeader?: boolean;
   /** A topic's opening post repeating its title, under that title: not said twice. */
   repeatsTitle?: boolean;
   /** In place of Remove, e.g. Delete topic for an unanswered topic's opening post. */
@@ -212,9 +219,14 @@ export function Post({
     </button>
   ) : null;
 
+  const showsEdit = canEdit && !editing && !inHeader;
+  const showsRemove = canRemove && !inHeader;
+  const showsReport = !canRemove && canReport;
+  const hasControls =
+    showsEdit || (canFlag && onFlag !== undefined) || showsRemove || showsReport || !!onBlock;
   const controls = (
     <>
-      {canEdit && !editing ? (
+      {showsEdit ? (
         <button
           type="button"
           onClick={onEdit}
@@ -235,7 +247,7 @@ export function Post({
           Flag and hide
         </button>
       ) : null}
-      {canRemove ? (
+      {showsRemove ? (
         <button
           type="button"
           onClick={onRemove}
@@ -246,7 +258,7 @@ export function Post({
         >
           {removing ? 'Removing…' : (removeLabel ?? 'Remove')}
         </button>
-      ) : canReport ? (
+      ) : showsReport ? (
         <ReportControl
           reported={reported}
           label={`Report ${whose} post`}
@@ -396,7 +408,7 @@ export function Post({
         {reactions ? (
           cloneElement(reactions, {
             compact: true,
-            actions: controls,
+            actions: hasControls ? controls : null,
             actionsTitle: 'Post actions',
             reply,
             share,

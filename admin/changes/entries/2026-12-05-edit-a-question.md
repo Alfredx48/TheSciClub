@@ -3,10 +3,10 @@ title: A question can be edited whole, its question too, even after answers
 surface: Chat
 type: improved
 ---
-Your own question has Edit question beside Move to another room, and editing it has a Question box above its Details, so the question itself can be reworded; both can be changed after somebody has answered, with earlier versions, the old question among them, readable under it. Delete post sits beside it too while nobody else has posted.
-Before, Edit was only in the post's ••• menu and changed only a question's details, never the question, and once anybody answered you could only add words after the ones there.
+Your own question has Edit beside Move (which said Move to another room), and editing it has a Question box above its Details, so the question itself can be reworded; both can be changed after somebody has answered, with earlier versions, the old question among them, readable under it. Delete (which said Delete post) sits beside it too while nobody else has posted, and the ••• menu is for the replies alone.
+Before, Edit was only in the question's ••• menu and changed only a question's details, never the question, and once anybody answered you could only add words after the ones there.
 
-![Edit question beside Move to another room](shots/2026-12-05-edit-a-question-button.jpg)
+![Mute, Move, Edit and Delete in the question's header; ••• on the reply only](shots/2026-12-05-edit-a-question-button.jpg)
 
 ![Editing an answered question: the Question box above its Details](shots/2026-12-05-edit-a-question.jpg)
 
@@ -23,3 +23,9 @@ Before, Edit was only in the post's ••• menu and changed only a question's
 > I see delete in the three dot menu on the first response, but not in the question
 
 > [Asked whether the asker may delete an answered question] They can request it be deleted by an admin.
+
+> Instead of move to another room, just say move
+
+> also edit and delete
+
+> The three dot menu is just for the response

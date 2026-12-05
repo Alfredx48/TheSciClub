@@ -651,6 +651,8 @@ export default function TopicPage() {
     // The author's own, and nobody else's — not an administrator's either.
     // chat_edit_post decides; this only asks.
     canEdit: canPost && writerOf(post) === account.userId,
+    // Its Edit and Delete are in the header; the ••• menu is for the replies.
+    inHeader: post.id === openingId,
     editing: edited?.id === post.id,
     onEdit: () => {
       setReplyingTo(null);
@@ -963,10 +965,12 @@ export default function TopicPage() {
                     setEditingId(openingPost.id);
                   }}
                   aria-pressed={editingId === openingPost.id}
+                  // One word to see (2026-12-05), the whole of it to hear.
+                  aria-label={isQuestion ? 'Edit question' : 'Edit post'}
                   data-target="small"
                   className="rounded-full border border-transparent bg-tint px-[0.85em] py-[0.45em] font-bold font-head text-[0.75rem] text-emphasis leading-[1.3] transition-colors hover:bg-line"
                 >
-                  {isQuestion ? 'Edit question' : 'Edit post'}
+                  Edit
                 </button>
               ) : null}
               {/* An administrator deletes any; whoever started it, while nobody
@@ -978,11 +982,12 @@ export default function TopicPage() {
                     removeTopic(openingPost !== undefined && wholeTopic(openingPost));
                   }}
                   disabled={deleting}
+                  aria-label={deleting ? undefined : 'Delete post'}
                   data-target="small"
                   // A transparent border, so it is exactly Mute's height.
                   className="rounded-full border border-transparent bg-destructive/10 px-[0.85em] py-[0.45em] font-bold font-head text-[0.75rem] text-destructive leading-[1.3] transition-colors hover:bg-destructive/20 disabled:opacity-50"
                 >
-                  {deleting ? 'Deleting…' : 'Delete post'}
+                  {deleting ? 'Deleting…' : 'Delete'}
                 </button>
               ) : null}
             </div>

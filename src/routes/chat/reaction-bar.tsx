@@ -140,7 +140,9 @@ export function ReactionBar({
         {trigger}
         {reply}
         {share}
-        {compact ? (
+        {/* No ••• with nothing in it: a topic's opening post keeps its Edit and
+          Delete in the header (post.tsx). */}
+        {compact && actions != null ? (
           <ItemActions what={words} title={actionsTitle}>
             {actions}
           </ItemActions>
