@@ -227,8 +227,13 @@ export function Composer({
   const [long, setLong] = useState(false);
   /** Writing full screen: the box covers the conversation until shrunk or sent. */
   const [full, setFull] = useState(false);
-  /** Opened out, the words above and the buttons under them; empty, one line (see the card). */
-  const wide = full || !!editing || draft !== '';
+  /**
+   * Opened out, the words above and the buttons under them (see the card): once the words run
+   * past about three lines, and until the box is empty again. Kept open rather than measured
+   * each time, as the wider box fits more on a line and would close again at once.
+   */
+  const [opened, setOpened] = useState(false);
+  const wide = full || !!editing || opened;
   /** The visible screen, which the full-screen box covers exactly (above a phone's keyboard). */
   const [screen, setScreen] = useState<{ top: number; height: number } | null>(null);
   const cover = useRef<HTMLDivElement | null>(null);
@@ -299,6 +304,18 @@ export function Composer({
     const element = box.current;
     if (element) setLong(fitToContent(element));
   }, [draft]);
+
+  useLayoutEffect(() => {
+    if (draft === '') setOpened(false);
+    else if (long) setOpened(true);
+  }, [draft, long]);
+
+  // Opened or closed, the words have a new width: fit the box to it.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: wide is the trigger, read from the box.
+  useLayoutEffect(() => {
+    const element = box.current;
+    if (element) setLong(fitToContent(element));
+  }, [wide]);
 
   function resize() {
     const element = box.current;
@@ -666,8 +683,9 @@ export function Composer({
       {/* The words take the whole width and the two buttons sit under them, in one card, as in
           the T3 Code app (the owner, 2026-12-03: between the buttons the box was a narrow
           column, first full screen and then always). Empty, it is one line, the buttons either
-          side of it, and it opens out with the first letter (the owner, 2026-12-04: "1 line with
-          no text then when it has text in it, it expands"). The same elements either way, only
+          side of it, and the words grow in place up to about three lines, then it opens out (the
+          owner, 2026-12-04: "1 line with no text then when it has text in it, it expands", then
+          "after 3 lines of text then it expands"). The same elements either way, only
           placed differently, so the keyboard stays up. */}
       <div
         className={`mx-auto grid w-full max-w-[720px] grid-cols-[auto_1fr_auto] gap-x-[9px] gap-y-3 rounded-[22px] border-[1.6px] border-line bg-canvas p-1.5 focus-within:border-emphasis focus-within:bg-paper ${
