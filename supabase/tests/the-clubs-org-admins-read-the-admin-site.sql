@@ -1,5 +1,5 @@
 -- ============================================================================
--- The club's org admins read the admin site, and change nothing (20261205010000)
+-- The club's org admins read the admin site, and change nothing (20261204185000)
 -- ============================================================================
 -- An org admin of The SCI Club reads what the admin site shows and is refused
 -- anything that changes it. An org admin of another organization, and a member,
