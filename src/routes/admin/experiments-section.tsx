@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
 import { SWITCHES } from '@/lib/experiments';
 import { getSupabase } from '@/lib/supabase';
+import { useCanChange } from '@/routes/admin/can-change';
 import { SmallButton } from '@/routes/admin/controls';
 import {
   type Arm,
@@ -123,6 +124,7 @@ function ExperimentCard({
   const days = Math.floor((Date.now() - new Date(experiment.startedAt).getTime()) / 86_400_000);
   const result = a && b ? verdict(a, b, days) : null;
   const running = experiment.status === 'running';
+  const canChange = useCanChange();
 
   async function end(winner: 'a' | 'b') {
     setBusy(true);
@@ -201,7 +203,7 @@ function ExperimentCard({
           {VERDICT_LINE[result.verdict](`${Math.round(result.chance * 100)}%`)}
         </p>
       ) : null}
-      {running ? (
+      {running && canChange ? (
         ending ? (
           <div className="mt-2.5 rounded-[11px] bg-tint px-3 py-2.5">
             <p className="text-[0.8125rem] text-ink leading-[1.45]">
@@ -527,6 +529,7 @@ export function Part({
 
 export function ExperimentsSection() {
   const { list, error, reload } = useExperiments();
+  const canChange = useCanChange();
   const running = list?.filter((e) => e.status === 'running') ?? [];
   const ended = list?.filter((e) => e.status === 'ended') ?? [];
   const refresh = () => {
@@ -571,9 +574,11 @@ export function ExperimentsSection() {
           <Planner />
         </Part>
 
-        <Part id="experiments-start" title="Start a test">
-          <StartForm running={new Set(running.map((e) => e.switch))} onStarted={refresh} />
-        </Part>
+        {canChange ? (
+          <Part id="experiments-start" title="Start a test">
+            <StartForm running={new Set(running.map((e) => e.switch))} onStarted={refresh} />
+          </Part>
+        ) : null}
 
         {ended.length ? (
           <Part id="experiments-ended" title="Finished">

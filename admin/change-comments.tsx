@@ -11,6 +11,7 @@ import {
 import { preparePhoto } from '@/lib/image';
 import { pastedImages } from '@/lib/paste-photos';
 import { cn } from '@/lib/utils';
+import { useCanChange } from '@/routes/admin/can-change';
 import { ShotViewer } from './shot-viewer';
 import { getSupabase } from './supabase';
 
@@ -438,6 +439,8 @@ export function ChangeComments({
   startOpen?: boolean;
 }) {
   const { byChange, add, remove, focus } = useContext(CommentsContext);
+  // An org admin of the club reads the comments and writes none.
+  const canChange = useCanChange();
   // What was asked for, if it is this change: a link from a chat, or Unanswered comments. A
   // new one each time it is asked for, so asking again for the same comment shows it again.
   const asked = focus?.key === change.key ? focus : null;
@@ -649,97 +652,103 @@ export function ChangeComments({
               ))}
             </ul>
           ) : null}
-          <label className="block font-semibold text-[0.75rem] text-ink2">
-            {comments.length === 0 ? 'Your comment' : 'Add a comment'}
-            <textarea
-              value={words}
-              maxLength={MOST}
-              rows={3}
-              onChange={(event) => {
-                setWords(event.target.value);
-                if (said && !said.bad) setSaid(null);
-              }}
-              onPaste={(event) => {
-                // A screenshot pasted joins the comment's pictures; words paste as ever.
-                const pictures = pastedImages(event.clipboardData);
-                if (pictures.length === 0) return;
-                event.preventDefault();
-                addPictures(pictures);
-              }}
-              className="mt-1 block w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 font-normal text-[1rem] text-ink leading-[1.4] outline-none focus:border-emphasis md:text-[0.875rem]"
-            />
-          </label>
-          <p className="mt-1 text-[0.75rem] text-ink2 leading-[1.45]">
-            Paste a screenshot into the box, or use Add a picture (up to{' '}
-            {String(MAX_COMMENT_PICTURES)}).
-          </p>
-          {pending.length > 0 ? (
-            <ul aria-label="Pictures to post" className="mt-3 flex flex-wrap gap-3">
-              {pending.map((picture, index) => (
-                <li key={picture.url} className="relative">
-                  <img
-                    src={picture.url}
-                    alt={`To post, ${String(index + 1)} of ${String(pending.length)}`}
-                    className="block h-24 w-32 rounded-[8px] border border-line bg-tint object-cover object-top"
-                  />
-                  <button
-                    type="button"
-                    aria-label={`Remove picture ${String(index + 1)}`}
-                    onClick={() => {
-                      dropPicture(picture);
-                    }}
-                    className="absolute -top-2.5 -right-2.5 grid h-11 w-11 place-items-center"
-                  >
-                    <span className="grid h-7 w-7 place-items-center rounded-full border-[1.6px] border-line bg-paper text-ink shadow-sm">
-                      <X className="h-4 w-4" aria-hidden="true" />
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+          {canChange ? (
+            <>
+              <label className="block font-semibold text-[0.75rem] text-ink2">
+                {comments.length === 0 ? 'Your comment' : 'Add a comment'}
+                <textarea
+                  value={words}
+                  maxLength={MOST}
+                  rows={3}
+                  onChange={(event) => {
+                    setWords(event.target.value);
+                    if (said && !said.bad) setSaid(null);
+                  }}
+                  onPaste={(event) => {
+                    // A screenshot pasted joins the comment's pictures; words paste as ever.
+                    const pictures = pastedImages(event.clipboardData);
+                    if (pictures.length === 0) return;
+                    event.preventDefault();
+                    addPictures(pictures);
+                  }}
+                  className="mt-1 block w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 font-normal text-[1rem] text-ink leading-[1.4] outline-none focus:border-emphasis md:text-[0.875rem]"
+                />
+              </label>
+              <p className="mt-1 text-[0.75rem] text-ink2 leading-[1.45]">
+                Paste a screenshot into the box, or use Add a picture (up to{' '}
+                {String(MAX_COMMENT_PICTURES)}).
+              </p>
+              {pending.length > 0 ? (
+                <ul aria-label="Pictures to post" className="mt-3 flex flex-wrap gap-3">
+                  {pending.map((picture, index) => (
+                    <li key={picture.url} className="relative">
+                      <img
+                        src={picture.url}
+                        alt={`To post, ${String(index + 1)} of ${String(pending.length)}`}
+                        className="block h-24 w-32 rounded-[8px] border border-line bg-tint object-cover object-top"
+                      />
+                      <button
+                        type="button"
+                        aria-label={`Remove picture ${String(index + 1)}`}
+                        onClick={() => {
+                          dropPicture(picture);
+                        }}
+                        className="absolute -top-2.5 -right-2.5 grid h-11 w-11 place-items-center"
+                      >
+                        <span className="grid h-7 w-7 place-items-center rounded-full border-[1.6px] border-line bg-paper text-ink shadow-sm">
+                          <X className="h-4 w-4" aria-hidden="true" />
+                        </span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+              <p className="mt-2 text-[0.75rem] text-ink2 leading-[1.45]">
+                Every administrator can read comments.{' '}
+                {change.by
+                  ? `${change.by}, and anyone who has commented here, gets`
+                  : 'Anyone who has commented here gets'}{' '}
+                a chat message on The SCI Club with a link to your comment.
+              </p>
+              <div className="mt-2 flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  disabled={busy || (words.trim() === '' && pending.length === 0)}
+                  onClick={() => {
+                    void post();
+                  }}
+                  className="min-h-11 rounded-full bg-action px-5 font-bold text-[0.875rem] text-white disabled:opacity-40 md:min-h-9"
+                >
+                  {busy ? 'Posting…' : 'Post comment'}
+                </button>
+                <button
+                  type="button"
+                  disabled={busy || pending.length >= MAX_COMMENT_PICTURES}
+                  onClick={() => chooser.current?.click()}
+                  className="flex min-h-11 items-center gap-1.5 rounded-full border-[1.6px] border-line bg-paper px-3.5 font-semibold text-[0.8125rem] text-ink disabled:opacity-40 md:min-h-9"
+                >
+                  <ImagePlus className="h-4 w-4" aria-hidden="true" />
+                  Add a picture
+                </button>
+                <input
+                  ref={chooser}
+                  type="file"
+                  accept="image/*"
+                  multiple
+                  className="sr-only"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                  onChange={(event) => {
+                    const chosen = Array.from(event.target.files ?? []);
+                    event.target.value = '';
+                    addPictures(chosen);
+                  }}
+                />
+              </div>
+            </>
+          ) : comments.length === 0 ? (
+            <p className="text-[0.8125rem] text-grey">No comments yet.</p>
           ) : null}
-          <p className="mt-2 text-[0.75rem] text-ink2 leading-[1.45]">
-            Every administrator can read comments.{' '}
-            {change.by
-              ? `${change.by}, and anyone who has commented here, gets`
-              : 'Anyone who has commented here gets'}{' '}
-            a chat message on The SCI Club with a link to your comment.
-          </p>
-          <div className="mt-2 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              disabled={busy || (words.trim() === '' && pending.length === 0)}
-              onClick={() => {
-                void post();
-              }}
-              className="min-h-11 rounded-full bg-action px-5 font-bold text-[0.875rem] text-white disabled:opacity-40 md:min-h-9"
-            >
-              {busy ? 'Posting…' : 'Post comment'}
-            </button>
-            <button
-              type="button"
-              disabled={busy || pending.length >= MAX_COMMENT_PICTURES}
-              onClick={() => chooser.current?.click()}
-              className="flex min-h-11 items-center gap-1.5 rounded-full border-[1.6px] border-line bg-paper px-3.5 font-semibold text-[0.8125rem] text-ink disabled:opacity-40 md:min-h-9"
-            >
-              <ImagePlus className="h-4 w-4" aria-hidden="true" />
-              Add a picture
-            </button>
-            <input
-              ref={chooser}
-              type="file"
-              accept="image/*"
-              multiple
-              className="sr-only"
-              tabIndex={-1}
-              aria-hidden="true"
-              onChange={(event) => {
-                const chosen = Array.from(event.target.files ?? []);
-                event.target.value = '';
-                addPictures(chosen);
-              }}
-            />
-          </div>
           {said ? (
             <p
               role={said.bad ? 'alert' : 'status'}

@@ -5,7 +5,8 @@ import type { Renewal } from '@/routes/admin/renewals';
 import { AdminSite } from './site';
 
 const state = vi.hoisted(() => ({
-  row: null as { is_admin: boolean; display_name: string } | null,
+  row: null as { display_name: string } | null,
+  access: null as 'change' | 'read' | null,
   signOut: vi.fn(),
   renewals: [] as Renewal[],
 }));
@@ -29,8 +30,10 @@ vi.mock('./supabase', () => ({
       };
       return query;
     },
-    // The change log's comments, which the site reads for its banner and Discussion: none.
-    rpc: () => Promise.resolve({ data: [], error: null }),
+    // What the caller may do here; then the change log's comments, which the site reads for its
+    // banner and Discussion: none.
+    rpc: (fn: string) =>
+      Promise.resolve({ data: fn === 'admin_site_access' ? state.access : [], error: null }),
   }),
 }));
 vi.mock('@/routes/admin/stats-section', () => ({
@@ -60,12 +63,14 @@ beforeEach(() => {
 // The owner, 2026-11-22: admin.thesciclub.com is for the club's administrators.
 // The database refuses their reads to anybody else; the site signs them out too.
 describe('the admin site', () => {
+  // The owner, 2026-12-04: The SCI Club's org admins read it too, with nothing to change.
   it.each([
-    [{ is_admin: false, display_name: 'Member' }, false],
     [null, false],
-    [{ is_admin: true, display_name: 'Admin' }, true],
-  ])('lets in only an administrator (%o)', async (row, admitted) => {
-    state.row = row;
+    ['read', true],
+    ['change', true],
+  ] as const)('lets in an administrator or the club’s org admin (%s)', async (access, admitted) => {
+    state.row = { display_name: 'Someone' };
+    state.access = access;
     render(
       <MemoryRouter>
         <AdminSite />
@@ -74,8 +79,9 @@ describe('the admin site', () => {
     if (admitted) {
       await screen.findByText('The club’s health');
       expect(state.signOut).not.toHaveBeenCalled();
+      expect(screen.queryByText('Read only') !== null).toBe(access === 'read');
     } else {
-      await screen.findByText('This site is for the club’s administrators only.');
+      await screen.findByText('This site is for the club’s administrators and org admins only.');
       await waitFor(() => {
         expect(state.signOut).toHaveBeenCalledTimes(1);
       });
@@ -96,7 +102,8 @@ describe('the admin site', () => {
       expiresOn,
       signInProvider: null,
     });
-    state.row = { is_admin: true, display_name: 'Admin' };
+    state.row = { display_name: 'Admin' };
+    state.access = 'change';
     state.renewals = [
       renewal('soon', inDays(10)),
       renewal('gone', inDays(-3)),
