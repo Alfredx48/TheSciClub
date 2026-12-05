@@ -1,7 +1,7 @@
 -- ============================================================================
 -- One order for Home and a room's Top, Home's replies, a capped boost, and
 -- the administrators told at -3 (20261118190000, 20261118195000,
--- 20261118220000, 20261118270000, 20261119120000)
+-- 20261118220000, 20261118270000, 20261119120000, 20261205110000)
 -- ============================================================================
 -- Boost: Adm boosts Old twice, still 10, and Old's score stays 0 since a
 -- boost is not in a score (20261118195000); a 20-day-old boost on Seen counts
@@ -15,7 +15,9 @@
 --   Quiet  4 days, boosted now: as now
 --   Mine   Ann's, 10 minutes
 --   Down   1 hour, voted -2: the votes count 0, not less
---   Glance 90 minutes, seen by Ann on Home: nothing for it
+--   Glance 90 minutes, seen by Ann on Home: nothing for it; and 2 votes
+--          made 5 hours ago: nothing either, as a vote lifts a post only
+--          for 4 hours (20261205110000; with them it would be first)
 --   Seen   2 hours, read by Ann: nothing for it
 --   Old    5 days
 -- Home, Moved's replies: top is Bob's reply with 2 votes, then the latest
@@ -23,7 +25,8 @@
 -- with no votes: the newest, then the other.
 -- Three downvotes on Old's opening post: one report, no reporter, raised by
 -- votes, and a fourth does not make another. Adm reads it as raised_by_votes.
--- Run against the test project on 2026-11-19:
+-- Run against the test project on 2026-12-05 (before 20261205110000, Glance
+-- was first):
 --   "boost: 10 10 0 0 0; order: Moved,Quiet,Mine,Down,Glance,Seen,Old, cal same;
 --    moved: top,latest; old: latest,reply; reports: 1 true true; quiet boosts: 1"
 --
@@ -116,6 +119,8 @@ begin
     (p_down, cal), (p_down, dan), (r_neg, dan);
   insert into public.chat_post_likes (post_id, member_id) values
     (r_top, cal), (r_top, dan), (p_moved, cal), (p_moved, dan);
+  insert into public.chat_post_likes (post_id, member_id, liked_at) values
+    (p_glance, cal, now() - interval '5 hours'), (p_glance, dan, now() - interval '5 hours');
   -- A boost long over.
   insert into public.chat_post_boosts (post_id, admin_id, boosted_at)
     values (p_seen, adm, now() - interval '20 days');
