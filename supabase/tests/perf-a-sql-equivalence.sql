@@ -1,5 +1,5 @@
 -- ============================================================================
--- perf-a SQL equivalence & privacy probe (20261204130000 & 20261204140000)
+-- perf-a SQL equivalence & privacy probe (20261204190000 & 20261204200000)
 -- ============================================================================
 -- Compares every SECURITY DEFINER rewrite and view change in perf-a against
 -- its exact prior definition (by running the undo scripts inside this rolled-
@@ -389,8 +389,8 @@ end;
 $$;
 
 -- 5. Apply both undo scripts inside this rolled-back transaction, then capture OLD
-\i supabase/undo/20261204130000.sql
-\i supabase/undo/20261204140000.sql
+\i supabase/undo/20261204190000.sql
+\i supabase/undo/20261204200000.sql
 
 select pg_temp.capture('old');
 

@@ -12,17 +12,17 @@ Base: `perf-a` (`3c571ffa`, which itself starts from `origin/main` `8fcddc87` + 
 | `34566d12` | cherry-picked `693c1ea2` (`staging`) | Wheelie points counted nightly and when History opens (`20261203210000`) |
 | `ba2f75fa` | cherry-picked `951239b9` (`staging`) | PL/pgSQL plan caching on `member_sees_event`, `is_member`, `is_admin`, `speaks_for` (`20261203235000`) |
 | `4d0b3f6c` | cherry-picked `0bb69260` (`staging`) | Single-read `visible_events()` (`20261203200000`) |
-| `2438fd0f` | `perf-a` | Branch A SQL (`20261204130000`, `20261204140000`), log filter, caches, quiet hidden tabs, single-call Home meta, own-row reuse, single `notifications` subscription, badge jitter, 1-in-10 page-speed sampling |
+| `2438fd0f` | `perf-a` | Branch A SQL (`20261204190000`, `20261204200000`), log filter, caches, quiet hidden tabs, single-call Home meta, own-row reuse, single `notifications` subscription, badge jitter, 1-in-10 page-speed sampling |
 | `3c571ffa` | `perf-a` | `perf-a` `NIGHT-NOTES.md` |
-| `29aea660` | `perf-b` | Per-member private Broadcast (`member:<uid>`), `{"k":"paused"}` / `{"k":"blocks"}` control frames, `chat_send_typing` RPC, `private.chat_topic_watchers` open-topic watchers, live read receipts capped to direct & groups `<= 10`, return-only `/chat` room & topic counts (`20261204150000`) |
+| `29aea660` | `perf-b` | Per-member private Broadcast (`member:<uid>`), `{"k":"paused"}` / `{"k":"blocks"}` control frames, `chat_send_typing` RPC, `private.chat_topic_watchers` open-topic watchers, live read receipts capped to direct & groups `<= 10`, return-only `/chat` room & topic counts (`20261204210000`) |
 
 ## Migrations and undo files
 
 Includes both `perf-a` migrations plus `perf-b`'s Broadcast migration (all strictly after `20261204120000`, newest across `origin/main`, `origin/tests`, and `origin/staging` as of 2026-12-03):
 
-1. `supabase/migrations/20261204130000_faster_badges_home_and_chat.sql` — Undo: `supabase/undo/20261204130000.sql`
-2. `supabase/migrations/20261204140000_background_jobs_storage_and_initplans.sql` — Undo: `supabase/undo/20261204140000.sql`
-3. `supabase/migrations/20261204150000_live_updates_by_member_broadcast.sql` — Undo: `supabase/undo/20261204150000.sql`
+1. `supabase/migrations/20261204190000_faster_badges_home_and_chat.sql` — Undo: `supabase/undo/20261204190000.sql`
+2. `supabase/migrations/20261204200000_background_jobs_storage_and_initplans.sql` — Undo: `supabase/undo/20261204200000.sql`
+3. `supabase/migrations/20261204210000_live_updates_by_member_broadcast.sql` — Undo: `supabase/undo/20261204210000.sql`
    - `realtime.messages` SELECT policy (`private.live_update_may_join`): allows joining **only** `member:<auth.uid()>` when `public.is_active_member()`. No shared `thread:*`, `topic:*`, `room:*`, or `rooms` channels.
    - `private.live_member_sees_actor`: exact match for `private.my_hidden_member_ids()` (blocks both ways, keeping the admin exception when a member blocks an admin).
    - `private.chat_topic_watchers` + `public.chat_watch_topic(uuid)` / `public.chat_unwatch_topic(uuid)`: explicit open-topic registration (3-minute TTL refreshed every 2 minutes while visible, removed on hide/unmount/pause).
@@ -102,7 +102,7 @@ No hosted database (test or live) was touched. All SQL probes and storage policy
   - Verified two-way block sends `{"k":"blocks"}` to both sides and from that moment delivers **0 frames** in both directions (shared group messages, reactions, normal AND anonymous posts in a watched topic, notifications, and typing), while unblocked group/topic members and an administrator blocked by a member (preserving `private.my_hidden_member_ids()` admin exception) still receive frames.
   - Verified open-topic watchers (`chat_watch_topic`) deliver only to active watchers of readable rooms (not to members who only have a recent `chat_topic_reads` row, and never closed-room posts to non-admins).
   - Verified read receipts fan out in direct chats and groups `<= 10`, and do NOT fan out to other members in an 11-member group (only the reader's own channel for badges).
-  - Verified `supabase/undo/20261204150000.sql` applies cleanly inside the rolled-back transaction.
+  - Verified `supabase/undo/20261204210000.sql` applies cleanly inside the rolled-back transaction.
 - **`supabase/tests/perf-a-sql-equivalence.sql`:** **28/28 PASS.**
 - **`scripts/check-photo-policy.mjs`:** **33/33 PASS** (`All passed.`).
 - **`scripts/check-chat-photo-policy.mjs`:** **19/19 PASS** (`All passed.`).

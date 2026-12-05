@@ -1,4 +1,4 @@
--- Undo 20261204130000_faster_badges_home_and_chat.sql
+-- Undo 20261204190000_faster_badges_home_and_chat.sql
 
 drop function if exists public.chat_post_home_meta(uuid[]);
 drop function if exists private.my_badge_counts_pass(integer);

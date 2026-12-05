@@ -33,7 +33,7 @@ interface HomePostMetaPayload {
 
 /**
  * Reads Home's opening-post metadata (likes, scores, reactions, views) in one
- * RPC (`chat_post_home_meta`, 20261204130000) instead of four separate calls.
+ * RPC (`chat_post_home_meta`, 20261204190000) instead of four separate calls.
  * Falls back cleanly on databases that predate the RPC so the three hooks run
  * their own reads unchanged.
  */

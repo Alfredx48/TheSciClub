@@ -1,4 +1,4 @@
--- Undo 20261204140000_background_jobs_storage_and_initplans.sql
+-- Undo 20261204200000_background_jobs_storage_and_initplans.sql
 
 do $$
 declare

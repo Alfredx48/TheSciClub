@@ -26,7 +26,7 @@
 -- using postgres_changes continue working undisturbed.
 --
 -- Probe: supabase/tests/perf-b-broadcast-privacy.sql
--- Undo:  supabase/undo/20261204150000.sql
+-- Undo:  supabase/undo/20261204210000.sql
 -- ============================================================================
 
 -- ----------------------------------------- 1. channel join policy (member:<uid>)

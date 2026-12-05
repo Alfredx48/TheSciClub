@@ -1,4 +1,4 @@
--- Undo 20261204150000_live_updates_by_member_broadcast.sql
+-- Undo 20261204210000_live_updates_by_member_broadcast.sql
 
 drop trigger if exists z_live_update_members_paused on public.members;
 drop trigger if exists z_live_update_member_blocks on public.member_blocks;

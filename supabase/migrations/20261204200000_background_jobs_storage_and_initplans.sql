@@ -17,7 +17,7 @@
 --
 -- Probe: supabase/tests/perf-a-sql-equivalence.sql,
 --        scripts/check-photo-policy.mjs, scripts/check-chat-photo-policy.mjs
--- Undo:  supabase/undo/20261204140000.sql
+-- Undo:  supabase/undo/20261204200000.sql
 -- ============================================================================
 
 -- ----------------------------------------- 1. notification-emails & watch-app

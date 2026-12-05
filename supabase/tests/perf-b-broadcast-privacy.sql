@@ -1,5 +1,5 @@
 -- ============================================================================
--- perf-b per-member Broadcast privacy & delivery probe (20261204150000)
+-- perf-b per-member Broadcast privacy & delivery probe (20261204210000)
 -- ============================================================================
 -- Verifies every Broadcast trigger, join policy, open-topic watcher RPC, and
 -- typing RPC on local Supabase (begin ... rollback):
@@ -42,7 +42,7 @@
 --      - `chat_thread_members` UPDATE fans out to other members in a direct
 --        chat and in a group of <= 10 members, and does NOT fan out to other
 --        members in a group of 11 members (only the reader's own channel).
---   7. Undo script (`supabase/undo/20261204150000.sql`) runs cleanly inside
+--   7. Undo script (`supabase/undo/20261204210000.sql`) runs cleanly inside
 --      this rolled-back transaction.
 --
 -- Run from repository root against local Supabase ONLY:
@@ -517,6 +517,6 @@ end;
 $$;
 
 -- ----------------------------------------- 7. Verify undo script applies cleanly
-\i supabase/undo/20261204150000.sql
+\i supabase/undo/20261204210000.sql
 
 rollback;

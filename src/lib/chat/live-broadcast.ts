@@ -8,7 +8,7 @@ import { getSupabase } from '@/lib/supabase';
 
 /**
  * Per-member private Broadcast live updates (`VITE_LIVE_UPDATES=broadcast`,
- * 20261204150000).
+ * 20261204210000).
  *
  * Every signed-in active member joins ONE private channel: `member:<uid>`.
  * Database triggers select recipients in SQL before calling `realtime.send`

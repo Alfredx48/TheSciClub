@@ -17,7 +17,7 @@
 -- groups), administrators, and signed-out visitors.
 --
 -- Probe: supabase/tests/perf-a-sql-equivalence.sql
--- Undo:  supabase/undo/20261204130000.sql
+-- Undo:  supabase/undo/20261204190000.sql
 -- ============================================================================
 
 -- ------------------------------------------------------ 1. chat_authors view
@@ -290,7 +290,7 @@ end;
 $$;
 
 comment on function public.my_badge_counts() is
-  'The Chat dot, bell, Me dot and app icon count in one SECURITY DEFINER pass. See 20261204130000.';
+  'The Chat dot, bell, Me dot and app icon count in one SECURITY DEFINER pass. See 20261204190000.';
 
 revoke all on function public.my_badge_counts() from public, anon;
 grant execute on function public.my_badge_counts() to authenticated;
@@ -874,7 +874,7 @@ as $$
 $$;
 
 comment on function public.chat_post_home_meta(uuid[]) is
-  'Likes, scores, reactions, and view counts for Home opening posts in one call. See 20261204130000.';
+  'Likes, scores, reactions, and view counts for Home opening posts in one call. See 20261204190000.';
 
 revoke all on function public.chat_post_home_meta(uuid[]) from public, anon;
 grant execute on function public.chat_post_home_meta(uuid[]) to authenticated;
