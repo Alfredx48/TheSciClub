@@ -327,19 +327,31 @@ function waiting(main, tests) {
   // only lacks lines, is not text, or is gone.
   const added = new Map();
   const lacking = new Set();
+  // A line main has and tests lacks, one per hunk, by file: to find the commit that took it out.
+  const removed = new Map();
   let file = null;
+  let removedFrom = null;
+  let hunkSeen = false;
   for (const line of git('diff', '-U0', '--no-renames', main, tests).split('\n')) {
     if (line.startsWith('diff --git ')) {
       file = null;
+      removedFrom = null;
     } else if (line.startsWith('--- a/')) {
       // Stands unless lines of this file turn out to be only on tests.
-      lacking.add(line.slice(6));
+      removedFrom = line.slice(6);
+      lacking.add(removedFrom);
+    } else if (line.startsWith('-') && removedFrom && !hunkSeen && line.trim().length > 8) {
+      removed.set(removedFrom, [...(removed.get(removedFrom) ?? []), line.slice(1)]);
+      hunkSeen = true;
     } else if (line.startsWith('+++ b/')) {
       file = line.slice(6);
     } else if (line.startsWith('Binary files ')) {
       const name = / and b\/(.+) differ$/.exec(line)?.[1];
       if (name) lacking.add(name);
-    } else if (line.startsWith('@@ ') && file) {
+    } else if (line.startsWith('@@ ')) {
+      hunkSeen = false;
+    }
+    if (line.startsWith('@@ ') && file) {
       const m = /^@@ -\d+(?:,\d+)? \+(\d+)(?:,(\d+))? @@/.exec(line);
       const count = m ? (m[2] === undefined ? 1 : Number(m[2])) : 0;
       if (m && count > 0) added.set(file, [...(added.get(file) ?? []), [Number(m[1]), count]]);
@@ -354,12 +366,34 @@ function waiting(main, tests) {
       if (hash) wrote.add(hash);
     }
   }
+  // In a file where tests only lacks lines, the commit of tests that last changed how often
+  // one of those lines appears took it out (git log -S). Any commit that ever took lines out
+  // of the file would bring back old changes that main has under another first line: taking
+  // three lines out of Me listed November's Me changes again (the owner, 2026-12-05).
+  for (const name of lacking) {
+    for (const text of removed.get(name) ?? []) {
+      const hash = git(
+        'log',
+        '-1',
+        '--format=%H',
+        '-S',
+        text,
+        `${main}..${tests}`,
+        '--',
+        name,
+      ).trim();
+      if (hash) wrote.add(hash);
+    }
+  }
   const tookOut = (commit) =>
     git('show', '--numstat', '--format=', '--no-renames', commit.hash)
       .split('\n')
       .filter(Boolean)
       .map((line) => line.split('\t'))
-      .some(([plus, minus, name]) => lacking.has(name) && (plus === '-' || Number(minus) > 0));
+      .some(
+        ([plus, minus, name]) =>
+          lacking.has(name) && !removed.has(name) && (plus === '-' || Number(minus) > 0),
+      );
 
   return candidates
     .filter((commit) => wrote.has(commit.hash) || tookOut(commit))
