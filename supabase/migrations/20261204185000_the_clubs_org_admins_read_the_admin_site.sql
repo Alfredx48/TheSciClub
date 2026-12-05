@@ -1952,3 +1952,27 @@ begin
 end;
 $function$
 ;
+
+-- The change log's comments as live has them now; 20261204230000 replaces it, and
+-- 20261205010000 swaps the check in that version too.
+
+create or replace function public.admin_change_log_comments()
+ RETURNS TABLE(id uuid, change_key text, author text, mine boolean, body text, created_at timestamp with time zone)
+ LANGUAGE plpgsql
+ STABLE SECURITY DEFINER
+ SET search_path TO ''
+AS $function$
+begin
+  if not public.sees_admin_site() then
+    raise exception 'Only administrators read the change log''s comments.' using errcode = '42501';
+  end if;
+
+  return query
+    select c.id, c.change_key, m.display_name::text,
+           c.author_id is not distinct from (select auth.uid()), c.body, c.created_at
+      from public.change_log_comments c
+      left join public.members m on m.id = c.author_id
+     order by c.created_at, c.id;
+end;
+$function$
+;
