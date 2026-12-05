@@ -49,7 +49,7 @@ export function TopicRow({
             // Decorative — "New" is in the label below, where a screen reader
             // gets it as words.
             aria-hidden="true"
-            className="mt-[7px] h-[7px] w-[7px] flex-none rounded-full bg-emphasis"
+            className="mt-[6px] h-[9px] w-[9px] flex-none rounded-full bg-destructive-fill"
           />
         ) : null}
         <Link

@@ -85,12 +85,14 @@ begin
 end;
 $$;
 
-create or replace function public.chat_my_threads()
+drop function if exists public.chat_my_threads();
+create function public.chat_my_threads()
 returns table(
   id uuid, kind text, name text, event_id uuid, created_at timestamptz,
   last_message_at timestamptz, member_count bigint, other_member_id uuid,
   last_body text, last_author_id uuid, last_at timestamptz, last_removed boolean,
-  unread boolean, photo_path text, last_notice text
+  unread boolean, photo_path text, last_notice text,
+  last_reaction text, last_reaction_by uuid, last_reaction_to text
 )
 language sql
 stable
@@ -115,7 +117,10 @@ as $$
          and n.author_id is distinct from auth.uid()
     ) as unread,
     t.photo_path,
-    newest.notice as last_notice
+    newest.notice as last_notice,
+    reacted.emoji as last_reaction,
+    reacted.member_id as last_reaction_by,
+    reacted.body as last_reaction_to
   from public.chat_threads t
   join public.chat_thread_members mine
     on mine.thread_id = t.id and mine.member_id = auth.uid()
@@ -126,6 +131,19 @@ as $$
      order by g.created_at desc, g.id desc
      limit 1
   ) newest on true
+  left join lateral (
+    select x.emoji, x.member_id, m.body
+      from public.chat_message_reactions x
+      join public.chat_messages m on m.id = x.target_id
+     where x.thread_id = t.id
+       and x.emoji is not null
+       and x.reacted_at is not null
+       and x.reacted_at > newest.created_at
+       and m.removed_at is null
+       and m.notice is null
+     order by x.reacted_at desc
+     limit 1
+  ) reacted on true
   where not (t.kind = 'direct' and exists (
     select 1 from public.chat_thread_members o
      where o.thread_id = t.id

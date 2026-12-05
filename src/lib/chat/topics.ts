@@ -12,6 +12,7 @@ import { missingFunction } from '@/lib/device';
 import { holdReturn } from '@/lib/page-return';
 import { readPages } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
+import { earnedForTopic, earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 
 /**
  * Topics and posts: the forum half of Chat.
@@ -715,6 +716,8 @@ export async function createTopic(
     };
   }
   if (!data) return { ok: false, error: 'The post was not created.' };
+  // Named: an anonymous topic or an organization's earns the member nothing.
+  if (!anonymous && !organizationAuthorId) void earnedForTopic(data, question);
   return { ok: true, value: data };
 }
 
@@ -765,6 +768,7 @@ export async function sendPost(
     .single()) as Result<PostRow>;
   if (error) return { ok: false, error: describeError(error, POST_REFUSALS) };
   if (!data) return { ok: false, error: 'Your reply was not posted.' };
+  if (!anonymous) earnedWheelies(WHEELIE_POINTS.reply, 'for replying');
   return { ok: true, value: toPost(data) };
 }
 

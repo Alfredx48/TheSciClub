@@ -38,6 +38,11 @@ const EARNING: readonly { what: string; points: string }[] = [
       '10 for each part: a photo, your injury or condition, when you were injured, your city, your state, and each answer in the profile survey',
   },
   {
+    // The owner, 2026-12-03 (20261203150000).
+    what: 'Bring a new member in, by your invite or a link you shared',
+    points: '300 for each',
+  },
+  {
     what: 'Keep a streak: use the club days in a row',
     points: '5 for each day, from the second',
   },
@@ -50,6 +55,7 @@ const RULES: readonly string[] = [
   'A post an administrator removes earns nothing.',
   'Anonymous questions, answers and reviews earn nothing, so your points never point back to them.',
   'An RSVP earns its points once for each event, and checking in earns more on top. Cancel, or don’t check in, and the RSVP’s points are taken back.',
+  'A member you brought in earns you 300 once they have joined, and only while they stay a member. Someone who comes back through your link was already a member, so earns nothing.',
 ];
 
 export default function WheeliePointsPage() {
@@ -65,8 +71,8 @@ export default function WheeliePointsPage() {
           </h1>
           <p className="mt-1 text-[0.875rem] text-ink2 leading-[1.5]">
             Members earn Wheelie points for taking part in the club: asking and answering questions,
-            voting and reacting, coming to events and writing reviews. Your wheel shows how many you
-            have.
+            voting and reacting, coming to events and writing reviews, and bringing new members in.
+            Your wheel shows how many you have.
           </p>
         </div>
       </header>

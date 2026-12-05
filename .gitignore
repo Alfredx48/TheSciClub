@@ -49,6 +49,9 @@ logos-from-you/
 # The owner's brand master files (2026-09-28). What the app uses is copied into
 # public/ — fonts, the badge, the compact lockup and the icons.
 sci-club-logo/
+# The owner's own papers, pictures and brand files (2026-12-03): App Store,
+# Twilio, notes, brand/sci-club-logo and brand/logos-from-you. owner-files/README.md.
+owner-files/
 
 # Netlify CLI — `netlify link` keeps the site id and local state here.
 .netlify

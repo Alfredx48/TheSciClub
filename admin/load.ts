@@ -1,0 +1,337 @@
+/**
+ * Database load (the owner, 2026-12-03: "start tracking the RPC impact of changes", "estimate
+ * RPC count impact before a change is pushed, so we can flag and figure out what is up", and
+ * "put all these estimates on admin for everyone to see").
+ *
+ * A change's database calls come from changes.json (changes-lib, databaseCalls); how many
+ * requests each endpoint took, in 6-hour stretches, from admin_request_counts. From the two:
+ *
+ *   - a released change: what its calls did since the release. A call nobody made before is
+ *     new, and all its requests since are the change's. A call made before counts by how its
+ *     share of all requests moved, applied to today's traffic, since club traffic rises and
+ *     falls by the day on its own. Under a day after the release it is too early to tell.
+ *   - a change on its way: a guess. A new call runs about as often as the busiest live call
+ *     beside it in the code (an upper guess); one taken out saves what it takes now.
+ */
+
+export interface DatabaseCall {
+  /** As the request logs name it: rpc:<function> or table:<name>. */
+  endpoint: string;
+  kind: 'added' | 'removed' | 'rewritten';
+  /** Quoted names within a few lines of a new call. */
+  near?: string[];
+  /** Made inside a loop: once for each item. */
+  perItem?: boolean;
+  /** file:line. */
+  at?: string;
+}
+
+export interface RequestCounts {
+  /** When the first stretch starts. */
+  from: string;
+  hours: number;
+  total: number[];
+  endpoints: Record<string, number[]>;
+}
+
+export interface CallLoad {
+  endpoint: string;
+  /** What the figure is. */
+  kind: 'new' | 'more' | 'fewer' | 'taken out' | 'rewritten';
+  /** Extra requests a day it brings (less than nothing when it saves some). */
+  perDay: number;
+  /** How the figure was come by. */
+  basis: string;
+  perItem: boolean;
+  /** A new call with no live call beside it: no figure to give. */
+  unknown?: boolean;
+  at?: string | undefined;
+}
+
+export interface Load {
+  /** Measured since its release, or guessed for a change not released yet. */
+  how: 'measured' | 'estimated';
+  /** Under a day of requests since its release: no figure yet. */
+  tooEarly: boolean;
+  perDay: number;
+  /** Of all the club's requests a day. */
+  share: number;
+  calls: CallLoad[];
+  flagged: boolean;
+  /** New calls it could not guess at. */
+  unknown: number;
+  /** Measured: whole days of requests since its release. */
+  days?: number;
+  /** Saved a week after its release (admin_keep_change_load), and shown as saved since. */
+  kept?: boolean;
+}
+
+/**
+ * The request counts reach back 21 days and a change's calls are listed for 14, so a released
+ * change's figure is saved once it has this many whole days of requests (the owner, 2026-12-03:
+ * "keep a permanent record"), and shown as saved from then on.
+ */
+export const KEEP_AFTER_DAYS = 7;
+
+/** A saved figure, as admin_change_loads gives it. */
+export interface KeptLoad {
+  change_key: string;
+  sha: string;
+  released_at: string;
+  per_day: number;
+  share: number;
+  days: number;
+  calls: CallLoad[];
+}
+
+/** A saved figure as a load to show. */
+export function keptLoad(row: KeptLoad): Load {
+  return {
+    how: 'measured',
+    tooEarly: false,
+    perDay: row.per_day,
+    share: row.share,
+    calls: row.calls,
+    flagged: row.per_day >= FLAG_PER_DAY || row.share >= FLAG_SHARE,
+    unknown: 0,
+    days: row.days,
+    kept: true,
+  };
+}
+
+/** The figure to save for a released change, once it has KEEP_AFTER_DAYS of requests. */
+export function toKeep(
+  change: { key: string; sha: string },
+  releasedAt: string,
+  load: Load,
+): KeptLoad | null {
+  if (load.how !== 'measured' || load.tooEarly || (load.days ?? 0) < KEEP_AFTER_DAYS) return null;
+  return {
+    change_key: change.key,
+    sha: change.sha,
+    released_at: releasedAt,
+    per_day: load.perDay,
+    share: load.share,
+    days: load.days ?? KEEP_AFTER_DAYS,
+    calls: load.calls.map((call) => ({ ...call, perDay: Math.round(call.perDay) })),
+  };
+}
+
+const DAY = 86_400_000;
+/** A change is flagged from this many extra requests a day, or this share of all of them. */
+export const FLAG_PER_DAY = 200;
+export const FLAG_SHARE = 0.01;
+
+/** The stretches of an endpoint (or of all requests) from one moment to another, as a rate. */
+function rate(counts: RequestCounts, series: number[] | undefined, from: number, to: number) {
+  if (!series) return { requests: 0, days: 0 };
+  const start = Date.parse(counts.from);
+  const step = counts.hours * 3_600_000;
+  let requests = 0;
+  let slots = 0;
+  series.forEach((n, i) => {
+    const at = start + i * step;
+    if (at >= from && at + step <= to + 1) {
+      requests += n;
+      slots += 1;
+    }
+  });
+  return { requests, days: (slots * step) / DAY };
+}
+
+const perDayOf = (r: { requests: number; days: number }) => (r.days > 0 ? r.requests / r.days : 0);
+
+/** The end of the last whole stretch: the newest is still filling. */
+function lastWhole(counts: RequestCounts): number {
+  const step = counts.hours * 3_600_000;
+  return Date.parse(counts.from) + (counts.total.length - 1) * step;
+}
+
+/** An endpoint's requests a day over the last 7 days. */
+export function liveRate(counts: RequestCounts, endpoint: string): number {
+  const end = lastWhole(counts);
+  return perDayOf(rate(counts, counts.endpoints[endpoint], end - 7 * DAY, end));
+}
+
+/** A quoted name as the live call it is, if it is one. */
+function liveName(counts: RequestCounts, name: string): string | null {
+  for (const endpoint of [`rpc:${name}`, `table:${name}`]) {
+    if (counts.endpoints[endpoint]?.some((n) => n > 0)) return endpoint;
+  }
+  return null;
+}
+
+function finish(
+  how: Load['how'],
+  tooEarly: boolean,
+  calls: CallLoad[],
+  counts: RequestCounts,
+): Load {
+  // The sum of the rounded figures, so the list adds up to what the pill says.
+  const perDay = calls.reduce((sum, call) => sum + Math.round(call.perDay), 0);
+  const end = lastWhole(counts);
+  const all = perDayOf(rate(counts, counts.total, end - 7 * DAY, end));
+  const share = all > 0 ? perDay / all : 0;
+  return {
+    how,
+    tooEarly,
+    perDay,
+    share,
+    calls,
+    unknown: calls.filter((call) => call.unknown).length,
+    flagged:
+      !tooEarly &&
+      (perDay >= FLAG_PER_DAY ||
+        share >= FLAG_SHARE ||
+        (how === 'estimated' && calls.some((c) => c.perItem))),
+  };
+}
+
+/** What a change on its way to live will add: a guess from the calls beside its new ones. */
+export function estimateLoad(calls: DatabaseCall[], counts: RequestCounts): Load | null {
+  const out: CallLoad[] = [];
+  for (const call of calls) {
+    const now = liveRate(counts, call.endpoint);
+    if (call.kind === 'removed') {
+      if (now > 0) {
+        out.push({
+          endpoint: call.endpoint,
+          kind: 'taken out',
+          perDay: -now,
+          basis: `${fmt(now)} a day now`,
+          perItem: false,
+          at: call.at,
+        });
+      }
+      continue;
+    }
+    if (call.kind === 'rewritten') {
+      if (now > 0) {
+        out.push({
+          endpoint: call.endpoint,
+          kind: 'rewritten',
+          perDay: 0,
+          basis: `same calls, ${fmt(now)} a day; each may cost more or less`,
+          perItem: false,
+        });
+      }
+      continue;
+    }
+    let beside: string | null = null;
+    let best = 0;
+    for (const name of call.near ?? []) {
+      const endpoint = liveName(counts, name);
+      if (!endpoint || endpoint === call.endpoint) continue;
+      const r = liveRate(counts, endpoint);
+      if (r > best) {
+        best = r;
+        beside = endpoint;
+      }
+    }
+    out.push({
+      endpoint: call.endpoint,
+      kind: now > 0 ? 'more' : 'new',
+      perDay: best,
+      basis: beside
+        ? `about as often as ${shortName(beside)} beside it (${fmt(best)} a day)`
+        : 'no live call beside it to go by',
+      ...(beside ? {} : { unknown: true }),
+      perItem: call.perItem ?? false,
+      at: call.at,
+    });
+  }
+  return out.length > 0 ? finish('estimated', false, out, counts) : null;
+}
+
+/** What a released change's calls did since its release. */
+export function measureLoad(
+  calls: DatabaseCall[],
+  releasedAt: string,
+  counts: RequestCounts,
+): Load | null {
+  const at = Date.parse(releasedAt);
+  const end = lastWhole(counts);
+  const start = firstData(counts);
+  // The stretch it was released in is neither before nor after.
+  const step = counts.hours * 3_600_000;
+  const after = start + Math.ceil((at - start) / step) * step;
+  const before = start + Math.floor((at - start) / step) * step;
+  const tooEarly = end - after < DAY;
+  const beforeFrom = Math.max(start, before - 7 * DAY);
+  // A call made before is weighed against the rest of the club's requests, less this change's
+  // own calls, so a new call's requests do not make the others' share look smaller.
+  const own = [...new Set(calls.map((call) => call.endpoint))];
+  const rest = (from: number, to: number) => {
+    const all = rate(counts, counts.total, from, to);
+    const mine = own.reduce(
+      (sum, e) => sum + rate(counts, counts.endpoints[e], from, to).requests,
+      0,
+    );
+    return { requests: all.requests - mine, days: all.days };
+  };
+  const allBefore = rest(beforeFrom, before);
+  const allAfter = rest(after, end);
+  const out: CallLoad[] = [];
+  const seen = new Set<string>();
+  for (const call of calls) {
+    if (seen.has(call.endpoint)) continue;
+    seen.add(call.endpoint);
+    const series = counts.endpoints[call.endpoint];
+    const b = rate(counts, series, beforeFrom, before);
+    const a = rate(counts, series, after, end);
+    if (b.requests === 0 && a.requests === 0) continue;
+    if (b.requests === 0) {
+      out.push({
+        endpoint: call.endpoint,
+        kind: 'new',
+        perDay: tooEarly ? 0 : perDayOf(a),
+        basis: 'not called before the release',
+        perItem: call.perItem ?? false,
+        at: call.at,
+      });
+      continue;
+    }
+    const shareBefore = allBefore.requests > 0 ? b.requests / allBefore.requests : 0;
+    const shareAfter = allAfter.requests > 0 ? a.requests / allAfter.requests : 0;
+    // Its share of the rest, before and after, applied to the rest's traffic now.
+    const extra = tooEarly ? 0 : (shareAfter - shareBefore) * perDayOf(allAfter);
+    out.push({
+      endpoint: call.endpoint,
+      kind:
+        call.kind === 'rewritten' && Math.abs(extra) < 1
+          ? 'rewritten'
+          : extra >= 0
+            ? 'more'
+            : 'fewer',
+      perDay: extra,
+      // The figure is from the shares, so the shares are what it says (raw counts rise and
+      // fall with the club's traffic).
+      basis: `${percent(shareBefore)} of the club’s other requests before, ${percent(shareAfter)} since (${fmt(perDayOf(b))} a day before, ${fmt(perDayOf(a))} since)`,
+      perItem: call.perItem ?? false,
+      at: call.at,
+    });
+  }
+  return out.length > 0
+    ? { ...finish('measured', tooEarly, out, counts), days: Math.floor((end - after) / DAY) }
+    : null;
+}
+
+/** Whether the counts reach back far enough to say anything of a change released then. */
+export function measurable(releasedAt: string, counts: RequestCounts): boolean {
+  return Date.parse(releasedAt) > firstData(counts) + DAY;
+}
+
+/** When the first stretch with any request starts: the logs began on a day, not with the counts. */
+function firstData(counts: RequestCounts): number {
+  const first = counts.total.findIndex((n) => n > 0);
+  return Date.parse(counts.from) + Math.max(0, first) * counts.hours * 3_600_000;
+}
+
+export const fmt = (n: number) => Math.round(Math.abs(n)).toLocaleString('en-US');
+export const shortName = (endpoint: string) => endpoint.replace(/^(rpc|table):/, '');
+export const signed = (n: number) => (Math.round(n) === 0 ? '±0' : `${n > 0 ? '+' : '−'}${fmt(n)}`);
+export const percent = (share: number) => {
+  const p = Math.abs(share) * 100;
+  const shown = p >= 10 || p === 0 ? p.toFixed(0) : p >= 1 ? p.toFixed(1) : p.toFixed(2);
+  return `${shown.replace(/\.0+$/, '')}%`;
+};

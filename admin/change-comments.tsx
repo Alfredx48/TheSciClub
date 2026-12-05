@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useCanChange } from './can-change';
 import { getSupabase } from './supabase';
 
 /**
@@ -265,6 +266,8 @@ export function ChangeComments({
   startOpen?: boolean;
 }) {
   const { byChange, add, remove, focus } = useContext(CommentsContext);
+  // An org admin of the club reads the comments and writes none.
+  const canChange = useCanChange();
   // What was asked for, if it is this change: a link from a chat, or Unanswered comments. A
   // new one each time it is asked for, so asking again for the same comment shows it again.
   const asked = focus?.key === change.key ? focus : null;
@@ -350,7 +353,7 @@ export function ChangeComments({
     <details
       id={`comments-${change.key}`}
       open={open}
-      className="scroll-mt-24"
+      className="scroll-mt-32"
       onToggle={(event) => {
         setOpen(event.currentTarget.open);
       }}
@@ -370,7 +373,7 @@ export function ChangeComments({
                   key={comment.id}
                   id={`comment-${comment.id}`}
                   className={cn(
-                    'scroll-mt-24 rounded-[8px] border-line border-l-[3px] bg-canvas px-2.5 py-1.5',
+                    'scroll-mt-32 rounded-[8px] border-line border-l-[3px] bg-canvas px-2.5 py-1.5',
                     comment.id === wanted && 'border-emphasis bg-tint',
                   )}
                 >
@@ -399,32 +402,41 @@ export function ChangeComments({
               ))}
             </ul>
           ) : null}
-          <label className="block font-semibold text-[0.75rem] text-ink2">
-            {comments.length === 0 ? 'Your comment' : 'Add a comment'}
-            <textarea
-              value={words}
-              maxLength={MOST}
-              rows={3}
-              onChange={(event) => {
-                setWords(event.target.value);
-              }}
-              className="mt-1 block w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 font-normal text-[1rem] text-ink leading-[1.4] outline-none focus:border-emphasis md:text-[0.875rem]"
-            />
-          </label>
-          <p className="mt-1 text-[0.75rem] text-ink2 leading-[1.45]">
-            Every administrator can read comments. {change.by}, and anyone who has commented here,
-            gets a chat message on The SCI Club with a link to yours.
-          </p>
-          <button
-            type="button"
-            disabled={busy || words.trim() === ''}
-            onClick={() => {
-              void post();
-            }}
-            className="mt-2 min-h-11 rounded-full bg-action px-5 font-bold text-[0.875rem] text-white disabled:opacity-40 md:min-h-9"
-          >
-            {busy ? 'Posting…' : 'Post comment'}
-          </button>
+          {canChange ? (
+            <>
+              <label className="block font-semibold text-[0.75rem] text-ink2">
+                {comments.length === 0 ? 'Your comment' : 'Add a comment'}
+                <textarea
+                  value={words}
+                  maxLength={MOST}
+                  rows={3}
+                  onChange={(event) => {
+                    setWords(event.target.value);
+                  }}
+                  className="mt-1 block w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 font-normal text-[1rem] text-ink leading-[1.4] outline-none focus:border-emphasis md:text-[0.875rem]"
+                />
+              </label>
+              <p className="mt-1 text-[0.75rem] text-ink2 leading-[1.45]">
+                Every administrator can read comments.{' '}
+                {change.by
+                  ? `${change.by}, and anyone who has commented here, gets`
+                  : 'Anyone who has commented here gets'}{' '}
+                a chat message on The SCI Club with a link to yours.
+              </p>
+              <button
+                type="button"
+                disabled={busy || words.trim() === ''}
+                onClick={() => {
+                  void post();
+                }}
+                className="mt-2 min-h-11 rounded-full bg-action px-5 font-bold text-[0.875rem] text-white disabled:opacity-40 md:min-h-9"
+              >
+                {busy ? 'Posting…' : 'Post comment'}
+              </button>
+            </>
+          ) : comments.length === 0 ? (
+            <p className="text-[0.8125rem] text-grey">No comments yet.</p>
+          ) : null}
           {said ? (
             <p
               role={said.bad ? 'alert' : 'status'}

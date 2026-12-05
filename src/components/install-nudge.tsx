@@ -155,7 +155,8 @@ function BrowserInstallNudge() {
     <>
       <aside
         aria-label={isHandheld(platform) ? 'Add the club to your Home Screen' : 'Install the club'}
-        className="z-30 flex-none border-line border-t bg-paper px-4 py-3"
+        // Out of the way while a new member's tip shows (app-intro.tsx).
+        className="z-30 flex-none border-line border-t bg-paper px-4 py-3 [html[data-intro]_&]:hidden"
       >
         <div className="mx-auto flex w-full max-w-[480px] items-start gap-3">
           <span

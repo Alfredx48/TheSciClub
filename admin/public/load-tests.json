@@ -1,0 +1,4108 @@
+{
+  "nights": [
+    {
+      "date": "2026-11-03",
+      "label": "Nov 3",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 50,
+          "most": 75,
+          "direction": null,
+          "headline": "",
+          "clubSize": [750, 3000],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 15,
+              "passed": true,
+              "actions": 217,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.58,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 280,
+              "failed": 2,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 1.46,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 459,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 1.53,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 12.8,
+              "passed": true,
+              "actions": 548,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 1.02,
+              "slow": 1.56,
+              "how": "ran 13 min"
+            },
+            {
+              "members": 30,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 1123,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 1.07,
+              "slow": 1.67,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 40,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 1236,
+              "failed": 6,
+              "serverErrors": 0,
+              "typical": 1.09,
+              "slow": 1.79,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 1509,
+              "failed": 2,
+              "serverErrors": 0,
+              "typical": 1.07,
+              "slow": 2.04,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 9.5,
+              "passed": false,
+              "actions": 1178,
+              "failed": 8,
+              "serverErrors": 4,
+              "typical": 1.26,
+              "slow": 10.02,
+              "how": "paused at 9.5 min"
+            }
+          ]
+        },
+        "free": {
+          "carried": 5,
+          "most": 20,
+          "direction": null,
+          "headline": "",
+          "clubSize": [75, 600],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 14,
+              "passed": false,
+              "actions": 176,
+              "failed": 7,
+              "serverErrors": 4,
+              "typical": 1.29,
+              "slow": 19.61,
+              "how": "paused at 14 min"
+            },
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 8,
+              "passed": false,
+              "actions": 158,
+              "failed": 3,
+              "serverErrors": 2,
+              "typical": 1.29,
+              "slow": 20.2,
+              "how": "paused at 8 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 11.5,
+              "passed": false,
+              "actions": 310,
+              "failed": 11,
+              "serverErrors": 13,
+              "typical": 1.37,
+              "slow": 21.12,
+              "how": "paused at 11.5 min"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 2,
+              "passed": false,
+              "actions": 61,
+              "failed": 7,
+              "serverErrors": 2,
+              "typical": 17.16,
+              "slow": 34.44,
+              "how": "stopped at 2.3 min"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-04",
+      "label": "Nov 4",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 50,
+          "most": 60,
+          "direction": "No change",
+          "headline": "still 50 members, with faster pages, and 60 stalled",
+          "clubSize": [750, 3000],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 15,
+              "passed": true,
+              "actions": 213,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.31,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 600,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.36,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 1524,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.45,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 11.3,
+              "passed": false,
+              "actions": 1087,
+              "failed": 15,
+              "serverErrors": 13,
+              "typical": 1.18,
+              "slow": 21.0,
+              "how": "stopped at 11 min"
+            }
+          ]
+        },
+        "free": {
+          "carried": 5,
+          "most": 5,
+          "direction": "No change",
+          "headline": "still about 5 members, because it runs short of memory",
+          "clubSize": [75, 600],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 15.2,
+              "passed": false,
+              "actions": 171,
+              "failed": 8,
+              "serverErrors": 8,
+              "typical": 3.23,
+              "slow": 20.92,
+              "how": "paused at 15 min"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-05",
+      "label": "Nov 5",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 50,
+          "most": 60,
+          "direction": "Better at 60",
+          "headline": "still 50 members cleanly, and 60 nearly held",
+          "clubSize": [750, 3000],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 15,
+              "passed": true,
+              "actions": 212,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.37,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 599,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.37,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1485,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.37,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": false,
+              "actions": 1777,
+              "failed": 4,
+              "serverErrors": 2,
+              "typical": 0.96,
+              "slow": 2.26,
+              "how": "ran 15 min, 2 server errors"
+            }
+          ]
+        },
+        "free": {
+          "carried": 7,
+          "most": 10,
+          "direction": "Better",
+          "headline": "up from about 5 to 7 members, and 10 nearly passed",
+          "clubSize": [100, 420],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 15,
+              "passed": true,
+              "actions": 215,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.98,
+              "slow": 1.64,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 7,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 177,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 1.07,
+              "slow": 2.96,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 266,
+              "failed": 0,
+              "serverErrors": 2,
+              "typical": 0.97,
+              "slow": 6.65,
+              "how": "ran 15 min, 2 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-06",
+      "label": "Nov 6",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 75,
+          "most": 100,
+          "direction": "Better",
+          "headline": "up from 50 to 75 members, with 100 failing only near its end",
+          "clubSize": [1100, 4500],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 15,
+              "passed": true,
+              "actions": 223,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.39,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 612,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.35,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1501,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.37,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1886,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.54,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2282,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 100,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 2795,
+              "failed": 4,
+              "serverErrors": 2,
+              "typical": 0.97,
+              "slow": 2.0,
+              "how": "paused at minute 14, 2 server errors"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Mixed",
+          "headline": "15 members held for 45 minutes, but no stage passed the rule",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 45.2,
+              "passed": false,
+              "actions": 1287,
+              "failed": 2,
+              "serverErrors": 4,
+              "typical": 1.06,
+              "slow": 4.68,
+              "how": "ran 45 min, 4 server errors"
+            },
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 30,
+              "passed": false,
+              "actions": 538,
+              "failed": 0,
+              "serverErrors": 1,
+              "typical": 0.97,
+              "slow": 4.41,
+              "how": "ran 30 min, 1 server error"
+            },
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 15,
+              "passed": false,
+              "actions": 218,
+              "failed": 1,
+              "serverErrors": 2,
+              "typical": 0.89,
+              "slow": 8.88,
+              "how": "ran 15 min, 2 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Cheaper badge counts, recounted less often",
+          "effect": "helped",
+          "plans": ["pro", "free"],
+          "why": "The biggest gain. At 50 members each count read 3.3 MB, down from 6.0 MB, and they ran 127 times a minute, down from 217. Badges took 29 s of database time, down from 133 s, which is most of the drop in database time at that size."
+        },
+        {
+          "what": "Lighter message sending (the push change)",
+          "effect": "helped",
+          "plans": ["pro", "free"],
+          "why": "At 50 members each message read 225 memory pages, down from 521, and at 60, 243, down from 515. Robots have no push subscriptions, so this is the saving from planning; pushes themselves weren't tested."
+        },
+        {
+          "what": "Fewer writes (topic read marks, page speed 1 visit in 10, reminders)",
+          "effect": "helped",
+          "plans": ["pro"],
+          "why": "Data written at 50 members fell about 12%, from 21.9 MB to 19.2 MB. The numbers can't split that between the three."
+        },
+        {
+          "what": "All requests together",
+          "effect": "helped",
+          "plans": ["free"],
+          "why": "Memory read per request fell about 32% at 10 members (203 to 138 pages), 17% at 15 (187 to 155) and 7% at 5 (124 to 115). Yet stalls still happened, so lighter requests haven't removed them."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-07",
+      "label": "Nov 7",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 85,
+          "most": 90,
+          "direction": "Slightly better",
+          "headline": "85 members passed, and 90 failed in its last minute",
+          "clubSize": [1300, 5100],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.2,
+              "passed": true,
+              "actions": 147,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.52,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 620,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.38,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1506,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.43,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1840,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.39,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2228,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 2.47,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 85,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2514,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.91,
+              "slow": 2.1,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": false,
+              "actions": 2533,
+              "failed": 34,
+              "serverErrors": 8,
+              "typical": 1.07,
+              "slow": 15.34,
+              "how": "ran 15 min, stopped at its end, 8 server errors"
+            }
+          ]
+        },
+        "free": {
+          "carried": 15,
+          "most": 20,
+          "direction": "Better",
+          "headline": "15 members clean for the first time with a smaller cache, and 20 failed in minutes",
+          "clubSize": [220, 900],
+          "stages": [
+            {
+              "members": 7,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 183,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 1.5,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 268,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 1.06,
+              "slow": 3.0,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 449,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 3.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 3.7,
+              "passed": false,
+              "actions": 130,
+              "failed": 8,
+              "serverErrors": 0,
+              "typical": 1.69,
+              "slow": 30.04,
+              "how": "stopped at minute 3.5, 8 failed, no server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Smaller database cache: shared_buffers 96 MB, from 224 MB",
+          "effect": "helped",
+          "plans": ["free"],
+          "why": "Memory commitment at rest fell from 1,216 MB to about 1,073 MB. Average swap fell about 5%, and peak swap fell at each size. Stall readings fell at each size. The database is 47 MB, and after the first stage almost nothing had to be read from disk, so 96 MB was enough. It ran together with today's code, so it isn't proven alone."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-08",
+      "label": "Nov 8",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 85,
+          "most": 90,
+          "direction": "About the same",
+          "headline": "85 members clean with a smaller cache; 90 failed earlier than last night",
+          "clubSize": [1300, 5100],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.1,
+              "passed": true,
+              "actions": 152,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.84,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": true,
+              "actions": 613,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.79,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1510,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1805,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": false,
+              "actions": 2215,
+              "failed": 1,
+              "serverErrors": 1,
+              "typical": 0.87,
+              "slow": 1.8,
+              "how": "ran 15 min, one server error"
+            },
+            {
+              "members": 85,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": true,
+              "actions": 2443,
+              "failed": 2,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 7.1,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": false,
+              "actions": 2539,
+              "failed": 20,
+              "serverErrors": 3,
+              "typical": 1.07,
+              "slow": 11.39,
+              "how": "ran 15 min, 20 failed, 3 server errors"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Worse",
+          "headline": "10 members clean; 15 failed tonight after passing last night",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 7,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 190,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 1.07,
+              "slow": 2.04,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": true,
+              "actions": 285,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 1.86,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 284,
+              "failed": 6,
+              "serverErrors": 8,
+              "typical": 1.65,
+              "slow": 15.4,
+              "how": "ran 15 min, 6 failed, 8 server errors, a safety pause"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Smaller database cache: shared_buffers 96 MB, from the default 256 MB",
+          "effect": "helped",
+          "plans": ["pro"],
+          "why": "Memory commitment at rest fell from 1,642 to 1,169 MB right after the change, and stayed 160 to 325 MB lower than Nov 7 at every stage; swap averaged lower at every stage up to 75. The database still read almost nothing from disk (under 400 pages a stage)."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-09",
+      "label": "Nov 9",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "Better",
+          "headline": "Clean through 105 members, every robot there is: the connection limit moved the ceiling past 90",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 149,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.88,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 604,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.78,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1472,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1786,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.73,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2250,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.75,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 85,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2521,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.73,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2646,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.75,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 100,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2967,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3063,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.9,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "Same night, both caches: 10 clean on each, 15 failed narrowly on each",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 282,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 1.94,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": false,
+              "actions": 453,
+              "failed": 1,
+              "serverErrors": 2,
+              "typical": 1.07,
+              "slow": 3.87,
+              "how": "ran 15 min, 1 failed, 2 server errors"
+            },
+            {
+              "members": 10,
+              "again": true,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 286,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.79,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": true,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": false,
+              "actions": 442,
+              "failed": 3,
+              "serverErrors": 3,
+              "typical": 0.97,
+              "slow": 2.42,
+              "how": "ran 15 min, 3 failed, 3 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Data API connection limit 5 (was automatic), the only setting changed",
+          "effect": "helped",
+          "plans": ["pro"],
+          "why": "At 90, the Data API averaged about 6 connections against about 21 on Nov 8; commitment averaged 1,488 against 2,084 MB and swap peaked at 470 against 842 MB. 90 and 100 ran clean, with read times flat (p95 about 1.75 s at every stage)."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-10",
+      "label": "Nov 10",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "About the same",
+          "headline": "Clean through 105 members again, on new code and with rests",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 154,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.8,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 595,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.81,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1506,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.78,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1813,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2283,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 85,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2546,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2707,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 100,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 3033,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 3133,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 1.8,
+              "how": "ran 15 min"
+            }
+          ]
+        },
+        "free": {
+          "carried": 15,
+          "most": 15,
+          "direction": "Better",
+          "headline": "First clean 15 on free, at the 96 MB cache; 224 MB failed 15 again",
+          "clubSize": [220, 900],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": true,
+              "actions": 290,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 3.0,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 331,
+              "failed": 6,
+              "serverErrors": 1,
+              "typical": 1.28,
+              "slow": 14.39,
+              "how": "ran 15 min, 6 failed, 1 server error, safety pause"
+            },
+            {
+              "members": 10,
+              "again": true,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": false,
+              "actions": 283,
+              "failed": 1,
+              "serverErrors": 1,
+              "typical": 0.98,
+              "slow": 1.85,
+              "how": "ran 15 min, 1 failed, 1 server error (blip)"
+            },
+            {
+              "members": 15,
+              "again": true,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 460,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 1.07,
+              "slow": 3.77,
+              "how": "ran 15 min"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Smaller cache, 96 MB against the default 224 MB, two nights, both orders",
+          "effect": "helped",
+          "plans": ["free"],
+          "why": "At 15: 96 MB 1 failed/2 server errors (Nov 9) and 0/0 tonight; 224 MB 3/3 (Nov 9) and 6/1 tonight. Tonight at 15, 96 MB averaged commitment 1,358 against 1,506 MB, processor 35% against 42% and disk wait 18% against 27%. The two 10s went the other way (one blip at 96 MB), so it's a lean, not proof."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-11",
+      "label": "Nov 11",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "About the same",
+          "headline": "Clean through 105 members, the third night in a row",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.1,
+              "passed": true,
+              "actions": 151,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.94,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": true,
+              "actions": 603,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 1.8,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1508,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1830,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2306,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 85,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2557,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2675,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 100,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3023,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 1.8,
+              "how": "ran 15 min, 1 failed (robot side)"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3176,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 1.8,
+              "how": "ran 15 min, 1 failed (robot side); 104 robots signed in"
+            }
+          ]
+        },
+        "free": {
+          "carried": 15,
+          "most": 17,
+          "direction": "Better",
+          "headline": "15 clean again at 96 MB; 17 failed, so free's limit is 15 to 17",
+          "clubSize": [220, 900],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 296,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 1.07,
+              "slow": 1.93,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 452,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 1.07,
+              "slow": 3.53,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 17,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": false,
+              "actions": 485,
+              "failed": 2,
+              "serverErrors": 2,
+              "typical": 1.07,
+              "slow": 3.27,
+              "how": "ran 15 min, 2 failed, 2 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "96 MB cache, third night",
+          "effect": "helped",
+          "plans": ["free"],
+          "why": "At 15: 1/2 (Nov 9), 0/0 (Nov 10), 0/0 tonight; 224 MB failed 15 on both nights it ran. Read p95 at 15: 3.5 s tonight, 3.8 s Nov 10 at 96 MB, 14.4 s Nov 10 at 224 MB."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-12",
+      "label": "Nov 12",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "About the same",
+          "headline": "Clean through 105 members with no failed actions at all, the fourth night in a row",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 147,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.89,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 611,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1533,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1845,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.75,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2318,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 85,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2620,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.89,
+              "slow": 1.78,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2701,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.79,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 100,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 3004,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.94,
+              "slow": 1.82,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3125,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 1.8,
+              "how": "ran 15 min"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Worse",
+          "headline": "10 clean; 15 failed near its end, so free's limit is 10 to 15 tonight",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 287,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.98,
+              "slow": 3.37,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15.7,
+              "passed": false,
+              "actions": 449,
+              "failed": 5,
+              "serverErrors": 3,
+              "typical": 1.07,
+              "slow": 11.99,
+              "how": "ran 15 min, 5 failed, 3 server errors (stall at minute 13.5)"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-13",
+      "label": "Nov 13",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 90,
+          "most": 100,
+          "direction": "About the same",
+          "headline": "Clean through 90 with no failed actions; 100 stopped on two photo-storage errors",
+          "clubSize": [1400, 5400],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 150,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.77,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": true,
+              "actions": 590,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.76,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1501,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.75,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1796,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.75,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2274,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.73,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 85,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2521,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.73,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2634,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.74,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 100,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": false,
+              "actions": 2951,
+              "failed": 0,
+              "serverErrors": 2,
+              "typical": 0.83,
+              "slow": 1.78,
+              "how": "ran 15 min, 0 failed, 2 photo-storage errors"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "10 clean; 15 failed in its last minute again, so free's limit is 10",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 282,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 1.96,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": false,
+              "actions": 441,
+              "failed": 1,
+              "serverErrors": 3,
+              "typical": 0.97,
+              "slow": 5.99,
+              "how": "ran 15 min, 1 failed, 3 server errors (stall at minute 14)"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Newer live code since Nov 11 (speed limits, upload guard, Classifieds, check-ins)",
+          "effect": "helped",
+          "plans": ["free"],
+          "why": "The database worked 41% longer for the same 15-member stage (402 s on Nov 11, 472 s on Nov 12, 567 s tonight) with fewer requests; nearly every read got 20 to 50% slower, the sign of a machine short of memory rather than one feature."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-14",
+      "label": "Nov 14",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "Better",
+          "headline": "Clean from 5 to 105, every robot there is",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 148,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.76,
+              "slow": 1.78,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 600,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.75,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1547,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.78,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1829,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.74,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2238,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.74,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 85,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2553,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.74,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2679,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.74,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 100,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2958,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.8,
+              "slow": 1.76,
+              "how": "ran 15 min, 1 failed (a map page timed out)"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3096,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.81,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "15 failed with everything on, and was clean with live check-ins off; no single feature is to blame",
+          "clubSize": [150, 1200],
+          "stages": [
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 426,
+              "failed": 3,
+              "serverErrors": 7,
+              "typical": 1.09,
+              "slow": 12.47,
+              "how": "ran 15 min, 3 failed, 7 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-15",
+      "label": "Nov 15",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "About the same",
+          "headline": "Clean from 5 to 105, with not one failed action all night",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.1,
+              "passed": true,
+              "actions": 153,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 2.27,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 601,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.79,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1518,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 60,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1851,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2253,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.73,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 85,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2568,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.75,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2730,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.8,
+              "slow": 1.75,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 100,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3068,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.82,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3198,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.8,
+              "slow": 1.76,
+              "how": "ran 15 min"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "10 clean; 15 failed in its last minutes again, so free's limit is still 10",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 279,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.96,
+              "slow": 3.12,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": false,
+              "actions": 412,
+              "failed": 7,
+              "serverErrors": 5,
+              "typical": 1.08,
+              "slow": 17.62,
+              "how": "ran 15 min, 7 failed, 5 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-16",
+      "label": "Nov 16",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "About the same",
+          "headline": "Clean from 5 to 105, and 105 again",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.2,
+              "passed": true,
+              "actions": 149,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 2.1,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 598,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.77,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1473,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.77,
+              "how": "ran 15 min, 1 failed"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2244,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.74,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2612,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.75,
+              "how": "ran 15 min, 1 failed"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3163,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.76,
+              "how": "ran 15 min, 1 failed"
+            },
+            {
+              "members": 105,
+              "again": true,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3163,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.77,
+              "how": "ran 15 min (105 again)"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "10 handled; 15 failed again, so free's limit is still 10",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 280,
+              "failed": 0,
+              "serverErrors": 1,
+              "typical": 0.96,
+              "slow": 2.17,
+              "how": "ran 15 min, 1 server error"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 269,
+              "failed": 6,
+              "serverErrors": 7,
+              "typical": 1.76,
+              "slow": 14.44,
+              "how": "ran 15 min, paused by the safety check at minute 10; 6 failed, 7 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-17",
+      "label": "Nov 17",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "Worse",
+          "headline": "Clean from 5 to 105 again, but the database works a quarter harder",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 139,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 1.84,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 610,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.82,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1513,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.78,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": true,
+              "actions": 2318,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.8,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": true,
+              "actions": 2698,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.81,
+              "slow": 1.78,
+              "how": "ran 15 min, 1 failed"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3239,
+              "failed": 2,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.82,
+              "how": "ran 15 min, 2 failed"
+            },
+            {
+              "members": 105,
+              "again": true,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": true,
+              "actions": 3231,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.82,
+              "how": "ran 15 min (105 again), 1 failed"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Worse",
+          "headline": "15 failed again and the database worked harder; 10 was spoiled by a setup fault",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 100,
+              "failed": 5,
+              "serverErrors": 0,
+              "typical": 0.96,
+              "slow": 1.92,
+              "how": "ran 15 min; 5 map failures from a setup fault, paused at 100 actions"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 356,
+              "failed": 9,
+              "serverErrors": 11,
+              "typical": 1.69,
+              "slow": 19.93,
+              "how": "ran 15 min, 9 failed, 11 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Injury dates hidden unless shown",
+          "effect": "hurt",
+          "plans": ["pro"],
+          "why": "browse_members: 977 reads at 113 ms against 935 at 43 ms, +4.7 database seconds a minute at 105."
+        },
+        {
+          "what": "Injury dates hidden unless shown (Peers works out each stage)",
+          "effect": "hurt",
+          "plans": ["free"],
+          "why": "The Peers read is 2.6 times slower on Pro, its biggest single rise."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-18",
+      "label": "Nov 18",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "Worse",
+          "headline": "Clean from 5 to 105 again, with no failed action at all, but the database works a third harder",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 141,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 3.23,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 605,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.89,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1520,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.81,
+              "slow": 1.87,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2226,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.9,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": true,
+              "actions": 2635,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.88,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": true,
+              "actions": 3126,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.95,
+              "slow": 2.08,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": true,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": true,
+              "actions": 3118,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 1.97,
+              "how": "ran 15 min (105 again)"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Same",
+          "headline": "10 clean, 15 failed again: the safety check paused it at 7 minutes",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 281,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 2.65,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 179,
+              "failed": 6,
+              "serverErrors": 5,
+              "typical": 2.03,
+              "slow": 27.04,
+              "how": "paused at 6.8 min (processor 99.7%), 6 failed, 5 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Each room counts questions, replies, views and last activity (the room list)",
+          "effect": "hurt",
+          "plans": ["pro"],
+          "why": "chat_room_stats: 18.9 database seconds a minute at 105 against 6.4, 165 ms a read against 60; the new views count looks at every member's reads, sights, likes and reactions of every post in the room, on every read of the list."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-21",
+      "label": "Nov 21",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "Worse",
+          "headline": "Clean from 5 to 105 again, no failed action at all, with the database working about a fifth harder",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 147,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.77,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 594,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.83,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1471,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.83,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2231,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.84,
+              "slow": 1.8,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": true,
+              "actions": 2684,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 1.89,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.6,
+              "passed": true,
+              "actions": 3236,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.95,
+              "slow": 1.97,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": true,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": true,
+              "actions": 3188,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 2.09,
+              "how": "ran 15 min (105 again)"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Worse",
+          "headline": "Free's 10 had 5 server errors tonight, and 15 was paused at 7 minutes again",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": false,
+              "actions": 274,
+              "failed": 1,
+              "serverErrors": 5,
+              "typical": 1.12,
+              "slow": 16.81,
+              "how": "ran 15 min, 5 server errors"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 211,
+              "failed": 2,
+              "serverErrors": 5,
+              "typical": 1.71,
+              "slow": 16.97,
+              "how": "paused at 7.4 min (processor 96.6%), 2 failed, 5 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Admin member counts, profile percentages and answers (Create email)",
+          "effect": "hurt",
+          "plans": ["pro"],
+          "why": "admin_member_counts 3.6 database seconds a minute against 2.1 (61 ms a read against 43); admin_member_profiles is new at 0.2. Only administrators' robots read them."
+        },
+        {
+          "what": "Each room counts questions, replies, views and last activity",
+          "effect": "hurt",
+          "plans": ["pro"],
+          "why": "Still the largest single read: 21.4 database seconds a minute at 105 (199 ms a read against 189), unchanged in cost per read, 7% more reads. Not fixed yet."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-22",
+      "label": "Nov 22",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "Worse",
+          "headline": "Clean from 5 to 105 again, no failed action, with the database working 6 to 10% harder",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 144,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.69,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 595,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.39,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1488,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.52,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.6,
+              "passed": true,
+              "actions": 2233,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.82,
+              "slow": 1.64,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2592,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.75,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3209,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.97,
+              "slow": 1.92,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 105,
+              "again": true,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 3153,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.98,
+              "slow": 2.1,
+              "how": "ran 15 min (105 again)"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Worse",
+          "headline": "Free's 10 had 11 server errors and 15 was paused at 5 minutes; Wheelie points added database work",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": false,
+              "actions": 249,
+              "failed": 2,
+              "serverErrors": 11,
+              "typical": 0.98,
+              "slow": 20.13,
+              "how": "ran 15 min, 11 server errors"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 137,
+              "failed": 3,
+              "serverErrors": 6,
+              "typical": 4.27,
+              "slow": 22.21,
+              "how": "paused at 5.3 min (processor 95.5%), 3 failed, 6 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "Me's journey card reads a member's Wheelie points, and a background job keeps the points (new this week)",
+          "effect": "hurt",
+          "plans": ["pro"],
+          "why": "member_wheelie_points did not exist last night: 201 reads of 131 ms at 105 and 196 of 134 ms at 105 again, 1.7 database seconds a minute, about 2% of members' database time; the slowest took 0.4 and 0.7 s. The job that refreshes everyone's points ran 3 times a stage: 7.7 database seconds at 105 and 14.5 at 105 again (about 2.6 and 4.8 s a run, rising as the data grows). Added by anatol-AbleBodied on Nov 20 to 21; the one-member version (, by Alfred Shaheen) is what ran."
+        },
+        {
+          "what": "Me's journey card reads a member's Wheelie points (new this week; first in the code on Nov 20)",
+          "effect": "hurt",
+          "plans": ["free"],
+          "why": "member_wheelie_points did not exist last night. Tonight at 10: 19 reads of 0.95 s (18 database seconds, slowest 5.0 s); at 15: 14 reads of 3.0 s (42.5 database seconds, slowest 6.4 s), one of the dearest reads in the stage. Every opening of Me asks for it. Added by anatol-AbleBodied on Nov 20 to 21; the version worked out for one member (, by Alfred Shaheen, Nov 21) is what ran."
+        },
+        {
+          "what": "Wheelie points' background job and the active-day note",
+          "effect": "hurt",
+          "plans": ["free"],
+          "why": "The job that refreshes everybody's points ran 3 times in each stage: 5.3 database seconds at 10 and 12.4 at 15 (about 4 s each at 15, growing with the stage's data). Each opening also notes the member's active day: 0.4 s at 10 and 1.3 s at 15."
+        }
+      ]
+    },
+    {
+      "date": "2026-11-23",
+      "label": "Nov 23",
+      "release": null,
+      "plans": {
+        "pro": {
+          "carried": 20,
+          "most": 75,
+          "direction": "Worse",
+          "headline": "Pro stopped at 75 with 3 server errors, all in signing photos' addresses; the database worked about as hard as last night",
+          "clubSize": [300, 1200],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": false,
+              "actions": 148,
+              "failed": 1,
+              "serverErrors": 1,
+              "typical": 0.86,
+              "slow": 1.84,
+              "how": "ran 10 min (tour), 1 server error"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 604,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.46,
+              "how": "ran 15 min"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": false,
+              "actions": 1519,
+              "failed": 0,
+              "serverErrors": 1,
+              "typical": 0.86,
+              "slow": 1.65,
+              "how": "ran 15 min, 1 server error (a blip)"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": false,
+              "actions": 2200,
+              "failed": 0,
+              "serverErrors": 3,
+              "typical": 0.87,
+              "slow": 1.88,
+              "how": "ran 15 min, 3 server errors; chain stopped"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "Free's 10 and 15 were both paused again, with 7 and 8 server errors; about the same as last night",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 127,
+              "failed": 4,
+              "serverErrors": 7,
+              "typical": 1.87,
+              "slow": 17.02,
+              "how": "paused at 7.0 min (failed actions), 4 failed, 7 server errors"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 263,
+              "failed": 6,
+              "serverErrors": 8,
+              "typical": 1.32,
+              "slow": 20.03,
+              "how": "paused at 9.1 min (failed actions), 6 failed, 8 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-24",
+      "label": "Nov 24",
+      "release": "release-2026-11-24T0639",
+      "plans": {
+        "pro": {
+          "carried": 20,
+          "most": 50,
+          "direction": "About the same",
+          "headline": "Pro was clean on actions at 5, 20 and 50; the chain stopped after 50 because of 2 server errors, all in signing photos' addresses",
+          "clubSize": [300, 1200],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 144,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.17,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": false,
+              "actions": 609,
+              "failed": 0,
+              "serverErrors": 1,
+              "typical": 0.78,
+              "slow": 1.4,
+              "how": "ran 15 min, 1 server error (a blip)"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": false,
+              "actions": 1487,
+              "failed": 0,
+              "serverErrors": 2,
+              "typical": 0.87,
+              "slow": 1.83,
+              "how": "ran 15 min, 2 server errors; chain stopped"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Worse",
+          "headline": "Free was paused again at 10 and at 15, earlier than before (2 and 4 minutes in); its limit stays at 10 or fewer",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 2.5,
+              "passed": false,
+              "actions": 38,
+              "failed": 3,
+              "serverErrors": 7,
+              "typical": 9.69,
+              "slow": 26.75,
+              "how": "paused 2.2 min in (3 of 28 actions failed), 3 failed, 7 server errors"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 4.2,
+              "passed": false,
+              "actions": 120,
+              "failed": 5,
+              "serverErrors": 2,
+              "typical": 1.08,
+              "slow": 20.62,
+              "how": "paused 4.0 min in (5 of 48 actions failed), 5 failed, 2 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-25",
+      "label": "Nov 25",
+      "release": "release-2026-11-25T0643",
+      "plans": {
+        "pro": {
+          "carried": 50,
+          "most": 75,
+          "direction": "Better",
+          "headline": "Pro was clean at 5, 20 and 50 with no server error at all; at 75 it had 6, again from signing photos' addresses",
+          "clubSize": [750, 3000],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.2,
+              "passed": true,
+              "actions": 145,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.8,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 607,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.37,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1484,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.53,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": false,
+              "actions": 2221,
+              "failed": 0,
+              "serverErrors": 6,
+              "typical": 0.87,
+              "slow": 1.86,
+              "how": "ran 15 min, 6 server errors; chain stopped"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Better",
+          "headline": "Free was fully clean at 10 members for the first time in four nights; at 15 it was paused again, this time by statement timeouts",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 269,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 1.09,
+              "slow": 5.79,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 5.7,
+              "passed": false,
+              "actions": 158,
+              "failed": 9,
+              "serverErrors": 20,
+              "typical": 2.68,
+              "slow": 20.42,
+              "how": "paused 5.7 min in (4 of 34 actions failed), 9 failed, 20 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-26",
+      "label": "Nov 26",
+      "release": "release-2026-11-26T0758",
+      "plans": {
+        "pro": {
+          "carried": 75,
+          "most": 90,
+          "direction": "Better",
+          "headline": "Pro was clean at 75 members for the first time in four nights; at 90 the file-storage service failed 16 times",
+          "clubSize": [1100, 4500],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.3,
+              "passed": true,
+              "actions": 154,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 0.97,
+              "how": "ran 10 min (tour)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 579,
+              "failed": 0,
+              "serverErrors": 1,
+              "typical": 0.78,
+              "slow": 1.61,
+              "how": "ran 15 min, 1 server error (a photo signing)"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1491,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.86,
+              "slow": 1.58,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2187,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.88,
+              "slow": 1.75,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": false,
+              "actions": 2539,
+              "failed": 1,
+              "serverErrors": 16,
+              "typical": 0.93,
+              "slow": 1.99,
+              "how": "ran 15 min, 1 failed, 16 server errors; chain stopped"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Worse",
+          "headline": "Free stalled at 10 members after six minutes and was paused at 15 after four and a half",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 6.5,
+              "passed": false,
+              "actions": 127,
+              "failed": 4,
+              "serverErrors": 2,
+              "typical": 1.06,
+              "slow": 8.38,
+              "how": "paused 6.5 min in (4 of 30 actions failed), 4 failed, 2 server errors"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 4.5,
+              "passed": false,
+              "actions": 126,
+              "failed": 6,
+              "serverErrors": 9,
+              "typical": 2.68,
+              "slow": 21.32,
+              "how": "paused 4.5 min in (4 of 37 actions failed), 6 failed, 9 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-27",
+      "label": "Nov 27",
+      "release": "release-2026-11-26T0828",
+      "plans": {
+        "pro": {
+          "carried": 5,
+          "most": 50,
+          "direction": "Stopped early",
+          "headline": "Pro's run ended at 50 members on two file-storage errors in the same second; 75 and above were not tried",
+          "clubSize": [75, 600],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 147,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.54,
+              "how": "ran 10 min (tour), 1 failed, no server error"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": false,
+              "actions": 1476,
+              "failed": 0,
+              "serverErrors": 2,
+              "typical": 0.82,
+              "slow": 1.47,
+              "how": "ran 15 min, 2 server errors (photo signing); chain stopped"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "Free lasted longer than last night but stalled again: at 10 members after 12 minutes, at 15 after about six",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": false,
+              "actions": 255,
+              "failed": 2,
+              "serverErrors": 16,
+              "typical": 1.52,
+              "slow": 20.51,
+              "how": "ran 15 min, 2 failed, 16 server errors (15 of them from minute 12)"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 7.1,
+              "passed": false,
+              "actions": 187,
+              "failed": 10,
+              "serverErrors": 18,
+              "typical": 2.58,
+              "slow": 20.14,
+              "how": "paused 7.1 min in (5 of 43 actions failed in two minutes), 10 failed, 18 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-28",
+      "label": "Nov 28",
+      "release": "release-2026-11-28T0016",
+      "plans": {
+        "pro": {
+          "carried": 20,
+          "most": 75,
+          "direction": "Further than last night",
+          "headline": "Pro ran 5 to 75 members; file-storage errors ended the run at 75, so 90 and 105 were not tried",
+          "clubSize": [300, 1200],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10,
+              "passed": true,
+              "actions": 146,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 2.05,
+              "how": "ran 10 min (tour), 1 failed, no server error"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": true,
+              "actions": 596,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.48,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.6,
+              "passed": false,
+              "actions": 1480,
+              "failed": 0,
+              "serverErrors": 1,
+              "typical": 0.81,
+              "slow": 1.5,
+              "how": "ran 15 min, 1 server error (photo signing): a blip, went on"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": false,
+              "actions": 2222,
+              "failed": 1,
+              "serverErrors": 3,
+              "typical": 0.87,
+              "slow": 1.77,
+              "how": "ran 15 min, 1 failed, 3 server errors (photo signing); chain stopped"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "Free stalled at both stages: 10 members was paused after under 6 minutes, 15 after 10",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 5.6,
+              "passed": false,
+              "actions": 110,
+              "failed": 5,
+              "serverErrors": 6,
+              "typical": 2.51,
+              "slow": 20.46,
+              "how": "paused 5.6 min in (more than 10% of actions failed in two minutes), 5 failed, 6 server errors"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 10.0,
+              "passed": false,
+              "actions": 275,
+              "failed": 8,
+              "serverErrors": 7,
+              "typical": 1.07,
+              "slow": 15.14,
+              "how": "paused 10.0 min in (5 of 44 actions failed in two minutes), 8 failed, 7 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-11-29",
+      "label": "Nov 29",
+      "release": "release-2026-11-29T0438",
+      "plans": {
+        "pro": {
+          "carried": 75,
+          "most": 90,
+          "direction": "Further than last night",
+          "headline": "With the photo fix, Pro was clean at every stage up to 105 members; main was clean through 75",
+          "clubSize": [1100, 4500],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.2,
+              "passed": true,
+              "actions": 150,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.76,
+              "slow": 1.41,
+              "how": "ran 10 min (tour), 1 failed, no server error"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.0,
+              "passed": true,
+              "actions": 578,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.47,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1481,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.51,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": true,
+              "actions": 2230,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.79,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": false,
+              "actions": 2597,
+              "failed": 0,
+              "serverErrors": 3,
+              "typical": 0.89,
+              "slow": 1.89,
+              "how": "ran 15 min, 3 server errors (storage signing); chain stopped"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "Free stalled at both stages again: 10 members was paused after 6 minutes, 15 after 7",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 6.0,
+              "passed": false,
+              "actions": 104,
+              "failed": 6,
+              "serverErrors": 6,
+              "typical": 3.27,
+              "slow": 20.12,
+              "how": "paused 6.0 min in (3 of 25 actions failed in two minutes), 6 failed, 6 server errors"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 6.9,
+              "passed": false,
+              "actions": 208,
+              "failed": 5,
+              "serverErrors": 3,
+              "typical": 1.12,
+              "slow": 20.11,
+              "how": "paused 6.9 min in (5 of 48 actions failed in two minutes), 5 failed, 3 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "The photo fix, in the second run (test site, not on main): photos load from about two screens ahead instead of all at once",
+          "effect": "helped",
+          "plans": ["pro"],
+          "why": "Same night, same stages. File storage's database transactions at 20, 50, 75 and 90 members: 5,696, 14,885, 25,246 and 28,843 on main; 1,260, 3,170, 4,870 and 5,610 with the fix (1,170, 3,188, 4,706 and 5,433 on Nov 22, before photos loaded all at once). Server errors: 3 on main at 90; none with the fix up to 105, run twice."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-01",
+      "label": "Dec 1",
+      "release": "release-2026-12-01T0757",
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "Better",
+          "headline": "Pro carried 105 members twice with no server errors, after a rerun: the first try at 90 failed on pages that never loaded",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.2,
+              "passed": true,
+              "actions": 142,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.68,
+              "slow": 0.97,
+              "how": "ran 10 min (tour), clean"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.0,
+              "passed": true,
+              "actions": 580,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.58,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1426,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.83,
+              "slow": 1.66,
+              "how": "ran 15 min, clean (1 failed action, the robot's own fault)"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2218,
+              "failed": 2,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.79,
+              "how": "ran 15 min, clean (2 failed actions, the robot's own fault)"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": false,
+              "actions": 2384,
+              "failed": 7,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.88,
+              "how": "first try: ran 15 min, 7 failed (2 the robot's own fault, 5 pages that never loaded); run again at 06:57"
+            },
+            {
+              "members": 90,
+              "again": true,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2701,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.95,
+              "how": "run again: ran 15 min, clean"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2976,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.92,
+              "slow": 2.06,
+              "how": "ran 15 min, 1 failed, no server error"
+            },
+            {
+              "members": 105,
+              "again": true,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3115,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.96,
+              "slow": 2.03,
+              "how": "ran 15 min, clean"
+            }
+          ]
+        },
+        "free": {
+          "carried": 10,
+          "most": 15,
+          "direction": "Better",
+          "headline": "Free got much further tonight, but was still not clean: 1 server error at 10 members, and 15 was paused after 14.7 minutes",
+          "clubSize": [150, 600],
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": false,
+              "actions": 240,
+              "failed": 0,
+              "serverErrors": 1,
+              "typical": 1.07,
+              "slow": 12.29,
+              "how": "ran in full; 0 failed actions, 1 server error (a timeout)"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 14.7,
+              "passed": false,
+              "actions": 376,
+              "failed": 10,
+              "serverErrors": 12,
+              "typical": 1.06,
+              "slow": 20.11,
+              "how": "paused 14.7 min in (13.5% of 37 actions failed in two minutes), 10 failed, 12 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "The photo fix, on main since release-2026-12-01T0747: photos further down Home and Peers load as they come near",
+          "effect": "helped",
+          "plans": ["pro"],
+          "why": "File storage's database transactions at 20, 50, 75 and 90 members: 5,696, 14,885, 25,246 and 28,843 on Nov 29 without it; 1,230, 3,280, 5,076 and 5,307 tonight (1,170, 3,188, 4,706 and 5,433 on Nov 22, before photos loaded all at once). Rerun: 5,884 at 90, 6,752 and 6,775 at 105. Every Pro server error since Nov 22 had come from file storage; tonight there was none. The same result as the test-site run of the fix on Nov 29."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-02",
+      "label": "Dec 2",
+      "release": "release-2026-12-02T0658",
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "About the same",
+          "headline": "Pro carried 105 members twice with no server errors, on a rerun after the desktop's internet cut off the first run",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.0,
+              "passed": true,
+              "actions": 149,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.76,
+              "slow": 1.12,
+              "how": "ran 10 min (tour), 1 failed: live messages did not come back within 30 s after a reconnect (seen on 7 earlier nights)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.1,
+              "passed": true,
+              "actions": 601,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.77,
+              "slow": 1.48,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 1507,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.8,
+              "slow": 1.75,
+              "how": "ran 15 min, 1 failed (an organization's people page not ready in 30 s), no server error"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.5,
+              "passed": true,
+              "actions": 2264,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.83,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 2602,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.91,
+              "slow": 1.97,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": true,
+              "actions": 3115,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.98,
+              "slow": 2.83,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 105,
+              "again": true,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": true,
+              "actions": 3104,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.99,
+              "slow": 2.59,
+              "how": "ran 15 min, 1 failed (the same organization page), no server error"
+            }
+          ]
+        },
+        "free": {
+          "carried": 0,
+          "most": 15,
+          "direction": "Worse",
+          "headline": "Free failed both stages again: 10 members was paused after 8.3 minutes and 15 after 4.0, back to how it did before last night",
+          "clubSize": null,
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 8.3,
+              "passed": false,
+              "actions": 150,
+              "failed": 4,
+              "serverErrors": 7,
+              "typical": 1.06,
+              "slow": 20.21,
+              "how": "paused 8.3 min in (11.1% of 27 actions failed in two minutes), 4 failed, 7 server errors"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 4.0,
+              "passed": false,
+              "actions": 101,
+              "failed": 7,
+              "serverErrors": 8,
+              "typical": 5.77,
+              "slow": 29.31,
+              "how": "paused 4.0 min in (10.5% of 38 actions failed in two minutes), 7 failed, 8 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
+    },
+    {
+      "date": "2026-12-03",
+      "label": "Dec 3",
+      "release": "release-2026-12-03T1903",
+      "plans": {
+        "pro": {
+          "carried": 105,
+          "most": 105,
+          "direction": "About the same",
+          "headline": "Pro carried 105 members twice with no server errors, for the third night running; the new code adds database work that members did not feel yet",
+          "clubSize": [1600, 6300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": true,
+              "minutes": 10.0,
+              "passed": true,
+              "actions": 147,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.78,
+              "slow": 1.48,
+              "how": "ran 10 min (tour), 1 failed: live messages only came back after a reload (seen on 8 earlier nights)"
+            },
+            {
+              "members": 20,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 612,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.79,
+              "slow": 1.56,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 50,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 1501,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.87,
+              "slow": 1.88,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 75,
+              "again": false,
+              "tour": false,
+              "minutes": 15.4,
+              "passed": true,
+              "actions": 2246,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 0.89,
+              "slow": 1.96,
+              "how": "ran 15 min, clean"
+            },
+            {
+              "members": 90,
+              "again": false,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 2597,
+              "failed": 2,
+              "serverErrors": 0,
+              "typical": 0.96,
+              "slow": 2.07,
+              "how": "ran 15 min, 2 failed (a sign-in page closed by the network on the way, and a sign-out), no server error"
+            },
+            {
+              "members": 105,
+              "again": false,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3096,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 1.0,
+              "slow": 2.84,
+              "how": "ran 15 min, 1 failed (a direct message not shown in 15 s), no server error"
+            },
+            {
+              "members": 105,
+              "again": true,
+              "tour": false,
+              "minutes": 15.3,
+              "passed": true,
+              "actions": 3097,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 1.0,
+              "slow": 2.71,
+              "how": "ran 15 min, clean"
+            }
+          ]
+        },
+        "free": {
+          "carried": 0,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "Free failed both stages again, but with fewer server errors: Wheelie points no longer times out, and 15 members lasted 9.7 minutes instead of 4",
+          "clubSize": null,
+          "stages": [
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 5.1,
+              "passed": false,
+              "actions": 97,
+              "failed": 4,
+              "serverErrors": 5,
+              "typical": 1.08,
+              "slow": 20.73,
+              "how": "paused 5.1 min in (10.3% of 29 actions failed in two minutes), 4 failed, 5 server errors"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 9.7,
+              "passed": false,
+              "actions": 279,
+              "failed": 7,
+              "serverErrors": 2,
+              "typical": 0.97,
+              "slow": 4.67,
+              "how": "paused 9.7 min in (12.5% of 48 actions failed in two minutes), 7 failed, 2 server errors"
+            }
+          ]
+        }
+      },
+      "changes": [
+        {
+          "what": "The badge count reads a member's newest 300 notifications, and nothing when none is unseen (release-2026-12-03T1010)",
+          "effect": "hurt",
+          "plans": ["pro"],
+          "why": "Memory read per call, at 20, 50, 75, 90 and the two 105s: 1.61, 3.18, 4.04, 4.87, 5.99 and 6.85 MB (1.17, 2.06, 2.58, 3.29, 3.82 and 4.19 on Dec 2). At 105 it took 245 database seconds, against 170. The change was made to cut its cost on the live club, where members have more notifications; on the test copies, where robots almost always have something unseen, it costs more. Whether the live club gained should be read from Admin's request logs."
+        },
+        {
+          "what": "The club emails members what they missed while their notifications are off (release-2026-12-03T1010)",
+          "effect": "hurt",
+          "plans": ["pro"],
+          "why": "A new background job, run 3 or 4 times a stage. Each run read 145 MB at 20 members, 216 at 50, 347 at 75, 432 at 90, 509 and 532 at the two 105s, taking 0.8 s at 20 and 9.8 s at the second 105: it grows with the notifications the stages leave behind. 28 to 29 database seconds at each 105. Members did not feel it tonight, but on the live club it will grow as notifications pile up."
+        },
+        {
+          "what": "The Wheelie points card reads the stored five-minute total (release-2026-12-03T1010)",
+          "effect": "helped",
+          "plans": ["pro", "free"],
+          "why": "member_wheelie_points ran 197 times at 105 on Dec 2, about 23 MB a call; tonight not at 105 at all, and 1 to 3 times at 50 to 90. The job that keeps the stored total took 4.8 to 28 s a stage, as on Dec 2 (2.6 to 15 s)."
+        }
+      ]
+    }
+  ]
+}

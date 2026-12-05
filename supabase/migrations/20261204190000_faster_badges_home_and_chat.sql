@@ -392,8 +392,10 @@ $$;
 
 -- --------------------------------------------------- 5. faster chat_my_threads
 -- SECURITY DEFINER with explicit active-member and two-way block checks,
--- avoiding 6 repeated RLS evaluations across nested subqueries.
-create or replace function public.chat_my_threads()
+-- avoiding repeated RLS evaluations across nested subqueries. Keeps the
+-- 18-column signature from 20261204160000 (including newest reaction).
+drop function if exists public.chat_my_threads();
+create function public.chat_my_threads()
 returns table(
   id uuid,
   kind text,
@@ -409,7 +411,10 @@ returns table(
   last_removed boolean,
   unread boolean,
   photo_path text,
-  last_notice text
+  last_notice text,
+  last_reaction text,
+  last_reaction_by uuid,
+  last_reaction_to text
 )
 language sql
 stable
@@ -459,7 +464,10 @@ as $$
          and not coalesce(n.author_id = any(me.hidden), false)
     ) as unread,
     t.photo_path,
-    newest.notice as last_notice
+    newest.notice as last_notice,
+    reacted.emoji as last_reaction,
+    reacted.member_id as last_reaction_by,
+    reacted.body as last_reaction_to
   from mine
   join public.chat_threads t on t.id = mine.thread_id
   join roster r on r.thread_id = t.id
@@ -472,6 +480,21 @@ as $$
      order by g.created_at desc, g.id desc
      limit 1
   ) newest on true
+  left join lateral (
+    select x.emoji, x.member_id, m.body
+      from public.chat_message_reactions x
+      join public.chat_messages m on m.id = x.target_id
+     where x.thread_id = t.id
+       and x.emoji is not null
+       and x.reacted_at is not null
+       and x.reacted_at > newest.created_at
+       and m.removed_at is null
+       and m.notice is null
+       and not coalesce(x.member_id = any(me.hidden), false)
+       and not coalesce(m.author_id = any(me.hidden), false)
+     order by x.reacted_at desc
+     limit 1
+  ) reacted on true
   where not (t.kind = 'direct' and coalesce(r.has_blocked, false))
   order by t.last_message_at desc;
 $$;

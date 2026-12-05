@@ -9,6 +9,7 @@ import {
   useState,
 } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { AppIntro } from '@/components/app-intro';
 import { AppNav } from '@/components/app-nav';
 import { AskAfterSending } from '@/components/ask-after-sending';
 import { BackLineProvider, BackTrail } from '@/components/back-line';
@@ -85,6 +86,7 @@ const QrCodePage = lazy(() => import('@/routes/me/qr-page'));
 const StatsPage = lazy(() => import('@/routes/stats/page'));
 const WheeliePointsPage = lazy(() => import('@/routes/wheelies/page'));
 const LeaderboardPage = lazy(() => import('@/routes/wheelies/leaderboard-page'));
+const LeaderboardsPage = lazy(() => import('@/routes/wheelies/leaderboards-page'));
 const JourneyPage = lazy(() => import('@/routes/wheelies/journey-page'));
 const NotificationsPage = lazy(() => import('@/routes/notifications/page'));
 const MemberDetailPage = lazy(() => import('@/routes/peers/member-detail'));
@@ -312,6 +314,8 @@ function ShellContent() {
       <AppNav />
       {/* A pressed notification clears itself (opened-notification.tsx). */}
       <OpenedNotification />
+      {/* A new member's tips, on each tab the first time it opens (src/lib/app-intro.ts). */}
+      <AppIntro />
       {/* The one main landmark, so a screen reader can jump past the nav to
           the screen ("main" in the rotor). A flex column the size of the slot
           the routes already filled, so nothing about the layout moves.
@@ -393,6 +397,7 @@ function ShellContent() {
             <Route path="/stats" element={<StatsPage />} />
             <Route path="/wheelie-points" element={<WheeliePointsPage />} />
             <Route path="/wheelie-points/leaderboard" element={<LeaderboardPage />} />
+            <Route path="/wheelie-points/leaderboards" element={<LeaderboardsPage />} />
             {/* The page's old address, in notifications already sent. */}
             <Route path="/partner" element={<Navigate to="/stats" replace />} />
             {/* Unlisted in the tab bar; the page redirects a non-admin away. */}

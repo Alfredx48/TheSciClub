@@ -347,13 +347,15 @@ export default function HomePage() {
           {segment === 'photos' ? (
             <ComposeCard segment={segment} linkState={linkState} />
           ) : (
-            <QuickAsk
-              key={memberId}
-              memberId={memberId}
-              rooms={rooms.rooms}
-              linkState={linkState}
-              className="mb-[11px]"
-            />
+            // Ringed by the new member's tips (src/lib/app-intro.ts).
+            <div data-intro="home-ask" className="mb-[11px]">
+              <QuickAsk
+                key={memberId}
+                memberId={memberId}
+                rooms={rooms.rooms}
+                linkState={linkState}
+              />
+            </div>
           )}
 
           {!settled ? (

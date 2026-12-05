@@ -1,6 +1,14 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { pacificDay, parseEntry, sizeOf, surfaceOf, testsAdded, weekOf } from './changes-lib.mjs';
+import {
+  databaseCalls,
+  pacificDay,
+  parseEntry,
+  sizeOf,
+  surfaceOf,
+  testsAdded,
+  weekOf,
+} from './changes-lib.mjs';
 
 // The change log sorts releases into Pacific days and Monday-to-Sunday weeks; the release
 // tags are in UTC, where an evening release is already the next day.
@@ -122,5 +130,64 @@ describe('the change log', () => {
     ].join('\n');
     // Renamed: neither. it.each: one. The deleted file's: one less. The new probe: one.
     expect(testsAdded(patch)).toBe(1);
+  });
+});
+
+// The owner, 2026-12-03: estimate a change's database load before it is released. A second read
+// beside an existing one (events_to_ask beside events, 2026-12-01) runs when that one does.
+describe('a change’s database calls', () => {
+  it('finds calls added, taken out and rewritten, with their neighbours and loops', () => {
+    const files = {
+      'src/lib/events.ts': [
+        "const read = (table: 'events' | 'events_to_ask') => supabase.from(table);",
+        "const [guest, asking] = await Promise.all([read('events'), read('events_to_ask')]);",
+        'for (const id of ids) {',
+        "  await supabase.rpc('event_seen', { id });",
+        '}',
+      ],
+      'src/lib/kept-reads.ts': ['const QUIET = [', "  'events_to_ask',", '];'],
+      'src/lib/old.ts': ["supabase.rpc('still_here');"],
+    };
+    const diff = [
+      'diff --git a/src/lib/events.ts b/src/lib/events.ts',
+      '--- a/src/lib/events.ts',
+      '+++ b/src/lib/events.ts',
+      '@@ -1,0 +2,1 @@',
+      "+const [guest, asking] = await Promise.all([read('events'), read('events_to_ask')]);",
+      '@@ -3,0 +4,1 @@',
+      "+  await supabase.rpc('event_seen', { id });",
+      "-  await supabase.rpc('old_count');",
+      'diff --git a/src/lib/kept-reads.ts b/src/lib/kept-reads.ts',
+      '--- a/src/lib/kept-reads.ts',
+      '+++ b/src/lib/kept-reads.ts',
+      '@@ -1,0 +2,1 @@',
+      "+  'events_to_ask',",
+      'diff --git a/src/lib/old.ts b/src/lib/old.ts',
+      '--- a/src/lib/old.ts',
+      '+++ b/src/lib/old.ts',
+      '@@ -1,1 +1,0 @@',
+      "-supabase.rpc('still_here');",
+    ].join('\n');
+    const sql = [
+      'create view public.events_to_ask as select 1;\n' +
+        'create or replace function public.home_feed() returns int as $$ select 1 $$;\n' +
+        'create function private.helper() returns int as $$ select 1 $$;\n' +
+        '-- create function public.commented_out()',
+    ];
+    const calls = databaseCalls(diff, sql, (path) => files[path] ?? []);
+    const by = Object.fromEntries(calls.map((c) => [c.endpoint, c]));
+
+    // Read through a variable: found by the name its own migration creates, beside events.
+    expect(by['table:events_to_ask']).toMatchObject({ kind: 'added', at: 'src/lib/events.ts:2' });
+    expect(by['table:events_to_ask'].near).toContain('events');
+    expect(by['table:events_to_ask'].near).not.toContain('events_to_ask');
+    expect(by['rpc:event_seen']).toMatchObject({ kind: 'added', perItem: true });
+    // Gone from its file; one still made elsewhere in the file was only moved.
+    expect(by['rpc:old_count']).toMatchObject({ kind: 'removed' });
+    expect(by['rpc:still_here']).toBeUndefined();
+    // Replaced in public; another schema's function and a comment are not calls.
+    expect(by['rpc:home_feed']).toMatchObject({ kind: 'rewritten' });
+    expect(by['rpc:helper']).toBeUndefined();
+    expect(by['rpc:commented_out']).toBeUndefined();
   });
 });

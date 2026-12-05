@@ -6,13 +6,18 @@ import type { RepresentedOrganization } from '@/types/domain';
 
 const state = vi.hoisted(() => ({
   mine: new Set<string>(),
+  admin: false,
+  memberships: new Map<string, string[]>(),
   grant: vi.fn(),
   revoke: vi.fn(),
   announce: vi.fn(),
 }));
 
 vi.mock('@/lib/account', () => ({
-  useAccount: () => ({ status: 'member', userId: 'me', isAdmin: false, displayName: 'Alex' }),
+  useAccount: () => ({ status: 'member', userId: 'me', isAdmin: state.admin, displayName: 'Alex' }),
+}));
+vi.mock('@/lib/organization-members', () => ({
+  useMemberOrganizations: (id: string | undefined) => (id ? (state.memberships.get(id) ?? []) : []),
 }));
 vi.mock('@/lib/organization-representatives', () => ({
   useMyOrganizations: () => ({ ids: state.mine, loading: false }),
@@ -20,12 +25,16 @@ vi.mock('@/lib/organization-representatives', () => ({
 vi.mock('@/lib/organizations', () => {
   const ncs = makeOrganization({ id: 'ncs', name: 'NorCal SCI', shortCode: 'NCS' });
   const blz = makeOrganization({ id: 'blz', name: 'BlazeSports', shortCode: 'BLZ' });
+  const row = makeOrganization({ id: 'row', name: 'Adaptive Rowing', shortCode: 'ROW' });
+  const far = makeOrganization({ id: 'far', name: 'Far Away Club', shortCode: 'FAR' });
   return {
     useOrganizations: () => ({
-      organizations: [ncs, blz],
+      organizations: [ncs, blz, row, far],
       byId: new Map([
         ['ncs', ncs],
         ['blz', blz],
+        ['row', row],
+        ['far', far],
       ]),
       loading: false,
       error: null,
@@ -49,6 +58,7 @@ function Harness(props: {
   memberId: string;
   mentorOf: RepresentedOrganization[];
   onChange: (next: RepresentedOrganization[]) => void;
+  memberOrganizations?: string[];
 }) {
   const { actions, run, error } = useMentorActions({ ...props, displayName: 'Nicole' });
   return (
@@ -76,14 +86,27 @@ const NCS: RepresentedOrganization = {
   logoPath: null,
 };
 
-function renderIt(mentorOf: RepresentedOrganization[] = [], memberId = 'nicole') {
+function renderIt(
+  mentorOf: RepresentedOrganization[] = [],
+  memberId = 'nicole',
+  memberOrganizations: string[] = [],
+) {
   const onChange = vi.fn();
-  render(<Harness memberId={memberId} mentorOf={mentorOf} onChange={onChange} />);
+  render(
+    <Harness
+      memberId={memberId}
+      mentorOf={mentorOf}
+      onChange={onChange}
+      memberOrganizations={memberOrganizations}
+    />,
+  );
   return onChange;
 }
 
 beforeEach(() => {
   state.mine = new Set(['ncs']);
+  state.admin = false;
+  state.memberships = new Map();
   state.grant.mockReset().mockResolvedValue({ ok: true });
   state.revoke.mockReset().mockResolvedValue({ ok: true });
   state.announce.mockReset();
@@ -127,6 +150,25 @@ describe('making a mentor from a profile', () => {
     expect(screen.queryByRole('button', { name: /mentor/ })).not.toBeInTheDocument();
   });
 
+  // The owner, 2026-12-03: a club administrator may make mentors for any
+  // organization, so is offered theirs and the member's as well.
+  it('offers a club administrator the organizations they and the member belong to', () => {
+    state.admin = true;
+    state.memberships = new Map([['me', ['blz']]]);
+    renderIt([], 'nicole', ['row']);
+    for (const name of ['NorCal SCI', 'BlazeSports', 'Adaptive Rowing']) {
+      expect(screen.getByRole('button', { name: `Make mentor for ${name}` })).toBeInTheDocument();
+    }
+    expect(screen.queryByRole('button', { name: /Far Away Club/ })).not.toBeInTheDocument();
+  });
+
+  it('offers a member who is no club administrator only the organizations they are an org admin of', () => {
+    state.memberships = new Map([['me', ['blz']]]);
+    renderIt([], 'nicole', ['row']);
+    expect(screen.getAllByRole('button', { name: /mentor/ })).toHaveLength(1);
+    expect(screen.getByRole('button', { name: 'Make mentor for NorCal SCI' })).toBeInTheDocument();
+  });
+
   it('shows nothing on their own profile', () => {
     renderIt([], 'me');
     expect(screen.queryByRole('button', { name: /mentor/ })).not.toBeInTheDocument();
@@ -156,7 +198,7 @@ describe('an org admin of more than one organization', () => {
   it('ticks the organizations they mentor for, and ticking one makes them its mentor', async () => {
     state.mine = new Set(['ncs', 'blz']);
     render(<SheetHarness mentorOf={[NCS]} />);
-    expect(screen.getByRole('heading', { name: 'Nicole is a mentor for' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Make Nicole a mentor for' })).toBeInTheDocument();
     expect(screen.getByRole('checkbox', { name: 'NorCal SCI' })).toBeChecked();
     const blaze = screen.getByRole('checkbox', { name: 'BlazeSports' });
     expect(blaze).not.toBeChecked();

@@ -55,6 +55,19 @@ describe('the composer', () => {
     });
   });
 
+  // The owner, 2026-12-03: the first tap on Send only closed the keyboard.
+  it('keeps the box focused when Send is pressed, so the tap lands', async () => {
+    const onSend = renderComposer();
+    const user = userEvent.setup();
+    const box = screen.getByRole('textbox');
+    await user.type(box, 'Hello');
+    await user.click(screen.getByRole('button', { name: /send/i }));
+    expect(box).toHaveFocus();
+    await waitFor(() => {
+      expect(onSend).toHaveBeenCalledWith('Hello', []);
+    });
+  });
+
   // The owner, 2026-11-30: Return on a phone's keyboard sent half-written messages.
   it('breaks a line on Return with a touch keyboard, and the arrow sends', async () => {
     vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('coarse') }));

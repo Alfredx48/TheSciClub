@@ -15,16 +15,16 @@ export function JourneyCard({
   own,
 }: {
   memberId: string;
-  /** Whose, on somebody else's profile: "Ana's journey in the club". */
+  /** Whose, on somebody else's profile: "Ana's history". */
   name?: string | undefined;
-  /** The reader's own: "Your journey in the club", opening /me/journey. */
+  /** The reader's own: "History" (the owner, 2026-12-03), opening /me/journey. */
   own: boolean;
 }) {
   const points = useWheeliePoints(memberId);
   if (points === null) return null;
   const wheel = points === undefined ? null : wheelOf(points);
   const first = name?.trim().split(/\s+/)[0];
-  const title = own ? 'Your journey in the club' : `${first ?? 'Their'}’s journey in the club`;
+  const title = own ? 'History' : `${first ?? 'Their'}’s history`;
 
   return (
     <Link

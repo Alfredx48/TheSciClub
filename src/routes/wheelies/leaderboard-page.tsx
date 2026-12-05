@@ -175,7 +175,7 @@ function Heading({ children }: { children: React.ReactNode }) {
   );
 }
 
-function Placings({
+export function Placings({
   placings,
   authors,
   me,

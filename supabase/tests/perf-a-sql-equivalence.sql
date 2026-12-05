@@ -94,6 +94,11 @@ insert into public.chat_messages (id, thread_id, author_id, body, created_at) va
   ('41301000-0000-0000-0000-000000000006', '41300000-0000-0000-0000-000000000004', '22222222-4130-0000-0000-000000000002', 'Group Kit',      now() - interval '10 minutes'),
   ('41301000-0000-0000-0000-000000000007', '41300000-0000-0000-0000-000000000004', 'bbbbbbbb-4130-0000-0000-00000000000b', 'Group Bo last',  now() - interval '5 minutes');
 
+-- Message reactions (stamped by chat_message_reactions_stamp_when at transaction now())
+insert into public.chat_message_reactions (target_id, thread_id, member_id, emoji) values
+  ('41301000-0000-0000-0000-000000000001', '41300000-0000-0000-0000-000000000001', 'aaaaaaaa-4130-0000-0000-00000000000a', '❤️'),
+  ('41301000-0000-0000-0000-000000000005', '41300000-0000-0000-0000-000000000004', 'bbbbbbbb-4130-0000-0000-00000000000b', '😂');
+
 -- Rooms: one open home room, one closed room
 insert into public.chat_rooms (id, name, description, category, sort_order, opened_at, show_in_home) values
   ('probe-open-4130',   'Probe Open 4130',   'Open home room for perf-a probe.',   'Life', 9901, now() - interval '1 day', true),

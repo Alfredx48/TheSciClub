@@ -1,5 +1,5 @@
 import { Maximize2, Minimize2, SendHorizontal, X } from 'lucide-react';
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useAnnounce } from '@/lib/announce';
 import { noteError } from '@/lib/app-errors';
 import { MAX_ATTACHMENTS } from '@/lib/chat/attachments';
@@ -139,6 +139,16 @@ function touchKeyboard(): boolean {
     typeof window.matchMedia === 'function' &&
     window.matchMedia('(hover: none) and (pointer: coarse)').matches
   );
+}
+
+/**
+ * A button beside the message box leaves the box focused (the owner, 2026-12-03).
+ * Losing focus closes a phone's keyboard and brings the tab bar back, which
+ * moves the button out from under the finger before the tap lands: the first
+ * tap on Send or full screen only closed the keyboard, and it took a second.
+ */
+function keepFocus(event: MouseEvent) {
+  event.preventDefault();
 }
 
 export function Composer({
@@ -517,12 +527,9 @@ export function Composer({
           send();
         }
       }}
-      className={`block min-h-[44px] w-full resize-none border-[1.6px] border-line bg-canvas py-[11px] pl-[15px] text-[0.9375rem] text-ink leading-[1.45] outline-none focus:border-emphasis focus:bg-paper ${
-        full
-          ? 'overscroll-contain rounded-[16px] pr-[15px]'
-          : long
-            ? 'rounded-[22px] pr-11'
-            : 'rounded-[22px] pr-[15px]'
+      // The card round it draws the border, so the words and the buttons read as one box.
+      className={`block min-h-[40px] w-full resize-none bg-transparent px-[9px] py-[9px] text-[0.9375rem] text-ink leading-[1.45] outline-none ${
+        full ? 'h-full overscroll-contain' : long ? 'pr-10' : ''
       }`}
     />
   );
@@ -561,6 +568,7 @@ export function Composer({
       </div>
       <button
         type="button"
+        onMouseDown={keepFocus}
         onClick={() => {
           finishEdit(editing, 'Edit cancelled.');
         }}
@@ -579,7 +587,7 @@ export function Composer({
       ref={cover}
       className={
         full
-          ? 'fixed inset-x-0 z-[70] flex flex-col bg-paper px-3.5 pt-2 pb-2.5'
+          ? 'fixed inset-x-0 z-[70] flex flex-col bg-paper px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2.5'
           : 'flex-none border-line border-t bg-paper px-3.5 py-2.5'
       }
       style={full ? { top: screen?.top ?? 0, height: screen?.height ?? '100dvh' } : undefined}
@@ -599,6 +607,7 @@ export function Composer({
           </p>
           <button
             type="button"
+            onMouseDown={keepFocus}
             onClick={() => {
               setFull(false);
             }}
@@ -618,6 +627,7 @@ export function Composer({
           </span>
           <button
             type="button"
+            onMouseDown={keepFocus}
             onClick={reply.onCancel}
             aria-label="Stop replying"
             data-target="small"
@@ -651,8 +661,13 @@ export function Composer({
           />
         </div>
       )}
+      {/* The words take the whole width and the two buttons sit under them, in one card, as in
+          the T3 Code app (the owner, 2026-12-03: between the buttons the box was a narrow
+          column, first full screen and then always). */}
       <div
-        className={`mx-auto flex w-full max-w-[720px] items-end gap-[9px] ${full ? 'min-h-0 flex-1' : ''}`}
+        className={`mx-auto grid w-full max-w-[720px] grid-cols-[auto_1fr_auto] gap-x-[9px] gap-y-3 rounded-[22px] border-[1.6px] border-line bg-canvas p-1.5 focus-within:border-emphasis focus-within:bg-paper ${
+          full ? 'min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto]' : ''
+        }`}
       >
         {editing ? (
           editing.addPhotos ? (
@@ -673,11 +688,12 @@ export function Composer({
             compact
           />
         )}
-        <div className={`relative min-w-0 flex-1 ${full ? 'h-full' : ''}`}>
+        <div className={`relative col-span-3 row-start-1 min-w-0 ${full ? 'h-full' : ''}`}>
           {textarea}
           {long && !full ? (
             <button
               type="button"
+              onMouseDown={keepFocus}
               onClick={() => {
                 setFull(true);
               }}
@@ -692,12 +708,13 @@ export function Composer({
         </div>
         <button
           type="button"
+          onMouseDown={keepFocus}
           onClick={send}
           disabled={cannotSend}
           aria-label={editing ? 'Save changes' : sendLabel}
           // 44px, and never data-target="small": this is the control the whole
           // screen exists for.
-          className="grid h-11 w-11 flex-none place-items-center rounded-full bg-action text-white transition-opacity disabled:opacity-35"
+          className="col-start-3 row-start-2 grid h-11 w-11 flex-none place-items-center rounded-full bg-action text-white transition-opacity disabled:opacity-35"
         >
           <SendHorizontal className="h-[19px] w-[19px]" aria-hidden="true" />
         </button>

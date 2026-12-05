@@ -12,10 +12,10 @@ describe('the form to say yes to texts', () => {
     const onSubmit = vi.fn();
     render(
       <MemoryRouter>
-        <SmsOptInForm suggested="16507039945" onSubmit={onSubmit} />
+        <SmsOptInForm suggested="14155550101" onSubmit={onSubmit} />
       </MemoryRouter>,
     );
-    expect(screen.getByLabelText('Mobile number')).toHaveValue('(650) 703-9945');
+    expect(screen.getByLabelText('Mobile number')).toHaveValue('(415) 555-0101');
     expect(screen.getByRole('checkbox')).not.toBeChecked();
     const send = screen.getByRole('button', { name: 'Text me' });
     expect(send).toBeDisabled();

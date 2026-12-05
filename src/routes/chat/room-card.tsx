@@ -57,8 +57,11 @@ export function RoomCard({
   room,
   starter,
   stats,
+  intro,
 }: {
   room: ChatRoom;
+  /** `data-intro`, for the new member's tips (src/lib/app-intro.ts). */
+  intro?: string | undefined;
   /** Who started it, for a member room. Null for the seeded twelve, for a
       starter who has left the club, and while the name is still loading. */
   starter?: ChatAuthor | null;
@@ -70,6 +73,7 @@ export function RoomCard({
   return (
     <Link
       to={`/chat/rooms/${room.id}`}
+      data-intro={intro}
       className={`mb-2.5 flex items-start gap-[11px] rounded-[6px_17px_17px_6px] border border-line border-l-4 bg-paper p-3.5 ${style.border}`}
     >
       {/* The glyph carries nothing the name does not — hidden rather than

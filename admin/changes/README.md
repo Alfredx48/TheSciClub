@@ -84,8 +84,11 @@ says something it should not.
 ## weeks/
 
 `weeks/<the week's Monday>.md`: that week in seven lines at most, one sentence
-each, starting with the part of the club ("Events: …"). Written once the week
-(Monday to Sunday, Pacific) is over.
+each, starting with the part of the club ("Events: …"). Written on Thursday
+afternoon for the Friday meeting (2026-12-03), with what is staged and on tests
+as well as what was released; Summary shows it with its comments, and
+/week/<Monday> links to it. Before then, a week's summary was written once the
+week (Monday to Sunday, Pacific) was over.
 
 ## Staged
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { getSupabase } from '@/lib/supabase';
+import { earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 
 /**
  * Checking in to an event (the owner, 2026-10-30; 20261030000000).
@@ -152,6 +153,7 @@ export function useMyCheckIn(eventId: string, memberId: string | null) {
       }
       setCheckedIn(true);
       setJoined(data);
+      earnedWheelies(WHEELIE_POINTS.checkIn, 'for checking in');
     } catch (thrown) {
       setError(describeThrown(thrown, refusal));
     } finally {

@@ -1,5 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { InviteTrackingSection } from '@/routes/admin/invite-tracking-section';
@@ -7,6 +7,9 @@ import { renewalsDue, useRenewals } from '@/routes/admin/renewals';
 import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
 import { SignInSection } from '@/routes/admin/sign-in-section';
 import { StatsSection } from '@/routes/admin/stats-section';
+import { AppFeedbackSection } from './app-feedback';
+import { Bugs } from './bugs';
+import { CanChange } from './can-change';
 import { databaseComments, useChangeComments } from './change-comments';
 import { ChangeLog } from './change-log';
 import {
@@ -18,6 +21,7 @@ import {
   useKnownChanges,
 } from './discussion';
 import { InviteLogSection } from './invite-log';
+import { LoadTests } from './load-tests';
 import { ShareBoardSection } from './share-board';
 import { getSupabase } from './supabase';
 import { Crashes, Health, Releases, Sent } from './watch';
@@ -32,6 +36,9 @@ import { Crashes, Health, Releases, Sent } from './watch';
  * carries the code: supabase/templates/magic_link.html). A link would open in Safari, not in the
  * Home Screen app. The site is for administrators: anybody else is signed out again, and every
  * read it makes is refused by the database for anybody but an administrator anyway.
+ *
+ * The SCI Club's own org admins read it too, and change nothing (the owner, 2026-12-04;
+ * 20261205010000): admin_site_access says which, and CanChange keeps the buttons away.
  */
 
 /** Where the members' app is, for its status and for a member's profile. */
@@ -42,7 +49,7 @@ type Door =
   | { state: 'signed-out' }
   | { state: 'not-admin' }
   | { state: 'error'; message: string }
-  | { state: 'admin'; session: Session; name: string | null };
+  | { state: 'admin'; session: Session; name: string | null; canChange: boolean };
 
 export function AdminSite() {
   return (
@@ -55,6 +62,7 @@ export function AdminSite() {
       <Route path="/new/:since" element={<ToWhatsNew />} />
       {/* A change's Share link (change-log.tsx, ShareChange). */}
       <Route path="/change/:key" element={<ToTheChange />} />
+      <Route path="/week/:monday" element={<ToTheWeek />} />
       <Route path="*" element={<Door />} />
     </Routes>
   );
@@ -105,6 +113,17 @@ function ToTheChange() {
   return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
 }
 
+/**
+ * A week's summary, by the link the Thursday message carries (the owner, 2026-12-03: a summary
+ * every Thursday afternoon for Friday's meeting, to comment on): /week/ and its Monday. The
+ * change log opens on Summary, at that week.
+ */
+function ToTheWeek() {
+  const { monday = '' } = useParams();
+  const search = new URLSearchParams({ view: 'changes', log: 'summary', week: monday }).toString();
+  return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
+}
+
 /** Each try is a fresh DoorRound: Try again starts one. */
 function Door() {
   const [round, setRound] = useState(0);
@@ -130,23 +149,29 @@ function DoorRound({ onRetry }: { onRetry: () => void }) {
         if (run.live) setDoor({ state: 'signed-out' });
         return;
       }
-      const { data, error } = await supabase
-        .from('members')
-        .select('is_admin, display_name')
-        .eq('id', session.user.id)
-        .maybeSingle();
+      const [access, me] = await Promise.all([
+        supabase.rpc('admin_site_access'),
+        supabase.from('members').select('display_name').eq('id', session.user.id).maybeSingle(),
+      ]);
       if (!run.live) return;
+      const error = access.error ?? me.error;
       if (error) {
         setDoor({ state: 'error', message: error.message });
         return;
       }
-      const row = data as { is_admin?: boolean; display_name?: string | null } | null;
-      if (!row?.is_admin) {
+      const may = access.data as 'change' | 'read' | null;
+      const row = me.data as { display_name?: string | null } | null;
+      if (may !== 'change' && may !== 'read') {
         await supabase.auth.signOut({ scope: 'local' });
         setDoor({ state: 'not-admin' });
         return;
       }
-      setDoor({ state: 'admin', session, name: row.display_name ?? null });
+      setDoor({
+        state: 'admin',
+        session,
+        name: row?.display_name ?? null,
+        canChange: may === 'change',
+      });
     };
     void supabase.auth.getSession().then(({ data }) => check(data.session));
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
@@ -171,7 +196,13 @@ function DoorRound({ onRetry }: { onRetry: () => void }) {
       </Shell>
     );
   }
-  if (door.state === 'admin') return <Dashboard name={door.name} />;
+  if (door.state === 'admin') {
+    return (
+      <CanChange.Provider value={door.canChange}>
+        <Dashboard name={door.name} readOnly={!door.canChange} />
+      </CanChange.Provider>
+    );
+  }
   return <SignIn refused={door.state === 'not-admin'} />;
 }
 
@@ -195,7 +226,7 @@ function SignIn({ refused }: { refused: boolean }) {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(
-    refused ? 'This site is for the club’s administrators only.' : null,
+    refused ? 'This site is for the club’s administrators and org admins only.' : null,
   );
   // Here by a comment's link: say that signing in leads to it, not to the front page.
   const [params] = useSearchParams();
@@ -249,7 +280,7 @@ function SignIn({ refused }: { refused: boolean }) {
           }}
         >
           <p className="text-ink2">
-            For the club’s administrators.{' '}
+            For the club’s administrators and org admins.{' '}
             {forComment
               ? 'Sign in with your email to see the comment in the change log.'
               : 'Sign in with your email.'}
@@ -326,13 +357,18 @@ function SignIn({ refused }: { refused: boolean }) {
   );
 }
 
-function Dashboard({ name }: { name: string | null }) {
+function Dashboard({ name, readOnly }: { name: string | null; readOnly: boolean }) {
   return (
     <div className="min-h-dvh bg-canvas pb-[max(env(safe-area-inset-bottom),16px)]">
       <header className="sticky top-0 z-10 border-line border-b bg-paper pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex w-full max-w-[960px] items-center justify-between gap-3 px-4 py-2">
           <h1 className="font-bold font-head text-[1.0625rem] text-ink">Sci Club Admin</h1>
           <div className="flex items-center gap-3 text-[0.8125rem]">
+            {readOnly ? (
+              <span className="rounded-full border border-line px-2 py-0.5 font-semibold text-[0.75rem] text-ink2">
+                Read only
+              </span>
+            ) : null}
             {name ? <span className="hidden text-ink2 sm:inline">{name}</span> : null}
             <button
               type="button"
@@ -357,23 +393,67 @@ function Dashboard({ name }: { name: string | null }) {
 type View =
   | 'health'
   | 'stats'
+  | 'feedback'
   | 'invites'
   | 'keys'
   | 'crashes'
+  | 'bugs'
   | 'sent'
   | 'releases'
   | 'changes'
+  | 'load'
   | 'discussion';
 const VIEWS: readonly View[] = [
   'health',
   'stats',
+  'feedback',
   'invites',
   'keys',
   'crashes',
+  'bugs',
   'sent',
   'releases',
   'changes',
+  'load',
   'discussion',
+];
+
+/**
+ * The parts in three areas, each a question an administrator comes with (the owner,
+ * 2026-12-04: "Group the tabs or something. Have some nesting"): is anything broken, how is
+ * the club doing, what is changing. Bugs is with the changes that bring them in and fix them
+ * ("We want to tag bugs with changes"). The address still names the part (?view=crashes), so
+ * every link made before keeps working and opens its area too.
+ */
+type Area = 'health' | 'members' | 'building';
+const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
+  { value: 'health', label: 'Health', views: ['health', 'crashes', 'load', 'keys'] },
+  { value: 'members', label: 'Members', views: ['stats', 'invites', 'feedback', 'sent'] },
+  { value: 'building', label: 'Building', views: ['changes', 'releases', 'bugs', 'discussion'] },
+];
+const areaOf = (view: View): Area =>
+  AREAS.find((area) => area.views.includes(view))?.value ?? 'health';
+
+/** Each part's tab, in its area's order. */
+const PARTS: readonly { value: View; label: string }[] = [
+  { value: 'health', label: 'Overview' },
+  { value: 'crashes', label: 'Crashes & errors' },
+  // Each night's load test, for a reader who is not an engineer (the owner, 2026-12-03).
+  { value: 'load', label: 'Load tests' },
+  // Moved from the app's Admin with Stats (the owner, 2026-12-02).
+  { value: 'keys', label: 'Keys & renewals' },
+  { value: 'stats', label: 'Stats' },
+  // Every invite email, QR code and invite link (the owner, 2026-11-25).
+  { value: 'invites', label: 'Invites' },
+  // Every post in the App Feedback room, triaged and answered here (the owner, 2026-12-03).
+  { value: 'feedback', label: 'App feedback' },
+  { value: 'sent', label: 'Sent' },
+  { value: 'changes', label: 'Change log' },
+  { value: 'releases', label: 'Releases' },
+  // The bugs members ran into and how we will catch the next one (the owner, 2026-12-04).
+  { value: 'bugs', label: 'Bugs' },
+  // Every comment on a change, and who it waits on (the owner, 2026-12-03).
+  { value: 'discussion', label: 'Discussion' },
 ];
 
 /** The site's parts: its own (admin/watch.tsx) and the Stats it shares with the app. */
@@ -400,6 +480,18 @@ function Views({ name }: { name: string | null }) {
     [comments.byChange, known, name],
   );
   const [talk, setTalk] = useState<DiscussionFilter>(ALL_TALK);
+  const area = areaOf(view);
+  // Back to an area opens the part last open there.
+  const lastIn = useRef<Partial<Record<Area, View>>>({});
+  lastIn.current[area] = view;
+  // Both rows of tabs stay at the top together, so a part is a tap away however far down the
+  // page is. Somebody far down who opens another part starts at its top, under the tabs.
+  const above = useRef<HTMLDivElement>(null);
+  const open = (next: View) => {
+    setView(next);
+    const mark = above.current;
+    if (mark && mark.getBoundingClientRect().top < 0) mark.scrollIntoView({ block: 'start' });
+  };
   return (
     <>
       <AnswerBanner
@@ -413,28 +505,45 @@ function Views({ name }: { name: string | null }) {
           setView('discussion');
         }}
       />
-      <PageTabs
-        id="admin-site"
-        label="Parts of the admin site"
-        // The page's width, not the app's narrower one: eight tabs fit on a computer.
-        measure="max-w-none"
-        value={view}
-        onChange={setView}
-        tabs={[
-          { value: 'health', label: 'Health' },
-          { value: 'stats', label: 'Stats' },
-          // Every invite email, QR code and invite link (the owner, 2026-11-25).
-          { value: 'invites', label: 'Invites' },
-          // Moved from the app's Admin with Stats (the owner, 2026-12-02).
-          { value: 'keys', label: 'Keys & renewals', count: toRenew, countLabel: 'to renew' },
-          { value: 'crashes', label: 'Crashes' },
-          { value: 'sent', label: 'Sent' },
-          { value: 'releases', label: 'Releases' },
-          { value: 'changes', label: 'Change log' },
-          // Every comment on a change, and who it waits on (the owner, 2026-12-03).
-          { value: 'discussion', label: 'Discussion', count: toAnswer, countLabel: 'to answer' },
-        ]}
-      />
+      <div ref={above} aria-hidden="true" />
+      <div className="sticky top-0 z-20 bg-canvas">
+        <PageTabs
+          id="admin-area"
+          label="Areas of the admin site"
+          measure="max-w-none"
+          value={area}
+          onChange={(next) => {
+            open(lastIn.current[next] ?? AREAS.find((a) => a.value === next)?.views[0] ?? 'health');
+          }}
+          tabs={AREAS.map((a) => ({
+            value: a.value,
+            label: a.label,
+            // What waits inside an area is counted on the area too, so it is seen unopened.
+            ...(a.value === 'health'
+              ? { count: toRenew, countLabel: 'to renew' }
+              : a.value === 'building'
+                ? { count: toAnswer, countLabel: 'to answer' }
+                : {}),
+          }))}
+        />
+        <TabPanel id="admin-area" value={area} className="pt-2">
+          <PageTabs
+            id="admin-site"
+            label={`Parts of ${AREAS.find((a) => a.value === area)?.label ?? 'the admin site'}`}
+            nested
+            value={view}
+            onChange={open}
+            tabs={PARTS.filter((part) => areaOf(part.value) === area).map((part) => ({
+              ...part,
+              ...(part.value === 'keys'
+                ? { count: toRenew, countLabel: 'to renew' }
+                : part.value === 'discussion'
+                  ? { count: toAnswer, countLabel: 'to answer' }
+                  : {}),
+            }))}
+          />
+        </TabPanel>
+      </div>
       <TabPanel id="admin-site" value={view} className="pt-1 pb-6">
         {view === 'health' ? (
           <Health />
@@ -442,6 +551,8 @@ function Views({ name }: { name: string | null }) {
           <div className="pt-3">
             <StatsSection />
           </div>
+        ) : view === 'feedback' ? (
+          <AppFeedbackSection />
         ) : view === 'invites' ? (
           <>
             <ShareBoardSection />
@@ -454,10 +565,14 @@ function Views({ name }: { name: string | null }) {
           </div>
         ) : view === 'crashes' ? (
           <Crashes />
+        ) : view === 'bugs' ? (
+          <Bugs />
         ) : view === 'sent' ? (
           <Sent />
         ) : view === 'releases' ? (
           <Releases />
+        ) : view === 'load' ? (
+          <LoadTests />
         ) : view === 'changes' ? (
           <ChangeLog shared={comments} />
         ) : (

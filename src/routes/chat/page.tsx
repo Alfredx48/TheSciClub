@@ -167,7 +167,11 @@ export default function ChatPage() {
   const listed = threads.filter((thread) => thread.kind !== 'direct' || thread.lastAt !== null);
 
   const authors = useChatAuthors(
-    threads.flatMap((thread) => [thread.otherMemberId, thread.lastAuthorId]),
+    threads.flatMap((thread) => [
+      thread.otherMemberId,
+      thread.lastAuthorId,
+      thread.lastReaction?.memberId ?? null,
+    ]),
   );
 
   // The search box is always there (the owner, 2026-11-19), however few
@@ -232,12 +236,15 @@ export default function ChatPage() {
             </Link>
           </span>
         </div>
-        <SegmentPills
-          segments={SEGMENTS}
-          value={segment}
-          onChange={setSegment}
-          className="max-w-[720px]"
-        />
+        {/* Ringed by the new member's tips (src/lib/app-intro.ts). */}
+        <div data-intro="chat-kinds">
+          <SegmentPills
+            segments={SEGMENTS}
+            value={segment}
+            onChange={setSegment}
+            className="max-w-[720px]"
+          />
+        </div>
       </header>
 
       <div className="flex-1 overflow-y-auto px-4 pt-3.5 pb-[18px] md:px-6">
@@ -337,6 +344,7 @@ export default function ChatPage() {
                         room={room}
                         starter={room.createdBy ? (roomStarters.get(room.createdBy) ?? null) : null}
                         stats={stats.get(room.id)}
+                        intro={room.id === 'bowel' ? 'chat-room' : undefined}
                       />
                     ))}
                   </section>
@@ -424,6 +432,7 @@ function Conversations({
           thread={thread}
           other={thread.otherMemberId ? (authors.get(thread.otherMemberId) ?? null) : null}
           lastAuthor={thread.lastAuthorId ? (authors.get(thread.lastAuthorId) ?? null) : null}
+          reactor={thread.lastReaction ? (authors.get(thread.lastReaction.memberId) ?? null) : null}
           viewerId={viewerId}
           pictureUrl={thread.photoPath ? pictures.get(thread.photoPath) : null}
         />

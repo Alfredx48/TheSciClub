@@ -457,6 +457,7 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
     memberId: member?.id ?? null,
     displayName: member?.displayName ?? '',
     mentorOf: member?.mentorOrganizations ?? [],
+    memberOrganizations,
     onChange: (organizations) => {
       if (member) setMentorOf({ memberId: member.id, organizations });
     },
@@ -592,7 +593,7 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
                       setChoosingMentor(true);
                     }}
                   >
-                    Mentor for which organization…
+                    Make {member.displayName} a mentor…
                   </button>
                 ) : (
                   mentoring.actions.map((action) => (

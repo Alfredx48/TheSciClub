@@ -441,7 +441,10 @@ function NotificationRow({
       {waitingSince ? (
         <ChevronRight aria-hidden="true" className="mt-1 h-5 w-5 flex-none self-center text-grey" />
       ) : item.read ? null : (
-        <span aria-hidden="true" className="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-emphasis" />
+        <span
+          aria-hidden="true"
+          className="mt-2 h-2.5 w-2.5 flex-none rounded-full bg-destructive-fill"
+        />
       )}
     </button>
   );

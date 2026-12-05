@@ -1,4 +1,4 @@
-import { type RefObject, useEffect } from 'react';
+import { type RefObject, useEffect, useSyncExternalStore } from 'react';
 
 /**
  * Where focus goes while a sheet is open: in, round, and back.
@@ -21,6 +21,31 @@ import { type RefObject, useEffect } from 'react';
  * sheet, the likes list and the photograph viewer (whose picture is its
  * title, and whose arrow keys are its own).
  */
+let sheetsOpen = 0;
+const sheetListeners = new Set<() => void>();
+
+function sheetsChanged(by: number) {
+  sheetsOpen += by;
+  for (const listener of sheetListeners) listener();
+}
+
+/**
+ * Whether a sheet or dialog is open, so something drawn on the page behind it
+ * (the Wheelie points over the Me tab) can wait rather than go by unseen.
+ */
+export function useSheetOpen(): boolean {
+  return useSyncExternalStore(
+    (listener) => {
+      sheetListeners.add(listener);
+      return () => {
+        sheetListeners.delete(listener);
+      };
+    },
+    () => sheetsOpen > 0,
+    () => false,
+  );
+}
+
 export function useDialogFocus(
   dialog: RefObject<HTMLElement | null>,
   title: RefObject<HTMLElement | null>,
@@ -30,7 +55,9 @@ export function useDialogFocus(
     // Read before anything moves it: this is what opened the sheet.
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     title.current?.focus();
+    sheetsChanged(1);
     return () => {
+      sheetsChanged(-1);
       // Only if it is still on the page. A sheet closed by leaving the screen
       // has nothing to go back to.
       if (opener?.isConnected) opener.focus();
