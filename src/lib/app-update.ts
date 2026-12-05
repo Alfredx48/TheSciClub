@@ -84,7 +84,9 @@ export const STORE_LOOKUP_URL = 'https://itunes.apple.com/lookup?id=6825594961&c
 const NOT_NOW_KEY = 'thesciclub.update-not-now';
 
 async function storeVersion(): Promise<string | null> {
-  const response = await fetch(STORE_LOOKUP_URL);
+  // Apple answers with max-age=86400, so without no-store the web view kept
+  // the last answer for a day and a new release went unnoticed (2026-12-05).
+  const response = await fetch(STORE_LOOKUP_URL, { cache: 'no-store' });
   if (!response.ok) return null;
   const { results } = (await response.json()) as { results?: { version?: unknown }[] };
   const version = results?.[0]?.version;

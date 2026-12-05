@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { isOlder, newerVersion, updateRequired } from '@/lib/app-update';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { isOlder, newerVersion, STORE_LOOKUP_URL, updateRequired } from '@/lib/app-update';
 
 describe('the iPhone app update check', () => {
   it('compares versions as numbers, part by part', () => {
@@ -40,5 +40,19 @@ describe('the iPhone app update check', () => {
         putOff: none,
       }),
     ).toBeNull();
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('asks Apple afresh each time, past its day-long cache header, so a new release shows the same day', async () => {
+    const fetchMock = vi.fn(() =>
+      Promise.resolve(new Response(JSON.stringify({ results: [{ version: '1.8.0' }] }))),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+    const version = () => Promise.resolve('1.7.0');
+    expect(await newerVersion({ version, putOff: () => null })).toBe('1.8.0');
+    expect(fetchMock).toHaveBeenCalledWith(STORE_LOOKUP_URL, { cache: 'no-store' });
   });
 });
