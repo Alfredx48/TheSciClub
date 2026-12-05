@@ -7,8 +7,8 @@ import { directoryChanged, forgetSharedReads, onForgetSharedReads } from '@/lib/
 import { getSupabase } from '@/lib/supabase';
 
 /**
- * Per-member private Broadcast live updates (`VITE_LIVE_UPDATES=broadcast`,
- * 20261204210000).
+ * Per-member private Broadcast live updates (default since 20261204210000;
+ * set `VITE_LIVE_UPDATES=postgres_changes` to fall back to `postgres_changes`).
  *
  * Every signed-in active member joins ONE private channel: `member:<uid>`.
  * Database triggers select recipients in SQL before calling `realtime.send`
@@ -42,8 +42,8 @@ export interface LiveRowListener {
 
 export type LiveTypingListener = (said: TypingSaid, memberId: string) => void;
 
-/** True when this build runs per-member Broadcast instead of `postgres_changes`. */
-export const liveByBroadcast = () => import.meta.env.VITE_LIVE_UPDATES === 'broadcast';
+/** True when this build runs per-member Broadcast instead of `postgres_changes` (the default). */
+export const liveByBroadcast = () => import.meta.env.VITE_LIVE_UPDATES !== 'postgres_changes';
 
 /** Tables intentionally refreshed on return instead of live in Broadcast mode. */
 const RETURN_ONLY_TABLES = new Set(['chat_topics', 'chat_rooms']);

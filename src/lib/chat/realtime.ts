@@ -124,8 +124,8 @@ export function useRealtimeRows({
       else latest.current();
     };
 
-    // Per-member Broadcast mode (VITE_LIVE_UPDATES=broadcast, 20261204210000):
-    // one private `member:<uid>` channel instead of per-table postgres_changes.
+    // Per-member Broadcast mode (default since 20261204210000; set
+    // VITE_LIVE_UPDATES=postgres_changes to fall back): one private `member:<uid>` channel.
     if (liveByBroadcast()) {
       // Room and topic counts on /chat refresh on return instead of live.
       if (isReturnOnlyInBroadcast(table)) {

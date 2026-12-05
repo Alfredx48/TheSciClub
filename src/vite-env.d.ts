@@ -8,6 +8,6 @@ interface ImportMetaEnv {
   readonly VITE_APP_BUILT?: string;
   /** "Text me a code" sign-in (src/lib/phone-sign-in.ts); off when unset. */
   readonly VITE_PHONE_SIGN_IN?: string;
-  /** Live updates transport: "broadcast" uses per-member Broadcast (perf-b); unset uses postgres_changes. */
+  /** Live updates transport: defaults to per-member Broadcast; set "postgres_changes" to fall back. */
   readonly VITE_LIVE_UPDATES?: string;
 }

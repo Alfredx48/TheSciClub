@@ -1,4 +1,4 @@
-# Nightly load-test notes — `perf-b` (`perf-a` + per-member Broadcast)
+# Nightly load-test notes — `perf-b2` (`perf-b` synced with `main` + fixes)
 
 For the Free and Pro nightly load-test projects only. Do not merge or deploy to `main`, `tests`, `staging`, or live.
 
@@ -32,15 +32,19 @@ Includes both `perf-a` migrations plus `perf-b`'s Broadcast migration (all stric
 
 ## Build flag and project settings for the night (NOT applied)
 
-### 1. Client build switch (required for `perf-b` to use Broadcast)
+### 1. Client build switch (Broadcast is now the default)
 
-Build the test frontend with:
+Plain `pnpm build` (including `.github/workflows/site.yml` and Capacitor builds) now ships per-member Broadcast by default:
 
 ```bash
-VITE_LIVE_UPDATES=broadcast pnpm build
+pnpm build
 ```
 
-Without `VITE_LIVE_UPDATES=broadcast`, the client stays on `postgres_changes` (identical to `perf-a`, preserving backwards compatibility for older store apps).
+To roll back a build to `postgres_changes` without reverting code, set `VITE_LIVE_UPDATES=postgres_changes`:
+
+```bash
+VITE_LIVE_UPDATES=postgres_changes pnpm build
+```
 
 ### 2. Supabase project connection limits (same as `perf-a`, not applied)
 

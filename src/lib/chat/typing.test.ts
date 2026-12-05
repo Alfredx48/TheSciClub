@@ -81,7 +81,8 @@ const only = () => {
 };
 
 describe('useTyping', () => {
-  it('joins privately, shows others until they stop or go quiet, and says typing sparingly', () => {
+  it('joins privately, shows others until they stop or go quiet, and says typing sparingly in postgres_changes fallback', () => {
+    vi.stubEnv('VITE_LIVE_UPDATES', 'postgres_changes');
     const { result } = renderHook(() => useTyping('thread-1', 'me'));
     const channel = only();
     expect(channel.topic).toBe('typing:thread-1');
@@ -135,8 +136,7 @@ describe('useTyping', () => {
     expect(channel.sent.slice(-2).map((s) => s.event)).toEqual(['typing', 'stopped']);
   });
 
-  it('uses member:<uid> and chat_send_typing RPC in Broadcast mode without opening typing:<thread>', async () => {
-    vi.stubEnv('VITE_LIVE_UPDATES', 'broadcast');
+  it('uses member:<uid> and chat_send_typing RPC by default without opening typing:<thread>', async () => {
     const { result } = renderHook(() => useTyping('thread-1', 'me'));
     for (let i = 0; i < 6; i += 1) {
       await act(() => Promise.resolve());

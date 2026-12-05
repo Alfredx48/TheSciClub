@@ -102,7 +102,11 @@ const only = () => {
   return channel;
 };
 
-describe('useRealtimeRows', () => {
+describe('useRealtimeRows (VITE_LIVE_UPDATES=postgres_changes fallback)', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_LIVE_UPDATES', 'postgres_changes');
+  });
+
   it('watches inserts and updates, and not deletes', () => {
     const onChange = vi.fn();
     renderHook(() => {
@@ -323,7 +327,7 @@ describe('useRealtimeRows', () => {
   });
 });
 
-describe('per-member Broadcast mode (VITE_LIVE_UPDATES=broadcast)', () => {
+describe('per-member Broadcast mode (default when VITE_LIVE_UPDATES is unset)', () => {
   const flush = async () => {
     for (let i = 0; i < 6; i += 1) {
       await act(() => Promise.resolve());
@@ -331,7 +335,6 @@ describe('per-member Broadcast mode (VITE_LIVE_UPDATES=broadcast)', () => {
   };
 
   it('shares one private member:<uid> channel, routes by table+filter, and leaves chat_topics/chat_rooms to return-only', async () => {
-    vi.stubEnv('VITE_LIVE_UPDATES', 'broadcast');
     const msgRow = vi.fn();
     const otherMsg = vi.fn();
     const roomsReturn = vi.fn();
@@ -377,7 +380,6 @@ describe('per-member Broadcast mode (VITE_LIVE_UPDATES=broadcast)', () => {
   });
 
   it('drops the channel immediately on {"k":"paused"} and refetches screens on {"k":"blocks"}', async () => {
-    vi.stubEnv('VITE_LIVE_UPDATES', 'broadcast');
     const refetch = vi.fn();
 
     renderHook(() => {
@@ -401,7 +403,6 @@ describe('per-member Broadcast mode (VITE_LIVE_UPDATES=broadcast)', () => {
   });
 
   it('leaves the channel when Realtime refuses it as unauthorized', async () => {
-    vi.stubEnv('VITE_LIVE_UPDATES', 'broadcast');
     renderHook(() => {
       useRealtimeRows({ table: 'notifications', onChange: () => undefined });
     });
