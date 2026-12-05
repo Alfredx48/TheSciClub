@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
 import { getSupabase } from '@/lib/supabase';
+import { useCanChange } from '@/routes/admin/can-change';
 import { weekLabel } from '@/routes/admin/club-stats';
 import { SmallButton } from '@/routes/admin/controls';
 import { CARD, Part } from '@/routes/admin/experiments-section';
@@ -172,6 +173,8 @@ export function DigestPart() {
   );
   const [busy, setBusy] = useState(false);
   const [toggleError, setToggleError] = useState<string | null>(null);
+  // The email goes to administrators: a reader neither gets it nor turns it on.
+  const canChange = useCanChange();
 
   async function toggle(on: boolean) {
     setBusy(true);
@@ -224,19 +227,21 @@ export function DigestPart() {
               </div>
             ))}
           </dl>
-          <div className="mt-3 flex flex-wrap items-center gap-2.5">
-            <p className="text-[0.8125rem] text-ink2">
-              {data.optedOut ? 'You have it turned off.' : 'You get it.'}
-            </p>
-            <SmallButton
-              disabled={busy}
-              onClick={() => {
-                void toggle(data.optedOut);
-              }}
-            >
-              {data.optedOut ? 'Turn it on for me' : 'Turn it off for me'}
-            </SmallButton>
-          </div>
+          {canChange ? (
+            <div className="mt-3 flex flex-wrap items-center gap-2.5">
+              <p className="text-[0.8125rem] text-ink2">
+                {data.optedOut ? 'You have it turned off.' : 'You get it.'}
+              </p>
+              <SmallButton
+                disabled={busy}
+                onClick={() => {
+                  void toggle(data.optedOut);
+                }}
+              >
+                {data.optedOut ? 'Turn it on for me' : 'Turn it off for me'}
+              </SmallButton>
+            </div>
+          ) : null}
           {toggleError ? (
             <p role="alert" className="mt-2 text-[0.8125rem] text-destructive">
               {toggleError}

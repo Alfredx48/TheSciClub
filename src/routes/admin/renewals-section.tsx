@@ -3,6 +3,7 @@ import { BIRTHDAY_ORDER, DateFields } from '@/components/date-fields';
 import { useAnnounce } from '@/lib/announce';
 import { type DateParts, EMPTY_DATE_PARTS, partsFromIso, readDate } from '@/lib/date-parts';
 import { cn } from '@/lib/utils';
+import { useCanChange } from '@/routes/admin/can-change';
 import { SmallButton } from '@/routes/admin/controls';
 import {
   addRenewal,
@@ -99,6 +100,7 @@ function RenewalCard({
   onChanged: () => void;
 }) {
   const announce = useAnnounce();
+  const canChange = useCanChange();
   const isApple = renewal.signInProvider === 'apple';
   const [parts, setParts] = useState<DateParts>(() =>
     isApple ? partsFromIso(defaultExpiry(today)) : EMPTY_DATE_PARTS,
@@ -165,7 +167,7 @@ function RenewalCard({
           </ol>
         </>
       ) : null}
-      {renewal.expires ? (
+      {renewal.expires && canChange ? (
         <div className="mt-3">
           <p id={dateLabelId} className="font-bold text-[0.8125rem] text-ink">
             {isApple
@@ -366,6 +368,7 @@ export function RenewalsSection({
   onChanged: () => void;
 }) {
   const today = todayIso();
+  const canChange = useCanChange();
   return (
     <>
       <section aria-labelledby="renewals-heading" className="flex flex-col gap-3.5">
@@ -391,7 +394,7 @@ export function RenewalsSection({
           ))
         )}
       </section>
-      <AddRenewal onAdded={onChanged} />
+      {canChange ? <AddRenewal onAdded={onChanged} /> : null}
     </>
   );
 }

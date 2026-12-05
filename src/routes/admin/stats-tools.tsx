@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
 import { FLAGS, forgetFlags } from '@/lib/flags';
 import { getSupabase } from '@/lib/supabase';
+import { useCanChange } from '@/routes/admin/can-change';
 import { SmallButton } from '@/routes/admin/controls';
 import { CARD, FIELD, LABEL, Part } from '@/routes/admin/experiments-section';
 import { INJURY_TYPE_TEXT, stateNameFor } from '@/types/domain';
@@ -120,6 +121,7 @@ function FlagControl({
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const canChange = useCanChange();
   const state = row?.state ?? 'off';
   const percent = row && row.percent > 0 ? row.percent : 10;
 
@@ -150,7 +152,7 @@ function FlagControl({
           <select
             className={FIELD}
             value={state}
-            disabled={busy}
+            disabled={busy || !canChange}
             onChange={(e) => {
               void set(e.target.value as FlagState, percent);
             }}
@@ -168,7 +170,7 @@ function FlagControl({
             <select
               className={FIELD}
               value={percent}
-              disabled={busy}
+              disabled={busy || !canChange}
               onChange={(e) => {
                 void set('some', Number(e.target.value));
               }}
@@ -306,6 +308,7 @@ function SurveyCard({ survey, onChanged }: { survey: Survey; onChanged: () => vo
       ? counts.reduce((sum, n, i) => sum + n * (i + 1), 0) / total
       : null;
   const running = survey.status === 'running';
+  const canChange = useCanChange();
 
   return (
     <article className={`${CARD} mt-2.5 px-3.5 py-3`} aria-label={survey.question}>
@@ -359,7 +362,7 @@ function SurveyCard({ survey, onChanged }: { survey: Survey; onChanged: () => vo
           <p className="mt-1.5 text-[0.8125rem] text-grey">No answers yet.</p>
         )
       ) : null}
-      {running ? (
+      {running && canChange ? (
         ending ? (
           <div className="mt-2.5 rounded-[11px] bg-tint px-3 py-2.5">
             <p className="text-[0.8125rem] text-ink">Stop asking? The answers stay here.</p>
@@ -581,6 +584,7 @@ export function SurveysSection() {
     'admin_surveys',
     'Could not load surveys.',
   );
+  const canChange = useCanChange();
   const running = data?.filter((s) => s.status === 'running') ?? [];
   const ended = data?.filter((s) => s.status === 'ended') ?? [];
   return (
@@ -598,9 +602,11 @@ export function SurveysSection() {
             <p className="text-[0.8125rem] text-ink2">Nothing is being asked.</p>
           )}
         </Part>
-        <Part id="surveys-new" title="Ask a question">
-          <NewSurvey onStarted={reload} />
-        </Part>
+        {canChange ? (
+          <Part id="surveys-new" title="Ask a question">
+            <NewSurvey onStarted={reload} />
+          </Part>
+        ) : null}
         {ended.length ? (
           <Part id="surveys-ended" title="Finished">
             {ended.map((s) => (
@@ -659,7 +665,7 @@ function GroupRow({
 }: {
   name: string;
   numbers: Numbers;
-  onRemove?: () => void;
+  onRemove?: (() => void) | undefined;
 }) {
   return (
     <tr className="border-line border-b last:border-b-0">
@@ -842,6 +848,7 @@ export function GroupsSection() {
     'Could not compare groups.',
   );
   const [removeError, setRemoveError] = useState<string | null>(null);
+  const canChange = useCanChange();
   return (
     <div>
       <p className="text-[0.8125rem] text-ink2 leading-[1.5]">
@@ -891,16 +898,20 @@ export function GroupsSection() {
                       key={g.id}
                       name={g.name}
                       numbers={g.numbers}
-                      onRemove={() => {
-                        void change(
-                          'admin_cohort_delete',
-                          { p_id: g.id },
-                          'Could not remove it.',
-                        ).then((failed) => {
-                          setRemoveError(failed);
-                          reload();
-                        });
-                      }}
+                      onRemove={
+                        canChange
+                          ? () => {
+                              void change(
+                                'admin_cohort_delete',
+                                { p_id: g.id },
+                                'Could not remove it.',
+                              ).then((failed) => {
+                                setRemoveError(failed);
+                                reload();
+                              });
+                            }
+                          : undefined
+                      }
                     />
                   ))}
                 </tbody>
@@ -910,9 +921,11 @@ export function GroupsSection() {
             <p className="text-[0.8125rem] text-grey">Counting…</p>
           ) : null}
         </Part>
-        <Part id="groups-new" title="Save a group">
-          <NewGroup onSaved={reload} />
-        </Part>
+        {canChange ? (
+          <Part id="groups-new" title="Save a group">
+            <NewGroup onSaved={reload} />
+          </Part>
+        ) : null}
       </div>
     </div>
   );
