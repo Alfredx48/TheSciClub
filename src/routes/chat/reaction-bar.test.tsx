@@ -158,7 +158,16 @@ describe('reaction controls', () => {
   });
 
   it('restores keyboard focus to the actions button after closing the menu', async () => {
-    render(<ReactionBar compact target="m1" what="the message" readerId="me" state={state()} />);
+    render(
+      <ReactionBar
+        compact
+        target="m1"
+        what="the message"
+        readerId="me"
+        state={state()}
+        actions={<button type="button">Edit</button>}
+      />,
+    );
     const user = userEvent.setup();
     const opener = screen.getByRole('button', { name: 'Actions for the message' });
     await user.click(opener);

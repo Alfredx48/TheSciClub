@@ -279,6 +279,9 @@ const post = (o: Partial<ChatPost> & { id: string }): ChatPost => ({
   ...o,
 });
 
+/** A reply's time: after the opening post's, so it is not the question itself. */
+const LATER = '2026-09-02T10:00:00Z';
+
 function RepeatNotification() {
   const navigate = useNavigate();
   const location = useLocation();
@@ -776,7 +779,7 @@ describe('a topic', () => {
     if (db.topic) db.topic = { ...db.topic, authorId: 'me' };
     db.posts = [post({ id: '1', authorId: 'me', body: 'Travelling with a bowel programme' })];
     renderTopic();
-    await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
+    await userEvent.click(screen.getByRole('button', { name: /^Edit (question|post)$/ }));
     const box = await screen.findByLabelText('Edit your post');
     expect(box).toHaveValue('Travelling with a bowel programme');
     await userEvent.clear(box);
@@ -822,7 +825,9 @@ describe('a topic', () => {
       post({ id: '2', body: 'An answer.', createdAt: '2026-09-02T10:00:00Z' }),
     ];
     renderTopic();
-    await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
+    // Edit is in the header; the ••• menu is for the replies (2026-12-05).
+    expect(screen.queryByRole('button', { name: 'Edit your post' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: /^Edit (question|post)$/ }));
     const title = await screen.findByRole('textbox', { name: /^(Question|Title)$/ });
     expect(title).toHaveValue('Travelling with a bowel programme');
     expect(screen.queryByText(/you can add words or photographs but not change/)).toBeNull();
@@ -833,7 +838,7 @@ describe('a topic', () => {
       expect(db.edited).toEqual([['title:t', 'Flying with a bowel programme']]);
     });
     db.edited = [];
-    await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
+    await userEvent.click(screen.getByRole('button', { name: /^Edit (question|post)$/ }));
     const box = await screen.findByLabelText('Details');
     await userEvent.clear(box);
     await userEvent.type(box, 'Other details.');
@@ -912,13 +917,16 @@ describe('a topic', () => {
 
     it('is not offered in a closed room', () => {
       db.rooms = db.rooms.map((r) => ({ ...r, openedAt: null }));
-      db.posts = [post({ id: '2', authorId: 'me' })];
+      db.posts = [post({ id: '1' }), post({ id: '2', authorId: 'me', createdAt: LATER })];
       renderTopic();
       expect(screen.queryByRole('button', { name: 'Edit your post' })).toBeNull();
     });
 
     it('puts the words in the reply composer, and Send saves them', async () => {
-      db.posts = [post({ id: '2', authorId: 'me', body: 'First draft.' })];
+      db.posts = [
+        post({ id: '1' }),
+        post({ id: '2', authorId: 'me', body: 'First draft.', createdAt: LATER }),
+      ];
       renderTopic();
       await userEvent.type(await openReplyBox(), 'Half a reply');
       await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
@@ -940,7 +948,10 @@ describe('a topic', () => {
 
     it('keeps the words and says why when the edit is refused', async () => {
       db.editFails = 'Your edit was not saved. You can only edit your own post.';
-      db.posts = [post({ id: '2', authorId: 'me', body: 'First draft.' })];
+      db.posts = [
+        post({ id: '1' }),
+        post({ id: '2', authorId: 'me', body: 'First draft.', createdAt: LATER }),
+      ];
       renderTopic();
       await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
       const box = await screen.findByLabelText('Edit your post');
@@ -951,7 +962,10 @@ describe('a topic', () => {
     });
 
     it('is cancelled by the button and by Escape, with nothing saved', async () => {
-      db.posts = [post({ id: '2', authorId: 'me', body: 'First draft.' })];
+      db.posts = [
+        post({ id: '1' }),
+        post({ id: '2', authorId: 'me', body: 'First draft.', createdAt: LATER }),
+      ];
       renderTopic();
       await userEvent.type(await openReplyBox(), 'Half a reply');
       await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
@@ -965,7 +979,10 @@ describe('a topic', () => {
     });
 
     it('ends when the post is removed', async () => {
-      db.posts = [post({ id: '2', authorId: 'me', body: 'First draft.' })];
+      db.posts = [
+        post({ id: '1' }),
+        post({ id: '2', authorId: 'me', body: 'First draft.', createdAt: LATER }),
+      ];
       renderTopic();
       await userEvent.type(await openReplyBox(), 'Half a reply');
       await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
@@ -1044,7 +1061,10 @@ describe('a topic', () => {
 
     it('re-reads the earlier versions once its own edit lands', async () => {
       db.isAdmin = true;
-      db.posts = [post({ id: '2', authorId: 'me', body: 'First draft.' })];
+      db.posts = [
+        post({ id: '1' }),
+        post({ id: '2', authorId: 'me', body: 'First draft.', createdAt: LATER }),
+      ];
       renderTopic();
       await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
       await userEvent.type(await screen.findByLabelText('Edit your post'), ' More.');
@@ -1267,9 +1287,14 @@ describe('a topic', () => {
     });
   });
 
-  it('offers Remove on every post to an administrator', async () => {
+  // The question's own Delete is in the header (2026-12-05); every reply has Remove.
+  it('offers Remove on every reply to an administrator', async () => {
     db.isAdmin = true;
-    db.posts = [post({ id: '1' }), post({ id: '2', authorId: 'me' })];
+    db.posts = [
+      post({ id: '1' }),
+      post({ id: '2', authorId: 'me', createdAt: LATER }),
+      post({ id: '3', createdAt: LATER }),
+    ];
     renderTopic();
     const buttons = screen.getAllByRole('button', { name: /^Remove / });
     expect(buttons).toHaveLength(2);
@@ -1277,7 +1302,7 @@ describe('a topic', () => {
     if (!first) throw new Error('no Remove button to press');
     await userEvent.click(first);
     await waitFor(() => {
-      expect(db.removed).toEqual(['1']);
+      expect(db.removed).toEqual(['2']);
     });
   });
 
@@ -1287,7 +1312,12 @@ describe('a topic', () => {
   it('deletes only the files the removal returns, not what the post named', async () => {
     db.isAdmin = true;
     db.posts = [
-      post({ id: '1', attachments: ['rooms/bowel/somebody-elses.webp', 'rooms/bowel/own.webp'] }),
+      post({ id: '1' }),
+      post({
+        id: '2',
+        attachments: ['rooms/bowel/somebody-elses.webp', 'rooms/bowel/own.webp'],
+        createdAt: LATER,
+      }),
     ];
     db.removalFiles = ['rooms/bowel/own.webp'];
     renderTopic();
@@ -1388,6 +1418,7 @@ describe('reporting a post', () => {
 
   it('offers an administrator Remove instead, not a complaint to themselves', () => {
     db.isAdmin = true;
+    db.posts = [post({ id: '1' }), post({ id: '2', createdAt: LATER })];
     renderTopic();
     expect(screen.getByRole('button', { name: /^Remove / })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /^Report / })).toBeNull();
