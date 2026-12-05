@@ -25,6 +25,14 @@ describe('the Cloudflare headers', () => {
     expect(cloudflareRedirects(toml)).not.toContain('index.html');
   });
 
+  // 2026-12-05: Cloudflare answers a path not in run_worker_first with the app's page before the
+  // Worker runs, so its 404 for a missing script (cloudflare/worker.ts, missingFile) never ran.
+  it("send the app's scripts and styles through the Worker", () => {
+    const wrangler = readFileSync('cloudflare/wrangler.toml', 'utf8');
+    expect(wrangler).toContain('"/assets/*.js"');
+    expect(wrangler).toContain('"/assets/*.css"');
+  });
+
   // An installed app only updates if these are asked for afresh every time:
   // Cloudflare's default kept them four hours (the owner, 2026-11-21).
   it('ask again every time for the service worker and the release it names', () => {
