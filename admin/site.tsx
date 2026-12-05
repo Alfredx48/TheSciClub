@@ -2,7 +2,6 @@ import type { Session } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
-import { CanChange } from './can-change';
 import { InviteTrackingSection } from '@/routes/admin/invite-tracking-section';
 import { renewalsDue, useRenewals } from '@/routes/admin/renewals';
 import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
@@ -10,6 +9,7 @@ import { SignInSection } from '@/routes/admin/sign-in-section';
 import { StatsSection } from '@/routes/admin/stats-section';
 import { AppFeedbackSection } from './app-feedback';
 import { Bugs } from './bugs';
+import { CanChange } from './can-change';
 import { databaseComments, useChangeComments } from './change-comments';
 import { ChangeLog } from './change-log';
 import {

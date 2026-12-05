@@ -13,8 +13,8 @@ import {
 import { useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { cn } from '@/lib/utils';
-import { useCanChange } from './can-change';
 import { bugAnchor, useBugTags } from './bugs';
+import { useCanChange } from './can-change';
 import {
   ChangeComments,
   type CommentFocus,

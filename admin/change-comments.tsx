@@ -403,37 +403,37 @@ export function ChangeComments({
             </ul>
           ) : null}
           {canChange ? (
-          <>
-          <label className="block font-semibold text-[0.75rem] text-ink2">
-            {comments.length === 0 ? 'Your comment' : 'Add a comment'}
-            <textarea
-              value={words}
-              maxLength={MOST}
-              rows={3}
-              onChange={(event) => {
-                setWords(event.target.value);
-              }}
-              className="mt-1 block w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 font-normal text-[1rem] text-ink leading-[1.4] outline-none focus:border-emphasis md:text-[0.875rem]"
-            />
-          </label>
-          <p className="mt-1 text-[0.75rem] text-ink2 leading-[1.45]">
-            Every administrator can read comments.{' '}
-            {change.by
-              ? `${change.by}, and anyone who has commented here, gets`
-              : 'Anyone who has commented here gets'}{' '}
-            a chat message on The SCI Club with a link to yours.
-          </p>
-          <button
-            type="button"
-            disabled={busy || words.trim() === ''}
-            onClick={() => {
-              void post();
-            }}
-            className="mt-2 min-h-11 rounded-full bg-action px-5 font-bold text-[0.875rem] text-white disabled:opacity-40 md:min-h-9"
-          >
-            {busy ? 'Posting…' : 'Post comment'}
-          </button>
-          </>
+            <>
+              <label className="block font-semibold text-[0.75rem] text-ink2">
+                {comments.length === 0 ? 'Your comment' : 'Add a comment'}
+                <textarea
+                  value={words}
+                  maxLength={MOST}
+                  rows={3}
+                  onChange={(event) => {
+                    setWords(event.target.value);
+                  }}
+                  className="mt-1 block w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 font-normal text-[1rem] text-ink leading-[1.4] outline-none focus:border-emphasis md:text-[0.875rem]"
+                />
+              </label>
+              <p className="mt-1 text-[0.75rem] text-ink2 leading-[1.45]">
+                Every administrator can read comments.{' '}
+                {change.by
+                  ? `${change.by}, and anyone who has commented here, gets`
+                  : 'Anyone who has commented here gets'}{' '}
+                a chat message on The SCI Club with a link to yours.
+              </p>
+              <button
+                type="button"
+                disabled={busy || words.trim() === ''}
+                onClick={() => {
+                  void post();
+                }}
+                className="mt-2 min-h-11 rounded-full bg-action px-5 font-bold text-[0.875rem] text-white disabled:opacity-40 md:min-h-9"
+              >
+                {busy ? 'Posting…' : 'Post comment'}
+              </button>
+            </>
           ) : comments.length === 0 ? (
             <p className="text-[0.8125rem] text-grey">No comments yet.</p>
           ) : null}
