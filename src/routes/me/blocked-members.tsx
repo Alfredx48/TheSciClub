@@ -39,10 +39,7 @@ export function BlockedMembers() {
         Blocked members
       </h2>
       <div className="rounded-[17px] border border-line bg-paper p-3.5">
-        <p className="text-[0.875rem] text-ink2 leading-[1.45]">
-          These follow your account, wherever you sign in. You don't see what they post or send, and
-          neither of you can message the other. They are not told.
-        </p>
+        <p className="text-[0.875rem] text-ink2 leading-[1.45]">They aren't told.</p>
         {loading ? (
           <p role="status" className="mt-3 text-[0.875rem] text-grey">
             Loading…

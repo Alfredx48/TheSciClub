@@ -35,10 +35,10 @@ beforeEach(() => {
 });
 
 describe('Blocked members', () => {
-  it('says it follows the account, not the device', () => {
+  it('says the blocked member is not told', () => {
     render(<BlockedMembers />);
     expect(screen.getByRole('heading', { name: 'Blocked members' })).toBeInTheDocument();
-    expect(screen.getByText(/These follow your account, wherever you sign in/)).toBeInTheDocument();
+    expect(screen.getByText("They aren't told.")).toBeInTheDocument();
   });
 
   it('says how to block when nobody is blocked', () => {

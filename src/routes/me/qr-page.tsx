@@ -236,8 +236,7 @@ export default function QrCodePage() {
             Create QR code or invite link
           </h1>
           <p className="mt-1 text-[0.78125rem] text-grey leading-[1.45]">
-            Anyone who scans your code or opens its link before it expires can join the club, as
-            invited by you. You are told when they do.
+            Anyone who uses it can join the club. You’re told when they do.
           </p>
         </div>
       </header>
@@ -334,7 +333,7 @@ export default function QrCodePage() {
                     className={FIELD}
                   />
                   <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
-                    Admin counts who joined by this name, so type it the same way each time.
+                    Type it the same way each time, so Admin counts it together.
                   </p>
                 </div>
               ) : null}

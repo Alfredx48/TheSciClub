@@ -316,9 +316,6 @@ export default function NotificationsPage() {
                 </li>
               ))}
             </ul>
-            <p className="mt-1.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-              These stay until they’re done. After a day, we email you.
-            </p>
           </section>
         ) : null}
         {onTop && !loading && listed.length > 0 ? (
@@ -331,9 +328,6 @@ export default function NotificationsPage() {
         ) : listed.length === 0 && !onTop && !error ? (
           <div className="rounded-[14px] border border-line bg-paper px-4 py-6 text-center">
             <p className="font-bold font-head text-[0.9375rem] text-ink">Nothing yet</p>
-            <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
-              Messages, replies, likes and event reminders show here for 30 days.
-            </p>
           </div>
         ) : listed.length > 0 ? (
           <ul className="arrive overflow-hidden rounded-[14px] border border-line bg-paper">

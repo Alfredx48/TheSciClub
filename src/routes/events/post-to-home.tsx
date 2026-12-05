@@ -131,8 +131,7 @@ export function PostToHome({ event }: { event: ClubEvent }) {
           }}
         >
           <p className="text-[0.8125rem] text-ink2 leading-[1.45]">
-            This makes a post in the room below, in your name. It shows on Home with the event’s
-            card, so members can RSVP from there.
+            Posts in your name, with the event’s card for RSVPs.
           </p>
           <label
             htmlFor="post-to-home-words"

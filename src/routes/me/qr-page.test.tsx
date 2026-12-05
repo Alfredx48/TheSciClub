@@ -203,9 +203,7 @@ describe("an org admin's code", () => {
     expect(await screen.findByDisplayValue('NorCal SCI')).toBeInTheDocument();
     expect(screen.queryByRole('radio', { name: 'At an event' })).toBeNull();
     expect(screen.queryByLabelText('Email shown while joining is closed')).toBeNull();
-    expect(
-      screen.getByText(/before it expires can join the club, as invited by you/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Anyone who uses it can join the club/)).toBeInTheDocument();
   });
 
   it('expires after a day unless they choose otherwise, and keeps the note', async () => {
@@ -339,9 +337,7 @@ describe('while joining is invite only', () => {
     await screen.findByText('You have not made a code yet.');
     expect(screen.queryByText('Joining is invite only right now.')).toBeNull();
     expect(screen.queryByLabelText('Email shown while joining is closed')).toBeNull();
-    expect(
-      screen.getByText(/before it expires can join the club, as invited by you/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Anyone who uses it can join the club/)).toBeInTheDocument();
   });
 });
 
@@ -442,9 +438,7 @@ describe("a professional's own code", () => {
     ).toBeInTheDocument();
     expect(screen.getByText('Your own code, as staff')).toBeInTheDocument();
     expect(screen.queryByLabelText('Email shown while joining is closed')).toBeNull();
-    expect(
-      screen.getByText(/before it expires can join the club, as invited by you/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/Anyone who uses it can join the club/)).toBeInTheDocument();
   });
 
   it('warns of nothing while the club is invite only: it lets them in', async () => {

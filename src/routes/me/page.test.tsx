@@ -584,7 +584,6 @@ describe('the three tabs', () => {
       ),
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Blocked members' })).toBeInTheDocument();
-    expect(screen.getByText(/These follow your account, wherever you sign in/)).toBeInTheDocument();
   });
 
   it('in the store app, says nothing of installing or of a computer', () => {

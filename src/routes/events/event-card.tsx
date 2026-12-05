@@ -356,11 +356,7 @@ export function EventCard({
       </button>
 
       {/* A cancelled date takes no answers (20261127100000). */}
-      {event.cancelled ? null : askFirst ? (
-        <p className="mt-2.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-          Open it to answer, or to ask to join.
-        </p>
-      ) : (
+      {event.cancelled || askFirst ? null : (
         <>
           {/* Beside the card's button, not in it: it is a button of its own. */}
           <GoingCount

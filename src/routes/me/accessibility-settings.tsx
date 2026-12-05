@@ -140,7 +140,7 @@ export function DisplayControls() {
           </div>
         </Row>
 
-        <Row title="Higher contrast" hint="Darker words and clearer edges.">
+        <Row title="Higher contrast">
           <OnOff
             value={preferences.highContrast}
             onChange={(next) => {
@@ -209,7 +209,7 @@ export function DisplayControls() {
           />
         </Row>
 
-        <Row title="Reduce motion" hint="Stops animations and smooth scrolling.">
+        <Row title="Reduce motion">
           <div className="flex flex-wrap gap-2">
             {MOTIONS.map((motion: Motion) => (
               <button

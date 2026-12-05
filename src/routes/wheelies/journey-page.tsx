@@ -131,12 +131,8 @@ function Journey({
           </h2>
           <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
             {own
-              ? 'You earn Wheelie points for taking part in the club: going to events, asking and answering questions, posting, reacting, filling in your profile and bringing new members in.'
-              : 'Members earn Wheelie points for taking part in the club: going to events, asking and answering questions, posting, reacting, filling in their profile and bringing new members in.'}
-          </p>
-          <p className="mt-1.5 text-[0.8125rem] text-ink2 leading-[1.5]">
-            Points fill the {SPOKES} spokes of the wheel one at a time. When all are filled, the
-            wheel turns the next colour and starts again, across {WHEEL_LEVELS.length} levels.
+              ? 'You earn them for going to events, posting, answering, reacting and inviting.'
+              : 'Members earn them for going to events, posting, answering, reacting and inviting.'}
           </p>
           <p className="-mb-2.5 flex flex-wrap gap-x-5">
             <Link
