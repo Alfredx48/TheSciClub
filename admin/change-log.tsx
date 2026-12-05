@@ -13,6 +13,7 @@ import {
 import { useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
 import { cn } from '@/lib/utils';
+import { useCanChange } from './can-change';
 import { bugAnchor, useBugTags } from './bugs';
 import {
   ChangeComments,
@@ -1644,6 +1645,8 @@ function OnTests({
     };
   }, [marks]);
 
+  // An org admin of the club sees the ticks and makes none.
+  const canChange = useCanChange();
   // Shown at once and taken back if the database refuses.
   const mark = async (key: string, on: boolean) => {
     if (!(ready instanceof Map)) return;
@@ -1861,6 +1864,7 @@ function OnTests({
                         <input
                           type="checkbox"
                           checked={tick !== undefined}
+                          disabled={!canChange}
                           onChange={(event) => {
                             void mark(change.key, event.target.checked);
                           }}

@@ -1,5 +1,6 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useCanChange } from './can-change';
 import { getSupabase } from './supabase';
 
 /**
@@ -265,6 +266,8 @@ export function ChangeComments({
   startOpen?: boolean;
 }) {
   const { byChange, add, remove, focus } = useContext(CommentsContext);
+  // An org admin of the club reads the comments and writes none.
+  const canChange = useCanChange();
   // What was asked for, if it is this change: a link from a chat, or Unanswered comments. A
   // new one each time it is asked for, so asking again for the same comment shows it again.
   const asked = focus?.key === change.key ? focus : null;
@@ -399,6 +402,8 @@ export function ChangeComments({
               ))}
             </ul>
           ) : null}
+          {canChange ? (
+          <>
           <label className="block font-semibold text-[0.75rem] text-ink2">
             {comments.length === 0 ? 'Your comment' : 'Add a comment'}
             <textarea
@@ -428,6 +433,10 @@ export function ChangeComments({
           >
             {busy ? 'Posting…' : 'Post comment'}
           </button>
+          </>
+          ) : comments.length === 0 ? (
+            <p className="text-[0.8125rem] text-grey">No comments yet.</p>
+          ) : null}
           {said ? (
             <p
               role={said.bad ? 'alert' : 'status'}

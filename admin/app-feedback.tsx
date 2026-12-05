@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { FilterChip } from '@/components/filter-sheet-shell';
+import { useCanChange } from './can-change';
 import type { Change, ChangeLogData } from './change-log';
 import { type Fix, type FixLog, fixOf, resolvedReply, told } from './feedback-fix';
 import { AppLink, linkClass, when } from './invite-log';
@@ -300,6 +301,7 @@ function FeedbackDetail({ item, onChanged }: { item: Feedback; onChanged: () => 
   const [busy, setBusy] = useState(false);
   const [reply, setReply] = useState('');
   const [resolving, setResolving] = useState(false);
+  const canChange = useCanChange();
 
   const loadPosts = useCallback(async () => {
     const result = await rpcError(
@@ -350,7 +352,7 @@ function FeedbackDetail({ item, onChanged }: { item: Feedback; onChanged: () => 
           <select
             className={`${SELECT} mt-1 block`}
             value={item.status}
-            disabled={busy}
+            disabled={busy || !canChange}
             onChange={(event) => {
               const next = event.target.value as Status;
               if (next === 'resolved') setResolving(true);
@@ -369,7 +371,7 @@ function FeedbackDetail({ item, onChanged }: { item: Feedback; onChanged: () => 
           <select
             className={`${SELECT} mt-1 block`}
             value={item.priority ?? ''}
-            disabled={busy || item.status === 'resolved'}
+            disabled={busy || !canChange || item.status === 'resolved'}
             onChange={(event) => {
               void triage(item.status, (event.target.value || null) as Priority | null);
             }}
@@ -416,7 +418,7 @@ function FeedbackDetail({ item, onChanged }: { item: Feedback; onChanged: () => 
             await Promise.all([loadPosts(), onChanged()]);
           }}
         />
-      ) : (
+      ) : canChange ? (
         <form
           className="mt-3"
           onSubmit={(event) => {
@@ -454,7 +456,7 @@ function FeedbackDetail({ item, onChanged }: { item: Feedback; onChanged: () => 
             ) : null}
           </div>
         </form>
-      )}
+      ) : null}
       {problem ? (
         <p role="alert" className="mt-2 text-[0.8125rem] text-destructive">
           {problem}

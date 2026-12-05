@@ -2,6 +2,7 @@ import type { Session } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
+import { CanChange } from './can-change';
 import { InviteTrackingSection } from '@/routes/admin/invite-tracking-section';
 import { renewalsDue, useRenewals } from '@/routes/admin/renewals';
 import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
@@ -35,6 +36,9 @@ import { Crashes, Health, Releases, Sent } from './watch';
  * carries the code: supabase/templates/magic_link.html). A link would open in Safari, not in the
  * Home Screen app. The site is for administrators: anybody else is signed out again, and every
  * read it makes is refused by the database for anybody but an administrator anyway.
+ *
+ * The SCI Club's own org admins read it too, and change nothing (the owner, 2026-12-04;
+ * 20261205010000): admin_site_access says which, and CanChange keeps the buttons away.
  */
 
 /** Where the members' app is, for its status and for a member's profile. */
@@ -45,7 +49,7 @@ type Door =
   | { state: 'signed-out' }
   | { state: 'not-admin' }
   | { state: 'error'; message: string }
-  | { state: 'admin'; session: Session; name: string | null };
+  | { state: 'admin'; session: Session; name: string | null; canChange: boolean };
 
 export function AdminSite() {
   return (
@@ -145,23 +149,29 @@ function DoorRound({ onRetry }: { onRetry: () => void }) {
         if (run.live) setDoor({ state: 'signed-out' });
         return;
       }
-      const { data, error } = await supabase
-        .from('members')
-        .select('is_admin, display_name')
-        .eq('id', session.user.id)
-        .maybeSingle();
+      const [access, me] = await Promise.all([
+        supabase.rpc('admin_site_access'),
+        supabase.from('members').select('display_name').eq('id', session.user.id).maybeSingle(),
+      ]);
       if (!run.live) return;
+      const error = access.error ?? me.error;
       if (error) {
         setDoor({ state: 'error', message: error.message });
         return;
       }
-      const row = data as { is_admin?: boolean; display_name?: string | null } | null;
-      if (!row?.is_admin) {
+      const may = access.data as 'change' | 'read' | null;
+      const row = me.data as { display_name?: string | null } | null;
+      if (may !== 'change' && may !== 'read') {
         await supabase.auth.signOut({ scope: 'local' });
         setDoor({ state: 'not-admin' });
         return;
       }
-      setDoor({ state: 'admin', session, name: row.display_name ?? null });
+      setDoor({
+        state: 'admin',
+        session,
+        name: row?.display_name ?? null,
+        canChange: may === 'change',
+      });
     };
     void supabase.auth.getSession().then(({ data }) => check(data.session));
     const { data: sub } = supabase.auth.onAuthStateChange((event, session) => {
@@ -186,7 +196,13 @@ function DoorRound({ onRetry }: { onRetry: () => void }) {
       </Shell>
     );
   }
-  if (door.state === 'admin') return <Dashboard name={door.name} />;
+  if (door.state === 'admin') {
+    return (
+      <CanChange.Provider value={door.canChange}>
+        <Dashboard name={door.name} readOnly={!door.canChange} />
+      </CanChange.Provider>
+    );
+  }
   return <SignIn refused={door.state === 'not-admin'} />;
 }
 
@@ -210,7 +226,7 @@ function SignIn({ refused }: { refused: boolean }) {
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(
-    refused ? 'This site is for the club’s administrators only.' : null,
+    refused ? 'This site is for the club’s administrators and org admins only.' : null,
   );
   // Here by a comment's link: say that signing in leads to it, not to the front page.
   const [params] = useSearchParams();
@@ -264,7 +280,7 @@ function SignIn({ refused }: { refused: boolean }) {
           }}
         >
           <p className="text-ink2">
-            For the club’s administrators.{' '}
+            For the club’s administrators and org admins.{' '}
             {forComment
               ? 'Sign in with your email to see the comment in the change log.'
               : 'Sign in with your email.'}
@@ -341,13 +357,18 @@ function SignIn({ refused }: { refused: boolean }) {
   );
 }
 
-function Dashboard({ name }: { name: string | null }) {
+function Dashboard({ name, readOnly }: { name: string | null; readOnly: boolean }) {
   return (
     <div className="min-h-dvh bg-canvas pb-[max(env(safe-area-inset-bottom),16px)]">
       <header className="sticky top-0 z-10 border-line border-b bg-paper pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex w-full max-w-[960px] items-center justify-between gap-3 px-4 py-2">
           <h1 className="font-bold font-head text-[1.0625rem] text-ink">Sci Club Admin</h1>
           <div className="flex items-center gap-3 text-[0.8125rem]">
+            {readOnly ? (
+              <span className="rounded-full border border-line px-2 py-0.5 font-semibold text-[0.75rem] text-ink2">
+                Read only
+              </span>
+            ) : null}
             {name ? <span className="hidden text-ink2 sm:inline">{name}</span> : null}
             <button
               type="button"
