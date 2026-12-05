@@ -165,6 +165,7 @@ interface Uptime {
 const ALERT_NAMES: Record<string, string> = {
   app_down: 'App not answering',
   server_errors: 'Server errors',
+  realtime_partitions: 'Live-update partition missing',
 };
 
 export function Health() {
@@ -287,10 +288,12 @@ export function Health() {
                     <span className="font-semibold text-ink">{ALERT_NAMES[a.kind] ?? a.kind}</span>
                     <span className="block text-[0.75rem] text-ink2">
                       {when(a.opened_at)}
-                      {a.kind === 'app_down'
+                      {a.kind === 'app_down' || a.kind === 'realtime_partitions'
                         ? a.closed_at
                           ? ` to ${when(a.closed_at)}`
-                          : ', still not answering'
+                          : a.kind === 'app_down'
+                            ? ', still not answering'
+                            : ', still missing'
                         : ''}
                       {a.detail ? ` · ${a.detail}` : ''}
                     </span>
