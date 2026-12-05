@@ -85,11 +85,28 @@ export interface PostEditing extends Omit<ComposerEditing, 'onSave' | 'addPhotos
   /** A question's title: words only, no formatting. */
   plain?: boolean;
   /**
-   * `added` uploaded; `kept` the photographs it keeps when some were taken
-   * out (20261119150000), or null when it keeps them all.
+   * A topic's title, edited in a line of its own above the words: the opening
+   * post of a topic asked with details, by whoever started it (20261205100000).
    */
-  onSave: (body: string, added: string[], kept: string[] | null) => Promise<string | null>;
+  title?: { initial: string; label: string };
+  /**
+   * `added` uploaded; `kept` the photographs it keeps when some were taken
+   * out (20261119150000), or null when it keeps them all; `title` the new
+   * title when it changed, else null.
+   */
+  onSave: (
+    body: string,
+    added: string[],
+    kept: string[] | null,
+    title: string | null,
+  ) => Promise<string | null>;
 }
+
+/** A topic's title, at most (chat_topics_title_check). */
+const TITLE_MAX = 140;
+
+/** A topic's title as the database keeps it: one line, spaces collapsed. */
+const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
 
 function readMode(): 'rich' | 'markdown' {
   try {
@@ -222,6 +239,8 @@ export function PostComposer({
   const editingId = editing?.id ?? null;
   const editingWords = editing?.initial ?? '';
   const editingNoun = editing?.noun ?? 'post';
+  const editingTitle = editing?.title?.initial ?? null;
+  const [titleDraft, setTitleDraft] = useState('');
   // Markdown, and no switch, where the editor must not rewrite a word.
   const asMarkdown =
     editing !== null &&
@@ -257,12 +276,13 @@ export function PostComposer({
     if (editingId !== null) {
       if (from === null) setAside.current = draft;
       setDraft(editingWords);
+      setTitleDraft(editingTitle ?? '');
       announce(`Editing your ${editingNoun}.`);
     } else {
       setDraft(setAside.current ?? '');
       setAside.current = null;
     }
-  }, [editingId, editingWords, editingNoun, draft, announce]);
+  }, [editingId, editingWords, editingNoun, editingTitle, draft, announce]);
 
   // Reply and Edit are decisions to write: the box comes into view, focused.
   const replyingToId = replyingTo?.id ?? null;
@@ -421,7 +441,12 @@ export function PostComposer({
 
   const body = draft.trim();
   const blank = editing !== null && body === '' && keeps.length === 0 && !editing.shared;
-  const cannotSend = sending || loadingPhotos || (editing ? blank : body === '');
+  const newTitle =
+    editing?.title && oneLine(titleDraft) !== oneLine(editing.title.initial)
+      ? oneLine(titleDraft)
+      : null;
+  const blankTitle = editing?.title !== undefined && oneLine(titleDraft) === '';
+  const cannotSend = sending || loadingPhotos || (editing ? blank || blankTitle : body === '');
 
   function finishEdit(current: PostEditing, message: string) {
     current.onClose();
@@ -469,7 +494,8 @@ export function PostComposer({
       if (
         (!changed.current || body === current.initial.trim()) &&
         inWords.length === 0 &&
-        kept === null
+        kept === null &&
+        newTitle === null
       ) {
         finishEdit(current, 'Nothing changed. Edit cancelled.');
         return;
@@ -487,7 +513,7 @@ export function PostComposer({
       const uploaded = await upload(body);
       if (!uploaded.ok) return uploaded.error;
       const problem = current
-        ? await current.onSave(uploaded.body, uploaded.paths, kept)
+        ? await current.onSave(uploaded.body, uploaded.paths, kept, newTitle)
         : await onSend(uploaded.body, uploaded.paths, anonymous);
       if (problem) {
         if (uploaded.paths.length > 0) void deleteAttachments(uploaded.paths);
@@ -539,7 +565,8 @@ export function PostComposer({
 
   /* ---------------------------------------------------------- drawing */
 
-  const label = editing ? `Edit your ${editing.noun}` : placeholder;
+  // A question's details, under its own Question box (20261205100000).
+  const label = editing?.title ? 'Details' : editing ? `Edit your ${editing.noun}` : placeholder;
   const tools = !editing?.plain;
   const full = remaining === 0;
   // Narrower in a narrow box (Home's card, 2026-11-23), so the tools stay on one line.
@@ -596,6 +623,40 @@ export function PostComposer({
           </button>
         </div>
       ) : null}
+      {editing?.title ? (
+        <div className="border-line border-b px-2 pt-2.5 pb-3">
+          <label
+            htmlFor={`${id}-title`}
+            className="block px-1 font-semibold text-[0.8125rem] text-ink2"
+          >
+            {editing.title.label}
+          </label>
+          {/* Wraps, so a long question shows whole on a phone; one line all the same. */}
+          <textarea
+            id={`${id}-title`}
+            value={titleDraft}
+            maxLength={TITLE_MAX}
+            rows={2}
+            readOnly={sending}
+            onChange={(event) => {
+              setTitleDraft(event.target.value.replace(/\n/g, ' '));
+            }}
+            onKeyDown={(event) => {
+              if (event.key === 'Enter') event.preventDefault();
+              if (event.key === 'Escape' && !sending) {
+                event.preventDefault();
+                finishEdit(editing, 'Edit cancelled.');
+              }
+            }}
+            className="mt-1 block w-full resize-none rounded-[12px] border-[1.6px] border-line bg-paper px-3 py-2 font-semibold text-[1rem] text-ink leading-[1.35] outline-none focus:border-emphasis"
+          />
+          <p aria-live="polite" className="mt-1 px-1 text-[0.71875rem] text-grey">
+            {blankTitle
+              ? `The ${editing.title.label.toLowerCase()} needs words.`
+              : `${String(TITLE_MAX - titleDraft.length)} characters left.`}
+          </p>
+        </div>
+      ) : null}
 
       {!editing && anonymousOption ? (
         <div className="px-3.5">
@@ -620,6 +681,11 @@ export function PostComposer({
           media={photoDraft.status}
           className="px-3.5 pt-1"
         />
+      ) : null}
+      {editing?.title ? (
+        <p aria-hidden="true" className="px-3 pt-2.5 font-semibold text-[0.8125rem] text-ink2">
+          Details
+        </p>
       ) : null}
       <fieldset className="flex flex-wrap items-center border-line border-b px-1 py-0.5">
         <legend className="sr-only">Formatting</legend>
@@ -928,7 +994,9 @@ function EditBar({
             Someone has replied, so you can add words or photographs but not change what it says.
           </p>
         ) : null}
-        {editing.initial.trim() ? <p className="truncate">{excerpt(editing.initial)}</p> : null}
+        {(editing.title?.initial ?? editing.initial).trim() ? (
+          <p className="truncate">{excerpt(editing.title?.initial ?? editing.initial)}</p>
+        ) : null}
         {editing.appendOnly && editing.photos > 0 ? (
           <p>{editing.photos === 1 ? 'Its photograph stays.' : 'Its photographs stay.'}</p>
         ) : null}

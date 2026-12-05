@@ -788,10 +788,12 @@ describe('a topic', () => {
   });
 
   // The owner, 2026-10-29: once somebody has replied, a post's words stay.
-  it('only adds to the viewer’s own post once somebody else has replied', async () => {
+  // A reply's, that is: the question itself opens up (20261205100000, below).
+  it('only adds to the viewer’s own reply once somebody else has answered it', async () => {
     db.posts = [
-      post({ id: '1', authorId: 'me', body: 'My first words.' }),
-      post({ id: '2', body: 'An answer.' }),
+      post({ id: '1', body: 'The question.' }),
+      post({ id: '2', authorId: 'me', body: 'My first words.', createdAt: '2026-09-02T10:00:00Z' }),
+      post({ id: '3', body: 'An answer.', replyTo: '2', createdAt: '2026-09-03T10:00:00Z' }),
     ];
     renderTopic();
     await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
@@ -807,7 +809,37 @@ describe('a topic', () => {
     await userEvent.type(box, 'My first words. And more.');
     await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
     await waitFor(() => {
-      expect(db.edited).toEqual([['1', 'My first words. And more.']]);
+      expect(db.edited).toEqual([['2', 'My first words. And more.']]);
+    });
+  });
+
+  // 2026-12-05: "There is no way to edit a question after it was asked." Its
+  // title is edited with its details, and after answers too.
+  it('edits the title and details of the viewer’s own question after it was answered', async () => {
+    if (db.topic) db.topic = { ...db.topic, authorId: 'me' };
+    db.posts = [
+      post({ id: '1', authorId: 'me', body: 'Some details.' }),
+      post({ id: '2', body: 'An answer.', createdAt: '2026-09-02T10:00:00Z' }),
+    ];
+    renderTopic();
+    await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
+    const title = await screen.findByRole('textbox', { name: /^(Question|Title)$/ });
+    expect(title).toHaveValue('Travelling with a bowel programme');
+    expect(screen.queryByText(/you can add words or photographs but not change/)).toBeNull();
+    await userEvent.clear(title);
+    await userEvent.type(title, 'Flying with a bowel programme');
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+    await waitFor(() => {
+      expect(db.edited).toEqual([['title:t', 'Flying with a bowel programme']]);
+    });
+    db.edited = [];
+    await userEvent.click(screen.getByRole('button', { name: 'Edit your post' }));
+    const box = await screen.findByLabelText('Details');
+    await userEvent.clear(box);
+    await userEvent.type(box, 'Other details.');
+    await userEvent.click(screen.getByRole('button', { name: 'Save changes' }));
+    await waitFor(() => {
+      expect(db.edited).toEqual([['1', 'Other details.']]);
     });
   });
 
@@ -818,7 +850,10 @@ describe('a topic', () => {
     db.posts = [post({ id: '1', authorId: 'me', body: 'Alone here.' })];
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
     renderTopic();
-    await userEvent.click(screen.getByRole('button', { name: 'Delete post' }));
+    // In the header, beside Edit question (2026-12-05), and in the post's menu.
+    const [inHeader] = screen.getAllByRole('button', { name: 'Delete post' });
+    expect(inHeader).toBeDefined();
+    if (inHeader) await userEvent.click(inHeader);
     expect(await screen.findByText('The room')).toBeInTheDocument();
     expect(db.deleted).toEqual(['mine:t']);
     expect(db.removed).toEqual([]);
@@ -970,6 +1005,7 @@ describe('a topic', () => {
               attachments: [],
               editedBy: 'nicole',
               replacedAt: '2026-09-01T11:00:00Z',
+              title: null,
             },
             {
               id: 'e2',
@@ -979,6 +1015,7 @@ describe('a topic', () => {
               attachments: [],
               editedBy: 'nicole',
               replacedAt: '2026-09-01T11:30:00Z',
+              title: null,
             },
           ],
         ],

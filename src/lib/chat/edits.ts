@@ -34,9 +34,11 @@ interface EditRow {
   attachments: string[] | null;
   edited_by: string | null;
   replaced_at: string;
+  /** Absent from a database before 20261205100000. */
+  title?: string | null;
 }
 
-const EDIT_COLUMNS = 'id, post_id, message_id, body, attachments, edited_by, replaced_at';
+const EDIT_COLUMNS = 'id, post_id, message_id, body, attachments, edited_by, replaced_at, title';
 
 function toEdit(row: EditRow): ChatEdit {
   return {
@@ -47,6 +49,7 @@ function toEdit(row: EditRow): ChatEdit {
     attachments: row.attachments ?? [],
     editedBy: row.edited_by,
     replacedAt: row.replaced_at,
+    title: row.title ?? null,
   };
 }
 

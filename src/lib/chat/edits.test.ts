@@ -52,6 +52,7 @@ const edit = (o: Partial<ChatEdit> & { id: string }): ChatEdit => ({
   attachments: [],
   editedBy: 'me',
   replacedAt: '2026-09-29T10:00:00Z',
+  title: null,
   ...o,
 });
 

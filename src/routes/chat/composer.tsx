@@ -93,7 +93,7 @@ export interface ComposerEditing {
   id: string;
   /** Its words as they are now. */
   initial: string;
-  noun: 'message' | 'post';
+  noun: 'message' | 'post' | 'question';
   /** How many photographs it has. An edit keeps them. */
   photos: number;
   /** A post may have photographs added while it is edited (20261029000000). */

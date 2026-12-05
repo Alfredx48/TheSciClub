@@ -35,6 +35,9 @@ export function EarlierVersions({ edits, from }: { edits: ChatEdit[]; from: stri
       <ol className="mt-1.5 border-line border-l-2 pl-2.5">
         {edits.map((edit) => (
           <li key={edit.id} className="mb-2 last:mb-0">
+            {edit.title ? (
+              <p className="font-semibold text-ink2 leading-[1.5]">{edit.title}</p>
+            ) : null}
             {edit.body ? (
               <p className="whitespace-pre-line text-ink2 leading-[1.5]">{edit.body}</p>
             ) : null}
