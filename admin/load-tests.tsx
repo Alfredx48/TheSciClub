@@ -73,6 +73,69 @@ const CARD = 'rounded-[14px] border border-line bg-paper p-3';
 const n0 = (n: number) => n.toLocaleString('en-US');
 const sec = (s: number | null) => (s === null ? '–' : `${s.toFixed(1)} s`);
 
+/**
+ * One robot is about this many real members online at the same moment (the owner's method,
+ * 2026-11-05; the load-test kit's report/nightly.py and admin_export.py use the same guess). A
+ * robot acts every half minute for the whole stage and never hides its tab; a member reads,
+ * pauses and leaves the app in the background. An estimate until real usage can check it.
+ */
+export const ROBOT_TO_MEMBERS: readonly [number, number] = [1.5, 3];
+/** Robots as members online at once, low and high. */
+export function membersAtOnce(robots: number): [number, number] {
+  return [Math.round(robots * ROBOT_TO_MEMBERS[0]), Math.round(robots * ROBOT_TO_MEMBERS[1])];
+}
+const SCALE = [5, 10, 15, 20, 50, 105];
+
+/** What a number of robots means in members (the owner, 2026-12-05: at the top of the tab). */
+function RobotsAsMembers() {
+  return (
+    <section aria-labelledby="as-members-heading" className={cn(CARD, 'mt-3')}>
+      <h2 id="as-members-heading" className="font-semibold text-ink">
+        Robots and members
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-[0.8125rem] text-ink2 leading-[1.5]">
+        A robot never stops: it acts every half minute and never puts the phone down. A member
+        reads, pauses and leaves the app in the background. So{' '}
+        <strong className="text-ink">
+          1 robot is about {ROBOT_TO_MEMBERS[0]} to {ROBOT_TO_MEMBERS[1]} members online at once
+        </strong>{' '}
+        (an estimate, not yet measured).
+      </p>
+      <div className="mt-2 overflow-x-auto">
+        <table className="text-[0.8125rem] tabular-nums">
+          <thead>
+            <tr className="text-left text-[0.75rem] text-ink2">
+              <th scope="row" className="pr-3 font-normal">
+                Robots
+              </th>
+              {SCALE.map((r) => (
+                <th key={r} scope="col" className="px-2 text-right font-semibold text-ink">
+                  {r}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" className="pr-3 text-left font-normal text-[0.75rem] text-ink2">
+                Members at once
+              </th>
+              {SCALE.map((r) => {
+                const [low, high] = membersAtOnce(r);
+                return (
+                  <td key={r} className="whitespace-nowrap px-2 text-right text-ink">
+                    {low}–{high}
+                  </td>
+                );
+              })}
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 /** The group the night's result rests on: the biggest that passed, else the first tried. */
 export function topStage(plan: PlanNight): Stage | undefined {
   const passed = plan.stages.filter((s) => s.passed && s.members <= plan.carried);
@@ -167,6 +230,8 @@ function PlanCard({
     )
     .join(', ');
   const club = bestPlan?.clubSize ?? p.clubSize;
+  const handled = bestPlan ? bestPlan.carried : p.carried;
+  const [atOnceLow, atOnceHigh] = membersAtOnce(handled);
   const top = topStage(p);
   const was = before?.plans[plan];
   const wasTop = was ? was.stages.find((s) => s.members === top?.members && s.passed) : undefined;
@@ -180,7 +245,7 @@ function PlanCard({
         <Verdict text={p.direction} />
       </div>
       <p className="mt-2 font-display font-semibold text-[2rem] text-ink leading-none tabular-nums">
-        {bestPlan ? bestPlan.carried : p.carried}
+        {handled}
         <span className="font-body font-normal text-[0.875rem] text-ink2">
           {' '}
           {best
@@ -188,6 +253,14 @@ function PlanCard({
             : `of ${String(p.most)} robots handled`}
         </span>
       </p>
+      {handled > 0 ? (
+        <p className="mt-1 text-[0.8125rem] text-ink">
+          About{' '}
+          <strong>
+            {atOnceLow} to {atOnceHigh} members online at once
+          </strong>
+        </p>
+      ) : null}
       {bestPlan ? (
         <p className="mt-1 text-[0.75rem] text-ink2">
           On {night.label} it hit server errors before any group finished: {lasted}.
@@ -630,6 +703,7 @@ export function LoadTests() {
         This shows how many it handled, how fast pages stayed, and which changes made it better or
         worse. {nights.length} nights since {nights[0]?.label}.
       </p>
+      <RobotsAsMembers />
       <h2 className={cn(SECTION_HEAD, 'mt-4')}>
         Latest: {last.label}
         {last.release ? (
@@ -680,7 +754,7 @@ export function LoadTests() {
             ],
             [
               'Club size',
-              `A guess from the biggest group handled, assuming 1 robot is 1.5 to 3 members online at once, and 5 to 10% of a club online at its busiest.`,
+              `A guess from the biggest group handled, assuming 1 robot is ${String(ROBOT_TO_MEMBERS[0])} to ${String(ROBOT_TO_MEMBERS[1])} members online at once, and 5 to 10% of a club online at its busiest.`,
             ],
             ['Pro and Free', `${PLAN_ABOUT.pro} ${PLAN_ABOUT.free}`],
           ].map(([word, meaning]) => (
