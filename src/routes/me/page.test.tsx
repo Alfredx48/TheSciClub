@@ -374,7 +374,7 @@ describe('MePage', () => {
     renderMe();
     const invites = screen.getByRole('link', { name: /Invite new members/ });
     expect(invites).toHaveAttribute('href', '/invites');
-    expect(invites).toHaveAccessibleDescription(/As a mentor you can invite \d+ people by email/);
+    expect(invites).toHaveAccessibleDescription(/^\d+ invites$/);
   });
 
   it('keeps what can end a membership reachable, without printing it', () => {
@@ -509,11 +509,10 @@ describe('being findable', () => {
 });
 
 describe('show me on the map', () => {
-  it('is on unless the member turned it off, and says what is shown', async () => {
+  it('is on unless the member turned it off', async () => {
     renderMe();
     const toggle = await screen.findByRole('switch', { name: 'Show me on the map' });
     expect(toggle).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByText(/never your address/)).toBeVisible();
   });
 
   it('writes at once, for this member', async () => {
@@ -524,7 +523,6 @@ describe('show me on the map', () => {
       'aria-checked',
       'false',
     );
-    expect(screen.queryByText(/never your address/)).toBeNull();
   });
 
   it('moves back, and says so, when the write fails', async () => {

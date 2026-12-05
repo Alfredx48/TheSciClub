@@ -42,12 +42,6 @@ export function MapVisibility({
       <div className="flex items-center gap-3.5">
         <div className="min-w-0 flex-1">
           <p className="font-extrabold font-head text-[0.96875rem] text-ink">Show me on the map</p>
-          {/* Only the promise about the address: the switch says the rest (the owner, 2026-12-04). */}
-          {showOnMap ? (
-            <p className="mt-0.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-              Counted at your ZIP code or city, never your address.
-            </p>
-          ) : null}
         </div>
         <button
           type="button"
