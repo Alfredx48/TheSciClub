@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils';
 
 /**
  * An administrator's debug mode (the owner, 2026-11-18): how long each
- * request on this screen took, and when. A small pill over the corner of
+ * request on this screen took, and when. A small pill in the top right corner of
  * every screen, opening a list with a bar for each request on one time line,
  * so what waited for what can be seen. Lib and switch: lib/debug-log.ts,
  * routes/me/debug-mode.tsx.
@@ -59,7 +59,7 @@ export function DebugPanelView({
         }}
         aria-label="Debug: request times for this screen"
         data-target="small"
-        className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-3 z-40 rounded-full bg-ink px-3 py-1.5 font-mono font-semibold text-[0.75rem] text-paper opacity-90 shadow-lg md:bottom-3"
+        className="fixed top-[max(calc(env(safe-area-inset-top)-1.5rem),4.125rem)] right-4 z-40 rounded-full bg-ink px-2.5 py-1 font-mono font-semibold text-[0.6875rem] text-paper opacity-90 shadow-lg md:top-[3.25rem] md:right-3"
       >
         {now ? `${now.count} req · ${debugMs(latest?.cardsMs ?? now.lastReplyMs)}` : 'debug'}
       </button>
