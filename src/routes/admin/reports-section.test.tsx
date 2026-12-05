@@ -325,6 +325,7 @@ describe('the reports panel', () => {
         attachments: [],
         editedBy: 'bo',
         replacedAt: '2026-09-18T10:30:00Z',
+        title: null,
       },
     ]);
     renderSection([report({ id: 'r1' })]);

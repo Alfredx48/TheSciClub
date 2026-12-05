@@ -468,6 +468,29 @@ export default function TopicPage() {
     return null;
   }
 
+  // A question asked with details: its title first, then its words if they
+  // changed too (20261205100000).
+  async function saveQuestionEdit(
+    postId: string,
+    before: string,
+    body: string,
+    added: string[],
+    kept: string[] | null,
+    title: string | null,
+  ): Promise<string | null> {
+    if (!topicId) return 'This topic is not there any more.';
+    if (title !== null) {
+      const result = await editTopicTitle(topicId, title);
+      if (!result.ok) return result.error;
+    }
+    if (body !== before.trim() || added.length > 0 || kept !== null) {
+      return saveEdit(postId, body, added, kept);
+    }
+    reload();
+    edits.reload();
+    return null;
+  }
+
   // Photographs added are already up, under the room (post-composer.tsx).
   async function saveEdit(
     postId: string,
@@ -927,11 +950,32 @@ export default function TopicPage() {
                   }}
                 />
               ) : null}
-              {account.isAdmin ? (
+              {/* 2026-12-05: Edit beside Delete, not only in the post's menu.
+                The question and its details, in the box at the end. */}
+              {canPost &&
+              startedByMe &&
+              openingPost?.removedAt === null &&
+              writerOf(openingPost) === account.userId ? (
                 <button
                   type="button"
                   onClick={() => {
-                    removeTopic();
+                    setReplyingTo(null);
+                    setEditingId(openingPost.id);
+                  }}
+                  aria-pressed={editingId === openingPost.id}
+                  data-target="small"
+                  className="rounded-full border border-transparent bg-tint px-[0.85em] py-[0.45em] font-bold font-head text-[0.75rem] text-emphasis leading-[1.3] transition-colors hover:bg-line"
+                >
+                  {isQuestion ? 'Edit question' : 'Edit post'}
+                </button>
+              ) : null}
+              {/* An administrator deletes any; whoever started it, while nobody
+                else has posted in it (chat_delete_my_topic). */}
+              {account.isAdmin || (openingPost !== undefined && wholeTopic(openingPost)) ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    removeTopic(openingPost !== undefined && wholeTopic(openingPost));
                   }}
                   disabled={deleting}
                   data-target="small"
@@ -1003,16 +1047,31 @@ export default function TopicPage() {
                     ? {
                         id: edited.id,
                         initial: edited.body,
-                        noun: 'post',
+                        noun:
+                          isQuestion && edited.id === openingId && startedByMe
+                            ? 'question'
+                            : 'post',
                         photos: edited.attachments.length,
                         attachments: edited.attachments,
                         plain: titleOnly(edited),
-                        appendOnly: answered(edited),
+                        // The question itself is edited whole, answered or not
+                        // (20261205100000); a reply someone answered is added to.
+                        appendOnly: edited.id !== openingId && answered(edited),
+                        ...(edited.id === openingId && startedByMe && !titleOnly(edited)
+                          ? {
+                              title: {
+                                initial: topicTitle,
+                                label: isQuestion ? 'Question' : 'Title',
+                              },
+                            }
+                          : {}),
                         anchor: `post-${edited.id}`,
-                        onSave: (body, added, kept) =>
+                        onSave: (body, added, kept, title) =>
                           titleOnly(edited)
                             ? saveTitleEdit(edited.id, body, added)
-                            : saveEdit(edited.id, body, added, kept),
+                            : edited.id === openingId && startedByMe
+                              ? saveQuestionEdit(edited.id, edited.body, body, added, kept, title)
+                              : saveEdit(edited.id, body, added, kept),
                         onClose: () => {
                           setEditingId(null);
                         },

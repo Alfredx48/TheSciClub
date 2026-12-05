@@ -377,6 +377,11 @@ export interface ChatEdit {
   editedBy: string | null;
   /** When this version stopped being the current one. */
   replacedAt: string;
+  /**
+   * A topic's title before this edit changed it, on its opening post
+   * (20261205100000); null when the title stayed, or was the post's words.
+   */
+  title: string | null;
 }
 
 /**
