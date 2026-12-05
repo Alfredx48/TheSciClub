@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useCanChange } from '@/routes/admin/can-change';
 import {
   type ChangeComment,
   ChangeComments,
@@ -371,6 +372,7 @@ function ThreadCard({
 }) {
   const [busy, setBusy] = useState(false);
   const [refused, setRefused] = useState<string | null>(null);
+  const canChange = useCanChange();
   const toggle = async () => {
     setBusy(true);
     setRefused(null);
@@ -431,7 +433,7 @@ function ThreadCard({
         <h3 className="min-w-0 flex-1 font-semibold text-[0.875rem] text-ink leading-[1.35]">
           {change.title}
         </h3>
-        {mayResolve ? (
+        {mayResolve && canChange ? (
           <button
             type="button"
             disabled={busy}
