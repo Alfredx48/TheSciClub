@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { Activity, createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { useAttendeesByEvent, useEvents } from '@/lib/events';
+import { setRsvp, useAttendeesByEvent, useEvents } from '@/lib/events';
 import { keptReadsStale } from '@/lib/kept-reads';
 import { calendarChanged } from '@/lib/shared-reads';
 import { pagedDatabase } from '@/test/paged-database';
@@ -21,6 +21,14 @@ vi.mock('@/lib/supabase', () => ({
     state.made.push(db);
     const from = db.from;
     const read = (table: string) => {
+      if (table === 'event_rsvps') {
+        const ok = Promise.resolve({ error: null });
+        const del = { eq: () => del, then: ok.then.bind(ok) };
+        return {
+          upsert: () => ok,
+          delete: () => del,
+        };
+      }
       const query = from(table);
       const select = query.select;
       query.select = (...args: unknown[]) => {
@@ -163,5 +171,42 @@ describe('a kept tab showing again', () => {
     );
     expect(seen).not.toContain(true);
     expect(result.current.byEvent.get('event-2004')).toHaveLength(1);
+  });
+
+  it('re-reads fresh RSVP counts after setRsvp instead of serving stale cached tallies', async () => {
+    const target = state.tables.events?.find((row) => row.id === 'event-2004');
+    if (target) target.event_rsvp_counts = [{ going_count: 2, interested_count: 4 }];
+
+    const tab = { mode: 'visible' as 'visible' | 'hidden' };
+    const wrapper = ({ children }: { children: ReactNode }) =>
+      createElement(Activity, { mode: tab.mode, children });
+    const { result, rerender } = renderHook(() => useEvents({ from: '2026-10-08T00:00:00Z' }), {
+      wrapper,
+    });
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
+    expect(result.current.events.find((e) => e.id === 'event-2004')).toMatchObject({
+      goingCount: 2,
+      interestedCount: 4,
+    });
+
+    tab.mode = 'hidden';
+    rerender();
+
+    // Database updates when the member switches from Interested to Going on Event Detail.
+    if (target) target.event_rsvp_counts = [{ going_count: 3, interested_count: 3 }];
+    const saved = await setRsvp('event-2004', 'member-1', 'going');
+    expect(saved).toEqual({ ok: true });
+
+    tab.mode = 'visible';
+    rerender();
+
+    await waitFor(() => {
+      expect(result.current.events.find((e) => e.id === 'event-2004')).toMatchObject({
+        goingCount: 3,
+        interestedCount: 3,
+      });
+    });
   });
 });

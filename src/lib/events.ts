@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import type { EventWhen } from '@/lib/event-over';
 import { preparePhoto } from '@/lib/image';
-import { useKeptRead } from '@/lib/kept-reads';
+import { keptReadsStale, useKeptRead, useTabReadVersion } from '@/lib/kept-reads';
 import { PHOTOS_BUCKET } from '@/lib/photos';
 import { noteSent } from '@/lib/push/notifications';
 import { readInBatches, readPages } from '@/lib/read-pages';
@@ -83,11 +83,11 @@ const EMBEDDED =
  * feeds' time zones), kept 15 minutes and shared by every screen that asks.
  */
 const SHARED_FOR_MS = 15 * 60_000;
-/** Event list reads kept 10 minutes per query; cleared on sign-out, pause, block, or calendar write. */
+/** Event list reads kept 10 minutes per query; cleared on sign-out, pause, block, RSVP, or calendar write. */
 export const EVENTS_FRESH_MS = 10 * 60_000;
 type SharedRead<T> = Promise<{ data: T[] | null; error: Failure | null }>;
 const sharedReads = new Map<string, { at: number; read: SharedRead<unknown> }>();
-const eventsCache = new Map<string, { at: number; events: ClubEvent[] }>();
+const eventsCache = new Map<string, { at: number; events: ClubEvent[]; tabVersion: number }>();
 
 function shared<T>(key: string, read: () => SharedRead<T>): SharedRead<T> {
   const held = sharedReads.get(key);
@@ -103,7 +103,8 @@ function shared<T>(key: string, read: () => SharedRead<T>): SharedRead<T> {
   return next;
 }
 
-function forgetEventLists() {
+/** Clear cached event list reads (including RSVP tallies) without dropping directory or map caches. */
+export function forgetEventLists(): void {
   eventsCache.clear();
 }
 
@@ -316,8 +317,12 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
   // A stable key, so a new array of the same ids does not read again.
   const idsKey = ids === undefined ? undefined : ids === null ? null : [...ids].sort().join(',');
   const query = JSON.stringify([from, to, id, organizationId, idsKey]);
+  const tabVersion = useTabReadVersion();
   const cached = !id ? eventsCache.get(query) : undefined;
-  const freshCached = cached && Date.now() - cached.at < EVENTS_FRESH_MS ? cached : undefined;
+  const freshCached =
+    cached?.tabVersion === tabVersion && Date.now() - cached.at < EVENTS_FRESH_MS
+      ? cached
+      : undefined;
   const [state, setState] = useState<EventsState>(() =>
     freshCached
       ? { events: freshCached.events, loading: false, error: null }
@@ -342,7 +347,7 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
     }
     if (!id && round === 0) {
       const held = eventsCache.get(query);
-      if (held && Date.now() - held.at < EVENTS_FRESH_MS) {
+      if (held?.tabVersion === tabVersion && Date.now() - held.at < EVENTS_FRESH_MS) {
         shown.current = query;
         setState({ events: held.events, loading: false, error: null });
         return;
@@ -487,7 +492,7 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
             ]),
           ),
         });
-        if (!id) eventsCache.set(query, { at: Date.now(), events: built });
+        if (!id) eventsCache.set(query, { at: Date.now(), events: built, tabVersion });
         shown.current = query;
         setState({
           events: built,
@@ -505,7 +510,7 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
     return () => {
       controller.abort();
     };
-  }, [from, to, id, organizationId, idsKey, query, round, kept]);
+  }, [from, to, id, organizationId, idsKey, query, round, kept, tabVersion]);
 
   return { ...state, reload };
 }
@@ -675,7 +680,10 @@ export async function setRsvp(
         .delete()
         .eq('event_id', eventId)
         .eq('member_id', memberId);
-      return error ? { ok: false, error: describeError(error, RSVP_REFUSAL) } : { ok: true };
+      if (error) return { ok: false, error: describeError(error, RSVP_REFUSAL) };
+      forgetEventLists();
+      keptReadsStale();
+      return { ok: true };
     }
     const { error } = await supabase
       .from('event_rsvps')
@@ -684,6 +692,8 @@ export async function setRsvp(
         { onConflict: 'event_id,member_id' },
       );
     if (error) return { ok: false, error: describeError(error, RSVP_REFUSAL) };
+    forgetEventLists();
+    keptReadsStale();
     // Going: "Get a reminder before it starts?" (AskAfterSending).
     if (status === 'going') {
       noteSent('going');
