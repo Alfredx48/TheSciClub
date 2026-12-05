@@ -88,8 +88,8 @@ describe('the settings added 2026-10-20', () => {
 
   it('reads a row’s hint with its name', () => {
     renderAll();
-    expect(screen.getByRole('group', { name: 'Higher contrast' })).toHaveAccessibleDescription(
-      'Darker words and clearer edges.',
+    expect(screen.getByRole('group', { name: 'Easier-to-read text' })).toHaveAccessibleDescription(
+      'Plainer headings, and more space between letters, words and lines.',
     );
   });
 

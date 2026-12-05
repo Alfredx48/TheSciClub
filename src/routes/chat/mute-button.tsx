@@ -210,9 +210,6 @@ function ThreadNotifySheet({
           >
             Notifications
           </h2>
-          <p className="mt-0.5 text-[0.8125rem] text-ink2">
-            For this conversation, on all your devices.
-          </p>
         </div>
         <fieldset className="mt-3 flex-1 overflow-y-auto px-[18px] pb-2">
           <legend className="sr-only">Notify me about</legend>

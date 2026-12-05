@@ -15,27 +15,27 @@ const KINDS: { kind: EmailKind; label: string; hint: string }[] = [
   {
     kind: 'messages',
     label: 'Messages and mentions',
-    hint: 'While notifications are off on all your devices: within 10 minutes, 8 am to 9 pm your time. At most two a day, except Important messages; the rest arrive in your morning roundup.',
+    hint: 'When your notifications are off. At most two a day.',
   },
   {
     kind: 'roundup',
     label: 'Morning roundup',
-    hint: 'At 8 am your time, only when something is waiting: replies and anything you haven’t opened. You’re emailed about each thing only once.',
+    hint: 'At 8 am, only when something is waiting.',
   },
   {
     kind: 'reminders',
     label: 'Event reminders and changes',
-    hint: 'The day before an event you’re going to. If your notifications are off, also when its time or place changes.',
+    hint: 'The day before an event you’re going to.',
   },
   {
     kind: 'waiting',
     label: 'Requests waiting on you',
-    hint: 'When a request, such as someone asking to join, has waited a day for your answer.',
+    hint: 'After a request has waited a day.',
   },
   {
     kind: 'digest',
     label: 'The Monday email',
-    hint: 'For administrators: last week’s numbers and anything that needs a look.',
+    hint: 'Last week’s numbers, for administrators.',
   },
 ];
 

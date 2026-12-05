@@ -64,7 +64,6 @@ export default function NewMessagePage() {
           New message
         </h1>
         <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">
-          Choose who to write to. Only the two of you can read it.{' '}
           <Link
             to="/chat/new-group"
             className="font-semibold text-emphasis underline underline-offset-2"

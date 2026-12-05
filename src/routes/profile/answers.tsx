@@ -114,9 +114,6 @@ export default function ProfileAnswersPage() {
               <div className="h-full rounded-full bg-emphasis" style={{ width: `${percent}%` }} />
             </div>
           ) : null}
-          <p className="mt-2 text-[0.8125rem] text-ink2 leading-[1.5]">
-            What other members can find you by. Change any of it whenever you like.
-          </p>
           {/* The recommended step, before the list it is in (the owner, 2026-11-15). */}
           {next ? (
             <Link
@@ -297,9 +294,6 @@ function Row({
         <div className="mt-2.5 rounded-[13px] border-2 border-emphasis bg-tint p-3">
           <p className="font-extrabold font-head text-[0.9375rem] text-ink">
             Recommended next: {stepAction(next)}
-          </p>
-          <p className="mt-0.5 text-[0.8125rem] text-ink2 leading-[1.5]">
-            Then carry on through the rest. Skip any, stop at any time.
           </p>
           <Link
             to={stepHref(next, true)}

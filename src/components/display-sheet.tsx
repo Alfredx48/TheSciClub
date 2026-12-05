@@ -81,9 +81,6 @@ function DisplaySheet({ onClose }: { onClose: () => void }) {
             >
               Display
             </h2>
-            <p className="mt-0.5 text-[0.8125rem] text-ink2">
-              These apply to this phone or computer only.
-            </p>
           </div>
           <button
             type="button"

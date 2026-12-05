@@ -143,8 +143,7 @@ export function EventInviteList({ event, onSent }: { event: ClubEvent; onSent?: 
             Invite from a list or spreadsheet
           </p>
           <p className="mt-1 mb-3 text-[0.8125rem] text-ink2 leading-[1.45]">
-            People outside the club get an email from you that opens this event with their name
-            filled in, and a button to accept and join the club.
+            They get an email to accept and join the club.
           </p>
           <PeopleListField key={round} id="event-invite" onRead={onRead} />
           <MessageField

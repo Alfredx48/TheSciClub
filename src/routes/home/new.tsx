@@ -188,10 +188,6 @@ export default function HomeNewPage() {
               ask();
             }}
           >
-            <p className="text-[0.8125rem] text-ink2 leading-[1.45]">
-              Goes to every member. Answers come from people who have lived it.
-            </p>
-
             {failure ? (
               <p
                 role="alert"
@@ -285,10 +281,6 @@ export default function HomeNewPage() {
           </form>
         ) : (
           <>
-            <p className="text-[0.8125rem] text-ink2 leading-[1.45]">
-              A picture and a line about it. Most of what gets shared here is something you did,
-              made or worked out.
-            </p>
             <RoomSelect rooms={open} value={room?.id ?? ''} onChange={setChosenRoom} />
             <button
               type="button"

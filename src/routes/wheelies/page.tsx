@@ -90,21 +90,15 @@ export default function WheeliePointsPage() {
           ))}
         </dl>
         <p className="mt-3 text-[0.8125rem] text-ink2 leading-[1.5]">
-          Questions and comments earn more when other members upvote them and respond to them. An
-          upvote is worth more than a response, because it says the post was good. Coming to an
-          event earns the most up front, because real life is the goal. Voting and reacting earn a
-          little, so reading along and weighing in counts too.
+          Posts earn more when others upvote or answer them. Events earn the most.
         </p>
         <p className="mt-2 text-[0.8125rem] text-ink2 leading-[1.5]">
-          A streak is the number of days in a row you use the club. Missing a day starts it over,
-          and the points already earned stay.
+          A streak is days in a row you use the club. Missing a day resets it; points stay.
         </p>
 
         <Heading>The wheel</Heading>
         <p className="text-[0.8125rem] text-ink2 leading-[1.5]">
-          The wheel’s colour is your level. Its {SPOKES} spokes fill one at a time as you earn
-          towards the next level; when the thirteenth would fill, the wheel takes the next colour
-          and the spokes start over.
+          Its colour is your level. When all {SPOKES} spokes fill, it turns the next colour.
         </p>
         <ul className="mt-3 grid grid-cols-3 gap-x-2 gap-y-3" aria-label="Spokes filling">
           {/* Every third spoke: thirteen wheels in a row said no more than five. */}
@@ -151,10 +145,8 @@ export default function WheeliePointsPage() {
           <>
             <Heading>Monthly leaderboard</Heading>
             <p className="text-[0.8125rem] text-ink2 leading-[1.5]">
-              A leaderboard ranks members by the Wheelie points they earned that month. It starts
-              over every month, so everybody starts the new month level; the wheel’s level keeps
-              counting. The top ten each month might win a prize, such as swag or a gift card, and
-              are enshrined in the Hall of Top Wheelies.
+              Ranks members by points earned this month, and starts over each month. The top ten
+              might win a prize.
             </p>
             <Link
               to="/wheelie-points/leaderboard"
