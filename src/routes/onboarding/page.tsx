@@ -242,8 +242,9 @@ export default function OnboardingPage() {
   }, [heldCode]);
   // A text code first only for somebody who came by a live code or its link,
   // which needs no invite, or who asks for it; everybody else, the email
-  // first (the owner, 2026-12-06).
-  const [textCodeAsked, setTextCodeAsked] = useState(false);
+  // first (the owner, 2026-12-06). "?by=text" asks for it: the link in the
+  // text an administrator sends somebody whose number they put on the list.
+  const [textCodeAsked, setTextCodeAsked] = useState(() => params.get('by') === 'text');
   const phoneFirst =
     phoneSignInEnabled() &&
     (textCodeAsked || (fromCode !== null && (fromCode.admits || fromCode.joiningOpen)));
@@ -661,7 +662,7 @@ export default function OnboardingPage() {
     () =>
       !emailWaits(native) ||
       (phoneSignInEnabled()
-        ? heldCode === null
+        ? heldCode === null && !textCodeAsked
         : lastWayIn() === 'email' || looksLikeEmail(data.email)),
   );
   useEffect(() => {
