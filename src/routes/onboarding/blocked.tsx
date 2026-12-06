@@ -101,7 +101,13 @@ export function BlockedScreen({
             </button>
           </>
         )}
-        {asking ? <InviteRequestPanel initialName={name} initialEmail={email ?? ''} /> : null}
+        {asking ? (
+          <InviteRequestPanel
+            initialName={name}
+            initialEmail={email ?? ''}
+            phone={byNumber ? phone : null}
+          />
+        ) : null}
 
         {/* No consultation call here for now (the owner, 2026-10-25); it may
             come back, with CONSULTATION_URL as on the welcome screen. */}

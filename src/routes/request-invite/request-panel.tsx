@@ -16,6 +16,11 @@ import { requestClubInvite } from '@/lib/invite-requests';
  *
  * "Sent" is said the same whatever happens to the address afterwards, so it
  * never tells anybody whether an email is a member's, invited or blocked.
+ *
+ * Refused joining by a texted code, the request goes with that number and
+ * the email is optional (the owner, 2026-12-06; 20261206100000). An invite
+ * puts the number on the list; nothing is texted, so "Sent" says to sign in
+ * by text again.
  */
 
 const FIELD =
@@ -25,12 +30,15 @@ const LABEL = 'mt-4 block font-bold text-[0.8125rem] text-ink';
 export function InviteRequestPanel({
   initialName = '',
   initialEmail = '',
+  phone = null,
   done = null,
 }: {
   /** The name Google or Apple gave, or one typed already. */
   initialName?: string;
   /** The address they tried, on the blocked screen. */
   initialEmail?: string;
+  /** The number they tried to join by, as it is shown: the request goes with it. */
+  phone?: string | null;
   /** Under "Request sent": a way on, where there is one. */
   done?: ReactNode;
 }) {
@@ -41,14 +49,17 @@ export function InviteRequestPanel({
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
 
+  const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
   const ready =
-    name.trim() !== '' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim()) && note.trim() !== '';
+    name.trim() !== '' &&
+    (emailOk || (phone !== null && email.trim() === '')) &&
+    note.trim() !== '';
 
   async function submit() {
     if (!ready || sending) return;
     setSending(true);
     setError(null);
-    const result = await requestClubInvite({ name, email, note });
+    const result = await requestClubInvite({ name, email, note, ...(phone ? { phone } : {}) });
     setSending(false);
     if (!result.ok) {
       setError(result.error);
@@ -62,7 +73,24 @@ export function InviteRequestPanel({
       <div role="status" className="mt-4 rounded-[14px] border border-line bg-paper p-4">
         <p className="font-extrabold font-head text-[0.9375rem] text-ink">Request sent</p>
         <p className="mt-1.5 text-[0.875rem] text-ink2 leading-[1.5]">
-          If you are invited, the invitation comes to <b className="text-ink">{email.trim()}</b>.
+          {phone ? (
+            <>
+              We don’t text you when you’re invited, so check back in a few days: sign in with a
+              text code to <b className="text-ink">{phone}</b>. If it’s on the list, you’re in.
+              {email.trim() ? (
+                <>
+                  {' '}
+                  If you’re invited, we also email you at <b className="text-ink">{email.trim()}</b>
+                  .
+                </>
+              ) : null}
+            </>
+          ) : (
+            <>
+              If you are invited, the invitation comes to <b className="text-ink">{email.trim()}</b>
+              .
+            </>
+          )}
         </p>
         {done}
       </div>
@@ -93,8 +121,20 @@ export function InviteRequestPanel({
         }}
         className={FIELD}
       />
+      {phone ? (
+        <>
+          <p className={LABEL}>Mobile number</p>
+          <p className="mt-1.5 text-[1rem] text-ink">{phone}</p>
+        </>
+      ) : null}
       <label htmlFor="request-email" className={LABEL}>
-        Email
+        {phone ? (
+          <>
+            Email <span className="font-normal text-grey">(optional)</span>
+          </>
+        ) : (
+          'Email'
+        )}
       </label>
       <input
         id="request-email"
@@ -124,7 +164,8 @@ export function InviteRequestPanel({
         className={FIELD}
       />
       <p className="mt-2 text-[0.78125rem] text-grey leading-[1.45]">
-        The SCI Club sees your name, email and answer, only to decide whether to invite you.
+        The SCI Club sees your name, {phone ? 'number, email' : 'email'} and answer, only to decide
+        whether to invite you.
       </p>
       {error ? (
         <p role="alert" className="mt-3 text-[0.8125rem] text-destructive">

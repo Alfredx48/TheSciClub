@@ -88,9 +88,12 @@ export function requestInvite(request: InviteRequest): Promise<Result<null>> {
   );
 }
 
-/** To one person at The SCI Club, with nobody to choose (20261102050000). */
+/**
+ * To one person at The SCI Club, with nobody to choose (20261102050000). With
+ * the number they tried to join by, the email is optional (20261206100000).
+ */
 export function requestClubInvite(
-  request: Pick<InviteRequest, 'name' | 'email' | 'note'>,
+  request: Pick<InviteRequest, 'name' | 'email' | 'note'> & { phone?: string | null },
 ): Promise<Result<null>> {
   return call<null>(
     'request_club_invite',
@@ -98,6 +101,7 @@ export function requestClubInvite(
       p_name: request.name.trim(),
       p_email: request.email.trim(),
       p_note: request.note.trim() || null,
+      ...(request.phone ? { p_phone: request.phone } : {}),
     },
     'Your request was not sent.',
   );
@@ -110,7 +114,10 @@ export interface ReceivedInviteRequest {
   /** The first name of the org admin they chose. */
   asked: string | null;
   name: string;
-  email: string;
+  /** Null when they asked with a number alone (20261206100000). */
+  email: string | null;
+  /** 1 and ten digits, when they asked with one. */
+  phone: string | null;
   note: string | null;
   createdAt: string;
 }
@@ -121,14 +128,15 @@ interface ReceivedRow {
   organization_name: string;
   asked: string | null;
   name: string;
-  email: string;
+  email: string | null;
+  phone: string | null;
   note: string | null;
   created_at: string;
 }
 
 export async function fetchMyInviteRequests(): Promise<Result<ReceivedInviteRequest[]>> {
   const result = await call<ReceivedRow[] | null>(
-    'my_invite_requests',
+    'invite_requests_for_me',
     {},
     'Could not load invite requests.',
   );
@@ -142,6 +150,7 @@ export async function fetchMyInviteRequests(): Promise<Result<ReceivedInviteRequ
       asked: row.asked,
       name: row.name,
       email: row.email,
+      phone: row.phone,
       note: row.note,
       createdAt: row.created_at,
     })),
@@ -157,4 +166,30 @@ export function answerInviteRequest(
     { p_request: requestId, p_answer: answer },
     'The request was not updated.',
   );
+}
+
+/**
+ * The invite for a request, to its email and its number (20261206100000), and
+ * the request marked invited. The email still has to be sent (sendInvite).
+ */
+export async function inviteFromRequest(
+  requestId: string,
+  organizationId: string | null,
+): Promise<Result<{ id: string; email: string | null }> & { duplicate?: boolean }> {
+  try {
+    const { data, error } = (await getSupabase().rpc('invite_from_request', {
+      p_request: requestId,
+      p_organization: organizationId,
+    })) as { data: { id: string; email: string | null } | null; error: Failure | null };
+    if (error)
+      return {
+        ok: false,
+        error: describeError(error, 'The invite was not added.'),
+        ...(error.code === '23505' ? { duplicate: true } : {}),
+      };
+    if (!data) return { ok: false, error: 'The invite was not added.' };
+    return { ok: true, value: { id: data.id, email: data.email } };
+  } catch (thrown) {
+    return { ok: false, error: describeThrown(thrown, 'The invite was not added.') };
+  }
 }

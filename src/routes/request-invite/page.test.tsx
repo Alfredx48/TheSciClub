@@ -6,7 +6,7 @@ import type { InviteRequest } from '@/lib/invite-requests';
 
 const asked = vi.hoisted(() => ({ requests: [] as unknown[], error: null as string | null }));
 
-type Asked = Pick<InviteRequest, 'name' | 'email' | 'note'>;
+type Asked = Pick<InviteRequest, 'name' | 'email' | 'note'> & { phone?: string };
 
 vi.mock('@/lib/invite-requests', () => ({
   requestClubInvite: (request: Asked) => {
@@ -18,6 +18,7 @@ vi.mock('@/lib/invite-requests', () => ({
 }));
 
 const { default: RequestInvitePage } = await import('@/routes/request-invite/page');
+const { InviteRequestPanel } = await import('@/routes/request-invite/request-panel');
 
 function open() {
   return render(
@@ -53,6 +54,21 @@ describe('asking for an invite', () => {
       { name: 'Dana Ruiz', email: 'dana@example.com', note: 'We met at the expo' },
     ]);
     expect(await screen.findByText('Request sent')).toBeInTheDocument();
+  });
+
+  // The owner, 2026-12-06: refused joining by a texted code, the request goes
+  // with that number and the email is optional.
+  it('goes with the number they tried, the email optional', async () => {
+    asked.requests = [];
+    asked.error = null;
+    render(<InviteRequestPanel initialName="Dana Ruiz" phone="(415) 555-0173" />);
+    expect(screen.getByText('(415) 555-0173')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('How did you hear about the club?'), 'A friend');
+    await userEvent.click(screen.getByRole('button', { name: 'Send request' }));
+    expect(asked.requests).toEqual([
+      { name: 'Dana Ruiz', email: '', note: 'A friend', phone: '(415) 555-0173' },
+    ]);
+    expect(await screen.findByText(/sign in with a text code to/)).toBeInTheDocument();
   });
 
   it('starts from an event registration on this device', () => {
