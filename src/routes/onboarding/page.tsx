@@ -79,6 +79,7 @@ import {
   holdDestination,
   signInDestination,
 } from '@/lib/sign-in-destination';
+import { smsNumber } from '@/lib/sms-consent';
 import { isNative } from '@/lib/standalone';
 import { getSupabase } from '@/lib/supabase';
 import { agreeToTerms, hasAgreedToTerms } from '@/lib/terms';
@@ -128,7 +129,6 @@ import {
   injuryStepDeclined,
   type OnboardingData,
   type Step,
-  stepNumber,
   withCityDeclined,
   withInjuryDeclined,
 } from '@/routes/onboarding/types';
@@ -232,10 +232,21 @@ export default function OnboardingPage() {
   // joining is closed, who to ask and their email. Null for a code that says
   // nothing (unknown, turned off, its maker no longer an administrator).
   const [fromCode, setFromCode] = useState<QrCodeDetails | null>(null);
+  const [codeChecked, setCodeChecked] = useState(heldCode === null);
   useEffect(() => {
     if (heldCode === null) return;
-    void fetchQrCodeDetails(heldCode).then(setFromCode);
+    void fetchQrCodeDetails(heldCode).then((details) => {
+      setFromCode(details);
+      setCodeChecked(true);
+    });
   }, [heldCode]);
+  // A text code first only for somebody who came by a live code or its link,
+  // which needs no invite, or who asks for it; everybody else, the email
+  // first (the owner, 2026-12-06).
+  const [textCodeAsked, setTextCodeAsked] = useState(false);
+  const phoneFirst =
+    phoneSignInEnabled() &&
+    (textCodeAsked || (fromCode !== null && (fromCode.admits || fromCode.joiningOpen)));
   // Only what the doors say; the database decides who gets in.
   const joiningOpen = useJoiningIsOpen();
   // An invitation opens on the Welcome screen, which says who it is from (the
@@ -388,18 +399,26 @@ export default function OnboardingPage() {
    */
   /** Where the wizard goes once "Before you join" is agreed. */
   const resumeAfterAgreeing = useRef<Step>('name');
-  // Joined by text with no address yet: asked for one just before the
-  // phone number for event hosts, once, and skippable (the owner,
-  // 2026-11-30; it was before the first question for a day).
-  const [askForEmail, setAskForEmail] = useState(false);
+  // Joined by text with no address yet: asked straight after the code for
+  // an email or texts, one of them before going on (the owner, 2026-12-06;
+  // until then once, skippable, just before the phone number for hosts).
   const [addedEmail, setAddedEmail] = useState('');
+  /** The number they signed in with, for the texts box on that screen. */
+  const [signInNumber, setSignInNumber] = useState('');
+  /** Where that screen goes on to: "Before you join", or the questions. */
+  const afterEmail = useRef<Step>('name');
+  // Joined by text: no phone-number step, as the number is already the
+  // account's (the owner, 2026-12-06). Event hosts get one only if the
+  // member adds it on Me.
+  const [joinedByText, setJoinedByText] = useState(false);
+  const questions: Step[] = joinedByText
+    ? COUNTED_STEPS.filter((s) => s !== 'phone')
+    : COUNTED_STEPS;
   /** Into the questions, at the first or where this account left off. */
   const enterWizard = useCallback((resume: Step) => {
     setStep(resume);
     if (resume !== 'name') setNotice('Welcome back. You are where you left off.');
   }, []);
-  /** After where they live: the email first, for a phone account without one. */
-  const afterCity: Step = askForEmail ? 'your-email' : 'phone';
   const afterSignIn = useCallback(async () => {
     setError(null);
     setNotice(null);
@@ -443,20 +462,27 @@ export default function OnboardingPage() {
       return {
         ...resumed,
         displayName: resumed.displayName.trim() ? resumed.displayName : given,
-        // Joined by text: that number starts the one for event hosts, still
-        // theirs to change or clear (the owner, 2026-11-30).
-        phone:
-          resumed.phone.trim() === '' && user?.phone ? formatPhoneInput(user.phone) : resumed.phone,
       };
     });
-    const resume: Step = saved && saved.step !== 'name' ? saved.step : 'name';
-    // A phone account's email is '' rather than missing; one waiting for its
-    // link (new_email) has been given already.
-    setAskForEmail(Boolean(user?.phone) && !user?.email && !user?.new_email);
+    const byText = Boolean(user?.phone);
+    setJoinedByText(byText);
+    const left: Step = saved && saved.step !== 'name' ? saved.step : 'name';
+    // Left on the phone step before it went: the photo is next.
+    const resume: Step = byText && left === 'phone' ? 'photo' : left;
     // "Before you join" first, until this account has agreed to the current
     // terms (src/lib/terms.ts); then on to where it left off.
-    if (!(await hasAgreedToTerms())) {
-      resumeAfterAgreeing.current = resume;
+    const agreed = await hasAgreedToTerms();
+    resumeAfterAgreeing.current = resume;
+    // A phone account's email is '' rather than missing; one waiting for its
+    // link (new_email) has been given already. Asked again on coming back,
+    // until there is an address: a tick for texts is kept only with the member.
+    if (user?.phone && !user.email && !user.new_email) {
+      setSignInNumber(formatPhoneInput(user.phone));
+      afterEmail.current = agreed ? resume : 'agree';
+      setStep('your-email');
+      return;
+    }
+    if (!agreed) {
       setStep('agree');
       return;
     }
@@ -475,10 +501,23 @@ export default function OnboardingPage() {
     enterWizard(resumeAfterAgreeing.current);
   }
 
-  /** The address for a phone account: its link confirms it, and the questions go on meanwhile. */
+  /** Leaving the email screen, for "Before you join" or the questions. */
+  function leaveEmailStep() {
+    if (afterEmail.current === 'agree') setStep('agree');
+    else enterWizard(afterEmail.current);
+  }
+
+  /**
+   * The address for a phone account, or texts to its number, or both: the
+   * link confirms the address, and the questions go on meanwhile.
+   */
   async function submitYourEmail() {
-    setBusy(true);
     setError(null);
+    if (addedEmail.trim() === '') {
+      leaveEmailStep();
+      return;
+    }
+    setBusy(true);
     const address = cleanEmail(addedEmail);
     const result = await changeEmail(address);
     setBusy(false);
@@ -486,8 +525,7 @@ export default function OnboardingPage() {
       setError(result.error);
       return;
     }
-    setAskForEmail(false);
-    setStep('phone');
+    leaveEmailStep();
     setNotice(
       `We emailed a link to ${address}. Open it to confirm your email; you can go on meanwhile.`,
     );
@@ -622,11 +660,18 @@ export default function OnboardingPage() {
   const [emailOpen, setEmailOpen] = useState(
     () =>
       !emailWaits(native) ||
-      (!phoneSignInEnabled() && (lastWayIn() === 'email' || looksLikeEmail(data.email))),
+      (phoneSignInEnabled()
+        ? heldCode === null
+        : lastWayIn() === 'email' || looksLikeEmail(data.email)),
   );
   useEffect(() => {
-    if (looksLikeEmail(data.email) && !phoneSignInEnabled()) setEmailOpen(true);
-  }, [data.email]);
+    if (looksLikeEmail(data.email) && !phoneFirst) setEmailOpen(true);
+  }, [data.email, phoneFirst]);
+  // With text codes on, the email is open unless the code they came by lets
+  // them in, which the club says a moment after the page opens.
+  useEffect(() => {
+    if (phoneSignInEnabled() && codeChecked && !phoneFirst) setEmailOpen(true);
+  }, [codeChecked, phoneFirst]);
 
   // While the email box is showing on Welcome back, a saved passkey is offered
   // in its suggestions; where the browser cannot, or it is not showing, the
@@ -636,7 +681,7 @@ export default function OnboardingPage() {
   // owner, 2026-11-30).
   const [passkeyAutofillOn, setPasskeyAutofillOn] = useState(false);
   useEffect(() => {
-    if (step !== 'signin' || !emailOpen || phoneSignInEnabled()) return;
+    if (step !== 'signin' || !emailOpen || phoneFirst) return;
     const controller = new AbortController();
     const gone = () => controller.signal.aborted;
     void passkeyAutofillAvailable().then(async (available) => {
@@ -652,7 +697,7 @@ export default function OnboardingPage() {
       controller.abort();
       setPasskeyAutofillOn(false);
     };
-  }, [step, emailOpen]);
+  }, [step, emailOpen, phoneFirst]);
 
   async function continueWithPasskey() {
     setBusy(true);
@@ -840,6 +885,7 @@ export default function OnboardingPage() {
           onSend: () => {
             void submitPhone(door);
           },
+          first: phoneFirst,
         }
       : null;
 
@@ -1048,7 +1094,8 @@ export default function OnboardingPage() {
     checking: undefined,
     // Signs out, as Back from the first question does: see leaveForAnotherAccount.
     agree: undefined,
-    'your-email': 'city',
+    // Signs out, as from the first question.
+    'your-email': undefined,
     // Back from the first question signs out, for another account: see
     // leaveForAnotherAccount.
     name: undefined,
@@ -1056,8 +1103,8 @@ export default function OnboardingPage() {
     birthday: 'username',
     injury: 'birthday',
     city: 'injury',
-    phone: afterCity,
-    photo: 'phone',
+    phone: 'city',
+    photo: joinedByText ? 'city' : 'phone',
   };
 
   /**
@@ -1097,10 +1144,12 @@ export default function OnboardingPage() {
     });
   }
 
-  const n = stepNumber(step);
+  const n = questions.includes(step) ? questions.indexOf(step) + 1 : null;
   const ready =
     step === 'your-email'
-      ? looksLikeEmail(addedEmail)
+      ? addedEmail.trim() === ''
+        ? data.textsTo !== ''
+        : looksLikeEmail(addedEmail)
       : DOORS.includes(step) || step === 'checking'
         ? doorReady()
         : canAdvance(step, data);
@@ -1120,8 +1169,7 @@ export default function OnboardingPage() {
     if (step === 'agree') return void submitAgree();
     if (step === 'your-email') return void submitYourEmail();
     if (step === 'photo') return void finish();
-    const order: Step[] = ['name', 'username', 'birthday', 'injury', 'city', 'phone', 'photo'];
-    const next = step === 'city' ? afterCity : order[order.indexOf(step) + 1];
+    const next = questions[questions.indexOf(step) + 1];
     if (next) {
       setNotice(null);
       setStep(next);
@@ -1135,7 +1183,7 @@ export default function OnboardingPage() {
         ? 'Sign in'
         : step === 'join'
           ? 'Create account'
-          : step === 'forgot' || step === 'your-email'
+          : step === 'forgot' || (step === 'your-email' && addedEmail.trim() !== '')
             ? 'Send the link'
             : step === 'checking'
               ? 'Try again'
@@ -1151,7 +1199,7 @@ export default function OnboardingPage() {
   return (
     <StepFrame
       stepNumber={n}
-      totalSteps={COUNTED_STEPS.length}
+      totalSteps={questions.length}
       onSubmit={advance}
       onBack={
         step === 'agree' || step === 'name'
@@ -1236,7 +1284,7 @@ export default function OnboardingPage() {
                   declined: withCityDeclined(data, declining),
                   ...(declining ? { city: '', state: '', zip: '' } : {}),
                 });
-                if (declining) setStep(afterCity);
+                if (declining) setStep(joinedByText ? 'photo' : 'phone');
               }}
             >
               {cityStepDeclined(data) ? 'Rather not say ✓' : 'Rather not say'}
@@ -1252,17 +1300,6 @@ export default function OnboardingPage() {
               Skip for now
             </LinkButton>
           ) : null}
-          {step === 'your-email' ? (
-            <LinkButton
-              onClick={() => {
-                setAskForEmail(false);
-                setError(null);
-                setStep('phone');
-              }}
-            >
-              Skip for now
-            </LinkButton>
-          ) : null}
           {SKIPPABLE.includes(step) && (step !== 'birthday' || ready) ? (
             <LinkButton
               onClick={() => {
@@ -1272,6 +1309,20 @@ export default function OnboardingPage() {
               }}
             >
               {step === 'photo' ? 'Skip for now' : 'Finish later — enter the club'}
+            </LinkButton>
+          ) : null}
+          {/* The text code, for those who do not get it first. */}
+          {(step === 'signin' || step === 'join') && phoneSignInEnabled() && !phoneFirst ? (
+            <LinkButton
+              onClick={() => {
+                setTextCodeAsked(true);
+                setEmailOpen(false);
+                setError(null);
+              }}
+            >
+              {step === 'signin'
+                ? 'Sign in with a text code instead'
+                : 'Join with a text code instead'}
             </LinkButton>
           ) : null}
           {/* Landing on the wrong door should not mean starting over. */}
@@ -1379,7 +1430,17 @@ export default function OnboardingPage() {
         </>
       ) : null}
       {step === 'agree' ? <AgreeStep /> : null}
-      {step === 'your-email' ? <YourEmailStep email={addedEmail} setEmail={setAddedEmail} /> : null}
+      {step === 'your-email' ? (
+        <YourEmailStep
+          email={addedEmail}
+          setEmail={setAddedEmail}
+          number={signInNumber}
+          texts={data.textsTo !== ''}
+          setTexts={(texts) => {
+            set({ textsTo: texts ? (smsNumber(signInNumber) ?? '') : '' });
+          }}
+        />
+      ) : null}
       {step === 'name' ? <NameStep data={data} set={set} /> : null}
       {step === 'username' ? <UsernameStep data={data} set={set} /> : null}
       {step === 'birthday' ? <BirthdayStep data={data} set={set} /> : null}

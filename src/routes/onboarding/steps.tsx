@@ -66,25 +66,69 @@ export function NewTabLink({ href, children }: { href: string; children: React.R
  * skippable: Me keeps asking. Only the address; the emailed link confirms
  * it, and a password can follow on Me.
  */
+/** A line across with a word in it: "or". */
+export function Divider({ children }: { children: React.ReactNode }) {
+  return (
+    <p className="my-4 flex items-center gap-3 text-center text-[0.78125rem] text-grey">
+      <span className="h-px flex-1 bg-line" aria-hidden="true" />
+      {children}
+      <span className="h-px flex-1 bg-line" aria-hidden="true" />
+    </p>
+  );
+}
+
+/**
+ * Joined by text, straight after the code (the owner, 2026-12-06): the club
+ * needs a way to tell a member about new messages, so texts or an email, and
+ * one of them before going on. The box is the texts' own consent, to the
+ * number they signed in with, recorded once the member row exists. The box
+ * first, then "or", then the email; nothing takes the focus, so the keyboard
+ * does not cover the box on arrival.
+ */
 export function YourEmailStep({
   email,
   setEmail,
+  number,
+  texts,
+  setTexts,
 }: {
   email: string;
   setEmail: (email: string) => void;
+  /** The number they signed in with, as it is shown. */
+  number: string;
+  texts: boolean;
+  setTexts: (texts: boolean) => void;
 }) {
-  const emailRef = useAutoFocus();
   return (
     <>
-      <Question>What is your email?</Question>
+      <Question>How should we tell you about new messages?</Question>
       <Sub>
-        So you can get back in without your phone, and get the club’s emails. We email you a link to
-        confirm it.
+        We need a way to let you know when members message you in the club. Tick the box for texts
+        to {number}, or enter your email. You can do both.
       </Sub>
+      <div className="mt-5 rounded-[15px] border-[1.6px] border-line bg-paper p-3.5">
+        <p className="font-bold text-[0.8125rem] text-ink">Texts to {number}</p>
+        <label className="mt-2 flex items-start gap-2.5">
+          <input
+            type="checkbox"
+            checked={texts}
+            onChange={(e) => {
+              setTexts(e.target.checked);
+            }}
+            className="mt-1 h-5 w-5 flex-none accent-[var(--color-action)]"
+          />
+          <span className="text-[0.8125rem] text-ink2 leading-[1.5]">
+            {SMS_CONSENT} See the <NewTabLink href="/terms#text-messages">Terms</NewTabLink> and{' '}
+            <NewTabLink href="/privacy#text-messages">Privacy Policy</NewTabLink>.
+          </span>
+        </label>
+      </div>
+      <Divider>or</Divider>
+      <label htmlFor="your-email" className="block font-bold text-[0.8125rem] text-ink">
+        Email
+      </label>
       <Field
-        ref={emailRef}
         id="your-email"
-        aria-label="Email"
         type="email"
         inputMode="email"
         autoComplete="email"
@@ -95,7 +139,7 @@ export function YourEmailStep({
           setEmail(e.target.value);
         }}
       />
-      <Fine>You keep signing in by text. You can add a password later on Me → Account.</Fine>
+      <Fine>We email you a link to confirm it. You still sign in with a text code.</Fine>
     </>
   );
 }

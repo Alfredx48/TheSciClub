@@ -632,6 +632,38 @@ describe("an administrator's QR code", () => {
     expect(screen.queryByText(/Ask Sam for an invite/)).toBeNull();
   });
 
+  // The owner, 2026-12-06: a text code first only for somebody who came by a
+  // live code or its link, which needs no invite; everybody else, the email.
+  it('puts the text code first only for a code that lets them in', async () => {
+    vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+    calls.qrDetails = {
+      inviter_name: 'Sam',
+      event_name: null,
+      joining_open: false,
+      contact_email: null,
+      organization_name: 'NorCal SCI',
+      admits: true,
+    };
+    const first = renderJoin('/join?from=abc123');
+    expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Email')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Join with email' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
+    first.unmount();
+
+    // A code that does not let them in: the email first.
+    window.localStorage.clear();
+    calls.qrDetails = { ...ALFRED, joining_open: false, contact_email: 'alfred@example.com' };
+    renderJoin('/join?from=abc123');
+    expect(await screen.findByLabelText('Email')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Mobile number')).toBeNull();
+    expect(
+      screen.getByRole('button', { name: 'Join with a text code instead' }),
+    ).toBeInTheDocument();
+  });
+
   it('says who to ask, with their email, while joining is closed', async () => {
     calls.qrDetails = { ...ALFRED, joining_open: false, contact_email: 'alfred@example.com' };
     renderJoin('/join?from=abc123');
@@ -1899,24 +1931,22 @@ describe('Google, Apple and passkeys', () => {
       first.unmount();
       expect(asked[0]?.signal?.aborted).toBe(true);
 
-      // The owner, 2026-11-30: with the number box on the screen, the phone's
-      // own number comes first. A pending request put the passkey over it on
-      // an iPhone, even paused at the touch or the focus, so there is none:
-      // the button stands in.
+      // The owner, 2026-12-06: with text codes on, the email still comes
+      // first for somebody who did not come by a code that lets them in, and
+      // the text code waits behind a button under it.
       vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
-      renderJoin();
+      const second = renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
-      expect(await screen.findByRole('button', { name: 'Sign in with a passkey' })).toBeVisible();
-      expect(asked).toHaveLength(1);
-      // Nor an email and password on the screen, though this device last
-      // signed in by email: with them, an iPhone opened its "Fill Password"
-      // sheet on arrival. The button opens them.
-      expect(screen.queryByLabelText('Password')).toBeNull();
-      expect(screen.getByRole('button', { name: 'Sign in with email' })).toHaveAttribute(
-        'aria-expanded',
-        'false',
+      expect(await screen.findByLabelText('Password')).toBeInTheDocument();
+      await waitFor(() => {
+        expect(asked).toHaveLength(2);
+      });
+      expect(screen.queryByLabelText('Mobile number')).toBeNull();
+      await userEvent.click(
+        screen.getByRole('button', { name: 'Sign in with a text code instead' }),
       );
       const number = screen.getByLabelText('Mobile number');
+      expect(screen.queryByLabelText('Password')).toBeNull();
       // And it sits in no form: in the screen's, iOS offered the saved email
       // password over the phone's own number, and in one of its own, the
       // saved email as a user name.
@@ -1924,6 +1954,7 @@ describe('Google, Apple and passkeys', () => {
       // Nor "signin" in its id or name, which had Safari take it for a
       // login's user name; without it, the number came first.
       expect(`${number.id} ${number.getAttribute('name')}`).not.toMatch(/sign.?in|log.?in/i);
+      second.unmount();
       Reflect.deleteProperty(navigator, 'credentials');
     });
 
@@ -2292,12 +2323,10 @@ describe('before you join', () => {
     expect(calls.agreedTo).toEqual(['2026-11-30']);
   });
 
-  // The owner, 2026-11-30: joined by text, an address is asked for before the
-  // first question, once; skippable, and never for an account that has one.
-  // The owner, 2026-11-30: joined by text, an address is asked for once,
-  // just before the phone number for event hosts; skippable, and never for an
-  // account that has one.
-  it('comes before the phone number, for an account that joined by text', async () => {
+  // The owner, 2026-12-06: joined by text, straight after the code, the club
+  // asks how to tell them about new messages: an email or texts, one of them
+  // before going on. Never for an account that has an address.
+  it('comes straight after the code and needs an email or texts, joined by text', async () => {
     calls.termsAgreed = '2026-11-30';
     calls.user = {
       email: '',
@@ -2305,33 +2334,27 @@ describe('before you join', () => {
       user_metadata: {},
       id: 'user-1',
     } as typeof calls.user;
-    const atCity = () => {
-      progress.saved = {
-        step: 'city',
-        answers: { displayName: 'Dana', username: 'dana', usernameChecked: 'dana', state: 'CA' },
-        savedAt: '2026-10-15T20:00:00Z',
-      };
-    };
-    atCity();
     const first = renderJoin();
-    await screen.findByText(/Welcome back. You are where you left off/);
-    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(await screen.findByText('What is your email?')).toBeInTheDocument();
+    expect(
+      await screen.findByText('How should we tell you about new messages?'),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Skip for now' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
     await userEvent.type(screen.getByLabelText('Email'), 'Dana@Example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Send the link' }));
-    expect(await screen.findByText('What is your phone number?')).toBeInTheDocument();
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
     expect(calls.order).toContain('updateUser:dana@example.com');
     expect(screen.getByRole('status')).toHaveTextContent('We emailed a link to dana@example.com');
     first.unmount();
 
-    // Skipped, it goes on to the phone and sends nothing.
+    // Texts instead: the box to the number signed in with, and no email sent.
     calls.order = [];
-    atCity();
     renderJoin();
-    await screen.findByText(/Welcome back. You are where you left off/);
+    await screen.findByText('How should we tell you about new messages?');
+    expect(screen.getByText('Texts to (415) 555-0101')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('checkbox', { name: /Yes, text me/ }));
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Skip for now' }));
-    expect(await screen.findByText('What is your phone number?')).toBeInTheDocument();
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
     expect(calls.order.some((c) => c.startsWith('updateUser'))).toBe(false);
   });
 

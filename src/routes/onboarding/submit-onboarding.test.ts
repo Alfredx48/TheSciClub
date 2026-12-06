@@ -245,6 +245,13 @@ describe('submitOnboarding and the texts box', () => {
     ]);
     expect(db.writes.slice(-2)).toEqual(['insert', 'sms_opt_in']);
 
+    // Joined by text, ticked on the email screen: to the number signed in with.
+    db.rpcs = [];
+    await submitOnboarding(data({ phone: '', textsTo: '+14155550101' }));
+    expect(db.rpcs).toEqual([
+      { fn: 'sms_opt_in', args: { p_phone: '+14155550101', p_consent_text: SMS_CONSENT } },
+    ]);
+
     // No member row, no yes; and a refused yes never stops joining.
     db.rpcs = [];
     db.insertError = { message: 'refused' };

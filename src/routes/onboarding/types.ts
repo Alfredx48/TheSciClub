@@ -42,6 +42,11 @@ export interface OnboardingData {
    */
   smsConsent: boolean;
   /**
+   * Joined by text: the number they signed in with, "+1…", when they ticked
+   * the texts box on the email screen, else ''. Recorded like smsConsent.
+   */
+  textsTo: string;
+  /**
    * The ISO date, or '' until the three boxes below make a real one. Kept
    * beside them so everything past the birthday step reads one value.
    */
@@ -90,6 +95,7 @@ export const INITIAL_ONBOARDING_DATA: OnboardingData = {
   usernameChecked: '',
   phone: '',
   smsConsent: false,
+  textsTo: '',
   birthDate: '',
   birthMonth: '',
   birthDay: '',
