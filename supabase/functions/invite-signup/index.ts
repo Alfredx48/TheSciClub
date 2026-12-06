@@ -5,6 +5,8 @@
  *
  * `POST { email, password, token?, code? }`, with no session yet, so deployed
  * with --no-verify-jwt. What guards it is the token, the code or the sign-up rule.
+ * `POST { phone, password, text_token }` makes a confirmed account for the
+ * number a texted invitation went to (20261206120000).
  *
  * SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
@@ -105,6 +107,26 @@ const deps: Deps = {
       headers: serviceHeaders,
     });
     if (!response.ok) console.error('invite-signup: could not remove', account, response.status);
+  },
+  async textInviteNumber(token) {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/text_invite_for_token`, {
+      method: 'POST',
+      headers: serviceHeaders,
+      body: JSON.stringify({ p_token: token }),
+    });
+    if (!response.ok) return null;
+    const rows = (await response.json()) as { phone?: unknown }[];
+    return typeof rows[0]?.phone === 'string' ? rows[0].phone : null;
+  },
+  async createConfirmedPhoneUser(number, password) {
+    const response = await fetch(`${SUPABASE_URL}/auth/v1/admin/users`, {
+      method: 'POST',
+      headers: serviceHeaders,
+      body: JSON.stringify({ phone: `+${number}`, password, phone_confirm: true }),
+    });
+    if (!response.ok) return null;
+    const made = (await response.json()) as { id?: unknown };
+    return typeof made.id === 'string' ? made.id : null;
   },
 };
 

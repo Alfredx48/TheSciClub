@@ -9,6 +9,7 @@ function deps(
     mayJoin?: boolean;
     made?: boolean;
     noted?: boolean;
+    textedTo?: string | null;
   } = {},
 ) {
   const {
@@ -18,8 +19,11 @@ function deps(
     mayJoin = false,
     made = true,
     noted = true,
+    textedTo = '14155550176',
   } = overrides;
   return {
+    textInviteNumber: vi.fn(() => Promise.resolve(textedTo)),
+    createConfirmedPhoneUser: vi.fn(() => Promise.resolve(made ? 'new-account' : null)),
     inviteAddress: vi.fn(() => Promise.resolve(address)),
     codeAdmits: vi.fn(() => Promise.resolve(admits)),
     invited: vi.fn(() => Promise.resolve(invited)),
@@ -63,6 +67,30 @@ describe('with an invite link', () => {
     const d = deps({ address: null });
     expect(await inviteSignup(byInvite, d)).toEqual({ created: false });
     expect(d.createConfirmedUser).not.toHaveBeenCalled();
+  });
+});
+
+describe('with a texted invitation’s link (20261206120000)', () => {
+  const byText = { phone: '(415) 555-0176', password: 'long enough', text_token: 'tok' };
+
+  it('makes the account for the number it was texted to, confirmed, with no code', async () => {
+    const d = deps();
+    expect(await inviteSignup(byText, d)).toEqual({ created: true });
+    expect(d.textInviteNumber).toHaveBeenCalledWith('tok');
+    expect(d.createConfirmedPhoneUser).toHaveBeenCalledWith('14155550176', 'long enough');
+    expect(d.createConfirmedUser).not.toHaveBeenCalled();
+  });
+
+  it('refuses any other number, a dead link, and a number Auth already has', async () => {
+    const other = deps();
+    expect(await inviteSignup({ ...byText, phone: '4155550199' }, other)).toEqual({
+      created: false,
+    });
+    expect(other.createConfirmedPhoneUser).not.toHaveBeenCalled();
+    const dead = deps({ textedTo: null });
+    expect(await inviteSignup(byText, dead)).toEqual({ created: false });
+    expect(dead.createConfirmedPhoneUser).not.toHaveBeenCalled();
+    expect(await inviteSignup(byText, deps({ made: false }))).toEqual({ created: false });
   });
 });
 

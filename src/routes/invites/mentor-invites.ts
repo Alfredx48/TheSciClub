@@ -34,6 +34,8 @@ export interface MentorInvite {
   sentAt: string | null;
   /** Whoever joins on it becomes a mentor of its organization (20261119200000). */
   asMentor?: boolean;
+  /** The name it was made out to, if one was given. */
+  name?: string | null;
 }
 
 interface MentorInviteRow {
@@ -46,6 +48,7 @@ interface MentorInviteRow {
   sent_at: string | null;
   /** Absent before 20261119200000. */
   as_mentor?: boolean | null;
+  invitee_name?: string | null;
 }
 
 /**
@@ -64,7 +67,7 @@ export async function fetchMyInvites(): Promise<
   const result = await readPages<MentorInviteRow>((from, to) =>
     getSupabase()
       .from('invites')
-      .select('id, email, phone, status, note, created_at, sent_at, as_mentor')
+      .select('id, email, phone, status, note, created_at, sent_at, as_mentor, invitee_name')
       .order('created_at', { ascending: false })
       .order('id', { ascending: false })
       .range(from, to),
@@ -82,6 +85,7 @@ export async function fetchMyInvites(): Promise<
       createdAt: row.created_at,
       sentAt: row.sent_at,
       asMentor: row.as_mentor === true,
+      name: row.invitee_name ?? null,
     })),
   };
 }

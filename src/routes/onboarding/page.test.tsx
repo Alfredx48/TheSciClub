@@ -51,6 +51,10 @@ const calls = vi.hoisted(() => {
     agreeError: false,
     /** What qr_code_details answers for a held administrator's code; null says nothing. */
     qrDetails: null as Record<string, unknown> | null,
+    /** What text_invite_for_token answers for a texted invitation's link (20261206120000). */
+    textInvite: [] as Record<string, unknown>[],
+    /** Edge functions called, with what. */
+    invoked: [] as { name: string; body: unknown }[],
     claimResult: true,
     claimError: false,
     claimedWith: null as string | null,
@@ -250,8 +254,8 @@ vi.mock('@/lib/supabase', () => ({
         calls.order.push(`updateUser:${attributes.email ?? ''}`);
         return Promise.resolve({ data: { user: null }, error: null });
       },
-      signInWithPassword: (credentials: { email: string; password: string }) => {
-        calls.order.push(`signInWithPassword:${credentials.email}`);
+      signInWithPassword: (credentials: { email?: string; phone?: string; password: string }) => {
+        calls.order.push(`signInWithPassword:${credentials.email ?? credentials.phone ?? ''}`);
         if (calls.passwordError) return Promise.resolve({ error: calls.passwordError });
         calls.setStatus(calls.afterPassword);
         return Promise.resolve({ error: null });
@@ -320,7 +324,20 @@ vi.mock('@/lib/supabase', () => ({
     },
     // rpc() is awaited as it is, and `.single()` is chained on the one that
     // returns a row; both are the same answer here.
+    functions: {
+      invoke: (name: string, options: { body: unknown }) => {
+        // Only the texted link's call: the email path's answers as it did before.
+        const byText =
+          typeof options.body === 'object' && options.body !== null && 'text_token' in options.body;
+        if (!byText) return Promise.reject(new Error('not stubbed'));
+        calls.invoked.push({ name, body: options.body });
+        return Promise.resolve({ data: { created: true }, error: null });
+      },
+    },
     rpc: (name: string, args?: Record<string, unknown>) => {
+      if (name === 'text_invite_for_token') {
+        return Promise.resolve({ data: calls.textInvite, error: null });
+      }
       // Asked once as the page opens, whatever happens next, so kept out of
       // the order the other tests read.
       if (name === 'joining_is_open')
@@ -486,6 +503,8 @@ beforeEach(() => {
   progress.account = [];
   progress.forgotten = [];
   calls.order = [];
+  calls.textInvite = [];
+  calls.invoked = [];
   calls.status = 'signed-out';
   calls.afterPassword = 'signed-up';
   calls.passwordError = null;
@@ -670,6 +689,28 @@ describe("an administrator's QR code", () => {
     await userEvent.click(await screen.findByRole('button', { name: 'Join the club' }));
     expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
     expect(screen.queryByLabelText('Email')).toBeNull();
+  });
+
+  // The owner, 2026-12-06: "When we invite users by sms, there is no reason to
+  // confirm sms with a code ... Any sms based invite link should auto-fill the
+  // phone number."
+  it('joins from a texted invitation with its number filled in and no code', async () => {
+    vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+    calls.textInvite = [{ phone: '14155550176', name: 'Sam Lee', invited_by: 'Alfred' }];
+    renderJoin('/join?text=tok-123');
+    expect(await screen.findByLabelText('Mobile number')).toHaveValue('(415) 555-0176');
+    expect(screen.getByText(/^Alfred invited you\./)).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Join with this number' }));
+    await waitFor(() => {
+      expect(calls.order).toContain('signInWithPassword:+14155550176');
+    });
+    expect(calls.invoked).toEqual([
+      {
+        name: 'invite-signup',
+        body: expect.objectContaining({ phone: '14155550176', text_token: 'tok-123' }) as unknown,
+      },
+    ]);
+    expect(calls.order.some((step) => step.startsWith('signInWithOtp'))).toBe(false);
   });
 
   it('says who to ask, with their email, while joining is closed', async () => {

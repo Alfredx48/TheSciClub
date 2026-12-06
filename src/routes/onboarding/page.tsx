@@ -83,6 +83,13 @@ import { smsNumber } from '@/lib/sms-consent';
 import { isNative } from '@/lib/standalone';
 import { getSupabase } from '@/lib/supabase';
 import { agreeToTerms, hasAgreedToTerms } from '@/lib/terms';
+import {
+  captureTextInvite,
+  heldTextInviteDetails,
+  joinWithTextInvite,
+  TEXT_INVITE_PARAM,
+  type TextInvite,
+} from '@/lib/text-invites';
 import { AgreeStep } from '@/routes/onboarding/agree-step';
 import { BlockedScreen } from '@/routes/onboarding/blocked';
 import { LinkButton, PrimaryButton, Question, StepFrame, Sub } from '@/routes/onboarding/chrome';
@@ -228,6 +235,11 @@ export default function OnboardingPage() {
   // whoever joins from it, claimed once there is an account.
   const [heldCode] = useState(() => captureQrCode(params.toString()));
   const [cameByCode] = useState(() => params.has(QR_PARAM));
+  // A texted invitation's link (20261206120000): Join, with the number it
+  // went to filled in and no code to wait for.
+  const [heldText, setHeldText] = useState(() => captureTextInvite(params.toString()));
+  const [cameByText] = useState(() => params.has(TEXT_INVITE_PARAM));
+  const [textInvite, setTextInvite] = useState<TextInvite | null>(null);
   // Who the code is from, for the join screen: "Alfred invited you", or, while
   // joining is closed, who to ask and their email. Null for a code that says
   // nothing (unknown, turned off, its maker no longer an administrator).
@@ -247,7 +259,9 @@ export default function OnboardingPage() {
   const [textCodeAsked, setTextCodeAsked] = useState(() => params.get('by') === 'text');
   const phoneFirst =
     phoneSignInEnabled() &&
-    (textCodeAsked || (fromCode !== null && (fromCode.admits || fromCode.joiningOpen)));
+    (textCodeAsked ||
+      heldText !== null ||
+      (fromCode !== null && (fromCode.admits || fromCode.joiningOpen)));
   // Only what the doors say; the database decides who gets in.
   const joiningOpen = useJoiningIsOpen();
   // An invitation opens on the Welcome screen, which says who it is from (the
@@ -258,7 +272,7 @@ export default function OnboardingPage() {
   // A device somebody has signed in on before opens on Welcome back (the owner,
   // 2026-11-15), unless the Welcome screen has news: an event just registered for.
   const [step, setStep] = useState<Step>(() =>
-    cameByCode || door === 'join'
+    cameByCode || cameByText || door === 'join'
       ? 'join'
       : door === 'signin' || (!onTheList && signedInHereBefore())
         ? 'signin'
@@ -287,7 +301,14 @@ export default function OnboardingPage() {
   // Accepted an event invite on its page (20261114020000): they are going.
   const [goingFromInvite, setGoingFromInvite] = useState(false);
   useEffect(() => {
-    if (!params.has(INVITE_PARAM) && !params.has(QR_PARAM)) return;
+    if (!params.has(INVITE_PARAM) && !params.has(QR_PARAM) && !params.has(TEXT_INVITE_PARAM)) {
+      return;
+    }
+    // A texted invitation goes on to joining, with its number.
+    if (params.has(TEXT_INVITE_PARAM)) {
+      setHeldText(captureTextInvite(params.toString()));
+      setStep((now) => (DOORS.includes(now) ? 'join' : now));
+    }
     // A link opened while this page is already up (the store app, by a
     // Universal Link) arrives here, not in the first render: keep it too.
     const linked = captureInviteToken(params.toString()) !== null && params.has(INVITE_PARAM);
@@ -303,11 +324,31 @@ export default function OnboardingPage() {
       (p) => {
         p.delete(INVITE_PARAM);
         p.delete(QR_PARAM);
+        p.delete(TEXT_INVITE_PARAM);
         return p;
       },
       { replace: true },
     );
   }, [params, setParams, askWhoItIsFrom, account.status]);
+
+  // The texted invitation's number, name and who it is from, asked once
+  // signed out, into what is still empty. A dead link says nothing.
+  const askedText = useRef<string | null>(null);
+  useEffect(() => {
+    if (account.status !== 'signed-out' || heldText === null || askedText.current === heldText) {
+      return;
+    }
+    askedText.current = heldText;
+    void heldTextInviteDetails().then((details) => {
+      if (details === null) return;
+      setTextInvite(details);
+      setSignInPhone((now) => (now.trim() === '' ? details.phone : now));
+      setInviteNames((now) => ({ name: firstName(details.name), from: now.from ?? details.from }));
+      setData((d) =>
+        d.displayName.trim() === '' && details.name ? { ...d, displayName: details.name } : d,
+      );
+    });
+  }, [account.status, heldText]);
 
   // Asked once, signed out, and only filled in when nothing has been typed yet: a
   // typo in the address is a confirmation email that goes nowhere. It stays a
@@ -662,7 +703,7 @@ export default function OnboardingPage() {
     () =>
       !emailWaits(native) ||
       (phoneSignInEnabled()
-        ? heldCode === null && !textCodeAsked
+        ? heldCode === null && !textCodeAsked && heldText === null
         : lastWayIn() === 'email' || looksLikeEmail(data.email)),
   );
   useEffect(() => {
@@ -853,6 +894,26 @@ export default function OnboardingPage() {
     setStep('check-phone');
   }
 
+  /**
+   * "Join with this number", from a texted invitation: no code, the link
+   * stands for it (20261206120000). Refused (the number already has an
+   * account, the link has gone), a code is texted as for any number.
+   */
+  async function submitTextInvite() {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    const result = await joinWithTextInvite(signInPhone);
+    setBusy(false);
+    if (result.ok) return;
+    if ('fallback' in result) {
+      setTextInvite(null);
+      await submitPhone('join');
+      return;
+    }
+    setError(result.error);
+  }
+
   /** The texted code: a session follows, and the gate takes over as after an email's. */
   async function submitPhoneCode(code: string) {
     setBusy(true);
@@ -887,6 +948,14 @@ export default function OnboardingPage() {
             void submitPhone(door);
           },
           first: phoneFirst,
+          ...(door === 'join' && textInvite
+            ? {
+                invitedNumber: textInvite.phone,
+                onJoin: () => {
+                  void submitTextInvite();
+                },
+              }
+            : {}),
         }
       : null;
 
@@ -1371,7 +1440,7 @@ export default function OnboardingPage() {
           set={set}
           ways={ways}
           phoneWay={phoneWay('join')}
-          invited={invited || heldInviteToken() !== null}
+          invited={invited || heldInviteToken() !== null || textInvite !== null}
           inviteFrom={inviteNames.from}
           goingFromInvite={goingFromInvite}
           joiningOpen={joiningOpen}

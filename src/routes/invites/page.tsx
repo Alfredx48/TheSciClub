@@ -1,4 +1,4 @@
-import { Check, Mail } from 'lucide-react';
+import { Check, Mail, MessageSquare } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { BackLink } from '@/components/back-link';
@@ -18,9 +18,10 @@ import {
 import { useMemberOrganizations } from '@/lib/organization-members';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
+import { formatPhoneInput, isCompletePhone } from '@/lib/phone';
 import { addedButNotSent, sendInvite } from '@/lib/send-invite';
 import { copyLink } from '@/lib/share-link';
-import { siteOrigin } from '@/lib/site-origin';
+import { createTextInvite, textInviteToken, textInviteUrl } from '@/lib/text-invites';
 import { InviteSheet } from '@/routes/admin/invite-sheet';
 import {
   canWithdraw,
@@ -61,21 +62,37 @@ function displayPhone(e164: string): string {
 }
 
 /**
- * The text an administrator sends from their own phone to somebody whose
- * number they put on the list (the owner, 2026-12-06): the club texts nobody
- * until its texts are approved, so the invitation comes from them. The link
- * opens Join on the text code. Plain quotes and dashes, so it stays one text
- * part as SMS. "?&body=" is the spelling iPhone and Android both read; the
- * body is percent-encoded.
+ * The text an administrator sends from their own phone (the owner,
+ * 2026-12-06): the club texts nobody until its texts are approved, so the
+ * invitation comes from them, in their words. Its link opens Join with the
+ * number filled in and no code to wait for (20261206120000). `asked`: they
+ * asked for an invite, so it says that, and is not mistaken for spam. Plain
+ * quotes and dashes, so it stays one text part as SMS.
  */
-export function textInviteBody(name: string, from: string | null): string {
-  const first = name.trim().split(/\s+/)[0] ?? '';
-  const by = from?.trim() ? `${from.trim().split(/\s+/)[0]}, The SCI Club` : 'The SCI Club';
-  return `Hi${first ? ` ${first}` : ''}, you're invited to The SCI Club. Join at ${siteOrigin()}/join?by=text with this phone number - you'll get a code by text. - ${by}`;
+export function textInviteBody(
+  name: string | null,
+  from: string | null,
+  token: string,
+  asked: boolean,
+): string {
+  const first = name?.trim().split(/\s+/)[0] ?? '';
+  const me = from?.trim().split(/\s+/)[0] ?? '';
+  const hi = `Hi${first ? ` ${first}` : ''}`;
+  const opening = me
+    ? asked
+      ? `${hi}, it's ${me} from The SCI Club. You asked for an invite - here it is`
+      : `${hi}, it's ${me}. I've invited you to The SCI Club`
+    : asked
+      ? `${hi}, you asked for an invite to The SCI Club - here it is`
+      : `${hi}, you're invited to The SCI Club`;
+  return `${opening}: ${textInviteUrl(token)}`;
 }
 
-export function textInviteLink(phone: string, name: string, from: string | null): string {
-  return `sms:+${phone.replace(/\D/g, '')}?&body=${encodeURIComponent(textInviteBody(name, from))}`;
+/** "?&body=" is the spelling iPhone and Android both read; the body is percent-encoded. */
+export function textInviteLink(phone: string, body: string): string {
+  const digits = phone.replace(/\D/g, '');
+  const number = digits.length === 10 ? `1${digits}` : digits;
+  return `sms:+${number}?&body=${encodeURIComponent(body)}`;
 }
 
 function firstName(name: string): string {
@@ -88,6 +105,73 @@ const TEXTED_AT = new Intl.DateTimeFormat('en-US', {
   hour: 'numeric',
   minute: '2-digit',
 });
+
+/** The token for a pending invite's texted link (20261206120000), asked for once. */
+function useTextToken(inviteId: string | null): string | null {
+  const [token, setToken] = useState<string | null>(null);
+  useEffect(() => {
+    if (!inviteId) return;
+    let live = true;
+    void textInviteToken(inviteId).then((result) => {
+      if (live && result.ok) setToken(result.value);
+    });
+    return () => {
+      live = false;
+    };
+  }, [inviteId]);
+  return token;
+}
+
+/**
+ * "Text them the invitation" from the administrator's own phone, and "Copy
+ * it" for a computer with no Messages app. Waiting while the link is made.
+ */
+function TextButtons({
+  phone,
+  name,
+  words,
+  onSent,
+  onCopied,
+}: {
+  phone: string;
+  name: string | null;
+  words: string | null;
+  onSent: () => void;
+  /** Whether the clipboard took it, and the words, to show when it did not. */
+  onCopied: (copied: boolean, words: string) => void;
+}) {
+  const who = name?.trim() ? firstName(name) : 'them';
+  const sendClass =
+    'flex min-h-[40px] flex-1 items-center justify-center rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white';
+  return (
+    <span className="mt-2.5 flex gap-2">
+      {words ? (
+        <a href={textInviteLink(phone, words)} onClick={onSent} className={sendClass}>
+          Text {who} the invitation
+        </a>
+      ) : (
+        <span aria-disabled="true" className={`${sendClass} opacity-40`}>
+          Text {who} the invitation
+        </span>
+      )}
+      <button
+        type="button"
+        disabled={!words}
+        onClick={() => {
+          if (!words) return;
+          // Marked only once it is copied: refused, it has not been sent.
+          void copyLink(words).then((copied) => {
+            if (copied) onSent();
+            onCopied(copied, words);
+          });
+        }}
+        className="min-h-[40px] flex-none rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-ink2 disabled:opacity-40"
+      >
+        Copy it
+      </button>
+    </span>
+  );
+}
 
 /**
  * On a request answered with a number, until they join: the invitation from
@@ -109,6 +193,8 @@ function TextTheInvitation({
   /** Whether the clipboard took it, and the words, to show when it did not. */
   onCopied: (copied: boolean, words: string) => void;
 }) {
+  const token = useTextToken(request.inviteId);
+  const words = token ? textInviteBody(request.name, from, token, true) : null;
   if (request.textedAt) {
     // Said as sent, not texted: copying it counts too. The words stay to
     // hand, in case the first text did not go.
@@ -121,13 +207,14 @@ function TextTheInvitation({
         </span>
         <button
           type="button"
+          disabled={!words}
           onClick={() => {
-            const words = textInviteBody(request.name, from);
+            if (!words) return;
             void copyLink(words).then((copied) => {
               onCopied(copied, words);
             });
           }}
-          className="min-h-[36px] font-bold text-emphasis underline underline-offset-2"
+          className="min-h-[36px] font-bold text-emphasis underline underline-offset-2 disabled:opacity-40"
         >
           Copy it again
         </button>
@@ -135,30 +222,37 @@ function TextTheInvitation({
     );
   }
   return (
-    <span className="mt-2.5 flex gap-2">
-      <a
-        href={textInviteLink(phone, request.name, from)}
-        onClick={onSent}
-        className="flex min-h-[40px] flex-1 items-center justify-center rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white"
-      >
-        Text {firstName(request.name)} the invitation
-      </a>
-      {/* For a computer with no Messages app. */}
-      <button
-        type="button"
-        onClick={() => {
-          const words = textInviteBody(request.name, from);
-          // Marked only once it is copied: refused, it has not been sent.
-          void copyLink(words).then((copied) => {
-            if (copied) onSent();
-            onCopied(copied, words);
-          });
-        }}
-        className="min-h-[40px] flex-none rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-ink2"
-      >
-        Copy it
-      </button>
-    </span>
+    <TextButtons
+      phone={phone}
+      name={request.name}
+      words={words}
+      onSent={onSent}
+      onCopied={onCopied}
+    />
+  );
+}
+
+/** On a number in the invited list, still pending: the same invitation, to text again. */
+function TextAgain({
+  invite,
+  from,
+  onCopied,
+}: {
+  invite: MentorInvite;
+  from: string | null;
+  onCopied: (copied: boolean, words: string) => void;
+}) {
+  const token = useTextToken(invite.id);
+  if (!invite.phone) return null;
+  const words = token ? textInviteBody(invite.name ?? null, from, token, false) : null;
+  return (
+    <TextButtons
+      phone={invite.phone}
+      name={invite.name ?? null}
+      words={words}
+      onSent={() => undefined}
+      onCopied={onCopied}
+    />
   );
 }
 
@@ -172,6 +266,15 @@ export default function InvitesPage() {
   const [invites, setInvites] = useState<MentorInvite[]>([]);
   const [requests, setRequests] = useState<ReceivedInviteRequest[]>([]);
   const [email, setEmail] = useState('');
+  // By email, or by a text from their own phone (the owner, 2026-12-06).
+  const [by, setBy] = useState<'email' | 'text'>('email');
+  const [textPhone, setTextPhone] = useState('');
+  // Just added by text: the words to send, until something else is done.
+  const [textReady, setTextReady] = useState<{
+    phone: string;
+    name: string;
+    words: string;
+  } | null>(null);
   const [note, setNote] = useState('');
   // Optional (the owner, 2026-11-15): "Hi Ana," and joining's name.
   const [name, setName] = useState('');
@@ -280,8 +383,9 @@ export default function InvitesPage() {
   const left = permissions.unlimited ? Infinity : slotsLeft(invites);
   // Chosen, never left blank (the owner, 2026-11-15: "better to have an
   // explicit no org selection. To prevent people from being lazy").
+  const from = account.displayName;
   const ready =
-    looksLikeEmail(email) &&
+    (by === 'text' ? isCompletePhone(textPhone) : looksLikeEmail(email)) &&
     left > 0 &&
     userId !== null &&
     (!choosesOrganization || organizationId !== '');
@@ -355,6 +459,7 @@ export default function InvitesPage() {
 
   function add() {
     if (!userId) return;
+    setTextReady(null);
     const address = email.trim();
     const mentorFor = asMentor && mentorOrganization ? mentorOrganization.name : null;
     act('new', async () => {
@@ -388,6 +493,40 @@ export default function InvitesPage() {
             `The link is on its way to ${address}${mentorFor ? `, as a mentor for ${mentorFor}` : ''}.`,
         );
       }
+      return result;
+    });
+  }
+
+  /**
+   * By text (20261206120000): the number on the list, then the words to text
+   * it from their own phone, with the link that fills it in.
+   */
+  function addByText() {
+    if (!userId) return;
+    const phone = textPhone;
+    const invitee = name.trim();
+    setTextReady(null);
+    act('new', async () => {
+      const result = await createTextInvite({
+        phone,
+        name: invitee,
+        note,
+        organizationId: assigned
+          ? assigned.id
+          : organizationId !== '' && organizationId !== NO_ORGANIZATION
+            ? organizationId
+            : null,
+      });
+      if (!result.ok) return result;
+      setTextPhone('');
+      setName('');
+      setNote('');
+      setOrganizationId('');
+      setTextReady({
+        phone,
+        name: invitee,
+        words: textInviteBody(invitee || null, from, result.value.token, false),
+      });
       return result;
     });
   }
@@ -523,6 +662,32 @@ export default function InvitesPage() {
             </p>
           ) : null}
 
+          {textReady ? (
+            <div
+              role="status"
+              className="mb-3 rounded-[11px] border border-line bg-paper px-3 py-2.5 text-[0.8125rem] text-ink leading-[1.45]"
+            >
+              <p>
+                {textReady.name ? `${textReady.name}, ${textReady.phone},` : textReady.phone} is on
+                the invite list. Now text {textReady.name ? firstName(textReady.name) : 'them'} the
+                invitation from your phone.
+              </p>
+              <TextButtons
+                phone={textReady.phone}
+                name={textReady.name || null}
+                words={textReady.words}
+                onSent={() => undefined}
+                onCopied={(copied, words) => {
+                  setNotice(
+                    copied
+                      ? `Copied. Paste it into a text to ${textReady.phone}.`
+                      : `This browser would not copy it. Copy it from here: ${words}`,
+                  );
+                }}
+              />
+            </div>
+          ) : null}
+
           {/* Asked, then added by number and waiting for the invitation to be
               texted and for them to join (20261206110000). */}
           {[
@@ -575,7 +740,7 @@ export default function InvitesPage() {
                         <TextTheInvitation
                           request={request}
                           phone={request.phone}
-                          from={account.status === 'member' ? account.displayName : null}
+                          from={from}
                           onSent={() => {
                             setNotice(null);
                             markTexted(request);
@@ -642,13 +807,36 @@ export default function InvitesPage() {
 
           {/* Stated before the form, not after a refusal. */}
           <div className="rounded-[14px] border border-line bg-paper p-3.5">
+            {/* By email, or by text from their own phone (the owner, 2026-12-06). */}
+            <div className="mb-3 flex rounded-full bg-tint p-1">
+              {(['email', 'text'] as const).map((way) => (
+                <button
+                  key={way}
+                  type="button"
+                  aria-pressed={by === way}
+                  onClick={() => {
+                    setBy(way);
+                  }}
+                  className={`min-h-[36px] flex-1 rounded-full font-bold font-head text-[0.8125rem] ${
+                    by === way ? 'bg-paper text-ink shadow-sm' : 'text-ink2'
+                  }`}
+                >
+                  {way === 'email' ? 'By email' : 'By text'}
+                </button>
+              ))}
+            </div>
             <div className="flex items-start gap-2.5">
               <span className="grid h-[34px] w-[34px] flex-none place-items-center rounded-[11px] bg-tint text-emphasis">
-                <Mail className="h-4 w-4" />
+                {by === 'text' ? (
+                  <MessageSquare className="h-4 w-4" />
+                ) : (
+                  <Mail className="h-4 w-4" />
+                )}
               </span>
               <p className="min-w-0 flex-1 text-[0.78125rem] text-ink2 leading-[1.45]">
-                The club emails them a link to join. You may want to tell them to look for it, and
-                in their spam folder. Anyone who opens the link while signed in takes the invite.
+                {by === 'text'
+                  ? 'You text them the invitation from your phone. Its link opens Join with their number filled in, with no code to wait for.'
+                  : 'The club emails them a link to join. You may want to tell them to look for it, and in their spam folder. Anyone who opens the link while signed in takes the invite.'}
               </p>
             </div>
 
@@ -687,7 +875,7 @@ export default function InvitesPage() {
               </div>
             ) : null}
 
-            {mentorOrganization ? (
+            {mentorOrganization && by === 'email' ? (
               <MentorField
                 id="mentor-invite"
                 organization={mentorOrganization.name}
@@ -696,28 +884,52 @@ export default function InvitesPage() {
               />
             ) : null}
 
-            <div className="mt-3">
-              <label
-                htmlFor="mentor-invite-email"
-                className="block font-bold text-[0.75rem] text-ink"
-              >
-                Email address
-              </label>
-              <input
-                id="mentor-invite-email"
-                type="email"
-                inputMode="email"
-                autoComplete="off"
-                autoCapitalize="none"
-                placeholder="name@example.com"
-                value={email}
-                disabled={left === 0}
-                onChange={(e) => {
-                  setEmail(e.target.value);
-                }}
-                className="mt-1.5 w-full rounded-[11px] border-[1.6px] border-line px-3 py-2 text-[0.9375rem] outline-none focus:border-emphasis disabled:opacity-40"
-              />
-            </div>
+            {by === 'text' ? (
+              <div className="mt-3">
+                <label
+                  htmlFor="mentor-invite-phone"
+                  className="block font-bold text-[0.75rem] text-ink"
+                >
+                  Mobile number
+                </label>
+                <input
+                  id="mentor-invite-phone"
+                  type="tel"
+                  inputMode="tel"
+                  autoComplete="off"
+                  placeholder="(408) 555-0112"
+                  value={textPhone}
+                  disabled={left === 0}
+                  onChange={(e) => {
+                    setTextPhone(formatPhoneInput(e.target.value));
+                  }}
+                  className="mt-1.5 w-full rounded-[11px] border-[1.6px] border-line px-3 py-2 text-[0.9375rem] outline-none focus:border-emphasis disabled:opacity-40"
+                />
+              </div>
+            ) : (
+              <div className="mt-3">
+                <label
+                  htmlFor="mentor-invite-email"
+                  className="block font-bold text-[0.75rem] text-ink"
+                >
+                  Email address
+                </label>
+                <input
+                  id="mentor-invite-email"
+                  type="email"
+                  inputMode="email"
+                  autoComplete="off"
+                  autoCapitalize="none"
+                  placeholder="name@example.com"
+                  value={email}
+                  disabled={left === 0}
+                  onChange={(e) => {
+                    setEmail(e.target.value);
+                  }}
+                  className="mt-1.5 w-full rounded-[11px] border-[1.6px] border-line px-3 py-2 text-[0.9375rem] outline-none focus:border-emphasis disabled:opacity-40"
+                />
+              </div>
+            )}
 
             <div className="mt-2.5">
               <label
@@ -744,7 +956,9 @@ export default function InvitesPage() {
                 id="mentor-invite-name-hint"
                 className="mt-1 text-[0.75rem] text-grey leading-[1.4]"
               >
-                Optional. The email says hello to them by it, and it is filled in when they join.
+                {by === 'text'
+                  ? 'Optional. The text says hi to them by it, and it is filled in when they join.'
+                  : 'Optional. The email says hello to them by it, and it is filled in when they join.'}
               </p>
             </div>
 
@@ -767,41 +981,47 @@ export default function InvitesPage() {
               />
             </div>
 
-            <div className="mt-2.5">
-              <label
-                htmlFor="mentor-invite-message"
-                className="block font-bold text-[0.75rem] text-ink"
-              >
-                Note in the email (optional)
-              </label>
-              <textarea
-                id="mentor-invite-message"
-                rows={3}
-                maxLength={1000}
-                value={message}
-                disabled={left === 0}
-                aria-describedby="mentor-invite-message-hint"
-                onChange={(e) => {
-                  setMessage(e.target.value);
-                }}
-                className="mt-1.5 w-full rounded-[11px] border-[1.6px] border-line px-3 py-2 text-[0.9375rem] leading-[1.45] outline-none focus:border-emphasis disabled:opacity-40"
-              />
-              <p
-                id="mentor-invite-message-hint"
-                className="mt-1 text-[0.75rem] text-grey leading-[1.4]"
-              >
-                Shown in the email as a note from you. Others may see their inbox, so leave out
-                anything private.
-              </p>
-            </div>
+            {by === 'email' ? (
+              <div className="mt-2.5">
+                <label
+                  htmlFor="mentor-invite-message"
+                  className="block font-bold text-[0.75rem] text-ink"
+                >
+                  Note in the email (optional)
+                </label>
+                <textarea
+                  id="mentor-invite-message"
+                  rows={3}
+                  maxLength={1000}
+                  value={message}
+                  disabled={left === 0}
+                  aria-describedby="mentor-invite-message-hint"
+                  onChange={(e) => {
+                    setMessage(e.target.value);
+                  }}
+                  className="mt-1.5 w-full rounded-[11px] border-[1.6px] border-line px-3 py-2 text-[0.9375rem] leading-[1.45] outline-none focus:border-emphasis disabled:opacity-40"
+                />
+                <p
+                  id="mentor-invite-message-hint"
+                  className="mt-1 text-[0.75rem] text-grey leading-[1.4]"
+                >
+                  Shown in the email as a note from you. Others may see their inbox, so leave out
+                  anything private.
+                </p>
+              </div>
+            ) : null}
 
             <button
               type="button"
               disabled={!ready || busyId !== null}
-              onClick={add}
+              onClick={by === 'text' ? addByText : add}
               className="mt-3 flex min-h-[48px] w-full items-center justify-center rounded-[11px] bg-action font-bold font-head text-[0.875rem] text-white disabled:opacity-40"
             >
-              {busyId === 'new' ? 'Adding…' : 'Add and send the link'}
+              {busyId === 'new'
+                ? 'Adding…'
+                : by === 'text'
+                  ? 'Add to the list'
+                  : 'Add and send the link'}
             </button>
           </div>
 
@@ -868,9 +1088,22 @@ export default function InvitesPage() {
                         : ' · link not sent yet'
                       : ''}
                     {invite.asMentor ? ' · as a mentor' : ''}
-                    {invite.email === null ? ' · phone invite (old)' : ''}
+                    {invite.email === null ? ' · by number' : ''}
                     {invite.note ? ` · ${invite.note}` : ''}
                   </span>
+                  {canWithdraw(invite) && invite.email === null && invite.phone ? (
+                    <TextAgain
+                      invite={invite}
+                      from={from}
+                      onCopied={(copied, words) => {
+                        setNotice(
+                          copied
+                            ? `Copied. Paste it into a text to ${displayPhone(invite.phone ?? '')}.`
+                            : `This browser would not copy it. Copy it from here: ${words}`,
+                        );
+                      }}
+                    />
+                  ) : null}
                   {canWithdraw(invite) ? (
                     <div className="mt-2.5 flex flex-wrap gap-2">
                       {invite.email ? (
