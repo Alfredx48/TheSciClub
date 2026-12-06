@@ -85,14 +85,26 @@ const requests = vi.hoisted(() => ({
   received: [] as unknown[],
   memberOf: [] as string[],
   invited: [] as string[],
+  texted: [] as string[],
 }));
 
 vi.mock('@/lib/invite-requests', () => ({
   fetchMyInviteRequests: () => Promise.resolve({ ok: true, value: requests.received }),
   answerInviteRequest: () => Promise.resolve({ ok: true }),
+  // As the database does: answered, the request stays until they join.
   inviteFromRequest: (id: string) => {
     requests.invited.push(id);
+    requests.received = (requests.received as Record<string, unknown>[]).map((r) =>
+      r.id === id ? { ...r, status: 'invited', addedBy: 'Todd' } : r,
+    );
     return Promise.resolve({ ok: true, value: { id: 'i-number', email: null } });
+  },
+  markRequestTexted: (id: string) => {
+    requests.texted.push(id);
+    requests.received = (requests.received as Record<string, unknown>[]).map((r) =>
+      r.id === id ? { ...r, textedAt: '2026-12-06T22:14:00Z', textedBy: 'Todd' } : r,
+    );
+    return Promise.resolve({ ok: true, value: null });
   },
 }));
 vi.mock('@/lib/organization-members', () => ({
@@ -364,6 +376,7 @@ describe('a request for an invite', () => {
   it('puts a number on the list and offers a text from their own phone', async () => {
     account.current = { status: 'member', userId: 'me', isAdmin: true, displayName: 'Todd Ray' };
     requests.invited = [];
+    requests.texted = [];
     requests.received = [
       {
         id: 'r2',
@@ -375,6 +388,10 @@ describe('a request for an invite', () => {
         phone: '14155550174',
         note: null,
         createdAt: '2026-12-06T08:00:00Z',
+        status: 'open',
+        addedBy: null,
+        textedAt: null,
+        textedBy: null,
       },
     ];
     renderInvites();
@@ -386,6 +403,13 @@ describe('a request for an invite', () => {
     const body = decodeURIComponent(href.slice(href.indexOf('body=') + 5));
     expect(body).toMatch(/^Hi Pat, you're invited to The SCI Club\. Join at .+\/join\?by=text /);
     expect(body).toMatch(/- Todd, The SCI Club$/);
+
+    // The owner, 2026-12-06: once one administrator texts it, the option is
+    // greyed for the rest, with who sent it.
+    await userEvent.click(screen.getByRole('button', { name: 'Copy it' }));
+    expect(await screen.findByRole('button', { name: /^Texted by Todd · Dec 6/ })).toBeDisabled();
+    expect(requests.texted).toEqual(['r2']);
+    expect(screen.queryByRole('link', { name: 'Text Pat the invitation' })).toBeNull();
   });
 
   it('leaves an org admin with the organization that was asked', async () => {
