@@ -384,8 +384,8 @@ describe('a request for an invite', () => {
     const href = text.getAttribute('href') ?? '';
     expect(href.startsWith('sms:+14155550174?&body=')).toBe(true);
     const body = decodeURIComponent(href.slice(href.indexOf('body=') + 5));
-    expect(body).toMatch(/^Hi Pat, you’re invited to The SCI Club\. Join at .+\/join\?by=text /);
-    expect(body).toMatch(/– Todd$/);
+    expect(body).toMatch(/^Hi Pat, you're invited to The SCI Club\. Join at .+\/join\?by=text /);
+    expect(body).toMatch(/- Todd, The SCI Club$/);
   });
 
   it('leaves an org admin with the organization that was asked', async () => {

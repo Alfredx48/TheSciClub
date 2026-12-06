@@ -62,14 +62,18 @@ function displayPhone(e164: string): string {
  * The text an administrator sends from their own phone to somebody whose
  * number they put on the list (the owner, 2026-12-06): the club texts nobody
  * until its texts are approved, so the invitation comes from them. The link
- * opens Join on the text code. "?&body=" is the spelling iPhone and Android
- * both read; the body is percent-encoded.
+ * opens Join on the text code. Plain quotes and dashes, so it stays one text
+ * part as SMS. "?&body=" is the spelling iPhone and Android both read; the
+ * body is percent-encoded.
  */
-export function textInviteLink(phone: string, name: string, from: string | null): string {
+export function textInviteBody(name: string, from: string | null): string {
   const first = name.trim().split(/\s+/)[0] ?? '';
-  const signed = from?.trim() ? ` – ${from.trim().split(/\s+/)[0]}` : '';
-  const body = `Hi${first ? ` ${first}` : ''}, you’re invited to The SCI Club. Join at ${siteOrigin()}/join?by=text and sign in with a text code to this number.${signed}`;
-  return `sms:+${phone.replace(/\D/g, '')}?&body=${encodeURIComponent(body)}`;
+  const by = from?.trim() ? `${from.trim().split(/\s+/)[0]}, The SCI Club` : 'The SCI Club';
+  return `Hi${first ? ` ${first}` : ''}, you're invited to The SCI Club. Join at ${siteOrigin()}/join?by=text with this phone number - you'll get a code by text. - ${by}`;
+}
+
+export function textInviteLink(phone: string, name: string, from: string | null): string {
+  return `sms:+${phone.replace(/\D/g, '')}?&body=${encodeURIComponent(textInviteBody(name, from))}`;
 }
 
 /** The choice of no organization, as against none chosen yet (''). */
@@ -323,10 +327,10 @@ export default function InvitesPage() {
         return { ok: false, error: `${displayPhone(phone)} is already on the list.` };
       }
       if (!made.ok) return made;
-      const onList = `${request.name}’s number, ${displayPhone(phone)}, is on the list. They join by signing in with a text code.`;
+      const onList = `${request.name}, ${displayPhone(phone)}, is on the invite list.`;
       setTextInvite({ name: request.name, phone });
       if (!made.value.email) {
-        setNotice(`${onList} The club does not text them, so send them the invitation yourself.`);
+        setNotice(`${onList} The club can’t text invitations yet, so send it yourself.`);
         return made;
       }
       const sent = await sendInvite(made.value.id);
@@ -420,12 +424,28 @@ export default function InvitesPage() {
             >
               {notice}
               {textInvite ? (
-                <a
-                  href={textInviteLink(textInvite.phone, textInvite.name, account.displayName)}
-                  className="mt-2.5 flex min-h-[40px] items-center justify-center rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white"
-                >
-                  Text {textInvite.name.trim().split(/\s+/)[0]} the invitation
-                </a>
+                <span className="mt-2.5 flex gap-2">
+                  <a
+                    href={textInviteLink(textInvite.phone, textInvite.name, account.displayName)}
+                    className="flex min-h-[40px] flex-1 items-center justify-center rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white"
+                  >
+                    Text {textInvite.name.trim().split(/\s+/)[0]} the invitation
+                  </a>
+                  {/* For a computer with no Messages app. */}
+                  <button
+                    type="button"
+                    onClick={() => {
+                      void navigator.clipboard
+                        .writeText(textInviteBody(textInvite.name, account.displayName))
+                        .then(() => {
+                          setNotice('The invitation is copied. Paste it into a text to them.');
+                        });
+                    }}
+                    className="min-h-[40px] flex-none rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-ink2"
+                  >
+                    Copy it
+                  </button>
+                </span>
               ) : null}
             </p>
           ) : null}
