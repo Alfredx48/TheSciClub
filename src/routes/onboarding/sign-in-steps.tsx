@@ -1,5 +1,5 @@
 import { ChevronDown, KeyRound } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BrowserSignInButton } from '@/components/browser-sign-in-button';
 import { GoogleButton } from '@/components/google-button';
@@ -18,7 +18,14 @@ import { PHONE_CODE_LENGTH } from '@/lib/phone-sign-in';
 import type { QrCodeDetails } from '@/lib/qr-codes';
 import { isNative } from '@/lib/standalone';
 import { cn } from '@/lib/utils';
-import { Field, Fine, Question, Sub, useAutoFocus } from '@/routes/onboarding/chrome';
+import {
+  Field,
+  Fine,
+  Question,
+  Sub,
+  useAutoFocus,
+  useRevealFooterOnKeyboard,
+} from '@/routes/onboarding/chrome';
 import { NewTabLink } from '@/routes/onboarding/steps';
 import type { OnboardingData } from '@/routes/onboarding/types';
 
@@ -387,9 +394,12 @@ function SignInFields({
   const [emailGiven] = useState(() => looksLikeEmail(data.email));
   const emailRef = useAutoFocus(!emailGiven);
   const passwordRef = useAutoFocus(emailGiven);
+  const emailLabel = useRef<HTMLLabelElement>(null);
+  useRevealFooterOnKeyboard(emailLabel);
   return (
     <>
       <label
+        ref={emailLabel}
         htmlFor="email"
         className={cn('block font-bold text-[0.8125rem] text-ink', !offersSocial(native) && 'mt-5')}
       >
@@ -528,9 +538,12 @@ function JoinFields({
   const [addressIn] = useState(() => inviteAddress !== null && data.email.trim() !== '');
   const emailRef = useAutoFocus<HTMLInputElement>(!addressIn);
   const passwordRef = useAutoFocus<HTMLInputElement>(addressIn);
+  const emailLabel = useRef<HTMLLabelElement>(null);
+  useRevealFooterOnKeyboard(emailLabel);
   return (
     <>
       <label
+        ref={emailLabel}
         htmlFor="email"
         className={cn('block font-bold text-[0.8125rem] text-ink', !offersSocial(native) && 'mt-5')}
       >
