@@ -9,6 +9,7 @@ import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
 import { SignInSection } from '@/routes/admin/sign-in-section';
 import { StatsSection } from '@/routes/admin/stats-section';
 import { AppFeedbackSection } from './app-feedback';
+import { AppSpeed } from './app-speed';
 import { Bugs } from './bugs';
 import { databaseComments, useChangeComments } from './change-comments';
 import { ChangeLog } from './change-log';
@@ -391,6 +392,7 @@ function Dashboard({ name, readOnly }: { name: string | null; readOnly: boolean 
 }
 
 type View =
+  | 'app-speed'
   | 'health'
   | 'stats'
   | 'feedback'
@@ -404,6 +406,7 @@ type View =
   | 'load'
   | 'discussion';
 const VIEWS: readonly View[] = [
+  'app-speed',
   'health',
   'stats',
   'feedback',
@@ -424,25 +427,32 @@ const VIEWS: readonly View[] = [
  * the club doing, what is changing. Bugs is with the changes that bring them in and fix them
  * ("We want to tag bugs with changes"). The address still names the part (?view=crashes), so
  * every link made before keeps working and opens its area too.
+ *
+ * Stats came out of Members into an area of its own, first, with App speed first in it (the
+ * owner, 2026-12-05: "pull out stats from under members and promote it to the top").
  */
-type Area = 'health' | 'members' | 'building';
+type Area = 'stats' | 'health' | 'members' | 'building';
 const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
+  { value: 'stats', label: 'Stats', views: ['app-speed', 'stats'] },
   { value: 'health', label: 'Health', views: ['health', 'crashes', 'load', 'keys'] },
-  { value: 'members', label: 'Members', views: ['stats', 'invites', 'feedback', 'sent'] },
+  { value: 'members', label: 'Members', views: ['invites', 'feedback', 'sent'] },
   { value: 'building', label: 'Building', views: ['changes', 'releases', 'bugs', 'discussion'] },
 ];
 const areaOf = (view: View): Area =>
-  AREAS.find((area) => area.views.includes(view))?.value ?? 'health';
+  AREAS.find((area) => area.views.includes(view))?.value ?? 'stats';
 
 /** Each part's tab, in its area's order. */
 const PARTS: readonly { value: View; label: string }[] = [
+  // Three charts per section from the request logs (the owner, 2026-12-05).
+  { value: 'app-speed', label: 'App speed' },
+  // How the club is used: Overview, Signing in, Devices, Page speed and the rest.
+  { value: 'stats', label: 'Usage' },
   { value: 'health', label: 'Overview' },
   { value: 'crashes', label: 'Crashes & errors' },
   // Each night's load test, for a reader who is not an engineer (the owner, 2026-12-03).
   { value: 'load', label: 'Load tests' },
   // Moved from the app's Admin with Stats (the owner, 2026-12-02).
   { value: 'keys', label: 'Keys & renewals' },
-  { value: 'stats', label: 'Stats' },
   // Every invite email, QR code and invite link (the owner, 2026-11-25).
   { value: 'invites', label: 'Invites' },
   // Every post in the App Feedback room, triaged and answered here (the owner, 2026-12-03).
@@ -458,7 +468,7 @@ const PARTS: readonly { value: View; label: string }[] = [
 
 /** The site's parts: its own (admin/watch.tsx) and the Stats it shares with the app. */
 function Views({ name }: { name: string | null }) {
-  const [view, setView] = useTabParam(VIEWS, 'health', undefined, 'view');
+  const [view, setView] = useTabParam(VIEWS, 'app-speed', undefined, 'view');
   // Read here, not in the panel, so the tab can say what needs renewing
   // without being opened. Apple switched off counts too.
   const apple = useAppleHealth();
@@ -513,7 +523,9 @@ function Views({ name }: { name: string | null }) {
           measure="max-w-none"
           value={area}
           onChange={(next) => {
-            open(lastIn.current[next] ?? AREAS.find((a) => a.value === next)?.views[0] ?? 'health');
+            open(
+              lastIn.current[next] ?? AREAS.find((a) => a.value === next)?.views[0] ?? 'app-speed',
+            );
           }}
           tabs={AREAS.map((a) => ({
             value: a.value,
@@ -545,7 +557,9 @@ function Views({ name }: { name: string | null }) {
         </TabPanel>
       </div>
       <TabPanel id="admin-site" value={view} className="pt-1 pb-6">
-        {view === 'health' ? (
+        {view === 'app-speed' ? (
+          <AppSpeed />
+        ) : view === 'health' ? (
           <Health />
         ) : view === 'stats' ? (
           <div className="pt-3">

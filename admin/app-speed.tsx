@@ -1,0 +1,319 @@
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SegmentPills } from '@/components/segment-pills';
+import { SmallButton } from '@/routes/admin/controls';
+import { seconds } from '@/routes/admin/speed-charts';
+import { bucketLabel, type ChartUnit, DualAxisChart } from './dual-axis-chart';
+import { getSupabase } from './supabase';
+
+/**
+ * Stats › App speed (the owner, 2026-12-05: "implement the charts that we can get from the
+ * current logs … Ability to select the different surface, length of time"): three charts for
+ * the whole app or one section, from the request logs the club already keeps, read by
+ * public.admin_app_speed (20261205210000), which also says how requests become actions.
+ *
+ * 1. Traffic: page loads (any page opening or tap: the owner's unit, an "action" in the
+ *    database) per bucket, left; RPCs per page load, right.
+ * 2. Delay: median and average, left; 90th percentile and worst, right. The server's part of an
+ *    action only: the logs have no connection or drawing time.
+ * 3. Users: active users, left; page loads per user, right. Counted by sign-in session, so a
+ *    member signed in on two devices counts twice.
+ */
+
+type Span = 'hour' | '48h' | '7d';
+type Section = 'all' | 'home' | 'peers' | 'chats' | 'events' | 'me' | 'notifications' | 'wheelies';
+
+const SPANS: readonly (readonly [Span, string])[] = [
+  ['hour', 'Last hour'],
+  ['48h', '48 hours'],
+  ['7d', '7 days'],
+];
+const SECTIONS: readonly (readonly [Section, string])[] = [
+  ['all', 'Whole app'],
+  ['home', 'Home'],
+  ['peers', 'Peers'],
+  ['chats', 'Chats'],
+  ['events', 'Events'],
+  ['me', 'Me'],
+  ['notifications', 'Notifications'],
+  ['wheelies', 'Wheelie points'],
+];
+
+/** [actions, rpcs per action, median ms, average ms, p90 ms, worst ms, sessions], or none. */
+type Point = [number, number, number, number, number, number, number] | null;
+
+interface Speed {
+  span: Span;
+  unit: ChartUnit;
+  from: string;
+  through: string | null;
+  buckets: number;
+  sections: Record<Section, Point[]>;
+}
+
+const STEP_MS: Record<ChartUnit, number> = { minute: 60_000, hour: 3_600_000, day: 86_400_000 };
+const PER: Record<ChartUnit, string> = { minute: 'minute', hour: 'hour', day: 'day' };
+
+const whole = (n: number) => Math.round(n).toLocaleString('en-US');
+/** The axis starts at a plain 0, not "0 ms". */
+const axisTime = (ms: number) => (ms === 0 ? '0' : seconds(ms));
+const tenth = (n: number) => (Math.round(n * 10) / 10).toLocaleString('en-US');
+
+const HEADING = 'font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]';
+const CARD = 'rounded-[14px] border border-line bg-paper p-3';
+
+function useAppSpeed(span: Span) {
+  const [speed, setSpeed] = useState<Speed | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  // Only the newest read lands: a slow read for another span, or an older Refresh, is dropped.
+  const latest = useRef(0);
+  const load = useCallback(async () => {
+    const ask = ++latest.current;
+    setLoading(true);
+    const reply: { data: unknown; error: { message: string } | null } = await getSupabase().rpc(
+      'admin_app_speed',
+      { p_span: span },
+    );
+    const failed = reply.error;
+    if (ask !== latest.current) return;
+    setLoading(false);
+    if (failed) {
+      setError(failed.message);
+      return;
+    }
+    setError(null);
+    setSpeed(reply.data as Speed);
+  }, [span]);
+  useEffect(() => {
+    void load();
+  }, [load]);
+  return { speed: speed?.span === span ? speed : null, error, loading, reload: load };
+}
+
+export function AppSpeed() {
+  const [span, setSpan] = useState<Span>('hour');
+  const [section, setSection] = useState<Section>('all');
+  const { speed, error, loading, reload } = useAppSpeed(span);
+
+  const buckets = useMemo(() => {
+    if (!speed) return [];
+    const start = new Date(speed.from).getTime();
+    return Array.from({ length: speed.buckets }, (_, i) =>
+      // Days follow the calendar, not 24-hour steps, across a clock change.
+      speed.unit === 'day'
+        ? new Date(start + i * STEP_MS.day + 12 * 3_600_000).toISOString()
+        : new Date(start + i * STEP_MS[speed.unit]).toISOString(),
+    );
+  }, [speed]);
+
+  const points = speed?.sections[section] ?? [];
+  const at = (k: number) => points.map((p) => (p ? (p[k] ?? null) : null));
+  // A count is zero in a bucket with no actions, once the logs have been copied that far; a
+  // time or a ratio has no value there, and its line breaks.
+  const newest = speed?.through ? new Date(speed.through).getTime() : 0;
+  const start = speed ? new Date(speed.from).getTime() : 0;
+  const count = (k: number) =>
+    points.map((p, i) =>
+      p ? (p[k] ?? null) : start + i * STEP_MS[speed?.unit ?? 'minute'] <= newest ? 0 : null,
+    );
+  const unit = speed?.unit ?? 'minute';
+  const per = PER[unit];
+  const through = speed?.through
+    ? new Date(speed.through).toLocaleString('en-US', {
+        weekday: 'short',
+        hour: 'numeric',
+        minute: '2-digit',
+        timeZone: 'America/Los_Angeles',
+      })
+    : null;
+  const label = SECTIONS.find(([value]) => value === section)?.[1] ?? 'Whole app';
+
+  return (
+    <section aria-labelledby="app-speed-heading" className="pt-3">
+      <div className="flex items-center justify-between gap-2">
+        <h2 id="app-speed-heading" className={HEADING}>
+          How fast the app answers
+        </h2>
+        <SmallButton
+          onClick={() => {
+            void reload();
+          }}
+          disabled={loading}
+        >
+          {loading ? 'Loading…' : 'Refresh'}
+        </SmallButton>
+      </div>
+      <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
+        From the server’s request logs, copied every 30 minutes
+        {through ? ` (newest: ${through})` : ''}. Last hour is the hour up to the newest copy. A
+        page load is any page opening or tap, with the requests it sets off. Delay is the server’s
+        part, from the first request to the last answer; members also wait for their connection and
+        for the screen to draw. A break in a line is a time with nothing to measure, and the last
+        minute, hour or day may still be filling.
+      </p>
+
+      <div className="mt-2">
+        <p className="font-bold text-[0.75rem] text-ink">Time</p>
+        <SegmentPills segments={SPANS} value={span} onChange={setSpan} className="py-[7px]" />
+        <p className="mt-1 font-bold text-[0.75rem] text-ink">Section</p>
+        <SegmentPills
+          segments={SECTIONS}
+          value={section}
+          onChange={setSection}
+          className="py-[7px]"
+        />
+      </div>
+
+      {error ? (
+        <p
+          role="alert"
+          className="mt-3 rounded-[11px] border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-[0.8125rem] text-destructive leading-[1.45]"
+        >
+          Could not read the logs: {error}
+        </p>
+      ) : null}
+
+      {speed ? (
+        <div className="mt-3 space-y-3">
+          <div className={CARD}>
+            <DualAxisChart
+              title={`1. Traffic · ${label}`}
+              buckets={buckets}
+              unit={unit}
+              leftFormat={whole}
+              rightFormat={tenth}
+              series={[
+                {
+                  name: `Page loads per ${per}`,
+                  side: 'left',
+                  color: 'var(--chart-1)',
+                  values: count(0),
+                  format: whole,
+                },
+                {
+                  name: 'RPCs per page load',
+                  side: 'right',
+                  color: 'var(--chart-2)',
+                  dash: '5 4',
+                  values: at(1),
+                  format: tenth,
+                },
+              ]}
+            />
+          </div>
+          <div className={CARD}>
+            <DualAxisChart
+              title={`2. Delay · ${label}`}
+              buckets={buckets}
+              unit={unit}
+              leftFormat={axisTime}
+              rightFormat={axisTime}
+              series={[
+                {
+                  name: 'Median',
+                  side: 'left',
+                  color: 'var(--chart-1)',
+                  values: at(2),
+                  format: seconds,
+                },
+                {
+                  name: 'Average',
+                  side: 'left',
+                  color: 'var(--chart-1)',
+                  faded: true,
+                  values: at(3),
+                  format: seconds,
+                },
+                {
+                  name: '90th percentile',
+                  side: 'right',
+                  color: 'var(--chart-2)',
+                  dash: '5 4',
+                  values: at(4),
+                  format: seconds,
+                },
+                {
+                  name: 'Worst',
+                  side: 'right',
+                  color: 'var(--chart-2)',
+                  dash: '1.5 4',
+                  faded: true,
+                  values: at(5),
+                  format: seconds,
+                },
+              ]}
+            />
+          </div>
+          <div className={CARD}>
+            <DualAxisChart
+              title={`3. Users · ${label}`}
+              buckets={buckets}
+              unit={unit}
+              leftFormat={whole}
+              rightFormat={tenth}
+              series={[
+                {
+                  name: 'Active users',
+                  side: 'left',
+                  color: 'var(--chart-1)',
+                  values: count(6),
+                  format: whole,
+                },
+                {
+                  name: 'Page loads per user',
+                  side: 'right',
+                  color: 'var(--chart-2)',
+                  dash: '5 4',
+                  values: points.map((p) => (p && p[6] > 0 ? p[0] / p[6] : null)),
+                  format: tenth,
+                },
+              ]}
+            />
+          </div>
+          <details className={CARD}>
+            <summary className="min-h-11 cursor-pointer content-center font-semibold text-[0.8125rem] text-ink">
+              The numbers, as a table
+            </summary>
+            <div className="mt-2 overflow-x-auto">
+              <table className="w-full text-left text-[0.75rem] tabular-nums">
+                <thead className="text-grey">
+                  <tr>
+                    <th className="py-1 pr-3 font-semibold">{unit === 'day' ? 'Day' : 'Time'}</th>
+                    <th className="py-1 pr-3 font-semibold">Page loads</th>
+                    <th className="py-1 pr-3 font-semibold">RPCs each</th>
+                    <th className="py-1 pr-3 font-semibold">Median</th>
+                    <th className="py-1 pr-3 font-semibold">Average</th>
+                    <th className="py-1 pr-3 font-semibold">90th pct</th>
+                    <th className="py-1 pr-3 font-semibold">Worst</th>
+                    <th className="py-1 font-semibold">Users</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {points.map((p, i) =>
+                    p ? (
+                      <tr key={buckets[i]} className="border-line border-t">
+                        <td className="py-1 pr-3">{bucketLabel(buckets[i] ?? '', unit, true)}</td>
+                        <td className="py-1 pr-3">{whole(p[0])}</td>
+                        <td className="py-1 pr-3">{tenth(p[1])}</td>
+                        <td className="py-1 pr-3">{seconds(p[2])}</td>
+                        <td className="py-1 pr-3">{seconds(p[3])}</td>
+                        <td className="py-1 pr-3">{seconds(p[4])}</td>
+                        <td className="py-1 pr-3">{seconds(p[5])}</td>
+                        <td className="py-1">{whole(p[6])}</td>
+                      </tr>
+                    ) : null,
+                  )}
+                </tbody>
+              </table>
+              {points.every((p) => p === null) ? (
+                <p className="py-2 text-[0.8125rem] text-grey">No page loads in this time.</p>
+              ) : null}
+            </div>
+          </details>
+        </div>
+      ) : loading ? (
+        <p className="py-10 text-center text-[0.875rem] text-grey">Reading the logs…</p>
+      ) : null}
+    </section>
+  );
+}

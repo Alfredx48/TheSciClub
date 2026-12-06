@@ -44,6 +44,9 @@ vi.mock('@/routes/admin/renewals', async (importOriginal) => ({
   ...(await importOriginal<object>()),
   useRenewals: () => ({ renewals: state.renewals, error: null, reload: () => undefined }),
 }));
+vi.mock('./app-speed', () => ({
+  AppSpeed: () => <p>How fast the app answers</p>,
+}));
 vi.mock('./watch', () => ({
   Health: () => <p>The club’s health</p>,
   Crashes: () => null,
@@ -77,7 +80,7 @@ describe('the admin site', () => {
       </MemoryRouter>,
     );
     if (admitted) {
-      await screen.findByText('The club’s health');
+      await screen.findByText('How fast the app answers');
       expect(state.signOut).not.toHaveBeenCalled();
       expect(screen.queryByText('Read only') !== null).toBe(access === 'read');
     } else {
@@ -85,12 +88,13 @@ describe('the admin site', () => {
       await waitFor(() => {
         expect(state.signOut).toHaveBeenCalledTimes(1);
       });
-      expect(screen.queryByText('The club’s health')).toBeNull();
+      expect(screen.queryByText('How fast the app answers')).toBeNull();
     }
   });
 
-  // Moved here from the app's Admin (the owner, 2026-12-02).
-  it('counts on Keys & renewals what wants renewing', async () => {
+  // Moved here from the app's Admin (the owner, 2026-12-02). The site opens on Stats
+  // (2026-12-05), so the count is on the Health area's tab.
+  it('counts on Health what wants renewing', async () => {
     const inDays = (days: number) =>
       new Date(Date.now() + days * 86_400_000).toISOString().slice(0, 10);
     const renewal = (id: string, expiresOn: string | null): Renewal => ({
@@ -115,8 +119,6 @@ describe('the admin site', () => {
         <AdminSite />
       </MemoryRouter>,
     );
-    expect(
-      await screen.findByRole('tab', { name: 'Keys & renewals, 2 to renew' }),
-    ).toBeInTheDocument();
+    expect(await screen.findByRole('tab', { name: 'Health, 2 to renew' })).toBeInTheDocument();
   });
 });
