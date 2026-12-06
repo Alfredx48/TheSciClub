@@ -59,6 +59,8 @@ export function AdminSite() {
       <Route path="/peers/:id" element={<ToTheApp />} />
       {/* The link in a chat message about a comment in the change log. */}
       <Route path="/comment/:comment" element={<ToTheComment />} />
+      {/* The link in a chat message saying a piece of app feedback was assigned. */}
+      <Route path="/feedback/:topic" element={<ToTheFeedback />} />
       {/* The link in a daily digest: what changed since the time it names. */}
       <Route path="/new/:since" element={<ToWhatsNew />} />
       {/* A change's Share link (change-log.tsx, ShareChange). */}
@@ -88,6 +90,17 @@ function ToTheApp() {
 function ToTheComment() {
   const { comment = '' } = useParams();
   const search = new URLSearchParams({ view: 'changes', comment }).toString();
+  return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
+}
+
+/**
+ * A piece of app feedback, by the address in the chat message that says it was assigned (the
+ * owner, 2026-12-05): /feedback/ and the first eight of its id. Short for the same reason as
+ * /comment/. App feedback opens it (AppFeedbackSection, ?feedback=).
+ */
+function ToTheFeedback() {
+  const { topic = '' } = useParams();
+  const search = new URLSearchParams({ view: 'feedback', feedback: topic }).toString();
   return <Navigate replace to={{ pathname: '/', search: `?${search}` }} />;
 }
 
@@ -232,6 +245,7 @@ function SignIn({ refused }: { refused: boolean }) {
   // Here by a comment's link: say that signing in leads to it, not to the front page.
   const [params] = useSearchParams();
   const forComment = params.get('view') === 'changes' && params.has('comment');
+  const forFeedback = params.get('view') === 'feedback' && params.has('feedback');
 
   const send = async (event: { preventDefault: () => void }) => {
     event.preventDefault();
@@ -284,7 +298,9 @@ function SignIn({ refused }: { refused: boolean }) {
             For the club’s administrators and org admins.{' '}
             {forComment
               ? 'Sign in with your email to see the comment in the change log.'
-              : 'Sign in with your email.'}
+              : forFeedback
+                ? 'Sign in with your email to see the app feedback assigned to you.'
+                : 'Sign in with your email.'}
           </p>
           <label className="mt-4 block font-bold text-[0.8125rem]">
             Email
