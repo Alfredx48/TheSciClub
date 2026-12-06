@@ -1,4 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { FilterChip } from '@/components/filter-sheet-shell';
 import { useCanChange } from '@/routes/admin/can-change';
 import type { Change, ChangeLogData } from './change-log';
@@ -17,6 +18,10 @@ import { getSupabase } from './supabase';
  * that fixed it, from the change log, and posts when that is on the website and in the App
  * Store (feedback-fix.ts); what is still to come is posted later by a scheduled job
  * (scripts/feedback-fix-updates.mjs).
+ *
+ * Assigned (the owner, 2026-12-05: "Add an ability to assign app feedback to people. If assigned
+ * they get a message."): each can be given to one administrator, who is told in a chat on the
+ * club with a link back here, /feedback/ and the first eight of its id (20261205200000).
  */
 
 type Status = 'new' | 'planned' | 'in_progress' | 'resolved' | 'closed';
@@ -80,10 +85,28 @@ interface Post {
   removed: boolean;
 }
 
-type Show = 'open' | 'reply' | 'resolved' | 'closed' | 'all';
+/** Who a piece of feedback is assigned to (admin_app_feedback_assigned). */
+interface Assigned {
+  topic_id: string;
+  assigned_to: string;
+  assigned_name: string;
+  mine: boolean;
+  assigned_at: string | null;
+  assigned_by_name: string | null;
+}
+
+/** An administrator feedback can be assigned to (admin_app_feedback_people). */
+interface Person {
+  member_id: string;
+  name: string;
+  me: boolean;
+}
+
+type Show = 'open' | 'mine' | 'reply' | 'resolved' | 'closed' | 'all';
 
 const SHOW: { value: Show; label: string }[] = [
   { value: 'open', label: 'Open' },
+  { value: 'mine', label: 'Assigned to you' },
   { value: 'reply', label: 'Needs a reply' },
   { value: 'resolved', label: 'Resolved' },
   { value: 'closed', label: 'Closed' },
@@ -92,17 +115,23 @@ const SHOW: { value: Show; label: string }[] = [
 
 const isOpen = (f: Feedback) => f.status !== 'resolved' && f.status !== 'closed';
 
-function shown(list: readonly Feedback[], show: Show): Feedback[] {
+function shown(
+  list: readonly Feedback[],
+  show: Show,
+  assigned: ReadonlyMap<string, Assigned>,
+): Feedback[] {
   const kept = list.filter((f) =>
     show === 'all'
       ? true
       : show === 'open'
         ? isOpen(f)
-        : show === 'reply'
-          ? isOpen(f) && !f.last_by_admin
-          : f.status === show,
+        : show === 'mine'
+          ? isOpen(f) && assigned.get(f.topic_id)?.mine === true
+          : show === 'reply'
+            ? isOpen(f) && !f.last_by_admin
+            : f.status === show,
   );
-  if (show !== 'open' && show !== 'reply') return kept;
+  if (show !== 'open' && show !== 'reply' && show !== 'mine') return kept;
   return [...kept].sort(
     (a, b) =>
       PRIORITY_RANK[a.priority ?? 'none'] - PRIORITY_RANK[b.priority ?? 'none'] ||
@@ -135,9 +164,17 @@ export function AppFeedbackSection() {
   const [error, setError] = useState<string | null>(null);
   const [show, setShow] = useState<Show>('open');
   const [openId, setOpenId] = useState<string | null>(null);
+  // Who has which, and who can be given one. Null until read, and when the database cannot say
+  // yet: the rest of the screen works without it.
+  const [assigned, setAssigned] = useState<Assigned[] | null>(null);
+  const [people, setPeople] = useState<Person[] | null>(null);
 
   const load = useCallback(async () => {
-    const result = await rpcError(getSupabase().rpc('admin_app_feedback'));
+    const [result, whose] = await Promise.all([
+      rpcError(getSupabase().rpc('admin_app_feedback')),
+      rpcError(getSupabase().rpc('admin_app_feedback_assigned')),
+    ]);
+    if (whose.ok) setAssigned((whose.data as Assigned[] | null) ?? []);
     if (result.ok) {
       setList((result.data as Feedback[] | null) ?? []);
       setError(null);
@@ -147,13 +184,40 @@ export function AppFeedbackSection() {
   }, []);
   useEffect(() => {
     void load();
+    void rpcError(getSupabase().rpc('admin_app_feedback_people')).then((result) => {
+      if (result.ok) setPeople((result.data as Person[] | null) ?? []);
+    });
   }, [load]);
 
+  const whose = useMemo(() => new Map((assigned ?? []).map((a) => [a.topic_id, a])), [assigned]);
   const all = list ?? [];
-  const items = shown(all, show);
+  const items = shown(all, show, whose);
   const open = all.filter(isOpen);
   const unanswered = open.filter((f) => !f.last_by_admin).length;
   const unsorted = open.filter((f) => f.status === 'new').length;
+  const mine = open.filter((f) => whose.get(f.topic_id)?.mine).length;
+
+  // Here by the link in the chat message that said it was assigned (/feedback/ and the first
+  // eight of its id, site.tsx): open that one, once, whatever its status.
+  const [params] = useSearchParams();
+  const linked = params.get('feedback');
+  const led = useRef(false);
+  const [bringUp, setBringUp] = useState<string | null>(null);
+  useEffect(() => {
+    if (!linked || led.current || !list) return;
+    led.current = true;
+    const found = list.find((f) => f.topic_id.startsWith(linked.toLowerCase()));
+    if (!found) return;
+    setShow(isOpen(found) ? 'open' : 'all');
+    setOpenId(found.topic_id);
+    setBringUp(found.topic_id);
+  }, [linked, list]);
+  // Once it is on the page, bring it to the top.
+  useEffect(() => {
+    if (!bringUp) return;
+    document.getElementById(`feedback-row-${bringUp}`)?.scrollIntoView({ block: 'start' });
+    setBringUp(null);
+  }, [bringUp]);
 
   return (
     <>
@@ -171,12 +235,13 @@ export function AppFeedbackSection() {
           <p className="mb-2 text-[0.8125rem] text-ink2">
             {String(open.length)} open · {String(unsorted)} new · {String(unanswered)}{' '}
             {unanswered === 1 ? 'needs' : 'need'} a reply
+            {assigned ? ` · ${String(mine)} assigned to you` : ''}
           </p>
         ) : null}
       </div>
       <fieldset className="mb-2 flex flex-wrap gap-1.5">
         <legend className="sr-only">Show</legend>
-        {SHOW.map((choice) => (
+        {SHOW.filter((choice) => choice.value !== 'mine' || assigned !== null).map((choice) => (
           <FilterChip
             key={choice.value}
             label={choice.label}
@@ -204,6 +269,8 @@ export function AppFeedbackSection() {
               <FeedbackRow
                 key={item.topic_id}
                 item={item}
+                assigned={whose.get(item.topic_id) ?? null}
+                people={assigned ? people : null}
                 open={openId === item.topic_id}
                 onToggle={() => {
                   setOpenId((id) => (id === item.topic_id ? null : item.topic_id));
@@ -223,14 +290,16 @@ function Badge({
   tone,
 }: {
   children: React.ReactNode;
-  tone: 'plain' | 'strong' | 'warn';
+  tone: 'plain' | 'strong' | 'warn' | 'outline';
 }) {
   const color =
     tone === 'warn'
       ? 'bg-destructive-fill text-white'
       : tone === 'strong'
         ? 'bg-emphasis text-white'
-        : 'bg-tint text-emphasis';
+        : tone === 'outline'
+          ? 'bg-paper text-emphasis ring-[1.6px] ring-emphasis ring-inset'
+          : 'bg-tint text-emphasis';
   return (
     <span className={`rounded-full px-2 py-0.5 font-bold text-[0.6875rem] ${color}`}>
       {children}
@@ -240,18 +309,25 @@ function Badge({
 
 function FeedbackRow({
   item,
+  assigned,
+  people,
   open,
   onToggle,
   onChanged,
 }: {
   item: Feedback;
+  assigned: Assigned | null;
+  people: Person[] | null;
   open: boolean;
   onToggle: () => void;
   onChanged: () => Promise<void>;
 }) {
   const panel = `feedback-${item.topic_id}`;
   return (
-    <li className="border-line border-b last:border-b-0">
+    <li
+      id={`feedback-row-${item.topic_id}`}
+      className="scroll-mt-2 border-line border-b last:border-b-0"
+    >
       <button
         type="button"
         aria-expanded={open}
@@ -272,6 +348,11 @@ function FeedbackRow({
             </Badge>
           ) : null}
           {isOpen(item) && !item.last_by_admin ? <Badge tone="plain">Needs a reply</Badge> : null}
+          {assigned ? (
+            <Badge tone={assigned.mine && isOpen(item) ? 'outline' : 'plain'}>
+              {assigned.mine ? 'Assigned to you' : `Assigned to ${assigned.assigned_name}`}
+            </Badge>
+          ) : null}
         </span>
         <span className="mt-0.5 block text-[0.75rem] text-grey">
           {item.author_name ?? 'A member no longer in the club'} · {when(item.created_at)} ·{' '}
@@ -288,16 +369,29 @@ function FeedbackRow({
       </button>
       {open ? (
         <div id={panel} className="border-line border-t bg-tint/40 px-3 pt-2.5 pb-3">
-          <FeedbackDetail item={item} onChanged={onChanged} />
+          <FeedbackDetail item={item} assigned={assigned} people={people} onChanged={onChanged} />
         </div>
       ) : null}
     </li>
   );
 }
 
-function FeedbackDetail({ item, onChanged }: { item: Feedback; onChanged: () => Promise<void> }) {
+function FeedbackDetail({
+  item,
+  assigned,
+  people,
+  onChanged,
+}: {
+  item: Feedback;
+  assigned: Assigned | null;
+  /** Who it can be assigned to; null when the database cannot say, and then nothing is offered. */
+  people: Person[] | null;
+  onChanged: () => Promise<void>;
+}) {
   const [posts, setPosts] = useState<Post[] | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
+  // What the last assigning did: who has it, and whether they were told.
+  const [assignedNote, setAssignedNote] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const [reply, setReply] = useState('');
   const [resolving, setResolving] = useState(false);
@@ -325,6 +419,33 @@ function FeedbackDetail({ item, onChanged }: { item: Feedback; onChanged: () => 
       }),
     );
     if (!result.ok) setProblem(result.error);
+    await onChanged();
+    setBusy(false);
+  };
+
+  const assign = async (member: string | null) => {
+    setBusy(true);
+    setProblem(null);
+    setAssignedNote(null);
+    const result = await rpcError(
+      getSupabase().rpc('admin_assign_app_feedback', { p_topic: item.topic_id, p_member: member }),
+    );
+    if (result.ok) {
+      const rows = result.data as { assigned_name: string | null; told: boolean }[] | null;
+      const row = Array.isArray(rows) ? rows[0] : rows;
+      const name = row?.assigned_name ?? null;
+      setAssignedNote(
+        member === null
+          ? 'Not assigned to anybody now. Nobody was told.'
+          : people?.find((p) => p.member_id === member)?.me
+            ? 'Assigned to you.'
+            : row?.told
+              ? `Assigned. ${name ?? 'They'} was told in a chat on The SCI Club, with a link to this feedback.`
+              : `Assigned, but ${name ?? 'they'} could not be told in a chat. Tell them yourself.`,
+      );
+    } else {
+      setProblem(result.error);
+    }
     await onChanged();
     setBusy(false);
   };
@@ -384,6 +505,33 @@ function FeedbackDetail({ item, onChanged }: { item: Feedback; onChanged: () => 
             ))}
           </select>
         </label>
+        {people ? (
+          <label className="text-[0.75rem] text-grey">
+            Assigned to
+            <select
+              className={`${SELECT} mt-1 block max-w-[14rem]`}
+              value={assigned?.assigned_to ?? ''}
+              disabled={busy || !canChange}
+              onChange={(event) => {
+                void assign(event.target.value || null);
+              }}
+            >
+              <option value="">Nobody</option>
+              {/* Somebody who had it and is no longer an administrator stays named until changed. */}
+              {assigned && !people.some((p) => p.member_id === assigned.assigned_to) ? (
+                <option value={assigned.assigned_to} disabled>
+                  {assigned.assigned_name}
+                </option>
+              ) : null}
+              {people.map((person) => (
+                <option key={person.member_id} value={person.member_id}>
+                  {person.name}
+                  {person.me ? ' (you)' : ''}
+                </option>
+              ))}
+            </select>
+          </label>
+        ) : null}
         <AppLink
           to={`/chat/rooms/${encodeURIComponent(item.room_id)}/topics/${item.topic_id}`}
           className={`${linkClass} mb-3 ml-auto text-[0.8125rem] text-emphasis`}
@@ -391,6 +539,20 @@ function FeedbackDetail({ item, onChanged }: { item: Feedback; onChanged: () => 
           Open in the app
         </AppLink>
       </div>
+
+      {assignedNote ? (
+        <p
+          role="status"
+          className="mt-2 rounded-[11px] bg-paper px-3 py-2 text-[0.8125rem] text-ink leading-[1.45]"
+        >
+          {assignedNote}
+        </p>
+      ) : assigned ? (
+        <p className="mt-2 text-[0.75rem] text-grey">
+          Assigned{assigned.assigned_by_name ? ` by ${assigned.assigned_by_name}` : ''}
+          {assigned.assigned_at ? ` · ${when(assigned.assigned_at)}` : ''}
+        </p>
+      ) : null}
 
       {item.status === 'resolved' ? <ResolvedNote item={item} /> : null}
 
