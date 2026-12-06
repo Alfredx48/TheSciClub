@@ -18,6 +18,7 @@ import { useMemberOrganizations } from '@/lib/organization-members';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
 import { addedButNotSent, sendInvite } from '@/lib/send-invite';
+import { siteOrigin } from '@/lib/site-origin';
 import { InviteSheet } from '@/routes/admin/invite-sheet';
 import {
   canWithdraw,
@@ -55,6 +56,20 @@ function displayPhone(e164: string): string {
   const d = e164.length === 11 && e164.startsWith('1') ? e164.slice(1) : e164;
   if (d.length !== 10) return e164;
   return `(${d.slice(0, 3)}) ${d.slice(3, 6)}-${d.slice(6)}`;
+}
+
+/**
+ * The text an administrator sends from their own phone to somebody whose
+ * number they put on the list (the owner, 2026-12-06): the club texts nobody
+ * until its texts are approved, so the invitation comes from them. The link
+ * opens Join on the text code. "?&body=" is the spelling iPhone and Android
+ * both read; the body is percent-encoded.
+ */
+export function textInviteLink(phone: string, name: string, from: string | null): string {
+  const first = name.trim().split(/\s+/)[0] ?? '';
+  const signed = from?.trim() ? ` – ${from.trim().split(/\s+/)[0]}` : '';
+  const body = `Hi${first ? ` ${first}` : ''}, you’re invited to The SCI Club. Join at ${siteOrigin()}/join?by=text and sign in with a text code to this number.${signed}`;
+  return `sms:+${phone.replace(/\D/g, '')}?&body=${encodeURIComponent(body)}`;
 }
 
 /** The choice of no organization, as against none chosen yet (''). */
@@ -127,6 +142,8 @@ export default function InvitesPage() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  /** Under the notice, once a number is on the list: a text from their own phone. */
+  const [textInvite, setTextInvite] = useState<{ name: string; phone: string } | null>(null);
   // An address already on the list, with the invite behind it when this
   // member may see it, so its link can be sent again (the owner, 2026-12-02).
   const [already, setAlready] = useState<{
@@ -193,6 +210,7 @@ export default function InvitesPage() {
   ) {
     setBusyId(id);
     setNotice(null);
+    setTextInvite(null);
     if (!keepAlready) setAlready(null);
     run()
       .then(async (result) => {
@@ -306,8 +324,9 @@ export default function InvitesPage() {
       }
       if (!made.ok) return made;
       const onList = `${request.name}’s number, ${displayPhone(phone)}, is on the list. They join by signing in with a text code.`;
+      setTextInvite({ name: request.name, phone });
       if (!made.value.email) {
-        setNotice(`${onList} No text or email goes to them, so let them know.`);
+        setNotice(`${onList} The club does not text them, so send them the invitation yourself.`);
         return made;
       }
       const sent = await sendInvite(made.value.id);
@@ -400,6 +419,14 @@ export default function InvitesPage() {
               className="mb-3 rounded-[11px] border border-line bg-paper px-3 py-2.5 text-[0.8125rem] text-ink leading-[1.45]"
             >
               {notice}
+              {textInvite ? (
+                <a
+                  href={textInviteLink(textInvite.phone, textInvite.name, account.displayName)}
+                  className="mt-2.5 flex min-h-[40px] items-center justify-center rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white"
+                >
+                  Text {textInvite.name.trim().split(/\s+/)[0]} the invitation
+                </a>
+              ) : null}
             </p>
           ) : null}
 

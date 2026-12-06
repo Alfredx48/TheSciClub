@@ -84,11 +84,16 @@ vi.mock('@/routes/invites/mentor-invites', async (importOriginal) => ({
 const requests = vi.hoisted(() => ({
   received: [] as unknown[],
   memberOf: [] as string[],
+  invited: [] as string[],
 }));
 
 vi.mock('@/lib/invite-requests', () => ({
   fetchMyInviteRequests: () => Promise.resolve({ ok: true, value: requests.received }),
   answerInviteRequest: () => Promise.resolve({ ok: true }),
+  inviteFromRequest: (id: string) => {
+    requests.invited.push(id);
+    return Promise.resolve({ ok: true, value: { id: 'i-number', email: null } });
+  },
 }));
 vi.mock('@/lib/organization-members', () => ({
   useMemberOrganizations: (id: string | undefined) => (id ? requests.memberOf : []),
@@ -351,6 +356,36 @@ describe('a request for an invite', () => {
     ).toBeInTheDocument();
     expect(api.resent).toEqual(['old-invite']);
     expect(api.created).toEqual([]);
+  });
+
+  // The owner, 2026-12-06: asked with a number alone, the number goes on the
+  // list, and the club texts nobody, so the administrator texts the
+  // invitation from their own phone.
+  it('puts a number on the list and offers a text from their own phone', async () => {
+    account.current = { status: 'member', userId: 'me', isAdmin: true, displayName: 'Todd Ray' };
+    requests.invited = [];
+    requests.received = [
+      {
+        id: 'r2',
+        organizationId: 'ncs',
+        organizationName: 'NorCal SCI',
+        asked: 'Todd',
+        name: 'Pat Rivera',
+        email: null,
+        phone: '14155550174',
+        note: null,
+        createdAt: '2026-12-06T08:00:00Z',
+      },
+    ];
+    renderInvites();
+    await userEvent.click(await screen.findByRole('button', { name: 'Add to the list' }));
+    const text = await screen.findByRole('link', { name: 'Text Pat the invitation' });
+    expect(requests.invited).toEqual(['r2']);
+    const href = text.getAttribute('href') ?? '';
+    expect(href.startsWith('sms:+14155550174?&body=')).toBe(true);
+    const body = decodeURIComponent(href.slice(href.indexOf('body=') + 5));
+    expect(body).toMatch(/^Hi Pat, you’re invited to The SCI Club\. Join at .+\/join\?by=text /);
+    expect(body).toMatch(/– Todd$/);
   });
 
   it('leaves an org admin with the organization that was asked', async () => {
