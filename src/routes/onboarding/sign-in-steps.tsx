@@ -26,7 +26,7 @@ import {
   useAutoFocus,
   useRevealFooterOnKeyboard,
 } from '@/routes/onboarding/chrome';
-import { NewTabLink } from '@/routes/onboarding/steps';
+import { Divider, NewTabLink } from '@/routes/onboarding/steps';
 import type { OnboardingData } from '@/routes/onboarding/types';
 
 /**
@@ -44,8 +44,11 @@ import type { OnboardingData } from '@/routes/onboarding/types';
  * (lib/native-sign-in.ts), on an iPhone, Apple first; where it cannot, it
  * shows neither.
  *
- * "Text me a code" goes first on both doors when VITE_PHONE_SIGN_IN is on
- * (lib/phone-sign-in.ts); unset, `phoneWay` is null and nothing changes.
+ * "Text me a code" is offered on both doors when VITE_PHONE_SIGN_IN is on
+ * (lib/phone-sign-in.ts); unset, `phoneWay` is null and nothing changes. It
+ * goes first only for somebody who came by a live QR code or its link, which
+ * needs no invite, or who asks for it by the link under the button; for
+ * everybody else the email comes first (the owner, 2026-12-06).
  */
 
 interface FieldsProps {
@@ -83,16 +86,6 @@ const SOCIAL_BUTTON =
   'mt-2 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[13px] font-bold font-head text-[0.9375rem] disabled:opacity-50';
 
 const APPLE_SYSTEM_FONT = { fontFamily: '-apple-system, system-ui, sans-serif' };
-
-function Divider({ children }: { children: React.ReactNode }) {
-  return (
-    <p className="my-4 flex items-center gap-3 text-center text-[0.78125rem] text-grey">
-      <span className="h-px flex-1 bg-line" aria-hidden="true" />
-      {children}
-      <span className="h-px flex-1 bg-line" aria-hidden="true" />
-    </p>
-  );
-}
 
 /**
  * Google and Apple show together wherever Apple is switched on (the owner,
@@ -235,19 +228,20 @@ function SocialButtons({ mode, ways }: { mode: 'signin' | 'join'; ways: WaysIn }
           {apple}
         </>
       )}
-      <button
-        type="button"
-        aria-expanded={othersOpen}
-        onClick={onOthers}
-        className="mt-2 flex min-h-[48px] w-full items-center justify-center gap-1 rounded-[13px] border-[1.6px] border-line font-bold font-head text-[0.9375rem] text-emphasis"
-      >
-        {/* Named for what it opens (the owner, 2026-11-03). */}
-        {mode === 'signin' ? 'Sign in with email' : 'Join with email'}
-        <ChevronDown
-          className={`h-4 w-4 transition-transform ${othersOpen ? 'rotate-180' : ''}`}
-          aria-hidden="true"
-        />
-      </button>
+      {/* Only while the email is closed: open, it said the same as the line
+          under it (2026-12-06). */}
+      {othersOpen ? null : (
+        <button
+          type="button"
+          aria-expanded={false}
+          onClick={onOthers}
+          className="mt-2 flex min-h-[48px] w-full items-center justify-center gap-1 rounded-[13px] border-[1.6px] border-line font-bold font-head text-[0.9375rem] text-emphasis"
+        >
+          {/* Named for what it opens (the owner, 2026-11-03). */}
+          {mode === 'signin' ? 'Sign in with email' : 'Join with email'}
+          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+        </button>
+      )}
     </>
   );
 }
@@ -257,6 +251,8 @@ export interface PhoneWay {
   phone: string;
   setPhone: (phone: string) => void;
   onSend: () => void;
+  /** Above every other way in; else only by the link under the button. */
+  first: boolean;
 }
 
 const NO_FORM = 'mobile-none';
@@ -364,7 +360,7 @@ export function SignInStep({
       {ways.browserSignIn ? (
         <BrowserSignInButton signIn={ways.browserSignIn} disabled={ways.busy} />
       ) : null}
-      {phoneWay ? (
+      {phoneWay?.first ? (
         <>
           <PhoneWayIn way={phoneWay} busy={ways.busy} mode="signin" />
           <Divider>or</Divider>
@@ -500,7 +496,7 @@ export function JoinStep({
         By signing up, you agree to our <NewTabLink href="/terms">Terms of Service</NewTabLink> and{' '}
         <NewTabLink href="/privacy">Privacy Policy</NewTabLink>.
       </Fine>
-      {phoneWay ? (
+      {phoneWay?.first ? (
         <>
           <PhoneWayIn way={phoneWay} busy={ways.busy} mode="join" />
           <Divider>or</Divider>

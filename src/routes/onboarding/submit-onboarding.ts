@@ -150,7 +150,8 @@ export async function submitOnboarding(data: OnboardingData): Promise<SubmitResu
   }
   // Texts only if the member ticked the box, and only now: sms_opt_in needs
   // the row. A failure never stops joining; Me → Settings shows Off and asks.
-  const smsPhone = data.smsConsent ? smsNumber(data.phone) : null;
+  // The phone step's box, else the email screen's, to the number signed in with.
+  const smsPhone = (data.smsConsent ? smsNumber(data.phone) : null) ?? (data.textsTo || null);
   if (smsPhone) {
     try {
       await supabase.rpc('sms_opt_in', { p_phone: smsPhone, p_consent_text: SMS_CONSENT });
