@@ -130,6 +130,8 @@ export interface ReceivedInviteRequest {
   /** Set once an administrator has texted the invitation, and who. */
   textedAt: string | null;
   textedBy: string | null;
+  /** The invite that answered it, for its texted link (20261206120000). */
+  inviteId: string | null;
 }
 
 interface ReceivedRow {
@@ -146,6 +148,7 @@ interface ReceivedRow {
   added_by: string | null;
   texted_at: string | null;
   texted_by: string | null;
+  invite_id?: string | null;
 }
 
 export async function fetchMyInviteRequests(): Promise<Result<ReceivedInviteRequest[]>> {
@@ -171,6 +174,7 @@ export async function fetchMyInviteRequests(): Promise<Result<ReceivedInviteRequ
       addedBy: row.added_by,
       textedAt: row.texted_at,
       textedBy: row.texted_by,
+      inviteId: row.invite_id ?? null,
     })),
   };
 }

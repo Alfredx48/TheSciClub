@@ -95,7 +95,7 @@ vi.mock('@/lib/invite-requests', () => ({
   inviteFromRequest: (id: string) => {
     requests.invited.push(id);
     requests.received = (requests.received as Record<string, unknown>[]).map((r) =>
-      r.id === id ? { ...r, status: 'invited', addedBy: 'Todd' } : r,
+      r.id === id ? { ...r, status: 'invited', addedBy: 'Todd', inviteId: 'i-number' } : r,
     );
     return Promise.resolve({ ok: true, value: { id: 'i-number', email: null } });
   },
@@ -105,6 +105,16 @@ vi.mock('@/lib/invite-requests', () => ({
       r.id === id ? { ...r, textedAt: '2026-12-06T22:14:00Z', textedBy: 'Todd' } : r,
     );
     return Promise.resolve({ ok: true, value: null });
+  },
+}));
+// A texted invitation's link (20261206120000): a token the database makes.
+const texts = vi.hoisted(() => ({ made: [] as Record<string, unknown>[] }));
+vi.mock('@/lib/text-invites', () => ({
+  textInviteToken: () => Promise.resolve({ ok: true, value: 'tok-123' }),
+  textInviteUrl: (token: string) => `https://thesciclub.com/join?text=${token}`,
+  createTextInvite: (input: Record<string, unknown>) => {
+    texts.made.push(input);
+    return Promise.resolve({ ok: true, value: { inviteId: 'i-text', token: 'tok-new' } });
   },
 }));
 vi.mock('@/lib/organization-members', () => ({
@@ -401,8 +411,10 @@ describe('a request for an invite', () => {
     const href = text.getAttribute('href') ?? '';
     expect(href.startsWith('sms:+14155550174?&body=')).toBe(true);
     const body = decodeURIComponent(href.slice(href.indexOf('body=') + 5));
-    expect(body).toMatch(/^Hi Pat, you're invited to The SCI Club\. Join at .+\/join\?by=text /);
-    expect(body).toMatch(/- Todd, The SCI Club$/);
+    // Theirs, saying they asked, with the link that fills the number in.
+    expect(body).toBe(
+      "Hi Pat, it's Todd from The SCI Club. You asked for an invite - here it is: https://thesciclub.com/join?text=tok-123",
+    );
 
     // The owner, 2026-12-06: once one administrator texts it, the option is
     // gone for the rest, with who sent it, and the words still to hand.
@@ -529,12 +541,35 @@ describe('the list', () => {
     expect(screen.getByText(/link sent/)).toBeInTheDocument();
   });
 
-  it('shows an old phone invite as one, with a formatted number', async () => {
+  it('shows a number’s invite formatted, with its text to send again', async () => {
     api.invites = [invite({ email: null, phone: '14085550112' })];
     renderInvites();
     expect(await screen.findByText('(408) 555-0112')).toBeInTheDocument();
-    expect(screen.getByText(/phone invite \(old\)/)).toBeInTheDocument();
+    expect(screen.getByText(/by number/)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Resend link' })).toBeNull();
+    const text = await screen.findByRole('link', { name: 'Text them the invitation' });
+    expect(text.getAttribute('href')).toMatch(/^sms:\+14085550112\?&body=.+text%3Dtok-123$/);
+  });
+
+  // The owner, 2026-12-06: "We should also add an option to invite users by sms."
+  it('invites by text: the number on the list, and the words to text it', async () => {
+    const user = userEvent.setup();
+    texts.made = [];
+    renderInvites();
+    await user.click(await screen.findByRole('button', { name: 'By text' }));
+    expect(screen.queryByLabelText('Email address')).toBeNull();
+    await user.type(screen.getByLabelText('Mobile number'), '4155550176');
+    await user.type(screen.getByLabelText('Their name (optional)'), 'Sam Lee');
+    await user.click(screen.getByRole('button', { name: 'Add to the list' }));
+    const text = await screen.findByRole('link', { name: 'Text Sam the invitation' });
+    expect(texts.made).toEqual([
+      expect.objectContaining({ phone: '(415) 555-0176', name: 'Sam Lee' }),
+    ]);
+    const href = text.getAttribute('href') ?? '';
+    expect(href.startsWith('sms:+14155550176?&body=')).toBe(true);
+    expect(decodeURIComponent(href.slice(href.indexOf('body=') + 5))).toBe(
+      "Hi Sam, it's Todd. I've invited you to The SCI Club: https://thesciclub.com/join?text=tok-new",
+    );
   });
 });
 

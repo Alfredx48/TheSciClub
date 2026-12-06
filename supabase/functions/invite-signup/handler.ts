@@ -21,9 +21,24 @@
  * Anything else answers `created: false`, with no reason given, and the page
  * goes on to the ordinary sign-up. That sign-up says what needs saying, and
  * this says nothing about whether an address has an account.
+ *
+ * A texted invitation's link (the owner, 2026-12-06; 20261206120000), as
+ * `{ phone, password, text_token }`: it was texted to that number, so it
+ * stands for the code Auth would text, and the account is made with the
+ * number confirmed. Only for the number it went to. The password is the
+ * page's own, random and never shown, to sign in with this once; after, the
+ * number signs in by a texted code as any other. A number that already has
+ * an account is refused by Auth, so the link works once.
  */
 
 export const MIN_PASSWORD = 8;
+
+/** Eleven digits, a US number with its 1, or null. As Auth and invites keep it. */
+export function usNumber(raw: string): string | null {
+  const digits = raw.replace(/\D/g, '');
+  const number = digits.length === 10 ? `1${digits}` : digits;
+  return /^1[0-9]{10}$/.test(number) ? number : null;
+}
 
 export interface Deps {
   /** The address the token's invite was sent to; null for any token not usable. */
@@ -44,6 +59,21 @@ export interface Deps {
   noteUnproven(account: string): Promise<boolean>;
   /** Deletes an account just made. */
   removeUser(account: string): Promise<void>;
+  /** The number a texted invitation's token went to (eleven digits); null for any token not usable. */
+  textInviteNumber(token: string): Promise<string | null>;
+  /** Makes the account with the number confirmed: its id, or null if refused for any reason. */
+  createConfirmedPhoneUser(number: string, password: string): Promise<string | null>;
+}
+
+async function byText(body: Record<string, unknown>, deps: Deps): Promise<{ created: boolean }> {
+  const { phone, password, text_token: token } = body;
+  if (typeof phone !== 'string' || typeof password !== 'string' || typeof token !== 'string') {
+    return { created: false };
+  }
+  const number = usNumber(phone);
+  if (!number || password.length < MIN_PASSWORD || !token.trim()) return { created: false };
+  if ((await deps.textInviteNumber(token.trim())) !== number) return { created: false };
+  return { created: (await deps.createConfirmedPhoneUser(number, password)) !== null };
 }
 
 async function make(
@@ -61,7 +91,9 @@ async function make(
 }
 
 export async function inviteSignup(body: unknown, deps: Deps): Promise<{ created: boolean }> {
-  const { email, password, token, code } = (body ?? {}) as Record<string, unknown>;
+  const fields = (body ?? {}) as Record<string, unknown>;
+  if ('text_token' in fields) return byText(fields, deps);
+  const { email, password, token, code } = fields;
   if (typeof email !== 'string' || typeof password !== 'string') return { created: false };
   const address = email.trim().toLowerCase();
   if (!address || password.length < MIN_PASSWORD) return { created: false };

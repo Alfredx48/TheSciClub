@@ -253,6 +253,12 @@ export interface PhoneWay {
   onSend: () => void;
   /** Above every other way in; else only by the link under the button. */
   first: boolean;
+  /**
+   * A texted invitation's number (20261206120000): while the box holds it,
+   * "Join with this number", with no code.
+   */
+  invitedNumber?: string;
+  onJoin?: () => void;
 }
 
 const NO_FORM = 'mobile-none';
@@ -272,6 +278,9 @@ function PhoneWayIn({
   mode: 'signin' | 'join';
 }) {
   const ready = isCompletePhone(way.phone);
+  // The number the invitation was texted to: the link stands for the code.
+  const noCode = mode === 'join' && way.onJoin !== undefined && way.phone === way.invitedNumber;
+  const go = noCode ? way.onJoin : way.onSend;
   return (
     <div className="mt-4">
       <label htmlFor="mobile" className="block font-bold text-[0.8125rem] text-ink">
@@ -292,7 +301,7 @@ function PhoneWayIn({
         onKeyDown={(e) => {
           if (e.key !== 'Enter') return;
           e.preventDefault();
-          if (ready && !busy) way.onSend();
+          if (ready && !busy) go?.();
         }}
         name="mobile"
         type="tel"
@@ -307,15 +316,22 @@ function PhoneWayIn({
       <button
         type="button"
         disabled={busy || !ready}
-        onClick={way.onSend}
+        onClick={go}
         className={`${SOCIAL_BUTTON} bg-action text-white`}
       >
-        Text me a code
+        {noCode ? 'Join with this number' : 'Text me a code'}
       </button>
-      <Fine>
-        US numbers only. The code is only for {mode === 'signin' ? 'signing in' : 'joining'}: it
-        does not sign you up for the club’s texts. Message and data rates may apply.
-      </Fine>
+      {noCode ? (
+        <Fine>
+          Your invitation was texted to this number, so there’s no code to wait for. Joining does
+          not sign you up for the club’s texts.
+        </Fine>
+      ) : (
+        <Fine>
+          US numbers only. The code is only for {mode === 'signin' ? 'signing in' : 'joining'}: it
+          does not sign you up for the club’s texts. Message and data rates may apply.
+        </Fine>
+      )}
     </div>
   );
 }
