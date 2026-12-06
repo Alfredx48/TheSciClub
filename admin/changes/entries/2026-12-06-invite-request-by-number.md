@@ -13,3 +13,5 @@ Before, the request needed an email, and an invite could only be sent to an emai
 > If a user signed in by phone and is not on the invite list, use their phone number on the request for an invite and e-mail optionally. We can allowlist phone numbers as well
 
 > we should notify the person they are invited. maybe create an sms from the admin to add the person?
+
+> let's also make sure multiple admins don't sms text the user. if one clicks, it should grey the option for the rest. can you show me the text for the invite text

@@ -120,6 +120,16 @@ export interface ReceivedInviteRequest {
   phone: string | null;
   note: string | null;
   createdAt: string;
+  /**
+   * 'invited': answered with a number, kept until they join so an
+   * administrator texts the invitation (20261206110000).
+   */
+  status: 'open' | 'invited';
+  /** First name of whoever put it on the list. */
+  addedBy: string | null;
+  /** Set once an administrator has texted the invitation, and who. */
+  textedAt: string | null;
+  textedBy: string | null;
 }
 
 interface ReceivedRow {
@@ -132,6 +142,10 @@ interface ReceivedRow {
   phone: string | null;
   note: string | null;
   created_at: string;
+  status: 'open' | 'invited';
+  added_by: string | null;
+  texted_at: string | null;
+  texted_by: string | null;
 }
 
 export async function fetchMyInviteRequests(): Promise<Result<ReceivedInviteRequest[]>> {
@@ -153,6 +167,10 @@ export async function fetchMyInviteRequests(): Promise<Result<ReceivedInviteRequ
       phone: row.phone,
       note: row.note,
       createdAt: row.created_at,
+      status: row.status,
+      addedBy: row.added_by,
+      textedAt: row.texted_at,
+      textedBy: row.texted_by,
     })),
   };
 }
@@ -192,4 +210,17 @@ export async function inviteFromRequest(
   } catch (thrown) {
     return { ok: false, error: describeThrown(thrown, 'The invite was not added.') };
   }
+}
+
+/**
+ * Marks the invitation texted, so no other administrator texts it too
+ * (20261206110000). Null when this administrator was first; otherwise the
+ * first name of whoever already texted it.
+ */
+export function markRequestTexted(requestId: string): Promise<Result<string | null>> {
+  return call<string | null>(
+    'mark_request_texted',
+    { p_request: requestId },
+    'Could not mark the invitation texted.',
+  );
 }

@@ -12,12 +12,14 @@ import {
   answerInviteRequest,
   fetchMyInviteRequests,
   inviteFromRequest,
+  markRequestTexted,
   type ReceivedInviteRequest,
 } from '@/lib/invite-requests';
 import { useMemberOrganizations } from '@/lib/organization-members';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
 import { addedButNotSent, sendInvite } from '@/lib/send-invite';
+import { copyLink } from '@/lib/share-link';
 import { siteOrigin } from '@/lib/site-origin';
 import { InviteSheet } from '@/routes/admin/invite-sheet';
 import {
@@ -74,6 +76,77 @@ export function textInviteBody(name: string, from: string | null): string {
 
 export function textInviteLink(phone: string, name: string, from: string | null): string {
   return `sms:+${phone.replace(/\D/g, '')}?&body=${encodeURIComponent(textInviteBody(name, from))}`;
+}
+
+function firstName(name: string): string {
+  return name.trim().split(/\s+/)[0] ?? name;
+}
+
+const TEXTED_AT = new Intl.DateTimeFormat('en-US', {
+  month: 'short',
+  day: 'numeric',
+  hour: 'numeric',
+  minute: '2-digit',
+});
+
+/**
+ * On a request answered with a number, until they join: the invitation from
+ * the administrator's own phone, or "Copy it" on a computer. Once anybody has
+ * sent it, greyed for everybody, with who and when, so nobody texts it twice
+ * (the owner, 2026-12-06; 20261206110000).
+ */
+function TextTheInvitation({
+  request,
+  phone,
+  from,
+  onSent,
+  onCopied,
+}: {
+  request: ReceivedInviteRequest;
+  phone: string;
+  from: string | null;
+  onSent: () => void;
+  /** Whether the clipboard took it, and the words, to show when it did not. */
+  onCopied: (copied: boolean, words: string) => void;
+}) {
+  if (request.textedAt) {
+    return (
+      <button
+        type="button"
+        disabled
+        className="mt-2.5 min-h-[40px] w-full rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-grey"
+      >
+        Texted by {request.textedBy ?? 'an administrator'} ·{' '}
+        {TEXTED_AT.format(new Date(request.textedAt))}
+      </button>
+    );
+  }
+  return (
+    <span className="mt-2.5 flex gap-2">
+      <a
+        href={textInviteLink(phone, request.name, from)}
+        onClick={onSent}
+        className="flex min-h-[40px] flex-1 items-center justify-center rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white"
+      >
+        Text {firstName(request.name)} the invitation
+      </a>
+      {/* For a computer with no Messages app. */}
+      <button
+        type="button"
+        onClick={() => {
+          const words = textInviteBody(request.name, from);
+          // Marked only once it is copied: refused, it has not been sent.
+          void copyLink(words).then((copied) => {
+            if (copied) onSent();
+            onCopied(copied, words);
+          });
+        }}
+        className="min-h-[40px] flex-none rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-ink2"
+      >
+        Copy it
+      </button>
+    </span>
+  );
 }
 
 /** The choice of no organization, as against none chosen yet (''). */
@@ -146,8 +219,6 @@ export default function InvitesPage() {
   const [sheetOpen, setSheetOpen] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  /** Under the notice, once a number is on the list: a text from their own phone. */
-  const [textInvite, setTextInvite] = useState<{ name: string; phone: string } | null>(null);
   // An address already on the list, with the invite behind it when this
   // member may see it, so its link can be sent again (the owner, 2026-12-02).
   const [already, setAlready] = useState<{
@@ -214,7 +285,6 @@ export default function InvitesPage() {
   ) {
     setBusyId(id);
     setNotice(null);
-    setTextInvite(null);
     if (!keepAlready) setAlready(null);
     run()
       .then(async (result) => {
@@ -328,9 +398,8 @@ export default function InvitesPage() {
       }
       if (!made.ok) return made;
       const onList = `${request.name}, ${displayPhone(phone)}, is on the invite list.`;
-      setTextInvite({ name: request.name, phone });
       if (!made.value.email) {
-        setNotice(`${onList} The club can’t text invitations yet, so send it yourself.`);
+        setNotice(`${onList} The club can’t text invitations yet, so text it yourself below.`);
         return made;
       }
       const sent = await sendInvite(made.value.id);
@@ -340,6 +409,19 @@ export default function InvitesPage() {
           : addedButNotSent(sent.error),
       );
       return { ok: true };
+    });
+  }
+
+  /**
+   * The first administrator to text or copy the invitation marks it; the
+   * others then see it greyed, with who sent it (the owner, 2026-12-06).
+   */
+  function markTexted(request: ReceivedInviteRequest) {
+    void markRequestTexted(request.id).then(async (result) => {
+      if (result.ok && result.value) {
+        setNotice(`${result.value} had already texted ${firstName(request.name)} the invitation.`);
+      }
+      await load();
     });
   }
 
@@ -423,30 +505,6 @@ export default function InvitesPage() {
               className="mb-3 rounded-[11px] border border-line bg-paper px-3 py-2.5 text-[0.8125rem] text-ink leading-[1.45]"
             >
               {notice}
-              {textInvite ? (
-                <span className="mt-2.5 flex gap-2">
-                  <a
-                    href={textInviteLink(textInvite.phone, textInvite.name, account.displayName)}
-                    className="flex min-h-[40px] flex-1 items-center justify-center rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white"
-                  >
-                    Text {textInvite.name.trim().split(/\s+/)[0]} the invitation
-                  </a>
-                  {/* For a computer with no Messages app. */}
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void navigator.clipboard
-                        .writeText(textInviteBody(textInvite.name, account.displayName))
-                        .then(() => {
-                          setNotice('The invitation is copied. Paste it into a text to them.');
-                        });
-                    }}
-                    className="min-h-[40px] flex-none rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-ink2"
-                  >
-                    Copy it
-                  </button>
-                </span>
-              ) : null}
             </p>
           ) : null}
 
@@ -473,14 +531,36 @@ export default function InvitesPage() {
                     ) : null}
                     <span className="mt-0.5 block text-[0.75rem] text-grey">
                       {request.organizationName}
-                      {request.asked ? ` · asked ${request.asked}` : ''}
+                      {request.status === 'invited'
+                        ? ` · on the invite list${request.addedBy ? `, added by ${request.addedBy}` : ''}`
+                        : request.asked
+                          ? ` · asked ${request.asked}`
+                          : ''}
                     </span>
                     {request.note ? (
                       <p className="mt-1.5 whitespace-pre-line text-[0.8125rem] text-ink leading-[1.45]">
                         {request.note}
                       </p>
                     ) : null}
-                    {isAdmin ? (
+                    {request.status === 'invited' && request.phone ? (
+                      <TextTheInvitation
+                        request={request}
+                        phone={request.phone}
+                        from={account.status === 'member' ? account.displayName : null}
+                        onSent={() => {
+                          setNotice(null);
+                          markTexted(request);
+                        }}
+                        onCopied={(copied, words) => {
+                          setNotice(
+                            copied
+                              ? `Copied. Paste it into a text to ${displayPhone(request.phone ?? '')}.`
+                              : `This browser would not copy it. Copy it from here: ${words}`,
+                          );
+                        }}
+                      />
+                    ) : null}
+                    {request.status !== 'invited' && isAdmin ? (
                       <div className="mt-2.5">
                         <OrganizationCombobox
                           id={`request-organization-${request.id}`}
@@ -496,32 +576,34 @@ export default function InvitesPage() {
                         />
                       </div>
                     ) : null}
-                    <div className="mt-2.5 flex gap-2">
-                      <button
-                        type="button"
-                        disabled={busyId !== null || left === 0}
-                        onClick={() => {
-                          sendRequested(request);
-                        }}
-                        className="min-h-[40px] flex-1 rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white disabled:opacity-40"
-                      >
-                        {busyId === request.id
-                          ? 'Sending…'
-                          : request.phone && !request.email
-                            ? 'Add to the list'
-                            : 'Send invite'}
-                      </button>
-                      <button
-                        type="button"
-                        disabled={busyId !== null}
-                        onClick={() => {
-                          act(request.id, () => answerInviteRequest(request.id, 'dismissed'));
-                        }}
-                        className="min-h-[40px] flex-none rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-ink2 disabled:opacity-40"
-                      >
-                        Dismiss
-                      </button>
-                    </div>
+                    {request.status !== 'invited' ? (
+                      <div className="mt-2.5 flex gap-2">
+                        <button
+                          type="button"
+                          disabled={busyId !== null || left === 0}
+                          onClick={() => {
+                            sendRequested(request);
+                          }}
+                          className="min-h-[40px] flex-1 rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white disabled:opacity-40"
+                        >
+                          {busyId === request.id
+                            ? 'Sending…'
+                            : request.phone && !request.email
+                              ? 'Add to the list'
+                              : 'Send invite'}
+                        </button>
+                        <button
+                          type="button"
+                          disabled={busyId !== null}
+                          onClick={() => {
+                            act(request.id, () => answerInviteRequest(request.id, 'dismissed'));
+                          }}
+                          className="min-h-[40px] flex-none rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-ink2 disabled:opacity-40"
+                        >
+                          Dismiss
+                        </button>
+                      </div>
+                    ) : null}
                   </li>
                 ))}
               </ul>
