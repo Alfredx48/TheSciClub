@@ -405,11 +405,16 @@ describe('a request for an invite', () => {
     expect(body).toMatch(/- Todd, The SCI Club$/);
 
     // The owner, 2026-12-06: once one administrator texts it, the option is
-    // greyed for the rest, with who sent it.
+    // gone for the rest, with who sent it, and the words still to hand.
     await userEvent.click(screen.getByRole('button', { name: 'Copy it' }));
-    expect(await screen.findByRole('button', { name: /^Texted by Todd · Dec 6/ })).toBeDisabled();
+    expect(await screen.findByText(/^Invitation sent by Todd · Dec 6/)).toBeInTheDocument();
     expect(requests.texted).toEqual(['r2']);
     expect(screen.queryByRole('link', { name: 'Text Pat the invitation' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Copy it' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Copy it again' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: 'On the list, not joined yet' }),
+    ).toBeInTheDocument();
   });
 
   it('leaves an org admin with the organization that was asked', async () => {
