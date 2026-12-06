@@ -38,6 +38,15 @@ export default function PrivacyPage() {
           </List>
         </Note>
       ) : null}
+      <Note title="What changed on December 6, 2026">
+        <List>
+          <li>
+            <b>Changed:</b> the texts are described as updates that help you take part in the club:
+            messages from members, notifications you haven’t seen, introductions to other members,
+            and reminders for events and to finish your profile. What we text is the same.
+          </li>
+        </List>
+      </Note>
       <Note title="What changed on November 30, 2026">
         <List>
           <li>
@@ -685,12 +694,13 @@ export default function PrivacyPage() {
           club texts you only if you say yes: you give a mobile number and tick a box that says what
           we will text, either while joining, on the optional phone-number step, or later on Me →
           Account → Phone → Texts from the club. The box is never ticked for you. We keep that
-          number, when you said yes, and the words you agreed to. We text you reminders for events
-          you are going to, reminders to finish your profile, and notifications about your account,
-          such as new messages, introductions to other members and unread notifications. Message
-          frequency varies. Message and data rates may apply. Reply HELP for help, or STOP to any
-          text to stop them; you can also turn texts off on Me → Account. Saying yes is not required
-          to be a member. The texts are sent through our text-message provider.
+          number, when you said yes, and the words you agreed to. We text you updates that help you
+          take part in the club: messages from members, notifications you haven’t seen,
+          introductions to other members, and reminders for events you are going to and to finish
+          your profile. Message frequency varies. Message and data rates may apply. Reply HELP for
+          help, or STOP to any text to stop them; you can also turn texts off on Me → Account.
+          Saying yes is not required to be a member. The texts are sent through our text-message
+          provider.
         </P>
         <P>
           <b>

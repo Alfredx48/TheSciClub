@@ -272,9 +272,9 @@ export default function TermsPage() {
             <b>Program:</b> The SCI Club texts, from The SCI Club, operated by Alfred Shaheen.
           </li>
           <li>
-            <b>What we text:</b> reminders for events you are going to, reminders to finish your
-            profile, and notifications about your account, such as new messages, introductions to
-            other members and unread notifications.
+            <b>What we text:</b> updates that help you take part in the club: messages from members,
+            notifications you haven’t seen, introductions to other members, and reminders for events
+            you are going to and to finish your profile.
           </li>
           <li>
             <b>Only if you say yes.</b> You ask for texts by giving a mobile number and ticking the
