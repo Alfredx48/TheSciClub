@@ -471,21 +471,25 @@ export function JoinStep({
   /** The administrator's QR code they came by (20261014020000), if it says anything. */
   fromCode?: QrCodeDetails | null;
 }) {
+  // With the number box on top, the line under the heading names it first.
+  const way = phoneWay?.first
+    ? 'Join with your phone number, an email or an account'
+    : 'Join with any email or account';
   return (
     <>
       <Question>Join the club</Question>
       <Sub>
         {invited && goingFromInvite ? (
-          'Invite accepted: you’re going. Join with any email or account to finish. What you entered is saved for the next steps.'
+          `Invite accepted: you’re going. ${way} to finish. What you entered is saved for the next steps.`
         ) : invited ? (
-          `${inviteFrom ? `${inviteFrom} invited you.` : 'You have an invite.'} Join with any email or account.`
+          `${inviteFrom ? `${inviteFrom} invited you.` : 'You have an invite.'} ${way}.`
         ) : fromCode && (fromCode.joiningOpen || fromCode.admits) ? (
           // An org admin's code lets them in while it is live (20261028960000).
-          `${fromCode.inviterName ? `${fromCode.inviterName}${fromCode.organizationName ? ` from ${fromCode.organizationName}` : ''} invited you to The SCI Club.` : "You're invited to The SCI Club."} Join with any email or account.`
+          `${fromCode.inviterName ? `${fromCode.inviterName}${fromCode.organizationName ? ` from ${fromCode.organizationName}` : ''} invited you to The SCI Club.` : "You're invited to The SCI Club."} ${way}.`
         ) : fromCode ? (
           <AskForInvite who={fromCode} />
         ) : joiningOpen ? (
-          'Anybody can join right now. Join with any email or account.'
+          `Anybody can join right now. ${way}.`
         ) : (
           <InvitationOnly />
         )}

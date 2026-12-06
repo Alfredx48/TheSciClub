@@ -103,7 +103,7 @@ export function YourEmailStep({
     <>
       <Question>How should we tell you about new messages?</Question>
       <Sub>
-        We need a way to let you know when members message you in the club. Tick the box for texts
+        We need a way to let you know when members message you in the club. Check the box for texts
         to {number}, or enter your email. You can do both.
       </Sub>
       <div className="mt-5 rounded-[15px] border-[1.6px] border-line bg-paper p-3.5">
