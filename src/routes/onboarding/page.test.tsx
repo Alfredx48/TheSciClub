@@ -1168,7 +1168,9 @@ describe('the invite link', () => {
       expect(screen.getByLabelText('Email')).toHaveValue('dana@example.com');
     });
     expect(calls.addressAskedWith).toBe('tok-123');
-    expect(screen.getByText(/the address your invitation was sent to/i)).toBeInTheDocument();
+    expect(
+      screen.getByText(/You’re invited, so this email or any other works/),
+    ).toBeInTheDocument();
   });
 
   // The owner, 2026-11-04: sent from an event's guest list, the link starts
