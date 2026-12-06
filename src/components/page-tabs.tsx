@@ -99,7 +99,9 @@ export function PageTabs<T extends string>({
       left < list.scrollLeft ||
       left + selected.offsetWidth > list.scrollLeft + list.clientWidth
     ) {
-      list.scrollLeft = left - 16;
+      // The end of the tab before it stays in view, so a row opened part-way along says there
+      // is more to its left: the fade is only on the right.
+      list.scrollLeft = left - 56;
     }
   }, [id, value]);
 
