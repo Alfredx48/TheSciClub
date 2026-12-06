@@ -562,10 +562,10 @@ function JoinFields({
           set({ email: e.target.value });
         }}
       />
+      {/* The link lets them in whatever they sign up with, so it says that,
+          not which address to use (the owner, 2026-12-06). */}
       {inviteAddress !== null ? (
-        <Fine>
-          This is the address your invitation was sent to. Change it if you prefer another.
-        </Fine>
+        <Fine>You’re invited, so this email or any other works.</Fine>
       ) : null}
       {closeTo !== null ? (
         <p role="status" className="mt-2 text-[0.84375rem] text-ink leading-[1.4]">
