@@ -656,12 +656,20 @@ describe("an administrator's QR code", () => {
     // A code that does not let them in: the email first.
     window.localStorage.clear();
     calls.qrDetails = { ...ALFRED, joining_open: false, contact_email: 'alfred@example.com' };
-    renderJoin('/join?from=abc123');
+    const second = renderJoin('/join?from=abc123');
     expect(await screen.findByLabelText('Email')).toBeInTheDocument();
     expect(screen.queryByLabelText('Mobile number')).toBeNull();
     expect(
       screen.getByRole('button', { name: 'Join with a text code instead' }),
     ).toBeInTheDocument();
+    second.unmount();
+
+    // The link in an administrator's text to a number they put on the list.
+    window.localStorage.clear();
+    renderJoin('/join?by=text');
+    await userEvent.click(await screen.findByRole('button', { name: 'Join the club' }));
+    expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Email')).toBeNull();
   });
 
   it('says who to ask, with their email, while joining is closed', async () => {
