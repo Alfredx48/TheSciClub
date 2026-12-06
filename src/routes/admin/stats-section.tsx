@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CountUp } from '@/components/count-up';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
+import { cn } from '@/lib/utils';
 import {
   type ClubStats,
   type OnboardingStepKey,
@@ -962,8 +963,12 @@ function Weeks({ stats }: { stats: ClubStats }) {
  * In parts (the owner, 2026-11-04): on a phone this was four and a half
  * screens. The period is for Overview and Signing in; Devices is since
  * records began, and Page speed has its own.
+ *
+ * On the admin site the parts are tabs of its Stats area, beside App speed (the owner,
+ * 2026-12-06: "pop up all the tabs under stats->usage to just the stats tab"): the site names
+ * the part to show (`part`) and draws the tabs itself, from STATS_TABS.
  */
-type StatsPart =
+export type StatsPart =
   | 'overview'
   | 'sign-in'
   | 'devices'
@@ -972,16 +977,17 @@ type StatsPart =
   | 'rollouts'
   | 'surveys'
   | 'groups';
-const STATS_PARTS: readonly StatsPart[] = [
-  'overview',
-  'sign-in',
-  'devices',
-  'speed',
-  'experiments',
-  'rollouts',
-  'surveys',
-  'groups',
+export const STATS_TABS: readonly { value: StatsPart; label: string }[] = [
+  { value: 'overview', label: 'Overview' },
+  { value: 'sign-in', label: 'Signing in' },
+  { value: 'devices', label: 'Devices' },
+  { value: 'speed', label: 'Page speed' },
+  { value: 'experiments', label: 'Experiments' },
+  { value: 'rollouts', label: 'Rollouts' },
+  { value: 'surveys', label: 'Surveys' },
+  { value: 'groups', label: 'Groups' },
 ];
+const STATS_PARTS: readonly StatsPart[] = STATS_TABS.map((tab) => tab.value);
 /** Parts that load and refresh on their own, apart from the period's numbers. */
 const OWN_PARTS: ReadonlySet<StatsPart> = new Set([
   'speed',
@@ -991,8 +997,28 @@ const OWN_PARTS: ReadonlySet<StatsPart> = new Set([
   'groups',
 ]);
 
-export function StatsSection() {
-  const [part, setPart] = useTabParam(STATS_PARTS, 'overview', undefined, 'part');
+/** The panel under the section's own tabs; plain when the tabs are somebody else's. */
+function PartPanel({
+  ownTabs,
+  part,
+  children,
+}: {
+  ownTabs: boolean;
+  part: StatsPart;
+  children: React.ReactNode;
+}) {
+  return ownTabs ? (
+    <TabPanel id="admin-stats" value={part} className="pt-3">
+      {children}
+    </TabPanel>
+  ) : (
+    <div className="pt-3">{children}</div>
+  );
+}
+
+export function StatsSection({ part: chosen }: { part?: StatsPart } = {}) {
+  const [own, setPart] = useTabParam(STATS_PARTS, 'overview', undefined, 'part');
+  const part = chosen ?? own;
   const [period, setPeriod] = useState<StatsPeriod>('all');
   const { stats, error, loading, reload } = useClubStats(period);
   const before = useClubStats(previousPeriod(period));
@@ -1003,8 +1029,11 @@ export function StatsSection() {
 
   return (
     <section aria-labelledby="stats-heading">
-      <div className="mt-1 flex items-center justify-between gap-2">
-        <h2 id="stats-heading" className={HEADING}>
+      {/* Under somebody else's tabs the tab names the part, so the heading is only read out. */}
+      <div
+        className={cn('flex items-center gap-2', chosen ? 'justify-end' : 'mt-1 justify-between')}
+      >
+        <h2 id="stats-heading" className={chosen ? 'sr-only' : HEADING}>
           How the club is used
         </h2>
         {OWN_PARTS.has(part) ? null : (
@@ -1022,24 +1051,17 @@ export function StatsSection() {
           </SmallButton>
         )}
       </div>
-      <PageTabs
-        nested
-        id="admin-stats"
-        label="Stats parts"
-        value={part}
-        onChange={setPart}
-        tabs={[
-          { value: 'overview', label: 'Overview' },
-          { value: 'sign-in', label: 'Signing in' },
-          { value: 'devices', label: 'Devices' },
-          { value: 'speed', label: 'Page speed' },
-          { value: 'experiments', label: 'Experiments' },
-          { value: 'rollouts', label: 'Rollouts' },
-          { value: 'surveys', label: 'Surveys' },
-          { value: 'groups', label: 'Groups' },
-        ]}
-      />
-      <TabPanel id="admin-stats" value={part} className="pt-3">
+      {chosen ? null : (
+        <PageTabs
+          nested
+          id="admin-stats"
+          label="Stats parts"
+          value={part}
+          onChange={setPart}
+          tabs={STATS_TABS}
+        />
+      )}
+      <PartPanel ownTabs={!chosen} part={part}>
         {periodShown ? (
           <div className="mb-3 max-w-[260px]">
             <label htmlFor="stats-period" className="block font-bold text-[0.75rem] text-ink">
@@ -1113,7 +1135,7 @@ export function StatsSection() {
         ) : loading ? (
           <p className="py-10 text-center text-[0.875rem] text-grey">Counting…</p>
         ) : null}
-      </TabPanel>
+      </PartPanel>
     </section>
   );
 }
