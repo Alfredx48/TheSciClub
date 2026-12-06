@@ -1,5 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { revealAboveKeyboard } from '@/components/address-field';
+import { takesTyping } from '@/lib/takes-typing';
 import { cn } from '@/lib/utils';
 
 /**
@@ -29,6 +31,8 @@ export function StepFrame({
   onSubmit: () => void;
 }) {
   const direction = useStepDirection(stepNumber);
+  const scroller = useRef<HTMLDivElement>(null);
+  const keyboardRoom = useKeyboardRoom(scroller);
   return (
     /*
      * A real form, so Enter finishes a step.
@@ -78,7 +82,7 @@ export function StepFrame({
           </div>
         )}
 
-        <div className="flex-1 overflow-x-hidden overflow-y-auto px-[18px]">
+        <div ref={scroller} className="flex-1 overflow-x-hidden overflow-y-auto px-[18px]">
           {onBack ? (
             <button
               type="button"
@@ -104,10 +108,98 @@ export function StepFrame({
             {children}
           </div>
           <footer className="pt-6 pb-[max(22px,env(safe-area-inset-bottom))]">{footer}</footer>
+          {/* Room to scroll the footer up above a keyboard laid over the screen. */}
+          {keyboardRoom > 0 ? <div aria-hidden="true" style={{ height: keyboardRoom }} /> : null}
         </div>
       </form>
     </main>
   );
+}
+
+/** Less than this hidden is a toolbar or a rounding, not a keyboard. */
+const MIN_KEYBOARD = 120;
+
+/**
+ * How much of the step's scrolling box a phone's keyboard covers.
+ *
+ * Safari lays the keyboard over the page rather than making it shorter, so the
+ * last of the step (Create account, Already a member?) could not be scrolled up
+ * above it (the owner, 2026-12-05). The frame adds this much room under the
+ * footer while it is so. Where the page already ends at the keyboard (the apps,
+ * Android) nothing is covered and nothing is added. Only grows while typing, so
+ * Safari moving the page about does not make the room jump.
+ */
+function useKeyboardRoom(scroller: React.RefObject<HTMLElement | null>): number {
+  const [room, setRoom] = useState(0);
+  useEffect(() => {
+    const view = window.visualViewport;
+    if (!view) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const update = () => {
+      const box = scroller.current;
+      if (!box || !takesTyping(document.activeElement)) {
+        setRoom(0);
+        return;
+      }
+      if (view.scale > 1.01) return;
+      const covered = Math.round(box.getBoundingClientRect().bottom - view.height);
+      if (covered >= MIN_KEYBOARD) setRoom((was) => Math.max(was, covered));
+    };
+    // The keyboard stays up from one box to the next.
+    const later = () => {
+      clearTimeout(timer);
+      timer = setTimeout(update, 100);
+    };
+    view.addEventListener('resize', update);
+    document.addEventListener('focusin', update);
+    document.addEventListener('focusout', later);
+    update();
+    return () => {
+      clearTimeout(timer);
+      view.removeEventListener('resize', update);
+      document.removeEventListener('focusin', update);
+      document.removeEventListener('focusout', later);
+    };
+  }, [scroller]);
+  return room;
+}
+
+/**
+ * As a step's email fields open, scrolls its footer (the button and the link
+ * under it) up above the keyboard, keeping `top` in sight (the owner,
+ * 2026-12-05: "Join with email" brought the keyboard up over the boxes).
+ * Only while the keyboard comes up, so a member scrolling afterwards is not
+ * fought.
+ */
+export function useRevealFooterOnKeyboard(top: React.RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const view = window.visualViewport;
+    let frame = 0;
+    const reveal = () => {
+      cancelAnimationFrame(frame);
+      // After the frame has added its room for the keyboard.
+      frame = requestAnimationFrame(() => {
+        frame = requestAnimationFrame(() => {
+          const keep = top.current;
+          const last = keep?.closest('form')?.querySelector('footer')?.lastElementChild;
+          if (keep && last instanceof HTMLElement) revealAboveKeyboard(last, keep, view);
+        });
+      });
+    };
+    view?.addEventListener('resize', reveal);
+    view?.addEventListener('scroll', reveal);
+    const stop = setTimeout(() => {
+      view?.removeEventListener('resize', reveal);
+      view?.removeEventListener('scroll', reveal);
+    }, 1500);
+    reveal();
+    return () => {
+      clearTimeout(stop);
+      cancelAnimationFrame(frame);
+      view?.removeEventListener('resize', reveal);
+      view?.removeEventListener('scroll', reveal);
+    };
+  }, [top]);
 }
 
 /** 1 for forward, -1 for back, 0 when the step has not moved. */
