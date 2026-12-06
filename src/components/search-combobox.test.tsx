@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { describe, expect, it } from 'vitest';
@@ -62,5 +62,21 @@ describe('the search-and-list box', () => {
     await userEvent.type(box, 'Friedreich ataxia');
     expect(seen.at(-1)).toBe('Friedreich ataxia');
     expect(screen.queryByRole('listbox')).toBeNull();
+  });
+
+  // 2026-12-05: on an iPhone, tapping an organization straight after typing an
+  // email kept the keyboard up and the page jumped. A tap opens the list with
+  // the box read-only, so no keyboard; a second tap types to search.
+  it('opens on a tap with the keyboard put away, and types on a second tap', async () => {
+    render(<States />);
+    const box = screen.getByRole('combobox', { name: 'State' });
+    fireEvent.pointerDown(box, { pointerType: 'touch' });
+    fireEvent.click(box);
+    expect(box).toHaveAttribute('readonly');
+    expect(screen.getByRole('listbox')).toBeInTheDocument();
+    fireEvent.pointerDown(box, { pointerType: 'touch' });
+    expect(box).not.toHaveAttribute('readonly');
+    await userEvent.type(box, 'ma');
+    expect(screen.getAllByRole('option')[0]?.textContent).toBe('MassachusettsMA');
   });
 });

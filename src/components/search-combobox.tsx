@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { matchesSearch } from '@/lib/search';
 
 /**
@@ -8,8 +9,14 @@ import { matchesSearch } from '@/lib/search';
  * states, injury levels, events, groups, conditions.
  *
  * An ARIA 1.2 combobox, as AddressField's: arrows move, Enter picks, Escape
- * closes. The arrow button opens the list without the phone's keyboard. An
- * exact match of a choice's words comes first: "CA" is California.
+ * closes. An exact match of a choice's words comes first: "CA" is California.
+ *
+ * On a touch screen a tap opens the list with the keyboard put away, the box
+ * focused but read-only, and a second tap on the box types to search (the
+ * owner, 2026-12-05: on an iPhone, choosing an organization straight after
+ * typing an email kept the keyboard up and the page jumped about). The arrow
+ * does the same, and a choice made by touch puts the keyboard away. Not in
+ * free text, where typing is the point.
  *
  * `freeText`: the box's words are the value, and the list only suggests
  * (the condition onboarding asks for, "in your own words").
@@ -80,7 +87,13 @@ export function SearchCombobox({
 }) {
   const listId = useId();
   const listBox = useRef<HTMLDivElement>(null);
+  const box = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
+  /** Opened by a touch: the list without the keyboard, until a second tap. */
+  const [browsing, setBrowsing] = useState(false);
+  const touched = useRef(false);
+  /** Focus leaving for a moment, on a second tap: the list stays. */
+  const refocusing = useRef(false);
   const [query, setQuery] = useState<string | null>(null);
   const [active, setActive] = useState(-1);
 
@@ -133,11 +146,16 @@ export function SearchCombobox({
   };
   const close = () => {
     setOpen(false);
+    setBrowsing(false);
     setQuery(null);
     setActive(-1);
   };
-  const pick = (choice: SearchChoice) => {
+  const pick = (choice: SearchChoice, byTouch = false) => {
     onChange(choice.value);
+    // Chosen by touch: the box lets go, so the keyboard goes away and the
+    // next tap opens the list again (iOS drops the click of a tap on a
+    // focused box made read-only).
+    if (byTouch && !freeText) box.current?.blur();
     close();
   };
 
@@ -170,8 +188,32 @@ export function SearchCombobox({
   return (
     // biome-ignore lint/a11y/noStaticElementInteractions: focus leaving the box and its list closes the list.
     <div
+      onPointerDownCapture={(event) => {
+        touched.current = event.pointerType !== 'mouse';
+        if (freeText) return;
+        if (!touched.current) {
+          setBrowsing(false);
+          return;
+        }
+        // A tap on the box or its label, before it focuses the box, so the
+        // keyboard does not open; a tap on the open list's box is to type.
+        const input = box.current;
+        const target = event.target as Element;
+        if (!input || (target !== input && !target.closest('label'))) return;
+        if (!expanded) setBrowsing(true);
+        else if (browsing && target === input) {
+          // Focused while read-only, iOS keeps the keyboard down: the box
+          // lets go now, editable, and the tap focuses it afresh.
+          refocusing.current = true;
+          flushSync(() => {
+            setBrowsing(false);
+          });
+          input.blur();
+          refocusing.current = false;
+        }
+      }}
       onBlur={(event) => {
-        if (!event.currentTarget.contains(event.relatedTarget)) close();
+        if (!refocusing.current && !event.currentTarget.contains(event.relatedTarget)) close();
       }}
     >
       {labelledElsewhere ? null : (
@@ -189,6 +231,12 @@ export function SearchCombobox({
           aria-controls={expanded ? listId : undefined}
           aria-activedescendant={expanded && active >= 0 ? `${listId}-${active}` : undefined}
           autoComplete="off"
+          // Searching names, not writing: no corrections or capitals.
+          autoCorrect={freeText ? undefined : 'off'}
+          autoCapitalize={freeText ? undefined : 'none'}
+          spellCheck={freeText ? undefined : false}
+          ref={box}
+          readOnly={browsing}
           disabled={disabled}
           maxLength={maxLength}
           placeholder={freeText ? placeholder : shown || placeholder}
@@ -218,8 +266,18 @@ export function SearchCombobox({
             event.preventDefault();
           }}
           onClick={() => {
-            if (expanded) close();
-            else openList();
+            if (expanded) {
+              close();
+              return;
+            }
+            if (touched.current && !freeText) {
+              // Into the box, read-only: the keyboard of the field before goes away.
+              flushSync(() => {
+                setBrowsing(true);
+              });
+              box.current?.focus({ preventScroll: true });
+            }
+            openList();
           }}
           className="absolute inset-y-0 right-0 flex w-10 items-center justify-center text-grey"
         >
@@ -278,7 +336,7 @@ export function SearchCombobox({
                         setActive(at);
                       }}
                       onClick={() => {
-                        pick(choice);
+                        pick(choice, touched.current);
                       }}
                     >
                       <span>{choice.name}</span>
