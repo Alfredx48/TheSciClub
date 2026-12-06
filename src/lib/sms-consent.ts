@@ -14,11 +14,11 @@ import { getSupabase } from '@/lib/supabase';
 export const SMS_PROGRAM = 'The SCI Club texts';
 
 export const SMS_CONSENT =
-  'Yes, text me at this number from The SCI Club: reminders for events I’m going to, ' +
-  'reminders to finish my profile, and notifications about my account, such as new ' +
-  'messages, introductions to other members and unread notifications. Message frequency ' +
+  'Yes, text me at this number from The SCI Club with updates that help me take part: ' +
+  'messages from members, notifications I haven’t seen, introductions to other members, ' +
+  'and reminders for events I’m going to and to finish my profile. Message frequency ' +
   'varies. Message and data rates may apply. Reply HELP for help or STOP to stop at any ' +
-  'time. Saying yes is not required to be a member.';
+  'time. Not required to be a member.';
 
 /** "+14085550112", the shape Twilio sends to, or null if not ten US digits. */
 export function smsNumber(input: string): string | null {
