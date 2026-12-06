@@ -1,4 +1,4 @@
-import { Mail } from 'lucide-react';
+import { Check, Mail } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { BackLink } from '@/components/back-link';
@@ -110,15 +110,28 @@ function TextTheInvitation({
   onCopied: (copied: boolean, words: string) => void;
 }) {
   if (request.textedAt) {
+    // Said as sent, not texted: copying it counts too. The words stay to
+    // hand, in case the first text did not go.
     return (
-      <button
-        type="button"
-        disabled
-        className="mt-2.5 min-h-[40px] w-full rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-grey"
-      >
-        Texted by {request.textedBy ?? 'an administrator'} ·{' '}
-        {TEXTED_AT.format(new Date(request.textedAt))}
-      </button>
+      <p className="mt-2.5 flex flex-wrap items-center gap-x-2 text-[0.8125rem] text-ink">
+        <Check className="h-4 w-4 flex-none text-emphasis" aria-hidden="true" />
+        <span className="font-bold">
+          Invitation sent by {request.textedBy ?? 'an administrator'} ·{' '}
+          {TEXTED_AT.format(new Date(request.textedAt))}
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            const words = textInviteBody(request.name, from);
+            void copyLink(words).then((copied) => {
+              onCopied(copied, words);
+            });
+          }}
+          className="min-h-[36px] font-bold text-emphasis underline underline-offset-2"
+        >
+          Copy it again
+        </button>
+      </p>
     );
   }
   return (
@@ -399,7 +412,9 @@ export default function InvitesPage() {
       if (!made.ok) return made;
       const onList = `${request.name}, ${displayPhone(phone)}, is on the invite list.`;
       if (!made.value.email) {
-        setNotice(`${onList} The club can’t text invitations yet, so text it yourself below.`);
+        setNotice(
+          `${onList} The club can’t text invitations yet, so text ${firstName(request.name)} yourself with the button below.`,
+        );
         return made;
       }
       const sent = await sendInvite(made.value.id);
@@ -508,107 +523,122 @@ export default function InvitesPage() {
             </p>
           ) : null}
 
-          {requests.length > 0 ? (
-            <section id="requests" className="mb-5">
-              <h2 className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]">
-                Asking for an invite
-              </h2>
-              <ul className="overflow-hidden rounded-[14px] border border-line bg-paper">
-                {requests.map((request) => (
-                  <li key={request.id} className="border-line border-b p-3.5 last:border-b-0">
-                    <span className="block font-extrabold font-head text-[0.9375rem] text-ink">
-                      {request.name}
-                    </span>
-                    {request.phone ? (
-                      <span className="mt-0.5 block text-[0.8125rem] text-ink2">
-                        {displayPhone(request.phone)}
+          {/* Asked, then added by number and waiting for the invitation to be
+              texted and for them to join (20261206110000). */}
+          {[
+            {
+              id: 'requests',
+              heading: 'Asking for an invite',
+              list: requests.filter((r) => r.status !== 'invited'),
+            },
+            {
+              id: 'requests-added',
+              heading: 'On the list, not joined yet',
+              list: requests.filter((r) => r.status === 'invited'),
+            },
+          ].map((group) =>
+            group.list.length > 0 ? (
+              <section key={group.id} id={group.id} className="mb-5">
+                <h2 className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]">
+                  {group.heading}
+                </h2>
+                <ul className="overflow-hidden rounded-[14px] border border-line bg-paper">
+                  {group.list.map((request) => (
+                    <li key={request.id} className="border-line border-b p-3.5 last:border-b-0">
+                      <span className="block font-extrabold font-head text-[0.9375rem] text-ink">
+                        {request.name}
                       </span>
-                    ) : null}
-                    {request.email ? (
-                      <span className="mt-0.5 block break-all text-[0.8125rem] text-ink2">
-                        {request.email}
+                      {request.phone ? (
+                        <span className="mt-0.5 block text-[0.8125rem] text-ink2">
+                          {displayPhone(request.phone)}
+                        </span>
+                      ) : null}
+                      {request.email ? (
+                        <span className="mt-0.5 block break-all text-[0.8125rem] text-ink2">
+                          {request.email}
+                        </span>
+                      ) : null}
+                      <span className="mt-0.5 block text-[0.75rem] text-grey">
+                        {request.organizationName}
+                        {request.status === 'invited'
+                          ? ` · on the invite list${request.addedBy ? `, added by ${request.addedBy}` : ''}`
+                          : request.asked
+                            ? ` · asked ${request.asked}`
+                            : ''}
                       </span>
-                    ) : null}
-                    <span className="mt-0.5 block text-[0.75rem] text-grey">
-                      {request.organizationName}
-                      {request.status === 'invited'
-                        ? ` · on the invite list${request.addedBy ? `, added by ${request.addedBy}` : ''}`
-                        : request.asked
-                          ? ` · asked ${request.asked}`
-                          : ''}
-                    </span>
-                    {request.note ? (
-                      <p className="mt-1.5 whitespace-pre-line text-[0.8125rem] text-ink leading-[1.45]">
-                        {request.note}
-                      </p>
-                    ) : null}
-                    {request.status === 'invited' && request.phone ? (
-                      <TextTheInvitation
-                        request={request}
-                        phone={request.phone}
-                        from={account.status === 'member' ? account.displayName : null}
-                        onSent={() => {
-                          setNotice(null);
-                          markTexted(request);
-                        }}
-                        onCopied={(copied, words) => {
-                          setNotice(
-                            copied
-                              ? `Copied. Paste it into a text to ${displayPhone(request.phone ?? '')}.`
-                              : `This browser would not copy it. Copy it from here: ${words}`,
-                          );
-                        }}
-                      />
-                    ) : null}
-                    {request.status !== 'invited' && isAdmin ? (
-                      <div className="mt-2.5">
-                        <OrganizationCombobox
-                          id={`request-organization-${request.id}`}
-                          label="Inviting for"
-                          labelClassName="block font-bold text-[0.75rem] text-ink"
-                          yours={organizationsFor(request)}
-                          others={everyOrganization}
-                          value={invitingFor[request.id] ?? request.organizationId}
-                          onChange={(id) => {
-                            setInvitingFor((now) => ({ ...now, [request.id]: id }));
+                      {request.note ? (
+                        <p className="mt-1.5 whitespace-pre-line text-[0.8125rem] text-ink leading-[1.45]">
+                          {request.note}
+                        </p>
+                      ) : null}
+                      {request.status === 'invited' && request.phone ? (
+                        <TextTheInvitation
+                          request={request}
+                          phone={request.phone}
+                          from={account.status === 'member' ? account.displayName : null}
+                          onSent={() => {
+                            setNotice(null);
+                            markTexted(request);
                           }}
-                          className="mt-1.5 w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 text-[0.9375rem] text-ink outline-none focus:border-emphasis"
+                          onCopied={(copied, words) => {
+                            setNotice(
+                              copied
+                                ? `Copied. Paste it into a text to ${displayPhone(request.phone ?? '')}.`
+                                : `This browser would not copy it. Copy it from here: ${words}`,
+                            );
+                          }}
                         />
-                      </div>
-                    ) : null}
-                    {request.status !== 'invited' ? (
-                      <div className="mt-2.5 flex gap-2">
-                        <button
-                          type="button"
-                          disabled={busyId !== null || left === 0}
-                          onClick={() => {
-                            sendRequested(request);
-                          }}
-                          className="min-h-[40px] flex-1 rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white disabled:opacity-40"
-                        >
-                          {busyId === request.id
-                            ? 'Sending…'
-                            : request.phone && !request.email
-                              ? 'Add to the list'
-                              : 'Send invite'}
-                        </button>
-                        <button
-                          type="button"
-                          disabled={busyId !== null}
-                          onClick={() => {
-                            act(request.id, () => answerInviteRequest(request.id, 'dismissed'));
-                          }}
-                          className="min-h-[40px] flex-none rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-ink2 disabled:opacity-40"
-                        >
-                          Dismiss
-                        </button>
-                      </div>
-                    ) : null}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ) : null}
+                      ) : null}
+                      {request.status !== 'invited' && isAdmin ? (
+                        <div className="mt-2.5">
+                          <OrganizationCombobox
+                            id={`request-organization-${request.id}`}
+                            label="Inviting for"
+                            labelClassName="block font-bold text-[0.75rem] text-ink"
+                            yours={organizationsFor(request)}
+                            others={everyOrganization}
+                            value={invitingFor[request.id] ?? request.organizationId}
+                            onChange={(id) => {
+                              setInvitingFor((now) => ({ ...now, [request.id]: id }));
+                            }}
+                            className="mt-1.5 w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 text-[0.9375rem] text-ink outline-none focus:border-emphasis"
+                          />
+                        </div>
+                      ) : null}
+                      {request.status !== 'invited' ? (
+                        <div className="mt-2.5 flex gap-2">
+                          <button
+                            type="button"
+                            disabled={busyId !== null || left === 0}
+                            onClick={() => {
+                              sendRequested(request);
+                            }}
+                            className="min-h-[40px] flex-1 rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white disabled:opacity-40"
+                          >
+                            {busyId === request.id
+                              ? 'Sending…'
+                              : request.phone && !request.email
+                                ? 'Add to the list'
+                                : 'Send invite'}
+                          </button>
+                          <button
+                            type="button"
+                            disabled={busyId !== null}
+                            onClick={() => {
+                              act(request.id, () => answerInviteRequest(request.id, 'dismissed'));
+                            }}
+                            className="min-h-[40px] flex-none rounded-full bg-tint px-3.5 font-bold font-head text-[0.8125rem] text-ink2 disabled:opacity-40"
+                          >
+                            Dismiss
+                          </button>
+                        </div>
+                      ) : null}
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ) : null,
+          )}
 
           {/* Stated before the form, not after a refusal. */}
           <div className="rounded-[14px] border border-line bg-paper p-3.5">
