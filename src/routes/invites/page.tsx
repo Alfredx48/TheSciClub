@@ -11,11 +11,13 @@ import { useInvitePermissions } from '@/lib/invite-permissions';
 import {
   answerInviteRequest,
   fetchMyInviteRequests,
+  inviteFromRequest,
   type ReceivedInviteRequest,
 } from '@/lib/invite-requests';
 import { useMemberOrganizations } from '@/lib/organization-members';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
+import { addedButNotSent, sendInvite } from '@/lib/send-invite';
 import { InviteSheet } from '@/routes/admin/invite-sheet';
 import {
   canWithdraw,
@@ -285,19 +287,57 @@ export default function InvitesPage() {
     });
   }
 
+  /**
+   * Asked with a number (20261206100000): the invite is made out to the number
+   * and any email in one go, then the email, if any, sends the link. Nothing
+   * is texted; the request form told them to sign in by text again.
+   */
+  function sendRequestedByNumber(request: ReceivedInviteRequest, phone: string) {
+    act(request.id, async () => {
+      const made = await inviteFromRequest(
+        request.id,
+        invitingFor[request.id] ?? request.organizationId,
+      );
+      if (!made.ok && made.duplicate && request.email) {
+        return offerResend(request.email, request.id);
+      }
+      if (!made.ok && made.duplicate) {
+        return { ok: false, error: `${displayPhone(phone)} is already on the list.` };
+      }
+      if (!made.ok) return made;
+      const onList = `${request.name}’s number, ${displayPhone(phone)}, is on the list. They join by signing in with a text code.`;
+      if (!made.value.email) {
+        setNotice(`${onList} No text or email goes to them, so let them know.`);
+        return made;
+      }
+      const sent = await sendInvite(made.value.id);
+      setNotice(
+        sent.ok
+          ? `${onList} The link is also on its way to ${made.value.email}.`
+          : addedButNotSent(sent.error),
+      );
+      return { ok: true };
+    });
+  }
+
   function sendRequested(request: ReceivedInviteRequest) {
+    if (request.phone) {
+      sendRequestedByNumber(request, request.phone);
+      return;
+    }
+    const email = request.email ?? '';
     act(request.id, async () => {
       const result = await createMyInvite({
-        email: request.email,
+        email,
         note: `${request.name} (asked for an invite)`,
         name: request.name,
         ...(permissions.unlimited ? { unlimited: true } : {}),
         organizationId: invitingFor[request.id] ?? request.organizationId,
       });
-      if (result.duplicate) return offerResend(request.email, request.id);
+      if (result.duplicate) return offerResend(email, request.id);
       if (!result.ok) return result;
       const answered = await answerInviteRequest(request.id, 'invited');
-      setNotice(result.sendError ?? `The link is on its way to ${request.email}.`);
+      setNotice(result.sendError ?? `The link is on its way to ${email}.`);
       return answered;
     });
   }
@@ -374,9 +414,16 @@ export default function InvitesPage() {
                     <span className="block font-extrabold font-head text-[0.9375rem] text-ink">
                       {request.name}
                     </span>
-                    <span className="mt-0.5 block break-all text-[0.8125rem] text-ink2">
-                      {request.email}
-                    </span>
+                    {request.phone ? (
+                      <span className="mt-0.5 block text-[0.8125rem] text-ink2">
+                        {displayPhone(request.phone)}
+                      </span>
+                    ) : null}
+                    {request.email ? (
+                      <span className="mt-0.5 block break-all text-[0.8125rem] text-ink2">
+                        {request.email}
+                      </span>
+                    ) : null}
                     <span className="mt-0.5 block text-[0.75rem] text-grey">
                       {request.organizationName}
                       {request.asked ? ` · asked ${request.asked}` : ''}
@@ -411,7 +458,11 @@ export default function InvitesPage() {
                         }}
                         className="min-h-[40px] flex-1 rounded-full bg-action px-3.5 font-bold font-head text-[0.8125rem] text-white disabled:opacity-40"
                       >
-                        {busyId === request.id ? 'Sending…' : 'Send invite'}
+                        {busyId === request.id
+                          ? 'Sending…'
+                          : request.phone && !request.email
+                            ? 'Add to the list'
+                            : 'Send invite'}
                       </button>
                       <button
                         type="button"
