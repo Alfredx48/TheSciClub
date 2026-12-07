@@ -25,7 +25,6 @@ import {
 } from '@/lib/chat/attachments';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { memberDraftKey } from '@/lib/chat/drafts';
-import { useThreadRoster } from '@/lib/chat/groups';
 import { acknowledgeImportant, markImportant, useThreadImportant } from '@/lib/chat/important';
 import { useReactions } from '@/lib/chat/reactions';
 import { readReceipt, useThreadReadReceipts } from '@/lib/chat/read-receipts';
@@ -100,6 +99,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     loadEarlier,
     reveal,
     reload,
+    catchUp,
     changed,
     send,
     edit,
@@ -135,11 +135,13 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   const shared = useSharedPosts(sharedMessageIds);
 
   // Live: a changed row fetches just that message (a removal arrives as an
-  // UPDATE); a reconnect reads the newest page again. Either marks it read.
+  // UPDATE); first subscribe catches up only on messages newer than the newest
+  // shown; reconnects and page returns read the newest page again.
   useRealtimeRows({
     table: 'chat_messages',
     filter: threadId ? `thread_id=eq.${threadId}` : undefined,
     onChange: reload,
+    onFirstSubscribe: catchUp ?? reload,
     onRow: changed,
     enabled: Boolean(threadId),
   });
@@ -192,10 +194,10 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     (m) => m.id === editingId && m.removedAt === null && !m.pending && !m.notice,
   );
 
-  // Who an "@" can suggest here: the conversation's own members (the owner,
-  // 2026-10-29).
-  const roster = useThreadRoster(threadId);
-  const mentionScope = useMemo(() => ({ among: roster.memberIds }), [roster.memberIds]);
+  // Who an "@" can suggest here and whose typing shows: derived from the
+  // read-receipts roster of chat_thread_members so the table is read once.
+  const memberIds = useMemo(() => (reads ? [...reads.keys()] : []), [reads]);
+  const mentionScope = useMemo(() => ({ among: memberIds }), [memberIds]);
 
   // Who else is writing now (lib/chat/typing.ts). Nobody to write to in a pair
   // whose other half has left. Only the roster, and nobody this member blocked:
@@ -205,7 +207,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     account.userId,
   );
   const typers = typing.typing.filter(
-    (id) => roster.memberIds.includes(id) && !blocks.ids.has(id) && !blockedHere.has(id),
+    (id) => memberIds.includes(id) && !blocks.ids.has(id) && !blockedHere.has(id),
   );
 
   const authors = useChatAuthors([

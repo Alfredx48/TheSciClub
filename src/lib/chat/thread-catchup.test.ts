@@ -1,0 +1,167 @@
+import { act, renderHook, waitFor } from '@testing-library/react';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterFilter, useThreadMessages } from '@/lib/chat/threads';
+
+/**
+ * First-subscribe catch-up for a conversation: reads only messages strictly
+ * newer than the newest message already shown, skips re-reading chat_my_threads
+ * when nothing arrived, and still shows a message sent in the gap between the
+ * initial read and the live subscription opening.
+ */
+
+interface MessageFixture {
+  id: string;
+  thread_id: string;
+  author_id: string;
+  body: string;
+  attachments: string[];
+  created_at: string;
+  removed_at: string | null;
+  removed_by_admin: boolean;
+  edited_at: string | null;
+  notice: string | null;
+  reply_to: string | null;
+  link_preview: null;
+  shared_post_id: null;
+}
+
+const msg = (id: string, createdAt: string, body: string): MessageFixture => ({
+  id,
+  thread_id: 'th-1',
+  author_id: 'jan',
+  body,
+  attachments: [],
+  created_at: createdAt,
+  removed_at: null,
+  removed_by_admin: false,
+  edited_at: null,
+  notice: null,
+  reply_to: null,
+  link_preview: null,
+  shared_post_id: null,
+});
+
+const db = vi.hoisted(() => ({
+  myThreadsCalls: 0,
+  marked: [] as string[],
+  orFilters: [] as (string | null)[],
+  messages: [] as MessageFixture[],
+}));
+
+vi.mock('@/lib/account', () => ({
+  useAccount: () => ({ status: 'member', userId: 'me', isAdmin: false, displayName: 'Alex' }),
+}));
+
+vi.mock('@/lib/supabase', () => ({
+  getSupabase: () => ({
+    rpc: (name: string, args?: Record<string, unknown>) => {
+      if (name === 'chat_my_threads') {
+        db.myThreadsCalls += 1;
+        return {
+          abortSignal: () =>
+            Promise.resolve({
+              data: [
+                {
+                  id: 'th-1',
+                  kind: 'direct',
+                  name: null,
+                  event_id: null,
+                  created_at: '2026-12-07T00:00:00Z',
+                  last_message_at: '2026-12-07T00:01:00Z',
+                  member_count: 2,
+                  other_member_id: 'jan',
+                  last_body: 'First',
+                  last_author_id: 'jan',
+                  last_at: '2026-12-07T00:01:00Z',
+                  last_removed: false,
+                  unread: false,
+                  photo_path: null,
+                },
+              ],
+              error: null,
+            }),
+        };
+      }
+      if (name === 'chat_mark_thread_read_through') {
+        if (typeof args?.message === 'string') db.marked.push(args.message);
+        return Promise.resolve({ data: null, error: null });
+      }
+      return { abortSignal: () => Promise.resolve({ data: null, error: null }) };
+    },
+    from: (table: string) => {
+      let orClause: string | null = null;
+      let descending = false;
+      const query = {
+        select: () => query,
+        eq: () => query,
+        abortSignal: () => query,
+        or: (clause: string) => {
+          orClause = clause;
+          return query;
+        },
+        order: (_col: string, opts?: { ascending?: boolean }) => {
+          if (opts?.ascending === false) descending = true;
+          return query;
+        },
+        range: () => {
+          if (table !== 'chat_messages') return Promise.resolve({ data: [], error: null });
+          db.orFilters.push(orClause);
+          let rows = [...db.messages];
+          if (orClause) {
+            const match = /created_at\.gt\."([^"]+)"/.exec(orClause);
+            const after = match?.[1] ?? '';
+            rows = rows.filter((m) => m.created_at > after);
+          }
+          rows.sort((a, b) =>
+            descending
+              ? b.created_at.localeCompare(a.created_at)
+              : a.created_at.localeCompare(b.created_at),
+          );
+          return Promise.resolve({ data: rows, error: null });
+        },
+      };
+      return query;
+    },
+  }),
+}));
+
+beforeEach(() => {
+  db.myThreadsCalls = 0;
+  db.marked = [];
+  db.orFilters = [];
+  db.messages = [msg('m1', '2026-12-07T00:01:00Z', 'First')];
+});
+
+describe('conversation first-subscribe catchUp', () => {
+  it('shows a message sent in the gap without re-reading chat_my_threads', async () => {
+    const { result } = renderHook(() => useThreadMessages('th-1'));
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
+    expect(result.current.messages.map((m) => m.body)).toEqual(['First']);
+    expect(db.myThreadsCalls).toBe(1);
+
+    // Nothing arrived before first subscribe: catchUp queries only newer messages
+    // and skips chat_my_threads.
+    act(() => {
+      result.current.catchUp?.();
+    });
+    await waitFor(() => {
+      expect(db.orFilters).toHaveLength(2);
+    });
+    expect(db.orFilters[1]).toBe(afterFilter({ id: 'm1', createdAt: '2026-12-07T00:01:00Z' }));
+    expect(db.myThreadsCalls).toBe(1);
+
+    // A message arrives in the gap before subscribe completes: catchUp appends it
+    // and marks it read, still without re-reading chat_my_threads.
+    db.messages.push(msg('m2', '2026-12-07T00:01:05Z', 'Sent in the gap'));
+    act(() => {
+      result.current.catchUp?.();
+    });
+    await waitFor(() => {
+      expect(result.current.messages.map((m) => m.body)).toEqual(['First', 'Sent in the gap']);
+    });
+    expect(db.myThreadsCalls).toBe(1);
+    expect(db.marked).toContain('m2');
+  });
+});

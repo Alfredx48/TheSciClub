@@ -373,6 +373,12 @@ export function beforeFilter(message: Pick<ChatMessage, 'createdAt' | 'id'>): st
   return `created_at.lt.${at},and(created_at.eq.${at},id.lt.${message.id})`;
 }
 
+/** PostgREST's "strictly after this message", in server order. */
+export function afterFilter(message: Pick<ChatMessage, 'createdAt' | 'id'>): string {
+  const at = `"${message.createdAt}"`;
+  return `created_at.gt.${at},and(created_at.eq.${at},id.gt.${message.id})`;
+}
+
 export interface ThreadMessagesState {
   /** The thread itself, or null while loading and when it cannot be read. */
   thread: ChatThread | null;
@@ -391,6 +397,8 @@ export interface ThreadMessagesState {
   /** Load back to one message (a link to it); false if it cannot be found. */
   reveal: (messageId: string) => Promise<boolean>;
   reload: () => void;
+  /** First-subscribe catch-up: read only messages newer than the newest shown. */
+  catchUp?: () => void;
   /** A live change to one row: fetch just that message. */
   changed: (row: Record<string, unknown>) => void;
   /**
@@ -556,6 +564,56 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
   const reload = useCallback(() => {
     void refresh();
   }, [refresh]);
+
+  // First-subscribe catch-up: the initial read ran moments before the socket
+  // subscribed, so ask only for messages strictly newer than the newest shown.
+  // Re-reads chat_my_threads only if a notice arrived, and falls back to full
+  // refresh if the initial read failed or a full page arrived in the gap.
+  const catchUp = useCallback(() => {
+    void (async () => {
+      if (refreshing.current) await refreshing.current;
+      const signal = life.current?.signal;
+      if (!threadId || !signal) return;
+      const aborted = () => signal.aborted;
+      if (aborted()) return;
+      if (!shown.current) {
+        void refresh();
+        return;
+      }
+      const newest = split(now.current.messages).confirmed.at(-1);
+      try {
+        const base = messagesQuery(signal);
+        const { data, error: failure } = (await (newest ? base.or(afterFilter(newest)) : base)
+          .order('created_at')
+          .order('id')
+          .range(0, MESSAGE_PAGE)) as Result<MessageRow[]>;
+        if (aborted()) return;
+        if (failure) {
+          void refresh();
+          return;
+        }
+        const rows = data ?? [];
+        if (rows.length === 0) return;
+        if (rows.length > MESSAGE_PAGE) {
+          void refresh();
+          return;
+        }
+        const arrived = rows.map(toMessage);
+        setLoaded((current) =>
+          arrived.reduce((acc, message) => upsertMessage(acc, message), current),
+        );
+        markThrough(arrived.at(-1)?.id);
+        if (arrived.some((message) => message.notice !== null)) {
+          const threads = await readThread(signal);
+          if (aborted()) return;
+          const found = (threads.data ?? []).find((row) => row.id === threadId);
+          if (found) setThread(toThread(found));
+        }
+      } catch {
+        if (!aborted()) void refresh();
+      }
+    })();
+  }, [threadId, refresh, messagesQuery, markThrough, readThread]);
 
   const changed = useCallback(
     (row: Record<string, unknown>) => {
@@ -777,6 +835,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     loadEarlier,
     reveal,
     reload,
+    catchUp,
     changed,
     send,
     edit,
