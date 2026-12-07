@@ -2,7 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { LoadingCards } from '@/components/loading-cards';
 import { categoriesByGroup, groupSlug, priceRange, useEquipmentIndex } from '@/lib/equipment';
 import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
-import { WikiCard } from '@/routes/wiki/cards';
+import { KIND_ICONS, WikiCard } from '@/routes/wiki/cards';
 
 /**
  * One group of the equipment wiki, such as Handcycles: its kinds, each
@@ -65,7 +65,7 @@ export default function EquipmentGroupPage() {
               key={category.id}
               to={`/chat/wiki/c/${category.id}`}
               name={category.name}
-              description={category.description}
+              icon={KIND_ICONS[category.id]}
               products={shown.filter((product) => product.categoryId === category.id)}
             />
           ))}
