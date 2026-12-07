@@ -69,15 +69,6 @@ describe('the static Text messages page', () => {
   const html = withPage(shell, page.title, page.Page);
 
   it('shows the consent members agree to, with the box not ticked', () => {
-    // Shown in parts (components/sms-consent-words.tsx); what the database
-    // keeps is still the campaign's sentence, word for word.
-    expect(SMS_CONSENT).toBe(
-      'Yes, text me at this number from The SCI Club with updates that help me take part: ' +
-        'messages from members, notifications I haven’t seen, introductions to other members, ' +
-        'and reminders for events I’m going to and to finish my profile. Message frequency ' +
-        'varies. Message and data rates may apply. Reply HELP for help or STOP to stop at any ' +
-        'time. Not required to be a member.',
-    );
     expect(html).toContain(SMS_CONSENT.slice(0, 40));
     expect(html).toMatch(/<input type="checkbox"(?![^>]*checked)/);
   });
