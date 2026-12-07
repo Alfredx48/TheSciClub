@@ -1,8 +1,9 @@
 import { useId, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { SmsConsentWords } from '@/components/sms-consent-words';
 import { displayPhone, useOwnPhone } from '@/lib/event-phone';
 import { formatPhoneInput } from '@/lib/phone';
-import { SMS_CONSENT, smsNumber, useSmsConsent } from '@/lib/sms-consent';
+import { smsNumber, useSmsConsent } from '@/lib/sms-consent';
 import { SignInCard } from '@/routes/me/sign-in-card';
 
 /**
@@ -61,17 +62,21 @@ export function SmsOptInForm({
           }}
           className="mt-1 h-5 w-5 flex-none accent-[var(--color-action)]"
         />
-        <span className="text-[0.8125rem] text-ink2 leading-[1.5]">
-          {SMS_CONSENT} See the{' '}
-          <Link to="/terms#text-messages" className="font-semibold text-emphasis underline">
-            Terms
-          </Link>{' '}
-          and{' '}
-          <Link to="/privacy#text-messages" className="font-semibold text-emphasis underline">
-            Privacy Policy
-          </Link>
-          .
-        </span>
+        <SmsConsentWords
+          links={
+            <>
+              See the{' '}
+              <Link to="/terms#text-messages" className="font-semibold text-emphasis underline">
+                Terms
+              </Link>{' '}
+              and{' '}
+              <Link to="/privacy#text-messages" className="font-semibold text-emphasis underline">
+                Privacy Policy
+              </Link>
+              .
+            </>
+          }
+        />
       </label>
       <button
         type="submit"

@@ -2,6 +2,7 @@ import { Loader2, LocateFixed } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { BIRTHDAY_ORDER, DateFields } from '@/components/date-fields';
 import { GooglePhotoOffer } from '@/components/google-photo-offer';
+import { SmsConsentWords } from '@/components/sms-consent-words';
 import { StateCombobox } from '@/components/state-combobox';
 import { useAnnounce } from '@/lib/announce';
 import { type DateParts, readDate } from '@/lib/date-parts';
@@ -11,7 +12,6 @@ import { useGooglePhoto } from '@/lib/google-photo';
 import { ageFrom, dateLabel, isAdult, MINIMUM_AGE } from '@/lib/injury';
 import { MEMBER_TEXT_MAX } from '@/lib/member-limits';
 import { formatPhoneInput, isCompletePhone } from '@/lib/phone';
-import { SMS_CONSENT } from '@/lib/sms-consent';
 import {
   isValidUsername,
   normalizeUsername,
@@ -45,6 +45,16 @@ interface StepProps {
  * reading the terms would throw away the number and the ticks, and the way
  * back would start again at the welcome screen.
  */
+/** The Terms and Privacy Policy after the texts box's rules, opening in a new tab. */
+function ConsentLinks() {
+  return (
+    <>
+      See the <NewTabLink href="/terms#text-messages">Terms</NewTabLink> and{' '}
+      <NewTabLink href="/privacy#text-messages">Privacy Policy</NewTabLink>.
+    </>
+  );
+}
+
 export function NewTabLink({ href, children }: { href: string; children: React.ReactNode }) {
   return (
     <a
@@ -117,10 +127,7 @@ export function YourEmailStep({
             }}
             className="mt-1 h-5 w-5 flex-none accent-[var(--color-action)]"
           />
-          <span className="text-[0.8125rem] text-ink2 leading-[1.5]">
-            {SMS_CONSENT} See the <NewTabLink href="/terms#text-messages">Terms</NewTabLink> and{' '}
-            <NewTabLink href="/privacy#text-messages">Privacy Policy</NewTabLink>.
-          </span>
+          <SmsConsentWords links={<ConsentLinks />} />
         </label>
       </div>
       <Divider>or</Divider>
@@ -352,10 +359,7 @@ export function PhoneForEventsStep({ data, set }: StepProps) {
             }}
             className="mt-1 h-5 w-5 flex-none accent-[var(--color-action)]"
           />
-          <span className="text-[0.8125rem] text-ink2 leading-[1.5]">
-            {SMS_CONSENT} See the <NewTabLink href="/terms#text-messages">Terms</NewTabLink> and{' '}
-            <NewTabLink href="/privacy#text-messages">Privacy Policy</NewTabLink>.
-          </span>
+          <SmsConsentWords links={<ConsentLinks />} />
         </label>
         {data.smsConsent && !isCompletePhone(data.phone) ? (
           <p className="mt-2 text-[0.78125rem] text-grey leading-[1.5]">
