@@ -160,9 +160,6 @@ export function useOwnAccount({
   // A good answer is in hand, so a failed refresh need not replace it.
   const known = useRef(false);
   const [attempt, setAttempt] = useState(0);
-  // When this screen was asked for: the door's read must be no older.
-  const [opened, setOpened] = useState(() => ({ refresh, at: Date.now() }));
-  if (opened.refresh !== refresh) setOpened({ refresh, at: Date.now() });
 
   const retry = useCallback(() => {
     ownRowChanged();
@@ -196,8 +193,9 @@ export function useOwnAccount({
     };
 
     let revision = attempt;
-    // This run's screen: a row read before it is not enough for the door.
-    let since = opened.at;
+    // Reuse a row read within OWN_ROW_FRESH_MS across route changes; require
+    // a fresh read after an auth change or returning to the foreground.
+    let since: number | undefined;
     // Whose membership this run has read or is reading.
     let reading: string | null | undefined;
     // getSession waits for the client to restore its session, and answers
@@ -223,21 +221,23 @@ export function useOwnAccount({
         return;
       }
       try {
-        // The shared row (lib/own-row.ts), but only one read since this
-        // screen opened: a pause still shows on the next screen.
+        // The shared row (lib/own-row.ts), reused within OWN_ROW_FRESH_MS across
+        // route changes and re-read after writes, expiry, or returning to the
+        // foreground.
         // Opening on Home, index.html may have asked for both already, while
         // the script downloaded (lib/early-start.ts); what did not come is read here.
         const early = refresh === '/home' && !known.current ? takeEarlyStart(userId) : undefined;
+        const readOpts = since === undefined ? undefined : { since };
         const membership: Promise<SharedRow> = early
           ? seedOwnRow(early.member, early.at).then(
               (seeded) =>
                 seeded ??
                 early.member.then(
                   (row): SharedRow => ({ row, error: null }),
-                  () => readOwnRow(GUARD_COLUMNS, { since }),
+                  () => readOwnRow(GUARD_COLUMNS, readOpts),
                 ),
             )
-          : readOwnRow(GUARD_COLUMNS, { since });
+          : readOwnRow(GUARD_COLUMNS, readOpts);
         // First Home only. The feed obeys RLS and the shell still waits for membership.
         let initialHomeFeed: Promise<unknown[] | null> | undefined;
         if (refresh === '/home' && !known.current && session?.access_token) {
@@ -347,12 +347,26 @@ export function useOwnAccount({
       void resolve(session);
     });
 
+    const onVisibility = () => {
+      if (document.visibilityState !== 'visible' || aborted() || !answered) return;
+      ownRowChanged();
+      since = Date.now();
+      void supabase.auth
+        .getSession()
+        .then(({ data, error }) => {
+          if (!error && !aborted()) void resolve(data.session);
+        })
+        .catch(() => undefined);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
     return () => {
       controller.abort();
       earlyFeed?.abort();
       sub.subscription.unsubscribe();
+      document.removeEventListener('visibilitychange', onVisibility);
     };
-  }, [attempt, enabled, opened, refresh]);
+  }, [attempt, enabled, refresh]);
 
   return useMemo(() => ({ ...account, retry }), [account, retry]);
 }

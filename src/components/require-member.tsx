@@ -32,9 +32,9 @@ import { LockedPost } from '@/routes/chat/locked-post';
 export function RequireMember({ children }: { children: React.ReactNode }) {
   const location = useLocation();
   const navigate = useNavigate();
-  // The one read for everything inside (AccountProvider), again on each
-  // screen so a change to the member's own row is never more than a screen
-  // old.
+  // The one read for everything inside (AccountProvider), checked on each
+  // screen while reusing a row kept within OWN_ROW_FRESH_MS (re-read after a
+  // write, once stale, or on returning to the foreground).
   const account = useOwnAccount({ refresh: location.pathname });
   const { status } = account;
 
