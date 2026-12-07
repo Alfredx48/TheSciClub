@@ -109,8 +109,8 @@ function renderTab() {
   };
 }
 
-/** Kept five minutes by their own cache, not by the tab. */
-const ELSEWHERE = new Set(['tags', 'data_feeds']);
+/** Kept by their own module cache (2 or 5 minutes), not by the tab. */
+const ELSEWHERE = new Set(['tags', 'data_feeds', 'chat_rooms', 'event_rsvps']);
 
 async function readsAgain(tab: ReturnType<typeof renderTab>, first: string[]) {
   await tab.showAgain();

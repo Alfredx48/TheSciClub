@@ -217,24 +217,25 @@ export default function EventsPage() {
     ...(dateRange ?? {}),
     ...(beenTo === undefined ? {} : { ids: beenTo }),
   });
-  // Every coming date the member is going to, read by itself (the owner,
-  // 2026-11-18: "I am not seeing events I am going to by default"). Read with
-  // the calendar, one more than 30 days off or 50 miles away was not there to
-  // put on top: only a search, which lifts both, found it.
+  // Every coming date the member is going to that isn't already in the
+  // date-range read (the owner, 2026-11-18: "I am not seeing events I am going
+  // to by default"). Wait for the date-range read before asking so events
+  // already returned are never fetched a second time.
+  const loadedIds = useMemo(() => new Set(events.map((event) => event.id)), [events]);
   const goingIds = useMemo(
     () =>
       segment !== 'upcoming'
         ? []
-        : viewer.loading
+        : loading || viewer.loading
           ? null
           : [...viewer.rsvps]
               .filter(([eventId, answer]) => {
-                if (answer !== 'going') return false;
+                if (answer !== 'going' || loadedIds.has(eventId)) return false;
                 const when = viewer.whens.get(eventId);
                 return when === undefined || !isEventOver(when);
               })
               .map(([eventId]) => eventId),
-    [segment, viewer.loading, viewer.rsvps, viewer.whens],
+    [segment, loading, viewer.loading, viewer.rsvps, viewer.whens, loadedIds],
   );
   const goingRead = useEvents({ ids: goingIds });
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -357,13 +358,13 @@ export default function EventsPage() {
   // Its own dates, wherever and whenever they are: a filter narrows the rest.
   const goingFirst = useMemo(() => {
     if (segment !== 'upcoming') return null;
-    // The calendar's own too, so a date answered just now stays up while
-    // the read of them all lands.
+    // Include both the date-range read (even events filtered out by distance or
+    // tags) and any extra going events fetched outside that date window.
     const byId = new Map(
-      [...(searching ? searched(goingRead.events) : goingRead.events), ...visible].map((event) => [
-        event.id,
-        event,
-      ]),
+      [
+        ...(searching ? searched(goingRead.events) : goingRead.events),
+        ...(searching ? searched(events) : events),
+      ].map((event) => [event.id, event]),
     );
     const going = [...byId.values()]
       .filter((event) => viewer.rsvps.get(event.id) === 'going' && !isPastEvent(event))
@@ -374,7 +375,7 @@ export default function EventsPage() {
       going: going.map((event) => ({ lead: event, rest: [], seriesId: event.seriesId })),
       rest: groupBySeries(visible.filter((event) => !ids.has(event.id))),
     };
-  }, [visible, segment, viewer.rsvps, goingRead.events, searching, searched]);
+  }, [events, visible, segment, viewer.rsvps, goingRead.events, searching, searched]);
 
   // Which series are open, by series id. Reset when the segment or the window
   // changes: an expansion is about the list in front of you, and leaving it
