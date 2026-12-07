@@ -114,10 +114,16 @@ describe('the reads index.html starts', () => {
     const partial = await seedOwnRow(Promise.resolve({ id: 'u1', status: 'active' }));
     expect(partial).toBeUndefined();
 
-    // Non-Home paths do not start early reads.
+    // Any other path starts the member read only, not home_feed (a link or a
+    // notification opens a conversation or an event cold).
     urls.length = 0;
-    window.history.replaceState(null, '', '/peers');
+    window.__clubEarly = undefined;
+    window.history.replaceState(null, '', '/events/e1');
     runEarlyScript();
-    expect(urls).toHaveLength(0);
+    expect(urls).toHaveLength(1);
+    expect(urls[0]).toContain('/rest/v1/members?select=');
+    const other = takeEarlyStart('u1');
+    expect(other?.member).toBeDefined();
+    expect(await other?.feed).toBeNull();
   });
 });

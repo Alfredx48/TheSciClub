@@ -224,9 +224,10 @@ export function useOwnAccount({
         // The shared row (lib/own-row.ts), reused within OWN_ROW_FRESH_MS across
         // route changes and re-read after writes, expiry, or returning to the
         // foreground.
-        // Opening on Home, index.html may have asked for both already, while
-        // the script downloaded (lib/early-start.ts); what did not come is read here.
-        const early = refresh === '/home' && !known.current ? takeEarlyStart(userId) : undefined;
+        // On any cold opening, index.html may have started the member row read
+        // already (and home_feed on / and /home) while the script downloaded
+        // (lib/early-start.ts); what did not come is read here.
+        const early = !known.current ? takeEarlyStart(userId) : undefined;
         const readOpts = since === undefined ? undefined : { since };
         const membership: Promise<SharedRow> = early
           ? seedOwnRow(early.member, early.at).then(
