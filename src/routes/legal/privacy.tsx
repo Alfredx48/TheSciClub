@@ -45,10 +45,6 @@ export default function PrivacyPage() {
             messages from members, notifications you haven’t seen, introductions to other members,
             and reminders for events and to finish your profile. What we text is the same.
           </li>
-          <li>
-            <b>Removed:</b> asking to join an invite-only event, and letting every member see an
-            invite-only or group event to ask to join it. Nothing about either is kept.
-          </li>
         </List>
       </Note>
       <Note title="What changed on November 30, 2026">
@@ -92,20 +88,6 @@ export default function PrivacyPage() {
             administrators see who shared each link, how often, how many times it was opened, and
             which members joined or came back through it. The code lets nobody in (see What
             administrators can see).
-          </li>
-          <li>
-            <b>Added:</b> an organizer can let every member see an invite-only event, or one for
-            chosen group chats, and ask to join it. Members then see its details, never who is
-            invited or going (see Event hosts).
-          </li>
-        </List>
-      </Note>
-      <Note title="What changed on November 27, 2026">
-        <List>
-          <li>
-            <b>Added:</b> a member can ask to join an invite-only event they open. Its organizers
-            see their name and photograph, and approve or decline; only an approval is told to them
-            (see Event hosts).
           </li>
         </List>
       </Note>
