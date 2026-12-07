@@ -39,7 +39,7 @@ export const INTRO_TIPS: readonly IntroTip[] = [
   {
     path: '/events',
     target: 'events-map',
-    text: 'See local events and organizations.',
+    text: 'See local events on a dynamic map.',
   },
   {
     path: '/me',
