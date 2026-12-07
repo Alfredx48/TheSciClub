@@ -271,12 +271,13 @@ async function probePhotos(): Promise<void> {
     probing = false;
   }
 }
-// Another member's photo may have changed: a photo broke, or the page is back.
+// Another member's photo may have changed: a photo broke, or Peers returned.
+let peersPhotoProbes = 0;
 onPhotoBroke(() => {
   void probePhotos();
 });
 onFacesStale(() => {
-  void probePhotos();
+  if (peersPhotoProbes > 0) void probePhotos();
 });
 
 /** A deck's read serves a picker too; not the other way round. */
@@ -346,7 +347,10 @@ const LOADING: MembersState = { members: [], loading: true, error: null, signedO
  * opened within a minute of the last read draws it as it is; later, it draws
  * it and reads again behind it.
  */
-export function useBrowseMembers(use: DirectoryUse = 'deck'): MembersState {
+export function useBrowseMembers(
+  use: DirectoryUse = 'deck',
+  { probeOnReturn = false }: { probeOnReturn?: boolean } = {},
+): MembersState {
   const knownUser = useContext(AccountContext)?.userId ?? null;
   const tabVersion = useTabReadVersion();
   const readTabVersion = useRef(0);
@@ -368,13 +372,15 @@ export function useBrowseMembers(use: DirectoryUse = 'deck'): MembersState {
     };
     directoryWatchers.add(watcher);
     directoryRedrawers.add(redraw);
-    const release = holdFacesFresh();
+    if (probeOnReturn) peersPhotoProbes += 1;
+    const release = probeOnReturn ? holdFacesFresh() : null;
     return () => {
       directoryWatchers.delete(watcher);
       directoryRedrawers.delete(redraw);
-      release();
+      if (probeOnReturn) peersPhotoProbes -= 1;
+      release?.();
     };
-  }, [use]);
+  }, [use, probeOnReturn]);
 
   useEffect(() => {
     let cancelled = false;

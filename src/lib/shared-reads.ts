@@ -86,7 +86,7 @@ export function photoBroke(now = Date.now()): void {
 
 const faceListeners = new Set<() => void>();
 /** A page shown again looks for changed photos at most this often. No timer. */
-export const FACES_FRESH_MS = 60_000;
+export const FACES_FRESH_MS = 30 * 60_000;
 let faceHolders = 0;
 let lastFacesLook: number | null = null;
 
