@@ -613,6 +613,17 @@ describe("an administrator's QR code", () => {
     expect(window.localStorage.getItem('sciclub.qrCode')).toBe('abc123');
   });
 
+  // The owner, 2026-12-06: a member scanning the event's code bounced between
+  // Home and a blank /join, because tidying the address navigated back.
+  it('takes a signed-in member to Home and keeps them there', async () => {
+    calls.status = 'member';
+    calls.qrDetails = { ...ALFRED, joining_open: true, contact_email: null };
+    renderJoin('/join?from=abc123');
+    expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(screen.getByRole('heading', { name: 'Home' })).toBeInTheDocument();
+  });
+
   // 20261028960000: an org admin's code lets them in while it is live.
   it("says an org admin's code invites them, even while joining is closed", async () => {
     calls.qrDetails = {
