@@ -6,7 +6,7 @@ import { useKeptRead } from '@/lib/kept-reads';
 import { PHOTOS_BUCKET } from '@/lib/photos';
 import { noteSent } from '@/lib/push/notifications';
 import { readInBatches, readPages } from '@/lib/read-pages';
-import { calendarChanged, onForgetSharedReads } from '@/lib/shared-reads';
+import { calendarChanged, onForgetSharedReads, rsvpChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import { earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 import type {
@@ -294,6 +294,65 @@ export interface EventQuery {
    * in the club to keep the few the member went to (2026-10-14).
    */
   ids?: readonly string[] | null;
+}
+
+/**
+ * Read a set of events by id in one batched `visible_events` query (falling back
+ * to `events` on an older database), sharing the cached tag taxonomy and feed
+ * timezones. Used by ClubLinkCard batching so multiple cards on screen make one
+ * request instead of one per card.
+ */
+export async function fetchEventsByIds(ids: readonly string[]): Promise<ClubEvent[]> {
+  if (ids.length === 0) return [];
+  const supabase = getSupabase();
+  const taxonomyRead = shared<TagRow>('tags', () =>
+    readPages<TagRow>((first, last) =>
+      supabase.from('tags').select('id, slug, name, parent_id').order('id').range(first, last),
+    ),
+  );
+  const feedsRead = shared<{ id: string; timezone: string }>('data_feeds', () =>
+    readPages<{ id: string; timezone: string }>((first, last) =>
+      supabase.from('data_feeds').select('id, timezone').order('id').range(first, last),
+    ),
+  );
+  const readFrom = (source: 'visible_events' | 'events', batch: string[]) =>
+    readPages<EventRow>((first, last) => {
+      const query = (source === 'events' ? supabase.from('events') : supabase.rpc('visible_events'))
+        .select(`${LIST_COLUMNS}, ${EMBEDDED}`)
+        .in('id', batch)
+        .order('start_time')
+        .order('id');
+      return query.range(first, last) as PromiseLike<{
+        data: EventRow[] | null;
+        error: Failure | null;
+      }>;
+    });
+  const readBatch = async (batch: string[]) => {
+    const seen = await readFrom('visible_events', batch);
+    return seen.error?.code === 'PGRST202' ? readFrom('events', batch) : seen;
+  };
+  const [events, tags, feeds] = await Promise.all([
+    readInBatches<EventRow>(ids, readBatch),
+    taxonomyRead,
+    feedsRead,
+  ]);
+  if (events.error) throw new Error(describeError(events.error, 'Could not load events.'));
+  const failure = [tags, feeds].find((result) => result.error);
+  if (failure?.error) throw new Error(describeError(failure.error, 'Could not load events.'));
+  const rows = events.data ?? [];
+  return toEvents({
+    events: rows,
+    eventTags: rows.flatMap((row) =>
+      (row.event_tags ?? []).map(({ tag_id }) => ({ event_id: row.id, tag_id })),
+    ),
+    taxonomy: buildTaxonomy(tags.data ?? []),
+    counts: rows.flatMap((row) =>
+      (row.event_rsvp_counts ?? []).map((count) => ({ event_id: row.id, ...count })),
+    ),
+    timezones: new Map(
+      ((feeds.data ?? []) as { id: string; timezone: string }[]).map((f) => [f.id, f.timezone]),
+    ),
+  });
 }
 
 export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}): EventsState {
@@ -624,7 +683,9 @@ export async function setRsvp(
         .delete()
         .eq('event_id', eventId)
         .eq('member_id', memberId);
-      return error ? { ok: false, error: describeError(error, RSVP_REFUSAL) } : { ok: true };
+      if (error) return { ok: false, error: describeError(error, RSVP_REFUSAL) };
+      rsvpChanged();
+      return { ok: true };
     }
     const { error } = await supabase
       .from('event_rsvps')
@@ -633,6 +694,7 @@ export async function setRsvp(
         { onConflict: 'event_id,member_id' },
       );
     if (error) return { ok: false, error: describeError(error, RSVP_REFUSAL) };
+    rsvpChanged();
     // Going: "Get a reminder before it starts?" (AskAfterSending).
     if (status === 'going') {
       noteSent('going');
