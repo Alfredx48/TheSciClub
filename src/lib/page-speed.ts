@@ -43,6 +43,7 @@ const SCREENS = [
   '/chat/wiki/:id/edit',
   '/chat/wiki/:id/history',
   '/delete-account',
+  '/child-safety',
   '/e/:id',
   '/e/:id/register',
   '/events',

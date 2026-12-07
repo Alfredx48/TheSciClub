@@ -1,5 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MemoryRouter } from 'react-router-dom';
+import ChildSafetyPage from '@/routes/legal/child-safety';
 import DeleteAccountPage from '@/routes/legal/delete-account';
 import PrivacyPage from '@/routes/legal/privacy';
 import TermsPage from '@/routes/legal/terms';
@@ -50,6 +51,13 @@ export const STATIC_PAGES = [
     file: 'delete-account.html',
     title: 'Deleting your account',
     Page: DeleteAccountPage,
+    indexed: true,
+  },
+  // Google Play's child safety standards form links it.
+  {
+    file: 'child-safety.html',
+    title: 'Child safety standards',
+    Page: ChildSafetyPage,
     indexed: true,
   },
   // The Twilio campaign's opt-in proof: its reviewers' check reads the HTML.
