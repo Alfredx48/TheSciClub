@@ -1,13 +1,13 @@
 import type { Session } from '@supabase/supabase-js';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useParams, useSearchParams } from 'react-router-dom';
-import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
+import { type PageTab, PageTabs, TabPanel } from '@/components/page-tabs';
 import { CanChange } from '@/routes/admin/can-change';
 import { InviteTrackingSection } from '@/routes/admin/invite-tracking-section';
 import { renewalsDue, useRenewals } from '@/routes/admin/renewals';
 import { todayIso, useAppleHealth } from '@/routes/admin/sign-in-health';
 import { SignInSection } from '@/routes/admin/sign-in-section';
-import { StatsSection } from '@/routes/admin/stats-section';
+import { STATS_TABS, type StatsPart, StatsSection } from '@/routes/admin/stats-section';
 import { AppFeedbackSection } from './app-feedback';
 import { AppSpeed } from './app-speed';
 import { Bugs } from './bugs';
@@ -445,7 +445,10 @@ const VIEWS: readonly View[] = [
  * every link made before keeps working and opens its area too.
  *
  * Stats came out of Members into an area of its own, first, with App speed first in it (the
- * owner, 2026-12-05: "pull out stats from under members and promote it to the top").
+ * owner, 2026-12-05: "pull out stats from under members and promote it to the top"). Its parts
+ * (Overview, Signing in, Devices and the rest) are tabs of the area itself, beside App speed,
+ * not a row of their own under a "Usage" tab (the owner, 2026-12-06: "pop up all the tabs under
+ * stats->usage to just the stats tab"). The address is as it was, ?view=stats&part=devices.
  */
 type Area = 'stats' | 'health' | 'members' | 'building';
 const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
@@ -461,8 +464,8 @@ const areaOf = (view: View): Area =>
 const PARTS: readonly { value: View; label: string }[] = [
   // Three charts per section from the request logs (the owner, 2026-12-05).
   { value: 'app-speed', label: 'App speed' },
-  // How the club is used: Overview, Signing in, Devices, Page speed and the rest.
-  { value: 'stats', label: 'Usage' },
+  // How the club is used: each of its parts is a tab here (STATS_TABS), in place of this one.
+  { value: 'stats', label: 'Stats' },
   { value: 'health', label: 'Overview' },
   { value: 'crashes', label: 'Crashes & errors' },
   // Each night's load test, for a reader who is not an engineer (the owner, 2026-12-03).
@@ -482,9 +485,43 @@ const PARTS: readonly { value: View; label: string }[] = [
   { value: 'discussion', label: 'Discussion' },
 ];
 
+/** A tab in an area's row: a part of the site, or one part of Stats. */
+type Tab = Exclude<View, 'stats'> | `stats:${StatsPart}`;
+const tabOf = (view: View, part: StatsPart): Tab => (view === 'stats' ? `stats:${part}` : view);
+
+/**
+ * Which part is open, and which part of Stats, both kept in the address (?view=, ?part=) and
+ * changed in one step: two changes to the address at once would lose one. Read from the address
+ * once, then held here, as useTabParam does.
+ */
+function useWhere() {
+  const [params, setParams] = useSearchParams();
+  const [where, setWhere] = useState<{ view: View; part: StatsPart }>(() => ({
+    view: VIEWS.find((value) => value === params.get('view')) ?? 'app-speed',
+    part: STATS_TABS.find((tab) => tab.value === params.get('part'))?.value ?? 'overview',
+  }));
+  const go = useCallback(
+    (view: View, part?: StatsPart) => {
+      setWhere((was) => ({ view, part: part ?? was.part }));
+      setParams(
+        (current) => {
+          if (view === 'app-speed') current.delete('view');
+          else current.set('view', view);
+          if (part === 'overview') current.delete('part');
+          else if (part) current.set('part', part);
+          return current;
+        },
+        { replace: true },
+      );
+    },
+    [setParams],
+  );
+  return { ...where, go };
+}
+
 /** The site's parts: its own (admin/watch.tsx) and the Stats it shares with the app. */
 function Views({ name }: { name: string | null }) {
-  const [view, setView] = useTabParam(VIEWS, 'app-speed', undefined, 'view');
+  const { view, part, go } = useWhere();
   // Read here, not in the panel, so the tab can say what needs renewing
   // without being opened. Apple switched off counts too.
   const apple = useAppleHealth();
@@ -513,8 +550,8 @@ function Views({ name }: { name: string | null }) {
   // Both rows of tabs stay at the top together, so a part is a tap away however far down the
   // page is. Somebody far down who opens another part starts at its top, under the tabs.
   const above = useRef<HTMLDivElement>(null);
-  const open = (next: View) => {
-    setView(next);
+  const open = (next: View, nextPart?: StatsPart) => {
+    go(next, nextPart);
     const mark = above.current;
     if (mark && mark.getBoundingClientRect().top < 0) mark.scrollIntoView({ block: 'start' });
   };
@@ -528,7 +565,7 @@ function Views({ name }: { name: string | null }) {
             to: name?.trim().split(/\s+/)[0]?.toLowerCase() ?? null,
             by: null,
           });
-          setView('discussion');
+          go('discussion');
         }}
       />
       <div ref={above} aria-hidden="true" />
@@ -559,27 +596,41 @@ function Views({ name }: { name: string | null }) {
             id="admin-site"
             label={`Parts of ${AREAS.find((a) => a.value === area)?.label ?? 'the admin site'}`}
             nested
-            value={view}
-            onChange={open}
-            tabs={PARTS.filter((part) => areaOf(part.value) === area).map((part) => ({
-              ...part,
-              ...(part.value === 'keys'
-                ? { count: toRenew, countLabel: 'to renew' }
-                : part.value === 'discussion'
-                  ? { count: toAnswer, countLabel: 'to answer' }
-                  : {}),
-            }))}
+            value={tabOf(view, part)}
+            onChange={(next: Tab) => {
+              if (next.startsWith('stats:')) open('stats', next.slice(6) as StatsPart);
+              else open(next as View);
+            }}
+            tabs={PARTS.filter((each) => areaOf(each.value) === area).flatMap(
+              (each): PageTab<Tab>[] =>
+                each.value === 'stats'
+                  ? STATS_TABS.map((tab) => ({
+                      value: `stats:${tab.value}` as const,
+                      label: tab.label,
+                    }))
+                  : [
+                      {
+                        value: each.value,
+                        label: each.label,
+                        ...(each.value === 'keys'
+                          ? { count: toRenew, countLabel: 'to renew' }
+                          : each.value === 'discussion'
+                            ? { count: toAnswer, countLabel: 'to answer' }
+                            : {}),
+                      },
+                    ],
+            )}
           />
         </TabPanel>
       </div>
-      <TabPanel id="admin-site" value={view} className="pt-1 pb-6">
+      <TabPanel id="admin-site" value={tabOf(view, part)} className="pt-1 pb-6">
         {view === 'app-speed' ? (
           <AppSpeed />
         ) : view === 'health' ? (
           <Health />
         ) : view === 'stats' ? (
           <div className="pt-3">
-            <StatsSection />
+            <StatsSection part={part} />
           </div>
         ) : view === 'feedback' ? (
           <AppFeedbackSection />

@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Renewal } from '@/routes/admin/renewals';
@@ -37,7 +38,11 @@ vi.mock('./supabase', () => ({
   }),
 }));
 vi.mock('@/routes/admin/stats-section', () => ({
-  StatsSection: () => <p>The club’s stats</p>,
+  StatsSection: ({ part }: { part: string }) => <p>The club’s stats: {part}</p>,
+  STATS_TABS: [
+    { value: 'overview', label: 'Overview' },
+    { value: 'devices', label: 'Devices' },
+  ],
 }));
 // Read on every render for the tab's count; renewals-section.test.tsx tests the list.
 vi.mock('@/routes/admin/renewals', async (importOriginal) => ({
@@ -90,6 +95,26 @@ describe('the admin site', () => {
       });
       expect(screen.queryByText('How fast the app answers')).toBeNull();
     }
+  });
+
+  // The owner, 2026-12-06: the parts of Stats are tabs of the Stats area, not a row of their own
+  // under "Usage". A link made before, naming the part, still opens it.
+  it('has each part of Stats as a tab of the area, and opens the one an old link names', async () => {
+    state.row = { display_name: 'Admin' };
+    state.access = 'change';
+    render(
+      <MemoryRouter initialEntries={['/?view=stats&part=devices']}>
+        <AdminSite />
+      </MemoryRouter>,
+    );
+    expect(await screen.findByRole('tab', { name: 'Devices', selected: true })).toBeInTheDocument();
+    expect(screen.getByText('The club’s stats: devices')).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Usage' })).toBeNull();
+    await userEvent.click(screen.getByRole('tab', { name: 'Overview' }));
+    expect(screen.getByText('The club’s stats: overview')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('tab', { name: 'App speed' }));
+    expect(screen.getByText('How fast the app answers')).toBeInTheDocument();
+    expect(screen.queryByText(/The club’s stats/)).toBeNull();
   });
 
   // Moved here from the app's Admin (the owner, 2026-12-02). The site opens on Stats
