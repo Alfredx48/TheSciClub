@@ -282,6 +282,11 @@ export default function OnboardingPage() {
   const [goingFromInvite, setGoingFromInvite] = useState(false);
   useEffect(() => {
     if (!params.has(INVITE_PARAM) && !params.has(QR_PARAM)) return;
+    // A member is on the way out (the Navigate below). Tidying this page's
+    // address would navigate back to /join after it, and a signed-in member
+    // who scanned a code bounced between Home and a blank /join (the owner,
+    // 2026-12-06). The held code is forgotten for them below.
+    if (account.status === 'member' || account.status === 'suspended') return;
     // A link opened while this page is already up (the store app, by a
     // Universal Link) arrives here, not in the first render: keep it too.
     const linked = captureInviteToken(params.toString()) !== null && params.has(INVITE_PARAM);
