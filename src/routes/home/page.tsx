@@ -139,9 +139,12 @@ export default function HomePage() {
     () => topics.flatMap((topic) => (topic.opening ? [topic.opening.id] : [])),
     [topics],
   );
-  const reactions = useReactions('post', openingPostIds, memberId, { live: false });
-  const likes = usePostLikes(openingPostIds);
-  const views = usePostViews(openingPostIds);
+  const reactions = useReactions('post', openingPostIds, memberId, {
+    live: false,
+    initial: topicRead.numbers?.reactions,
+  });
+  const likes = usePostLikes(openingPostIds, topicRead.numbers?.likes);
+  const views = usePostViews(openingPostIds, { initial: topicRead.numbers?.views });
 
   const settled = !(
     topicRead.loading ||

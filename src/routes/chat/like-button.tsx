@@ -109,6 +109,9 @@ type PostLikesProps = Omit<
 
 export function PostLikes({
   likedBy,
+  likeCount,
+  likesLoading = false,
+  onOpenLikes,
   readerId,
   score: given,
   myVote: givenVote,
@@ -136,7 +139,8 @@ export function PostLikes({
       : undefined,
   );
   const unknown = loading || unavailable;
-  const canOpen = !unknown && (likedBy.length > 0 || Boolean(onBoost));
+  const totalLikes = likeCount ?? likedBy.length;
+  const canOpen = !unknown && (totalLikes > 0 || Boolean(onBoost));
 
   return (
     <span className={cn(CONTROL, className)}>
@@ -188,6 +192,7 @@ export function PostLikes({
             ref={count}
             type="button"
             onClick={() => {
+              onOpenLikes?.();
               setOpen(true);
             }}
             aria-label={`Score ${score} on ${what}. Show who upvoted.`}
@@ -240,6 +245,7 @@ export function PostLikes({
       {open ? (
         <LikesSheet
           memberIds={likedBy}
+          loading={likesLoading}
           linkState={linkState}
           boost={boost}
           onBoost={onBoost}
@@ -255,12 +261,14 @@ export function PostLikes({
 
 export function LikesSheet({
   memberIds,
+  loading = false,
   linkState,
   boost = null,
   onBoost,
   onClose,
 }: {
   memberIds: readonly string[];
+  loading?: boolean | undefined;
   linkState?: unknown;
   /** An administrator's: whether the post is boosted (10 or 0), and boosting or taking it back. */
   boost?: number | null | undefined;
@@ -320,7 +328,11 @@ export function LikesSheet({
             Every member can see this list. Downvotes are anonymous.
           </p>
 
-          {memberIds.length === 0 ? (
+          {loading ? (
+            <p role="status" className="py-4 text-[0.875rem] text-grey">
+              Loading…
+            </p>
+          ) : memberIds.length === 0 ? (
             <p className="py-4 text-[0.875rem] text-grey">Nobody has upvoted this yet.</p>
           ) : known.length === 0 ? (
             <p role="status" className="py-4 text-[0.875rem] text-grey">

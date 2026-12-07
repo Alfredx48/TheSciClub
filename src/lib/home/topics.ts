@@ -1,6 +1,8 @@
 import { useContext, useEffect, useRef, useState } from 'react';
 import { AccountContext } from '@/lib/account-context';
 import { AUTHOR_COLUMNS, type ChatAuthorRow, rememberChatAuthors } from '@/lib/chat/authors';
+import type { InitialPostLikes, Vote } from '@/lib/chat/likes';
+import type { InitialPostReactions } from '@/lib/chat/reactions';
 import { type ChatRoomRow, toRoom } from '@/lib/chat/rooms';
 import { POST_COLUMNS, type PostRow, toPost } from '@/lib/chat/topics';
 import type { ChatPost, ChatRoom } from '@/lib/chat/types';
@@ -66,12 +68,31 @@ interface TopicRow {
   author?: ChatAuthorRow | null;
 }
 
+interface FeedOpeningRow extends PostRow {
+  score?: number;
+  my_vote?: number;
+  boost?: number | null;
+  view_count?: number;
+  like_count?: number;
+  my_like?: boolean;
+  reaction_counts?: { emoji: string; count: number }[] | null;
+  my_reactions?: string[] | null;
+}
+
 /** A card of `home_feed`: the topic as above, with its place and the replies the ranking chose. */
 interface FeedRow extends TopicRow {
   room?: ChatRoomRow;
+  opening?: FeedOpeningRow[] | null;
   ord: number;
   /** Null for a chosen Show or Sort: the card quotes the first reply. */
   previews: HomeReplyRef[] | null;
+}
+
+/** Opening-post numbers brought by `home_feed` (20261207090000). */
+export interface HomePostNumbers {
+  likes: ReadonlyMap<string, InitialPostLikes>;
+  views: ReadonlyMap<string, number>;
+  reactions: ReadonlyMap<string, InitialPostReactions>;
 }
 
 function toSummary(row: TopicRow, ranked?: RankedRow, order?: number): HomeTopicSummary {
@@ -245,6 +266,8 @@ async function readShown(view: HomeView, signal: AbortSignal): Promise<string[] 
 export interface HomeTopicsState {
   topics: HomeTopicSummary[];
   rooms?: ChatRoom[];
+  /** Embedded score, view, like and reaction numbers when `home_feed` carried them. */
+  numbers?: HomePostNumbers;
   /** The posts each card needs, a removed opener included. See the header. */
   posts: ChatPost[];
   loading: boolean;
@@ -255,8 +278,50 @@ export interface HomeTopicsState {
 
 const ATTEMPT = 'Could not load the posts.';
 
-/** home_feed's rows as cards, with their rooms when every card brought its own. */
-function fromFeed(feed: FeedRow[]): { topics: HomeTopicSummary[]; rooms?: ChatRoom[] } {
+function numbersFromFeed(feed: readonly FeedRow[]): HomePostNumbers | undefined {
+  const likes = new Map<string, InitialPostLikes>();
+  const views = new Map<string, number>();
+  const reactions = new Map<string, InitialPostReactions>();
+  let standing = 0;
+  for (const row of feed) {
+    const opener = row.opening?.[0];
+    if (opener?.removed_at !== null) continue;
+    standing += 1;
+    if (
+      typeof opener.score !== 'number' ||
+      typeof opener.view_count !== 'number' ||
+      typeof opener.like_count !== 'number' ||
+      typeof opener.my_like !== 'boolean' ||
+      !Array.isArray(opener.reaction_counts) ||
+      !Array.isArray(opener.my_reactions)
+    ) {
+      return undefined;
+    }
+    likes.set(opener.id, {
+      score: opener.score,
+      myVote: Math.sign(opener.my_vote ?? 0) as Vote,
+      boost: typeof opener.boost === 'number' ? opener.boost : null,
+      likeCount: opener.like_count,
+      myLike: opener.my_like,
+    });
+    views.set(opener.id, opener.view_count);
+    reactions.set(opener.id, {
+      counts: opener.reaction_counts.map((entry) => ({
+        emoji: entry.emoji,
+        count: entry.count,
+      })),
+      mine: opener.my_reactions[0] ?? null,
+    });
+  }
+  return standing > 0 ? { likes, views, reactions } : undefined;
+}
+
+/** home_feed's rows as cards, with their rooms and numbers when every card brought its own. */
+function fromFeed(feed: FeedRow[]): {
+  topics: HomeTopicSummary[];
+  rooms?: ChatRoom[];
+  numbers?: HomePostNumbers;
+} {
   const byRoom = new Map<string, ChatRoom>();
   for (const row of feed) {
     if (row.room?.id === row.room_id && !byRoom.has(row.room_id)) {
@@ -266,6 +331,7 @@ function fromFeed(feed: FeedRow[]): { topics: HomeTopicSummary[]; rooms?: ChatRo
   const rooms = feed.every((row) => byRoom.has(row.room_id))
     ? [...byRoom.values()].sort((a, b) => a.sortOrder - b.sortOrder)
     : undefined;
+  const numbers = numbersFromFeed(feed);
   const topics = feed.map((row) =>
     toSummary(
       row,
@@ -273,7 +339,11 @@ function fromFeed(feed: FeedRow[]): { topics: HomeTopicSummary[]; rooms?: ChatRo
       row.ord,
     ),
   );
-  return rooms ? { topics, rooms } : { topics };
+  return {
+    topics,
+    ...(rooms ? { rooms } : {}),
+    ...(numbers ? { numbers } : {}),
+  };
 }
 
 /** The posts the cards need, once each, with their authors remembered for the cards. */
@@ -359,13 +429,19 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
     };
 
     /** What came back, as the state: the posts once each, and their authors remembered. */
-    function land(rows: readonly TopicRow[], topics: HomeTopicSummary[], rooms?: ChatRoom[]) {
+    function land(
+      rows: readonly TopicRow[],
+      topics: HomeTopicSummary[],
+      rooms?: ChatRoom[],
+      numbers?: HomePostNumbers,
+    ) {
       // The opener can be in both lists once; the cards' names and faces came
       // with the topics: no second read.
       const posts = postsOf(rows);
       setState({
         topics,
         ...(rooms ? { rooms } : {}),
+        ...(numbers ? { numbers } : {}),
         posts,
         loading: false,
         error: null,
@@ -388,8 +464,8 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
           | null;
         if (aborted()) return;
         if (feed) {
-          const { topics, rooms } = fromFeed(feed);
-          land(feed, topics, rooms);
+          const { topics, rooms, numbers } = fromFeed(feed);
+          land(feed, topics, rooms, numbers);
           // What the next opening draws at once (lib/home/last-seen.ts).
           if (!chosen && userId) saveHomeFeed(userId, feed);
           return;
