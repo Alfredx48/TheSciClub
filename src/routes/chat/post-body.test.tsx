@@ -7,6 +7,8 @@ import { PostBody } from '@/routes/chat/post-body';
 
 /** Every stored photograph signs; the signing is a storage call. */
 vi.mock('@/lib/chat/attachments', () => ({
+  useAttachmentUrls: (paths: readonly string[]) =>
+    new Map(paths.map((path) => [path, `https://signed/${path}`])),
   useSmallCopies: (paths: readonly string[]) => {
     const urls = new Map(paths.map((path) => [path, `https://signed/${path}`]));
     return { small: urls, full: urls };

@@ -11,12 +11,28 @@ import { AttachmentGrid } from '@/routes/chat/attachment-grid';
 const urls = vi.hoisted(() => new Map<string, string>());
 /** Small copies, where a test gives one; otherwise the tile is the photograph. */
 const copies = vi.hoisted(() => new Map<string, string>());
+/** Non-empty path lists passed to `useAttachmentUrls`, to verify full copies wait for the viewer. */
+const fullRequests = vi.hoisted(() => [] as string[][]);
 vi.mock('@/lib/chat/attachments', () => ({
-  useAttachmentUrls: (paths: readonly string[]) =>
-    new Map([...urls].filter(([path]) => paths.includes(path))),
+  useAttachmentUrls: (paths: readonly string[]) => {
+    if (paths.length > 0) fullRequests.push([...paths]);
+    return new Map([...urls].filter(([path]) => paths.includes(path)));
+  },
   useSmallCopies: (paths: readonly string[]) => {
-    const full = new Map([...urls].filter(([path]) => paths.includes(path)));
-    const small = new Map([...full].map(([path, url]) => [path, copies.get(path) ?? url]));
+    const small = new Map<string, string>();
+    const full = new Map<string, string>();
+    for (const path of paths) {
+      const copy = copies.get(path);
+      if (copy) {
+        small.set(path, copy);
+      } else {
+        const url = urls.get(path);
+        if (url) {
+          small.set(path, url);
+          full.set(path, url);
+        }
+      }
+    }
     return { small, full };
   },
 }));
@@ -24,6 +40,7 @@ vi.mock('@/lib/chat/attachments', () => ({
 beforeEach(() => {
   copies.clear();
   urls.clear();
+  fullRequests.length = 0;
   urls.set('threads/t/a.webp', 'https://signed/a');
   urls.set('threads/t/b.webp', 'https://signed/b');
 });
@@ -75,13 +92,18 @@ describe('the photographs on a message', () => {
     expect(container).toBeEmptyDOMElement();
   });
 
-  it('draws the small copy on the tile and opens the photograph itself', async () => {
+  it('draws the small copy on the tile and signs the full photograph only when the viewer opens', async () => {
     copies.set('threads/t/a.webp', 'https://signed/a-small');
+    copies.set('threads/t/b.webp', 'https://signed/b-small');
     const user = userEvent.setup();
-    const { container } = render(<AttachmentGrid paths={['threads/t/a.webp']} from="Bo" />);
+    const { container } = render(
+      <AttachmentGrid paths={['threads/t/a.webp', 'threads/t/b.webp']} from="Bo" />,
+    );
     expect(container.querySelector('button img')).toHaveAttribute('src', 'https://signed/a-small');
-    await user.click(screen.getByRole('button', { name: /Open it/ }));
-    expect(screen.getByRole('img', { name: 'Photograph 1 of 1 from Bo' })).toHaveAttribute(
+    expect(fullRequests).toEqual([]);
+    await user.click(screen.getByRole('button', { name: /Photograph 1 of 2/ }));
+    expect(fullRequests).toEqual([['threads/t/a.webp']]);
+    expect(screen.getByRole('img', { name: 'Photograph 1 of 2 from Bo' })).toHaveAttribute(
       'src',
       'https://signed/a',
     );
