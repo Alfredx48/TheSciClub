@@ -11,7 +11,7 @@ import {
   markAppNoteSeen,
   onIphoneHomeScreen,
 } from '@/lib/app-handoff';
-import { useRealtimeRows } from '@/lib/chat/realtime';
+import { onNotificationRow } from '@/lib/badges';
 import { useDialogFocus } from '@/lib/dialog-focus';
 import { homeScreenStepsOpened } from '@/lib/home-screen-handoff';
 import {
@@ -222,16 +222,14 @@ type AppMoment = { kind: 'wrote'; name: string | null } | { kind: 'sent' } | { k
 // What somebody writing to the member is notified as.
 const WROTE = new Set(['direct', 'group', 'reply', 'reply_participant', 'mention']);
 
-const ignore = () => undefined;
-
 /**
  * Somebody wrote to the member while the club was open ("Dana wrote to you.
  * Get the app so you know next time."); they asked a question, answered one
  * or sent a message ("Know when someone replies", the owner,
  * 2026-11-16); or they tapped Going on an event ("Get a reminder before it
- * starts"). Heard from their notifications as they arrive, and from
- * SENT_EVENT, as AskAfterSending does in the app. Only while `watching`: an
- * iPhone browser, with the card not hidden. The first moment stays.
+ * starts"). Heard from the tab bar's notifications channel (badges.ts) and
+ * from SENT_EVENT, as AskAfterSending does in the app. Only while `watching`:
+ * an iPhone browser, with the card not hidden. The first moment stays.
  */
 function useAppMoment(watching: boolean): AppMoment | null {
   const account = useAccount();
@@ -251,13 +249,9 @@ function useAppMoment(watching: boolean): AppMoment | null {
     };
   }, [watching]);
 
-  useRealtimeRows({
-    table: 'notifications',
-    filter: memberId ? `member_id=eq.${memberId}` : undefined,
-    enabled: memberId !== null,
-    onChange: ignore,
-    onReturn: ignore,
-    onRow: (row, event) => {
+  useEffect(() => {
+    if (!memberId) return;
+    return onNotificationRow((row, event) => {
       if (event !== 'INSERT' || !WROTE.has(String(row.kind)) || named.current) return;
       named.current = true;
       // The row holds only ids; the list reads the name.
@@ -266,8 +260,8 @@ function useAppMoment(watching: boolean): AppMoment | null {
         const name = found?.actorName?.match(/\S+/)?.[0] ?? null;
         setMoment((now) => now ?? { kind: 'wrote', name });
       });
-    },
-  });
+    });
+  }, [memberId]);
 
   return moment;
 }

@@ -219,6 +219,17 @@ export function useBadgeCounts(): BadgeCounts {
 
 const ignore = () => undefined;
 
+type NotificationRowListener = (row: Record<string, unknown>, event: 'INSERT' | 'UPDATE') => void;
+const notificationRowListeners = new Set<NotificationRowListener>();
+
+/** Hear rows arriving on the tab bar's notifications channel without opening a second one. */
+export function onNotificationRow(listener: NotificationRowListener): () => void {
+  notificationRowListeners.add(listener);
+  return () => {
+    notificationRowListeners.delete(listener);
+  };
+}
+
 /**
  * The tab bar's realtime for every badge: this member's notifications (one
  * per unmuted message, reply or mention), and their own conversation rows (a
@@ -236,6 +247,10 @@ export function useBadgeRealtime(): void {
     table: 'notifications',
     filter: memberId ? `member_id=eq.${memberId}` : undefined,
     onChange: badgesChanged,
+    onRow: (row, event) => {
+      badgesChanged();
+      for (const listener of notificationRowListeners) listener(row, event);
+    },
     // The return's own recount covers it.
     onReturn: ignore,
     enabled: Boolean(memberId),

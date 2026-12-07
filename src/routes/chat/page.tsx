@@ -1,5 +1,5 @@
 import { Search, SquarePen } from 'lucide-react';
-import { type ReactNode, useCallback, useMemo, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { CardsShown } from '@/components/cards-shown';
 import { LoadingCards } from '@/components/loading-cards';
@@ -128,8 +128,11 @@ export default function ChatPage() {
     },
     enabled: Boolean(readerId),
   });
+  const showRooms = segment === 'all' || segment === 'rooms';
   // Every topic in a room they can read, unfiltered: rooms are the club's, so
-  // a narrowing would leave out next to nothing.
+  // a narrowing would leave out next to nothing. Subscribed only while rooms
+  // and their stats are on screen (All or Rooms); hidden segments don't hold
+  // these channels open.
   // Every reply in every room changes a topic: recount at most once per 1.5 s.
   const reloadStatsSoon = useCoalesced(reloadStats);
   // Counts, not messages: the first subscribe reads nothing, as the screen has
@@ -139,6 +142,7 @@ export default function ChatPage() {
     table: 'chat_topics',
     onChange: reloadStatsSoon,
     onFirstSubscribe: nothing,
+    enabled: showRooms,
   });
   // And the rooms themselves, since a member can start one. A room appearing on
   // everybody's list the moment it is started is the point of letting members
@@ -154,7 +158,14 @@ export default function ChatPage() {
       reloadRooms();
       reloadStatsSoon();
     },
+    enabled: showRooms,
   });
+  // Returning to a rooms segment after being on Direct or Groups catches up stats.
+  const hadRooms = useRef(showRooms);
+  useEffect(() => {
+    if (!hadRooms.current && showRooms) reloadStatsSoon();
+    hadRooms.current = showRooms;
+  }, [showRooms, reloadStatsSoon]);
 
   const grouped = useMemo(() => roomsByCategory(rooms), [rooms]);
 
@@ -206,7 +217,6 @@ export default function ChatPage() {
         .filter(([, inCategory]) => inCategory.length > 0)
     : grouped;
 
-  const showRooms = segment === 'all' || segment === 'rooms';
   // The segment narrows the messages found as it narrows the conversations.
   const hits = found.hits.filter((hit) => {
     const kind = threadsById.get(hit.threadId)?.kind;
