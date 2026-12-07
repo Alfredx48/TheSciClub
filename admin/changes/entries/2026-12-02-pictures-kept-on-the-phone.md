@@ -8,6 +8,14 @@ Before, a picture was downloaded again whenever its address was renewed, which i
 
 ## Prompts
 
+> The app is feeling slow and it seems to get slower if more people are using it. If you were to rewrite the entire app, how could we make it faster? I heard a lot of people use rust these days.
+
+> What I mean is completely change everything including the database. Should we be running our own database on our own server
+
+> Do we currently log all the requests and how long it takes to fill them? If so, could you analyze them and see what the bottleneck is?
+
+Claude: found that the database runs out of processor when about eight people use the app in the same few minutes, and proposed four steps: a bigger database machine, a cheaper badge count asked for less often, keeping photo links for reuse, and not asking for the same thing twice while a screen loads.
+
 > We read the link every time it loads?
 
 > Link photos should only be pulled once and saved at a low resolution

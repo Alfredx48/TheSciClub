@@ -12,7 +12,11 @@ Before, the line under the question took three lines, the note under the email t
 ## Prompts
 
 > Alfred said we can use the more terse and easy to read text. Can we make the text more readable please for the check box
+
 > I care about the onboarding screen more we need space for the email address
+
 > Can we make the or and/or?
+
 > Email should be on the bottom
+
 > I don't like the bullets. One paragraph is fine. We need to save space for smaller screns

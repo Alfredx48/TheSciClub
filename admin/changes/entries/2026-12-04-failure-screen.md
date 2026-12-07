@@ -11,6 +11,10 @@ Before, a crash left a blank screen with no way out.
 
 ## Prompts
 
+> are we logging how often this happens? If not, can we make this a clear crash report?
+
+> Please have more descriptive crash reports, so we know where they came from.
+
 > Also, can we add a soft failure screen on iOS and Android. If the app crashed instead of showing a white screen. Tell the user to either download the latest version of the app, or that they can use the app in a browser them to www.thesciclub.com
 
 > I think it should say, if it keep happening use the club in your browser... we already have a button to update the app

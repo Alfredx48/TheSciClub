@@ -12,4 +12,20 @@ Before, only the day-before reminder could be switched off, under Notifications.
 
 > Can we add an unsubscribe link to all e-mails, which takes the user to https://thesciclub.com/me?tab=settings. Also add an toggle section for e-mails. Add a toggle for event reminder, question notifications, or all. Add a toggle for any other types of notifications we send by e-mail.
 
+Claude: said the club sends no emails about questions, and asked which email “question notifications” meant: event reminders, invitations to an invite-only event, or the “waiting on you” email.
+
+> "Waiting on you" email
+
+Claude: asked which emails should carry the unsubscribe link, since sign-in codes and invite links are sent because the person asked for them.
+
+> Every email that can be switched off
+
+Claude: asked what the unsubscribe link should do for guests outside the club, who have no Me page.
+
+> One-click stop for guests
+
 > I think we should actually not let people turn off event invites easily. These are from individuals.. wdyt?
+
+Claude: agreed, and proposed keeping the one-tap stop only on invitations to guests outside the club, who would otherwise mark them as spam.
+
+> Yes, make that change and put it on tests/ staging

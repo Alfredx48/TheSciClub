@@ -11,4 +11,8 @@ Before, the reason sat in the box's own row beside the photo button, and in olde
 
 ## Prompts
 
+> The iOS app is broken. When you tap add a photo in chat it has the error of there are no more photo slots open
+
+> Users that downloaded the app fresh  two days ago saw the same error in a chat thread on home
+
 > Can we also make the error less disruptive to the chat box? It pushes the text box into a tiny vertical thing ? If we have future errors.

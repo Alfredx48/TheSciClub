@@ -12,5 +12,13 @@ Before, a bug and what we learned from it lived only in chat, and an error seen 
 
 ## Prompts
 
+> The iOS app is broken. When you tap add a photo in chat it has the error of there are no more photo slots open
+
+> Users that downloaded the app fresh  two days ago saw the same error in a chat thread on home
+
+> Can we also make the error less disruptive to the chat box? It pushes the text box into a tiny vertical thing ? If we have future errors.
+
+> Are these errors properly logged ? We should have stats of these errors in admin.
+
 > Let's please log them with the screen they appear on.
 > Can we also add a bugs section and note down this iPhone photo picker bug. Point to the changelog entry that introduced it and how we will catch similar bugs in the future.

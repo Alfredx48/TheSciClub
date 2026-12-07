@@ -9,4 +9,5 @@ Before, each invite email loaded a hidden 1×1 picture, and admins saw an "Opene
 ## Prompts
 
 > Can we track if people click the links in the e-mails on admin? Do we currently provide information if the user opened and also if they clicked a link inside the e-mail?
+
 > Could tracking opens increase our chance as being flagged as spam or promotional / forums? If so, let's remove the invisible picture and not track opens

@@ -12,5 +12,9 @@ Before, both were plain boxes of formatting marks; a picture pasted into About i
 ## Prompts
 
 > Can we make the accessibility text box a rich textbox on event pages?
+
 > In case people want to add links or paste in pictures
+
 > I think we should make both the details and accessibility rich text boxes that allow for inline pictures to be pasted in.
+
+> We do not need to add picture descriptions. That will be too complicated. Push to staging

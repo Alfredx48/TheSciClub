@@ -18,7 +18,7 @@
 //
 // What it prints is raw, and so is the record: nothing of it goes into the repository before
 // the README's rule has been applied to it (names, contact details, pasted text, secrets).
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync } from 'node:fs';
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -52,20 +52,23 @@ function typed(line) {
 
 /**
  * A session's thread, from the lines of its record (one JSON object a line): each prompt typed
- * ({ by: 'person', at, text, pictures }), each question Claude asked on a card with the answer
+ * ({ by: 'person', at, text, pictures }; during: true when it was typed while Claude was still
+ * working), each question Claude asked on a card with the answer
  * chosen ({ by: 'person', at, text, asked }), and before each, the last thing Claude wrote
- * ({ by: 'claude', text }): its closing message, which the next prompt answers.
+ * ({ by: 'claude', text }): its closing message, which the next prompt answers. The record is
+ * its text, or its lines one at a time (linesOf): a long session's is too big to hold whole.
  */
 export function threadOf(record) {
   const thread = [];
   const questions = new Set();
+  const seen = new Set();
   let said = null;
   const person = (turn) => {
     if (said && thread.length > 0) thread.push({ by: 'claude', text: said });
     said = null;
     thread.push({ by: 'person', ...turn });
   };
-  for (const raw of record.split('\n')) {
+  for (const raw of typeof record === 'string' ? record.split('\n') : record) {
     if (!raw.trim()) continue;
     let line;
     try {
@@ -74,6 +77,23 @@ export function threadOf(record) {
       continue;
     }
     if (!line || line.isSidechain) continue;
+    // A prompt typed while Claude was still working is not a turn of its own in the record: it
+    // is handed to Claude between two steps, as a note. It answers nothing Claude had finished
+    // saying, so no line of Claude's goes before it.
+    const queued = line.type === 'attachment' ? line.attachment : null;
+    if (queued?.type === 'queued_command') {
+      const text = textOf(queued.prompt).trim();
+      if (queued.origin?.kind !== 'human' || !text || seen.has(queued.source_uuid)) continue;
+      if (queued.source_uuid) seen.add(queued.source_uuid);
+      thread.push({
+        by: 'person',
+        at: queued.timestamp ?? line.timestamp ?? '',
+        text,
+        pictures: 0,
+        during: true,
+      });
+      continue;
+    }
     const content = line.message?.content;
     if (line.type === 'assistant' && Array.isArray(content)) {
       const text = textOf(content).trim();
@@ -85,10 +105,17 @@ export function threadOf(record) {
       // A card's answers: the question as asked, and what was chosen or typed.
       if (!content.some((part) => questions.has(part?.tool_use_id))) continue;
       for (const [asked, answer] of Object.entries(line.toolUseResult.answers)) {
-        if (typeof answer === 'string' && answer.trim())
-          person({ at: line.timestamp ?? '', text: answer.trim(), asked });
+        // A card left unanswered is filled in by the app, in square brackets: nothing was typed.
+        if (typeof answer === 'string' && answer.trim() && !/^\[User did not answer/.test(answer))
+          // "(Recommended)" on a choice is Claude's mark, not the person's word.
+          person({
+            at: line.timestamp ?? '',
+            text: answer.trim().replace(/ \(Recommended\)$/, ''),
+            asked,
+          });
       }
-    } else if (typed(line)) {
+    } else if (typed(line) && !seen.has(line.uuid)) {
+      if (line.uuid) seen.add(line.uuid);
       const text = textOf(content).trim();
       const pictures = Array.isArray(content)
         ? content.filter((part) => part?.type === 'image').length
@@ -162,6 +189,44 @@ export function placesOf(written, prompts) {
   return places;
 }
 
+/**
+ * The lines of a record that can matter, one at a time: a session of some days is more than Node
+ * holds in one string, and most of it is not conversation (what was sent to the model, file
+ * snapshots), so a line that is neither the person's nor Claude's is not even decoded.
+ */
+export function* linesOf(file) {
+  const fd = openSync(file, 'r');
+  const block = Buffer.alloc(1 << 22);
+  const wanted = [
+    '"type":"user"',
+    '"type":"assistant"',
+    '"queued_command"',
+    '"type": "user"',
+    '"type": "assistant"',
+  ];
+  let held = [];
+  try {
+    for (;;) {
+      const read = readSync(fd, block, 0, block.length, null);
+      if (read === 0) break;
+      let from = 0;
+      for (;;) {
+        const end = block.indexOf(10, from);
+        if (end < 0 || end >= read) break;
+        held.push(Buffer.from(block.subarray(from, end)));
+        const whole = held.length === 1 ? held[0] : Buffer.concat(held);
+        held = [];
+        from = end + 1;
+        if (wanted.some((mark) => whole.includes(mark))) yield whole.toString('utf8');
+      }
+      if (from < read) held.push(Buffer.from(block.subarray(from, read)));
+    }
+    if (held.length > 0) yield Buffer.concat(held).toString('utf8');
+  } finally {
+    closeSync(fd);
+  }
+}
+
 /** The record of a session: a path as given, or <id>.jsonl in one of Claude Code's folders. */
 function recordOf(session) {
   if (session.endsWith('.jsonl')) return existsSync(session) ? session : null;
@@ -200,7 +265,7 @@ function main(args) {
     console.error(`No record of session ${session} on this computer (~/.claude/projects).`);
     return 1;
   }
-  const thread = threadOf(readFileSync(file, 'utf8'));
+  const thread = threadOf(linesOf(file));
   const prompts = thread.filter((turn) => turn.by === 'person');
   const raw =
     'Raw, from the record, times in UTC: apply the rule in admin/changes/README.md before writing any down.';
@@ -266,7 +331,7 @@ function main(args) {
       ? `, with ${turn.pictures} picture${turn.pictures > 1 ? 's' : ''}`
       : '';
     console.log(
-      `\n# ${when(turn.at)}${pictures}${turn.asked ? `, answering: ${short(turn.asked, 200)}` : ''}`,
+      `\n# ${when(turn.at)}${pictures}${turn.during ? ', typed while Claude was working' : ''}${turn.asked ? `, answering: ${short(turn.asked, 200)}` : ''}`,
     );
     if (turn.text) console.log(quote(turn.text));
   }

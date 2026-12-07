@@ -10,4 +10,6 @@ Before, it was white from the top, with RSVP above the details and the details a
 
 ## Prompts
 
+> Can you push the accessibility box on the events page below the details? Also, details was in a seperate bubble box, what happened to that?
+
 > I think this was an issue on the external version of the page. can we make that page look consistent with what we have on main

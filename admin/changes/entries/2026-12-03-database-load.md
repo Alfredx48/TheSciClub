@@ -14,4 +14,8 @@ Before, nobody could see what a change cost the database without reading the req
 
 > Let's put all these estimates on admin for everyone to see.
 
+> Will we update numbers once the code is live?
+
+Claude: said a released change keeps its figure for only 14 days, and offered to save each change’s figure for good once it has a week of data.
+
 > Yes, keep a permanent record, and stage it

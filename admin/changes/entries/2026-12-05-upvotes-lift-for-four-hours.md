@@ -11,3 +11,5 @@ Before, every upvote kept a post up to two days higher than its last reply for a
 > Why is this post stuck at the top of the homescreen? [screenshot of Home]
 
 > Upvotes should only be active for four hours after being upvoted. Not forever.
+
+> This post has some upvotes but they are old

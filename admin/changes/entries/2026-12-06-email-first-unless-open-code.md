@@ -12,4 +12,6 @@ Before, the text code came first for everybody, and the email waited behind a bu
 
 > This should remove the what is your phone number screen as well. Also, I only want to prioritize logging in by phone if the user came in to the app from an active link or QR code where an invite is unnecessary. Otherwise prioritize loggin in by e-mail.
 
+> Why are there two Join the club screens? Did we put the phone sign in under Join with a text code instead?
+
 > Fix the two wordings from today's change

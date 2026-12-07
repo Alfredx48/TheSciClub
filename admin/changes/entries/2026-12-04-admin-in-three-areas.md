@@ -12,4 +12,7 @@ Before, all twelve tabs sat in one long row, and a change in the change log did 
 ## Prompts
 
 > Can we reorganize the admin panel. Group the tabs or something. Have some nesting. What would you propose?
+
+Claude: proposed three areas, Health, Members and Building, and asked whether Bugs should sit under Health or under Building, beside the change log.
+
 > I think we move bugs to building. We want to tag bugs with changes.

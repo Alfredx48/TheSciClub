@@ -14,4 +14,6 @@ Before, an email was asked for just before the phone-number step and could be sk
 
 > This should remove the what is your phone number screen as well. Also, I only want to prioritize logging in by phone if the user came in to the app from an active link or QR code where an invite is unnecessary. Otherwise prioritize loggin in by e-mail.
 
+> Why do we need to confirm the e-mail? Does the person have to hit confirm or enter a code? That seems unnecessary
+
 > Let's put the check box up top and e-mail under. And make it more clear with as eperator saying or

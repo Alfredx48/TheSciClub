@@ -10,6 +10,8 @@ Before, the card noted only the first time the member opened the link, and nothi
 
 ## Prompts
 
+> When someone clicks on the "create email" button on a peers profile, we should alert that user who clicked the button and when. So we do not have multiple people e-mailing the user the same day.. Maybe the button should change to confirm sent, let the admin confirm an e-mail was sent. Then grey out the button for 72 hours
+
 > Can we also log if the user clicked the link in the e-mail to come back into the app?
 
 > Have it presented with who created an e-mail

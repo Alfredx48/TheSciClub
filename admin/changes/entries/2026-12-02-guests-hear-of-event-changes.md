@@ -11,3 +11,11 @@ Before, only members heard of a change, in the app; guests outside the club were
 ## Prompts
 
 > Next I want to send notifications to guests if an organizer changes an events time or location.
+
+Claude: found that members who said they are going already hear when an event’s date, time or place changes, and asked who the new notice should reach.
+
+> Guests outside the club
+
+Claude: asked which changes should email a guest outside the club.
+
+> Same as members

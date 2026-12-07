@@ -11,4 +11,8 @@ Before, it was called A few words, and a post made with nothing written was titl
 
 ## Prompts
 
+> There is another change I want you to add. When you post an event on home with a note, the note does not come through in the post. It should be above the event in the post.
+
+> Let's actually make the note the title of the post. The event itself already has the event title
+
 > Can you make the default text say something more fitting of a headline on a homecreen post? Instead of few words say headline. Put in grey the default text. Should we make the text, Check out "event title"?

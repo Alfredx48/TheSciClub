@@ -1566,10 +1566,11 @@ function Prompts({
       {open ? (
         <>
           <p className="text-[0.75rem] text-ink2 leading-[1.45]">
-            What {by} typed in the conversation behind this change, from the prompt that started it;
-            changes from the same conversation show the same prompts.
+            What {by} typed, or chose on a question card, in the conversation behind this change,
+            from the prompt that started it; changes from the same conversation show the same
+            prompts.
             {answered
-              ? ' A line marked Claude says briefly what it answered, where the next prompt depends on it.'
+              ? ' A line marked Claude says briefly what Claude found, asked or proposed, where the next prompt depends on it.'
               : ''}{' '}
             Other people’s names and anything private are left out.
           </p>

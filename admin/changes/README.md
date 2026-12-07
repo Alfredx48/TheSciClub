@@ -51,7 +51,8 @@ Claude: found that the list only followed messages from other people, and asked 
     adds its own.
   - Include what was typed along the way: a correction ("this is inside
     admin"), a question, the answers that chose or approved ("Yes, fix it",
-    "option 1"), and what was chosen on a card Claude put up.
+    "option 1"), and what was chosen on a card Claude put up (the choice's
+    words, without Claude's "(Recommended)").
   - Where a prompt answers something Claude said (a question, a choice of
     ways, a finding), say that in one short line before it, starting
     `Claude:` ("Claude: asked whether guests should be told"). One or two

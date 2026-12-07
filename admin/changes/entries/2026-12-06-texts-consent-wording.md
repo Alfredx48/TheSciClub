@@ -8,4 +8,6 @@ Before, they listed event and profile reminders first, then "notifications about
 
 ## Prompts
 
+> What checkbox do we need to let people opt into text messages about events and messages in the app
+
 > Can we tighten up the text? Maybe say something about messages that will help you participate in the club such as unanswered notifications, messeges from members, etc.?

@@ -13,9 +13,13 @@ Before, only the app's main screens made room for the keyboard: a sheet or full 
 
 ## Prompts
 
+> When I try to share a event or imagine anything else in the app, there are two issues. One is finding individuals is very difficult with the long list of members we have, can we put the users that we have messaged in the past of Top and add a search box. When users are selected, the keyboard covers over the text box and I can't see what I'm typing.
+
 > Why was this not caught? Are we missing issues because we have too few tests?
 
 > If we add layout tests back, would these have been caught?
+
+Claude: offered to fix the other eight sheets the same way, to add a browser check that tests all of them, or both.
 
 > Yes, both
 

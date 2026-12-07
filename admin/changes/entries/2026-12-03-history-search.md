@@ -8,6 +8,8 @@ Before, the explanation was a link under the rows and there was no search.
 
 ## Prompts
 
+> Change the label on Your Journey to the club to "History"
+
 > Yes maybe elaborate on what wheelie points are. Maybe add the how wheelie points work in the top card?
 
 > Also, let's add an option to search

@@ -11,5 +11,7 @@ Before, the number came first only for a live join code, a texted invitation or 
 ## Prompts
 
 > I thought users that come in without an invite will see the phone up top?
+
 > Only when invited by email do we show the email up top, pre-filled
+
 > No code no invite should be number as well

@@ -8,4 +8,12 @@ Before, the database worked out every member's points every five minutes, day an
 
 ## Prompts
 
+> I thought we made a bunch of speed improvements and reductions in RPC counts for badges. I do not see the change on admiin
+
+Claude: found that no part of the badge count is slow: the live database machine is short of memory, which slows every request.
+
+> Why are we writing speed logs to the DB? We should be dumping it in logs we read off the server or something more efficient. I do not want to pay for a bigger instance until we figure out how to have 50 concurrent users on a fre instance
+
+Claude: listed what loads the database, among it eight jobs that start in the same second every five minutes, and asked what to try first.
+
 > We should only update wheelie points once a day or if a user clicks to go to history in their me tab

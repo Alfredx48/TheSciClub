@@ -10,4 +10,8 @@ Before, the administrator approved it, then went to Org admins and added the mem
 
 ## Prompts
 
+> What are the rules on who can add an organization?
+
+> So users can add events, but can they also request to add orgs?
+
 > Ok, can you add a quick checkbox to let the administrator add the user as the org admin when they request to add an org?
