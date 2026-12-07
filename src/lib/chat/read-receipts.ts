@@ -44,6 +44,8 @@ export function readReceipt(
   return kind === 'direct' ? 'Read' : `Read by ${readers} of ${recipients}`;
 }
 
+const ignore = () => undefined;
+
 /** Receipt refreshes never reload messages or mark this member's thread read.
  * Keeping the two separate prevents a receipt update from producing another one.
  * RLS already limits roster reads and realtime events to this conversation's members.
@@ -128,6 +130,8 @@ export function useThreadReadReceipts(threadId: string | undefined) {
     onChange: () => {
       void reload();
     },
+    // Opening just read the roster; reconnects and returns still catch up.
+    onFirstSubscribe: ignore,
     onRow,
   });
   return reads;

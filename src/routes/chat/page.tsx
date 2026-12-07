@@ -105,13 +105,14 @@ export default function ChatPage() {
     table: 'chat_messages',
     filter: messagesFilter ?? undefined,
     onChange: reloadThreadsSoon,
+    // Opening (and a new-thread row below) just read the list; reconnects still catch up.
+    onFirstSubscribe: nothing,
     enabled: messagesFilter !== null,
   });
   // A conversation this member is added to is outside that filter until the
-  // list has it: their own row arriving re-reads the list, and the new filter's
-  // subscribe reads it again for anything said in between. Their read marks
-  // (updates) leave the list alone. With no conversations to watch, this one
-  // also catches the return.
+  // list has it: their own row arriving re-reads the list, which updates the
+  // filter for future messages. Their read marks (updates) leave the list
+  // alone. With no conversations to watch, this one also catches the return.
   const readerId =
     account.status === 'member' || account.status === 'suspended' ? account.userId : null;
   useRealtimeRows({
