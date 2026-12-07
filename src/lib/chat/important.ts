@@ -124,17 +124,9 @@ export function useThreadImportant(
     table: 'chat_important_messages',
     filter,
     onChange: reloadSoon,
-    // Already read when the group opened; changes, reconnects and returns still reload.
-    onFirstSubscribe: () => undefined,
     enabled: live,
   });
-  useRealtimeRows({
-    table: 'chat_important_acks',
-    filter,
-    onChange: reloadSoon,
-    onFirstSubscribe: () => undefined,
-    enabled: live,
-  });
+  useRealtimeRows({ table: 'chat_important_acks', filter, onChange: reloadSoon, enabled: live });
 
   return { ...state, reload };
 }
