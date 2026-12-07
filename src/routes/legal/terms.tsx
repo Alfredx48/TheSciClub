@@ -82,6 +82,13 @@ export default function TermsPage() {
             gender identity, age or where they come from;
           </li>
           <li>is pornographic, or is sexual and sent to someone who did not ask for it;</li>
+          <li>
+            sexualizes or exploits a child (see our{' '}
+            <Link to="/child-safety" className="font-semibold text-emphasis underline">
+              Child safety standards
+            </Link>
+            );
+          </li>
           <li>shows or encourages violence, self-harm or anything illegal;</li>
           <li>shares somebody else’s private details or photographs without their permission;</li>
           <li>pretends to be somebody else;</li>

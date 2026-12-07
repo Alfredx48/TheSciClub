@@ -4,6 +4,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as NativeSignInModule from '@/lib/native-sign-in';
+import { TERMS_VERSION } from '@/lib/terms';
 import type * as ProgressModule from '@/routes/onboarding/progress';
 import { choose as pickFrom } from '@/test/combobox';
 
@@ -499,7 +500,7 @@ beforeEach(() => {
   calls.invited = true;
   calls.joiningOpen = false;
   // Agreed already, so the other tests open at the first question.
-  calls.termsAgreed = '2026-11-30';
+  calls.termsAgreed = TERMS_VERSION;
   calls.agreedTo = [];
   calls.agreeError = false;
   calls.qrDetails = null;
@@ -2289,7 +2290,7 @@ describe('before you join', () => {
     expect(screen.queryByRole('checkbox')).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(await screen.findByText('What is your name?')).toBeInTheDocument();
-    expect(calls.agreedTo).toEqual(['2026-11-30']);
+    expect(calls.agreedTo).toEqual([TERMS_VERSION]);
   });
 
   // The owner, 2026-11-30: joined by text, an address is asked for before the
@@ -2298,7 +2299,7 @@ describe('before you join', () => {
   // just before the phone number for event hosts; skippable, and never for an
   // account that has one.
   it('comes before the phone number, for an account that joined by text', async () => {
-    calls.termsAgreed = '2026-11-30';
+    calls.termsAgreed = TERMS_VERSION;
     calls.user = {
       email: '',
       phone: '14155550101',
@@ -2336,7 +2337,7 @@ describe('before you join', () => {
   });
 
   it('is not shown again once agreed', async () => {
-    calls.termsAgreed = '2026-11-30';
+    calls.termsAgreed = TERMS_VERSION;
     renderJoin();
     expect(await screen.findByText('What is your name?')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Before you join' })).toBeNull();

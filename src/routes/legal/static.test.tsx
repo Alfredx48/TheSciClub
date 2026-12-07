@@ -13,7 +13,10 @@ const privacy = STATIC_PAGES.find((p) => p.file === 'privacy.html');
 const terms = STATIC_PAGES.find((p) => p.file === 'terms.html');
 const join = STATIC_PAGES.find((p) => p.file === 'join.html');
 const deletion = STATIC_PAGES.find((p) => p.file === 'delete-account.html');
-if (!privacy || !terms || !join || !deletion) throw new Error('a static page is missing');
+const childSafety = STATIC_PAGES.find((p) => p.file === 'child-safety.html');
+if (!privacy || !terms || !join || !deletion || !childSafety) {
+  throw new Error('a static page is missing');
+}
 
 describe('the static Privacy Policy', () => {
   const html = withPage(shell, privacy.title, privacy.Page);
@@ -84,6 +87,19 @@ describe('the static account-deletion page', () => {
     expect(html).toContain('Open The SCI Club and sign in.');
     expect(html).toContain('Delete my account');
     expect(html).toContain('mailto:hello@thesciclub.com?subject=Delete%20my%20account');
+  });
+});
+
+// Google Play's child safety form links it; its reviewers read it without the app.
+describe('the static child safety standards', () => {
+  const html = withPage(shell, childSafety.title, childSafety.Page, childSafety.indexed);
+
+  it('is indexed and states the ban, the NCMEC reporting and the contact in the HTML itself', () => {
+    expect(html).toContain('<title>Child safety standards · The Sci Club</title>');
+    expect(html).not.toContain('name="robots"');
+    expect(html).toContain('zero tolerance for child sexual abuse and');
+    expect(html).toContain('CyberTipline');
+    expect(html).toContain('mailto:hello@thesciclub.com');
   });
 });
 
