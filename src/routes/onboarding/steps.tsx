@@ -92,8 +92,8 @@ export function Divider({ children }: { children: React.ReactNode }) {
  * needs a way to tell a member about new messages, so texts or an email, and
  * one of them before going on. The box is the texts' own consent, to the
  * number they signed in with, recorded once the member row exists. The box
- * first, then "or", then the email; nothing takes the focus, so the keyboard
- * does not cover the box on arrival.
+ * first, then "and/or", then the email; nothing takes the focus, so the
+ * keyboard does not cover the box on arrival.
  */
 export function YourEmailStep({
   email,
@@ -112,10 +112,7 @@ export function YourEmailStep({
   return (
     <>
       <Question>How should we tell you about new messages?</Question>
-      <Sub>
-        We need a way to let you know when members message you in the club. Check the box for texts
-        to {number}, or enter your email. You can do both.
-      </Sub>
+      <Sub>Choose texts, your email, or both.</Sub>
       <div className="mt-5 rounded-[15px] border-[1.6px] border-line bg-paper p-3.5">
         <p className="font-bold text-[0.8125rem] text-ink">Texts to {number}</p>
         <label className="mt-2 flex items-start gap-2.5">
@@ -130,7 +127,7 @@ export function YourEmailStep({
           <SmsConsentWords links={<ConsentLinks />} />
         </label>
       </div>
-      <Divider>or</Divider>
+      <Divider>and/or</Divider>
       <label htmlFor="your-email" className="block font-bold text-[0.8125rem] text-ink">
         Email
       </label>
@@ -146,7 +143,7 @@ export function YourEmailStep({
           setEmail(e.target.value);
         }}
       />
-      <Fine>We email you a link to confirm it. You still sign in with a text code.</Fine>
+      <Fine>We email you a link to confirm it.</Fine>
     </>
   );
 }

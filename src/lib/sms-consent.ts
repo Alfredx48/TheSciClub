@@ -13,29 +13,15 @@ import { getSupabase } from '@/lib/supabase';
 
 export const SMS_PROGRAM = 'The SCI Club texts';
 
-/**
- * The box shows the consent in three parts, so it reads at a glance: the yes,
- * what is texted as a list, and the carriers' rules in small print
- * (components/sms-consent-words.tsx). SMS_CONSENT is the same words as one
- * sentence, the text the database keeps.
- */
-export const SMS_CONSENT_YES =
-  'Yes, text me at this number from The SCI Club with updates that help me take part:';
+export const SMS_CONSENT =
+  'Yes, text me at this number from The SCI Club with updates that help me take part: ' +
+  'messages from members, notifications I haven’t seen, introductions to other members, ' +
+  'and reminders for events I’m going to and to finish my profile. Message frequency ' +
+  'varies. Message and data rates may apply. Reply HELP for help or STOP to stop at any ' +
+  'time. Not required to be a member.';
 
-export const SMS_CONSENT_KINDS = [
-  'messages from members',
-  'notifications I haven’t seen',
-  'introductions to other members',
-  'reminders for events I’m going to and to finish my profile',
-] as const;
-
-export const SMS_CONSENT_RULES =
-  'Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP ' +
-  'to stop at any time. Not required to be a member.';
-
-export const SMS_CONSENT = `${SMS_CONSENT_YES} ${SMS_CONSENT_KINDS.slice(0, -1).join(', ')}, and ${
-  SMS_CONSENT_KINDS[SMS_CONSENT_KINDS.length - 1]
-}. ${SMS_CONSENT_RULES}`;
+/** The yes at its start, shown in bold beside the box (components/sms-consent-words.tsx). */
+export const SMS_CONSENT_YES = SMS_CONSENT.slice(0, SMS_CONSENT.indexOf(':') + 1);
 
 /** "+14085550112", the shape Twilio sends to, or null if not ten US digits. */
 export function smsNumber(input: string): string | null {
