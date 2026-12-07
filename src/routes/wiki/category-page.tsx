@@ -1,4 +1,3 @@
-import { ChevronRight } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { LoadingCards } from '@/components/loading-cards';
 import { SegmentPills } from '@/components/segment-pills';
@@ -16,11 +15,12 @@ import {
   useEquipmentIndex,
 } from '@/lib/equipment';
 import { usePhotoUrls } from '@/lib/photos';
+import { gradientFor } from '@/routes/peers/member-card';
 import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
 
 /**
  * One category of the equipment wiki: its products, each opening its own
- * page. Rows rather than the prototype's table: a table of six columns does
+ * page. Cards rather than the prototype's table: a table of six columns does
  * not fit a phone, and the phone is the design.
  *
  * Sorted by maker, price or model, and narrowed to how they move (arm-powered,
@@ -64,7 +64,7 @@ export default function EquipmentCategoryPage() {
     return (
       <div className="flex-1 overflow-y-auto px-4 pt-4">
         <div className="mx-auto w-full max-w-[720px]">
-          <LoadingCards label="Loading…" count={6} height={64} rows />
+          <LoadingCards label="Loading…" count={3} height={300} />
         </div>
       </div>
     );
@@ -149,49 +149,67 @@ export default function EquipmentCategoryPage() {
             None of these is {drive === 'all' ? 'listed' : DRIVE_LABELS[drive].toLowerCase()}.
           </p>
         ) : null}
+        {/* Big cards, as on Peers (the owner, 2026-12-07): the picture is most
+            of the card, the model's name under it and the price on a pill.
+            Not the maker and drive line: too much text. Makers' pictures are
+            mostly on white, so the picture is shown whole on white rather than
+            under the name as a member's photograph is. */}
         <ul
-          className={listed.length ? 'mt-2 rounded-[14px] border border-line bg-paper' : 'hidden'}
+          className={
+            listed.length
+              ? 'mt-3 grid grid-cols-1 gap-3.5 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))]'
+              : 'hidden'
+          }
         >
           {listed.map((product) => {
             const picture = product.photoPath ? pictures.get(product.photoPath) : undefined;
+            const [from, to] = gradientFor(product.id);
             return (
-              <li key={product.id} className="border-line border-b last:border-b-0">
+              <li key={product.id}>
                 <Link
                   to={`/chat/wiki/${product.id}`}
-                  className="flex items-center gap-3 px-3.5 py-3 transition-colors hover:bg-tint"
+                  className="block overflow-hidden rounded-[22px] border border-line bg-paper shadow-[0_8px_22px_rgba(10,20,35,.10)] transition-shadow hover:shadow-[0_10px_26px_rgba(10,20,35,.18)]"
                 >
-                  <span className="grid h-12 w-12 flex-none place-items-center overflow-hidden rounded-[10px] bg-tint">
+                  <span
+                    className="relative grid h-[230px] place-items-center overflow-hidden bg-white"
+                    style={
+                      picture
+                        ? undefined
+                        : { background: `linear-gradient(150deg, ${from}, ${to})` }
+                    }
+                  >
                     {picture ? (
-                      <img src={picture} alt="" className="h-full w-full object-contain" />
+                      <img
+                        src={picture}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                        className="h-full w-full object-contain p-4"
+                      />
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="font-bold font-head text-[0.8125rem] text-grey"
+                        className="font-extrabold font-display text-[88px] text-white opacity-[0.16] tracking-[-0.01em]"
                       >
                         {product.manufacturer.slice(0, 2).toUpperCase()}
                       </span>
                     )}
+                    {product.hidden ? (
+                      <span className="absolute top-3 right-3 rounded-full bg-navy px-2.5 py-[5px] font-bold text-[0.6875rem] text-white uppercase">
+                        Hidden
+                      </span>
+                    ) : null}
                   </span>
-                  <span className="min-w-0 flex-1">
-                    <span className="block font-bold font-head text-[0.9375rem] text-ink leading-snug">
+                  <span className="flex items-center gap-3 border-line border-t px-4 py-3.5">
+                    <span className="min-w-0 flex-1 font-extrabold font-display text-[1.25rem] text-ink leading-tight tracking-[-0.01em]">
                       {product.model}
-                      {product.hidden ? (
-                        <span className="ml-2 rounded-full bg-tint px-2 py-0.5 font-semibold text-[0.6875rem] text-grey">
-                          Hidden
-                        </span>
-                      ) : null}
                     </span>
-                    <span className="block text-[0.8125rem] text-ink2 leading-snug">
-                      {product.manufacturer}
-                      {product.subType ? ` · ${product.subType}` : ''}
+                    <span className="flex-none rounded-full bg-tint px-3 py-[7px] font-bold text-[0.8125rem] text-ink leading-none">
+                      {product.priceUsd !== null
+                        ? `$${Math.round(product.priceUsd).toLocaleString('en-US')}`
+                        : 'No price'}
                     </span>
                   </span>
-                  <span className="flex-none text-right text-[0.8125rem] text-ink">
-                    {product.priceUsd !== null
-                      ? `$${Math.round(product.priceUsd).toLocaleString('en-US')}`
-                      : '—'}
-                  </span>
-                  <ChevronRight aria-hidden="true" className="h-4 w-4 flex-none text-grey" />
                 </Link>
               </li>
             );
