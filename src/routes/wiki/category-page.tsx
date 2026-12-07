@@ -64,7 +64,7 @@ export default function EquipmentCategoryPage() {
     return (
       <div className="flex-1 overflow-y-auto px-4 pt-4">
         <div className="mx-auto w-full max-w-[720px]">
-          <LoadingCards label="Loading…" count={3} height={300} />
+          <LoadingCards label="Loading…" count={3} height={240} />
         </div>
       </div>
     );
@@ -150,28 +150,27 @@ export default function EquipmentCategoryPage() {
           </p>
         ) : null}
         {/* Big cards, as on Peers (the owner, 2026-12-07): the picture is most
-            of the card, the model's name under it and the price on a pill.
-            Not the maker and drive line: too much text. Makers' pictures are
-            mostly on white, so the picture is shown whole on white rather than
-            under the name as a member's photograph is. */}
+            of the card, the maker and model under it, and the price on a pill
+            when there is one. Not the drive: too much text. Two a row on a
+            phone, three on a wider screen. Makers' pictures are mostly on
+            white, so the picture is shown whole on white rather than under the
+            name as a member's photograph is. */}
         <ul
           className={
-            listed.length
-              ? 'mt-3 grid grid-cols-1 gap-3.5 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))]'
-              : 'hidden'
+            listed.length ? 'mt-3 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3.5' : 'hidden'
           }
         >
           {listed.map((product) => {
             const picture = product.photoPath ? pictures.get(product.photoPath) : undefined;
             const [from, to] = gradientFor(product.id);
             return (
-              <li key={product.id}>
+              <li key={product.id} className="flex">
                 <Link
                   to={`/chat/wiki/${product.id}`}
-                  className="block overflow-hidden rounded-[22px] border border-line bg-paper shadow-[0_8px_22px_rgba(10,20,35,.10)] transition-shadow hover:shadow-[0_10px_26px_rgba(10,20,35,.18)]"
+                  className="flex w-full flex-col overflow-hidden rounded-[18px] border border-line bg-paper shadow-[0_6px_18px_rgba(10,20,35,.10)] transition-shadow hover:shadow-[0_10px_26px_rgba(10,20,35,.18)]"
                 >
                   <span
-                    className="relative grid h-[230px] place-items-center overflow-hidden bg-white"
+                    className="relative grid aspect-square place-items-center overflow-hidden bg-white"
                     style={
                       picture
                         ? undefined
@@ -184,31 +183,35 @@ export default function EquipmentCategoryPage() {
                         alt=""
                         loading="lazy"
                         decoding="async"
-                        className="h-full w-full object-contain p-4"
+                        className="h-full w-full object-contain p-2.5"
                       />
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="font-extrabold font-display text-[88px] text-white opacity-[0.16] tracking-[-0.01em]"
+                        className="font-extrabold font-display text-[64px] text-white opacity-[0.16] tracking-[-0.01em]"
                       >
                         {product.manufacturer.slice(0, 2).toUpperCase()}
                       </span>
                     )}
                     {product.hidden ? (
-                      <span className="absolute top-3 right-3 rounded-full bg-navy px-2.5 py-[5px] font-bold text-[0.6875rem] text-white uppercase">
+                      <span className="absolute top-2 right-2 rounded-full bg-navy px-2 py-[4px] font-bold text-[0.625rem] text-white uppercase">
                         Hidden
                       </span>
                     ) : null}
                   </span>
-                  <span className="flex items-center gap-3 border-line border-t px-4 py-3.5">
-                    <span className="min-w-0 flex-1 font-extrabold font-display text-[1.25rem] text-ink leading-tight tracking-[-0.01em]">
+                  <span className="flex flex-1 flex-col items-start border-line border-t px-3 py-2.5">
+                    <span className="block w-full truncate font-semibold text-[0.75rem] text-grey">
+                      {product.manufacturer}
+                    </span>
+                    <span className="mt-0.5 block w-full font-extrabold font-display text-[1rem] text-ink leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">
                       {product.model}
                     </span>
-                    <span className="flex-none rounded-full bg-tint px-3 py-[7px] font-bold text-[0.8125rem] text-ink leading-none">
-                      {product.priceUsd !== null
-                        ? `$${Math.round(product.priceUsd).toLocaleString('en-US')}`
-                        : 'No price'}
-                    </span>
+                    {/* No pill without a price (the owner, 2026-12-07). */}
+                    {product.priceUsd !== null ? (
+                      <span className="mt-2 rounded-full bg-tint px-2.5 py-[6px] font-bold text-[0.75rem] text-ink leading-none">
+                        ${Math.round(product.priceUsd).toLocaleString('en-US')}
+                      </span>
+                    ) : null}
                   </span>
                 </Link>
               </li>
