@@ -13,14 +13,29 @@ import { SmsOptInForm } from '@/routes/me/text-messages';
  */
 export default function TextMessagesPage() {
   return (
-    <LegalPage title="Text messages" updated="December 6, 2026">
+    <LegalPage title="Text messages" updated="December 7, 2026">
       <Section title="What they are">
         <P>
           {SMS_PROGRAM} come from The SCI Club, a private community for adults living with spinal
-          cord injury and their families, operated by Alfred Shaheen. We text only members who say
-          yes, with updates that help them take part in the club: messages from members,
-          notifications they haven’t seen, introductions to other members, and reminders for events
-          they are going to and to finish their profile. The club sends no advertising.
+          cord injury and their families, operated by Alfred Shaheen. Apart from the sign-in codes
+          people ask for (below), we text only members who say yes, with updates that help them take
+          part in the club: messages from members, notifications they haven’t seen, introductions to
+          other members, and reminders for events they are going to and to finish their profile. The
+          club sends no advertising.
+        </P>
+      </Section>
+
+      {/* Sent from the club's own number, so the campaign covers them too
+          (the owner, 2026-12-07). The sample is Auth's SMS template. */}
+      <Section title="Sign-in codes">
+        <P>
+          Anybody can sign in or join by text. On the sign-in screen they type their own US mobile
+          number and press Text me a code; only then do we text that number one 6-digit code, such
+          as: “The SCI Club: your sign-in code is 482913. It expires in 10 minutes. Don’t share it
+          with anyone. Text STOP to opt out.” A member who adds a number to sign in with on Me →
+          Account gets one code the same way, to confirm it. A code is sent only when asked for, and
+          asking for one is not a yes to the texts below. Replying STOP stops sign-in codes too,
+          until you reply START.
         </P>
       </Section>
 
