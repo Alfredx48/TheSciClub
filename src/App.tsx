@@ -264,9 +264,12 @@ function AppShell() {
     if (offersMap) return whenIdle(prefetchMap);
   }, [offersMap]);
 
-  // Phone-width by default, because that is the design and the PWA target.
-  // Widened beyond that rather than left as a 480px ribbon on a big screen —
-  // the deck grids into the extra width.
+  // The phone's layout below `md`, filling the screen: a small tablet held
+  // upright (a Galaxy Tab A7 Lite is about 600px) had a 480px column with
+  // empty strips either side (the owner, 2026-12-06). Every phone is
+  // narrower than 450, so phones are unchanged. Widened beyond `md` rather
+  // than left as a ribbon on a big screen — the deck grids into the extra
+  // width.
   //
   // The switch is `md` (704px, src/index.css: an iPad mini held upright is
   // 744, 2026-11-07) and not `lg`. At `lg` every window from 480 to
@@ -276,7 +279,7 @@ function AppShell() {
   // phone layout. Reported as a Firefox bug; it was neither Firefox nor a bug,
   // it was this number, and both engines measured identically.
   return (
-    <div className="app-shell relative mx-auto flex h-dvh w-full max-w-[480px] flex-col overflow-clip bg-canvas md:max-w-[1180px]">
+    <div className="app-shell relative mx-auto flex h-dvh w-full flex-col overflow-clip bg-canvas md:max-w-[1180px]">
       <DisplaySheetProvider>
         <ShellContent />
       </DisplaySheetProvider>

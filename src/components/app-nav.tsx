@@ -224,7 +224,7 @@ export function AppNav() {
     >
       <div
         className={cn(
-          'mx-auto grid w-full max-w-[480px] grid-cols-5 gap-0.5',
+          'mx-auto grid w-full grid-cols-5 gap-0.5',
           'md:mx-0 md:flex md:max-w-none md:justify-start md:gap-1',
           // A touch screen this wide is an iPad: the tabs spread across the
           // bar with bigger targets, so they are easy to reach and hit (the
