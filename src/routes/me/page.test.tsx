@@ -55,12 +55,11 @@ const survey = vi.hoisted(() => ({
 const privileges = vi.hoisted(() => ({ representative: false, partner: false, connects: false }));
 vi.mock('@/lib/club-partners', async (importOriginal) => ({
   ...(await importOriginal<object>()),
-  useIAmPartner: () => privileges.partner,
-  useICanConnect: () => privileges.connects,
   useMyStaffLive: () => undefined,
 }));
-vi.mock('@/lib/invite-permissions', () => ({
-  useInvitePermissions: () => ({
+vi.mock('@/lib/me-summary', () => ({
+  useMeSummary: () => ({
+    invitedBy: own.invitedBy,
     canInvite:
       own.member?.type === 'mentor' ||
       own.member?.type === 'organization' ||
@@ -70,6 +69,9 @@ vi.mock('@/lib/invite-permissions', () => ({
       own.member?.type === 'organization' ||
       Boolean(account.current?.isAdmin) ||
       privileges.representative,
+    organizationIds: privileges.representative ? new Set(['org-1']) : new Set(),
+    isPartner: privileges.partner,
+    canConnect: privileges.connects,
     loading: false,
     error: null,
     reload: vi.fn(),
