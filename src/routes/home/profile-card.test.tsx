@@ -16,8 +16,10 @@ vi.mock('@/routes/profile/profile-api', () => ({
   hasPhoto: () => Promise.resolve(read.photo),
 }));
 
+const immediately = () => Promise.resolve();
+
 function Harness() {
-  const { ask, notNow } = useProfileAsk('me');
+  const { ask, notNow } = useProfileAsk('me', immediately);
   return ask ? <ProfileCard ask={ask} onNotNow={notNow} /> : <p>No card</p>;
 }
 
