@@ -76,6 +76,8 @@ jobs:
           else
             [[ "$VITE_SUPABASE_URL" == "https://$TEST_SUPABASE_REF.supabase.co" ]] \
               || { echo "::error::site-tests must name its test project in both variables"; exit 1; }
+            # A green icon, so the test site and its notifications cannot be taken for the club's.
+            cp tests-site/icons/* public/
           fi
           pnpm build
           node scripts/cloudflare-site.mjs
