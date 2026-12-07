@@ -1,13 +1,13 @@
 import { useEffect, useState } from 'react';
 import { useAccount } from '@/lib/account';
-import { onForgetSharedReads } from '@/lib/shared-reads';
+import { readOwnRow } from '@/lib/own-row';
+import { onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
- * The signed-in member's city and state, read once and shared, so every event
- * card can say when an event is in another state (20261021040000) and Filters
- * can say "within 20 miles of" where. Null until read, for nobody signed in,
- * or when it could not be read: then nothing is marked.
+ * The signed-in member's city and state, read via the shared own-row read so
+ * screens do not issue a second `members` select. Null until read, for nobody
+ * signed in, or when it could not be read: then nothing is marked.
  */
 
 export interface Home {
@@ -18,17 +18,28 @@ export interface Home {
 let shared: { userId: string; home: Home | null } | null = null;
 let inFlight: { userId: string; read: Promise<Home | null> } | null = null;
 
-onForgetSharedReads(() => {
+function forgetHome(): void {
   shared = null;
   inFlight = null;
-});
+}
+
+onForgetSharedReads(forgetHome);
+onDirectoryChanged(forgetHome);
 
 const text = (value: unknown) => (typeof value === 'string' && value.trim() ? value : null);
 
 function readHome(userId: string): Promise<Home | null> {
+  if (shared?.userId === userId) return Promise.resolve(shared.home);
   if (inFlight?.userId === userId) return inFlight.read;
   const read = (async () => {
     try {
+      const own = await readOwnRow(['city', 'state']);
+      if (own) {
+        if (own.error) return null;
+        const home = own.row ? { city: text(own.row.city), state: text(own.row.state) } : null;
+        shared = { userId, home };
+        return home;
+      }
       const { data } = await getSupabase()
         .from('members')
         .select('city, state')
@@ -42,6 +53,9 @@ function readHome(userId: string): Promise<Home | null> {
     }
   })();
   inFlight = { userId, read };
+  void read.finally(() => {
+    if (inFlight?.read === read) inFlight = null;
+  });
   return read;
 }
 

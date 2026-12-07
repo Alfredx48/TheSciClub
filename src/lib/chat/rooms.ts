@@ -10,6 +10,7 @@ import {
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { useKeptRead } from '@/lib/kept-reads';
 import { matchesSearch } from '@/lib/search';
+import { onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -97,26 +98,36 @@ export interface ChatRoomsState {
   reload: () => void;
 }
 
-export function useChatRooms(): ChatRoomsState {
-  const [rooms, setRooms] = useState<ChatRoom[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  // The read in flight, so that a reload cancels the one before it and
-  // unmounting cancels whichever is running. A counter in state with an effect
-  // keyed on it would do the same job and would leave the effect with a
-  // dependency it never reads.
-  const inFlight = useRef<AbortController | null>(null);
-  const kept = useKeptRead();
+/** How long the shared room list stays fresh between screens. */
+export const ROOMS_FRESH_MS = 2 * 60_000;
 
-  const load = useCallback(async () => {
-    inFlight.current?.abort();
-    const controller = new AbortController();
-    inFlight.current = controller;
-    const landed = kept.start('rooms');
-    // Read through a call: the type checker narrows `signal.aborted` to false
-    // after the first check and flags every later one as dead code.
-    const aborted = () => controller.signal.aborted;
+interface RoomsReadResult {
+  rooms: ChatRoom[];
+  error: string | null;
+}
 
+let roomsCache: { rooms: ChatRoom[]; at: number } | null = null;
+let roomsInFlight: Promise<RoomsReadResult> | null = null;
+
+/** Clear the shared chat_rooms cache (after room writes, sign-out, or reload). */
+export function forgetChatRooms(): void {
+  roomsCache = null;
+  roomsInFlight = null;
+}
+
+onForgetSharedReads(forgetChatRooms);
+
+function freshRooms(): ChatRoom[] | null {
+  return roomsCache && Date.now() - roomsCache.at < ROOMS_FRESH_MS ? roomsCache.rooms : null;
+}
+
+function readChatRooms(force = false): Promise<RoomsReadResult> {
+  if (!force) {
+    const cached = freshRooms();
+    if (cached) return Promise.resolve({ rooms: cached, error: null });
+    if (roomsInFlight) return roomsInFlight;
+  }
+  const run = (async (): Promise<RoomsReadResult> => {
     try {
       const { data, error: failure } = await getSupabase()
         .from('chat_rooms')
@@ -124,39 +135,65 @@ export function useChatRooms(): ChatRoomsState {
           'id, name, description, category, icon, sort_order, opened_at, created_by, show_in_home',
         )
         .order('sort_order')
-        .abortSignal(controller.signal);
-      if (aborted()) return;
+        .abortSignal(new AbortController().signal);
       if (failure) {
-        // A database that predates 20260918020000 has no such table, and the
-        // screen should lose its rooms rather than its page.
-        setRooms([]);
-        setError(describeError(failure, 'Could not load the rooms.'));
-        setLoading(false);
-        return;
+        return { rooms: [], error: describeError(failure, 'Could not load the rooms.') };
       }
-      setRooms((data as ChatRoomRow[]).map(toRoom));
-      setError(null);
-      setLoading(false);
-      landed();
+      const mapped = (data as ChatRoomRow[]).map(toRoom);
+      roomsCache = { rooms: mapped, at: Date.now() };
+      return { rooms: mapped, error: null };
     } catch (e) {
-      if (aborted()) return;
-      setRooms([]);
-      setError(describeThrown(e, 'Could not load the rooms.'));
-      setLoading(false);
+      return { rooms: [], error: describeThrown(e, 'Could not load the rooms.') };
     }
-  }, [kept]);
+  })();
+  roomsInFlight = run;
+  void run.finally(() => {
+    if (roomsInFlight === run) roomsInFlight = null;
+  });
+  return run;
+}
+
+export function useChatRooms(): ChatRoomsState {
+  const initial = freshRooms();
+  const [rooms, setRooms] = useState<ChatRoom[]>(() => initial ?? []);
+  const [loading, setLoading] = useState(() => initial === null);
+  const [error, setError] = useState<string | null>(null);
+  const kept = useKeptRead();
+
+  const apply = useCallback(
+    (force: boolean, isLive: () => boolean) => {
+      const landed = kept.start('rooms');
+      void readChatRooms(force).then((result) => {
+        if (!isLive()) return;
+        setRooms(result.rooms);
+        setError(result.error);
+        setLoading(false);
+        if (!result.error) landed();
+      });
+    },
+    [kept],
+  );
 
   useEffect(() => {
+    let live = true;
+    const cached = freshRooms();
+    if (cached) {
+      setRooms(cached);
+      setError(null);
+      setLoading(false);
+      return;
+    }
     // A kept tab shown again within the minute (lib/kept-reads.ts).
-    if (!kept.fresh('rooms')) void load();
+    if (!kept.fresh('rooms')) apply(false, () => live);
     return () => {
-      inFlight.current?.abort();
+      live = false;
     };
-  }, [load, kept]);
+  }, [apply, kept]);
 
   const reload = useCallback(() => {
-    void load();
-  }, [load]);
+    forgetChatRooms();
+    apply(true, () => true);
+  }, [apply]);
 
   return { rooms, loading, error, reload };
 }
@@ -179,6 +216,7 @@ export async function setRoomOpen(
     is_open: open,
   });
   if (error) return { ok: false, error: describeError(error, 'The room was not changed.') };
+  forgetChatRooms();
   return { ok: true };
 }
 
@@ -192,9 +230,14 @@ export async function setRoomHome(
       room: roomId,
       show_in_home: showInHome,
     });
-    return error
-      ? { ok: false, error: describeError(error, 'The Home feed setting was not changed.') }
-      : { ok: true };
+    if (error) {
+      return {
+        ok: false,
+        error: describeError(error, 'The Home feed setting was not changed.'),
+      };
+    }
+    forgetChatRooms();
+    return { ok: true };
   } catch (e) {
     return { ok: false, error: describeThrown(e, 'The Home feed setting was not changed.') };
   }
@@ -370,6 +413,7 @@ export async function createRoom(
     };
   }
   if (!data) return { ok: false, error: 'The room was not started.' };
+  forgetChatRooms();
   return { ok: true, value: data };
 }
 
