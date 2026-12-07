@@ -9,7 +9,7 @@ import { takeEarlyStart } from '@/lib/early-start';
 import { readHomeFeed } from '@/lib/home/feed-read';
 import { forgetLastSeen, lastMember, rememberMember } from '@/lib/home/last-seen';
 import { DEFAULT_HOME_VIEW } from '@/lib/home/types';
-import { ownRowChanged, readOwnRow, type SharedRow } from '@/lib/own-row';
+import { ownRowChanged, readOwnRow, type SharedRow, seedOwnRow } from '@/lib/own-row';
 import { forgetThisDevice } from '@/lib/push/notifications';
 import { forgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
@@ -229,9 +229,13 @@ export function useOwnAccount({
         // the script downloaded (lib/early-start.ts); what did not come is read here.
         const early = refresh === '/home' && !known.current ? takeEarlyStart(userId) : undefined;
         const membership: Promise<SharedRow> = early
-          ? early.member.then(
-              (row): SharedRow => ({ row, error: null }),
-              () => readOwnRow(GUARD_COLUMNS, { since }),
+          ? seedOwnRow(early.member, early.at).then(
+              (seeded) =>
+                seeded ??
+                early.member.then(
+                  (row): SharedRow => ({ row, error: null }),
+                  () => readOwnRow(GUARD_COLUMNS, { since }),
+                ),
             )
           : readOwnRow(GUARD_COLUMNS, { since });
         // First Home only. The feed obeys RLS and the shell still waits for membership.

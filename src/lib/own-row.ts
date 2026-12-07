@@ -114,6 +114,35 @@ async function readRow(): Promise<SharedRow> {
 }
 
 /**
+ * Seeds the shared cache with an early read started by index.html so screens
+ * mounted right after launch reuse it rather than reading `members` again.
+ * Only keeps a row carrying every column in `OWN_ROW_COLUMNS`; a partial row
+ * or a failed read clears the seed and returns `undefined`.
+ */
+export function seedOwnRow(member: Promise<OwnRow | null>, at = Date.now()): Promise<SharedRow> {
+  const entry: { at: number; read: Promise<SharedRow> } = {
+    at,
+    read: Promise.resolve(undefined),
+  };
+  entry.read = member.then(
+    (row): SharedRow => {
+      if (row !== null && !OWN_ROW_COLUMNS.every((c) => Object.hasOwn(row, c))) {
+        if (kept === entry) kept = null;
+        return undefined;
+      }
+      ownRowRead(row);
+      return { row, error: null };
+    },
+    () => {
+      if (kept === entry) kept = null;
+      return undefined;
+    },
+  );
+  kept = entry;
+  return entry.read;
+}
+
+/**
  * The shared row: the kept one while under OWN_ROW_FRESH_MS old, else read.
  * `since`: only a read started at or after it will do (the door, on a new
  * screen).
