@@ -7,8 +7,8 @@ ux: small
 In bylines on Home and in Chat, a listed condition shows by the short name people use (CIDP, MS, NMOSD, Spinal AVM), and a typed one too long for the line is cut off with "…"; a tap on it, or hovering, shows the whole name, which screen readers always read. Peers cards and profiles still show the full name.
 Before, the whole name went in the pill, so a condition like "CIDP (chronic inflammatory demyelinating polyneuropathy) · C6" filled the line and wrapped onto a second one.
 
-![Before: Home, a typed condition](shots/2026-12-07-condition-short-home-before.jpg)
-![After: Home, a typed condition](shots/2026-12-07-condition-short-home-after.jpg)
+![Before: Home, a typed condition that fits](shots/2026-12-07-condition-short-home-before.jpg)
+![After: Home, a typed condition that fits](shots/2026-12-07-condition-short-home-after.jpg)
 ![Before: Home, a listed condition](shots/2026-12-07-condition-short-cidp-before.jpg)
 ![After: Home, a listed condition](shots/2026-12-07-condition-short-cidp-after.jpg)
 
