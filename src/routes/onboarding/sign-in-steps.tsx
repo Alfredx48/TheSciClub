@@ -491,6 +491,12 @@ export function JoinStep({
   const way = phoneWay?.first
     ? 'Join with your phone number, an email or an account'
     : 'Join with any email or account';
+  // Came by an invite, a texted one or a live code: who it is from comes
+  // first, in bold (the owner, 2026-12-07: "If the person came from an invite
+  // link, we should say at the top, you got an invite from X").
+  const codeFrom = fromCode?.inviterName
+    ? `${fromCode.inviterName}${fromCode.organizationName ? ` at ${fromCode.organizationName}` : ''}`
+    : null;
   return (
     <>
       <Question>Join the club</Question>
@@ -498,16 +504,16 @@ export function JoinStep({
         {invited && goingFromInvite ? (
           `Invite accepted: you’re going. ${way} to finish. What you entered is saved for the next steps.`
         ) : invited ? (
-          `${inviteFrom ? `${inviteFrom} invited you.` : 'You have an invite.'} ${way}.`
+          <InviteFrom from={inviteFrom} way={way} />
         ) : fromCode && (fromCode.joiningOpen || fromCode.admits) ? (
           // An org admin's code lets them in while it is live (20261028960000).
-          `${fromCode.inviterName ? `${fromCode.inviterName}${fromCode.organizationName ? ` from ${fromCode.organizationName}` : ''} invited you to The SCI Club.` : "You're invited to The SCI Club."} ${way}.`
+          <InviteFrom from={codeFrom} way={way} />
         ) : fromCode ? (
           <AskForInvite who={fromCode} />
         ) : joiningOpen ? (
           `Anybody can join right now. ${way}.`
         ) : (
-          <InvitationOnly />
+          <InvitationOnly byNumber={phoneWay?.first === true} />
         )}
       </Sub>
       {/* Above every way in, so it is read before any of them (the owner,
@@ -833,16 +839,35 @@ export function PasskeyOffer({
   );
 }
 
+/** "You got an invite from Morgan." in bold, then the ways in. */
+function InviteFrom({ from, way }: { from: string | null; way: string }) {
+  return (
+    <>
+      <b className="text-ink">{from ? `You got an invite from ${from}.` : 'You got an invite.'}</b>{' '}
+      {way}.
+    </>
+  );
+}
+
 /**
  * While joining is closed (the owner, 2026-10-28): said plainly and in bold,
  * with a way to ask for an invite (/request-invite, 20261029030000).
  */
-export function InvitationOnly({ invitedLine = true }: { invitedLine?: boolean }) {
+export function InvitationOnly({
+  invitedLine = true,
+  byNumber = false,
+}: {
+  invitedLine?: boolean;
+  /** The number box is on top: the number comes first here too (the owner, 2026-12-07). */
+  byNumber?: boolean;
+}) {
   return (
     <>
       <b className="text-ink">Joining is by invitation only.</b>
       {invitedLine
-        ? ' Use the email address you were invited at, or open the link in your invitation.'
+        ? byNumber
+          ? ' Use the phone number or email address you were invited at, or open the link in your invitation.'
+          : ' Use the email address you were invited at, or open the link in your invitation.'
         : null}{' '}
       <b className="text-ink">
         If you have not received an invitation you can{' '}

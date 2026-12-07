@@ -613,7 +613,7 @@ describe('while anybody can join', () => {
   it('still greets somebody with an invitation as invited', async () => {
     calls.joiningOpen = true;
     await openInvite();
-    expect(await screen.findByText(/^Wojtek invited you\./)).toBeInTheDocument();
+    expect(await screen.findByText('You got an invite from Wojtek.')).toBeInTheDocument();
   });
 });
 
@@ -624,11 +624,8 @@ describe("an administrator's QR code", () => {
   it('goes straight to joining, and says who invited them while anybody can join', async () => {
     calls.qrDetails = { ...ALFRED, joining_open: true, contact_email: null };
     renderJoin('/join?from=abc123');
-    expect(
-      await screen.findByText(
-        'Alfred invited you to The SCI Club. Join with any email or account.',
-      ),
-    ).toBeInTheDocument();
+    expect(await screen.findByText('You got an invite from Alfred.')).toBeInTheDocument();
+    expect(screen.getByText(/Join with any email or account/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Create account' })).toBeInTheDocument();
     expect(window.localStorage.getItem('sciclub.qrCode')).toBe('abc123');
   });
@@ -656,9 +653,7 @@ describe("an administrator's QR code", () => {
     };
     renderJoin('/join?from=abc123');
     expect(
-      await screen.findByText(
-        'Sam from NorCal SCI invited you to The SCI Club. Join with any email or account.',
-      ),
+      await screen.findByText('You got an invite from Sam at NorCal SCI.'),
     ).toBeInTheDocument();
     expect(screen.queryByText(/Ask Sam for an invite/)).toBeNull();
   });
@@ -713,6 +708,18 @@ describe("an administrator's QR code", () => {
     expect(screen.queryByLabelText('Email')).toBeNull();
   });
 
+  // The owner, 2026-12-07: "If there is no invite, we should change the text
+  // to make it correspond to the phone number entry".
+  it('names the phone number first in the invitation-only line when its box is on top', async () => {
+    vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+    renderJoin('/join?from=turned-off');
+    expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Use the phone number or email address you were invited at/),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/got an invite/)).toBeNull();
+  });
+
   // The owner, 2026-12-06: "When we invite users by sms, there is no reason to
   // confirm sms with a code ... Any sms based invite link should auto-fill the
   // phone number."
@@ -721,7 +728,7 @@ describe("an administrator's QR code", () => {
     calls.textInvite = [{ phone: '14155550176', name: 'Sam Lee', invited_by: 'Alfred' }];
     renderJoin('/join?text=tok-123');
     expect(await screen.findByLabelText('Mobile number')).toHaveValue('(415) 555-0176');
-    expect(screen.getByText(/^Alfred invited you\./)).toBeInTheDocument();
+    expect(screen.getByText('You got an invite from Alfred.')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Join with this number' }));
     await waitFor(() => {
       expect(calls.order).toContain('signInWithPassword:+14155550176');
@@ -764,7 +771,7 @@ describe("an administrator's QR code", () => {
     expect(await screen.findByRole('button', { name: 'Create account' })).toBeInTheDocument();
     expect(screen.getByText('Joining is by invitation only.')).toBeInTheDocument();
     expect(screen.getByText(/Use the email address you were invited at/)).toBeInTheDocument();
-    expect(screen.queryByText(/invited you/)).toBeNull();
+    expect(screen.queryByText(/invited you|got an invite/)).toBeNull();
   });
 
   it('claims the code for the account after sign-in, before asking about the invite', async () => {
@@ -1167,7 +1174,7 @@ describe('the invite link', () => {
   it('keeps it through the sign-up and the email, and claims it after', async () => {
     await openInvite();
     expect(window.localStorage.getItem('sciclub.inviteToken')).toBe('tok-123');
-    expect(await screen.findByText(/^Wojtek invited you\./)).toBeInTheDocument();
+    expect(await screen.findByText('You got an invite from Wojtek.')).toBeInTheDocument();
     await fillDoor('hidden.relay@privaterelay.example', 'a long password');
     await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
     await screen.findByText('Check your email');
