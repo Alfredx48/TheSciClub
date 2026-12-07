@@ -119,7 +119,8 @@ export function LevelHighlight({
         'max-w-full align-bottom font-normal',
         open ? 'box-decoration-clone' : 'inline-block max-w-[13rem] truncate',
         shade !== null && ['rounded-full px-1.5 text-ink', BYLINE_PILL[shade]],
-        expandable && 'cursor-pointer',
+        // Above a card's stretched link (topic-card.tsx), so a tap reaches it.
+        expandable && 'relative z-[1] cursor-pointer',
       )}
     >
       <span aria-hidden={fullText !== shown || undefined}>{shown}</span>
