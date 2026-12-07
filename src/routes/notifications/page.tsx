@@ -93,7 +93,6 @@ const KIND_ICON: Record<NotificationKind, LucideIcon> = {
   strike_message: MessageCircle,
   strike_withdrawn: Flag,
   staff_verified: BadgeCheck,
-  event_join_request: UserPlus,
   wiki_suggestion: BookOpen,
   grant_open: HandCoins,
   profile_reminder: UserPen,

@@ -19,20 +19,17 @@ vi.mock('@/lib/supabase', () => ({
     const db = pagedDatabase(state.tables);
     state.made.push(db);
     const from = db.from;
-    const read = (table: string) => {
-      const query = from(table);
-      const select = query.select;
-      query.select = (...args: unknown[]) => {
-        state.selects.push([table, String(args[0])]);
-        return select();
-      };
-      return query;
-    };
-    // visible_events() reads as the events table here (20261203200000).
     return {
       ...db,
-      from: read,
-      rpc: (fn: string) => read(fn === 'visible_events' ? 'events' : fn),
+      from: (table: string) => {
+        const query = from(table);
+        const select = query.select;
+        query.select = (...args: unknown[]) => {
+          state.selects.push([table, String(args[0])]);
+          return select();
+        };
+        return query;
+      },
     };
   },
 }));

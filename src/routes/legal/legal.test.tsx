@@ -59,6 +59,7 @@ describe('the Privacy Policy', () => {
       .map((heading) => heading.parentElement?.textContent ?? '');
     // 2026-12-06: the texts described as updates that help you take part.
     expect(notes[0]).toMatch(/Changed: the texts are described as updates that help you take part/);
+    expect(notes[0]).toMatch(/Removed: asking to join an invite-only event/);
     // 2026-11-30: texts can be asked for while joining too.
     expect(notes[1]).toMatch(/Changed: you can also say yes to texts while joining/);
     // 2026-11-29: text messages, only to members who said yes.
