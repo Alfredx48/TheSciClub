@@ -105,7 +105,7 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-function useStaffVersion(): number {
+export function useStaffVersion(): number {
   return useSyncExternalStore(subscribe, () => version);
 }
 

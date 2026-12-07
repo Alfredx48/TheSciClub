@@ -654,7 +654,10 @@ async function readOwnMember(
   return { data: data as Record<string, unknown> | null, error };
 }
 
-export function useOwnMember(userId: string | null): OwnMemberState {
+export function useOwnMember(
+  userId: string | null,
+  { includeInvitedBy = true }: { includeInvitedBy?: boolean } = {},
+): OwnMemberState {
   const [state, setState] = useState<OwnMemberState>({
     member: null,
     invitedBy: null,
@@ -681,8 +684,11 @@ export function useOwnMember(userId: string | null): OwnMemberState {
         const [own, inviter] = await Promise.all([
           readOwnMember(signal),
           // A function, not a join: the invite row itself is not readable by
-          // the member it admitted, and should not be.
-          supabase.rpc('my_invited_by'),
+          // the member it admitted, and should not be. Me reads it through
+          // my_me_summary instead (20261207091000).
+          includeInvitedBy
+            ? supabase.rpc('my_invited_by')
+            : Promise.resolve({ data: null, error: null }),
         ]);
         if (aborted()) return;
 
@@ -739,7 +745,7 @@ export function useOwnMember(userId: string | null): OwnMemberState {
     return () => {
       controller.abort();
     };
-  }, [userId, kept]);
+  }, [userId, includeInvitedBy, kept]);
 
   return state;
 }
