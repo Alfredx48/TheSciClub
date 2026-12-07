@@ -304,6 +304,11 @@ export default function OnboardingPage() {
     if (!params.has(INVITE_PARAM) && !params.has(QR_PARAM) && !params.has(TEXT_INVITE_PARAM)) {
       return;
     }
+    // A member is on the way out (the Navigate below). Tidying this page's
+    // address would navigate back to /join after it, and a signed-in member
+    // who scanned a code bounced between Home and a blank /join (the owner,
+    // 2026-12-06). The held code is forgotten for them below.
+    if (account.status === 'member' || account.status === 'suspended') return;
     // A texted invitation goes on to joining, with its number.
     if (params.has(TEXT_INVITE_PARAM)) {
       setHeldText(captureTextInvite(params.toString()));
