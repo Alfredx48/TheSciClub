@@ -46,7 +46,9 @@ function show(element: Element, ratio: number, cardHeight = 400) {
 beforeEach(() => {
   vi.useFakeTimers();
   vi.stubGlobal('IntersectionObserver', FakeObserver);
-  rpc.mockReturnValue(Promise.resolve({ error: null }));
+  rpc.mockImplementation((_fn: string, args?: { post_ids?: string[] }) =>
+    Promise.resolve({ data: args?.post_ids ?? [], error: null }),
+  );
 });
 
 afterEach(() => {
@@ -131,8 +133,8 @@ describe('useSeenOnHome', () => {
 
   it('still records the view when the database is older than the app', async () => {
     rpc
-      .mockReturnValueOnce(Promise.resolve({ error: { code: 'PGRST202' } }))
-      .mockReturnValueOnce(Promise.resolve({ error: null }));
+      .mockReturnValueOnce(Promise.resolve({ data: null, error: { code: 'PGRST202' } }))
+      .mockReturnValueOnce(Promise.resolve({ data: ['p1'], error: null }));
     const { getByTestId } = render(<Card id="p1" />);
     show(getByTestId('p1'), 1);
     await flush();
@@ -140,8 +142,36 @@ describe('useSeenOnHome', () => {
     expect(bumped).toHaveBeenCalledWith(['p1']);
   });
 
+  it('bumps only the posts the server returns as new views, and nothing on empty or null', async () => {
+    rpc.mockReturnValueOnce(Promise.resolve({ data: ['p1'], error: null }));
+    const { getByTestId } = render(
+      <>
+        <Card id="p1" />
+        <Card id="p2" />
+      </>,
+    );
+    show(getByTestId('p1'), 1);
+    show(getByTestId('p2'), 1);
+    await flush();
+    expect(bumped).toHaveBeenCalledTimes(1);
+    expect(bumped).toHaveBeenCalledWith(['p1']);
+
+    bumped.mockClear();
+    rpc.mockReturnValueOnce(Promise.resolve({ data: [], error: null }));
+    const third = render(<Card id="p3" />);
+    show(third.getByTestId('p3'), 1);
+    await flush();
+    expect(bumped).not.toHaveBeenCalled();
+
+    rpc.mockReturnValueOnce(Promise.resolve({ data: null, error: null }));
+    const fourth = render(<Card id="p4" />);
+    show(fourth.getByTestId('p4'), 1);
+    await flush();
+    expect(bumped).not.toHaveBeenCalled();
+  });
+
   it('tries again next time when the write failed', async () => {
-    rpc.mockReturnValueOnce(Promise.resolve({ error: { message: 'offline' } }));
+    rpc.mockReturnValueOnce(Promise.resolve({ data: null, error: { message: 'offline' } }));
     const first = render(<Card id="p1" />);
     show(first.getByTestId('p1'), 1);
     await flush();
@@ -152,5 +182,7 @@ describe('useSeenOnHome', () => {
     show(second.getByTestId('p1'), 1);
     await flush();
     expect(rpc).toHaveBeenCalledTimes(2);
+    expect(bumped).toHaveBeenCalledTimes(1);
+    expect(bumped).toHaveBeenCalledWith(['p1']);
   });
 });
