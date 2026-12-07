@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useSyncExternalStore } from 'react';
 import { currentInstallPlatform } from '@/lib/install';
 import { useSession } from '@/lib/session';
 import { hintSignIn } from '@/lib/sign-in-record';
@@ -44,11 +44,29 @@ export function heldHandoff(): string | null {
 export function forgetHandoff(): void {
   // biome-ignore lint/suspicious/noDocumentCookie: a cookie is the one thing iOS copies into the Home Screen app, and older iPhones have no Cookie Store API.
   document.cookie = `${HANDOFF_COOKIE}=; Max-Age=0${cookieTail()}`;
+  stepsOpened = false;
   try {
     sessionStorage.removeItem(ISSUED_KEY);
   } catch {
     // Private browsing: nothing was kept.
   }
+}
+
+let stepsOpened = false;
+const stepListeners = new Set<() => void>();
+
+/** Called when the Home Screen steps sheet opens, so Safari starts keeping a handoff cookie. */
+export function homeScreenStepsOpened(): void {
+  if (stepsOpened) return;
+  stepsOpened = true;
+  for (const listener of stepListeners) listener();
+}
+
+function subscribeSteps(listener: () => void): () => void {
+  stepListeners.add(listener);
+  return () => {
+    stepListeners.delete(listener);
+  };
 }
 
 /** An iPhone or iPad browser tab, whose sign-in the Home Screen app would not share. */
@@ -83,19 +101,21 @@ function issuedAt(): number {
 
 /**
  * Keeps a fresh code in the cookie while somebody is signed in in an iPhone
- * browser tab, and takes it away when they sign out. Does nothing anywhere else.
+ * browser tab once they open the Home Screen steps sheet, and takes it away
+ * when they sign out. Does nothing anywhere else.
  */
 export function useLeaveHandoff(): void {
   const session = useSession();
   const signedIn = session.status === 'signed-in';
   const signedOut = session.status === 'signed-out';
+  const needed = useSyncExternalStore(subscribeSteps, () => stepsOpened);
   useEffect(() => {
     if (!handoffApplies()) return;
     if (signedOut) {
       forgetHandoff();
       return;
     }
-    if (!signedIn) return;
+    if (!signedIn || !needed) return;
     function renew() {
       if (document.visibilityState !== 'visible') return;
       if (heldHandoff() && Date.now() - issuedAt() < RENEW_MS) return;
@@ -108,7 +128,7 @@ export function useLeaveHandoff(): void {
       window.clearInterval(timer);
       document.removeEventListener('visibilitychange', renew);
     };
-  }, [signedIn, signedOut]);
+  }, [signedIn, signedOut, needed]);
 }
 
 /** Mounted once, near the top of the app. */
