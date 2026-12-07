@@ -157,6 +157,25 @@ describe('a kept tab shown again', () => {
     await fetched('https://x.supabase.co/rest/v1/event_rsvps', { method: 'POST' });
     await readsAgain(tab, first);
   });
+
+  it('keeps reads across read-only and telemetry RPCs, and clears them on a real write RPC', async () => {
+    const tab = renderTab();
+    await settle();
+    const first = tab.names();
+    const fetched = noticeWrites(() => Promise.resolve(new Response('{}')));
+    await fetched('https://x.supabase.co/rest/v1/rpc/visible_events', { method: 'POST' });
+    await fetched('https://x.supabase.co/rest/v1/rpc/chat_thread_important', { method: 'POST' });
+    await fetched('https://x.supabase.co/rest/v1/rpc/member_wheelie_points', { method: 'POST' });
+    await fetched('https://x.supabase.co/rest/v1/rpc/i_have_the_app', { method: 'POST' });
+    await fetched('https://x.supabase.co/rest/v1/rpc/note_active_day', { method: 'POST' });
+    await fetched('https://x.supabase.co/rest/v1/rpc/issue_app_handoff', { method: 'POST' });
+    await fetched('https://x.supabase.co/rest/v1/rpc/log_app_errors', { method: 'POST' });
+    expect(await tab.showAgain()).toBe(0);
+
+    // A mutating RPC (including one that updates a row a tab shows) still clears kept reads.
+    await fetched('https://x.supabase.co/rest/v1/rpc/save_event', { method: 'POST' });
+    await readsAgain(tab, first);
+  });
 });
 
 describe('what counts as a write', () => {
