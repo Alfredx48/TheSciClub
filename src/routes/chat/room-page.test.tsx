@@ -1,8 +1,9 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Likes from '@/lib/chat/likes';
+import type * as Realtime from '@/lib/chat/realtime';
 import type * as ChatRooms from '@/lib/chat/rooms';
 import type * as Topics from '@/lib/chat/topics';
 import type { ChatRoom, ChatTopic, RoomStats } from '@/lib/chat/types';
@@ -25,13 +26,19 @@ const db = vi.hoisted(() => ({
   likesLoading: new Set<string>(),
   hasMore: false,
   showMore: vi.fn(),
+  catchUpChanged: false,
+  catchUp: vi.fn(),
+  reloadStats: vi.fn(),
+  reloadOpeners: vi.fn(),
+  reloadLikes: vi.fn(),
+  realtime: null as Realtime.RealtimeRowsOptions | null,
 }));
 
 vi.mock('@/lib/chat/opening-posts', () => ({
   useTopicOpeningPosts: (ids: readonly string[]) => ({
     organizationByTopic: new Map(),
     byTopic: new Map(ids.map((id) => [id, `${id}-post`])),
-    reload: () => undefined,
+    reload: db.reloadOpeners,
   }),
 }));
 vi.mock('@/lib/chat/likes', async (importOriginal) => ({
@@ -52,7 +59,7 @@ vi.mock('@/lib/chat/likes', async (importOriginal) => ({
       myVote: (db.likes.get(id) ?? []).includes('me') ? (1 as const) : (0 as const),
       boost: null,
     }),
-    reload: () => undefined,
+    reload: db.reloadLikes,
   }),
 }));
 
@@ -74,13 +81,15 @@ vi.mock('@/lib/account', () => ({
 // unmocked subscription in a test opens a websocket to production. What the
 // hook does is its own concern — the screen's job here is to hand it a refetch.
 vi.mock('@/lib/chat/realtime', () => ({
-  useRealtimeRows: () => undefined,
+  useRealtimeRows: (options: Realtime.RealtimeRowsOptions) => {
+    db.realtime = options;
+  },
 }));
 
 vi.mock('@/lib/chat/rooms', async (importOriginal) => ({
   ...(await importOriginal<typeof ChatRooms>()),
   useChatRooms: () => ({ rooms: db.rooms, loading: false, error: null, reload: () => undefined }),
-  useRoomStats: () => ({ stats: db.stats, loading: false, reload: () => undefined }),
+  useRoomStats: () => ({ stats: db.stats, loading: false, reload: db.reloadStats }),
 }));
 
 vi.mock('@/lib/chat/topics', async (importOriginal) => ({
@@ -90,6 +99,10 @@ vi.mock('@/lib/chat/topics', async (importOriginal) => ({
     loading: false,
     error: null,
     reload: () => undefined,
+    catchUp: () => {
+      db.catchUp();
+      return Promise.resolve(db.catchUpChanged);
+    },
     hasMore: db.hasMore,
     loadingMore: false,
     showMore: db.showMore,
@@ -314,4 +327,32 @@ it('upvotes the same opening post from its room row, including the author’s ow
   renderRoom();
   await userEvent.click(screen.getByRole('button', { name: 'Upvote My new post' }));
   expect(db.liked).toEqual(['mine-post']);
+});
+
+it('checks the topic list alone on first subscribe and reloads stats, openers and likes only when something arrived', async () => {
+  db.catchUp.mockClear();
+  db.reloadStats.mockClear();
+  db.reloadOpeners.mockClear();
+  db.reloadLikes.mockClear();
+  db.catchUpChanged = false;
+  renderRoom();
+
+  await act(async () => {
+    db.realtime?.onFirstSubscribe?.();
+    await Promise.resolve();
+  });
+  expect(db.catchUp).toHaveBeenCalledTimes(1);
+  expect(db.reloadStats).not.toHaveBeenCalled();
+  expect(db.reloadOpeners).not.toHaveBeenCalled();
+  expect(db.reloadLikes).not.toHaveBeenCalled();
+
+  db.catchUpChanged = true;
+  await act(async () => {
+    db.realtime?.onFirstSubscribe?.();
+    await Promise.resolve();
+  });
+  expect(db.catchUp).toHaveBeenCalledTimes(2);
+  expect(db.reloadStats).toHaveBeenCalledTimes(1);
+  expect(db.reloadOpeners).toHaveBeenCalledTimes(1);
+  expect(db.reloadLikes).toHaveBeenCalledTimes(1);
 });
