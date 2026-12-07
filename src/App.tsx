@@ -50,54 +50,99 @@ import NotFoundPage from '@/routes/not-found/page';
  * Direct visits to public pages keep their prerendered HTML (main.tsx).
  * The other tabs are fetched once the first screen is up (prefetchTabs).
  */
-const OrganizationManagementPage = lazy(
-  () => import('@/routes/admin/organization-management-page'),
-);
-const AdminPage = lazy(() => import('@/routes/admin/page'));
-const AppSignInPage = lazy(() => import('@/routes/app-sign-in/page'));
-const AuthConfirmPage = lazy(() => import('@/routes/auth-confirm/page'));
-const GroupMembersPage = lazy(() => import('@/routes/chat/group-members'));
-const NewGroupPage = lazy(() => import('@/routes/chat/new-group'));
-const NewMessagePage = lazy(() => import('@/routes/chat/new-message'));
-const NewRoomPage = lazy(() => import('@/routes/chat/new-room'));
-const NewTopicPage = lazy(() => import('@/routes/chat/new-topic'));
-const RoomPage = lazy(() => import('@/routes/chat/room-page'));
-const SharePage = lazy(() => import('@/routes/chat/share-page'));
-const ThreadPage = lazy(() => import('@/routes/chat/thread-page'));
-const TopicPage = lazy(() => import('@/routes/chat/topic-page'));
-const EventDetailPage = lazy(() => import('@/routes/events/event-detail'));
-const EventFormPage = lazy(() => import('@/routes/events/event-form'));
-const OrganizationDetailPage = lazy(() => import('@/routes/events/organization-detail'));
-const HomeNewPage = lazy(() => import('@/routes/home/new'));
-const PublicEventPage = lazy(() => import('@/routes/public-event/page'));
-const StopEmailsPage = lazy(() => import('@/routes/stop-emails/page'));
-const RegisterForEventPage = lazy(() => import('@/routes/public-event/register'));
-const GuestListPage = lazy(() => import('@/routes/events/guest-list'));
-const SeriesDatesPage = lazy(() => import('@/routes/events/series-dates'));
-const CheckInPage = lazy(() => import('@/routes/events/check-in-page'));
-const ReviewPage = lazy(() => import('@/routes/reviews/review-page'));
-const CheckInsPage = lazy(() => import('@/routes/events/check-ins-page'));
-const HeldInvitesPage = lazy(() => import('@/routes/events/held-invites'));
-const IntroductionPage = lazy(() => import('@/routes/introductions/page'));
-const AnonymousPage = lazy(() => import('@/routes/chat/anonymous-page'));
-const StrikePage = lazy(() => import('@/routes/strikes/strike-page'));
-const InvitesPage = lazy(() => import('@/routes/invites/page'));
-const QrCodePage = lazy(() => import('@/routes/me/qr-page'));
-const StatsPage = lazy(() => import('@/routes/stats/page'));
-const WheeliePointsPage = lazy(() => import('@/routes/wheelies/page'));
-const LeaderboardPage = lazy(() => import('@/routes/wheelies/leaderboard-page'));
-const LeaderboardsPage = lazy(() => import('@/routes/wheelies/leaderboards-page'));
-const JourneyPage = lazy(() => import('@/routes/wheelies/journey-page'));
-const NotificationsPage = lazy(() => import('@/routes/notifications/page'));
-const MemberDetailPage = lazy(() => import('@/routes/peers/member-detail'));
-const AboutPage = lazy(() => import('@/routes/about/page'));
-const AboutProfilePage = lazy(() => import('@/routes/about/profile'));
-const ProfileAnswersPage = lazy(() => import('@/routes/profile/answers'));
-const ProfileDetailsPage = lazy(() => import('@/routes/profile/details'));
-const ProfileSurveyPage = lazy(() => import('@/routes/profile/page'));
-const ProfileNextPage = lazy(() => import('@/routes/profile/next'));
-const RequestInvitePage = lazy(() => import('@/routes/request-invite/page'));
-const ResetPasswordPage = lazy(() => import('@/routes/reset-password/page'));
+const loadOrganizationManagement = () => import('@/routes/admin/organization-management-page');
+const loadAdmin = () => import('@/routes/admin/page');
+const loadAppSignIn = () => import('@/routes/app-sign-in/page');
+const loadAuthConfirm = () => import('@/routes/auth-confirm/page');
+const loadGroupMembers = () => import('@/routes/chat/group-members');
+const loadNewGroup = () => import('@/routes/chat/new-group');
+const loadNewMessage = () => import('@/routes/chat/new-message');
+const loadNewRoom = () => import('@/routes/chat/new-room');
+const loadNewTopic = () => import('@/routes/chat/new-topic');
+const loadRoom = () => import('@/routes/chat/room-page');
+const loadShare = () => import('@/routes/chat/share-page');
+const loadThread = () => import('@/routes/chat/thread-page');
+const loadTopic = () => import('@/routes/chat/topic-page');
+const loadEventDetail = () => import('@/routes/events/event-detail');
+const loadEventForm = () => import('@/routes/events/event-form');
+const loadOrganizationDetail = () => import('@/routes/events/organization-detail');
+const loadHomeNew = () => import('@/routes/home/new');
+const loadPublicEvent = () => import('@/routes/public-event/page');
+const loadStopEmails = () => import('@/routes/stop-emails/page');
+const loadRegisterForEvent = () => import('@/routes/public-event/register');
+const loadGuestList = () => import('@/routes/events/guest-list');
+const loadSeriesDates = () => import('@/routes/events/series-dates');
+const loadCheckIn = () => import('@/routes/events/check-in-page');
+const loadReview = () => import('@/routes/reviews/review-page');
+const loadCheckIns = () => import('@/routes/events/check-ins-page');
+const loadHeldInvites = () => import('@/routes/events/held-invites');
+const loadIntroduction = () => import('@/routes/introductions/page');
+const loadAnonymous = () => import('@/routes/chat/anonymous-page');
+const loadStrike = () => import('@/routes/strikes/strike-page');
+const loadInvites = () => import('@/routes/invites/page');
+const loadQrCode = () => import('@/routes/me/qr-page');
+const loadStats = () => import('@/routes/stats/page');
+const loadWheeliePoints = () => import('@/routes/wheelies/page');
+const loadLeaderboard = () => import('@/routes/wheelies/leaderboard-page');
+const loadLeaderboards = () => import('@/routes/wheelies/leaderboards-page');
+const loadJourney = () => import('@/routes/wheelies/journey-page');
+const loadNotifications = () => import('@/routes/notifications/page');
+const loadMemberDetail = () => import('@/routes/peers/member-detail');
+const loadAbout = () => import('@/routes/about/page');
+const loadAboutProfile = () => import('@/routes/about/profile');
+const loadProfileAnswers = () => import('@/routes/profile/answers');
+const loadProfileDetails = () => import('@/routes/profile/details');
+const loadProfileSurvey = () => import('@/routes/profile/page');
+const loadProfileNext = () => import('@/routes/profile/next');
+const loadRequestInvite = () => import('@/routes/request-invite/page');
+const loadResetPassword = () => import('@/routes/reset-password/page');
+
+const OrganizationManagementPage = lazy(loadOrganizationManagement);
+const AdminPage = lazy(loadAdmin);
+const AppSignInPage = lazy(loadAppSignIn);
+const AuthConfirmPage = lazy(loadAuthConfirm);
+const GroupMembersPage = lazy(loadGroupMembers);
+const NewGroupPage = lazy(loadNewGroup);
+const NewMessagePage = lazy(loadNewMessage);
+const NewRoomPage = lazy(loadNewRoom);
+const NewTopicPage = lazy(loadNewTopic);
+const RoomPage = lazy(loadRoom);
+const SharePage = lazy(loadShare);
+const ThreadPage = lazy(loadThread);
+const TopicPage = lazy(loadTopic);
+const EventDetailPage = lazy(loadEventDetail);
+const EventFormPage = lazy(loadEventForm);
+const OrganizationDetailPage = lazy(loadOrganizationDetail);
+const HomeNewPage = lazy(loadHomeNew);
+const PublicEventPage = lazy(loadPublicEvent);
+const StopEmailsPage = lazy(loadStopEmails);
+const RegisterForEventPage = lazy(loadRegisterForEvent);
+const GuestListPage = lazy(loadGuestList);
+const SeriesDatesPage = lazy(loadSeriesDates);
+const CheckInPage = lazy(loadCheckIn);
+const ReviewPage = lazy(loadReview);
+const CheckInsPage = lazy(loadCheckIns);
+const HeldInvitesPage = lazy(loadHeldInvites);
+const IntroductionPage = lazy(loadIntroduction);
+const AnonymousPage = lazy(loadAnonymous);
+const StrikePage = lazy(loadStrike);
+const InvitesPage = lazy(loadInvites);
+const QrCodePage = lazy(loadQrCode);
+const StatsPage = lazy(loadStats);
+const WheeliePointsPage = lazy(loadWheeliePoints);
+const LeaderboardPage = lazy(loadLeaderboard);
+const LeaderboardsPage = lazy(loadLeaderboards);
+const JourneyPage = lazy(loadJourney);
+const NotificationsPage = lazy(loadNotifications);
+const MemberDetailPage = lazy(loadMemberDetail);
+const AboutPage = lazy(loadAbout);
+const AboutProfilePage = lazy(loadAboutProfile);
+const ProfileAnswersPage = lazy(loadProfileAnswers);
+const ProfileDetailsPage = lazy(loadProfileDetails);
+const ProfileSurveyPage = lazy(loadProfileSurvey);
+const ProfileNextPage = lazy(loadProfileNext);
+const RequestInvitePage = lazy(loadRequestInvite);
+const ResetPasswordPage = lazy(loadResetPassword);
 
 function publicPage(load: () => Promise<{ default: ComponentType }>) {
   let ready: ComponentType | undefined;
@@ -150,19 +195,63 @@ const MePage = lazy(loadMe);
 /**
  * The script for the screen being opened, asked for as the app starts rather
  * than once the membership check lets the screen render: the two then come
- * over the network together. Started from main.tsx.
+ * over the network together. Uses each route's own loader so Vite builds one
+ * chunk per route. Started from main.tsx.
  */
 const SCREENS: [RegExp, () => Promise<unknown>][] = [
+  [/^\/home\/new\/?$/, loadHomeNew],
   [/^\/peers\/?$/, loadPeers],
-  [/^\/peers\/[^/]+$/, () => import('@/routes/peers/member-detail')],
+  [/^\/peers\/[^/]+\/?$/, loadMemberDetail],
+  [/^\/introductions\/[^/]+\/?$/, loadIntroduction],
+  [/^\/anonymous\/?$/, loadAnonymous],
+  [/^\/strikes\/[^/]+\/[^/]+\/?$/, loadStrike],
   [/^\/chat\/?$/, loadChat],
-  [/^\/chat\/rooms\/[^/]+\/topics\//, () => import('@/routes/chat/topic-page')],
-  [/^\/chat\/rooms\/[^/]+\/?$/, () => import('@/routes/chat/room-page')],
-  [/^\/chat\/t\/[^/]+\/?$/, () => import('@/routes/chat/thread-page')],
+  [/^\/chat\/new\/?$/, loadNewMessage],
+  [/^\/chat\/new-group\/?$/, loadNewGroup],
+  [/^\/chat\/rooms\/new\/?$/, loadNewRoom],
+  [/^\/chat\/rooms\/[^/]+\/new\/?$/, loadNewTopic],
+  [/^\/chat\/rooms\/[^/]+\/topics\/[^/]+\/?$/, loadTopic],
+  [/^\/chat\/rooms\/[^/]+\/?$/, loadRoom],
+  [/^\/chat\/t\/[^/]+\/members\/?$/, loadGroupMembers],
+  [/^\/chat\/t\/[^/]+\/?$/, loadThread],
+  [/^\/share\/?$/, loadShare],
   [/^\/events\/?$/, loadEvents],
-  [/^\/events\/[0-9a-f-]{36}\/?$/, () => import('@/routes/events/event-detail')],
+  [/^\/events\/new\/?$/, loadEventForm],
+  [/^\/events\/invites\/?$/, loadHeldInvites],
+  [/^\/events\/organizations\/[^/]+\/review\/?$/, loadReview],
+  [/^\/events\/organizations\/[^/]+\/?$/, loadOrganizationDetail],
+  [/^\/events\/[^/]+\/edit\/?$/, loadEventForm],
+  [/^\/events\/[^/]+\/guests\/?$/, loadGuestList],
+  [/^\/events\/[^/]+\/dates\/?$/, loadSeriesDates],
+  [/^\/events\/[^/]+\/check-in\/?$/, loadCheckIn],
+  [/^\/events\/[^/]+\/check-ins\/?$/, loadCheckIns],
+  [/^\/events\/[^/]+\/review\/?$/, loadReview],
+  [/^\/events\/[^/]+\/?$/, loadEventDetail],
   [/^\/me\/?$/, loadMe],
-  [/^\/notifications\/?$/, () => import('@/routes/notifications/page')],
+  [/^\/me\/qr\/?$/, loadQrCode],
+  [/^\/me\/journey\/?$/, loadJourney],
+  [/^\/notifications\/?$/, loadNotifications],
+  [/^\/invites\/?$/, loadInvites],
+  [/^\/stats\/?$/, loadStats],
+  [/^\/partner\/?$/, loadStats],
+  [/^\/wheelie-points\/?$/, loadWheeliePoints],
+  [/^\/wheelie-points\/leaderboard\/?$/, loadLeaderboard],
+  [/^\/wheelie-points\/leaderboards\/?$/, loadLeaderboards],
+  [/^\/organizations\/manage\/?$/, loadOrganizationManagement],
+  [/^\/admin\/?$/, loadAdmin],
+  [/^\/profile\/?$/, loadProfileSurvey],
+  [/^\/profile\/next\/?$/, loadProfileNext],
+  [/^\/profile\/answers\/?$/, loadProfileAnswers],
+  [/^\/profile\/details\/?$/, loadProfileDetails],
+  [/^\/e\/[^/]+\/register\/?$/, loadRegisterForEvent],
+  [/^\/e\/[^/]+\/?$/, loadPublicEvent],
+  [/^\/stop\/[^/]+\/?$/, loadStopEmails],
+  [/^\/about\/?$/, loadAbout],
+  [/^\/about\/[^/]+\/?$/, loadAboutProfile],
+  [/^\/request-invite\/?$/, loadRequestInvite],
+  [/^\/reset-password\/?$/, loadResetPassword],
+  [/^\/auth\/confirm\.html\/?$/, loadAuthConfirm],
+  [/^\/app-sign-in\/?$/, loadAppSignIn],
 ];
 
 export function preloadScreen(pathname: string): void {
