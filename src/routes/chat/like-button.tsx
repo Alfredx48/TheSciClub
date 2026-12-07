@@ -370,6 +370,7 @@ export function LikesSheet({
                       <span className="block text-[0.78125rem] text-grey">
                         <LevelHighlight
                           level={author.level}
+                          full={author.levelFull}
                           stage={author.stage}
                           band={author.band}
                           injuryType={author.injuryType}

@@ -95,6 +95,12 @@ export interface ChatAuthorRow {
 }
 
 function toAuthor(row: ChatAuthorRow): ChatAuthor {
+  const injury = {
+    injuryType: (row.injury_type ?? null) as InjuryType | null,
+    conditionName: row.condition_name ?? null,
+    exactLevel: row.exact_level,
+    levelRange: row.level_range,
+  };
   return {
     id: row.id,
     displayName: row.display_name,
@@ -102,14 +108,9 @@ function toAuthor(row: ChatAuthorRow): ChatAuthor {
     photoPath: row.photo_path,
     photoAlt: row.photo_alt,
     avatarColor: row.avatar_color,
-    // The same words member-card.tsx uses (injuryLabel), so the same person
-    // reads the same way on a post as on their card.
-    level: injuryLabel({
-      injuryType: (row.injury_type ?? null) as InjuryType | null,
-      conditionName: row.condition_name ?? null,
-      exactLevel: row.exact_level,
-      levelRange: row.level_range,
-    }),
+    // The card's words (injuryLabel), a listed condition shortened for a byline.
+    level: injuryLabel(injury, { short: true }),
+    levelFull: injuryLabel(injury),
     stage: INJURY_STAGES.find((stage) => stage === row.injury_stage) ?? null,
     band: toInjuryBand(row.injury_band),
     injuryType: row.injury_type ?? null,

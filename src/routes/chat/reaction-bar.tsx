@@ -596,6 +596,7 @@ function WhoReactedSheet({
                         <span className="block truncate text-[0.8125rem] text-grey">
                           <LevelHighlight
                             level={author.level}
+                            full={author.levelFull}
                             stage={author.stage}
                             band={author.band}
                             injuryType={author.injuryType}

@@ -135,6 +135,7 @@ export function ThreadRow({
               {other?.level ? (
                 <LevelHighlight
                   level={other.level}
+                  full={other.levelFull}
                   stage={other.stage}
                   band={other.band}
                   injuryType={other.injuryType}

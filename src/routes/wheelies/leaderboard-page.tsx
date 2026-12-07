@@ -227,6 +227,7 @@ export function Placings({
                 {author?.level ? (
                   <LevelHighlight
                     level={author.level}
+                    full={author.levelFull}
                     stage={author.stage}
                     band={author.band}
                     injuryType={author.injuryType}

@@ -211,6 +211,7 @@ export function TopicCard({
                 {' · '}
                 <LevelHighlight
                   level={starter.level}
+                  full={starter.levelFull}
                   stage={starter.stage}
                   band={starter.band}
                   injuryType={starter.injuryType}
@@ -346,6 +347,7 @@ function QuotedReply({
               {' · '}
               <LevelHighlight
                 level={replier.level}
+                full={replier.levelFull}
                 stage={replier.stage}
                 band={replier.band}
                 injuryType={replier.injuryType}
