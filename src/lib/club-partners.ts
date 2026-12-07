@@ -1,7 +1,7 @@
 import { useEffect, useState, useSyncExternalStore } from 'react';
-import { useRealtimeRows } from '@/lib/chat/realtime';
 import type { Failure } from '@/lib/describe-error';
 import { useKeptRead } from '@/lib/kept-reads';
+import { onPageReturn } from '@/lib/page-return';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -110,21 +110,16 @@ function useStaffVersion(): number {
 }
 
 /**
- * Me hears its own member made staff, moved or removed while it is open (the
- * owner, 2026-11-25), and reads who is staff again.
+ * Me refreshes staff status on open (if already cached earlier in the session)
+ * and on page return, rather than holding a Realtime channel open on
+ * `club_partners`.
  */
 export function useMyStaffLive(memberId: string | null): void {
-  useRealtimeRows({
-    table: 'club_partners',
-    filter: memberId ? `member_id=eq.${memberId}` : undefined,
-    onChange: forgetPartnerTitles,
-    // Me's own reads were a moment ago.
-    onFirstSubscribe: () => undefined,
-    onDelete: (old) => {
-      if (old.member_id === memberId) forgetPartnerTitles();
-    },
-    enabled: Boolean(memberId),
-  });
+  useEffect(() => {
+    if (!memberId) return;
+    if (rows !== null) forgetPartnerTitles();
+    return onPageReturn(forgetPartnerTitles);
+  }, [memberId]);
 }
 
 /** Null until read. A failure draws no label, which is the safe way to fail. */
