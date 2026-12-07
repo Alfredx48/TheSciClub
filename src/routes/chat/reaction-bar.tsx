@@ -67,7 +67,8 @@ export function ReactionBar({
   // whole in every button's name (the owner, 2026-10-10).
   const what = quoted ? `“${excerpt(words)}”` : excerpt(words);
   const rows = state.rows.filter((r) => r.target_id === target && r.emoji !== null);
-  const mine = rows.find((r) => r.member_id === readerId)?.emoji ?? null;
+  const summary = state.countsOf?.(target);
+  const mine = summary ? summary.mine : (rows.find((r) => r.member_id === readerId)?.emoji ?? null);
   const pending = state.pending.has(target);
   // Until read, the reader's own reaction is unknown: the picker waits, React does not.
   const known = !state.unread?.has(target);
@@ -79,6 +80,7 @@ export function ReactionBar({
       disabled={disabled}
       aria-label={`React to ${what}`}
       onClick={() => {
+        if (summary && summary.counts.length > 0) state.loadTarget?.(target);
         setOpen(true);
       }}
       className="relative inline-flex min-h-11 items-center gap-1.5 rounded-full px-3 text-[0.6875rem] text-grey hover:bg-tint disabled:opacity-50"
@@ -93,11 +95,21 @@ export function ReactionBar({
     return saved;
   }
   const mouse = pointerIsMouse();
+  const chipCounts = summary
+    ? emojiOrder(summary.counts.map((c) => c.emoji)).map(({ emoji, name }) => ({
+        emoji,
+        name,
+        count: summary.counts.find((c) => c.emoji === emoji)?.count ?? 0,
+      }))
+    : emojiIn(rows).map(({ emoji, name }) => ({
+        emoji,
+        name,
+        count: rows.filter((r) => r.emoji === emoji).length,
+      }));
   const counts =
     !state.error &&
-    emojiIn(rows).map(({ emoji, name }) => {
-      const count = rows.filter((r) => r.emoji === emoji).length;
-      return count ? (
+    chipCounts.map(({ emoji, name, count }) =>
+      count ? (
         <ReactionChip
           key={emoji}
           emoji={emoji}
@@ -110,18 +122,24 @@ export function ReactionBar({
             // With a mouse, a click shows who reacted, as WhatsApp's does; so
             // does a tap on your own, where you take it back (the owner, 2026-11-17).
             if (mouse || mine === emoji) {
+              if (summary) state.loadTarget?.(target);
               setAnchor(rect);
               setNamesFor(emoji);
             } else void choose(emoji);
           }}
           onHold={(rect) => {
+            if (summary) state.loadTarget?.(target);
             setAnchor(rect);
             setNamesFor(emoji);
           }}
         />
-      ) : null;
-    });
-  const hasCounts = !state.error && rows.length > 0;
+      ) : null,
+    );
+  const summaryTotal = summary
+    ? summary.counts.reduce((sum, entry) => sum + entry.count, 0)
+    : undefined;
+  const hasCounts = !state.error && (summary ? summary.counts.length > 0 : rows.length > 0);
+  const loadingNames = Boolean(summary) || Boolean(state.loadingTargets?.has(target));
   return (
     <div
       className={`${bubble ? `flex min-w-0 max-w-full flex-col ${align === 'end' ? 'items-end' : 'items-start'}` : 'mt-2'} text-[0.8125rem] text-ink`}
@@ -169,6 +187,8 @@ export function ReactionBar({
         ? createPortal(
             <ReactionSheet
               rows={rows}
+              hasCounts={hasCounts}
+              loadingNames={loadingNames}
               mine={mine}
               what={what}
               pending={pending}
@@ -186,6 +206,8 @@ export function ReactionBar({
         ? createPortal(
             <WhoReactedSheet
               rows={rows}
+              loading={loadingNames}
+              summaryCount={summaryTotal}
               first={namesFor}
               what={what}
               readerId={readerId}
@@ -345,11 +367,11 @@ function WhoReactedList({
  * The emoji reacted with, each once: `first` (the one held), then the eight in
  * their order, then any others from the + as they first appear.
  */
-function emojiIn(
-  rows: readonly ReactionRow[],
+function emojiOrder(
+  emojis: Iterable<ReactionEmoji>,
   first: ReactionEmoji | null = null,
 ): { emoji: ReactionEmoji; name: string }[] {
-  const present = new Set(rows.flatMap((r) => (r.emoji ? [r.emoji] : [])));
+  const present = new Set(emojis);
   const known: string[] = REACTIONS.map((r) => r.emoji);
   const all = [
     ...known.filter((e) => present.has(e)),
@@ -357,6 +379,16 @@ function emojiIn(
   ];
   const sorted = first && present.has(first) ? [first, ...all.filter((e) => e !== first)] : all;
   return sorted.map((emoji) => ({ emoji, name: reactionName(emoji) }));
+}
+
+function emojiIn(
+  rows: readonly ReactionRow[],
+  first: ReactionEmoji | null = null,
+): { emoji: ReactionEmoji; name: string }[] {
+  return emojiOrder(
+    rows.flatMap((r) => (r.emoji ? [r.emoji] : [])),
+    first,
+  );
 }
 
 /** A mouse rather than a finger: a click on a count shows who reacted. */
@@ -378,6 +410,8 @@ const PANEL_GAP = 8;
  */
 function WhoReactedSheet({
   rows,
+  loading = false,
+  summaryCount,
   first,
   what,
   readerId,
@@ -388,6 +422,8 @@ function WhoReactedSheet({
   onClose,
 }: {
   rows: readonly ReactionRow[];
+  loading?: boolean;
+  summaryCount?: number | undefined;
   first: ReactionEmoji;
   what: string;
   readerId: string | null;
@@ -420,7 +456,8 @@ function WhoReactedSheet({
       : null;
   const pill = (selected: boolean) =>
     `inline-flex min-h-11 flex-none items-center gap-1.5 rounded-full border px-4 text-[0.9375rem] font-semibold ${selected ? 'border-emphasis bg-tint text-emphasis' : 'border-line text-ink hover:bg-tint'}`;
-  const count = rows.length;
+  const count =
+    loading && rows.length === 0 && summaryCount !== undefined ? summaryCount : rows.length;
   return (
     <>
       <button
@@ -505,6 +542,11 @@ function WhoReactedSheet({
           })}
         </div>
         <ul aria-label="Who reacted" className="min-h-0 flex-1 overflow-y-auto pb-2">
+          {loading && rows.length === 0 ? (
+            <li role="status" className="px-5 py-4 text-grey text-sm">
+              Loading…
+            </li>
+          ) : null}
           {people.map((r) => {
             const author = authors.get(r.member_id);
             const name = author?.displayName ?? '…';
@@ -576,6 +618,8 @@ function WhoReactedSheet({
 
 function ReactionSheet({
   rows,
+  hasCounts = false,
+  loadingNames = false,
   mine,
   what,
   pending,
@@ -585,6 +629,8 @@ function ReactionSheet({
   onClose,
 }: {
   rows: readonly ReactionRow[];
+  hasCounts?: boolean;
+  loadingNames?: boolean;
   mine: ReactionEmoji | null;
   what: string;
   pending: boolean;
@@ -690,7 +736,13 @@ function ReactionSheet({
             {failure}
           </p>
         ) : null}
-        {rows.length && !browsing ? <WhoReactedList rows={rows} /> : null}
+        {rows.length && !browsing ? (
+          <WhoReactedList rows={rows} />
+        ) : hasCounts && loadingNames && !browsing ? (
+          <p role="status" className="mt-4 text-grey text-sm">
+            Loading…
+          </p>
+        ) : null}
       </div>
     </>
   );

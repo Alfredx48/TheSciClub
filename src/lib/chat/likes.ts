@@ -88,6 +88,12 @@ export interface PostScore {
   boost: number | null;
 }
 
+/** Embedded score and like count brought by `home_feed` (without liker ids). */
+export interface InitialPostLikes extends PostScore {
+  likeCount: number;
+  myLike: boolean;
+}
+
 interface ScoreRow {
   post_id: string;
   score: number;
@@ -195,6 +201,12 @@ export async function boostPost(postId: string, more: boolean): Promise<ChatWrit
 export interface PostVote {
   /** Who upvoted: member ids, oldest first. */
   likedBy: readonly string[];
+  /** Number of upvotes, when known without reading every liker id up front. */
+  likeCount?: number | undefined;
+  /** True while the liker list for this post is being fetched on demand. */
+  likesLoading?: boolean | undefined;
+  /** Called when the "Who upvoted" sheet opens, to load liker ids lazily. */
+  onOpenLikes?: (() => void) | undefined;
   /** The signed-in reader, including the post's author. */
   readerId: string | null;
   score: number;
@@ -230,6 +242,12 @@ export interface PostLikesState {
   boost: (postId: string, more: boolean) => void;
   /** The score and the reader's vote; from the likes alone on a database without scores. */
   scoreOf: (postId: string) => PostScore;
+  /** Number of upvotes on a post, even before its liker ids are loaded. */
+  likeCountOf?: (postId: string) => number;
+  /** Lazily load liker ids for one post when its "Who upvoted" sheet opens. */
+  loadLikesFor?: (postId: string) => void;
+  /** True while liker ids for this post are loading on demand. */
+  likesLoadingFor?: (postId: string) => boolean;
   isAdmin: boolean;
   reload: () => void;
 }
@@ -237,8 +255,17 @@ export interface PostLikesState {
 /** One post's arrows, from the hook's state. */
 export function voteFor(state: PostLikesState, postId: string, readerId: string | null): PostVote {
   const { score, myVote, boost } = state.scoreOf(postId);
+  const likedBy = state.byPost.get(postId) ?? [];
+  const likeCount = state.likeCountOf ? state.likeCountOf(postId) : likedBy.length;
   return {
-    likedBy: state.byPost.get(postId) ?? [],
+    likedBy,
+    likeCount,
+    likesLoading: state.likesLoadingFor?.(postId) ?? false,
+    onOpenLikes: state.loadLikesFor
+      ? () => {
+          state.loadLikesFor?.(postId);
+        }
+      : undefined,
     readerId,
     score,
     myVote,
@@ -262,24 +289,77 @@ export function voteFor(state: PostLikesState, postId: string, readerId: string 
 
 const EMPTY: LikesByPost = new Map();
 const NO_SCORES: ReadonlyMap<string, PostScore> = new Map();
+const NO_COUNTS: ReadonlyMap<string, number> = new Map();
 const NONE: ReadonlySet<string> = new Set();
 
-export function usePostLikes(postIds: readonly string[]): PostLikesState {
+function coversInitial(
+  initial: ReadonlyMap<string, InitialPostLikes> | undefined,
+  ids: readonly string[],
+): initial is ReadonlyMap<string, InitialPostLikes> {
+  return Boolean(initial) && ids.length > 0 && ids.every((id) => initial?.has(id));
+}
+
+function scoresFromInitial(
+  initial: ReadonlyMap<string, InitialPostLikes>,
+  ids: readonly string[],
+): Map<string, PostScore> {
+  const next = new Map<string, PostScore>();
+  for (const id of ids) {
+    const row = initial.get(id);
+    if (row) next.set(id, { score: row.score, myVote: row.myVote, boost: row.boost });
+  }
+  return next;
+}
+
+function countsFromInitial(
+  initial: ReadonlyMap<string, InitialPostLikes>,
+  ids: readonly string[],
+): Map<string, number> {
+  const next = new Map<string, number>();
+  for (const id of ids) {
+    const row = initial.get(id);
+    if (row) next.set(id, row.likeCount);
+  }
+  return next;
+}
+
+export function usePostLikes(
+  postIds: readonly string[],
+  initial?: ReadonlyMap<string, InitialPostLikes>,
+): PostLikesState {
   const account = useAccount();
   const announce = useAnnounce();
   const memberId = account.status === 'member' ? account.userId : null;
   const isAdmin = account.status === 'member' && account.isAdmin;
   // As one string, so a new array with the same ids does not re-run the effect.
   const key = [...new Set(postIds)].sort().join(',');
+  const initialIds = key ? key.split(',') : [];
+  const startSeeded = Boolean(memberId) && coversInitial(initial, initialIds);
 
+  const [seedSource, setSeedSource] = useState<ReadonlyMap<string, InitialPostLikes> | undefined>(
+    () => (startSeeded ? initial : undefined),
+  );
   const [byPost, setByPost] = useState<LikesByPost>(EMPTY);
-  const [scores, setScores] = useState<ReadonlyMap<string, PostScore>>(NO_SCORES);
+  const [scores, setScores] = useState<ReadonlyMap<string, PostScore>>(() =>
+    startSeeded ? scoresFromInitial(initial, initialIds) : NO_SCORES,
+  );
+  const [likeCounts, setLikeCounts] = useState<ReadonlyMap<string, number>>(() =>
+    startSeeded ? countsFromInitial(initial, initialIds) : NO_COUNTS,
+  );
+  const [loadedLikes, setLoadedLikes] = useState<ReadonlySet<string>>(NONE);
+  const [loadingLikes, setLoadingLikes] = useState<ReadonlySet<string>>(NONE);
   // Loading is derived from this, so new posts never flash unliked before the effect runs.
-  const [settled, setSettled] = useState<string | null>(null);
+  const [settled, setSettled] = useState<string | null>(() => (startSeeded ? key : null));
   const [error, setError] = useState<string | null>(null);
-  const loading = memberId !== null && key !== '' && settled !== key;
+  const pendingSeed =
+    Boolean(memberId) && coversInitial(initial, initialIds) && seedSource !== initial;
+  const activeScores = pendingSeed ? scoresFromInitial(initial, initialIds) : scores;
+  const activeLikeCounts = pendingSeed ? countsFromInitial(initial, initialIds) : likeCounts;
+  const loading = memberId !== null && key !== '' && !pendingSeed && settled !== key;
   // The posts the last good read covered: drawn as they were while more load.
-  const [known, setKnown] = useState<ReadonlySet<string>>(NONE);
+  const [known, setKnown] = useState<ReadonlySet<string>>(() =>
+    startSeeded ? new Set(initialIds) : NONE,
+  );
   const [failure, setFailure] = useState<PostLikesState['failure']>(null);
   // Bumped by reload, so the effect runs again for the same ids.
   const [attempt, setAttempt] = useState(0);
@@ -288,28 +368,80 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
   // The scores as last drawn, for a boost's check without re-creating it on every vote.
   const scoresRef = useRef(scores);
   scoresRef.current = scores;
+  const loadedLikesRef = useRef(loadedLikes);
+  loadedLikesRef.current = loadedLikes;
+  const loadingLikesRef = useRef(new Set<string>());
+  const lazyControllers = useRef(new Set<AbortController>());
+  const voteVersion = useRef(new Map<string, number>());
+  const memberIdRef = useRef(memberId);
+  memberIdRef.current = memberId;
   // The posts whose likes are drawn; read again, they stay up meanwhile.
   const shown = useRef<string | null>(null);
+  const seeded = useRef<{
+    initial: ReadonlyMap<string, InitialPostLikes>;
+    key: string;
+    attempt: number;
+  } | null>(null);
   const kept = useKeptRead();
+
+  useEffect(
+    () => () => {
+      for (const controller of lazyControllers.current) controller.abort();
+      lazyControllers.current.clear();
+    },
+    [],
+  );
 
   useEffect(() => {
     // Read so biome does not flag `attempt` as an unused dependency.
     if (attempt < 0) return;
     if (!memberId || key === '') {
+      for (const controller of lazyControllers.current) controller.abort();
+      lazyControllers.current.clear();
+      loadingLikesRef.current.clear();
       shown.current = null;
+      seeded.current = null;
+      setSeedSource(undefined);
       setByPost(EMPTY);
       setScores(NO_SCORES);
+      setLikeCounts(NO_COUNTS);
+      setLoadedLikes(NONE);
+      setLoadingLikes(NONE);
       setKnown(NONE);
       setSettled(null);
       setError(null);
       return;
+    }
+    const ids = key.split(',');
+    // Home's feed brings score, vote, boost and like_count for every opening
+    // post: skip both chat_post_scores and chat_post_likes on first load, and
+    // fetch liker names for one post only if its "Who upvoted" sheet opens.
+    if (coversInitial(initial, ids)) {
+      const sameSeed = seeded.current?.initial === initial && seeded.current.key === key;
+      if (!sameSeed) {
+        for (const controller of lazyControllers.current) controller.abort();
+        lazyControllers.current.clear();
+        loadingLikesRef.current.clear();
+        seeded.current = { initial, key, attempt };
+        shown.current = key;
+        setSeedSource(initial);
+        setByPost(EMPTY);
+        setScores(scoresFromInitial(initial, ids));
+        setLikeCounts(countsFromInitial(initial, ids));
+        setLoadedLikes(NONE);
+        setLoadingLikes(NONE);
+        setKnown(new Set(ids));
+        setError(null);
+        setSettled(key);
+        return;
+      }
+      if (seeded.current?.attempt === attempt) return;
     }
     // A kept tab shown again within the minute (lib/kept-reads.ts).
     const read = `${memberId}|${key}|${attempt}`;
     if (kept.fresh(read)) return;
     const landed = kept.start(read);
     const controller = new AbortController();
-    const ids = key.split(',');
     const again = shown.current === key;
 
     async function load() {
@@ -352,6 +484,8 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
         }
         shown.current = key;
         setByPost(groupLikes(data ?? []));
+        setLikeCounts(NO_COUNTS);
+        setLoadedLikes(new Set(ids));
         setScores(
           scored.error || !scored.data
             ? NO_SCORES
@@ -383,12 +517,65 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
     return () => {
       controller.abort();
     };
-  }, [memberId, key, attempt, kept]);
+  }, [memberId, key, attempt, kept, initial]);
+
+  const loadLikesFor = useCallback(
+    (postId: string) => {
+      if (!memberId || loadedLikesRef.current.has(postId) || loadingLikesRef.current.has(postId)) {
+        return;
+      }
+      loadingLikesRef.current.add(postId);
+      setLoadingLikes(new Set(loadingLikesRef.current));
+      const controller = new AbortController();
+      lazyControllers.current.add(controller);
+      const version = voteVersion.current.get(postId) ?? 0;
+      const scopeMember = memberId;
+      void readPages<LikeRow>((first, last) =>
+        getSupabase()
+          .from('chat_post_likes')
+          .select('post_id, member_id')
+          .eq('post_id', postId)
+          .order('liked_at')
+          .order('member_id')
+          .range(first, last)
+          .abortSignal(controller.signal),
+      )
+        .then(({ data, error: failed }) => {
+          if (controller.signal.aborted || memberIdRef.current !== scopeMember || failed) return;
+          if ((voteVersion.current.get(postId) ?? 0) !== version) return;
+          const likers = groupLikes(data ?? []).get(postId) ?? [];
+          setByPost((current) => {
+            const next = new Map(current);
+            if (likers.length > 0) next.set(postId, likers);
+            else next.delete(postId);
+            return next;
+          });
+          setLikeCounts((current) => {
+            if (!current.has(postId)) return current;
+            const next = new Map(current);
+            next.set(postId, likers.length);
+            return next;
+          });
+          setLoadedLikes((current) => {
+            const next = new Set(current);
+            next.add(postId);
+            return next;
+          });
+        })
+        .catch(() => undefined)
+        .finally(() => {
+          lazyControllers.current.delete(controller);
+          loadingLikesRef.current.delete(postId);
+          setLoadingLikes(new Set(loadingLikesRef.current));
+        });
+    },
+    [memberId],
+  );
 
   const scoreOf = useCallback(
     (postId: string): PostScore => {
-      const known = scores.get(postId);
-      if (known) return known;
+      const knownScore = activeScores.get(postId);
+      if (knownScore) return knownScore;
       const likedBy = byPost.get(postId) ?? [];
       return {
         score: likedBy.length,
@@ -396,8 +583,18 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
         boost: null,
       };
     },
-    [scores, byPost, memberId],
+    [activeScores, byPost, memberId],
   );
+
+  const likeCountOf = useCallback(
+    (postId: string): number => {
+      if (!pendingSeed && loadedLikes.has(postId)) return byPost.get(postId)?.length ?? 0;
+      return activeLikeCounts.get(postId) ?? byPost.get(postId)?.length ?? 0;
+    },
+    [pendingSeed, loadedLikes, activeLikeCounts, byPost],
+  );
+
+  const likesLoadingFor = useCallback((postId: string) => loadingLikes.has(postId), [loadingLikes]);
 
   const vote = useCallback(
     (postId: string, way: 1 | -1) => {
@@ -405,9 +602,22 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
       if (!memberId || loading || error || pending.current.has(postId)) return;
       const was = scoreOf(postId).myVote;
       const now: Vote = was === way ? 0 : way;
+      const delta = (now === 1 ? 1 : 0) - (was === 1 ? 1 : 0);
       pending.current.add(postId);
+      voteVersion.current.set(postId, (voteVersion.current.get(postId) ?? 0) + 1);
       setFailure(null);
-      setByPost((current) => withLike(current, postId, memberId, now === 1));
+      if (loadedLikesRef.current.has(postId)) {
+        setByPost((current) => withLike(current, postId, memberId, now === 1));
+      }
+      if (delta !== 0) {
+        setLikeCounts((current) => {
+          const prev = current.get(postId);
+          if (prev === undefined) return current;
+          const next = new Map(current);
+          next.set(postId, Math.max(0, prev + delta));
+          return next;
+        });
+      }
       setScores((current) => withVote(current, postId, was, now));
 
       const done = (message: string | null) => {
@@ -417,7 +627,19 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
           announce(now === 1 ? 'Upvoted.' : now === -1 ? 'Downvoted.' : 'Vote taken back.');
           return;
         }
-        setByPost((current) => withLike(current, postId, memberId, was === 1));
+        voteVersion.current.set(postId, (voteVersion.current.get(postId) ?? 0) + 1);
+        if (loadedLikesRef.current.has(postId)) {
+          setByPost((current) => withLike(current, postId, memberId, was === 1));
+        }
+        if (delta !== 0) {
+          setLikeCounts((current) => {
+            const prev = current.get(postId);
+            if (prev === undefined) return current;
+            const next = new Map(current);
+            next.set(postId, Math.max(0, prev - delta));
+            return next;
+          });
+        }
         setScores((current) => withVote(current, postId, now, was));
         setFailure({ postId, message });
       };
@@ -514,6 +736,9 @@ export function usePostLikes(postIds: readonly string[]): PostLikesState {
     downvote,
     boost,
     scoreOf,
+    likeCountOf,
+    loadLikesFor,
+    likesLoadingFor,
     isAdmin,
     reload,
   };
