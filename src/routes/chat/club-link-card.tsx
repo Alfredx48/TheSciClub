@@ -7,12 +7,13 @@ import { useAccount } from '@/lib/account';
 import {
   type ClubLink,
   type ClubTopic,
+  useClubEvent,
   useClubTopic,
   useEventIdOf,
   useOwnRsvp,
 } from '@/lib/chat/club-links';
 import { isEventOver } from '@/lib/event-over';
-import { setRsvp, useEvents } from '@/lib/events';
+import { setRsvp } from '@/lib/events';
 import { useOrganizations } from '@/lib/organizations';
 import { EventCard } from '@/routes/events/event-card';
 import type { RsvpStatus } from '@/types/domain';
@@ -43,12 +44,11 @@ function SharedEventCard({ eventId }: { eventId: string }) {
   const navigate = useNavigate();
   const { userId } = useAccount();
   const memberId = userId ?? null;
-  const read = useEvents({ id: eventId });
+  const event = useClubEvent(eventId);
   const own = useOwnRsvp(eventId, memberId);
   const { byId } = useOrganizations();
   const { saved, sheet } = useRsvpSheet(memberId);
   const [failure, setFailure] = useState<string | null>(null);
-  const event = read.events.find((found) => found.id === eventId) ?? read.events[0];
   if (!event || own.status === undefined) return null;
   const organization = event.organizationId ? (byId.get(event.organizationId) ?? null) : null;
 
@@ -61,8 +61,6 @@ function SharedEventCard({ eventId }: { eventId: string }) {
         return;
       }
       own.set(next);
-      // The going count comes from the database.
-      read.reload?.();
       saved(event, next, answer);
     });
   };

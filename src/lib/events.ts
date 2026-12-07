@@ -6,7 +6,13 @@ import { useKeptRead } from '@/lib/kept-reads';
 import { PHOTOS_BUCKET } from '@/lib/photos';
 import { noteSent } from '@/lib/push/notifications';
 import { readInBatches, readPages } from '@/lib/read-pages';
-import { calendarChanged, onForgetSharedReads } from '@/lib/shared-reads';
+import {
+  calendarChanged,
+  onCalendarChanged,
+  onForgetSharedReads,
+  onRsvpChanged,
+  rsvpChanged,
+} from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import { earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 import type {
@@ -299,6 +305,65 @@ export interface EventQuery {
   ids?: readonly string[] | null;
 }
 
+/**
+ * Read a set of events by id in one batched `visible_events` query (falling back
+ * to `events` on an older database), sharing the cached tag taxonomy and feed
+ * timezones. Used by ClubLinkCard batching so multiple cards on screen make one
+ * request instead of one per card.
+ */
+export async function fetchEventsByIds(ids: readonly string[]): Promise<ClubEvent[]> {
+  if (ids.length === 0) return [];
+  const supabase = getSupabase();
+  const taxonomyRead = shared<TagRow>('tags', () =>
+    readPages<TagRow>((first, last) =>
+      supabase.from('tags').select('id, slug, name, parent_id').order('id').range(first, last),
+    ),
+  );
+  const feedsRead = shared<{ id: string; timezone: string }>('data_feeds', () =>
+    readPages<{ id: string; timezone: string }>((first, last) =>
+      supabase.from('data_feeds').select('id, timezone').order('id').range(first, last),
+    ),
+  );
+  const readFrom = (source: 'visible_events' | 'events', batch: string[]) =>
+    readPages<EventRow>((first, last) => {
+      const query = (source === 'events' ? supabase.from('events') : supabase.rpc('visible_events'))
+        .select(`${LIST_COLUMNS}, ${EMBEDDED}`)
+        .in('id', batch)
+        .order('start_time')
+        .order('id');
+      return query.range(first, last) as PromiseLike<{
+        data: EventRow[] | null;
+        error: Failure | null;
+      }>;
+    });
+  const readBatch = async (batch: string[]) => {
+    const seen = await readFrom('visible_events', batch);
+    return seen.error?.code === 'PGRST202' ? readFrom('events', batch) : seen;
+  };
+  const [events, tags, feeds] = await Promise.all([
+    readInBatches<EventRow>(ids, readBatch),
+    taxonomyRead,
+    feedsRead,
+  ]);
+  if (events.error) throw new Error(describeError(events.error, 'Could not load events.'));
+  const failure = [tags, feeds].find((result) => result.error);
+  if (failure?.error) throw new Error(describeError(failure.error, 'Could not load events.'));
+  const rows = events.data ?? [];
+  return toEvents({
+    events: rows,
+    eventTags: rows.flatMap((row) =>
+      (row.event_tags ?? []).map(({ tag_id }) => ({ event_id: row.id, tag_id })),
+    ),
+    taxonomy: buildTaxonomy(tags.data ?? []),
+    counts: rows.flatMap((row) =>
+      (row.event_rsvp_counts ?? []).map((count) => ({ event_id: row.id, ...count })),
+    ),
+    timezones: new Map(
+      ((feeds.data ?? []) as { id: string; timezone: string }[]).map((f) => [f.id, f.timezone]),
+    ),
+  });
+}
+
 export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}): EventsState {
   // A stable key, so a new array of the same ids does not read again.
   const idsKey = ids === undefined ? undefined : ids === null ? null : [...ids].sort().join(',');
@@ -318,6 +383,11 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
     if (idsKey === null) {
       shown.current = null;
       setState({ events: [], loading: true, error: null });
+      return;
+    }
+    if (idsKey === '') {
+      shown.current = query;
+      setState({ events: [], loading: false, error: null });
       return;
     }
     // A kept tab shown again within the minute (lib/kept-reads.ts).
@@ -529,6 +599,72 @@ function embeddedWhen(row: RsvpRow): EventWhen | null {
   };
 }
 
+/** How long a member's own event RSVPs stay cached across screens. */
+export const VIEWER_EVENTS_FRESH_MS = 2 * 60_000;
+
+interface ViewerData {
+  rsvps: Map<string, RsvpStatus>;
+  whens: Map<string, EventWhen>;
+}
+
+type ViewerReadResult = { data: ViewerData; error: null } | { data: null; error: string };
+
+let viewerCache: { memberId: string; data: ViewerData; at: number } | null = null;
+let viewerInFlight: { memberId: string; read: Promise<ViewerReadResult> } | null = null;
+
+/** Forget the shared viewer RSVP cache (on RSVP/calendar changes, sign-out, or reload). */
+export function forgetViewerEvents(): void {
+  viewerCache = null;
+  viewerInFlight = null;
+}
+
+onForgetSharedReads(forgetViewerEvents);
+onRsvpChanged(forgetViewerEvents);
+onCalendarChanged(forgetViewerEvents);
+
+function freshViewerData(memberId: string | null): ViewerData | null {
+  if (!memberId || viewerCache?.memberId !== memberId) return null;
+  return Date.now() - viewerCache.at < VIEWER_EVENTS_FRESH_MS ? viewerCache.data : null;
+}
+
+function readViewerEvents(memberId: string, force = false): Promise<ViewerReadResult> {
+  if (!force) {
+    const cached = freshViewerData(memberId);
+    if (cached) return Promise.resolve({ data: cached, error: null });
+    if (viewerInFlight?.memberId === memberId) return viewerInFlight.read;
+  }
+  const read = (async (): Promise<ViewerReadResult> => {
+    try {
+      const supabase = getSupabase();
+      const mine = await supabase
+        .from('event_rsvps')
+        .select('event_id, status, events(start_time, end_time, all_day)');
+      if (mine.error) {
+        return { data: null, error: describeError(mine.error, 'Could not load your events.') };
+      }
+      const rows = mine.data as unknown as RsvpRow[];
+      const rsvps = new Map(rows.map((row) => [row.event_id, row.status]));
+      // A row whose event has gone is dropped rather than carried with a null
+      // date: an RSVP to an event that no longer exists is not something a
+      // counter should claim the member has coming up.
+      const dated = rows.flatMap((row) => {
+        const when = embeddedWhen(row);
+        return when ? [[row.event_id, when] as const] : [];
+      });
+      const data: ViewerData = { rsvps, whens: new Map(dated) };
+      viewerCache = { memberId, data, at: Date.now() };
+      return { data, error: null };
+    } catch (e) {
+      return { data: null, error: describeThrown(e, 'Could not load your events.') };
+    }
+  })();
+  viewerInFlight = { memberId, read };
+  void read.finally(() => {
+    if (viewerInFlight?.read === read) viewerInFlight = null;
+  });
+  return read;
+}
+
 /**
  * What the signed-in member has already said about events.
  *
@@ -537,71 +673,59 @@ function embeddedWhen(row: RsvpRow): EventWhen | null {
  * advisory.
  */
 export function useViewerEvents(memberId: string | null): ViewerState {
-  const [rsvps, setRsvps] = useState<Map<string, RsvpStatus>>(new Map());
-  const [whens, setWhens] = useState<Map<string, EventWhen>>(new Map());
-  const [loading, setLoading] = useState(true);
+  const initial = freshViewerData(memberId);
+  const [rsvps, setRsvps] = useState<Map<string, RsvpStatus>>(() => initial?.rsvps ?? new Map());
+  const [whens, setWhens] = useState<Map<string, EventWhen>>(() => initial?.whens ?? new Map());
+  const [loading, setLoading] = useState(() => Boolean(memberId) && initial === null);
   const [error, setError] = useState<string | null>(null);
 
-  // The loader is a callback rather than an effect body so that `reload` can
-  // run the same code after a write. A refetch counter in the dependency array
-  // would do the same thing while reading as a dependency the effect does not
-  // actually use.
   const kept = useKeptRead();
   const load = useCallback(
-    async (signal: AbortSignal) => {
-      const aborted = () => signal.aborted;
+    (force: boolean, isLive: () => boolean) => {
       const landed = kept.start(memberId ?? '');
       if (!memberId) {
         setRsvps(new Map());
         setWhens(new Map());
+        setError(null);
         setLoading(false);
         return;
       }
-      try {
-        const supabase = getSupabase();
-        const mine = await supabase
-          .from('event_rsvps')
-          .select('event_id, status, events(start_time, end_time, all_day)')
-          .abortSignal(signal);
-        if (aborted()) return;
-        if (mine.error) {
-          setError(describeError(mine.error, 'Could not load your events.'));
+      void readViewerEvents(memberId, force).then((result) => {
+        if (!isLive()) return;
+        if (result.error !== null) {
+          setError(result.error);
           setLoading(false);
           return;
         }
-
-        const rows = mine.data as unknown as RsvpRow[];
-        setRsvps(new Map(rows.map((row) => [row.event_id, row.status])));
-        // A row whose event has gone is dropped rather than carried with a null
-        // date: an RSVP to an event that no longer exists is not something a
-        // counter should claim the member has coming up.
-        const dated = rows.flatMap((row) => {
-          const when = embeddedWhen(row);
-          return when ? [[row.event_id, when] as const] : [];
-        });
-        setWhens(new Map(dated));
+        setRsvps(result.data.rsvps);
+        setWhens(result.data.whens);
         setError(null);
         setLoading(false);
         landed();
-      } catch (e) {
-        if (aborted()) return;
-        setError(describeThrown(e, 'Could not load your events.'));
-        setLoading(false);
-      }
+      });
     },
     [memberId, kept],
   );
 
   useEffect(() => {
-    const controller = new AbortController();
-    if (!kept.fresh(memberId ?? '')) void load(controller.signal);
+    let live = true;
+    const cached = freshViewerData(memberId);
+    if (cached) {
+      setRsvps(cached.rsvps);
+      setWhens(cached.whens);
+      setError(null);
+      setLoading(false);
+      return;
+    }
+    if (!kept.fresh(memberId ?? '')) load(false, () => live);
     return () => {
-      controller.abort();
+      live = false;
     };
   }, [load, kept, memberId]);
 
   const reload = useCallback(() => {
-    void load(new AbortController().signal);
+    forgetViewerEvents();
+    load(true, () => true);
   }, [load]);
 
   return { rsvps, whens, loading, error, reload };
@@ -645,7 +769,9 @@ export async function setRsvp(
         .delete()
         .eq('event_id', eventId)
         .eq('member_id', memberId);
-      return error ? { ok: false, error: describeError(error, RSVP_REFUSAL) } : { ok: true };
+      if (error) return { ok: false, error: describeError(error, RSVP_REFUSAL) };
+      rsvpChanged();
+      return { ok: true };
     }
     const { error } = await supabase
       .from('event_rsvps')
@@ -654,6 +780,7 @@ export async function setRsvp(
         { onConflict: 'event_id,member_id' },
       );
     if (error) return { ok: false, error: describeError(error, RSVP_REFUSAL) };
+    rsvpChanged();
     // Going: "Get a reminder before it starts?" (AskAfterSending).
     if (status === 'going') {
       noteSent('going');
