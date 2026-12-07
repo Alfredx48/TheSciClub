@@ -17,12 +17,20 @@ import { NewTabLink } from '@/routes/onboarding/steps';
 export function WelcomeScreen({
   onJoin,
   onSignIn,
+  mayJoin = true,
   joiningOpen = false,
   registered = null,
   invite = null,
 }: {
   onJoin: () => void;
   onSignIn: () => void;
+  /**
+   * Came by an invite's link, a texted invitation or a live code, registered
+   * for an event, or anybody can join. Otherwise there is nothing to join
+   * with: logging in comes first, and asking for an invite beside it (the
+   * owner, 2026-12-07).
+   */
+  mayJoin?: boolean;
   /** Anybody can join right now (20261014000000): nobody needs an invite to ask for. */
   joiningOpen?: boolean;
   /** Just registered for a public event (src/lib/event-audience.ts). */
@@ -83,20 +91,43 @@ export function WelcomeScreen({
       </div>
 
       <footer className="flex-none px-[18px] pt-3 pb-[max(22px,env(safe-area-inset-bottom))]">
-        <button
-          type="button"
-          onClick={onJoin}
-          className="flex min-h-[48px] w-full items-center justify-center rounded-[13px] bg-action font-bold font-head text-[0.9375rem] text-white"
-        >
-          Join the club
-        </button>
-        <button
-          type="button"
-          onClick={onSignIn}
-          className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis"
-        >
-          I already have an account
-        </button>
+        {mayJoin ? (
+          <>
+            <button
+              type="button"
+              onClick={onJoin}
+              className="flex min-h-[48px] w-full items-center justify-center rounded-[13px] bg-action font-bold font-head text-[0.9375rem] text-white"
+            >
+              Join the club
+            </button>
+            <button
+              type="button"
+              onClick={onSignIn}
+              className="mt-2 flex min-h-[44px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis"
+            >
+              I already have an account
+            </button>
+          </>
+        ) : (
+          <>
+            {/* No invite: "Either they have an account, they come in from an
+                invite link, or they have no invite" (the owner, 2026-12-07).
+                The two the same size, the account first. */}
+            <button
+              type="button"
+              onClick={onSignIn}
+              className="flex min-h-[48px] w-full items-center justify-center rounded-[13px] bg-action font-bold font-head text-[0.9375rem] text-white"
+            >
+              Log in to your account
+            </button>
+            <Link
+              to="/request-invite"
+              className="mt-2 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis"
+            >
+              Request an invite
+            </Link>
+          </>
+        )}
         <p className="mt-2.5 text-center text-[0.78125rem] text-grey">
           <b className="font-bold">Members only.</b> Nothing inside the club is public.
         </p>
@@ -108,7 +139,7 @@ export function WelcomeScreen({
           <p className="mt-1.5 text-center font-bold text-[0.875rem] text-emphasis">
             {inviteLine(invite)}
           </p>
-        ) : joiningOpen ? null : (
+        ) : joiningOpen || !mayJoin ? null : (
           <p className="mt-1.5 text-center text-[0.78125rem] text-grey">
             No invite yet?{' '}
             <Link
