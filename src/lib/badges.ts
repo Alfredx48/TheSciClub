@@ -236,7 +236,8 @@ export function useBadgeRealtime(): void {
     table: 'notifications',
     filter: memberId ? `member_id=eq.${memberId}` : undefined,
     onChange: badgesChanged,
-    // The return's own recount covers it.
+    // Opening already read the counts, and the return's own recount covers returns.
+    onFirstSubscribe: ignore,
     onReturn: ignore,
     enabled: Boolean(memberId),
   });
@@ -244,6 +245,7 @@ export function useBadgeRealtime(): void {
     table: 'chat_thread_members',
     filter: readerId ? `member_id=eq.${readerId}` : undefined,
     onChange: badgesChanged,
+    onFirstSubscribe: ignore,
     onReturn: ignore,
     enabled: Boolean(readerId),
   });
