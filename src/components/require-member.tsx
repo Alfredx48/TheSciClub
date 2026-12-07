@@ -1,8 +1,12 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AccountProblem } from '@/components/account-problem';
-import { SuspendedScreen } from '@/components/suspended-screen';
 import { AccountProvider, useOwnAccount } from '@/lib/account';
+
+const SuspendedScreen = lazy(() =>
+  import('@/components/suspended-screen').then((m) => ({ default: m.SuspendedScreen })),
+);
+
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
 import {
   claimEventRegistrations,
@@ -115,7 +119,11 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
   // bouncing a suspended member around the app while every screen comes back
   // empty is the behaviour this replaces.
   if (status === 'suspended') {
-    return <SuspendedScreen />;
+    return (
+      <Suspense fallback={<div className="min-h-dvh bg-canvas" />}>
+        <SuspendedScreen />
+      </Suspense>
+    );
   }
   return (
     <AccountProvider account={account}>
