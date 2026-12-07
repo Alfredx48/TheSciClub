@@ -34,6 +34,18 @@ export function calendarChanged(): void {
   for (const listener of changeListeners) listener();
 }
 
+const rsvpListeners = new Set<() => void>();
+
+/** For a read that holds the viewer's RSVPs or event going counts, to let go when an RSVP changes. */
+export function onRsvpChanged(listener: () => void): void {
+  rsvpListeners.add(listener);
+}
+
+/** This device saved or cleared an RSVP. */
+export function rsvpChanged(): void {
+  for (const listener of rsvpListeners) listener();
+}
+
 const directoryListeners = new Set<() => void>();
 
 /** For a read of the directory, to let go when who is in it may have changed. */

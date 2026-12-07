@@ -126,11 +126,13 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   const [acknowledgeError, setAcknowledgeError] = useState<string | null>(null);
   /** The Important message whose "who acknowledged" is open, or null. */
   const [whoFor, setWhoFor] = useState<string | null>(null);
-  // Read again with every reload: a block or a removal changes what a card may show.
-  const shared = useSharedPosts(
-    messages.filter((m) => m.sharedPostId && !m.pending && m.removedAt === null).map((m) => m.id),
-    messages,
+  // Keyed on the shared-post message ids so plain messages do not re-read cards.
+  const sharedMessageIds = useMemo(
+    () =>
+      messages.filter((m) => m.sharedPostId && !m.pending && m.removedAt === null).map((m) => m.id),
+    [messages],
   );
+  const shared = useSharedPosts(sharedMessageIds);
 
   // Live: a changed row fetches just that message (a removal arrives as an
   // UPDATE); a reconnect reads the newest page again. Either marks it read.
