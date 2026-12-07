@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { useAccount } from '@/lib/account';
-import { onCalendarChanged, onForgetSharedReads } from '@/lib/shared-reads';
+import { onCalendarChanged, onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -55,18 +55,45 @@ export interface MapData extends MapContents {
   retry: () => void;
 }
 
+/** Which slice of map data a screen needs; each RPC is cached on its own. */
+export type MapScope = 'all' | 'peers' | 'organizations';
+
 /** An answer older than this is read again when the map is shown. */
-export const MAP_FRESH_MS = 60_000;
+export const MAP_FRESH_MS = 10 * 60_000;
 
 const EMPTY: MapContents = { events: [], peerCities: [], organizations: [], home: null };
 
-interface Held {
-  userId: string;
-  read: Promise<MapContents>;
-  value?: MapContents;
+type SlotName = 'map_events' | 'map_peer_cities' | 'map_organizations' | 'map_home';
+const ALL_SLOTS: readonly SlotName[] = [
+  'map_events',
+  'map_peer_cities',
+  'map_organizations',
+  'map_home',
+];
+const PEER_SLOTS: readonly SlotName[] = ['map_peer_cities', 'map_home'];
+const ORG_SLOTS: readonly SlotName[] = ['map_organizations', 'map_home'];
+
+function slotsFor(scope: MapScope): readonly SlotName[] {
+  if (scope === 'peers') return PEER_SLOTS;
+  if (scope === 'organizations') return ORG_SLOTS;
+  return ALL_SLOTS;
+}
+
+interface Slot {
+  read: Promise<Record<string, unknown>[]>;
+  value?: Record<string, unknown>[];
   at?: number;
 }
+
+interface Held {
+  userId: string;
+  slots: Map<SlotName, Slot>;
+  contents: MapContents;
+}
+
 let held: Held | null = null;
+const staleListeners = new Set<() => void>();
+
 onForgetSharedReads(() => {
   held = null;
 });
@@ -129,46 +156,96 @@ export function toMapContents(
   return contents;
 }
 
-/** `again`: a fresh read, the last answer standing until it lands. */
-function readMap(userId: string, again = false): Promise<MapContents> {
-  if (held?.userId === userId && !again) return held.read;
-  const before = held?.userId === userId ? held : null;
-  const read = Promise.all([
-    rows('map_events'),
-    rows('map_peer_cities'),
-    rows('map_organizations'),
-    rows('map_home'),
-  ]).then(([events, peers, organizations, home]) =>
-    toMapContents(events, peers, organizations, home),
+function rebuildContents(entry: Held): MapContents {
+  entry.contents = toMapContents(
+    entry.slots.get('map_events')?.value ?? [],
+    entry.slots.get('map_peer_cities')?.value ?? [],
+    entry.slots.get('map_organizations')?.value ?? [],
+    entry.slots.get('map_home')?.value ?? [],
   );
-  const entry: Held = { userId, read };
-  if (before?.value) {
-    entry.value = before.value;
-    entry.at = before.at ?? 0;
+  return entry.contents;
+}
+
+function readSlot(
+  entry: Held,
+  name: SlotName,
+  refresh: boolean,
+): Promise<Record<string, unknown>[]> {
+  const existing = entry.slots.get(name);
+  if (existing && !refresh) return existing.read;
+  const read = rows(name);
+  const slot: Slot = { read };
+  if (existing?.value) {
+    slot.value = existing.value;
+    slot.at = existing.at ?? 0;
   }
-  held = entry;
+  entry.slots.set(name, slot);
   read.then(
     (value) => {
-      entry.value = value;
-      entry.at = Date.now();
+      slot.value = value;
+      slot.at = Date.now();
     },
     () => {
-      if (held !== entry) return;
+      if (held !== entry || entry.slots.get(name) !== slot) return;
       // A failed refresh keeps the last answer; a failed first read is not kept.
-      if (entry.value) entry.read = Promise.resolve(entry.value);
-      else held = null;
+      if (slot.value) slot.read = Promise.resolve(slot.value);
+      else entry.slots.delete(name);
     },
   );
   return read;
 }
 
+/** Reads only the slots missing or stale for `scope`, keeping earlier answers drawn until they land. */
+function readMap(userId: string, scope: MapScope): Promise<MapContents> {
+  if (held?.userId !== userId) {
+    held = { userId, slots: new Map(), contents: EMPTY };
+  }
+  const entry = held;
+  const now = Date.now();
+  const pending = slotsFor(scope).map((name) => {
+    const slot = entry.slots.get(name);
+    const stale = slot?.value !== undefined && now - (slot.at ?? 0) > MAP_FRESH_MS;
+    return readSlot(entry, name, stale);
+  });
+  return Promise.all(pending).then(() => rebuildContents(entry));
+}
+
+function markStale(names: readonly SlotName[]): void {
+  if (!held) return;
+  let changed = false;
+  for (const name of names) {
+    const slot = held.slots.get(name);
+    if (slot) {
+      slot.at = 0;
+      changed = true;
+    }
+  }
+  if (changed) {
+    for (const notify of staleListeners) notify();
+  }
+}
+
 // Stale, not forgotten: the last answer stays drawn until the new one lands.
 onCalendarChanged(() => {
-  if (held) held.at = 0;
+  markStale(ALL_SLOTS);
+});
+// Own city, show-on-map, or block changes move peer/home pins right away.
+onDirectoryChanged(() => {
+  markStale(PEER_SLOTS);
 });
 
-function isStale(userId: string): boolean {
-  return held?.userId === userId && Date.now() - (held.at ?? 0) > MAP_FRESH_MS;
+function hasScope(userId: string, scope: MapScope): boolean {
+  if (held?.userId !== userId) return false;
+  return slotsFor(scope).every((name) => held?.slots.get(name)?.value !== undefined);
+}
+
+function isStale(userId: string, scope: MapScope): boolean {
+  if (held?.userId !== userId) return true;
+  const now = Date.now();
+  return slotsFor(scope).some((name) => {
+    const slot = held?.slots.get(name);
+    return slot?.value === undefined || now - (slot.at ?? 0) > MAP_FRESH_MS;
+  });
 }
 
 interface Settled {
@@ -176,38 +253,46 @@ interface Settled {
   contents: MapContents;
 }
 
-function knownFor(userId: string | null): Settled {
-  const value = userId && held?.userId === userId ? held.value : undefined;
-  return value ? { status: 'ready', contents: value } : { status: 'loading', contents: EMPTY };
+function knownFor(userId: string | null, scope: MapScope): Settled {
+  if (userId && hasScope(userId, scope) && held) {
+    return { status: 'ready', contents: held.contents };
+  }
+  return { status: 'loading', contents: EMPTY };
 }
 
 const same = (a: Settled, b: Settled) => a.status === b.status && a.contents === b.contents;
 
 /**
  * Only a member asks; anyone else gets an empty map, which the database would
- * give them. While `active` (the map is shown), an answer over a minute old is
- * read again behind the one drawn, so a peer who left the map or a new block
- * shows without a reload; so is one found stale when the app comes back.
+ * give them. While `active`, an answer over MAP_FRESH_MS old is read again
+ * behind the one drawn, so a peer who left the map or a new block shows without
+ * a reload; so is one found stale when the app comes back or the member updates
+ * their city or map setting.
  */
-export function useMapData(active = true): MapData {
+export function useMapData(active = true, scope: MapScope = 'all'): MapData {
   const account = useAccount();
   const userId = account.status === 'member' ? account.userId : null;
   const waiting = account.status === 'loading';
   const [attempt, setAttempt] = useState(0);
   const [returned, setReturned] = useState(0);
-  const [settled, setSettled] = useState<Settled>(() => knownFor(userId));
+  const [settled, setSettled] = useState<Settled>(() => knownFor(userId, scope));
   const settle = (next: Settled) => {
     setSettled((now) => (same(now, next) ? now : next));
   };
 
   useEffect(() => {
     if (!active) return;
+    const bump = () => {
+      setReturned((n) => n + 1);
+    };
     const onShow = () => {
-      if (document.visibilityState === 'visible') setReturned((n) => n + 1);
+      if (document.visibilityState === 'visible') bump();
     };
     document.addEventListener('visibilitychange', onShow);
+    staleListeners.add(bump);
     return () => {
       document.removeEventListener('visibilitychange', onShow);
+      staleListeners.delete(bump);
     };
   }, [active]);
 
@@ -218,11 +303,11 @@ export function useMapData(active = true): MapData {
       return;
     }
     if (!active) return;
-    const known = knownFor(userId);
+    const known = knownFor(userId, scope);
     settle(known);
-    if (known.status === 'ready' && !isStale(userId)) return;
+    if (known.status === 'ready' && !isStale(userId, scope)) return;
     let cancelled = false;
-    readMap(userId, known.status === 'ready').then(
+    readMap(userId, scope).then(
       (contents) => {
         if (!cancelled) settle({ status: 'ready', contents });
       },
@@ -233,7 +318,7 @@ export function useMapData(active = true): MapData {
     return () => {
       cancelled = true;
     };
-  }, [userId, waiting, attempt, active, returned]);
+  }, [userId, waiting, attempt, active, scope, returned]);
 
   const retry = useCallback(() => {
     setAttempt((n) => n + 1);

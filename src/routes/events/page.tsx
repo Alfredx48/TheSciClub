@@ -263,7 +263,7 @@ export default function EventsPage() {
   // Organizations start at the distance with at least 20 in it (the owner,
   // 2026-11-01), until the member chooses for themselves. One with no place on
   // the map, a national funder say, always shows.
-  const directoryMap = useMapData(segment === 'orgs');
+  const directoryMap = useMapData(segment === 'orgs', 'organizations');
   const milesAtStart = useMemo(
     () => milesForEnough(directoryMap.contents.home, directoryMap.contents.organizations),
     [directoryMap.contents],
