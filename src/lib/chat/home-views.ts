@@ -29,12 +29,20 @@ function send() {
   const supabase = getSupabase();
   void supabase
     .rpc('chat_mark_posts_seen', { post_ids: ids, device: viewDevice() })
-    .then(({ error }) =>
-      missingFunction(error) ? supabase.rpc('chat_mark_posts_seen', { post_ids: ids }) : { error },
+    .then((result) =>
+      missingFunction(result.error)
+        ? supabase.rpc('chat_mark_posts_seen', { post_ids: ids })
+        : result,
     )
-    .then(({ error }) => {
-      if (error) for (const id of ids) sent.delete(id);
-      else bumpPostViews(ids);
+    .then(({ data, error }) => {
+      if (error) {
+        for (const id of ids) sent.delete(id);
+        return;
+      }
+      const added = Array.isArray(data)
+        ? data.filter((id): id is string => typeof id === 'string')
+        : [];
+      if (added.length > 0) bumpPostViews(added);
     });
 }
 

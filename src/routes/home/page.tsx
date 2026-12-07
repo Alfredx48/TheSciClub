@@ -141,24 +141,7 @@ export default function HomePage() {
   );
   const reactions = useReactions('post', openingPostIds, memberId, { live: false });
   const likes = usePostLikes(openingPostIds);
-  const alreadyViewed = useMemo(() => {
-    const seen = new Set<string>();
-    if (!memberId) return seen;
-    for (const topic of topics) {
-      const post = topic.opening;
-      if (!post) continue;
-      if (post.authorId === memberId || likes.byPost.get(post.id)?.includes(memberId)) {
-        seen.add(post.id);
-      }
-    }
-    for (const reaction of reactions.rows) {
-      if (reaction.member_id === memberId && reaction.emoji !== null) {
-        seen.add(reaction.target_id);
-      }
-    }
-    return seen;
-  }, [topics, likes.byPost, reactions.rows, memberId]);
-  const views = usePostViews(openingPostIds, { alreadyViewed });
+  const views = usePostViews(openingPostIds);
 
   const settled = !(
     topicRead.loading ||
