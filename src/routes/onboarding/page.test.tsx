@@ -555,7 +555,7 @@ afterEach(() => {
 describe('the welcome screen', () => {
   it('starts on the welcome screen, not on a form', () => {
     renderJoin();
-    expect(screen.getByRole('button', { name: 'Join the club' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Log in to your account' })).toBeInTheDocument();
     // The logo carries "MEMBERS ONLY" too, so match the footer line whole;
     // "Members only." is bold, in an element of its own (the owner, 2026-11-03).
     const bold = screen.getByText('Members only.');
@@ -573,9 +573,30 @@ describe('the welcome screen', () => {
   });
 
   it('shows the club mark and offers both doors', () => {
-    renderJoin();
+    renderJoin('/join?invite=tok-123');
     expect(screen.getByRole('img', { name: 'The SCI Club' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Join the club' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'I already have an account' })).toBeInTheDocument();
+  });
+
+  // The owner, 2026-12-07: "Either they have an account, they come in from an
+  // invite link, or they have not invite ... two options on the first screen,
+  // Request an invite or I already have an account ... prioritize I already
+  // have an account. Maybe it should say login to your account".
+  it('offers logging in, then asking for an invite, to somebody with no invite', async () => {
+    renderJoin();
+    expect(screen.queryByRole('button', { name: 'Join the club' })).toBeNull();
+    const logIn = screen.getByRole('button', { name: 'Log in to your account' });
+    const request = screen.getByRole('link', { name: 'Request an invite' });
+    expect(request).toHaveAttribute('href', '/request-invite');
+    expect(logIn.compareDocumentPosition(request) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByText(/No invite yet\?/)).toBeNull();
+    await userEvent.click(logIn);
+    expect(screen.getByText('Welcome back')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'New here? Join the club' })).toBeNull();
+    expect(
+      screen.getByRole('button', { name: 'No account? Request an invite' }),
+    ).toBeInTheDocument();
   });
 });
 
@@ -584,13 +605,15 @@ describe('the welcome screen', () => {
 describe('while anybody can join', () => {
   it('says joining is by invitation, and offers to request an invite, while it is not', async () => {
     renderJoin();
-    expect(screen.getByText(/No invite yet\?/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Request an invite' })).toHaveAttribute(
       'href',
       '/request-invite',
     );
-    await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
-    expect(screen.getByText('Joining is by invitation only.')).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'No account? Request an invite' }));
+    window.localStorage.clear();
+    renderJoin('/join', { door: 'join' });
+    expect(await screen.findByText('Joining is by invitation only.')).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'request one' })).toHaveAttribute(
       'href',
       '/request-invite',
@@ -817,14 +840,14 @@ describe('the Home Screen nudge', () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     renderJoin();
     afterTheWait();
-    expect(screen.getByRole('button', { name: 'Join the club' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Log in to your account' })).toBeInTheDocument();
     expect(screen.queryByText('Put the club on your Home Screen')).toBeNull();
   });
 
   it('is not under the join form either', async () => {
     vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(IPHONE);
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    renderJoin();
+    renderJoin('/join?invite=tok-123');
     fireEvent.click(screen.getByRole('button', { name: 'Join the club' }));
     afterTheWait();
     expect(await screen.findByRole('button', { name: 'Create account' })).toBeInTheDocument();
@@ -833,9 +856,11 @@ describe('the Home Screen nudge', () => {
 });
 
 describe('joining by email', () => {
+  // With no invite the first screen offers no Join (the owner, 2026-12-07):
+  // straight to the form, as an event's registration sends somebody.
   async function openJoin(path = '/join') {
-    renderJoin(path);
-    await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+    renderJoin(path, { door: 'join' });
+    await screen.findByRole('heading', { name: 'Join the club' });
   }
 
   it('signs up with a lowercase address and has the link come back to /join', async () => {
@@ -987,7 +1012,7 @@ describe('joining by email', () => {
         message: 'For security purposes, you can only request this after 59 seconds.',
       };
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await fillDoor('dana@example.com', 'a long password');
       await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
       await userEvent.click(await screen.findByRole('button', { name: 'Send it again' }));
@@ -997,7 +1022,7 @@ describe('joining by email', () => {
     it('reset: the email could not be sent', async () => {
       calls.resetError = { code: 'unexpected_failure', message: 'Error sending recovery email' };
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await userEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
       await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
       await userEvent.click(screen.getByRole('button', { name: 'Send the link' }));
@@ -1007,7 +1032,7 @@ describe('joining by email', () => {
     it('reset: asked too many times', async () => {
       calls.resetError = { code: 'over_request_rate_limit', message: 'Request rate limit reached' };
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await userEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
       await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
       await userEvent.click(screen.getByRole('button', { name: 'Send the link' }));
@@ -1027,7 +1052,7 @@ describe('joining by email', () => {
   it('offers the link again to somebody who signs in before confirming', async () => {
     calls.passwordError = { message: 'Email not confirmed', code: 'email_not_confirmed' };
     renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
     await fillDoor('dana@example.com', 'a long password');
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 
@@ -1045,7 +1070,7 @@ describe('joining by email', () => {
       answer = resolve;
     });
     renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
     await fillDoor('dana@example.com', 'a long password');
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 
@@ -1148,7 +1173,7 @@ describe('the invite link', () => {
         </Routes>
       </MemoryRouter>,
     );
-    expect(screen.getByRole('button', { name: 'Join the club' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Log in to your account' })).toBeInTheDocument();
     act(() => {
       go('/join?invite=tok-late');
     });
@@ -1342,7 +1367,7 @@ describe('the invite link', () => {
 
   it('does not ask for the address of a link that is not there', async () => {
     renderJoin('/join');
-    await screen.findByRole('button', { name: 'Join the club' });
+    await screen.findByRole('button', { name: 'Log in to your account' });
     expect(calls.order).not.toContain('invite_address_for_token');
     expect(calls.order).not.toContain('invite_details_for_token');
   });
@@ -1412,11 +1437,12 @@ describe('the not-invited screen', () => {
 describe('signing in with email', () => {
   async function openSignIn() {
     renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
   }
 
   it('greets a returning member and lets the wrong door be swapped', async () => {
-    await openSignIn();
+    renderJoin('/join?invite=tok-123');
+    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
     expect(screen.getByText('Welcome back')).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'New here? Join the club' }));
     expect(screen.getByRole('heading', { name: 'Join the club' })).toBeInTheDocument();
@@ -1572,7 +1598,7 @@ describe('signing in with email', () => {
   it('returns a sign-in to the shared link it came from', async () => {
     calls.afterPassword = 'member';
     renderJoin('/join?next=%2Fchat%2Ft%2Fshared');
-    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
     await fillDoor('sam@example.com', 'a long password');
     await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
     expect(await screen.findByRole('heading', { name: 'Shared conversation' })).toBeInTheDocument();
@@ -1582,7 +1608,7 @@ describe('signing in with email', () => {
 describe('forgot password', () => {
   async function openForgot() {
     renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
     await userEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
   }
 
@@ -1613,8 +1639,8 @@ describe('forgot password', () => {
 
 describe('Google, Apple and passkeys', () => {
   it('offers Google on both doors', async () => {
-    renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+    renderJoin('/join', { door: 'join' });
+    await screen.findByRole('heading', { name: 'Join the club' });
     expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
     await userEvent.click(screen.getByRole('button', { name: 'Sign in with Google' }));
@@ -1648,7 +1674,7 @@ describe('Google, Apple and passkeys', () => {
 
   it('asks Google for its “Sign in as” box on the sign-in door only', async () => {
     calls.widget = 'ready';
-    renderJoin();
+    renderJoin('/join?invite=tok-123');
     await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
     expect(calls.promptAsked).toBe(true);
     await userEvent.click(screen.getByRole('button', { name: 'New here? Join the club' }));
@@ -1658,7 +1684,7 @@ describe('Google, Apple and passkeys', () => {
   it('hands Supabase the token with the nonce it was made with', async () => {
     calls.widget = 'ready';
     renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
     calls.onToken?.('id-token', 'raw-nonce');
     await waitFor(() => {
       expect(calls.order).toEqual(['signInWithIdToken:google:id-token:raw-nonce']);
@@ -1676,7 +1702,7 @@ describe('Google, Apple and passkeys', () => {
     Object.defineProperty(navigator, 'standalone', { configurable: true, value: true });
     try {
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(
         screen.getByText('Opens Chrome or Safari, where your Google accounts are.'),
       ).toBeVisible();
@@ -1694,22 +1720,22 @@ describe('Google, Apple and passkeys', () => {
     calls.idTokenError = 'bad token';
     calls.widget = 'ready';
     renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
     calls.onToken?.('id-token', 'raw-nonce');
     expect(await screen.findByRole('alert')).toHaveTextContent('Google did not sign you in');
   });
 
   describe('Apple', () => {
     it('is hidden unless VITE_APPLE_SIGN_IN is set', async () => {
-      renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+      renderJoin('/join', { door: 'join' });
+      await screen.findByRole('heading', { name: 'Join the club' });
       expect(screen.queryByRole('button', { name: /Apple/ })).toBeNull();
     });
 
     it('goes to Apple and back to /join?apple=signin when the switch is on', async () => {
       vi.stubEnv('VITE_APPLE_SIGN_IN', '1');
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with Apple' }));
       expect(calls.order).toEqual(['signInWithOAuth:apple']);
     });
@@ -1720,7 +1746,7 @@ describe('Google, Apple and passkeys', () => {
       vi.useFakeTimers({ toFake: ['Date'] });
       vi.stubEnv('VITE_APPLE_SIGN_IN', '1');
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       const apple = screen.getByRole('button', { name: 'Sign in with Apple' });
       expect(apple.querySelector('.opening-spinner')).toBeNull();
       await userEvent.click(apple);
@@ -1761,7 +1787,7 @@ describe('Google, Apple and passkeys', () => {
       const agent = onDevice(SAFARI_IPHONE);
       try {
         renderJoin();
-        await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
         const apple = screen.getByRole('button', { name: 'Sign in with Apple' });
         const google = screen.getByRole('button', { name: 'Sign in with Google' });
         expect(
@@ -1779,8 +1805,8 @@ describe('Google, Apple and passkeys', () => {
     it('on Android, Google and then Apple, and the email behind a button', async () => {
       const agent = onDevice(ANDROID);
       try {
-        renderJoin();
-        await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+        renderJoin('/join', { door: 'join' });
+        await screen.findByRole('heading', { name: 'Join the club' });
         const google = screen.getByRole('button', { name: 'Continue with Google' });
         const apple = screen.getByRole('button', { name: 'Continue with Apple' });
         expect(
@@ -1800,7 +1826,7 @@ describe('Google, Apple and passkeys', () => {
       const agent = onDevice(ANDROID);
       try {
         renderJoin();
-        await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
         expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       } finally {
@@ -1811,7 +1837,7 @@ describe('Google, Apple and passkeys', () => {
     it('on a computer, both, and no Other ways', async () => {
       vi.stubEnv('VITE_APPLE_SIGN_IN', '1');
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Other ways/ })).toBeNull();
@@ -1822,7 +1848,7 @@ describe('Google, Apple and passkeys', () => {
       const agent = vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(SAFARI_IPHONE);
       try {
         renderJoin();
-        await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+        await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
         expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Sign in with Apple' })).toBeNull();
         expect(screen.getByRole('button', { name: 'Sign in with email' })).toBeInTheDocument();
@@ -1854,8 +1880,8 @@ describe('Google, Apple and passkeys', () => {
 
     it('on an iPhone, offers Apple and Google together, on both doors', async () => {
       onAnIphone(true);
-      renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+      renderJoin('/join', { door: 'join' });
+      await screen.findByRole('heading', { name: 'Join the club' });
       expect(screen.getByRole('button', { name: 'Continue with Apple' })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeInTheDocument();
       await userEvent.click(screen.getByRole('button', { name: 'Join with email' }));
@@ -1870,7 +1896,7 @@ describe('Google, Apple and passkeys', () => {
     it('without Google’s iOS client, offers Apple alone and tells Google members what to do', async () => {
       onAnIphone(false);
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Google|Other ways/ })).toBeNull();
       expect(screen.getByText(/Joined with Google\? Choose Forgot password/)).toBeInTheDocument();
@@ -1879,8 +1905,8 @@ describe('Google, Apple and passkeys', () => {
     it('signs in with Apple’s sheet, then asks the club, and fills in the name Apple gave', async () => {
       onAnIphone(true);
       nativeSheets.answer = { ok: true, name: 'Dana Ruiz' };
-      renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+      renderJoin('/join', { door: 'join' });
+      await screen.findByRole('heading', { name: 'Join the club' });
       await userEvent.click(screen.getByRole('button', { name: 'Continue with Apple' }));
       expect(await screen.findByPlaceholderText('ex. Ajay Shenoy')).toHaveValue('Dana Ruiz');
       expect(calls.order).toEqual(['native:apple', 'my_invite_status']);
@@ -1890,7 +1916,7 @@ describe('Google, Apple and passkeys', () => {
       onAnIphone(true);
       calls.invited = false;
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with Google' }));
       await waitFor(() => {
         expect(calls.order).toEqual(['native:google', 'my_invite_status']);
@@ -1901,7 +1927,7 @@ describe('Google, Apple and passkeys', () => {
       onAnIphone(false);
       nativeSheets.answer = { ok: false, error: null };
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with Apple' }));
       await waitFor(() => {
         expect(calls.order).toEqual(['native:apple']);
@@ -1920,8 +1946,8 @@ describe('Google, Apple and passkeys', () => {
         configurable: true,
       });
       native = vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true);
-      renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+      renderJoin('/join', { door: 'join' });
+      await screen.findByRole('heading', { name: 'Join the club' });
       expect(screen.queryByRole('button', { name: /Google|Apple/ })).toBeNull();
       expect(screen.queryByText('or join with your email')).toBeNull();
       expect(screen.getByLabelText('Email')).toBeInTheDocument();
@@ -1943,7 +1969,7 @@ describe('Google, Apple and passkeys', () => {
       // Used here before, so only the switch keeps the button away.
       window.localStorage.setItem('club:passkey-here', '1');
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(screen.queryByRole('button', { name: /passkey/i })).toBeNull();
     });
 
@@ -1951,7 +1977,7 @@ describe('Google, Apple and passkeys', () => {
       vi.stubEnv('VITE_PASSKEYS', '1');
       window.localStorage.setItem('club:passkey-here', '1');
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(screen.queryByRole('button', { name: /passkey/i })).toBeNull();
     });
 
@@ -1962,7 +1988,7 @@ describe('Google, Apple and passkeys', () => {
         configurable: true,
       });
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(screen.queryByRole('button', { name: /passkey/i })).toBeNull();
     });
 
@@ -1974,7 +2000,7 @@ describe('Google, Apple and passkeys', () => {
         configurable: true,
       });
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
       expect(calls.order).toEqual(['signInWithPasskey']);
     });
@@ -1999,7 +2025,7 @@ describe('Google, Apple and passkeys', () => {
         configurable: true,
       });
       const first = renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await waitFor(() => {
         expect(asked).toHaveLength(1);
       });
@@ -2014,7 +2040,7 @@ describe('Google, Apple and passkeys', () => {
       // the text code waits behind a button under it.
       vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
       const second = renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(await screen.findByLabelText('Password')).toBeInTheDocument();
       await waitFor(() => {
         expect(asked).toHaveLength(2);
@@ -2047,7 +2073,7 @@ describe('Google, Apple and passkeys', () => {
       });
       calls.passkeyError = { message: 'too many requests' };
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(await screen.findByRole('button', { name: 'Sign in with a passkey' })).toBeVisible();
       expect(calls.order).toEqual(['startAuthentication']);
       expect(screen.queryByRole('alert')).toBeNull();
@@ -2062,7 +2088,7 @@ describe('Google, Apple and passkeys', () => {
       });
       calls.passkeyError = { name: 'NotAllowedError', message: 'cancelled' };
       renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
       await waitFor(() => {
         expect(calls.order).toEqual(['signInWithPasskey']);
@@ -2079,7 +2105,7 @@ describe('the email box waiting behind a button', () => {
 
   const toSignIn = async () => {
     renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
   };
 
   it('shows only the other ways at first, with no Sign in button to wonder at', async () => {
@@ -2108,8 +2134,8 @@ describe('the email box waiting behind a button', () => {
   });
 
   it('waits on the join door too', async () => {
-    renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+    renderJoin('/join', { door: 'join' });
+    await screen.findByRole('heading', { name: 'Join the club' });
     expect(screen.queryByLabelText('Email')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Create account' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Join with email' }));
@@ -2357,7 +2383,7 @@ describe('agreeing to the terms', () => {
 
   it('says so on the sign-in form too, where Apple or Google can make a new account', async () => {
     renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
     expect(await screen.findByText(/By continuing, you agree to our/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Terms of Service/ })).toHaveAttribute(
       'href',
@@ -2470,7 +2496,9 @@ describe('before you join', () => {
     renderJoin();
     await screen.findByRole('heading', { name: 'Before you join' });
     await userEvent.click(screen.getByRole('button', { name: 'Back' }));
-    expect(await screen.findByRole('button', { name: 'Join the club' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'Log in to your account' }),
+    ).toBeInTheDocument();
     expect(calls.order).toContain('signOut');
   });
 });
@@ -2482,9 +2510,10 @@ describe('the wrong account', () => {
     renderJoin();
     await screen.findByText('What is your name?');
     await userEvent.click(screen.getByRole('button', { name: 'Back' }));
-    expect(await screen.findByRole('button', { name: 'Join the club' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('button', { name: 'Log in to your account' }),
+    ).toBeInTheDocument();
     expect(calls.order).toContain('signOut');
-    expect(screen.getByRole('button', { name: 'I already have an account' })).toBeInTheDocument();
   });
 });
 
@@ -3139,8 +3168,8 @@ describe('confirming on another device', () => {
 
   async function join() {
     vi.useFakeTimers({ shouldAdvanceTime: true });
-    renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+    renderJoin('/join', { door: 'join' });
+    await screen.findByRole('heading', { name: 'Join the club' });
     await fillDoor('dana@example.com', 'a long password');
     await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
     await screen.findByText('Check your email');

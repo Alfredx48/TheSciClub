@@ -952,6 +952,18 @@ export default function OnboardingPage() {
     setNotice('Texted again.');
   }
 
+  // Something to join with: an invite's link, a texted invitation, a code,
+  // an event registration, or joining open to all. Without one, the first
+  // screen and Welcome back offer logging in and asking for an invite, not
+  // Join (the owner, 2026-12-07).
+  const mayJoin =
+    joiningOpen ||
+    registered !== null ||
+    invited ||
+    heldInviteToken() !== null ||
+    heldCode !== null ||
+    heldText !== null ||
+    textCodeAsked;
   const phoneWay = (door: 'signin' | 'join') =>
     phoneSignInEnabled()
       ? {
@@ -1153,6 +1165,7 @@ export default function OnboardingPage() {
   if (step === 'welcome') {
     return (
       <WelcomeScreen
+        mayJoin={mayJoin}
         joiningOpen={joiningOpen}
         invite={invited || heldInviteToken() !== null ? inviteNames : null}
         registered={registered}
@@ -1408,8 +1421,17 @@ export default function OnboardingPage() {
                 : 'Join with a text code instead'}
             </LinkButton>
           ) : null}
-          {/* Landing on the wrong door should not mean starting over. */}
-          {step === 'signin' || step === 'join' ? (
+          {/* Landing on the wrong door should not mean starting over. With
+              nothing to join with, Welcome back offers the request instead. */}
+          {step === 'signin' && !mayJoin ? (
+            <LinkButton
+              onClick={() => {
+                void navigate('/request-invite');
+              }}
+            >
+              No account? Request an invite
+            </LinkButton>
+          ) : step === 'signin' || step === 'join' ? (
             <LinkButton
               onClick={() => {
                 setStep(step === 'join' ? 'signin' : 'join');
