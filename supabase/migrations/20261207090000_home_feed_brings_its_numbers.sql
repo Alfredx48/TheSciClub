@@ -132,8 +132,8 @@ as $$
       l.post_id,
       count(*)::integer as like_count,
       bool_or(l.member_id = auth.uid()) as my_like
-    from public.chat_post_likes l
-    where l.post_id = any((select ids from opening_ids))
+    from opening_ids o
+    join public.chat_post_likes l on l.post_id = any(o.ids)
     group by l.post_id
   ),
   reaction_counts as (
@@ -142,9 +142,9 @@ as $$
       r.emoji,
       count(*)::integer as count,
       bool_or(r.member_id = auth.uid()) as mine
-    from public.chat_post_reactions r
-    where r.target_id = any((select ids from opening_ids))
-      and r.emoji is not null
+    from opening_ids o
+    join public.chat_post_reactions r on r.target_id = any(o.ids)
+    where r.emoji is not null
     group by r.target_id, r.emoji
   ),
   reactions as (
