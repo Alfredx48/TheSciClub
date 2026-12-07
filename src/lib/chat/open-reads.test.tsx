@@ -5,8 +5,6 @@ import { useTopicOpeningPosts } from '@/lib/chat/opening-posts';
 import {
   announcePostViewsChanged,
   bumpPostViews,
-  notePostsViewed,
-  resetPostViewsForTest,
   usePostViews,
   VISIT_WAIT_MS,
 } from '@/lib/chat/views';
@@ -67,7 +65,6 @@ const count = (name: string) => db.requests.filter((r) => r === name).length;
 
 afterEach(() => {
   vi.useRealTimers();
-  resetPostViewsForTest();
   db.requests = [];
 });
 
@@ -100,32 +97,22 @@ describe("a topic's view counts", () => {
     expect(count('chat_post_view_counts')).toBe(1);
   });
 
-  it('bumps an unviewed post locally by +1 without refetching, and skips already-viewed posts', async () => {
-    notePostsViewed(['p3']);
-    const alreadyViewed = new Set(['p2']);
-    const { result } = renderHook(() => usePostViews(['p1', 'p2', 'p3'], { alreadyViewed }));
+  it('bumps only the posts returned as new views without refetching', async () => {
+    const { result } = renderHook(() => usePostViews(['p1', 'p2']));
     await settle();
     expect(count('chat_post_view_counts')).toBe(1);
     expect(result.current.byPost.get('p1')).toBe(3);
     expect(result.current.byPost.get('p2')).toBe(5);
-    expect(result.current.byPost.get('p3')).toBe(2);
 
     act(() => {
-      bumpPostViews(['p1', 'p2', 'p3']);
+      bumpPostViews(['p1']);
     });
     await settle();
     // Still 1 server read — no refetch of all 40 posts.
     expect(count('chat_post_view_counts')).toBe(1);
-    // p1 was unviewed (+1); p2 was in alreadyViewed (+0); p3 was already seen this session (+0).
+    // p1 was returned by the server (+1); p2 was not returned (+0).
     expect(result.current.byPost.get('p1')).toBe(4);
     expect(result.current.byPost.get('p2')).toBe(5);
-    expect(result.current.byPost.get('p3')).toBe(2);
-
-    // Seeing p1 again never double-bumps.
-    act(() => {
-      bumpPostViews(['p1']);
-    });
-    expect(result.current.byPost.get('p1')).toBe(4);
   });
 });
 

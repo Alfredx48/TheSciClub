@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
 import { useKeptRead } from '@/lib/kept-reads';
 import { onReturnSettled, returnPending } from '@/lib/page-return';
-import { onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 const CHANGED = 'club-post-views-changed';
@@ -12,36 +11,16 @@ export function announcePostViewsChanged() {
   window.dispatchEvent(new Event(CHANGED));
 }
 
-const viewedInSession = new Set<string>();
 const bumpListeners = new Set<(ids: readonly string[]) => void>();
 
-/** Record posts already viewed in this session so Home does not bump them again. */
-export function notePostsViewed(postIds: readonly string[]): void {
-  for (const id of postIds) viewedInSession.add(id);
-}
-
 /**
- * Locally bump view counts by +1 for posts just recorded on Home, without
- * refetching `chat_post_view_counts` for every card. Each post bumps at most
- * once per session and never when the caller already knows the member viewed it.
+ * Locally bump view counts by +1 for posts the server just confirmed as new
+ * views, without refetching `chat_post_view_counts` for every card.
  */
 export function bumpPostViews(postIds: readonly string[]): void {
-  const fresh: string[] = [];
-  for (const id of postIds) {
-    if (viewedInSession.has(id)) continue;
-    viewedInSession.add(id);
-    fresh.push(id);
-  }
-  if (fresh.length === 0) return;
-  for (const listener of bumpListeners) listener(fresh);
+  if (postIds.length === 0) return;
+  for (const listener of bumpListeners) listener(postIds);
 }
-
-/** For tests and account switches: forget which posts this session bumped. */
-export function resetPostViewsForTest(): void {
-  viewedInSession.clear();
-}
-
-onForgetSharedReads(resetPostViewsForTest);
 
 /** How long a topic waits for its visit to be counted before reading anyway. */
 export const VISIT_WAIT_MS = 3000;
@@ -54,10 +33,7 @@ export const VISIT_WAIT_MS = 3000;
  */
 export function usePostViews(
   postIds: readonly string[],
-  {
-    afterVisit = false,
-    alreadyViewed,
-  }: { afterVisit?: boolean; alreadyViewed?: ReadonlySet<string> } = {},
+  { afterVisit = false }: { afterVisit?: boolean } = {},
 ) {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
@@ -73,17 +49,14 @@ export function usePostViews(
   const [visited, setVisited] = useState(!afterVisit);
   // New posts on a return wait for its read mark, then read once.
   const waited = useRef(false);
-  const alreadyRef = useRef(alreadyViewed);
-  alreadyRef.current = alreadyViewed;
 
   useEffect(() => {
     const onBump = (ids: readonly string[]) => {
-      const skip = alreadyRef.current;
       setState((current) => {
         let changed = false;
         const next = new Map(current.byPost);
         for (const id of ids) {
-          if (!next.has(id) || skip?.has(id)) continue;
+          if (!next.has(id)) continue;
           next.set(id, (next.get(id) ?? 0) + 1);
           changed = true;
         }
