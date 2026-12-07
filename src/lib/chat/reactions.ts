@@ -39,6 +39,15 @@ export interface ReactionRow {
   member_id: string;
   emoji: ReactionEmoji | null;
 }
+export interface ReactionCount {
+  emoji: ReactionEmoji;
+  count: number;
+}
+/** Per-target counts and the caller's own reaction, brought by `home_feed`. */
+export interface InitialPostReactions {
+  counts: readonly ReactionCount[];
+  mine: ReactionEmoji | null;
+}
 export interface ReactionsState {
   rows: readonly ReactionRow[];
   loading: boolean;
@@ -49,6 +58,30 @@ export interface ReactionsState {
   reload: () => void;
   /** Targets not read yet: the reader's own reaction there is unknown. */
   unread?: ReadonlySet<string>;
+  /** Summary counts when seeded without per-member rows (until loaded on demand). */
+  countsOf?: (target: string) => InitialPostReactions | undefined;
+  /** Lazily load per-member rows for one target when a names sheet opens. */
+  loadTarget?: (target: string) => void;
+  /** Targets whose per-member rows are currently loading on demand. */
+  loadingTargets?: ReadonlySet<string>;
+}
+
+function applySummaryReaction(
+  current: InitialPostReactions,
+  emoji: ReactionEmoji | null,
+): InitialPostReactions {
+  if (current.mine === emoji) return current;
+  const byEmoji = new Map(current.counts.map((c) => [c.emoji, c.count]));
+  if (current.mine) {
+    const prev = byEmoji.get(current.mine) ?? 0;
+    if (prev <= 1) byEmoji.delete(current.mine);
+    else byEmoji.set(current.mine, prev - 1);
+  }
+  if (emoji) byEmoji.set(emoji, (byEmoji.get(emoji) ?? 0) + 1);
+  const counts = [...byEmoji.entries()]
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))
+    .map(([e, count]) => ({ emoji: e, count }));
+  return { counts, mine: emoji };
 }
 
 /** One read/subscription per screen, shared by all its posts or messages.
@@ -61,7 +94,15 @@ export function useReactions(
   memberId: string | null,
   /** Off for Home, which reads once and does not follow the club live. `within`
    * is the conversation or topic on screen: only its reactions are heard. */
-  { live = true, within }: { live?: boolean; within?: string | undefined } = {},
+  {
+    live = true,
+    within,
+    initial,
+  }: {
+    live?: boolean;
+    within?: string | undefined;
+    initial?: ReadonlyMap<string, InitialPostReactions> | undefined;
+  } = {},
 ): ReactionsState {
   const key = [...new Set(ids)].sort().join(',');
   const wanted = useMemo(() => (key ? key.split(',') : []), [key]);
@@ -76,6 +117,16 @@ export function useReactions(
     scope: string;
     byTarget: ReadonlyMap<string, ReactionRow[]>;
   }>({ scope, byTarget: new Map() });
+  const [summaries, setSummaries] = useState<{
+    scope: string;
+    source?: ReadonlyMap<string, InitialPostReactions> | undefined;
+    byTarget: ReadonlyMap<string, InitialPostReactions>;
+  }>(() => ({
+    scope,
+    source: memberId && initial ? initial : undefined,
+    byTarget: memberId && initial ? new Map(initial) : new Map(),
+  }));
+  const [loadingTargets, setLoadingTargets] = useState<ReadonlySet<string>>(new Set());
   const [error, setError] = useState<string | null>(null);
   const [failure, setFailure] = useState<ReactionsState['failure']>(null);
   const [pending, setPending] = useState<ReadonlySet<string>>(new Set());
@@ -86,6 +137,9 @@ export function useReactions(
   const written = useRef(new Map<string, number>());
   const storeNow = useRef(store);
   storeNow.current = store;
+  const summariesNow = useRef(summaries);
+  summariesNow.current = summaries;
+  const seededInitial = useRef<ReadonlyMap<string, InitialPostReactions> | undefined>(undefined);
   const controllers = useRef(new Set<AbortController>());
   // Back from hidden: everything is read again, once, with the screen's own
   // catch-up (its new messages or posts in the same read).
@@ -161,12 +215,54 @@ export function useReactions(
       controllers.current.clear();
       asked.current = { scope, ids: new Set() };
       written.current = new Map();
+      seededInitial.current = undefined;
       setStore({ scope, byTarget: new Map() });
+      setSummaries({ scope, byTarget: new Map() });
+      setLoadingTargets(new Set());
       setError(null);
     }
     catchUp.current = false;
-    void read(wanted.filter((t) => !asked.current.ids.has(t)));
-  }, [scope, wanted, read]);
+    if (initial && seededInitial.current !== initial) {
+      seededInitial.current = initial;
+      for (const id of initial.keys()) asked.current.ids.delete(id);
+      setStore((old) => {
+        if (old.scope !== scope || old.byTarget.size === 0) return old;
+        const next = new Map(old.byTarget);
+        let changed = false;
+        for (const id of initial.keys()) {
+          if (next.delete(id)) changed = true;
+        }
+        return changed ? { scope, byTarget: next } : old;
+      });
+      setSummaries({ scope, source: initial, byTarget: new Map(initial) });
+    }
+    void read(wanted.filter((t) => !asked.current.ids.has(t) && !initial?.has(t)));
+  }, [scope, wanted, read, initial]);
+
+  const loadTarget = useCallback(
+    (target: string) => {
+      if (!memberId) return;
+      const now = storeNow.current;
+      if ((now.scope === scope && now.byTarget.has(target)) || asked.current.ids.has(target)) {
+        return;
+      }
+      setLoadingTargets((current) => {
+        const next = new Set(current);
+        next.add(target);
+        return next;
+      });
+      void read([target]).finally(() => {
+        if (currentScope.current !== scope) return;
+        setLoadingTargets((current) => {
+          if (!current.has(target)) return current;
+          const next = new Set(current);
+          next.delete(target);
+          return next;
+        });
+      });
+    },
+    [memberId, scope, read],
+  );
 
   useEffect(
     () => () => {
@@ -243,7 +339,10 @@ export function useReactions(
       if (!memberId || !wanted.includes(target) || busy.current.has(token)) return false;
       // Not before this target is read: the write would be a guess at the reader's own.
       const now = storeNow.current;
-      if (now.scope !== scope || !now.byTarget.has(target)) return false;
+      const sum = summariesNow.current;
+      const hasRows = now.scope === scope && now.byTarget.has(target);
+      const hasSummary = sum.scope === scope && sum.byTarget.has(target);
+      if (!hasRows && !hasSummary) return false;
       busy.current.add(token);
       const bump = () => {
         written.current.set(target, (written.current.get(target) ?? 0) + 1);
@@ -264,8 +363,16 @@ export function useReactions(
           void read([target]);
           return false;
         }
-        setStore((old) => {
+        setSummaries((old) => {
           if (old.scope !== scope) return old;
+          const prev = old.byTarget.get(target);
+          if (!prev) return old;
+          const next = new Map(old.byTarget);
+          next.set(target, applySummaryReaction(prev, emoji));
+          return { ...old, byTarget: next };
+        });
+        setStore((old) => {
+          if (old.scope !== scope || !old.byTarget.has(target)) return old;
           const next = new Map(old.byTarget);
           next.set(target, [
             ...(old.byTarget.get(target) ?? []).filter((r) => r.member_id !== memberId),
@@ -291,12 +398,33 @@ export function useReactions(
   );
 
   const own = store.scope === scope ? store.byTarget : null;
+  const pendingSeed = Boolean(
+    memberId && initial && (summaries.scope !== scope || summaries.source !== initial),
+  );
+  const ownSummaries = pendingSeed
+    ? initial
+    : summaries.scope === scope
+      ? summaries.byTarget
+      : null;
+  const countsOf = useCallback(
+    (target: string): InitialPostReactions | undefined => {
+      if (own?.has(target)) return undefined;
+      return ownSummaries?.get(target);
+    },
+    [own, ownSummaries],
+  );
   const rows = useMemo(() => (own ? wanted.flatMap((t) => own.get(t) ?? []) : []), [own, wanted]);
-  const unread = useMemo(() => new Set(wanted.filter((t) => !own?.has(t))), [own, wanted]);
+  const unread = useMemo(
+    () => new Set(wanted.filter((t) => !own?.has(t) && !ownSummaries?.has(t))),
+    [own, ownSummaries, wanted],
+  );
   return {
     rows,
     // Some target not read yet. Nothing waits on this: React stays usable.
-    loading: Boolean(memberId) && error === null && wanted.some((t) => !own?.has(t)),
+    loading:
+      Boolean(memberId) &&
+      error === null &&
+      wanted.some((t) => !own?.has(t) && !ownSummaries?.has(t)),
     error,
     failure,
     pending: new Set(
@@ -307,5 +435,8 @@ export function useReactions(
     choose,
     reload,
     unread,
+    countsOf,
+    loadTarget,
+    loadingTargets,
   };
 }
