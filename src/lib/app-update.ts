@@ -1,5 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 import { useEffect, useState } from 'react';
+import { afterFirstContent } from '@/lib/page-speed';
 import { SITE_ORIGIN } from '@/lib/site-origin';
 
 /**
@@ -13,6 +14,10 @@ import { SITE_ORIGIN } from '@/lib/site-origin';
 
 export const APP_UPDATE_URL = `${SITE_ORIGIN}/app-update.json`;
 export const APP_STORE_URL = 'itms-apps://apps.apple.com/app/id6825594961';
+/** Forced-update checks on return run at most once an hour (in-memory; cold start always checks). */
+export const UPDATE_REQUIRED_COOLDOWN_MS = 60 * 60 * 1000;
+/** App Store lookup checks on return run at most once every 6 hours (in-memory; cold start always checks). */
+export const STORE_LOOKUP_COOLDOWN_MS = 6 * 60 * 60 * 1000;
 
 /** Whether `version` is older than `oldest`, comparing 1.2.10 as numbers. */
 export function isOlder(version: string, oldest: string): boolean {
@@ -53,25 +58,29 @@ export async function updateRequired({
   }
 }
 
-/** Checked on opening and on every return to the iPhone app. Never on the website. */
-export function useUpdateRequired(): boolean {
+/** Checked after first content on cold start, and at most hourly on return. Never on the website. */
+export function useUpdateRequired(ready: () => Promise<void> = afterFirstContent): boolean {
   const [required, setRequired] = useState(false);
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'ios') return;
     let live = true;
+    let lastCheckedAt = Number.NEGATIVE_INFINITY;
     const check = () => {
-      if (document.visibilityState === 'hidden') return;
+      if (!live || document.visibilityState === 'hidden') return;
+      const now = Date.now();
+      if (now - lastCheckedAt < UPDATE_REQUIRED_COOLDOWN_MS) return;
+      lastCheckedAt = now;
       void updateRequired().then((answer) => {
         if (live) setRequired(answer);
       });
     };
-    check();
+    void ready().then(check);
     document.addEventListener('visibilitychange', check);
     return () => {
       live = false;
       document.removeEventListener('visibilitychange', check);
     };
-  }, []);
+  }, [ready]);
   return required;
 }
 
@@ -130,25 +139,31 @@ export async function newerVersion({
   }
 }
 
-/** The newer version to offer, checked on opening and on each return. The iPhone and iPad app only. */
-export function useNewerVersion(): [string | null, () => void] {
+/** Checked after first content on cold start, and at most every 6 hours on return. iOS app only. */
+export function useNewerVersion(
+  ready: () => Promise<void> = afterFirstContent,
+): [string | null, () => void] {
   const [newer, setNewer] = useState<string | null>(null);
   useEffect(() => {
     if (Capacitor.getPlatform() !== 'ios') return;
     let live = true;
+    let lastCheckedAt = Number.NEGATIVE_INFINITY;
     const check = () => {
-      if (document.visibilityState === 'hidden') return;
+      if (!live || document.visibilityState === 'hidden') return;
+      const now = Date.now();
+      if (now - lastCheckedAt < STORE_LOOKUP_COOLDOWN_MS) return;
+      lastCheckedAt = now;
       void newerVersion().then((answer) => {
         if (live) setNewer(answer);
       });
     };
-    check();
+    void ready().then(check);
     document.addEventListener('visibilitychange', check);
     return () => {
       live = false;
       document.removeEventListener('visibilitychange', check);
     };
-  }, []);
+  }, [ready]);
   const notNow = () => {
     if (newer !== null) updateNotNow(newer);
     setNewer(null);
