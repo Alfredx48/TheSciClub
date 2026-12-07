@@ -36,6 +36,7 @@ const SCREENS = [
   '/chat/t/:id',
   '/chat/t/:id/members',
   '/delete-account',
+  '/child-safety',
   '/e/:id',
   '/e/:id/register',
   '/events',

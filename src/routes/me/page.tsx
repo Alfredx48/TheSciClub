@@ -66,6 +66,7 @@ const LEGAL_LINKS = [
   ['/privacy', 'Privacy Policy'],
   ['/terms', 'Terms of Service'],
   ['/delete-account', 'Deleting your account'],
+  ['/child-safety', 'Child safety standards'],
   ['/text-messages', 'Text messages'],
 ] as const;
 
