@@ -12,6 +12,7 @@ import {
   LINK_CODE_PARAM,
   takeAppHandoff,
 } from '@/lib/app-handoff';
+import { appResumed } from '@/lib/page-return';
 import { SITE_ORIGIN } from '@/lib/site-origin';
 
 /**
@@ -242,6 +243,7 @@ export function startNativeShell(navigate: (to: string | number) => void): () =>
   // Text Size is changed in Settings, so coming back is when to look again.
   listeners.push(
     App.addListener('resume', () => {
+      appResumed();
       quietly(followTextSize());
     }),
   );
