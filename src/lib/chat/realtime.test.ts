@@ -153,7 +153,7 @@ describe('useRealtimeRows', () => {
     renderHook(() => {
       useRealtimeRows({ table: 'chat_messages', onChange });
     });
-    window.dispatchEvent(new Event('focus'));
+    document.dispatchEvent(new Event('visibilitychange'));
     expect(onChange).toHaveBeenCalledTimes(1);
   });
 
