@@ -2,9 +2,9 @@ import { act, render } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 const rpc = vi.hoisted(() => vi.fn());
-const changed = vi.hoisted(() => vi.fn());
+const bumped = vi.hoisted(() => vi.fn());
 vi.mock('@/lib/supabase', () => ({ getSupabase: () => ({ rpc }) }));
-vi.mock('@/lib/chat/views', () => ({ announcePostViewsChanged: changed }));
+vi.mock('@/lib/chat/views', () => ({ bumpPostViews: bumped }));
 
 const { resetHomeViews, SEEN_AFTER_MS, useSeenOnHome } = await import('@/lib/chat/home-views');
 
@@ -53,7 +53,7 @@ afterEach(() => {
   resetHomeViews();
   watching.clear();
   rpc.mockReset();
-  changed.mockReset();
+  bumped.mockReset();
   vi.unstubAllGlobals();
   vi.useRealTimers();
 });
@@ -76,7 +76,7 @@ describe('useSeenOnHome', () => {
       post_ids: ['p1'],
       device: 'desktop',
     });
-    expect(changed).toHaveBeenCalledTimes(1);
+    expect(bumped).toHaveBeenCalledWith(['p1']);
   });
 
   it('does not record a card scrolled past', async () => {
@@ -137,7 +137,7 @@ describe('useSeenOnHome', () => {
     show(getByTestId('p1'), 1);
     await flush();
     expect(rpc).toHaveBeenLastCalledWith('chat_mark_posts_seen', { post_ids: ['p1'] });
-    expect(changed).toHaveBeenCalled();
+    expect(bumped).toHaveBeenCalledWith(['p1']);
   });
 
   it('tries again next time when the write failed', async () => {
@@ -145,7 +145,7 @@ describe('useSeenOnHome', () => {
     const first = render(<Card id="p1" />);
     show(first.getByTestId('p1'), 1);
     await flush();
-    expect(changed).not.toHaveBeenCalled();
+    expect(bumped).not.toHaveBeenCalled();
     first.unmount();
 
     const second = render(<Card id="p1" />);

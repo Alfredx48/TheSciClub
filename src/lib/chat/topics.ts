@@ -6,6 +6,7 @@ import { POST_MAX_WORDS } from '@/lib/chat/post-length';
 import { useRealtimeRows } from '@/lib/chat/realtime';
 import { flushTopicRead, markTopicRead } from '@/lib/chat/topic-read-mark';
 import type { ChatPost, ChatTopic, RoomSort } from '@/lib/chat/types';
+import { notePostsViewed } from '@/lib/chat/views';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { missingFunction } from '@/lib/device';
 import { holdReturn } from '@/lib/page-return';
@@ -540,6 +541,7 @@ export function useTopicPosts(
       // reloads mark only when the newest post moved (topic-read-mark.ts).
       const through = postRows.data?.at(-1)?.id;
       if (found && through) {
+        notePostsViewed(drawn.map((post) => post.id));
         markTopicRead(topicId, through, !opened.current);
         opened.current = true;
       }

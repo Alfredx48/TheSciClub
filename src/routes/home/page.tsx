@@ -111,10 +111,18 @@ export default function HomePage() {
     [filters.show, filters.sort],
   );
   const topicRead = useHomeTopics(view);
-  const rooms = useChatRooms();
+  // home_feed already carries every room shown on Home's cards; read the full
+  // chat_rooms list only when QuickAsk opens or on an older DB without embedded rooms.
+  const [needAllRooms, setNeedAllRooms] = useState(false);
+  const requestRooms = useCallback(() => {
+    setNeedAllRooms(true);
+  }, []);
+  const loadAllRooms = needAllRooms || (!topicRead.loading && topicRead.rooms === undefined);
+  const rooms = useChatRooms(loadAllRooms);
   const [sheetOpen, setSheetOpen] = useState(false);
 
-  const cardRooms = rooms.loading || rooms.error ? (topicRead.rooms ?? rooms.rooms) : rooms.rooms;
+  const cardRooms =
+    loadAllRooms && !rooms.loading && !rooms.error ? rooms.rooms : (topicRead.rooms ?? rooms.rooms);
   const topics = useMemo(
     () => toHomeTopics(topicRead.topics, topicRead.posts, cardRooms),
     [topicRead.topics, topicRead.posts, cardRooms],
@@ -133,10 +141,30 @@ export default function HomePage() {
   );
   const reactions = useReactions('post', openingPostIds, memberId, { live: false });
   const likes = usePostLikes(openingPostIds);
-  const views = usePostViews(openingPostIds);
+  const alreadyViewed = useMemo(() => {
+    const seen = new Set<string>();
+    if (!memberId) return seen;
+    for (const topic of topics) {
+      const post = topic.opening;
+      if (!post) continue;
+      if (post.authorId === memberId || likes.byPost.get(post.id)?.includes(memberId)) {
+        seen.add(post.id);
+      }
+    }
+    for (const reaction of reactions.rows) {
+      if (reaction.member_id === memberId && reaction.emoji !== null) {
+        seen.add(reaction.target_id);
+      }
+    }
+    return seen;
+  }, [topics, likes.byPost, reactions.rows, memberId]);
+  const views = usePostViews(openingPostIds, { alreadyViewed });
 
-  const settled = !(topicRead.loading || (topicRead.rooms === undefined && rooms.loading));
-  const failure = topicRead.error ?? rooms.error;
+  const settled = !(
+    topicRead.loading ||
+    (loadAllRooms && topicRead.rooms === undefined && rooms.loading)
+  );
+  const failure = topicRead.error ?? (loadAllRooms ? rooms.error : null);
   const failures = failure ? [failure] : [];
 
   const items = useMemo(
@@ -332,8 +360,9 @@ export default function HomePage() {
               <QuickAsk
                 key={memberId}
                 memberId={memberId}
-                rooms={rooms.rooms}
+                rooms={cardRooms}
                 linkState={linkState}
+                onOpen={requestRooms}
               />
             </div>
           )}
@@ -355,7 +384,7 @@ export default function HomePage() {
                             members think of the app. */}
                         {index === 0 ? (
                           <FeedbackCard
-                            rooms={rooms.rooms}
+                            rooms={cardRooms}
                             linkState={linkState}
                             className="mb-[11px]"
                           />

@@ -97,9 +97,9 @@ export interface ChatRoomsState {
   reload: () => void;
 }
 
-export function useChatRooms(): ChatRoomsState {
+export function useChatRooms(enabled = true): ChatRoomsState {
   const [rooms, setRooms] = useState<ChatRoom[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(enabled);
   const [error, setError] = useState<string | null>(null);
   // The read in flight, so that a reload cancels the one before it and
   // unmounting cancels whichever is running. A counter in state with an effect
@@ -147,12 +147,19 @@ export function useChatRooms(): ChatRoomsState {
   }, [kept]);
 
   useEffect(() => {
+    if (!enabled) {
+      setLoading(false);
+      return;
+    }
     // A kept tab shown again within the minute (lib/kept-reads.ts).
-    if (!kept.fresh('rooms')) void load();
+    if (!kept.fresh('rooms')) {
+      setLoading(true);
+      void load();
+    }
     return () => {
       inFlight.current?.abort();
     };
-  }, [load, kept]);
+  }, [enabled, load, kept]);
 
   const reload = useCallback(() => {
     void load();
