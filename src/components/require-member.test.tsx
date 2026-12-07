@@ -93,36 +93,34 @@ describe('RequireMember', () => {
   // Suspension did nothing a member could perceive: the row was read without
   // its status, so this branch resolved to 'member' and let them in to an
   // empty deck with no explanation anywhere.
-  it('shows a suspended member why, rather than letting them in', async () => {
+  it('shows a suspended member why, rather than letting them in', () => {
     account.current = { status: 'suspended', userId: 'u1', isAdmin: false, displayName: 'Dana' };
     renderGuarded();
-    expect(await screen.findByText('Your membership is paused')).toBeInTheDocument();
+    expect(screen.getByText('Your membership is paused')).toBeInTheDocument();
     expect(account.restore).not.toHaveBeenCalled();
     expect(screen.queryByText('Inside the club')).toBeNull();
   });
 
   // Not a redirect. Bouncing them to /join offers them a club they are
   // already in, and every screen inside comes back empty.
-  it('keeps them where they are rather than sending them to the welcome screen', async () => {
+  it('keeps them where they are rather than sending them to the welcome screen', () => {
     account.current = { status: 'suspended', userId: 'u1', isAdmin: false, displayName: 'Dana' };
     renderGuarded();
-    await screen.findByText('Your membership is paused');
     expect(screen.queryByText('Welcome screen')).toBeNull();
   });
 
-  it('names whoever vouched for them, as the people to ask', async () => {
+  it('names whoever vouched for them, as the people to ask', () => {
     account.current = { status: 'suspended', userId: 'u1', isAdmin: false, displayName: 'Dana' };
     renderGuarded();
-    expect(await screen.findByText(/NorCal SCI/)).toHaveTextContent(
+    expect(screen.getByText(/NorCal SCI/)).toHaveTextContent(
       'NorCal SCI invited you to the club. They are the people to ask about it.',
     );
   });
 
   // Phone sign-in went 2026-10-10: nothing here may talk of a number.
-  it('says nothing about a phone number', async () => {
+  it('says nothing about a phone number', () => {
     account.current = { status: 'suspended', userId: 'u1', isAdmin: false, displayName: 'Dana' };
     renderGuarded();
-    await screen.findByText('Your membership is paused');
     expect(document.body.textContent).not.toMatch(/number|phone/i);
   });
 

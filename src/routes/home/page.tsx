@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react';
-import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { CardsShown } from '@/components/cards-shown';
 import { FilterButton } from '@/components/filter-button';
@@ -31,11 +31,7 @@ import {
   matchesFeedFilters,
   openRoomsById,
 } from '@/routes/home/filters';
-
-const HomeSearchReading = lazy(() =>
-  import('@/routes/home/home-search').then((m) => ({ default: m.HomeSearchReading })),
-);
-
+import { HomeSearchReading } from '@/routes/home/home-search';
 import { PhotoCard } from '@/routes/home/photo-card';
 import { ProfileCard, useProfileAsk } from '@/routes/home/profile-card';
 import { SurveyCard } from '@/routes/home/survey-card';
@@ -302,16 +298,14 @@ export default function HomePage() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       {searching ? (
-        <Suspense fallback={null}>
-          <HomeSearchReading
-            topics={topics}
-            memberId={memberId}
-            linkState={linkState}
-            onClose={() => {
-              setSearching(false);
-            }}
-          />
-        </Suspense>
+        <HomeSearchReading
+          topics={topics}
+          memberId={memberId}
+          linkState={linkState}
+          onClose={() => {
+            setSearching(false);
+          }}
+        />
       ) : null}
       {/* All of it for the content (the owner, 2026-11-01): the lit tab says this is
           Home, and what the pills chose is in the filter. */}

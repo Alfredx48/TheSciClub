@@ -40,6 +40,7 @@ import { openedWithRef, takeRef } from '@/lib/share-refs';
 import { countVisit } from '@/lib/web-analytics';
 import { whenIdle } from '@/lib/when-idle';
 import DevLoginPage from '@/routes/dev-login/page';
+import HomePage from '@/routes/home/page';
 import NotFoundPage from '@/routes/not-found/page';
 
 /*
@@ -178,14 +179,12 @@ export function preloadPublicPage(pathname: string): Promise<unknown> | undefine
   return publicPages[path as keyof typeof publicPages].prepare();
 }
 
-// The five tabs, each in its own chunk. The current URL's tab preloads at
-// startup (SCREENS below); the others prefetch once the first screen is up.
-const loadHome = () => import('@/routes/home/page');
+// The other four tabs, fetched after the first screen so a first tap on one
+// does not wait for its script.
 const loadPeers = () => import('@/routes/peers/page');
 const loadChat = () => import('@/routes/chat/page');
 const loadEvents = () => import('@/routes/events/page');
 const loadMe = () => import('@/routes/me/page');
-const HomePage = lazy(loadHome);
 const PeersPage = lazy(loadPeers);
 const ChatPage = lazy(loadChat);
 const EventsPage = lazy(loadEvents);
@@ -198,7 +197,6 @@ const MePage = lazy(loadMe);
  * chunk per route. Started from main.tsx.
  */
 const SCREENS: [RegExp, () => Promise<unknown>][] = [
-  [/^\/(?:home)?\/?$/, loadHome],
   [/^\/home\/new\/?$/, loadHomeNew],
   [/^\/peers\/?$/, loadPeers],
   [/^\/peers\/[^/]+\/?$/, loadMemberDetail],
@@ -271,7 +269,7 @@ function prefetchTabs(): () => void {
   void afterFirstContent().then(() => {
     if (stopped) return;
     cancel = whenIdle(() => {
-      void Promise.allSettled([loadHome(), loadPeers(), loadChat(), loadEvents(), loadMe()]);
+      void Promise.allSettled([loadPeers(), loadChat(), loadEvents(), loadMe()]);
     });
   });
   return () => {

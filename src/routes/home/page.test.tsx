@@ -330,7 +330,7 @@ describe('Home', () => {
     // Search still finds both: it reads them itself, once it is opened.
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'Search' }));
-    await user.type(await screen.findByRole('searchbox', { name: 'Search the club' }), 'swim');
+    await user.type(screen.getByRole('searchbox', { name: 'Search the club' }), 'swim');
     expect(screen.getByRole('link', { name: /Adaptive swim night/ })).toBeInTheDocument();
   });
 
