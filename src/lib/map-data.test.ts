@@ -1,7 +1,7 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { MAP_FRESH_MS, toMapContents, useMapData } from '@/lib/map-data';
-import { forgetSharedReads } from '@/lib/shared-reads';
+import { directoryChanged, forgetSharedReads } from '@/lib/shared-reads';
 
 interface Db {
   calls: string[];
@@ -162,6 +162,27 @@ describe('useMapData', () => {
     });
     expect(result.current.home).toBeNull();
     expect(db.calls).toEqual([]);
+  });
+
+  it('reads only the requested scope, and refreshes peer/home pins immediately on own city or map changes', async () => {
+    expect(MAP_FRESH_MS).toBe(10 * 60_000);
+    const { result } = renderHook(() => useMapData(true, 'peers'));
+    await waitFor(() => {
+      expect(result.current.status).toBe('ready');
+    });
+    expect(db.calls.sort()).toEqual(['map_home', 'map_peer_cities']);
+
+    // Changing own city or show-on-map (directoryChanged) invalidates peer/home immediately,
+    // without waiting 10 minutes or fetching events/organizations.
+    db.calls = [];
+    db.answers = { ...ANSWERS, map_home: [{ latitude: 37.7749, longitude: -122.4194 }] };
+    act(() => {
+      directoryChanged();
+    });
+    await waitFor(() => {
+      expect(result.current.home).toEqual({ latitude: 37.7749, longitude: -122.4194 });
+    });
+    expect(db.calls.sort()).toEqual(['map_home', 'map_peer_cities']);
   });
 });
 
