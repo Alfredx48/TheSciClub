@@ -12,6 +12,7 @@ import {
   notificationsAskedRecently,
   type OpeningFacts,
   openingFacts,
+  RESTORE_INTERVAL_MS,
   readDeviceState,
   restoreDeviceNotifications,
   showOnAppIcon,
@@ -30,6 +31,8 @@ import {
 
 const calls = vi.hoisted(() => ({
   log: [] as string[],
+  reads: 0,
+  sessionToken: null as string | null,
   rpcError: null as { code: string; message: string } | null,
   deleteError: null as { message: string } | null,
   readError: null as { message: string } | null,
@@ -102,7 +105,14 @@ vi.mock('@/lib/supabase', () => ({
     auth: {
       getSession: () =>
         Promise.resolve({
-          data: { session: calls.memberId ? { user: { id: calls.memberId } } : null },
+          data: {
+            session: calls.memberId
+              ? {
+                  user: { id: calls.memberId },
+                  ...(calls.sessionToken ? { access_token: calls.sessionToken } : {}),
+                }
+              : null,
+          },
           error: null,
         }),
     },
@@ -127,14 +137,16 @@ vi.mock('@/lib/supabase', () => ({
           filters[column] = value;
           return query;
         },
-        maybeSingle: () =>
-          Promise.resolve({
+        maybeSingle: () => {
+          calls.reads += 1;
+          return Promise.resolve({
             data:
               calls.onFile && filters.member_id === calls.memberId
                 ? { endpoint: filters.endpoint }
                 : null,
             error: calls.readError,
-          }),
+          });
+        },
         then: <T, U>(
           resolve: (value: { error: typeof calls.deleteError }) => T | PromiseLike<T>,
           reject?: (reason: unknown) => U | PromiseLike<U>,
@@ -734,5 +746,48 @@ describe('turning on and off', () => {
     expect(await restoring).toBe('off');
     await leaving;
     expect(calls.log.some((entry) => entry.startsWith('rpc'))).toBe(false);
+  });
+
+  it('skips repeated daily restores within 24 hours unless permission or sign-in changes', async () => {
+    const tokenFor = (sessionId: string) =>
+      `hdr.${btoa(JSON.stringify({ session_id: sessionId }))}.sig`;
+    let now = 1_700_000_000_000;
+    vi.spyOn(Date, 'now').mockImplementation(() => now);
+    try {
+      calls.subscriptionPresent = true;
+      calls.sessionToken = tokenFor('session-1');
+      calls.reads = 0;
+
+      // First daily check reads the server once.
+      expect(await restoreDeviceNotifications('me', { daily: true })).toBe('on');
+      expect(calls.reads).toBe(1);
+
+      // Within 24 h under the same session and permission: skipped.
+      now += RESTORE_INTERVAL_MS - 1_000;
+      expect(await restoreDeviceNotifications('me', { daily: true })).toBe('on');
+      expect(calls.reads).toBe(1);
+
+      // Permission change runs immediately without waiting 24 h.
+      permission = 'denied';
+      expect(await restoreDeviceNotifications('me', { daily: true })).toBe('refused');
+      expect(calls.reads).toBe(2);
+      permission = 'granted';
+      expect(await restoreDeviceNotifications('me', { daily: true })).toBe('on');
+      expect(calls.reads).toBe(3);
+
+      // A fresh sign-in session runs immediately without waiting 24 h.
+      calls.sessionToken = tokenFor('session-2');
+      expect(await restoreDeviceNotifications('me', { daily: true })).toBe('on');
+      expect(calls.reads).toBe(4);
+
+      // After 24 h, the daily check runs again to repair any lost subscription.
+      now += RESTORE_INTERVAL_MS;
+      calls.onFile = false;
+      expect(await restoreDeviceNotifications('me', { daily: true })).toBe('on');
+      expect(calls.reads).toBe(5);
+      expect(calls.onFile).toBe(true);
+    } finally {
+      calls.sessionToken = null;
+    }
   });
 });

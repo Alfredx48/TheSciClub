@@ -1,6 +1,7 @@
 import { ClipboardList } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
+import { afterFirstContent } from '@/lib/page-speed';
 import { onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
@@ -50,7 +51,13 @@ function readSurvey(): Promise<Survey | null> {
   return run;
 }
 
-export function SurveyCard({ className }: { className?: string }) {
+export function SurveyCard({
+  className,
+  ready = afterFirstContent,
+}: {
+  className?: string;
+  ready?: () => Promise<void>;
+}) {
   const [survey, setSurvey] = useState<Survey | null>(null);
   const [state, setState] = useState<'asking' | 'sending' | 'thanks' | 'gone'>('asking');
   const [words, setWords] = useState('');
@@ -58,13 +65,22 @@ export function SurveyCard({ className }: { className?: string }) {
 
   useEffect(() => {
     let live = true;
-    void readSurvey().then((found) => {
-      if (live && found) setSurvey(found);
-    });
+    const load = () => {
+      void readSurvey().then((found) => {
+        if (live && found) setSurvey(found);
+      });
+    };
+    if (cachedSurvey) {
+      load();
+    } else {
+      void ready().then(() => {
+        if (live) load();
+      });
+    }
     return () => {
       live = false;
     };
-  }, []);
+  }, [ready]);
 
   if (!survey || state === 'gone') return null;
 

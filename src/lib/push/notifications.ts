@@ -2,6 +2,8 @@ import { Capacitor } from '@capacitor/core';
 import { useCallback, useEffect, useState } from 'react';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { appVersion, RELEASE, thisDevice } from '@/lib/installed-app';
+import { onForgetSharedReads } from '@/lib/shared-reads';
+import { sessionIdOf } from '@/lib/sign-in-record';
 import { isNative, isStandalone } from '@/lib/standalone';
 import { getSupabase } from '@/lib/supabase';
 
@@ -196,6 +198,76 @@ function rememberPreference(userId: string, enabled: boolean): void {
   } catch {
     // Restoring without a saved preference would opt in the wrong account.
   }
+}
+
+// Background launch restoration repairs a lost subscription at most once a day
+// unless the member signs in fresh or the system notification permission changes.
+const RESTORED_KEY = 'thesciclub.deviceNotificationsRestored.';
+export const RESTORE_INTERVAL_MS = 24 * 60 * 60 * 1000;
+
+interface RestoredStamp {
+  at: number;
+  permission: NotificationPermission;
+  sessionId: string | null;
+  state: NotificationState;
+}
+
+function readRestoredStamp(userId: string): RestoredStamp | null {
+  try {
+    const raw = localStorage.getItem(RESTORED_KEY + userId);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as Partial<RestoredStamp>;
+    if (
+      typeof parsed.at !== 'number' ||
+      typeof parsed.permission !== 'string' ||
+      typeof parsed.state !== 'string'
+    ) {
+      return null;
+    }
+    return {
+      at: parsed.at,
+      permission: parsed.permission,
+      sessionId: typeof parsed.sessionId === 'string' ? parsed.sessionId : null,
+      state: parsed.state,
+    };
+  } catch {
+    return null;
+  }
+}
+
+function rememberRestored(userId: string, stamp: RestoredStamp): void {
+  try {
+    localStorage.setItem(RESTORED_KEY + userId, JSON.stringify(stamp));
+  } catch {
+    // Restored again next launch, which is the safe way to fail.
+  }
+}
+
+function clearRestoredStamps(): void {
+  try {
+    for (let i = localStorage.length - 1; i >= 0; i -= 1) {
+      const key = localStorage.key(i);
+      if (key?.startsWith(RESTORED_KEY)) localStorage.removeItem(key);
+    }
+  } catch {
+    // Nothing to clear when storage is blocked.
+  }
+}
+
+onForgetSharedReads(clearRestoredStamps);
+
+async function currentSessionId(): Promise<string | null> {
+  try {
+    const { data } = await getSupabase().auth.getSession();
+    return data.session ? sessionIdOf(data.session) : null;
+  } catch {
+    return null;
+  }
+}
+
+async function currentPermission(): Promise<NotificationPermission> {
+  if (isAppPush()) return (await loadApp()).appPermission();
+  return canPush() ? Notification.permission : 'default';
 }
 
 // Finish a subscription write before logout removes it. Likewise, a delayed
@@ -492,34 +564,72 @@ async function disableDevice(userId: string): Promise<Outcome> {
  * Resume only this account's saved opt-in. Reuse the browser subscription:
  * Safari requires a tap to create a new one, even after permission was granted.
  * Never request permission or create a subscription during automatic restoration.
+ *
+ * When `daily` is set (automatic launch checks in RequireMember), skip if this
+ * device already checked within the last 24 hours under the same sign-in session
+ * and system permission.
  */
-export function restoreDeviceNotifications(userId: string): Promise<NotificationState> {
+export function restoreDeviceNotifications(
+  userId: string,
+  options?: { daily?: boolean },
+): Promise<NotificationState> {
   const requestedRevision = revision;
   return inDeviceOrder(async () => {
-    if (isAppPush())
-      return requestedRevision === revision ? restoreApp(userId, requestedRevision) : 'off';
-    if (!vapidPublicKey() || !canPush() || requestedRevision !== revision) return 'off';
-    // On a cold PWA launch registration can still be starting. Wait only
-    // for a saved opt-in, rather than missing its subscription on this visit.
-    if (
-      Notification.permission === 'granted' &&
-      rememberedPreference(userId) === 'on' &&
-      !(await readyWorker())
-    )
-      return 'off';
+    const appPush = isAppPush();
+    if (!appPush && (!vapidPublicKey() || !canPush())) return 'off';
     if (requestedRevision !== revision) return 'off';
-    const state = await readDeviceState(userId);
-    if (state === 'on' || Notification.permission !== 'granted') return state;
-    if (rememberedPreference(userId) !== 'on') return state;
-    const subscription = await currentSubscription();
-    if (!subscription || requestedRevision !== revision) return state;
-    const key = vapidPublicKey();
-    if (!key || !sameBytes(subscription.options.applicationServerKey, base64UrlToBytes(key))) {
-      return state;
+
+    const permission = await currentPermission();
+    const sessionId = await currentSessionId();
+    if (requestedRevision !== revision) return 'off';
+
+    if (options?.daily) {
+      const stamp = readRestoredStamp(userId);
+      if (
+        stamp &&
+        Date.now() - stamp.at < RESTORE_INTERVAL_MS &&
+        stamp.permission === permission &&
+        stamp.sessionId === sessionId
+      ) {
+        return stamp.state;
+      }
     }
-    const outcome = await registerSubscription(userId, subscription);
-    if (!outcome.ok) throw new Error(outcome.error);
-    return outcome.state;
+
+    let state: NotificationState;
+    if (appPush) {
+      state = await restoreApp(userId, requestedRevision);
+    } else {
+      // On a cold PWA launch registration can still be starting. Wait only
+      // for a saved opt-in, rather than missing its subscription on this visit.
+      if (
+        permission === 'granted' &&
+        rememberedPreference(userId) === 'on' &&
+        !(await readyWorker())
+      ) {
+        return 'off';
+      }
+      if (requestedRevision !== revision) return 'off';
+      state = await readDeviceState(userId);
+      if (state !== 'on' && permission === 'granted' && rememberedPreference(userId) === 'on') {
+        const subscription = await currentSubscription();
+        const key = vapidPublicKey();
+        if (
+          subscription &&
+          requestedRevision === revision &&
+          key &&
+          sameBytes(subscription.options.applicationServerKey, base64UrlToBytes(key))
+        ) {
+          const outcome = await registerSubscription(userId, subscription);
+          if (!outcome.ok) throw new Error(outcome.error);
+          state = outcome.state;
+        }
+      }
+    }
+
+    if (requestedRevision === revision) {
+      rememberRestored(userId, { at: Date.now(), permission, sessionId, state });
+    }
+    return state;
   });
 }
 
@@ -544,6 +654,7 @@ async function restoreApp(userId: string, requestedRevision: number): Promise<No
  */
 export async function forgetThisDevice(): Promise<void> {
   revision += 1;
+  clearRestoredStamps();
   // The next person on this phone does not see this member's count.
   const cleared = showOnAppIcon(0);
   if (!canPush() && !isAppPush()) return cleared;

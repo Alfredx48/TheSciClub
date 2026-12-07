@@ -84,7 +84,7 @@ describe('RequireMember', () => {
       // After the first screen's reads, not with them.
       expect(account.restore).not.toHaveBeenCalled();
       vi.advanceTimersByTime(3000);
-      expect(account.restore).toHaveBeenCalledWith('u1');
+      expect(account.restore).toHaveBeenCalledWith('u1', { daily: true });
     } finally {
       vi.useRealTimers();
     }

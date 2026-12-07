@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useAccount } from '@/lib/account';
 import type { Failure } from '@/lib/describe-error';
+import { afterFirstContent } from '@/lib/page-speed';
+import { onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -34,7 +36,7 @@ function unprovenEmail(memberId: string): Promise<string | null> {
 }
 
 /** Null while there is nothing to confirm, or while asking. */
-export function useUnprovenEmail(): string | null {
+export function useUnprovenEmail(ready: () => Promise<void> = afterFirstContent): string | null {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
   const [state, setState] = useState<{ memberId: string; address: string | null } | null>(null);
@@ -47,13 +49,19 @@ export function useUnprovenEmail(): string | null {
         if (live) setState({ memberId, address });
       });
     };
-    read();
+    if (asked?.memberId === memberId) {
+      read();
+    } else {
+      void ready().then(() => {
+        if (live) read();
+      });
+    }
     window.addEventListener(CHANGED, read);
     return () => {
       live = false;
       window.removeEventListener(CHANGED, read);
     };
-  }, [memberId]);
+  }, [memberId, ready]);
 
   return memberId && state?.memberId === memberId ? state.address : null;
 }
@@ -91,7 +99,9 @@ export function recheckUnprovenEmail(): void {
   window.dispatchEvent(new Event(CHANGED));
 }
 
-/** For tests. */
+/** For tests, and on sign-out / account change. */
 export function forgetUnprovenEmail(): void {
   asked = null;
 }
+
+onForgetSharedReads(forgetUnprovenEmail);
