@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import { render } from '@testing-library/react';
+import { act, render, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 interface Fake {
@@ -23,11 +23,15 @@ vi.mock('@/lib/supabase', () => ({
 }));
 vi.mock('@/lib/session', () => ({ useSession: () => auth.sessionState }));
 
+const { LINK_CODE_RENEW_MS, LINK_CODE_RETURN_COOLDOWN_MS, useAppLinkCode } = await import(
+  '@/lib/app-handoff'
+);
 const {
   HANDOFF_COOKIE,
   forgetHandoff,
   handoffApplies,
   heldHandoff,
+  homeScreenStepsOpened,
   leaveHandoff,
   LeaveHomeScreenHandoff,
   takeHandoff,
@@ -92,12 +96,19 @@ describe('leaving a code in Safari', () => {
     expect(heldHandoff()).toBeNull();
   });
 
-  it('a signed-in iPhone tab leaves one as it opens', async () => {
+  it('a signed-in iPhone tab leaves no cookie until the Home Screen steps sheet opens', async () => {
     on(IPHONE, false);
     render(<LeaveHomeScreenHandoff />);
+    expect(auth.rpc).not.toHaveBeenCalled();
+    expect(heldHandoff()).toBeNull();
+
+    act(() => {
+      homeScreenStepsOpened();
+    });
     await vi.waitFor(() => {
       expect(heldHandoff()).toBe(CODE);
     });
+    expect(auth.rpc).toHaveBeenCalledWith('issue_home_screen_handoff');
   });
 
   it('signing out takes it away', () => {
@@ -172,5 +183,57 @@ describe('taking it in the Home Screen app', () => {
     on(IPHONE, true);
     expect(await takeHandoff()).toBe('none');
     expect(auth.invoke).not.toHaveBeenCalled();
+  });
+});
+
+describe('app link code renewal cooldown', () => {
+  it('renews on visibility return only after half its lifetime and never while hidden', async () => {
+    vi.useFakeTimers();
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    try {
+      const { rerender } = renderHook(({ active }) => useAppLinkCode(active), {
+        initialProps: { active: true },
+      });
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(auth.rpc).toHaveBeenCalledTimes(1);
+
+      // Returning quickly (under half the 2-minute lifetime) does not issue another code.
+      vi.advanceTimersByTime(LINK_CODE_RETURN_COOLDOWN_MS - 1_000);
+      visibility.mockReturnValue('hidden');
+      document.dispatchEvent(new Event('visibilitychange'));
+      visibility.mockReturnValue('visible');
+      document.dispatchEvent(new Event('visibilitychange'));
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(auth.rpc).toHaveBeenCalledTimes(1);
+
+      // Once at least half its lifetime has passed, returning renews it.
+      vi.advanceTimersByTime(1_000);
+      document.dispatchEvent(new Event('visibilitychange'));
+      await act(async () => {
+        await Promise.resolve();
+      });
+      expect(auth.rpc).toHaveBeenCalledTimes(2);
+
+      // While hidden, the 90 s timer does not renew.
+      visibility.mockReturnValue('hidden');
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(LINK_CODE_RENEW_MS * 2);
+      });
+      expect(auth.rpc).toHaveBeenCalledTimes(2);
+
+      // When banner is not shown, renewal stops completely.
+      visibility.mockReturnValue('visible');
+      rerender({ active: false });
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(LINK_CODE_RENEW_MS * 2);
+      });
+      expect(auth.rpc).toHaveBeenCalledTimes(2);
+    } finally {
+      vi.useRealTimers();
+    }
   });
 });

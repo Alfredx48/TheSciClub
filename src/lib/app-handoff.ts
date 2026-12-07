@@ -39,6 +39,8 @@ export const HANDOFF_CODE = /^[A-Za-z0-9_-]{43}$/;
 export const FALLBACK_MS = 2500;
 /** A fresh link code this often while the button shows; each lasts two minutes. */
 export const LINK_CODE_RENEW_MS = 90_000;
+/** On return to the tab, renew only if the current code is at least half-spent (60 s of 120 s). */
+export const LINK_CODE_RETURN_COOLDOWN_MS = 60_000;
 
 /** An iPhone browser tab: where the club's app could be opened or got. */
 export function appCouldOpen(): boolean {
@@ -114,19 +116,31 @@ export function useAppLinkCode(active: boolean): string | null {
       return;
     }
     let live = true;
-    const renew = () => {
+    let issuedAt = Number.NEGATIVE_INFINITY;
+    const renew = (force: boolean) => {
       if (document.visibilityState !== 'visible') return;
+      const now = Date.now();
+      if (!force && now - issuedAt < LINK_CODE_RETURN_COOLDOWN_MS) return;
+      issuedAt = now;
       void issueAppLinkCode().then((next) => {
-        if (live) setCode(next);
+        if (!live) return;
+        if (next === null) issuedAt = Number.NEGATIVE_INFINITY;
+        setCode(next);
       });
     };
-    renew();
-    const timer = window.setInterval(renew, LINK_CODE_RENEW_MS);
-    document.addEventListener('visibilitychange', renew);
+    const onInterval = () => {
+      renew(true);
+    };
+    const onVisibility = () => {
+      renew(false);
+    };
+    renew(true);
+    const timer = window.setInterval(onInterval, LINK_CODE_RENEW_MS);
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
       live = false;
       window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', renew);
+      document.removeEventListener('visibilitychange', onVisibility);
     };
   }, [active]);
   return code;
