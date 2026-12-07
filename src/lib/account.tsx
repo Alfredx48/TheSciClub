@@ -225,9 +225,10 @@ export function useOwnAccount({
       try {
         // The shared row (lib/own-row.ts), but only one read since this
         // screen opened: a pause still shows on the next screen.
-        // Opening on Home, index.html may have asked for both already, while
-        // the script downloaded (lib/early-start.ts); what did not come is read here.
-        const early = refresh === '/home' && !known.current ? takeEarlyStart(userId) : undefined;
+        // On any cold opening, index.html may have started the member row read
+        // already (and home_feed on / and /home) while the script downloaded
+        // (lib/early-start.ts); what did not come is read here.
+        const early = !known.current ? takeEarlyStart(userId) : undefined;
         const membership: Promise<SharedRow> = early
           ? early.member.then(
               (row): SharedRow => ({ row, error: null }),

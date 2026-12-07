@@ -10,7 +10,7 @@ interface EarlyStart {
   user: string;
   at: number;
   member: Promise<unknown>;
-  feed: Promise<unknown>;
+  feed?: Promise<unknown> | null;
 }
 
 declare global {
@@ -41,9 +41,11 @@ export function takeEarlyStart(userId: string): EarlyReads | undefined {
       if (!Array.isArray(rows)) throw new Error('Unexpected answer.');
       return (rows[0] as Record<string, unknown> | undefined) ?? null;
     }),
-    feed: early.feed.then(
-      (rows) => (Array.isArray(rows) ? rows : null),
-      () => null,
-    ),
+    feed: early.feed
+      ? early.feed.then(
+          (rows) => (Array.isArray(rows) ? rows : null),
+          () => null,
+        )
+      : Promise.resolve(null),
   };
 }
