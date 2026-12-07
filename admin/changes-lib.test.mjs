@@ -205,4 +205,52 @@ describe('a change’s database calls', () => {
     expect(by['rpc:helper']).toBeUndefined();
     expect(by['rpc:commented_out']).toBeUndefined();
   });
+
+  // 2026-12-07: Me's five reads moved from its page into one fallback read as +961 a day.
+  it('counts a call moved to another file, or edited in place, as no new call', () => {
+    const files = {
+      'src/routes/me/page.tsx': ['const summary = useMeSummary();'],
+      'src/lib/me-summary.ts': [
+        "const { data } = await supabase.rpc('my_me_summary');",
+        "if (missing) await supabase.rpc('my_invited_by');",
+        "await supabase.rpc('i_am_partner', { at });",
+        "for (const id of ids) await supabase.rpc('my_organizations', { id });",
+        'async function loadLegacySummary() {',
+        "  await supabase.rpc('i_can_connect');",
+        '}',
+      ],
+    };
+    const diff = [
+      'diff --git a/src/routes/me/page.tsx b/src/routes/me/page.tsx',
+      '--- a/src/routes/me/page.tsx',
+      '+++ b/src/routes/me/page.tsx',
+      '@@ -1,3 +1,1 @@',
+      "-const inviter = await supabase.rpc('my_invited_by');",
+      "-const orgs = await supabase.rpc('my_organizations');",
+      "-const partner = await supabase.rpc('i_am_partner');",
+      '+const summary = useMeSummary();',
+      'diff --git a/src/lib/me-summary.ts b/src/lib/me-summary.ts',
+      '--- a/src/lib/me-summary.ts',
+      '+++ b/src/lib/me-summary.ts',
+      '@@ -0,0 +1,4 @@',
+      "+const { data } = await supabase.rpc('my_me_summary');",
+      "+if (missing) await supabase.rpc('my_invited_by');",
+      "+await supabase.rpc('i_am_partner', { at });",
+      "+for (const id of ids) await supabase.rpc('my_organizations', { id });",
+      '@@ -0,0 +6,1 @@',
+      "+  await supabase.rpc('i_can_connect');",
+    ].join('\n');
+    const by = Object.fromEntries(
+      databaseCalls(diff, [], (path) => files[path] ?? []).map((c) => [c.endpoint, c]),
+    );
+
+    expect(by['rpc:my_me_summary']).toMatchObject({ kind: 'added' });
+    // Moved, not new: as many places make it as before.
+    expect(by['rpc:my_invited_by']).toBeUndefined();
+    expect(by['rpc:i_am_partner']).toBeUndefined();
+    // Moved into a loop: now once for each item.
+    expect(by['rpc:my_organizations']).toMatchObject({ kind: 'added', perItem: true });
+    // Made only while the database lacks the newer function: listed, not guessed at.
+    expect(by['rpc:i_can_connect']).toMatchObject({ kind: 'fallback' });
+  });
 });

@@ -351,6 +351,11 @@ const NEAR = 25;
 const NAME = /['"`]([a-z][a-z0-9_]{2,62})['"`]/g;
 const CALLS = /\.(rpc|from)\(\s*['"`](\w+)/g;
 const LOOP = /\.map\(|\.flatMap\(|\.forEach\(|\bfor\s*\(/;
+/** A file that can make a call: code, not an entry, a note or a migration. */
+const CODE_FILE = /\.(ts|tsx|js|mjs)$/;
+/** How far above a call a fallback is looked for, in lines, and what says one. */
+const FALLBACK_LINES = 15;
+const FALLBACK = /PGRST202|legacy|fallback/i;
 
 /**
  * The database calls a change adds, takes out or rewrites (the owner, 2026-12-03: "estimate RPC
@@ -363,6 +368,15 @@ const LOOP = /\.map\(|\.flatMap\(|\.forEach\(|\bfor\s*\(/;
  *              of them is a live call is the guess at how often the new one runs. `perItem` when
  *              it is made inside a loop.
  *   removed    a call a file no longer makes anywhere.
+ *
+ * A call taken out of one place and made again in another, or a line that makes it edited, is
+ * the same call moved, not a new one: no more places make it than before (the owner,
+ * 2026-12-07: five reads moved into one fallback were counted as +961 a day). One moved into a
+ * loop is still added.
+ *
+ *   fallback   an added call made only when the database lacks a newer function (PGRST202, or
+ *              "fallback" or "legacy" in the FALLBACK_LINES above it): it runs while the release
+ *              waits on its migration, so it is listed but not guessed at.
  *   rewritten  a function its migrations replace that its code does not newly call: the same
  *              calls, each perhaps costing more or less.
  *
@@ -390,6 +404,10 @@ export function databaseCalls(diff, sql, after) {
 
   const added = new Map();
   const gone = new Map();
+  // Places a call is made, in the lines the change takes out and in those it adds.
+  const takenOut = new Map();
+  const putIn = new Map();
+  const tally = (map, endpoint) => map.set(endpoint, (map.get(endpoint) ?? 0) + 1);
   let file = null;
   let loaded = null;
   // The file as the change leaves it, read only once a line of it needs it.
@@ -398,13 +416,20 @@ export function databaseCalls(diff, sql, after) {
     return loaded;
   };
   let at = 0;
+  // Only code makes calls: a change-log entry or a note that names one in backticks does not.
+  let code = true;
   for (const line of diff.split('\n')) {
+    if (line.startsWith('diff --git')) {
+      code = CODE_FILE.test(line);
+      continue;
+    }
     if (line.startsWith('+++ ')) {
       file = line === '+++ /dev/null' ? null : line.slice(6);
       loaded = null;
       continue;
     }
-    if (line.startsWith('--- ') || line.startsWith('diff --git')) continue;
+    if (line.startsWith('--- ')) continue;
+    if (!code) continue;
     const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)/.exec(line);
     if (hunk) {
       at = Number(hunk[1]);
@@ -413,6 +438,7 @@ export function databaseCalls(diff, sql, after) {
     if (line.startsWith('-')) {
       for (const m of line.matchAll(CALLS)) {
         const endpoint = `${m[1] === 'rpc' ? 'rpc' : 'table'}:${m[2]}`;
+        tally(takenOut, endpoint);
         // Still made somewhere in the file: only moved.
         if (file && !lines().some((l) => l.includes(`'${m[2]}'`) || l.includes(`"${m[2]}"`)))
           gone.set(endpoint, file);
@@ -423,7 +449,12 @@ export function databaseCalls(diff, sql, after) {
     const index = at - 1;
     at++;
     const names = new Set();
-    for (const m of line.matchAll(CALLS)) names.add(`${m[1] === 'rpc' ? 'rpc' : 'table'}:${m[2]}`);
+    const sites = [];
+    for (const m of line.matchAll(CALLS)) {
+      const endpoint = `${m[1] === 'rpc' ? 'rpc' : 'table'}:${m[2]}`;
+      names.add(endpoint);
+      sites.push(endpoint);
+    }
     if (!/^\+\s*['"`]\w+['"`],?\s*$/.test(line)) {
       for (const m of line.matchAll(NAME)) {
         const endpoint = made(m[1]);
@@ -437,6 +468,11 @@ export function databaseCalls(diff, sql, after) {
       for (const m of text[i].matchAll(NAME)) near.add(m[1]);
     }
     const perItem = LOOP.test(text.slice(Math.max(0, index - 3), index + 1).join('\n'));
+    const fallback = FALLBACK.test(
+      text.slice(Math.max(0, index - FALLBACK_LINES), index + 1).join('\n'),
+    );
+    // A fallback is not one more place that makes the call.
+    if (!fallback) for (const endpoint of sites) tally(putIn, endpoint);
     for (const endpoint of names) {
       const own = endpoint.split(':')[1];
       const before = added.get(endpoint);
@@ -447,11 +483,19 @@ export function databaseCalls(diff, sql, after) {
         kind: 'added',
         near: [...merged].sort(),
         perItem: perItem || (before?.perItem ?? false),
+        // A fallback only if every place that makes it is one.
+        fallback: fallback && (before?.fallback ?? true),
         at: before?.at ?? `${file}:${String(index + 1)}`,
       });
     }
   }
-  const calls = [...added.values()];
+  const moved = (call) => {
+    const out = takenOut.get(call.endpoint) ?? 0;
+    return !call.perItem && out > 0 && (putIn.get(call.endpoint) ?? 0) <= out;
+  };
+  const calls = [...added.values()]
+    .filter((call) => !moved(call))
+    .map(({ fallback, ...call }) => (fallback ? { ...call, kind: 'fallback' } : call));
   for (const [endpoint, where] of gone) {
     if (!added.has(endpoint)) calls.push({ endpoint, kind: 'removed', at: where });
   }

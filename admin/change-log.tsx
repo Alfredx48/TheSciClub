@@ -1345,6 +1345,7 @@ const CALL_KIND: Record<CallKind, string> = {
   fewer: 'called less',
   'taken out': 'taken out',
   rewritten: 'rewritten function',
+  fallback: 'fallback only',
 };
 type CallKind = Load['calls'][number]['kind'];
 
@@ -1384,6 +1385,11 @@ function loadNote(load: Load): string {
       'A rewritten function is called as often as before; each call may cost more or less.',
     );
   }
+  if (load.calls.some((call) => call.kind === 'fallback')) {
+    notes.push(
+      'A fallback runs only while the database lacks the newer function, so it adds nothing once its migration is applied.',
+    );
+  }
   return notes.join(' ');
 }
 
@@ -1411,7 +1417,7 @@ function ChangeLoad({ change }: { change: Change }) {
             </span>{' '}
             <span className="whitespace-nowrap">
               · {CALL_KIND[call.kind]}
-              {call.kind === 'rewritten' || load.tooEarly
+              {call.kind === 'rewritten' || call.kind === 'fallback' || load.tooEarly
                 ? ''
                 : call.unknown
                   ? ' · no estimate'

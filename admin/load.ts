@@ -17,7 +17,7 @@
 export interface DatabaseCall {
   /** As the request logs name it: rpc:<function> or table:<name>. */
   endpoint: string;
-  kind: 'added' | 'removed' | 'rewritten';
+  kind: 'added' | 'removed' | 'rewritten' | 'fallback';
   /** Quoted names within a few lines of a new call. */
   near?: string[];
   /** Made inside a loop: once for each item. */
@@ -37,7 +37,7 @@ export interface RequestCounts {
 export interface CallLoad {
   endpoint: string;
   /** What the figure is. */
-  kind: 'new' | 'more' | 'fewer' | 'taken out' | 'rewritten';
+  kind: 'new' | 'more' | 'fewer' | 'taken out' | 'rewritten' | 'fallback';
   /** Extra requests a day it brings (less than nothing when it saves some). */
   perDay: number;
   /** How the figure was come by. */
@@ -203,6 +203,17 @@ export function estimateLoad(calls: DatabaseCall[], counts: RequestCounts): Load
           at: call.at,
         });
       }
+      continue;
+    }
+    if (call.kind === 'fallback') {
+      out.push({
+        endpoint: call.endpoint,
+        kind: 'fallback',
+        perDay: 0,
+        basis: 'only while the database lacks the newer function',
+        perItem: false,
+        at: call.at,
+      });
       continue;
     }
     if (call.kind === 'rewritten') {
