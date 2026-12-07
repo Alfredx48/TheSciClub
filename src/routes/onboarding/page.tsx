@@ -252,16 +252,9 @@ export default function OnboardingPage() {
       setCodeChecked(true);
     });
   }, [heldCode]);
-  // A text code first only for somebody who came by a live code or its link,
-  // which needs no invite, or who asks for it; everybody else, the email
-  // first (the owner, 2026-12-06). "?by=text" asks for it: the link in the
-  // text an administrator sends somebody whose number they put on the list.
+  // "?by=text" asks for the text code first: the link in the text an
+  // administrator sends somebody whose number they put on the list.
   const [textCodeAsked, setTextCodeAsked] = useState(() => params.get('by') === 'text');
-  const phoneFirst =
-    phoneSignInEnabled() &&
-    (textCodeAsked ||
-      heldText !== null ||
-      (fromCode !== null && (fromCode.admits || fromCode.joiningOpen)));
   // Only what the doors say; the database decides who gets in.
   const joiningOpen = useJoiningIsOpen();
   // An invitation opens on the Welcome screen, which says who it is from (the
@@ -278,6 +271,19 @@ export default function OnboardingPage() {
         ? 'signin'
         : 'welcome',
   );
+  // The number box on top, or the email. Join: the number for everybody but
+  // somebody invited by email, whose address is filled in (the owner,
+  // 2026-12-06: "Only when invited by email do we show the email up top,
+  // pre-filled"). Welcome back: the email, unless they came by a live code or
+  // its link, a texted invitation, or asked for a text code.
+  const emailInvited = invited || heldInviteToken() !== null;
+  const phoneFirst =
+    phoneSignInEnabled() &&
+    (textCodeAsked ||
+      heldText !== null ||
+      (step === 'join'
+        ? !emailInvited
+        : fromCode !== null && (fromCode.admits || fromCode.joiningOpen)));
   // What was just typed, so the link opened on another device lets this one in.
   const [awaiting, setAwaiting] = useState<Credentials | null>(null);
   useSignInOnceConfirmed(step === 'check-email' ? awaiting : null);
@@ -719,6 +725,14 @@ export default function OnboardingPage() {
   useEffect(() => {
     if (phoneSignInEnabled() && codeChecked && !phoneFirst) setEmailOpen(true);
   }, [codeChecked, phoneFirst]);
+  // Arriving on Join with the number on top, the email waits behind its
+  // button, as it does for a code, so its box does not take the focus first.
+  const doorWas = useRef<Step | null>(null);
+  useEffect(() => {
+    const was = doorWas.current;
+    doorWas.current = step;
+    if (step === 'join' && was !== 'join' && phoneFirst) setEmailOpen(false);
+  }, [step, phoneFirst]);
 
   // While the email box is showing on Welcome back, a saved passkey is offered
   // in its suggestions; where the browser cannot, or it is not showing, the

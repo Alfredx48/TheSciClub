@@ -662,9 +662,9 @@ describe("an administrator's QR code", () => {
     expect(screen.queryByText(/Ask Sam for an invite/)).toBeNull();
   });
 
-  // The owner, 2026-12-06: a text code first only for somebody who came by a
-  // live code or its link, which needs no invite; everybody else, the email.
-  it('puts the text code first only for a code that lets them in', async () => {
+  // The owner, 2026-12-06: "Only when invited by email do we show the email up
+  // top, pre-filled"; on Join, everybody else gets the number box on top.
+  it('puts the number first on Join for everybody but an emailed invitation', async () => {
     vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
     calls.qrDetails = {
       inviter_name: 'Sam',
@@ -683,16 +683,26 @@ describe("an administrator's QR code", () => {
     );
     first.unmount();
 
-    // A code that does not let them in: the email first.
+    // A code that does not let them in: the number first all the same.
     window.localStorage.clear();
     calls.qrDetails = { ...ALFRED, joining_open: false, contact_email: 'alfred@example.com' };
     const second = renderJoin('/join?from=abc123');
-    expect(await screen.findByLabelText('Email')).toBeInTheDocument();
+    expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Email')).toBeNull();
+    second.unmount();
+
+    // Invited by email: the email first, filled in, the text code behind a button.
+    window.localStorage.clear();
+    calls.qrDetails = null;
+    calls.inviteAddress = 'sam@example.com';
+    const third = renderJoin('/join?invite=tok-123');
+    await userEvent.click(await screen.findByRole('button', { name: 'Join the club' }));
+    expect(await screen.findByLabelText('Email')).toHaveValue('sam@example.com');
     expect(screen.queryByLabelText('Mobile number')).toBeNull();
     expect(
       screen.getByRole('button', { name: 'Join with a text code instead' }),
     ).toBeInTheDocument();
-    second.unmount();
+    third.unmount();
 
     // The link in an administrator's text to a number they put on the list.
     window.localStorage.clear();
