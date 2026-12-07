@@ -44,6 +44,8 @@ import { EventJoinRequests } from '@/routes/events/event-join-requests';
  * page. The boxes appear by themselves when the event starts.
  */
 
+const ignore = () => undefined;
+
 const TAG: Record<GuestState, string> = {
   member: 'bg-[#e3efe6] text-[#23633a]',
   joining: 'bg-gold-lt text-gold-dp',
@@ -70,6 +72,8 @@ export default function GuestListPage() {
     onChange: () => {
       setVersion((v) => v + 1);
     },
+    // Opening just read the guest list; reconnects and returns still catch up.
+    onFirstSubscribe: ignore,
   });
 
   // A page opened before the start shows its boxes at the start.

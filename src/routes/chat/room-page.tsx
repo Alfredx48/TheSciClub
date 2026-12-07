@@ -55,6 +55,8 @@ import { ShareRoomButton } from '@/routes/events/share-event';
  * product stops looking like one product.
  */
 
+const nothing = () => undefined;
+
 const SORT_LABELS: Record<RoomSort, string> = {
   top: 'Top',
   activity: 'Activity',
@@ -121,6 +123,8 @@ export default function RoomPage() {
     table: 'chat_topics',
     filter: roomId ? `room_id=eq.${roomId}` : undefined,
     onChange: reloadAll,
+    // Opening just read the room's topics, stats, openers and likes; reconnects still catch up.
+    onFirstSubscribe: nothing,
     enabled: Boolean(roomId),
   });
 
