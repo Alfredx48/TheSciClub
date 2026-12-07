@@ -1,5 +1,21 @@
+import { Capacitor } from '@capacitor/core';
+import { act, renderHook } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { isOlder, newerVersion, STORE_LOOKUP_URL, updateRequired } from '@/lib/app-update';
+import {
+  APP_UPDATE_URL,
+  isOlder,
+  newerVersion,
+  STORE_LOOKUP_COOLDOWN_MS,
+  STORE_LOOKUP_URL,
+  UPDATE_REQUIRED_COOLDOWN_MS,
+  updateRequired,
+  useNewerVersion,
+  useUpdateRequired,
+} from '@/lib/app-update';
+
+vi.mock('@capacitor/app', () => ({
+  App: { getInfo: () => Promise.resolve({ version: '1.7.0' }) },
+}));
 
 describe('the iPhone app update check', () => {
   it('compares versions as numbers, part by part', () => {
@@ -43,6 +59,8 @@ describe('the iPhone app update check', () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
     vi.unstubAllGlobals();
   });
 
@@ -54,5 +72,88 @@ describe('the iPhone app update check', () => {
     const version = () => Promise.resolve('1.7.0');
     expect(await newerVersion({ version, putOff: () => null })).toBe('1.8.0');
     expect(fetchMock).toHaveBeenCalledWith(STORE_LOOKUP_URL, { cache: 'no-store' });
+  });
+
+  it('checks iOS forced updates after first content and at most hourly on visibility return', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('ios');
+    let visibility: DocumentVisibilityState = 'visible';
+    vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visibility);
+    const fetchMock = vi.fn(() => Promise.resolve(new Response(JSON.stringify({ ios: '1.0.0' }))));
+    vi.stubGlobal('fetch', fetchMock);
+
+    let painted: () => void = () => undefined;
+    const ready = () =>
+      new Promise<void>((resolve) => {
+        painted = resolve;
+      });
+    renderHook(() => useUpdateRequired(ready));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(fetchMock).not.toHaveBeenCalled();
+
+    await act(async () => {
+      painted();
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(APP_UPDATE_URL, { cache: 'no-store' });
+
+    // Returning under an hour does not refetch.
+    vi.advanceTimersByTime(UPDATE_REQUIRED_COOLDOWN_MS - 1_000);
+    visibility = 'hidden';
+    document.dispatchEvent(new Event('visibilitychange'));
+    visibility = 'visible';
+    document.dispatchEvent(new Event('visibilitychange'));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    // Returning after an hour checks again.
+    vi.advanceTimersByTime(1_000);
+    document.dispatchEvent(new Event('visibilitychange'));
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('checks iTunes store lookup after first content and at most every 6 hours on visibility return', async () => {
+    vi.useFakeTimers();
+    vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('ios');
+    const visibility: DocumentVisibilityState = 'visible';
+    vi.spyOn(document, 'visibilityState', 'get').mockImplementation(() => visibility);
+    const fetchMock = vi.fn(() =>
+      Promise.resolve(new Response(JSON.stringify({ results: [{ version: '1.7.0' }] }))),
+    );
+    vi.stubGlobal('fetch', fetchMock);
+
+    const ready = () => Promise.resolve();
+    renderHook(() => useNewerVersion(ready));
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(fetchMock).toHaveBeenCalledWith(STORE_LOOKUP_URL, { cache: 'no-store' });
+
+    vi.advanceTimersByTime(STORE_LOOKUP_COOLDOWN_MS - 1_000);
+    document.dispatchEvent(new Event('visibilitychange'));
+    await act(async () => {
+      await Promise.resolve();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+
+    vi.advanceTimersByTime(1_000);
+    document.dispatchEvent(new Event('visibilitychange'));
+    await act(async () => {
+      await Promise.resolve();
+      await Promise.resolve();
+    });
+    expect(fetchMock).toHaveBeenCalledTimes(2);
   });
 });

@@ -38,10 +38,13 @@
  * store.
  */
 
+import { afterFirstContent } from '@/lib/page-speed';
 import { FOLLOWED } from '@/lib/push/payload';
 import { isNative } from '@/lib/standalone';
 
 export const CHECK_EVERY_MS = 30 * 60 * 1000;
+/** On visibility return, check /version.json and sw.update() at most this often. */
+export const RETURN_COOLDOWN_MS = 15 * 60 * 1000;
 /** Long enough for the worker to bring the new version in the ordinary way. */
 export const GRACE_MS = 60 * 1000;
 /** How long after a pressed notification opens the app counts as in use. */
@@ -89,6 +92,7 @@ export function stayCurrent({
   built = import.meta.env.VITE_APP_BUILT,
   latest = latestRelease,
   emptyCopy = emptySiteCopy,
+  ready = afterFirstContent,
 }: {
   container?: Container | undefined;
   reload?: () => void;
@@ -96,10 +100,13 @@ export function stayCurrent({
   built?: string | undefined;
   latest?: () => Promise<string | null>;
   emptyCopy?: () => Promise<void>;
+  /** Wait for first content before the cold-start check so it does not compete with launch. */
+  ready?: () => Promise<void>;
 } = {}): () => void {
   if (!container || isNative()) return () => undefined;
   const sw = container;
 
+  let active = true;
   let hadController = sw.controller !== null;
   // A newer version is in control and the screen has not caught up.
   let behind = false;
@@ -107,6 +114,8 @@ export function stayCurrent({
   let touched = false;
   // When a pressed notification last opened its address.
   let followedAt = Number.NEGATIVE_INFINITY;
+  // In-memory only: a cold start always checks once first content is up.
+  let lastCheckAt = Number.NEGATIVE_INFINITY;
   let reloading = false;
 
   function inUse() {
@@ -147,8 +156,11 @@ export function stayCurrent({
       .catch(() => undefined);
   }
 
-  function check() {
-    if (document.visibilityState === 'hidden') return;
+  function check(force = false) {
+    if (!active || document.visibilityState === 'hidden') return;
+    const now = Date.now();
+    if (!force && now - lastCheckAt < RETURN_COOLDOWN_MS) return;
+    lastCheckAt = now;
     void sw
       .getRegistration()
       .then((registration) => registration?.update())
@@ -173,7 +185,7 @@ export function stayCurrent({
       return;
     }
     touched = false;
-    check();
+    check(false);
   }
 
   function onTouch() {
@@ -190,11 +202,18 @@ export function stayCurrent({
   window.addEventListener('pointerdown', onTouch, true);
   window.addEventListener('keydown', onTouch, true);
   window.addEventListener(FOLLOWED, onFollowed);
-  const timer = window.setInterval(check, CHECK_EVERY_MS);
-  // Opened from cold, no return to the foreground says so.
-  compare();
+  const timer = window.setInterval(() => {
+    check(true);
+  }, CHECK_EVERY_MS);
+  // Opened from cold, check once first content is painted so launch is not slowed.
+  void ready().then(() => {
+    if (!active || lastCheckAt !== Number.NEGATIVE_INFINITY) return;
+    lastCheckAt = Date.now();
+    compare();
+  });
 
   return () => {
+    active = false;
     window.clearTimeout(grace);
     sw.removeEventListener('controllerchange', onControllerChange);
     document.removeEventListener('visibilitychange', onVisibility);

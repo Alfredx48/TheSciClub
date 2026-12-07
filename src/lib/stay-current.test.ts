@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { FOLLOWED } from '@/lib/push/payload';
-import { CHECK_EVERY_MS, GRACE_MS, stayCurrent } from '@/lib/stay-current';
+import { CHECK_EVERY_MS, GRACE_MS, RETURN_COOLDOWN_MS, stayCurrent } from '@/lib/stay-current';
 
 function fakeWorkers(inControl: boolean) {
   const events = new EventTarget();
@@ -38,14 +38,41 @@ afterEach(() => {
 });
 
 describe('looking for a new version', () => {
-  it('asks each time the app comes back to the foreground', async () => {
+  it('waits for first content on cold start and checks on visibility return at most once every 15 minutes', async () => {
+    vi.useFakeTimers();
     const { container, update } = fakeWorkers(true);
-    stop = stayCurrent({ container, reload: vi.fn() });
+    const latest = vi.fn(() => Promise.resolve('same'));
+    let painted: () => void = () => undefined;
+    const ready = () =>
+      new Promise<void>((resolve) => {
+        painted = resolve;
+      });
+    stop = stayCurrent({ container, reload: vi.fn(), built: 'same', latest, ready });
+    await Promise.resolve();
+    expect(latest).not.toHaveBeenCalled();
+
+    // First content painted: cold start checks /version.json once.
+    painted();
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(latest).toHaveBeenCalledTimes(1);
+
+    // Returning within 15 minutes does not check again.
+    vi.advanceTimersByTime(RETURN_COOLDOWN_MS - 1_000);
+    setVisibility('hidden');
+    setVisibility('visible');
+    await Promise.resolve();
+    expect(update).not.toHaveBeenCalled();
+    expect(latest).toHaveBeenCalledTimes(1);
+
+    // Returning after 15 minutes checks both sw.update() and /version.json.
+    vi.advanceTimersByTime(1_000);
     setVisibility('hidden');
     setVisibility('visible');
     await vi.waitFor(() => {
       expect(update).toHaveBeenCalledTimes(1);
     });
+    expect(latest).toHaveBeenCalledTimes(2);
   });
 
   it('asks every half hour while open, but not in the background', async () => {
@@ -160,6 +187,7 @@ describe('a copy still behind after the worker had its chance', () => {
       built: 'old',
       latest: () => Promise.resolve('new'),
       emptyCopy,
+      ready: () => Promise.resolve(),
     });
     return { reload, emptyCopy };
   }
