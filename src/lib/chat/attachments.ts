@@ -401,50 +401,56 @@ export function useAttachmentUrls(
 }
 
 /**
- * Each photograph's small copy and the photograph itself, signed in one
- * request. `small` has the copy, or the photograph once storage says there
- * is no copy (one uploaded before copies were made); `full` the photograph.
+ * Each photograph's small copy, signed on its own. A photograph with no copy
+ * (uploaded before copies were made) falls back to signing the photograph
+ * itself once storage refuses the copy; `full` holds those fallback URLs.
+ * Callers that open a full-size viewer sign the photograph when it opens.
  */
 export function useSmallCopies(
   paths: readonly string[],
   bucket: SignedBucket = CHAT_BUCKET,
 ): { small: Map<string, string>; full: Map<string, string> } {
-  const full = useAttachmentUrls(
-    paths.flatMap((path) => [thumbPath(path), path]),
+  const thumbs = useAttachmentUrls(
+    paths.map((path) => thumbPath(path)),
     bucket,
   );
+  const withoutThumb = paths.filter((path) => copyMissing(bucket, thumbPath(path)));
+  const full = useAttachmentUrls(withoutThumb, bucket);
   const small = new Map<string, string>();
   for (const path of paths) {
     const copy = thumbPath(path);
-    const url = full.get(copy) ?? (copyMissing(bucket, copy) ? full.get(path) : undefined);
+    const url = thumbs.get(copy) ?? (copyMissing(bucket, copy) ? full.get(path) : undefined);
     if (url) small.set(path, url);
   }
   return { small, full };
 }
 
 /**
- * Each photograph’s tiny copy, for a face drawn as a tile. The tiny and the small copy are
- * signed in one request; a photograph with no tiny copy yet (uploaded before 2026-12-02 and
- * not remade) is drawn from its small one, and one with neither from the photograph, which is
- * signed only then.
+ * Each photograph’s tiny copy, for a face drawn as a tile. Only the tiny copy is
+ * signed up front; a photograph with no tiny copy yet (uploaded before 2026-12-02
+ * and not remade) falls back to signing its small copy, and one with neither to
+ * the photograph itself.
  */
 export function useTinyCopies(
   paths: readonly string[],
   bucket: SignedBucket = CHAT_BUCKET,
 ): Map<string, string> {
-  const copies = useAttachmentUrls(
-    paths.flatMap((path) => [tinyPath(path), thumbPath(path)]),
+  const tinies = useAttachmentUrls(
+    paths.map((path) => tinyPath(path)),
     bucket,
   );
-  const neither = paths.filter(
-    (path) => copyMissing(bucket, tinyPath(path)) && copyMissing(bucket, thumbPath(path)),
+  const withoutTiny = paths.filter((path) => copyMissing(bucket, tinyPath(path)));
+  const thumbs = useAttachmentUrls(
+    withoutTiny.map((path) => thumbPath(path)),
+    bucket,
   );
+  const neither = withoutTiny.filter((path) => copyMissing(bucket, thumbPath(path)));
   const photographs = useAttachmentUrls(neither, bucket);
   const tiny = new Map<string, string>();
   for (const path of paths) {
     const url =
-      copies.get(tinyPath(path)) ??
-      (copyMissing(bucket, tinyPath(path)) ? copies.get(thumbPath(path)) : undefined) ??
+      tinies.get(tinyPath(path)) ??
+      (copyMissing(bucket, tinyPath(path)) ? thumbs.get(thumbPath(path)) : undefined) ??
       photographs.get(path);
     if (url) tiny.set(path, url);
   }

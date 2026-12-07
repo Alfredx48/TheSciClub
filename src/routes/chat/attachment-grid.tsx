@@ -1,6 +1,6 @@
 import { useContext, useRef, useState } from 'react';
 import { PhotoViewer } from '@/components/photo-viewer';
-import { type SignedBucket, useSmallCopies } from '@/lib/chat/attachments';
+import { type SignedBucket, useAttachmentUrls, useSmallCopies } from '@/lib/chat/attachments';
 import { debugMediaLoaded, debugMediaShown } from '@/lib/debug-log';
 import { useNearScreen } from '@/lib/near-screen';
 import { LocalPhotos } from '@/routes/chat/local-photos';
@@ -60,12 +60,17 @@ export function AttachmentGrid({
     const url = path.startsWith('local:') ? local(path) : undefined;
     if (url) small.set(path, url);
   }
-  const full = stored.full;
   const [open, setOpen] = useState<number | null>(null);
   // The opening tile, for focus on close. Held from the click, not `document.activeElement`:
   // Safari does not focus a clicked button.
   const opener = useRef<HTMLButtonElement | null>(null);
   const shown = paths.filter((path) => small.has(path));
+  // Sign the full photograph only when the viewer opens, not while drawing tiles.
+  const openedPath = open !== null ? shown[open] : undefined;
+  const full = useAttachmentUrls(
+    openedPath && !openedPath.startsWith('local:') ? [openedPath] : [],
+    bucket,
+  );
 
   if (shown.length === 0) return null;
   const single = shown.length === 1;
@@ -127,9 +132,9 @@ export function AttachmentGrid({
           </button>
         ))}
       </div>
-      {open !== null && shown[open] ? (
+      {open !== null && openedPath ? (
         <PhotoViewer
-          url={full.get(shown[open]) ?? small.get(shown[open]) ?? ''}
+          url={full.get(openedPath) ?? stored.full.get(openedPath) ?? small.get(openedPath) ?? ''}
           label={`Photograph ${open + 1} of ${shown.length} from ${from}`}
           title={`Photographs from ${from}`}
           index={open}

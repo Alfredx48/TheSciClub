@@ -187,16 +187,14 @@ describe('small copies', () => {
     expect(thumbPath('u1/profile.jpg')).toBe('u1/profile.thumb.jpg');
   });
 
-  it('draws the copy, signed in the same request as the photograph', async () => {
+  it('signs only the small copy when it exists', async () => {
     render(<Small path="u1/profile.webp" />);
     await waitFor(() => {
       expect(screen.getByTestId('u1/profile.webp')).toHaveTextContent(
         'https://signed.test/photos/u1/profile.thumb.webp?token=t',
       );
     });
-    expect(storage.calls).toEqual([
-      { bucket: 'photos', paths: ['u1/profile.thumb.webp', 'u1/profile.webp'] },
-    ]);
+    expect(storage.calls).toEqual([{ bucket: 'photos', paths: ['u1/profile.thumb.webp'] }]);
   });
 
   it('draws the photograph where there is no copy, and does not ask for the copy again', async () => {
@@ -207,13 +205,17 @@ describe('small copies', () => {
         'https://signed.test/photos/u1/old.webp?token=t',
       );
     });
+    expect(storage.calls).toEqual([
+      { bucket: 'photos', paths: ['u1/old.thumb.webp'] },
+      { bucket: 'photos', paths: ['u1/old.webp'] },
+    ]);
     first.unmount();
     render(<Small path="u1/old.webp" />);
     expect(screen.getByTestId('u1/old.webp')).toHaveTextContent(
       'https://signed.test/photos/u1/old.webp?token=t',
     );
     await act(() => new Promise((r) => setTimeout(r, 10)));
-    expect(storage.calls).toHaveLength(1);
+    expect(storage.calls).toHaveLength(2);
     // A missing copy is not a changed photo.
     expect(broke.count).toBe(0);
   });
@@ -250,7 +252,10 @@ describe('tiny copies', () => {
     expect(screen.getByTestId('u2/profile.webp')).toHaveTextContent(
       'https://signed.test/photos/u2/profile.thumb.webp?token=t',
     );
-    // The 800px photograph is signed only for the one with no copy at all.
+    // Each fallback size is signed only for the photographs that need it.
+    expect(
+      storage.calls.flatMap((call) => call.paths).filter((path) => path.includes('.thumb.')),
+    ).toEqual(['u2/profile.thumb.webp', 'u3/profile.thumb.webp']);
     expect(
       storage.calls.flatMap((call) => call.paths).filter((path) => !path.includes('.t')),
     ).toEqual(['u3/profile.webp']);
