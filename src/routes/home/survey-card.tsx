@@ -1,6 +1,7 @@
 import { ClipboardList } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
+import { onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -22,6 +23,33 @@ type Failure = Parameters<typeof describeError>[0];
 const CHOICE =
   'min-h-[44px] rounded-[11px] border-[1.6px] border-line bg-paper px-3.5 py-2 text-left font-semibold text-[0.9375rem] text-ink hover:border-emphasis disabled:opacity-60';
 
+/** Cached in memory for the session; cleared after answering, dismissing or signing out. */
+let cachedSurvey: Promise<Survey | null> | null = null;
+
+export function forgetSurveyCache(): void {
+  cachedSurvey = null;
+}
+
+onForgetSharedReads(forgetSurveyCache);
+
+function readSurvey(): Promise<Survey | null> {
+  if (cachedSurvey) return cachedSurvey;
+  const run = Promise.resolve(getSupabase().rpc('my_survey'))
+    .then(({ data, error: failed }) => {
+      if (failed) {
+        if (cachedSurvey === run) cachedSurvey = null;
+        return null;
+      }
+      return (data as Survey | null) ?? null;
+    })
+    .catch(() => {
+      if (cachedSurvey === run) cachedSurvey = null;
+      return null;
+    });
+  cachedSurvey = run;
+  return run;
+}
+
 export function SurveyCard({ className }: { className?: string }) {
   const [survey, setSurvey] = useState<Survey | null>(null);
   const [state, setState] = useState<'asking' | 'sending' | 'thanks' | 'gone'>('asking');
@@ -30,11 +58,9 @@ export function SurveyCard({ className }: { className?: string }) {
 
   useEffect(() => {
     let live = true;
-    void Promise.resolve(getSupabase().rpc('my_survey'))
-      .then(({ data, error: failed }) => {
-        if (live && !failed && data) setSurvey(data as Survey);
-      })
-      .catch(() => undefined);
+    void readSurvey().then((found) => {
+      if (live && found) setSurvey(found);
+    });
     return () => {
       live = false;
     };
@@ -54,12 +80,14 @@ export function SurveyCard({ className }: { className?: string }) {
       setState('asking');
       return;
     }
+    forgetSurveyCache();
     setState('thanks');
   }
 
   function notNow() {
     if (!survey) return;
     setState('gone');
+    forgetSurveyCache();
     void Promise.resolve(getSupabase().rpc('survey_dismiss', { p_id: survey.id })).catch(
       () => undefined,
     );

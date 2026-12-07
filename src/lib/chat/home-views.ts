@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef } from 'react';
-import { announcePostViewsChanged } from '@/lib/chat/views';
+import { bumpPostViews } from '@/lib/chat/views';
 import { missingFunction, viewDevice } from '@/lib/device';
+import { onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -33,7 +34,7 @@ function send() {
     )
     .then(({ error }) => {
       if (error) for (const id of ids) sent.delete(id);
-      else announcePostViewsChanged();
+      else bumpPostViews(ids);
     });
 }
 
@@ -58,6 +59,8 @@ export function resetHomeViews() {
   if (timer) clearTimeout(timer);
   timer = null;
 }
+
+onForgetSharedReads(resetHomeViews);
 
 /** A ref for a Home card: records its post as seen once it has been read. */
 export function useSeenOnHome(postId: string | null | undefined) {
