@@ -6,7 +6,6 @@ import { useAnnounce } from '@/lib/announce';
 import {
   type AudienceHint,
   type EventVisibility,
-  fetchAudienceHint,
   fetchEventVisibility,
   isPrivateAudience,
   linkIsClosed,
@@ -14,7 +13,7 @@ import {
   seenToAsk,
 } from '@/lib/event-audience';
 import { askToJoinEvent, fetchMyJoinRequest } from '@/lib/event-join-requests';
-import { useOrganizationFollows } from '@/lib/organization-follows';
+import type { FollowsState } from '@/lib/organization-follows';
 import type { AudienceOrganization } from '@/routes/events/audience-field';
 import { EventGroupCard } from '@/routes/events/event-group-card';
 import { EventInviteList } from '@/routes/events/event-invite-list';
@@ -280,26 +279,17 @@ export function EventAudienceSection({
  */
 export function OutsideTheAudience({
   eventId,
+  hint,
+  follows,
   missing,
   onFollowed,
 }: {
   eventId: string;
+  hint: AudienceHint | null | undefined;
+  follows: Pick<FollowsState, 'following' | 'requested' | 'toggle'>;
   missing: React.ReactNode;
   onFollowed: () => void;
 }) {
-  const [hint, setHint] = useState<AudienceHint | null | undefined>(undefined);
-  const follows = useOrganizationFollows();
-
-  useEffect(() => {
-    let cancelled = false;
-    void fetchAudienceHint(eventId).then((value) => {
-      if (!cancelled) setHint(value);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [eventId]);
-
   if (hint === undefined) {
     return (
       <p role="status" className="px-6 py-10 text-center text-[0.875rem] text-grey">

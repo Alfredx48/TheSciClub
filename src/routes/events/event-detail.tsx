@@ -7,7 +7,13 @@ import { useRsvpSheet } from '@/components/rsvp-sheet';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
 import { missedCheckInHelpOpen, useCheckInPhase } from '@/lib/check-ins';
-import { isPrivateAudience, linkIsClosed, seenToAsk } from '@/lib/event-audience';
+import {
+  type AudienceHint,
+  fetchAudienceHint,
+  isPrivateAudience,
+  linkIsClosed,
+  seenToAsk,
+} from '@/lib/event-audience';
 import { fetchMyEventDeclined, setEventDeclined } from '@/lib/event-declines';
 import { fetchIsGuest } from '@/lib/event-join-requests';
 import { useRecordEventView } from '@/lib/event-views';
@@ -21,6 +27,7 @@ import {
   useEvents,
   useViewerEvents,
 } from '@/lib/events';
+import { useOrganizationFollows } from '@/lib/organization-follows';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
 import { useSession } from '@/lib/session';
@@ -93,6 +100,9 @@ export default function EventDetailPage() {
   const viewer = useViewerEvents(memberId);
   const account = useAccount();
   const mine = useMyOrganizations(memberId);
+  // Started alongside the event read: needs only the signed-in member, not
+  // the event's result, so an outside-the-audience screen does not wait a round.
+  const follows = useOrganizationFollows();
   const [writeError, setWriteError] = useState<string | null>(null);
   const registerNote = useId();
   const goingNote = useId();
@@ -127,6 +137,23 @@ export default function EventDetailPage() {
       cancelled = true;
     };
   }, [memberId, askedId]);
+  // Audience hint needs only the URL's event id, so read it in parallel with
+  // the event rather than waiting for the event read to come back empty.
+  const [audienceHint, setAudienceHint] = useState<AudienceHint | null | undefined>(undefined);
+  useEffect(() => {
+    setAudienceHint(undefined);
+    if (!askedId) {
+      setAudienceHint(null);
+      return;
+    }
+    let cancelled = false;
+    void fetchAudienceHint(askedId).then((value) => {
+      if (!cancelled) setAudienceHint(value);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [askedId]);
   // Open to asks, a member who is not a guest sees it only to ask (20261128200000).
   const openToAsk = event !== null && seenToAsk(event) ? event.id : null;
   const [guest, setGuest] = useState<boolean | null>(null);
@@ -213,6 +240,8 @@ export default function EventDetailPage() {
     return (
       <OutsideTheAudience
         eventId={id ?? ''}
+        hint={audienceHint}
+        follows={follows}
         onFollowed={() => reload?.()}
         missing={
           <div className="px-6 py-10 text-center">
