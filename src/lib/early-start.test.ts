@@ -1,10 +1,22 @@
-import { afterEach, describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { takeEarlyStart } from '@/lib/early-start';
+import { OWN_ROW_COLUMNS, ownRowChanged, readOwnRow, seedOwnRow } from '@/lib/own-row';
+import SHELL from '../../index.html?raw';
+
+const EARLY_SCRIPT =
+  [...SHELL.matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .map((match) => match[1] ?? '')
+    .find((script) => script.includes('__clubEarly')) ?? '';
 
 // The owner, 2026-11-21: Home's door check and feed asked for by index.html.
 describe('the reads index.html starts', () => {
   afterEach(() => {
     window.__clubEarly = undefined;
+    ownRowChanged();
+    vi.restoreAllMocks();
+    document.querySelector('meta[name="club-data"]')?.remove();
+    localStorage.clear();
+    window.history.replaceState(null, '', '/');
   });
 
   const start = (user: string, at = Date.now()) => {
@@ -43,5 +55,69 @@ describe('the reads index.html starts', () => {
     const early = takeEarlyStart('u1');
     expect(await early?.member).toBeNull();
     expect(await early?.feed).toBeNull();
+  });
+
+  it('start on / as well as /home with every own-row column, and seed own-row only for a full row', async () => {
+    const meta = document.createElement('meta');
+    meta.name = 'club-data';
+    meta.content = 'https://example.supabase.co';
+    meta.dataset.key = 'test-key';
+    document.head.append(meta);
+    localStorage.setItem(
+      'sb-example-auth-token',
+      JSON.stringify({
+        access_token: 'tok',
+        user: { id: 'u1' },
+        expires_at: Math.floor(Date.now() / 1000) + 3600,
+      }),
+    );
+
+    const urls: string[] = [];
+    const fullRow = Object.fromEntries(OWN_ROW_COLUMNS.map((c) => [c, null])) as Record<
+      string,
+      unknown
+    >;
+    fullRow.id = 'u1';
+    fullRow.status = 'active';
+    vi.spyOn(window, 'fetch').mockImplementation((input) => {
+      const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
+      urls.push(url);
+      return Promise.resolve(new Response(JSON.stringify([fullRow]), { status: 200 }));
+    });
+
+    const runEarlyScript = () => {
+      // Runs the inline <script> from index.html directly against jsdom's globals.
+      // eslint-disable-next-line @typescript-eslint/no-implied-eval
+      const run = new Function(EARLY_SCRIPT) as () => void;
+      run();
+    };
+
+    // Opening on / (installed app start_url) runs the early start.
+    window.history.replaceState(null, '', '/');
+    runEarlyScript();
+    expect(urls).toHaveLength(2);
+    const select = new URL(urls[0] ?? '').searchParams.get('select')?.split(',') ?? [];
+    expect(select).toEqual([...OWN_ROW_COLUMNS]);
+    expect(urls[1]).toContain('/rest/v1/rpc/home_feed');
+
+    const early = takeEarlyStart('u1');
+    expect(early).toBeDefined();
+    if (!early) throw new Error('expected early start');
+    const seeded = await seedOwnRow(early.member, early.at);
+    expect(seeded?.error).toBeNull();
+    // readOwnRow reuses the seeded row without calling Supabase.
+    const reused = await readOwnRow(['id', 'photo_path']);
+    expect(reused).toEqual(seeded);
+
+    // A partial row is never kept in own-row's cache.
+    ownRowChanged();
+    const partial = await seedOwnRow(Promise.resolve({ id: 'u1', status: 'active' }));
+    expect(partial).toBeUndefined();
+
+    // Non-Home paths do not start early reads.
+    urls.length = 0;
+    window.history.replaceState(null, '', '/peers');
+    runEarlyScript();
+    expect(urls).toHaveLength(0);
   });
 });

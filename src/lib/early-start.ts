@@ -23,7 +23,9 @@ declare global {
 const STALE_MS = 30_000;
 
 export interface EarlyReads {
-  /** The member's own row (id, is_admin, display_name, status), or null: none. */
+  /** When index.html started these reads. */
+  at: number;
+  /** The member's own row (every OWN_ROW_COLUMNS field), or null: none. */
   member: Promise<Record<string, unknown> | null>;
   /** home_feed's rows for the default view, or null to read again. */
   feed: Promise<unknown[] | null>;
@@ -36,6 +38,7 @@ export function takeEarlyStart(userId: string): EarlyReads | undefined {
   window.__clubEarly = undefined;
   if (early?.user !== userId || Date.now() - early.at > STALE_MS) return undefined;
   return {
+    at: early.at,
     // The filter asks for one row: an empty list is no row, a member yet to join.
     member: early.member.then((rows) => {
       if (!Array.isArray(rows)) throw new Error('Unexpected answer.');
