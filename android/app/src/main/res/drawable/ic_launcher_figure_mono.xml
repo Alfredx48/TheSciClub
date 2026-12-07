@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The figure from public/brand/sci-club-app-icon.svg, drawn as a vector so
+     the launcher and the Android 12+ launch screen scale it without blur
+     (the PNG layers were 48dp images stretched to the 108dp layer). Made by
+     hand, not by pnpm native:assets: rerunning that must not replace the
+     adaptive icon's XML. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF" android:pathData="M 32.81 57.55 A 16.8 16.8 0 0 0 58.46 79.06 L 53.52 74.92 A 10.4 10.4 0 0 1 37.74 61.68 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M 60.31 76.85 A 16.8 16.8 0 0 0 34.66 55.34 L 39.6 59.48 A 10.4 10.4 0 0 1 55.38 72.72 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M 61.6 31.2 A 5.6 5.6 0 1 0 72.8 31.2 A 5.6 5.6 0 1 0 61.6 31.2 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M 58.04 34.09 A 1.92 1.92 0 0 1 60 34.14 L 62.49 35.73 A 1.92 1.92 0 0 1 62.9 36.07 L 65.24 38.71 A 1.92 1.92 0 0 1 65.37 41.08 L 59.8 49.04 A 1.92 1.92 0 0 1 59.08 49.66 L 53.53 52.44 A 1.92 1.92 0 0 1 52.67 52.64 L 42.29 52.64 A 1.92 1.92 0 0 0 40.39 54.27 L 39.6 59.48 L 34.66 55.34 L 52.28 37.35 A 1.92 1.92 0 0 1 52.73 37.01 Z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6.56" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M 57.28 36.32 L 46.72 29.6 L 39.36 39.2" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6.56" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M 43.84 52.64 L 71.04 52.64" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6.56" android:strokeLineCap="round" android:strokeLineJoin="round" android:pathData="M 71.04 52.64 L 70.08 70.24" />
+</vector>
