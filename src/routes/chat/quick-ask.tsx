@@ -43,6 +43,7 @@ export function QuickAsk({
   fixedRoom,
   linkState,
   className,
+  onOpen,
 }: {
   /** The rooms that can be asked in, for the picker. Unused with `fixedRoom`. */
   rooms: readonly ChatRoom[];
@@ -52,6 +53,8 @@ export function QuickAsk({
   /** Router state for the topic it opens, so its back link returns here. */
   linkState?: unknown;
   className?: string;
+  /** Called once the box opens (focus, tap, or a kept draft) so Home can read the full room list. */
+  onOpen?: () => void;
 }) {
   const navigate = useNavigate();
   const id = useId();
@@ -111,6 +114,10 @@ export function QuickAsk({
   const words = text.trim();
   const started = text.length > 0;
   const expanded = started || focused || held;
+
+  useEffect(() => {
+    if (expanded) onOpen?.();
+  }, [expanded, onOpen]);
 
   function post() {
     if (!room || !words || saving) return;
