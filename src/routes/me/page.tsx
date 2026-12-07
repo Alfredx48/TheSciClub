@@ -8,16 +8,15 @@ import { signOut, useAccount } from '@/lib/account';
 import { EMAIL_RETURN_PARAM, useSignInDetails } from '@/lib/account-email';
 import { APPLE_RETURN_PARAM } from '@/lib/apple-sign-in';
 import { useChatRooms } from '@/lib/chat/rooms';
-import { useIAmPartner, useICanConnect, useMyStaffLive } from '@/lib/club-partners';
+import { useMyStaffLive } from '@/lib/club-partners';
 import { describeThrown } from '@/lib/describe-error';
 import { platformWords, surface } from '@/lib/device-check';
 import { isEventOver } from '@/lib/event-over';
 import { useViewerEvents } from '@/lib/events';
 import { GOOGLE_RETURN_PARAM } from '@/lib/google-sign-in';
-import { useInvitePermissions } from '@/lib/invite-permissions';
 import { useKeptRead } from '@/lib/kept-reads';
+import { useMeSummary } from '@/lib/me-summary';
 import { useOwnMember } from '@/lib/members';
-import { useMyOrganizations } from '@/lib/organization-representatives';
 import { isNative } from '@/lib/standalone';
 import { appFeedbackRoom } from '@/routes/home/feedback-card';
 import { MENTOR_ALLOWANCE } from '@/routes/invites/mentor-invites';
@@ -204,8 +203,9 @@ function ProgressRing({ percent }: { percent: number }) {
 
 export default function MePage() {
   const { userId, displayName, isAdmin } = useAccount();
-  const { member, invitedBy } = useOwnMember(userId);
-  const invitePermissions = useInvitePermissions(userId);
+  const { member } = useOwnMember(userId, { includeInvitedBy: false });
+  const summary = useMeSummary(userId);
+  const invitedBy = summary.invitedBy;
   const viewer = useViewerEvents(userId);
   // Google sends a member back to /me?google=linked, and the answer is shown
   // where the button was. That parameter is not changed to add a tab: the
@@ -296,17 +296,17 @@ export default function MePage() {
 
   const feedbackRoom = appFeedbackRoom(useChatRooms().rooms);
   // An org admin makes QR codes for their organization (20261028960000).
-  const orgAdmin = useMyOrganizations(userId).ids.size > 0;
+  const orgAdmin = summary.organizationIds.size > 0;
   useMyStaffLive(userId);
-  const partner = useIAmPartner(userId) === true;
-  const canConnect = useICanConnect(userId) === true;
+  const partner = summary.isPartner;
+  const canConnect = summary.canConnect;
   const hasClubTools =
     isAdmin ||
     orgAdmin ||
     partner ||
     member?.type === 'organization' ||
-    invitePermissions.canInvite ||
-    Boolean(invitePermissions.error);
+    summary.canInvite ||
+    Boolean(summary.error);
 
   function leave() {
     setBusy(true);
@@ -413,25 +413,23 @@ export default function MePage() {
                       {member?.type === 'organization' ? (
                         <ProfileLink to="/organizations/manage" title="Manage your organizations" />
                       ) : null}
-                      {invitePermissions.canInvite ? (
+                      {summary.canInvite ? (
                         <ProfileLink
                           to="/invites"
                           title="Invite new members"
                           // Only the limit, as a pill beside the arrow (the owner, 2026-12-05).
-                          tag={
-                            invitePermissions.unlimited ? undefined : `${MENTOR_ALLOWANCE} invites`
-                          }
+                          tag={summary.unlimited ? undefined : `${MENTOR_ALLOWANCE} invites`}
                         />
                       ) : null}
-                      {invitePermissions.error ? (
+                      {summary.error ? (
                         <div>
                           <p role="alert" className="text-destructive">
-                            {invitePermissions.error}
+                            {summary.error}
                           </p>
                           <button
                             type="button"
                             className="min-h-[44px] text-emphasis underline"
-                            onClick={invitePermissions.reload}
+                            onClick={summary.reload}
                           >
                             Retry invite permissions
                           </button>
