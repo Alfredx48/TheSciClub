@@ -11,6 +11,7 @@ import {
   directoryChanged,
   FACES_FRESH_MS,
   forgetSharedReads,
+  holdFacesFresh,
   PHOTO_RECHECK_MS,
   photoBroke,
 } from '@/lib/shared-reads';
@@ -103,8 +104,8 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-async function loaded(use?: 'deck' | 'names') {
-  const hook = renderHook(() => useBrowseMembers(use));
+async function loaded(use?: 'deck' | 'names', probeOnReturn = false) {
+  const hook = renderHook(() => useBrowseMembers(use, { probeOnReturn }));
   await waitFor(() => {
     expect(hook.result.current.loading).toBe(false);
   });
@@ -273,8 +274,8 @@ describe('the shared directory', () => {
 
   // The robots, 2026-11-04: open screens kept an old photo for 112 s+. The
   // owner, the same day: nothing on a timer while the page stays seen.
-  it('reads nothing while seen and idle, and patches a moved photo when shown again', async () => {
-    const open = await loaded();
+  it('reads nothing while seen and idle, and patches a moved photo when Peers is shown again', async () => {
+    const open = await loaded('deck', true);
     const first = open.result.current.members;
     vi.useFakeTimers();
     const flush = () =>
@@ -288,7 +289,7 @@ describe('the shared directory', () => {
     };
     try {
       vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
-      vi.advanceTimersByTime(5 * 60_000);
+      vi.advanceTimersByTime(FACES_FRESH_MS);
       await flush();
       expect(db.reads).toHaveLength(1);
       db.rows['member-a'] = [{ ...row('b', 'Bea'), photo_path: 'b/new.webp' }, row('c', 'Cal')];
@@ -297,7 +298,7 @@ describe('the shared directory', () => {
       expect(db.reads.map((read) => read.columns)[1]).toBe('id, photo_path, photo_alt');
       expect(open.result.current.members[0]?.photoPath).toBe('b/new.webp');
       expect(open.result.current.members[1]).toBe(first[1]);
-      // Shown again within the minute: nothing.
+      // Shown again within FACES_FRESH_MS: nothing.
       vi.advanceTimersByTime(FACES_FRESH_MS - 1);
       await show('hidden');
       await show('visible');
@@ -306,6 +307,18 @@ describe('the shared directory', () => {
       await show('hidden');
       await show('visible');
       expect(db.reads).toHaveLength(3);
+      // Once Peers unmounts, another screen's return does not scan browse_members.
+      open.unmount();
+      const picker = renderHook(() => useBrowseMembers('names'));
+      await flush();
+      const releaseOther = holdFacesFresh();
+      const beforeReturn = db.reads.length;
+      vi.advanceTimersByTime(FACES_FRESH_MS);
+      await show('hidden');
+      await show('visible');
+      expect(db.reads).toHaveLength(beforeReturn);
+      releaseOther();
+      picker.unmount();
     } finally {
       vi.useRealTimers();
     }

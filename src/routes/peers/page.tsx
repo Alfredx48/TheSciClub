@@ -70,7 +70,7 @@ const SEGMENTS = [
 
 export default function PeersPage() {
   const navigate = useNavigate();
-  const { members, loading, error, signedOut } = useBrowseMembers();
+  const { members, loading, error, signedOut } = useBrowseMembers('deck', { probeOnReturn: true });
   const session = useSession();
   const memberId = session.status === 'signed-in' ? session.userId : null;
   const [segment, setSegment] = useState<PeersSegment>('everyone');
