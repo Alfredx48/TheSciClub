@@ -72,6 +72,11 @@ export interface Change {
   entry?: { title: string; type?: 'new' | 'improved' | 'fix'; summary: string; shots: Shot[] };
   /** What the person typed that led to it, in order. From its entry, or the past's list. */
   prompts?: string[];
+  /**
+   * The same prompts with what Claude answered in between, where its entry says so: the whole
+   * conversation, in order. Left out when it would be the prompts alone.
+   */
+  thread?: { by: 'person' | 'claude'; text: string }[];
   /** The iPhone app version built at this change: it has this and everything before it. */
   ios?: string;
   /** Lines of code it added and took out, and the surfaces its files belong to (changes-lib). */
@@ -807,6 +812,8 @@ function wordsOf(change: Change): string {
       change.by,
       change.sha,
       ...(change.prompts ?? []),
+      // What Claude answered in between is read too: it often names what a prompt only points at.
+      ...(change.thread?.filter((turn) => turn.by === 'claude').map((turn) => turn.text) ?? []),
     ]
       .filter(Boolean)
       .join('\n')
@@ -1388,7 +1395,7 @@ function ChangeBody({
       <SizeAndTests change={change} />
       <ChangeLoad change={change} />
       {change.prompts && change.prompts.length > 0 ? (
-        <Prompts prompts={change.prompts} by={change.by} />
+        <Prompts prompts={change.prompts} thread={change.thread} by={change.by} />
       ) : null}
       {comments ? <ChangeComments change={commented(change)} /> : null}
     </>
@@ -1522,11 +1529,29 @@ const commented = (change: Change) => ({
 /**
  * What was typed to get a change made (the owner, 2026-11-25: "add all the prompts used for
  * each change ... in an expandable view"): closed, how many; open, each as it was typed, in
- * order. Drawn only once opened: a week is hundreds of changes.
+ * order, from the prompt that started the work (2026-12-07: "capture the full prompt thread"),
+ * and between two, in a line, what Claude answered where the next one needs it. Drawn only once
+ * opened: a week is hundreds of changes.
  */
-function Prompts({ prompts, by }: { prompts: string[]; by: string }) {
+function Prompts({
+  prompts,
+  thread,
+  by,
+}: {
+  prompts: string[];
+  thread?: Change['thread'];
+  by: string;
+}) {
   const [open, setOpen] = useState(false);
-  const numbered = prompts.map((text, at) => ({ text, at }));
+  // Each turn with its place; a prompt also with its number among the prompts.
+  let typed = 0;
+  const turns = (thread ?? prompts.map((text) => ({ by: 'person' as const, text }))).map(
+    (turn, at) => {
+      if (turn.by === 'person') typed += 1;
+      return { ...turn, at, number: typed };
+    },
+  );
+  const answered = turns.some((turn) => turn.by === 'claude');
   return (
     <details
       className="mt-0.5"
@@ -1541,28 +1566,43 @@ function Prompts({ prompts, by }: { prompts: string[]; by: string }) {
       {open ? (
         <>
           <p className="text-[0.75rem] text-ink2 leading-[1.45]">
-            What {by} typed in the conversation behind this change. Changes that came out of the
-            same conversation show the same prompts. Other people’s names and anything private are
-            left out.
+            What {by} typed in the conversation behind this change, from the prompt that started it;
+            changes from the same conversation show the same prompts.
+            {answered
+              ? ' A line marked Claude says briefly what it answered, where the next prompt depends on it.'
+              : ''}{' '}
+            Other people’s names and anything private are left out.
           </p>
           <ol className="mt-1.5 mb-3 space-y-2">
-            {numbered.map((prompt) => (
-              <li key={prompt.at} className="flex gap-2">
-                {/* Which came first, where there is more than one. */}
-                {prompts.length > 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="w-4 flex-none pt-1.5 text-right font-semibold text-[0.75rem] text-grey"
-                  >
-                    {prompt.at + 1}
-                  </span>
-                ) : null}
-                {/* As typed, line breaks and all; a run of spaces shows as one. */}
-                <p className="max-h-72 min-w-0 flex-1 overflow-y-auto whitespace-pre-line break-words rounded-[8px] border-line border-l-[3px] bg-canvas px-2.5 py-1.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-                  {prompt.text}
-                </p>
-              </li>
-            ))}
+            {turns.map((turn) =>
+              turn.by === 'claude' ? (
+                <li key={turn.at} className="flex gap-2">
+                  {prompts.length > 1 ? (
+                    <span aria-hidden="true" className="w-4 flex-none" />
+                  ) : null}
+                  {/* Not typed by anybody: a line of its own kind, under the prompt it answers. */}
+                  <p className="min-w-0 flex-1 break-words pl-[13px] text-[0.75rem] text-ink2 leading-[1.45]">
+                    <span className="font-semibold">Claude:</span> {turn.text}
+                  </p>
+                </li>
+              ) : (
+                <li key={turn.at} className="flex gap-2">
+                  {/* Which came first, where there is more than one. */}
+                  {prompts.length > 1 ? (
+                    <span
+                      aria-hidden="true"
+                      className="w-4 flex-none pt-1.5 text-right font-semibold text-[0.75rem] text-grey"
+                    >
+                      {turn.number}
+                    </span>
+                  ) : null}
+                  {/* As typed, line breaks and all; a run of spaces shows as one. */}
+                  <p className="max-h-72 min-w-0 flex-1 overflow-y-auto whitespace-pre-line break-words rounded-[8px] border-line border-l-[3px] bg-canvas px-2.5 py-1.5 text-[0.8125rem] text-ink2 leading-[1.45]">
+                    {turn.text}
+                  </p>
+                </li>
+              ),
+            )}
           </ol>
         </>
       ) : null}

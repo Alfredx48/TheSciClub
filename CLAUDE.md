@@ -141,9 +141,17 @@ week in seven lines. Most of it is read from git; what git cannot say is in
   by its commit's first line.
 - The entry ends with the prompts that led to the change, under
   `## Prompts`: what the person you are working for typed, as typed and in
-  order, each a quote. The change log shows them under the change. **They
-  are public too**: first take out names (of anybody but the people who
-  build the club, and of organizations that take part in it), contact
+  order, each a quote. **The whole thread (2026-12-07)**: from the prompt
+  that started the work, with what was wanted and why, through every
+  correction, question and answer, not only the last refinements; a change
+  that refines an earlier one repeats that one's prompts. Where a prompt
+  answers something you said, say it in one short line before it, starting
+  `Claude:`. Read the prompts from the session's record, not from memory or
+  a summary of the conversation: `node admin/prompt-thread.mjs` prints
+  them, and `--check <the entry>` lists what the entry lacks
+  (admin/changes/README.md). The change log shows them under the change.
+  **They are public too**: first take out names (of anybody but the people
+  who build the club, and of organizations that take part in it), contact
   details, codes, anything pasted or said by somebody else, and personal
   details, each with a short note in square brackets in its place. Leave out
   prompts about something else and the words that only released it.

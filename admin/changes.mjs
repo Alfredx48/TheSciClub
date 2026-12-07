@@ -185,6 +185,12 @@ function change(commit, branch) {
   // What was typed for it: its entry says, or for a change from before entries did, the past's
   // list under its key.
   const prompts = entry?.prompts.length ? entry.prompts : (past.get(key(commit.subject)) ?? []);
+  // What Claude answered in between, where its entry says: only then is the thread more than
+  // the prompts.
+  const thread =
+    entry?.prompts.length && entry.thread.some((turn) => turn.by === 'claude')
+      ? entry.thread
+      : null;
   const surface = entry?.surface ?? surfaceOf(commit.files, commit.subject);
   const calls = callsOf(commit, branch);
   return {
@@ -209,6 +215,7 @@ function change(commit, branch) {
         }
       : {}),
     ...(prompts.length > 0 ? { prompts } : {}),
+    ...(thread ? { thread } : {}),
     ...(iosBuilt.has(commit.hash) ? { ios: iosBuilt.get(commit.hash) } : {}),
     ...(calls.length > 0 ? { calls } : {}),
   };

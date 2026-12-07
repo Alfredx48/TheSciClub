@@ -248,34 +248,53 @@ export function parseEntry(text) {
     summary: body.replace(/\s+/g, ' ').trim(),
     shots,
     prompts: parsePrompts(below),
+    // With what Claude answered in between, where the entry says: the whole thread, in order.
+    thread: parseThread(below),
     // Written after its change went out: the change's commit first line, whole.
     for: field('for') ?? null,
   };
 }
 
 /**
- * What the person typed that led to a change (the owner, 2026-11-25: "add all the prompts used
- * for each change"), as an entry lists it under "## Prompts": each prompt a quote, its lines
- * starting ">", in the order typed. A line that is no quote ends a prompt, so a blank line
- * stands between two, and ">" alone is a blank line inside one.
+ * The conversation that led to a change, as an entry lists it under "## Prompts": what the person
+ * typed (the owner, 2026-11-25: "add all the prompts used for each change"), each prompt a quote,
+ * its lines starting ">", in the order typed; and, since 2026-12-07, what Claude answered in
+ * between where the next prompt needs it, a paragraph that starts "Claude:". A line that is
+ * neither ends a prompt and is not kept, so a blank line stands between two prompts, and ">"
+ * alone is a blank line inside one.
  */
-export function parsePrompts(text) {
-  const prompts = [];
-  let lines = null;
+export function parseThread(text) {
+  const thread = [];
+  let turn = null;
   const end = () => {
-    const prompt = lines?.join('\n').trim();
-    if (prompt) prompts.push(prompt);
-    lines = null;
+    const said = turn?.lines.join('\n').trim();
+    if (said) thread.push({ by: turn.by, text: said });
+    turn = null;
   };
   for (const line of text.replace(/\r\n/g, '\n').split('\n')) {
     const quoted = /^ {0,3}> ?(.*)$/.exec(line);
+    const answered = quoted ? null : /^Claude:\s*(.*)$/i.exec(line);
     if (quoted) {
-      lines ??= [];
-      lines.push(quoted[1]);
+      if (turn?.by !== 'person') end();
+      turn ??= { by: 'person', lines: [] };
+      turn.lines.push(quoted[1]);
+    } else if (answered) {
+      end();
+      turn = { by: 'claude', lines: [answered[1]] };
+    } else if (turn?.by === 'claude' && line.trim()) {
+      // Claude's line runs on to the next blank line.
+      turn.lines.push(line.trim());
     } else end();
   }
   end();
-  return prompts;
+  return thread;
+}
+
+/** Only what the person typed, of an entry's "## Prompts": each prompt, in order. */
+export function parsePrompts(text) {
+  return parseThread(text)
+    .filter((turn) => turn.by === 'person')
+    .map((turn) => turn.text);
 }
 
 /**

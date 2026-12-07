@@ -12,3 +12,5 @@ Before, feedback had a status and a priority but nobody's name on it, so who wou
 ## Prompts
 
 > Add an ability to assign up feedback to people. If asigned they get a message.
+
+> This is inside admin under app feedback.

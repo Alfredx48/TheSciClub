@@ -25,6 +25,8 @@ Before, your own message was announced by New messages ↓ and you had to tap it
 > When I chat with someone, every time I type a message I have to scroll to the bottom.
 > There is a little down arrow saying new message.
 
+Claude: found that the list only followed messages from other people, and asked whether to follow your own too or to make the arrow bigger.
+
 > Just auto scroll as you type in messages.
 ```
 
@@ -38,12 +40,31 @@ Before, your own message was announced by New messages ↓ and you had to tap it
   entry belongs to the commit it came in.
 - Then two lines: what changed, and how it was before.
 - Screenshots only when something looks different: before and after.
-- Last, under `## Prompts`: what the person typed that led to the change, as
-  they typed it and in order, each prompt a quote (`>` before every line, a
-  blank line between two prompts). The change log shows them under the
-  change, behind "3 prompts". Include the answers that chose or approved
-  ("Yes, fix it", "option 1"); leave out what was about something else and
-  the words that only released it ("Push it").
+- Last, under `## Prompts`: **the whole thread** (2026-12-07), from the prompt
+  that started the work to the last one before the commit, as the person
+  typed it and in order, each prompt a quote (`>` before every line, a blank
+  line between two prompts). The change log shows them under the change,
+  behind "3 prompts".
+  - Start at the first prompt on the subject, not at the last refinement:
+    the first one says what was wanted and why. A change that refines an
+    earlier one from the same conversation repeats that one's prompts and
+    adds its own.
+  - Include what was typed along the way: a correction ("this is inside
+    admin"), a question, the answers that chose or approved ("Yes, fix it",
+    "option 1"), and what was chosen on a card Claude put up.
+  - Where a prompt answers something Claude said (a question, a choice of
+    ways, a finding), say that in one short line before it, starting
+    `Claude:` ("Claude: asked whether guests should be told"). One or two
+    sentences in plain words, not the reply itself.
+  - Leave out what was about something else, and the words that only
+    released it ("Push it", "Stage for tonight").
+  - **Read them from the session's record, not from memory.** A long
+    conversation is summarized to make room, and the summary keeps the
+    latest prompts and loses the first. `node admin/prompt-thread.mjs --from
+    "<a few words of the first prompt>"` prints the thread as it was typed;
+    once the entry is written, `node admin/prompt-thread.mjs --check
+    <the entry>` lists every prompt typed since its first that it lacks, and
+    the ones just before it. Each is added or left out on purpose.
 
 **The repository is public, and so are the prompts.** Before you write one
 down, take out, with a short note in square brackets in its place
@@ -53,6 +74,7 @@ down, take out, with a short note in square brackets in its place
   organization, team or event that takes part in it
 - email addresses, phone numbers, places, codes, links that let somebody in
 - what somebody else said or wrote, and anything pasted
+- the same in a `Claude:` line, which is public like the rest
 - health, family, money or other personal details, the typist's included
 
 Nothing else is tidied: the typos stay.

@@ -64,6 +64,9 @@ describe('the change log', () => {
         '>',
         '> Just auto scroll.',
         '',
+        'Claude: asked whether to follow your own messages too,',
+        'or only to make the arrow bigger.',
+        '',
         '> Yes, fix it',
         'A note that is no quote.',
         '> ![A picture](shots/typed.jpg) > and a quote mark inside',
@@ -75,6 +78,11 @@ describe('the change log', () => {
       'Yes, fix it',
       '![A picture](shots/typed.jpg) > and a quote mark inside',
     ]);
+    // The whole thread: what Claude answered in between is a turn of its own, and no prompt.
+    expect(entry?.thread.map((turn) => turn.by)).toEqual(['person', 'claude', 'person', 'person']);
+    expect(entry?.thread[1].text).toBe(
+      'asked whether to follow your own messages too,\nor only to make the arrow bigger.',
+    );
     expect(entry?.summary).not.toContain('scroll.\n');
     expect(entry?.summary).not.toContain('Yes, fix it');
     expect(entry).toMatchObject({
