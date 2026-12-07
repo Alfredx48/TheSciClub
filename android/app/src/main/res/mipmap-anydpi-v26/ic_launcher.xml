@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Navy, with the figure as a vector (drawable/ic_launcher_figure.xml). The
+<!-- Navy, with the gold ring and figure as a vector (drawable/ic_launcher_figure.xml). The
      monochrome layer is the figure for Android 13's themed icons. -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
     <background android:drawable="@color/ic_launcher_background" />
