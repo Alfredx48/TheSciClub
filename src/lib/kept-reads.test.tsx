@@ -127,9 +127,7 @@ describe('a kept tab shown again', () => {
     const tab = renderTab();
     await settle();
     // 17 on a show (Home's posts are one, `home_feed`, where the ranking and then
-    // the posts were two; 20261118260000; the events, those a member may only
-    // ask to join included, one, 20261203200000); before, 14 of them again on
-    // every switch.
+    // the posts were two; 20261118260000); before, 14 of them again on every switch.
     expect(db.requests).toHaveLength(17);
     expect(await tab.showAgain()).toBe(0);
   });

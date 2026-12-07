@@ -3,7 +3,6 @@ import { useId } from 'react';
 import { MemberChipsField } from '@/components/member-chips-field';
 import { SearchCombobox } from '@/components/search-combobox';
 import { useMyThreads } from '@/lib/chat/threads';
-import { opensToAsks } from '@/lib/event-audience';
 import type { MentionCandidate } from '@/lib/mentions';
 import { cn } from '@/lib/utils';
 import { useConnectableMembers } from '@/routes/peers/connect-fields';
@@ -37,8 +36,6 @@ export interface AudienceChoice {
   groups: string[];
   organizations: string[];
   people: MentionCandidate[];
-  /** Invite only or groups: other members see it and may ask to join (20261128200000). */
-  openToAsks: boolean;
 }
 
 export const CLUB_AUDIENCE: AudienceChoice = {
@@ -46,7 +43,6 @@ export const CLUB_AUDIENCE: AudienceChoice = {
   groups: [],
   organizations: [],
   people: [],
-  openToAsks: false,
 };
 
 /** An organization the event can be for; `open` when anyone may join it. */
@@ -227,9 +223,7 @@ export function AudienceField({
           label="Who is invited"
           hint={
             value.people.length === 0
-              ? value.openToAsks
-                ? 'Search for each person and tap to add them, or start with nobody and let them ask.'
-                : 'Search for each person and tap to add them.'
+              ? 'Search for each person and tap to add them.'
               : `${value.people.length} invited. Add as many as you like.`
           }
           members={members}
@@ -322,42 +316,13 @@ export function AudienceField({
           ) : null}
         </div>
       ) : null}
-      {/* BIAC's rowing needs experience first (the owner, 2026-11-28;
-          20261128200000): seen by every member, joined only on a yes. */}
-      {opensToAsks(value.audience) ? (
-        <label className="mt-3 flex cursor-pointer items-start gap-3 rounded-[14px] border border-line bg-paper px-3.5 py-3">
-          <input
-            type="checkbox"
-            checked={value.openToAsks}
-            onChange={(e) => {
-              onChange({ ...value, openToAsks: e.target.checked });
-            }}
-            className="mt-0.5 h-5 w-5 flex-none accent-[var(--color-action)]"
-          />
-          <span className="min-w-0">
-            <span className="block font-bold text-[0.9375rem] text-ink">
-              Others can ask to join
-            </span>
-            <span className="block text-[0.8125rem] text-ink2 leading-[1.4]">
-              Every member sees it, but not who’s going, and can ask. You approve each one
-              {value.audience === 'groups' ? ', and they join the event, not the group chat.' : '.'}
-            </span>
-          </span>
-        </label>
-      ) : null}
       {open.length > 0 ? (
         <p className={hintClassName}>
           Anyone can join {listed(open)}, so anyone who joins will see this. Turn on approval for
           joins on {open.length === 1 ? 'its page' : 'their pages'} to keep it private.
         </p>
       ) : null}
-      {isPrivate && value.openToAsks ? (
-        <p className={hintClassName}>
-          There is no link to share: members find it on Events, its organization’s page and the map.
-          Invite people outside the club from a list or a spreadsheet on the event: each gets their
-          own link.
-        </p>
-      ) : isPrivate ? (
+      {isPrivate ? (
         <p className={hintClassName}>
           Private: nobody else sees it, and there is no link to share. Invite people outside the
           club from a list or a spreadsheet on the event: each gets their own link. Narrowing it
@@ -381,8 +346,7 @@ export function audienceReady(choice: AudienceChoice): boolean {
     case 'organizations':
       return choice.organizations.length > 0;
     case 'people':
-      // Open to asks, it can start with nobody invited (20261128200000).
-      return choice.people.length > 0 || choice.openToAsks;
+      return choice.people.length > 0;
     default:
       return true;
   }
@@ -399,7 +363,6 @@ export function sameAudience(a: AudienceChoice, b: AudienceChoice): boolean {
         .map((p) => p.id)
         .sort()
         .join(),
-      opensToAsks(c.audience) && c.openToAsks,
     ].join('|');
   return key(a) === key(b);
 }

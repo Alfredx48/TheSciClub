@@ -1,5 +1,4 @@
 import { ExternalLink } from 'lucide-react';
-import { seenToAsk } from '@/lib/event-audience';
 import { markdownToPlain } from '@/lib/markdown';
 import { cn } from '@/lib/utils';
 import { CancelledChip } from '@/routes/events/cancelled-chip';
@@ -161,8 +160,6 @@ export function EventCard({
   const tile = dateTileParts(event.startTime, event.timezone);
   const going = status === 'going';
   const interested = status === 'interested';
-  // Open to asks (20261128200000): whether they may answer is the event's page's to say.
-  const askFirst = seenToAsk(event) && !going && !interested;
 
   // The host line: a club organization if it links to one, otherwise the name
   // the feed gave. The city used to sit here too, and the raw location on the
@@ -356,7 +353,7 @@ export function EventCard({
       </button>
 
       {/* A cancelled date takes no answers (20261127100000). */}
-      {event.cancelled || askFirst ? null : (
+      {event.cancelled ? null : (
         <>
           {/* Beside the card's button, not in it: it is a button of its own. */}
           <GoingCount

@@ -88,12 +88,6 @@ vi.mock('@/lib/event-audience', async (importOriginal) => ({
     }),
 }));
 vi.mock('@/routes/reviews/reviews-section', () => ({ ReviewsSection: () => null }));
-const askToJoinEvent = vi.fn(() => Promise.resolve({ ok: true as const, value: 'asked' as const }));
-vi.mock('@/lib/event-join-requests', () => ({
-  askToJoinEvent: () => askToJoinEvent(),
-  fetchMyJoinRequest: () => Promise.resolve(false),
-  fetchIsGuest: () => Promise.resolve(false),
-}));
 vi.mock('@/lib/organization-follows', () => ({
   useOrganizationFollows: () => ({
     following: new Set<string>(),
@@ -302,35 +296,14 @@ describe('EventDetailPage', () => {
     audience.changedBy = [];
   });
 
-  it('tells a member outside an invite-only event only that it is invite only, and lets them ask', async () => {
-    const user = userEvent.setup();
+  it('tells a member outside an invite-only event only that it is invite only', async () => {
     audience.hint = { audience: 'people', organization: null };
     renderDetail('private-dinner');
     expect(await screen.findByRole('heading', { name: 'Invite only' })).toBeInTheDocument();
-    // Asking is not an invite (20261127120000): it says only that it was asked.
-    await user.click(await screen.findByRole('button', { name: 'Ask to join' }));
-    expect(askToJoinEvent).toHaveBeenCalledOnce();
-    expect(
-      await screen.findByText(/If its organizer says yes, you’ll be invited/),
-    ).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Ask to join' })).toBeNull();
+    expect(screen.getByText(/Ask whoever shared it to invite you/)).toBeInTheDocument();
     // No way into its chat either.
     expect(screen.queryByRole('button', { name: /group chat/i })).toBeNull();
     audience.hint = null;
-  });
-
-  it('shows an event open to asks to a member who is not a guest, with Ask to join for Going', async () => {
-    askToJoinEvent.mockClear();
-    const user = userEvent.setup();
-    state.events = [
-      makeEvent({ id: 'rowing', audience: 'people', openToAsks: true, startTime: aheadByDays(5) }),
-    ];
-    renderDetail('rowing');
-    // Seen, but not answered (20261128200000).
-    await user.click(await screen.findByRole('button', { name: 'Ask to join' }));
-    expect(askToJoinEvent).toHaveBeenCalledOnce();
-    expect(screen.queryByRole('button', { name: /^Going/ })).toBeNull();
-    expect(screen.queryByRole('button', { name: /^Interested/ })).toBeNull();
   });
 
   // Every event, whoever in the club it is for (the owner, 2026-10-29).

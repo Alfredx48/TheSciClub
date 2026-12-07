@@ -53,7 +53,7 @@ import { memberType } from '@/types/domain';
 export const HAND_ADDED_TIMEZONE = 'America/Los_Angeles';
 
 const EVENT_COLUMNS =
-  'id, short_link, title, description, description_html, detail_summary, start_time, end_time, location, city, url, registration_url, event_format, organization_id, host_name, feed_id, series_id, photo_path, photo_alt, more_photos, timezone, all_day, state, audience, admin_override, feed_values, meeting_url, postal_code, cancelled_at, open_to_asks';
+  'id, short_link, title, description, description_html, detail_summary, start_time, end_time, location, city, url, registration_url, event_format, organization_id, host_name, feed_id, series_id, photo_path, photo_alt, more_photos, timezone, all_day, state, audience, admin_override, feed_values, meeting_url, postal_code, cancelled_at';
 
 /**
  * A list's columns: what a card, a filter and Home draw, without the
@@ -63,7 +63,7 @@ const EVENT_COLUMNS =
  * came back for the first lines on a card (the owner, 2026-10-31).
  */
 const LIST_COLUMNS =
-  'id, title, description, detail_summary, start_time, end_time, location, city, url, registration_url, event_format, organization_id, host_name, feed_id, series_id, photo_path, photo_alt, timezone, all_day, state, audience, cancelled_at, open_to_asks';
+  'id, title, description, detail_summary, start_time, end_time, location, city, url, registration_url, event_format, organization_id, host_name, feed_id, series_id, photo_path, photo_alt, timezone, all_day, state, audience, cancelled_at';
 
 /**
  * Each event's tags and tallies, embedded in the same read. They were two
@@ -126,8 +126,6 @@ interface EventRow {
   series_id: string | null;
   /** When it was cancelled (20261127100000). */
   cancelled_at?: string | null;
-  /** Others can ask to join (20261128200000). */
-  open_to_asks?: boolean | null;
   photo_path: string | null;
   photo_alt: string | null;
   more_photos?: EventPhoto[] | null;
@@ -253,7 +251,6 @@ export function toEvents(inputs: EventJoinInputs): ClubEvent[] {
       handAdded: row.feed_id === null,
       seriesId: row.series_id,
       cancelled: Boolean(row.cancelled_at),
-      openToAsks: row.open_to_asks === true,
       photoPath: row.photo_path,
       photoAlt: row.photo_alt,
       morePhotos: row.more_photos ?? [],
@@ -368,14 +365,7 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
           if (aborted()) return;
           cohosted = (links.data ?? []).map((link) => link.event_id);
         }
-        // visible_events() is events and the ones the reader may only ask to
-        // join, without their links, in one read (20261203200000). A database
-        // before it reads events, as before asking came.
-        const readFrom = (
-          source: 'visible_events' | 'events',
-          batch: string[] | null,
-          includeAccessDetails: boolean,
-        ) =>
+        const readRange = (batch: string[] | null, includeAccessDetails = Boolean(id)) =>
           readPages<EventRow>((first, last) => {
             // The row mapper accepts the optional detail fields.
             const columns = (
@@ -385,9 +375,8 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
                   ? EVENT_COLUMNS
                   : LIST_COLUMNS
             ) as typeof EVENT_COLUMNS;
-            let query = (
-              source === 'events' ? supabase.from('events') : supabase.rpc('visible_events')
-            )
+            let query = supabase
+              .from('events')
               .select(`${columns}, ${EMBEDDED}`)
               .order('start_time')
               .order('id');
@@ -401,18 +390,8 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
                   : query.eq('organization_id', organizationId);
             }
             if (batch) query = query.in('id', batch);
-            // An rpc's rows are typed as one or many; these are many.
-            return query.range(first, last).abortSignal(signal) as PromiseLike<{
-              data: EventRow[] | null;
-              error: Failure | null;
-            }>;
+            return query.range(first, last).abortSignal(signal);
           });
-        const readRange = async (batch: string[] | null, includeAccessDetails = Boolean(id)) => {
-          const seen = await readFrom('visible_events', batch, includeAccessDetails);
-          return seen.error?.code === 'PGRST202'
-            ? readFrom('events', batch, includeAccessDetails)
-            : seen;
-        };
         let events = only
           ? await readInBatches<EventRow>(only, readRange).then((result) => ({
               error: result.error,
@@ -745,17 +724,14 @@ export async function saveEvent(
 export async function fetchSeriesStarts(seriesId: string): Promise<string[]> {
   try {
     const since = new Date(Date.now() - 35 * 86_400_000).toISOString();
-    // Dates the reader may only ask to join included (20261203200000).
-    const read = (source: 'visible_events' | 'events') =>
-      (source === 'events' ? getSupabase().from('events') : getSupabase().rpc('visible_events'))
-        .select('start_time')
-        .eq('series_id', seriesId)
-        .gte('start_time', since)
-        .order('start_time')
-        .limit(30) as PromiseLike<{ data: { start_time: string }[] | null; error: Failure | null }>;
-    let result = await read('visible_events');
-    if (result.error?.code === 'PGRST202') result = await read('events');
-    return result.error ? [] : (result.data ?? []).map((row) => row.start_time);
+    const { data, error } = (await getSupabase()
+      .from('events')
+      .select('start_time')
+      .eq('series_id', seriesId)
+      .gte('start_time', since)
+      .order('start_time')
+      .limit(30)) as { data: { start_time: string }[] | null; error: Failure | null };
+    return error ? [] : (data ?? []).map((row) => row.start_time);
   } catch {
     return [];
   }

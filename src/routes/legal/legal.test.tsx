@@ -65,36 +65,34 @@ describe('the Privacy Policy', () => {
     expect(notes[2]).toMatch(/Added: text messages, only if you say yes/);
     // 2026-11-28: share links say who shared them.
     expect(notes[3]).toMatch(/Added: a link you copy or share from the club/);
-    // 2026-11-27: asking to join an invite-only event.
-    expect(notes[4]).toMatch(/Added: a member can ask to join an invite-only event/);
     // 2026-11-16: verified professionals are now staff, of an organization.
-    expect(notes[5]).toMatch(/Changed: verified professionals are now called staff/);
+    expect(notes[4]).toMatch(/Changed: verified professionals are now called staff/);
     // 2026-11-14: organization events open by link, invite lists, and invite emails tracked.
-    expect(notes[6]).toMatch(/Changed: an event for the members of chosen organizations can again/);
-    expect(notes[6]).toMatch(/Added: administrators and event organizers can invite a list/);
-    expect(notes[6]).toMatch(/Added: an invite email carries a tiny picture/);
-    expect(notes[7]).toMatch(
+    expect(notes[5]).toMatch(/Changed: an event for the members of chosen organizations can again/);
+    expect(notes[5]).toMatch(/Added: administrators and event organizers can invite a list/);
+    expect(notes[5]).toMatch(/Added: an invite email carries a tiny picture/);
+    expect(notes[6]).toMatch(
       /Added: a member who joined as a relative or spouse and another member can link/,
     );
-    expect(notes[7]).toMatch(/Changed: Cloudflare now counts visits to every page of the website/);
-    expect(notes[7]).toMatch(/Added: everyone invited to an invite-only event sees who else/);
-    expect(notes[8]).toMatch(
+    expect(notes[6]).toMatch(/Changed: Cloudflare now counts visits to every page of the website/);
+    expect(notes[6]).toMatch(/Added: everyone invited to an invite-only event sees who else/);
+    expect(notes[7]).toMatch(
       /Changed: an org admin or a verified professional can connect two or more/,
     );
-    expect(notes[8]).toMatch(/Added: an event can be private/);
-    expect(notes[8]).toMatch(/Added: Cloudflare counts visits to the website’s public pages/);
-    expect(notes[9]).toMatch(/Changed: a notification of a group message now names the group/);
-    expect(notes[9]).toMatch(/Changed: a busy conversation notifies you at most once every two/);
-    expect(notes[10]).toMatch(/Added: the app measures how long it takes to load/);
-    expect(notes[10]).toMatch(/Added: an event’s organizers can invite somebody who registered/);
-    expect(notes[10]).toMatch(/Changed: trusted partners are now called verified professionals/);
-    expect(notes[11]).toMatch(/Added: you can measure distances in Filters from another city/);
-    expect(notes[12]).toMatch(/Added: once a day, on each way you use the club/);
-    expect(notes[13]).toMatch(/Changed: an org admin or a trusted partner can connect two members/);
-    expect(notes[14]).toMatch(/Changed: Join replaces Follow/);
-    expect(notes[15]).toMatch(/Added: when you agreed/);
-    expect(notes[16]).toMatch(/Added: address suggestions/);
-    expect(notes[17]).toMatch(/Added: the map/);
+    expect(notes[7]).toMatch(/Added: an event can be private/);
+    expect(notes[7]).toMatch(/Added: Cloudflare counts visits to the website’s public pages/);
+    expect(notes[8]).toMatch(/Changed: a notification of a group message now names the group/);
+    expect(notes[8]).toMatch(/Changed: a busy conversation notifies you at most once every two/);
+    expect(notes[9]).toMatch(/Added: the app measures how long it takes to load/);
+    expect(notes[9]).toMatch(/Added: an event’s organizers can invite somebody who registered/);
+    expect(notes[9]).toMatch(/Changed: trusted partners are now called verified professionals/);
+    expect(notes[10]).toMatch(/Added: you can measure distances in Filters from another city/);
+    expect(notes[11]).toMatch(/Added: once a day, on each way you use the club/);
+    expect(notes[12]).toMatch(/Changed: an org admin or a trusted partner can connect two members/);
+    expect(notes[13]).toMatch(/Changed: Join replaces Follow/);
+    expect(notes[14]).toMatch(/Added: when you agreed/);
+    expect(notes[15]).toMatch(/Added: address suggestions/);
+    expect(notes[16]).toMatch(/Added: the map/);
     for (const note of notes) expect(note).not.toMatch(/Able Bodied/);
     expect(notes.join(' ')).toMatch(/Removed: signing in by text message/);
   });

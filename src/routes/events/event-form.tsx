@@ -203,7 +203,6 @@ export default function EventFormPage() {
       // A new event has a public page unless its organizer says otherwise
       // (the owner, 2026-10-22).
       initialAudience={existing?.audience ?? 'club'}
-      initialOpenToAsks={existing?.openToAsks === true}
       initialDays={existing?.days ?? NO_DAYS}
       initialFailure={coverFailureFrom(location.state)}
       imported={
@@ -307,7 +306,6 @@ function EventForm({
   initialCover,
   initialMore,
   initialAudience,
-  initialOpenToAsks,
   initialDays,
   initialFailure,
   imported,
@@ -337,8 +335,6 @@ function EventForm({
   initialMore: EventPhoto[];
   /** Who can see it before anything is changed (20261022180000). */
   initialAudience: EventAudience;
-  /** Others can ask to join (20261128200000). */
-  initialOpenToAsks: boolean;
   /** Its days' own hours as saved (20261128220000); none runs straight through. */
   initialDays: readonly EventDay[];
   /** A picture that did not go up when the event was saved, said on arrival. */
@@ -378,7 +374,6 @@ function EventForm({
     groups: [],
     organizations: initialAudience === 'followers' && initial.host ? [initial.host] : [],
     people: [],
-    openToAsks: initialOpenToAsks,
   };
   const {
     value: { fields: draft, audience, stateChosen },
@@ -413,7 +408,6 @@ function EventForm({
             ? [initial.host]
             : read.organizations.map((o) => o.id),
         people: (read.invitees ?? []).map((m) => ({ ...m, photoAlt: null })),
-        openToAsks: initialOpenToAsks,
       };
       setInitialChoice(loaded);
       setForm((current) => ({ ...current, audience: loaded }));
@@ -421,7 +415,7 @@ function EventForm({
     return () => {
       cancelled = true;
     };
-  }, [eventId, initialAudience, initialOpenToAsks, initial.host, setForm]);
+  }, [eventId, initialAudience, initial.host, setForm]);
   const [saving, setSaving] = useState(false);
   const [failure, setFailure] = useState<string | null>(initialFailure);
   const isNew = eventId === null;
@@ -611,7 +605,6 @@ function EventForm({
           groups: chosenAudience.groups,
           organizations: chosenAudience.organizations,
           people: chosenAudience.people.map((p) => p.id),
-          openToAsks: chosenAudience.openToAsks,
         });
         if (!saved.ok) {
           void navigate(`/events/${result.id}/edit`, {

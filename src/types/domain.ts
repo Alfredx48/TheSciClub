@@ -819,8 +819,6 @@ export interface ClubEvent {
   seriesId: string | null;
   /** Cancelled by its organizer (20261127100000): still listed, marked, and takes no answers. */
   cancelled?: boolean;
-  /** Invite only or for groups, and other members may see it and ask to join (20261128200000). */
-  openToAsks?: boolean;
   /** A multi-day event's own hours for each day, in order; absent when it runs straight through (20261128220000). */
   days?: EventDay[];
   /** Null means the ingest job could not tell, which is not the same as in person. */

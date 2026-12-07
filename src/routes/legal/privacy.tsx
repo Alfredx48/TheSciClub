@@ -89,20 +89,6 @@ export default function PrivacyPage() {
             which members joined or came back through it. The code lets nobody in (see What
             administrators can see).
           </li>
-          <li>
-            <b>Added:</b> an organizer can let every member see an invite-only event, or one for
-            chosen group chats, and ask to join it. Members then see its details, never who is
-            invited or going (see Event hosts).
-          </li>
-        </List>
-      </Note>
-      <Note title="What changed on November 27, 2026">
-        <List>
-          <li>
-            <b>Added:</b> a member can ask to join an invite-only event they open. Its organizers
-            see their name and photograph, and approve or decline; only an approval is told to them
-            (see Event hosts).
-          </li>
         </List>
       </Note>
       <Note title="What changed on November 16, 2026">
@@ -903,24 +889,14 @@ export default function PrivacyPage() {
           adds them to its guest list as going, as below. Everyone invited to an invite-only event
           sees who else is invited, by name and photograph, and who organized it: who added it, and
           anyone who changed it or invited people, except members hidden from Peers or blocked
-          either way. A member who opens an invite-only event they are not invited to can ask to
-          join it. Its organizers then see that member’s name and photograph, and either approve,
-          which invites them and tells them, or decline, which nobody is told about. Blocked either
-          way, an organizer is not told.{' '}
-          {/* Others can ask to join, 2026-11-28 (20261128200000). */}
-          An organizer can also let other members see an invite-only event, or one for chosen group
-          chats, and ask to join it: every member then sees its title, time, place, description and
-          photographs in the club, but not who is invited, going or in its chat, and asking works as
-          above. Approving invites them to the event, never into a group chat. A member its
-          organizer blocked does not see it, and signed out nobody does. It shows the event's
-          details only, never who is going or how many. Adding yourself to the club’s list there
-          shares your name, email address and phone number, if you give it, with the club’s
-          administrators and anybody in the club who manages that event, for that event only. It
-          does not register you with the host. The guest list also says whether the address belongs
-          to a member, or to somebody joining. The page then says what comes next for that address:
-          sign in if it is a member’s, create your account if it has an invitation, or ask for one.
-          If you then sign in or join with that address, it becomes your Going or Interested, and
-          the paragraph above applies.
+          either way. It shows the event's details only, never who is going or how many. Adding
+          yourself to the club’s list there shares your name, email address and phone number, if you
+          give it, with the club’s administrators and anybody in the club who manages that event,
+          for that event only. It does not register you with the host. The guest list also says
+          whether the address belongs to a member, or to somebody joining. The page then says what
+          comes next for that address: sign in if it is a member’s, create your account if it has an
+          invitation, or ask for one. If you then sign in or join with that address, it becomes your
+          Going or Interested, and the paragraph above applies.
         </P>
       </Section>
 
