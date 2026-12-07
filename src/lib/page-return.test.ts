@@ -1,5 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  appResumed,
   FOCUS_RETURN_MS,
   holdReturn,
   onPageReturn,
@@ -108,5 +109,10 @@ describe('the end of a return', () => {
     } finally {
       visibility.mockRestore();
     }
+
+    // The native app's resume counts even when its web view sends only a focus.
+    vi.advanceTimersByTime(2_000);
+    appResumed();
+    expect(returned).toHaveBeenCalledTimes(3);
   });
 });
