@@ -129,6 +129,9 @@ export function useThreadReadReceipts(threadId: string | undefined) {
       void reload();
     },
     onRow,
+    // Read receipts, not messages: the screen has just read the roster. Live
+    // row updates, reconnects and page returns still keep it current.
+    onFirstSubscribe: () => undefined,
   });
   return reads;
 }
