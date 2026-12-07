@@ -13,6 +13,7 @@ same commit as the change: `entries/<date>-<a-few-words>.md`.
 title: Chat scrolls to the message you just sent
 surface: Chat
 type: fix
+ux: yes
 ---
 Sending a message scrolls the conversation down to it, and it stays at the bottom when the keyboard opens.
 Before, your own message was announced by New messages ↓ and you had to tap it.
@@ -38,8 +39,25 @@ Claude: found that the list only followed messages from other people, and asked 
 - `for`: only for an entry written after its change was pushed (`tests` is
   never rewritten): that change's commit first line, whole. Left out, the
   entry belongs to the commit it came in.
+- `ux: yes` (2026-12-07): for a UX change, one where a screen looks or works
+  differently for whoever uses it. The change log's **UX changes** filter
+  shows these, and marks one that has no screenshots yet.
 - Then two lines: what changed, and how it was before.
-- Screenshots only when something looks different: before and after.
+- Screenshots for every UX change, before and after, of **every screen that
+  changed**, not only the main one:
+  - Label them `Before: <the screen>` and `After: <the screen>`, the screen
+    in the same words both times and the two next to each other
+    (`![Before: Share, keyboard up](shots/…)`). The change log pairs them by
+    those words, a pair under each screen's name, all in one row that scrolls
+    sideways and opens large the same way. `Before` and `After` alone are
+    enough for a change to one screen. A screen that is new has only an
+    `After: …`.
+  - A screen with a field that brings up the keyboard is shown both ways:
+    `…, keyboard down` and `…, keyboard up`, before and after. Take those on
+    a phone or a phone simulator, where the keyboard really comes up; a
+    computer's browser has none, and the keyboard is where these screens
+    break.
+  - JPEG, at most 200 KB each, in `shots/`. Made-up people only (below).
 - Last, under `## Prompts`: **the whole thread** (2026-12-07), from the prompt
   that started the work to the last one before the commit, as the person
   typed it and in order, each prompt a quote (`>` before every line, a blank

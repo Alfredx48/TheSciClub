@@ -211,6 +211,7 @@ function change(commit, branch) {
             ...(entry.type ? { type: entry.type } : {}),
             summary: entry.summary,
             shots: entry.shots,
+            ...(entry.ux ? { ux: true } : {}),
           },
         }
       : {}),

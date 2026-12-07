@@ -6,6 +6,7 @@ import {
   matchesFilter,
   notYet,
   type Release,
+  shotSide,
   sinceOf,
 } from './change-log';
 
@@ -48,6 +49,19 @@ describe('the change log’s search and filters', () => {
     expect(matchesFilter(large, { ...any, words: 'organizer home' })).toBe(true);
     expect(matchesFilter(large, { ...any, words: 'calendar scrolls' })).toBe(false);
     expect(matchesFilter(large, { words: 'cancel', sizes: [2], by: 'Wojtek' })).toBe(false);
+
+    // UX changes (the owner, 2026-12-07): an entry marked so, or one with screenshots. A change
+    // with no entry is not one.
+    const shot = { label: 'Before: Chat, keyboard up', file: 'a.jpg' };
+    const marked = change({ entry: { title: 'T', summary: '', shots: [], ux: true } });
+    const pictured = change({ entry: { title: 'T', summary: '', shots: [shot] } });
+    expect(
+      [small, large, marked, pictured].filter((c) => matchesFilter(c, { ...any, ux: true })),
+    ).toEqual([marked, pictured]);
+    // Its pictures pair up by the screen they name; "After joining" names no side.
+    expect(shotSide(shot.label)).toEqual({ side: 'Before', screen: 'Chat, keyboard up' });
+    expect(shotSide('After')).toEqual({ side: 'After', screen: '' });
+    expect(shotSide('After joining').side).toBeNull();
   });
 });
 

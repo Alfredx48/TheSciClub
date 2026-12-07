@@ -155,8 +155,15 @@ week in seven lines. Most of it is read from git; what git cannot say is in
   details, codes, anything pasted or said by somebody else, and personal
   details, each with a short note in square brackets in its place. Leave out
   prompts about something else and the words that only released it.
-- When it looks different, add before and after screenshots to
-  `admin/changes/shots/` (JPEG, at most 200 KB each). **The repository is
+- **A UX change (2026-12-07)**, one where a screen looks or works
+  differently: its entry says `ux: yes` and has before and after screenshots
+  of every screen that changed, not only the main one, in
+  `admin/changes/shots/` (JPEG, at most 200 KB each), labelled
+  `Before: <the screen>` and `After: <the screen>`. A screen with a field
+  that brings up the keyboard is taken twice each time, keyboard down and
+  keyboard up, on a phone or a phone simulator. The change log shows a
+  change's screenshots in one row to scroll through, each before beside its
+  after, and its UX changes filter lists these changes. **The repository is
   public**: take them on the test site or a scratch page with made-up
   people, never with a real member's name, face, words or place.
 - Before a release, open On tests: a change marked "No entry" gets one

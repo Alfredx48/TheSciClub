@@ -247,6 +247,9 @@ export function parseEntry(text) {
     surface: SURFACES.find((s) => s.toLowerCase() === named?.toLowerCase()) ?? null,
     summary: body.replace(/\s+/g, ' ').trim(),
     shots,
+    // A UX change (the owner, 2026-12-07): something looks or works differently. Said by the
+    // entry, so a change that should have screenshots and has none can be seen to lack them.
+    ux: /^(yes|true)$/i.test(field('ux') ?? ''),
     prompts: parsePrompts(below),
     // With what Claude answered in between, where the entry says: the whole thread, in order.
     thread: parseThread(below),

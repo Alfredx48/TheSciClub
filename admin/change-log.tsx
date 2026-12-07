@@ -1,4 +1,4 @@
-import { Share2 } from 'lucide-react';
+import { Images, Share2 } from 'lucide-react';
 import {
   type CSSProperties,
   createContext,
@@ -69,7 +69,14 @@ export interface Change {
   at: string;
   title: string;
   surface: string;
-  entry?: { title: string; type?: 'new' | 'improved' | 'fix'; summary: string; shots: Shot[] };
+  entry?: {
+    title: string;
+    type?: 'new' | 'improved' | 'fix';
+    summary: string;
+    shots: Shot[];
+    /** Its entry says it changes how something looks or works (`ux: yes`). */
+    ux?: boolean;
+  };
   /** What the person typed that led to it, in order. From its entry, or the past's list. */
   prompts?: string[];
   /**
@@ -791,12 +798,23 @@ export interface Filter {
   sizes: readonly Level[];
   /** Who made it, as the change log names them; null is anybody. */
   by: string | null;
+  /** Only the UX changes (isUx). */
+  ux?: boolean;
 }
 
-const NO_FILTER: Filter = { words: '', sizes: [], by: null };
+const NO_FILTER: Filter = { words: '', sizes: [], by: null, ux: false };
 
 const filtering = (filter: Filter) =>
-  filter.words.trim() !== '' || filter.sizes.length > 0 || filter.by !== null;
+  filter.words.trim() !== '' || filter.sizes.length > 0 || filter.by !== null || !!filter.ux;
+
+/**
+ * A UX change (the owner, 2026-12-07: "a filter up top to select changes that have UX
+ * changes"): one whose entry says so, or shows it with screenshots, as every entry with
+ * something to look at did before entries said.
+ */
+export function isUx(change: Change): boolean {
+  return !!change.entry && (change.entry.ux === true || change.entry.shots.length > 0);
+}
 
 /** Everything of a change a search reads, in small letters; worked out once for each. */
 const searchable = new WeakMap<Change, string>();
@@ -830,6 +848,7 @@ function wordsOf(change: Change): string {
  */
 export function matchesFilter(change: Change, filter: Filter): boolean {
   if (filter.by !== null && change.by !== filter.by) return false;
+  if (filter.ux && !isUx(change)) return false;
   if (filter.sizes.length > 0) {
     if (!change.size || !filter.sizes.includes(sizeLevel(change.size))) return false;
   }
@@ -876,6 +895,18 @@ function FilterBar({
         />
       </label>
       <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
+        {/* Only the changes that look or work differently, each with its screenshots. */}
+        <button
+          type="button"
+          aria-pressed={!!filter.ux}
+          onClick={() => {
+            onChange({ ...filter, ux: !filter.ux });
+          }}
+          className={chip(!!filter.ux)}
+        >
+          <Images className="h-4 w-4" aria-hidden="true" />
+          UX changes
+        </button>
         <fieldset className="flex flex-wrap items-center gap-1 md:gap-1.5">
           {/* On a phone the four fit on one line without the word: the dots and names say it. */}
           <legend className="sr-only font-semibold text-[0.75rem] text-grey md:not-sr-only md:float-left md:mr-2">
@@ -1379,6 +1410,11 @@ function ChangeBody({
       ) : null}
       {change.entry && change.entry.shots.length > 0 ? (
         <Shots title={change.entry.title} list={change.entry.shots} from={shots} />
+      ) : change.entry?.ux ? (
+        // The rule asks for every screen that changed, before and after: this one has none yet.
+        <p className="mt-1 font-semibold text-[0.75rem] text-destructive">
+          A UX change with no screenshots yet
+        </p>
       ) : null}
       <p className="mt-0.5 text-[0.6875rem] text-grey">
         {change.surface} · {author ? `${change.by} · ` : ''}
@@ -1464,8 +1500,25 @@ function ShareChange({ change }: { change: Change }) {
 }
 
 /**
- * A change's screenshots, small. A tap opens them over the page, to step through and close
- * (the owner, 2026-12-01: a new tab left a phone with no way back).
+ * Which side of a change a screenshot is, and of what screen, from its label: an entry writes
+ * "Before: Chat, keyboard up" and "After: Chat, keyboard up" (admin/changes/README.md). One
+ * that says neither is a picture on its own, and its label is all there is.
+ */
+export function shotSide(label: string): { side: 'Before' | 'After' | null; screen: string } {
+  // "After joining" is a picture's own name, not a side: a side ends there or at a colon or comma.
+  const match = /^(before|after)(?:\s*[:,]\s*(.*))?$/i.exec(label.trim());
+  if (!match) return { side: null, screen: label.trim() };
+  return {
+    side: match[1]?.toLowerCase() === 'before' ? 'Before' : 'After',
+    screen: (match[2] ?? '').trim(),
+  };
+}
+
+/**
+ * A change's screenshots (the owner, 2026-12-07: "all the screens that change ... scroll the
+ * before and after in one scrollable gallery"): one row that scrolls sideways, each screen's
+ * before and after next to each other under the screen's name. Opening one opens them all, in
+ * the same order, to scroll through large (ShotViewer).
  */
 export function Shots({ title, list, from }: { title: string; list: Shot[]; from: string }) {
   const [open, setOpen] = useState<number | null>(null);
@@ -1473,29 +1526,55 @@ export function Shots({ title, list, from }: { title: string; list: Shot[]; from
   const shown = open === null ? null : list[open];
   const name = (shot: Shot, index: number) =>
     `${shot.label || `Screenshot ${index + 1}`}${list.length > 1 ? ` · ${index + 1} of ${list.length}` : ''}`;
+  // A screen's pictures stand together: those next to each other that name the same screen.
+  const screens: { screen: string; shots: { shot: Shot; index: number; side: string | null }[] }[] =
+    [];
+  list.forEach((shot, index) => {
+    const { side, screen } = shotSide(shot.label);
+    const last = screens.at(-1);
+    const one = { shot, index, side };
+    if (side && last?.shots.every((other) => other.side) && last.screen === screen) {
+      last.shots.push(one);
+    } else screens.push({ screen: side ? screen : '', shots: [one] });
+  });
   return (
     <>
-      <div className="mt-2 flex flex-wrap gap-3">
-        {list.map((shot, index) => (
-          <figure key={shot.file} className="m-0">
-            <button
-              type="button"
-              aria-label={`Open ${name(shot, index)}: ${title}`}
-              className="block cursor-zoom-in rounded-[10px]"
-              onClick={(event) => {
-                opener.current = event.currentTarget;
-                setOpen(index);
-              }}
-            >
-              <img
-                src={`${from}${shot.file}`}
-                alt=""
-                loading="lazy"
-                className="max-h-[220px] max-w-full rounded-[10px] border border-line"
-              />
-            </button>
-            {shot.label ? (
-              <figcaption className="mt-1 text-[0.6875rem] text-grey">{shot.label}</figcaption>
+      {/* One row, scrolled sideways; a keyboard reaches each picture's button, which scrolls it in. */}
+      <div className="mt-2 flex gap-4 overflow-x-auto pb-1.5">
+        {screens.map((group) => (
+          <figure key={group.shots[0]?.shot.file} className="m-0 flex-none">
+            <div className="flex gap-1.5">
+              {group.shots.map(({ shot, index, side }) => (
+                <div key={shot.file}>
+                  <button
+                    type="button"
+                    aria-label={`Open ${name(shot, index)}: ${title}`}
+                    className="block cursor-zoom-in rounded-[10px]"
+                    onClick={(event) => {
+                      opener.current = event.currentTarget;
+                      setOpen(index);
+                    }}
+                  >
+                    <img
+                      src={`${from}${shot.file}`}
+                      alt=""
+                      loading="lazy"
+                      className="h-auto max-h-[220px] w-auto max-w-[min(320px,78vw)] rounded-[10px] border border-line"
+                    />
+                  </button>
+                  {/* Which of the two it is; or, on its own, what it shows. */}
+                  {side || shot.label ? (
+                    <p className="mt-1 max-w-[min(320px,78vw)] text-[0.6875rem] text-grey">
+                      {side ?? shot.label}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+            {group.screen ? (
+              <figcaption className="mt-0.5 max-w-[min(640px,78vw)] font-semibold text-[0.6875rem] text-ink2">
+                {group.screen}
+              </figcaption>
             ) : null}
           </figure>
         ))}
@@ -1505,9 +1584,21 @@ export function Shots({ title, list, from }: { title: string; list: Shot[]; from
           url={`${from}${shown.file}`}
           label={`${name(shown, open)}: ${title}`}
           title={`Screenshots: ${title}`}
-          caption={name(shown, open)}
+          // The count first: a phone cuts a long title short.
+          caption={list.length > 1 ? `${list.length} screenshots · ${title}` : name(shown, open)}
           index={open}
           count={list.length}
+          gallery={
+            list.length > 1
+              ? list.map((shot, index) => ({
+                  url: `${from}${shot.file}`,
+                  label: `${name(shot, index)}: ${title}`,
+                  // Its place in the row too: scrolled, the first is out of sight.
+                  caption: name(shot, index),
+                  starts: index > 0 && screens.some((group) => group.shots[0]?.index === index),
+                }))
+              : undefined
+          }
           onStep={setOpen}
           onClose={() => {
             setOpen(null);
