@@ -264,6 +264,11 @@ export interface RoomTopicsState {
   loading: boolean;
   error: string | null;
   reload: () => void;
+  /**
+   * Checks the room's topic list once after the opening read lands, updating it
+   * and returning true only if something arrived or changed in the gap.
+   */
+  catchUp: () => Promise<boolean>;
   /** More topics than are shown. */
   hasMore: boolean;
   /** Reading the next page. */
@@ -279,28 +284,25 @@ export function useRoomTopics(roomId: string | undefined, ranked = false): RoomT
   const [hasMore, setHasMore] = useState(false);
   const [loadingMore, setLoadingMore] = useState(false);
   const inFlight = useRef<AbortController | null>(null);
+  const catchUpFlight = useRef<AbortController | null>(null);
+  const shown = useRef<ChatTopic[]>([]);
+  const running = useRef<Promise<void>>(Promise.resolve());
+  const generation = useRef(0);
   // How many the list holds; a reload reads that many again.
   const want = useRef(TOPIC_PAGE);
 
-  const load = useCallback(async () => {
-    if (!roomId) {
-      setTopics([]);
-      setLoading(false);
-      return;
-    }
-    inFlight.current?.abort();
-    const controller = new AbortController();
-    inFlight.current = controller;
-    const aborted = () => controller.signal.aborted;
-    const supabase = getSupabase();
-
-    try {
+  const fetchList = useCallback(
+    async (
+      signal: AbortSignal,
+    ): Promise<{ rows: TopicRow[]; more: boolean; error: Failure | null }> => {
+      if (!roomId) return { rows: [], more: false, error: null };
+      const supabase = getSupabase();
       let read = ranked
         ? await readRankedPages(
             (size, skip) =>
               supabase
                 .rpc('chat_topics_ranked', { room: roomId, max_rows: size, skip })
-                .abortSignal(controller.signal) as PromiseLike<Result<TopicRow[]>>,
+                .abortSignal(signal) as PromiseLike<Result<TopicRow[]>>,
             want.current,
           )
         : null;
@@ -315,58 +317,117 @@ export function useRoomTopics(roomId: string | undefined, ranked = false): RoomT
                 before_at: before?.at ?? null,
                 before_id: before?.id ?? null,
               })
-              .abortSignal(controller.signal) as PromiseLike<Result<TopicRow[]>>,
+              .abortSignal(signal) as PromiseLike<Result<TopicRow[]>>,
           want.current,
         );
       // A database before 20261104212000: the whole list, as before.
       if (missingFunction(read.error)) {
         const all = (await supabase
           .rpc('chat_topics_for', { room: roomId })
-          .abortSignal(controller.signal)) as Result<TopicRow[]>;
+          .abortSignal(signal)) as Result<TopicRow[]>;
         read = { rows: all.data ?? [], more: false, error: all.error };
       }
+      return read;
+    },
+    [roomId, ranked],
+  );
+
+  const load = useCallback(async () => {
+    if (!roomId) {
+      shown.current = [];
+      setTopics([]);
+      setLoading(false);
+      return;
+    }
+    inFlight.current?.abort();
+    const controller = new AbortController();
+    inFlight.current = controller;
+    const aborted = () => controller.signal.aborted;
+
+    try {
+      const read = await fetchList(controller.signal);
       if (aborted()) return;
       setLoadingMore(false);
       if (read.error) {
+        shown.current = [];
         setTopics([]);
         setHasMore(false);
         setError(describeError(read.error, 'Could not load the posts.'));
         setLoading(false);
         return;
       }
-      setTopics(read.rows.map(toTopic));
+      const next = read.rows.map(toTopic);
+      shown.current = next;
+      setTopics(next);
       setHasMore(read.more);
       setError(null);
       setLoading(false);
     } catch (e) {
       if (aborted()) return;
+      shown.current = [];
       setTopics([]);
       setHasMore(false);
       setLoadingMore(false);
       setError(describeThrown(e, 'Could not load the posts.'));
       setLoading(false);
     }
-  }, [roomId, ranked]);
+  }, [roomId, fetchList]);
 
   useEffect(() => {
     want.current = TOPIC_PAGE;
-    void load();
+    generation.current += 1;
+    running.current = load();
     return () => {
+      generation.current += 1;
       inFlight.current?.abort();
+      catchUpFlight.current?.abort();
     };
   }, [load]);
 
   const reload = useCallback(() => {
-    void load();
+    running.current = load();
   }, [load]);
+
+  // The room's opening read was a moment before Realtime connected: read the
+  // topic list alone to cover that gap, and tell the caller to re-read stats,
+  // opening posts and likes only when something changed (like useTopicPosts).
+  const catchUp = useCallback(async (): Promise<boolean> => {
+    const mine = generation.current;
+    await running.current;
+    if (!roomId || mine !== generation.current) return false;
+    catchUpFlight.current?.abort();
+    const controller = new AbortController();
+    catchUpFlight.current = controller;
+    try {
+      const read = await fetchList(controller.signal);
+      if (controller.signal.aborted || mine !== generation.current) return false;
+      if (read.error) {
+        running.current = load();
+        await running.current;
+        return true;
+      }
+      const next = read.rows.map(toTopic);
+      if (JSON.stringify(next) === JSON.stringify(shown.current)) return false;
+      shown.current = next;
+      setTopics(next);
+      setHasMore(read.more);
+      setError(null);
+      return true;
+    } catch {
+      if (controller.signal.aborted || mine !== generation.current) return false;
+      running.current = load();
+      await running.current;
+      return true;
+    }
+  }, [roomId, fetchList, load]);
 
   const showMore = useCallback(() => {
     want.current += TOPIC_PAGE;
     setLoadingMore(true);
-    void load();
+    running.current = load();
   }, [load]);
 
-  return { topics, loading, error, reload, hasMore, loadingMore, showMore };
+  return { topics, loading, error, reload, catchUp, hasMore, loadingMore, showMore };
 }
 
 /** One topic's row (20261104212000), or the room's list on an older database. */

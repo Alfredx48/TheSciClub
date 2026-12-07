@@ -55,8 +55,6 @@ import { ShareRoomButton } from '@/routes/events/share-event';
  * product stops looking like one product.
  */
 
-const nothing = () => undefined;
-
 const SORT_LABELS: Record<RoomSort, string> = {
   top: 'Top',
   activity: 'Activity',
@@ -95,6 +93,7 @@ export default function RoomPage() {
     loading: topicsLoading,
     error,
     reload,
+    catchUp,
     hasMore,
     loadingMore,
     showMore,
@@ -113,6 +112,11 @@ export default function RoomPage() {
   // the chat_posts trigger moves last_post_at and reply_count on the topic row.
   // One subscription rather than a second on chat_posts, which cannot be
   // filtered by room anyway. At most once per 1.5 s, the last change kept.
+  const reloadRest = useCoalesced(() => {
+    reloadStats();
+    likes.reload();
+    reloadOpeners();
+  });
   const reloadAll = useCoalesced(() => {
     reload();
     reloadStats();
@@ -123,8 +127,13 @@ export default function RoomPage() {
     table: 'chat_topics',
     filter: roomId ? `room_id=eq.${roomId}` : undefined,
     onChange: reloadAll,
-    // Opening just read the room's topics, stats, openers and likes; reconnects still catch up.
-    onFirstSubscribe: nothing,
+    // A topic or reply in the moment before the connection opened: check the
+    // topic list alone, and re-read stats, opening posts and likes only if it moved.
+    onFirstSubscribe: () => {
+      void catchUp().then((changed) => {
+        if (changed) reloadRest();
+      });
+    },
     enabled: Boolean(roomId),
   });
 
