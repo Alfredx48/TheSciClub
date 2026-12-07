@@ -52,12 +52,16 @@ const db = vi.hoisted(() => ({
   /** Shared posts' cards by message, and the messages the read answered for. */
   cards: new Map<string, SharedPost>(),
   answered: new Set<string>(),
+  sharedCalls: [] as { ids: string[]; again: unknown }[],
 }));
 
 // A read under the reader's token; its own test is shared-posts.test.ts.
 vi.mock('@/lib/chat/shared-posts', async (importOriginal) => ({
   ...(await importOriginal<typeof SharedPosts>()),
-  useSharedPosts: () => ({ cards: db.cards, answered: db.answered }),
+  useSharedPosts: (ids: readonly string[], again?: unknown) => {
+    db.sharedCalls.push({ ids: [...ids], again });
+    return { cards: db.cards, answered: db.answered };
+  },
 }));
 
 // The viewer's blocks, and the write: network calls. blockExplainer stays real.
@@ -961,6 +965,28 @@ describe('a shared post', () => {
     await waitFor(() => {
       expect(db.edited).toEqual([['m2', '']]);
     });
+  });
+
+  it('keys useSharedPosts on shared-post message ids only, not the messages array', () => {
+    db.sharedCalls = [];
+    db.messages = [message({ id: 'm1', body: 'Look', sharedPostId: 'p1' })];
+    db.cards = new Map([['m1', card]]);
+    db.answered = new Set(['m1']);
+    const view = renderThread();
+    const first = db.sharedCalls.at(-1);
+    expect(first).toEqual({ ids: ['m1'], again: undefined });
+
+    // A plain new message changes the `messages` array reference, but not the shared-post id set.
+    db.messages = [...db.messages, message({ id: 'm2', body: 'Thanks!', sharedPostId: null })];
+    view.rerender(
+      <MemoryRouter initialEntries={['/chat/threads/t1']}>
+        <Routes>
+          <Route path="/chat/threads/:threadId" element={<ThreadPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    const after = db.sharedCalls.at(-1);
+    expect(after).toEqual({ ids: ['m1'], again: undefined });
   });
 });
 
