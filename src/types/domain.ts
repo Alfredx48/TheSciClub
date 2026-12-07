@@ -234,9 +234,25 @@ const CONDITION_SHORT: Record<string, string> = {
   'charcot-marie-tooth disease': 'CMT',
 };
 
-/** A condition's byline name: the short form of a listed one, else as typed. */
+/** Longest a typed condition reads in a byline before "…" (the owner, 2026-12-07). */
+const TYPED_SHORT_MAX = 20;
+
+/**
+ * A condition's byline name: the short form of a listed one, else the typed
+ * one's whole words up to TYPED_SHORT_MAX, then "…".
+ */
 export function shortConditionName(name: string): string {
-  return CONDITION_SHORT[name.trim().toLowerCase()] ?? name;
+  const short = CONDITION_SHORT[name.trim().toLowerCase()];
+  if (short) return short;
+  if (name.length <= TYPED_SHORT_MAX) return name;
+  let kept = '';
+  for (const word of name.trim().split(/\s+/)) {
+    const next = kept ? `${kept} ${word}` : word;
+    if (next.length > TYPED_SHORT_MAX) break;
+    kept = next;
+  }
+  // One long first word: the pill's own cutoff takes it from here.
+  return kept ? `${kept.replace(/[\s,;:(-]+$/, '')}…` : name;
 }
 
 /** Longest a typed condition may be; the database holds it to the same. */
