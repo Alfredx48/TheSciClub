@@ -169,6 +169,10 @@ describe('the spinal cord question', () => {
     };
     expect(injuryLabel(cidp, { short: true })).toBe('CIDP · C5');
     expect(injuryLabel(cidp)).toBe(`${SPINAL_CORD_CONDITIONS[21]} · C5`);
+    const typed = { ...base, injuryType: 'condition' as const, exactLevel: 'T4' };
+    expect(
+      injuryLabel({ ...typed, conditionName: 'Critical illness polyneuropathy' }, { short: true }),
+    ).toBe('Critical illness… · T4');
     expect(injuryLabel({ ...base, injuryType: 'condition' })).toBe('Other disability');
     expect(injuryLabel({ ...base, injuryType: 'high_para', exactLevel: 'T4' })).toBe('T4');
     expect(injuryLabel({ ...base, injuryType: 'high_para' })).toBe('High para');
