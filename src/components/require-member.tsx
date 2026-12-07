@@ -45,7 +45,7 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
     // behind on a slow connection.
     const userId = account.userId;
     const timer = window.setTimeout(() => {
-      void restoreDeviceNotifications(userId).catch((error: unknown) => {
+      void restoreDeviceNotifications(userId, { daily: true }).catch((error: unknown) => {
         console.error(error);
       });
     }, 3000);
