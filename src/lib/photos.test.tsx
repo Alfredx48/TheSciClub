@@ -262,6 +262,53 @@ describe('tiny copies', () => {
     // A missing copy is not a changed photo.
     expect(broke.count).toBe(0);
   });
+
+  it('coalesces cards mounting across separate ticks within one animation frame into one request', async () => {
+    const view = render(<Tile path="u1/profile.webp" />);
+    await act(async () => {
+      await Promise.resolve();
+      view.rerender(
+        <>
+          <Tile path="u1/profile.webp" />
+          <Tile path="u2/profile.webp" />
+        </>,
+      );
+    });
+    await waitFor(() => {
+      expect(screen.getByTestId('u2/profile.webp')).toHaveTextContent(
+        'https://signed.test/photos/u2/profile.tiny.webp?token=t',
+      );
+    });
+    expect(storage.calls).toHaveLength(1);
+    expect([...(storage.calls[0]?.paths ?? [])].sort()).toEqual([
+      'u1/profile.tiny.webp',
+      'u2/profile.tiny.webp',
+    ]);
+  });
+
+  it('remembers refused copies across a reload so fallback rounds do not repeat', async () => {
+    storage.refuse = new Set(['u3/profile.tiny.webp', 'u3/profile.thumb.webp']);
+    const first = render(<Tile path="u3/profile.webp" />);
+    await waitFor(() => {
+      expect(screen.getByTestId('u3/profile.webp')).toHaveTextContent(
+        'https://signed.test/photos/u3/profile.webp?token=t',
+      );
+    });
+    first.unmount();
+    storage.calls = [];
+    vi.resetModules();
+    const freshPhotos = await import('@/lib/photos');
+    function FreshTile() {
+      const url = freshPhotos.usePhotoUrl('u3/profile.webp', 'tiny');
+      return <span data-testid="reloaded">{url ?? 'initials'}</span>;
+    }
+    render(<FreshTile />);
+    expect(screen.getByTestId('reloaded')).toHaveTextContent(
+      'https://signed.test/photos/u3/profile.webp?token=t',
+    );
+    await act(() => new Promise((r) => setTimeout(r, 30)));
+    expect(storage.calls).toEqual([]);
+  });
 });
 
 describe('across a reload', () => {

@@ -168,6 +168,14 @@ const KEPT_KEYS: Partial<Record<SignedBucket, string>> = {
   'link-previews': 'thesciclub.signed-link-previews',
 };
 
+const KEPT_MISSING_KEYS: Partial<Record<SignedBucket, string>> = {
+  photos: 'thesciclub.missing-photos',
+  'link-previews': 'thesciclub.missing-link-previews',
+};
+
+/** Small copies storage refused (not made yet); keyed by bucket+path -> expiry ms. */
+const missingCopies = new Map<string, number>();
+
 function restoreKept(bucket: SignedBucket, storedUnder: string): void {
   let stored: string | null = null;
   try {
@@ -175,17 +183,38 @@ function restoreKept(bucket: SignedBucket, storedUnder: string): void {
   } catch {
     // Private mode, or storage blocked: faces are signed again, as before.
   }
-  if (!stored) return;
+  if (stored) {
+    try {
+      const now = Date.now();
+      const kept = JSON.parse(stored) as Record<string, { url?: unknown; until?: unknown }>;
+      for (const [path, hit] of Object.entries(kept)) {
+        if (typeof hit.url === 'string' && typeof hit.until === 'number' && hit.until > now) {
+          signed.set(cacheKey(bucket, path), { url: hit.url, until: hit.until });
+        }
+      }
+    } catch {
+      // Not ours, or damaged. Nothing restored; the next signing writes it again.
+    }
+  }
+  const missingUnder = KEPT_MISSING_KEYS[bucket];
+  if (!missingUnder) return;
+  let storedMissing: string | null = null;
+  try {
+    storedMissing = localStorage.getItem(missingUnder);
+  } catch {
+    // Storage blocked.
+  }
+  if (!storedMissing) return;
   try {
     const now = Date.now();
-    const kept = JSON.parse(stored) as Record<string, { url?: unknown; until?: unknown }>;
-    for (const [path, hit] of Object.entries(kept)) {
-      if (typeof hit.url === 'string' && typeof hit.until === 'number' && hit.until > now) {
-        signed.set(cacheKey(bucket, path), { url: hit.url, until: hit.until });
+    const kept = JSON.parse(storedMissing) as Record<string, unknown>;
+    for (const [path, until] of Object.entries(kept)) {
+      if (typeof until === 'number' && until > now) {
+        missingCopies.set(cacheKey(bucket, path), until);
       }
     }
   } catch {
-    // Not ours, or damaged. Nothing restored; the next signing writes it again.
+    // Damaged: missing copies will be discovered again.
   }
 }
 
@@ -202,6 +231,17 @@ function saveKept(bucket: SignedBucket): void {
     localStorage.setItem(storedUnder, JSON.stringify(kept));
   } catch {
     // Storage full or blocked. The URLs still serve this page.
+  }
+  const missingUnder = KEPT_MISSING_KEYS[bucket];
+  if (!missingUnder) return;
+  const keptMissing: Record<string, number> = {};
+  for (const [key, until] of missingCopies) {
+    if (key.startsWith(prefix) && until > now) keptMissing[key.slice(prefix.length)] = until;
+  }
+  try {
+    localStorage.setItem(missingUnder, JSON.stringify(keptMissing));
+  } catch {
+    // Storage full or blocked.
   }
 }
 
@@ -228,8 +268,6 @@ export function tinyPath(path: string): string {
     : `${path}.tiny`;
 }
 
-/** Small copies storage refused (not made yet); not asked for again while the page lives. */
-const missingCopies = new Set<string>();
 const isCopy = (path: string) => path.includes('.thumb.') || path.includes('.tiny.');
 /** Photographs storage refused, each counted as broken once (a changed photo). */
 const refusedPhotos = new Set<string>();
@@ -250,7 +288,8 @@ export function isMemberPhoto(path: string): boolean {
 
 /** Whether storage has said this small copy is not there. */
 export function copyMissing(bucket: SignedBucket, path: string): boolean {
-  return missingCopies.has(cacheKey(bucket, path));
+  const until = missingCopies.get(cacheKey(bucket, path));
+  return until !== undefined && until > Date.now();
 }
 
 /** For tests, and for a sign-out: nothing signed for one member serves the next. */
@@ -262,6 +301,8 @@ export function resetAttachmentUrls(): void {
   inFlight.clear();
   try {
     for (const storedUnder of Object.values(KEPT_KEYS)) localStorage.removeItem(storedUnder);
+    for (const storedUnder of Object.values(KEPT_MISSING_KEYS))
+      localStorage.removeItem(storedUnder);
   } catch {
     // Nothing was kept where storage is blocked.
   }
@@ -297,15 +338,41 @@ const queued = new Map<SignedBucket, { paths: Set<string>; done: Promise<void> }
 /** A path already being signed is waited on, not asked for twice. */
 const inFlight = new Map<string, Promise<void>>();
 
+/**
+ * Coalesce sign requests per bucket over one animation frame so cards or
+ * avatars mounting in waves across ticks produce one `createSignedUrls` call.
+ * Falls back to a short timer if the tab is hidden or rAF is paused.
+ */
+function scheduleFlush(run: () => void): void {
+  if (
+    typeof window !== 'undefined' &&
+    typeof window.requestAnimationFrame === 'function' &&
+    document.visibilityState !== 'hidden'
+  ) {
+    let done = false;
+    const fire = () => {
+      if (done) return;
+      done = true;
+      window.clearTimeout(fallback);
+      window.cancelAnimationFrame(frame);
+      run();
+    };
+    const frame = window.requestAnimationFrame(fire);
+    const fallback = window.setTimeout(fire, 50);
+    return;
+  }
+  setTimeout(run, 0);
+}
+
 function enqueue(bucket: SignedBucket, paths: readonly string[]): Promise<void> {
   let batch = queued.get(bucket);
   if (!batch) {
     const fresh = { paths: new Set<string>(), done: Promise.resolve() };
     fresh.done = new Promise<void>((resolve) => {
-      setTimeout(() => {
+      scheduleFlush(() => {
         queued.delete(bucket);
         void sign(bucket, [...fresh.paths]).finally(resolve);
-      }, 0);
+      });
     });
     queued.set(bucket, fresh);
     batch = fresh;
@@ -331,7 +398,10 @@ async function sign(bucket: SignedBucket, paths: string[]): Promise<void> {
           until: now + SIGNED_FOR_SECONDS[bucket] * 1000 - SPARE_MS,
         });
       } else if (row.path && isCopy(row.path)) {
-        missingCopies.add(cacheKey(bucket, row.path));
+        missingCopies.set(
+          cacheKey(bucket, row.path),
+          now + SIGNED_FOR_SECONDS[bucket] * 1000 - SPARE_MS,
+        );
       } else if (
         row.path &&
         bucket === 'photos' &&
@@ -357,9 +427,11 @@ async function signUrls(bucket: SignedBucket, paths: string[]): Promise<Map<stri
   const waits = new Set<Promise<void>>();
   const missing: string[] = [];
   for (const path of paths) {
-    const hit = signed.get(cacheKey(bucket, path));
-    if ((hit && hit.until > now) || missingCopies.has(cacheKey(bucket, path))) continue;
-    const pending = inFlight.get(cacheKey(bucket, path));
+    const key = cacheKey(bucket, path);
+    const hit = signed.get(key);
+    const refusedUntil = missingCopies.get(key);
+    if ((hit && hit.until > now) || (refusedUntil !== undefined && refusedUntil > now)) continue;
+    const pending = inFlight.get(key);
     if (pending) waits.add(pending);
     else missing.push(path);
   }
