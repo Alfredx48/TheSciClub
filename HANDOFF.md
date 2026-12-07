@@ -84,7 +84,10 @@ citing a HANDOFF section mean), `932a809` (product decisions). Comments citing
   `pnpm native:sync` builds `dist-native` (`vite build --mode native`: no
   service worker, its own CSP `<meta>` from `native-csp.ts`) and copies it
   into `ios/` and `android/`; `pnpm native:assets` remakes icons and splash
-  from `assets/`. iOS uses Swift Package Manager; no Mac here, so
+  from `assets/`; afterwards restore `android/app/src/main/res/mipmap-anydpi-v26/`
+  and delete the `ic_launcher_foreground`/`_background` PNGs it adds, since
+  Android's adaptive icon is the vector `drawable/ic_launcher_figure.xml`
+  (its PNG layers came out blurry). iOS uses Swift Package Manager; no Mac here, so
   `.github/workflows/ios-build-check.yml` builds it unsigned for the
   Simulator, in Alfredx48/TheSciClub only (`ios-release.yml` signs and uploads:
   see Release to TestFlight). `isNative()`
