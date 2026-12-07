@@ -37,10 +37,17 @@ vi.mock('@/lib/home-state', () => ({
 
 vi.mock('@/lib/events', async (importOriginal) => ({
   rsvpSaved: (await importOriginal<typeof Events>()).rsvpSaved,
-  useEvents: (query: unknown) => {
+  useEvents: (query: { from?: string; to?: string; ids?: readonly string[] | null } = {}) => {
     state.queries.push(query);
+    let events = state.events;
+    if (query.ids !== undefined) {
+      events = query.ids ? state.events.filter((e) => query.ids?.includes(e.id)) : [];
+    } else if (query.to) {
+      const limit = query.to;
+      events = state.events.filter((e) => e.startTime <= limit);
+    }
     return {
-      events: state.events,
+      events,
       loading: state.loading,
       error: state.error,
       reload: state.reloadEvents,
@@ -757,5 +764,23 @@ describe('List or Map', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Shown' }));
     expect(address()).toBe('?view=map');
     expect(screen.getByText('Showing: none')).toBeInTheDocument();
+  });
+
+  it('asks visible_events only for going ids missing from the date-range result', () => {
+    const hours = (n: number) => new Date(Date.now() + n * 3_600_000).toISOString();
+    state.rsvps = new Map([
+      ['rugby', 'going'],
+      ['far-out', 'going'],
+    ]);
+    state.whens = new Map([
+      ['rugby', { startTime: hours(24), endTime: null, allDay: false }],
+      ['far-out', { startTime: hours(24 * 60), endTime: null, allDay: false }],
+    ]);
+    renderPage('/events');
+    // 'rugby' is already in state.events (the date-range result), so only 'far-out' is requested.
+    const idQueries = state.queries.filter(
+      (q): q is { ids: string[] | null } => typeof q === 'object' && q !== null && 'ids' in q,
+    );
+    expect(idQueries.at(-1)).toEqual({ ids: ['far-out'] });
   });
 });
