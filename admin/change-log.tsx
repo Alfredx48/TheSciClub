@@ -74,8 +74,10 @@ export interface Change {
     type?: 'new' | 'improved' | 'fix';
     summary: string;
     shots: Shot[];
-    /** Its entry says it changes how something looks or works (`ux: yes`). */
+    /** Its entry says it changes how something looks or works (`ux: yes`, or its size). */
     ux?: boolean;
+    /** How big a change that is for whoever uses the screen (`ux: large`). */
+    uxSize?: UxSize;
   };
   /** What the person typed that led to it, in order. From its entry, or the past's list. */
   prompts?: string[];
@@ -551,6 +553,12 @@ export function ChangeLog({
       filter={filter}
       onChange={setFilter}
       people={people}
+      unsized={(view === 'tests'
+        ? waiting.changes
+        : view === 'staged'
+          ? staged
+          : releases.flatMap((release) => release.changes)
+      ).some((change) => isUx(change) && uxLevel(change) === null)}
       shown={
         view === 'tests'
           ? shownWaiting.length
@@ -800,12 +808,18 @@ export interface Filter {
   by: string | null;
   /** Only the UX changes (isUx). */
   ux?: boolean;
+  /** Of the UX changes, the sizes wanted (uxLevel); none chosen is any, sized or not. */
+  uxSizes?: readonly UxPick[];
 }
 
-const NO_FILTER: Filter = { words: '', sizes: [], by: null, ux: false };
+const NO_FILTER: Filter = { words: '', sizes: [], by: null, ux: false, uxSizes: [] };
 
 const filtering = (filter: Filter) =>
-  filter.words.trim() !== '' || filter.sizes.length > 0 || filter.by !== null || !!filter.ux;
+  filter.words.trim() !== '' ||
+  filter.sizes.length > 0 ||
+  filter.by !== null ||
+  !!filter.ux ||
+  (filter.uxSizes?.length ?? 0) > 0;
 
 /**
  * A UX change (the owner, 2026-12-07: "a filter up top to select changes that have UX
@@ -814,6 +828,31 @@ const filtering = (filter: Filter) =>
  */
 export function isUx(change: Change): boolean {
   return !!change.entry && (change.entry.ux === true || change.entry.shots.length > 0);
+}
+
+/**
+ * How big a UX change is for whoever uses the screen (the owner, 2026-12-07: "categorize the UX
+ * changes as small, medium, large, and huge"). Said by its entry, as a person judges it: the
+ * size beside it is counted from lines of code, and a few lines can change a screen a lot.
+ */
+export type UxSize = 'small' | 'medium' | 'large' | 'huge';
+const UX_SIZES: readonly UxSize[] = ['small', 'medium', 'large', 'huge'];
+
+/** What each is, for whoever uses the screen: said under On tests and on the chips and pills. */
+const UX_MEANS = [
+  'A detail on a screen',
+  'One screen looks or works differently',
+  'A new screen, several screens, or a new way to do something',
+  'A whole area new or redone',
+] as const;
+/** What the filter offers: the four sizes, and the UX changes whose entry says none. */
+type UxPick = Level | 'none';
+const UX_PICKS: readonly UxPick[] = [0, 1, 2, 3, 'none'];
+
+/** Null for a UX change whose entry does not say, and for a change that is not one. */
+export function uxLevel(change: Change): Level | null {
+  const at = change.entry?.uxSize ? UX_SIZES.indexOf(change.entry.uxSize) : -1;
+  return at < 0 ? null : (at as Level);
 }
 
 /** Everything of a change a search reads, in small letters; worked out once for each. */
@@ -844,11 +883,16 @@ function wordsOf(change: Change): string {
 /**
  * Whether a change is one the search and the filters ask for: made by that person, of one of
  * those sizes, and with every word typed somewhere in its title, summary, surface, author,
- * code or prompts. A change whose size is not known is of no size.
+ * code or prompts. A change whose size is not known is of no size; a UX change whose entry does
+ * not say how big it is has a pick of its own, "Not sized".
  */
 export function matchesFilter(change: Change, filter: Filter): boolean {
   if (filter.by !== null && change.by !== filter.by) return false;
-  if (filter.ux && !isUx(change)) return false;
+  const uxSizes = filter.uxSizes ?? [];
+  if ((filter.ux || uxSizes.length > 0) && !isUx(change)) return false;
+  if (uxSizes.length > 0) {
+    if (!uxSizes.includes(uxLevel(change) ?? 'none')) return false;
+  }
   if (filter.sizes.length > 0) {
     if (!change.size || !filter.sizes.includes(sizeLevel(change.size))) return false;
   }
@@ -870,16 +914,20 @@ function FilterBar({
   filter,
   onChange,
   people,
+  unsized,
   shown,
   total,
 }: {
   filter: Filter;
   onChange: (next: Filter) => void;
   people: string[];
+  /** Whether the open list has a UX change whose entry says no size, to offer those too. */
+  unsized: boolean;
   /** How many of the open list's changes are left, and how many it has. */
   shown: number;
   total: number;
 }) {
+  const uxSizes = filter.uxSizes ?? [];
   return (
     <search aria-label="Search and filter the changes" className={cn(CARD, 'mt-3 block')}>
       <label className="block font-semibold text-[0.75rem] text-grey">
@@ -895,22 +943,10 @@ function FilterBar({
         />
       </label>
       <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
-        {/* Only the changes that look or work differently, each with its screenshots. */}
-        <button
-          type="button"
-          aria-pressed={!!filter.ux}
-          onClick={() => {
-            onChange({ ...filter, ux: !filter.ux });
-          }}
-          className={chip(!!filter.ux)}
-        >
-          <Images className="h-4 w-4" aria-hidden="true" />
-          UX changes
-        </button>
         <fieldset className="flex flex-wrap items-center gap-1 md:gap-1.5">
-          {/* On a phone the four fit on one line without the word: the dots and names say it. */}
-          <legend className="sr-only font-semibold text-[0.75rem] text-grey md:not-sr-only md:float-left md:mr-2">
-            Size
+          {/* Named for what it counts: the UX sizes below have the same four names. */}
+          <legend className="mb-1 font-semibold text-[0.75rem] text-grey md:float-left md:mr-2 md:mb-0">
+            Code size
           </legend>
           {SIZE_NAMES.map((name, at) => {
             const level = at as Level;
@@ -959,6 +995,57 @@ function FilterBar({
             })}
           </fieldset>
         ) : null}
+        {/* Only the changes that look or work differently, each with its screenshots. On a line
+            of its own and last, so its sizes open beside it and move nothing: they have the
+            code sizes' names, and a chip that took another's place would be pressed for it. */}
+        <div className="flex basis-full flex-wrap items-center gap-x-5 gap-y-2">
+          <button
+            type="button"
+            aria-pressed={!!filter.ux}
+            onClick={() => {
+              // Their sizes go with them: a size left on would hide everything else unseen.
+              onChange({ ...filter, ux: !filter.ux, uxSizes: [] });
+            }}
+            className={chip(!!filter.ux)}
+          >
+            <Images className="h-4 w-4" aria-hidden="true" />
+            UX changes
+          </button>
+          {filter.ux ? (
+            // How big for whoever uses the screen; only there while the UX changes are asked for.
+            <fieldset className="flex flex-wrap items-center gap-1 md:gap-1.5">
+              <legend className="mb-1 font-semibold text-[0.75rem] text-grey md:float-left md:mr-2 md:mb-0">
+                UX size
+              </legend>
+              {UX_PICKS.filter((pick) => pick !== 'none' || unsized || uxSizes.includes(pick)).map(
+                (pick) => {
+                  const on = uxSizes.includes(pick);
+                  return (
+                    <button
+                      key={pick}
+                      type="button"
+                      aria-pressed={on}
+                      title={pick === 'none' ? 'Its entry says no size' : UX_MEANS[pick]}
+                      onClick={() => {
+                        onChange({
+                          ...filter,
+                          uxSizes: on
+                            ? uxSizes.filter((other) => other !== pick)
+                            : [...uxSizes, pick],
+                        });
+                      }}
+                      className={chip(on)}
+                    >
+                      {/* The picture, not the dot: the mark its pill has on each change. */}
+                      <UxMark level={pick === 'none' ? null : pick} />
+                      {pick === 'none' ? 'Not sized' : SIZE_NAMES[pick]}
+                    </button>
+                  );
+                },
+              )}
+            </fieldset>
+          ) : null}
+        </div>
       </div>
       {filtering(filter) ? (
         <p
@@ -986,6 +1073,8 @@ function FilterBar({
 const TYPES = { new: 'New', improved: 'Improved', fix: 'Fix' } as const;
 /** Entries were asked for from here on (CLAUDE.md, The change log): midnight Pacific. */
 const ENTRIES_FROM = '2026-11-26T08:00:00.000Z';
+/** A UX change has screenshots of every screen it changed from here on: midnight Pacific. */
+const UX_SHOTS_FROM = '2026-12-07T08:00:00.000Z';
 const TAG = 'mr-1.5 rounded-full border border-line px-1.5 py-px font-semibold text-[0.6875rem]';
 
 /**
@@ -1029,20 +1118,74 @@ function Dot({ level }: { level: Level | null }) {
   );
 }
 
-function Pill({ level, children }: { level: Level | null; children: ReactNode }) {
+/** A UX size's mark, wherever a code size has its dot: the filter's picture, in the size's colour. */
+function UxMark({ level }: { level: Level | null }) {
+  return (
+    <Images
+      aria-hidden="true"
+      className="h-3.5 w-3.5 flex-none"
+      style={{ color: level === null ? 'var(--grey)' : LEVEL_COLOUR[level] }}
+    />
+  );
+}
+
+function Pill({
+  level,
+  picture,
+  title,
+  children,
+}: {
+  level: Level | null;
+  /** The UX pill: the filter's picture in the place of the dot, to tell it from the code's size. */
+  picture?: boolean;
+  title?: string;
+  children: ReactNode;
+}) {
   const colour = level === null ? 'var(--grey)' : LEVEL_COLOUR[level];
   return (
     <span
+      title={title}
       className="inline-flex max-w-full items-center gap-1.5 rounded-[9px] border px-2 py-px font-semibold text-[0.6875rem] text-ink"
       style={{
         backgroundColor: `color-mix(in srgb, ${colour} ${level === null ? 8 : 18}%, transparent)`,
         borderColor: `color-mix(in srgb, ${colour} ${level === null ? 40 : 65}%, transparent)`,
       }}
     >
-      <Dot level={level} />
+      {picture ? <UxMark level={level} /> : <Dot level={level} />}
       {children}
     </span>
   );
+}
+
+/** "● 2 small, ● 1 large, ● 1 not sized": how many of each size, those with none left out. */
+function Tally({
+  levels,
+  picture,
+}: {
+  levels: readonly (Level | null)[];
+  /** UX sizes: the picture their chips and pills have, not the code sizes' dot. */
+  picture?: boolean;
+}) {
+  const names = [...SIZE_NAMES.map((name) => name.toLowerCase()), 'not sized'];
+  return ([0, 1, 2, 3, null] as const)
+    .map((level, at) => ({
+      level,
+      name: names[at] ?? '',
+      n: levels.filter((one) => one === level).length,
+    }))
+    .filter(({ n }) => n > 0)
+    .map(({ level, name, n }, at) => (
+      // The comma is outside the piece that stays whole, so the line can turn after it.
+      <Fragment key={name}>
+        {at > 0 ? ', ' : ''}
+        <span className="whitespace-nowrap">
+          <span className="mr-1 inline-flex align-middle">
+            {picture ? <UxMark level={level} /> : <Dot level={level} />}
+          </span>
+          {String(n)} {name}
+        </span>
+      </Fragment>
+    ));
 }
 
 const lines = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'line' : 'lines'}`;
@@ -1053,12 +1196,26 @@ function list(names: string[]): string {
     : `${names.slice(0, -1).join(', ')} and ${names.at(-1) ?? ''}`;
 }
 
-/** "Large · 232 lines across 3 surfaces (one size up): Events, Home and Chat" and "1 test added". */
+/**
+ * "Medium UX change", "Large · 232 lines across 3 surfaces (one size up): Events, Home and Chat"
+ * and "1 test added".
+ */
 function SizeAndTests({ change }: { change: Change }) {
   const { size, tests } = change;
-  if (!size && tests === undefined) return null;
+  const ux = isUx(change);
+  if (!size && tests === undefined && !ux) return null;
+  const uxSize = uxLevel(change);
   return (
     <p className="mt-1.5 flex flex-wrap gap-1.5">
+      {ux ? (
+        <Pill
+          level={uxSize}
+          picture
+          title={uxSize === null ? 'Its entry says no size' : UX_MEANS[uxSize]}
+        >
+          {uxSize === null ? 'UX change, not sized' : `${SIZE_NAMES[uxSize]} UX change`}
+        </Pill>
+      ) : null}
       {size ? <Pill level={sizeLevel(size)}>{sizeWords(size, change.surface)}</Pill> : null}
       {tests !== undefined ? (
         <Pill level={testsLevel(tests)}>
@@ -1090,16 +1247,28 @@ function sizeWords(size: { lines: number; surfaces: string[] }, surface: string)
 
 /** What the pills' colours mean, under On tests' summary. */
 function SizeKey() {
-  const item = (level: Level | null, text: string) => (
+  const item = (level: Level | null, text: string, picture = false) => (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-      <Dot level={level} />
+      {picture ? <UxMark level={level} /> : <Dot level={level} />}
       {text}
     </span>
   );
   return (
     <div className="mt-2.5 space-y-1 border-line border-t pt-2.5 text-[0.75rem] text-ink2 leading-[1.45]">
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="font-semibold text-grey">Size</span>
+        <span className="font-semibold text-grey">UX size</span>
+        {SIZE_NAMES.map((name, at) => (
+          <Fragment key={name}>
+            {item(at as Level, `${name}, ${(UX_MEANS[at] ?? '').toLowerCase()}`, true)}
+          </Fragment>
+        ))}
+      </p>
+      <p className="text-grey">
+        Judged by what changes for the person using the screen, and written in the change's entry.
+        Not counted from the code.
+      </p>
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="font-semibold text-grey">Code size</span>
         {item(0, `Small, under ${String(SIZE_LINES[0])} lines`)}
         {item(1, `Medium, under ${String(SIZE_LINES[1])}`)}
         {item(2, `Large, under ${SIZE_LINES[2].toLocaleString('en-US')}`)}
@@ -1410,8 +1579,9 @@ function ChangeBody({
       ) : null}
       {change.entry && change.entry.shots.length > 0 ? (
         <Shots title={change.entry.title} list={change.entry.shots} from={shots} />
-      ) : change.entry?.ux ? (
+      ) : change.entry?.ux && change.at >= UX_SHOTS_FROM ? (
         // The rule asks for every screen that changed, before and after: this one has none yet.
+        // Not said of the changes made before the rule, which were marked and sized afterwards.
         <p className="mt-1 font-semibold text-[0.75rem] text-destructive">
           A UX change with no screenshots yet
         </p>
@@ -1801,6 +1971,7 @@ function OnTests({
     ready instanceof Map ? changes.filter((change) => ready.has(change.key)).length : 0;
   const unwritten = changes.filter((c) => !c.entry && c.at >= ENTRIES_FROM).length;
   const sized = changes.flatMap((change) => (change.size ? [change.size] : []));
+  const uxChanges = changes.filter(isUx);
   const testsTotal = changes.reduce((sum, change) => sum + Math.max(0, change.tests ?? 0), 0);
   const withTests = changes.filter((change) => (change.tests ?? 0) > 0).length;
   const takenOut = changes.reduce((sum, change) => sum + Math.max(0, -(change.tests ?? 0)), 0);
@@ -1857,29 +2028,21 @@ function OnTests({
               <dd>{shares(changes, (change) => change.by)}</dd>
               <dt className="text-grey">Surfaces</dt>
               <dd>{shares(changes, (change) => change.surface)}</dd>
+              {uxChanges.length > 0 ? (
+                <>
+                  <dt className="text-grey">UX size</dt>
+                  <dd>
+                    {count(uxChanges.length, 'UX change')}:{' '}
+                    <Tally levels={uxChanges.map(uxLevel)} picture />
+                  </dd>
+                </>
+              ) : null}
               {sized.length > 0 ? (
                 <>
-                  <dt className="text-grey">Size</dt>
+                  <dt className="text-grey">Code size</dt>
                   <dd>
                     {lines(sized.reduce((sum, size) => sum + size.lines, 0))} of code:{' '}
-                    {SIZE_NAMES.map((name, level) => ({
-                      name,
-                      level: level as Level,
-                      n: sized.filter((size) => sizeLevel(size) === level).length,
-                    }))
-                      .filter(({ n }) => n > 0)
-                      .map(({ name, level, n }, at) => (
-                        // The comma is outside the piece that stays whole, so the line can turn after it.
-                        <Fragment key={name}>
-                          {at > 0 ? ', ' : ''}
-                          <span className="whitespace-nowrap">
-                            <span className="mr-1 inline-flex align-middle">
-                              <Dot level={level} />
-                            </span>
-                            {String(n)} {name.toLowerCase()}
-                          </span>
-                        </Fragment>
-                      ))}
+                    <Tally levels={sized.map(sizeLevel)} />
                   </dd>
                   <dt className="text-grey">Tests</dt>
                   <dd>

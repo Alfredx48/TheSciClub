@@ -2,6 +2,7 @@
 title: Discussion lists every comment, and a banner says when one waits on you
 surface: Admin
 type: new
+ux: large
 ---
 A Discussion tab lists every change that has comments, newest talk first, with whose answer each waits on, its comments and a box to reply, filtered by unanswered, to whom (whose change) and by whom (who commented). Above every part of the admin site, a banner says when comments on your own changes wait for your answer, and its Answer button opens them.
 Before, unanswered comments were a list inside the change log only, and there was no one place to read every comment.

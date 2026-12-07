@@ -2,6 +2,7 @@
 title: The "not on the list" screen points to the invite link
 surface: Joining
 type: improved
+ux: medium
 ---
 When joining is refused, the screen first says, in a large gold box, "Got an invite? Tap the link in your invite email to join", above the gold Request an invite button.
 Before, that advice was small grey print, so people invited by a link who joined in the app requested an invite instead.

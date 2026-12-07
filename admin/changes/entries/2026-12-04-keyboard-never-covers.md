@@ -2,6 +2,7 @@
 title: The keyboard no longer covers what you're typing in a pop-up sheet or full screen
 surface: Other
 type: fix
+ux: large
 ---
 In the app, every pop-up sheet and full screen held to the screen (Report, the event's visibility and invitees, Introduce, the QR page, the full map and others) now ends at the top of the keyboard, and the box you're typing in scrolls into view with its Send button. On an iPad, a panel in the middle moves up into the space above the keyboard. A check in the tests, and a new browser check, `pnpm check:keyboard`, keep it that way.
 Before, only the app's main screens made room for the keyboard: a sheet or full screen on top of them stayed where it was, and the keyboard could cover the box and its button.

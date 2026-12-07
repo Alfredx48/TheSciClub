@@ -2,6 +2,7 @@
 title: Joined by text, the club asks straight away how to tell you about new messages
 surface: Joining
 type: improved
+ux: medium
 ---
 Straight after the texted code, someone who joined by phone is asked how the club should tell them about new messages: a box to get texts at their number, then "or", then their email. One of the two is needed to go on, and the phone-number step later on is gone, as the number is already theirs.
 Before, an email was asked for just before the phone-number step and could be skipped, and the phone-number step asked for a number they had already given.

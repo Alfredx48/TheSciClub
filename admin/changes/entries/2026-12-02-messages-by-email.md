@@ -2,6 +2,7 @@
 title: The club emails members about what they miss, right away or in a morning roundup
 surface: Notifications
 type: new
+ux: large
 ---
 A member with notifications off gets an email ten minutes after a message, mention, Important message or change to an event they're going to (8 am to 9 pm their time, at most two a day for messages). Everyone gets a morning roundup at 8 am their time of what they haven't opened, each thing once. Me › Settings › Email has a switch for each.
 Before, a member who missed a notification heard nothing more about it, and the club's emails ran on California time.

@@ -212,6 +212,7 @@ function change(commit, branch) {
             summary: entry.summary,
             shots: entry.shots,
             ...(entry.ux ? { ux: true } : {}),
+            ...(entry.uxSize ? { uxSize: entry.uxSize } : {}),
           },
         }
       : {}),

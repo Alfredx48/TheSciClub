@@ -2,6 +2,7 @@
 title: The change log can be searched, filtered and commented on
 surface: Admin
 type: new
+ux: large
 ---
 A box above On tests, On main and By surface searches the changes and narrows them by size and by who made them. Under each change an administrator can write a comment; whoever made the change is told in a chat on the club, with a link that opens the change log on that comment.
 Before, a change could only be found by scrolling, and there was nowhere to ask about one.

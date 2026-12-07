@@ -2,6 +2,7 @@
 title: Post on Home asks for a headline, and suggests one
 surface: Events
 type: improved
+ux: small
 ---
 The box for posting an event on Home is now called Headline, and shows in grey the headline the post gets if it is left empty: Check out and the event's name.
 Before, it was called A few words, and a post made with nothing written was titled with the event's name alone.

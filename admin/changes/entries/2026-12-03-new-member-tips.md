@@ -2,6 +2,7 @@
 title: Tips for new members on each tab
 surface: Home
 type: new
+ux: large
 ---
 The first time a new member opens each tab after signing up, the app dims the screen and circles one thing on it, with a line on what it is for: the question box on Home, the map on Peers, the kinds of conversation and a room on Chats, the map on Events and Complete your profile on Me. Got it puts it away for good.
 Before, a new member landed on Home with nothing to say where to start.

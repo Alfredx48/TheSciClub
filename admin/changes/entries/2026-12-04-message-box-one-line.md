@@ -2,6 +2,7 @@
 title: Chat's message box is one line until you type
 surface: Chat
 type: improved
+ux: medium
 ---
 Empty, the message box is one line, with the photo button and Send either side of the words. It grows in place up to three lines, then opens out: the words across the whole width and the two buttons under them, until the box is empty again. Replying, editing and full screen stay opened out.
 Before, the empty box was always two rows tall, with the buttons under an empty line.

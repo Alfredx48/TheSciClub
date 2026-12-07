@@ -3,6 +3,7 @@ title: Home, End, Page Up, Page Down and the arrows scroll the screen
 surface: Other
 type: improved
 for: Scrolling with the keyboard on a computer (2026-12-01)
+ux: small
 ---
 On a computer, Home, End, Page Up, Page Down and the up and down arrows now scroll the screen, or the open sheet, and a held arrow glides smoothly; not while typing, and not in a list, the tabs, the map or the photograph viewer.
 Before, those keys did nothing until a member clicked into the list, since each screen scrolls a box of its own.

@@ -2,6 +2,7 @@
 title: An organization's post leads with the organization
 surface: Home
 type: improved
+ux: small
 ---
 On Home, a post made as an organization now opens with the organization's logo and name at the top, the way a member's post opens with their photo and name. The room and title follow.
 Before, the organization's name sat in a small line under the title.

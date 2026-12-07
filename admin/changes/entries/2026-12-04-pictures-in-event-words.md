@@ -2,6 +2,7 @@
 title: An event's About it and Accessibility are written as they will look, with pictures where they were pasted
 surface: Events
 type: improved
+ux: medium
 ---
 About it and Accessibility on the event form are now rich text boxes: bold, italic, a heading, lists and links show as they will look, and a picture pasted (or added with the picture button) stays where it was put, on the form and on the event page. A picture taken out of the words leaves the event when it is saved.
 Before, both were plain boxes of formatting marks; a picture pasted into About it became the cover, and one pasted into Accessibility went into More pictures.

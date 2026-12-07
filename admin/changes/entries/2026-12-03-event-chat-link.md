@@ -2,6 +2,7 @@
 title: An event's group chat links back to the event
 surface: Chat
 type: improved
+ux: small
 ---
 In an event's group chat, the line under its name now says "Event details" beside the member count, and opens the event's page.
 Before, the chat named the event but had no way back to it except through Events.

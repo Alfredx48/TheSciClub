@@ -2,6 +2,7 @@
 title: The app fills a small tablet's screen
 surface: Other
 type: fix
+ux: medium
 ---
 On a screen between a phone's and an iPad mini's width, such as a small Android tablet held upright, the app now uses the whole width.
 Before, it stayed in a phone-wide column with empty strips down both sides.

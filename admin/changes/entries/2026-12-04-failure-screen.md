@@ -2,6 +2,7 @@
 title: A failure screen instead of a blank one
 surface: iPhone app
 type: new
+ux: medium
 ---
 When the app fails, it now says so, with Try again; in the App Store and Google Play apps also with buttons to update the app and to open www.thesciclub.com in the browser.
 Before, a crash left a blank screen with no way out.

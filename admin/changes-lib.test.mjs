@@ -50,6 +50,7 @@ describe('the change log', () => {
         'title: Chat scrolls to the message you just sent',
         'surface: chat',
         'for: Chat scrolls down to a message just sent (the owner, 2026-11-25)',
+        'ux: Large',
         '---',
         'Sending a message scrolls down to it.',
         'Before, you had to tap New messages.',
@@ -96,6 +97,12 @@ describe('the change log', () => {
       ],
     });
     expect(entry?.summary).toContain('Sending a message scrolls down to it. Before, you had');
+    // A UX change says how big it is for whoever uses the screen; "yes" is one of no size said,
+    // and a word that is no size does not make it one.
+    expect(entry).toMatchObject({ ux: true, uxSize: 'large' });
+    const said = (ux) => parseEntry(`---\ntitle: T\nux: ${ux}\n---\nWords.`);
+    expect(said('yes')).toMatchObject({ ux: true, uxSize: null });
+    expect(said('enormous')).toMatchObject({ ux: false, uxSize: null });
     expect(parseEntry('No front matter.')).toBeNull();
   });
 

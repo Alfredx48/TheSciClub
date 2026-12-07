@@ -2,6 +2,7 @@
 title: An event invite sent from a list greets by first name
 surface: Events
 type: improved
+ux: small
 ---
 The email to somebody invited to an event from a list now says "Hi Ana," when the list has their whole name. Their whole name is still what the event's page and guest list show.
 Before, a list with whole names (a Name column, or addresses copied from Gmail) made the email say "Hi Ana Ruiz,".

@@ -2,6 +2,7 @@
 title: Clicks on every club email, and what each click led to
 surface: Admin
 type: new
+ux: medium
 ---
 Every email the club sends now counts clicks on its links, guests' included, and Admin › Sent shows by kind how many were clicked and how many led, within 24 hours, to joining, activity, turning notifications on or a tap on the install nudge. A member's page shows the same for each email they were sent.
 Before, only invite links were tracked, and nothing said whether an email made anybody do anything.

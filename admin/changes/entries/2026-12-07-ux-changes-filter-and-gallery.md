@@ -2,7 +2,7 @@
 title: Change log: a UX changes filter, and a change's before and after screenshots in one gallery to scroll
 surface: Admin
 type: new
-ux: yes
+ux: medium
 ---
 The change log has a UX changes filter beside the sizes, for the changes where a screen looks or works differently. A change's screenshots are one row to scroll sideways, each before next to its after under the screen's name, and opening one opens them all large in the same row, each with its place (2 of 4) under it. From now on a UX change has screenshots of every screen that changed, and a screen with a field is taken with the keyboard down and up; one marked as a UX change without any says so in red.
 Before, there was no way to list only those changes, the screenshots wrapped onto several lines, and opened they showed one at a time with arrows to step.

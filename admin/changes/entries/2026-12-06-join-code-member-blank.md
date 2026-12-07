@@ -2,6 +2,7 @@
 title: A member who scans a join code lands on Home
 surface: Joining
 type: fix
+ux: small
 ---
 A member who is already signed in and scans an event's join code now goes straight to Home.
 Before, the app bounced between Home and the join page and stopped on a blank white screen.

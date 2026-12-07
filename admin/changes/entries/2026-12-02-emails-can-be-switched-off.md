@@ -2,6 +2,7 @@
 title: Every email that can be switched off has an Unsubscribe link, and Me has Email settings
 surface: Me
 type: new
+ux: medium
 ---
 Me › Settings has a new Email section: All of these, plus a switch each for event reminders, requests waiting on you, and, for administrators, the Monday email. Every one of those emails ends with Unsubscribe, which opens it. An invitation from a person stays on. Guests outside the club get an Unsubscribe link that stops their emails with one tap, without signing in.
 Before, only the day-before reminder could be switched off, under Notifications. The other emails had no way to stop them, and guests had none at all.

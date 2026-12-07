@@ -2,6 +2,7 @@
 title: Each Create email says whether the member clicked its link
 surface: Admin
 type: improved
+ux: small
 ---
 On a member's page, under each administrator's Create email, the card now says when the member clicked the link in that email, how many times, and whether it brought them back to the app or they had already used it in the three days before. If the link was opened without being signed in, it says so, since it is not known who opened it.
 Before, the card noted only the first time the member opened the link, and nothing when they opened it signed out.

@@ -13,7 +13,7 @@ same commit as the change: `entries/<date>-<a-few-words>.md`.
 title: Chat scrolls to the message you just sent
 surface: Chat
 type: fix
-ux: yes
+ux: small
 ---
 Sending a message scrolls the conversation down to it, and it stays at the bottom when the keyboard opens.
 Before, your own message was announced by New messages ↓ and you had to tap it.
@@ -39,9 +39,25 @@ Claude: found that the list only followed messages from other people, and asked 
 - `for`: only for an entry written after its change was pushed (`tests` is
   never rewritten): that change's commit first line, whole. Left out, the
   entry belongs to the commit it came in.
-- `ux: yes` (2026-12-07): for a UX change, one where a screen looks or works
-  differently for whoever uses it. The change log's **UX changes** filter
-  shows these, and marks one that has no screenshots yet.
+- `ux` (2026-12-07): for a UX change, one where a screen looks or works
+  differently for whoever uses it, how big that change is for them: `small`,
+  `medium`, `large` or `huge`. Judge it by what the person meets, not by the
+  code: the change log counts the code's size by itself, and a few lines can
+  change a screen a lot.
+  - `small`: a detail on a screen. Other words, an icon, spacing, one thing
+    moved or restyled, something that failed and now works.
+  - `medium`: one screen looks or works differently. A new control, card or
+    section on it, a step added or changed.
+  - `large`: a new screen, several screens changed, or another way to get
+    something done.
+  - `huge`: a part of the club is new or different throughout. A new area,
+    the way around it, a redesign.
+
+  The change log's **UX changes** filter shows these and narrows them by
+  size, each change has its UX size on a pill, and one that has no
+  screenshots says so. Leave `ux` out of a change nobody sees (speed, the
+  database, a script). `ux: yes`, a UX change with no size said, is still
+  read; give a size instead.
 - Then two lines: what changed, and how it was before.
 - Screenshots for every UX change, before and after, of **every screen that
   changed**, not only the main one:

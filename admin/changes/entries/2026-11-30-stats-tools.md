@@ -3,6 +3,7 @@ title: Rollouts, surveys, groups, who comes and goes, and a Monday email
 surface: Admin
 type: new
 for: Admin → Stats gets Rollouts (a feature on for administrators, some members or everybody, with no release), Surveys (one question on Home, named or anonymous), Groups (saved groups of members compared with everybody), and in Overview who is coming and going each week and the administrators' Monday email with alerts (admin-digest). Privacy says what surveys keep, awaiting the owner's word (the owner, 2026-11-30)
+ux: huge
 ---
 Admin → Stats now has five new tools:
 - Rollouts: turn a feature on for administrators, then some members, then everybody, with no release.

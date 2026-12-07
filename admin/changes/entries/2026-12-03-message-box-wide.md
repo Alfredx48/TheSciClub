@@ -2,6 +2,7 @@
 title: Chat's message box uses the whole width
 surface: Chat
 type: improved
+ux: medium
 ---
 In a conversation, the words now run the full width of the box, with the photo and send buttons in a row under them, as in the T3 Code app.
 Before, the box was a narrow column between the two buttons; only full screen was wide.

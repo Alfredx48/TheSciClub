@@ -2,6 +2,7 @@
 title: Approving an organization a member asked for can make them its org admin
 surface: Admin
 type: improved
+ux: small
 ---
 When an administrator reviews an organization a member asked to add, a box under the form makes that member its org admin in the same step as Approve and save. It is off unless ticked.
 Before, the administrator approved it, then went to Org admins and added the member there by hand.

@@ -2,6 +2,7 @@
 title: Leaderboards for every member
 surface: Me
 type: new
+ux: large
 ---
 History has a Leaderboards link: who earned the most Wheelie points in the last 7 days, the last 30 days or of all time, in your organization or the whole club. It opens on the last 30 days in your largest organization, and a menu picks another of yours or Everyone in the club.
 Before, only administrators saw a leaderboard, of this month in the whole club.

@@ -2,6 +2,7 @@
 title: Create email asks you to confirm it went, then waits 72 hours
 surface: Admin
 type: improved
+ux: medium
 ---
 On a member's page, after an administrator presses Create email, the button becomes Confirm sent. Once they press it, every administrator sees who sent the email and when, and Create email turns grey for 72 hours, saying when it works again, so a member gets no second email within three days. While another administrator has pressed Create email in the last 72 hours without confirming, the card says to check with them before sending. Not sent and Undo take back a press or a confirmation made by mistake; after Undo, Create email is no longer grey, unless another administrator confirmed sending one too.
 Before, the card said who had pressed Create email, but not whether the email went, and nothing kept a second administrator from writing the same day.

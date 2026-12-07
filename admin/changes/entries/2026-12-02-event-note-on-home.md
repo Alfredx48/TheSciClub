@@ -2,6 +2,7 @@
 title: An event posted on Home is titled with what the organizer wrote
 surface: Home
 type: improved
+ux: small
 ---
 When an event is posted on Home with a few words, those words are now the post's title, above the event's card. A post made earlier, with its words inside it, shows them above the card.
 Before, the title was always the event's name, said twice with the card, and the words did not show on Home at all.

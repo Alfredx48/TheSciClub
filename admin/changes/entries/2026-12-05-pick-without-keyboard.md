@@ -2,6 +2,7 @@
 title: Choosing an organization on a phone puts the keyboard away first
 surface: Other
 type: fix
+ux: medium
 ---
 On a phone, a tap on an organization box (and the other choose-or-search boxes, such as a state) puts the keyboard away and opens the list to choose from; a second tap on the box brings the keyboard to search it, and choosing puts the keyboard away again.
 Before, tapping it straight after typing an email kept the keyboard up, and on an iPhone the page jumped about while the list opened.

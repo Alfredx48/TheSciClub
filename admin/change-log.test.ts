@@ -58,6 +58,21 @@ describe('the change log’s search and filters', () => {
     expect(
       [small, large, marked, pictured].filter((c) => matchesFilter(c, { ...any, ux: true })),
     ).toEqual([marked, pictured]);
+    // Their sizes are either-or too; a UX change whose entry says no size is of none, and has a
+    // pick of its own. A size asks for UX changes by itself.
+    const huge = change({
+      entry: { title: 'T', summary: '', shots: [], ux: true, uxSize: 'huge' },
+    });
+    const all = [small, large, marked, pictured, huge];
+    expect(all.filter((c) => matchesFilter(c, { ...any, ux: true }))).toHaveLength(3);
+    expect(all.filter((c) => matchesFilter(c, { ...any, ux: true, uxSizes: [0, 3] }))).toEqual([
+      huge,
+    ]);
+    expect(all.filter((c) => matchesFilter(c, { ...any, uxSizes: [1, 2] }))).toEqual([]);
+    expect(all.filter((c) => matchesFilter(c, { ...any, uxSizes: ['none'] }))).toEqual([
+      marked,
+      pictured,
+    ]);
     // Its pictures pair up by the screen they name; "After joining" names no side.
     expect(shotSide(shot.label)).toEqual({ side: 'Before', screen: 'Chat, keyboard up' });
     expect(shotSide('After')).toEqual({ side: 'After', screen: '' });

@@ -2,6 +2,7 @@
 title: Create SMS text, for a member who signed up with a phone number
 surface: Admin
 type: new
+ux: medium
 ---
 On a member's page, an administrator can now press Create SMS text: their own Messages app opens with the message written and addressed to the number the member signs in with, and nothing is sent until they press Send there. A member with no email address now has the card too, with Create SMS text and Send in the app; a text is confirmed and waited 72 hours for as an email is.
 Before, the card needed an email address, so a member who signed up with a phone number had no card at all.

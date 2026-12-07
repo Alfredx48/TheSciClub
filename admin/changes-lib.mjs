@@ -59,6 +59,14 @@ export const SURFACES = [
   'Other',
 ];
 
+/**
+ * How big a UX change is for whoever uses the screen (the owner, 2026-12-07: "categorize the UX
+ * changes as small, medium, large, and huge"), as its entry says after `ux:`. Small is a detail on
+ * a screen, medium one screen that looks or works differently, large a new screen, several
+ * screens or another way to get something done, huge a part of the club new or changed throughout.
+ */
+export const UX_SIZES = ['small', 'medium', 'large', 'huge'];
+
 /** Which part a file belongs to: the first rule its path matches. */
 const RULES = [
   [/^src\/(routes|lib)\/home/, 'Home'],
@@ -205,6 +213,7 @@ export function testsAdded(patch) {
  *   title: Chat scrolls to the message you just sent
  *   surface: Chat
  *   type: fix
+ *   ux: small
  *   ---
  *   Two lines in plain words: what changed, and what it was like before.
  *
@@ -240,6 +249,8 @@ export function parseEntry(text) {
   });
   const named = field('surface');
   const type = field('type')?.toLowerCase();
+  const uxSaid = (field('ux') ?? '').toLowerCase();
+  const uxSize = UX_SIZES.includes(uxSaid) ? uxSaid : null;
   return {
     title,
     // What kind of change: something new, something made better, or something mended.
@@ -249,7 +260,9 @@ export function parseEntry(text) {
     shots,
     // A UX change (the owner, 2026-12-07): something looks or works differently. Said by the
     // entry, so a change that should have screenshots and has none can be seen to lack them.
-    ux: /^(yes|true)$/i.test(field('ux') ?? ''),
+    // How big it is for whoever uses the screen (2026-12-07), which says it is one too.
+    ux: uxSize !== null || /^(yes|true)$/.test(uxSaid),
+    uxSize,
     prompts: parsePrompts(below),
     // With what Claude answered in between, where the entry says: the whole thread, in order.
     thread: parseThread(below),

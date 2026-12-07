@@ -2,6 +2,7 @@
 title: The Android app's icon has the gold ring, like the iPhone's
 surface: Other
 type: change
+ux: small
 ---
 The Android app's icon now has the gold ring the iPhone and Google Play icons have, so it stands out on the home screen. The ring is a circle, so every Android launcher shape keeps it whole; on Samsung's rounded square it sits inside the navy. The figure is a little smaller to fit inside it. The launch screen shows the same icon.
 
