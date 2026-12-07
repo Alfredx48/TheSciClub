@@ -47,6 +47,16 @@ function back() {
   if (open.size === 0) settle();
 }
 
+/**
+ * The native app came back (Capacitor's resume). Its web view usually says so
+ * with visibilitychange too; this makes sure a return never rests on a focus
+ * event alone, now that a bare focus waits FOCUS_RETURN_MS.
+ */
+export function appResumed(): void {
+  blurredAt = null;
+  back();
+}
+
 function onBlur() {
   blurredAt ??= Date.now();
 }
