@@ -80,7 +80,8 @@
         const data = document.querySelector('meta[name="club-data"]');
         const url = data && data.content;
         const key = data && data.dataset.key;
-        const home = location.pathname.replace(/\/+$/, '') === '/home';
+        const path = location.pathname.replace(/\/+$/, '');
+        const home = path === '' || path === '/home';
         if (home && url && key && url.indexOf('%') < 0 && window.fetch) {
           const ref = new URL(url).hostname.split('.')[0];
           const session = JSON.parse(localStorage.getItem('sb-' + ref + '-auth-token') || 'null');
@@ -92,8 +93,10 @@
           ) {
             const headers = { apikey: key, Authorization: 'Bearer ' + session.access_token };
             const json = (response) => (response.ok ? response.json() : Promise.reject(response.status));
+            const cols =
+              'id,status,is_admin,display_name,username,type,photo_path,photo_alt,city,state,zip,level_range,exact_level,injury_type,condition_name,completeness,injury_date,injury_date_precision,show_injury_date,birth_date,created_at,show_in_browse,show_on_map,wants_to_mentor,gender,languages,bio,how_injured,topics,marital_status,has_children,children_when,independence,employment,education,education_when,field_of_work,interests,self_care,detail,declined,other_organizations,sports_equipment,grants';
             const member = fetch(
-              url + '/rest/v1/members?select=id,is_admin,display_name,status&id=eq.' + session.user.id,
+              url + '/rest/v1/members?select=' + cols + '&id=eq.' + session.user.id,
               { headers: headers },
             ).then(json);
             const feed = fetch(url + '/rest/v1/rpc/home_feed', {
