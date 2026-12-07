@@ -1,17 +1,6 @@
-import { ChevronRight, Gauge, Link2, type LucideIcon, Mountain, Route } from 'lucide-react';
+import { ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { type EquipmentSummary, priceRange } from '@/lib/equipment';
-
-/**
- * A small picture for each kind of equipment, by category id (the owner,
- * 2026-12-07). A kind without one shows none.
- */
-export const KIND_ICONS: Readonly<Record<string, LucideIcon>> = {
-  'attachable-handcycle': Link2,
-  'road-handcycle': Route,
-  'off-road-handcycle': Mountain,
-  'racing-handcycle': Gauge,
-};
 
 /**
  * A card that opens a part of the equipment wiki: a group (Handcycles) on the
@@ -22,7 +11,8 @@ export function WikiCard({
   to,
   name,
   description,
-  icon: Icon,
+  picture,
+  tiled = false,
   products,
   kinds,
 }: {
@@ -30,7 +20,10 @@ export function WikiCard({
   name: string;
   /** Left out on a group's page, where the kinds' names say enough (the owner, 2026-12-07). */
   description?: string;
-  icon?: LucideIcon | undefined;
+  /** A product's picture, as a signed address, shown in the tile. */
+  picture?: string | undefined;
+  /** The bigger card with a picture tile, for a kind on a group's page. */
+  tiled?: boolean;
   products: readonly EquipmentSummary[];
   /** For a group: how many kinds it holds. */
   kinds?: number;
@@ -40,15 +33,19 @@ export function WikiCard({
   return (
     <Link
       to={to}
-      className="flex items-center gap-3 rounded-[14px] border border-line bg-paper px-3.5 py-3 transition-colors hover:border-emphasis hover:bg-tint"
+      className={`flex items-center gap-3.5 rounded-[14px] border border-line bg-paper transition-colors hover:border-emphasis hover:bg-tint ${tiled ? 'p-3' : 'px-3.5 py-3'}`}
     >
-      {Icon ? (
-        <span className="flex h-10 w-10 flex-none items-center justify-center rounded-full bg-tint text-emphasis">
-          <Icon aria-hidden="true" className="h-5 w-5" />
+      {tiled ? (
+        <span className="grid h-[88px] w-[88px] flex-none place-items-center overflow-hidden rounded-[12px] border border-line bg-white">
+          {picture ? (
+            <img src={picture} alt="" className="h-full w-full object-contain p-1" />
+          ) : null}
         </span>
       ) : null}
       <span className="min-w-0 flex-1">
-        <span className="block font-bold font-head text-[0.9375rem] text-ink leading-snug">
+        <span
+          className={`block font-bold font-head text-ink leading-snug ${tiled ? 'text-[1rem]' : 'text-[0.9375rem]'}`}
+        >
           {name}
         </span>
         {description ? (

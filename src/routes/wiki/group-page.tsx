@@ -1,12 +1,21 @@
 import { Link, useParams } from 'react-router-dom';
 import { LoadingCards } from '@/components/loading-cards';
-import { categoriesByGroup, groupSlug, priceRange, useEquipmentIndex } from '@/lib/equipment';
+import {
+  categoriesByGroup,
+  groupSlug,
+  priceRange,
+  sortEquipment,
+  useEquipmentIndex,
+} from '@/lib/equipment';
+import { usePhotoUrls } from '@/lib/photos';
 import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
-import { KIND_ICONS, WikiCard } from '@/routes/wiki/cards';
+import { WikiCard } from '@/routes/wiki/cards';
 
 /**
  * One group of the equipment wiki, such as Handcycles: its kinds, each
- * opening its list of products (the owner, 2026-12-01).
+ * opening its list of products (the owner, 2026-12-01). Each kind shows the
+ * picture of the first product in its list that has one (the owner,
+ * 2026-12-07).
  */
 export default function EquipmentGroupPage() {
   const { group: slug } = useParams<{ group: string }>();
@@ -14,12 +23,24 @@ export default function EquipmentGroupPage() {
   const found = categoriesByGroup(value?.categories ?? []).find(
     ([name]) => groupSlug(name) === slug,
   );
+  const shown = (value?.products ?? []).filter((product) => !product.hidden);
+  // The list's own first order, so the picture is the first one it shows.
+  const covers = new Map(
+    (found?.[1] ?? []).map((category) => [
+      category.id,
+      sortEquipment(
+        shown.filter((product) => product.categoryId === category.id),
+        'maker',
+      ).find((product) => product.photoPath)?.photoPath,
+    ]),
+  );
+  const pictures = usePhotoUrls([...covers.values()], 'thumb');
 
   if (loading && !value) {
     return (
       <div className="flex-1 overflow-y-auto px-4 pt-4">
         <div className="mx-auto w-full max-w-[720px]">
-          <LoadingCards label="Loading…" count={4} height={84} />
+          <LoadingCards label="Loading…" count={4} height={112} />
         </div>
       </div>
     );
@@ -39,7 +60,6 @@ export default function EquipmentGroupPage() {
   }
 
   const [name, categories] = found;
-  const shown = (value?.products ?? []).filter((product) => !product.hidden);
   const inGroup = shown.filter((product) =>
     categories.some((category) => category.id === product.categoryId),
   );
@@ -59,16 +79,20 @@ export default function EquipmentGroupPage() {
           {range ? ` · ${range} where a price is listed` : ''}
         </p>
 
-        <div className="mt-4 grid gap-2 sm:grid-cols-2">
-          {categories.map((category) => (
-            <WikiCard
-              key={category.id}
-              to={`/chat/wiki/c/${category.id}`}
-              name={category.name}
-              icon={KIND_ICONS[category.id]}
-              products={shown.filter((product) => product.categoryId === category.id)}
-            />
-          ))}
+        <div className="mt-4 grid gap-2.5 sm:grid-cols-2">
+          {categories.map((category) => {
+            const cover = covers.get(category.id);
+            return (
+              <WikiCard
+                key={category.id}
+                to={`/chat/wiki/c/${category.id}`}
+                name={category.name}
+                picture={cover ? pictures.get(cover) : undefined}
+                tiled
+                products={shown.filter((product) => product.categoryId === category.id)}
+              />
+            );
+          })}
         </div>
       </div>
     </div>
