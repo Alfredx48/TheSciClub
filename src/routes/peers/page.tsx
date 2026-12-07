@@ -108,9 +108,11 @@ export default function PeersPage() {
 
   // The map's own data: distances, and where the map first zooms to. The
   // list starts at any distance (the owner, 2026-11-10: a friend 30 minutes
-  // away was left out of a small club).
+  // away was left out of a small club), so list view reads no map RPCs until
+  // Map view, the filter sheet, distance filtering, or distance sorting needs them.
   const home = useHome();
-  const mapData = useMapData();
+  const needMapData = showingMap || sheetOpen || filters.withinMiles !== null || sort === 'nearest';
+  const mapData = useMapData(needMapData, showingMap ? 'all' : 'peers');
   const mapZoomMiles = useMemo(
     () => milesForEnough(mapData.contents.home, memberPlaces(mapData.contents, memberId)),
     [mapData.contents, memberId],

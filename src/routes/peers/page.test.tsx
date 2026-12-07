@@ -31,13 +31,17 @@ const mapContents = vi.hoisted(() => {
   };
   return { current };
 });
+const mapRequests = vi.hoisted(() => [] as { active: boolean; scope: string }[]);
 vi.mock('@/lib/map-data', () => ({
-  useMapData: (): MapData => ({
-    status: 'ready',
-    retry: () => undefined,
-    ...mapContents.current,
-    contents: mapContents.current,
-  }),
+  useMapData: (active = true, scope = 'all'): MapData => {
+    mapRequests.push({ active, scope });
+    return {
+      status: 'ready',
+      retry: () => undefined,
+      ...mapContents.current,
+      contents: mapContents.current,
+    };
+  },
 }));
 vi.mock('@/routes/map/club-map', () => ({
   default: (props: ClubMapProps) => {
@@ -99,15 +103,17 @@ const deck = [
 beforeEach(() => {
   state.current = { members: deck, loading: false, error: null, signedOut: false };
   map.props = null;
+  mapRequests.length = 0;
   mapContents.current = { events: [], peerCities: [], organizations: [], home: null };
 });
 
 describe('PeersPage', () => {
-  it('lists every member on the Everyone segment', async () => {
+  it('lists every member on the Everyone segment without reading map RPCs', async () => {
     renderPage();
     expect(await screen.findByText('Nicole')).toBeInTheDocument();
     expect(screen.getByText('Todd')).toBeInTheDocument();
     expect(screen.getByText('Kerry')).toBeInTheDocument();
+    expect(mapRequests.every((call) => !call.active)).toBe(true);
   });
 
   // A friend 30 minutes away was left out by a starting distance (the owner, 2026-11-10).
