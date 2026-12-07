@@ -131,6 +131,7 @@ export function PhotoCard({
               <>
                 <LevelHighlight
                   level={author.level}
+                  full={author.levelFull}
                   stage={author.stage}
                   band={author.band}
                   injuryType={author.injuryType}

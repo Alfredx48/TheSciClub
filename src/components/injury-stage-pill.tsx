@@ -1,3 +1,4 @@
+import { type KeyboardEvent, type MouseEvent, useState } from 'react';
 import { injuryBandOf, injuryBandText, injuryStageOf, stageBand } from '@/lib/injury';
 import { cn } from '@/lib/utils';
 import type { BrowseMember, InjuryBand, InjuryStage } from '@/types/domain';
@@ -74,29 +75,56 @@ export function InjuryStageNote({ member, className }: { member: Staged; classNa
  */
 export function LevelHighlight({
   level,
+  full = null,
   stage,
   band,
   injuryType = null,
 }: {
   level: string;
+  /** The full words where `level` is a condition's short form. */
+  full?: string | null | undefined;
   stage?: InjuryStage | null | undefined;
   /** The colour's band; the stage's own where the database sent none. */
   band?: InjuryBand | null | undefined;
   injuryType?: string | null | undefined;
 }) {
-  if (!stage) return <>{level}</>;
-  const shade = band ?? stageBand(stage);
-  const words = injuryBandText(shade, injuryType);
+  // A long condition is cut off; a tap shows all of it (the owner, 2026-12-07).
+  const [open, setOpen] = useState(false);
+  const fullText = full && full !== level ? full : level;
+  const shade = stage ? (band ?? stageBand(stage)) : null;
+  const words = shade === null ? null : injuryBandText(shade, injuryType);
+  const shown = open ? fullText : level;
+  const expandable = fullText !== level || level.length > 18;
+  if (shade === null && !expandable) return <>{level}</>;
   return (
     <span
-      title={words}
+      title={[fullText, words].filter(Boolean).join(' · ')}
+      {...(expandable && {
+        role: 'button',
+        tabIndex: 0,
+        'aria-expanded': open,
+        onClick: (event: MouseEvent) => {
+          event.preventDefault();
+          event.stopPropagation();
+          setOpen((was) => !was);
+        },
+        onKeyDown: (event: KeyboardEvent) => {
+          if (event.key !== 'Enter' && event.key !== ' ') return;
+          event.preventDefault();
+          event.stopPropagation();
+          setOpen((was) => !was);
+        },
+      })}
       className={cn(
-        'box-decoration-clone rounded-full px-1.5 font-normal text-ink',
-        BYLINE_PILL[shade],
+        'max-w-full align-bottom font-normal',
+        open ? 'box-decoration-clone' : 'inline-block max-w-[13rem] truncate',
+        shade !== null && ['rounded-full px-1.5 text-ink', BYLINE_PILL[shade]],
+        expandable && 'cursor-pointer',
       )}
     >
-      {level}
-      <span className="sr-only">, {words.toLowerCase()}</span>
+      <span aria-hidden={fullText !== shown || undefined}>{shown}</span>
+      {fullText !== shown ? <span className="sr-only">{fullText}</span> : null}
+      {words ? <span className="sr-only">, {words.toLowerCase()}</span> : null}
     </span>
   );
 }

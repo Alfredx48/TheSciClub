@@ -589,6 +589,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
             {other?.level ? (
               <LevelHighlight
                 level={other.level}
+                full={other.levelFull}
                 stage={other.stage}
                 band={other.band}
                 injuryType={other.injuryType}

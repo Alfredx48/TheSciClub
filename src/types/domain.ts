@@ -208,6 +208,37 @@ export const SPINAL_CORD_CONDITIONS = [
   'Central cord syndrome',
 ] as const;
 
+/**
+ * What a byline calls each listed condition where room is short: the name the
+ * community uses. The full name is a tap away and on the card. Typed names
+ * are kept, and the pill cuts them off.
+ */
+const CONDITION_SHORT: Record<string, string> = {
+  'neuromyelitis optica (nmosd)': 'NMOSD',
+  'spinal arteriovenous malformation (avm)': 'Spinal AVM',
+  'cervical myelopathy (spinal stenosis)': 'Cervical myelopathy',
+  'cauda equina syndrome': 'Cauda equina',
+  'conus medullaris syndrome': 'Conus medullaris',
+  'brown-séquard syndrome': 'Brown-Séquard',
+  'anterior cord syndrome': 'Anterior cord',
+  'tethered cord syndrome': 'Tethered cord',
+  'hereditary spastic paraplegia': 'HSP',
+  'acute flaccid myelitis': 'AFM',
+  'spinal cord infection or abscess': 'Spinal cord infection',
+  'spinal muscular atrophy (sma)': 'SMA',
+  'als (motor neuron disease)': 'ALS',
+  'multiple sclerosis': 'MS',
+  'post-polio syndrome': 'Post-polio',
+  'guillain-barré syndrome': 'Guillain-Barré',
+  'cidp (chronic inflammatory demyelinating polyneuropathy)': 'CIDP',
+  'charcot-marie-tooth disease': 'CMT',
+};
+
+/** A condition's byline name: the short form of a listed one, else as typed. */
+export function shortConditionName(name: string): string {
+  return CONDITION_SHORT[name.trim().toLowerCase()] ?? name;
+}
+
 /** Longest a typed condition may be; the database holds it to the same. */
 export const CONDITION_NAME_MAX = 100;
 
@@ -286,12 +317,15 @@ export function cityAndState(member: {
  * "Transverse myelitis", "High para", "Family / friend", "Staff". One function, so a
  * card, a post and an event's list say the same thing about the same person.
  */
-export function injuryLabel(member: {
-  injuryType: InjuryType | null;
-  conditionName: string | null;
-  exactLevel: string | null;
-  levelRange: string | null;
-}): string {
+export function injuryLabel(
+  member: {
+    injuryType: InjuryType | null;
+    conditionName: string | null;
+    exactLevel: string | null;
+    levelRange: string | null;
+  },
+  { short = false }: { short?: boolean } = {},
+): string {
   const level = member.exactLevel && member.exactLevel !== 'Do not know' ? member.exactLevel : null;
   switch (member.injuryType) {
     case 'family':
@@ -299,7 +333,8 @@ export function injuryLabel(member: {
     case 'professional':
       return 'Staff';
     case 'condition': {
-      const name = member.conditionName ?? 'Other disability';
+      const typed = member.conditionName ?? 'Other disability';
+      const name = short ? shortConditionName(typed) : typed;
       return level ? `${name} · ${level}` : name;
     }
     case 'central_cord':
