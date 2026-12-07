@@ -194,4 +194,42 @@ describe('useRoomTopics', () => {
     expect(result.current.hasMore).toBe(false);
     expect(db.calls.map((c) => c.name)).toEqual(['chat_topics_page', 'chat_topics_for']);
   });
+
+  it('catchUp reports unchanged when nothing moved and picks up a topic written in the gap', async () => {
+    db.rows = roomOf(3);
+    const { result } = renderHook(() => useRoomTopics('room'));
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
+    expect(result.current.topics).toHaveLength(3);
+
+    // Nothing arrived before Realtime connected.
+    let changed = true;
+    await act(async () => {
+      changed = await result.current.catchUp();
+    });
+    expect(changed).toBe(false);
+    expect(result.current.topics).toHaveLength(3);
+
+    // A new topic was written in the gap between opening and SUBSCRIBED.
+    const arrived: Row = {
+      id: 't-new',
+      room_id: 'room',
+      title: 'Written in the gap',
+      author_id: 'b',
+      created_at: '2026-11-02T00:00:00.000000+00:00',
+      last_post_at: '2026-11-02T00:00:00.000000+00:00',
+      reply_count: 0,
+      view_count: 0,
+      unread: true,
+      participant_ids: ['b'],
+    };
+    db.rows = [arrived, ...db.rows];
+    await act(async () => {
+      changed = await result.current.catchUp();
+    });
+    expect(changed).toBe(true);
+    expect(result.current.topics[0]?.title).toBe('Written in the gap');
+    expect(result.current.topics).toHaveLength(4);
+  });
 });

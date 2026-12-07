@@ -70,7 +70,6 @@ export function toThreadImportant(row: ThreadImportantRow | null): ThreadImporta
 
 /** Asks from the two watched tables this close together are one read. */
 const RELOAD_TOGETHER_MS = 250;
-const ignore = () => undefined;
 
 /**
  * A group's Important messages, kept current: a marking, an unmarking or an
@@ -125,17 +124,9 @@ export function useThreadImportant(
     table: 'chat_important_messages',
     filter,
     onChange: reloadSoon,
-    // Opening just read the thread's important messages; reconnects and returns still catch up.
-    onFirstSubscribe: ignore,
     enabled: live,
   });
-  useRealtimeRows({
-    table: 'chat_important_acks',
-    filter,
-    onChange: reloadSoon,
-    onFirstSubscribe: ignore,
-    enabled: live,
-  });
+  useRealtimeRows({ table: 'chat_important_acks', filter, onChange: reloadSoon, enabled: live });
 
   return { ...state, reload };
 }
