@@ -15,6 +15,7 @@ export default function RequestInvitePage() {
         Request an invite
       </h1>
       <InviteRequestPanel
+        askPhone
         done={
           <Link
             to="/join"

@@ -114,6 +114,24 @@ export function useUnprovenEmail(ready: () => Promise<void> = afterFirstContent)
   return memberId && state?.memberId === memberId ? state.address : null;
 }
 
+/**
+ * The address to confirm, asked now and not shared: the last screen of
+ * joining, for somebody who joined by email with a code (the owner,
+ * 2026-12-07: "We verify the emailed code as the last screen"). Null for
+ * nothing to confirm, and on any failure.
+ */
+export async function unprovenEmailNow(): Promise<string | null> {
+  try {
+    const { data, error } = (await getSupabase().rpc('my_unproven_email')) as {
+      data: unknown;
+      error: Failure | null;
+    };
+    return !error && typeof data === 'string' ? data : null;
+  } catch {
+    return null;
+  }
+}
+
 /** Emails a code; false when one went in the last minute, or too many lately. */
 export async function sendEmailCode(): Promise<'sent' | 'wait' | 'failed'> {
   try {

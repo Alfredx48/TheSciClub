@@ -4,6 +4,7 @@ import { heldQrCode } from '@/lib/qr-codes';
 import { signInDestination } from '@/lib/sign-in-destination';
 import { siteOrigin } from '@/lib/site-origin';
 import { getSupabase } from '@/lib/supabase';
+import { randomPassword } from '@/lib/text-invites';
 
 /**
  * Email and password: the account, now that a phone number is not.
@@ -40,7 +41,11 @@ export type Result =
     };
 
 export const ALREADY_JOINED_MESSAGE =
-  'You already have an account with this email. Sign in with its password, or with Google or Apple if you used one before. No password yet? Use Forgot password to set one.';
+  'You already have an account with this email. Log in with a code to it, or with Google or Apple if you used one before.';
+
+/** Welcome back, for an address no account uses. */
+export const NO_ACCOUNT_FOR_EMAIL =
+  'No account uses this email. Joined with your number, Google or Apple? Log in that way.';
 
 /** What signup_needs_an_invite answers, word for word (20261012040000). */
 export const NOT_INVITED_MESSAGE = 'This email is not on the invite list.';
@@ -78,6 +83,45 @@ async function signUpStraightIn(
   } catch {
     return false;
   }
+}
+
+/**
+ * Join the club from an emailed invite's link (the owner, 2026-12-07: "If a
+ * user taps a link from an e-mail, we know they received the e-mail and we
+ * know they are invited"): the account, at the address the invite went to,
+ * with no code and no password to choose, and signed in. False for any
+ * refusal (the address has an account, the link has gone): the page then
+ * opens Join as before.
+ */
+export async function joinWithInviteLink(address: string): Promise<boolean> {
+  const token = heldInviteToken();
+  if (!token) return false;
+  return signUpStraightIn(address, randomPassword(), token, null);
+}
+
+/**
+ * Welcome back by email: a code to it, with no account made (the owner,
+ * 2026-12-07: codes for email and phone, no passwords). The email is the
+ * magic link one, which carries the code (supabase/templates/magic_link.html).
+ */
+export async function sendEmailSignInCode(
+  email: string,
+): Promise<{ ok: true } | { ok: false; error: string; noAccount?: boolean }> {
+  const { error } = await getSupabase().auth.signInWithOtp({
+    email: cleanEmail(email),
+    options: { shouldCreateUser: false },
+  });
+  if (!error) return { ok: true };
+  if (error.code === 'otp_disabled' || /signups not allowed/i.test(error.message)) {
+    return { ok: false, error: NO_ACCOUNT_FOR_EMAIL, noAccount: true };
+  }
+  if (error.status === 429 || error.code === 'over_email_send_rate_limit') {
+    return { ok: false, error: 'Too many codes asked for. Wait a minute, then try again.' };
+  }
+  return {
+    ok: false,
+    error: describeError(error, 'The code was not sent. Try again in a minute.'),
+  };
 }
 
 export async function signUpWithEmail(email: string, password: string): Promise<Result> {

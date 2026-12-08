@@ -278,7 +278,7 @@ content_path = "./supabase/templates/reauthentication.html"
 # Only the admin site asks for it (admin/site.tsx, the owner, 2026-11-22): a code to type, since a
 # link would open in Safari rather than the Home Screen app. Hosted: set by the Management API.
 [auth.email.template.magic_link]
-subject = "Your Sci Club Admin sign-in code"
+subject = "Your SCI Club sign-in code"
 content_path = "./supabase/templates/magic_link.html"
 
 # Sent whenever a password is changed (the owner, 2026-10-14), so a change

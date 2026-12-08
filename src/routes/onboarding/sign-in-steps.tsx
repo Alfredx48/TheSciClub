@@ -5,9 +5,8 @@ import { BrowserSignInButton } from '@/components/browser-sign-in-button';
 import { GoogleButton } from '@/components/google-button';
 import { GoogleInBrowserButton } from '@/components/google-in-browser-button';
 import { OpeningIcon } from '@/components/opening-icon';
-import { PasswordReveal } from '@/components/password-reveal';
 import { appleSignInEnabled } from '@/lib/apple-sign-in';
-import { CODE_LENGTH, CONFIRMATION_FROM, looksLikeEmail, MIN_PASSWORD } from '@/lib/auth-email';
+import { CODE_LENGTH, CONFIRMATION_FROM } from '@/lib/auth-email';
 import type { BrowserSignIn } from '@/lib/browser-sign-in';
 import type { GoogleInBrowser } from '@/lib/google-in-browser';
 import { currentInstallPlatform } from '@/lib/install';
@@ -338,11 +337,9 @@ function PhoneWayIn({
 
 /** What Welcome back says, from the ways in this device offers. */
 function signInHint(native: NativeWaysIn): string {
+  // No passwords (the owner, 2026-12-07): a code to the number or the email.
   if (!isNative() || (native.apple && native.google)) return 'Sign in the way you joined.';
-  if (native.apple) {
-    return 'Sign in the way you joined. Joined with Google? Choose Forgot password to make a password.';
-  }
-  return 'Sign in with your email and password. Joined with Google or Apple? Choose Forgot password to make one.';
+  return 'Sign in with a code to your number or email, or the way you joined.';
 }
 
 export function SignInStep({
@@ -350,12 +347,10 @@ export function SignInStep({
   set,
   ways,
   notice,
-  onForgot,
   phoneWay = null,
 }: FieldsProps & {
   ways: WaysIn;
   notice: string | null;
-  onForgot: () => void;
   phoneWay?: PhoneWay | null;
 }) {
   return (
@@ -388,24 +383,17 @@ export function SignInStep({
           {ways.othersOpen ? <Divider>or use your email</Divider> : null}
         </>
       ) : null}
-      {ways.othersOpen ? (
-        <SignInFields data={data} set={set} native={ways.native} onForgot={onForgot} />
-      ) : null}
+      {ways.othersOpen ? <SignInFields data={data} set={set} native={ways.native} /> : null}
     </>
   );
 }
 
-/** Here, not in SignInStep, so they take the focus as they appear. */
-function SignInFields({
-  data,
-  set,
-  native,
-  onForgot,
-}: FieldsProps & { native: NativeWaysIn; onForgot: () => void }) {
-  // Arriving with the address filled in, only the password is left to type.
-  const [emailGiven] = useState(() => looksLikeEmail(data.email));
-  const emailRef = useAutoFocus(!emailGiven);
-  const passwordRef = useAutoFocus(emailGiven);
+/**
+ * Here, not in SignInStep, so it takes the focus as it appears. The address
+ * only: a code goes to it (the owner, 2026-12-07).
+ */
+function SignInFields({ data, set, native }: FieldsProps & { native: NativeWaysIn }) {
+  const emailRef = useAutoFocus();
   const emailLabel = useRef<HTMLLabelElement>(null);
   useRevealFooterOnKeyboard(emailLabel);
   return (
@@ -431,30 +419,7 @@ function SignInFields({
           set({ email: e.target.value });
         }}
       />
-      <label htmlFor="password" className="mt-4 block font-bold text-[0.8125rem] text-ink">
-        Password
-      </label>
-      <PasswordReveal what="password" className="mt-2.5">
-        {(input) => (
-          <Field
-            {...input}
-            ref={passwordRef}
-            id="password"
-            autoComplete="current-password"
-            value={data.password}
-            onChange={(e) => {
-              set({ password: e.target.value });
-            }}
-          />
-        )}
-      </PasswordReveal>
-      <button
-        type="button"
-        onClick={onForgot}
-        className="mt-2 flex min-h-[44px] items-center font-bold text-[0.875rem] text-emphasis"
-      >
-        Forgot password?
-      </button>
+      <Fine>We email you a code to sign in with.</Fine>
     </>
   );
 }
@@ -555,11 +520,10 @@ function JoinFields({
   inviteAddress,
   closeTo,
 }: FieldsProps & { native: NativeWaysIn; inviteAddress: string | null; closeTo: string | null }) {
-  // The invited address is already in: the password is what is left to type,
-  // and selecting the address would let the first key wipe it out.
+  // The invited address is already in: selecting it would let the first key
+  // wipe it out.
   const [addressIn] = useState(() => inviteAddress !== null && data.email.trim() !== '');
   const emailRef = useAutoFocus<HTMLInputElement>(!addressIn);
-  const passwordRef = useAutoFocus<HTMLInputElement>(addressIn);
   const emailLabel = useRef<HTMLLabelElement>(null);
   useRevealFooterOnKeyboard(emailLabel);
   return (
@@ -603,25 +567,9 @@ function JoinFields({
           </button>
         </p>
       ) : null}
-      <label htmlFor="password" className="mt-4 block font-bold text-[0.8125rem] text-ink">
-        Choose a password
-      </label>
-      <PasswordReveal what="password" className="mt-2.5">
-        {(input) => (
-          <Field
-            {...input}
-            ref={passwordRef}
-            id="password"
-            autoComplete="new-password"
-            minLength={MIN_PASSWORD}
-            value={data.password}
-            onChange={(e) => {
-              set({ password: e.target.value });
-            }}
-          />
-        )}
-      </PasswordReveal>
-      <Fine>At least {MIN_PASSWORD} characters.</Fine>
+      {/* No password (the owner, 2026-12-07): a code to the address, checked
+          on the last screen of joining. */}
+      <Fine>We email you a code. You type it at the end, after the questions.</Fine>
     </>
   );
 }
@@ -670,15 +618,25 @@ export function CheckEmailStep({
   onResend,
   onChangeAddress,
   onCode,
+  linkToo = true,
+  why = 'Type it here to carry on.',
+  from = CONFIRMATION_FROM,
 }: {
   email: string;
   secondsLeft: number;
   /** Off while sending: the wait starts only once the server answers. */
   busy: boolean;
   onResend: () => void;
-  onChangeAddress: () => void;
+  /** None on the last screen of joining: the account is made with this address. */
+  onChangeAddress?: (() => void) | undefined;
   /** A whole code typed (the owner, 2026-10-28): checked at once. */
   onCode: (code: string) => void;
+  /** Whether the email's link works too: not for signing in or confirming later. */
+  linkToo?: boolean;
+  /** What the code is for, after "We sent a code to …". */
+  why?: string;
+  /** The sender, when it is known: Auth's emails, not the club's own (prove-email). */
+  from?: string | null;
 }) {
   const [code, setCode] = useState('');
   const codeRef = useAutoFocus();
@@ -686,9 +644,13 @@ export function CheckEmailStep({
     <>
       <Question>Check your email</Question>
       <Sub>
-        We sent a {CODE_LENGTH}-digit code to <b className="text-ink">{email}</b>, from{' '}
-        <b className="text-ink">{CONFIRMATION_FROM}</b>. Type it here to carry on. Look in spam if
-        it does not arrive in a minute.
+        We sent a {CODE_LENGTH}-digit code to <b className="text-ink">{email}</b>
+        {from ? (
+          <>
+            , from <b className="text-ink">{from}</b>
+          </>
+        ) : null}
+        . {why} Look in spam if it does not arrive in a minute.
       </Sub>
       <label htmlFor="signup-code" className="mt-5 block font-bold text-[0.8125rem] text-ink">
         Code from the email
@@ -708,7 +670,9 @@ export function CheckEmailStep({
         }}
         className={CODE_INPUT}
       />
-      <Sub>Or open the link in the email: this screen goes on by itself once you have.</Sub>
+      {linkToo ? (
+        <Sub>Or open the link in the email: this screen goes on by itself once you have.</Sub>
+      ) : null}
       <button
         type="button"
         disabled={busy || secondsLeft > 0}
@@ -717,13 +681,15 @@ export function CheckEmailStep({
       >
         {busy ? 'Sending…' : secondsLeft > 0 ? `Send it again in ${secondsLeft}s` : 'Send it again'}
       </button>
-      <button
-        type="button"
-        onClick={onChangeAddress}
-        className="mt-1 flex min-h-[44px] w-full items-center justify-center font-bold text-[0.875rem] text-emphasis"
-      >
-        Use a different address
-      </button>
+      {onChangeAddress ? (
+        <button
+          type="button"
+          onClick={onChangeAddress}
+          className="mt-1 flex min-h-[44px] w-full items-center justify-center font-bold text-[0.875rem] text-emphasis"
+        >
+          Use a different address
+        </button>
+      ) : null}
     </>
   );
 }
