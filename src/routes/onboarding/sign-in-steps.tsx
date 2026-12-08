@@ -26,7 +26,7 @@ import {
   useAutoFocus,
   useRevealFooterOnKeyboard,
 } from '@/routes/onboarding/chrome';
-import { Divider, NewTabLink } from '@/routes/onboarding/steps';
+import { Divider } from '@/routes/onboarding/steps';
 import type { OnboardingData } from '@/routes/onboarding/types';
 
 /**
@@ -335,14 +335,9 @@ function PhoneWayIn({
           Your invitation was texted to this number, so there’s no code to wait for. Joining does
           not sign you up for the club’s texts.
         </Fine>
-      ) : mode === 'signin' ? null : (
-        // None on Welcome back (the owner, 2026-12-08: "Let's get rid of the
-        // text under text me a code"); joining keeps it.
-        <Fine>
-          US numbers only. The code is only for joining: it does not sign you up for the club’s
-          texts. Message and data rates may apply.
-        </Fine>
-      )}
+      ) : null}
+      {/* No small print under Text me a code (the owner, 2026-12-08), on
+          either door. */}
     </div>
   );
 }
@@ -402,18 +397,56 @@ export function SignInStep({
 }
 
 /**
- * Welcome back's Google, Apple and passkey, at the very bottom: under the
- * email's own button and the links, below the fold (the owner, 2026-12-08:
- * "The Google login should be below the fold along with the apple login").
+ * Google, Apple, a passkey and, on Welcome back, the password: folded under
+ * one button below the code's (the owner, 2026-12-08: "Hide the sign in with
+ * apple and google under more ways to sign in. Including the passsword.
+ * Mimic this page on the Join the club page").
  */
-export function OtherWaysIn({ ways }: { ways: WaysIn }) {
-  if (!offersSocial(ways.native)) return null;
+export function OtherWaysIn({
+  mode,
+  ways,
+  open,
+  onToggle,
+  onPassword = null,
+}: {
+  mode: 'signin' | 'join';
+  ways: WaysIn;
+  open: boolean;
+  onToggle: () => void;
+  /** Welcome back's password, while the code is the way shown; null elsewhere. */
+  onPassword?: (() => void) | null;
+}) {
+  const social = offersSocial(ways.native);
+  if (!social && !onPassword) return null;
   return (
-    // A screen's height down, so it is off the first screen even on a tall
-    // phone; the heading says what is there for those who scroll.
-    <div className="mt-[45vh]" data-below-fold="true">
-      <Divider>More ways to sign in</Divider>
-      <SocialButtons mode="signin" ways={ways} emailButton={false} />
+    // Not what the keyboard's footer reveal scrolls to.
+    <div className="mt-2" data-below-fold="true">
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={onToggle}
+        className="mx-auto flex min-h-[44px] items-center gap-1 font-bold font-head text-[0.9375rem] text-emphasis"
+      >
+        {mode === 'signin' ? 'More ways to sign in' : 'More ways to join'}
+        <ChevronDown
+          className={cn('h-4 w-4 transition-transform', open && 'rotate-180')}
+          aria-hidden="true"
+        />
+      </button>
+      {open ? (
+        <div className="mt-1">
+          {onPassword ? (
+            <button
+              type="button"
+              onClick={onPassword}
+              className={`${SOCIAL_BUTTON} border-[1.6px] border-line text-emphasis`}
+            >
+              Sign in with a password
+            </button>
+          ) : null}
+          {social ? <SocialButtons mode={mode} ways={ways} emailButton={false} /> : null}
+        </div>
+      ) : null}
     </div>
   );
 }
@@ -519,9 +552,7 @@ export function JoinStep({
   fromCode?: QrCodeDetails | null;
 }) {
   // With the number box on top, the line under the heading names it first.
-  const way = phoneWay?.first
-    ? 'Join with your phone number, an email or an account'
-    : 'Join with any email or account';
+  const way = phoneWay ? 'Join with your phone number or an email' : 'Join with any email';
   // Came by an invite, a texted one or a live code: who it is from comes
   // first, in bold (the owner, 2026-12-07: "If the person came from an invite
   // link, we should say at the top, you got an invite from X").
@@ -547,33 +578,22 @@ export function JoinStep({
           <InvitationOnly byNumber={phoneWay?.first === true} />
         )}
       </Sub>
-      {/* Above every way in, so it is read before any of them (the owner,
-          2026-10-25; it was under the name from 2026-10-15). */}
-      <Fine>
-        By signing up, you agree to our <NewTabLink href="/terms">Terms of Service</NewTabLink> and{' '}
-        <NewTabLink href="/privacy">Privacy Policy</NewTabLink>.
-      </Fine>
-      {phoneWay?.first ? (
+      {/* As Welcome back (the owner, 2026-12-08: "Mimic this page on the Join
+          the club page"): the two boxes, and no Terms line, since Before you
+          join asks everybody who has not agreed. */}
+      {phoneWay ? (
         <>
           <PhoneWayIn way={phoneWay} busy={ways.busy} mode="join" />
           <Divider>or</Divider>
         </>
       ) : null}
-      {offersSocial(ways.native) ? (
-        <>
-          <SocialButtons mode="join" ways={ways} />
-          {ways.othersOpen ? <Divider>or join with your email</Divider> : null}
-        </>
-      ) : null}
-      {ways.othersOpen ? (
-        <JoinFields
-          data={data}
-          set={set}
-          native={ways.native}
-          inviteAddress={inviteAddress}
-          closeTo={closeTo}
-        />
-      ) : null}
+      <JoinFields
+        data={data}
+        set={set}
+        inviteAddress={inviteAddress}
+        closeTo={closeTo}
+        focus={!phoneWay}
+      />
     </>
   );
 }
@@ -582,14 +602,14 @@ export function JoinStep({
 function JoinFields({
   data,
   set,
-  native,
   inviteAddress,
   closeTo,
-}: FieldsProps & { native: NativeWaysIn; inviteAddress: string | null; closeTo: string | null }) {
+  focus,
+}: FieldsProps & { inviteAddress: string | null; closeTo: string | null; focus: boolean }) {
   // The invited address is already in: selecting it would let the first key
   // wipe it out.
   const [addressIn] = useState(() => inviteAddress !== null && data.email.trim() !== '');
-  const emailRef = useAutoFocus<HTMLInputElement>(!addressIn);
+  const emailRef = useAutoFocus<HTMLInputElement>(focus && !addressIn);
   const emailLabel = useRef<HTMLLabelElement>(null);
   useRevealFooterOnKeyboard(emailLabel);
   return (
@@ -597,7 +617,7 @@ function JoinFields({
       <label
         ref={emailLabel}
         htmlFor="email"
-        className={cn('block font-bold text-[0.8125rem] text-ink', !offersSocial(native) && 'mt-5')}
+        className="mt-5 block font-bold text-[0.8125rem] text-ink"
       >
         Email
       </label>
