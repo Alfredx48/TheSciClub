@@ -5,6 +5,7 @@ import { CardsShown } from '@/components/cards-shown';
 import { FilterButton } from '@/components/filter-button';
 import { LoadingCards } from '@/components/loading-cards';
 import { NotificationBell, useWideLayout } from '@/components/notification-bell';
+import { CHAT_BUCKET, useAttachmentUrls, useSmallCopies } from '@/lib/chat/attachments';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { firstClubLink, prefetchClubEventLinks } from '@/lib/chat/club-links';
 import { usePostLikes, voteFor } from '@/lib/chat/likes';
@@ -15,6 +16,7 @@ import { usePostViews } from '@/lib/chat/views';
 import { afterPaint, debugMark, debugScreenStart } from '@/lib/debug-log';
 import { toHomeTopics, useHomeTopics } from '@/lib/home/topics';
 import type { FeedItem, HomeSegment, HomeShow } from '@/lib/home/types';
+import { usePhotoUrls } from '@/lib/photos';
 import { useSession } from '@/lib/session';
 import { QuickAsk } from '@/routes/chat/quick-ask';
 import { ReactionBar } from '@/routes/chat/reaction-bar';
@@ -205,6 +207,53 @@ export default function HomePage() {
   useEffect(() => {
     if (eventLinkRefs.length > 0) prefetchClubEventLinks(eventLinkRefs, memberId);
   }, [eventLinkRefs, memberId]);
+
+  // Sign avatar, attachment, and link-preview paths for all `shown` posts in
+  // the same first commit as the first six cards so the deferred wave two
+  // frames later reuses those signed URLs instead of firing a second set of
+  // `createSignedUrls` calls per bucket.
+  const mediaPaths = useMemo(() => {
+    if (!settled)
+      return { avatars: [] as string[], chat: [] as string[], previews: [] as string[] };
+    const avatars = new Set<string>();
+    const chat = new Set<string>();
+    const previews = new Set<string>();
+    for (const item of shown) {
+      if (item.kind !== 'topic' && item.kind !== 'photo') continue;
+      const { topic } = item;
+      const opening = topic.opening;
+      if (topic.authorId && !opening?.organizationAuthorId) {
+        const path = authors.get(topic.authorId)?.photoPath;
+        if (path) avatars.add(path);
+      }
+      for (const reply of topic.replies) {
+        if (!reply.post.authorId) continue;
+        const path = authors.get(reply.post.authorId)?.photoPath;
+        if (path) avatars.add(path);
+      }
+      if (item.kind === 'photo' && opening) {
+        for (const path of opening.attachments) {
+          if (!path.startsWith('local:')) chat.add(path);
+        }
+      }
+      const addPreview = (preview: ChatPost['linkPreview'] | null | undefined) => {
+        if (!preview) return;
+        if (preview.imagePath) previews.add(preview.imagePath);
+        if (preview.youtubeId && preview.videos) {
+          for (const video of preview.videos) {
+            if (video.imagePath) previews.add(video.imagePath);
+          }
+        }
+      };
+      const isEventTopic = item.kind === 'topic' && firstClubLink(opening?.body)?.kind === 'event';
+      if (!isEventTopic) addPreview(opening?.linkPreview);
+      for (const reply of topic.replies) addPreview(reply.post.linkPreview);
+    }
+    return { avatars: [...avatars], chat: [...chat], previews: [...previews] };
+  }, [settled, shown, authors]);
+  usePhotoUrls(mediaPaths.avatars, 'tiny');
+  useSmallCopies(mediaPaths.chat, CHAT_BUCKET);
+  useAttachmentUrls(mediaPaths.previews, 'link-previews');
 
   // Debug mode (the owner, 2026-11-18: "when the user sees the text of the
   // posts", and "what are the constituent parts"): the moment the posts are
