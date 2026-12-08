@@ -335,7 +335,7 @@ export async function deleteMember(target: string): Promise<{ ok: boolean; error
 
 export interface AdminInvite {
   id: string;
-  /** The address the link goes to. Null on an old phone invite. */
+  /** The address the link goes to. Null on a text invite. */
   email: string | null;
   /** Only on an invite made before email sign-in; null on every email invite. */
   phone: string | null;
@@ -368,7 +368,7 @@ export interface AdminInvite {
   heldByStatus: 'active' | 'suspended' | 'removed' | null | undefined;
   /**
    * Whether an account exists for this invite: one that claimed its link, or a
-   * confirmed one at the invited address (an old phone invite: a verified number).
+   * confirmed one at the invited address (a text invite: a verified number).
    *
    * Not the same question as `heldBy`, and the gap between them is the point:
    * an invite that is still pending while an account exists is somebody who
@@ -897,7 +897,7 @@ export async function removeAndBlock(
  * - A blocked address belongs in Blocked, not in both.
  * - Everything else collapses to its most recent invitation, with a count.
  *
- * The key is the email, or the phone for an old phone invite. Most recent
+ * The key is the email, or the phone for a text invite. Most recent
  * first, by when the invitation was created.
  */
 export interface WithdrawnInvite {
@@ -907,8 +907,8 @@ export interface WithdrawnInvite {
   times: number;
 }
 
-/** An invite made when the phone was the account. It cannot be used now; it can be re-issued by email. */
-export function isOldPhoneInvite(invite: AdminInvite): boolean {
+/** An invite to a phone number, sent by text. It can also be re-issued by email. */
+export function isPhoneInvite(invite: AdminInvite): boolean {
   return invite.email === null && invite.phone !== null;
 }
 
@@ -919,7 +919,7 @@ export function inviteLabel(invite: AdminInvite): string {
 }
 
 /**
- * Re-issue an old phone invite by email: a new invite at the address, then the
+ * Re-issue a text invite by email: a new invite at the address, then the
  * phone one withdrawn so the person is not on the list twice. The new invite
  * keeps the old one's organization (matched by name) and note.
  */

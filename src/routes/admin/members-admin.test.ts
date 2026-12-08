@@ -7,7 +7,7 @@ import {
   fetchJoinTally,
   fetchMemberPage,
   inviteLabel,
-  isOldPhoneInvite,
+  isPhoneInvite,
   reinviteByEmail,
   removeAndBlock,
 } from '@/routes/admin/members-admin';
@@ -162,12 +162,12 @@ describe('removing a member and blocking the way back', () => {
   });
 });
 
-describe('re-inviting an old phone invite by email', () => {
+describe('re-inviting a text invite by email', () => {
   const old = invite({ id: 'p1', email: null, phone: '14085551234', note: 'Met at rugby' });
 
   it('is told apart from an email invite', () => {
-    expect(isOldPhoneInvite(old)).toBe(true);
-    expect(isOldPhoneInvite(invite())).toBe(false);
+    expect(isPhoneInvite(old)).toBe(true);
+    expect(isPhoneInvite(invite())).toBe(false);
     expect(inviteLabel(old)).toBe('14085551234');
     expect(inviteLabel(invite())).toBe('dana@example.com');
   });
@@ -216,7 +216,7 @@ describe('where an invite’s link has got to', () => {
     ).toBe('link sent Oct 3, opened Oct 4');
   });
 
-  it('says nothing for a withdrawn invite or an old phone one', () => {
+  it('says nothing for a withdrawn invite or a text one', () => {
     expect(deliveryNote(invite({ status: 'revoked' }))).toBeNull();
     expect(deliveryNote(invite({ email: null, phone: '14085551234' }))).toBeNull();
   });
