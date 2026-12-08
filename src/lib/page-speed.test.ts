@@ -335,6 +335,7 @@ describe('measuring only some visits', () => {
 // with their data.
 describe('cards shown', () => {
   interface Sent {
+    kind: string;
     metric: string;
     screen: string;
     ms: number;
@@ -368,8 +369,12 @@ describe('cards shown', () => {
     go('/events');
     cardsShown();
     flush();
-    expect(sent).toEqual([
+    expect(sent.filter((s) => s.kind === 'load')).toEqual([
       expect.objectContaining({ metric: 'cards-after-open', screen: '/events' }),
+    ]);
+    // The opening redirect (/ -> /events) collapses into one screen open.
+    expect(sent.filter((s) => s.kind === 'screen')).toEqual([
+      expect.objectContaining({ kind: 'screen', screen: '/events', metric: 'open' }),
     ]);
   });
 
@@ -384,7 +389,7 @@ describe('cards shown', () => {
     go('/events');
     cardsShown();
     flush();
-    expect(sent).toEqual([
+    expect(sent.filter((s) => s.kind === 'load')).toEqual([
       expect.objectContaining({ metric: 'cards-after-tap', screen: '/events' }),
     ]);
     now.mockRestore();
@@ -397,22 +402,38 @@ describe('cards shown', () => {
     go('/peers');
     cardsShown();
     flush();
-    expect(sent).toEqual([
+    expect(sent.filter((s) => s.kind === 'load')).toEqual([
       expect.objectContaining({ metric: 'cards-after-tap', screen: '/peers' }),
     ]);
   });
 
-  it('sends no card times from a visit that is not measured', () => {
-    const send = vi.fn(() => Promise.resolve());
-    startPageSpeed(send, false);
+  it('sends no card times from a visit that is not measured, only screen opens on hide', () => {
+    const sent: Sent[] = [];
+    startPageSpeed((samples) => {
+      sent.push(...(samples as Sent[]));
+      return Promise.resolve();
+    }, false);
     vi.stubGlobal('requestAnimationFrame', (step: FrameRequestCallback) => {
       step(performance.now());
       return 0;
     });
+    const wall = vi.spyOn(Date, 'now');
+    wall.mockReturnValue(1_000_000);
+    go('/home');
+    window.dispatchEvent(new Event('pointerdown'));
+    wall.mockReturnValue(1_000_600);
     go('/events');
     cardsShown();
-    flush();
-    expect(send).not.toHaveBeenCalled();
+    wall.mockReturnValue(1_005_000);
+    Object.defineProperty(document, 'visibilityState', { value: 'hidden', configurable: true });
+    document.dispatchEvent(new Event('visibilitychange'));
+    Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true });
+    wall.mockRestore();
+    expect(sent.filter((s) => s.kind !== 'screen')).toEqual([]);
+    expect(sent.map(({ kind, screen, ms }) => ({ kind, screen, ms }))).toEqual([
+      { kind: 'screen', screen: '/home', ms: 5000 },
+      { kind: 'screen', screen: '/events', ms: 4400 },
+    ]);
   });
 
   it('times a visit once, and only on the screen it is on', () => {
@@ -425,6 +446,6 @@ describe('cards shown', () => {
     // Still at /events in the address: a late call from the last screen.
     cardsShown();
     flush();
-    expect(sent).toHaveLength(1);
+    expect(sent.filter((s) => s.kind === 'load')).toHaveLength(1);
   });
 });
