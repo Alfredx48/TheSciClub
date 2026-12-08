@@ -15,8 +15,53 @@ const CHANGED = 'sci:email-proved';
 
 let asked: { memberId: string; address: Promise<string | null> } | null = null;
 
+/*
+ * "Nothing to confirm" is remembered on the device for a week (2026-12-07):
+ * an address is marked unproven only when the account is made
+ * (20261104110000), so once proved it stays proved, and asking on every
+ * opening cost every member a request. An address still to confirm is never
+ * remembered: it is asked each session, as before.
+ */
+const PROVED_KEY = 'club:email-proved';
+export const PROVED_FOR_MS = 7 * 86_400_000;
+
+function knownProved(memberId: string): boolean {
+  try {
+    const kept = JSON.parse(localStorage.getItem(PROVED_KEY) ?? 'null') as {
+      memberId?: unknown;
+      at?: unknown;
+    } | null;
+    return (
+      kept?.memberId === memberId &&
+      typeof kept.at === 'number' &&
+      Date.now() - kept.at < PROVED_FOR_MS
+    );
+  } catch {
+    return false;
+  }
+}
+
+function rememberProved(memberId: string): void {
+  try {
+    localStorage.setItem(PROVED_KEY, JSON.stringify({ memberId, at: Date.now() }));
+  } catch {
+    // Private browsing: asked again next time.
+  }
+}
+
+function forgetProved(): void {
+  try {
+    localStorage.removeItem(PROVED_KEY);
+  } catch {
+    // Nothing kept.
+  }
+}
+
 /** The address to confirm, or null. Read once a session, shared. */
 function unprovenEmail(memberId: string): Promise<string | null> {
+  if (asked?.memberId !== memberId && knownProved(memberId)) {
+    asked = { memberId, address: Promise.resolve(null) };
+  }
   if (asked?.memberId !== memberId) {
     const address = (async () => {
       try {
@@ -24,7 +69,10 @@ function unprovenEmail(memberId: string): Promise<string | null> {
           data: unknown;
           error: Failure | null;
         };
-        return !error && typeof data === 'string' ? data : null;
+        if (error) return null;
+        if (typeof data === 'string') return data;
+        rememberProved(memberId);
+        return null;
       } catch {
         // Unknown asks nothing: the nudge is worth less than a wrong one.
         return null;
@@ -96,12 +144,14 @@ export async function confirmEmailCode(code: string): Promise<'proved' | 'refuse
 /** Asks again: after a code, or a reset link, which proves it too (20261104120000). */
 export function recheckUnprovenEmail(): void {
   asked = null;
+  forgetProved();
   window.dispatchEvent(new Event(CHANGED));
 }
 
 /** For tests, and on sign-out / account change. */
 export function forgetUnprovenEmail(): void {
   asked = null;
+  forgetProved();
 }
 
 onForgetSharedReads(forgetUnprovenEmail);
