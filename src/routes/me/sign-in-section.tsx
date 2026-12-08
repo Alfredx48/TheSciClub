@@ -43,6 +43,7 @@ import {
   USERNAME_MIN,
   usernameAvailable,
 } from '@/lib/usernames';
+import { AddEmail } from '@/routes/me/add-email-banner';
 import { GoogleSignIn } from '@/routes/me/google-sign-in';
 import {
   CARD_BUTTON,
@@ -90,7 +91,7 @@ export function SignInSection({
         {state.status === 'error' ? <CardError>{state.error}</CardError> : null}
         {/* Two to a row on a desktop, so Account is not one long column. */}
         <div className="grid gap-3 lg:grid-cols-2">
-          <EmailCard details={details} />
+          <EmailCard details={details} state={state} reload={reload} />
           <PasswordCard email={details?.email ?? null} />
           <GoogleSignIn
             canUnlink={details ? waysIn(details, 'google') > 0 : false}
@@ -133,9 +134,17 @@ export function SignInSection({
  * Read only (the owner, 2026-10-11): the address is how the member was invited
  * and how the club knows them, so Me does not change it. Somebody who loses
  * the inbox asks an administrator, who sets it with scripts/set-member-email.mjs.
- * Adding a first address to an account with none is the banner's job.
+ * An account with none adds its first one here (AddEmail, the owner, 2026-12-08).
  */
-function EmailCard({ details }: { details: SignInDetails | null }) {
+function EmailCard({
+  details,
+  state,
+  reload,
+}: {
+  details: SignInDetails | null;
+  state: SignInState;
+  reload: () => void;
+}) {
   const [params, setParams] = useSearchParams();
   const [returned] = useState(() => params.get(EMAIL_RETURN_PARAM) === 'changed');
 
@@ -157,9 +166,7 @@ function EmailCard({ details }: { details: SignInDetails | null }) {
   if (!email) {
     return (
       <SignInCard title="Email">
-        <p className="text-[0.875rem] text-ink2 leading-[1.45]">
-          This account has no email yet. Add one with the form at the top of this page.
-        </p>
+        <AddEmail state={state} reload={reload} />
       </SignInCard>
     );
   }
@@ -206,7 +213,7 @@ function PasswordCard({ email }: { email: string | null }) {
   return (
     <SignInCard title="Password">
       <p className="text-[0.875rem] text-ink2 leading-[1.45]">
-        Set a new password, or add one if you sign in with Google. We email a link to {email}.
+        Add a password, or change the one you have. We email a link to {email}.
       </p>
       {sent ? (
         <p role="status" className="mt-2 text-[0.875rem] text-ink leading-[1.45]">
@@ -312,7 +319,7 @@ function AppleCard({ details, reload }: { details: SignInDetails | null; reload:
         {linked
           ? canUnlink
             ? 'You can sign in with Apple.'
-            : 'You can sign in with Apple. It is your only way in, so add an email and password before you unlink it.'
+            : 'You can sign in with Apple. It is your only way in, so add an email before you unlink it.'
           : 'Link Apple to sign in with it in one tap.'}
       </p>
       {linked ? (

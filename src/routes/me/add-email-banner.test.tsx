@@ -13,17 +13,13 @@ vi.mock('@/lib/account-email', async (importOriginal) => ({
     calls.list.push(`change:${email}`);
     return Promise.resolve(calls.fail ? { ok: false, error: calls.fail } : { ok: true });
   },
-  addEmailAndPassword: (email: string, password: string) => {
-    calls.list.push(`add:${email}:${password}`);
-    return Promise.resolve(calls.fail ? { ok: false, error: calls.fail } : { ok: true });
-  },
   resendEmailChange: (email: string) => {
     calls.list.push(`resend:${email}`);
     return Promise.resolve({ ok: true });
   },
 }));
 
-const { AddEmailBanner } = await import('@/routes/me/add-email-banner');
+const { AddEmail } = await import('@/routes/me/add-email-banner');
 
 function details(overrides: Partial<SignInDetails> = {}): SignInState {
   return {
@@ -43,7 +39,7 @@ const reload = vi.fn();
 function renderBanner(state: SignInState) {
   return render(
     <AnnounceProvider>
-      <AddEmailBanner state={state} reload={reload} />
+      <AddEmail state={state} reload={reload} />
     </AnnounceProvider>,
   );
 }
@@ -54,66 +50,33 @@ beforeEach(() => {
   reload.mockClear();
 });
 
-describe('the add-an-email banner', () => {
-  it('asks a phone account for an email and a password', async () => {
+// In the Email card under Me -> Account, not a banner over Me (the owner,
+// 2026-12-08: "no pop up like we have").
+describe('adding an email', () => {
+  // No password with it (the owner, 2026-12-07: "We should use codes for both
+  // e-mail and phone, so no need for passwords").
+  it('asks a phone account for an email, and no password', async () => {
     renderBanner(details());
-    expect(
-      screen.getByRole('heading', { name: 'Add an email so you can keep signing in' }),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/This account has no email yet/)).toBeInTheDocument();
+    expect(screen.queryByRole('heading')).toBeNull();
+    expect(screen.queryByText(/no longer sends codes/)).toBeNull();
+    expect(screen.queryByLabelText(/password/i)).toBeNull();
+    expect(screen.getByRole('button', { name: 'Add email' })).toBeDisabled();
     await userEvent.type(screen.getByLabelText('Email'), 'Dana@Example.com');
-    await userEvent.type(screen.getByLabelText('Password'), 'a long password');
-    await userEvent.type(screen.getByLabelText('Type it again'), 'a long password');
     await userEvent.click(screen.getByRole('button', { name: 'Add email' }));
     // The address is cleaned by the client function, not by the form.
-    expect(calls.list).toEqual(['add:Dana@Example.com:a long password']);
+    expect(calls.list).toEqual(['change:Dana@Example.com']);
     expect(reload).toHaveBeenCalled();
-  });
-
-  it('will not send a password shorter than eight characters', async () => {
-    renderBanner(details());
-    await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
-    await userEvent.type(screen.getByLabelText('Password'), 'short');
-    await userEvent.type(screen.getByLabelText('Type it again'), 'short');
-    expect(screen.getByRole('button', { name: 'Add email' })).toBeDisabled();
-  });
-
-  describe('typing the password twice', () => {
-    it('asks again, as a new password', () => {
-      renderBanner(details());
-      const again = screen.getByLabelText('Type it again');
-      expect(again).toHaveAttribute('type', 'password');
-      expect(again).toHaveAttribute('autocomplete', 'new-password');
-    });
-
-    it('says they do not match as an alert, and sends nothing', async () => {
-      renderBanner(details());
-      await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
-      await userEvent.type(screen.getByLabelText('Password'), 'a long password');
-      await userEvent.type(screen.getByLabelText('Type it again'), 'a long passwor');
-      expect(await screen.findByRole('alert')).toHaveTextContent('The two passwords do not match.');
-      expect(screen.getByRole('button', { name: 'Add email' })).toBeDisabled();
-      await userEvent.keyboard('{Enter}');
-      expect(calls.list).toEqual([]);
-    });
-
-    it('goes on once they match', async () => {
-      renderBanner(details());
-      await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
-      await userEvent.type(screen.getByLabelText('Password'), 'a long password');
-      await userEvent.type(screen.getByLabelText('Type it again'), 'a long password');
-      expect(screen.queryByRole('alert')).toBeNull();
-      expect(screen.getByRole('button', { name: 'Add email' })).toBeEnabled();
-    });
   });
 
   it('draws nothing for an account that has a confirmed email', () => {
     renderBanner(details({ email: 'dana@example.com' }));
-    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Email')).not.toBeInTheDocument();
   });
 
   it('draws nothing while the account is being read', () => {
     renderBanner({ status: 'loading' });
-    expect(screen.queryByRole('heading')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Email')).not.toBeInTheDocument();
   });
 
   describe('Use my Google address', () => {
@@ -133,7 +96,7 @@ describe('the add-an-email banner', () => {
       ).not.toBeInTheDocument();
     });
 
-    it('leaves the email and password form below it', () => {
+    it('leaves the email form below it', () => {
       renderBanner(details({ googleAddress: 'dana@gmail.com' }));
       expect(screen.getByLabelText('Email')).toBeInTheDocument();
     });
