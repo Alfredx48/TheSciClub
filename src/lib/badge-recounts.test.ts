@@ -14,6 +14,7 @@ const db = vi.hoisted(() => {
     account,
     row: { chat_unread: 2, unseen: 5, unseen_outside_chat: 3, icon_kinds: 4 },
     icon: [] as number[],
+    subscribed: [] as ((status: string) => void)[],
   };
 });
 
@@ -25,6 +26,17 @@ vi.mock('@/lib/supabase', () => ({
       db.at.push(Date.now());
       return Promise.resolve({ data: [db.row], error: null });
     },
+    channel: () => {
+      const channel = {
+        on: () => channel,
+        subscribe: (callback: (status: string) => void) => {
+          db.subscribed.push(callback);
+          return channel;
+        },
+      };
+      return channel;
+    },
+    removeChannel: () => Promise.resolve('ok'),
   }),
 }));
 vi.mock('@/lib/push/notifications', () => ({
@@ -34,7 +46,9 @@ vi.mock('@/lib/push/notifications', () => ({
   },
 }));
 
-const { badgesChanged, holdBadgesFor, resetBadgesForTest } = await import('@/lib/badges');
+const { badgesChanged, holdBadgesFor, resetBadgesForTest, useBadgeRealtime } = await import(
+  '@/lib/badges'
+);
 const { holdReturn, onPageReturn } = await import('@/lib/page-return');
 const { unreadChanged, useUnreadThreads } = await import('@/lib/chat/unread');
 const { announceNotificationsChanged, useUnseenNotifications } = await import(
@@ -64,6 +78,7 @@ beforeEach(() => {
   db.calls = [];
   db.at = [];
   db.icon = [];
+  db.subscribed = [];
   db.account = { status: 'member', userId: 'u1' };
   db.row = { chat_unread: 2, unseen: 5, unseen_outside_chat: 3, icon_kinds: 4 };
 });
@@ -78,6 +93,43 @@ describe('one badge request', () => {
     expect(db.calls).toEqual(['my_badge_counts']);
     expect(result.current).toEqual({ chat: 2, bell: 5, loaded: true, me: 3 });
     expect(db.icon).toEqual([4]);
+  });
+
+  // 2026-12-07: a count on opening and another ~6 s in, when the tab bar's
+  // channels first listened. Counted once they listen, the first is the catch-up.
+  it('counts once on opening with the tab bar listening, and once more if it listens late', async () => {
+    const listen = () => {
+      act(() => {
+        for (const subscribed of db.subscribed) subscribed('SUBSCRIBED');
+      });
+    };
+    const opening = renderHook(() => {
+      useBadgeRealtime();
+      return useEveryBadge();
+    });
+    await wait(200);
+    expect(db.calls).toEqual([]);
+    listen();
+    await wait(0);
+    expect(db.calls).toEqual(['my_badge_counts']);
+    expect(opening.result.current.bell).toBe(5);
+    await wait(20_000);
+    expect(db.calls).toHaveLength(1);
+    opening.unmount();
+
+    // Never listening in time: counted anyway, then again once they listen.
+    resetBadgesForTest();
+    db.calls = [];
+    db.subscribed = [];
+    renderHook(() => {
+      useBadgeRealtime();
+      return useEveryBadge();
+    });
+    await wait(1000);
+    expect(db.calls).toHaveLength(1);
+    listen();
+    await wait(5000);
+    expect(db.calls).toHaveLength(2);
   });
 
   it('counts a change after a quiet spell within a second, and a burst once', async () => {

@@ -154,16 +154,65 @@ function onReturn(held: boolean) {
 let stopHearing: (() => void) | null = null;
 let stopReturn: (() => void) | null = null;
 
+/*
+ * The first count waits for the tab bar's live updates to be listening
+ * (2026-12-07). Asked before them, it needed a second count once they were,
+ * for whatever came in between (src/lib/chat/realtime.ts: a first subscribe
+ * always catches up): two `my_badge_counts` on every opening, the second ~6 s
+ * in. Asked after them, the first count is that catch-up. At most
+ * FIRST_COUNT_WAIT_MS, within the BADGE_MS lag the dot is allowed; past it,
+ * the count goes ahead and a later first subscribe recounts as before.
+ */
+export const FIRST_COUNT_WAIT_MS = 1000;
+let firstCountTimer: ReturnType<typeof setTimeout> | null = null;
+/** The tab bar's channels listening for this reader, and how many it opens. */
+const listening = new Set<string>();
+let channelsWanted = 0;
+/** This reader has had a count asked (or one is waiting to be). */
+let firstAsked = false;
+
+function countNow() {
+  if (firstCountTimer) clearTimeout(firstCountTimer);
+  firstCountTimer = null;
+  if (pageHidden() || !reader.key) return;
+  lastRun = Date.now();
+  void load();
+}
+
+/**
+ * The first count for this reader: at once with no tab bar listening (or
+ * already listening), else when it is, within FIRST_COUNT_WAIT_MS. Decided a
+ * tick later, so a tab bar mounting in the same commit has said it wants to.
+ */
+function firstCount() {
+  firstAsked = true;
+  if (firstCountTimer) clearTimeout(firstCountTimer);
+  firstCountTimer = setTimeout(() => {
+    if (channelsWanted === 0 || listening.size >= channelsWanted) countNow();
+    else firstCountTimer = setTimeout(countNow, FIRST_COUNT_WAIT_MS);
+  }, 0);
+}
+
+/** One of the tab bar's channels heard its first subscribe. */
+function channelListening(name: string, wanted: number) {
+  if (wanted !== channelsWanted) return;
+  listening.add(name);
+  if (listening.size < wanted) return;
+  // No count asked yet: when it is, it sees them listening.
+  if (!firstAsked) return;
+  // The first count still waiting: this is its moment, and covers the gap.
+  if (firstCountTimer) countNow();
+  // Counted before they listened: a recount covers what came in between.
+  else badgesChanged();
+}
+
 function start() {
   // A read in another tab (src/lib/read-elsewhere.ts).
   stopHearing = onReadElsewhere(badgesChanged);
   window.addEventListener(NOTIFICATIONS_CHANGED, badgesChanged);
   stopReturn = onReturnSettled(onReturn);
-  // At once on opening; hidden, on the return.
-  if (!pageHidden()) {
-    lastRun = Date.now();
-    void load();
-  }
+  // On opening, once listening; hidden, on the return.
+  if (!pageHidden()) firstCount();
 }
 
 function stop() {
@@ -173,6 +222,8 @@ function stop() {
   stopReturn?.();
   stopReturn = null;
   cancel();
+  if (firstCountTimer) clearTimeout(firstCountTimer);
+  firstCountTimer = null;
 }
 
 function setReader(next: Reader) {
@@ -180,12 +231,15 @@ function setReader(next: Reader) {
   reader = next;
   generation += 1;
   publish(NONE);
-  // A different member is asked at once; the first one is start()'s.
+  // A different member's channels open afresh.
+  listening.clear();
+  firstAsked = false;
+  // A different member is asked as soon as their channels listen; the first
+  // one is start()'s.
   if (mounted === 0) return;
   cancel();
   if (pageHidden()) return;
-  lastRun = Date.now();
-  void load();
+  firstCount();
 }
 
 function subscribe(notify: () => void) {
@@ -242,6 +296,13 @@ export function useBadgeRealtime(): void {
   // A suspended member's count is 0 (20261104205000); watching is harmless.
   const readerId =
     account.status === 'member' || account.status === 'suspended' ? account.userId : null;
+  const wanted = (memberId ? 1 : 0) + (readerId ? 1 : 0);
+  useEffect(() => {
+    channelsWanted = wanted;
+    return () => {
+      channelsWanted = 0;
+    };
+  }, [wanted]);
 
   useRealtimeRows({
     table: 'notifications',
@@ -253,6 +314,9 @@ export function useBadgeRealtime(): void {
     },
     // The return's own recount covers it.
     onReturn: ignore,
+    onFirstSubscribe: () => {
+      channelListening('notifications', wanted);
+    },
     enabled: Boolean(memberId),
   });
   useRealtimeRows({
@@ -260,6 +324,9 @@ export function useBadgeRealtime(): void {
     filter: readerId ? `member_id=eq.${readerId}` : undefined,
     onChange: badgesChanged,
     onReturn: ignore,
+    onFirstSubscribe: () => {
+      channelListening('chat_thread_members', wanted);
+    },
     enabled: Boolean(readerId),
   });
 }
@@ -278,4 +345,9 @@ export function resetBadgesForTest(): void {
   stopHearing?.();
   stopHearing = null;
   mounted = 0;
+  if (firstCountTimer) clearTimeout(firstCountTimer);
+  firstCountTimer = null;
+  listening.clear();
+  channelsWanted = 0;
+  firstAsked = false;
 }
