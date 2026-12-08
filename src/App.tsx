@@ -335,9 +335,13 @@ export function KeptTabs() {
   const [opened, setOpened] = useState<readonly string[]>(current ? [current] : []);
   if (current && !opened.includes(current)) setOpened([...opened, current]);
   // Another screen may change what a tab shows: its next show reads again.
+  // Only once a tab has been opened: on a cold open directly to a detail
+  // screen no tab exists yet, and marking reads stale here discards the
+  // early-start own-row seed before the detail screen can reuse it.
+  const hasOpenedTab = opened.length > 0;
   useEffect(() => {
-    if (!current) keptReadsStale();
-  }, [current]);
+    if (!current && hasOpenedTab) keptReadsStale();
+  }, [current, hasOpenedTab]);
   return TABS.filter(([path]) => opened.includes(path) || path === current).map(
     ([path, Screen]) => (
       // No Suspense of its own: a tab's first script then arrives inside the
