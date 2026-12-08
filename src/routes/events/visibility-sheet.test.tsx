@@ -62,7 +62,8 @@ describe('changing who can see an event', () => {
     const save = screen.getByRole('button', { name: 'Save' });
     expect(save).toBeDisabled();
     await userEvent.click(screen.getByRole('radio', { name: /Invite only/ }));
-    expect(save).toBeDisabled();
+    // Nobody on the list yet is fine (20261207150000).
+    expect(save).toBeEnabled();
     await userEvent.type(screen.getByLabelText('Who is invited'), 'dee');
     await userEvent.click(await screen.findByRole('button', { name: /Dee Lopez/ }));
     await userEvent.click(save);

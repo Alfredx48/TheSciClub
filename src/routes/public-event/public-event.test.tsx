@@ -5,7 +5,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as EventAudience from '@/lib/event-audience';
 import type { NextStep, PublicEvent, Registration } from '@/lib/event-audience';
 import type * as EventInviteLib from '@/lib/event-invite';
-import type { EventInvite } from '@/lib/event-invite';
+import type { EventInvite, EventTextInvite } from '@/lib/event-invite';
 
 /**
  * The public event page and its registration form (20261022180000,
@@ -22,6 +22,7 @@ const api = vi.hoisted(() => ({
   next: null as NextStep | null,
   requests: [] as unknown[],
   invite: null as EventInvite | null,
+  texted: null as EventTextInvite | null,
   accepted: [] as unknown[],
 }));
 vi.mock('@/lib/event-audience', async (importOriginal) => ({
@@ -44,6 +45,8 @@ vi.mock('@/lib/event-invite', async (importOriginal) => ({
   ...(await importOriginal<typeof EventInviteLib>()),
   fetchEventInvite: (token: string) =>
     Promise.resolve({ ok: true, value: token === 'tok' ? api.invite : null }),
+  fetchEventTextInvite: (token: string) =>
+    Promise.resolve({ ok: true, value: token === 'txt' ? api.texted : null }),
   fetchInviteAnswer: () => Promise.resolve(null),
   answerEventInvite: (...args: unknown[]) => {
     api.accepted.push(args);
@@ -117,6 +120,7 @@ beforeEach(() => {
   api.refuse = null;
   api.status = 'signed-out';
   api.invite = null;
+  api.texted = null;
   api.accepted = [];
 });
 
@@ -201,6 +205,33 @@ describe('the public event page', () => {
 
     // Any other token shows nothing of it.
     renderAt('/e/dinner?invite=guessed');
+    expect(
+      await screen.findByRole('heading', { name: 'This event is not on the calendar' }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Board dinner' })).toBeNull();
+  });
+
+  // The owner, 2026-12-07: an invite texted from the organizer's phone, to
+  // somebody outside the club, opens a private event too; joining is the
+  // answer, with the same token, so Join fills their number in.
+  it('shows a private event only to a live texted invite, and joins with its token', async () => {
+    api.event = null;
+    api.texted = {
+      event: { ...EVENT, id: 'dinner', title: 'Board dinner' },
+      guestName: 'Ana Ruiz',
+      inviterName: 'Maya Lin',
+    };
+    const first = renderAt('/e/dinner?text=txt');
+    expect(await screen.findByRole('heading', { name: 'Board dinner' })).toBeInTheDocument();
+    const card = screen.getByRole('region', { name: 'Your invite' });
+    expect(within(card).getByText('Ana, you’re invited by Maya.')).toBeInTheDocument();
+    expect(
+      within(card).getByRole('link', { name: 'Accept invite and join the club' }),
+    ).toHaveAttribute('href', '/join?text=txt');
+    expect(screen.queryByRole('button', { name: 'RSVP' })).toBeNull();
+    first.unmount();
+
+    renderAt('/e/dinner?text=guessed');
     expect(
       await screen.findByRole('heading', { name: 'This event is not on the calendar' }),
     ).toBeInTheDocument();

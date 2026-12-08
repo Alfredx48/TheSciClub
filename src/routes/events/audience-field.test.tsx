@@ -208,20 +208,12 @@ describe('Who in the club sees it', () => {
     expect(seen.at(-1)?.groups).toEqual([]);
   });
 
-  it('needs a group before a groups event can be saved', () => {
+  it('needs a group or organization before saving, but not an invitee', () => {
     expect(audienceReady({ ...CLUB_AUDIENCE, audience: 'groups' })).toBe(false);
     expect(audienceReady({ ...CLUB_AUDIENCE, audience: 'groups', groups: ['g1'] })).toBe(true);
     expect(audienceReady(CLUB_AUDIENCE)).toBe(true);
     expect(audienceReady({ ...CLUB_AUDIENCE, audience: 'organizations' })).toBe(false);
-    expect(audienceReady({ ...CLUB_AUDIENCE, audience: 'people' })).toBe(false);
-    expect(
-      audienceReady({
-        ...CLUB_AUDIENCE,
-        audience: 'people',
-        people: [
-          { id: 'dee', displayName: 'Dee', username: 'dee', photoPath: null, photoAlt: null },
-        ],
-      }),
-    ).toBe(true);
+    // Invite only may start with nobody on the list (20261207150000).
+    expect(audienceReady({ ...CLUB_AUDIENCE, audience: 'people' })).toBe(true);
   });
 });
