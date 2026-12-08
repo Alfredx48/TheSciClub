@@ -26,7 +26,7 @@ export interface MentorInvite {
   id: string;
   /** The address the link goes to; null on an invite made by phone before email sign-in. */
   email: string | null;
-  /** Only on an old phone invite. */
+  /** Only on a text invite. */
   phone: string | null;
   status: 'pending' | 'consumed' | 'revoked';
   note: string | null;
