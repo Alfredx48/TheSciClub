@@ -68,7 +68,7 @@ import { MuteButton } from '@/routes/chat/mute-button';
 import { Post } from '@/routes/chat/post';
 import { ReactionBar } from '@/routes/chat/reaction-bar';
 import { ReportSheet } from '@/routes/chat/report-sheet';
-import { SharePostButton } from '@/routes/chat/share-post';
+import { SharePostButton } from '@/routes/chat/share-post-button';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { BlockMemberSheet } from '@/routes/peers/block-sheet';
 

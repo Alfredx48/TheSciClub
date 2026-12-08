@@ -79,6 +79,7 @@ describe('the photographs on a message', () => {
     });
     expect(last).toHaveTextContent('+8');
     await user.click(last);
+    await screen.findByRole('img', { name: 'Photograph 4 of 12 from Bo' });
     await user.keyboard('{ArrowRight}');
     expect(screen.getByRole('img', { name: 'Photograph 5 of 12 from Bo' })).toHaveAttribute(
       'src',
@@ -102,18 +103,18 @@ describe('the photographs on a message', () => {
     expect(container.querySelector('button img')).toHaveAttribute('src', 'https://signed/a-small');
     expect(fullRequests).toEqual([]);
     await user.click(screen.getByRole('button', { name: /Photograph 1 of 2/ }));
-    expect(fullRequests).toEqual([['threads/t/a.webp']]);
-    expect(screen.getByRole('img', { name: 'Photograph 1 of 2 from Bo' })).toHaveAttribute(
+    expect(await screen.findByRole('img', { name: 'Photograph 1 of 2 from Bo' })).toHaveAttribute(
       'src',
       'https://signed/a',
     );
+    expect(fullRequests).toEqual([['threads/t/a.webp']]);
   });
 
   it('opens the photograph over the page, and closes it three ways', async () => {
     const user = userEvent.setup();
     render(<AttachmentGrid paths={['threads/t/a.webp']} from="Bo" />);
     await user.click(screen.getByRole('button', { name: /Open it/ }));
-    expect(screen.getByRole('img', { name: 'Photograph 1 of 1 from Bo' })).toHaveAttribute(
+    expect(await screen.findByRole('img', { name: 'Photograph 1 of 1 from Bo' })).toHaveAttribute(
       'src',
       'https://signed/a',
     );
@@ -144,7 +145,9 @@ describe('the photographs on a message', () => {
     const user = userEvent.setup();
     render(<AttachmentGrid paths={['threads/t/a.webp', 'threads/t/b.webp']} from="Bo" />);
     await user.click(screen.getByRole('button', { name: 'Photograph 1 of 2 from Bo. Open it.' }));
-    expect(screen.getByRole('img', { name: 'Photograph 1 of 2 from Bo' })).toBeInTheDocument();
+    expect(
+      await screen.findByRole('img', { name: 'Photograph 1 of 2 from Bo' }),
+    ).toBeInTheDocument();
     // At the start there is no previous, and the control says so rather than vanishing.
     expect(screen.getByRole('button', { name: 'Previous photograph' })).toBeDisabled();
 

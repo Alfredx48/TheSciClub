@@ -303,7 +303,7 @@ describe('likes on Home', () => {
 /** What the pills did: through the filter now. */
 async function show(user: ReturnType<typeof userEvent.setup>, name: string) {
   await user.click(screen.getByRole('button', { name: /^Filters/ }));
-  await user.click(screen.getByRole('button', { name }));
+  await user.click(await screen.findByRole('button', { name }));
   await user.click(screen.getByRole('button', { name: /^Show \d/ }));
 }
 
@@ -330,7 +330,7 @@ describe('Home', () => {
     // Search still finds both: it reads them itself, once it is opened.
     const user = userEvent.setup();
     await user.click(screen.getByRole('button', { name: 'Search' }));
-    await user.type(screen.getByRole('searchbox', { name: 'Search the club' }), 'swim');
+    await user.type(await screen.findByRole('searchbox', { name: 'Search the club' }), 'swim');
     expect(screen.getByRole('link', { name: /Adaptive swim night/ })).toBeInTheDocument();
   });
 
@@ -411,7 +411,7 @@ describe('Home', () => {
       renderPage('/home?segment=photos');
       expect(screen.getByRole('button', { name: 'Filters, 1 active' })).toBeInTheDocument();
       await user.click(screen.getByRole('button', { name: /^Filters/ }));
-      expect(screen.getByRole('button', { name: 'Photos' })).toHaveAttribute(
+      expect(await screen.findByRole('button', { name: 'Photos' })).toHaveAttribute(
         'aria-pressed',
         'true',
       );
@@ -525,7 +525,7 @@ describe('filtering the feed', () => {
   /** Open the sheet, read its count, and check it against the list behind it. */
   async function sheetAgreesWithList(user: ReturnType<typeof userEvent.setup>) {
     await user.click(screen.getByRole('button', { name: /^Filters/ }));
-    const dialog = screen.getByRole('dialog', { name: 'Filter your feed' });
+    const dialog = await screen.findByRole('dialog', { name: 'Filter your feed' });
     const count = shownCount();
     expect(within(dialog).getByText(new RegExp(`^${count} of \\d+ match`))).toBeInTheDocument();
     await user.click(within(dialog).getByRole('button', { name: `Show ${count}` }));
@@ -535,7 +535,7 @@ describe('filtering the feed', () => {
     const user = userEvent.setup();
     renderPage();
     await user.click(screen.getByRole('button', { name: /^Filters/ }));
-    expect(screen.getByRole('dialog', { name: 'Filter your feed' })).toBeInTheDocument();
+    expect(await screen.findByRole('dialog', { name: 'Filter your feed' })).toBeInTheDocument();
     expect(screen.getByText('2 of 2 match')).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'Bowel management' }));
@@ -548,7 +548,7 @@ describe('filtering the feed', () => {
     const user = userEvent.setup();
     renderPage('/home?segment=photos');
     await user.click(screen.getByRole('button', { name: /^Filters/ }));
-    const dialog = within(screen.getByRole('dialog'));
+    const dialog = within(await screen.findByRole('dialog'));
     // The photograph is in Equipment; the other post is not a photograph.
     expect(dialog.getByRole('button', { name: 'Equipment & assistive tech' })).toBeInTheDocument();
     expect(dialog.queryByRole('button', { name: 'Bowel management' })).toBeNull();
@@ -560,7 +560,7 @@ describe('filtering the feed', () => {
     const user = userEvent.setup();
     renderPage();
     await user.click(screen.getByRole('button', { name: /^Filters/ }));
-    await user.click(screen.getByRole('button', { name: 'Bowel management' }));
+    await user.click(await screen.findByRole('button', { name: 'Bowel management' }));
     await user.click(screen.getByRole('button', { name: 'Show 1' }));
     expect(cards()).toHaveLength(1);
     await sheetAgreesWithList(user);
