@@ -407,7 +407,9 @@ export default function EventDetailPage() {
             photos={event.morePhotos}
             title={event.title}
           />
-          {account.status === 'member' ? <EventFiles eventId={event.id} /> : null}
+          {account.status === 'member' ? (
+            <EventFiles eventId={event.id} attachments={event.attachments} />
+          ) : null}
 
           {/* Below the details, so they are read first (the owner,
             2026-10-27), two halves of the width, Join online under them. What Going shares

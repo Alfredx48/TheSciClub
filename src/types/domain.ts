@@ -816,6 +816,12 @@ export interface EventDay {
   ends: string;
 }
 
+/** A file attached to the calendar invitation an event came from, as a link. */
+export interface EventAttachment {
+  title: string;
+  url: string;
+}
+
 export interface ClubEvent {
   id: string;
   title: string;
@@ -824,6 +830,8 @@ export interface ClubEvent {
   /** Sanitized HTML with absolute links, for the detail view. */
   descriptionHtml: string;
   accessDetails?: string | null;
+  /** Files attached to the calendar invitation (20261117130000); read only for one event's page. */
+  attachments?: EventAttachment[];
   /** A sentence or two for a card (20261031140000). A card without one shows no words. */
   detailSummary?: string | null;
   /** ISO 8601. Always present — an event with no start time is not ingested. */

@@ -17,6 +17,7 @@ import { getSupabase } from '@/lib/supabase';
 import { earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 import type {
   ClubEvent,
+  EventAttachment,
   EventAttendee,
   EventAudience,
   EventDay,
@@ -114,6 +115,8 @@ interface EventRow {
   description?: string;
   description_html?: string;
   access_details?: string | null;
+  /** Only selected on a single-event read (20261117130000; granted to authenticated only). */
+  attachments?: unknown;
   detail_summary?: string | null;
   start_time: string;
   end_time: string | null;
@@ -224,6 +227,9 @@ export function toEvents(inputs: EventJoinInputs): ClubEvent[] {
       description: row.description ?? '',
       descriptionHtml: row.description_html ?? '',
       accessDetails: row.access_details ?? null,
+      ...(row.attachments !== undefined
+        ? { attachments: parseEventAttachments(row.attachments) }
+        : {}),
       detailSummary: row.detail_summary ?? null,
       startTime: row.start_time,
       endTime: row.end_time,
@@ -496,15 +502,26 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
           if (aborted()) return;
           cohosted = (links.data ?? []).map((link) => link.event_id);
         }
-        const readRange = (batch: string[] | null, includeAccessDetails = Boolean(id)) =>
+        const readRange = (
+          batch: string[] | null,
+          extras: { accessDetails: boolean; attachments: boolean } = {
+            accessDetails: Boolean(id),
+            attachments: Boolean(id),
+          },
+        ) =>
           readPages<EventRow>((first, last) => {
-            // The row mapper accepts the optional detail fields.
+            // The row mapper accepts the optional detail fields; list reads
+            // stay on LIST_COLUMNS and never pull attachments.
+            const extraCols = [
+              extras.accessDetails ? 'access_details' : null,
+              extras.attachments ? 'attachments' : null,
+            ].filter(Boolean);
             const columns = (
-              includeAccessDetails
-                ? `${EVENT_COLUMNS}, access_details`
-                : id
-                  ? EVENT_COLUMNS
-                  : LIST_COLUMNS
+              id
+                ? extraCols.length > 0
+                  ? `${EVENT_COLUMNS}, ${extraCols.join(', ')}`
+                  : EVENT_COLUMNS
+                : LIST_COLUMNS
             ) as typeof EVENT_COLUMNS;
             let query = supabase
               .from('events')
@@ -531,12 +548,32 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
               ),
             }))
           : await readRange(null);
-        if (
-          id &&
-          events.error?.code === '42703' &&
-          events.error.message.includes('access_details')
-        ) {
-          events = await readRange(null, false);
+        // Fall back if an older database lacks an optional detail column (42703)
+        // or the viewer's role lacks column privilege on attachments (42501).
+        if (id && events.error) {
+          let includeAccess = true;
+          let includeAttachments = true;
+          for (let attempt = 0; attempt < 2 && events.error; attempt++) {
+            const { code, message } = events.error;
+            if (
+              includeAttachments &&
+              (code === '42501' || (code === '42703' && message.includes('attachments')))
+            ) {
+              includeAttachments = false;
+              events = await readRange(null, {
+                accessDetails: includeAccess,
+                attachments: includeAttachments,
+              });
+            } else if (includeAccess && code === '42703' && message.includes('access_details')) {
+              includeAccess = false;
+              events = await readRange(null, {
+                accessDetails: includeAccess,
+                attachments: includeAttachments,
+              });
+            } else {
+              break;
+            }
+          }
         }
         if (aborted()) return;
         if (events.error) {
@@ -938,10 +975,14 @@ export async function fetchSeriesStarts(seriesId: string): Promise<string[]> {
   }
 }
 
-/** A file attached to the calendar invitation an event came from, as a link. */
-export interface EventAttachment {
-  title: string;
-  url: string;
+export type { EventAttachment };
+
+function parseEventAttachments(raw: unknown): EventAttachment[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.flatMap((entry: unknown) => {
+    const { title, url } = (entry ?? {}) as { title?: unknown; url?: unknown };
+    return typeof url === 'string' && typeof title === 'string' ? [{ title, url }] : [];
+  });
 }
 
 /**
@@ -957,11 +998,8 @@ export async function fetchEventAttachments(eventId: string): Promise<EventAttac
       .select('attachments')
       .eq('id', eventId)
       .maybeSingle()) as { data: { attachments: unknown } | null; error: Failure | null };
-    if (error || !Array.isArray(data?.attachments)) return [];
-    return data.attachments.flatMap((entry: unknown) => {
-      const { title, url } = (entry ?? {}) as { title?: unknown; url?: unknown };
-      return typeof url === 'string' && typeof title === 'string' ? [{ title, url }] : [];
-    });
+    if (error) return [];
+    return parseEventAttachments(data?.attachments);
   } catch {
     return [];
   }
