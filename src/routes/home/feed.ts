@@ -1,7 +1,6 @@
 import type { FeedItem, HomeSegment, HomeTopic } from '@/lib/home/types';
 import { isPastEvent } from '@/routes/events/filters';
 import { groupBySeries } from '@/routes/events/series-groups';
-import { othersOnly } from '@/routes/peers/filters';
 import { rankMembers } from '@/routes/peers/ranking';
 import type { BrowseMember, ClubEvent } from '@/types/domain';
 
@@ -111,9 +110,9 @@ export function suggestPeople(
   today: Date = new Date(),
   count: number = MIX_PEOPLE,
 ): BrowseMember[] {
-  const candidates = othersOnly([...members], viewerId).filter(
-    (member) => member.type === 'mentor' && !member.isAdmin && !talkedTo.has(member.id),
-  );
+  const candidates = (
+    viewerId ? members.filter((member) => member.id !== viewerId) : [...members]
+  ).filter((member) => member.type === 'mentor' && !member.isAdmin && !talkedTo.has(member.id));
   const viewer = members.find((member) => member.id === viewerId) ?? null;
   const ranked = viewer
     ? rankMembers(candidates, viewer)

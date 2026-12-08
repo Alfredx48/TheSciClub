@@ -3,7 +3,7 @@ import { useId, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAnnounce } from '@/lib/announce';
 import { leaveEventCohost, setEventCohosts } from '@/lib/event-cohosts';
-import { matchesOrganizationSearch } from '@/routes/admin/organizations-section';
+import { matchesOrganizationSearch } from '@/lib/organization-search';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { organizationTown } from '@/routes/events/organization-places';
 import type { ClubEvent, Organization } from '@/types/domain';

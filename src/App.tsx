@@ -9,7 +9,6 @@ import {
   useState,
 } from 'react';
 import { Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
-import { AppIntro } from '@/components/app-intro';
 import { AppNav } from '@/components/app-nav';
 import { AskAfterSending } from '@/components/ask-after-sending';
 import { BackLineProvider, BackTrail } from '@/components/back-line';
@@ -21,7 +20,9 @@ import { RequireMember } from '@/components/require-member';
 import { UpdateNudge } from '@/components/update-nudge';
 import { UpdateRequired } from '@/components/update-required';
 import { AccessibilityProvider, useForceLight } from '@/lib/accessibility';
+import { useAccount } from '@/lib/account';
 import { AnnounceProvider } from '@/lib/announce';
+import { tabTipsDue } from '@/lib/app-intro';
 import { useUpdateRequired } from '@/lib/app-update';
 import { nameScreen } from '@/lib/back-trail';
 import { LeaveHomeScreenHandoff } from '@/lib/home-screen-handoff';
@@ -43,10 +44,34 @@ import { whenIdle } from '@/lib/when-idle';
 import HomePage from '@/routes/home/page';
 import NotFoundPage from '@/routes/not-found/page';
 
+const AppIntro = lazy(() =>
+  import('@/components/app-intro').then((m) => ({ default: m.AppIntro })),
+);
 const InstallNudge = lazy(() =>
   import('@/components/install-nudge').then((m) => ({ default: m.InstallNudge })),
 );
 const DevLoginPage = lazy(() => import('@/routes/dev-login/page'));
+
+function MaybeAppIntro() {
+  const account = useAccount();
+  const { pathname, search } = useLocation();
+  const [loaded, setLoaded] = useState(false);
+  const due =
+    loaded ||
+    new URLSearchParams(search).get('intro') === '1' ||
+    (account.status === 'member' &&
+      account.userId !== null &&
+      tabTipsDue(account.userId, pathname));
+  useEffect(() => {
+    if (due && !loaded) setLoaded(true);
+  }, [due, loaded]);
+  if (!due) return null;
+  return (
+    <Suspense fallback={null}>
+      <AppIntro />
+    </Suspense>
+  );
+}
 
 /*
  * Every screen but the doors is fetched when it is first opened, not with the
@@ -418,7 +443,7 @@ function ShellContent() {
       {/* A pressed notification clears itself (opened-notification.tsx). */}
       <OpenedNotification />
       {/* A new member's tips, on each tab the first time it opens (src/lib/app-intro.ts). */}
-      <AppIntro />
+      <MaybeAppIntro />
       {/* The one main landmark, so a screen reader can jump past the nav to
           the screen ("main" in the rotor). A flex column the size of the slot
           the routes already filled, so nothing about the layout moves.

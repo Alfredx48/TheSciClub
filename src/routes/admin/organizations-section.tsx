@@ -7,29 +7,15 @@ import {
   type OrganizationRequest,
   useOrganizationRequests,
 } from '@/lib/organization-requests';
+import { matchesOrganizationSearch } from '@/lib/organization-search';
 import { useOrganizations } from '@/lib/organizations';
-import { matchesSearch } from '@/lib/search';
 import { SmallButton } from '@/routes/admin/controls';
 import { OrganizationEditor } from '@/routes/admin/organization-editor';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { organizationTown } from '@/routes/events/organization-places';
 import type { Organization } from '@/types/domain';
 
-/**
- * Every word of the search somewhere in the name, short code or a place (the
- * owner, 2026-10-28).
- */
-export function matchesOrganizationSearch(organization: Organization, search: string): boolean {
-  return matchesSearch(
-    [
-      organization.name,
-      organization.shortCode,
-      organizationTown(organization),
-      ...(organization.places ?? []).flatMap((place) => [place.label, place.city, place.state]),
-    ],
-    search,
-  );
-}
+export { matchesOrganizationSearch };
 
 /** Administrators manage the directory. Organization accounts edit only their
  * linked entries; the database checks the same scope independently. */

@@ -34,14 +34,16 @@ const registration = vi.hoisted(() => ({
   claimed: vi.fn(() => Promise.resolve(['picnic'])),
   forgotten: vi.fn(),
 }));
-vi.mock('@/lib/event-audience', () => ({
+vi.mock('@/lib/pending-registration', () => ({
   pendingRegistration: () => registration.pending,
-  claimEventRegistrations: registration.claimed,
-  fetchPublicEvent: () => Promise.resolve({ ok: true, value: registration.publicEvent }),
   forgetPendingRegistration: () => {
     registration.forgotten();
     registration.pending = null;
   },
+}));
+vi.mock('@/lib/event-audience', () => ({
+  claimEventRegistrations: registration.claimed,
+  fetchPublicEvent: () => Promise.resolve({ ok: true, value: registration.publicEvent }),
 }));
 
 const { RequireMember } = await import('@/components/require-member');
