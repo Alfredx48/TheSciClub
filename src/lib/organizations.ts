@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import type { OrganizationCategory } from '@/lib/organization-categories';
 import { readPages } from '@/lib/read-pages';
-import { onCalendarChanged, onForgetSharedReads } from '@/lib/shared-reads';
+import { onCalendarChanged, onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import type { Organization, OrganizationPlace } from '@/types/domain';
 
@@ -130,16 +130,62 @@ type OrganizationsRead = Omit<OrganizationsState, 'reload' | 'loading'>;
  * outright. Older than that it is shown while a fresh read runs. A failed read
  * is never kept. `reload` always reads again.
  */
-const FRESH_FOR_MS = 60_000;
+export const ORGANIZATIONS_FRESH_MS = 15 * 60_000;
+const STORAGE_KEY = 'thesciclub.organizations';
 let shared: { read: OrganizationsRead; at: number } | null = null;
 let inFlight: Promise<OrganizationsRead> | null = null;
+
+function loadStored(): { read: OrganizationsRead; at: number } | null {
+  try {
+    if (typeof localStorage === 'undefined') return null;
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as { at?: unknown; organizations?: unknown };
+    if (
+      typeof parsed.at !== 'number' ||
+      !Array.isArray(parsed.organizations) ||
+      Date.now() - parsed.at >= ORGANIZATIONS_FRESH_MS
+    ) {
+      return null;
+    }
+    const organizations = parsed.organizations as Organization[];
+    return {
+      at: parsed.at,
+      read: {
+        organizations,
+        byId: new Map(organizations.map((o) => [o.id, o])),
+        error: null,
+      },
+    };
+  } catch {
+    return null;
+  }
+}
+
+function saveStored(entry: { read: OrganizationsRead; at: number }): void {
+  try {
+    if (typeof localStorage === 'undefined') return;
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ at: entry.at, organizations: entry.read.organizations }),
+    );
+  } catch {
+    // Private browsing or quota full: keep in memory only.
+  }
+}
 
 function forgetDirectory() {
   shared = null;
   inFlight = null;
+  try {
+    if (typeof localStorage !== 'undefined') localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignored.
+  }
 }
 onForgetSharedReads(forgetDirectory);
 onCalendarChanged(forgetDirectory);
+onDirectoryChanged(forgetDirectory);
 
 /** 20261105100000: the same rows, its places read in one pass. */
 const DIRECTORY_VIEW =
@@ -194,6 +240,7 @@ function readOrganizations(): Promise<OrganizationsRead> {
         error: null,
       };
       shared = { read: result, at: Date.now() };
+      saveStored(shared);
       return result;
     } catch (e) {
       return {
@@ -211,6 +258,7 @@ function readOrganizations(): Promise<OrganizationsRead> {
 }
 
 export function useOrganizations(enabled = true): OrganizationsState {
+  shared ??= loadStored();
   const [state, setState] = useState<Omit<OrganizationsState, 'reload'>>(() =>
     shared
       ? { ...shared.read, loading: false }
@@ -224,7 +272,7 @@ export function useOrganizations(enabled = true): OrganizationsState {
 
   useEffect(() => {
     if (!enabled) return;
-    if (revision === 0 && shared && Date.now() - shared.at < FRESH_FOR_MS) {
+    if (revision === 0 && shared && Date.now() - shared.at < ORGANIZATIONS_FRESH_MS) {
       // Another screen's read can land between this screen's render, which
       // found nothing and drew loading, and this effect: take what it found.
       const { read } = shared;

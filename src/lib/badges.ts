@@ -98,6 +98,12 @@ async function load() {
 export const BADGE_MS = 5000;
 /** A change waits this long, so its echoes (the read it caused) ask once. */
 export const SETTLE_MS = 1000;
+/** Spread Realtime-triggered recounts so a group message does not hit Postgres in one millisecond. */
+export const BADGE_JITTER_MS = 1500;
+
+function realtimeJitter(): number {
+  return Math.floor(Math.random() * BADGE_JITTER_MS);
+}
 
 let timer: ReturnType<typeof setTimeout> | null = null;
 let lastRun = Number.NEGATIVE_INFINITY;
@@ -113,9 +119,10 @@ function run() {
 }
 
 /** Recount every badge: once per BADGE_MS, the last change always counted. */
-export function badgesChanged(): void {
+export function badgesChanged(extraDelayMs = 0): void {
   if (timer || mounted === 0 || pageHidden() || !reader.key) return;
-  timer = setTimeout(run, Math.max(SETTLE_MS, lastRun + BADGE_MS - Date.now()));
+  const base = Math.max(SETTLE_MS, lastRun + BADGE_MS - Date.now());
+  timer = setTimeout(run, base + Math.max(0, extraDelayMs));
 }
 
 /** A read of this member's own is under way: the recount waits for it. */
@@ -208,15 +215,21 @@ function channelListening(name: string, wanted: number) {
 
 function start() {
   // A read in another tab (src/lib/read-elsewhere.ts).
-  stopHearing = onReadElsewhere(badgesChanged);
-  window.addEventListener(NOTIFICATIONS_CHANGED, badgesChanged);
+  stopHearing = onReadElsewhere(() => {
+    badgesChanged();
+  });
+  window.addEventListener(NOTIFICATIONS_CHANGED, onNotificationsChanged);
   stopReturn = onReturnSettled(onReturn);
   // On opening, once listening; hidden, on the return.
   if (!pageHidden()) firstCount();
 }
 
+function onNotificationsChanged() {
+  badgesChanged();
+}
+
 function stop() {
-  window.removeEventListener(NOTIFICATIONS_CHANGED, badgesChanged);
+  window.removeEventListener(NOTIFICATIONS_CHANGED, onNotificationsChanged);
   stopHearing?.();
   stopHearing = null;
   stopReturn?.();
@@ -304,12 +317,16 @@ export function useBadgeRealtime(): void {
     };
   }, [wanted]);
 
+  const onRealtimeChange = () => {
+    badgesChanged(realtimeJitter());
+  };
+
   useRealtimeRows({
     table: 'notifications',
     filter: memberId ? `member_id=eq.${memberId}` : undefined,
-    onChange: badgesChanged,
+    onChange: onRealtimeChange,
     onRow: (row, event) => {
-      badgesChanged();
+      onRealtimeChange();
       for (const listener of notificationRowListeners) listener(row, event);
     },
     // The return's own recount covers it.
@@ -322,7 +339,7 @@ export function useBadgeRealtime(): void {
   useRealtimeRows({
     table: 'chat_thread_members',
     filter: readerId ? `member_id=eq.${readerId}` : undefined,
-    onChange: badgesChanged,
+    onChange: onRealtimeChange,
     onReturn: ignore,
     onFirstSubscribe: () => {
       channelListening('chat_thread_members', wanted);

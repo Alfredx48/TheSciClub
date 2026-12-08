@@ -133,11 +133,10 @@ interface Sample {
 const RELEASE = import.meta.env.VITE_APP_BUILT ?? '';
 
 /**
- * One visit in this many is measured, decided once per page load (the owner,
- * 2026-11-05: 1 in 10 on the free plan; 2026-11-21: 1 in 3 again, now that
- * nothing is sent while a screen loads).
+ * One visit in this many is measured, decided once per page load (1 in 10 to
+ * keep page_speed_samples writes light on the database).
  */
-export const ONE_VISIT_IN = 3;
+export const ONE_VISIT_IN = 10;
 
 /** Whether this page load is measured: random, one in ONE_VISIT_IN. */
 export function measuredVisit(random: () => number = Math.random): boolean {

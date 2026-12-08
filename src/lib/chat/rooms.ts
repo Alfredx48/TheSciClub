@@ -10,7 +10,7 @@ import {
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { useKeptRead } from '@/lib/kept-reads';
 import { matchesSearch } from '@/lib/search';
-import { onForgetSharedReads } from '@/lib/shared-reads';
+import { onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -99,7 +99,7 @@ export interface ChatRoomsState {
 }
 
 /** How long the shared room list stays fresh between screens. */
-export const ROOMS_FRESH_MS = 2 * 60_000;
+export const ROOMS_FRESH_MS = 10 * 60_000;
 
 interface RoomsReadResult {
   rooms: ChatRoom[];
@@ -116,6 +116,7 @@ export function forgetChatRooms(): void {
 }
 
 onForgetSharedReads(forgetChatRooms);
+onDirectoryChanged(forgetChatRooms);
 
 function freshRooms(): ChatRoom[] | null {
   return roomsCache && Date.now() - roomsCache.at < ROOMS_FRESH_MS ? roomsCache.rooms : null;

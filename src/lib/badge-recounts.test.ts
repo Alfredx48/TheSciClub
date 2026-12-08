@@ -21,6 +21,16 @@ const db = vi.hoisted(() => {
 vi.mock('@/lib/account', () => ({ useAccount: () => db.account }));
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
+    auth: {
+      getSession: () =>
+        Promise.resolve({
+          data: { session: db.account.userId ? { user: { id: db.account.userId } } : null },
+          error: null,
+        }),
+    },
+    realtime: {
+      setAuth: () => Promise.resolve(),
+    },
     rpc: (name: string) => {
       db.calls.push(name);
       db.at.push(Date.now());
@@ -49,6 +59,7 @@ vi.mock('@/lib/push/notifications', () => ({
 const { badgesChanged, holdBadgesFor, resetBadgesForTest, useBadgeRealtime } = await import(
   '@/lib/badges'
 );
+const { resetLiveBroadcastForTest } = await import('@/lib/chat/live-broadcast');
 const { holdReturn, onPageReturn } = await import('@/lib/page-return');
 const { unreadChanged, useUnreadThreads } = await import('@/lib/chat/unread');
 const { announceNotificationsChanged, useUnseenNotifications } = await import(
@@ -75,6 +86,7 @@ const wait = (ms: number) =>
 beforeEach(() => {
   vi.useFakeTimers();
   resetBadgesForTest();
+  resetLiveBroadcastForTest();
   db.calls = [];
   db.at = [];
   db.icon = [];
@@ -83,6 +95,7 @@ beforeEach(() => {
   db.row = { chat_unread: 2, unseen: 5, unseen_outside_chat: 3, icon_kinds: 4 };
 });
 afterEach(() => {
+  resetLiveBroadcastForTest();
   vi.useRealTimers();
 });
 
@@ -119,6 +132,7 @@ describe('one badge request', () => {
 
     // Never listening in time: counted anyway, then again once they listen.
     resetBadgesForTest();
+    resetLiveBroadcastForTest();
     db.calls = [];
     db.subscribed = [];
     renderHook(() => {
@@ -301,5 +315,18 @@ describe('one badge request', () => {
     await wait(0);
     expect(db.calls).toHaveLength(2);
     expect(result.current).toEqual({ chat: 0, bell: 1, loaded: true, me: 1 });
+  });
+
+  it('adds jitter when asked so a group burst does not recount in the same millisecond', async () => {
+    renderHook(useEveryBadge);
+    await wait(0);
+    await wait(10_000);
+    act(() => {
+      badgesChanged(1200);
+    });
+    await wait(2199);
+    expect(db.calls).toHaveLength(1);
+    await wait(1);
+    expect(db.calls).toHaveLength(2);
   });
 });

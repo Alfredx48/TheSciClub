@@ -54,15 +54,18 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
     };
   }, [status, account.userId]);
 
-  // Kept tabs and cached reads belong to one member. Signed out by any route
-  // (another tab, an expired session) or another account: forget them.
+  // Kept tabs and cached reads belong to one active member. Signed out, paused,
+  // or switched to another account: forget them immediately (keeping the same
+  // paused member's freshly read own row so SuspendedScreen needs no extra read).
   const lastMember = useRef<string | null>(null);
   useEffect(() => {
     if (status === 'loading' || status === 'error') return;
-    const now = status === 'signed-out' ? null : account.userId;
+    const now = status === 'member' ? account.userId : null;
     if (lastMember.current && lastMember.current !== now) {
       resetAttachmentUrls();
-      forgetSharedReads();
+      forgetSharedReads({
+        keepOwnRow: status === 'suspended' && account.userId === lastMember.current,
+      });
     }
     lastMember.current = now;
   }, [status, account.userId]);
