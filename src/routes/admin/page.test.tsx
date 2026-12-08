@@ -1212,14 +1212,14 @@ describe('the invite list', () => {
     });
   });
 
-  describe('an invite made by phone before email sign-in', () => {
+  describe('an invite by text', () => {
     const old = () => invite({ id: 'p1', email: null, phone: '14085551234', note: 'Met at rugby' });
 
-    it('is marked as old, and offers no resend and no block', async () => {
+    it('is marked as by text, and offers no resend and no block', async () => {
       api.invites = [old()];
       await openInvites();
       expect(screen.getByText('14085551234')).toBeInTheDocument();
-      expect(screen.getByText('phone invite (old)')).toBeInTheDocument();
+      expect(screen.getByText('by text')).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /^(Resend|Send) link$/ })).toBeNull();
       expect(screen.queryByRole('button', { name: 'Block…' })).toBeNull();
     });

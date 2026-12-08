@@ -53,7 +53,7 @@ import {
   type InvitingOrganization,
   inviteLabel,
   inviteState,
-  isOldPhoneInvite,
+  isPhoneInvite,
   type MemberReach,
   makeMentorOf,
   type ProfileProgress,
@@ -2038,7 +2038,7 @@ function InviteRow({
   const [email, setEmail] = useState('');
   const [reason, setReason] = useState('');
   const vouchedBy = vouchedBy_(invite);
-  const oldPhone = isOldPhoneInvite(invite);
+  const byText = isPhoneInvite(invite);
   const delivery = deliveryNote(invite);
   const who = inviteLabel(invite);
   return (
@@ -2048,9 +2048,9 @@ function InviteRow({
       <span className="min-w-0 flex-1 basis-[13rem]">
         <span className="block break-words font-extrabold font-head text-[0.90625rem]">
           {who}
-          {oldPhone ? (
+          {byText ? (
             <span className="ml-2 rounded-full bg-tint px-2 py-0.5 font-bold text-[0.625rem] text-emphasis">
-              phone invite (old)
+              by text
             </span>
           ) : null}
         </span>
@@ -2083,7 +2083,7 @@ function InviteRow({
               {invite.sentAt ? 'Resend link' : 'Send link'}
             </SmallButton>
           ) : null}
-          {oldPhone && invite.status !== 'consumed' ? (
+          {byText && invite.status !== 'consumed' ? (
             <SmallButton
               onClick={() => {
                 setReinviting((open) => !open);
@@ -2108,7 +2108,7 @@ function InviteRow({
           {/* Offered on every email row, including one already revoked and one
               a member is on. Revoke asks "is this person on the list"; Block
               asks "should this address ever be", and a withdrawn invite is
-              exactly where somebody decides the answer is never. An old phone
+              exactly where somebody decides the answer is never. A text invite
               invite has no address to block. */}
           {invite.email ? (
             <SmallButton
