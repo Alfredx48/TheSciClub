@@ -4,6 +4,7 @@ import { describeError, describeThrown } from '@/lib/describe-error';
 import { cachedViewerRsvp, fetchEventsByRefs } from '@/lib/events';
 import { findLinks } from '@/lib/links';
 import { markdownToPlain } from '@/lib/markdown';
+import { readPages } from '@/lib/read-pages';
 import { onCalendarChanged, onForgetSharedReads, onRsvpChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import type { ClubEvent, RsvpStatus } from '@/types/domain';
@@ -340,12 +341,17 @@ function loadAllOwnRsvps(memberId: string): Promise<void> {
   const running = allOwnRsvpsInFlight.get(memberId);
   if (running) return running;
   const generation = cacheGeneration;
-  const read = Promise.resolve(
-    getSupabase().from('event_rsvps').select('event_id, status').eq('member_id', memberId),
+  const read = readPages<{ event_id: string; status: unknown }>((first, last) =>
+    getSupabase()
+      .from('event_rsvps')
+      .select('event_id, status')
+      .eq('member_id', memberId)
+      .order('event_id')
+      .range(first, last),
   )
     .then(({ data, error }) => {
-      if (error || generation !== cacheGeneration) return;
-      for (const row of data as { event_id: string; status: unknown }[]) {
+      if (error || !data || generation !== cacheGeneration) return;
+      for (const row of data) {
         if (row.status === 'going' || row.status === 'interested') {
           rsvpCache.set(rsvpKey(memberId, row.event_id), row.status);
         }

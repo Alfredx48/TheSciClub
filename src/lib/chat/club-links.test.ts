@@ -44,10 +44,12 @@ vi.mock('@/lib/supabase', () => ({
             error: null,
           });
           return {
-            then: (...args: Parameters<typeof allPromise.then>) => {
-              if (table === 'event_rsvps') db.rsvpBatches.push(['*']);
-              return allPromise.then(...args);
-            },
+            order: () => ({
+              range: () => {
+                if (table === 'event_rsvps') db.rsvpBatches.push(['*']);
+                return allPromise;
+              },
+            }),
             in: (_col: string, ids: string[]) => {
               if (table === 'event_rsvps') db.rsvpBatches.push([...ids]);
               return Promise.resolve({
