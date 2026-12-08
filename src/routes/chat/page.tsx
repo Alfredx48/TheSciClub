@@ -180,12 +180,21 @@ export default function ChatPage() {
   // made: somebody named it and chose who is in it, which is already a thing.
   const listed = threads.filter((thread) => thread.kind !== 'direct' || thread.lastAt !== null);
 
+  // One authors read for the conversations and for who started the member
+  // rooms (2026-12-07: two reads 8 ms apart, as each list landed). Asked once
+  // both lists are in, or have failed; known faces are drawn from the cache
+  // meanwhile.
   const authors = useChatAuthors(
-    threads.flatMap((thread) => [
-      thread.otherMemberId,
-      thread.lastAuthorId,
-      thread.lastReaction?.memberId ?? null,
-    ]),
+    loading || threadsLoading
+      ? []
+      : [
+          ...threads.flatMap((thread) => [
+            thread.otherMemberId,
+            thread.lastAuthorId,
+            thread.lastReaction?.memberId ?? null,
+          ]),
+          ...rooms.map((room) => room.createdBy),
+        ],
   );
 
   // The search box is always there (the owner, 2026-11-19), however few
@@ -204,9 +213,6 @@ export default function ChatPage() {
           search,
         )),
   );
-  // Who started the member rooms. The seeded twelve have no starter, so on the
-  // ordinary day this asks for nothing.
-  const roomStarters = useChatAuthors(rooms.map((room) => room.createdBy));
 
   const shownRooms = searching
     ? grouped
@@ -357,7 +363,7 @@ export default function ChatPage() {
                       <RoomCard
                         key={room.id}
                         room={room}
-                        starter={room.createdBy ? (roomStarters.get(room.createdBy) ?? null) : null}
+                        starter={room.createdBy ? (authors.get(room.createdBy) ?? null) : null}
                         stats={stats.get(room.id)}
                         intro={room.id === 'bowel' ? 'chat-room' : undefined}
                       />
