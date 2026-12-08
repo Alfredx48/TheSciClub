@@ -251,11 +251,10 @@ export default defineConfig(({ mode }) => ({
             },
             // Collapse the small event-formatting and event-data helpers shared
             // across /events, /events/:id, /e/:id, and event cards into one chunk
-            // (none of these import MapLibre, Tiptap, QR, or chat threads).
+            // (none of these import MapLibre, Tiptap, QR, post-body, or chat threads).
             {
               name: 'events-shared',
-              test: /[\\/]src[\\/](?:lib[\\/](?:events\.ts|event-(?:audience|declines|views|inline-photos|invite)\.ts|check-ins\.ts|date-parts\.ts|meeting-link\.ts|organization-(?:follows|search)\.ts)|components[\\/]rsvp-sheet\.tsx$|routes[\\/]events[\\/](?:event-draft|add-to-calendar|filters|format|place|place-link|privacy-chip|cancelled-chip|repeats-line|out-of-state|rich-text|organization-places|event-meeting-link|meeting-link-button|event-access-details|event-files|event-gallery|event-words|event-inline-photos|event-views|event-cover|check-in-card|follow-button|may-change-event|rsvp-from-link|attendee-list|attendee-avatar)\.(?:ts|tsx)$)/,
-              includeDependenciesRecursively: false,
+              test: /[\\/]src[\\/](?:lib[\\/](?:events\.ts|event-(?:declines|views|inline-photos|invite)\.ts|check-ins\.ts|date-parts\.ts|meeting-link\.ts|organization-(?:follows|search)\.ts)|components[\\/]rsvp-sheet\.tsx$|routes[\\/]events[\\/](?:event-draft|add-to-calendar|filters|format|place|place-link|privacy-chip|cancelled-chip|repeats-line|out-of-state|rich-text|organization-places|event-meeting-link|meeting-link-button|event-access-details|event-files|event-gallery|event-inline-photos|event-views|event-cover|check-in-card|follow-button|may-change-event|rsvp-from-link|attendee-list|attendee-avatar)\.(?:ts|tsx)$)/,
               minSize: 0,
               priority: 10,
             },

@@ -2,7 +2,8 @@ import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { nextProfileAsk, ProfileCard, useProfileAsk } from '@/routes/home/profile-card';
+import { nextProfileAsk, ProfileCard } from '@/routes/home/profile-card';
+import { useDeferredProfileAsk } from '@/routes/home/use-profile-ask';
 import type { Answers } from '@/routes/profile/questions';
 
 const read = vi.hoisted(() => ({
@@ -19,7 +20,7 @@ vi.mock('@/routes/profile/profile-api', () => ({
 const immediately = () => Promise.resolve();
 
 function Harness() {
-  const { ask, notNow } = useProfileAsk('me', immediately);
+  const { ask, notNow } = useDeferredProfileAsk('me', immediately);
   return ask ? <ProfileCard ask={ask} onNotNow={notNow} /> : <p>No card</p>;
 }
 

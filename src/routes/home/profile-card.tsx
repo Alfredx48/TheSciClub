@@ -1,8 +1,5 @@
 import { ImagePlus, ListChecks, Sparkles } from 'lucide-react';
-import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { afterFirstContent } from '@/lib/page-speed';
-import { hasPhoto, loadAnswers } from '@/routes/profile/profile-api';
 import {
   type Answers,
   firstOpenScreen,
@@ -38,60 +35,6 @@ export function nextProfileAsk(
   const screen = firstOpenScreen(answers, declined);
   if (screen === null) return null;
   return { kind: 'rest', screen, title: SCREENS[screen]?.title ?? '' };
-}
-
-const HIDDEN_KEY = 'sciclub.profileCardHiddenUntil';
-const WEEK = 7 * 86_400_000;
-const MONTH = 30 * 86_400_000;
-
-function hiddenNow(): boolean {
-  try {
-    const until = Number(window.localStorage.getItem(HIDDEN_KEY));
-    return Number.isFinite(until) && until > Date.now();
-  } catch {
-    return false;
-  }
-}
-
-function hideFor(span: number): void {
-  try {
-    window.localStorage.setItem(HIDDEN_KEY, String(Date.now() + span));
-  } catch {
-    // Shown again next time, which is the harmless way to fail.
-  }
-}
-
-/** What to ask, read once here after first content so a change of pill neither reads nor counts it again. */
-export function useProfileAsk(
-  memberId: string | null,
-  ready: () => Promise<void> = afterFirstContent,
-) {
-  const [ask, setAsk] = useState<ProfileAsk | null>(null);
-  useEffect(() => {
-    if (!memberId || hiddenNow()) return;
-    let cancelled = false;
-    void ready().then(() => {
-      if (cancelled) return;
-      void Promise.all([loadAnswers(), hasPhoto()])
-        .then(([read, photo]) => {
-          if (cancelled || !read.ok) return;
-          const next = nextProfileAsk(read.answers, read.declined, photo);
-          // Seeing it is what uses up the week, whether or not it is answered.
-          if (next?.kind === 'rest') hideFor(WEEK);
-          setAsk(next);
-        })
-        // No card, which is all a profile that cannot be read should cost Home.
-        .catch(() => undefined);
-    });
-    return () => {
-      cancelled = true;
-    };
-  }, [memberId, ready]);
-  const notNow = () => {
-    hideFor(ask?.kind === 'rest' ? MONTH : WEEK);
-    setAsk(null);
-  };
-  return { ask, notNow };
 }
 
 const WORDS = {
