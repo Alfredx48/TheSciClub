@@ -6,7 +6,11 @@ const db = vi.hoisted(() => {
   return {
     row: { chat_unread: 1, unseen: 1, unseen_outside_chat: 1, icon_kinds: 1 },
     calls: [] as string[],
-    watched: [] as { table: string; filter: string | undefined; enabled: boolean | undefined }[],
+    channels: [] as {
+      topic: string;
+      options: unknown;
+      events: { kind: string; event: string }[];
+    }[],
   };
 });
 
@@ -17,14 +21,22 @@ vi.mock('@/lib/supabase', () => ({
       db.calls.push(name);
       return Promise.resolve({ data: [db.row], error: null });
     },
+    channel: (topic: string, options?: unknown) => {
+      const entry = { topic, options, events: [] as { kind: string; event: string }[] };
+      db.channels.push(entry);
+      const channel = {
+        on: (kind: string, config: { event: string }) => {
+          entry.events.push({ kind, event: config.event });
+          return channel;
+        },
+        subscribe: () => channel,
+      };
+      return channel;
+    },
+    removeChannel: () => Promise.resolve('ok'),
   }),
 }));
 vi.mock('@/lib/push/notifications', () => ({ showOnAppIcon: () => Promise.resolve() }));
-vi.mock('@/lib/chat/realtime', () => ({
-  useRealtimeRows: (o: { table: string; filter?: string; enabled?: boolean }) => {
-    db.watched.push({ table: o.table, filter: o.filter, enabled: o.enabled });
-  },
-}));
 
 /** Stands in for the browser's: delivers to every other open channel of the name. */
 class FakeChannel {
@@ -64,7 +76,7 @@ beforeEach(() => {
   vi.stubGlobal('BroadcastChannel', FakeChannel);
   FakeChannel.open.clear();
   db.calls = [];
-  db.watched = [];
+  db.channels = [];
   db.row = { chat_unread: 1, unseen: 1, unseen_outside_chat: 1, icon_kinds: 1 };
 });
 afterEach(() => {
@@ -121,18 +133,16 @@ describe.each(cases)('$name in a second tab', ({ drawn, mount }) => {
 });
 
 describe('the realtime for another device', () => {
-  it('watches only this member’s own read positions and notifications', () => {
+  it('watches only this member’s private broadcast channel for notifications and threads', () => {
     renderHook(useBadgeRealtime);
-    expect(db.watched).toHaveLength(2);
-    expect(db.watched).toContainEqual({
-      table: 'chat_thread_members',
-      filter: 'member_id=eq.u1',
-      enabled: true,
-    });
-    expect(db.watched).toContainEqual({
-      table: 'notifications',
-      filter: 'member_id=eq.u1',
-      enabled: true,
+    expect(db.channels).toHaveLength(1);
+    expect(db.channels[0]).toEqual({
+      topic: 'member:u1',
+      options: { config: { private: true } },
+      events: [
+        { kind: 'broadcast', event: 'notification' },
+        { kind: 'broadcast', event: 'thread_member' },
+      ],
     });
   });
 });
