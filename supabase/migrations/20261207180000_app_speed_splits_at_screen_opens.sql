@@ -24,8 +24,17 @@
 --      since the screen opened), cancelling out device clock skew and one-way
 --      network latency.
 --   3. public.admin_app_speed starts a new action on either the existing 1 s
---      gap OR a screen_opens row for that visit in (prev_at, r.at]. Output
---      shape is unchanged, so admin/app-speed.tsx needs no change.
+--      gap OR a screen_opens row whose effective boundary (o.at - 300 ms)
+--      falls in (prev_at, r.at] — written index-friendly as
+--      o.at > prev_at + 300 ms and o.at <= r.at + 300 ms. The 300 ms early
+--      tolerance absorbs one-way latency jitter when the hide-time flush
+--      arrives slower than the new screen's first reads (so o.at lands just
+--      after them, e.g. 50–250 ms on mobile networks) while staying below
+--      normal tap time after a previous screen's reads. Because consecutive
+--      (prev_at + 300 ms, r.at + 300 ms] intervals are disjoint, a single
+--      screen_opens row can start at most one action (the first request at or
+--      after o.at - 300 ms). Output shape is unchanged, so admin/app-speed.tsx
+--      needs no change.
 --
 -- How history shifts: once applied and clients send screen opens, fast
 -- screen-to-screen moves (within 1 s) that previously merged into one action
@@ -249,11 +258,15 @@ begin
              case when w.prev_at is null
                     or w.at > w.prev_done + interval '1 second'
                     or exists (
+                         -- Effective boundary is (o.at - 300 ms), written with
+                         -- the offset on the request side so screen_opens_visit_at_idx
+                         -- stays an index range scan. Disjoint half-open intervals
+                         -- guarantee one screen_opens row starts at most one action.
                          select 1
                            from public.screen_opens o
                           where o.visit = w.visit
-                            and o.at > w.prev_at
-                            and o.at <= w.at
+                            and o.at > w.prev_at + interval '300 milliseconds'
+                            and o.at <= w.at + interval '300 milliseconds'
                        )
                   then 1 else 0 end as starts
         from with_prev w
