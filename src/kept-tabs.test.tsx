@@ -2,6 +2,7 @@ import { act, render, screen } from '@testing-library/react';
 import { Suspense, useEffect, useState } from 'react';
 import { createMemoryRouter, RouterProvider } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { onKeptReadsStale } from '@/lib/kept-reads';
 
 const seen = vi.hoisted(() => ({ mounts: [] as string[], reads: [] as string[] }));
 
@@ -84,5 +85,21 @@ describe('the five tabs', () => {
     await act(() => router.navigate('/me'));
     expect(screen.getByRole('heading', { name: 'Me' })).toBeVisible();
     expect(seen.mounts).toEqual(['Me']);
+  });
+
+  it('marks kept reads stale only after leaving an opened tab, not on a cold detail open', async () => {
+    let staleCount = 0;
+    onKeptReadsStale(() => {
+      staleCount += 1;
+    });
+    const router = renderAt('/events/e1');
+    expect(staleCount).toBe(0);
+
+    await act(() => router.navigate('/events'));
+    expect(await screen.findByRole('heading', { name: 'Events' })).toBeVisible();
+    expect(staleCount).toBe(0);
+
+    await act(() => router.navigate('/events/e1'));
+    expect(staleCount).toBe(1);
   });
 });
