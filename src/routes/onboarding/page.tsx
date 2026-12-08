@@ -12,6 +12,7 @@ import {
   isCloseTo,
   joinWithInviteLink,
   looksLikeEmail,
+  NO_ACCOUNT_FOR_EMAIL,
   resendConfirmation,
   sendEmailSignInCode,
   sendPasswordReset,
@@ -65,7 +66,12 @@ import {
   upgradeToPasskeyQuietly,
 } from '@/lib/passkeys';
 import { formatPhoneInput } from '@/lib/phone';
-import { phoneSignInEnabled, sendSignInCode, verifySignInCode } from '@/lib/phone-sign-in';
+import {
+  NO_ACCOUNT_FOR_NUMBER,
+  phoneSignInEnabled,
+  sendSignInCode,
+  verifySignInCode,
+} from '@/lib/phone-sign-in';
 import {
   captureQrCode,
   claimHeldQrCode,
@@ -93,6 +99,7 @@ import {
   TEXT_INVITE_PARAM,
   type TextInvite,
 } from '@/lib/text-invites';
+import { useShownError } from '@/lib/use-shown-error';
 import { AgreeStep } from '@/routes/onboarding/agree-step';
 import { BlockedScreen } from '@/routes/onboarding/blocked';
 import { LinkButton, PrimaryButton, Question, StepFrame, Sub } from '@/routes/onboarding/chrome';
@@ -215,6 +222,16 @@ export default function OnboardingPage() {
   // "Text me a code" (lib/phone-sign-in.ts): the number to sign in with, kept
   // apart from data.phone, the event hosts' number with its texts box.
   const [signInPhone, setSignInPhone] = useState('');
+  // No account for the number or address typed: counted in Admin › Errors, and
+  // Request an invite offered under it (the owner, 2026-12-08: "log an error and
+  // have it in admin when users try to log in with a phone number that is not in
+  // the system. Give the user the option to request an invite as well").
+  const noAccount =
+    error === NO_ACCOUNT_FOR_NUMBER ? 'phone' : error === NO_ACCOUNT_FOR_EMAIL ? 'email' : null;
+  useShownError(
+    noAccount === 'phone' ? 'sign in: number' : 'sign in: email',
+    noAccount ? error : null,
+  );
   // The door the code was asked from, for Back and "Use a different number".
   const [phoneDoor, setPhoneDoor] = useState<'signin' | 'join'>('signin');
   const [blockedPhone, setBlockedPhone] = useState<string | null>(null);
@@ -1493,6 +1510,20 @@ export default function OnboardingPage() {
               {error}
             </p>
           ) : null}
+          {noAccount ? (
+            <button
+              type="button"
+              onClick={() => {
+                void navigate('/request-invite', {
+                  state:
+                    noAccount === 'phone' ? { phone: signInPhone } : { email: data.email.trim() },
+                });
+              }}
+              className="mb-3 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis"
+            >
+              Request an invite
+            </button>
+          ) : null}
           {notice && step !== 'signin' ? (
             <p role="status" className="mb-2.5 text-[0.8125rem] text-ink2 leading-[1.45]">
               {notice}
@@ -1619,13 +1650,15 @@ export default function OnboardingPage() {
           {/* Landing on the wrong door should not mean starting over. With
               nothing to join with, Welcome back offers the request instead. */}
           {step === 'signin' && !mayJoin ? (
-            <LinkButton
-              onClick={() => {
-                void navigate('/request-invite');
-              }}
-            >
-              No account? Request an invite
-            </LinkButton>
+            noAccount ? null : (
+              <LinkButton
+                onClick={() => {
+                  void navigate('/request-invite');
+                }}
+              >
+                No account? Request an invite
+              </LinkButton>
+            )
           ) : step === 'signin' || step === 'join' ? (
             <LinkButton
               onClick={() => {

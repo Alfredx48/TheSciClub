@@ -66,9 +66,9 @@ beforeEach(() => {
 const { default: RequestInvitePage } = await import('@/routes/request-invite/page');
 const { InviteRequestPanel } = await import('@/routes/request-invite/request-panel');
 
-function open() {
+function open(state?: unknown) {
   return render(
-    <MemoryRouter initialEntries={['/request-invite']}>
+    <MemoryRouter initialEntries={[{ pathname: '/request-invite', state }]}>
       <Routes>
         <Route path="/request-invite" element={<RequestInvitePage />} />
         <Route path="/join" element={<h1>Join</h1>} />
@@ -79,6 +79,17 @@ function open() {
 
 // The owner, 2026-11-02: no list to choose from, the request goes to one person.
 describe('asking for an invite', () => {
+  // From Welcome back when no account was found (the owner, 2026-12-08).
+  it('fills in the number Welcome back tried', () => {
+    open({ phone: '5105550142' });
+    expect(screen.getByLabelText('Mobile number')).toHaveValue('(510) 555-0142');
+  });
+
+  it('fills in the address Welcome back tried', () => {
+    open({ email: 'nobody@example.com' });
+    expect(screen.getByLabelText('Email')).toHaveValue('nobody@example.com');
+  });
+
   it('is a short form with nobody to choose', () => {
     open();
     expect(screen.getByText('Joining The SCI Club is by invitation only.')).toBeInTheDocument();

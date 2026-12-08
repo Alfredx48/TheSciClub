@@ -40,14 +40,17 @@ const LABEL = 'mt-4 block font-bold text-[0.8125rem] text-ink';
 export function InviteRequestPanel({
   initialName = '',
   initialEmail = '',
+  initialPhone = '',
   phone = null,
   askPhone = false,
   done = null,
 }: {
   /** The name Google or Apple gave, or one typed already. */
   initialName?: string;
-  /** The address they tried, on the blocked screen. */
+  /** The address they tried, on the blocked screen or at Welcome back. */
   initialEmail?: string;
+  /** The number they tried at Welcome back, in the number box (askPhone). */
+  initialPhone?: string;
   /** The number they tried to join by, as it is shown: the request goes with it. */
   phone?: string | null;
   /** A number box of their own, with the email or in its place: /request-invite. */
@@ -61,7 +64,7 @@ export function InviteRequestPanel({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
-  const [typedPhone, setTypedPhone] = useState('');
+  const [typedPhone, setTypedPhone] = useState(() => formatPhoneInput(initialPhone));
   // A member's email or number: the code went there.
   const [member, setMember] = useState<{ by: 'email' | 'phone'; to: string } | null>(null);
   const [code, setCode] = useState('');
