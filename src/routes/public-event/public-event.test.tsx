@@ -24,6 +24,7 @@ const api = vi.hoisted(() => ({
   invite: null as EventInvite | null,
   texted: null as EventTextInvite | null,
   accepted: [] as unknown[],
+  textAnswers: [] as unknown[],
 }));
 vi.mock('@/lib/event-audience', async (importOriginal) => ({
   ...(await importOriginal<typeof EventAudience>()),
@@ -48,6 +49,11 @@ vi.mock('@/lib/event-invite', async (importOriginal) => ({
   fetchEventTextInvite: (token: string) =>
     Promise.resolve({ ok: true, value: token === 'txt' ? api.texted : null }),
   fetchInviteAnswer: () => Promise.resolve(null),
+  fetchTextInviteAnswer: () => Promise.resolve(null),
+  answerTextInvite: (...args: unknown[]) => {
+    api.textAnswers.push(args);
+    return Promise.resolve({ ok: true });
+  },
   answerEventInvite: (...args: unknown[]) => {
     api.accepted.push(args);
     return Promise.resolve({ ok: true });
@@ -121,6 +127,7 @@ beforeEach(() => {
   api.status = 'signed-out';
   api.invite = null;
   api.texted = null;
+  api.textAnswers = [];
   api.accepted = [];
 });
 
@@ -212,9 +219,12 @@ describe('the public event page', () => {
   });
 
   // The owner, 2026-12-07: an invite texted from the organizer's phone, to
-  // somebody outside the club, opens a private event too; joining is the
-  // answer, with the same token, so Join fills their number in.
-  it('shows a private event only to a live texted invite, and joins with its token', async () => {
+  // somebody outside the club, opens a private event too. They answer on the
+  // page without joining ("Make it possible to accept without joining the
+  // club", 20261207220000); joining is offered with the same token, so Join
+  // fills their number in.
+  it('shows a private event only to a live texted invite, answered without joining', async () => {
+    const user = userEvent.setup();
     api.event = null;
     api.texted = {
       event: { ...EVENT, id: 'dinner', title: 'Board dinner' },
@@ -226,21 +236,35 @@ describe('the public event page', () => {
     expect(await screen.findByRole('heading', { name: 'Board dinner' })).toBeInTheDocument();
     const card = screen.getByRole('region', { name: 'Your invite' });
     expect(within(card).getByText('Ana, you’re invited by Maya.')).toBeInTheDocument();
-    expect(
-      within(card).getByRole('link', { name: 'Accept invite and join the club' }),
-    ).toHaveAttribute('href', '/join?text=txt');
+    expect(await within(card).findByRole('link', { name: 'join The SCI Club' })).toHaveAttribute(
+      'href',
+      '/join?text=txt',
+    );
     expect(screen.queryByRole('button', { name: 'RSVP' })).toBeNull();
+    // Their name came with the invite: one tap is the answer.
+    await user.click(await within(card).findByRole('button', { name: 'Going' }));
+    expect(await within(card).findByText('You’re going. Saved.')).toBeInTheDocument();
+    expect(api.textAnswers).toEqual([['txt', 'going', undefined]]);
     first.unmount();
 
-    // A link sent by any app has no number (20261207190000): Join takes its
-    // token as an emailed invite's, and they give their own number or email.
+    // A link sent by any app has no number or name (20261207190000): Going
+    // or Maybe asks for a name first, and Join takes the token as an emailed
+    // invite's.
     api.texted = { ...api.texted, guestName: null, byNumber: false };
+    api.textAnswers = [];
     const linked = renderAt('/e/dinner?text=txt');
     const linkCard = await screen.findByRole('region', { name: 'Your invite' });
     expect(within(linkCard).getByText('You’re invited by Maya.')).toBeInTheDocument();
-    expect(
-      within(linkCard).getByRole('link', { name: 'Accept invite and join the club' }),
-    ).toHaveAttribute('href', '/join?invite=txt');
+    await user.click(await within(linkCard).findByRole('button', { name: 'Maybe' }));
+    expect(api.textAnswers).toEqual([]);
+    await user.type(within(linkCard).getByLabelText(/Your name/), 'Sam Lee');
+    await user.click(within(linkCard).getByRole('button', { name: 'Send my answer' }));
+    expect(await within(linkCard).findByText('You might go. Saved.')).toBeInTheDocument();
+    expect(api.textAnswers).toEqual([['txt', 'interested', { name: 'Sam Lee', email: '' }]]);
+    expect(within(linkCard).getByRole('link', { name: 'Join the club' })).toHaveAttribute(
+      'href',
+      '/join?invite=txt',
+    );
     linked.unmount();
 
     renderAt('/e/dinner?text=guessed');

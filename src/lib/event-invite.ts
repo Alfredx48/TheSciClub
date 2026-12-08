@@ -191,6 +191,45 @@ export interface EventTextInvite {
   byNumber: boolean;
 }
 
+/**
+ * An answer to a texted or shared invitation without joining (the owner,
+ * 2026-12-07: "Make it possible to accept without joining the club";
+ * 20261207220000). Going or Maybe puts them on the guest list: the first time
+ * with a name (the invite's own, for one texted to a number with a name), an
+ * email if they give one.
+ */
+export async function answerTextInvite(
+  token: string,
+  answer: InviteAnswer,
+  guest: { name?: string; email?: string } = {},
+): Promise<{ ok: true } | { ok: false; error: string }> {
+  try {
+    const { error } = await getSupabase().rpc('rsvp_text_invite', {
+      p_token: token,
+      p_status: answer,
+      p_name: guest.name?.trim() ? guest.name.trim() : null,
+      p_email: guest.email?.trim() ? guest.email.trim() : null,
+    });
+    return error
+      ? { ok: false, error: describeError(error, 'Your answer was not saved.') }
+      : { ok: true };
+  } catch {
+    return { ok: false, error: 'Your answer was not saved. Check your connection.' };
+  }
+}
+
+/** Their answer to a texted or shared invitation so far; null when none, or unreadable. */
+export async function fetchTextInviteAnswer(token: string): Promise<InviteAnswer | null> {
+  try {
+    const { data, error } = (await getSupabase().rpc('text_invite_answer', {
+      p_token: token,
+    })) as { data: unknown; error: unknown };
+    return error ? null : inviteAnswerFrom(typeof data === 'string' ? data : null);
+  } catch {
+    return null;
+  }
+}
+
 /** The event a texted link opens; null when the link is used, withdrawn or unknown. */
 export async function fetchEventTextInvite(
   token: string,
