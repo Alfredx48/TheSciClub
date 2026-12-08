@@ -17,6 +17,7 @@ import { useMapData } from '@/lib/map-data';
 import { useNearHome } from '@/lib/near-home';
 import { useOrganizationFollows } from '@/lib/organization-follows';
 import { useOrganizations } from '@/lib/organizations';
+import { usePhotoUrls } from '@/lib/photos';
 import { useSession } from '@/lib/session';
 import { EventCard } from '@/routes/events/event-card';
 import { EventFilterSheet } from '@/routes/events/filter-sheet';
@@ -119,7 +120,11 @@ export default function EventsPage() {
   const session = useSession();
   const memberId = session.status === 'signed-in' ? session.userId : null;
 
-  const { organizations, byId: organizationsById } = useOrganizations();
+  const {
+    organizations,
+    byId: organizationsById,
+    loading: organizationsLoading,
+  } = useOrganizations();
   const follows = useOrganizationFollows();
   const viewer = useViewerEvents(memberId);
   const account = useAccount();
@@ -451,6 +456,36 @@ export default function EventsPage() {
     activeFilterCount(showingMap ? { ...filters, withinMiles: DEFAULT_WITHIN_MILES } : filters) +
     (rsvp ? 1 : 0);
   const showingList = segment !== 'orgs';
+  // Sign cover photos and host logos across the whole list in one batch once
+  // events and organizations are ready, so the deferred cards two frames later
+  // (`drawAll`) reuse those signed URLs instead of firing a second signing
+  // request. Cards 1–5 still render immediately and never wait to sign.
+  const listPhotoPaths = useMemo(() => {
+    if (!showingList || loading || organizationsLoading || (near.status === 'loading' && !rsvp)) {
+      return [];
+    }
+    const groups = goingFirst ? [...goingFirst.going, ...goingFirst.rest] : grouped;
+    const paths = new Set<string>();
+    for (const group of groups) {
+      const event = group.lead;
+      if (!isPastEvent(event) && event.photoPath) paths.add(event.photoPath);
+      if (event.organizationId) {
+        const logo = organizationsById.get(event.organizationId)?.logoPath;
+        if (logo) paths.add(logo);
+      }
+    }
+    return [...paths];
+  }, [
+    showingList,
+    loading,
+    organizationsLoading,
+    near.status,
+    rsvp,
+    goingFirst,
+    grouped,
+    organizationsById,
+  ]);
+  usePhotoUrls(listPhotoPaths);
   // The search box says its own words; this is the filters behind the circle.
   const headerFilterCount = showingList
     ? filterCount
