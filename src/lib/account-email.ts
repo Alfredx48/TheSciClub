@@ -17,6 +17,9 @@ import { getSupabase } from '@/lib/supabase';
  * auth-email.ts), so nothing here ever asks for the old one.
  */
 
+/** The code in the confirmation email: Supabase's otp_length, as for sign-in. */
+export const EMAIL_CODE_LENGTH = 6;
+
 /** Added to the link in the confirmation email so Me can say it came back. */
 export const EMAIL_RETURN_PARAM = 'email';
 
@@ -113,7 +116,31 @@ export async function addEmailAndPassword(email: string, password: string): Prom
     : { ok: true };
 }
 
-/** Sends the confirmation link for a waiting address again. */
+/**
+ * The code from the email that confirms an added address, typed on Me (the
+ * owner, 2026-12-08: "When a user adds an e-mail to an account, let's verify
+ * it with a code"). The same email still carries the link.
+ */
+export async function verifyEmailChangeCode(email: string, code: string): Promise<Result> {
+  const token = code.replace(/\D/g, '');
+  if (token.length !== EMAIL_CODE_LENGTH)
+    return { ok: false, error: `Enter the ${EMAIL_CODE_LENGTH}-digit code from the email.` };
+  const { error } = await getSupabase().auth.verifyOtp({
+    email: email.trim().toLowerCase(),
+    token,
+    type: 'email_change',
+  });
+  if (!error) return { ok: true };
+  return {
+    ok: false,
+    error:
+      error.code === 'otp_expired'
+        ? 'That code has expired or is not right. Check it, or send a new one.'
+        : describeError(error, 'That code did not work.'),
+  };
+}
+
+/** Sends the confirmation email (its code and link) for a waiting address again. */
 export async function resendEmailChange(email: string): Promise<Result> {
   const { error } = await getSupabase().auth.resend({
     type: 'email_change',
