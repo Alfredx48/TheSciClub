@@ -229,12 +229,38 @@ export default defineConfig(({ mode }) => ({
           // files of a few hundred bytes, each a request before first paint
           // (2026-10-14: first paint 2.3 s to 2.5 s on a slow phone).
           groups: [
-            { name: 'app', tags: ['$initial'] },
+            { name: 'app', tags: ['$initial'], priority: 30 },
             // MapLibre and its kin, out of the precache (MAP_FILES) and fetched
             // when a map first opens or idles in (src/lib/map/index.ts).
-            { name: 'maplibre', test: MAP_MODULES },
+            // includeDependenciesRecursively: false stops shared icons (such as
+            // Minus/Plus used by both MapCanvas and PhotoViewer) from landing in
+            // the 1 MB maplibre chunk and pulling it onto non-map screens.
+            {
+              name: 'maplibre',
+              test: MAP_MODULES,
+              includeDependenciesRecursively: false,
+              priority: 25,
+            },
+            // Collapse the ~60 tiny per-icon chunks used by lazy screens into one.
+            {
+              name: 'icons',
+              test: /[\\/]node_modules[\\/](?:\.pnpm[\\/][^\\/]+[\\/]node_modules[\\/])?lucide-react[\\/]/,
+              includeDependenciesRecursively: false,
+              minSize: 0,
+              priority: 15,
+            },
+            // Collapse the small event-formatting and event-data helpers shared
+            // across /events, /events/:id, /e/:id, and event cards into one chunk
+            // (none of these import MapLibre, Tiptap, QR, or chat threads).
+            {
+              name: 'events-shared',
+              test: /[\\/]src[\\/](?:lib[\\/](?:events\.ts|event-(?:audience|declines|views|inline-photos|invite)\.ts|check-ins\.ts|date-parts\.ts|meeting-link\.ts|organization-(?:follows|search)\.ts)|components[\\/]rsvp-sheet\.tsx$|routes[\\/]events[\\/](?:event-draft|add-to-calendar|filters|format|place|place-link|privacy-chip|cancelled-chip|repeats-line|out-of-state|rich-text|organization-places|event-meeting-link|meeting-link-button|event-access-details|event-files|event-gallery|event-words|event-inline-photos|event-views|event-cover|check-in-card|follow-button|may-change-event|rsvp-from-link|attendee-list|attendee-avatar)\.(?:ts|tsx)$)/,
+              includeDependenciesRecursively: false,
+              minSize: 0,
+              priority: 10,
+            },
           ],
-          // And no slivers among the screens' own shared code either.
+          // And no slivers among any remaining grouped chunks either.
           minSize: 20_000,
         },
       },
