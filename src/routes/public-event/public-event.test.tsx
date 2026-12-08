@@ -220,6 +220,7 @@ describe('the public event page', () => {
       event: { ...EVENT, id: 'dinner', title: 'Board dinner' },
       guestName: 'Ana Ruiz',
       inviterName: 'Maya Lin',
+      byNumber: true,
     };
     const first = renderAt('/e/dinner?text=txt');
     expect(await screen.findByRole('heading', { name: 'Board dinner' })).toBeInTheDocument();
@@ -230,6 +231,17 @@ describe('the public event page', () => {
     ).toHaveAttribute('href', '/join?text=txt');
     expect(screen.queryByRole('button', { name: 'RSVP' })).toBeNull();
     first.unmount();
+
+    // A link sent by any app has no number (20261207190000): Join takes its
+    // token as an emailed invite's, and they give their own number or email.
+    api.texted = { ...api.texted, guestName: null, byNumber: false };
+    const linked = renderAt('/e/dinner?text=txt');
+    const linkCard = await screen.findByRole('region', { name: 'Your invite' });
+    expect(within(linkCard).getByText('You’re invited by Maya.')).toBeInTheDocument();
+    expect(
+      within(linkCard).getByRole('link', { name: 'Accept invite and join the club' }),
+    ).toHaveAttribute('href', '/join?invite=txt');
+    linked.unmount();
 
     renderAt('/e/dinner?text=guessed');
     expect(
