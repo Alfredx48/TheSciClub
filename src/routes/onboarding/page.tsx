@@ -22,7 +22,11 @@ import {
 import { useBrowserSignIn } from '@/lib/browser-sign-in';
 import { describeError } from '@/lib/describe-error';
 import { confirmEmailCode, sendEmailCode, unprovenEmailNow } from '@/lib/email-proof';
-import { keepPendingRegistration, pendingRegistration } from '@/lib/event-audience';
+import {
+  keepPendingRegistration,
+  pendingRegistration,
+  registeredRecently,
+} from '@/lib/event-audience';
 import { useGoogleInBrowser } from '@/lib/google-in-browser';
 import { googlePhotoUrl } from '@/lib/google-photo';
 import {
@@ -181,6 +185,8 @@ export default function OnboardingPage() {
   // Just registered for a public event (src/lib/event-audience.ts): the
   // welcome page says so, and joining starts from what they typed.
   const [registered] = useState(pendingRegistration);
+  // The welcome page's "You're on our list" only while it is news.
+  const [onTheList] = useState(registeredRecently);
   const [data, setData] = useState<OnboardingData>(() =>
     registered
       ? {
@@ -1337,7 +1343,7 @@ export default function OnboardingPage() {
         mayJoin={mayJoin}
         joiningOpen={joiningOpen}
         invite={invited || heldInviteToken() !== null || textInvite !== null ? inviteNames : null}
-        registered={registered}
+        registered={onTheList ? registered : null}
         onJoin={() => {
           void startJoining();
         }}
