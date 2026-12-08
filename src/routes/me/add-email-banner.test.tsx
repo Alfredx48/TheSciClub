@@ -17,6 +17,12 @@ vi.mock('@/lib/account-email', async (importOriginal) => ({
     calls.list.push(`resend:${email}`);
     return Promise.resolve({ ok: true });
   },
+  verifyEmailChangeCode: (email: string, code: string) => {
+    calls.list.push(`verify:${email}:${code}`);
+    return Promise.resolve(
+      code === '123456' ? { ok: true } : { ok: false, error: 'That code did not work.' },
+    );
+  },
 }));
 
 const { AddEmail } = await import('@/routes/me/add-email-banner');
@@ -112,10 +118,35 @@ describe('adding an email', () => {
     });
   });
 
-  it('stays, with the link offered again, until the address is confirmed', async () => {
+  // Confirmed with a code (the owner, 2026-12-08: "When a user adds an e-mail
+  // to an account, let's verify it with a code").
+  it('says a code is coming when the address is sent', async () => {
+    renderBanner(details());
+    expect(screen.getByText('We email you a code to confirm it.')).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Add email' }));
+    expect(calls.list).toEqual(['change:dana@example.com']);
+    expect(reload).toHaveBeenCalled();
+  });
+
+  it('asks for the emailed code, and the full code confirms the address', async () => {
     renderBanner(details({ pendingEmail: 'dana@gmail.com' }));
-    expect(screen.getByText(/We sent a link to dana@gmail.com/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Send the link again' }));
+    expect(screen.getByText(/We emailed a 6-digit code to dana@gmail.com/)).toBeInTheDocument();
+    await userEvent.type(screen.getByLabelText('Code'), '123456');
+    expect(calls.list).toEqual(['verify:dana@gmail.com:123456']);
+    expect(reload).toHaveBeenCalled();
+  });
+
+  it('says so when the code is wrong, and the address stays waiting', async () => {
+    renderBanner(details({ pendingEmail: 'dana@gmail.com' }));
+    await userEvent.type(screen.getByLabelText('Code'), '999999');
+    expect(await screen.findByRole('alert')).toHaveTextContent('That code did not work.');
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('sends a new code while the address waits', async () => {
+    renderBanner(details({ pendingEmail: 'dana@gmail.com' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Send a new code' }));
     expect(calls.list).toEqual(['resend:dana@gmail.com']);
   });
 
