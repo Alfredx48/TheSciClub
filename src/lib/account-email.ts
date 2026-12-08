@@ -17,9 +17,6 @@ import { getSupabase } from '@/lib/supabase';
  * auth-email.ts), so nothing here ever asks for the old one.
  */
 
-/** The code in the confirmation email: Supabase's otp_length, as for sign-in. */
-export const EMAIL_CODE_LENGTH = 6;
-
 /** Added to the link in the confirmation email so Me can say it came back. */
 export const EMAIL_RETURN_PARAM = 'email';
 
@@ -117,30 +114,26 @@ export async function addEmailAndPassword(email: string, password: string): Prom
 }
 
 /**
- * The code from the email that confirms an added address, typed on Me (the
- * owner, 2026-12-08: "When a user adds an e-mail to an account, let's verify
- * it with a code"). The same email still carries the link.
+ * "This was not me" (auth-not-me/page.tsx): cancels the waiting address the
+ * email was about. 'nothing' when the link was used, or nothing waits.
  */
-export async function verifyEmailChangeCode(email: string, code: string): Promise<Result> {
-  const token = code.replace(/\D/g, '');
-  if (token.length !== EMAIL_CODE_LENGTH)
-    return { ok: false, error: `Enter the ${EMAIL_CODE_LENGTH}-digit code from the email.` };
-  const { error } = await getSupabase().auth.verifyOtp({
-    email: email.trim().toLowerCase(),
-    token,
-    type: 'email_change',
-  });
-  if (!error) return { ok: true };
-  return {
-    ok: false,
-    error:
-      error.code === 'otp_expired'
-        ? 'That code has expired or is not right. Check it, or send a new one.'
-        : describeError(error, 'That code did not work.'),
-  };
+export async function declineEmailChange(
+  tokenHash: string,
+): Promise<'declined' | 'nothing' | 'failed'> {
+  try {
+    const answer: { data: unknown; error: unknown } = await getSupabase().rpc(
+      'decline_email_change',
+      { p_token_hash: tokenHash },
+    );
+    const { data, error } = answer;
+    if (error) return 'failed';
+    return data === true ? 'declined' : 'nothing';
+  } catch {
+    return 'failed';
+  }
 }
 
-/** Sends the confirmation email (its code and link) for a waiting address again. */
+/** Sends the confirmation link for a waiting address again. */
 export async function resendEmailChange(email: string): Promise<Result> {
   const { error } = await getSupabase().auth.resend({
     type: 'email_change',

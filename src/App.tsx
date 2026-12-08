@@ -84,6 +84,7 @@ const loadOrganizationManagement = () => import('@/routes/admin/organization-man
 const loadAdmin = () => import('@/routes/admin/page');
 const loadAppSignIn = () => import('@/routes/app-sign-in/page');
 const loadAuthConfirm = () => import('@/routes/auth-confirm/page');
+const loadAuthNotMe = () => import('@/routes/auth-not-me/page');
 const loadGroupMembers = () => import('@/routes/chat/group-members');
 const loadNewGroup = () => import('@/routes/chat/new-group');
 const loadNewMessage = () => import('@/routes/chat/new-message');
@@ -131,6 +132,7 @@ const OrganizationManagementPage = lazy(loadOrganizationManagement);
 const AdminPage = lazy(loadAdmin);
 const AppSignInPage = lazy(loadAppSignIn);
 const AuthConfirmPage = lazy(loadAuthConfirm);
+const AuthNotMePage = lazy(loadAuthNotMe);
 const GroupMembersPage = lazy(loadGroupMembers);
 const NewGroupPage = lazy(loadNewGroup);
 const NewMessagePage = lazy(loadNewMessage);
@@ -287,6 +289,7 @@ const SCREENS: [RegExp, () => Promise<unknown>][] = [
   [/^\/request-invite\/?$/, loadRequestInvite],
   [/^\/reset-password\/?$/, loadResetPassword],
   [/^\/auth\/confirm\.html\/?$/, loadAuthConfirm],
+  [/^\/auth\/not-me\.html\/?$/, loadAuthNotMe],
   [/^\/app-sign-in\/?$/, loadAppSignIn],
 ];
 
@@ -748,6 +751,16 @@ function AppRoutes() {
           element={
             <InLight>
               <AuthConfirmPage />
+            </InLight>
+          }
+        />
+        {/* "This was not me" in the email that adds or changes an address
+          (the owner, 2026-12-08). A dot, as confirm.html has, for the same reason. */}
+        <Route
+          path="/auth/not-me.html"
+          element={
+            <InLight>
+              <AuthNotMePage />
             </InLight>
           }
         />
