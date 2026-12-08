@@ -21,7 +21,12 @@ import { useOrganizations } from '@/lib/organizations';
 import { formatPhoneInput, isCompletePhone } from '@/lib/phone';
 import { addedButNotSent, sendInvite } from '@/lib/send-invite';
 import { copyLink } from '@/lib/share-link';
-import { createTextInvite, textInviteToken, textInviteUrl } from '@/lib/text-invites';
+import {
+  createTextInvite,
+  textInviteLink,
+  textInviteToken,
+  textInviteUrl,
+} from '@/lib/text-invites';
 import { InviteSheet } from '@/routes/admin/invite-sheet';
 import {
   canWithdraw,
@@ -86,13 +91,6 @@ export function textInviteBody(
       ? `${hi}, you asked for an invite to The SCI Club - here it is`
       : `${hi}, you're invited to The SCI Club`;
   return `${opening}: ${textInviteUrl(token)}`;
-}
-
-/** "?&body=" is the spelling iPhone and Android both read; the body is percent-encoded. */
-export function textInviteLink(phone: string, body: string): string {
-  const digits = phone.replace(/\D/g, '');
-  const number = digits.length === 10 ? `1${digits}` : digits;
-  return `sms:+${number}?&body=${encodeURIComponent(body)}`;
 }
 
 function firstName(name: string): string {

@@ -2,6 +2,7 @@ import { Lock, X } from 'lucide-react';
 import { useId } from 'react';
 import { MemberChipsField } from '@/components/member-chips-field';
 import { SearchCombobox } from '@/components/search-combobox';
+import { useAccount } from '@/lib/account';
 import { useMyThreads } from '@/lib/chat/threads';
 import type { MentionCandidate } from '@/lib/mentions';
 import { cn } from '@/lib/utils';
@@ -102,7 +103,21 @@ export function AudienceField({
   hintClassName: string;
 }) {
   const id = useId();
-  const members = useConnectableMembers();
+  const account = useAccount();
+  const others = useConnectableMembers();
+  // The organizer may be on the list too (the owner, 2026-12-07): the search
+  // leaves them out everywhere else.
+  const me: MentionCandidate | null = account.userId
+    ? {
+        id: account.userId,
+        displayName: account.displayName ?? 'You',
+        username: '',
+        photoPath: null,
+        photoAlt: null,
+      }
+    : null;
+  const members = others && me ? [me, ...others] : others;
+  const meChosen = me !== null && value.people.some((p) => p.id === me.id);
   const { threads } = useMyThreads();
   const groups = threads
     .filter((thread) => thread.kind === 'group')
@@ -223,7 +238,7 @@ export function AudienceField({
           label="Who is invited"
           hint={
             value.people.length === 0
-              ? 'Search for each person and tap to add them.'
+              ? 'Nobody yet, which is fine: invite people now or later. Search for each person and tap to add them.'
               : `${value.people.length} invited. Add as many as you like.`
           }
           members={members}
@@ -232,6 +247,17 @@ export function AudienceField({
             onChange({ ...value, people });
           }}
         />
+      ) : null}
+      {value.audience === 'people' && me && !meChosen ? (
+        <button
+          type="button"
+          onClick={() => {
+            onChange({ ...value, people: [me, ...value.people] });
+          }}
+          className="mt-2 min-h-[40px] rounded-full border-[1.4px] border-line bg-paper px-3.5 font-bold font-head text-[0.8125rem] text-emphasis"
+        >
+          Invite yourself
+        </button>
       ) : null}
 
       {value.audience === 'groups' ? (
@@ -325,8 +351,8 @@ export function AudienceField({
       {isPrivate ? (
         <p className={hintClassName}>
           Private: nobody else sees it, and there is no link to share. Invite people outside the
-          club from a list or a spreadsheet on the event: each gets their own link. Narrowing it
-          later keeps who already said yes.
+          club from the event, by text or from a list: each gets their own link. Narrowing it later
+          keeps who already said yes.
         </p>
       ) : (
         <p className={hintClassName}>
@@ -338,15 +364,16 @@ export function AudienceField({
   );
 }
 
-/** Whether the choice can be saved: each list needs at least one. */
+/**
+ * Whether the choice can be saved: groups and organizations need at least one.
+ * Invite only may start with nobody (the owner, 2026-12-07; 20261207150000).
+ */
 export function audienceReady(choice: AudienceChoice): boolean {
   switch (choice.audience) {
     case 'groups':
       return choice.groups.length > 0;
     case 'organizations':
       return choice.organizations.length > 0;
-    case 'people':
-      return choice.people.length > 0;
     default:
       return true;
   }

@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type { Account } from '@/lib/account';
+import type * as TextInvites from '@/lib/text-invites';
 import type * as MentorInvites from '@/routes/invites/mentor-invites';
 import {
   type ListedInvite,
@@ -109,7 +110,8 @@ vi.mock('@/lib/invite-requests', () => ({
 }));
 // A texted invitation's link (20261206120000): a token the database makes.
 const texts = vi.hoisted(() => ({ made: [] as Record<string, unknown>[] }));
-vi.mock('@/lib/text-invites', () => ({
+vi.mock('@/lib/text-invites', async (importOriginal) => ({
+  textInviteLink: (await importOriginal<typeof TextInvites>()).textInviteLink,
   textInviteToken: () => Promise.resolve({ ok: true, value: 'tok-123' }),
   textInviteUrl: (token: string) => `https://thesciclub.com/join?text=${token}`,
   createTextInvite: (input: Record<string, unknown>) => {

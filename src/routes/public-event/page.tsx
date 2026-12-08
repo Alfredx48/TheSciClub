@@ -4,7 +4,14 @@ import { Link, Navigate, useNavigate, useParams, useSearchParams } from 'react-r
 import { ClubMark } from '@/components/club-mark';
 import { useAccount } from '@/lib/account';
 import { fetchEventIdByShortLink, fetchPublicEvent, type PublicEvent } from '@/lib/event-audience';
-import { type EventInvite, fetchEventInvite, inviteAnswerFrom } from '@/lib/event-invite';
+import {
+  EVENT_TEXT_PARAM,
+  type EventInvite,
+  type EventTextInvite,
+  fetchEventInvite,
+  fetchEventTextInvite,
+  inviteAnswerFrom,
+} from '@/lib/event-invite';
 import { isEventOver } from '@/lib/event-over';
 import { recordRsvpClick, useRecordEventView } from '@/lib/event-views';
 import { HAND_ADDED_TIMEZONE } from '@/lib/events';
@@ -21,6 +28,7 @@ import { mapsUrl, placeLine } from '@/routes/events/place';
 import { Place } from '@/routes/events/place-link';
 import { EventDescription, safeHref } from '@/routes/events/rich-text';
 import { InviteAccept } from '@/routes/public-event/invite-accept';
+import { TextedInvite } from '@/routes/public-event/texted-invite';
 
 const PUBLIC_DETAILS =
   'text-[1rem] text-ink leading-[1.55] [overflow-wrap:anywhere] [&_a]:text-emphasis [&_a]:underline [&_h3]:mt-3.5 [&_h3]:font-extrabold [&_h3]:font-head [&_h3]:text-[1.125rem] [&_li]:ml-5 [&_ol]:mt-2 [&_ol]:list-decimal [&_p]:mt-2.5 [&_p:first-child]:mt-0 [&_ul]:mt-2 [&_ul]:list-disc';
@@ -40,7 +48,8 @@ const PUBLIC_DETAILS =
  * With ?invite=<token>, from an invite email (20261114020000), it shows the
  * event to that person even when it is private, with their invite at the top;
  * with &rsvp=going|interested|no too, the answer pressed in the email is saved
- * as it opens (20261114070000).
+ * as it opens (20261114070000). With ?text=<token>, from a texted invite
+ * (20261207150000), the same, and its Join fills their number in.
  */
 const EVENT_ID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -57,6 +66,10 @@ export default function PublicEventPage() {
   const linkAnswer = inviteAnswerFrom(params.get('rsvp'));
   // Undefined while an invite link is read; null when it holds no live invite.
   const [invite, setInvite] = useState<EventInvite | null | undefined>(token ? undefined : null);
+  const textToken = token ? '' : (params.get(EVENT_TEXT_PARAM)?.trim() ?? '');
+  const [texted, setTexted] = useState<EventTextInvite | null | undefined>(
+    textToken ? undefined : null,
+  );
   // Undefined while a short link is looked up, null when none has it.
   const id = EVENT_ID.test(given) ? given : opened?.link === given ? opened.id : undefined;
 
@@ -86,11 +99,27 @@ export default function PublicEventPage() {
   }, [token]);
 
   useEffect(() => {
+    if (!textToken) return;
+    let cancelled = false;
+    void fetchEventTextInvite(textToken).then((result) => {
+      if (cancelled) return;
+      setTexted(result.ok ? result.value : null);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [textToken]);
+
+  useEffect(() => {
     if (invite) {
       setEvent(invite.event);
       return;
     }
-    if (id === undefined || invite === undefined) return;
+    if (texted) {
+      setEvent(texted.event);
+      return;
+    }
+    if (id === undefined || invite === undefined || texted === undefined) return;
     if (id === null) {
       setEvent(null);
       return;
@@ -104,7 +133,7 @@ export default function PublicEventPage() {
     return () => {
       cancelled = true;
     };
-  }, [id, invite]);
+  }, [id, invite, texted]);
 
   // An open of the public page, counted with nothing about who (20261103070000).
   useRecordEventView(
@@ -231,7 +260,12 @@ export default function PublicEventPage() {
               />
             </div>
           ) : null}
-          {token && invite === null ? (
+          {texted && !over ? (
+            <div className="mt-5">
+              <TextedInvite token={textToken} invite={texted} />
+            </div>
+          ) : null}
+          {(token && invite === null) || (textToken && texted === null) ? (
             <p role="status" className="mt-5 text-[0.875rem] text-ink2 leading-[1.45]">
               This invite link has been used or is no longer good. If it was yours, sign in.
             </p>
@@ -302,7 +336,7 @@ export default function PublicEventPage() {
             </p>
           ) : over ? (
             <p className="mt-5 text-[0.8125rem] text-ink2 leading-[1.45]">This event is over.</p>
-          ) : invite ? null : (
+          ) : invite || texted ? null : (
             <div className="mt-5 flex gap-2.5">
               {/* Every event, also one whose host takes no RSVPs here: the form
                   says the club's list is not the host's sign-up. */}
@@ -347,7 +381,7 @@ export default function PublicEventPage() {
               buttons go to the same door, which asks which of the two. */}
           <section
             aria-label="Join the club"
-            hidden={Boolean(invite)}
+            hidden={Boolean(invite ?? texted)}
             className="mt-5 rounded-[16px] bg-plate px-4 pt-4 pb-3 text-white"
           >
             <p className="font-extrabold font-head text-[1.0625rem] leading-[1.35]">

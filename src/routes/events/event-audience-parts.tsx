@@ -19,6 +19,9 @@ import { FollowButton } from '@/routes/events/follow-button';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import type { ClubEvent, EventAudience } from '@/types/domain';
 
+const EventTextInvite = lazy(() =>
+  import('@/routes/events/event-text-invite').then((m) => ({ default: m.EventTextInvite })),
+);
 const EventInviteList = lazy(() =>
   import('@/routes/events/event-invite-list').then((m) => ({ default: m.EventInviteList })),
 );
@@ -189,11 +192,12 @@ export function EventAudienceSection({
           // emailed from a list carries its own link (20261114020000).
           <>
             <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">
-              Private. Only the people invited can see it. To invite people outside the club, send
-              invites from a list or a spreadsheet: each gets their own link.
+              Private. Only the people invited can see it. To invite people outside the club, text
+              them or send invites from a list or a spreadsheet: each gets their own link.
             </p>
             {canChange ? (
               <Suspense fallback={null}>
+                <EventTextInvite event={event} />
                 <EventInviteList event={event} />
               </Suspense>
             ) : null}

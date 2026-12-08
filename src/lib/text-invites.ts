@@ -129,6 +129,13 @@ export function textInviteUrl(token: string): string {
   return `${siteOrigin()}/join?${TEXT_INVITE_PARAM}=${encodeURIComponent(token)}`;
 }
 
+/** "?&body=" is the spelling iPhone and Android both read; the body is percent-encoded. */
+export function textInviteLink(phone: string, body: string): string {
+  const digits = phone.replace(/\D/g, '');
+  const number = digits.length === 10 ? `1${digits}` : digits;
+  return `sms:+${number}?&body=${encodeURIComponent(body)}`;
+}
+
 /** The token to text for a pending invite to a number, for whoever may text it. */
 export async function textInviteToken(inviteId: string): Promise<Result<string>> {
   try {
