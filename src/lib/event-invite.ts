@@ -138,42 +138,26 @@ export async function fetchInviteAnswer(token: string): Promise<InviteAnswer | n
 }
 
 /**
- * An event's Invite by text (the owner, 2026-12-07; 20261207150000). The
- * organizer texts it from their own phone, as Invites' By text: the club texts
- * nobody itself.
- *
- * - `added`: not in the club; the number is on the club's invite list, naming
- *   the event, and `token` is for the text's link, /e/<event>?text=<token>.
- * - `member_invited`: a member, now on an invite-only event's list and told.
- * - `member`: a member who can see it already.
+ * An event's invitation by text or any app (the owner, 2026-12-07;
+ * 20261207190000): one tap makes a club invite with no address, naming the
+ * event, and its token is for the link, /e/<event>?text=<token>. It works
+ * once. The organizer sends it themselves, by any app: the club sends nothing.
  */
-export type EventTextOutcome = 'added' | 'member_invited' | 'member';
-
-export async function textEventInvite(input: {
-  eventId: string;
-  phone: string;
-  name: string | null;
-}): Promise<
-  { ok: true; outcome: EventTextOutcome; token: string | null } | { ok: false; error: string }
-> {
+export async function makeEventLinkInvite(
+  eventId: string,
+): Promise<{ ok: true; token: string } | { ok: false; error: string }> {
   try {
-    const result = await getSupabase().rpc('event_text_invite', {
-      p_event: input.eventId,
-      p_phone: input.phone,
-      p_name: input.name?.trim() ? input.name.trim() : null,
-    });
+    const result = await getSupabase().rpc('event_link_invite', { p_event: eventId });
     if (result.error) {
-      return { ok: false, error: describeError(result.error, 'Nobody was invited.') };
+      return { ok: false, error: describeError(result.error, 'No invitation was made.') };
     }
-    const rows: unknown = result.data;
-    const row = (Array.isArray(rows) ? rows[0] : rows) as Record<string, unknown> | undefined;
-    const outcome = row?.outcome;
-    if (outcome !== 'added' && outcome !== 'member_invited' && outcome !== 'member') {
-      return { ok: false, error: 'Nobody was invited.' };
+    const token: unknown = result.data;
+    if (typeof token !== 'string' || token === '') {
+      return { ok: false, error: 'No invitation was made.' };
     }
-    return { ok: true, outcome, token: typeof row?.token === 'string' ? row.token : null };
+    return { ok: true, token };
   } catch {
-    return { ok: false, error: 'Nobody was invited. Check your connection.' };
+    return { ok: false, error: 'No invitation was made. Check your connection.' };
   }
 }
 
@@ -186,40 +170,25 @@ export function eventTextInviteUrl(eventId: string, token: string): string {
 export const EVENT_TEXT_PARAM = 'text';
 
 /**
- * The words the organizer texts: who, what and when, and the link. Plain
- * quotes and dashes, so it stays one text part as SMS.
+ * The words the organizer sends: one plain line and the link, which shows the
+ * event. Short on purpose (the owner, 2026-12-07: "Just say I created an event
+ * in TheSCiClub and wanted to invite you"); they change it in Messages or
+ * whichever app they send it with. Plain characters, so it is one SMS part.
  */
-export function eventTextBody(input: {
-  name: string | null;
-  from: string | null;
-  title: string;
-  when: string | null;
-  url: string;
-  member: boolean;
-}): string {
-  const first = input.name?.trim().split(/\s+/)[0] ?? '';
-  const me = input.from?.trim().split(/\s+/)[0] ?? '';
-  const hi = `Hi${first ? ` ${first}` : ''}`;
-  // Plain quotes, dashes and spaces: Intl puts a narrow no-break space before
-  // PM, and one such character makes a text cost two or three parts.
-  const plain = (s: string) =>
-    s
-      .replace(/[\u2018\u2019]/g, "'")
-      .replace(/[\u201C\u201D]/g, '"')
-      .replace(/[\u2013\u2014]/g, '-')
-      .replace(/[\u00A0\u202F]/g, ' ');
-  const opening = me ? `${hi}, it's ${me}. I've invited you to` : `${hi}, you're invited to`;
-  const tail = input.member
-    ? 'Open it in The SCI Club'
-    : 'See it and join The SCI Club to say if you can come';
-  const when = input.when ? ` on ${input.when}` : '';
-  return plain(`${opening} ${input.title}${when}. ${tail}: ${input.url}`);
+export function eventTextBody(url: string): string {
+  return `I created an event in The SCI Club and wanted to invite you: ${url}`;
 }
 
 export interface EventTextInvite {
   event: PublicEvent;
   guestName: string | null;
   inviterName: string | null;
+  /**
+   * For a number (20261207150000): Join fills it in, /join?text=<token>. Else
+   * a link with no address (20261207190000): Join takes the token as an
+   * emailed invite's, /join?invite=<token>, and they give their own.
+   */
+  byNumber: boolean;
 }
 
 /** The event a texted link opens; null when the link is used, withdrawn or unknown. */
@@ -232,7 +201,13 @@ export async function fetchEventTextInvite(
     })) as { data: unknown; error: { message: string } | null };
     if (error) return { ok: false, error: describeError(error, 'Could not open this invite.') };
     const row = (
-      data as (PublicEventRow & { guest_name: string | null; inviter_name: string | null })[] | null
+      data as
+        | (PublicEventRow & {
+            guest_name: string | null;
+            inviter_name: string | null;
+            by_number?: boolean | null;
+          })[]
+        | null
     )?.[0];
     if (!row) return { ok: true, value: null };
     return {
@@ -241,6 +216,8 @@ export async function fetchEventTextInvite(
         event: publicEventFrom(row),
         guestName: row.guest_name,
         inviterName: row.inviter_name,
+        // Missing only before 20261207190000, when every texted link was for a number.
+        byNumber: row.by_number ?? true,
       },
     };
   } catch {

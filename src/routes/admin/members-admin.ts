@@ -914,7 +914,8 @@ export function isOldPhoneInvite(invite: AdminInvite): boolean {
 
 /** What to call whoever an invite is for. */
 export function inviteLabel(invite: AdminInvite): string {
-  return invite.email ?? invite.phone ?? 'Unknown';
+  // Neither: an event's invitation sent as a link by any app (20261207190000).
+  return invite.email ?? invite.phone ?? 'Invited by a link';
 }
 
 /**
