@@ -2434,14 +2434,13 @@ describe('agreeing to the terms', () => {
     expect(screen.queryByText(/Text me/)).toBeNull();
   });
 
-  it('says so on the sign-in form too, where Apple or Google can make a new account', async () => {
+  // Not on Welcome back (the owner, 2026-12-08): Before you join covers
+  // anybody who has not agreed, after signing in.
+  it('is not on the sign-in form', async () => {
     renderJoin();
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-    expect(await screen.findByText(/By continuing, you agree to our/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Terms of Service/ })).toHaveAttribute(
-      'href',
-      '/terms',
-    );
+    expect(await screen.findByRole('heading', { name: 'Welcome back' })).toBeInTheDocument();
+    expect(screen.queryByText(/By continuing, you agree to our/)).toBeNull();
   });
 
   it('is not repeated under the name', async () => {
