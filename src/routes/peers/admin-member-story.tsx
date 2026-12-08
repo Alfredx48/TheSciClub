@@ -6,6 +6,7 @@ import { chatDayHeading } from '@/lib/chat/time';
 import { PARTNER_ROLE_NAME } from '@/lib/club-partners';
 import { describeError } from '@/lib/describe-error';
 import { displayPhone } from '@/lib/event-phone';
+import { useRequestNotes } from '@/lib/invite-request-notes';
 import { fetchShareRef, noteShareTap, withRef } from '@/lib/share-refs';
 import { getSupabase } from '@/lib/supabase';
 import { madeWhen, methodLabel } from '@/routes/admin/sign-in-methods';
@@ -448,6 +449,7 @@ type State =
 
 export function AdminMemberStory({ memberId, name }: { memberId: string; name: string }) {
   const [state, setState] = useState<State>({ status: 'loading' });
+  const requestNote = useRequestNotes(memberId).byMember.get(memberId) ?? null;
 
   useEffect(() => {
     const controller = new AbortController();
@@ -501,7 +503,7 @@ export function AdminMemberStory({ memberId, name }: { memberId: string; name: s
         </p>
       ) : (
         <>
-          <StoryCards story={state.story} shareJoin={state.shareJoin} />
+          <StoryCards story={state.story} shareJoin={state.shareJoin} requestNote={requestNote} />
           <AdminMemberEmails memberId={memberId} />
         </>
       )}
@@ -509,7 +511,14 @@ export function AdminMemberStory({ memberId, name }: { memberId: string; name: s
   );
 }
 
-function StoryCard({ story, shareJoin }: { story: MemberStory; shareJoin: ShareJoin | null }) {
+interface StoryProps {
+  story: MemberStory;
+  shareJoin: ShareJoin | null;
+  /** What they wrote when they asked for an invite (20261208150000). */
+  requestNote: string | null;
+}
+
+function StoryCard({ story, shareJoin, requestNote }: StoryProps) {
   const signedUp = story.signIns.signedUpWith;
   const others = story.signIns.linked.filter((m) => m !== signedUp);
   const signIns = story.signIns.count
@@ -529,10 +538,16 @@ function StoryCard({ story, shareJoin }: { story: MemberStory; shareJoin: ShareJ
               <span className={note}>{qrMadeLine(story.came.qrCode)}</span>
             ) : null}
             <span className={note}>{cameSteps(story)}</span>
+            {requestNote ? (
+              <span className="mt-1 block text-[0.78125rem] text-ink2">
+                How they heard of the club, in their words: “{requestNote}”
+              </span>
+            ) : null}
             {story.came?.message ? (
               <span className={note}>Their invite said: “{story.came.message}”</span>
             ) : null}
-            {story.came?.note ? (
+            {story.came?.note &&
+            !(requestNote && story.came.note.endsWith('(asked for an invite)')) ? (
               <span className={note}>Note on the invite: {story.came.note}</span>
             ) : null}
           </>
@@ -583,10 +598,10 @@ function StoryCard({ story, shareJoin }: { story: MemberStory; shareJoin: ShareJ
   );
 }
 
-function StoryCards({ story, shareJoin }: { story: MemberStory; shareJoin: ShareJoin | null }) {
+function StoryCards({ story, shareJoin, requestNote }: StoryProps) {
   return (
     <>
-      <StoryCard story={story} shareJoin={shareJoin} />
+      <StoryCard story={story} shareJoin={shareJoin} requestNote={requestNote} />
       {story.did ? <DidCard did={story.did} /> : null}
     </>
   );
