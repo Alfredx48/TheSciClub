@@ -335,10 +335,12 @@ function PhoneWayIn({
           Your invitation was texted to this number, so there’s no code to wait for. Joining does
           not sign you up for the club’s texts.
         </Fine>
-      ) : (
+      ) : mode === 'signin' ? null : (
+        // None on Welcome back (the owner, 2026-12-08: "Let's get rid of the
+        // text under text me a code"); joining keeps it.
         <Fine>
-          US numbers only. The code is only for {mode === 'signin' ? 'signing in' : 'joining'}: it
-          does not sign you up for the club’s texts. Message and data rates may apply.
+          US numbers only. The code is only for joining: it does not sign you up for the club’s
+          texts. Message and data rates may apply.
         </Fine>
       )}
     </div>
@@ -375,12 +377,9 @@ export function SignInStep({
     <>
       <Question>Welcome back</Question>
       <Sub>{SIGN_IN_HINT}</Sub>
-      {/* Apple or Google here makes an account for somebody new, who never
-          sees the join form's line. */}
-      <Fine>
-        By continuing, you agree to our <NewTabLink href="/terms">Terms of Service</NewTabLink> and{' '}
-        <NewTabLink href="/privacy">Privacy Policy</NewTabLink>.
-      </Fine>
+      {/* No Terms line (the owner, 2026-12-08: "They already went over it in
+          onboarding"): anybody who has not agreed, somebody new by Google or
+          Apple included, is shown Before you join after signing in. */}
       {notice ? (
         <p role="status" className="mt-3 text-[0.84375rem] text-ink2 leading-[1.5]">
           {notice}
