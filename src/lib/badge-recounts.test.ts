@@ -15,6 +15,8 @@ const db = vi.hoisted(() => {
     row: { chat_unread: 2, unseen: 5, unseen_outside_chat: 3, icon_kinds: 4 },
     icon: [] as number[],
     subscribed: [] as ((status: string) => void)[],
+    handlers: new Map<string, (message?: { payload?: unknown }) => void>(),
+    channels: [] as string[],
   };
 });
 
@@ -26,9 +28,17 @@ vi.mock('@/lib/supabase', () => ({
       db.at.push(Date.now());
       return Promise.resolve({ data: [db.row], error: null });
     },
-    channel: () => {
+    channel: (topic: string) => {
+      db.channels.push(topic);
       const channel = {
-        on: () => channel,
+        on: (
+          _kind: string,
+          config: { event: string },
+          handler: (message?: { payload?: unknown }) => void,
+        ) => {
+          db.handlers.set(config.event, handler);
+          return channel;
+        },
         subscribe: (callback: (status: string) => void) => {
           db.subscribed.push(callback);
           return channel;
@@ -46,9 +56,14 @@ vi.mock('@/lib/push/notifications', () => ({
   },
 }));
 
-const { badgesChanged, holdBadgesFor, resetBadgesForTest, useBadgeRealtime } = await import(
-  '@/lib/badges'
-);
+const {
+  badgesChanged,
+  holdBadgesFor,
+  onMemberThreadEvent,
+  onNotificationRow,
+  resetBadgesForTest,
+  useBadgeRealtime,
+} = await import('@/lib/badges');
 const { holdReturn, onPageReturn } = await import('@/lib/page-return');
 const { unreadChanged, useUnreadThreads } = await import('@/lib/chat/unread');
 const { announceNotificationsChanged, useUnseenNotifications } = await import(
@@ -79,6 +94,8 @@ beforeEach(() => {
   db.at = [];
   db.icon = [];
   db.subscribed = [];
+  db.handlers.clear();
+  db.channels = [];
   db.account = { status: 'member', userId: 'u1' };
   db.row = { chat_unread: 2, unseen: 5, unseen_outside_chat: 3, icon_kinds: 4 };
 });
@@ -290,6 +307,68 @@ describe('one badge request', () => {
     await wait(0);
     expect(db.calls).toEqual([]);
     expect(result.current).toEqual({ chat: 0, bell: 0, loaded: false, me: 0 });
+  });
+
+  it('delivers broadcast notifications, member-thread events, and reconnects on member:<id>', async () => {
+    const notifications: { row: Record<string, unknown>; event: string }[] = [];
+    const threads: string[] = [];
+    const stopNotif = onNotificationRow((row, event) => notifications.push({ row, event }));
+    const stopThread = onMemberThreadEvent((event) => threads.push(event));
+
+    renderHook(() => {
+      useBadgeRealtime();
+      return useEveryBadge();
+    });
+    expect(db.channels).toEqual(['member:u1']);
+    act(() => {
+      for (const subscribed of db.subscribed) subscribed('SUBSCRIBED');
+    });
+    await wait(0);
+    expect(db.calls).toHaveLength(1);
+
+    await wait(6000);
+    act(() => {
+      db.handlers.get('notification')?.({
+        payload: { op: 'INSERT', id: 'n1', kind: 'direct', count: 1 },
+      });
+    });
+    expect(notifications).toEqual([
+      { row: { op: 'INSERT', id: 'n1', kind: 'direct', count: 1 }, event: 'INSERT' },
+    ]);
+    await wait(1000);
+    expect(db.calls).toHaveLength(2);
+
+    await wait(6000);
+    act(() => {
+      db.handlers.get('thread_member')?.({ payload: { op: 'INSERT', thread_id: 't1' } });
+      db.handlers.get('thread_member')?.({ payload: { op: 'UPDATE', thread_id: 't1' } });
+    });
+    expect(threads).toEqual(['INSERT', 'UPDATE']);
+    await wait(1000);
+    expect(db.calls).toHaveLength(3);
+
+    // Reconnection catches up both badges and Chat's conversation list.
+    await wait(6000);
+    act(() => {
+      for (const subscribed of db.subscribed) subscribed('SUBSCRIBED');
+    });
+    expect(threads).toEqual(['INSERT', 'UPDATE', 'RECONNECT']);
+    await wait(1000);
+    expect(db.calls).toHaveLength(4);
+
+    stopNotif();
+    stopThread();
+  });
+
+  it('does not open a member broadcast channel for a suspended account', async () => {
+    db.account = { status: 'suspended', userId: 'u1' };
+    renderHook(() => {
+      useBadgeRealtime();
+      return useEveryBadge();
+    });
+    await wait(0);
+    expect(db.channels).toEqual([]);
+    expect(db.calls).toEqual(['my_badge_counts']);
   });
 
   it('never shows one member the last one’s numbers', async () => {
