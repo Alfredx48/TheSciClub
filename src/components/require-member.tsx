@@ -3,12 +3,7 @@ import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AccountProblem } from '@/components/account-problem';
 import { AccountProvider, useOwnAccount } from '@/lib/account';
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
-import {
-  claimEventRegistrations,
-  fetchPublicEvent,
-  forgetPendingRegistration,
-  pendingRegistration,
-} from '@/lib/event-audience';
+import { forgetPendingRegistration, pendingRegistration } from '@/lib/pending-registration';
 import { restoreDeviceNotifications } from '@/lib/push/notifications';
 import { heldShareRef, settleHeldShareRef } from '@/lib/share-refs';
 import { forgetSharedReads } from '@/lib/shared-reads';
@@ -92,10 +87,12 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
     const pending = pendingRegistration();
     if (!pending) return;
     claimed.current = true;
-    void claimEventRegistrations().then(() => {
-      forgetPendingRegistration();
-      void navigate(`/events/${pending.eventId}`, { replace: true });
-    });
+    void import('@/lib/event-audience')
+      .then((m) => m.claimEventRegistrations())
+      .then(() => {
+        forgetPendingRegistration();
+        void navigate(`/events/${pending.eventId}`, { replace: true });
+      });
   }, [status, navigate]);
 
   if (status === 'error') return <AccountProblem account={account} />;
@@ -153,9 +150,11 @@ function ToPublicEvent({ eventId, door }: { eventId: string; door: string }) {
   const [to, setTo] = useState<string | null>(null);
   useEffect(() => {
     let cancelled = false;
-    void fetchPublicEvent(eventId).then((result) => {
-      if (!cancelled) setTo(result.ok && result.value ? `/e/${eventId}` : door);
-    });
+    void import('@/lib/event-audience')
+      .then((m) => m.fetchPublicEvent(eventId))
+      .then((result) => {
+        if (!cancelled) setTo(result.ok && result.value ? `/e/${eventId}` : door);
+      });
     return () => {
       cancelled = true;
     };

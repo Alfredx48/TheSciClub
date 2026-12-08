@@ -1,5 +1,5 @@
 import { Lock, QrCode, Users } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
@@ -15,13 +15,25 @@ import {
 import { useOrganizationFollows } from '@/lib/organization-follows';
 import type { AudienceOrganization } from '@/routes/events/audience-field';
 import { EventGroupCard } from '@/routes/events/event-group-card';
-import { EventInviteList } from '@/routes/events/event-invite-list';
-import { ShortLinkField, ShortLinkQr } from '@/routes/events/event-short-link';
 import { FollowButton } from '@/routes/events/follow-button';
-import { InviteesSheet } from '@/routes/events/invitees-sheet';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
-import { VisibilitySheet } from '@/routes/events/visibility-sheet';
 import type { ClubEvent, EventAudience } from '@/types/domain';
+
+const EventInviteList = lazy(() =>
+  import('@/routes/events/event-invite-list').then((m) => ({ default: m.EventInviteList })),
+);
+const ShortLinkField = lazy(() =>
+  import('@/routes/events/event-short-link').then((m) => ({ default: m.ShortLinkField })),
+);
+const ShortLinkQr = lazy(() =>
+  import('@/routes/events/event-short-link').then((m) => ({ default: m.ShortLinkQr })),
+);
+const InviteesSheet = lazy(() =>
+  import('@/routes/events/invitees-sheet').then((m) => ({ default: m.InviteesSheet })),
+);
+const VisibilitySheet = lazy(() =>
+  import('@/routes/events/visibility-sheet').then((m) => ({ default: m.VisibilitySheet })),
+);
 
 /**
  * The pieces of an event's page that come from who can see it
@@ -181,7 +193,11 @@ export function EventAudienceSection({
               Share at the top: each tap makes a link for one person, so send it to one person, not
               a group. Or send invites from a list or a spreadsheet.
             </p>
-            {canChange ? <EventInviteList event={event} /> : null}
+            {canChange ? (
+              <Suspense fallback={null}>
+                <EventInviteList event={event} />
+              </Suspense>
+            ) : null}
           </>
         ) : (
           <>
@@ -210,42 +226,52 @@ export function EventAudienceSection({
               </button>
             </div>
             {canChange ? (
-              <ShortLinkField
-                eventId={event.id}
-                shortLink={shortLink}
-                onSaved={setShortLink}
-                say={say}
-              />
+              <Suspense fallback={null}>
+                <ShortLinkField
+                  eventId={event.id}
+                  shortLink={shortLink}
+                  onSaved={setShortLink}
+                  say={say}
+                />
+              </Suspense>
             ) : null}
-            {shortLink ? <ShortLinkQr link={link} title={event.title} /> : null}
+            {shortLink ? (
+              <Suspense fallback={null}>
+                <ShortLinkQr link={link} title={event.title} />
+              </Suspense>
+            ) : null}
           </>
         )}
       </div>
       {listing && listed ? (
-        <InviteesSheet
-          visibility={listed}
-          organizationName={organizationName}
-          hasCohosts={event.cohostIds.length > 0}
-          readerId={readerId}
-          onClose={() => {
-            setListing(false);
-          }}
-        />
+        <Suspense fallback={null}>
+          <InviteesSheet
+            visibility={listed}
+            organizationName={organizationName}
+            hasCohosts={event.cohostIds.length > 0}
+            readerId={readerId}
+            onClose={() => {
+              setListing(false);
+            }}
+          />
+        </Suspense>
       ) : null}
       {changing && visibility ? (
-        <VisibilitySheet
-          event={event}
-          visibility={visibility}
-          organizations={adminOf}
-          onCancel={() => {
-            setChanging(false);
-          }}
-          onSaved={() => {
-            setChanging(false);
-            setReadAgain((n) => n + 1);
-            onChanged?.();
-          }}
-        />
+        <Suspense fallback={null}>
+          <VisibilitySheet
+            event={event}
+            visibility={visibility}
+            organizations={adminOf}
+            onCancel={() => {
+              setChanging(false);
+            }}
+            onSaved={() => {
+              setChanging(false);
+              setReadAgain((n) => n + 1);
+              onChanged?.();
+            }}
+          />
+        </Suspense>
       ) : null}
       {canChange ? (
         <Link

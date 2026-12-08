@@ -1,8 +1,8 @@
 import { useState } from 'react';
+import { shortCodeFor } from '@/lib/member-tile';
 import { logoFillsTile } from '@/lib/organization-management';
 import { usePhotoUrl } from '@/lib/photos';
 import { cn } from '@/lib/utils';
-import { shortCodeFor } from '@/routes/peers/member-card';
 import type { Organization } from '@/types/domain';
 
 /**

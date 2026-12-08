@@ -1,11 +1,14 @@
 import { Send } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { shareLinkInChat } from '@/lib/chat/shared-posts';
 import { publicEventUrl } from '@/lib/event-audience';
 import type { SharedThing } from '@/lib/share-refs';
 import { siteOrigin } from '@/lib/site-origin';
-import { ShareSheet } from '@/routes/chat/share-post';
+
+const ShareSheet = lazy(() =>
+  import('@/routes/chat/share-post').then((m) => ({ default: m.ShareSheet })),
+);
 
 /**
  * Share, small, across from Back at the top of an event or an organization
@@ -58,26 +61,28 @@ function ShareButton({
       </button>
       {open
         ? createPortal(
-            <ShareSheet
-              heading={heading}
-              what={title}
-              link={url}
-              shareAs={shareAs}
-              elsewhere
-              linkNote={linkNote}
-              sendNote="It arrives as a message with its link."
-              send={(to, authorId, line) =>
-                shareLinkInChat(
-                  { title: when ? `${title}\n${when}` : title, url },
-                  to,
-                  authorId,
-                  line,
-                )
-              }
-              onClose={() => {
-                setOpen(false);
-              }}
-            />,
+            <Suspense fallback={null}>
+              <ShareSheet
+                heading={heading}
+                what={title}
+                link={url}
+                shareAs={shareAs}
+                elsewhere
+                linkNote={linkNote}
+                sendNote="It arrives as a message with its link."
+                send={(to, authorId, line) =>
+                  shareLinkInChat(
+                    { title: when ? `${title}\n${when}` : title, url },
+                    to,
+                    authorId,
+                    line,
+                  )
+                }
+                onClose={() => {
+                  setOpen(false);
+                }}
+              />
+            </Suspense>,
             document.body,
           )
         : null}

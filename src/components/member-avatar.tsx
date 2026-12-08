@@ -1,9 +1,9 @@
 import { HatGlasses } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { gradientFor, initialsOf } from '@/lib/member-tile';
 import type { PhotoSize } from '@/lib/photos';
 import { usePhoto } from '@/lib/use-photo';
 import { cn } from '@/lib/utils';
-import { gradientFor, initialsOf } from '@/routes/peers/member-card';
 
 /**
  * One member's face, wherever a member appears beside their name.

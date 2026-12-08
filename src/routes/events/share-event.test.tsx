@@ -42,7 +42,7 @@ describe('sharing an event or an organization', () => {
       />,
     );
     await userEvent.click(screen.getByRole('button', { name: 'Share this event' }));
-    expect(screen.getByText('Share event')).toBeInTheDocument();
+    expect(await screen.findByText('Share event')).toBeInTheDocument();
     expect(sheet.props?.link).toBe('https://thesciclub.com/e/happy-hour');
     await sheet.props?.send({ threadId: 'g1' }, 'me', 'Coming?');
     expect(sheet.sent).toEqual([
@@ -62,7 +62,7 @@ describe('sharing an event or an organization', () => {
   it('shares an organization’s page in the club', async () => {
     render(<ShareOrganizationButton id="o1" name="NorCal SCI" />);
     await userEvent.click(screen.getByRole('button', { name: 'Share this organization' }));
-    expect(screen.getByText('Share organization')).toBeInTheDocument();
+    expect(await screen.findByText('Share organization')).toBeInTheDocument();
     expect(sheet.props?.what).toBe('NorCal SCI');
     expect(sheet.props?.link).toBe(`${window.location.origin}/events/organizations/o1`);
   });

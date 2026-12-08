@@ -272,7 +272,7 @@ describe('EventDetailPage', () => {
     state.events = [makeEvent({ id: 'dinner', audience: 'people' })];
     renderDetail('dinner');
     await user.click(await screen.findByRole('button', { name: '3 people invited' }));
-    const sheet = screen.getByRole('dialog', { name: 'Who’s invited' });
+    const sheet = await screen.findByRole('dialog', { name: 'Who’s invited' });
     expect(within(sheet).getByRole('link', { name: /Ana Ruiz/ })).toHaveAttribute(
       'href',
       '/peers/org1',

@@ -1,7 +1,7 @@
+import { gradientFor, initialsOf } from '@/lib/member-tile';
 import type { OwnMember } from '@/lib/members';
 import { useMyMentorOrganizations } from '@/lib/organization-mentors';
 import { usePhoto } from '@/lib/use-photo';
-import { gradientFor, initialsOf } from '@/routes/peers/member-card';
 import { RolePill } from '@/routes/peers/role-pill';
 import { cityAndState, injuryLabel } from '@/types/domain';
 
