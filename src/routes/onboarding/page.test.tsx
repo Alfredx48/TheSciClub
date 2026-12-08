@@ -2067,22 +2067,20 @@ describe('Google, Apple and passkeys', () => {
       first.unmount();
       expect(asked[0]?.signal?.aborted).toBe(true);
 
-      // The owner, 2026-12-06: with text codes on, the email still comes
-      // first for somebody who did not come by a code that lets them in, and
-      // the text code waits behind a button under it.
+      // The owner, 2026-12-08: with text codes on, Welcome back shows two
+      // boxes, the number and the email. With the number on the screen, no
+      // quiet request (iOS offered the passkey in the number box), and the
+      // passkey's button, below the fold, stands in.
       vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
       const second = renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(await screen.findByLabelText('Email')).toBeInTheDocument();
-      await waitFor(() => {
-        expect(asked).toHaveLength(2);
-      });
-      expect(screen.queryByLabelText('Mobile number')).toBeNull();
-      await userEvent.click(
-        screen.getByRole('button', { name: 'Sign in with a text code instead' }),
-      );
+      expect(screen.getByPlaceholderText('you@example.com')).toBeInTheDocument();
+      expect(screen.getByPlaceholderText('(408) 555-0112')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Sign in with a text code instead' })).toBeNull();
+      expect(screen.getByRole('button', { name: 'Sign in with a passkey' })).toBeInTheDocument();
+      expect(asked).toHaveLength(1);
       const number = screen.getByLabelText('Mobile number');
-      expect(screen.queryByLabelText('Email')).toBeNull();
       // And it sits in no form: in the screen's, iOS offered the saved email
       // password over the phone's own number, and in one of its own, the
       // saved email as a user name.

@@ -367,10 +367,10 @@ export function SignInStep({
   phoneWay?: PhoneWay | null;
   emailWay: EmailWay;
 }) {
-  // The number or the email first, and Google and Apple under them, below
-  // the fold (the owner, 2026-12-08). With the number on top, the email
-  // waits behind its button, as before.
-  const emailShown = ways.othersOpen || !phoneWay?.first;
+  // Two boxes, the number and the email, each with an example in it, and
+  // Google and Apple under them, below the fold (the owner, 2026-12-08: "We
+  // should have two boxes, one for e-mail and another for phone number with
+  // examples in each").
   return (
     <>
       <Question>Welcome back</Question>
@@ -389,25 +389,15 @@ export function SignInStep({
       {ways.browserSignIn ? (
         <BrowserSignInButton signIn={ways.browserSignIn} disabled={ways.busy} />
       ) : null}
-      {phoneWay?.first ? (
+      {phoneWay ? (
         <>
           <PhoneWayIn way={phoneWay} busy={ways.busy} mode="signin" />
           <Divider>or</Divider>
         </>
       ) : null}
-      {emailShown ? (
-        <SignInFields data={data} set={set} emailWay={emailWay} />
-      ) : (
-        <button
-          type="button"
-          aria-expanded={false}
-          onClick={ways.onOthers}
-          className="mt-2 flex min-h-[48px] w-full items-center justify-center gap-1 rounded-[13px] border-[1.6px] border-line font-bold font-head text-[0.9375rem] text-emphasis"
-        >
-          Sign in with email
-          <ChevronDown className="h-4 w-4" aria-hidden="true" />
-        </button>
-      )}
+      {/* No focus with the number above it: neither box is the one to
+          start in, and a keyboard over the number would hide it. */}
+      <SignInFields data={data} set={set} emailWay={emailWay} focus={!phoneWay} />
     </>
   );
 }
@@ -435,9 +425,14 @@ export function OtherWaysIn({ ways }: { ways: WaysIn }) {
  * the old way stays for them (the owner, 2026-12-08: "we need to maintain the
  * old login options for legacy reasons so keep the password option").
  */
-function SignInFields({ data, set, emailWay }: FieldsProps & { emailWay: EmailWay }) {
+function SignInFields({
+  data,
+  set,
+  emailWay,
+  focus,
+}: FieldsProps & { emailWay: EmailWay; focus: boolean }) {
   const { usePassword, onForgot } = emailWay;
-  const emailRef = useAutoFocus();
+  const emailRef = useAutoFocus(focus);
   const emailLabel = useRef<HTMLLabelElement>(null);
   useRevealFooterOnKeyboard(emailLabel);
   return (
