@@ -1807,7 +1807,7 @@ describe('Google, Apple and passkeys', () => {
       return vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(userAgent);
     }
 
-    it('on an iPhone, Apple and then Google, and the email behind a button', async () => {
+    it('on an iPhone, Apple and then Google, under the email', async () => {
       const agent = onDevice(SAFARI_IPHONE);
       try {
         renderJoin();
@@ -1818,7 +1818,11 @@ describe('Google, Apple and passkeys', () => {
           apple.compareDocumentPosition(google) & Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy();
         expect(screen.queryByRole('button', { name: /Other ways/ })).toBeNull();
-        expect(screen.getByRole('button', { name: 'Sign in with email' })).toBeInTheDocument();
+        // The email first, and Google and Apple below it (the owner, 2026-12-08).
+        expect(
+          screen.getByLabelText('Email').compareDocumentPosition(apple) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
         await userEvent.click(google);
         expect(calls.order).toEqual(['signInWithOAuth:google']);
       } finally {
@@ -1875,7 +1879,7 @@ describe('Google, Apple and passkeys', () => {
         await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
         expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Sign in with Apple' })).toBeNull();
-        expect(screen.getByRole('button', { name: 'Sign in with email' })).toBeInTheDocument();
+        expect(screen.getByLabelText('Email')).toBeInTheDocument();
       } finally {
         agent.mockRestore();
       }
@@ -1912,7 +1916,9 @@ describe('Google, Apple and passkeys', () => {
       expect(screen.getByText('or join with your email')).toBeInTheDocument();
       await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
-      expect(screen.getByText('Sign in the way you joined.')).toBeInTheDocument();
+      expect(
+        screen.getByText('Sign in with a code to your email or number, or the way you joined.'),
+      ).toBeInTheDocument();
       // Never the website's ways: no widget, no redirect.
       expect(calls.onToken).toBeNull();
     });
@@ -1924,7 +1930,7 @@ describe('Google, Apple and passkeys', () => {
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Google|Other ways/ })).toBeNull();
       expect(
-        screen.getByText('Sign in with a code to your number or email, or the way you joined.'),
+        screen.getByText('Sign in with a code to your email or number, or the way you joined.'),
       ).toBeInTheDocument();
     });
 
@@ -1980,7 +1986,7 @@ describe('Google, Apple and passkeys', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
       expect(screen.queryByRole('button', { name: /Google|Apple|passkey/ })).toBeNull();
       expect(
-        screen.getByText('Sign in with a code to your number or email, or the way you joined.'),
+        screen.getByText('Sign in with a code to your email or number, or the way you joined.'),
       ).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
     });
@@ -2124,7 +2130,9 @@ describe('Google, Apple and passkeys', () => {
   });
 });
 
-describe('the email box waiting behind a button', () => {
+// Welcome back: the email box first, always, with Google and Apple under it,
+// below the fold (the owner, 2026-12-08). Join keeps it behind its button.
+describe('the email box on Welcome back', () => {
   beforeEach(() => {
     window.localStorage.removeItem('club:way-in');
   });
@@ -2134,32 +2142,23 @@ describe('the email box waiting behind a button', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
   };
 
-  it('shows only the other ways at first, with no Sign in button to wonder at', async () => {
+  it('is open at once, above Google, and takes the focus', async () => {
     await toSignIn();
-    expect(screen.queryByLabelText('Email')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Email me a code' })).toBeNull();
-  });
-
-  it('opens on a press, and the box takes the focus', async () => {
-    await toSignIn();
-    await userEvent.click(screen.getByRole('button', { name: 'Sign in with email' }));
-    expect(screen.getByLabelText('Email')).toHaveFocus();
+    const email = screen.getByLabelText('Email');
+    expect(email).toHaveFocus();
     expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Sign in with email' })).toBeNull();
+    const google = screen.getByRole('button', { name: 'Sign in with Google' });
+    expect(email.compareDocumentPosition(google) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
-  it('is open already for somebody who last used it here', async () => {
-    window.localStorage.setItem('club:way-in', 'email');
+  it('is open even for somebody who last used Google here', async () => {
+    window.localStorage.setItem('club:way-in', 'google');
     await toSignIn();
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
   });
 
-  it('stays shut for somebody who last used Google here', async () => {
-    window.localStorage.setItem('club:way-in', 'google');
-    await toSignIn();
-    expect(screen.queryByLabelText('Email')).toBeNull();
-  });
-
-  it('waits on the join door too', async () => {
+  it('waits on the join door', async () => {
     renderJoin('/join', { door: 'join' });
     await screen.findByRole('heading', { name: 'Join the club' });
     expect(screen.queryByLabelText('Email')).toBeNull();
@@ -2168,7 +2167,7 @@ describe('the email box waiting behind a button', () => {
     expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
   });
 
-  it('does not ask the passkey service anything until the box is open', async () => {
+  it('offers a saved passkey in the box straight away', async () => {
     vi.stubEnv('VITE_PASSKEYS', '1');
     Object.defineProperty(window, 'PublicKeyCredential', {
       value: Object.assign(() => undefined, {
@@ -2181,12 +2180,44 @@ describe('the email box waiting behind a button', () => {
       configurable: true,
     });
     await toSignIn();
-    expect(calls.order).not.toContain('startAuthentication');
-    await userEvent.click(screen.getByRole('button', { name: 'Sign in with email' }));
     await waitFor(() => {
       expect(calls.order).toContain('startAuthentication');
     });
     Reflect.deleteProperty(navigator, 'credentials');
+  });
+});
+
+// The password stays for members who have one (the owner, 2026-12-08: "we
+// need to maintain the old login options for legacy reasons so keep the
+// password option").
+describe('signing in with a password', () => {
+  beforeEach(() => {
+    window.localStorage.removeItem('club:way-in');
+  });
+
+  it('is a tap away, and signs in with it', async () => {
+    renderJoin();
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+    expect(screen.queryByLabelText('Password')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Use my password instead' }));
+    await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
+    const signIn = screen.getByRole('button', { name: 'Sign in' });
+    expect(signIn).toBeDisabled();
+    await userEvent.type(screen.getByLabelText('Password'), 'correct horse');
+    await userEvent.click(signIn);
+    await waitFor(() => {
+      expect(calls.order).toContain('signInWithPassword:dana@example.com');
+    });
+  });
+
+  it('keeps Forgot password, and goes back to a code', async () => {
+    renderJoin();
+    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Use my password instead' }));
+    expect(screen.getByRole('button', { name: 'Forgot password?' })).toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a code instead' }));
+    expect(screen.queryByLabelText('Password')).toBeNull();
+    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
   });
 });
 

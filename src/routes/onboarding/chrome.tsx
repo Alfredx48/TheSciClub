@@ -181,7 +181,12 @@ export function useRevealFooterOnKeyboard(top: React.RefObject<HTMLElement | nul
       frame = requestAnimationFrame(() => {
         frame = requestAnimationFrame(() => {
           const keep = top.current;
-          const last = keep?.closest('form')?.querySelector('footer')?.lastElementChild;
+          // Not what is kept below the fold on purpose (Welcome back's
+          // Google and Apple, the owner, 2026-12-08).
+          const shown = Array.from(
+            keep?.closest('form')?.querySelector('footer')?.children ?? [],
+          ).filter((child) => !(child instanceof HTMLElement && child.dataset.belowFold));
+          const last = shown.at(-1);
           if (keep && last instanceof HTMLElement) revealAboveKeyboard(last, keep, view);
         });
       });

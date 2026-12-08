@@ -5,6 +5,7 @@ import { BrowserSignInButton } from '@/components/browser-sign-in-button';
 import { GoogleButton } from '@/components/google-button';
 import { GoogleInBrowserButton } from '@/components/google-in-browser-button';
 import { OpeningIcon } from '@/components/opening-icon';
+import { PasswordReveal } from '@/components/password-reveal';
 import { appleSignInEnabled } from '@/lib/apple-sign-in';
 import { CODE_LENGTH, CONFIRMATION_FROM } from '@/lib/auth-email';
 import type { BrowserSignIn } from '@/lib/browser-sign-in';
@@ -144,7 +145,16 @@ function AppleLogo() {
   );
 }
 
-function SocialButtons({ mode, ways }: { mode: 'signin' | 'join'; ways: WaysIn }) {
+function SocialButtons({
+  mode,
+  ways,
+  emailButton = true,
+}: {
+  mode: 'signin' | 'join';
+  ways: WaysIn;
+  /** The button that opens the email box; Welcome back shows the box itself. */
+  emailButton?: boolean;
+}) {
   const native = isNative();
   const appleOn = native ? ways.native.apple : appleSignInEnabled();
   const googleOn = !native || ways.native.google;
@@ -229,7 +239,7 @@ function SocialButtons({ mode, ways }: { mode: 'signin' | 'join'; ways: WaysIn }
       )}
       {/* Only while the email is closed: open, it said the same as the line
           under it (2026-12-06). */}
-      {othersOpen ? null : (
+      {othersOpen || !emailButton ? null : (
         <button
           type="button"
           aria-expanded={false}
@@ -335,11 +345,13 @@ function PhoneWayIn({
   );
 }
 
-/** What Welcome back says, from the ways in this device offers. */
-function signInHint(native: NativeWaysIn): string {
-  // No passwords (the owner, 2026-12-07): a code to the number or the email.
-  if (!isNative() || (native.apple && native.google)) return 'Sign in the way you joined.';
-  return 'Sign in with a code to your number or email, or the way you joined.';
+/** What Welcome back says: the email comes first now (the owner, 2026-12-08). */
+const SIGN_IN_HINT = 'Sign in with a code to your email or number, or the way you joined.';
+
+/** Welcome back's email: a code to it, or the password for those who have one. */
+export interface EmailWay {
+  usePassword: boolean;
+  onForgot: () => void;
 }
 
 export function SignInStep({
@@ -348,15 +360,21 @@ export function SignInStep({
   ways,
   notice,
   phoneWay = null,
+  emailWay,
 }: FieldsProps & {
   ways: WaysIn;
   notice: string | null;
   phoneWay?: PhoneWay | null;
+  emailWay: EmailWay;
 }) {
+  // The number or the email first, and Google and Apple under them, below
+  // the fold (the owner, 2026-12-08). With the number on top, the email
+  // waits behind its button, as before.
+  const emailShown = ways.othersOpen || !phoneWay?.first;
   return (
     <>
       <Question>Welcome back</Question>
-      <Sub>{signInHint(ways.native)}</Sub>
+      <Sub>{SIGN_IN_HINT}</Sub>
       {/* Apple or Google here makes an account for somebody new, who never
           sees the join form's line. */}
       <Fine>
@@ -377,22 +395,48 @@ export function SignInStep({
           <Divider>or</Divider>
         </>
       ) : null}
-      {offersSocial(ways.native) ? (
-        <>
-          <SocialButtons mode="signin" ways={ways} />
-          {ways.othersOpen ? <Divider>or use your email</Divider> : null}
-        </>
-      ) : null}
-      {ways.othersOpen ? <SignInFields data={data} set={set} native={ways.native} /> : null}
+      {emailShown ? (
+        <SignInFields data={data} set={set} emailWay={emailWay} />
+      ) : (
+        <button
+          type="button"
+          aria-expanded={false}
+          onClick={ways.onOthers}
+          className="mt-2 flex min-h-[48px] w-full items-center justify-center gap-1 rounded-[13px] border-[1.6px] border-line font-bold font-head text-[0.9375rem] text-emphasis"
+        >
+          Sign in with email
+          <ChevronDown className="h-4 w-4" aria-hidden="true" />
+        </button>
+      )}
     </>
   );
 }
 
 /**
- * Here, not in SignInStep, so it takes the focus as it appears. The address
- * only: a code goes to it (the owner, 2026-12-07).
+ * Welcome back's Google, Apple and passkey, at the very bottom: under the
+ * email's own button and the links, below the fold (the owner, 2026-12-08:
+ * "The Google login should be below the fold along with the apple login").
  */
-function SignInFields({ data, set, native }: FieldsProps & { native: NativeWaysIn }) {
+export function OtherWaysIn({ ways }: { ways: WaysIn }) {
+  if (!offersSocial(ways.native)) return null;
+  return (
+    // A screen's height down, so it is off the first screen even on a tall
+    // phone; the heading says what is there for those who scroll.
+    <div className="mt-[45vh]" data-below-fold="true">
+      <Divider>More ways to sign in</Divider>
+      <SocialButtons mode="signin" ways={ways} emailButton={false} />
+    </div>
+  );
+}
+
+/**
+ * Here, not in SignInStep, so it takes the focus as it appears. A code to the
+ * address (the owner, 2026-12-07), or the password for members who have one:
+ * the old way stays for them (the owner, 2026-12-08: "we need to maintain the
+ * old login options for legacy reasons so keep the password option").
+ */
+function SignInFields({ data, set, emailWay }: FieldsProps & { emailWay: EmailWay }) {
+  const { usePassword, onForgot } = emailWay;
   const emailRef = useAutoFocus();
   const emailLabel = useRef<HTMLLabelElement>(null);
   useRevealFooterOnKeyboard(emailLabel);
@@ -401,7 +445,7 @@ function SignInFields({ data, set, native }: FieldsProps & { native: NativeWaysI
       <label
         ref={emailLabel}
         htmlFor="email"
-        className={cn('block font-bold text-[0.8125rem] text-ink', !offersSocial(native) && 'mt-5')}
+        className="mt-5 block font-bold text-[0.8125rem] text-ink"
       >
         Email
       </label>
@@ -419,7 +463,35 @@ function SignInFields({ data, set, native }: FieldsProps & { native: NativeWaysI
           set({ email: e.target.value });
         }}
       />
-      <Fine>We email you a code to sign in with.</Fine>
+      {usePassword ? (
+        <>
+          <label htmlFor="password" className="mt-4 block font-bold text-[0.8125rem] text-ink">
+            Password
+          </label>
+          <PasswordReveal what="password" className="mt-2.5">
+            {(input) => (
+              <Field
+                {...input}
+                id="password"
+                autoComplete="current-password"
+                value={data.password}
+                onChange={(e) => {
+                  set({ password: e.target.value });
+                }}
+              />
+            )}
+          </PasswordReveal>
+          <button
+            type="button"
+            onClick={onForgot}
+            className="mt-1 flex min-h-[44px] items-center font-bold text-[0.875rem] text-emphasis"
+          >
+            Forgot password?
+          </button>
+        </>
+      ) : (
+        <Fine>We email you a code to sign in with.</Fine>
+      )}
     </>
   );
 }
