@@ -5,6 +5,7 @@ import { CardsShown } from '@/components/cards-shown';
 import { LoadingCards } from '@/components/loading-cards';
 import { SegmentPills } from '@/components/segment-pills';
 import { useAccount } from '@/lib/account';
+import { onMemberThreadEvent } from '@/lib/badges';
 import { useAttachmentUrls } from '@/lib/chat/attachments';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { useMessageSearch } from '@/lib/chat/message-search';
@@ -17,6 +18,7 @@ import {
   type ChatSegment,
   type ChatThread,
 } from '@/lib/chat/types';
+import { onPageReturn } from '@/lib/page-return';
 import { matchesSearch } from '@/lib/search';
 import { useCoalesced } from '@/lib/use-coalesced';
 import { matchesChatSearch, splitShown } from '@/routes/chat/conversation-filters';
@@ -107,24 +109,24 @@ export default function ChatPage() {
     onChange: reloadThreadsSoon,
     enabled: messagesFilter !== null,
   });
-  // A conversation this member is added to is outside that filter until the
-  // list has it: their own row arriving re-reads the list, and the new filter's
-  // subscribe reads it again for anything said in between. Their read marks
-  // (updates) leave the list alone. With no conversations to watch, this one
-  // also catches the return.
+  // A conversation this member is added to is outside the chat_messages filter
+  // until the list has it: reuse the tab bar's member-thread listener instead
+  // of opening a duplicate subscription. Their read marks (updates) leave the
+  // list alone; a reconnect catches up anything added while disconnected, and
+  // with no conversations to watch, page return catches up too.
   const readerId =
     account.status === 'member' || account.status === 'suspended' ? account.userId : null;
-  useRealtimeRows({
-    table: 'chat_thread_members',
-    filter: readerId ? `member_id=eq.${readerId}` : undefined,
-    onChange: reloadThreadsSoon,
-    onFirstSubscribe: nothing,
-    onReturn: messagesFilter === null ? reloadThreadsSoon : nothing,
-    onRow: (_row, event) => {
-      if (event === 'INSERT') reloadThreadsSoon();
-    },
-    enabled: Boolean(readerId),
-  });
+  useEffect(() => {
+    if (!readerId) return;
+    const stopThread = onMemberThreadEvent((event) => {
+      if (event === 'INSERT' || event === 'RECONNECT') reloadThreadsSoon();
+    });
+    const stopReturn = messagesFilter === null ? onPageReturn(reloadThreadsSoon) : undefined;
+    return () => {
+      stopThread();
+      stopReturn?.();
+    };
+  }, [readerId, messagesFilter, reloadThreadsSoon]);
   const showRooms = segment === 'all' || segment === 'rooms';
   // Every topic in a room they can read, unfiltered: rooms are the club's, so
   // a narrowing would leave out next to nothing. Subscribed only while rooms

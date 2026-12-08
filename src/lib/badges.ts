@@ -284,6 +284,26 @@ export function onNotificationRow(listener: NotificationRowListener): () => void
   };
 }
 
+export type MemberThreadEvent = 'INSERT' | 'UPDATE' | 'RECONNECT';
+type MemberThreadListener = (event: MemberThreadEvent) => void;
+const memberThreadListeners = new Set<MemberThreadListener>();
+
+/**
+ * Hear this member's conversation-membership changes (added to a conversation
+ * or reconnected) on the tab bar's channel without opening a duplicate one.
+ */
+export function onMemberThreadEvent(listener: MemberThreadListener): () => void {
+  memberThreadListeners.add(listener);
+  return () => {
+    memberThreadListeners.delete(listener);
+  };
+}
+
+/** Notify Chat's listener when a member-thread event arrives on the shared channel. */
+function notifyMemberThread(event: MemberThreadEvent): void {
+  for (const listener of memberThreadListeners) listener(event);
+}
+
 /**
  * The tab bar's realtime for every badge: this member's notifications (one
  * per unmuted message, reply or mention), and their own conversation rows (a
@@ -322,7 +342,14 @@ export function useBadgeRealtime(): void {
   useRealtimeRows({
     table: 'chat_thread_members',
     filter: readerId ? `member_id=eq.${readerId}` : undefined,
-    onChange: badgesChanged,
+    onChange: () => {
+      badgesChanged();
+      notifyMemberThread('RECONNECT');
+    },
+    onRow: (_row, event) => {
+      badgesChanged();
+      notifyMemberThread(event);
+    },
     onReturn: ignore,
     onFirstSubscribe: () => {
       channelListening('chat_thread_members', wanted);
