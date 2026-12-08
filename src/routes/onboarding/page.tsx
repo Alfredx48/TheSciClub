@@ -10,16 +10,17 @@ import {
   CONFIRMED_PARAM,
   cleanEmail,
   isCloseTo,
+  joinWithInviteLink,
   looksLikeEmail,
-  MIN_PASSWORD,
   resendConfirmation,
+  sendEmailSignInCode,
   sendPasswordReset,
-  signInWithEmail,
   signUpWithEmail,
   verifySignUpCode,
 } from '@/lib/auth-email';
 import { useBrowserSignIn } from '@/lib/browser-sign-in';
 import { describeError } from '@/lib/describe-error';
+import { confirmEmailCode, sendEmailCode, unprovenEmailNow } from '@/lib/email-proof';
 import { keepPendingRegistration, pendingRegistration } from '@/lib/event-audience';
 import { useGoogleInBrowser } from '@/lib/google-in-browser';
 import { googlePhotoUrl } from '@/lib/google-photo';
@@ -83,6 +84,7 @@ import {
   captureTextInvite,
   heldTextInviteDetails,
   joinWithTextInvite,
+  randomPassword,
   TEXT_INVITE_PARAM,
   type TextInvite,
 } from '@/lib/text-invites';
@@ -160,7 +162,7 @@ function firstName(name: string | null): string | null {
  */
 
 /** `passkey` is after the profile is saved, before Home. */
-type Phase = 'wizard' | 'blocked' | 'submitting' | 'passkey-check' | 'passkey';
+type Phase = 'wizard' | 'blocked' | 'submitting' | 'passkey-check' | 'passkey' | 'prove';
 
 /** Where the invite check is run from: the doors, before anybody is through. */
 const DOORS: Step[] = ['welcome', 'signin', 'forgot', 'join', 'check-email', 'check-phone'];
@@ -192,6 +194,11 @@ export default function OnboardingPage() {
   const [notice, setNotice] = useState<string | null>(null);
   const [forgotSent, setForgotSent] = useState(false);
   const [resendLeft, setResendLeft] = useState(0);
+  // "Check your email" serves joining and signing in by a code (the owner,
+  // 2026-12-07: codes for email and phone, no passwords).
+  const [emailCodeFor, setEmailCodeFor] = useState<'join' | 'signin'>('join');
+  // The last screen of joining by email with a code: the address to confirm.
+  const [proveAddress, setProveAddress] = useState<string | null>(null);
   const [blockedEmail, setBlockedEmail] = useState<string | null>(null);
   // "Text me a code" (lib/phone-sign-in.ts): the number to sign in with, kept
   // apart from data.phone, the event hosts' number with its texts box.
@@ -258,12 +265,16 @@ export default function OnboardingPage() {
   const door = (useLocation().state as { door?: unknown } | null)?.door;
   // A device somebody has signed in on before opens on Welcome back (the owner,
   // 2026-11-15), unless the Welcome screen has news: an event just registered for.
+  // A texted invitation opens on the first screen, as an emailed one does:
+  // Join the club there goes straight in (the owner, 2026-12-07).
   const [step, setStep] = useState<Step>(() =>
-    cameByCode || cameByText || door === 'join'
+    cameByCode || door === 'join'
       ? 'join'
-      : door === 'signin' || (!registered && signedInHereBefore())
-        ? 'signin'
-        : 'welcome',
+      : cameByText
+        ? 'welcome'
+        : door === 'signin' || (!registered && signedInHereBefore())
+          ? 'signin'
+          : 'welcome',
   );
   // The number box on top, or the email. Join: the number for everybody but
   // somebody invited by email, whose address is filled in (the owner,
@@ -309,10 +320,11 @@ export default function OnboardingPage() {
     // who scanned a code bounced between Home and a blank /join (the owner,
     // 2026-12-06). The held code is forgotten for them below.
     if (account.status === 'member' || account.status === 'suspended') return;
-    // A texted invitation goes on to joining, with its number.
+    // A texted invitation opens on Welcome, as an emailed invite's link
+    // does: Join the club there goes straight in (the owner, 2026-12-07).
     if (params.has(TEXT_INVITE_PARAM)) {
       setHeldText(captureTextInvite(params.toString()));
-      setStep((now) => (DOORS.includes(now) ? 'join' : now));
+      setStep((now) => (DOORS.includes(now) ? 'welcome' : now));
     }
     // A link opened while this page is already up (the store app, by a
     // Universal Link) arrives here, not in the first render: keep it too.
@@ -801,35 +813,36 @@ export default function OnboardingPage() {
     },
   };
 
+  /** Welcome back by email: a code to it, typed on "Check your email". */
   async function submitSignIn() {
     setBusy(true);
     setError(null);
-    // Signed in is announced before this resolves; held so the member
-    // check below waits for the passkey question.
-    const suggest = passkeysAvailable() && !passkeyOfferSnoozed();
-    if (suggest) setPasskeyHold(true);
-    const result = await signInWithEmail(data.email, data.password);
+    setNotice(null);
+    const result = await sendEmailSignInCode(data.email);
     setBusy(false);
-    if (result.ok) {
-      set({ password: '' });
-      if (suggest) void suggestPasskeyAfterPassword();
+    if (!result.ok) {
+      setError(result.error);
       return;
     }
-    setPasskeyHold(false);
-    if (result.unconfirmed) {
-      setAwaiting({ email: data.email, password: data.password });
-      rememberAwaiting(data.email);
-      setStep('check-email');
-      setNotice(result.error);
-      return;
-    }
-    setError(result.error);
+    setAwaiting(null);
+    setEmailCodeFor('signin');
+    setResendLeft(RESEND_WAIT);
+    setStep('check-email');
   }
 
+  /**
+   * Join by email, with no password to choose (the owner, 2026-12-07): one
+   * nobody sees makes the account. Let straight in by a link or a code, the
+   * address is confirmed by a code emailed now and typed on the last screen
+   * ("that way the delay is not an issue"). Otherwise the sign-up's own code
+   * comes first, as before.
+   */
   async function submitJoin() {
     setBusy(true);
     setError(null);
-    const result = await signUpWithEmail(data.email, data.password);
+    setEmailCodeFor('join');
+    const password = randomPassword();
+    const result = await signUpWithEmail(data.email, password);
     setBusy(false);
     if (!result.ok && result.notInvited) {
       set({ password: '' });
@@ -846,7 +859,7 @@ export default function OnboardingPage() {
       return;
     }
     if (!result.ok && result.unconfirmed) {
-      setAwaiting({ email: data.email, password: data.password });
+      setAwaiting({ email: data.email, password });
       rememberAwaiting(data.email);
       setStep('check-email');
       setNotice(result.error);
@@ -860,9 +873,12 @@ export default function OnboardingPage() {
     // after a code.
     if (result.signedIn) {
       set({ password: '' });
+      // Ahead of time, so it is waiting by the last screen. Nothing is sent
+      // for an address the link proved already.
+      void sendEmailCode();
       return;
     }
-    setAwaiting({ email: data.email, password: data.password });
+    setAwaiting({ email: data.email, password });
     rememberAwaiting(data.email);
     set({ password: '' });
     setResendLeft(RESEND_WAIT);
@@ -874,9 +890,15 @@ export default function OnboardingPage() {
     setBusy(true);
     setError(null);
     setNotice(null);
+    // Signing in, the session is announced before this resolves; held so the
+    // member check waits for the passkey question, as after a password once.
+    const suggest = emailCodeFor === 'signin' && passkeysAvailable() && !passkeyOfferSnoozed();
+    if (suggest) setPasskeyHold(true);
     const result = await verifySignUpCode(data.email, code);
     setBusy(false);
+    if (result.ok && suggest) void suggestPasskeyAfterPassword();
     if (!result.ok) {
+      if (suggest) setPasskeyHold(false);
       setError(result.error);
       return;
     }
@@ -908,23 +930,56 @@ export default function OnboardingPage() {
   }
 
   /**
+   * Join the club on the first screen (the owner, 2026-12-07): from an
+   * emailed invite's link, straight in at its address and on to "Before you
+   * join"; from a texted invitation, straight in with its number and on to
+   * "How should we tell you". Either refused, or anything else, opens Join.
+   */
+  const startingJoin = useRef(false);
+  async function startJoining() {
+    if (startingJoin.current) return;
+    startingJoin.current = true;
+    setError(null);
+    setNotice(null);
+    try {
+      if (textInvite !== null) {
+        // Join opens only to say what went wrong.
+        if (!(await submitTextInvite())) setStep('join');
+        return;
+      }
+      if (inviteAddress !== null && heldInviteToken() !== null) {
+        setBusy(true);
+        const joined = await joinWithInviteLink(inviteAddress);
+        setBusy(false);
+        if (joined) return;
+        set({ email: inviteAddress });
+      }
+      setStep('join');
+    } finally {
+      startingJoin.current = false;
+    }
+  }
+
+  /**
    * "Join with this number", from a texted invitation: no code, the link
    * stands for it (20261206120000). Refused (the number already has an
    * account, the link has gone), a code is texted as for any number.
+   * False only when it failed with something to say, which Join shows.
    */
-  async function submitTextInvite() {
+  async function submitTextInvite(): Promise<boolean> {
     setBusy(true);
     setError(null);
     setNotice(null);
     const result = await joinWithTextInvite(signInPhone);
     setBusy(false);
-    if (result.ok) return;
+    if (result.ok) return true;
     if ('fallback' in result) {
       setTextInvite(null);
       await submitPhone('join');
-      return;
+      return true;
     }
     setError(result.error);
+    return false;
   }
 
   /** The texted code: a session follows, and the gate takes over as after an email's. */
@@ -1001,7 +1056,10 @@ export default function OnboardingPage() {
     setBusy(true);
     setError(null);
     setNotice(null);
-    const result = await resendConfirmation(data.email);
+    const result =
+      emailCodeFor === 'signin'
+        ? await sendEmailSignInCode(data.email)
+        : await resendConfirmation(data.email);
     setBusy(false);
     if (!result.ok) {
       setError(result.error);
@@ -1065,6 +1123,16 @@ export default function OnboardingPage() {
       // Each tab then shows its tips the first time it opens (the owner, 2026-12-03).
       markIntroPending(account.userId);
     }
+    // Joined by email with a code: its emailed code is the last screen (the
+    // owner, 2026-12-07). Left unconfirmed, Me asks again.
+    const unproven = await unprovenEmailNow();
+    if (unproven !== null) {
+      setProveAddress(unproven);
+      setError(null);
+      setNotice(null);
+      setPhase('prove');
+      return;
+    }
     // No notifications question here (the owner, 2026-10-14): most people
     // join in a browser before they install the app, so asking now asks the
     // wrong place. The installed app asks once as it opens (AskOnOpening), and
@@ -1082,6 +1150,65 @@ export default function OnboardingPage() {
     return (
       <main className="grid h-dvh place-items-center bg-canvas">
         <Loader2 className="h-6 w-6 animate-spin text-grey" aria-label="Signing in…" />
+      </main>
+    );
+  }
+  if (phase === 'prove' && proveAddress !== null) {
+    return (
+      <main className="mx-auto min-h-dvh w-full max-w-[480px] bg-canvas px-[18px] pt-[max(24px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))]">
+        <CheckEmailStep
+          email={proveAddress}
+          secondsLeft={resendLeft}
+          busy={busy}
+          linkToo={false}
+          from={null}
+          why="Type it here to finish joining."
+          onResend={() => {
+            setBusy(true);
+            setError(null);
+            setNotice(null);
+            void sendEmailCode().then((sent) => {
+              setBusy(false);
+              if (sent === 'sent') {
+                setResendLeft(RESEND_WAIT);
+                setNotice('Sent again.');
+              } else {
+                setError(
+                  sent === 'wait'
+                    ? 'A code went in the last minute. Wait, then try again.'
+                    : 'The code was not sent. Try again in a minute.',
+                );
+              }
+            });
+          }}
+          onCode={(code) => {
+            setBusy(true);
+            setError(null);
+            setNotice(null);
+            void confirmEmailCode(code).then((result) => {
+              setBusy(false);
+              if (result === 'proved') {
+                void navigate(destination, { replace: true });
+                return;
+              }
+              setError(
+                result === 'refused'
+                  ? 'That code has expired or is not right. Check it, or send a new one.'
+                  : 'That code did not work. Try again.',
+              );
+            });
+          }}
+        />
+        {notice ? (
+          <p role="status" className="mt-3 text-[0.84375rem] text-ink2">
+            {notice}
+          </p>
+        ) : null}
+        {error ? (
+          <p role="alert" className="mt-3 text-[0.8125rem] text-destructive">
+            {error}
+          </p>
+        ) : null}
       </main>
     );
   }
@@ -1167,10 +1294,10 @@ export default function OnboardingPage() {
       <WelcomeScreen
         mayJoin={mayJoin}
         joiningOpen={joiningOpen}
-        invite={invited || heldInviteToken() !== null ? inviteNames : null}
+        invite={invited || heldInviteToken() !== null || textInvite !== null ? inviteNames : null}
         registered={registered}
         onJoin={() => {
-          setStep('join');
+          void startJoining();
         }}
         onSignIn={() => {
           setStep('signin');
@@ -1184,7 +1311,7 @@ export default function OnboardingPage() {
     signin: 'welcome',
     forgot: 'signin',
     join: 'welcome',
-    'check-email': 'join',
+    'check-email': emailCodeFor === 'signin' ? 'signin' : 'join',
     'check-phone': phoneDoor,
     // No way back past a confirmed account: it already exists.
     checking: undefined,
@@ -1218,8 +1345,7 @@ export default function OnboardingPage() {
 
   /** The doors take an address, not a question's answer. */
   function doorReady(): boolean {
-    if (step === 'signin') return looksLikeEmail(data.email) && data.password.length > 0;
-    if (step === 'join') return looksLikeEmail(data.email) && data.password.length >= MIN_PASSWORD;
+    if (step === 'signin' || step === 'join') return looksLikeEmail(data.email);
     if (step === 'forgot') return looksLikeEmail(data.email);
     if (step === 'checking') return error !== null;
     return false;
@@ -1276,9 +1402,9 @@ export default function OnboardingPage() {
     step === 'photo'
       ? 'Enter the club'
       : step === 'signin'
-        ? 'Sign in'
+        ? 'Email me a code'
         : step === 'join'
-          ? 'Create account'
+          ? 'Continue'
           : step === 'forgot' || (step === 'your-email' && addedEmail.trim() !== '')
             ? 'Send the link'
             : step === 'checking'
@@ -1462,10 +1588,6 @@ export default function OnboardingPage() {
           ways={ways}
           phoneWay={phoneWay('signin')}
           notice={notice}
-          onForgot={() => {
-            setError(null);
-            setStep('forgot');
-          }}
         />
       ) : null}
       {step === 'forgot' ? <ForgotStep data={data} set={set} sent={forgotSent} /> : null}
@@ -1503,11 +1625,13 @@ export default function OnboardingPage() {
             setNotice(null);
             setAwaiting(null);
             forgetAwaiting();
-            setStep('join');
+            setStep(emailCodeFor === 'signin' ? 'signin' : 'join');
           }}
           onCode={(code) => {
             void submitCode(code);
           }}
+          linkToo={emailCodeFor !== 'signin'}
+          why={emailCodeFor === 'signin' ? 'Type it here to sign in.' : 'Type it here to carry on.'}
         />
       ) : null}
       {step === 'check-phone' ? (

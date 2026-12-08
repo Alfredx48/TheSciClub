@@ -39,6 +39,16 @@ const calls = vi.hoisted(() => {
     resendHold: null as Promise<void> | null,
     resetError: null as { message: string; code?: string } | null,
     signUpOptions: null as { emailRedirectTo?: string } | null,
+    /** The password the last sign-up went with: one nobody chose (2026-12-07). */
+    signUpPassword: null as string | null,
+    /** What signInWithOtp answers: a code to an address, or a refusal. */
+    otpError: null as { message: string; code?: string; status?: number } | null,
+    /** Whether invite-signup makes the account for an email (an invite's link). */
+    inviteSignup: false,
+    /** What my_unproven_email answers once joining is finished. */
+    unproven: null as string | null,
+    /** Whether prove-email takes the code typed on the last screen. */
+    proved: true,
     resetRedirect: null as string | null,
     /** The signed-in account, as the session shows it. */
     user: account(),
@@ -268,13 +278,21 @@ vi.mock('@/lib/supabase', () => ({
       }) => {
         calls.order.push(`signUp:${credentials.email}`);
         calls.signUpOptions = credentials.options ?? null;
+        calls.signUpPassword = credentials.password;
         return Promise.resolve({
           data: { user: calls.signUpExisting ? { identities: [] } : { identities: [{}] } },
           error: calls.signUpError,
         });
       },
+      // A code to an email, with no account made: Welcome back (2026-12-07).
+      signInWithOtp: (options: { email?: string; phone?: string }) => {
+        calls.order.push(`signInWithOtp:${options.email ?? options.phone ?? ''}`);
+        return Promise.resolve({ data: {}, error: calls.otpError });
+      },
+      // A right code signs in, as the session it brings does in the app.
       verifyOtp: (params: { email: string; token: string; type: string }) => {
         calls.order.push(`verifyOtp:${params.type}:${params.email}:${params.token}`);
+        calls.setStatus(calls.afterPassword);
         return Promise.resolve({ error: null });
       },
       resend: (options: { type: string; email: string }) => {
@@ -330,6 +348,20 @@ vi.mock('@/lib/supabase', () => ({
         // Only the texted link's call: the email path's answers as it did before.
         const byText =
           typeof options.body === 'object' && options.body !== null && 'text_token' in options.body;
+        // The last screen's code (email-proof.ts): sent, or checked.
+        if (name === 'prove-email') {
+          calls.invoked.push({ name, body: options.body });
+          const asked = options.body as { code?: string };
+          return Promise.resolve({
+            data: asked.code ? { proved: calls.proved } : { sent: true },
+            error: null,
+          });
+        }
+        // An emailed invite's link, straight in (2026-12-07), where a test lets it.
+        if (!byText && name === 'invite-signup' && calls.inviteSignup) {
+          calls.invoked.push({ name, body: options.body });
+          return Promise.resolve({ data: { created: true }, error: null });
+        }
         if (!byText) return Promise.reject(new Error('not stubbed'));
         calls.invoked.push({ name, body: options.body });
         return Promise.resolve({ data: { created: true }, error: null });
@@ -366,6 +398,9 @@ vi.mock('@/lib/supabase', () => ({
         calls.termsAgreed = String(args?.p_version);
         return Promise.resolve({ data: null, error: null });
       }
+      // The last screen's address to confirm (2026-12-07), kept out of the order too.
+      if (name === 'my_unproven_email')
+        return Promise.resolve({ data: calls.unproven, error: null });
       if (name === 'qr_code_details') {
         const answer = Promise.resolve({ data: calls.qrDetails, error: null });
         return Object.assign(answer, { maybeSingle: () => answer });
@@ -488,10 +523,16 @@ async function typeBirthday(iso: string) {
   await userEvent.type(screen.getByLabelText('Year'), year);
 }
 
-/** Fills the sign-in or join form: Password, or Choose a password on joining. */
-async function fillDoor(email: string, password: string) {
+/** Fills the sign-in or join form: the address only, since 2026-12-07 no password. */
+async function fillDoor(email: string) {
   await userEvent.type(screen.getByLabelText('Email'), email);
-  await userEvent.type(screen.getByLabelText(/^(Password|Choose a password)$/), password);
+}
+
+/** Welcome back by email: the address, a code to it, and the code typed. */
+async function signInByCode(email: string, code = '123456') {
+  await fillDoor(email);
+  await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+  await userEvent.type(await screen.findByLabelText('Code from the email'), code);
 }
 
 beforeEach(() => {
@@ -514,6 +555,12 @@ beforeEach(() => {
   calls.resendHold = null;
   calls.resetError = null;
   calls.signUpOptions = null;
+  calls.signUpPassword = null;
+  calls.signUpExisting = false;
+  calls.otpError = null;
+  calls.inviteSignup = false;
+  calls.unproven = null;
+  calls.proved = true;
   calls.resetRedirect = null;
   calls.user = { email: 'dana@example.com', user_metadata: {} };
   calls.invited = true;
@@ -649,7 +696,7 @@ describe("an administrator's QR code", () => {
     renderJoin('/join?from=abc123');
     expect(await screen.findByText('You got an invite from Alfred.')).toBeInTheDocument();
     expect(screen.getByText(/Join with any email or account/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Create account' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
     expect(window.localStorage.getItem('sciclub.qrCode')).toBe('abc123');
   });
 
@@ -746,13 +793,15 @@ describe("an administrator's QR code", () => {
   // The owner, 2026-12-06: "When we invite users by sms, there is no reason to
   // confirm sms with a code ... Any sms based invite link should auto-fill the
   // phone number."
-  it('joins from a texted invitation with its number filled in and no code', async () => {
+  // The owner, 2026-12-07: it opens on the first screen, as an emailed invite
+  // does, and Join the club there goes straight in with the number.
+  it('joins from a texted invitation on the first screen, with no form and no code', async () => {
     vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
     calls.textInvite = [{ phone: '14155550176', name: 'Sam Lee', invited_by: 'Alfred' }];
     renderJoin('/join?text=tok-123');
-    expect(await screen.findByLabelText('Mobile number')).toHaveValue('(415) 555-0176');
-    expect(screen.getByText('You got an invite from Alfred.')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Join with this number' }));
+    expect(await screen.findByText(/an invite from Alfred/)).toBeInTheDocument();
+    expect(screen.queryByLabelText('Mobile number')).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
     await waitFor(() => {
       expect(calls.order).toContain('signInWithPassword:+14155550176');
     });
@@ -782,8 +831,8 @@ describe("an administrator's QR code", () => {
     calls.signUpError = { message: 'This email is not on the invite list.', status: 403 };
     renderJoin('/join?from=abc123');
     await screen.findByText(/Ask Alfred for an invite/);
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(await screen.findByText("This email isn't on the list")).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'alfred@example.com' })).toBeInTheDocument();
     expect(screen.queryByText(/it gets you the app/)).toBeNull();
@@ -791,7 +840,7 @@ describe("an administrator's QR code", () => {
 
   it('reads like any join page for a code that says nothing', async () => {
     renderJoin('/join?from=turned-off');
-    expect(await screen.findByRole('button', { name: 'Create account' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Continue' })).toBeInTheDocument();
     expect(screen.getByText('Joining is by invitation only.')).toBeInTheDocument();
     expect(screen.getByText(/Use the email address you were invited at/)).toBeInTheDocument();
     expect(screen.queryByText(/invited you|got an invite/)).toBeNull();
@@ -850,7 +899,7 @@ describe('the Home Screen nudge', () => {
     renderJoin('/join?invite=tok-123');
     fireEvent.click(screen.getByRole('button', { name: 'Join the club' }));
     afterTheWait();
-    expect(await screen.findByRole('button', { name: 'Create account' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Continue' })).toBeInTheDocument();
     expect(screen.queryByText('Put the club on your Home Screen')).toBeNull();
   });
 });
@@ -863,71 +912,68 @@ describe('joining by email', () => {
     await screen.findByRole('heading', { name: 'Join the club' });
   }
 
-  it('signs up with a lowercase address and has the link come back to /join', async () => {
+  // The owner, 2026-12-07: "We should use codes for both e-mail and phone, so
+  // no need for passwords". The account is made with one nobody sees.
+  it('signs up with a lowercase address alone, and has the link come back to /join', async () => {
     await openJoin();
-    await fillDoor('Dana@Example.com ', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    expect(screen.queryByLabelText(/password/i)).toBeNull();
+    await fillDoor('Dana@Example.com ');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(await screen.findByText('Check your email')).toBeInTheDocument();
     expect(calls.order).toEqual(['signUp:dana@example.com']);
+    expect(calls.signUpPassword?.length).toBeGreaterThanOrEqual(24);
     expect(calls.signUpOptions?.emailRedirectTo).toContain('/join?confirmed=1');
     expect(screen.getByText('dana@example.com')).toBeInTheDocument();
     expect(screen.getByText('hello@thesciclub.com')).toBeInTheDocument();
   });
 
   // The owner, 2026-10-28: Supabase answered as though it signed up, sent
-  // nothing, and the page waited for an email that never came. 2026-11-10:
-  // somebody who stopped partway came back to join and was turned away.
-  it('signs an existing account in with its password instead of turning them away', async () => {
-    calls.signUpExisting = true;
-    await openJoin();
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
-    await waitFor(() => {
-      expect(calls.order.slice(0, 2)).toEqual([
-        'signUp:dana@example.com',
-        'signInWithPassword:dana@example.com',
-      ]);
-    });
-    expect(screen.queryByText('Check your email')).toBeNull();
-    calls.signUpExisting = false;
-  });
-
-  it('turns to Sign in, saying why, when the password is not theirs', async () => {
+  // nothing, and the page waited for an email that never came.
+  it('turns an address with an account to Sign in, saying why', async () => {
     calls.signUpExisting = true;
     calls.passwordError = { message: 'Invalid login credentials', status: 400 };
     await openJoin();
-    await fillDoor('dana@example.com', 'not their password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(
       await screen.findByText(/You already have an account with this email/),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
     expect(screen.queryByText('Check your email')).toBeNull();
-    calls.signUpExisting = false;
+  });
+
+  // The owner, 2026-12-07: let straight in, the address is confirmed by a
+  // code typed on the last screen, "that way the delay is not an issue".
+  it('let straight in by an invite, emails the code for the last screen ahead', async () => {
+    calls.inviteSignup = true;
+    await openInvite();
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(calls.invoked).toEqual([
+      {
+        name: 'invite-signup',
+        body: expect.objectContaining({ email: 'dana@example.com', token: 'tok-123' }) as unknown,
+      },
+      { name: 'prove-email', body: { send: true } },
+    ]);
+    expect(calls.order).not.toContain('signUp:dana@example.com');
   });
 
   // The owner, 2026-10-28: a code typed here, no link to open.
   it('checks the emailed code as soon as all six digits are typed', async () => {
     await openJoin();
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await userEvent.type(await screen.findByLabelText('Code from the email'), '12 34 56');
     expect(calls.order).toContain('verifyOtp:email:dana@example.com:123456');
   });
 
-  it('will not sign up with a password under eight characters', async () => {
-    await openJoin();
-    await fillDoor('dana@example.com', 'seven77');
-    expect(screen.getByRole('button', { name: 'Create account' })).toBeDisabled();
-    await userEvent.type(screen.getByLabelText('Choose a password'), '8');
-    expect(screen.getByRole('button', { name: 'Create account' })).toBeEnabled();
-  });
-
   it('never asks whether the address is invited before it is confirmed', async () => {
     await openJoin();
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await screen.findByText('Check your email');
     expect(calls.order.filter((c) => c === 'my_invite_status' || c === 'claim_invite')).toEqual([]);
   });
@@ -938,8 +984,8 @@ describe('joining by email', () => {
       code: 'signup_disabled',
     };
     await openJoin();
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(await screen.findByRole('alert')).toBeInTheDocument();
     expect(screen.queryByText('Check your email')).toBeNull();
   });
@@ -957,8 +1003,8 @@ describe('joining by email', () => {
     it('goes straight to the closed door, naming the address, with no Check your email', async () => {
       refuse();
       await openJoin();
-      await fillDoor('Stranger@Example.com', 'a long password');
-      await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+      await fillDoor('Stranger@Example.com');
+      await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
       expect(await screen.findByText(/isn't on the list/i)).toBeInTheDocument();
       expect(screen.getByText('stranger@example.com')).toBeInTheDocument();
       expect(screen.queryByText('Check your email')).toBeNull();
@@ -967,17 +1013,26 @@ describe('joining by email', () => {
     it('Try another email goes back to the join form, empty, without signing anybody out', async () => {
       refuse();
       await openJoin();
-      await fillDoor('stranger@example.com', 'a long password');
-      await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+      await fillDoor('stranger@example.com');
+      await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
       await userEvent.click(await screen.findByRole('button', { name: 'Try another email' }));
-      expect(await screen.findByRole('button', { name: 'Create account' })).toBeInTheDocument();
+      expect(await screen.findByRole('button', { name: 'Continue' })).toBeInTheDocument();
       expect(screen.getByLabelText('Email')).toHaveValue('');
       expect(calls.order).not.toContain('signOut');
     });
   });
 
-  // The sentences for what Supabase really returns, on the three screens that
-  // send an email: sign-up, resend, and Forgot password.
+  /** Joining again with an address whose account was never confirmed. */
+  async function joinUnconfirmed() {
+    calls.signUpExisting = true;
+    calls.passwordError = { message: 'Email not confirmed', code: 'email_not_confirmed' };
+    await openJoin();
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
+  }
+
+  // The sentences for what Supabase really returns, on the screens that send
+  // an email: sign-up and resend.
   describe('the email errors, in words', () => {
     const TOO_MANY = 'Too many attempts or emails. Wait a minute and try again.';
     const NOT_SENT = 'The email could not be sent. Try again in a minute.';
@@ -988,8 +1043,8 @@ describe('joining by email', () => {
         message: 'email rate limit exceeded',
       };
       await openJoin();
-      await fillDoor('dana@example.com', 'a long password');
-      await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+      await fillDoor('dana@example.com');
+      await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
       expect(await screen.findByRole('alert')).toHaveTextContent(TOO_MANY);
     });
 
@@ -999,80 +1054,38 @@ describe('joining by email', () => {
         message: 'Error sending confirmation email',
       };
       await openJoin();
-      await fillDoor('dana@example.com', 'a long password');
-      await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+      await fillDoor('dana@example.com');
+      await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
       expect(await screen.findByRole('alert')).toHaveTextContent(NOT_SENT);
       expect(screen.getByRole('alert')).not.toHaveTextContent(/code/i);
     });
 
     it('resend: asked too soon', async () => {
-      calls.passwordError = { message: 'Email not confirmed', code: 'email_not_confirmed' };
+      await joinUnconfirmed();
       calls.resendError = {
         code: 'over_email_send_rate_limit',
         message: 'For security purposes, you can only request this after 59 seconds.',
       };
-      renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-      await fillDoor('dana@example.com', 'a long password');
-      await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
       await userEvent.click(await screen.findByRole('button', { name: 'Send it again' }));
-      expect(await screen.findByRole('alert')).toHaveTextContent(TOO_MANY);
-    });
-
-    it('reset: the email could not be sent', async () => {
-      calls.resetError = { code: 'unexpected_failure', message: 'Error sending recovery email' };
-      renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-      await userEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
-      await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
-      await userEvent.click(screen.getByRole('button', { name: 'Send the link' }));
-      expect(await screen.findByRole('alert')).toHaveTextContent(NOT_SENT);
-    });
-
-    it('reset: asked too many times', async () => {
-      calls.resetError = { code: 'over_request_rate_limit', message: 'Request rate limit reached' };
-      renderJoin();
-      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-      await userEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
-      await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
-      await userEvent.click(screen.getByRole('button', { name: 'Send the link' }));
       expect(await screen.findByRole('alert')).toHaveTextContent(TOO_MANY);
     });
   });
 
   it('keeps the resend button waiting for a minute, and lets the address be changed', async () => {
     await openJoin();
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     expect(await screen.findByRole('button', { name: /Send it again in \d+s/ })).toBeDisabled();
     await userEvent.click(screen.getByRole('button', { name: 'Use a different address' }));
     expect(screen.getByLabelText('Email')).toHaveValue('dana@example.com');
   });
 
-  it('offers the link again to somebody who signs in before confirming', async () => {
-    calls.passwordError = { message: 'Email not confirmed', code: 'email_not_confirmed' };
-    renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-
-    expect(await screen.findByText('Check your email')).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Send it again' }));
-    await waitFor(() => {
-      expect(calls.order).toContain('resend:signup:dana@example.com');
-    });
-  });
-
   it('sends the link once however many times a slow resend is pressed', async () => {
-    calls.passwordError = { message: 'Email not confirmed', code: 'email_not_confirmed' };
     let answer: (() => void) | undefined;
     calls.resendHold = new Promise<void>((resolve) => {
       answer = resolve;
     });
-    renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    await joinUnconfirmed();
 
     const button = await screen.findByRole('button', { name: 'Send it again' });
     await userEvent.click(button);
@@ -1081,7 +1094,9 @@ describe('joining by email', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Sending…' }));
     answer?.();
     expect(await screen.findByRole('button', { name: /Send it again in \d+s/ })).toBeDisabled();
-    expect(calls.order.filter((c) => c.startsWith('resend:'))).toHaveLength(1);
+    expect(calls.order.filter((c) => c.startsWith('resend:'))).toEqual([
+      'resend:signup:dana@example.com',
+    ]);
   });
 });
 
@@ -1200,8 +1215,8 @@ describe('the invite link', () => {
     await openInvite();
     expect(window.localStorage.getItem('sciclub.inviteToken')).toBe('tok-123');
     expect(await screen.findByText('You got an invite from Wojtek.')).toBeInTheDocument();
-    await fillDoor('hidden.relay@privaterelay.example', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await fillDoor('hidden.relay@privaterelay.example');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await screen.findByText('Check your email');
     // Nothing claimed yet: there is no session to claim it with.
     expect(calls.order).not.toContain('claim_invite');
@@ -1254,6 +1269,29 @@ describe('the invite link', () => {
     expect(screen.getByRole('heading', { name: 'Join the club' })).toBeInTheDocument();
     // A way back to the Welcome screen and to signing in is still there.
     expect(screen.getByRole('button', { name: 'Already a member? Sign in' })).toBeInTheDocument();
+  });
+
+  // The owner, 2026-12-07: "If a user taps a link from an e-mail, we know they
+  // received the e-mail and we know they are invited".
+  it('goes straight in from the first screen at the address it was sent to', async () => {
+    calls.inviteAddress = 'dana@example.com';
+    calls.inviteSignup = true;
+    renderJoin('/join?invite=tok-123');
+    await waitFor(() => {
+      expect(calls.addressAskedWith).toBe('tok-123');
+    });
+    await userEvent.click(await screen.findByRole('button', { name: 'Join the club' }));
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(calls.invoked).toEqual([
+      {
+        name: 'invite-signup',
+        body: expect.objectContaining({ email: 'dana@example.com', token: 'tok-123' }) as unknown,
+      },
+    ]);
+    expect(calls.order).toContain('signInWithPassword:dana@example.com');
+    // No form, no code, and no address to confirm: the link proved it.
+    expect(calls.order).not.toContain('signUp:dana@example.com');
+    expect(calls.claimedWith).toBe('tok-123');
   });
 
   it('fills in the address the invitation was sent to, and says so', async () => {
@@ -1319,9 +1357,8 @@ describe('the invite link', () => {
     });
     await userEvent.clear(screen.getByLabelText('Email'));
     await userEvent.type(screen.getByLabelText('Email'), 'dana.s@example.com');
-    await userEvent.type(screen.getByLabelText('Choose a password'), 'a long password');
     expect(screen.queryByText(/the address your invitation was sent to/i)).not.toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await screen.findByText('Check your email');
     expect(calls.order).toContain('signUp:dana.s@example.com');
   });
@@ -1455,6 +1492,34 @@ describe('signing in with email', () => {
     expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'username webauthn');
   });
 
+  // The owner, 2026-12-07: codes for email and phone, no passwords.
+  it('emails a code, with no account made, and signs in with it typed', async () => {
+    await openSignIn();
+    expect(screen.queryByLabelText(/password/i)).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Forgot password?' })).toBeNull();
+    await fillDoor('Dana@Example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    expect(await screen.findByText('Check your email')).toBeInTheDocument();
+    // The link in a sign-in email is not the way on here: the code is.
+    expect(screen.queryByText(/Or open the link in the email/)).toBeNull();
+    await userEvent.type(screen.getByLabelText('Code from the email'), '123456');
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(calls.order).toEqual([
+      'signInWithOtp:dana@example.com',
+      'verifyOtp:email:dana@example.com:123456',
+      'my_invite_status',
+    ]);
+  });
+
+  it('goes back to Welcome back from the code, not to Join', async () => {
+    await openSignIn();
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Use a different address' }));
+    expect(screen.getByText('Welcome back')).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveValue('dana@example.com');
+  });
+
   describe('a passkey suggested after a password', () => {
     const offer = 'Sign in faster next time?';
     const bytes = new Uint8Array([1]).buffer;
@@ -1473,10 +1538,10 @@ describe('signing in with email', () => {
       Reflect.deleteProperty(navigator, 'credentials');
     });
 
+    // After a code now (2026-12-07), as after a password before.
     async function signIn() {
       await openSignIn();
-      await fillDoor('sam@example.com', 'a long password');
-      await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+      await signInByCode('sam@example.com');
     }
 
     it('offers one to an account with none, and Not now holds for 30 days', async () => {
@@ -1552,88 +1617,45 @@ describe('signing in with email', () => {
   it('lets a member straight to Home', async () => {
     calls.afterPassword = 'member';
     await openSignIn();
-    await fillDoor('sam@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    await signInByCode('sam@example.com');
     expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
     expect(calls.order).not.toContain('my_invite_status');
-  });
-
-  it('hands the questions to somebody who signed in but never finished joining', async () => {
-    await openSignIn();
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
-    expect(calls.order).toEqual(['signInWithPassword:dana@example.com', 'my_invite_status']);
   });
 
   it('turns away an account that is not invited, before asking for ticks', async () => {
     calls.invited = false;
     await openSignIn();
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    await signInByCode('dana@example.com');
     expect(await screen.findByText(/isn't on the list/i)).toBeInTheDocument();
     expect(screen.queryByText('What is your name?')).toBeNull();
   });
 
-  it('says the same thing for a wrong password and an unknown address', async () => {
-    calls.passwordError = { message: 'Invalid login credentials', code: 'invalid_credentials' };
+  // Whether an address is a member's is not kept secret (the owner, 2026-11-02
+  // and 2026-12-07).
+  it('says so when no account uses the address, and sends nothing', async () => {
+    calls.otpError = { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 };
     await openSignIn();
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent(
-      'That email and password did not match.',
-    );
+    await fillDoor('nobody@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent('No account uses this email.');
+    expect(screen.queryByText('Check your email')).toBeNull();
   });
 
-  it('advances on Enter, and not before both boxes are filled', async () => {
-    calls.afterPassword = 'member';
+  it('asks for the code on Enter, and not before the address looks like one', async () => {
     await openSignIn();
-    await userEvent.type(screen.getByLabelText('Email'), 'sam@example.com{Enter}');
+    await userEvent.type(screen.getByLabelText('Email'), 'sam@{Enter}');
     expect(calls.order).toEqual([]);
-    await userEvent.type(screen.getByLabelText('Password'), 'a long password{Enter}');
-    expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
-    expect(calls.order).toEqual(['signInWithPassword:sam@example.com']);
+    await userEvent.type(screen.getByLabelText('Email'), 'example.com{Enter}');
+    expect(await screen.findByText('Check your email')).toBeInTheDocument();
+    expect(calls.order).toEqual(['signInWithOtp:sam@example.com']);
   });
 
   it('returns a sign-in to the shared link it came from', async () => {
     calls.afterPassword = 'member';
     renderJoin('/join?next=%2Fchat%2Ft%2Fshared');
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-    await fillDoor('sam@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
+    await signInByCode('sam@example.com');
     expect(await screen.findByRole('heading', { name: 'Shared conversation' })).toBeInTheDocument();
-  });
-});
-
-describe('forgot password', () => {
-  async function openForgot() {
-    renderJoin();
-    await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Forgot password?' }));
-  }
-
-  it('sends the reset link and has it come back to /reset-password', async () => {
-    await openForgot();
-    expect(screen.getByRole('button', { name: 'Send the link' })).toBeDisabled();
-    await userEvent.type(screen.getByLabelText('Email'), 'Dana@Example.com');
-    await userEvent.click(screen.getByRole('button', { name: 'Send the link' }));
-
-    expect(await screen.findByText('Check your email')).toBeInTheDocument();
-    expect(calls.order).toEqual(['resetPasswordForEmail:dana@example.com']);
-    expect(calls.resetRedirect).toMatch(/\/reset-password$/);
-  });
-
-  it('does not say whether the address has an account', async () => {
-    await openForgot();
-    await userEvent.type(screen.getByLabelText('Email'), 'nobody@example.com');
-    await userEvent.click(screen.getByRole('button', { name: 'Send the link' }));
-    expect(await screen.findByText(/If nobody@example.com has an account/)).toBeInTheDocument();
-  });
-
-  it('goes back to sign in', async () => {
-    await openForgot();
-    await userEvent.click(screen.getByRole('button', { name: 'Back' }));
-    expect(screen.getByText('Welcome back')).toBeInTheDocument();
   });
 });
 
@@ -1899,7 +1921,9 @@ describe('Google, Apple and passkeys', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Google|Other ways/ })).toBeNull();
-      expect(screen.getByText(/Joined with Google\? Choose Forgot password/)).toBeInTheDocument();
+      expect(
+        screen.getByText('Sign in with a code to your number or email, or the way you joined.'),
+      ).toBeInTheDocument();
     });
 
     it('signs in with Apple’s sheet, then asks the club, and fills in the name Apple gave', async () => {
@@ -1938,7 +1962,7 @@ describe('Google, Apple and passkeys', () => {
       expect(await screen.findByRole('alert')).toHaveTextContent('Apple did not sign you in.');
     });
 
-    it('elsewhere (Android, for now), offers only the email and password, on both doors, and says how to make one', async () => {
+    it('elsewhere (Android, for now), offers only the email, on both doors, and a code to it', async () => {
       vi.stubEnv('VITE_APPLE_SIGN_IN', '1');
       vi.stubEnv('VITE_PASSKEYS', '1');
       Object.defineProperty(window, 'PublicKeyCredential', {
@@ -1954,9 +1978,9 @@ describe('Google, Apple and passkeys', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
       expect(screen.queryByRole('button', { name: /Google|Apple|passkey/ })).toBeNull();
       expect(
-        screen.getByText(/Joined with Google or Apple\? Choose Forgot password/),
+        screen.getByText('Sign in with a code to your number or email, or the way you joined.'),
       ).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Forgot password?' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
     });
   });
 
@@ -2041,7 +2065,7 @@ describe('Google, Apple and passkeys', () => {
       vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
       const second = renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-      expect(await screen.findByLabelText('Password')).toBeInTheDocument();
+      expect(await screen.findByLabelText('Email')).toBeInTheDocument();
       await waitFor(() => {
         expect(asked).toHaveLength(2);
       });
@@ -2050,7 +2074,7 @@ describe('Google, Apple and passkeys', () => {
         screen.getByRole('button', { name: 'Sign in with a text code instead' }),
       );
       const number = screen.getByLabelText('Mobile number');
-      expect(screen.queryByLabelText('Password')).toBeNull();
+      expect(screen.queryByLabelText('Email')).toBeNull();
       // And it sits in no form: in the screen's, iOS offered the saved email
       // password over the phone's own number, and in one of its own, the
       // saved email as a user name.
@@ -2111,14 +2135,14 @@ describe('the email box waiting behind a button', () => {
   it('shows only the other ways at first, with no Sign in button to wonder at', async () => {
     await toSignIn();
     expect(screen.queryByLabelText('Email')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Sign in' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Email me a code' })).toBeNull();
   });
 
   it('opens on a press, and the box takes the focus', async () => {
     await toSignIn();
     await userEvent.click(screen.getByRole('button', { name: 'Sign in with email' }));
     expect(screen.getByLabelText('Email')).toHaveFocus();
-    expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
   });
 
   it('is open already for somebody who last used it here', async () => {
@@ -2137,9 +2161,9 @@ describe('the email box waiting behind a button', () => {
     renderJoin('/join', { door: 'join' });
     await screen.findByRole('heading', { name: 'Join the club' });
     expect(screen.queryByLabelText('Email')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Create account' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Join with email' }));
-    expect(screen.getByRole('button', { name: 'Create account' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
   });
 
   it('does not ask the passkey service anything until the box is open', async () => {
@@ -2550,6 +2574,32 @@ describe('the passkey offer after joining', () => {
     await userEvent.click(await screen.findByRole('button', { name: /Finish later/ }));
     expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
     expect(screen.queryByText('Sign in faster next time?')).toBeNull();
+  });
+});
+
+// The owner, 2026-12-07: "We verify the emailed code as the last screen".
+describe('the emailed code as the last screen', () => {
+  it('asks for it after the profile is saved, and goes on once it is right', async () => {
+    calls.unproven = 'dana@example.com';
+    calls.proved = false;
+    await reachBirthday('Dana');
+    await enterBirthday('1990-04-02');
+    await userEvent.click(await screen.findByRole('button', { name: /Finish later/ }));
+    expect(await screen.findByText('Check your email')).toBeInTheDocument();
+    expect(calls.submitted?.displayName).toBe('Dana');
+    expect(screen.queryByRole('button', { name: 'Use a different address' })).toBeNull();
+    await userEvent.type(screen.getByLabelText('Code from the email'), '111111');
+    expect(await screen.findByRole('alert')).toHaveTextContent('That code has expired');
+    expect(screen.queryByRole('heading', { name: 'Home' })).toBeNull();
+
+    calls.proved = true;
+    await userEvent.clear(screen.getByLabelText('Code from the email'));
+    await userEvent.type(screen.getByLabelText('Code from the email'), '123456');
+    expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
+    expect(calls.invoked).toEqual([
+      { name: 'prove-email', body: { code: '111111' } },
+      { name: 'prove-email', body: { code: '123456' } },
+    ]);
   });
 });
 
@@ -3170,8 +3220,8 @@ describe('confirming on another device', () => {
     vi.useFakeTimers({ shouldAdvanceTime: true });
     renderJoin('/join', { door: 'join' });
     await screen.findByRole('heading', { name: 'Join the club' });
-    await fillDoor('dana@example.com', 'a long password');
-    await userEvent.click(screen.getByRole('button', { name: 'Create account' }));
+    await fillDoor('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
     await screen.findByText('Check your email');
   }
   const tries = () => calls.order.filter((c) => c.startsWith('signInWithPassword')).length;
@@ -3221,7 +3271,8 @@ describe('confirming on another device', () => {
     const kept = Object.keys(window.sessionStorage).map((key) =>
       window.sessionStorage.getItem(key),
     );
-    expect(kept.join(' ')).not.toContain('a long password');
+    expect(calls.signUpPassword).toBeTruthy();
+    expect(kept.join(' ')).not.toContain(calls.signUpPassword ?? '');
   });
 
   it('after a refresh, offers the sign-in with the address filled in', async () => {
@@ -3231,7 +3282,6 @@ describe('confirming on another device', () => {
       await screen.findByText('If you opened the link in the email, sign in to go on.'),
     ).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toHaveValue('dana@example.com');
-    expect(screen.getByLabelText('Password')).toHaveFocus();
-    expect(screen.getByRole('button', { name: 'Sign in' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
   });
 });

@@ -1,8 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it, vi } from 'vitest';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type * as AuthEmail from '@/lib/auth-email';
 import type { InviteRequest } from '@/lib/invite-requests';
+import type * as PhoneSignIn from '@/lib/phone-sign-in';
 
 const asked = vi.hoisted(() => ({ requests: [] as unknown[], error: null as string | null }));
 
@@ -17,13 +19,60 @@ vi.mock('@/lib/invite-requests', () => ({
   },
 }));
 
+// Who is a member already (the owner, 2026-12-07): an address or number that
+// takes a sign-in code belongs to an account. Members' here; anybody else's not.
+const codes = vi.hoisted(() => ({
+  members: [] as string[],
+  sent: [] as string[],
+  checked: [] as string[],
+}));
+
+vi.mock('@/lib/auth-email', async (original) => ({
+  ...(await original<typeof AuthEmail>()),
+  sendEmailSignInCode: (email: string) => {
+    if (!codes.members.includes(email)) {
+      return Promise.resolve({ ok: false, error: 'No account uses this email.', noAccount: true });
+    }
+    codes.sent.push(email);
+    return Promise.resolve({ ok: true });
+  },
+  verifySignUpCode: (email: string, code: string) => {
+    codes.checked.push(`${email}:${code}`);
+    return Promise.resolve({ ok: true });
+  },
+}));
+
+vi.mock('@/lib/phone-sign-in', async (original) => ({
+  ...(await original<typeof PhoneSignIn>()),
+  sendCodeIfMember: (phone: string) => {
+    const member = codes.members.includes(phone);
+    if (member) codes.sent.push(phone);
+    return Promise.resolve({ ok: true, member });
+  },
+  verifySignInCode: (phone: string, code: string) => {
+    codes.checked.push(`${phone}:${code}`);
+    return Promise.resolve({ ok: true });
+  },
+}));
+
+beforeEach(() => {
+  asked.requests = [];
+  asked.error = null;
+  codes.members = [];
+  codes.sent = [];
+  codes.checked = [];
+});
+
 const { default: RequestInvitePage } = await import('@/routes/request-invite/page');
 const { InviteRequestPanel } = await import('@/routes/request-invite/request-panel');
 
 function open() {
   return render(
     <MemoryRouter initialEntries={['/request-invite']}>
-      <RequestInvitePage />
+      <Routes>
+        <Route path="/request-invite" element={<RequestInvitePage />} />
+        <Route path="/join" element={<h1>Join</h1>} />
+      </Routes>
     </MemoryRouter>,
   );
 }
@@ -38,8 +87,6 @@ describe('asking for an invite', () => {
   });
 
   it('sends the name, email and how they heard of the club', async () => {
-    asked.requests = [];
-    asked.error = null;
     open();
     await userEvent.type(screen.getByLabelText('Your name'), 'Dana Ruiz');
     await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
@@ -59,9 +106,11 @@ describe('asking for an invite', () => {
   // The owner, 2026-12-06: refused joining by a texted code, the request goes
   // with that number and the email is optional.
   it('goes with the number they tried, the email optional', async () => {
-    asked.requests = [];
-    asked.error = null;
-    render(<InviteRequestPanel initialName="Dana Ruiz" phone="(415) 555-0173" />);
+    render(
+      <MemoryRouter>
+        <InviteRequestPanel initialName="Dana Ruiz" phone="(415) 555-0173" />
+      </MemoryRouter>,
+    );
     expect(screen.getByText('(415) 555-0173')).toBeInTheDocument();
     await userEvent.type(screen.getByLabelText('How did you hear about the club?'), 'A friend');
     await userEvent.click(screen.getByRole('button', { name: 'Send request' }));
@@ -69,6 +118,36 @@ describe('asking for an invite', () => {
       { name: 'Dana Ruiz', email: '', note: 'A friend', phone: '(415) 555-0173' },
     ]);
     expect(await screen.findByText(/sign in with a text code to/)).toBeInTheDocument();
+  });
+
+  // The owner, 2026-12-07: on /request-invite a number can stand in for the email.
+  it('goes with a number alone, typed in its own box', async () => {
+    open();
+    await userEvent.type(screen.getByLabelText('Your name'), 'Dana Ruiz');
+    await userEvent.type(screen.getByLabelText('Mobile number'), '4155550173');
+    await userEvent.type(screen.getByLabelText('How did you hear about the club?'), 'A friend');
+    await userEvent.click(screen.getByRole('button', { name: 'Send request' }));
+    expect(codes.sent).toEqual([]);
+    expect(asked.requests).toEqual([
+      { name: 'Dana Ruiz', email: '', note: 'A friend', phone: '(415) 555-0173' },
+    ]);
+    expect(await screen.findByText(/sign in with a text code to/)).toBeInTheDocument();
+  });
+
+  // The owner, 2026-12-07: "Just let them log in with the code sent to them".
+  it('sends a member a code instead of a request, and logs them in with it', async () => {
+    codes.members = ['sam@example.com'];
+    open();
+    await userEvent.type(screen.getByLabelText('Your name'), 'Sam');
+    await userEvent.type(screen.getByLabelText('Email'), 'sam@example.com');
+    await userEvent.type(screen.getByLabelText('How did you hear about the club?'), 'A friend');
+    await userEvent.click(screen.getByRole('button', { name: 'Send request' }));
+    expect(await screen.findByText('You’re already in')).toBeInTheDocument();
+    expect(asked.requests).toEqual([]);
+    expect(codes.sent).toEqual(['sam@example.com']);
+    await userEvent.type(screen.getByLabelText('Code from the email'), '123456');
+    expect(await screen.findByRole('heading', { name: 'Join' })).toBeInTheDocument();
+    expect(codes.checked).toEqual(['sam@example.com:123456']);
   });
 
   it('starts from an event registration on this device', () => {

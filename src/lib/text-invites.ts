@@ -84,7 +84,13 @@ export async function heldTextInviteDetails(): Promise<TextInvite | null> {
   return { phone: boxNumber(row.phone), name: text(row.name), from: text(row.invited_by) };
 }
 
-function randomPassword(): string {
+/**
+ * A password nobody sees, for the one sign-in right after an account is made
+ * by a link (an invite's, a texted invitation's) or a code. After that the
+ * account signs in by a code to its email or number (the owner, 2026-12-07:
+ * "We should use codes for both e-mail and phone, so no need for passwords").
+ */
+export function randomPassword(): string {
   const bytes = new Uint8Array(24);
   crypto.getRandomValues(bytes);
   return btoa(String.fromCharCode(...bytes))

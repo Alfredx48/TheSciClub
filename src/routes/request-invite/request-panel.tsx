@@ -1,6 +1,10 @@
 import { type ReactNode, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { CODE_LENGTH, sendEmailSignInCode, verifySignUpCode } from '@/lib/auth-email';
 import { pendingRegistration } from '@/lib/event-audience';
 import { requestClubInvite } from '@/lib/invite-requests';
+import { formatPhoneInput, toE164 } from '@/lib/phone';
+import { sendCodeIfMember, verifySignInCode } from '@/lib/phone-sign-in';
 
 /**
  * Asking for an invite: name, email, and how they heard about the club (the
@@ -21,6 +25,12 @@ import { requestClubInvite } from '@/lib/invite-requests';
  * the email is optional (the owner, 2026-12-06; 20261206100000). An invite
  * puts the number on the list; nothing is texted, so "Sent" says to sign in
  * by text again.
+ *
+ * On /request-invite a number can be given in place of the email, or with it
+ * (the owner, 2026-12-07). An email or number that already belongs to a
+ * member sends no request: a code goes to it, and typed here it logs them in
+ * ("Just let them log in with the code sent to them"). Whether an address is
+ * a member's is not kept secret (the owner, 2026-11-02 and 2026-12-07).
  */
 
 const FIELD =
@@ -31,6 +41,7 @@ export function InviteRequestPanel({
   initialName = '',
   initialEmail = '',
   phone = null,
+  askPhone = false,
   done = null,
 }: {
   /** The name Google or Apple gave, or one typed already. */
@@ -39,6 +50,8 @@ export function InviteRequestPanel({
   initialEmail?: string;
   /** The number they tried to join by, as it is shown: the request goes with it. */
   phone?: string | null;
+  /** A number box of their own, with the email or in its place: /request-invite. */
+  askPhone?: boolean;
   /** Under "Request sent": a way on, where there is one. */
   done?: ReactNode;
 }) {
@@ -48,18 +61,76 @@ export function InviteRequestPanel({
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
+  const [typedPhone, setTypedPhone] = useState('');
+  // A member's email or number: the code went there.
+  const [member, setMember] = useState<{ by: 'email' | 'phone'; to: string } | null>(null);
+  const [code, setCode] = useState('');
+  const navigate = useNavigate();
 
   const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
+  const emailEmpty = email.trim() === '';
+  const typedPhoneOk = askPhone && toE164(typedPhone) !== null;
+  const typedPhoneEmpty = typedPhone.trim() === '';
+  // The number the request goes with: the one refused, or the one typed.
+  const number = phone ?? (typedPhoneOk ? typedPhone : null);
   const ready =
     name.trim() !== '' &&
-    (emailOk || (phone !== null && email.trim() === '')) &&
+    (askPhone
+      ? (emailOk || emailEmpty) &&
+        (typedPhoneOk || typedPhoneEmpty) &&
+        !(emailEmpty && typedPhoneEmpty)
+      : emailOk || (phone !== null && emailEmpty)) &&
     note.trim() !== '';
+
+  /** A member's email or number gets a code, and no request goes. */
+  async function codeIfMember(): Promise<boolean> {
+    if (emailOk) {
+      const byEmail = await sendEmailSignInCode(email);
+      if (byEmail.ok) {
+        setMember({ by: 'email', to: email.trim() });
+        return true;
+      }
+    }
+    if (typedPhoneOk) {
+      const byNumber = await sendCodeIfMember(typedPhone);
+      if (byNumber.ok && byNumber.member) {
+        setMember({ by: 'phone', to: typedPhone });
+        return true;
+      }
+    }
+    return false;
+  }
+
+  async function logIn(typed: string) {
+    if (!member || sending) return;
+    setSending(true);
+    setError(null);
+    const result =
+      member.by === 'email'
+        ? await verifySignUpCode(member.to, typed)
+        : await verifySignInCode(member.to, typed);
+    setSending(false);
+    if (!result.ok) {
+      setError(result.error);
+      return;
+    }
+    void navigate('/join', { replace: true });
+  }
 
   async function submit() {
     if (!ready || sending) return;
     setSending(true);
     setError(null);
-    const result = await requestClubInvite({ name, email, note, ...(phone ? { phone } : {}) });
+    if (await codeIfMember()) {
+      setSending(false);
+      return;
+    }
+    const result = await requestClubInvite({
+      name,
+      email,
+      note,
+      ...(number ? { phone: number } : {}),
+    });
     setSending(false);
     if (!result.ok) {
       setError(result.error);
@@ -68,15 +139,49 @@ export function InviteRequestPanel({
     setSent(true);
   }
 
+  if (member) {
+    return (
+      <div role="status" className="mt-4 rounded-[14px] border border-line bg-paper p-4">
+        <p className="font-extrabold font-head text-[0.9375rem] text-ink">You’re already in</p>
+        <p className="mt-1.5 text-[0.875rem] text-ink2 leading-[1.5]">
+          <b className="break-all text-ink">{member.to}</b> belongs to a member of the club, so we{' '}
+          {member.by === 'email' ? 'emailed' : 'texted'} it a code instead. Type it here to log in.
+        </p>
+        <label htmlFor="member-code" className={LABEL}>
+          Code from the {member.by === 'email' ? 'email' : 'text'}
+        </label>
+        <input
+          id="member-code"
+          inputMode="numeric"
+          autoComplete="one-time-code"
+          maxLength={CODE_LENGTH}
+          value={code}
+          disabled={sending}
+          onChange={(e) => {
+            const next = e.target.value.replace(/\D/g, '').slice(0, CODE_LENGTH);
+            setCode(next);
+            if (next.length === CODE_LENGTH) void logIn(next);
+          }}
+          className={`${FIELD} text-center font-bold text-[1.375rem] tracking-[0.4em]`}
+        />
+        {error ? (
+          <p role="alert" className="mt-3 text-[0.8125rem] text-destructive">
+            {error}
+          </p>
+        ) : null}
+      </div>
+    );
+  }
+
   if (sent) {
     return (
       <div role="status" className="mt-4 rounded-[14px] border border-line bg-paper p-4">
         <p className="font-extrabold font-head text-[0.9375rem] text-ink">Request sent</p>
         <p className="mt-1.5 text-[0.875rem] text-ink2 leading-[1.5]">
-          {phone ? (
+          {number ? (
             <>
               We don’t text you when you’re invited, so check back in a few days: sign in with a
-              text code to <b className="text-ink">{phone}</b>. If it’s on the list, you’re in.
+              text code to <b className="text-ink">{number}</b>. If it’s on the list, you’re in.
               {email.trim() ? (
                 <>
                   {' '}
@@ -127,6 +232,26 @@ export function InviteRequestPanel({
           <p className="mt-1.5 text-[1rem] text-ink">{phone}</p>
         </>
       ) : null}
+      {askPhone && !phone ? (
+        <>
+          <label htmlFor="request-phone" className={LABEL}>
+            Mobile number
+          </label>
+          <input
+            id="request-phone"
+            type="tel"
+            inputMode="tel"
+            autoComplete="tel-national"
+            placeholder="(408) 555-0112"
+            value={typedPhone}
+            onChange={(e) => {
+              setTypedPhone(formatPhoneInput(e.target.value));
+            }}
+            className={FIELD}
+          />
+          <p className="mt-1.5 text-[0.78125rem] text-grey">A number, an email, or both.</p>
+        </>
+      ) : null}
       <label htmlFor="request-email" className={LABEL}>
         {phone ? (
           <>
@@ -164,8 +289,8 @@ export function InviteRequestPanel({
         className={FIELD}
       />
       <p className="mt-2 text-[0.78125rem] text-grey leading-[1.45]">
-        The SCI Club sees your name, {phone ? 'number, email' : 'email'} and answer, only to decide
-        whether to invite you.
+        The SCI Club sees your name, {phone || askPhone ? 'number, email' : 'email'} and answer,
+        only to decide whether to invite you.
       </p>
       {error ? (
         <p role="alert" className="mt-3 text-[0.8125rem] text-destructive">

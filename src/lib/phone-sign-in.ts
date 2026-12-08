@@ -117,6 +117,32 @@ export async function sendSignInCode(phone: string, door: 'signin' | 'join'): Pr
 }
 
 /**
+ * Request an invite, for a number that already signs in to an account (the
+ * owner, 2026-12-07: "Just let them log in with the code sent to them"):
+ * texts the code and answers `member: true`; `member: false` for a number no
+ * account uses, and nothing is texted.
+ */
+export async function sendCodeIfMember(
+  phone: string,
+): Promise<{ ok: true; member: boolean } | { ok: false; error: string }> {
+  const e164 = toE164(phone);
+  if (e164 === null) return { ok: false, error: 'Enter a 10-digit US mobile number.' };
+  const { error } = await getSupabase().auth.signInWithOtp({
+    phone: plus(e164),
+    options: { channel: 'sms', shouldCreateUser: false },
+  });
+  if (!error) {
+    claiming = null;
+    return { ok: true, member: true };
+  }
+  if (error.code === 'otp_disabled' || /signups not allowed/i.test(error.message)) {
+    return { ok: true, member: false };
+  }
+  const failed = sendFailure(error, 'The code was not sent. Try again in a minute.');
+  return { ok: false, error: failed.ok ? '' : failed.error };
+}
+
+/**
  * The number Welcome back texted through claim-number: no account signs in
  * with it yet, but a member may have given it on their profile before numbers
  * could sign in (20261204010000). Its code goes back there, not to Auth.
