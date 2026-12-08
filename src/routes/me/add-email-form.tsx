@@ -20,15 +20,14 @@ import {
  * form. `googleAddress` adds the one-tap choice for an account that already
  * has Google linked: linking Google does not fill in the account's email, and
  * typing an address that is already in front of them is a chance to mistype it.
- * Either way the address is not theirs until the emailed code is typed
- * (or its link opened).
+ * Either way the address is not theirs until its link is opened.
  */
 export function AddEmailForm({
   googleAddress,
   onSent,
 }: {
   googleAddress: string | null;
-  /** The code has gone; the caller reads the account again. */
+  /** The link has gone; the caller reads the account again. */
   onSent: () => void;
 }) {
   const announce = useAnnounce();
@@ -64,7 +63,7 @@ export function AddEmailForm({
             type="button"
             disabled={busy}
             onClick={() => {
-              void run(() => changeEmail(googleAddress), `We emailed a code to ${googleAddress}.`);
+              void run(() => changeEmail(googleAddress), `We sent a link to ${googleAddress}.`);
             }}
             className={PRIMARY_BUTTON}
           >
@@ -79,7 +78,7 @@ export function AddEmailForm({
         onSubmit={(event) => {
           event.preventDefault();
           if (busy || !ready) return;
-          void run(() => changeEmail(email), `We emailed a code to ${email.trim()}.`);
+          void run(() => changeEmail(email), `We sent a link to ${email.trim()}.`);
         }}
       >
         <label htmlFor={emailId} className={FIELD_LABEL}>
@@ -96,7 +95,7 @@ export function AddEmailForm({
           }}
           className={FIELD}
         />
-        <p className="mt-1 text-[0.78125rem] text-grey">We email you a code to confirm it.</p>
+        <p className="mt-1 text-[0.78125rem] text-grey">We email a link to confirm it.</p>
         <button
           type="submit"
           disabled={busy || !ready}
