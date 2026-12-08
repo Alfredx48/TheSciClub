@@ -10,18 +10,28 @@ import { safeHref } from '@/routes/events/rich-text';
  * nothing for an event with none, and nothing until they are read. Who may
  * open the file itself is for the file's owner to say, where it is kept.
  */
-export function EventFiles({ eventId }: { eventId: string }) {
-  const [files, setFiles] = useState<EventAttachment[]>([]);
+export function EventFiles({
+  eventId,
+  attachments,
+}: {
+  eventId: string;
+  /** Already read with the single-event query; undefined falls back to reading alone. */
+  attachments?: readonly EventAttachment[] | undefined;
+}) {
+  const [fetched, setFetched] = useState<EventAttachment[]>([]);
   useEffect(() => {
+    if (attachments !== undefined) return;
     let live = true;
-    setFiles([]);
+    setFetched([]);
     void fetchEventAttachments(eventId).then((found) => {
-      if (live) setFiles(found);
+      if (live) setFetched(found);
     });
     return () => {
       live = false;
     };
-  }, [eventId]);
+  }, [eventId, attachments]);
+
+  const files = attachments ?? fetched;
 
   const links = files.flatMap((file) => {
     const href = safeHref(file.url);
