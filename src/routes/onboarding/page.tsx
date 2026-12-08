@@ -201,6 +201,8 @@ export default function OnboardingPage() {
   const [emailCodeFor, setEmailCodeFor] = useState<'join' | 'signin'>('join');
   // Welcome back by password, for members who have one (the owner, 2026-12-08).
   const [usePassword, setUsePassword] = useState(false);
+  // Google, Apple, a passkey and the password, folded under More ways.
+  const [moreOpen, setMoreOpen] = useState(false);
   // The last screen of joining by email with a code: the address to confirm.
   const [proveAddress, setProveAddress] = useState<string | null>(null);
   const [blockedEmail, setBlockedEmail] = useState<string | null>(null);
@@ -259,7 +261,7 @@ export default function OnboardingPage() {
   }, [heldCode]);
   // "?by=text" asks for the text code first: the link in the text an
   // administrator sends somebody whose number they put on the list.
-  const [textCodeAsked, setTextCodeAsked] = useState(() => params.get('by') === 'text');
+  const [textCodeAsked] = useState(() => params.get('by') === 'text');
   // Only what the doors say; the database decides who gets in.
   const joiningOpen = useJoiningIsOpen();
   // An invitation opens on the Welcome screen, which says who it is from (the
@@ -280,6 +282,12 @@ export default function OnboardingPage() {
           ? 'signin'
           : 'welcome',
   );
+  // Shut again on every screen: Join and Welcome back each start folded.
+  const [moreOn, setMoreOn] = useState(step);
+  if (moreOn !== step) {
+    setMoreOn(step);
+    setMoreOpen(false);
+  }
   // The number box on top, or the email. Join: the number for everybody but
   // somebody invited by email, whose address is filled in (the owner,
   // 2026-12-06: "Only when invited by email do we show the email up top,
@@ -1452,7 +1460,6 @@ export default function OnboardingPage() {
   const showPrimary =
     step !== 'check-email' &&
     step !== 'check-phone' &&
-    !(step === 'join' && !othersOpen) &&
     !(step === 'forgot' && forgotSent) &&
     !(step === 'checking' && !error);
 
@@ -1489,6 +1496,37 @@ export default function OnboardingPage() {
             <PrimaryButton disabled={!ready || working}>
               {working ? <Loader2 className="h-4 w-4 animate-spin" /> : primaryLabel}
             </PrimaryButton>
+          ) : null}
+          {/* Back from the password (under More ways, right under Sign in, the owner, 2026-12-08). */}
+          {step === 'signin' && usePassword ? (
+            <LinkButton
+              onClick={() => {
+                set({ password: '' });
+                setUsePassword(false);
+                setError(null);
+              }}
+            >
+              Email me a code instead
+            </LinkButton>
+          ) : null}
+          {step === 'signin' || step === 'join' ? (
+            <OtherWaysIn
+              mode={step}
+              ways={ways}
+              open={moreOpen}
+              onToggle={() => {
+                setMoreOpen((open) => !open);
+              }}
+              onPassword={
+                step === 'signin' && !usePassword
+                  ? () => {
+                      setUsePassword(true);
+                      setMoreOpen(false);
+                      setError(null);
+                    }
+                  : null
+              }
+            />
           ) : null}
           {/* Once the birthday is in, everything left is optional — the
               schema says so — so the rest of the wizard is answerable later
@@ -1571,32 +1609,7 @@ export default function OnboardingPage() {
               {step === 'photo' ? 'Skip for now' : 'Finish later — enter the club'}
             </LinkButton>
           ) : null}
-          {/* The password, for members who have one (the owner, 2026-12-08),
-              under the email's button with the other "instead"s. */}
-          {step === 'signin' ? (
-            <LinkButton
-              onClick={() => {
-                set({ password: '' });
-                setUsePassword((on) => !on);
-                setError(null);
-              }}
-            >
-              {usePassword ? 'Email me a code instead' : 'Use my password instead'}
-            </LinkButton>
-          ) : null}
           {/* The text code, for those who do not get it first. */}
-          {/* Welcome back has the number box always (the owner, 2026-12-08). */}
-          {step === 'join' && phoneSignInEnabled() && !phoneFirst ? (
-            <LinkButton
-              onClick={() => {
-                setTextCodeAsked(true);
-                setEmailOpen(false);
-                setError(null);
-              }}
-            >
-              Join with a text code instead
-            </LinkButton>
-          ) : null}
           {/* Landing on the wrong door should not mean starting over. With
               nothing to join with, Welcome back offers the request instead. */}
           {step === 'signin' && !mayJoin ? (
@@ -1618,7 +1631,6 @@ export default function OnboardingPage() {
               {step === 'signin' ? 'New here? Join the club' : 'Already a member? Sign in'}
             </LinkButton>
           ) : null}
-          {step === 'signin' ? <OtherWaysIn ways={ways} /> : null}
           {step === 'forgot' && forgotSent ? (
             <LinkButton
               onClick={() => {

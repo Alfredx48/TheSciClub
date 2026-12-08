@@ -535,6 +535,15 @@ async function signInByCode(email: string, code = '123456') {
   await userEvent.type(await screen.findByLabelText('Code from the email'), code);
 }
 
+/**
+ * Opens More ways, where Google, Apple, a passkey and, on Welcome back, the
+ * password wait (the owner, 2026-12-08). Left alone if it is already open.
+ */
+async function openMoreWays() {
+  const more = screen.getByRole('button', { name: /More ways to (sign in|join)/ });
+  if (more.getAttribute('aria-expanded') !== 'true') await userEvent.click(more);
+}
+
 beforeEach(() => {
   window.localStorage.clear();
   // Most of this file is about the email box, which then starts open.
@@ -674,8 +683,10 @@ describe('while anybody can join', () => {
       expect(screen.queryByText(/No invite yet\?/)).toBeNull();
     });
     await userEvent.click(screen.getByRole('button', { name: 'Join the club' }));
+    // "Join with any email" (the owner, 2026-12-08): Google and Apple wait
+    // under More ways now.
     expect(
-      screen.getByText('Anybody can join right now. Join with any email or account.'),
+      screen.getByText('Anybody can join right now. Join with any email.'),
     ).toBeInTheDocument();
     expect(screen.queryByText(/Joining is by invitation/)).toBeNull();
   });
@@ -695,7 +706,9 @@ describe("an administrator's QR code", () => {
     calls.qrDetails = { ...ALFRED, joining_open: true, contact_email: null };
     renderJoin('/join?from=abc123');
     expect(await screen.findByText('You got an invite from Alfred.')).toBeInTheDocument();
-    expect(screen.getByText(/Join with any email or account/)).toBeInTheDocument();
+    // "Join with any email", no "or account" (the owner, 2026-12-08).
+    expect(screen.getByText(/Join with any email\./)).toBeInTheDocument();
+    expect(screen.queryByText(/or account/)).toBeNull();
     expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
     expect(window.localStorage.getItem('sciclub.qrCode')).toBe('abc123');
   });
@@ -728,9 +741,11 @@ describe("an administrator's QR code", () => {
     expect(screen.queryByText(/Ask Sam for an invite/)).toBeNull();
   });
 
-  // The owner, 2026-12-06: "Only when invited by email do we show the email up
-  // top, pre-filled"; on Join, everybody else gets the number box on top.
-  it('puts the number first on Join for everybody but an emailed invitation', async () => {
+  // The owner, 2026-12-08: Join mirrors Welcome back, the number box, then
+  // "or", then the email box, always there, for everybody. No "Join with
+  // email" button, no "Join with a text code instead" link, and the email box
+  // takes no focus with the number above it.
+  it('shows the number and then the email on Join, for everybody', async () => {
     vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
     calls.qrDetails = {
       inviter_name: 'Sam',
@@ -741,33 +756,36 @@ describe("an administrator's QR code", () => {
       admits: true,
     };
     const first = renderJoin('/join?from=abc123');
-    expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Email')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Join with email' })).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    );
+    const number = await screen.findByLabelText('Mobile number');
+    const email = screen.getByLabelText('Email');
+    expect(number.compareDocumentPosition(email) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.getByText('or')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Text me a code' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
+    expect(email).not.toHaveFocus();
+    expect(screen.queryByRole('button', { name: 'Join with email' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Join with a text code instead' })).toBeNull();
+    // No small print under Text me a code (the owner, 2026-12-08).
+    expect(screen.queryByText(/US numbers only/)).toBeNull();
     first.unmount();
 
-    // A code that does not let them in: the number first all the same.
+    // A code that does not let them in: both boxes all the same.
     window.localStorage.clear();
     calls.qrDetails = { ...ALFRED, joining_open: false, contact_email: 'alfred@example.com' };
     const second = renderJoin('/join?from=abc123');
     expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Email')).toBeNull();
+    expect(screen.getByLabelText('Email')).toBeInTheDocument();
     second.unmount();
 
-    // Invited by email: the email first, filled in, the text code behind a button.
+    // Invited by email: the email filled in, under the number.
     window.localStorage.clear();
     calls.qrDetails = null;
     calls.inviteAddress = 'sam@example.com';
     const third = renderJoin('/join?invite=tok-123');
     await userEvent.click(await screen.findByRole('button', { name: 'Join the club' }));
     expect(await screen.findByLabelText('Email')).toHaveValue('sam@example.com');
-    expect(screen.queryByLabelText('Mobile number')).toBeNull();
-    expect(
-      screen.getByRole('button', { name: 'Join with a text code instead' }),
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText('Mobile number')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Join with a text code instead' })).toBeNull();
     third.unmount();
 
     // The link in an administrator's text to a number they put on the list.
@@ -775,7 +793,15 @@ describe("an administrator's QR code", () => {
     renderJoin('/join?by=text');
     await userEvent.click(await screen.findByRole('button', { name: 'Join the club' }));
     expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
-    expect(screen.queryByLabelText('Email')).toBeNull();
+    expect(screen.getByLabelText('Email')).toBeInTheDocument();
+  });
+
+  it('says phone number or email under Join the club when the number box is on', async () => {
+    vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+    calls.qrDetails = { ...ALFRED, joining_open: true, contact_email: null };
+    renderJoin('/join?from=abc123');
+    expect(await screen.findByText('You got an invite from Alfred.')).toBeInTheDocument();
+    expect(screen.getByText(/Join with your phone number or an email\./)).toBeInTheDocument();
   });
 
   // The owner, 2026-12-07: "If there is no invite, we should change the text
@@ -1660,11 +1686,18 @@ describe('signing in with email', () => {
 });
 
 describe('Google, Apple and passkeys', () => {
-  it('offers Google on both doors', async () => {
+  it('offers Google on both doors, under More ways', async () => {
     renderJoin('/join', { door: 'join' });
     await screen.findByRole('heading', { name: 'Join the club' });
+    // Folded away until asked for (the owner, 2026-12-08).
+    const more = screen.getByRole('button', { name: 'More ways to join' });
+    expect(more).toHaveAttribute('aria-expanded', 'false');
+    expect(screen.queryByRole('button', { name: 'Continue with Google' })).toBeNull();
+    await userEvent.click(more);
+    expect(more).toHaveAttribute('aria-expanded', 'true');
     expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
+    await openMoreWays();
     await userEvent.click(screen.getByRole('button', { name: 'Sign in with Google' }));
     expect(calls.order).toEqual(['signInWithOAuth:google']);
   });
@@ -1683,6 +1716,7 @@ describe('Google, Apple and passkeys', () => {
   it('says what to do when Google comes back without signing anybody in', async () => {
     renderJoin('/join?google=signin');
     expect(await screen.findByRole('alert')).toHaveTextContent('Google did not sign you in.');
+    await openMoreWays();
     expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeInTheDocument();
   });
 
@@ -1698,8 +1732,11 @@ describe('Google, Apple and passkeys', () => {
     calls.widget = 'ready';
     renderJoin('/join?invite=tok-123');
     await userEvent.click(screen.getByRole('button', { name: 'I already have an account' }));
+    // Google's button, and so its box, waits under More ways (the owner, 2026-12-08).
+    await openMoreWays();
     expect(calls.promptAsked).toBe(true);
     await userEvent.click(screen.getByRole('button', { name: 'New here? Join the club' }));
+    await openMoreWays();
     expect(calls.promptAsked).toBe(false);
   });
 
@@ -1707,6 +1744,7 @@ describe('Google, Apple and passkeys', () => {
     calls.widget = 'ready';
     renderJoin();
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+    await openMoreWays();
     calls.onToken?.('id-token', 'raw-nonce');
     await waitFor(() => {
       expect(calls.order).toEqual(['signInWithIdToken:google:id-token:raw-nonce']);
@@ -1725,6 +1763,7 @@ describe('Google, Apple and passkeys', () => {
     try {
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       expect(
         screen.getByText('Opens Chrome or Safari, where your Google accounts are.'),
       ).toBeVisible();
@@ -1743,6 +1782,7 @@ describe('Google, Apple and passkeys', () => {
     calls.widget = 'ready';
     renderJoin();
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+    await openMoreWays();
     calls.onToken?.('id-token', 'raw-nonce');
     expect(await screen.findByRole('alert')).toHaveTextContent('Google did not sign you in');
   });
@@ -1758,6 +1798,7 @@ describe('Google, Apple and passkeys', () => {
       vi.stubEnv('VITE_APPLE_SIGN_IN', '1');
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with Apple' }));
       expect(calls.order).toEqual(['signInWithOAuth:apple']);
     });
@@ -1769,6 +1810,7 @@ describe('Google, Apple and passkeys', () => {
       vi.stubEnv('VITE_APPLE_SIGN_IN', '1');
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       const apple = screen.getByRole('button', { name: 'Sign in with Apple' });
       expect(apple.querySelector('.opening-spinner')).toBeNull();
       await userEvent.click(apple);
@@ -1810,6 +1852,7 @@ describe('Google, Apple and passkeys', () => {
       try {
         renderJoin();
         await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+        await openMoreWays();
         const apple = screen.getByRole('button', { name: 'Sign in with Apple' });
         const google = screen.getByRole('button', { name: 'Sign in with Google' });
         expect(
@@ -1828,18 +1871,25 @@ describe('Google, Apple and passkeys', () => {
       }
     });
 
-    it('on Android, Google and then Apple, and the email behind a button', async () => {
+    // The email box is always there on Join now, and Google and Apple under
+    // More ways (the owner, 2026-12-08).
+    it('on Android, Google and then Apple, under More ways, below the email', async () => {
       const agent = onDevice(ANDROID);
       try {
         renderJoin('/join', { door: 'join' });
         await screen.findByRole('heading', { name: 'Join the club' });
+        await openMoreWays();
         const google = screen.getByRole('button', { name: 'Continue with Google' });
         const apple = screen.getByRole('button', { name: 'Continue with Apple' });
         expect(
           google.compareDocumentPosition(apple) & Node.DOCUMENT_POSITION_FOLLOWING,
         ).toBeTruthy();
         expect(screen.queryByRole('button', { name: /Other ways/ })).toBeNull();
-        expect(screen.getByRole('button', { name: 'Join with email' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Join with email' })).toBeNull();
+        expect(
+          screen.getByLabelText('Email').compareDocumentPosition(google) &
+            Node.DOCUMENT_POSITION_FOLLOWING,
+        ).toBeTruthy();
         await userEvent.click(apple);
         expect(calls.order).toEqual(['signInWithOAuth:apple']);
       } finally {
@@ -1853,6 +1903,7 @@ describe('Google, Apple and passkeys', () => {
       try {
         renderJoin();
         await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+        await openMoreWays();
         expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       } finally {
@@ -1864,6 +1915,7 @@ describe('Google, Apple and passkeys', () => {
       vi.stubEnv('VITE_APPLE_SIGN_IN', '1');
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Other ways/ })).toBeNull();
@@ -1875,6 +1927,7 @@ describe('Google, Apple and passkeys', () => {
       try {
         renderJoin();
         await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+        await openMoreWays();
         expect(screen.getByRole('button', { name: 'Sign in with Google' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: 'Sign in with Apple' })).toBeNull();
         expect(screen.getByLabelText('Email')).toBeInTheDocument();
@@ -1908,11 +1961,14 @@ describe('Google, Apple and passkeys', () => {
       onAnIphone(true);
       renderJoin('/join', { door: 'join' });
       await screen.findByRole('heading', { name: 'Join the club' });
+      // The email box at once, and the two under More ways (the owner, 2026-12-08).
+      expect(screen.getByLabelText('Email')).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: 'Join with email' })).toBeNull();
+      await openMoreWays();
       expect(screen.getByRole('button', { name: 'Continue with Apple' })).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Continue with Google' })).toBeInTheDocument();
-      await userEvent.click(screen.getByRole('button', { name: 'Join with email' }));
-      expect(screen.getByText('or join with your email')).toBeInTheDocument();
       await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
+      await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(
         screen.getByText('Sign in with a code to your email or number, or the way you joined.'),
@@ -1925,6 +1981,7 @@ describe('Google, Apple and passkeys', () => {
       onAnIphone(false);
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Google|Other ways/ })).toBeNull();
       expect(
@@ -1937,6 +1994,7 @@ describe('Google, Apple and passkeys', () => {
       nativeSheets.answer = { ok: true, name: 'Dana Ruiz' };
       renderJoin('/join', { door: 'join' });
       await screen.findByRole('heading', { name: 'Join the club' });
+      await openMoreWays();
       await userEvent.click(screen.getByRole('button', { name: 'Continue with Apple' }));
       expect(await screen.findByPlaceholderText('ex. Ajay Shenoy')).toHaveValue('Dana Ruiz');
       expect(calls.order).toEqual(['native:apple', 'my_invite_status']);
@@ -1947,6 +2005,7 @@ describe('Google, Apple and passkeys', () => {
       calls.invited = false;
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with Google' }));
       await waitFor(() => {
         expect(calls.order).toEqual(['native:google', 'my_invite_status']);
@@ -1958,6 +2017,7 @@ describe('Google, Apple and passkeys', () => {
       nativeSheets.answer = { ok: false, error: null };
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with Apple' }));
       await waitFor(() => {
         expect(calls.order).toEqual(['native:apple']);
@@ -1979,6 +2039,8 @@ describe('Google, Apple and passkeys', () => {
       renderJoin('/join', { door: 'join' });
       await screen.findByRole('heading', { name: 'Join the club' });
       expect(screen.queryByRole('button', { name: /Google|Apple/ })).toBeNull();
+      // Nothing to fold away on Join, so no More ways (the owner, 2026-12-08).
+      expect(screen.queryByRole('button', { name: /More ways/ })).toBeNull();
       expect(screen.queryByText('or join with your email')).toBeNull();
       expect(screen.getByLabelText('Email')).toBeInTheDocument();
       await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
@@ -2000,6 +2062,7 @@ describe('Google, Apple and passkeys', () => {
       window.localStorage.setItem('club:passkey-here', '1');
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       expect(screen.queryByRole('button', { name: /passkey/i })).toBeNull();
     });
 
@@ -2008,6 +2071,7 @@ describe('Google, Apple and passkeys', () => {
       window.localStorage.setItem('club:passkey-here', '1');
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       expect(screen.queryByRole('button', { name: /passkey/i })).toBeNull();
     });
 
@@ -2019,6 +2083,7 @@ describe('Google, Apple and passkeys', () => {
       });
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       expect(screen.queryByRole('button', { name: /passkey/i })).toBeNull();
     });
 
@@ -2031,6 +2096,7 @@ describe('Google, Apple and passkeys', () => {
       });
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
       expect(calls.order).toEqual(['signInWithPasskey']);
     });
@@ -2056,6 +2122,7 @@ describe('Google, Apple and passkeys', () => {
       });
       const first = renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       await waitFor(() => {
         expect(asked).toHaveLength(1);
       });
@@ -2072,6 +2139,7 @@ describe('Google, Apple and passkeys', () => {
       vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
       const second = renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       expect(await screen.findByLabelText('Email')).toBeInTheDocument();
       expect(screen.getByPlaceholderText('you@example.com')).toBeInTheDocument();
       expect(screen.getByPlaceholderText('(408) 555-0112')).toBeInTheDocument();
@@ -2102,6 +2170,7 @@ describe('Google, Apple and passkeys', () => {
       calls.passkeyError = { message: 'too many requests' };
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       expect(await screen.findByRole('button', { name: 'Sign in with a passkey' })).toBeVisible();
       expect(calls.order).toEqual(['startAuthentication']);
       expect(screen.queryByRole('alert')).toBeNull();
@@ -2117,6 +2186,7 @@ describe('Google, Apple and passkeys', () => {
       calls.passkeyError = { name: 'NotAllowedError', message: 'cancelled' };
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      await openMoreWays();
       await userEvent.click(screen.getByRole('button', { name: 'Sign in with a passkey' }));
       await waitFor(() => {
         expect(calls.order).toEqual(['signInWithPasskey']);
@@ -2127,7 +2197,8 @@ describe('Google, Apple and passkeys', () => {
 });
 
 // Welcome back: the email box first, always, with Google and Apple under it,
-// below the fold (the owner, 2026-12-08). Join keeps it behind its button.
+// below the fold (the owner, 2026-12-08). Join now shows it at once too, and
+// both fold Google and Apple under More ways (the owner, 2026-12-08).
 describe('the email box on Welcome back', () => {
   beforeEach(() => {
     window.localStorage.removeItem('club:way-in');
@@ -2144,6 +2215,7 @@ describe('the email box on Welcome back', () => {
     expect(email).toHaveFocus();
     expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Sign in with email' })).toBeNull();
+    await openMoreWays();
     const google = screen.getByRole('button', { name: 'Sign in with Google' });
     expect(email.compareDocumentPosition(google) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
@@ -2154,13 +2226,16 @@ describe('the email box on Welcome back', () => {
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
   });
 
-  it('waits on the join door', async () => {
+  it('is open at once on the join door too, above Google, and takes the focus', async () => {
     renderJoin('/join', { door: 'join' });
     await screen.findByRole('heading', { name: 'Join the club' });
-    expect(screen.queryByLabelText('Email')).toBeNull();
-    expect(screen.queryByRole('button', { name: 'Continue' })).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: 'Join with email' }));
+    const email = screen.getByLabelText('Email');
+    expect(email).toHaveFocus();
     expect(screen.getByRole('button', { name: 'Continue' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Join with email' })).toBeNull();
+    await openMoreWays();
+    const google = screen.getByRole('button', { name: 'Continue with Google' });
+    expect(email.compareDocumentPosition(google) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('offers a saved passkey in the box straight away', async () => {
@@ -2191,11 +2266,20 @@ describe('signing in with a password', () => {
     window.localStorage.removeItem('club:way-in');
   });
 
-  it('is a tap away, and signs in with it', async () => {
+  // Under More ways now, with Google and Apple (the owner, 2026-12-08).
+  it('is under More ways, and signs in with it', async () => {
     renderJoin();
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
     expect(screen.queryByLabelText('Password')).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: 'Use my password instead' }));
+    expect(screen.queryByRole('button', { name: 'Sign in with a password' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Use my password instead' })).toBeNull();
+    await openMoreWays();
+    await userEvent.click(screen.getByRole('button', { name: 'Sign in with a password' }));
+    // Choosing it folds More ways away again.
+    expect(screen.getByRole('button', { name: 'More ways to sign in' })).toHaveAttribute(
+      'aria-expanded',
+      'false',
+    );
     await userEvent.type(screen.getByLabelText('Email'), 'dana@example.com');
     const signIn = screen.getByRole('button', { name: 'Sign in' });
     expect(signIn).toBeDisabled();
@@ -2209,11 +2293,17 @@ describe('signing in with a password', () => {
   it('keeps Forgot password, and goes back to a code', async () => {
     renderJoin();
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Use my password instead' }));
+    await openMoreWays();
+    await userEvent.click(screen.getByRole('button', { name: 'Sign in with a password' }));
     expect(screen.getByRole('button', { name: 'Forgot password?' })).toBeInTheDocument();
+    // The password is the way shown, so More ways no longer offers it.
+    await openMoreWays();
+    expect(screen.queryByRole('button', { name: 'Sign in with a password' })).toBeNull();
     await userEvent.click(screen.getByRole('button', { name: 'Email me a code instead' }));
     expect(screen.queryByLabelText('Password')).toBeNull();
     expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
+    await openMoreWays();
+    expect(screen.getByRole('button', { name: 'Sign in with a password' })).toBeInTheDocument();
   });
 });
 
@@ -2414,22 +2504,14 @@ describe('the phone for events', () => {
 // No screen of their own and no box to tick (the owner, 2026-10-15). The join
 // form says signing up is agreeing, with both documents linked (2026-10-25).
 describe('agreeing to the terms', () => {
-  it('says so on the join form, with both documents a tap away, and no box to tick', async () => {
+  // Not on Join either (the owner, 2026-12-08): Before you join asks
+  // everybody who has not agreed, as on Welcome back.
+  it('is not on the join form, and there is no box to tick', async () => {
     await openInvite();
     expect(screen.getByRole('heading', { name: 'Join the club' })).toBeInTheDocument();
-    expect(screen.getByText(/By signing up, you agree to our/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Terms of Service/ })).toHaveAttribute(
-      'href',
-      '/terms',
-    );
-    expect(screen.getByRole('link', { name: /Privacy Policy/ })).toHaveAttribute(
-      'href',
-      '/privacy',
-    );
-    expect(screen.getByRole('link', { name: /Terms of Service/ })).toHaveAttribute(
-      'target',
-      '_blank',
-    );
+    expect(screen.queryByText(/By signing up, you agree to our/)).toBeNull();
+    expect(screen.queryByRole('link', { name: /Terms of Service/ })).toBeNull();
+    expect(screen.queryByRole('link', { name: /Privacy Policy/ })).toBeNull();
     expect(screen.queryByRole('checkbox')).toBeNull();
     expect(screen.queryByText(/Text me/)).toBeNull();
   });
