@@ -15,6 +15,7 @@ import {
   resendConfirmation,
   sendEmailSignInCode,
   sendPasswordReset,
+  signInWithEmail,
   signUpWithEmail,
   verifySignUpCode,
 } from '@/lib/auth-email';
@@ -112,6 +113,7 @@ import {
   emailWaits,
   ForgotStep,
   JoinStep,
+  OtherWaysIn,
   PasskeyOffer,
   SignInStep,
 } from '@/routes/onboarding/sign-in-steps';
@@ -197,6 +199,8 @@ export default function OnboardingPage() {
   // "Check your email" serves joining and signing in by a code (the owner,
   // 2026-12-07: codes for email and phone, no passwords).
   const [emailCodeFor, setEmailCodeFor] = useState<'join' | 'signin'>('join');
+  // Welcome back by password, for members who have one (the owner, 2026-12-08).
+  const [usePassword, setUsePassword] = useState(false);
   // The last screen of joining by email with a code: the address to confirm.
   const [proveAddress, setProveAddress] = useState<string | null>(null);
   const [blockedEmail, setBlockedEmail] = useState<string | null>(null);
@@ -748,7 +752,8 @@ export default function OnboardingPage() {
   // owner, 2026-11-30).
   const [passkeyAutofillOn, setPasskeyAutofillOn] = useState(false);
   useEffect(() => {
-    if (step !== 'signin' || !emailOpen || phoneFirst) return;
+    // The box is always there on Welcome back unless the number is on top.
+    if (step !== 'signin' || phoneFirst) return;
     const controller = new AbortController();
     const gone = () => controller.signal.aborted;
     void passkeyAutofillAvailable().then(async (available) => {
@@ -764,7 +769,7 @@ export default function OnboardingPage() {
       controller.abort();
       setPasskeyAutofillOn(false);
     };
-  }, [step, emailOpen, phoneFirst]);
+  }, [step, phoneFirst]);
 
   async function continueWithPasskey() {
     setBusy(true);
@@ -812,6 +817,33 @@ export default function OnboardingPage() {
       setEmailOpen((open) => !open);
     },
   };
+
+  /** Welcome back by password: the old way, kept for members who have one. */
+  async function submitPasswordSignIn() {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    // Signed in is announced before this resolves; held so the member
+    // check waits for the passkey question.
+    const suggest = passkeysAvailable() && !passkeyOfferSnoozed();
+    if (suggest) setPasskeyHold(true);
+    const result = await signInWithEmail(data.email, data.password);
+    setBusy(false);
+    if (result.ok) {
+      set({ password: '' });
+      if (suggest) void suggestPasskeyAfterPassword();
+      return;
+    }
+    if (suggest) setPasskeyHold(false);
+    if (result.unconfirmed) {
+      setAwaiting({ email: data.email, password: data.password });
+      rememberAwaiting(data.email);
+      setStep('check-email');
+      setNotice(result.error);
+      return;
+    }
+    setError(result.error);
+  }
 
   /** Welcome back by email: a code to it, typed on "Check your email". */
   async function submitSignIn() {
@@ -1345,7 +1377,9 @@ export default function OnboardingPage() {
 
   /** The doors take an address, not a question's answer. */
   function doorReady(): boolean {
-    if (step === 'signin' || step === 'join') return looksLikeEmail(data.email);
+    if (step === 'signin')
+      return looksLikeEmail(data.email) && (!usePassword || data.password !== '');
+    if (step === 'join') return looksLikeEmail(data.email);
     if (step === 'forgot') return looksLikeEmail(data.email);
     if (step === 'checking') return error !== null;
     return false;
@@ -1381,7 +1415,7 @@ export default function OnboardingPage() {
   /** What finishing this step does. Shared by the button and by Enter. */
   function advance() {
     if (!ready || working) return;
-    if (step === 'signin') return void submitSignIn();
+    if (step === 'signin') return void (usePassword ? submitPasswordSignIn() : submitSignIn());
     if (step === 'join') return void submitJoin();
     if (step === 'forgot') return void (forgotSent ? undefined : submitForgot());
     if (step === 'checking') {
@@ -1402,7 +1436,9 @@ export default function OnboardingPage() {
     step === 'photo'
       ? 'Enter the club'
       : step === 'signin'
-        ? 'Email me a code'
+        ? usePassword
+          ? 'Sign in'
+          : 'Email me a code'
         : step === 'join'
           ? 'Continue'
           : step === 'forgot' || (step === 'your-email' && addedEmail.trim() !== '')
@@ -1414,7 +1450,8 @@ export default function OnboardingPage() {
   const showPrimary =
     step !== 'check-email' &&
     step !== 'check-phone' &&
-    !((step === 'signin' || step === 'join') && !othersOpen) &&
+    !(step === 'join' && !othersOpen) &&
+    !(step === 'signin' && phoneFirst && !othersOpen) &&
     !(step === 'forgot' && forgotSent) &&
     !(step === 'checking' && !error);
 
@@ -1533,6 +1570,19 @@ export default function OnboardingPage() {
               {step === 'photo' ? 'Skip for now' : 'Finish later — enter the club'}
             </LinkButton>
           ) : null}
+          {/* The password, for members who have one (the owner, 2026-12-08),
+              under the email's button with the other "instead"s. */}
+          {step === 'signin' && (othersOpen || !phoneFirst) ? (
+            <LinkButton
+              onClick={() => {
+                set({ password: '' });
+                setUsePassword((on) => !on);
+                setError(null);
+              }}
+            >
+              {usePassword ? 'Email me a code instead' : 'Use my password instead'}
+            </LinkButton>
+          ) : null}
           {/* The text code, for those who do not get it first. */}
           {(step === 'signin' || step === 'join') && phoneSignInEnabled() && !phoneFirst ? (
             <LinkButton
@@ -1568,6 +1618,7 @@ export default function OnboardingPage() {
               {step === 'signin' ? 'New here? Join the club' : 'Already a member? Sign in'}
             </LinkButton>
           ) : null}
+          {step === 'signin' ? <OtherWaysIn ways={ways} /> : null}
           {step === 'forgot' && forgotSent ? (
             <LinkButton
               onClick={() => {
@@ -1588,6 +1639,13 @@ export default function OnboardingPage() {
           ways={ways}
           phoneWay={phoneWay('signin')}
           notice={notice}
+          emailWay={{
+            usePassword,
+            onForgot: () => {
+              setError(null);
+              setStep('forgot');
+            },
+          }}
         />
       ) : null}
       {step === 'forgot' ? <ForgotStep data={data} set={set} sent={forgotSent} /> : null}
