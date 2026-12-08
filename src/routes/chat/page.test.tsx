@@ -371,10 +371,11 @@ describe('the chat screen', () => {
     expect(db.subscribed).toContain('chat_rooms');
     expect(db.subscribed).toContain('chat_messages');
     expect(db.subscribed).toContain('chat_topics');
-    // Load (2026-12-03): messages in this member's conversations only, and
-    // their own rows for a conversation they are added to.
+    // Load (2026-12-03): messages in this member's conversations only. Their
+    // own membership rows are heard through the tab bar's shared listener
+    // instead of a duplicate chat_thread_members channel.
     expect(db.filters.get('chat_messages')).toBe('thread_id=in.(th1,th2)');
-    expect(db.filters.get('chat_thread_members')).toBe('member_id=eq.me');
+    expect(db.subscribed).not.toContain('chat_thread_members');
   });
 
   // Unfiltered for a member with more conversations than one narrowing holds.
