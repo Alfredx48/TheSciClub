@@ -14,6 +14,7 @@ import {
   linkApple,
   unlinkApple,
 } from '@/lib/apple-sign-in';
+import { sendPasswordReset } from '@/lib/auth-email';
 import { describeThrown } from '@/lib/describe-error';
 import { displayPhone, useOwnPhone } from '@/lib/event-phone';
 import { linkAppleNatively, nativeWaysIn } from '@/lib/native-sign-in';
@@ -90,6 +91,7 @@ export function SignInSection({
         {/* Two to a row on a desktop, so Account is not one long column. */}
         <div className="grid gap-3 lg:grid-cols-2">
           <EmailCard details={details} />
+          <PasswordCard email={details?.email ?? null} />
           <GoogleSignIn
             canUnlink={details ? waysIn(details, 'google') > 0 : false}
             onChanged={reload}
@@ -175,8 +177,56 @@ function EmailCard({ details }: { details: SignInDetails | null }) {
   );
 }
 
-/* No Password card (the owner, 2026-12-07: "We should use codes for both
-   e-mail and phone, so no need for passwords"): the email signs in by a code. */
+/* --------------------------------------------------------------- password */
+
+function PasswordCard({ email }: { email: string | null }) {
+  const announce = useAnnounce();
+  const [busy, setBusy] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  if (!email) return null;
+
+  async function send(address: string) {
+    setBusy(true);
+    setError(null);
+    try {
+      const result = await sendPasswordReset(address);
+      if (result.ok) {
+        setSent(true);
+        announce(`We sent a link to ${address}.`);
+      } else setError(result.error);
+    } catch (e: unknown) {
+      setError(describeThrown(e, 'The email was not sent. Try again in a minute.'));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <SignInCard title="Password">
+      <p className="text-[0.875rem] text-ink2 leading-[1.45]">
+        Set a new password, or add one if you sign in with Google. We email a link to {email}.
+      </p>
+      {sent ? (
+        <p role="status" className="mt-2 text-[0.875rem] text-ink leading-[1.45]">
+          Check your email for the link.
+        </p>
+      ) : null}
+      <button
+        type="button"
+        disabled={busy}
+        onClick={() => {
+          void send(email);
+        }}
+        className={CARD_BUTTON}
+      >
+        {busy ? 'One moment…' : sent ? 'Send the link again' : 'Email me a link'}
+      </button>
+      {error ? <CardError>{error}</CardError> : null}
+    </SignInCard>
+  );
+}
 
 /* ------------------------------------------------------------------ apple */
 
@@ -260,7 +310,7 @@ function AppleCard({ details, reload }: { details: SignInDetails | null; reload:
         {linked
           ? canUnlink
             ? 'You can sign in with Apple.'
-            : 'You can sign in with Apple. It is your only way in, so add an email before you unlink it.'
+            : 'You can sign in with Apple. It is your only way in, so add an email and password before you unlink it.'
           : 'Link Apple to sign in with it in one tap.'}
       </p>
       {linked ? (
@@ -351,7 +401,7 @@ function PasskeysCard() {
   return (
     <SignInCard title="Passkeys">
       <p className="text-[0.875rem] text-ink2 leading-[1.45]">
-        Sign in with Face ID, your fingerprint or a security key, with no code to wait for.
+        Sign in with Face ID, your fingerprint or a security key, with no password to type.
       </p>
       {passkeys && passkeys.length > 0 ? (
         <ul className="mt-2.5 space-y-2">

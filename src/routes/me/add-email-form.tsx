@@ -1,8 +1,10 @@
 import { useId, useState } from 'react';
-import { changeEmail } from '@/lib/account-email';
+import { PasswordReveal } from '@/components/password-reveal';
+import { addEmailAndPassword, changeEmail } from '@/lib/account-email';
 import { useAnnounce } from '@/lib/announce';
-import { looksLikeEmail } from '@/lib/auth-email';
+import { looksLikeEmail, MIN_PASSWORD } from '@/lib/auth-email';
 import { describeThrown } from '@/lib/describe-error';
+import { cn } from '@/lib/utils';
 import {
   CARD_BUTTON,
   CardError,
@@ -12,9 +14,7 @@ import {
 } from '@/routes/me/sign-in-card';
 
 /**
- * An address for an account that has none confirmed. No password with it
- * (the owner, 2026-12-07: "We should use codes for both e-mail and phone, so
- * no need for passwords"): it signs in by a code emailed there.
+ * An address (and a password) for an account that has none confirmed.
  *
  * Used by the banner at the top of Me and by the email card, so there is one
  * form. `googleAddress` adds the one-tap choice for an account that already
@@ -32,12 +32,18 @@ export function AddEmailForm({
 }) {
   const announce = useAnnounce();
   const emailId = useId();
+  const passwordId = useId();
+  const againId = useId();
   const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [again, setAgain] = useState('');
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const emailOk = looksLikeEmail(email);
-  const ready = emailOk;
+  const passwordOk = password.length >= MIN_PASSWORD;
+  const mismatch = again !== '' && password !== again;
+  const ready = emailOk && passwordOk && password === again;
 
   async function run(work: () => ReturnType<typeof changeEmail>, sentence: string) {
     setBusy(true);
@@ -70,7 +76,7 @@ export function AddEmailForm({
             {busy ? 'One moment…' : `Use my Google address (${googleAddress})`}
           </button>
           <p className="mt-3 text-[0.8125rem] text-ink2 leading-[1.45]">
-            Or use a different address:
+            Or use a different address, with a password:
           </p>
         </>
       ) : null}
@@ -78,7 +84,10 @@ export function AddEmailForm({
         onSubmit={(event) => {
           event.preventDefault();
           if (busy || !ready) return;
-          void run(() => changeEmail(email), `We sent a link to ${email.trim()}.`);
+          void run(
+            () => addEmailAndPassword(email, password),
+            `We sent a link to ${email.trim()}.`,
+          );
         }}
       >
         <label htmlFor={emailId} className={FIELD_LABEL}>
@@ -95,9 +104,49 @@ export function AddEmailForm({
           }}
           className={FIELD}
         />
-        <p className="mt-1 text-[0.78125rem] text-grey">
-          We email a link to confirm it.
+        <label htmlFor={passwordId} className={FIELD_LABEL}>
+          Password
+        </label>
+        <PasswordReveal what="password" className="mt-1.5">
+          {(input) => (
+            <input
+              {...input}
+              id={passwordId}
+              autoComplete="new-password"
+              value={password}
+              aria-describedby={`${passwordId}-hint`}
+              onChange={(event) => {
+                setPassword(event.target.value);
+              }}
+              className={cn(FIELD, input.className)}
+            />
+          )}
+        </PasswordReveal>
+        <p id={`${passwordId}-hint`} className="mt-1 text-[0.78125rem] text-grey">
+          At least {MIN_PASSWORD} characters.
         </p>
+        <label htmlFor={againId} className={FIELD_LABEL}>
+          Type it again
+        </label>
+        <PasswordReveal what="the password typed again" className="mt-1.5">
+          {(input) => (
+            <input
+              {...input}
+              id={againId}
+              autoComplete="new-password"
+              value={again}
+              onChange={(event) => {
+                setAgain(event.target.value);
+              }}
+              className={cn(FIELD, input.className)}
+            />
+          )}
+        </PasswordReveal>
+        {mismatch ? (
+          <p role="alert" className="mt-2 text-[0.8125rem] text-destructive leading-[1.45]">
+            The two passwords do not match.
+          </p>
+        ) : null}
         <button
           type="submit"
           disabled={busy || !ready}

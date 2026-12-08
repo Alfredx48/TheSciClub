@@ -81,8 +81,8 @@ export function AddEmailBanner({ state, reload }: { state: SignInState; reload: 
         ) : (
           <>
             <p className="mt-1.5 mb-3 text-[0.875rem] leading-[1.5]">
-              Add an email, and you can sign in with a code sent to it. Your account and everything
-              on it stay as they are.
+              The club no longer sends codes by text message. Add an email, and a password, and you
+              will sign in with those. Your account and everything on it stay as they are.
             </p>
             <AddEmailForm
               googleAddress={googleAddress}

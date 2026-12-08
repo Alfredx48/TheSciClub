@@ -212,13 +212,18 @@ describe('Email', () => {
   });
 });
 
-// No Password card (the owner, 2026-12-07): the email signs in by a code.
 describe('Password', () => {
-  it('is gone: nothing offers to set or reset one', () => {
+  it('emails a link to the current address and never asks for the old password', async () => {
     renderSection();
-    expect(screen.queryByRole('button', { name: 'Email me a link' })).not.toBeInTheDocument();
-    expect(screen.queryByText(/Set a new password/)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
+    expect(state.calls).toEqual(['reset:dana@example.com']);
+    expect(await screen.findByText('Check your email for the link.')).toBeInTheDocument();
     expect(screen.queryByLabelText(/password/i)).not.toBeInTheDocument();
+  });
+
+  it('is not shown to an account with no confirmed email', () => {
+    renderSection(ready({ email: null }));
+    expect(screen.queryByRole('button', { name: 'Email me a link' })).not.toBeInTheDocument();
   });
 });
 
