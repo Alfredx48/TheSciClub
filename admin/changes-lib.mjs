@@ -59,6 +59,14 @@ export const SURFACES = [
   'Other',
 ];
 
+/**
+ * How big a UX change is for whoever uses the screen (the owner, 2026-12-07: "categorize the UX
+ * changes as small, medium, large, and huge"), as its entry says after `ux:`. Small is a detail on
+ * a screen, medium one screen that looks or works differently, large a new screen, several
+ * screens or another way to get something done, huge a part of the club new or changed throughout.
+ */
+export const UX_SIZES = ['small', 'medium', 'large', 'huge'];
+
 /** Which part a file belongs to: the first rule its path matches. */
 const RULES = [
   [/^src\/(routes|lib)\/home/, 'Home'],
@@ -205,6 +213,7 @@ export function testsAdded(patch) {
  *   title: Chat scrolls to the message you just sent
  *   surface: Chat
  *   type: fix
+ *   ux: small
  *   ---
  *   Two lines in plain words: what changed, and what it was like before.
  *
@@ -240,6 +249,8 @@ export function parseEntry(text) {
   });
   const named = field('surface');
   const type = field('type')?.toLowerCase();
+  const uxSaid = (field('ux') ?? '').toLowerCase();
+  const uxSize = UX_SIZES.includes(uxSaid) ? uxSaid : null;
   return {
     title,
     // What kind of change: something new, something made better, or something mended.
@@ -247,35 +258,59 @@ export function parseEntry(text) {
     surface: SURFACES.find((s) => s.toLowerCase() === named?.toLowerCase()) ?? null,
     summary: body.replace(/\s+/g, ' ').trim(),
     shots,
+    // A UX change (the owner, 2026-12-07): something looks or works differently. Said by the
+    // entry, so a change that should have screenshots and has none can be seen to lack them.
+    // How big it is for whoever uses the screen (2026-12-07), which says it is one too.
+    ux: uxSize !== null || /^(yes|true)$/.test(uxSaid),
+    uxSize,
     prompts: parsePrompts(below),
+    // With what Claude answered in between, where the entry says: the whole thread, in order.
+    thread: parseThread(below),
     // Written after its change went out: the change's commit first line, whole.
     for: field('for') ?? null,
   };
 }
 
 /**
- * What the person typed that led to a change (the owner, 2026-11-25: "add all the prompts used
- * for each change"), as an entry lists it under "## Prompts": each prompt a quote, its lines
- * starting ">", in the order typed. A line that is no quote ends a prompt, so a blank line
- * stands between two, and ">" alone is a blank line inside one.
+ * The conversation that led to a change, as an entry lists it under "## Prompts": what the person
+ * typed (the owner, 2026-11-25: "add all the prompts used for each change"), each prompt a quote,
+ * its lines starting ">", in the order typed; and, since 2026-12-07, what Claude answered in
+ * between where the next prompt needs it, a paragraph that starts "Claude:". A line that is
+ * neither ends a prompt and is not kept, so a blank line stands between two prompts, and ">"
+ * alone is a blank line inside one.
  */
-export function parsePrompts(text) {
-  const prompts = [];
-  let lines = null;
+export function parseThread(text) {
+  const thread = [];
+  let turn = null;
   const end = () => {
-    const prompt = lines?.join('\n').trim();
-    if (prompt) prompts.push(prompt);
-    lines = null;
+    const said = turn?.lines.join('\n').trim();
+    if (said) thread.push({ by: turn.by, text: said });
+    turn = null;
   };
   for (const line of text.replace(/\r\n/g, '\n').split('\n')) {
     const quoted = /^ {0,3}> ?(.*)$/.exec(line);
+    const answered = quoted ? null : /^Claude:\s*(.*)$/i.exec(line);
     if (quoted) {
-      lines ??= [];
-      lines.push(quoted[1]);
+      if (turn?.by !== 'person') end();
+      turn ??= { by: 'person', lines: [] };
+      turn.lines.push(quoted[1]);
+    } else if (answered) {
+      end();
+      turn = { by: 'claude', lines: [answered[1]] };
+    } else if (turn?.by === 'claude' && line.trim()) {
+      // Claude's line runs on to the next blank line.
+      turn.lines.push(line.trim());
     } else end();
   }
   end();
-  return prompts;
+  return thread;
+}
+
+/** Only what the person typed, of an entry's "## Prompts": each prompt, in order. */
+export function parsePrompts(text) {
+  return parseThread(text)
+    .filter((turn) => turn.by === 'person')
+    .map((turn) => turn.text);
 }
 
 /**

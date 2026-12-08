@@ -2,6 +2,7 @@
 title: Change log screenshots open over the page
 surface: Admin
 type: improved
+ux: medium
 ---
 A tap on a change's screenshot opens it over the change log, with its name and "1 of 2" at the top: arrows, a swipe or the arrow keys go through that change's other screenshots, and the ×, Escape or a tap beside it closes it.
 Before, a screenshot opened on its own in a new tab: on a phone there was no way back, and the others had to be opened one at a time.

@@ -2,6 +2,7 @@
 title: Create email shows the message first, to change, save, open, or send in the app
 surface: Admin
 type: improved
+ux: medium
 ---
 On a member's page, Create email now opens the subject and message to change first, with Open to pick a message an administrator saved; a changed message can be saved by name, and is what Create email starts with next time. Send in the app sends it as a message from the administrator instead, so the member is notified, or emailed that they have a message, and it counts as sent.
 Before, Create email opened the mail app straight away with the club's one fixed message.

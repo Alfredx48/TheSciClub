@@ -2,6 +2,7 @@
 title: The admin site's icon is red
 surface: Admin
 type: improved
+ux: small
 ---
 admin.thesciclub.com's tab, bookmark and Home Screen icon is the club's icon on red, so it is told from the app's at a glance.
 Before, both had the same navy icon.

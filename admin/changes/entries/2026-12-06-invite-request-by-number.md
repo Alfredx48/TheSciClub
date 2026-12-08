@@ -2,6 +2,7 @@
 title: Asking for an invite with a phone number
 surface: Joining
 type: new
+ux: medium
 ---
 Somebody whose number is not on the list asks for an invite with that number, and an email only if they want. An administrator's Add to the list puts the number on the list, and a button opens a text to them from the administrator's own phone, with the invitation written and a link to join by a text code.
 Before, the request needed an email, and an invite could only be sent to an email address.

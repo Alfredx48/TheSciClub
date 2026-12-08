@@ -141,16 +141,35 @@ week in seven lines. Most of it is read from git; what git cannot say is in
   by its commit's first line.
 - The entry ends with the prompts that led to the change, under
   `## Prompts`: what the person you are working for typed, as typed and in
-  order, each a quote. The change log shows them under the change. **They
-  are public too**: first take out names (of anybody but the people who
-  build the club, and of organizations that take part in it), contact
+  order, each a quote. **The whole thread (2026-12-07)**: from the prompt
+  that started the work, with what was wanted and why, through every
+  correction, question and answer, not only the last refinements; a change
+  that refines an earlier one repeats that one's prompts. Where a prompt
+  answers something you said, say it in one short line before it, starting
+  `Claude:`. Read the prompts from the session's record, not from memory or
+  a summary of the conversation: `node admin/prompt-thread.mjs` prints
+  them, and `--check <the entry>` lists what the entry lacks
+  (admin/changes/README.md). The change log shows them under the change.
+  **They are public too**: first take out names (of anybody but the people
+  who build the club, and of organizations that take part in it), contact
   details, codes, anything pasted or said by somebody else, and personal
   details, each with a short note in square brackets in its place. Leave out
   prompts about something else and the words that only released it.
-- When it looks different, add before and after screenshots to
-  `admin/changes/shots/` (JPEG, at most 200 KB each). **The repository is
-  public**: take them on the test site or a scratch page with made-up
-  people, never with a real member's name, face, words or place.
+- **A UX change (2026-12-07)**, one where a screen looks or works differently:
+  its entry says how big the change is for whoever uses the screen,
+  `ux: small`, `medium`, `large` or `huge` (a detail on a screen; one screen;
+  a new screen, several, or another way to get something done; a part of the
+  club new or different throughout: admin/changes/README.md), and has before
+  and after screenshots of every screen that changed, not only the main one,
+  in `admin/changes/shots/` (JPEG, at most 200 KB each), labelled
+  `Before: <the screen>` and `After: <the screen>`. A screen with a field that
+  brings up the keyboard is taken twice each time, keyboard down and keyboard
+  up, on a phone or a phone simulator. The change log shows a change's
+  screenshots in one row, each before beside its after, and opens them large
+  a screen at a time (before and after side by side on a computer, a swipe
+  apart on a phone), and its UX changes filter lists these changes, by size.
+  **The repository is public**: take them on the test site or a scratch page
+  with made-up people, never with a real member's name, face, words or place.
 - Before a release, open On tests: a change marked "No entry" gets one
   first.
 - Each week's summary, `admin/changes/weeks/<that week's Monday>.md`,

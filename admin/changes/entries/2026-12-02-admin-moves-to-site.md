@@ -2,6 +2,7 @@
 title: Stats, Keys & renewals and invite results move to the admin site
 surface: Admin
 type: improved
+ux: large
 ---
 The app's Admin keeps Members, Invites, Organizations, Reports, Going and Rooms, and links to admin.thesciclub.com for the rest; the admin site gains a Keys & renewals tab (with its count) and "How the invites did" under Invites.
 Before, the app's Admin also had Stats and Keys & renewals tabs and the invite results, and the renewal and Monday emails pointed to the app.

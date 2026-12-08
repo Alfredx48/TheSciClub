@@ -2,6 +2,7 @@
 title: Invite by text, and join from the text with no code
 surface: Joining
 type: new
+ux: large
 ---
 Invites has By email and By text. By text puts a number on the list and gives the administrator the invitation to text from their own phone. Its link opens Join with the number filled in and "Join with this number", with no code to wait for; an answered request's text carries the same kind of link.
 Before, only an email could be invited from the form, and the text an administrator sent said to join by a texted code.

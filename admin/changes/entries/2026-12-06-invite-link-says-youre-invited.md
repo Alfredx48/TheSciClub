@@ -2,6 +2,7 @@
 title: An invite link says you're invited, not which email to use
 surface: Joining
 type: improved
+ux: small
 ---
 Opened from an invite link, Join says under the filled-in email: "You're invited, so this email or any other works."
 Before, it said this was the address the invitation was sent to, which read as if that address had to be used.

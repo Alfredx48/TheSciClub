@@ -2,6 +2,7 @@
 title: The Android app's icon and launch screen are sharp, and the figure is bigger
 surface: Other
 type: fix
+ux: small
 ---
 The Android app's icon is now drawn as a vector, so it is sharp on the home screen and on the launch screen at any size, and the figure fills more of the icon.
 Before, the icon's picture was made at less than half the size Android draws it, so it was stretched and blurry, most of all on the launch screen.

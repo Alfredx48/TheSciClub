@@ -2,6 +2,7 @@
 title: Filter members by how they sign in and signed up
 surface: Admin
 type: improved
+ux: small
 ---
 Admin › Members' More filters can now pick members who sign in with Google or Apple as well as email or phone, and a new Signed up with filter picks the way each account was made: email, phone, Google or Apple.
 Before, Signs in with knew only email or phone only, and there was no way to filter by how a member joined.

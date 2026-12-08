@@ -2,6 +2,7 @@
 title: Load tests say how many members the robots stand for
 surface: Admin
 type: improved
+ux: small
 ---
 The Load tests tab opens with what robots mean in members (1 robot is about 1.5 to 3 members online at once, with a row from 5 to 105 robots), and each plan's card says how many members online at once its result stands for.
 Before, the tab counted only robots, and what a number of robots meant in members was left to the club-size guess and the words at the bottom.

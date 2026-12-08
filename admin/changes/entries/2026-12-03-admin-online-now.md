@@ -2,6 +2,7 @@
 title: Admin sees who is online now
 surface: Admin
 type: new
+ux: medium
 ---
 Admin › Members opens with Online now: how many members have the club open on screen in the last two minutes, who they are, how (iPhone app, Android app, Home Screen app or website) and for how long. It updates every 30 seconds.
 Before, Admin only knew the day a member last came, not who was there now.

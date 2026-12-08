@@ -2,6 +2,7 @@
 title: Each change shows its size and the tests it added
 surface: Admin
 type: new
+ux: small
 ---
 Every change in the change log has two coloured pills: its size (small, medium, large or huge, from the lines of code it changed and the surfaces it touched, green to red) and how many tests it added. On tests sums both for everything waiting.
 Before, a change said only its surface, who pushed it and a link to its code.

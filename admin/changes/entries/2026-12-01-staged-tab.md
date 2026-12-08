@@ -2,6 +2,7 @@
 title: The change log has a Staged tab
 surface: Admin
 type: new
+ux: medium
 ---
 The change log has a Staged tab, between On tests and On main, that lists what is on staging waiting for the next release; it shows only while something is staged. A staged change leaves On tests, so each change is in one place: On tests, Staged or On main.
 Before, On tests listed staged changes along with everything else, with no way to tell what was already queued.

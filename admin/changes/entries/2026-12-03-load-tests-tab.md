@@ -2,6 +2,7 @@
 title: The admin site logs every night's load test
 surface: Admin
 type: new
+ux: large
 ---
 A new Load tests tab shows each night's test in plain words: how many robots the Pro and Free plans handled, page times, server errors, a chart of every night since Nov 3, and the changes that helped or hurt, each with its numbers.
 Before, the results were only in the long reports written for each night, outside the admin site.

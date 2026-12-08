@@ -1,4 +1,4 @@
-import { Share2 } from 'lucide-react';
+import { Images, Share2 } from 'lucide-react';
 import {
   type CSSProperties,
   createContext,
@@ -40,7 +40,7 @@ import {
   signed,
   toKeep,
 } from './load';
-import { ShotViewer } from './shot-viewer';
+import { ScreensViewer } from './shot-viewer';
 import { getSupabase } from './supabase';
 
 /**
@@ -69,9 +69,23 @@ export interface Change {
   at: string;
   title: string;
   surface: string;
-  entry?: { title: string; type?: 'new' | 'improved' | 'fix'; summary: string; shots: Shot[] };
+  entry?: {
+    title: string;
+    type?: 'new' | 'improved' | 'fix';
+    summary: string;
+    shots: Shot[];
+    /** Its entry says it changes how something looks or works (`ux: yes`, or its size). */
+    ux?: boolean;
+    /** How big a change that is for whoever uses the screen (`ux: large`). */
+    uxSize?: UxSize;
+  };
   /** What the person typed that led to it, in order. From its entry, or the past's list. */
   prompts?: string[];
+  /**
+   * The same prompts with what Claude answered in between, where its entry says so: the whole
+   * conversation, in order. Left out when it would be the prompts alone.
+   */
+  thread?: { by: 'person' | 'claude'; text: string }[];
   /** The iPhone app version built at this change: it has this and everything before it. */
   ios?: string;
   /** Lines of code it added and took out, and the surfaces its files belong to (changes-lib). */
@@ -539,6 +553,12 @@ export function ChangeLog({
       filter={filter}
       onChange={setFilter}
       people={people}
+      unsized={(view === 'tests'
+        ? waiting.changes
+        : view === 'staged'
+          ? staged
+          : releases.flatMap((release) => release.changes)
+      ).some((change) => isUx(change) && uxLevel(change) === null)}
       shown={
         view === 'tests'
           ? shownWaiting.length
@@ -786,12 +806,54 @@ export interface Filter {
   sizes: readonly Level[];
   /** Who made it, as the change log names them; null is anybody. */
   by: string | null;
+  /** Only the UX changes (isUx). */
+  ux?: boolean;
+  /** Of the UX changes, the sizes wanted (uxLevel); none chosen is any, sized or not. */
+  uxSizes?: readonly UxPick[];
 }
 
-const NO_FILTER: Filter = { words: '', sizes: [], by: null };
+const NO_FILTER: Filter = { words: '', sizes: [], by: null, ux: false, uxSizes: [] };
 
 const filtering = (filter: Filter) =>
-  filter.words.trim() !== '' || filter.sizes.length > 0 || filter.by !== null;
+  filter.words.trim() !== '' ||
+  filter.sizes.length > 0 ||
+  filter.by !== null ||
+  !!filter.ux ||
+  (filter.uxSizes?.length ?? 0) > 0;
+
+/**
+ * A UX change (the owner, 2026-12-07: "a filter up top to select changes that have UX
+ * changes"): one whose entry says so, or shows it with screenshots, as every entry with
+ * something to look at did before entries said.
+ */
+export function isUx(change: Change): boolean {
+  return !!change.entry && (change.entry.ux === true || change.entry.shots.length > 0);
+}
+
+/**
+ * How big a UX change is for whoever uses the screen (the owner, 2026-12-07: "categorize the UX
+ * changes as small, medium, large, and huge"). Said by its entry, as a person judges it: the
+ * size beside it is counted from lines of code, and a few lines can change a screen a lot.
+ */
+export type UxSize = 'small' | 'medium' | 'large' | 'huge';
+const UX_SIZES: readonly UxSize[] = ['small', 'medium', 'large', 'huge'];
+
+/** What each is, for whoever uses the screen: said under On tests and on the chips and pills. */
+const UX_MEANS = [
+  'A detail on a screen',
+  'One screen looks or works differently',
+  'A new screen, several screens, or a new way to do something',
+  'A whole area new or redone',
+] as const;
+/** What the filter offers: the four sizes, and the UX changes whose entry says none. */
+type UxPick = Level | 'none';
+const UX_PICKS: readonly UxPick[] = [0, 1, 2, 3, 'none'];
+
+/** Null for a UX change whose entry does not say, and for a change that is not one. */
+export function uxLevel(change: Change): Level | null {
+  const at = change.entry?.uxSize ? UX_SIZES.indexOf(change.entry.uxSize) : -1;
+  return at < 0 ? null : (at as Level);
+}
 
 /** Everything of a change a search reads, in small letters; worked out once for each. */
 const searchable = new WeakMap<Change, string>();
@@ -807,6 +869,8 @@ function wordsOf(change: Change): string {
       change.by,
       change.sha,
       ...(change.prompts ?? []),
+      // What Claude answered in between is read too: it often names what a prompt only points at.
+      ...(change.thread?.filter((turn) => turn.by === 'claude').map((turn) => turn.text) ?? []),
     ]
       .filter(Boolean)
       .join('\n')
@@ -819,10 +883,16 @@ function wordsOf(change: Change): string {
 /**
  * Whether a change is one the search and the filters ask for: made by that person, of one of
  * those sizes, and with every word typed somewhere in its title, summary, surface, author,
- * code or prompts. A change whose size is not known is of no size.
+ * code or prompts. A change whose size is not known is of no size; a UX change whose entry does
+ * not say how big it is has a pick of its own, "Not sized".
  */
 export function matchesFilter(change: Change, filter: Filter): boolean {
   if (filter.by !== null && change.by !== filter.by) return false;
+  const uxSizes = filter.uxSizes ?? [];
+  if ((filter.ux || uxSizes.length > 0) && !isUx(change)) return false;
+  if (uxSizes.length > 0) {
+    if (!uxSizes.includes(uxLevel(change) ?? 'none')) return false;
+  }
   if (filter.sizes.length > 0) {
     if (!change.size || !filter.sizes.includes(sizeLevel(change.size))) return false;
   }
@@ -844,16 +914,20 @@ function FilterBar({
   filter,
   onChange,
   people,
+  unsized,
   shown,
   total,
 }: {
   filter: Filter;
   onChange: (next: Filter) => void;
   people: string[];
+  /** Whether the open list has a UX change whose entry says no size, to offer those too. */
+  unsized: boolean;
   /** How many of the open list's changes are left, and how many it has. */
   shown: number;
   total: number;
 }) {
+  const uxSizes = filter.uxSizes ?? [];
   return (
     <search aria-label="Search and filter the changes" className={cn(CARD, 'mt-3 block')}>
       <label className="block font-semibold text-[0.75rem] text-grey">
@@ -870,9 +944,9 @@ function FilterBar({
       </label>
       <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
         <fieldset className="flex flex-wrap items-center gap-1 md:gap-1.5">
-          {/* On a phone the four fit on one line without the word: the dots and names say it. */}
-          <legend className="sr-only font-semibold text-[0.75rem] text-grey md:not-sr-only md:float-left md:mr-2">
-            Size
+          {/* Named for what it counts: the UX sizes below have the same four names. */}
+          <legend className="mb-1 font-semibold text-[0.75rem] text-grey md:float-left md:mr-2 md:mb-0">
+            Code size
           </legend>
           {SIZE_NAMES.map((name, at) => {
             const level = at as Level;
@@ -921,6 +995,57 @@ function FilterBar({
             })}
           </fieldset>
         ) : null}
+        {/* Only the changes that look or work differently, each with its screenshots. On a line
+            of its own and last, so its sizes open beside it and move nothing: they have the
+            code sizes' names, and a chip that took another's place would be pressed for it. */}
+        <div className="flex basis-full flex-wrap items-center gap-x-5 gap-y-2">
+          <button
+            type="button"
+            aria-pressed={!!filter.ux}
+            onClick={() => {
+              // Their sizes go with them: a size left on would hide everything else unseen.
+              onChange({ ...filter, ux: !filter.ux, uxSizes: [] });
+            }}
+            className={chip(!!filter.ux)}
+          >
+            <Images className="h-4 w-4" aria-hidden="true" />
+            UX changes
+          </button>
+          {filter.ux ? (
+            // How big for whoever uses the screen; only there while the UX changes are asked for.
+            <fieldset className="flex flex-wrap items-center gap-1 md:gap-1.5">
+              <legend className="mb-1 font-semibold text-[0.75rem] text-grey md:float-left md:mr-2 md:mb-0">
+                UX size
+              </legend>
+              {UX_PICKS.filter((pick) => pick !== 'none' || unsized || uxSizes.includes(pick)).map(
+                (pick) => {
+                  const on = uxSizes.includes(pick);
+                  return (
+                    <button
+                      key={pick}
+                      type="button"
+                      aria-pressed={on}
+                      title={pick === 'none' ? 'Its entry says no size' : UX_MEANS[pick]}
+                      onClick={() => {
+                        onChange({
+                          ...filter,
+                          uxSizes: on
+                            ? uxSizes.filter((other) => other !== pick)
+                            : [...uxSizes, pick],
+                        });
+                      }}
+                      className={chip(on)}
+                    >
+                      {/* The picture, not the dot: the mark its pill has on each change. */}
+                      <UxMark level={pick === 'none' ? null : pick} />
+                      {pick === 'none' ? 'Not sized' : SIZE_NAMES[pick]}
+                    </button>
+                  );
+                },
+              )}
+            </fieldset>
+          ) : null}
+        </div>
       </div>
       {filtering(filter) ? (
         <p
@@ -948,6 +1073,8 @@ function FilterBar({
 const TYPES = { new: 'New', improved: 'Improved', fix: 'Fix' } as const;
 /** Entries were asked for from here on (CLAUDE.md, The change log): midnight Pacific. */
 const ENTRIES_FROM = '2026-11-26T08:00:00.000Z';
+/** A UX change has screenshots of every screen it changed from here on: midnight Pacific. */
+const UX_SHOTS_FROM = '2026-12-07T08:00:00.000Z';
 const TAG = 'mr-1.5 rounded-full border border-line px-1.5 py-px font-semibold text-[0.6875rem]';
 
 /**
@@ -991,20 +1118,74 @@ function Dot({ level }: { level: Level | null }) {
   );
 }
 
-function Pill({ level, children }: { level: Level | null; children: ReactNode }) {
+/** A UX size's mark, wherever a code size has its dot: the filter's picture, in the size's colour. */
+function UxMark({ level }: { level: Level | null }) {
+  return (
+    <Images
+      aria-hidden="true"
+      className="h-3.5 w-3.5 flex-none"
+      style={{ color: level === null ? 'var(--grey)' : LEVEL_COLOUR[level] }}
+    />
+  );
+}
+
+function Pill({
+  level,
+  picture,
+  title,
+  children,
+}: {
+  level: Level | null;
+  /** The UX pill: the filter's picture in the place of the dot, to tell it from the code's size. */
+  picture?: boolean;
+  title?: string;
+  children: ReactNode;
+}) {
   const colour = level === null ? 'var(--grey)' : LEVEL_COLOUR[level];
   return (
     <span
+      title={title}
       className="inline-flex max-w-full items-center gap-1.5 rounded-[9px] border px-2 py-px font-semibold text-[0.6875rem] text-ink"
       style={{
         backgroundColor: `color-mix(in srgb, ${colour} ${level === null ? 8 : 18}%, transparent)`,
         borderColor: `color-mix(in srgb, ${colour} ${level === null ? 40 : 65}%, transparent)`,
       }}
     >
-      <Dot level={level} />
+      {picture ? <UxMark level={level} /> : <Dot level={level} />}
       {children}
     </span>
   );
+}
+
+/** "● 2 small, ● 1 large, ● 1 not sized": how many of each size, those with none left out. */
+function Tally({
+  levels,
+  picture,
+}: {
+  levels: readonly (Level | null)[];
+  /** UX sizes: the picture their chips and pills have, not the code sizes' dot. */
+  picture?: boolean;
+}) {
+  const names = [...SIZE_NAMES.map((name) => name.toLowerCase()), 'not sized'];
+  return ([0, 1, 2, 3, null] as const)
+    .map((level, at) => ({
+      level,
+      name: names[at] ?? '',
+      n: levels.filter((one) => one === level).length,
+    }))
+    .filter(({ n }) => n > 0)
+    .map(({ level, name, n }, at) => (
+      // The comma is outside the piece that stays whole, so the line can turn after it.
+      <Fragment key={name}>
+        {at > 0 ? ', ' : ''}
+        <span className="whitespace-nowrap">
+          <span className="mr-1 inline-flex align-middle">
+            {picture ? <UxMark level={level} /> : <Dot level={level} />}
+          </span>
+          {String(n)} {name}
+        </span>
+      </Fragment>
+    ));
 }
 
 const lines = (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'line' : 'lines'}`;
@@ -1015,12 +1196,26 @@ function list(names: string[]): string {
     : `${names.slice(0, -1).join(', ')} and ${names.at(-1) ?? ''}`;
 }
 
-/** "Large · 232 lines across 3 surfaces (one size up): Events, Home and Chat" and "1 test added". */
+/**
+ * "Medium UX change", "Large · 232 lines across 3 surfaces (one size up): Events, Home and Chat"
+ * and "1 test added".
+ */
 function SizeAndTests({ change }: { change: Change }) {
   const { size, tests } = change;
-  if (!size && tests === undefined) return null;
+  const ux = isUx(change);
+  if (!size && tests === undefined && !ux) return null;
+  const uxSize = uxLevel(change);
   return (
     <p className="mt-1.5 flex flex-wrap gap-1.5">
+      {ux ? (
+        <Pill
+          level={uxSize}
+          picture
+          title={uxSize === null ? 'Its entry says no size' : UX_MEANS[uxSize]}
+        >
+          {uxSize === null ? 'UX change, not sized' : `${SIZE_NAMES[uxSize]} UX change`}
+        </Pill>
+      ) : null}
       {size ? <Pill level={sizeLevel(size)}>{sizeWords(size, change.surface)}</Pill> : null}
       {tests !== undefined ? (
         <Pill level={testsLevel(tests)}>
@@ -1052,16 +1247,28 @@ function sizeWords(size: { lines: number; surfaces: string[] }, surface: string)
 
 /** What the pills' colours mean, under On tests' summary. */
 function SizeKey() {
-  const item = (level: Level | null, text: string) => (
+  const item = (level: Level | null, text: string, picture = false) => (
     <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-      <Dot level={level} />
+      {picture ? <UxMark level={level} /> : <Dot level={level} />}
       {text}
     </span>
   );
   return (
     <div className="mt-2.5 space-y-1 border-line border-t pt-2.5 text-[0.75rem] text-ink2 leading-[1.45]">
       <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
-        <span className="font-semibold text-grey">Size</span>
+        <span className="font-semibold text-grey">UX size</span>
+        {SIZE_NAMES.map((name, at) => (
+          <Fragment key={name}>
+            {item(at as Level, `${name}, ${(UX_MEANS[at] ?? '').toLowerCase()}`, true)}
+          </Fragment>
+        ))}
+      </p>
+      <p className="text-grey">
+        Judged by what changes for the person using the screen, and written in the change's entry.
+        Not counted from the code.
+      </p>
+      <p className="flex flex-wrap items-center gap-x-3 gap-y-1">
+        <span className="font-semibold text-grey">Code size</span>
         {item(0, `Small, under ${String(SIZE_LINES[0])} lines`)}
         {item(1, `Medium, under ${String(SIZE_LINES[1])}`)}
         {item(2, `Large, under ${SIZE_LINES[2].toLocaleString('en-US')}`)}
@@ -1378,6 +1585,12 @@ function ChangeBody({
       ) : null}
       {change.entry && change.entry.shots.length > 0 ? (
         <Shots title={change.entry.title} list={change.entry.shots} from={shots} />
+      ) : change.entry?.ux && change.at >= UX_SHOTS_FROM ? (
+        // The rule asks for every screen that changed, before and after: this one has none yet.
+        // Not said of the changes made before the rule, which were marked and sized afterwards.
+        <p className="mt-1 font-semibold text-[0.75rem] text-destructive">
+          A UX change with no screenshots yet
+        </p>
       ) : null}
       <p className="mt-0.5 text-[0.6875rem] text-grey">
         {change.surface} · {author ? `${change.by} · ` : ''}
@@ -1394,7 +1607,7 @@ function ChangeBody({
       <SizeAndTests change={change} />
       <ChangeLoad change={change} />
       {change.prompts && change.prompts.length > 0 ? (
-        <Prompts prompts={change.prompts} by={change.by} />
+        <Prompts prompts={change.prompts} thread={change.thread} by={change.by} />
       ) : null}
       {comments ? <ChangeComments change={commented(change)} /> : null}
     </>
@@ -1463,51 +1676,108 @@ function ShareChange({ change }: { change: Change }) {
 }
 
 /**
- * A change's screenshots, small. A tap opens them over the page, to step through and close
- * (the owner, 2026-12-01: a new tab left a phone with no way back).
+ * Which side of a change a screenshot is, and of what screen, from its label: an entry writes
+ * "Before: Chat, keyboard up" and "After: Chat, keyboard up" (admin/changes/README.md). One
+ * that says neither is a picture on its own, and its label is all there is.
+ */
+export function shotSide(label: string): { side: 'Before' | 'After' | null; screen: string } {
+  // "After joining" is a picture's own name, not a side: a side ends there or at a colon or comma.
+  const match = /^(before|after)(?:\s*[:,]\s*(.*))?$/i.exec(label.trim());
+  if (!match) return { side: null, screen: label.trim() };
+  return {
+    side: match[1]?.toLowerCase() === 'before' ? 'Before' : 'After',
+    screen: (match[2] ?? '').trim(),
+  };
+}
+
+/**
+ * A change's screenshots (the owner, 2026-12-07: "all the screens that change ... scroll the
+ * before and after in one scrollable gallery"): one row that scrolls sideways, each screen's
+ * before and after next to each other under the screen's name. Opening one opens them all large,
+ * a screen at a time, on that picture's screen (ScreensViewer).
  */
 export function Shots({ title, list, from }: { title: string; list: Shot[]; from: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
-  const shown = open === null ? null : list[open];
   const name = (shot: Shot, index: number) =>
     `${shot.label || `Screenshot ${index + 1}`}${list.length > 1 ? ` · ${index + 1} of ${list.length}` : ''}`;
+  // A screen's pictures stand together: those next to each other that name the same screen.
+  const screens: { screen: string; shots: { shot: Shot; index: number; side: string | null }[] }[] =
+    [];
+  list.forEach((shot, index) => {
+    const { side, screen } = shotSide(shot.label);
+    const last = screens.at(-1);
+    const one = { shot, index, side };
+    if (side && last?.shots.every((other) => other.side) && last.screen === screen) {
+      last.shots.push(one);
+    } else screens.push({ screen: side ? screen : '', shots: [one] });
+  });
+  // What a picture on its own shows: its label, where it is not one side of a screen.
+  const alone = (shots: { shot: Shot; side: string | null }[]) => {
+    const only = shots.length === 1 ? shots[0] : undefined;
+    return only && !only.side ? only.shot.label : '';
+  };
+  // The opened picture's screen, and which of that screen's pictures it is.
+  const on = screens.findIndex((group) => group.shots.some((one) => one.index === open));
+  const at =
+    on < 0
+      ? null
+      : { screen: on, shot: screens[on]?.shots.findIndex((one) => one.index === open) ?? 0 };
   return (
     <>
-      <div className="mt-2 flex flex-wrap gap-3">
-        {list.map((shot, index) => (
-          <figure key={shot.file} className="m-0">
-            <button
-              type="button"
-              aria-label={`Open ${name(shot, index)}: ${title}`}
-              className="block cursor-zoom-in rounded-[10px]"
-              onClick={(event) => {
-                opener.current = event.currentTarget;
-                setOpen(index);
-              }}
-            >
-              <img
-                src={`${from}${shot.file}`}
-                alt=""
-                loading="lazy"
-                className="max-h-[220px] max-w-full rounded-[10px] border border-line"
-              />
-            </button>
-            {shot.label ? (
-              <figcaption className="mt-1 text-[0.6875rem] text-grey">{shot.label}</figcaption>
+      {/* One row, scrolled sideways; a keyboard reaches each picture's button, which scrolls it in. */}
+      <div className="mt-2 flex gap-4 overflow-x-auto pb-1.5">
+        {screens.map((group) => (
+          <figure key={group.shots[0]?.shot.file} className="m-0 flex-none">
+            <div className="flex gap-1.5">
+              {group.shots.map(({ shot, index, side }) => (
+                <div key={shot.file}>
+                  <button
+                    type="button"
+                    aria-label={`Open ${name(shot, index)}: ${title}`}
+                    className="block cursor-zoom-in rounded-[10px]"
+                    onClick={(event) => {
+                      opener.current = event.currentTarget;
+                      setOpen(index);
+                    }}
+                  >
+                    <img
+                      src={`${from}${shot.file}`}
+                      alt=""
+                      loading="lazy"
+                      className="h-auto max-h-[220px] w-auto max-w-[min(320px,78vw)] rounded-[10px] border border-line"
+                    />
+                  </button>
+                  {/* Which of the two it is; or, on its own, what it shows. */}
+                  {side || shot.label ? (
+                    <p className="mt-1 max-w-[min(320px,78vw)] text-[0.6875rem] text-grey">
+                      {side ?? shot.label}
+                    </p>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+            {group.screen ? (
+              <figcaption className="mt-0.5 max-w-[min(640px,78vw)] font-semibold text-[0.6875rem] text-ink2">
+                {group.screen}
+              </figcaption>
             ) : null}
           </figure>
         ))}
       </div>
-      {open !== null && shown ? (
-        <ShotViewer
-          url={`${from}${shown.file}`}
-          label={`${name(shown, open)}: ${title}`}
-          title={`Screenshots: ${title}`}
-          caption={name(shown, open)}
-          index={open}
-          count={list.length}
-          onStep={setOpen}
+      {at ? (
+        <ScreensViewer
+          title={title}
+          open={at}
+          screens={screens.map((group) => ({
+            // Above its pictures: the screen, or for a picture on its own what it shows.
+            name: group.screen || alone(group.shots) || title,
+            shots: group.shots.map(({ shot, index, side }) => ({
+              url: `${from}${shot.file}`,
+              label: `${shot.label || `Screenshot ${index + 1}`}: ${title}`,
+              caption: side ?? '',
+            })),
+          }))}
           onClose={() => {
             setOpen(null);
             opener.current?.focus();
@@ -1528,11 +1798,29 @@ const commented = (change: Change) => ({
 /**
  * What was typed to get a change made (the owner, 2026-11-25: "add all the prompts used for
  * each change ... in an expandable view"): closed, how many; open, each as it was typed, in
- * order. Drawn only once opened: a week is hundreds of changes.
+ * order, from the prompt that started the work (2026-12-07: "capture the full prompt thread"),
+ * and between two, in a line, what Claude answered where the next one needs it. Drawn only once
+ * opened: a week is hundreds of changes.
  */
-function Prompts({ prompts, by }: { prompts: string[]; by: string }) {
+function Prompts({
+  prompts,
+  thread,
+  by,
+}: {
+  prompts: string[];
+  thread?: Change['thread'];
+  by: string;
+}) {
   const [open, setOpen] = useState(false);
-  const numbered = prompts.map((text, at) => ({ text, at }));
+  // Each turn with its place; a prompt also with its number among the prompts.
+  let typed = 0;
+  const turns = (thread ?? prompts.map((text) => ({ by: 'person' as const, text }))).map(
+    (turn, at) => {
+      if (turn.by === 'person') typed += 1;
+      return { ...turn, at, number: typed };
+    },
+  );
+  const answered = turns.some((turn) => turn.by === 'claude');
   return (
     <details
       className="mt-0.5"
@@ -1547,28 +1835,44 @@ function Prompts({ prompts, by }: { prompts: string[]; by: string }) {
       {open ? (
         <>
           <p className="text-[0.75rem] text-ink2 leading-[1.45]">
-            What {by} typed in the conversation behind this change. Changes that came out of the
-            same conversation show the same prompts. Other people’s names and anything private are
-            left out.
+            What {by} typed, or chose on a question card, in the conversation behind this change,
+            from the prompt that started it; changes from the same conversation show the same
+            prompts.
+            {answered
+              ? ' A line marked Claude says briefly what Claude found, asked or proposed, where the next prompt depends on it.'
+              : ''}{' '}
+            Other people’s names and anything private are left out.
           </p>
           <ol className="mt-1.5 mb-3 space-y-2">
-            {numbered.map((prompt) => (
-              <li key={prompt.at} className="flex gap-2">
-                {/* Which came first, where there is more than one. */}
-                {prompts.length > 1 ? (
-                  <span
-                    aria-hidden="true"
-                    className="w-4 flex-none pt-1.5 text-right font-semibold text-[0.75rem] text-grey"
-                  >
-                    {prompt.at + 1}
-                  </span>
-                ) : null}
-                {/* As typed, line breaks and all; a run of spaces shows as one. */}
-                <p className="max-h-72 min-w-0 flex-1 overflow-y-auto whitespace-pre-line break-words rounded-[8px] border-line border-l-[3px] bg-canvas px-2.5 py-1.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-                  {prompt.text}
-                </p>
-              </li>
-            ))}
+            {turns.map((turn) =>
+              turn.by === 'claude' ? (
+                <li key={turn.at} className="flex gap-2">
+                  {prompts.length > 1 ? (
+                    <span aria-hidden="true" className="w-4 flex-none" />
+                  ) : null}
+                  {/* Not typed by anybody: a line of its own kind, under the prompt it answers. */}
+                  <p className="min-w-0 flex-1 break-words pl-[13px] text-[0.75rem] text-ink2 leading-[1.45]">
+                    <span className="font-semibold">Claude:</span> {turn.text}
+                  </p>
+                </li>
+              ) : (
+                <li key={turn.at} className="flex gap-2">
+                  {/* Which came first, where there is more than one. */}
+                  {prompts.length > 1 ? (
+                    <span
+                      aria-hidden="true"
+                      className="w-4 flex-none pt-1.5 text-right font-semibold text-[0.75rem] text-grey"
+                    >
+                      {turn.number}
+                    </span>
+                  ) : null}
+                  {/* As typed, line breaks and all; a run of spaces shows as one. */}
+                  <p className="max-h-72 min-w-0 flex-1 overflow-y-auto whitespace-pre-line break-words rounded-[8px] border-line border-l-[3px] bg-canvas px-2.5 py-1.5 text-[0.8125rem] text-ink2 leading-[1.45]">
+                    {turn.text}
+                  </p>
+                </li>
+              ),
+            )}
           </ol>
         </>
       ) : null}
@@ -1675,6 +1979,7 @@ function OnTests({
     ready instanceof Map ? changes.filter((change) => ready.has(change.key)).length : 0;
   const unwritten = changes.filter((c) => !c.entry && c.at >= ENTRIES_FROM).length;
   const sized = changes.flatMap((change) => (change.size ? [change.size] : []));
+  const uxChanges = changes.filter(isUx);
   const testsTotal = changes.reduce((sum, change) => sum + Math.max(0, change.tests ?? 0), 0);
   const withTests = changes.filter((change) => (change.tests ?? 0) > 0).length;
   const takenOut = changes.reduce((sum, change) => sum + Math.max(0, -(change.tests ?? 0)), 0);
@@ -1731,29 +2036,21 @@ function OnTests({
               <dd>{shares(changes, (change) => change.by)}</dd>
               <dt className="text-grey">Surfaces</dt>
               <dd>{shares(changes, (change) => change.surface)}</dd>
+              {uxChanges.length > 0 ? (
+                <>
+                  <dt className="text-grey">UX size</dt>
+                  <dd>
+                    {count(uxChanges.length, 'UX change')}:{' '}
+                    <Tally levels={uxChanges.map(uxLevel)} picture />
+                  </dd>
+                </>
+              ) : null}
               {sized.length > 0 ? (
                 <>
-                  <dt className="text-grey">Size</dt>
+                  <dt className="text-grey">Code size</dt>
                   <dd>
                     {lines(sized.reduce((sum, size) => sum + size.lines, 0))} of code:{' '}
-                    {SIZE_NAMES.map((name, level) => ({
-                      name,
-                      level: level as Level,
-                      n: sized.filter((size) => sizeLevel(size) === level).length,
-                    }))
-                      .filter(({ n }) => n > 0)
-                      .map(({ name, level, n }, at) => (
-                        // The comma is outside the piece that stays whole, so the line can turn after it.
-                        <Fragment key={name}>
-                          {at > 0 ? ', ' : ''}
-                          <span className="whitespace-nowrap">
-                            <span className="mr-1 inline-flex align-middle">
-                              <Dot level={level} />
-                            </span>
-                            {String(n)} {name.toLowerCase()}
-                          </span>
-                        </Fragment>
-                      ))}
+                    <Tally levels={sized.map(sizeLevel)} />
                   </dd>
                   <dt className="text-grey">Tests</dt>
                   <dd>

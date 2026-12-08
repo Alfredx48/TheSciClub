@@ -2,6 +2,7 @@
 title: Asking to join an event taken out
 surface: Events
 type: improved
+ux: medium
 ---
 Ask to join on an invite-only event and the "Others can ask to join" switch are gone, so an invite-only or group event is its guests' alone again and every Events list, the map and the lists near you read events alone.
 Before, nobody had used either, but every list paid for them in time and a second read.

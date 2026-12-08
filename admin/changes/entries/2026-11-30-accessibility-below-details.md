@@ -2,6 +2,7 @@
 title: An event's Accessibility box comes after its Details, and the public page boxes Details too
 surface: Events
 type: improved
+ux: small
 ---
 On an event's page, the Accessibility box now sits below the Details box, so the details are read first. The public page that people outside the club open from a shared link now shows Details in the same warm box as the members' page, with Accessibility below it.
 Before, Accessibility came first, and on the public page Details was plain text with no box.

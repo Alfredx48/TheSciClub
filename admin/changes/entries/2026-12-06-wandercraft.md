@@ -2,6 +2,7 @@
 title: Wandercraft joins the directory
 surface: Events
 type: new
+ux: small
 ---
 Wandercraft, which makes self-balancing exoskeletons for people with spinal cord injury, has its own page: its Eve exoskeleton for home, Atalante X for rehab clinics, its walk centers and a link to its site.
 Before, it was not in the club's directory of organizations.

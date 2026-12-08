@@ -2,6 +2,7 @@
 title: Challenge Alaska joins the directory
 surface: Events
 type: new
+ux: small
 ---
 Challenge Alaska, an adaptive sports nonprofit in Anchorage, has its own page: its programs for people with physical disabilities, its adaptive ski and snowboard school in Girdwood, both places on the map, and a link to its site.
 Before, it was not in the club's directory of organizations.
