@@ -27,7 +27,7 @@ const CASES = [
   { name: 'share', box: '#share-post-search' },
   {
     name: 'share',
-    pick: 'input[type="radio"][value="member:m-ben"]',
+    pick: 'input[type="checkbox"][value="member:m-ben"]',
     box: '#share-post-line',
     send: 'button[type="submit"]',
   },

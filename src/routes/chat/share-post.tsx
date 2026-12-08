@@ -20,6 +20,7 @@ import { canShareElsewhere, copyLink, shareLink } from '@/lib/share-link';
 import { noteShareTap, type SharedThing, useShareRef, withRef } from '@/lib/share-refs';
 import { siteOrigin } from '@/lib/site-origin';
 import { excerpt } from '@/routes/chat/reaction-bar';
+import { listNames } from '@/routes/peers/connect-form';
 
 /**
  * Share a post into a conversation (the owner, 2026-10-25): "Add the options
@@ -34,9 +35,9 @@ import { excerpt } from '@/routes/chat/reaction-bar';
  * post, which each reader sees only if they may read the post themselves
  * (shared-posts.ts).
  *
- * The destinations are radio buttons, one group, with the whole row as the
+ * The destinations are checkboxes, one group, with the whole row as the
  * label, so a switch or a head pointer gets the platform's own control and a
- * large target. The list scrolls in a box measured in `em`, so Send stays near
+ * large target. Up to ten, each sent on its own (the owner, 2026-12-07). The list scrolls in a box measured in `em`, so Send stays near
  * at a large text size.
  */
 export function SharePostButton({
@@ -150,6 +151,9 @@ function matchesNeedle(needle: string, name: string, username: string | null | u
 }
 
 /** The value of a destination's radio button. */
+/** The most one share goes to: well under the database's 30 messages a minute. */
+export const MAX_SHARE_TARGETS = 10;
+
 function targetKey(target: ShareTarget): string {
   return 'threadId' in target ? `thread:${target.threadId}` : `member:${target.memberId}`;
 }
@@ -644,20 +648,32 @@ export function ShareSheet({
     .sort((a, b) => (b.lastAt ?? b.lastMessageAt).localeCompare(a.lastAt ?? a.lastMessageAt));
   const authors = useChatAuthors(offered.map((t) => t.otherMemberId));
   const [search, setSearch] = useState('');
-  const [target, setTarget] = useState<{ value: ShareTarget; name: string } | null>(null);
+  const [targets, setTargets] = useState<{ value: ShareTarget; name: string }[]>([]);
   const [line, setLine] = useState('');
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
-  const [sent, setSent] = useState<{ threadId: string; name: string } | null>(null);
+  const [sent, setSent] = useState<{ threadId: string | null; name: string } | null>(null);
 
   useEffect(() => {
     if (sent) confirmation.current?.focus();
   }, [sent]);
 
-  const chosen = target ? targetKey(target.value) : null;
+  const chosen = new Set(targets.map((t) => targetKey(t.value)));
+  const full = targets.length >= MAX_SHARE_TARGETS;
+  /** A tap chooses, a second tap lets go (the owner, 2026-12-07). */
+  function toggle(value: ShareTarget, name: string) {
+    const key = targetKey(value);
+    setTargets((now) =>
+      now.some((t) => targetKey(t.value) === key)
+        ? now.filter((t) => targetKey(t.value) !== key)
+        : now.length >= MAX_SHARE_TARGETS
+          ? now
+          : [...now, { value, name }],
+    );
+  }
   const needle = searchNeedle(search);
   const shownThreads = offered.filter((thread) => {
-    if (chosen === `thread:${thread.id}`) return true;
+    if (chosen.has(`thread:${thread.id}`)) return true;
     const other = thread.otherMemberId ? authors.get(thread.otherMemberId) : undefined;
     return matchesNeedle(needle, threadTitle(thread, other?.displayName ?? null), other?.username);
   });
@@ -671,22 +687,52 @@ export function ShareSheet({
     const other = thread.otherMemberId ? authors.get(thread.otherMemberId) : undefined;
     return threadTitle(thread, other?.displayName ?? null) || to.name;
   }
-  const targetName = target ? nameOf(target) : '';
+  const onlyName = targets.length === 1 && targets[0] ? nameOf(targets[0]) : '';
+  const sendLabel =
+    targets.length === 0
+      ? 'Send'
+      : targets.length === 1
+        ? `Send to ${onlyName}`
+        : `Send separately to ${targets.length}`;
 
+  /**
+   * Each one its own message, in its own conversation, all at once (the owner,
+   * 2026-12-07: "it sends separate"), never a new group. Those that failed stay
+   * chosen, to send again.
+   */
   function send() {
-    if (!target || !memberId || sending) return;
+    if (targets.length === 0 || !memberId || sending) return;
     setSending(true);
     setFailure(null);
-    const to = target;
-    const name = targetName;
-    void deliver(to.value, memberId, line)
-      .then((result) => {
-        if (!result.ok) {
-          setFailure(result.error);
+    const tos = targets.map((to) => ({ ...to, name: nameOf(to) }));
+    void Promise.all(
+      tos.map((to) =>
+        deliver(to.value, memberId, line).catch(
+          (): ShareResult => ({ ok: false, error: 'It was not shared.' }),
+        ),
+      ),
+    )
+      .then((results) => {
+        const done = tos.filter((_, i) => results[i]?.ok);
+        const left = tos.filter((_, i) => !results[i]?.ok);
+        if (left.length === 0) {
+          const first = results[0];
+          const name = listNames(done.map((to) => to.name));
+          setSent({
+            threadId: done.length === 1 && first?.ok ? first.threadId : null,
+            name,
+          });
+          announce(`Shared with ${name}.`);
           return;
         }
-        setSent({ threadId: result.threadId, name });
-        announce(`Shared with ${name}.`);
+        const refused = results.find((r): r is Extract<ShareResult, { ok: false }> => !r.ok);
+        const why = refused?.error ?? 'It was not shared.';
+        setTargets(left);
+        setFailure(
+          tos.length === 1
+            ? why
+            : `${done.length > 0 ? `Shared with ${listNames(done.map((to) => to.name))}. ` : ''}Not sent to ${listNames(left.map((to) => to.name))}: ${why}`,
+        );
       })
       .finally(() => {
         setSending(false);
@@ -745,13 +791,15 @@ export function ShareSheet({
             >
               Shared with {sent.name}.
             </p>
-            <Link
-              to={`/chat/t/${sent.threadId}`}
-              onClick={onClose}
-              className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-action px-4 font-bold text-[0.9375rem] text-white"
-            >
-              Go to the conversation
-            </Link>
+            {sent.threadId ? (
+              <Link
+                to={`/chat/t/${sent.threadId}`}
+                onClick={onClose}
+                className="mt-3 flex min-h-12 items-center justify-center rounded-xl bg-action px-4 font-bold text-[0.9375rem] text-white"
+              >
+                Go to the conversation
+              </Link>
+            ) : null}
             <button
               type="button"
               onClick={onClose}
@@ -770,7 +818,9 @@ export function ShareSheet({
           >
             <fieldset>
               <legend className="font-bold font-head text-[0.875rem] text-ink">Send to</legend>
-              <p className="mt-0.5 text-[0.78125rem] text-grey leading-[1.45]">{sendNote}</p>
+              <p className="mt-0.5 text-[0.78125rem] text-grey leading-[1.45]">
+                {sendNote} Choose up to {MAX_SHARE_TARGETS}; each gets its own message.
+              </p>
               {/* One list, a search over it (the owner, 2026-12-04: "put the
                   users that we have messaged in the past on top and add a
                   search box"): conversations first, newest first, then
@@ -820,12 +870,12 @@ export function ShareSheet({
                     return (
                       <label key={thread.id} className={row}>
                         <input
-                          type="radio"
-                          name="share-to"
+                          type="checkbox"
                           value={targetKey(value)}
-                          checked={chosen === targetKey(value)}
+                          checked={chosen.has(targetKey(value))}
+                          disabled={full && !chosen.has(targetKey(value))}
                           onChange={() => {
-                            setTarget({ value, name });
+                            toggle(value, name);
                           }}
                           className="h-[22px] w-[22px] flex-none accent-emphasis"
                         />
@@ -857,11 +907,12 @@ export function ShareSheet({
                   <MemberChoices
                     viewerId={memberId}
                     chosen={chosen}
+                    full={full}
                     needle={needle}
                     conversations={offered}
                     foundConversation={shownThreads.length > 0}
                     onChoose={(id, name) => {
-                      setTarget({ value: { memberId: id }, name });
+                      toggle({ memberId: id }, name);
                     }}
                   />
                 </div>
@@ -896,10 +947,10 @@ export function ShareSheet({
 
             <button
               type="submit"
-              disabled={!target || sending}
+              disabled={targets.length === 0 || sending}
               className="mt-4 flex min-h-12 w-full items-center justify-center rounded-xl bg-action px-4 font-bold text-[0.9375rem] text-white disabled:opacity-40"
             >
-              {sending ? 'Sending…' : target ? `Send to ${targetName}` : 'Send'}
+              {sending ? 'Sending…' : sendLabel}
             </button>
           </form>
         )}
@@ -933,10 +984,13 @@ function MemberChoices({
   needle,
   conversations,
   foundConversation,
+  full,
   onChoose,
 }: {
   viewerId: string | null;
-  chosen: string | null;
+  chosen: ReadonlySet<string>;
+  /** The most are chosen: only a chosen one can be let go. */
+  full: boolean;
   needle: string;
   conversations: ChatThread[];
   foundConversation: boolean;
@@ -950,7 +1004,7 @@ function MemberChoices({
       .filter(
         (member) =>
           // The chosen one stays, so the choice never vanishes from the group.
-          `member:${member.id}` === chosen ||
+          chosen.has(`member:${member.id}`) ||
           (!direct.has(member.id) &&
             (needle === '' || matchesNeedle(needle, member.displayName, member.username))),
       )
@@ -989,10 +1043,10 @@ function MemberChoices({
                 className="flex min-h-[56px] w-full cursor-pointer items-center gap-3 border-line border-b py-2 last:border-b-0"
               >
                 <input
-                  type="radio"
-                  name="share-to"
+                  type="checkbox"
                   value={value}
-                  checked={chosen === value}
+                  checked={chosen.has(value)}
+                  disabled={full && !chosen.has(value)}
                   onChange={() => {
                     onChoose(member.id, member.displayName);
                   }}
