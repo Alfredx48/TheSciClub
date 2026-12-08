@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { CountUp } from '@/components/count-up';
 import { PageTabs, TabPanel, useTabParam } from '@/components/page-tabs';
+import { useRequestNotes } from '@/lib/invite-request-notes';
 import { cn } from '@/lib/utils';
 import {
   type ClubStats,
@@ -597,11 +598,7 @@ function SigningIn({
               : `Every account made or signed in to ${periodPhrase(period)}, newest sign-in first.`}
           </p>
           {data.accounts.length ? (
-            <ul className={`${CARD} mt-2 px-3.5 py-1`}>
-              {data.accounts.map((account) => (
-                <AccountRow key={account.id} account={account} period={period} />
-              ))}
-            </ul>
+            <AccountList accounts={data.accounts} period={period} />
           ) : (
             <p className="mt-2 text-[0.8125rem] text-ink2">Nobody.</p>
           )}
@@ -611,9 +608,34 @@ function SigningIn({
   );
 }
 
+/** The accounts, each with what they wrote if they asked for an invite: read once the list opens. */
+function AccountList({ accounts, period }: { accounts: SignInAccount[]; period: StatsPeriod }) {
+  const notes = useRequestNotes();
+  return (
+    <ul className={`${CARD} mt-2 px-3.5 py-1`}>
+      {accounts.map((account) => (
+        <AccountRow
+          key={account.id}
+          account={account}
+          period={period}
+          requestNote={notes.byMember.get(account.id) ?? null}
+        />
+      ))}
+    </ul>
+  );
+}
+
 const STATUS: Record<string, string> = { suspended: 'Suspended', removed: 'Removed' };
 
-function AccountRow({ account, period }: { account: SignInAccount; period: StatsPeriod }) {
+function AccountRow({
+  account,
+  period,
+  requestNote,
+}: {
+  account: SignInAccount;
+  period: StatsPeriod;
+  requestNote: string | null;
+}) {
   const others = account.methods.filter((m) => m !== account.signedUpWith);
   const made = new Date(account.createdAt).toLocaleDateString('en-US', DATE);
   const status = account.status ? STATUS[account.status] : undefined;
@@ -644,6 +666,11 @@ function AccountRow({ account, period }: { account: SignInAccount; period: Stats
         {others.length ? ` Can also sign in with ${methodList(others)}.` : ''}
       </p>
       {came ? <p className="text-ink2">{came}</p> : null}
+      {requestNote ? (
+        <p className="text-ink2 [overflow-wrap:anywhere]">
+          How they heard of the club, in their words: “{requestNote}”.
+        </p>
+      ) : null}
       <p className="text-ink2">
         {account.lastSignInAt
           ? `Last signed in ${new Date(account.lastSignInAt).toLocaleString('en-US', DATE_TIME)} with ${methodPhrase(account.lastSignInMethod)}${account.lastSignInHomeScreen ? ', in the Home Screen app' : ''}.`
