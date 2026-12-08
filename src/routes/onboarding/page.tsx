@@ -753,7 +753,9 @@ export default function OnboardingPage() {
   const [passkeyAutofillOn, setPasskeyAutofillOn] = useState(false);
   useEffect(() => {
     // The box is always there on Welcome back unless the number is on top.
-    if (step !== 'signin' || phoneFirst) return;
+    // Not with the number box on the screen, as below; Welcome back has it
+    // whenever texts sign in (the owner, 2026-12-08).
+    if (step !== 'signin' || phoneFirst || phoneSignInEnabled()) return;
     const controller = new AbortController();
     const gone = () => controller.signal.aborted;
     void passkeyAutofillAvailable().then(async (available) => {
@@ -1451,7 +1453,6 @@ export default function OnboardingPage() {
     step !== 'check-email' &&
     step !== 'check-phone' &&
     !(step === 'join' && !othersOpen) &&
-    !(step === 'signin' && phoneFirst && !othersOpen) &&
     !(step === 'forgot' && forgotSent) &&
     !(step === 'checking' && !error);
 
@@ -1572,7 +1573,7 @@ export default function OnboardingPage() {
           ) : null}
           {/* The password, for members who have one (the owner, 2026-12-08),
               under the email's button with the other "instead"s. */}
-          {step === 'signin' && (othersOpen || !phoneFirst) ? (
+          {step === 'signin' ? (
             <LinkButton
               onClick={() => {
                 set({ password: '' });
@@ -1584,7 +1585,8 @@ export default function OnboardingPage() {
             </LinkButton>
           ) : null}
           {/* The text code, for those who do not get it first. */}
-          {(step === 'signin' || step === 'join') && phoneSignInEnabled() && !phoneFirst ? (
+          {/* Welcome back has the number box always (the owner, 2026-12-08). */}
+          {step === 'join' && phoneSignInEnabled() && !phoneFirst ? (
             <LinkButton
               onClick={() => {
                 setTextCodeAsked(true);
@@ -1592,9 +1594,7 @@ export default function OnboardingPage() {
                 setError(null);
               }}
             >
-              {step === 'signin'
-                ? 'Sign in with a text code instead'
-                : 'Join with a text code instead'}
+              Join with a text code instead
             </LinkButton>
           ) : null}
           {/* Landing on the wrong door should not mean starting over. With
