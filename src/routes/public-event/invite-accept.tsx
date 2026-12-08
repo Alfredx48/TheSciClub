@@ -19,13 +19,13 @@ import { cn } from '@/lib/utils';
  * Without a name on the invite, a box asks for one for the host's list.
  */
 
-const ANSWERS: { value: InviteAnswer; label: string }[] = [
+export const ANSWERS: { value: InviteAnswer; label: string }[] = [
   { value: 'going', label: 'Going' },
   { value: 'interested', label: 'Maybe' },
   { value: 'no', label: 'Can’t go' },
 ];
 
-const SAVED: Record<InviteAnswer, string> = {
+export const SAVED: Record<InviteAnswer, string> = {
   going: 'You’re going. Saved.',
   interested: 'You might go. Saved.',
   no: 'You can’t go. Saved.',
