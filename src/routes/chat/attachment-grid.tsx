@@ -1,9 +1,12 @@
-import { useContext, useRef, useState } from 'react';
-import { PhotoViewer } from '@/components/photo-viewer';
+import { lazy, Suspense, useContext, useRef, useState } from 'react';
 import { type SignedBucket, useAttachmentUrls, useSmallCopies } from '@/lib/chat/attachments';
 import { debugMediaLoaded, debugMediaShown } from '@/lib/debug-log';
 import { useNearScreen } from '@/lib/near-screen';
 import { LocalPhotos } from '@/routes/chat/local-photos';
+
+const PhotoViewer = lazy(() =>
+  import('@/components/photo-viewer').then((m) => ({ default: m.PhotoViewer })),
+);
 
 /**
  * The photographs on a message or a post, opened in PhotoViewer (src/components/photo-viewer.tsx).
@@ -133,20 +136,22 @@ export function AttachmentGrid({
         ))}
       </div>
       {open !== null && openedPath ? (
-        <PhotoViewer
-          url={full.get(openedPath) ?? stored.full.get(openedPath) ?? small.get(openedPath) ?? ''}
-          label={`Photograph ${open + 1} of ${shown.length} from ${from}`}
-          title={`Photographs from ${from}`}
-          index={open}
-          count={shown.length}
-          onStep={(to) => {
-            setOpen(to);
-          }}
-          onClose={() => {
-            setOpen(null);
-            opener.current?.focus();
-          }}
-        />
+        <Suspense fallback={null}>
+          <PhotoViewer
+            url={full.get(openedPath) ?? stored.full.get(openedPath) ?? small.get(openedPath) ?? ''}
+            label={`Photograph ${open + 1} of ${shown.length} from ${from}`}
+            title={`Photographs from ${from}`}
+            index={open}
+            count={shown.length}
+            onStep={(to) => {
+              setOpen(to);
+            }}
+            onClose={() => {
+              setOpen(null);
+              opener.current?.focus();
+            }}
+          />
+        </Suspense>
       ) : null}
     </>
   );

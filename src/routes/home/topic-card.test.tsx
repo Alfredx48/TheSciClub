@@ -294,7 +294,7 @@ describe('likes on a topic card', () => {
   });
 
   // 2026-12-02: an event posted on Home with a note showed its card and not the note.
-  it('shows what was written with an event above the event’s card, without the link’s address', () => {
+  it('shows what was written with an event above the event’s card, without the link’s address', async () => {
     const event = '4f9644cd-1b2a-4c3d-8e9f-0a1b2c3d4e5f';
     const link = `https://thesciclub.com/events/${event}`;
     const { unmount } = renderCard({
@@ -307,7 +307,7 @@ describe('likes on a topic card', () => {
     const note = screen.getByText(/Bring a friend\./);
     expect(note).toHaveTextContent('Bring a friend. Doors at six.');
     expect(note.textContent).not.toContain('thesciclub.com');
-    const card = screen.getByText(`The card of event ${event}`);
+    const card = await screen.findByText(`The card of event ${event}`);
     expect(note.compareDocumentPosition(card) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     unmount();
 
@@ -319,7 +319,7 @@ describe('likes on a topic card', () => {
         opening: makePost({ id: 'p1', body: link }),
       }),
     });
-    expect(screen.getByText(`The card of event ${event}`)).toBeInTheDocument();
+    expect(await screen.findByText(`The card of event ${event}`)).toBeInTheDocument();
     expect(screen.queryByText(/thesciclub\.com/)).toBeNull();
   });
 });

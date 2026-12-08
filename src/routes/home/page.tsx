@@ -1,5 +1,5 @@
 import { Search } from 'lucide-react';
-import { Fragment, useCallback, useEffect, useMemo, useState } from 'react';
+import { Fragment, lazy, Suspense, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { CardsShown } from '@/components/cards-shown';
 import { FilterButton } from '@/components/filter-button';
@@ -7,7 +7,7 @@ import { LoadingCards } from '@/components/loading-cards';
 import { NotificationBell, useWideLayout } from '@/components/notification-bell';
 import { CHAT_BUCKET, useAttachmentUrls, useSmallCopies } from '@/lib/chat/attachments';
 import { useChatAuthors } from '@/lib/chat/authors';
-import { firstClubLink, prefetchClubEventLinks } from '@/lib/chat/club-links';
+import { firstClubLink } from '@/lib/chat/club-link-parse';
 import { usePostLikes, voteFor } from '@/lib/chat/likes';
 import { useReactions } from '@/lib/chat/reactions';
 import { useChatRooms } from '@/lib/chat/rooms';
@@ -20,11 +20,10 @@ import { usePhotoUrls } from '@/lib/photos';
 import { useSession } from '@/lib/session';
 import { QuickAsk } from '@/routes/chat/quick-ask';
 import { ReactionBar } from '@/routes/chat/reaction-bar';
-import { SharePostButton } from '@/routes/chat/share-post';
+import { SharePostButton } from '@/routes/chat/share-post-button';
 import { ComposeCard } from '@/routes/home/compose-card';
 import { inSegment } from '@/routes/home/feed';
 import { FeedbackCard } from '@/routes/home/feedback-card';
-import { HomeFilterSheet } from '@/routes/home/filter-sheet';
 import {
   activeFilterCount,
   chipsFor,
@@ -34,11 +33,20 @@ import {
   matchesFeedFilters,
   openRoomsById,
 } from '@/routes/home/filters';
-import { HomeSearchReading } from '@/routes/home/home-search';
 import { PhotoCard } from '@/routes/home/photo-card';
-import { ProfileCard, useProfileAsk } from '@/routes/home/profile-card';
 import { SurveyCard } from '@/routes/home/survey-card';
 import { type CardLikes, TopicCard } from '@/routes/home/topic-card';
+import { useDeferredProfileAsk } from '@/routes/home/use-profile-ask';
+
+const HomeFilterSheet = lazy(() =>
+  import('@/routes/home/filter-sheet').then((m) => ({ default: m.HomeFilterSheet })),
+);
+const HomeSearchReading = lazy(() =>
+  import('@/routes/home/home-search').then((m) => ({ default: m.HomeSearchReading })),
+);
+const ProfileCard = lazy(() =>
+  import('@/routes/home/profile-card').then((m) => ({ default: m.ProfileCard })),
+);
 
 /** Drawn first on opening; the rest come a frame later. Enough to fill a tall phone. */
 const FIRST_CARDS = 6;
@@ -205,7 +213,10 @@ export default function HomePage() {
     return refs;
   }, [settled, shown]);
   useEffect(() => {
-    if (eventLinkRefs.length > 0) prefetchClubEventLinks(eventLinkRefs, memberId);
+    if (eventLinkRefs.length === 0) return;
+    void import('@/lib/chat/club-links').then((m) => {
+      m.prefetchClubEventLinks(eventLinkRefs, memberId);
+    });
   }, [eventLinkRefs, memberId]);
 
   // Sign avatar, attachment, and link-preview paths for all `shown` posts in
@@ -280,7 +291,7 @@ export default function HomePage() {
       } else debugMark('/home', 'Earlier posts’ text still on screen');
     });
   }, [pathname, postsDrawn, topicRead.readAt, needsRoomList]);
-  const profile = useProfileAsk(memberId);
+  const profile = useDeferredProfileAsk(memberId);
 
   /** A standing opener's likes, drawn as unknown until they are read. */
   function likesFor(opening: ChatPost | null): CardLikes | undefined {
@@ -365,14 +376,16 @@ export default function HomePage() {
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
       {searching ? (
-        <HomeSearchReading
-          topics={topics}
-          memberId={memberId}
-          linkState={linkState}
-          onClose={() => {
-            setSearching(false);
-          }}
-        />
+        <Suspense fallback={null}>
+          <HomeSearchReading
+            topics={topics}
+            memberId={memberId}
+            linkState={linkState}
+            onClose={() => {
+              setSearching(false);
+            }}
+          />
+        </Suspense>
       ) : null}
       {/* All of it for the content (the owner, 2026-11-01): the lit tab says this is
           Home, and what the pills chose is in the filter. */}
@@ -449,11 +462,13 @@ export default function HomePage() {
                         ) : null}
                         {/* Sixth (the owner, 2026-11-01), or last in a shorter feed. */}
                         {profile.ask && index === Math.min(4, shown.length - 1) ? (
-                          <ProfileCard
-                            ask={profile.ask}
-                            onNotNow={profile.notNow}
-                            className="mb-[11px]"
-                          />
+                          <Suspense fallback={null}>
+                            <ProfileCard
+                              ask={profile.ask}
+                              onNotNow={profile.notNow}
+                              className="mb-[11px]"
+                            />
+                          </Suspense>
                         ) : null}
                       </Fragment>
                     ))}
@@ -474,24 +489,26 @@ export default function HomePage() {
       </div>
 
       {sheetOpen ? (
-        <HomeFilterSheet
-          chips={chipsFor(items, filters, filterContext)}
-          segments={TYPES}
-          segment={segment}
-          onSegment={setSegment}
-          filters={filters}
-          matchCount={shown.length}
-          total={items.length}
-          activeCount={filterCount}
-          onChange={setFilters}
-          onClear={() => {
-            setFilters(EMPTY_FEED_FILTERS);
-            setSegment('everything');
-          }}
-          onClose={() => {
-            setSheetOpen(false);
-          }}
-        />
+        <Suspense fallback={null}>
+          <HomeFilterSheet
+            chips={chipsFor(items, filters, filterContext)}
+            segments={TYPES}
+            segment={segment}
+            onSegment={setSegment}
+            filters={filters}
+            matchCount={shown.length}
+            total={items.length}
+            activeCount={filterCount}
+            onChange={setFilters}
+            onClear={() => {
+              setFilters(EMPTY_FEED_FILTERS);
+              setSegment('everything');
+            }}
+            onClose={() => {
+              setSheetOpen(false);
+            }}
+          />
+        </Suspense>
       ) : null}
     </div>
   );

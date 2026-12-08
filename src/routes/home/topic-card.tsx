@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { lazy, type ReactNode, Suspense } from 'react';
 import { Link } from 'react-router-dom';
 import { LevelHighlight } from '@/components/injury-stage-pill';
 import { LinkedText } from '@/components/linked-text';
@@ -10,7 +10,7 @@ import {
   MemberAvatar,
 } from '@/components/member-avatar';
 import { type Anonymity, anonymousName, useAnonymity } from '@/lib/chat/anonymous';
-import { firstClubLink, wordsBesideClubLink } from '@/lib/chat/club-links';
+import { firstClubLink, wordsBesideClubLink } from '@/lib/chat/club-link-parse';
 import { useSeenOnHome } from '@/lib/chat/home-views';
 import type { PostVote } from '@/lib/chat/likes';
 import { chatTime } from '@/lib/chat/time';
@@ -20,13 +20,16 @@ import type { HomeReply, HomeReplyKind, HomeTopic } from '@/lib/home/types';
 import { markdownToPlain } from '@/lib/markdown';
 import { splitMentions } from '@/lib/mentions';
 import { useOrganizations } from '@/lib/organizations';
-import { ClubLinkCard } from '@/routes/chat/club-link-card';
 import { ROOM_ICON_COLOUR } from '@/routes/chat/continue-in-room';
 import { PostLikes } from '@/routes/chat/like-button';
 import { LinkPreviewCard } from '@/routes/chat/link-preview-card';
 import { ViewCount } from '@/routes/chat/view-count';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { AnswerBox } from '@/routes/home/answer-box';
+
+const ClubLinkCard = lazy(() =>
+  import('@/routes/chat/club-link-card').then((m) => ({ default: m.ClubLinkCard })),
+);
 
 /**
  * A topic on Home (the mock's `qCard`): room, title, byline and first reply. Opens the topic page.
@@ -235,7 +238,9 @@ export function TopicCard({
             </p>
           ) : null}
           <div className="relative">
-            <ClubLinkCard link={eventLink} />
+            <Suspense fallback={null}>
+              <ClubLinkCard link={eventLink} />
+            </Suspense>
           </div>
         </>
       ) : opening?.linkPreview ? (

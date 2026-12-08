@@ -99,7 +99,7 @@ export function SharePostButton({
  * ("any active admin of any organization", 20261119140000). Whether they are
  * one is read once the sheet opens, not for every post on the screen.
  */
-function SharePostSheet({
+export function SharePostSheet({
   postId,
   what,
   link,

@@ -110,9 +110,12 @@ vi.mock('@/lib/notifications', () => ({
   useUnseenNotifications: () => ({ count: 0, refresh: () => undefined }),
 }));
 
+vi.mock('@/routes/home/use-profile-ask', () => ({
+  useDeferredProfileAsk: () => ({ ask: null, notNow: () => undefined }),
+}));
+
 vi.mock('@/routes/home/profile-card', () => ({
   ProfileCard: () => null,
-  useProfileAsk: () => ({ show: false, dismiss: () => undefined }),
 }));
 
 vi.mock('@/routes/home/survey-card', () => ({
