@@ -1,10 +1,11 @@
 -- ============================================================================
--- App speed (20261205210000)
+-- App speed (20261205210000, 20261207180000)
 -- ============================================================================
 -- Only whoever reads the admin site reads it, and a session's requests are
 -- grouped into actions: one while each arrives within a second of the last
--- answer, the next once one starts later. Reads only, so it can be run
--- against the test project:
+-- answer and no new screen opened in between, the next once one starts later
+-- or after a screen_opens boundary. Reads only, so it can be run against the
+-- test project:
 --
 --   psql "<database url>" -f supabase/tests/app-speed.sql
 --
@@ -68,5 +69,41 @@ select p -> 1 as rpcs, p -> 2 as median_ms
   from (select public.admin_app_speed('hour') as c) q,
        jsonb_array_elements(c -> 'sections' -> 'home') p
  where p <> 'null'::jsonb;
+
+\echo ''
+\echo '== 4. moving Home -> Events within 1 s splits at screen_opens (expect: 1 Home @ 2 rpcs, 1 Events @ 2 rpcs) =='
+reset role;
+insert into public.request_log (id, at, method, endpoint, status, ms, visit, device) values
+  ('split-1', now() - interval '10 minutes', 'POST', 'rpc:home_feed', 200, 200, 'split-visit', 'iphone'),
+  ('split-2', now() - interval '10 minutes' + interval '150 ms', 'GET', 'table:members', 200, 100, 'split-visit', 'iphone'),
+  ('split-3', now() - interval '10 minutes' + interval '400 ms', 'POST', 'rpc:events_within_miles', 200, 250, 'split-visit', 'iphone'),
+  ('split-4', now() - interval '10 minutes' + interval '500 ms', 'GET', 'table:events', 200, 150, 'split-visit', 'iphone');
+insert into public.screen_opens (visit, at, screen) values
+  ('split-visit', now() - interval '10 minutes' + interval '350 ms', '/events');
+
+set local role authenticated;
+select set_config('request.jwt.claims',
+  json_build_object('sub', :'admin', 'role', 'authenticated')::text, true) is not null;
+select (select jsonb_agg(jsonb_build_array(p -> 0, p -> 1))
+          from jsonb_array_elements(c -> 'sections' -> 'home') p
+         where p <> 'null'::jsonb) as home_points,
+       (select jsonb_agg(jsonb_build_array(p -> 0, p -> 1))
+          from jsonb_array_elements(c -> 'sections' -> 'events') p
+         where p <> 'null'::jsonb) as events_points
+  from (select public.admin_app_speed('hour') as c) q;
+
+\echo ''
+\echo '== 5. log_page_speed records kind=screen under the JWT session HMAC (expect: 1, /events) =='
+select set_config('request.jwt.claims',
+  json_build_object('sub', :'member', 'role', 'authenticated', 'session_id', 'probe-jwt-session')::text, true) is not null;
+select public.log_page_speed('[{"kind":"screen","screen":"/events","metric":"open","ms":2500}]'::jsonb);
+reset role;
+select count(*) as rows_stored, min(screen) as screen
+  from public.screen_opens o
+ where o.visit = (
+   select left(encode(extensions.hmac('probe-jwt-session', encode(k.key, 'hex'), 'sha256'), 'hex'), 16)
+     from private.request_log_keys k
+    where k.day = (now() at time zone 'America/Los_Angeles')::date
+ );
 
 rollback;

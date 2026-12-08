@@ -115,7 +115,8 @@ export function endpointOf(url: string): string | null {
 
 interface Sample {
   visit: string;
-  kind: 'load' | 'request';
+  /** `screen` is a screen-opened boundary for admin_app_speed; `ms` is age at flush. */
+  kind: 'load' | 'request' | 'screen';
   screen: string;
   metric: string;
   ms: number;
@@ -152,6 +153,8 @@ export function measuredVisit(random: () => number = Math.random): boolean {
 
 /** Enough to see a pattern; past it, a long visit stops reporting requests. */
 const MAX_REQUESTS_PER_VISIT = 300;
+/** Cap screen-open boundaries per page load; a long session stays bounded. */
+const MAX_SCREEN_OPENS_PER_VISIT = 200;
 /** log_page_speed takes at most this many a call. */
 const BATCH = 50;
 const LOG_RPC = 'log_page_speed';
@@ -160,6 +163,9 @@ type Sender = (samples: Sample[]) => Promise<unknown>;
 
 let sender: Sender | null = null;
 let queue: Sample[] = [];
+/** Screen-open moments buffered on every visit (not sampled) for admin_app_speed. */
+let screenOpens: { screen: string; at: number }[] = [];
+let stopFlushListeners: (() => void) | null = null;
 let requestsSeen = 0;
 let skipped = false;
 const visit = randomId();
@@ -214,9 +220,24 @@ function push(
  */
 export function flush(): void {
   if (!sender) return;
-  while (queue.length > 0) {
-    const batch = queue.slice(0, BATCH);
-    queue = queue.slice(BATCH);
+  const now = Date.now();
+  const opens: Sample[] =
+    screenOpens.length > 0
+      ? screenOpens.map((open) => ({
+          kind: 'screen',
+          screen: open.screen,
+          metric: 'open',
+          ms: Math.max(0, Math.round(now - open.at)),
+          ok: true,
+          visit,
+          ...context(),
+        }))
+      : [];
+  screenOpens = [];
+  const pending = opens.length > 0 ? [...queue, ...opens] : queue;
+  queue = [];
+  for (let i = 0; i < pending.length; i += BATCH) {
+    const batch = pending.slice(i, i + BATCH);
     try {
       void sender(batch).catch(() => undefined);
     } catch {
@@ -336,12 +357,25 @@ export function openingSteps(longTasks: readonly [number, number][] = []): [stri
  * Most visits are not measured (ONE_VISIT_IN), and send nothing.
  */
 export function startPageSpeed(send: Sender, measured = measuredVisit()): void {
+  stopFlushListeners?.();
+  stopFlushListeners = null;
+  sender = send;
   if (!measured) {
     skipped = true;
     queue = [];
+    // Even unmeasured visits send their screen-open boundaries on hide, so
+    // admin_app_speed can split fast screen-to-screen moves in request_log.
+    const onVisibility = () => {
+      if (document.visibilityState === 'hidden') flush();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('pagehide', flush);
+    stopFlushListeners = () => {
+      document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('pagehide', flush);
+    };
     return;
   }
-  sender = send;
   const screen = screenOf(window.location.pathname);
 
   let largestPaint: number | null = null;
@@ -413,10 +447,15 @@ export function startPageSpeed(send: Sender, measured = measuredVisit()): void {
     report();
     flush();
   };
-  document.addEventListener('visibilitychange', () => {
+  const onVisibility = () => {
     if (document.visibilityState === 'hidden') putAway();
-  });
+  };
+  document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', putAway);
+  stopFlushListeners = () => {
+    document.removeEventListener('visibilitychange', onVisibility);
+    window.removeEventListener('pagehide', putAway);
+  };
 }
 
 /*
@@ -470,11 +509,26 @@ export function noteScreen(pathname: string): void {
   if (current?.path === pathname) return;
   const hidden = typeof document !== 'undefined' && document.visibilityState === 'hidden';
   const early = typeof performance !== 'undefined' && performance.now() < OPENING_REDIRECT_MS;
+  const pattern = screenOf(pathname);
   if (current === null || (!touched && early && current.opened && !current.done)) {
-    if (current === null && typeof window !== 'undefined') watchVisit();
+    const first = current === null;
+    if (first && typeof window !== 'undefined') watchVisit();
+    // Collapse an opening redirect (/ -> /home) into the single opening screen
+    // so it never splits the initial load in admin_app_speed.
+    if (first) {
+      if (screenOpens.length < MAX_SCREEN_OPENS_PER_VISIT) {
+        screenOpens.push({ screen: pattern, at: Date.now() });
+      }
+    } else if (screenOpens.length > 0) {
+      const last = screenOpens[screenOpens.length - 1];
+      if (last) last.screen = pattern;
+    }
     current = { path: pathname, at: 0, opened: true, done: false, hidden };
     debugScreen(pathname, 0, true);
     return;
+  }
+  if (screenOpens.length < MAX_SCREEN_OPENS_PER_VISIT) {
+    screenOpens.push({ screen: pattern, at: Date.now() });
   }
   // From the tap that led here, not from when the screen took over: a
   // screen's script loads first, with the last screen still up.
@@ -532,8 +586,11 @@ export function cardsShown(): void {
 
 /** For tests. */
 export function resetPageSpeed(): void {
+  stopFlushListeners?.();
+  stopFlushListeners = null;
   sender = null;
   queue = [];
+  screenOpens = [];
   openedContentAt = null;
   requestsSeen = 0;
   skipped = false;
