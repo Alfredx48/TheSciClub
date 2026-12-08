@@ -176,7 +176,7 @@ describe('sharing a post into a conversation', () => {
     ];
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
-    const choices = within(screen.getByRole('group', { name: 'Send to' })).getAllByRole('radio');
+    const choices = within(screen.getByRole('group', { name: 'Send to' })).getAllByRole('checkbox');
     // Sam, messaged most lately, first; Jan and Sam not again below; a
     // conversation with somebody who has left not at all.
     expect(choices.map((c) => c.closest('label')?.textContent)).toEqual([
@@ -193,7 +193,7 @@ describe('sharing a post into a conversation', () => {
     const user = userEvent.setup();
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
-    await user.click(screen.getByRole('radio', { name: /Wheel fixers/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Wheel fixers/ }));
     await user.type(screen.getByRole('textbox', { name: 'Add a message (optional)' }), 'Look');
     await user.click(screen.getByRole('button', { name: 'Send to Wheel fixers' }));
     expect(db.shared).toEqual([
@@ -211,21 +211,59 @@ describe('sharing a post into a conversation', () => {
     const user = userEvent.setup();
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
-    expect(screen.queryByRole('radio', { name: /^Me/ })).toBeNull();
-    await user.click(screen.getByRole('radio', { name: /Sam/ }));
+    expect(screen.queryByRole('checkbox', { name: /^Me/ })).toBeNull();
+    await user.click(screen.getByRole('checkbox', { name: /Sam/ }));
     await user.click(screen.getByRole('button', { name: 'Send to Sam' }));
     expect(db.shared[0]?.target).toEqual({ memberId: 'sam' });
     expect(db.shared[0]?.line).toBe('');
     expect(await screen.findByText('Shared with Sam.')).toBeInTheDocument();
   });
 
+  // The owner, 2026-12-07: a choice could not be let go, and one share goes
+  // to several, each on its own.
+  it('lets a choice go, and sends to several separately', async () => {
+    const user = userEvent.setup();
+    renderButton();
+    await user.click(screen.getByRole('button', { name: /^Share / }));
+    await user.click(screen.getByRole('checkbox', { name: /Jan/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Jan/ }));
+    expect(screen.getByRole('checkbox', { name: /Jan/ })).not.toBeChecked();
+    expect(screen.getByRole('button', { name: 'Send' })).toBeDisabled();
+    await user.click(screen.getByRole('checkbox', { name: /Wheel fixers/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Sam/ }));
+    await user.type(screen.getByRole('textbox', { name: 'Add a message (optional)' }), 'Look');
+    await user.click(screen.getByRole('button', { name: 'Send separately to 2' }));
+    expect(db.shared).toEqual([
+      { postId: 'p1', target: { threadId: 'grp' }, authorId: 'me', line: 'Look' },
+      { postId: 'p1', target: { memberId: 'sam' }, authorId: 'me', line: 'Look' },
+    ]);
+    expect(await screen.findByText('Shared with Wheel fixers and Sam.')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Go to the conversation' })).toBeNull();
+  });
+
+  it('chooses at most ten at once', async () => {
+    const user = userEvent.setup();
+    db.members = Array.from({ length: 11 }, (_, i) =>
+      makeMember({ id: `m${i}`, displayName: `Member ${String(i).padStart(2, '0')}` }),
+    );
+    db.threads = [];
+    renderButton();
+    await user.click(screen.getByRole('button', { name: /^Share / }));
+    const [first, ...rest] = screen.getAllByRole('checkbox');
+    const last = rest.at(-1);
+    for (const box of [first, ...rest.slice(0, 9)]) if (box) await user.click(box);
+    expect(last).toBeDisabled();
+    if (first) await user.click(first);
+    expect(last).toBeEnabled();
+  });
+
   it('keeps a chosen member while searching', async () => {
     const user = userEvent.setup();
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
-    await user.click(screen.getByRole('radio', { name: /Sam/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Sam/ }));
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'zz');
-    expect(screen.getByRole('radio', { name: /Sam/ })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: /Sam/ })).toBeChecked();
   });
 
   it('finds a conversation by name, and hides the rest', async () => {
@@ -234,8 +272,8 @@ describe('sharing a post into a conversation', () => {
     await user.click(screen.getByRole('button', { name: /^Share / }));
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'FIXERS');
     const group = screen.getByRole('group', { name: 'Send to' });
-    expect(within(group).getByRole('radio', { name: /Wheel fixers/ })).toBeInTheDocument();
-    expect(within(group).queryByRole('radio', { name: /Jan/ })).toBeNull();
+    expect(within(group).getByRole('checkbox', { name: /Wheel fixers/ })).toBeInTheDocument();
+    expect(within(group).queryByRole('checkbox', { name: /Jan/ })).toBeNull();
     expect(screen.queryByText(/Nobody matches/)).toBeNull();
   });
 
@@ -244,8 +282,8 @@ describe('sharing a post into a conversation', () => {
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), '@wheels');
-    expect(screen.queryByRole('radio', { name: /Jan/ })).toBeNull();
-    await user.click(screen.getByRole('radio', { name: /Sam/ }));
+    expect(screen.queryByRole('checkbox', { name: /Jan/ })).toBeNull();
+    await user.click(screen.getByRole('checkbox', { name: /Sam/ }));
     await user.click(screen.getByRole('button', { name: 'Send to Sam' }));
     expect(db.shared[0]?.target).toEqual({ memberId: 'sam' });
   });
@@ -256,7 +294,7 @@ describe('sharing a post into a conversation', () => {
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'jan');
-    expect(screen.getAllByRole('radio', { name: /Jan/ })).toHaveLength(1);
+    expect(screen.getAllByRole('checkbox', { name: /Jan/ })).toHaveLength(1);
   });
 
   it('keeps a member chosen from a search on screen once it is cleared', async () => {
@@ -264,9 +302,9 @@ describe('sharing a post into a conversation', () => {
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'sam');
-    await user.click(screen.getByRole('radio', { name: /Sam/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Sam/ }));
     await user.clear(screen.getByRole('searchbox', { name: 'Search' }));
-    expect(screen.getByRole('radio', { name: /Sam/ })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: /Sam/ })).toBeChecked();
     expect(screen.getByRole('button', { name: 'Send to Sam' })).toBeEnabled();
   });
 
@@ -282,7 +320,7 @@ describe('sharing a post into a conversation', () => {
     const user = userEvent.setup();
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
-    await user.click(screen.getByRole('radio', { name: /Jan/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Jan/ }));
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'x{Enter}');
     expect(db.shared).toEqual([]);
   });
@@ -292,10 +330,10 @@ describe('sharing a post into a conversation', () => {
     db.failure = "You can't message this member.";
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
-    await user.click(screen.getByRole('radio', { name: /Jan/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Jan/ }));
     await user.click(screen.getByRole('button', { name: 'Send to Jan' }));
     expect(await screen.findByRole('alert')).toHaveTextContent("You can't message this member.");
-    expect(screen.getByRole('radio', { name: /Jan/ })).toBeChecked();
+    expect(screen.getByRole('checkbox', { name: /Jan/ })).toBeChecked();
   });
 
   it('closes on Escape, giving focus back to Share', async () => {
