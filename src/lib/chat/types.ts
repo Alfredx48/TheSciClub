@@ -162,6 +162,8 @@ export interface ChatTopic {
   unread: boolean;
   /** The first four people to post, in the order they first did. */
   participantIds: string[];
+  /** Whether asked as a question (20261207230000); absent on older databases and list reads. */
+  isQuestion?: boolean;
 }
 
 /**

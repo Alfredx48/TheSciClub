@@ -140,7 +140,8 @@ begin
   for r in select t.id from public.chat_topics t where t.room_id = room loop
     perform set_config('request.jwt.claims', json_build_object('sub', who, 'role', 'authenticated')::text, true);
     set local role authenticated;
-    select to_jsonb(x) into row_json from public.chat_topic_for(r.id) x;
+    -- is_question was added to chat_topic_for in 20261207230000.
+    select to_jsonb(x) - 'is_question' into row_json from public.chat_topic_for(r.id) x;
     reset role;
     alone := alone || jsonb_build_object(r.id::text, coalesce(row_json, 'null'::jsonb));
   end loop;

@@ -87,6 +87,29 @@ describe('a topic’s views on a first visit', () => {
     });
     expect(result.current.topic?.viewCount).toBe(0);
   });
+
+  it('carries is_question from chat_topic_for when present and leaves it undefined on older databases', async () => {
+    state.topic = {
+      id: 'topic',
+      room_id: 'room',
+      author_id: 'other',
+      view_count: 0,
+      is_question: true,
+    };
+    const { result, unmount } = renderHook(() => useTopicPosts('room', 'topic'));
+    await waitFor(() => {
+      expect(result.current.loading).toBe(false);
+    });
+    expect(result.current.topic?.isQuestion).toBe(true);
+    unmount();
+
+    state.topic = { id: 'topic', room_id: 'room', author_id: 'other', view_count: 0 };
+    const older = renderHook(() => useTopicPosts('room', 'topic'));
+    await waitFor(() => {
+      expect(older.result.current.loading).toBe(false);
+    });
+    expect(older.result.current.topic?.isQuestion).toBeUndefined();
+  });
 });
 
 describe('long conversations and topics', () => {
