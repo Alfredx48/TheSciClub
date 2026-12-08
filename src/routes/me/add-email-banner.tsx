@@ -5,15 +5,17 @@ import { describeThrown } from '@/lib/describe-error';
 import { AddEmailForm } from '@/routes/me/add-email-form';
 
 /**
- * "Add an email so you can keep signing in", for accounts that began with a
- * phone number and have no confirmed address.
+ * Adding an email, for accounts that began with a phone number and have no
+ * confirmed address: inside the Email card under Me -> Account, not a banner
+ * over Me (the owner, 2026-12-08: "Let's only provide an option to add or
+ * change. Password, under me->account, but no pop up like we have"). No
+ * password with it: the address signs in by a code sent to it.
  *
- * It stays until the address is confirmed, which is why a waiting address
- * keeps it on screen with the link offered again. It shows nothing while the
- * account is being read, and nothing for an account that has an email, so
- * most members never see it.
+ * A waiting address shows with the link offered again until it is confirmed.
+ * It shows nothing while the account is being read, and nothing for an
+ * account that has an email.
  */
-export function AddEmailBanner({ state, reload }: { state: SignInState; reload: () => void }) {
+export function AddEmail({ state, reload }: { state: SignInState; reload: () => void }) {
   const announce = useAnnounce();
   const [again, setAgain] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -37,63 +39,54 @@ export function AddEmailBanner({ state, reload }: { state: SignInState; reload: 
   }
 
   return (
-    <section
-      aria-labelledby="add-email-heading"
-      className="border-line border-b bg-gold-lt px-4 py-4 text-gold-ink"
-    >
-      <div className="mx-auto w-full max-w-[var(--events-measure)]">
-        <h2 id="add-email-heading" className="font-extrabold font-head text-[1rem]">
-          Add an email so you can keep signing in
-        </h2>
-        {pendingEmail && !again ? (
-          <>
-            <p role="status" className="mt-1.5 text-[0.875rem] leading-[1.5]">
-              We sent a link to {pendingEmail}. Open it to finish. Check your spam folder if it is
-              not there in a minute.
-            </p>
-            <div className="mt-3 flex flex-wrap gap-2.5">
-              <button
-                type="button"
-                disabled={busy}
-                onClick={() => {
-                  void resend(pendingEmail);
-                }}
-                className="min-h-[44px] rounded-[11px] border-[1.6px] border-emphasis px-4 font-bold font-head text-[0.875rem] text-emphasis hover:bg-tint disabled:opacity-50"
-              >
-                {busy ? 'One moment…' : 'Send the link again'}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAgain(true);
-                }}
-                className="min-h-[44px] px-2 font-bold font-head text-[0.875rem] text-emphasis underline"
-              >
-                Use a different address
-              </button>
-            </div>
-            {error ? (
-              <p role="alert" className="mt-2.5 text-[0.8125rem] text-destructive">
-                {error}
-              </p>
-            ) : null}
-          </>
-        ) : (
-          <>
-            <p className="mt-1.5 mb-3 text-[0.875rem] leading-[1.5]">
-              The club no longer sends codes by text message. Add an email, and a password, and you
-              will sign in with those. Your account and everything on it stay as they are.
-            </p>
-            <AddEmailForm
-              googleAddress={googleAddress}
-              onSent={() => {
-                setAgain(false);
-                reload();
+    <div className="text-ink2">
+      {pendingEmail && !again ? (
+        <>
+          <p role="status" className="text-[0.875rem] leading-[1.45]">
+            We sent a link to {pendingEmail}. Open it to finish. Check your spam folder if it is not
+            there in a minute.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2.5">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => {
+                void resend(pendingEmail);
               }}
-            />
-          </>
-        )}
-      </div>
-    </section>
+              className="min-h-[44px] rounded-[11px] border-[1.6px] border-emphasis px-4 font-bold font-head text-[0.875rem] text-emphasis hover:bg-tint disabled:opacity-50"
+            >
+              {busy ? 'One moment…' : 'Send the link again'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setAgain(true);
+              }}
+              className="min-h-[44px] px-2 font-bold font-head text-[0.875rem] text-emphasis underline"
+            >
+              Use a different address
+            </button>
+          </div>
+          {error ? (
+            <p role="alert" className="mt-2.5 text-[0.8125rem] text-destructive">
+              {error}
+            </p>
+          ) : null}
+        </>
+      ) : (
+        <>
+          <p className="mb-3 text-[0.875rem] leading-[1.45]">
+            This account has no email yet. Add one, and you can also sign in with a code sent to it.
+          </p>
+          <AddEmailForm
+            googleAddress={googleAddress}
+            onSent={() => {
+              setAgain(false);
+              reload();
+            }}
+          />
+        </>
+      )}
+    </div>
   );
 }

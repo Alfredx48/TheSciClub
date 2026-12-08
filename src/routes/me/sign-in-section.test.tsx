@@ -205,9 +205,13 @@ describe('Email', () => {
     expect(state.calls).toEqual([]);
   });
 
-  it('points a phone account at the banner rather than offering Change', () => {
+  // Here, not in a banner over Me (the owner, 2026-12-08), and no password.
+  it('lets a phone account add one right in the card, rather than offering Change', () => {
     renderSection(ready({ email: null }));
     expect(screen.getByText(/no email yet/)).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Add email' })).toBeInTheDocument();
+    expect(screen.queryByLabelText(/password/i)).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Change email' })).not.toBeInTheDocument();
   });
 });

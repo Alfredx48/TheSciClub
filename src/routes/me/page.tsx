@@ -20,7 +20,6 @@ import { useOwnMember } from '@/lib/members';
 import { isNative } from '@/lib/standalone';
 import { appFeedbackRoom } from '@/routes/home/feedback-card';
 import { MENTOR_ALLOWANCE } from '@/routes/invites/mentor-invites';
-import { AddEmailBanner } from '@/routes/me/add-email-banner';
 import { BlockedMembers } from '@/routes/me/blocked-members';
 import { ConfirmEmailBanner } from '@/routes/me/confirm-email-banner';
 import { DebugMode } from '@/routes/me/debug-mode';
@@ -342,7 +341,6 @@ export default function MePage() {
       )}
 
       {/* Above the tabs, so it is seen on whichever one Me opens on. */}
-      <AddEmailBanner state={signIn.state} reload={signIn.reload} />
       <ConfirmEmailBanner />
 
       <PageTabs

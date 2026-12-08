@@ -157,9 +157,7 @@ export function GoogleSignIn({
       <p aria-live="polite" className="text-[0.875rem] text-ink2 leading-[1.45]">
         {identity
           ? `You can sign in with Google${email ? ` as ${email}` : ''}.${
-              canUnlink
-                ? ''
-                : ' It is your only way in, so add an email and password before you unlink it.'
+              canUnlink ? '' : ' It is your only way in, so add an email before you unlink it.'
             }`
           : 'Link Google to sign in with it in one tap, without typing a password.'}
       </p>
