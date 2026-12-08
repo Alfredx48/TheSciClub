@@ -28,7 +28,7 @@ const EXCUSED: Record<string, string> = {
   // A tip for a new member covers the screen until it is closed, before anything is typed.
   'components/app-intro.tsx': 'nothing is typed while it is up',
   // Only in a development build.
-  'components/debug-panel.tsx': 'development only',
+  'components/debug-panel-view.tsx': 'development only',
 };
 
 /** Each opening tag's className and whether it closes itself (a backdrop holds nothing). */

@@ -93,10 +93,10 @@ describe('RequireMember', () => {
   // Suspension did nothing a member could perceive: the row was read without
   // its status, so this branch resolved to 'member' and let them in to an
   // empty deck with no explanation anywhere.
-  it('shows a suspended member why, rather than letting them in', () => {
+  it('shows a suspended member why, rather than letting them in', async () => {
     account.current = { status: 'suspended', userId: 'u1', isAdmin: false, displayName: 'Dana' };
     renderGuarded();
-    expect(screen.getByText('Your membership is paused')).toBeInTheDocument();
+    expect(await screen.findByText('Your membership is paused')).toBeInTheDocument();
     expect(account.restore).not.toHaveBeenCalled();
     expect(screen.queryByText('Inside the club')).toBeNull();
   });
@@ -109,18 +109,19 @@ describe('RequireMember', () => {
     expect(screen.queryByText('Welcome screen')).toBeNull();
   });
 
-  it('names whoever vouched for them, as the people to ask', () => {
+  it('names whoever vouched for them, as the people to ask', async () => {
     account.current = { status: 'suspended', userId: 'u1', isAdmin: false, displayName: 'Dana' };
     renderGuarded();
-    expect(screen.getByText(/NorCal SCI/)).toHaveTextContent(
+    expect(await screen.findByText(/NorCal SCI/)).toHaveTextContent(
       'NorCal SCI invited you to the club. They are the people to ask about it.',
     );
   });
 
   // Phone sign-in went 2026-10-10: nothing here may talk of a number.
-  it('says nothing about a phone number', () => {
+  it('says nothing about a phone number', async () => {
     account.current = { status: 'suspended', userId: 'u1', isAdmin: false, displayName: 'Dana' };
     renderGuarded();
+    await screen.findByText('Your membership is paused');
     expect(document.body.textContent).not.toMatch(/number|phone/i);
   });
 
@@ -277,11 +278,11 @@ describe('a link to a post', () => {
     );
   }
 
-  it('shows somebody signed out a blurred post and a way in, not the door', () => {
+  it('shows somebody signed out a blurred post and a way in, not the door', async () => {
     account.current = { status: 'signed-out', userId: null, isAdmin: false, displayName: null };
     renderPost();
     expect(
-      screen.getByRole('heading', { name: 'Please sign in or join to see this post' }),
+      await screen.findByRole('heading', { name: 'Please sign in or join to see this post' }),
     ).toBeInTheDocument();
     expect(screen.queryByText('Welcome screen')).toBeNull();
     expect(screen.queryByText('Inside the club')).toBeNull();
@@ -289,11 +290,14 @@ describe('a link to a post', () => {
     expect(screen.getByTestId('locked-post-shapes')).toHaveTextContent('');
   });
 
-  it('comes back to the post after signing in or joining', () => {
+  it('comes back to the post after signing in or joining', async () => {
     account.current = { status: 'signed-out', userId: null, isAdmin: false, displayName: null };
     renderPost();
     const door = '/join?next=%2Fchat%2Frooms%2Fr1%2Ftopics%2Ft1%3Fpost%3Dp1';
-    expect(screen.getByRole('link', { name: 'Join the club' })).toHaveAttribute('href', door);
+    expect(await screen.findByRole('link', { name: 'Join the club' })).toHaveAttribute(
+      'href',
+      door,
+    );
     expect(screen.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', door);
   });
 
