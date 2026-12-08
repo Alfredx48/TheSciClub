@@ -76,10 +76,10 @@ reset role;
 insert into public.request_log (id, at, method, endpoint, status, ms, visit, device) values
   ('split-1', now() - interval '10 minutes', 'POST', 'rpc:home_feed', 200, 200, 'split-visit', 'iphone'),
   ('split-2', now() - interval '10 minutes' + interval '150 ms', 'GET', 'table:members', 200, 100, 'split-visit', 'iphone'),
-  ('split-3', now() - interval '10 minutes' + interval '400 ms', 'POST', 'rpc:events_within_miles', 200, 250, 'split-visit', 'iphone'),
-  ('split-4', now() - interval '10 minutes' + interval '500 ms', 'GET', 'table:events', 200, 150, 'split-visit', 'iphone');
+  ('split-3', now() - interval '10 minutes' + interval '750 ms', 'POST', 'rpc:events_within_miles', 200, 250, 'split-visit', 'iphone'),
+  ('split-4', now() - interval '10 minutes' + interval '850 ms', 'GET', 'table:events', 200, 150, 'split-visit', 'iphone');
 insert into public.screen_opens (visit, at, screen) values
-  ('split-visit', now() - interval '10 minutes' + interval '350 ms', '/events');
+  ('split-visit', now() - interval '10 minutes' + interval '700 ms', '/events');
 
 set local role authenticated;
 select set_config('request.jwt.claims',
@@ -93,7 +93,29 @@ select (select jsonb_agg(jsonb_build_array(p -> 0, p -> 1))
   from (select public.admin_app_speed('hour') as c) q;
 
 \echo ''
-\echo '== 5. log_page_speed records kind=screen under the JWT session HMAC (expect: 1, /events) =='
+\echo '== 5. first request 100 ms before screen_opens.at still splits once (expect: 1 Home @ 2 rpcs, 1 Events @ 2 rpcs) =='
+reset role;
+insert into public.request_log (id, at, method, endpoint, status, ms, visit, device) values
+  ('early-1', now() - interval '5 minutes', 'POST', 'rpc:home_feed', 200, 200, 'early-visit', 'iphone'),
+  ('early-2', now() - interval '5 minutes' + interval '150 ms', 'GET', 'table:members', 200, 100, 'early-visit', 'iphone'),
+  ('early-3', now() - interval '5 minutes' + interval '700 ms', 'POST', 'rpc:events_within_miles', 200, 250, 'early-visit', 'iphone'),
+  ('early-4', now() - interval '5 minutes' + interval '850 ms', 'GET', 'table:events', 200, 150, 'early-visit', 'iphone');
+insert into public.screen_opens (visit, at, screen) values
+  ('early-visit', now() - interval '5 minutes' + interval '800 ms', '/events');
+
+set local role authenticated;
+select set_config('request.jwt.claims',
+  json_build_object('sub', :'admin', 'role', 'authenticated')::text, true) is not null;
+select (select jsonb_agg(jsonb_build_array(p -> 0, p -> 1))
+          from jsonb_array_elements(c -> 'sections' -> 'home') p
+         where p <> 'null'::jsonb) as home_points,
+       (select jsonb_agg(jsonb_build_array(p -> 0, p -> 1))
+          from jsonb_array_elements(c -> 'sections' -> 'events') p
+         where p <> 'null'::jsonb) as events_points
+  from (select public.admin_app_speed('hour') as c) q;
+
+\echo ''
+\echo '== 6. log_page_speed records kind=screen under the JWT session HMAC (expect: 1, /events) =='
 select set_config('request.jwt.claims',
   json_build_object('sub', :'member', 'role', 'authenticated', 'session_id', 'probe-jwt-session')::text, true) is not null;
 select public.log_page_speed('[{"kind":"screen","screen":"/events","metric":"open","ms":2500}]'::jsonb);
