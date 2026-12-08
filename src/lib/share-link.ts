@@ -43,23 +43,6 @@ export async function shareLink(link: {
 }
 
 /**
- * Hands ready words, link and all, to the share sheet, so they go by any app
- * (the owner, 2026-12-07: Invite by text "through any app"); copies them where
- * there is no sheet. Words only, no separate url, or some apps paste the link twice.
- */
-export async function shareText(text: string): Promise<ShareOutcome> {
-  if (canShareElsewhere()) {
-    try {
-      await navigator.share({ text });
-      return 'shared';
-    } catch (e) {
-      if (e instanceof DOMException && e.name === 'AbortError') return 'cancelled';
-    }
-  }
-  return (await copyLink(text)) ? 'copied' : 'failed';
-}
-
-/**
  * Copies a link that is still being made (the owner, 2026-10-28: "Make a
  * link" makes the code and copies it in one press). Safari copies only inside
  * the tap, so where it can the clipboard is handed the promise at once, as a

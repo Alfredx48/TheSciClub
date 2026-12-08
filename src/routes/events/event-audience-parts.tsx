@@ -192,9 +192,8 @@ export function EventAudienceSection({
           // emailed from a list carries its own link (20261114020000).
           <>
             <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">
-              Private. Only the people invited can see it. To invite people outside the club, send
-              each a link by text or any app, or send invites from a list or a spreadsheet: each
-              gets their own link.
+              Private. Only the people invited can see it. To invite people outside the club, share
+              it with each of them, or send invites from a list or a spreadsheet.
             </p>
             {canChange ? (
               <Suspense fallback={null}>
