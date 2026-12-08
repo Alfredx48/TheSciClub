@@ -6,6 +6,7 @@ import { FilterButton } from '@/components/filter-button';
 import { LoadingCards } from '@/components/loading-cards';
 import { NotificationBell, useWideLayout } from '@/components/notification-bell';
 import { useChatAuthors } from '@/lib/chat/authors';
+import { firstClubLink, prefetchClubEventLinks } from '@/lib/chat/club-links';
 import { usePostLikes, voteFor } from '@/lib/chat/likes';
 import { useReactions } from '@/lib/chat/reactions';
 import { useChatRooms } from '@/lib/chat/rooms';
@@ -187,6 +188,23 @@ export default function HomePage() {
     };
   }, [drawAll, settled]);
   const drawn = drawAll ? shown : shown.slice(0, FIRST_CARDS);
+
+  // Event-link cards across all posts in the feed share one `visible_events`
+  // read and one `event_rsvps` read rather than splitting between the first
+  // six cards and the deferred wave two frames later.
+  const eventLinkRefs = useMemo(() => {
+    if (!settled) return [];
+    const refs: string[] = [];
+    for (const item of shown) {
+      if (item.kind !== 'topic') continue;
+      const found = firstClubLink(item.topic.opening?.body);
+      if (found?.kind === 'event') refs.push(found.ref);
+    }
+    return refs;
+  }, [settled, shown]);
+  useEffect(() => {
+    if (eventLinkRefs.length > 0) prefetchClubEventLinks(eventLinkRefs, memberId);
+  }, [eventLinkRefs, memberId]);
 
   // Debug mode (the owner, 2026-11-18: "when the user sees the text of the
   // posts", and "what are the constituent parts"): the moment the posts are

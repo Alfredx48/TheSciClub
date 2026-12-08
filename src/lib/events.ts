@@ -303,13 +303,19 @@ export interface EventQuery {
 }
 
 /**
- * Read a set of events by id in one batched `visible_events` query (falling back
- * to `events` on an older database), sharing the cached tag taxonomy and feed
- * timezones. Used by ClubLinkCard batching so multiple cards on screen make one
- * request instead of one per card.
+ * Read a set of events by id and/or short link in one batched `visible_events`
+ * query (falling back to `events` on an older database), sharing the cached tag
+ * taxonomy and feed timezones. Used by ClubLinkCard batching so multiple cards
+ * on screen (both `/events/<id>` and `/e/<short_link>`) make one request
+ * instead of one per card or two round trips per short link.
  */
-export async function fetchEventsByIds(ids: readonly string[]): Promise<ClubEvent[]> {
-  if (ids.length === 0) return [];
+export async function fetchEventsByRefs(
+  ids: readonly string[],
+  shortLinks: readonly string[] = [],
+): Promise<ClubEvent[]> {
+  const uniqueIds = [...new Set(ids)];
+  const uniqueLinks = [...new Set(shortLinks.map((link) => link.toLowerCase()))];
+  if (uniqueIds.length === 0 && uniqueLinks.length === 0) return [];
   const supabase = getSupabase();
   const taxonomyRead = shared<TagRow>('tags', () =>
     readPages<TagRow>((first, last) =>
@@ -321,11 +327,18 @@ export async function fetchEventsByIds(ids: readonly string[]): Promise<ClubEven
       supabase.from('data_feeds').select('id, timezone').order('id').range(first, last),
     ),
   );
-  const readFrom = (source: 'visible_events' | 'events', batch: string[]) =>
+  const columns = `${LIST_COLUMNS}, short_link, ${EMBEDDED}`;
+  const runPaged = (
+    source: 'visible_events' | 'events',
+    apply: (
+      query: ReturnType<ReturnType<typeof supabase.from>['select']>,
+    ) => ReturnType<ReturnType<typeof supabase.from>['select']>,
+  ) =>
     readPages<EventRow>((first, last) => {
-      const query = (source === 'events' ? supabase.from('events') : supabase.rpc('visible_events'))
-        .select(`${LIST_COLUMNS}, ${EMBEDDED}`)
-        .in('id', batch)
+      const base = (
+        source === 'events' ? supabase.from('events') : supabase.rpc('visible_events')
+      ).select(columns);
+      const query = apply(base as unknown as ReturnType<ReturnType<typeof supabase.from>['select']>)
         .order('start_time')
         .order('id');
       return query.range(first, last) as PromiseLike<{
@@ -333,15 +346,55 @@ export async function fetchEventsByIds(ids: readonly string[]): Promise<ClubEven
         error: Failure | null;
       }>;
     });
-  const readBatch = async (batch: string[]) => {
-    const seen = await readFrom('visible_events', batch);
-    return seen.error?.code === 'PGRST202' ? readFrom('events', batch) : seen;
+  const readWithFallback = async (
+    apply: (
+      query: ReturnType<ReturnType<typeof supabase.from>['select']>,
+    ) => ReturnType<ReturnType<typeof supabase.from>['select']>,
+  ) => {
+    const seen = await runPaged('visible_events', apply);
+    return seen.error?.code === 'PGRST202' ? runPaged('events', apply) : seen;
   };
-  const [events, tags, feeds] = await Promise.all([
-    readInBatches<EventRow>(ids, readBatch),
-    taxonomyRead,
-    feedsRead,
-  ]);
+  const readEvents = async () => {
+    if (uniqueLinks.length === 0) {
+      return readInBatches<EventRow>(uniqueIds, (batch) =>
+        readWithFallback((q) => q.in('id', batch)),
+      );
+    }
+    if (uniqueIds.length === 0) {
+      return readInBatches<EventRow>(uniqueLinks, (batch) =>
+        readWithFallback((q) => q.in('short_link', batch)),
+      );
+    }
+    // Both ids and short links in the same tick: one `visible_events` call when
+    // they fit in one PostgREST filter, falling back to two batched reads if huge.
+    const safeForOr = (value: string) => /^[a-z0-9-]+$/i.test(value);
+    if (
+      uniqueIds.length + uniqueLinks.length <= 100 &&
+      uniqueIds.every(safeForOr) &&
+      uniqueLinks.every(safeForOr)
+    ) {
+      return readWithFallback((q) =>
+        q.or(`id.in.(${uniqueIds.join(',')}),short_link.in.(${uniqueLinks.join(',')})`),
+      );
+    }
+    const [byId, byLink] = await Promise.all([
+      readInBatches<EventRow>(uniqueIds, (batch) => readWithFallback((q) => q.in('id', batch))),
+      readInBatches<EventRow>(uniqueLinks, (batch) =>
+        readWithFallback((q) => q.in('short_link', batch)),
+      ),
+    ]);
+    if (byId.error) return byId;
+    if (byLink.error) return byLink;
+    const seenIds = new Set<string>();
+    const combined: EventRow[] = [];
+    for (const row of [...(byId.data ?? []), ...(byLink.data ?? [])]) {
+      if (seenIds.has(row.id)) continue;
+      seenIds.add(row.id);
+      combined.push(row);
+    }
+    return { data: combined, error: null };
+  };
+  const [events, tags, feeds] = await Promise.all([readEvents(), taxonomyRead, feedsRead]);
   if (events.error) throw new Error(describeError(events.error, 'Could not load events.'));
   const failure = [tags, feeds].find((result) => result.error);
   if (failure?.error) throw new Error(describeError(failure.error, 'Could not load events.'));
@@ -359,6 +412,14 @@ export async function fetchEventsByIds(ids: readonly string[]): Promise<ClubEven
       ((feeds.data ?? []) as { id: string; timezone: string }[]).map((f) => [f.id, f.timezone]),
     ),
   });
+}
+
+/**
+ * Read a set of events by id in one batched `visible_events` query (falling back
+ * to `events` on an older database).
+ */
+export function fetchEventsByIds(ids: readonly string[]): Promise<ClubEvent[]> {
+  return fetchEventsByRefs(ids, []);
 }
 
 export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}): EventsState {
@@ -604,6 +665,19 @@ onCalendarChanged(forgetViewerEvents);
 function freshViewerData(memberId: string | null): ViewerData | null {
   if (!memberId || viewerCache?.memberId !== memberId) return null;
   return Date.now() - viewerCache.at < VIEWER_EVENTS_FRESH_MS ? viewerCache.data : null;
+}
+
+/**
+ * The viewer's cached RSVP for one event when `useViewerEvents` already holds a
+ * fresh read for this member; undefined when not cached.
+ */
+export function cachedViewerRsvp(
+  memberId: string | null,
+  eventId: string,
+): RsvpStatus | null | undefined {
+  const cached = freshViewerData(memberId);
+  if (!cached) return undefined;
+  return cached.rsvps.get(eventId) ?? null;
 }
 
 function readViewerEvents(memberId: string, force = false): Promise<ViewerReadResult> {

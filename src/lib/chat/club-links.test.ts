@@ -1,7 +1,8 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   firstClubLink,
+  prefetchClubEventLinks,
   resetClubLinks,
   useClubEvent,
   useEventIdOf,
@@ -11,42 +12,51 @@ import { calendarChanged, forgetSharedReads, rsvpChanged } from '@/lib/shared-re
 import { makeEvent } from '@/test/factory';
 
 const db = vi.hoisted(() => ({
-  shortLinkBatches: [] as string[][],
-  eventBatches: [] as string[][],
+  refBatches: [] as { ids: string[]; shortLinks: string[] }[],
   rsvpBatches: [] as string[][],
 }));
 
 vi.mock('@/lib/events', () => ({
-  fetchEventsByIds: (ids: readonly string[]) => {
-    db.eventBatches.push([...ids]);
-    return Promise.resolve(ids.map((id) => makeEvent({ id, title: `Event ${id}` })));
+  cachedViewerRsvp: () => undefined,
+  fetchEventsByRefs: (ids: readonly string[], shortLinks: readonly string[] = []) => {
+    db.refBatches.push({ ids: [...ids], shortLinks: [...shortLinks] });
+    return Promise.resolve([
+      ...ids.map((id) => makeEvent({ id, title: `Event ${id}` })),
+      ...shortLinks.map((shortLink) =>
+        makeEvent({ id: `id-${shortLink}`, shortLink, title: `Event ${shortLink}` }),
+      ),
+    ]);
   },
 }));
 
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
-    rpc: () => ({
-      select: () => ({
-        in: (_col: string, links: string[]) => {
-          db.shortLinkBatches.push([...links]);
-          return Promise.resolve({
-            data: links.map((link) => ({ id: `id-${link}`, short_link: link })),
-            error: null,
-          });
-        },
-      }),
-    }),
     from: (table: string) => ({
       select: () => ({
-        eq: () => ({
-          in: (_col: string, ids: string[]) => {
-            if (table === 'event_rsvps') db.rsvpBatches.push([...ids]);
-            return Promise.resolve({
-              data: ids.map((id) => ({ event_id: id, status: 'going' })),
-              error: null,
-            });
-          },
-        }),
+        eq: () => {
+          const allPromise = Promise.resolve({
+            data: ['e1', 'e2', 'id-picnic', 'id-ski', '11111111-1111-4111-8111-111111111111'].map(
+              (id) => ({
+                event_id: id,
+                status: 'going',
+              }),
+            ),
+            error: null,
+          });
+          return {
+            then: (...args: Parameters<typeof allPromise.then>) => {
+              if (table === 'event_rsvps') db.rsvpBatches.push(['*']);
+              return allPromise.then(...args);
+            },
+            in: (_col: string, ids: string[]) => {
+              if (table === 'event_rsvps') db.rsvpBatches.push([...ids]);
+              return Promise.resolve({
+                data: ids.map((id) => ({ event_id: id, status: 'going' })),
+                error: null,
+              });
+            },
+          };
+        },
       }),
     }),
   }),
@@ -54,8 +64,7 @@ vi.mock('@/lib/supabase', () => ({
 
 beforeEach(() => {
   resetClubLinks();
-  db.shortLinkBatches = [];
-  db.eventBatches = [];
+  db.refBatches = [];
   db.rsvpBatches = [];
 });
 
@@ -89,7 +98,7 @@ describe("a link to the club's own event or topic", () => {
     }
   });
 
-  it('batches short links, events, and RSVPs across cards in one tick and clears on calendar/RSVP/forget', async () => {
+  it('batches short links, events, and RSVPs across cards in one read and updates sibling cards on RSVP', async () => {
     const first = renderHook(() => ({
       a: useEventIdOf('picnic'),
       b: useEventIdOf('ski'),
@@ -106,22 +115,31 @@ describe("a link to the club's own event or topic", () => {
       expect(first.result.current.r1.status).toBe('going');
       expect(first.result.current.r2.status).toBe('going');
     });
-    expect(db.shortLinkBatches).toEqual([['picnic', 'ski']]);
-    expect(db.eventBatches).toEqual([['e1', 'e2']]);
-    expect(db.rsvpBatches).toEqual([['e1', 'e2']]);
+    // Both ids and short links share ONE event read, and short-link events are
+    // already in cache so mounting SharedEventCard makes no second read.
+    expect(db.refBatches).toEqual([{ ids: ['e1', 'e2'], shortLinks: ['picnic', 'ski'] }]);
+    expect(db.rsvpBatches).toHaveLength(1);
 
-    // Mounting another card for the same links hits the module cache.
+    // Mounting another card for the resolved short link or same event hits cache.
     const second = renderHook(() => ({
       a: useEventIdOf('picnic'),
+      picnicEvent: useClubEvent('id-picnic'),
       e1: useClubEvent('e1'),
       r1: useOwnRsvp('e1', 'me'),
     }));
     expect(second.result.current.a).toBe('id-picnic');
+    expect(second.result.current.picnicEvent?.id).toBe('id-picnic');
     expect(second.result.current.e1?.id).toBe('e1');
     expect(second.result.current.r1.status).toBe('going');
-    expect(db.shortLinkBatches).toHaveLength(1);
-    expect(db.eventBatches).toHaveLength(1);
+    expect(db.refBatches).toHaveLength(1);
     expect(db.rsvpBatches).toHaveLength(1);
+
+    // Answering RSVP on one card updates any sibling card for that event at once.
+    act(() => {
+      first.result.current.r1.set('interested');
+    });
+    expect(first.result.current.r1.status).toBe('interested');
+    expect(second.result.current.r1.status).toBe('interested');
 
     // RSVP change invalidates events and RSVPs without touching short links.
     first.unmount();
@@ -133,10 +151,10 @@ describe("a link to the club's own event or topic", () => {
       r1: useOwnRsvp('e1', 'me'),
     }));
     await waitFor(() => {
-      expect(db.eventBatches).toHaveLength(2);
+      expect(db.refBatches).toHaveLength(2);
       expect(db.rsvpBatches).toHaveLength(2);
     });
-    expect(db.shortLinkBatches).toHaveLength(1);
+    expect(db.refBatches[1]).toEqual({ ids: ['e1'], shortLinks: [] });
 
     // Calendar change and sign-out clear short links too.
     afterRsvp.unmount();
@@ -146,6 +164,55 @@ describe("a link to the club's own event or topic", () => {
     await waitFor(() => {
       expect(afterCalendar.result.current).toBe('id-picnic');
     });
-    expect(db.shortLinkBatches).toHaveLength(2);
+    expect(db.refBatches).toHaveLength(3);
+    expect(db.refBatches[2]).toEqual({ ids: [], shortLinks: ['picnic'] });
+  });
+
+  it('prefetchClubEventLinks batches deferred cards and mixed short links into one read each', async () => {
+    const id1 = '11111111-1111-4111-8111-111111111111';
+    const id2 = '22222222-2222-4222-8222-222222222222';
+    prefetchClubEventLinks([id1, id2], 'me');
+    const firstWave = renderHook(() => ({
+      e1: useClubEvent(id1),
+      r1: useOwnRsvp(id1, 'me'),
+    }));
+    await waitFor(() => {
+      expect(firstWave.result.current.e1?.id).toBe(id1);
+      expect(firstWave.result.current.r1.status).toBe('going');
+    });
+    const secondWave = renderHook(() => ({
+      e2: useClubEvent(id2),
+      r2: useOwnRsvp(id2, 'me'),
+    }));
+    expect(secondWave.result.current.e2?.id).toBe(id2);
+    expect(secondWave.result.current.r2.status).toBe('going');
+    expect(db.refBatches).toEqual([{ ids: [id1, id2], shortLinks: [] }]);
+    expect(db.rsvpBatches).toEqual([[id1, id2]]);
+
+    // Mixed UUID + short-link feed also makes one event read and one RSVP read.
+    firstWave.unmount();
+    secondWave.unmount();
+    resetClubLinks();
+    db.refBatches = [];
+    db.rsvpBatches = [];
+    prefetchClubEventLinks([id1, 'picnic'], 'me');
+    const mixed = renderHook(() => ({
+      e1: useClubEvent(id1),
+      slugId: useEventIdOf('picnic'),
+      r1: useOwnRsvp(id1, 'me'),
+    }));
+    await waitFor(() => {
+      expect(mixed.result.current.e1?.id).toBe(id1);
+      expect(mixed.result.current.slugId).toBe('id-picnic');
+      expect(mixed.result.current.r1.status).toBe('going');
+    });
+    const resolvedCard = renderHook(() => ({
+      event: useClubEvent('id-picnic'),
+      rsvp: useOwnRsvp('id-picnic', 'me'),
+    }));
+    expect(resolvedCard.result.current.event?.id).toBe('id-picnic');
+    expect(resolvedCard.result.current.rsvp.status).toBe('going');
+    expect(db.refBatches).toEqual([{ ids: [id1], shortLinks: ['picnic'] }]);
+    expect(db.rsvpBatches).toEqual([['*']]);
   });
 });
