@@ -58,6 +58,8 @@ interface TopicRow {
   view_count: number | string;
   unread: boolean;
   participant_ids: string[] | null;
+  /** Returned by `chat_topic_for` since 20261207230000; absent before it and on list reads. */
+  is_question?: boolean;
 }
 
 function toTopic(row: TopicRow): ChatTopic {
@@ -73,6 +75,7 @@ function toTopic(row: TopicRow): ChatTopic {
     viewCount: Number(row.view_count),
     unread: row.unread,
     participantIds: row.participant_ids ?? [],
+    ...(typeof row.is_question === 'boolean' ? { isQuestion: row.is_question } : {}),
   };
 }
 
@@ -953,10 +956,10 @@ export async function moveTopic(topicId: string, roomId: string): Promise<ChatWr
 }
 
 /**
- * Whether a topic was asked as a question (chat_topics.is_question), for the
- * words on its page: "Answer question" and "Reply to this question" (the
- * owner, 2026-11-19). False until it is read, or when it cannot be: the
- * page then says "post", as it always did.
+ * Fallback read for whether a topic was asked as a question
+ * (chat_topics.is_question), for databases before 20261207230000 where
+ * `chat_topic_for` does not carry `is_question`. False until it is read, or
+ * when it cannot be: the page then says "post", as it always did.
  */
 export function useTopicIsQuestion(topicId: string | undefined): boolean {
   const [question, setQuestion] = useState<{ id: string; is: boolean } | null>(null);

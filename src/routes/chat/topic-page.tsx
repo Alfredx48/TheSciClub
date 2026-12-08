@@ -274,8 +274,14 @@ export default function TopicPage() {
   /** The specific post the next reply goes under, or null. */
   const [replyingTo, setReplyingTo] = useState<ChatPost | null>(null);
   // A question's page says so: "Answer question" on it, "Reply to this
-  // question" in the box at the bottom (the owner, 2026-11-19).
-  const isQuestion = useTopicIsQuestion(topicId);
+  // question" in the box at the bottom (the owner, 2026-11-19). Since
+  // 20261207230000 `chat_topic_for` carries `is_question`; only fall back to
+  // reading `chat_topics` alone once the topic lands without it (older DBs).
+  const topicIsQuestion = topic && topic.id === topicId ? topic.isQuestion : undefined;
+  const fallbackQuestion = useTopicIsQuestion(
+    topic && topic.id === topicId && topic.isQuestion === undefined ? topic.id : undefined,
+  );
+  const isQuestion = topicIsQuestion ?? fallbackQuestion;
   // Scrolled: a line under the way back. See the page's top.
   const [scrolledDown, setScrolledDown] = useState(false);
   const reports = useMyReports();

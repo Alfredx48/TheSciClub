@@ -42,6 +42,8 @@ const db = vi.hoisted(() => ({
   /** The posts whose likes are still being read. */
   likesLoading: new Set<string>(),
   movedTo: null as string | null,
+  fallbackQuestion: false,
+  isQuestionAsked: [] as (string | undefined)[],
 }));
 
 // jsdom cannot type into TipTap's contenteditable: the reply box's rich
@@ -171,6 +173,10 @@ vi.mock('@/lib/chat/topics', async (importOriginal) => ({
     reload: () => undefined,
     movedTo: db.movedTo,
   }),
+  useTopicIsQuestion: (id: string | undefined) => {
+    db.isQuestionAsked.push(id);
+    return id ? db.fallbackQuestion : false;
+  },
   deleteTopic: (id: string) => {
     if (db.deleteFails) return Promise.resolve({ ok: false as const, error: db.deleteFails });
     db.deleted.push(id);
@@ -1609,6 +1615,29 @@ describe('a question with no details, answered', () => {
     expect(screen.getByText('1/1')).toBeInTheDocument();
     expect(screen.queryByText('2/2')).toBeNull();
     expect(screen.queryByRole('button', { name: 'Edit your post' })).toBeNull();
+  });
+});
+
+describe('is_question from chat_topic_for vs older database fallback', () => {
+  it('uses topic.isQuestion without calling the fallback chat_topics read', () => {
+    db.isQuestionAsked = [];
+    db.fallbackQuestion = false;
+    if (!db.topic) throw new Error('no topic');
+    db.topic = { ...db.topic, isQuestion: true };
+    renderTopic();
+    expect(screen.getByRole('button', { name: 'Reply to this question' })).toBeInTheDocument();
+    expect(db.isQuestionAsked.filter(Boolean)).toEqual([]);
+  });
+
+  it('falls back to useTopicIsQuestion when topic.isQuestion is absent (older database)', () => {
+    db.isQuestionAsked = [];
+    db.fallbackQuestion = true;
+    if (!db.topic) throw new Error('no topic');
+    const { isQuestion: _drop, ...withoutFlag } = db.topic;
+    db.topic = withoutFlag;
+    renderTopic();
+    expect(screen.getByRole('button', { name: 'Reply to this question' })).toBeInTheDocument();
+    expect(db.isQuestionAsked).toContain(db.topic.id);
   });
 });
 
