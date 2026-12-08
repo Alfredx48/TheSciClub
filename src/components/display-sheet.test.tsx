@@ -32,14 +32,14 @@ function Opener() {
 describe('the Display button', () => {
   it('opens the Display settings in a sheet, with its title focused', async () => {
     await userEvent.click(renderButton());
-    const sheet = screen.getByRole('dialog', { name: 'Display' });
+    const sheet = await screen.findByRole('dialog', { name: 'Display' });
     expect(within(sheet).getByRole('heading', { name: 'Display' })).toHaveFocus();
     expect(within(sheet).getByRole('group', { name: 'Higher contrast' })).toBeInTheDocument();
   });
 
   it('changes a setting at once, from the sheet', async () => {
     await userEvent.click(renderButton());
-    const row = within(screen.getByRole('group', { name: 'Higher contrast' }));
+    const row = within(await screen.findByRole('group', { name: 'Higher contrast' }));
     await userEvent.click(row.getByRole('button', { name: 'On' }));
     expect(document.documentElement.dataset.highContrast).toBe('on');
   });
@@ -47,13 +47,14 @@ describe('the Display button', () => {
   it('closes with Done and gives focus back to the button', async () => {
     const button = renderButton();
     await userEvent.click(button);
-    await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'Done' }));
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
     expect(button).toHaveFocus();
   });
 
   it('closes with Escape', async () => {
     await userEvent.click(renderButton());
+    await screen.findByRole('dialog', { name: 'Display' });
     await userEvent.keyboard('{Escape}');
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });

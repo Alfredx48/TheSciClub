@@ -15,7 +15,6 @@ import { AskAfterSending } from '@/components/ask-after-sending';
 import { BackLineProvider, BackTrail } from '@/components/back-line';
 import { DebugPanel } from '@/components/debug-panel';
 import { DisplaySheetProvider, useOpenDisplaySheet } from '@/components/display-sheet';
-import { InstallNudge } from '@/components/install-nudge';
 import { InstalledApp } from '@/components/installed-app';
 import { NativeShell } from '@/components/native-shell';
 import { RequireMember } from '@/components/require-member';
@@ -26,6 +25,7 @@ import { AnnounceProvider } from '@/lib/announce';
 import { useUpdateRequired } from '@/lib/app-update';
 import { nameScreen } from '@/lib/back-trail';
 import { LeaveHomeScreenHandoff } from '@/lib/home-screen-handoff';
+import { currentInstallPlatform, isHandheld } from '@/lib/install';
 import {
   keptReadsStale,
   TabReadVersionContext,
@@ -37,11 +37,16 @@ import { afterFirstContent, noteScreen } from '@/lib/page-speed';
 import { FollowNotification } from '@/lib/push/follow-notification';
 import { OpenedNotification } from '@/lib/push/opened-notification';
 import { openedWithRef, takeRef } from '@/lib/share-refs';
+import { isNative } from '@/lib/standalone';
 import { countVisit } from '@/lib/web-analytics';
 import { whenIdle } from '@/lib/when-idle';
-import DevLoginPage from '@/routes/dev-login/page';
 import HomePage from '@/routes/home/page';
 import NotFoundPage from '@/routes/not-found/page';
+
+const InstallNudge = lazy(() =>
+  import('@/components/install-nudge').then((m) => ({ default: m.InstallNudge })),
+);
+const DevLoginPage = lazy(() => import('@/routes/dev-login/page'));
 
 /*
  * Every screen but the doors is fetched when it is first opened, not with the
@@ -511,7 +516,11 @@ function ShellContent() {
       {/* After the screen and before the tab bar on a phone (the nav is
           ordered last there): it pushes the screen up rather than covering
           it. Phones' browsers only; see install-nudge.tsx. */}
-      <InstallNudge />
+      {!isNative() && isHandheld(currentInstallPlatform()) ? (
+        <Suspense fallback={null}>
+          <InstallNudge />
+        </Suspense>
+      ) : null}
       {/* The store app's: a newer version is in the App Store. */}
       <UpdateNudge />
       {/* An administrator's request times, when they turned them on in Me. */}

@@ -1,7 +1,6 @@
-import { Fragment, useEffect, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { AccountProblem } from '@/components/account-problem';
-import { SuspendedScreen } from '@/components/suspended-screen';
 import { AccountProvider, useOwnAccount } from '@/lib/account';
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
 import {
@@ -14,7 +13,13 @@ import { restoreDeviceNotifications } from '@/lib/push/notifications';
 import { heldShareRef, settleHeldShareRef } from '@/lib/share-refs';
 import { forgetSharedReads } from '@/lib/shared-reads';
 import { signInDoorFor } from '@/lib/sign-in-destination';
-import { LockedPost } from '@/routes/chat/locked-post';
+
+const SuspendedScreen = lazy(() =>
+  import('@/components/suspended-screen').then((m) => ({ default: m.SuspendedScreen })),
+);
+const LockedPost = lazy(() =>
+  import('@/routes/chat/locked-post').then((m) => ({ default: m.LockedPost })),
+);
 
 /**
  * The door.
@@ -106,7 +111,11 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
     if (eventId) return <ToPublicEvent eventId={eventId} door={door} />;
     // A shared link to a post, for somebody signed out: see LockedPost.
     if (status === 'signed-out' && TOPIC_PATH.test(location.pathname)) {
-      return <LockedPost door={door} />;
+      return (
+        <Suspense fallback={<div className="min-h-dvh bg-canvas" />}>
+          <LockedPost door={door} />
+        </Suspense>
+      );
     }
     // Someone part-way through signup goes back to finish it, not to a wall.
     return <Navigate to={door} replace />;
@@ -115,7 +124,11 @@ export function RequireMember({ children }: { children: React.ReactNode }) {
   // bouncing a suspended member around the app while every screen comes back
   // empty is the behaviour this replaces.
   if (status === 'suspended') {
-    return <SuspendedScreen />;
+    return (
+      <Suspense fallback={<div className="min-h-dvh bg-canvas" />}>
+        <SuspendedScreen />
+      </Suspense>
+    );
   }
   return (
     <AccountProvider account={account}>

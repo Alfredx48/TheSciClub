@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useState } from 'react';
 import { useForceLight } from '@/lib/accessibility';
 import { useAccount } from '@/lib/account';
 import {
@@ -9,7 +9,10 @@ import {
   openingFacts,
   SENT_EVENT,
 } from '@/lib/push/notifications';
-import { NotificationsStep } from '@/routes/onboarding/notifications-step';
+
+const NotificationsStep = lazy(() =>
+  import('@/routes/onboarding/notifications-step').then((m) => ({ default: m.NotificationsStep })),
+);
 
 /**
  * "Get notified when they reply?", once a member has sent something: a
@@ -64,7 +67,9 @@ function Asking({ reason, onDone }: { reason: AskReason; onDone: () => void }) {
   const { userId } = useAccount();
   return (
     <div className="screen-above-keyboard fixed inset-0 z-50 flex flex-col bg-canvas">
-      <NotificationsStep userId={userId} reason={reason} onDone={onDone} />
+      <Suspense fallback={null}>
+        <NotificationsStep userId={userId} reason={reason} onDone={onDone} />
+      </Suspense>
     </div>
   );
 }
