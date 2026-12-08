@@ -96,3 +96,14 @@ export function keep(row: LogRow): Kept {
     colo: row.colo ?? '',
   };
 }
+
+/**
+ * Drop CORS preflights and signed-URL image fetches from the copied log:
+ * they are the bulk of raw request_log rows and say nothing about DB load.
+ */
+export function shouldStore(row: Pick<Kept, 'method' | 'endpoint'>): boolean {
+  const method = row.method.toUpperCase();
+  if (method === 'OPTIONS') return false;
+  if (row.endpoint === 'storage:sign' && method === 'GET') return false;
+  return true;
+}

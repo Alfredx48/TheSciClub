@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deviceOf, endpointOf, keep } from './shape.ts';
+import { deviceOf, endpointOf, keep, shouldStore } from './shape.ts';
 
 // The owner, 2026-11-21: request logs without personal details (20261122040000).
 describe('what is kept of a request', () => {
@@ -44,5 +44,13 @@ describe('what is kept of a request', () => {
       colo: 'SJC',
     });
     expect(Object.keys(kept)).not.toContain('agent');
+  });
+
+  it('skips OPTIONS preflights and storage:sign GETs, keeping signing POSTs and API calls', () => {
+    expect(shouldStore({ method: 'OPTIONS', endpoint: 'rpc:home_feed' })).toBe(false);
+    expect(shouldStore({ method: 'GET', endpoint: 'storage:sign' })).toBe(false);
+    expect(shouldStore({ method: 'POST', endpoint: 'storage:sign' })).toBe(true);
+    expect(shouldStore({ method: 'GET', endpoint: 'table:events' })).toBe(true);
+    expect(shouldStore({ method: 'POST', endpoint: 'rpc:home_feed' })).toBe(true);
   });
 });
