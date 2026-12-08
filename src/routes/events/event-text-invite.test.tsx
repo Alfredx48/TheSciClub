@@ -2,11 +2,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as EventInviteLib from '@/lib/event-invite';
-import { EventTextInvite } from '@/routes/events/event-text-invite';
+import { ShareInviteButton } from '@/routes/events/event-text-invite';
 import type { ClubEvent } from '@/types/domain';
 
 /**
- * Share event on a private event (20261207190000). Every link it makes is a
+ * Share on an invite-only event (20261207190000). Every link it makes is a
  * club invite that counts against the organizer's allowance until it is used,
  * so one the share panel never sent is shared again on the next tap, not
  * thrown away for a new one.
@@ -40,11 +40,11 @@ afterEach(() => {
   Reflect.deleteProperty(navigator, 'share');
 });
 
-describe('Share event', () => {
+describe('Share on an invite-only event', () => {
   it('shares a link the panel did not send again, and a new one once it was sent', async () => {
     const user = userEvent.setup();
-    render(<EventTextInvite event={EVENT} />);
-    const button = screen.getByRole('button', { name: 'Share event' });
+    render(<ShareInviteButton event={EVENT} />);
+    const button = screen.getByRole('button', { name: 'Share this event' });
 
     next = 'AbortError';
     await user.click(button);

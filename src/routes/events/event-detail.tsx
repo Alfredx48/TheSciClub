@@ -35,6 +35,7 @@ import { EventFiles } from '@/routes/events/event-files';
 import { EventGallery } from '@/routes/events/event-gallery';
 import { EventGroupCard } from '@/routes/events/event-group-card';
 import { eventMeetingLink } from '@/routes/events/event-meeting-link';
+import { ShareInviteButton } from '@/routes/events/event-text-invite';
 import { EventViewsLine } from '@/routes/events/event-views';
 import { EventWords } from '@/routes/events/event-words';
 import { isOnline, isPastEvent } from '@/routes/events/filters';
@@ -278,7 +279,9 @@ export default function EventDetailPage() {
                   ← {backLabel(location)}
                 </button>
               </OwnBack>
-              {/* Invite only has no link to share (the owner, 2026-11-14). */}
+              {/* Invite only has no link anybody may open (the owner,
+                  2026-11-14): whoever may invite gets a Share that makes each
+                  person a link of their own (2026-12-08). */}
               {memberId && !linkIsClosed(event.audience) ? (
                 <ShareEventButton
                   eventId={event.id}
@@ -286,6 +289,8 @@ export default function EventDetailPage() {
                   title={event.title}
                   when={longWhen(event.startTime, event.timezone, event.allDay)}
                 />
+              ) : memberId && canChange ? (
+                <ShareInviteButton event={event} />
               ) : null}
             </div>
 

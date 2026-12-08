@@ -17,7 +17,6 @@ import type { AudienceOrganization } from '@/routes/events/audience-field';
 import { EventGroupCard } from '@/routes/events/event-group-card';
 import { EventInviteList } from '@/routes/events/event-invite-list';
 import { ShortLinkField, ShortLinkQr } from '@/routes/events/event-short-link';
-import { EventTextInvite } from '@/routes/events/event-text-invite';
 import { FollowButton } from '@/routes/events/follow-button';
 import { InviteesSheet } from '@/routes/events/invitees-sheet';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
@@ -178,15 +177,11 @@ export function EventAudienceSection({
           // emailed from a list carries its own link (20261114020000).
           <>
             <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">
-              Private. Only the people invited can see it. To invite people outside the club, share
-              it with each of them, or send invites from a list or a spreadsheet.
+              Private. Only the people invited can see it. To invite people outside the club, tap
+              Share at the top: each tap makes a link for one person, so send it to one person, not
+              a group. Or send invites from a list or a spreadsheet.
             </p>
-            {canChange ? (
-              <>
-                <EventTextInvite event={event} />
-                <EventInviteList event={event} />
-              </>
-            ) : null}
+            {canChange ? <EventInviteList event={event} /> : null}
           </>
         ) : (
           <>
