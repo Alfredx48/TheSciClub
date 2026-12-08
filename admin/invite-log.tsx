@@ -7,6 +7,7 @@ import {
   type LogEntry,
   type Person,
 } from '@/lib/invite-log';
+import { useRequestNotes } from '@/lib/invite-request-notes';
 
 /**
  * admin.thesciclub.com › Invites (the owner, 2026-11-25): "a chronological
@@ -86,7 +87,7 @@ function emailSteps(entry: EmailEntry): { label: string; reached: boolean }[] {
   ];
 }
 
-function EmailRow({ entry }: { entry: EmailEntry }) {
+function EmailRow({ entry, requestNote }: { entry: EmailEntry; requestNote: string | null }) {
   const sender = entry.organization ?? (
     <Who person={entry.sentBy} gone="a member no longer in the club" />
   );
@@ -114,6 +115,11 @@ function EmailRow({ entry }: { entry: EmailEntry }) {
         ) : null}
         {entry.status === 'revoked' ? ' · taken off the list' : ''}
       </span>
+      {requestNote ? (
+        <span className="mt-1 block text-[0.75rem] text-ink2 [overflow-wrap:anywhere]">
+          Asked for this invite. How they heard of the club, in their words: “{requestNote}”
+        </span>
+      ) : null}
       <span className="mt-1.5 flex flex-wrap items-center gap-1 text-[0.75rem]">
         {reached.length ? (
           reached.map((step) => (
@@ -244,6 +250,8 @@ export function InviteLogSection() {
   const [error, setError] = useState<string | null>(null);
   const [show, setShow] = useState<Show>('all');
   const [count, setCount] = useState(PAGE);
+  // What each person who asked for their invite wrote (20261208150000).
+  const notes = useRequestNotes();
 
   useEffect(() => {
     void fetchInviteLog().then((result) => {
@@ -303,7 +311,11 @@ export function InviteLogSection() {
             <ul>
               {shown.map((entry) =>
                 entry.kind === 'email' ? (
-                  <EmailRow key={`e:${entry.id}`} entry={entry} />
+                  <EmailRow
+                    key={`e:${entry.id}`}
+                    entry={entry}
+                    requestNote={notes.byInvite.get(entry.id) ?? null}
+                  />
                 ) : (
                   <CodeRow key={`c:${entry.id}`} entry={entry} now={now} />
                 ),
