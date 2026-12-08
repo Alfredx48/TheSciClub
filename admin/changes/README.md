@@ -65,9 +65,15 @@ Claude: found that the list only followed messages from other people, and asked 
     in the same words both times and the two next to each other
     (`![Before: Share, keyboard up](shots/…)`). The change log pairs them by
     those words, a pair under each screen's name, all in one row that scrolls
-    sideways and opens large the same way. `Before` and `After` alone are
-    enough for a change to one screen. A screen that is new has only an
-    `After: …`.
+    sideways. Opened, they are shown large a screen at a time: on a computer
+    a screen's before and after side by side (one at a time where side by
+    side would make them much smaller, as with a computer's screenshots in a
+    laptop's window), and the wheel, the arrow keys or the buttons go to the
+    next screen; on a phone one picture, a swipe sideways for the other and
+    a swipe up or down for the next screen. So the pairing is what makes a
+    change readable: a picture whose label pairs with nothing is a screen of
+    its own. `Before` and `After` alone are enough for a change to one
+    screen. A screen that is new has only an `After: …`.
   - A screen with a field that brings up the keyboard is shown both ways:
     `…, keyboard down` and `…, keyboard up`, before and after. Take those on
     a phone or a phone simulator, where the keyboard really comes up; a

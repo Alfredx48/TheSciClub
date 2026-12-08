@@ -40,7 +40,7 @@ import {
   signed,
   toKeep,
 } from './load';
-import { ShotViewer } from './shot-viewer';
+import { ScreensViewer } from './shot-viewer';
 import { getSupabase } from './supabase';
 
 /**
@@ -1693,13 +1693,12 @@ export function shotSide(label: string): { side: 'Before' | 'After' | null; scre
 /**
  * A change's screenshots (the owner, 2026-12-07: "all the screens that change ... scroll the
  * before and after in one scrollable gallery"): one row that scrolls sideways, each screen's
- * before and after next to each other under the screen's name. Opening one opens them all, in
- * the same order, to scroll through large (ShotViewer).
+ * before and after next to each other under the screen's name. Opening one opens them all large,
+ * a screen at a time, on that picture's screen (ScreensViewer).
  */
 export function Shots({ title, list, from }: { title: string; list: Shot[]; from: string }) {
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLButtonElement | null>(null);
-  const shown = open === null ? null : list[open];
   const name = (shot: Shot, index: number) =>
     `${shot.label || `Screenshot ${index + 1}`}${list.length > 1 ? ` · ${index + 1} of ${list.length}` : ''}`;
   // A screen's pictures stand together: those next to each other that name the same screen.
@@ -1713,6 +1712,17 @@ export function Shots({ title, list, from }: { title: string; list: Shot[]; from
       last.shots.push(one);
     } else screens.push({ screen: side ? screen : '', shots: [one] });
   });
+  // What a picture on its own shows: its label, where it is not one side of a screen.
+  const alone = (shots: { shot: Shot; side: string | null }[]) => {
+    const only = shots.length === 1 ? shots[0] : undefined;
+    return only && !only.side ? only.shot.label : '';
+  };
+  // The opened picture's screen, and which of that screen's pictures it is.
+  const on = screens.findIndex((group) => group.shots.some((one) => one.index === open));
+  const at =
+    on < 0
+      ? null
+      : { screen: on, shot: screens[on]?.shots.findIndex((one) => one.index === open) ?? 0 };
   return (
     <>
       {/* One row, scrolled sideways; a keyboard reaches each picture's button, which scrolls it in. */}
@@ -1755,27 +1765,19 @@ export function Shots({ title, list, from }: { title: string; list: Shot[]; from
           </figure>
         ))}
       </div>
-      {open !== null && shown ? (
-        <ShotViewer
-          url={`${from}${shown.file}`}
-          label={`${name(shown, open)}: ${title}`}
-          title={`Screenshots: ${title}`}
-          // The count first: a phone cuts a long title short.
-          caption={list.length > 1 ? `${list.length} screenshots · ${title}` : name(shown, open)}
-          index={open}
-          count={list.length}
-          gallery={
-            list.length > 1
-              ? list.map((shot, index) => ({
-                  url: `${from}${shot.file}`,
-                  label: `${name(shot, index)}: ${title}`,
-                  // Its place in the row too: scrolled, the first is out of sight.
-                  caption: name(shot, index),
-                  starts: index > 0 && screens.some((group) => group.shots[0]?.index === index),
-                }))
-              : undefined
-          }
-          onStep={setOpen}
+      {at ? (
+        <ScreensViewer
+          title={title}
+          open={at}
+          screens={screens.map((group) => ({
+            // Above its pictures: the screen, or for a picture on its own what it shows.
+            name: group.screen || alone(group.shots) || title,
+            shots: group.shots.map(({ shot, index, side }) => ({
+              url: `${from}${shot.file}`,
+              label: `${shot.label || `Screenshot ${index + 1}`}: ${title}`,
+              caption: side ?? '',
+            })),
+          }))}
           onClose={() => {
             setOpen(null);
             opener.current?.focus();
