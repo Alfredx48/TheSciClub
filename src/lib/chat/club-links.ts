@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { clubPath } from '@/components/linked-text';
-import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
-import { fetchEventsByIds } from '@/lib/events';
+import { describeError, describeThrown } from '@/lib/describe-error';
+import { cachedViewerRsvp, fetchEventsByRefs } from '@/lib/events';
 import { findLinks } from '@/lib/links';
 import { markdownToPlain } from '@/lib/markdown';
 import { onCalendarChanged, onForgetSharedReads, onRsvpChanged } from '@/lib/shared-reads';
@@ -160,10 +160,12 @@ export function useClubTopic(topicId: string | null): ClubTopicState {
 // ---------------------------------------------------------------------------
 // Batched, module-cached lookups for ClubLinkCard
 // ---------------------------------------------------------------------------
-// Multiple cards on screen (a thread or Home) enqueue their lookups during the
-// same tick and flush together in a single microtask: one short-link lookup,
-// one `visible_events` query by ids, and one `event_rsvps` query for the member.
-// Cached in memory until sign-out, calendar changes, or RSVP changes.
+// Multiple cards on screen (a thread or Home, including Home's deferred cards
+// prefetched up front) enqueue their lookups during the same turn and flush
+// together: one `visible_events` query for both event ids and short links
+// (populating both caches so short links never need a second round trip), and
+// one `event_rsvps` query for the member. Cached in memory until sign-out,
+// calendar changes, or RSVP changes.
 
 const shortLinkCache = new Map<string, string | null>();
 const shortLinkInFlight = new Map<string, Promise<string | null>>();
@@ -171,7 +173,6 @@ const pendingShortLinks = new Map<
   string,
   { resolve: (id: string | null) => void; promise: Promise<string | null> }
 >();
-let shortLinkScheduled = false;
 
 const eventCache = new Map<string, ClubEvent | null>();
 const eventInFlight = new Map<string, Promise<ClubEvent | null>>();
@@ -179,32 +180,53 @@ const pendingEvents = new Map<
   string,
   { resolve: (event: ClubEvent | null) => void; promise: Promise<ClubEvent | null> }
 >();
-let eventScheduled = false;
+let eventFlushTimer: ReturnType<typeof setTimeout> | null = null;
 
 const rsvpCache = new Map<string, RsvpStatus | null>();
 const rsvpInFlight = new Map<string, Promise<RsvpStatus | null>>();
+/** Members whose full own RSVP map has been read in this cache generation. */
+const allOwnRsvpsLoaded = new Set<string>();
+const allOwnRsvpsInFlight = new Map<string, Promise<void>>();
 const pendingRsvps = new Map<
   string,
   Map<string, { resolve: (status: RsvpStatus | null) => void; promise: Promise<RsvpStatus | null> }>
 >();
-let rsvpScheduled = false;
+let rsvpFlushTimer: ReturnType<typeof setTimeout> | null = null;
 
 let cacheGeneration = 0;
 const refreshListeners = new Set<() => void>();
+const ownRsvpListeners = new Set<(key: string, status: RsvpStatus | null) => void>();
 
 function notifyRefresh(): void {
   for (const listener of refreshListeners) listener();
 }
 
+function notifyOwnRsvp(key: string, status: RsvpStatus | null): void {
+  for (const listener of ownRsvpListeners) listener(key, status);
+}
+
 /** Forget all cached event link lookups (sign-out, calendar change, tests). */
 export function resetClubLinks(): void {
   cacheGeneration += 1;
+  if (eventFlushTimer !== null) {
+    clearTimeout(eventFlushTimer);
+    eventFlushTimer = null;
+  }
+  if (rsvpFlushTimer !== null) {
+    clearTimeout(rsvpFlushTimer);
+    rsvpFlushTimer = null;
+  }
+  pendingShortLinks.clear();
+  pendingEvents.clear();
+  pendingRsvps.clear();
   shortLinkCache.clear();
   shortLinkInFlight.clear();
   eventCache.clear();
   eventInFlight.clear();
   rsvpCache.clear();
   rsvpInFlight.clear();
+  allOwnRsvpsLoaded.clear();
+  allOwnRsvpsInFlight.clear();
   notifyRefresh();
 }
 
@@ -214,6 +236,8 @@ function invalidateClubRsvps(): void {
   eventInFlight.clear();
   rsvpCache.clear();
   rsvpInFlight.clear();
+  allOwnRsvpsLoaded.clear();
+  allOwnRsvpsInFlight.clear();
   notifyRefresh();
 }
 
@@ -221,46 +245,58 @@ onForgetSharedReads(resetClubLinks);
 onCalendarChanged(resetClubLinks);
 onRsvpChanged(invalidateClubRsvps);
 
-function flushShortLinks(): void {
-  shortLinkScheduled = false;
-  const batch = [...pendingShortLinks.entries()];
+function scheduleEventFlush(): void {
+  if (eventFlushTimer !== null) return;
+  eventFlushTimer = setTimeout(flushEventLookups, 0);
+}
+
+function flushEventLookups(): void {
+  eventFlushTimer = null;
+  const eventBatch = [...pendingEvents.entries()];
+  const shortLinkBatch = [...pendingShortLinks.entries()];
+  pendingEvents.clear();
   pendingShortLinks.clear();
-  if (batch.length === 0) return;
+  if (eventBatch.length === 0 && shortLinkBatch.length === 0) return;
   const generation = cacheGeneration;
-  const links = batch.map(([link]) => link);
-  const supabase = getSupabase();
-  const readFrom = (source: 'visible_events' | 'events') =>
-    (source === 'events' ? supabase.from('events') : supabase.rpc('visible_events'))
-      .select('id, short_link')
-      .in('short_link', links) as PromiseLike<{
-      data: { id: string; short_link: string | null }[] | null;
-      error: Failure | null;
-    }>;
-  void (async () => {
-    try {
-      let answer = await readFrom('visible_events');
-      if (answer.error?.code === 'PGRST202') answer = await readFrom('events');
-      if (answer.error) {
-        for (const [, waiter] of batch) waiter.resolve(null);
-        return;
+  const ids = eventBatch.map(([id]) => id);
+  const links = shortLinkBatch.map(([link]) => link);
+  void fetchEventsByRefs(ids, links)
+    .then((events) => {
+      const byId = new Map<string, ClubEvent>();
+      const byShortLink = new Map<string, ClubEvent>();
+      for (const event of events) {
+        byId.set(event.id, event);
+        if (generation === cacheGeneration) eventCache.set(event.id, event);
+        if (event.shortLink) {
+          const slug = event.shortLink.toLowerCase();
+          byShortLink.set(slug, event);
+          if (generation === cacheGeneration) shortLinkCache.set(slug, event.id);
+        }
       }
-      const found = new Map<string, string>();
-      for (const row of answer.data ?? []) {
-        if (row.short_link) found.set(row.short_link.toLowerCase(), row.id);
-      }
-      for (const [link, waiter] of batch) {
-        const id = found.get(link) ?? null;
+      for (const [link, waiter] of shortLinkBatch) {
+        const matched = byShortLink.get(link);
+        const id = matched?.id ?? null;
         if (generation === cacheGeneration) shortLinkCache.set(link, id);
         waiter.resolve(id);
       }
-    } catch {
-      for (const [, waiter] of batch) waiter.resolve(null);
-    } finally {
-      for (const [link, waiter] of batch) {
+      for (const [id, waiter] of eventBatch) {
+        const found = byId.get(id) ?? null;
+        if (generation === cacheGeneration) eventCache.set(id, found);
+        waiter.resolve(found);
+      }
+    })
+    .catch(() => {
+      for (const [, waiter] of shortLinkBatch) waiter.resolve(null);
+      for (const [, waiter] of eventBatch) waiter.resolve(null);
+    })
+    .finally(() => {
+      for (const [link, waiter] of shortLinkBatch) {
         if (shortLinkInFlight.get(link) === waiter.promise) shortLinkInFlight.delete(link);
       }
-    }
-  })();
+      for (const [id, waiter] of eventBatch) {
+        if (eventInFlight.get(id) === waiter.promise) eventInFlight.delete(id);
+      }
+    });
 }
 
 function lookupShortLink(ref: string): Promise<string | null> {
@@ -274,37 +310,8 @@ function lookupShortLink(ref: string): Promise<string | null> {
   });
   shortLinkInFlight.set(key, promise);
   pendingShortLinks.set(key, { resolve, promise });
-  if (!shortLinkScheduled) {
-    shortLinkScheduled = true;
-    queueMicrotask(flushShortLinks);
-  }
+  scheduleEventFlush();
   return promise;
-}
-
-function flushEvents(): void {
-  eventScheduled = false;
-  const batch = [...pendingEvents.entries()];
-  pendingEvents.clear();
-  if (batch.length === 0) return;
-  const generation = cacheGeneration;
-  const ids = batch.map(([id]) => id);
-  void fetchEventsByIds(ids)
-    .then((events) => {
-      const byId = new Map(events.map((event) => [event.id, event]));
-      for (const [id, waiter] of batch) {
-        const found = byId.get(id) ?? null;
-        if (generation === cacheGeneration) eventCache.set(id, found);
-        waiter.resolve(found);
-      }
-    })
-    .catch(() => {
-      for (const [, waiter] of batch) waiter.resolve(null);
-    })
-    .finally(() => {
-      for (const [id, waiter] of batch) {
-        if (eventInFlight.get(id) === waiter.promise) eventInFlight.delete(id);
-      }
-    });
 }
 
 function lookupEvent(eventId: string): Promise<ClubEvent | null> {
@@ -317,23 +324,70 @@ function lookupEvent(eventId: string): Promise<ClubEvent | null> {
   });
   eventInFlight.set(eventId, promise);
   pendingEvents.set(eventId, { resolve, promise });
-  if (!eventScheduled) {
-    eventScheduled = true;
-    queueMicrotask(flushEvents);
-  }
+  scheduleEventFlush();
   return promise;
 }
 
 const rsvpKey = (memberId: string, eventId: string) => `${memberId}\n${eventId}`;
 
+/**
+ * Read every RSVP for `memberId` in one own-rows query when a screen carries
+ * short links whose event ids are not known yet, so those cards do not wait on
+ * a second `event_rsvps` round trip after `visible_events` answers.
+ */
+function loadAllOwnRsvps(memberId: string): Promise<void> {
+  if (allOwnRsvpsLoaded.has(memberId)) return Promise.resolve();
+  const running = allOwnRsvpsInFlight.get(memberId);
+  if (running) return running;
+  const generation = cacheGeneration;
+  const read = Promise.resolve(
+    getSupabase().from('event_rsvps').select('event_id, status').eq('member_id', memberId),
+  )
+    .then(({ data, error }) => {
+      if (error || generation !== cacheGeneration) return;
+      for (const row of data as { event_id: string; status: unknown }[]) {
+        if (row.status === 'going' || row.status === 'interested') {
+          rsvpCache.set(rsvpKey(memberId, row.event_id), row.status);
+        }
+      }
+      allOwnRsvpsLoaded.add(memberId);
+    })
+    .catch(() => undefined)
+    .finally(() => {
+      if (allOwnRsvpsInFlight.get(memberId) === read) allOwnRsvpsInFlight.delete(memberId);
+    });
+  allOwnRsvpsInFlight.set(memberId, read);
+  return read;
+}
+
 function flushRsvps(): void {
-  rsvpScheduled = false;
+  rsvpFlushTimer = null;
   const groups = [...pendingRsvps.entries()];
   pendingRsvps.clear();
   const generation = cacheGeneration;
   for (const [memberId, group] of groups) {
     const batch = [...group.entries()];
     if (batch.length === 0) continue;
+    if (
+      allOwnRsvpsLoaded.has(memberId) ||
+      allOwnRsvpsInFlight.has(memberId) ||
+      pendingShortLinks.size > 0 ||
+      shortLinkInFlight.size > 0
+    ) {
+      void loadAllOwnRsvps(memberId)
+        .then(() => {
+          for (const [eventId, waiter] of batch) {
+            waiter.resolve(rsvpCache.get(rsvpKey(memberId, eventId)) ?? null);
+          }
+        })
+        .finally(() => {
+          for (const [eventId, waiter] of batch) {
+            const key = rsvpKey(memberId, eventId);
+            if (rsvpInFlight.get(key) === waiter.promise) rsvpInFlight.delete(key);
+          }
+        });
+      continue;
+    }
     const ids = batch.map(([eventId]) => eventId);
     void Promise.resolve(
       getSupabase()
@@ -374,6 +428,14 @@ function flushRsvps(): void {
 function lookupRsvp(eventId: string, memberId: string): Promise<RsvpStatus | null> {
   const key = rsvpKey(memberId, eventId);
   if (rsvpCache.has(key)) return Promise.resolve(rsvpCache.get(key) ?? null);
+  const fromViewer = cachedViewerRsvp(memberId, eventId);
+  if (fromViewer !== undefined) {
+    rsvpCache.set(key, fromViewer);
+    return Promise.resolve(fromViewer);
+  }
+  if (allOwnRsvpsLoaded.has(memberId)) return Promise.resolve(null);
+  const allRunning = allOwnRsvpsInFlight.get(memberId);
+  if (allRunning) return allRunning.then(() => rsvpCache.get(key) ?? null);
   const running = rsvpInFlight.get(key);
   if (running) return running;
   let resolve!: (status: RsvpStatus | null) => void;
@@ -387,11 +449,33 @@ function lookupRsvp(eventId: string, memberId: string): Promise<RsvpStatus | nul
     pendingRsvps.set(memberId, group);
   }
   group.set(eventId, { resolve, promise });
-  if (!rsvpScheduled) {
-    rsvpScheduled = true;
-    queueMicrotask(flushRsvps);
-  }
+  rsvpFlushTimer ??= setTimeout(flushRsvps, 0);
   return promise;
+}
+
+/**
+ * Enqueue every event link a screen knows about (such as all posts in Home's
+ * feed before its deferred cards mount) so they share one `visible_events` read
+ * and one `event_rsvps` read instead of splitting across paint waves.
+ */
+export function prefetchClubEventLinks(refs: readonly string[], memberId: string | null): void {
+  if (refs.length === 0) return;
+  const unique = [...new Set(refs.map((ref) => ref.toLowerCase()))];
+  let hasShortLinks = false;
+  for (const ref of unique) {
+    if (IS_UUID.test(ref)) {
+      void lookupEvent(ref);
+    } else {
+      hasShortLinks = true;
+      void lookupShortLink(ref);
+    }
+  }
+  if (!memberId) return;
+  if (hasShortLinks) {
+    void loadAllOwnRsvps(memberId);
+  } else {
+    for (const ref of unique) void lookupRsvp(ref, memberId);
+  }
 }
 
 /** The event's id from a link's id or short link; undefined while read, null if none. */
@@ -466,18 +550,27 @@ export function useOwnRsvp(
 ): { status: RsvpStatus | null | undefined; set: (next: RsvpStatus | null) => void } {
   const key = eventId && memberId ? rsvpKey(memberId, eventId) : null;
   const [version, setVersion] = useState(0);
-  const [found, setFound] = useState<{ key: string; status: RsvpStatus | null } | null>(() =>
-    key && rsvpCache.has(key) ? { key, status: rsvpCache.get(key) ?? null } : null,
-  );
+  const [found, setFound] = useState<{ key: string; status: RsvpStatus | null } | null>(() => {
+    if (!key || !eventId || !memberId) return null;
+    if (rsvpCache.has(key)) return { key, status: rsvpCache.get(key) ?? null };
+    if (allOwnRsvpsLoaded.has(memberId)) return { key, status: null };
+    const fromViewer = cachedViewerRsvp(memberId, eventId);
+    return fromViewer !== undefined ? { key, status: fromViewer } : null;
+  });
   useEffect(() => {
     const bump = () => {
       setVersion((n) => n + 1);
     };
+    const onDirect = (updatedKey: string, status: RsvpStatus | null) => {
+      if (updatedKey === key) setFound({ key: updatedKey, status });
+    };
     refreshListeners.add(bump);
+    ownRsvpListeners.add(onDirect);
     return () => {
       refreshListeners.delete(bump);
+      ownRsvpListeners.delete(onDirect);
     };
-  }, []);
+  }, [key]);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `version` re-reads after calendar or RSVP changes.
   useEffect(() => {
     if (!eventId || !memberId || !key) return;
@@ -493,7 +586,7 @@ export function useOwnRsvp(
   const set = (next: RsvpStatus | null) => {
     if (!key) return;
     rsvpCache.set(key, next);
-    setFound({ key, status: next });
+    notifyOwnRsvp(key, next);
   };
   if (!key) return { status: null, set };
   return { status: found?.key === key ? found.status : undefined, set };
