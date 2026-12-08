@@ -224,6 +224,7 @@ describe('back to a hidden topic', () => {
       chat_post_likes: 1,
       chat_post_scores: 1,
       chat_post_view_counts: 1,
+      chat_watch_topic: 1,
       my_badge_counts: 1,
     });
     const mark = state.sent.indexOf('chat_mark_topic_read_through');
@@ -243,6 +244,7 @@ describe('back to a hidden topic', () => {
       chat_post_reactions: 1,
       chat_post_likes: 1,
       chat_post_scores: 1,
+      chat_watch_topic: 1,
       my_badge_counts: 1,
     });
   });

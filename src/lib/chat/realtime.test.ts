@@ -1,6 +1,8 @@
-import { renderHook } from '@testing-library/react';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { useRealtimeRows } from '@/lib/chat/realtime';
+import { act, renderHook } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { resetLiveBroadcastForTest } from '@/lib/chat/live-broadcast';
+import { HIDDEN_CLOSE_MS, useRealtimeRows } from '@/lib/chat/realtime';
+import { resetPageReturnForTest } from '@/lib/page-return';
 
 /**
  * What can and cannot be proved here.
@@ -21,32 +23,46 @@ import { useRealtimeRows } from '@/lib/chat/realtime';
 interface Handler {
   event: string;
   filter: string | undefined;
-  fire: (payload?: { new?: Record<string, unknown>; old?: Record<string, unknown> }) => void;
+  fire: (payload?: {
+    new?: Record<string, unknown>;
+    old?: Record<string, unknown>;
+    payload?: Record<string, unknown>;
+  }) => void;
 }
 
 interface FakeChannel {
   topic: string;
+  config?: unknown;
   handlers: Handler[];
   /** The callback `subscribe` was given, so a test can push a state at it. */
-  status: (state: string) => void;
+  status: (state: string, err?: { message?: string }) => void;
   on: (
     kind: string,
     config: { event: string; filter?: string },
     fire: Handler['fire'],
   ) => FakeChannel;
-  subscribe: (callback: (state: string) => void) => FakeChannel;
+  subscribe: (callback: (state: string, err?: { message?: string }) => void) => FakeChannel;
 }
 
 const bus = vi.hoisted(() => ({
   channels: [] as FakeChannel[],
   removed: [] as string[],
+  userId: '11111111-1111-1111-1111-111111111111',
 }));
 
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
-    channel(topic: string): FakeChannel {
+    auth: {
+      getSession: () =>
+        Promise.resolve({ data: { session: { user: { id: bus.userId } } }, error: null }),
+    },
+    realtime: {
+      setAuth: () => Promise.resolve(),
+    },
+    channel(topic: string, params?: { config?: unknown }): FakeChannel {
       const channel: FakeChannel = {
         topic,
+        config: params?.config,
         handlers: [],
         status: () => undefined,
         on(_kind, config, fire) {
@@ -71,6 +87,13 @@ vi.mock('@/lib/supabase', () => ({
 beforeEach(() => {
   bus.channels = [];
   bus.removed = [];
+  resetLiveBroadcastForTest();
+  resetPageReturnForTest();
+});
+
+afterEach(() => {
+  vi.unstubAllEnvs();
+  resetLiveBroadcastForTest();
 });
 
 const only = () => {
@@ -79,7 +102,10 @@ const only = () => {
   return channel;
 };
 
-describe('useRealtimeRows', () => {
+describe('useRealtimeRows (VITE_LIVE_UPDATES=postgres_changes fallback)', () => {
+  beforeEach(() => {
+    vi.stubEnv('VITE_LIVE_UPDATES', 'postgres_changes');
+  });
   it('watches inserts and updates, and not deletes', () => {
     const onChange = vi.fn();
     renderHook(() => {
@@ -258,5 +284,129 @@ describe('useRealtimeRows', () => {
     only().status('SUBSCRIBED');
     expect(stale).not.toHaveBeenCalled();
     expect(fresh).toHaveBeenCalledTimes(1);
+  });
+
+  it('closes the channel after HIDDEN_CLOSE_MS hidden, and does one catch-up on return', () => {
+    vi.useFakeTimers();
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('visible');
+    try {
+      const onChange = vi.fn();
+      renderHook(() => {
+        useRealtimeRows({ table: 'chat_messages', onChange });
+      });
+      only().status('SUBSCRIBED');
+      expect(onChange).toHaveBeenCalledTimes(1);
+
+      visibility.mockReturnValue('hidden');
+      document.dispatchEvent(new Event('visibilitychange'));
+      vi.advanceTimersByTime(HIDDEN_CLOSE_MS - 1);
+      expect(bus.removed).toHaveLength(0);
+
+      vi.advanceTimersByTime(1);
+      expect(bus.removed).toEqual([only().topic]);
+
+      // Returning reopens a new channel and catches up once (not twice on SUBSCRIBED).
+      visibility.mockReturnValue('visible');
+      document.dispatchEvent(new Event('visibilitychange'));
+      window.dispatchEvent(new Event('focus'));
+      expect(bus.channels).toHaveLength(2);
+      expect(onChange).toHaveBeenCalledTimes(2);
+
+      bus.channels[1]?.status('SUBSCRIBED');
+      expect(onChange).toHaveBeenCalledTimes(2);
+
+      // A later socket drop and reconnect still catches up.
+      bus.channels[1]?.status('CLOSED');
+      bus.channels[1]?.status('SUBSCRIBED');
+      expect(onChange).toHaveBeenCalledTimes(3);
+    } finally {
+      visibility.mockRestore();
+      vi.useRealTimers();
+    }
+  });
+});
+
+describe('per-member Broadcast mode (default when VITE_LIVE_UPDATES is unset)', () => {
+  const flush = async () => {
+    for (let i = 0; i < 6; i += 1) {
+      await act(() => Promise.resolve());
+    }
+  };
+
+  it('shares one private member:<uid> channel, routes by table+filter, and leaves chat_topics/chat_rooms to return-only', async () => {
+    const msgRow = vi.fn();
+    const otherMsg = vi.fn();
+    const roomsReturn = vi.fn();
+
+    renderHook(() => {
+      useRealtimeRows({
+        table: 'chat_messages',
+        filter: 'thread_id=eq.t1',
+        onChange: () => undefined,
+        onRow: msgRow,
+      });
+      useRealtimeRows({
+        table: 'chat_messages',
+        filter: 'thread_id=eq.t2',
+        onChange: otherMsg,
+      });
+      useRealtimeRows({
+        table: 'chat_topics',
+        onChange: roomsReturn,
+      });
+    });
+
+    await flush();
+    expect(bus.channels).toHaveLength(1);
+    expect(only().topic).toBe(`member:${bus.userId}`);
+    expect(only().config).toEqual({ private: true });
+
+    const insert = only().handlers.find((h) => h.event === 'INSERT');
+    insert?.fire({
+      payload: {
+        k: 'row',
+        table: 'chat_messages',
+        op: 'INSERT',
+        record: { id: 'm1', thread_id: 't1' },
+      },
+    });
+    expect(msgRow).toHaveBeenCalledWith({ id: 'm1', thread_id: 't1' }, 'INSERT');
+    expect(otherMsg).not.toHaveBeenCalled();
+
+    // Return-only table refreshes on visibility return without opening a live channel.
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(roomsReturn).toHaveBeenCalledTimes(1);
+  });
+
+  it('drops the channel immediately on {"k":"paused"} and refetches screens on {"k":"blocks"}', async () => {
+    const refetch = vi.fn();
+
+    renderHook(() => {
+      useRealtimeRows({
+        table: 'chat_messages',
+        filter: 'thread_id=eq.t1',
+        onChange: refetch,
+      });
+    });
+
+    await flush();
+    only().status('SUBSCRIBED');
+    expect(refetch).toHaveBeenCalledTimes(1);
+
+    const control = only().handlers.find((h) => h.event === 'control');
+    control?.fire({ payload: { k: 'blocks' } });
+    expect(refetch).toHaveBeenCalledTimes(2);
+
+    control?.fire({ payload: { k: 'paused' } });
+    expect(bus.removed).toContain(`member:${bus.userId}`);
+  });
+
+  it('leaves the channel when Realtime refuses it as unauthorized', async () => {
+    renderHook(() => {
+      useRealtimeRows({ table: 'notifications', onChange: () => undefined });
+    });
+    await flush();
+    only().status('CHANNEL_ERROR', { message: 'Unauthorized' });
+    expect(bus.removed).toContain(`member:${bus.userId}`);
   });
 });

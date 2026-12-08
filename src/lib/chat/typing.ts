@@ -1,5 +1,6 @@
 import { REALTIME_SUBSCRIBE_STATES, type RealtimeChannel } from '@supabase/supabase-js';
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { liveByBroadcast, watchLiveTyping } from '@/lib/chat/live-broadcast';
 import { pageHidden } from '@/lib/page-return';
 import { getSupabase } from '@/lib/supabase';
 
@@ -103,7 +104,14 @@ function close(threadId: string, line: Line) {
   }, LINGER);
 }
 
-function say(line: Line | null, said: Said, memberId: string) {
+function say(line: Line | null, threadId: string | undefined, said: Said, memberId: string) {
+  if (liveByBroadcast()) {
+    if (!threadId) return;
+    void Promise.resolve(
+      getSupabase().rpc('chat_send_typing', { p_thread: threadId, p_said: said }),
+    ).catch(() => undefined);
+    return;
+  }
   if (!line?.channel || !line.joined) return;
   void line.channel
     .send({ type: 'broadcast', event: said, payload: { member: memberId } })
@@ -133,13 +141,11 @@ export function useTyping(threadId: string | undefined, me: string | null): Typi
     quiet.current = null;
     if (!saying.current) return;
     saying.current = false;
-    if (me) say(line.current, 'stopped', me);
-  }, [me]);
+    if (me) say(line.current, threadId, 'stopped', me);
+  }, [me, threadId]);
 
   useEffect(() => {
     if (!threadId || !me) return;
-    const current = open(threadId);
-    line.current = current;
     const heard = new Map<string, ReturnType<typeof setTimeout>>();
     const show = () => {
       setTyping([...heard.keys()]);
@@ -164,12 +170,26 @@ export function useTyping(threadId: string | undefined, me: string | null): Typi
       );
       if (!known) show();
     };
-    current.listeners.add(listener);
-    // Put away, the phone says nothing more; the others' dots lapse.
+
     const hidden = () => {
       if (pageHidden()) stop();
     };
     document.addEventListener('visibilitychange', hidden);
+
+    if (liveByBroadcast()) {
+      const stopWatch = watchLiveTyping(threadId, listener);
+      return () => {
+        document.removeEventListener('visibilitychange', hidden);
+        stop();
+        stopWatch();
+        for (const timer of heard.values()) clearTimeout(timer);
+        setTyping([]);
+      };
+    }
+
+    const current = open(threadId);
+    line.current = current;
+    current.listeners.add(listener);
     return () => {
       document.removeEventListener('visibilitychange', hidden);
       stop();
@@ -189,14 +209,14 @@ export function useTyping(threadId: string | undefined, me: string | null): Typi
       }
       const now = Date.now();
       if (!saying.current || now - lastSaid.current >= SAY_EVERY) {
-        say(line.current, 'typing', me);
+        say(line.current, threadId, 'typing', me);
         saying.current = true;
         lastSaid.current = now;
       }
       if (quiet.current) clearTimeout(quiet.current);
       quiet.current = setTimeout(stop, QUIET_AFTER);
     },
-    [me, stop],
+    [me, threadId, stop],
   );
 
   return { typing, typed };
