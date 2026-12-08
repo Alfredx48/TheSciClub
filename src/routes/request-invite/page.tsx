@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useLocation } from 'react-router-dom';
 import { InviteRequestPanel } from '@/routes/request-invite/request-panel';
 
 /**
@@ -6,6 +6,11 @@ import { InviteRequestPanel } from '@/routes/request-invite/request-panel';
  * The form is InviteRequestPanel's, shared with the blocked screen.
  */
 export default function RequestInvitePage() {
+  // From Welcome back, when no account signs in with what was typed (the
+  // owner, 2026-12-08): the number or address comes along, filled in.
+  const from = (useLocation().state ?? {}) as { phone?: unknown; email?: unknown };
+  const phone = typeof from.phone === 'string' && from.phone !== '' ? from.phone : '';
+  const email = typeof from.email === 'string' ? from.email : '';
   return (
     <main className="mx-auto min-h-dvh w-full max-w-[480px] bg-canvas px-[18px] pt-[max(16px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))]">
       <Link to="/join" className="inline-block py-2 font-bold text-[0.875rem] text-emphasis">
@@ -16,6 +21,8 @@ export default function RequestInvitePage() {
       </h1>
       <InviteRequestPanel
         askPhone
+        initialPhone={phone}
+        initialEmail={email}
         done={
           <Link
             to="/join"

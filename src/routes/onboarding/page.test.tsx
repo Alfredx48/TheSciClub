@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { MemoryRouter, Route, Routes, useNavigate } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as NativeSignInModule from '@/lib/native-sign-in';
 import { TERMS_VERSION } from '@/lib/terms';
@@ -106,6 +106,19 @@ const calls = vi.hoisted(() => {
     },
   };
 });
+
+const shown = vi.hoisted(() => ({ list: [] as string[] }));
+vi.mock('@/lib/app-errors', async (original) => ({
+  ...(await original<object>()),
+  noteShown: (where: string, message: string) => {
+    shown.list.push(`${where}|${message}`);
+  },
+}));
+
+/** Request an invite, saying what Welcome back handed it. */
+function RequestInviteEcho() {
+  return <h1>Request an invite {JSON.stringify(useLocation().state)}</h1>;
+}
 
 vi.mock('@/lib/google-identity', () => ({
   useGoogleButton: ({
@@ -484,6 +497,7 @@ function renderJoin(path = '/join', state?: unknown) {
         <Route path="/join" element={<OnboardingPage />} />
         <Route path="/home" element={<h1>Home</h1>} />
         <Route path="/chat/t/shared" element={<h1>Shared conversation</h1>} />
+        <Route path="/request-invite" element={<RequestInviteEcho />} />
       </Routes>
     </MemoryRouter>,
   );
@@ -1667,6 +1681,39 @@ describe('signing in with email', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('No account uses this email.');
     expect(screen.queryByText('Check your email')).toBeNull();
+  });
+
+  // The owner, 2026-12-08: "log an error and have it in admin when users try to
+  // log in with a phone number that is not in the system. Give the user the
+  // option to request an invite as well if their account is not found".
+  it('counts it for Admin › Errors and offers Request an invite with the address', async () => {
+    shown.list = [];
+    calls.otpError = { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 };
+    await openSignIn();
+    await fillDoor('nobody@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    await screen.findByRole('alert');
+    expect(shown.list).toEqual([
+      expect.stringMatching(/^sign in: email\|No account uses this email/),
+    ]);
+    expect(screen.queryByRole('button', { name: 'No account? Request an invite' })).toBeNull();
+    await userEvent.click(screen.getByRole('button', { name: 'Request an invite' }));
+    expect(
+      await screen.findByRole('heading', {
+        name: 'Request an invite {"email":"nobody@example.com"}',
+      }),
+    ).toBeInTheDocument();
+  });
+
+  it('offers no Request an invite for other errors', async () => {
+    shown.list = [];
+    calls.otpError = { message: 'Too many', code: 'over_email_send_rate_limit', status: 429 };
+    await openSignIn();
+    await fillDoor('sam@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    await screen.findByRole('alert');
+    expect(screen.queryByRole('button', { name: 'Request an invite' })).toBeNull();
+    expect(shown.list).toEqual([]);
   });
 
   it('asks for the code on Enter, and not before the address looks like one', async () => {
