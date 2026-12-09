@@ -343,7 +343,8 @@ function PhoneWayIn({
 }
 
 /** What Welcome back says: the email comes first now (the owner, 2026-12-08). */
-const SIGN_IN_HINT = 'Sign in with a code to your email or number, or the way you joined.';
+const SIGN_IN_HINT =
+  'Sign in with a link to your email, a code to your number, or the way you joined.';
 
 /** Welcome back's email: a code to it, or the password for those who have one. */
 export interface EmailWay {
@@ -517,7 +518,7 @@ function SignInFields({
           </button>
         </>
       ) : (
-        <Fine>We email you a code to sign in with.</Fine>
+        <Fine>We email you a link to sign in with.</Fine>
       )}
     </>
   );
@@ -776,6 +777,66 @@ export function CheckEmailStep({
           Use a different address
         </button>
       ) : null}
+    </>
+  );
+}
+
+/**
+ * Waiting for an emailed link (the owner, 2026-12-08: "With e-mails let's use
+ * links ... verify e-mail by clicking link in e-mail. With a resend e-mail
+ * button or change e-mail button"). Nothing to type: the link signs in, or
+ * confirms, wherever it is opened, and this screen goes on by itself when it
+ * is opened in this browser.
+ */
+export function CheckEmailLinkStep({
+  email,
+  title = 'Check your email',
+  what,
+  secondsLeft,
+  busy,
+  onResend,
+  onChangeAddress,
+  from = CONFIRMATION_FROM,
+}: {
+  email: string;
+  /** The sender, when it is known: Auth's emails, not the club's own (prove-email). */
+  from?: string | null;
+  title?: string;
+  /** After "Tap it to": "sign in", "finish joining". */
+  what: string;
+  secondsLeft: number;
+  /** Off while sending: the wait starts only once the server answers. */
+  busy: boolean;
+  onResend: () => void;
+  onChangeAddress: () => void;
+}) {
+  return (
+    <>
+      <Question>{title}</Question>
+      <Sub>
+        We emailed a link to <b className="text-ink">{email}</b>
+        {from ? (
+          <>
+            , from <b className="text-ink">{from}</b>
+          </>
+        ) : null}
+        . Open it on this device to {what}. Look in spam if it does not arrive in a minute.
+      </Sub>
+      <button
+        type="button"
+        disabled={busy || secondsLeft > 0}
+        onClick={onResend}
+        className="mt-6 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis disabled:opacity-50"
+      >
+        {busy ? 'Sending…' : secondsLeft > 0 ? `Resend email in ${secondsLeft}s` : 'Resend email'}
+      </button>
+      <button
+        type="button"
+        onClick={onChangeAddress}
+        className="mt-1 flex min-h-[44px] w-full items-center justify-center font-bold text-[0.875rem] text-emphasis"
+      >
+        Change email
+      </button>
     </>
   );
 }

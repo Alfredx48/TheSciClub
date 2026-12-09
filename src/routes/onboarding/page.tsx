@@ -119,6 +119,7 @@ import {
   saveToAccount,
 } from '@/routes/onboarding/progress';
 import {
+  CheckEmailLinkStep,
   CheckEmailStep,
   CheckPhoneStep,
   emailWaits,
@@ -1471,7 +1472,7 @@ export default function OnboardingPage() {
       : step === 'signin'
         ? usePassword
           ? 'Sign in'
-          : 'Email me a code'
+          : 'Email me a link'
         : step === 'join'
           ? 'Continue'
           : step === 'forgot' || (step === 'your-email' && addedEmail.trim() !== '')
@@ -1543,7 +1544,7 @@ export default function OnboardingPage() {
                 setError(null);
               }}
             >
-              Email me a code instead
+              Email me a link instead
             </LinkButton>
           ) : null}
           {step === 'signin' || step === 'join' ? (
@@ -1721,7 +1722,24 @@ export default function OnboardingPage() {
           }
         />
       ) : null}
-      {step === 'check-email' ? (
+      {/* Welcome back by email: a link, nothing to type (the owner, 2026-12-08). */}
+      {step === 'check-email' && emailCodeFor === 'signin' ? (
+        <CheckEmailLinkStep
+          email={cleanEmail(data.email)}
+          what="sign in"
+          secondsLeft={resendLeft}
+          busy={busy}
+          onResend={() => {
+            void resend();
+          }}
+          onChangeAddress={() => {
+            setError(null);
+            setNotice(null);
+            setStep('signin');
+          }}
+        />
+      ) : null}
+      {step === 'check-email' && emailCodeFor !== 'signin' ? (
         <CheckEmailStep
           email={cleanEmail(data.email)}
           secondsLeft={resendLeft}
@@ -1734,13 +1752,12 @@ export default function OnboardingPage() {
             setNotice(null);
             setAwaiting(null);
             forgetAwaiting();
-            setStep(emailCodeFor === 'signin' ? 'signin' : 'join');
+            setStep('join');
           }}
           onCode={(code) => {
             void submitCode(code);
           }}
-          linkToo={emailCodeFor !== 'signin'}
-          why={emailCodeFor === 'signin' ? 'Type it here to sign in.' : 'Type it here to carry on.'}
+          why="Type it here to carry on."
         />
       ) : null}
       {step === 'check-phone' ? (

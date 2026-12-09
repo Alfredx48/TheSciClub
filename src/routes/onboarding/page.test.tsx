@@ -41,8 +41,10 @@ const calls = vi.hoisted(() => {
     signUpOptions: null as { emailRedirectTo?: string } | null,
     /** The password the last sign-up went with: one nobody chose (2026-12-07). */
     signUpPassword: null as string | null,
-    /** What signInWithOtp answers: a code to an address, or a refusal. */
+    /** What signInWithOtp answers: a link to an address, or a refusal. */
     otpError: null as { message: string; code?: string; status?: number } | null,
+    /** What the last signInWithOtp went with: where its emailed link goes. */
+    otpOptions: null as { shouldCreateUser?: boolean; emailRedirectTo?: string } | null,
     /** Whether invite-signup makes the account for an email (an invite's link). */
     inviteSignup: false,
     /** What my_unproven_email answers once joining is finished. */
@@ -297,9 +299,14 @@ vi.mock('@/lib/supabase', () => ({
           error: calls.signUpError,
         });
       },
-      // A code to an email, with no account made: Welcome back (2026-12-07).
-      signInWithOtp: (options: { email?: string; phone?: string }) => {
+      // A link to an email, with no account made: Welcome back (2026-12-08).
+      signInWithOtp: (options: {
+        email?: string;
+        phone?: string;
+        options?: { shouldCreateUser?: boolean; emailRedirectTo?: string };
+      }) => {
         calls.order.push(`signInWithOtp:${options.email ?? options.phone ?? ''}`);
+        calls.otpOptions = options.options ?? null;
         return Promise.resolve({ data: {}, error: calls.otpError });
       },
       // A right code signs in, as the session it brings does in the app.
@@ -542,11 +549,41 @@ async function fillDoor(email: string) {
   await userEvent.type(screen.getByLabelText('Email'), email);
 }
 
-/** Welcome back by email: the address, a code to it, and the code typed. */
-async function signInByCode(email: string, code = '123456') {
+/**
+ * Welcome back by email: the address, and a link to it (the owner, 2026-12-08:
+ * "For e-mail it should be e-mail me a link. With e-mails let's use links. It
+ * is easier than copying and pasting a code"). Waits for Check your email.
+ */
+async function askForLink(email: string) {
   await fillDoor(email);
-  await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
-  await userEvent.type(await screen.findByLabelText('Code from the email'), code);
+  await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
+  await screen.findByText('Check your email');
+}
+
+/**
+ * The emailed link opened in this browser: Supabase's session arrives, and
+ * the page goes on from the account as it now is, with nothing typed. What
+ * the account is then is `calls.afterPassword`, as for any sign-in here.
+ */
+function openEmailedLink() {
+  act(() => {
+    calls.setStatus(calls.afterPassword);
+  });
+}
+
+/** Welcome back by email, through to signed in: the link asked for, and opened. */
+async function signInByLink(email: string) {
+  await askForLink(email);
+  openEmailedLink();
+}
+
+/** Welcome back by password, under More ways: the way still typed (2026-12-08). */
+async function signInByPassword(email: string, password = 'correct horse') {
+  await openMoreWays();
+  await userEvent.click(screen.getByRole('button', { name: 'Sign in with a password' }));
+  await userEvent.type(screen.getByLabelText('Email'), email);
+  await userEvent.type(screen.getByLabelText('Password'), password);
+  await userEvent.click(screen.getByRole('button', { name: 'Sign in' }));
 }
 
 /**
@@ -581,6 +618,7 @@ beforeEach(() => {
   calls.signUpPassword = null;
   calls.signUpExisting = false;
   calls.otpError = null;
+  calls.otpOptions = null;
   calls.inviteSignup = false;
   calls.unproven = null;
   calls.proved = true;
@@ -619,6 +657,8 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllEnvs();
+  // A test that stands in for the browser's own address puts it back.
+  window.history.replaceState(null, '', '/');
   Reflect.deleteProperty(window, 'PublicKeyCredential');
 });
 
@@ -979,7 +1019,7 @@ describe('joining by email', () => {
     expect(
       await screen.findByText(/You already have an account with this email/),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
     expect(screen.queryByText('Check your email')).toBeNull();
   });
 
@@ -1534,30 +1574,62 @@ describe('signing in with email', () => {
     expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'username webauthn');
   });
 
-  // The owner, 2026-12-07: codes for email and phone, no passwords.
-  it('emails a code, with no account made, and signs in with it typed', async () => {
+  // The owner, 2026-12-08: "For e-mail it should be e-mail me a link. With
+  // e-mails let's use links. It is easier than copying and pasting a code".
+  it('emails a link, with no account made, and nothing to type', async () => {
     await openSignIn();
     expect(screen.queryByLabelText(/password/i)).toBeNull();
     expect(screen.queryByRole('button', { name: 'Forgot password?' })).toBeNull();
+    expect(screen.getByText('We email you a link to sign in with.')).toBeInTheDocument();
     await fillDoor('Dana@Example.com');
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
     expect(await screen.findByText('Check your email')).toBeInTheDocument();
-    // The link in a sign-in email is not the way on here: the code is.
-    expect(screen.queryByText(/Or open the link in the email/)).toBeNull();
-    await userEvent.type(screen.getByLabelText('Code from the email'), '123456');
-    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
-    expect(calls.order).toEqual([
-      'signInWithOtp:dana@example.com',
-      'verifyOtp:email:dana@example.com:123456',
-      'my_invite_status',
-    ]);
+    expect(screen.getByText('dana@example.com').parentElement).toHaveTextContent(
+      'We emailed a link to dana@example.com, from hello@thesciclub.com. Open it on this device to sign in.',
+    );
+    expect(screen.queryByLabelText('Code from the email')).toBeNull();
+    expect(screen.getByRole('button', { name: /^Resend email in \d+s$/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Change email' })).toBeInTheDocument();
+    expect(calls.order).toEqual(['signInWithOtp:dana@example.com']);
+    expect(calls.otpOptions).toEqual({
+      shouldCreateUser: false,
+      emailRedirectTo: `${window.location.origin}/home`,
+    });
   });
 
-  it('goes back to Welcome back from the code, not to Join', async () => {
+  it('goes on by itself once the link is opened in this browser', async () => {
     await openSignIn();
-    await fillDoor('dana@example.com');
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
-    await userEvent.click(await screen.findByRole('button', { name: 'Use a different address' }));
+    await signInByLink('dana@example.com');
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(calls.order).toEqual(['signInWithOtp:dana@example.com', 'my_invite_status']);
+  });
+
+  it('sends the link again once the wait is over', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      await openSignIn();
+      await askForLink('dana@example.com');
+      // A second at a time, as the countdown counts.
+      for (let i = 0; i < 60; i++) {
+        act(() => {
+          vi.advanceTimersByTime(1000);
+        });
+      }
+      fireEvent.click(await screen.findByRole('button', { name: 'Resend email' }));
+      expect(await screen.findByText(/Sent again/)).toBeInTheDocument();
+      expect(calls.order).toEqual([
+        'signInWithOtp:dana@example.com',
+        'signInWithOtp:dana@example.com',
+      ]);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('goes back to Welcome back on Change email, not to Join', async () => {
+    await openSignIn();
+    await askForLink('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Change email' }));
     expect(screen.getByText('Welcome back')).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toHaveValue('dana@example.com');
   });
@@ -1580,10 +1652,12 @@ describe('signing in with email', () => {
       Reflect.deleteProperty(navigator, 'credentials');
     });
 
-    // After a code now (2026-12-07), as after a password before.
+    // After a password, under More ways. The emailed code was the other
+    // typed way (2026-12-07); a link (2026-12-08) signs in wherever it is
+    // opened, with no screen here to ask on.
     async function signIn() {
       await openSignIn();
-      await signInByCode('sam@example.com');
+      await signInByPassword('sam@example.com');
     }
 
     it('offers one to an account with none, and Not now holds for 30 days', async () => {
@@ -1659,7 +1733,7 @@ describe('signing in with email', () => {
   it('lets a member straight to Home', async () => {
     calls.afterPassword = 'member';
     await openSignIn();
-    await signInByCode('sam@example.com');
+    await signInByLink('sam@example.com');
     expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
     expect(calls.order).not.toContain('my_invite_status');
   });
@@ -1667,7 +1741,7 @@ describe('signing in with email', () => {
   it('turns away an account that is not invited, before asking for ticks', async () => {
     calls.invited = false;
     await openSignIn();
-    await signInByCode('dana@example.com');
+    await signInByLink('dana@example.com');
     expect(await screen.findByText(/isn't on the list/i)).toBeInTheDocument();
     expect(screen.queryByText('What is your name?')).toBeNull();
   });
@@ -1678,7 +1752,7 @@ describe('signing in with email', () => {
     calls.otpError = { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 };
     await openSignIn();
     await fillDoor('nobody@example.com');
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('No account uses this email.');
     expect(screen.queryByText('Check your email')).toBeNull();
   });
@@ -1691,7 +1765,7 @@ describe('signing in with email', () => {
     calls.otpError = { message: 'Signups not allowed for otp', code: 'otp_disabled', status: 422 };
     await openSignIn();
     await fillDoor('nobody@example.com');
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
     await screen.findByRole('alert');
     expect(shown.list).toEqual([
       expect.stringMatching(/^sign in: email\|No account uses this email/),
@@ -1710,13 +1784,15 @@ describe('signing in with email', () => {
     calls.otpError = { message: 'Too many', code: 'over_email_send_rate_limit', status: 429 };
     await openSignIn();
     await fillDoor('sam@example.com');
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
-    await screen.findByRole('alert');
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      'Too many emails asked for. Wait a minute, then try again.',
+    );
     expect(screen.queryByRole('button', { name: 'Request an invite' })).toBeNull();
     expect(shown.list).toEqual([]);
   });
 
-  it('asks for the code on Enter, and not before the address looks like one', async () => {
+  it('asks for the link on Enter, and not before the address looks like one', async () => {
     await openSignIn();
     await userEvent.type(screen.getByLabelText('Email'), 'sam@{Enter}');
     expect(calls.order).toEqual([]);
@@ -1727,9 +1803,16 @@ describe('signing in with email', () => {
 
   it('returns a sign-in to the shared link it came from', async () => {
     calls.afterPassword = 'member';
+    // The emailed link is made from the browser's own address, which the
+    // router here does not set.
+    window.history.replaceState(null, '', '/join?next=%2Fchat%2Ft%2Fshared');
     renderJoin('/join?next=%2Fchat%2Ft%2Fshared');
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-    await signInByCode('sam@example.com');
+    await askForLink('sam@example.com');
+    // Opened on another device, the link goes there itself.
+    expect(calls.otpOptions?.emailRedirectTo).toBe(`${window.location.origin}/chat/t/shared`);
+    // Opened in this browser, this page takes it there.
+    openEmailedLink();
     expect(await screen.findByRole('heading', { name: 'Shared conversation' })).toBeInTheDocument();
   });
 });
@@ -2020,7 +2103,9 @@ describe('Google, Apple and passkeys', () => {
       await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(
-        screen.getByText('Sign in with a code to your email or number, or the way you joined.'),
+        screen.getByText(
+          'Sign in with a link to your email, a code to your number, or the way you joined.',
+        ),
       ).toBeInTheDocument();
       // Never the website's ways: no widget, no redirect.
       expect(calls.onToken).toBeNull();
@@ -2034,7 +2119,9 @@ describe('Google, Apple and passkeys', () => {
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Google|Other ways/ })).toBeNull();
       expect(
-        screen.getByText('Sign in with a code to your email or number, or the way you joined.'),
+        screen.getByText(
+          'Sign in with a link to your email, a code to your number, or the way you joined.',
+        ),
       ).toBeInTheDocument();
     });
 
@@ -2077,7 +2164,7 @@ describe('Google, Apple and passkeys', () => {
       expect(await screen.findByRole('alert')).toHaveTextContent('Apple did not sign you in.');
     });
 
-    it('elsewhere (Android, for now), offers only the email, on both doors, and a code to it', async () => {
+    it('elsewhere (Android, for now), offers only the email, on both doors, and a link to it', async () => {
       vi.stubEnv('VITE_APPLE_SIGN_IN', '1');
       vi.stubEnv('VITE_PASSKEYS', '1');
       Object.defineProperty(window, 'PublicKeyCredential', {
@@ -2095,9 +2182,11 @@ describe('Google, Apple and passkeys', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
       expect(screen.queryByRole('button', { name: /Google|Apple|passkey/ })).toBeNull();
       expect(
-        screen.getByText('Sign in with a code to your email or number, or the way you joined.'),
+        screen.getByText(
+          'Sign in with a link to your email, a code to your number, or the way you joined.',
+        ),
       ).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
     });
   });
 
@@ -2262,7 +2351,7 @@ describe('the email box on Welcome back', () => {
     await toSignIn();
     const email = screen.getByLabelText('Email');
     expect(email).toHaveFocus();
-    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Sign in with email' })).toBeNull();
     await openMoreWays();
     const google = screen.getByRole('button', { name: 'Sign in with Google' });
@@ -2339,7 +2428,7 @@ describe('signing in with a password', () => {
     });
   });
 
-  it('keeps Forgot password, and goes back to a code', async () => {
+  it('keeps Forgot password, and goes back to a link', async () => {
     renderJoin();
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
     await openMoreWays();
@@ -2348,9 +2437,9 @@ describe('signing in with a password', () => {
     // The password is the way shown, so More ways no longer offers it.
     await openMoreWays();
     expect(screen.queryByRole('button', { name: 'Sign in with a password' })).toBeNull();
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a code instead' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link instead' }));
     expect(screen.queryByLabelText('Password')).toBeNull();
-    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
     await openMoreWays();
     expect(screen.getByRole('button', { name: 'Sign in with a password' })).toBeInTheDocument();
   });
@@ -3441,6 +3530,6 @@ describe('confirming on another device', () => {
       await screen.findByText('If you opened the link in the email, sign in to go on.'),
     ).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toHaveValue('dana@example.com');
-    expect(screen.getByRole('button', { name: 'Email me a code' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
   });
 });
