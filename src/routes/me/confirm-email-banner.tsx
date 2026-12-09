@@ -1,57 +1,50 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useState } from 'react';
 import { useAnnounce } from '@/lib/announce';
-import { confirmEmailCode, sendEmailCode, useUnprovenEmail } from '@/lib/email-proof';
-
-const CODE_LENGTH = 6;
+import { recheckUnprovenEmail, sendEmailLink, useUnprovenEmail } from '@/lib/email-proof';
 
 /**
  * "Confirm your email", above Me's tabs (the owner, 2026-11-04), for somebody
- * who joined with an address nothing proved yet. A code typed here, never a
- * link (20261104110000). Gone once it is confirmed.
+ * who joined with an address nothing proved yet. A link since 2026-12-08
+ * (the owner: "With e-mails let's use links"), with This was not me in the
+ * email for the address's owner (20261208160000). Gone once it is confirmed:
+ * asked again when the app comes back from the email.
  */
 export function ConfirmEmailBanner() {
   const address = useUnprovenEmail();
   const announce = useAnnounce();
   const id = useId();
   const [sent, setSent] = useState(false);
-  const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (!sent) return;
+    const onVisible = () => {
+      if (document.visibilityState === 'visible') recheckUnprovenEmail();
+    };
+    document.addEventListener('visibilitychange', onVisible);
+    return () => {
+      document.removeEventListener('visibilitychange', onVisible);
+    };
+  }, [sent]);
 
   if (!address) return null;
 
   async function send() {
     setBusy(true);
     setMessage(null);
-    const result = await sendEmailCode();
+    const result = await sendEmailLink();
     setBusy(false);
     if (result === 'sent') {
       setSent(true);
-      announce(`We emailed a code to ${address ?? 'your address'}.`);
+      announce(`We emailed a link to ${address ?? 'your address'}.`);
     } else if (result === 'wait') {
       setSent(true);
-      setMessage('A code went in the last minute. Wait a minute before asking for another.');
+      setMessage(
+        'An email went in the last minute, or this address said no to more. Wait a minute, or ask the club for help.',
+      );
     } else {
       setMessage('The email was not sent. Try again in a minute.');
-    }
-  }
-
-  async function confirm() {
-    const digits = code.replace(/\D/g, '');
-    if (digits.length !== CODE_LENGTH) {
-      setMessage(`Enter the ${CODE_LENGTH}-digit code from the email.`);
-      return;
-    }
-    setBusy(true);
-    setMessage(null);
-    const result = await confirmEmailCode(digits);
-    setBusy(false);
-    if (result === 'proved') {
-      announce('Your email is confirmed.');
-    } else if (result === 'refused') {
-      setMessage('That code has expired or is not right. Check it, or send a new one.');
-    } else {
-      setMessage('That did not go through. Try again in a minute.');
     }
   }
 
@@ -66,63 +59,23 @@ export function ConfirmEmailBanner() {
         </h2>
         <p className="mt-1.5 text-[0.875rem] leading-[1.5]">
           {sent
-            ? `We sent a ${CODE_LENGTH}-digit code to ${address}. Check your spam folder if it is not there in a minute.`
-            : `So the club knows ${address} is yours, we will email it a ${CODE_LENGTH}-digit code.`}
+            ? `We emailed a link to ${address}. Tap its confirm button, on any device. Look in spam if it does not arrive in a minute.`
+            : `So the club knows ${address} is yours, we will email it a link.`}
         </p>
-        {sent ? (
-          <form
-            className="mt-3 flex flex-wrap items-end gap-2.5"
-            onSubmit={(event) => {
-              event.preventDefault();
-              void confirm();
-            }}
-          >
-            <div className="min-w-0 flex-1 basis-[10rem]">
-              <label htmlFor={`${id}-code`} className="block font-bold text-[0.8125rem]">
-                Code
-              </label>
-              <input
-                id={`${id}-code`}
-                value={code}
-                inputMode="numeric"
-                autoComplete="one-time-code"
-                maxLength={CODE_LENGTH + 2}
-                onChange={(event) => {
-                  setCode(event.target.value);
-                }}
-                className="mt-1 min-h-[44px] w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 font-semibold text-[1.0625rem] text-ink tracking-[0.2em] outline-none focus:border-emphasis"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={busy}
-              className="min-h-[44px] rounded-[11px] bg-action px-4 font-bold font-head text-[0.875rem] text-white hover:bg-action-hi disabled:opacity-50"
-            >
-              {busy ? 'One moment…' : 'Confirm'}
-            </button>
-            <button
-              type="button"
-              disabled={busy}
-              onClick={() => {
-                void send();
-              }}
-              className="min-h-[44px] px-2 font-bold font-head text-[0.875rem] text-emphasis underline disabled:opacity-50"
-            >
-              Send another code
-            </button>
-          </form>
-        ) : (
-          <button
-            type="button"
-            disabled={busy}
-            onClick={() => {
-              void send();
-            }}
-            className="mt-3 min-h-[44px] rounded-[11px] bg-action px-4 font-bold font-head text-[0.875rem] text-white hover:bg-action-hi disabled:opacity-50"
-          >
-            {busy ? 'One moment…' : 'Email me a code'}
-          </button>
-        )}
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            void send();
+          }}
+          className={
+            sent
+              ? 'mt-3 min-h-[44px] rounded-[11px] border-[1.6px] border-emphasis px-4 font-bold font-head text-[0.875rem] text-emphasis disabled:opacity-50'
+              : 'mt-3 min-h-[44px] rounded-[11px] bg-action px-4 font-bold font-head text-[0.875rem] text-white hover:bg-action-hi disabled:opacity-50'
+          }
+        >
+          {busy ? 'One moment…' : sent ? 'Resend email' : 'Email me a link'}
+        </button>
         {message ? (
           <p role="alert" className="mt-2.5 text-[0.8125rem] text-destructive leading-[1.45]">
             {message}

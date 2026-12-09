@@ -18,11 +18,10 @@ import {
   sendPasswordReset,
   signInWithEmail,
   signUpWithEmail,
-  verifySignUpCode,
 } from '@/lib/auth-email';
 import { useBrowserSignIn } from '@/lib/browser-sign-in';
 import { describeError } from '@/lib/describe-error';
-import { confirmEmailCode, sendEmailCode, unprovenEmailNow } from '@/lib/email-proof';
+import { type EmailProof, emailProofNow, sendEmailLink } from '@/lib/email-proof';
 import {
   keepPendingRegistration,
   pendingRegistration,
@@ -118,9 +117,9 @@ import {
   saveOnDevice,
   saveToAccount,
 } from '@/routes/onboarding/progress';
+import { ProveEmailStep } from '@/routes/onboarding/prove-email-step';
 import {
   CheckEmailLinkStep,
-  CheckEmailStep,
   CheckPhoneStep,
   emailWaits,
   ForgotStep,
@@ -218,7 +217,7 @@ export default function OnboardingPage() {
   // Google, Apple, a passkey and the password, folded under More ways.
   const [moreOpen, setMoreOpen] = useState(false);
   // The last screen of joining by email with a code: the address to confirm.
-  const [proveAddress, setProveAddress] = useState<string | null>(null);
+  const [proveAddress, setProveAddress] = useState<EmailProof | null>(null);
   const [blockedEmail, setBlockedEmail] = useState<string | null>(null);
   // "Text me a code" (lib/phone-sign-in.ts): the number to sign in with, kept
   // apart from data.phone, the event hosts' number with its texts box.
@@ -941,7 +940,7 @@ export default function OnboardingPage() {
       set({ password: '' });
       // Ahead of time, so it is waiting by the last screen. Nothing is sent
       // for an address the link proved already.
-      void sendEmailCode();
+      void sendEmailLink();
       return;
     }
     setAwaiting({ email: data.email, password });
@@ -949,27 +948,6 @@ export default function OnboardingPage() {
     set({ password: '' });
     setResendLeft(RESEND_WAIT);
     setStep('check-email');
-  }
-
-  /** The emailed code: a session follows, and the gate takes over as after the link. */
-  async function submitCode(code: string) {
-    setBusy(true);
-    setError(null);
-    setNotice(null);
-    // Signing in, the session is announced before this resolves; held so the
-    // member check waits for the passkey question, as after a password once.
-    const suggest = emailCodeFor === 'signin' && passkeysAvailable() && !passkeyOfferSnoozed();
-    if (suggest) setPasskeyHold(true);
-    const result = await verifySignUpCode(data.email, code);
-    setBusy(false);
-    if (result.ok && suggest) void suggestPasskeyAfterPassword();
-    if (!result.ok) {
-      if (suggest) setPasskeyHold(false);
-      setError(result.error);
-      return;
-    }
-    setAwaiting(null);
-    forgetAwaiting();
   }
 
   /** Texts a code from either door; an uninvited number is refused before any text. */
@@ -1189,10 +1167,11 @@ export default function OnboardingPage() {
       // Each tab then shows its tips the first time it opens (the owner, 2026-12-03).
       markIntroPending(account.userId);
     }
-    // Joined by email with a code: its emailed code is the last screen (the
-    // owner, 2026-12-07). Left unconfirmed, Me asks again.
-    const unproven = await unprovenEmailNow();
-    if (unproven !== null) {
+    // Let in by a link or a code: confirming the address by its emailed link
+    // is the last screen (the owner, 2026-12-07, and a link since
+    // 2026-12-08). Unread, the account goes on, and Me asks again.
+    const unproven = await emailProofNow();
+    if (unproven !== null && unproven !== 'failed') {
       setProveAddress(unproven);
       setError(null);
       setNotice(null);
@@ -1222,59 +1201,12 @@ export default function OnboardingPage() {
   if (phase === 'prove' && proveAddress !== null) {
     return (
       <main className="mx-auto min-h-dvh w-full max-w-[480px] bg-canvas px-[18px] pt-[max(24px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))]">
-        <CheckEmailStep
-          email={proveAddress}
-          secondsLeft={resendLeft}
-          busy={busy}
-          linkToo={false}
-          from={null}
-          why="Type it here to finish joining."
-          onResend={() => {
-            setBusy(true);
-            setError(null);
-            setNotice(null);
-            void sendEmailCode().then((sent) => {
-              setBusy(false);
-              if (sent === 'sent') {
-                setResendLeft(RESEND_WAIT);
-                setNotice('Sent again.');
-              } else {
-                setError(
-                  sent === 'wait'
-                    ? 'A code went in the last minute. Wait, then try again.'
-                    : 'The code was not sent. Try again in a minute.',
-                );
-              }
-            });
-          }}
-          onCode={(code) => {
-            setBusy(true);
-            setError(null);
-            setNotice(null);
-            void confirmEmailCode(code).then((result) => {
-              setBusy(false);
-              if (result === 'proved') {
-                void navigate(destination, { replace: true });
-                return;
-              }
-              setError(
-                result === 'refused'
-                  ? 'That code has expired or is not right. Check it, or send a new one.'
-                  : 'That code did not work. Try again.',
-              );
-            });
+        <ProveEmailStep
+          initial={proveAddress}
+          onProved={() => {
+            void navigate(destination, { replace: true });
           }}
         />
-        {notice ? (
-          <p role="status" className="mt-3 text-[0.84375rem] text-ink2">
-            {notice}
-          </p>
-        ) : null}
-        {error ? (
-          <p role="alert" className="mt-3 text-[0.8125rem] text-destructive">
-            {error}
-          </p>
-        ) : null}
       </main>
     );
   }
@@ -1740,8 +1672,11 @@ export default function OnboardingPage() {
         />
       ) : null}
       {step === 'check-email' && emailCodeFor !== 'signin' ? (
-        <CheckEmailStep
+        <CheckEmailLinkStep
           email={cleanEmail(data.email)}
+          title="Confirm your email"
+          what="finish joining"
+          anyDevice
           secondsLeft={resendLeft}
           busy={busy}
           onResend={() => {
@@ -1754,10 +1689,6 @@ export default function OnboardingPage() {
             forgetAwaiting();
             setStep('join');
           }}
-          onCode={(code) => {
-            void submitCode(code);
-          }}
-          why="Type it here to carry on."
         />
       ) : null}
       {step === 'check-phone' ? (
