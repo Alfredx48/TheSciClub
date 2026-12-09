@@ -558,6 +558,28 @@ const PUSH_KINDS: Record<string, string> = {
   group: 'group message',
   reply: 'reply',
   reply_participant: 'reply in a topic',
+  like: 'like',
+  reaction: 'reaction',
+  mention: 'mention',
+  introduction: 'introduction',
+  group_add: 'added to a group',
+  report: 'report',
+  invite_joined: 'invite joined',
+  invite_request: 'invite request',
+  organization_request: 'organization request',
+  join_request: 'request to join',
+  event_reminder: 'event reminder',
+  event_starting: 'event starting',
+  event_followup: 'after an event',
+  calendar_invite: 'calendar invite',
+  important: 'important post',
+  event_join_request: 'request to join an event',
+  staff_verified: 'staff verified',
+  event_changed: 'event changed',
+  check_in_reminder: 'check-in reminder',
+  event_notice: 'event notice',
+  org_events: "an organization's events",
+  profile_reminder: 'profile reminder',
 };
 
 interface SentEmail {
@@ -764,12 +786,12 @@ function EmailClicks({ days }: { days: string }) {
               <div className="mt-1">
                 <Note>
                   Clicked: emails with at least one link clicked, by the member or, before they
-                  joined, by a guest (guest clicks counts those clicks). The other columns count
-                  emails whose click was followed within 24 hours by joining; activity (a message,
-                  post or RSVP); turning notifications on (Alerts on); or a tap on the nudge to get
-                  the app. Percentages are of the emails sent; – means it cannot happen, as those
-                  emails go to members. Sign-in codes are not counted: their links only sign in.
-                  Opens are not tracked.
+                  joined, by a guest (the guest click line under the number counts those). The other
+                  columns count emails whose click was followed within 24 hours by joining; activity
+                  (a message, a post, a reaction to a message or an RSVP); turning notifications on
+                  (Alerts on); or a tap on the nudge to get the app. Percentages are of the emails
+                  sent; – means it cannot happen, as those emails go to members. Sign-in codes are
+                  not counted: their links only sign in. Opens are not tracked.
                 </Note>
               </div>
             </>
@@ -777,6 +799,140 @@ function EmailClicks({ days }: { days: string }) {
         }
       </Waiting>
     </>
+  );
+}
+
+interface TapsByKind {
+  kind: string;
+  sent: number;
+  tapped: number;
+  wrote: number;
+  active: number;
+}
+
+/**
+ * Taps on pushed notifications, by kind (the owner, 2026-12-09: "how many of
+ * the notifications were tapped on to return to the club and which taps
+ * resulted in activity"; admin_push_taps, 20261209120000). A member's devices
+ * pushed together are one notification; a tap is the latest one's of its
+ * kind. What it led to is what the member did within the hour.
+ */
+function PushTaps({ days }: { days: string }) {
+  const read = useRead(
+    () => call<TapsByKind[]>('admin_push_taps', { p_days: Number(days) }),
+    `taps|${days}`,
+  );
+  // Not there yet: a database before 20261209120000.
+  if (read && !read.ok && read.code === 'PGRST202') return null;
+  const head = 'whitespace-nowrap px-2 py-1.5 text-right align-bottom font-semibold text-ink2';
+  const cell = 'px-2 py-1.5 text-right align-top tabular-nums';
+  return (
+    <>
+      <p className="mt-3 font-semibold text-[0.8125rem] text-ink">Taps on notifications</p>
+      <Waiting read={read}>
+        {(rows) =>
+          rows.length === 0 ? (
+            <Note>No notifications counted in this time yet.</Note>
+          ) : (
+            <>
+              <div className="mt-1 overflow-x-auto rounded-[12px] border border-line bg-paper">
+                <table className="w-full text-[0.78125rem]">
+                  <thead>
+                    <tr>
+                      <th className="px-2 py-1.5 text-left align-bottom font-semibold text-ink2">
+                        Notification
+                      </th>
+                      <th className={head}>Sent</th>
+                      <th className={head}>Tapped</th>
+                      <th className={head}>Wrote</th>
+                      <th className={head}>Active</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {rows.map((r) => {
+                      const name = PUSH_KINDS[r.kind] ?? r.kind.replace(/_/g, ' ');
+                      return (
+                        <tr key={r.kind} className="border-line border-t">
+                          <td className="px-2 py-1.5 align-top text-ink">
+                            {name.charAt(0).toUpperCase() + name.slice(1)}
+                          </td>
+                          <td className={`${cell} font-bold`}>{r.sent}</td>
+                          <td className={cell}>
+                            <Share n={r.tapped} of={r.sent} />
+                          </td>
+                          <td className={cell}>
+                            <Share n={r.wrote} of={r.sent} />
+                          </td>
+                          <td className={cell}>
+                            <Share n={r.active} of={r.sent} />
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <div className="mt-1">
+                <Note>
+                  Sent: notifications that reached a phone or computer; one sent to several of a
+                  member's devices counts once. Tapped: the member tapped or clicked it and came
+                  into the club. Wrote: the member sent a message, post or reply within an hour of
+                  the tap. Active: within that hour, any of those, a reaction to a message or an
+                  RSVP. The window is an hour, not the 24 hours used for emails, because a tap opens
+                  the club straight away. Percentages are of the notifications sent. Notifications
+                  sent before taps were counted are left out.
+                </Note>
+              </div>
+            </>
+          )
+        }
+      </Waiting>
+    </>
+  );
+}
+
+interface EmailClicksOf {
+  id: number;
+  clicks: number;
+  guestClicks: number;
+  ledTo: string[];
+}
+
+/** What a click on an email led to, in words (admin_sent_email_clicks). */
+const LED_TO: Record<string, string> = {
+  joined: 'joined',
+  wrote: 'wrote a message or post',
+  reacted: 'reacted to a message',
+  answered: 'RSVPed to an event',
+  notifications: 'turned notifications on',
+  install: 'tapped Get the app',
+};
+
+function inWords(list: string[]): string {
+  if (list.length <= 1) return list.join('');
+  return `${list.slice(0, -1).join(', ')} and ${list[list.length - 1] ?? ''}`;
+}
+
+/** One email in the list: whether it was clicked, and what followed in 24 hours. */
+function ClickLine({ of }: { of: EmailClicksOf | undefined }) {
+  // An email without counted links (a sign-in code), or a database before 20261209120000.
+  if (!of) return null;
+  const line =
+    of.clicks === 0
+      ? 'Not clicked'
+      : `Clicked${of.clicks === 1 ? '' : ` ${String(of.clicks)} times`}${
+          of.guestClicks === of.clicks ? ' by a guest, not signed in' : ''
+        }${
+          of.ledTo.length > 0
+            ? ` · then ${inWords(of.ledTo.map((o) => LED_TO[o] ?? o))} within 24 hours`
+            : of.guestClicks === of.clicks
+              ? ''
+              : ' · nothing else within 24 hours'
+        }`;
+  return (
+    <span className={`block text-[0.71875rem] ${of.clicks > 0 ? 'text-ink2' : 'text-grey'}`}>
+      {line}
+    </span>
   );
 }
 
@@ -789,6 +945,20 @@ export function Sent() {
     () => call<Deliveries>('admin_deliveries', { p_days: Number(days), p_email: email || null }),
     `${days}|${email}`,
   );
+  const emailIds =
+    read?.ok === true
+      ? read.value.latest.flatMap((r) =>
+          r.channel === 'email' && r.id !== undefined ? [r.id] : [],
+        )
+      : [];
+  const clicksRead = useRead(
+    () =>
+      emailIds.length === 0
+        ? Promise.resolve<Read<EmailClicksOf[]>>({ ok: true, value: [] })
+        : call<EmailClicksOf[]>('admin_sent_email_clicks', { p_ids: emailIds }),
+    emailIds.join(','),
+  );
+  const clicksOf = new Map((clicksRead?.ok ? clicksRead.value : []).map((c) => [c.id, c]));
 
   return (
     <div>
@@ -842,6 +1012,7 @@ export function Sent() {
           <>
             {email ? null : (
               <>
+                <PushTaps days={days} />
                 <EmailClicks days={days} />
                 <p className="mt-3 font-semibold text-[0.8125rem] text-ink">Delivery, by subject</p>
                 {d.by_outcome.length === 0 ? (
@@ -946,7 +1117,9 @@ export function Sent() {
                         <span className="block text-[0.71875rem] text-grey">
                           {deviceLine(r.device ?? null, r.release ?? null, r.app_version ?? null)}
                         </span>
-                      ) : null}
+                      ) : (
+                        <ClickLine of={r.id === undefined ? undefined : clicksOf.get(r.id)} />
+                      )}
                     </>
                   );
                   return (
