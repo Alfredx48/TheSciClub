@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { qrJoinUrl } from '@/lib/qr-codes';
+import { TEXT_INVITE_PARAM } from '@/lib/text-invites';
 import ANDROID_MANIFEST from '../android/app/src/main/AndroidManifest.xml?raw';
 import ENTITLEMENTS from '../ios/App/App/App.entitlements?raw';
 import NETLIFY from '../netlify.toml?raw';
@@ -57,10 +58,12 @@ describe('the links that open the store app', () => {
     expect(APPLE_SECRET).toContain("TEAM_ID = '3RZ3A2CJ9N'");
   });
 
-  it('include invites, QR codes and every emailed link', () => {
+  it('include invites, texted invites, QR codes and every emailed link', () => {
     expect(opensTheApp('https://thesciclub.com/join?invite=tok-1')).toBe(true);
     // QR_PARAM: it read ?qr= here while the codes said ?from=, so none opened it.
     expect(opensTheApp(qrJoinUrl('abc', 'https://thesciclub.com'))).toBe(true);
+    // A texted invite (the owner, 2026-12-08: "Why do texted links not open the app?").
+    expect(opensTheApp(`https://thesciclub.com/join?${TEXT_INVITE_PARAM}=tok-2`)).toBe(true);
     expect(
       opensTheApp('https://thesciclub.com/auth/confirm.html?type=recovery&token_hash=h&next=x'),
     ).toBe(true);
