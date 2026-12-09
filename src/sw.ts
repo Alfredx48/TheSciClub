@@ -165,7 +165,12 @@ export async function keptPicture({ request, url }: { request: Request; url: URL
 }
 
 registerRoute(
-  ({ url, request }) => request.method === 'GET' && pictureKey(url) !== null,
+  // Not a GIF's video: Safari plays one only from its own range requests.
+  ({ url, request }) =>
+    request.method === 'GET' &&
+    request.destination !== 'video' &&
+    !request.headers.has('range') &&
+    pictureKey(url) !== null,
   keptPicture,
 );
 

@@ -78,6 +78,10 @@ describe('the Content-Security-Policy', () => {
     expect(directive('font-src')).toEqual(["'self'"]);
   });
 
+  it('plays video only from the club and its storage (a GIF, sent as one)', () => {
+    expect(directive('media-src')).toEqual(["'self'", 'https://erijdvqnxavwezsbbojv.supabase.co']);
+  });
+
   // The map's tiles come from the Worker the app points at, and nowhere else
   // outside: filling in its address is tiles.ts and this policy together.
   it("reaches the map's tiles Worker", () => {

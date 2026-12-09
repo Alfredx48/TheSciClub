@@ -81,6 +81,15 @@ async function encode(canvas: HTMLCanvasElement, type: string): Promise<Blob | n
   return blob?.type === type ? blob : null;
 }
 
+/** The canvas as webp, or JPEG where webp can't be written; null if neither. */
+export async function encodeStill(canvas: HTMLCanvasElement): Promise<Blob | null> {
+  for (const [type] of ENCODINGS) {
+    const blob = await encode(canvas, type);
+    if (blob) return blob;
+  }
+  return null;
+}
+
 /**
  * Fit a photograph to `MAX_PHOTO_EDGE` and re-encode it as webp, or JPEG where webp can't be
  * written. Returns the original if anything goes wrong; `ext` says which happened.

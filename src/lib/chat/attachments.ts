@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
+import { gifToVideo } from '@/lib/gif-video';
 import { preparePhoto, prepareThumb } from '@/lib/image';
 import { forgetKeptPictures } from '@/lib/kept-pictures';
 import { photoBroke } from '@/lib/shared-reads';
@@ -100,6 +101,28 @@ export async function uploadAttachments(
   const storage = getSupabase().storage.from(CHAT_BUCKET);
   const uploaded: string[] = [];
   for (const file of files) {
+    // Not for a group's picture (a smaller edge), which is drawn as a still.
+    const moving =
+      maxEdge === MAX_ATTACHMENT_EDGE && file.type === 'image/gif' ? await gifToVideo(file) : null;
+    if (moving) {
+      const path = `${folder}/${crypto.randomUUID()}.mp4`;
+      // The first frame sits where a photograph's small copy would, so tiles draw it as one.
+      const [{ error }] = await Promise.all([
+        storage.upload(path, moving.video, { contentType: 'video/mp4', upsert: false }),
+        storage
+          .upload(thumbPath(path), moving.poster, {
+            contentType: moving.poster.type,
+            upsert: false,
+          })
+          .catch(() => null),
+      ]);
+      if (error) {
+        await deleteAttachments([...uploaded, path]);
+        return { ok: false, error: describeError(error, UPLOAD_REFUSAL) };
+      }
+      uploaded.push(path);
+      continue;
+    }
     let prepared: Awaited<ReturnType<typeof preparePhoto>>;
     try {
       prepared = await preparePhoto(file, maxEdge);

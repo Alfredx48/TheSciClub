@@ -1,6 +1,7 @@
-import { lazy, Suspense, useContext, useRef, useState } from 'react';
+import { lazy, Suspense, useContext, useEffect, useRef, useState } from 'react';
 import { type SignedBucket, useAttachmentUrls, useSmallCopies } from '@/lib/chat/attachments';
 import { debugMediaLoaded, debugMediaShown } from '@/lib/debug-log';
+import { isVideoPath } from '@/lib/gif-video';
 import { useNearScreen } from '@/lib/near-screen';
 import { LocalPhotos } from '@/routes/chat/local-photos';
 
@@ -64,6 +65,7 @@ export function AttachmentGrid({
     if (url) small.set(path, url);
   }
   const [open, setOpen] = useState<number | null>(null);
+  const [paused, setPaused] = useState<ReadonlySet<string>>(() => new Set());
   // The opening tile, for focus on close. Held from the click, not `document.activeElement`:
   // Safari does not focus a clicked button.
   const opener = useRef<HTMLButtonElement | null>(null);
@@ -96,34 +98,50 @@ export function AttachmentGrid({
                 onOpen();
                 return;
               }
+              if (isVideoPath(path)) {
+                // A GIF is not opened: a tap stops it, and another starts it (WCAG 2.2.2).
+                setPaused((now) => toggled(now, path));
+                return;
+              }
               opener.current = event.currentTarget;
               setOpen(index);
             }}
-            aria-label={`Photograph ${index + 1} of ${shown.length} from ${from}${
+            aria-label={`${isVideoPath(path) ? 'GIF' : 'Photograph'} ${index + 1} of ${shown.length} from ${from}${
               more > 0 && index === tiles.length - 1 ? `, and ${more} more` : ''
-            }. ${openLabel ?? 'Open it.'}`}
+            }. ${openLabel ?? (isVideoPath(path) ? (stillNow(paused.has(path)) ? 'Play it.' : 'Pause it.') : 'Open it.')}`}
             className={`${more > 0 && index === tiles.length - 1 ? 'relative ' : ''}block overflow-hidden rounded-[10px] ${
               filled ? 'aspect-[400/260] w-full' : single ? 'w-fit max-w-full' : 'aspect-square'
             }`}
           >
-            <img
-              src={small.get(path)}
-              alt=""
-              ref={debugMediaShown}
-              onLoad={(event) => {
-                debugMediaLoaded('photo', fileOf(path), event.currentTarget, true);
-              }}
-              onError={(event) => {
-                debugMediaLoaded('photo', fileOf(path), event.currentTarget, false);
-              }}
-              loading={loadNow ? 'eager' : 'lazy'}
-              fetchPriority={eager === 'first' ? 'high' : eager === 'near' ? 'low' : undefined}
-              className={
-                single && !filled
-                  ? 'block h-auto max-h-[20rem] w-auto max-w-full'
-                  : 'block h-full w-full object-cover'
-              }
-            />
+            {isVideoPath(path) ? (
+              <GifTile
+                path={path}
+                poster={small.get(path) ?? ''}
+                bucket={bucket}
+                load={loadNow}
+                paused={paused.has(path)}
+                fill={!(single && !filled)}
+              />
+            ) : (
+              <img
+                src={small.get(path)}
+                alt=""
+                ref={debugMediaShown}
+                onLoad={(event) => {
+                  debugMediaLoaded('photo', fileOf(path), event.currentTarget, true);
+                }}
+                onError={(event) => {
+                  debugMediaLoaded('photo', fileOf(path), event.currentTarget, false);
+                }}
+                loading={loadNow ? 'eager' : 'lazy'}
+                fetchPriority={eager === 'first' ? 'high' : eager === 'near' ? 'low' : undefined}
+                className={
+                  single && !filled
+                    ? 'block h-auto max-h-[20rem] w-auto max-w-full'
+                    : 'block h-full w-full object-cover'
+                }
+              />
+            )}
             {more > 0 && index === tiles.length - 1 ? (
               <span
                 aria-hidden="true"
@@ -160,4 +178,101 @@ export function AttachmentGrid({
 /** A stored path's file name, for debug mode. */
 function fileOf(path: string): string {
   return path.slice(path.lastIndexOf('/') + 1);
+}
+
+function toggled(set: ReadonlySet<string>, path: string): ReadonlySet<string> {
+  const next = new Set(set);
+  if (!next.delete(path)) next.add(path);
+  return next;
+}
+
+const reducedMotion = () =>
+  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/** Whether a GIF stands still: tapped to stop, or, where motion is reduced, not tapped to play. */
+const stillNow = (tapped: boolean) => (reducedMotion() ? !tapped : tapped);
+
+/**
+ * A GIF, stored as a silent MP4 (src/lib/gif-video.ts). Its first frame shows until the video is
+ * near; it plays only while on screen, and not at all where motion is reduced until tapped.
+ */
+function GifTile({
+  path,
+  poster,
+  bucket,
+  load,
+  paused,
+  fill,
+}: {
+  path: string;
+  poster: string;
+  bucket: SignedBucket | undefined;
+  load: boolean;
+  /** Tapped to stop; where motion is reduced, the opposite: tapped to play. */
+  paused: boolean;
+  fill: boolean;
+}) {
+  const [near, setNear] = useState(load);
+  const [visible, setVisible] = useState(false);
+  const video = useRef<HTMLVideoElement | null>(null);
+  const urls = useAttachmentUrls(near ? [path] : [], bucket);
+  const src = urls.get(path);
+  const still = stillNow(paused);
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element || typeof IntersectionObserver === 'undefined') {
+      setNear(true);
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries.at(-1);
+        if (!entry) return;
+        if (entry.isIntersecting) setNear(true);
+        setVisible(entry.intersectionRatio > 0.25);
+      },
+      { threshold: [0, 0.25, 0.5] },
+    );
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+    };
+  }, []);
+
+  useEffect(() => {
+    const element = video.current;
+    if (!element || !src) return;
+    if (visible && !still) {
+      // Refused in Low Power Mode on an iPhone: the first frame stays, and a tap tries again.
+      element.play().catch(() => undefined);
+    } else {
+      element.pause();
+    }
+  }, [visible, still, src]);
+
+  return (
+    <span className="relative block">
+      <video
+        ref={video}
+        src={src}
+        poster={poster || undefined}
+        muted
+        loop
+        playsInline
+        preload={near ? 'auto' : 'none'}
+        disablePictureInPicture
+        className={
+          fill ? 'block h-full w-full object-cover' : 'block h-auto max-h-[20rem] w-auto max-w-full'
+        }
+      />
+      <span
+        aria-hidden="true"
+        className="absolute bottom-1.5 left-1.5 rounded-md bg-black/65 px-1.5 py-0.5 font-bold text-[0.6875rem] text-white"
+      >
+        {still ? 'GIF ▶' : 'GIF'}
+      </span>
+    </span>
+  );
 }
