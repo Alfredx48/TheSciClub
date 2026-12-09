@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
+import { shareOrigin } from '@/lib/site-origin';
 import { getSupabase } from '@/lib/supabase';
 import { earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 
@@ -108,7 +109,7 @@ export async function messageAboutMissedCheckIn(
 
 /** What the printed code opens. */
 export function checkInUrl(eventId: string): string {
-  return `https://thesciclub.com/events/${eventId}/check-in`;
+  return `${shareOrigin()}/events/${eventId}/check-in`;
 }
 
 /** Whether this member has checked in, and the way to do it. */
