@@ -352,6 +352,19 @@ export interface EmailWay {
   onForgot: () => void;
 }
 
+/** The iPhone app's Welcome back, with the browser first (the owner, 2026-12-09). */
+const BROWSER_HINT = 'Sign in through your browser, or with a code to your number.';
+const BROWSER_ONLY_HINT = 'Sign in through your browser.';
+const BROWSER_EMAIL_HINT =
+  'Sign in through your browser, with a code to your number, or a link to your email.';
+const BROWSER_ONLY_EMAIL_HINT = 'Sign in through your browser or with a link to your email.';
+
+function signInHint(browser: boolean, phone: boolean, email: boolean): string {
+  if (!browser) return SIGN_IN_HINT;
+  if (email) return phone ? BROWSER_EMAIL_HINT : BROWSER_ONLY_EMAIL_HINT;
+  return phone ? BROWSER_HINT : BROWSER_ONLY_HINT;
+}
+
 export function SignInStep({
   data,
   set,
@@ -359,11 +372,18 @@ export function SignInStep({
   notice,
   phoneWay = null,
   emailWay,
+  emailShown = true,
 }: FieldsProps & {
   ways: WaysIn;
   notice: string | null;
   phoneWay?: PhoneWay | null;
   emailWay: EmailWay;
+  /**
+   * False in the iPhone app until Other ways to sign in opens the email (the
+   * owner, 2026-12-09: "have the [browser] option, and phone number below,
+   * but hide the other options behind other ways to login").
+   */
+  emailShown?: boolean;
 }) {
   // Two boxes, the number and the email, each with an example in it, and
   // Google and Apple under them, below the fold (the owner, 2026-12-08: "We
@@ -372,7 +392,7 @@ export function SignInStep({
   return (
     <>
       <Question>Welcome back</Question>
-      <Sub>{SIGN_IN_HINT}</Sub>
+      <Sub>{signInHint(ways.browserSignIn !== null, phoneWay !== null, emailShown)}</Sub>
       {/* No Terms line (the owner, 2026-12-08: "They already went over it in
           onboarding"): anybody who has not agreed, somebody new by Google or
           Apple included, is shown Before you join after signing in. */}
@@ -387,12 +407,20 @@ export function SignInStep({
       {phoneWay ? (
         <>
           <PhoneWayIn way={phoneWay} busy={ways.busy} mode="signin" />
-          <Divider>or</Divider>
+          {emailShown ? <Divider>or</Divider> : null}
         </>
       ) : null}
       {/* No focus with the number above it: neither box is the one to
-          start in, and a keyboard over the number would hide it. */}
-      <SignInFields data={data} set={set} emailWay={emailWay} focus={!phoneWay} />
+          start in, and a keyboard over the number would hide it. Opened
+          from Other ways to sign in, the email is what was asked for. */}
+      {emailShown ? (
+        <SignInFields
+          data={data}
+          set={set}
+          emailWay={emailWay}
+          focus={!phoneWay || ways.browserSignIn !== null}
+        />
+      ) : null}
     </>
   );
 }
@@ -409,6 +437,8 @@ export function OtherWaysIn({
   open,
   onToggle,
   onPassword = null,
+  onEmail = null,
+  other = false,
 }: {
   mode: 'signin' | 'join';
   ways: WaysIn;
@@ -416,9 +446,13 @@ export function OtherWaysIn({
   onToggle: () => void;
   /** Welcome back's password, while the code is the way shown; null elsewhere. */
   onPassword?: (() => void) | null;
+  /** The iPhone app's Welcome back: the email, while the browser is first. */
+  onEmail?: (() => void) | null;
+  /** "Other ways to sign in": the iPhone app's Welcome back, email open or not. */
+  other?: boolean;
 }) {
   const social = offersSocial(ways.native);
-  if (!social && !onPassword) return null;
+  if (!social && !onPassword && !onEmail) return null;
   return (
     // Not what the keyboard's footer reveal scrolls to.
     <div className="mt-2" data-below-fold="true">
@@ -428,19 +462,32 @@ export function OtherWaysIn({
         onClick={onToggle}
         className="mx-auto flex min-h-[44px] items-center gap-1 font-bold font-head text-[0.9375rem] text-emphasis"
       >
-        {mode === 'signin' ? 'More ways to sign in' : 'More ways to join'}
+        {other
+          ? 'Other ways to sign in'
+          : mode === 'signin'
+            ? 'More ways to sign in'
+            : 'More ways to join'}
         <ChevronDown
           className={cn('h-4 w-4 transition-transform', open && 'rotate-180')}
           aria-hidden="true"
         />
       </button>
       {open ? (
-        <div className="mt-1">
+        <div className="mt-1 pb-3">
+          {onEmail ? (
+            <button
+              type="button"
+              onClick={onEmail}
+              className={`${SOCIAL_BUTTON} border-[1.6px] border-grey text-emphasis`}
+            >
+              Sign in with email
+            </button>
+          ) : null}
           {onPassword ? (
             <button
               type="button"
               onClick={onPassword}
-              className={`${SOCIAL_BUTTON} border-[1.6px] border-line text-emphasis`}
+              className={`${SOCIAL_BUTTON} border-[1.6px] border-grey text-emphasis`}
             >
               Sign in with a password
             </button>

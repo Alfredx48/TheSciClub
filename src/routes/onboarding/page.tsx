@@ -220,6 +220,9 @@ export default function OnboardingPage() {
   const [usePassword, setUsePassword] = useState(false);
   // Google, Apple, a passkey and the password, folded under More ways.
   const [moreOpen, setMoreOpen] = useState(false);
+  // The iPhone app's Welcome back keeps the email under Other ways to sign
+  // in, behind the browser and the number (the owner, 2026-12-09).
+  const [signInEmailChosen, setSignInEmailChosen] = useState(false);
   // The last screen of joining by email with a code: the address to confirm.
   const [proveAddress, setProveAddress] = useState<EmailProof | null>(null);
   const [blockedEmail, setBlockedEmail] = useState<string | null>(null);
@@ -1434,7 +1437,11 @@ export default function OnboardingPage() {
               ? 'Try again'
               : 'Continue';
 
+  // Welcome back in the iPhone app with the email still folded away: the
+  // browser's button and the number's are the ways, so no Sign in here.
+  const emailFolded = step === 'signin' && browserSignIn !== null && !signInEmailChosen;
   const showPrimary =
+    !emailFolded &&
     step !== 'check-email' &&
     step !== 'check-phone' &&
     !(step === 'forgot' && forgotSent) &&
@@ -1523,6 +1530,17 @@ export default function OnboardingPage() {
                 step === 'signin' && !usePassword
                   ? () => {
                       setUsePassword(true);
+                      setSignInEmailChosen(true);
+                      setMoreOpen(false);
+                      setError(null);
+                    }
+                  : null
+              }
+              other={step === 'signin' && browserSignIn !== null}
+              onEmail={
+                emailFolded
+                  ? () => {
+                      setSignInEmailChosen(true);
                       setMoreOpen(false);
                       setError(null);
                     }
@@ -1653,6 +1671,7 @@ export default function OnboardingPage() {
           ways={ways}
           phoneWay={phoneWay('signin')}
           notice={notice}
+          emailShown={!emailFolded}
           emailWay={{
             usePassword,
             onForgot: () => {
