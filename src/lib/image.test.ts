@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { fittedSize, MAX_PHOTO_EDGE, preparePhoto, prepareThumb, THUMB_EDGE } from '@/lib/image';
-import { sniffImageType } from '../../supabase/functions/_shared/image-type';
+import { isMp4Video, sniffImageType } from '../../supabase/functions/_shared/image-type';
 
 describe('fittedSize', () => {
   it('fits a landscape photo by its long edge', () => {
@@ -243,5 +243,12 @@ describe('sniffImageType', () => {
     expect(sniffImageType(bytes('RIFF', [0, 0, 0, 0], 'WAVEfmt '))).toBeNull();
     expect(sniffImageType(bytes('<svg xmlns="http://www.w3.org/2000/svg">'))).toBeNull();
     expect(sniffImageType(bytes([0xff, 0xd8]))).toBeNull();
+    // A GIF's video passes only as an MP4, never as a picture; the guard
+    // removed every one until it knew them (2026-12-08).
+    const mp4 = bytes([0, 0, 0, 0x20], 'ftypisom', [0, 0, 2, 0]);
+    expect(sniffImageType(mp4)).toBeNull();
+    expect(isMp4Video(mp4)).toBe(true);
+    expect(isMp4Video(bytes([0, 0, 0, 0x20], 'ftypqt  '))).toBe(false);
+    expect(isMp4Video(bytes('<html>ftypisom'))).toBe(false);
   });
 });

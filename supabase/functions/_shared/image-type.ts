@@ -37,3 +37,14 @@ export function sniffImageType(bytes: Uint8Array): string | null {
   }
   return null;
 }
+
+/** MP4 brands a phone's own encoder writes; anything else in an ftyp box is not kept. */
+const MP4_BRANDS = ['isom', 'iso2', 'iso5', 'iso6', 'mp41', 'mp42', 'avc1', 'M4V '];
+
+/** Whether the bytes begin as an MP4: a GIF the app sent as a short video (src/lib/gif-video.ts). */
+export function isMp4Video(bytes: Uint8Array): boolean {
+  return (
+    startsWith(bytes, 4, ascii('ftyp')) &&
+    MP4_BRANDS.some((brand) => startsWith(bytes, 8, ascii(brand)))
+  );
+}

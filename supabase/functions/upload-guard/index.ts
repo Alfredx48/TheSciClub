@@ -1,5 +1,6 @@
 /**
- * upload-guard: deletes an upload whose bytes are not an image
+ * upload-guard: deletes an upload whose bytes are not an image (or, in chat,
+ * an MP4 declared as one: a GIF sent as a short video)
  * (nightly check uploads/nonimage_as_jpg).
  *
  * Storage checks only the declared type, and SQL cannot read the bytes, so
@@ -11,7 +12,7 @@
  * passes; anything else is gone about a second after it was stored.
  */
 
-import { SNIFF_BYTES, sniffImageType } from '../_shared/image-type.ts';
+import { isMp4Video, SNIFF_BYTES, sniffImageType } from '../_shared/image-type.ts';
 
 declare const Deno: {
   env: { get(name: string): string | undefined };
@@ -89,6 +90,10 @@ Deno.serve(async (request) => {
   // Any real image stays, even under the wrong label: an older app sends a
   // misnamed original as it came (a JPEG called .png), and it is harmless.
   if (sniffImageType(bytes) !== null) return reply(200, { result: 'kept' });
+  // A GIF the app sent as a short video, in a conversation only (2026-12-08).
+  if (bucket === 'chat' && mimetype === 'video/mp4' && isMp4Video(bytes)) {
+    return reply(200, { result: 'kept' });
+  }
 
   const removed = await fetch(`${SUPABASE_URL}/storage/v1/object/${objectPath(bucket, name)}`, {
     method: 'DELETE',
