@@ -1,6 +1,7 @@
 import { describeError, describeThrown } from '@/lib/describe-error';
 import type { Registration } from '@/lib/pending-registration';
 import { sendInvite } from '@/lib/send-invite';
+import { shareOrigin } from '@/lib/site-origin';
 import { getSupabase } from '@/lib/supabase';
 import type { EventAudience, RsvpStatus } from '@/types/domain';
 
@@ -575,7 +576,7 @@ export const GUEST_STATE_LABEL: Record<GuestState, string> = {
 
 /** The address members share a public event by: its short link, if it has one. */
 export function publicEventUrl(eventId: string, shortLink?: string | null): string {
-  return `https://thesciclub.com/e/${shortLink ?? eventId}`;
+  return `${shareOrigin()}/e/${shortLink ?? eventId}`;
 }
 
 /** As the database's own check (20261101070000). */

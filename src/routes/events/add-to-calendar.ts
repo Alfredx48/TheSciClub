@@ -1,4 +1,4 @@
-import { SITE_ORIGIN } from '@/lib/site-origin';
+import { shareOrigin } from '@/lib/site-origin';
 import { wallTimeToIso } from '@/routes/events/event-draft';
 import { eventMeetingLink } from '@/routes/events/event-meeting-link';
 import { dayHoursLines } from '@/routes/events/format';
@@ -121,7 +121,7 @@ export function calendarDetails(event: CalendarEvent): string {
     event.days?.length ? dayHoursLines(event.days).join('\n') : '',
     text,
     meeting ? `Join online: ${meeting.href}` : '',
-    `On The SCI Club: ${SITE_ORIGIN}/events/${event.id}`,
+    `On The SCI Club: ${shareOrigin()}/events/${event.id}`,
   ]
     .filter(Boolean)
     .join('\n\n');
@@ -177,7 +177,7 @@ export function icsFor(event: CalendarEvent, now: Date = new Date()): string {
     `SUMMARY:${icsText(event.title)}`,
     location ? `LOCATION:${icsText(location)}` : '',
     `DESCRIPTION:${icsText(calendarDetails(event))}`,
-    `URL:${SITE_ORIGIN}/events/${event.id}`,
+    `URL:${shareOrigin()}/events/${event.id}`,
     'END:VEVENT',
   ];
   const days = (event.days ?? []).flatMap((day) => {

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { roomsByCategory, useChatRooms } from '@/lib/chat/rooms';
 import { createTopic } from '@/lib/chat/topics';
 import { describeThrown } from '@/lib/describe-error';
-import { SITE_ORIGIN } from '@/lib/site-origin';
+import { shareOrigin } from '@/lib/site-origin';
 import type { ClubEvent } from '@/types/domain';
 
 /** A topic's title is at most this long (chat_topics_title_check). */
@@ -77,7 +77,7 @@ export function PostToHome({ event }: { event: ClubEvent }) {
     setFailure(null);
     // The club's address, as Share uses, so every copy of the app (and the test
     // site) reads it as the event's link and draws its card.
-    const link = `${SITE_ORIGIN}/events/${event.id}`;
+    const link = `${shareOrigin()}/events/${event.id}`;
     // One line, as a title is.
     const said = words.replace(/\s+/g, ' ').trim();
     const title = said ? said.slice(0, TITLE_MAX) : defaultHeadline(event.title);
