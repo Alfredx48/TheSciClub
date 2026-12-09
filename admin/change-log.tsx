@@ -32,6 +32,7 @@ import {
   type KeptLoad,
   keptLoad,
   type Load,
+  type MeasureContext,
   measurable,
   measureLoad,
   percent,
@@ -285,8 +286,52 @@ interface LoadSource {
   counts: RequestCounts | null;
   releasedAt: ReadonlyMap<string, string>;
   kept: ReadonlyMap<string, KeptLoad> | null;
+  /** What else its release and later ones did to a released change's calls (measureLoad). */
+  context?: (change: Change) => MeasureContext;
 }
 const LoadContext = createContext<LoadSource>({ counts: null, releasedAt: new Map(), kept: null });
+
+/**
+ * For each released change: how many changes of its release list each of its calls, and when a
+ * later release took one of them out (the owner, 2026-12-08: two changes released together were
+ * each given the same rise, and a feature taken out still counted as added load).
+ */
+export function measureContexts(releases: Release[]): (change: Change) => MeasureContext {
+  const timeOf = (release: Release, change: Change) =>
+    release.kind === 'pending' ? change.at : release.at;
+  const releaseOf = new Map<string, Release>();
+  // The first release that took each call out, by when.
+  const removals: { endpoint: string; at: string }[] = [];
+  for (const release of releases) {
+    for (const change of release.changes) {
+      releaseOf.set(change.sha, release);
+      for (const call of change.calls ?? []) {
+        if (call.kind === 'removed')
+          removals.push({ endpoint: call.endpoint, at: timeOf(release, change) });
+      }
+    }
+  }
+  return (change) => {
+    const release = releaseOf.get(change.sha);
+    if (!release) return {};
+    const sharedWith = new Map<string, number>();
+    for (const other of release.changes) {
+      for (const endpoint of new Set(
+        (other.calls ?? []).filter((call) => call.kind !== 'fallback').map((call) => call.endpoint),
+      )) {
+        sharedWith.set(endpoint, (sharedWith.get(endpoint) ?? 0) + 1);
+      }
+    }
+    const released = Date.parse(timeOf(release, change));
+    const takenOutAt = new Map<string, string>();
+    for (const { endpoint, at } of removals) {
+      if (Date.parse(at) <= released) continue;
+      const known = takenOutAt.get(endpoint);
+      if (known === undefined || Date.parse(at) < Date.parse(known)) takenOutAt.set(endpoint, at);
+    }
+    return { sharedWith, takenOutAt };
+  };
+}
 
 /**
  * A change's load: its saved figure once it has one; measured once released (and the counts
@@ -299,7 +344,9 @@ export function loadOf(change: Change, source: LoadSource): Load | null {
   if (!counts || !change.calls || change.calls.length === 0) return null;
   const released = source.releasedAt.get(change.sha);
   if (released === undefined) return estimateLoad(change.calls, counts);
-  return measurable(released, counts) ? measureLoad(change.calls, released, counts) : null;
+  return measurable(released, counts)
+    ? measureLoad(change.calls, released, counts, source.context?.(change))
+    : null;
 }
 
 /** A list less what main has had since it was written, and less what is staged. */
@@ -504,7 +551,7 @@ export function ChangeLog({
         releasedAt.set(change.sha, release.kind === 'pending' ? change.at : release.at);
       }
     }
-    return { counts, releasedAt, kept };
+    return { counts, releasedAt, kept, context: measureContexts(releases) };
   }, [counts, releases, kept]);
 
   // A released change with a week of requests since and no saved figure: saved now, once, by
@@ -1308,6 +1355,8 @@ function SizeKey() {
  */
 export function loadLevel(load: Load): Level | null {
   if (load.tooEarly || (load.unknown > 0 && load.perDay === 0)) return null;
+  // What a later release took out adds nothing now.
+  if (load.how === 'measured' && load.calls.some((call) => call.until) && !load.flagged) return 0;
   if (load.perDay >= FLAG_PER_DAY * 5 || load.share >= FLAG_SHARE * 5) return 3;
   if (load.flagged) return 2;
   return load.perDay >= 50 ? 1 : 0;
@@ -1328,11 +1377,14 @@ export function loadWords(load: Load): string {
     load.how === 'estimated' && load.calls.some((call) => call.perItem)
       ? ', more for each item in a list'
       : '';
+  const gone = load.how === 'measured' && load.calls.some((call) => call.until) && !load.flagged;
   const when =
     load.how === 'measured'
-      ? load.kept
-        ? `in the ${count(load.days ?? 1, 'day')} after its release, saved`
-        : `over ${count(load.days ?? 1, 'day')} since its release`
+      ? gone
+        ? 'while it ran; a later release took it out'
+        : load.kept
+          ? `in the ${count(load.days ?? 1, 'day')} after its release, saved`
+          : `over ${count(load.days ?? 1, 'day')} since its release`
       : 'once released, a guess';
   const plural = Math.abs(load.perDay) === 1 ? 'request' : 'requests';
   const rest = unknown ? `; ${unknown}` : '';
@@ -1362,10 +1414,13 @@ function loadNote(load: Load): string {
         `A new call: its requests a day ${load.kept ? 'in those days' : 'since the release'}.`,
       );
     }
-    if (load.calls.some((call) => call.kind !== 'new')) {
+    if (load.calls.some((call) => call.kind !== 'new' && call.kind !== 'fallback')) {
       notes.push(
-        `A call made before: how its share of the club’s other requests changed, as requests a day at ${load.kept ? 'that week’s' : 'today’s'} traffic.`,
+        'A call made before: its requests a day since, less the week before (or since it was first made, if later).',
       );
+    }
+    if (load.calls.some((call) => call.basis.includes('split with'))) {
+      notes.push('A call that several changes released together all touch is split between them.');
     }
     return notes.join(' ');
   }

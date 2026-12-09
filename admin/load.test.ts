@@ -50,4 +50,65 @@ describe('database load', () => {
     // Released under a day ago: no figure yet.
     expect(measureLoad(calls, '2026-12-10T12:00:00Z', counts)?.tooEarly).toBe(true);
   });
+
+  // 2026-12-08: a release that cut a quarter of all requests made calls it left alone look like
+  // more load; two changes released together were each given the same rise; a call brought in
+  // two days before counted from zero; a feature taken out still read as added load.
+  it('counts requests, from when a call was first made, split between changes, until taken out', () => {
+    const quarterOff = (perDay: number) =>
+      Array.from({ length: SLOTS }, (_, i) =>
+        i >= releaseSlot ? (perDay * 0.75) / 4 : perDay / 4,
+      );
+    const cut: RequestCounts = {
+      from,
+      hours: 6,
+      total: quarterOff(400),
+      endpoints: {
+        // Left alone while the rest fell by a quarter.
+        'table:events': series(200),
+        // First made on 4 December (slot 12), as often since.
+        'rpc:visible_events': series(80, 12),
+        // Made from its release, taken out on 8 December (slot 29); a few old copies still call.
+        'rpc:note_here': Array.from({ length: SLOTS }, (_, i) =>
+          i < 1 ? 0 : i < 29 ? 100 / 4 : 8 / 4,
+        ),
+      },
+    };
+    const calls = [
+      { endpoint: 'table:events', kind: 'added' as const },
+      { endpoint: 'rpc:visible_events', kind: 'added' as const },
+    ];
+    const alone = measureLoad(calls, release, cut);
+    expect(Math.abs(alone?.calls[0]?.perDay ?? 99)).toBeLessThan(1);
+    expect(Math.abs(alone?.calls[1]?.perDay ?? 99)).toBeLessThan(1);
+    expect(alone?.flagged).toBe(false);
+
+    const halves = measureLoad(
+      [{ endpoint: 'table:events', kind: 'added' as const }],
+      release,
+      {
+        ...cut,
+        endpoints: { 'table:events': series(200).map((n, i) => (i >= releaseSlot ? n * 2 : n)) },
+      },
+      { sharedWith: new Map([['table:events', 2]]) },
+    );
+    expect(halves?.calls[0]?.perDay).toBeCloseTo(100);
+
+    const online = measureLoad(
+      [{ endpoint: 'rpc:note_here', kind: 'added' as const }],
+      '2026-12-01T03:00:00Z',
+      cut,
+      { takenOutAt: new Map([['rpc:note_here', '2026-12-08T07:00:00Z']]) },
+    );
+    expect(online?.calls[0]).toMatchObject({ kind: 'new', until: '2026-12-08T06:00:00.000Z' });
+    expect(online?.calls[0]?.perDay).toBeCloseTo(100);
+    expect(online?.flagged).toBe(false);
+    const removal = measureLoad(
+      [{ endpoint: 'rpc:note_here', kind: 'removed' as const }],
+      '2026-12-08T07:00:00Z',
+      cut,
+    );
+    expect(removal?.calls[0]).toMatchObject({ kind: 'taken out' });
+    expect(removal?.calls[0]?.perDay).toBeCloseTo(-92);
+  });
 });

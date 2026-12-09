@@ -409,6 +409,8 @@ export function databaseCalls(diff, sql, after) {
   const putIn = new Map();
   const tally = (map, endpoint) => map.set(endpoint, (map.get(endpoint) ?? 0) + 1);
   let file = null;
+  // The file as it was, for one the change deletes (+++ /dev/null).
+  let was = null;
   let loaded = null;
   // The file as the change leaves it, read only once a line of it needs it.
   const lines = () => {
@@ -428,7 +430,10 @@ export function databaseCalls(diff, sql, after) {
       loaded = null;
       continue;
     }
-    if (line.startsWith('--- ')) continue;
+    if (line.startsWith('--- ')) {
+      was = line === '--- /dev/null' ? null : line.slice(6);
+      continue;
+    }
     if (!code) continue;
     const hunk = /^@@ -\d+(?:,\d+)? \+(\d+)/.exec(line);
     if (hunk) {
@@ -439,9 +444,13 @@ export function databaseCalls(diff, sql, after) {
       for (const m of line.matchAll(CALLS)) {
         const endpoint = `${m[1] === 'rpc' ? 'rpc' : 'table'}:${m[2]}`;
         tally(takenOut, endpoint);
-        // Still made somewhere in the file: only moved.
-        if (file && !lines().some((l) => l.includes(`'${m[2]}'`) || l.includes(`"${m[2]}"`)))
+        // Still made somewhere in the file: only moved. A file deleted makes none of its
+        // calls (2026-12-08: Online now's removal, its whole file, listed none).
+        if (!file) {
+          if (was) gone.set(endpoint, was);
+        } else if (!lines().some((l) => l.includes(`'${m[2]}'`) || l.includes(`"${m[2]}"`))) {
           gone.set(endpoint, file);
+        }
       }
       continue;
     }

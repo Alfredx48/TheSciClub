@@ -182,6 +182,12 @@ describe('a change’s database calls', () => {
       '+++ b/src/lib/old.ts',
       '@@ -1,1 +1,0 @@',
       "-supabase.rpc('still_here');",
+      // 2026-12-08: a deleted file's calls were not listed as taken out.
+      'diff --git a/src/lib/here.ts b/src/lib/here.ts',
+      '--- a/src/lib/here.ts',
+      '+++ /dev/null',
+      '@@ -1,1 +0,0 @@',
+      "-await supabase.rpc('note_here');",
     ].join('\n');
     const sql = [
       'create view public.events_to_ask as select 1;\n' +
@@ -200,6 +206,7 @@ describe('a change’s database calls', () => {
     // Gone from its file; one still made elsewhere in the file was only moved.
     expect(by['rpc:old_count']).toMatchObject({ kind: 'removed' });
     expect(by['rpc:still_here']).toBeUndefined();
+    expect(by['rpc:note_here']).toMatchObject({ kind: 'removed', at: 'src/lib/here.ts' });
     // Replaced in public; another schema's function and a comment are not calls.
     expect(by['rpc:home_feed']).toMatchObject({ kind: 'rewritten' });
     expect(by['rpc:helper']).toBeUndefined();

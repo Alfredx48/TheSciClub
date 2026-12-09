@@ -45,6 +45,8 @@ export interface CallLoad {
   perItem: boolean;
   /** A new call with no live call beside it: no figure to give. */
   unknown?: boolean;
+  /** Measured only until then: a later release took the call out. */
+  until?: string;
   at?: string | undefined;
 }
 
@@ -92,7 +94,11 @@ export function keptLoad(row: KeptLoad): Load {
     perDay: row.per_day,
     share: row.share,
     calls: row.calls,
-    flagged: row.per_day >= FLAG_PER_DAY || row.share >= FLAG_SHARE,
+    // A call a later release took out adds nothing now (measureLoad).
+    flagged:
+      row.calls.some((call) => !call.until) &&
+      (row.per_day >= FLAG_PER_DAY || row.share >= FLAG_SHARE) &&
+      row.calls.reduce((sum, call) => sum + (call.until ? 0 : call.perDay), 0) >= FLAG_PER_DAY,
     unknown: 0,
     days: row.days,
     kept: true,
@@ -172,6 +178,9 @@ function finish(
   const end = lastWhole(counts);
   const all = perDayOf(rate(counts, counts.total, end - 7 * DAY, end));
   const share = all > 0 ? perDay / all : 0;
+  // A call a later release took out adds nothing now: not flagged for it.
+  const still = calls.reduce((sum, call) => sum + (call.until ? 0 : Math.round(call.perDay)), 0);
+  const stillShare = all > 0 ? still / all : 0;
   return {
     how,
     tooEarly,
@@ -181,8 +190,8 @@ function finish(
     unknown: calls.filter((call) => call.unknown).length,
     flagged:
       !tooEarly &&
-      (perDay >= FLAG_PER_DAY ||
-        share >= FLAG_SHARE ||
+      (still >= FLAG_PER_DAY ||
+        stillShare >= FLAG_SHARE ||
         (how === 'estimated' && calls.some((c) => c.perItem))),
   };
 }
@@ -254,78 +263,128 @@ export function estimateLoad(calls: DatabaseCall[], counts: RequestCounts): Load
   return out.length > 0 ? finish('estimated', false, out, counts) : null;
 }
 
-/** What a released change's calls did since its release. */
+/**
+ * What else a release did to a released change's calls (change-log.tsx, loadOf): how many of the
+ * changes released with it make each call, and when a later release took a call out.
+ */
+export interface MeasureContext {
+  /** Endpoint → how many changes in its release list it (itself included). */
+  sharedWith?: ReadonlyMap<string, number>;
+  /** Endpoint → when a later release took it out of the app. */
+  takenOutAt?: ReadonlyMap<string, string>;
+}
+
+/**
+ * What a released change's calls did since its release, in requests a day (the owner,
+ * 2026-12-08: the change log said changes added load that they had not):
+ *
+ *   - Counts, not shares. A release that cut a quarter of the club's requests made every call it
+ *     left alone a bigger share, which read as more load.
+ *   - Before is the week before the release, or from when the call was first made if that is
+ *     later: a call a release or two earlier brought in is not counted from zero.
+ *   - A call that changed for several changes released together is split between them, not
+ *     counted in full for each.
+ *   - A call a later release took out is measured only until then, and says so; what still
+ *     comes is from copies of the app not yet updated.
+ *   - A fallback is left out: it runs only while the database lacks the newer function.
+ */
 export function measureLoad(
   calls: DatabaseCall[],
   releasedAt: string,
   counts: RequestCounts,
+  context: MeasureContext = {},
 ): Load | null {
   const at = Date.parse(releasedAt);
-  const end = lastWhole(counts);
+  const last = lastWhole(counts);
   const start = firstData(counts);
   // The stretch it was released in is neither before nor after.
   const step = counts.hours * 3_600_000;
   const after = start + Math.ceil((at - start) / step) * step;
   const before = start + Math.floor((at - start) / step) * step;
-  const tooEarly = end - after < DAY;
-  const beforeFrom = Math.max(start, before - 7 * DAY);
-  // A call made before is weighed against the rest of the club's requests, less this change's
-  // own calls, so a new call's requests do not make the others' share look smaller.
-  const own = [...new Set(calls.map((call) => call.endpoint))];
-  const rest = (from: number, to: number) => {
-    const all = rate(counts, counts.total, from, to);
-    const mine = own.reduce(
-      (sum, e) => sum + rate(counts, counts.endpoints[e], from, to).requests,
-      0,
-    );
-    return { requests: all.requests - mine, days: all.days };
-  };
-  const allBefore = rest(beforeFrom, before);
-  const allAfter = rest(after, end);
+  const tooEarly = last - after < DAY;
+  const weekBefore = Math.max(start, before - 7 * DAY);
   const out: CallLoad[] = [];
   const seen = new Set<string>();
   for (const call of calls) {
     if (seen.has(call.endpoint)) continue;
     seen.add(call.endpoint);
-    const series = counts.endpoints[call.endpoint];
-    const b = rate(counts, series, beforeFrom, before);
-    const a = rate(counts, series, after, end);
-    if (b.requests === 0 && a.requests === 0) continue;
-    if (b.requests === 0) {
+    if (call.kind === 'fallback') {
       out.push({
         endpoint: call.endpoint,
-        kind: 'new',
-        perDay: tooEarly ? 0 : perDayOf(a),
-        basis: 'not called before the release',
-        perItem: call.perItem ?? false,
+        kind: 'fallback',
+        perDay: 0,
+        basis: 'only while the database lacks the newer function',
+        perItem: false,
         at: call.at,
       });
       continue;
     }
-    const shareBefore = allBefore.requests > 0 ? b.requests / allBefore.requests : 0;
-    const shareAfter = allAfter.requests > 0 ? a.requests / allAfter.requests : 0;
-    // Its share of the rest, before and after, applied to the rest's traffic now.
-    const extra = tooEarly ? 0 : (shareAfter - shareBefore) * perDayOf(allAfter);
+    const series = counts.endpoints[call.endpoint];
+    // From when it was first made, if that is within the week before.
+    const first = series ? series.findIndex((n) => n > 0) : -1;
+    const firstAt = first < 0 ? before : Date.parse(counts.from) + first * step;
+    const beforeFrom = Math.max(weekBefore, firstAt);
+    const takenOut = context.takenOutAt?.get(call.endpoint);
+    const outAt = takenOut !== undefined && call.kind !== 'removed' ? Date.parse(takenOut) : null;
+    const until =
+      outAt !== null && outAt > after ? start + Math.floor((outAt - start) / step) * step : last;
+    const b = rate(counts, series, beforeFrom, before);
+    const a = rate(counts, series, after, until);
+    if (b.requests === 0 && a.requests === 0) continue;
+    const shared = Math.max(1, context.sharedWith?.get(call.endpoint) ?? 1);
+    const notes: string[] = [];
+    if (shared > 1)
+      notes.push(`split with the ${count(shared - 1, 'other change')} released with it`);
+    if (until < last) notes.push(`until a later release took it out, ${day(until)}`);
+    const tooShort = tooEarly || until - after < DAY;
+    if (b.requests === 0) {
+      out.push({
+        endpoint: call.endpoint,
+        kind: 'new',
+        perDay: tooShort ? 0 : perDayOf(a) / shared,
+        basis: ['not called before the release', ...notes].join('; '),
+        perItem: call.perItem ?? false,
+        ...(until < last ? { until: new Date(until).toISOString() } : {}),
+        at: call.at,
+      });
+      continue;
+    }
+    const extra = tooShort ? 0 : (perDayOf(a) - perDayOf(b)) / shared;
+    if (call.kind === 'removed' && shared === 1 && perDayOf(a) >= 1) {
+      notes.push('what still comes is from copies of the app not yet updated');
+    }
     out.push({
       endpoint: call.endpoint,
       kind:
-        call.kind === 'rewritten' && Math.abs(extra) < 1
-          ? 'rewritten'
-          : extra >= 0
-            ? 'more'
-            : 'fewer',
+        call.kind === 'removed'
+          ? 'taken out'
+          : call.kind === 'rewritten' && Math.abs(extra) < 1
+            ? 'rewritten'
+            : extra >= 0
+              ? 'more'
+              : 'fewer',
       perDay: extra,
-      // The figure is from the shares, so the shares are what it says (raw counts rise and
-      // fall with the club's traffic).
-      basis: `${percent(shareBefore)} of the club’s other requests before, ${percent(shareAfter)} since (${fmt(perDayOf(b))} a day before, ${fmt(perDayOf(a))} since)`,
+      basis: [
+        `${fmt(perDayOf(b))} a day before${b.days < 7 ? ` (since it was first made, ${day(beforeFrom)})` : ''}, ${fmt(perDayOf(a))} since`,
+        ...notes,
+      ].join('; '),
       perItem: call.perItem ?? false,
+      ...(until < last ? { until: new Date(until).toISOString() } : {}),
       at: call.at,
     });
   }
   return out.length > 0
-    ? { ...finish('measured', tooEarly, out, counts), days: Math.floor((end - after) / DAY) }
+    ? { ...finish('measured', tooEarly, out, counts), days: Math.floor((last - after) / DAY) }
     : null;
 }
+
+const count = (n: number, word: string) => `${String(n)} ${word}${n === 1 ? '' : 's'}`;
+const day = (ms: number) =>
+  new Date(ms).toLocaleDateString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    timeZone: 'America/Los_Angeles',
+  });
 
 /** Whether the counts reach back far enough to say anything of a change released then. */
 export function measurable(releasedAt: string, counts: RequestCounts): boolean {
