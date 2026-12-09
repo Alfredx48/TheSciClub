@@ -3,7 +3,7 @@ title: Welcome back checks for an account before it sends a code or link
 surface: Sign in
 type: change
 ---
-Welcome back now asks first whether an account has the number or email. If one does, the code or link is sent as before. If none does, nothing is sent, and a screen of its own says so: **No account with this number** (or **email**), the number or address as typed, how else they may have joined, and two buttons, **Try a different account** (back to Welcome back with the box emptied) and **Request an invite** (with the number or address carried over). It still counts in Admin › Errors.
+Welcome back now asks first whether an account has the number or email. If one does, the code or link is sent as before. If none does, nothing is sent, and a screen of its own says so: **No account with this number** (or **email**), the number or address as typed with a nudge to check it for a typo, how else they may have joined (or to open an invite's link), and two buttons, **Try a different account** (back to Welcome back with the box emptied) and **Request an invite** (with the number or address carried over). It still counts in Admin › Errors.
 
 Until now an unknown number was texted a code anyway, and only after typing it was the person told there was no account. That kept Welcome back from showing which numbers are members'; membership is not secret, so it now says so at once.
 
