@@ -176,8 +176,10 @@ Deno.serve(async (request) => {
   // What became of each, for Admin's deliveries (20261122090000). The kind
   // and the service, never the device: the endpoint only lets the database
   // add the device's kind and app version (20261123020000), and is not kept.
+  // The tag lets a tap on the notification count against it (20261209120000).
   const outcomes: {
     kind: string;
+    tag: string;
     outcome: string;
     reason?: string;
     service: string;
@@ -191,6 +193,7 @@ Deno.serve(async (request) => {
         const { outcome: delivery, reason } = await deliver(row, message);
         outcomes.push({
           kind: row.kind,
+          tag: message.tag,
           outcome: delivery,
           service: service(row.endpoint),
           endpoint: row.endpoint,
@@ -210,6 +213,7 @@ Deno.serve(async (request) => {
         console.error('push-notify: send failed', service(row.endpoint), e);
         outcomes.push({
           kind: row.kind,
+          tag: message.tag,
           outcome: 'failed',
           reason: String(e).slice(0, 200),
           service: service(row.endpoint),
