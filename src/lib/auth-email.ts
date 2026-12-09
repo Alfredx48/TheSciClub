@@ -1,6 +1,7 @@
 import { describeError } from '@/lib/describe-error';
 import { heldInviteToken } from '@/lib/invite-token';
 import { heldQrCode } from '@/lib/qr-codes';
+import { signInAccountExists } from '@/lib/sign-in-account';
 import { signInDestination } from '@/lib/sign-in-destination';
 import { siteOrigin } from '@/lib/site-origin';
 import { getSupabase } from '@/lib/supabase';
@@ -110,6 +111,9 @@ export async function joinWithInviteLink(address: string): Promise<boolean> {
 export async function sendEmailSignInCode(
   email: string,
 ): Promise<{ ok: true } | { ok: false; error: string; noAccount?: boolean }> {
+  if ((await signInAccountExists({ email: cleanEmail(email) })) === false) {
+    return { ok: false, error: NO_ACCOUNT_FOR_EMAIL, noAccount: true };
+  }
   const { error } = await getSupabase().auth.signInWithOtp({
     email: cleanEmail(email),
     options: {

@@ -8,6 +8,8 @@ const failWith = vi.hoisted(() => ({
 }));
 // What claim-number answers, in turn.
 const answers = vi.hoisted(() => [] as Record<string, unknown>[]);
+// What Welcome back's check answers (20261208170000), kept out of calls.
+const exists = vi.hoisted(() => ({ value: true }));
 
 vi.mock('@/lib/supabase', () => {
   const record =
@@ -20,7 +22,10 @@ vi.mock('@/lib/supabase', () => {
   return {
     getSupabase: () => ({
       auth: new Proxy({}, { get: (_t, fn: string) => record('auth.')(fn) }),
-      rpc: (...args: unknown[]) => record('rpc')('')(...args),
+      rpc: (...args: unknown[]) =>
+        args[0] === 'sign_in_account_exists'
+          ? Promise.resolve({ data: exists.value, error: null })
+          : record('rpc')('')(...args),
       from: (...args: unknown[]) => record('from')('')(...args),
       functions: {
         invoke: (...args: unknown[]) => {
@@ -42,6 +47,7 @@ const { addSignInPhone, confirmSignInPhone, sendSignInCode, verifySignInCode } =
 beforeEach(() => {
   calls.length = 0;
   failWith.error = null;
+  exists.value = true;
   answers.length = 0;
 });
 
@@ -70,6 +76,20 @@ describe('signing in by text', () => {
   // 2026-12-03: the code goes through claim-number instead, which signs in to
   // the one account that gave the number before numbers could sign in, and
   // says nothing about the number until its code is typed.
+  // The owner, 2026-12-08: "First check if the number or email is in the system".
+  it('texts nothing from Welcome back to a number no account has', async () => {
+    exists.value = false;
+    const result = await sendSignInCode('(415) 555-0101', 'signin');
+    expect(result.ok ? '' : result.error).toContain('No account signs in with this number');
+    expect(calls).toEqual([]);
+  });
+
+  it('asks no check from Join', async () => {
+    exists.value = false;
+    expect(await sendSignInCode('(415) 555-0101', 'join')).toEqual({ ok: true });
+    expect(calls[0]).toContain('auth.signInWithOtp');
+  });
+
   it('makes no account from Welcome back: the code goes to claim-number', async () => {
     failWith.error = { status: 422, code: 'otp_disabled', message: 'Signups not allowed for otp' };
     answers.push({ sent: true });

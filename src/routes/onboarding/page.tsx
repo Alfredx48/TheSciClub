@@ -109,6 +109,7 @@ import {
   rememberAwaiting,
   useSignInOnceConfirmed,
 } from '@/routes/onboarding/confirm-elsewhere';
+import { NoAccountStep } from '@/routes/onboarding/no-account-step';
 import { nameFromMetadata } from '@/routes/onboarding/prefill';
 import {
   forgetOnDevice,
@@ -1419,6 +1420,31 @@ export default function OnboardingPage() {
     !(step === 'forgot' && forgotSent) &&
     !(step === 'checking' && !error);
 
+  // A number or address with no account: a screen of its own, not a line
+  // under the box (the owner, 2026-12-08).
+  if (noAccount) {
+    return (
+      <main className="mx-auto min-h-dvh w-full max-w-[480px] bg-canvas px-[18px] pt-[max(24px,env(safe-area-inset-top))] pb-[max(28px,env(safe-area-inset-bottom))]">
+        <NoAccountStep
+          kind={noAccount}
+          shown={noAccount === 'phone' ? signInPhone : data.email.trim()}
+          onTryAnother={() => {
+            setError(null);
+            setNotice(null);
+            if (noAccount === 'phone') setSignInPhone('');
+            else set({ email: '' });
+            setStep('signin');
+          }}
+          onRequestInvite={() => {
+            void navigate('/request-invite', {
+              state: noAccount === 'phone' ? { phone: signInPhone } : { email: data.email.trim() },
+            });
+          }}
+        />
+      </main>
+    );
+  }
+
   return (
     <StepFrame
       stepNumber={n}
@@ -1442,20 +1468,6 @@ export default function OnboardingPage() {
             <p role="alert" className="mb-2.5 text-[0.8125rem] text-destructive leading-[1.45]">
               {error}
             </p>
-          ) : null}
-          {noAccount ? (
-            <button
-              type="button"
-              onClick={() => {
-                void navigate('/request-invite', {
-                  state:
-                    noAccount === 'phone' ? { phone: signInPhone } : { email: data.email.trim() },
-                });
-              }}
-              className="mb-3 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis"
-            >
-              Request an invite
-            </button>
           ) : null}
           {notice && step !== 'signin' ? (
             <p role="status" className="mb-2.5 text-[0.8125rem] text-ink2 leading-[1.45]">
@@ -1583,15 +1595,13 @@ export default function OnboardingPage() {
           {/* Landing on the wrong door should not mean starting over. With
               nothing to join with, Welcome back offers the request instead. */}
           {step === 'signin' && !mayJoin ? (
-            noAccount ? null : (
-              <LinkButton
-                onClick={() => {
-                  void navigate('/request-invite');
-                }}
-              >
-                No account? Request an invite
-              </LinkButton>
-            )
+            <LinkButton
+              onClick={() => {
+                void navigate('/request-invite');
+              }}
+            >
+              No account? Request an invite
+            </LinkButton>
           ) : step === 'signin' || step === 'join' ? (
             <LinkButton
               onClick={() => {
