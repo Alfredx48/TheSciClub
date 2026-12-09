@@ -239,6 +239,7 @@ export function InviteRequestPanel({
         <>
           <label htmlFor="request-phone" className={LABEL}>
             Mobile number
+            {emailOk ? <span className="font-normal text-grey"> (optional)</span> : null}
           </label>
           <input
             id="request-phone"
@@ -252,11 +253,15 @@ export function InviteRequestPanel({
             }}
             className={FIELD}
           />
-          <p className="mt-1.5 text-[0.78125rem] text-grey">A number, an email, or both.</p>
+          {/* Either is enough (the owner, 2026-12-08: "when requesting an invite with a
+              phone number the email is not required same visa bersa"). */}
+          <p className="mt-1.5 text-[0.78125rem] text-grey">
+            A number or an email is enough. Both is fine too.
+          </p>
         </>
       ) : null}
       <label htmlFor="request-email" className={LABEL}>
-        {phone ? (
+        {phone || typedPhoneOk ? (
           <>
             Email <span className="font-normal text-grey">(optional)</span>
           </>
