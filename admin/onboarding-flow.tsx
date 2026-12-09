@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { app, both, FlowCharts, one, SHOTS, type Shot, web } from './onboarding-flow-charts';
 
 /**
  * Members › Onboarding: every way into the club, screen by screen (the owner,
@@ -24,17 +25,6 @@ interface Step {
   /** Pictures of it, from the change log (pushed to tests). */
   shots?: readonly Shot[];
 }
-
-/** One picture: the website, the iPhone app, or both when they look the same. */
-interface Shot {
-  file: string;
-  label: string;
-}
-
-const both = (file: string): Shot => ({ file, label: 'Website and iPhone app' });
-const web = (file: string): Shot => ({ file, label: 'Website' });
-const app = (file: string): Shot => ({ file, label: 'iPhone app' });
-const one = (file: string): Shot => ({ file, label: 'Picture' });
 
 interface Path {
   key: string;
@@ -484,7 +474,7 @@ function StepRow({ step, n }: { step: Step; n: number }) {
                       {shot.label}
                     </figcaption>
                     <img
-                      src={`/on-tests/shots/${shot.file}`}
+                      src={`${SHOTS}${shot.file}`}
                       alt={`${step.screen}, ${shot.label}`}
                       loading="lazy"
                       className="block w-full rounded-[10px] border border-line"
@@ -524,11 +514,18 @@ export function OnboardingFlowSection() {
         and where it leads. Steps marked <OnTests /> are on the tests app and not live yet. Pictures
         come from the tests app; where the iPhone app differs from the website, both are shown.
       </p>
-      <Heading>Joining</Heading>
+      <Heading>Flow charts</Heading>
+      <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
+        One chart per way in, from the first screen down. The words above a box are what the person
+        tapped. Tap a picture to see it full size; Web and iPhone mark where the two differ. Scroll
+        sideways in a chart to see all its branches.
+      </p>
+      <FlowCharts />
+      <Heading>Joining, step by step</Heading>
       {JOINING.map((path) => (
         <PathCard key={path.key} path={path} />
       ))}
-      <Heading>Signing in</Heading>
+      <Heading>Signing in, step by step</Heading>
       {SIGNING_IN.map((path) => (
         <PathCard key={path.key} path={path} />
       ))}
