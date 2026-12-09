@@ -2,8 +2,13 @@
 <html lang="en">
   <body style="margin:0;padding:24px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
     <p style="margin:0 0 24px;font-size:22px;font-weight:bold;">The SCI Club</p>
-    <p style="margin:0 0 20px;">Your sign-in code for The SCI Club is:</p>
-    <p style="margin:0 0 28px;font-size:36px;font-weight:bold;letter-spacing:6px;">{{ .Token }}</p>
-    <p style="margin:0;font-size:18px;color:#333333;">Enter it where you asked for it. It works once, for an hour. If you did not ask for it, you can ignore this email.</p>
+    <p style="margin:0 0 20px;">Somebody asked to sign in to The SCI Club with this email.</p>
+    <p style="margin:0 0 28px;">
+      <a href="{{ .SiteURL }}/auth/confirm.html?type=email&token_hash={{ .TokenHash }}&next={{ .RedirectTo }}" style="display:inline-block;padding:16px 28px;background:#111111;color:#ffffff;font-size:20px;font-weight:bold;text-decoration:none;border-radius:8px;">Tap to sign in</a>
+    </p>
+    <p style="margin:0 0 8px;">If the button does not work, open this link:</p>
+    <p style="margin:0 0 28px;word-break:break-all;"><a href="{{ .SiteURL }}/auth/confirm.html?type=email&token_hash={{ .TokenHash }}&next={{ .RedirectTo }}" style="color:#0b3d91;">{{ .SiteURL }}/auth/confirm.html?type=email&token_hash={{ .TokenHash }}</a></p>
+    <p style="margin:0 0 20px;font-size:18px;color:#333333;">The link works once and lasts an hour. If you did not ask for it, ignore this email: nobody can sign in without it.</p>
+    <p style="margin:0;font-size:16px;color:#555555;">Asked for a code? It is {{ .Token }}.</p>
   </body>
 </html>

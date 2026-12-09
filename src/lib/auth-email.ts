@@ -100,27 +100,33 @@ export async function joinWithInviteLink(address: string): Promise<boolean> {
 }
 
 /**
- * Welcome back by email: a code to it, with no account made (the owner,
- * 2026-12-07: codes for email and phone, no passwords). The email is the
- * magic link one, which carries the code (supabase/templates/magic_link.html).
+ * Welcome back by email: a link to it, with no account made (the owner,
+ * 2026-12-08: "For e-mail it should be e-mail me a link. With e-mails let's use
+ * links. It is easier than copying and pasting a code"). The email is the
+ * magic link one (supabase/templates/magic_link.html): Tap to sign in opens
+ * auth/confirm.html, which signs in and goes where signing in was for. It
+ * still carries the code, small, for an app from before the link.
  */
 export async function sendEmailSignInCode(
   email: string,
 ): Promise<{ ok: true } | { ok: false; error: string; noAccount?: boolean }> {
   const { error } = await getSupabase().auth.signInWithOtp({
     email: cleanEmail(email),
-    options: { shouldCreateUser: false },
+    options: {
+      shouldCreateUser: false,
+      emailRedirectTo: `${siteOrigin()}${signInDestination(window.location.search)}`,
+    },
   });
   if (!error) return { ok: true };
   if (error.code === 'otp_disabled' || /signups not allowed/i.test(error.message)) {
     return { ok: false, error: NO_ACCOUNT_FOR_EMAIL, noAccount: true };
   }
   if (error.status === 429 || error.code === 'over_email_send_rate_limit') {
-    return { ok: false, error: 'Too many codes asked for. Wait a minute, then try again.' };
+    return { ok: false, error: 'Too many emails asked for. Wait a minute, then try again.' };
   }
   return {
     ok: false,
-    error: describeError(error, 'The code was not sent. Try again in a minute.'),
+    error: describeError(error, 'The email was not sent. Try again in a minute.'),
   };
 }
 

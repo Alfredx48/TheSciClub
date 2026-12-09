@@ -76,7 +76,7 @@ export function AddEmail({ state, reload }: { state: SignInState; reload: () => 
       ) : (
         <>
           <p className="mb-3 text-[0.875rem] leading-[1.45]">
-            This account has no email yet. Add one, and you can also sign in with a code sent to it.
+            This account has no email yet. Add one, and you can also sign in with a link sent to it.
           </p>
           <AddEmailForm
             googleAddress={googleAddress}
