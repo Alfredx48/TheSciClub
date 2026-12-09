@@ -12,8 +12,11 @@ import { screenOf } from '@/lib/page-speed';
  */
 
 export interface AppError {
-  /** 'shown': not a crash but an error the app showed a member (noteShown). */
-  kind: 'error' | 'promise' | 'render' | 'shown';
+  /**
+   * 'shown': not a crash but an error the app showed a member (noteShown).
+   * 'database': the database's own words behind a sentence (noteDatabase).
+   */
+  kind: 'error' | 'promise' | 'render' | 'shown' | 'database';
   message: string;
   source: string | null;
   screen: string;
@@ -135,13 +138,49 @@ const FILE_NAME = /^.+? (?=is (?:not a photograph|over \d+MB))|[^\s/]+\.[a-z0-9]
 export function noteShown(where: string, message: string): void {
   if (!send || seen.size >= MAX_A_LOAD) return;
   const said = scrub(message.replace(FILE_NAME, '<file> '));
-  const key = `shown|${said}|${where}`;
+  // By the words alone: a line counted by its control (useShownError) is
+  // not counted again by the watch on every red line (red-lines.ts).
+  const key = `shown|${said}`;
   if (!said || seen.has(key)) return;
   seen.add(key);
   waiting.push({
     kind: 'shown',
     message: said,
     source: where.slice(0, 200),
+    screen: screenOf(window.location.pathname),
+    release: RELEASE,
+    device: thisDevice(),
+    app_version: installed,
+  });
+  timer ??= setTimeout(flush, WAIT_MS);
+}
+
+/**
+ * What the database said when the member was only shown a sentence (the
+ * owner, 2026-12-09: "make sure to log this as well as any other errors").
+ * `why` is 'out of step' for a table, column or function that is not there,
+ * the sign of a database change this copy of the app does not know; else
+ * 'unknown' for a code describe-error.ts has no sentence for. The code leads,
+ * so alike ones count together in Admin › Errors.
+ */
+export function noteDatabase(
+  why: 'out of step' | 'unknown',
+  failure: { message: string; code?: unknown },
+): void {
+  if (!send || seen.size >= MAX_A_LOAD) return;
+  // A SQLSTATE is five characters, which scrub() would take for a number.
+  const code =
+    typeof failure.code === 'string' && /^[A-Z0-9]{5,8}$/.test(failure.code)
+      ? `${failure.code}: `
+      : '';
+  const message = `${code}${scrub(failure.message)}`.slice(0, 300);
+  const key = `database|${message}`;
+  if (!message || seen.has(key)) return;
+  seen.add(key);
+  waiting.push({
+    kind: 'database',
+    message,
+    source: why,
     screen: screenOf(window.location.pathname),
     release: RELEASE,
     device: thisDevice(),
