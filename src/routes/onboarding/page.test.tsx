@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as NativeSignInModule from '@/lib/native-sign-in';
 import { TERMS_VERSION } from '@/lib/terms';
 import type * as ProgressModule from '@/routes/onboarding/progress';
+import { PROOF_POLL_MS } from '@/routes/onboarding/prove-email-step';
 import { choose as pickFrom } from '@/test/combobox';
 
 /**
@@ -47,10 +48,8 @@ const calls = vi.hoisted(() => {
     otpOptions: null as { shouldCreateUser?: boolean; emailRedirectTo?: string } | null,
     /** Whether invite-signup makes the account for an email (an invite's link). */
     inviteSignup: false,
-    /** What my_unproven_email answers once joining is finished. */
-    unproven: null as string | null,
-    /** Whether prove-email takes the code typed on the last screen. */
-    proved: true,
+    /** What my_email_proof answers once joining is finished: the address waiting for its link. */
+    emailProof: null as { address: string; declined: boolean } | null,
     resetRedirect: null as string | null,
     /** The signed-in account, as the session shows it. */
     user: account(),
@@ -368,12 +367,12 @@ vi.mock('@/lib/supabase', () => ({
         // Only the texted link's call: the email path's answers as it did before.
         const byText =
           typeof options.body === 'object' && options.body !== null && 'text_token' in options.body;
-        // The last screen's code (email-proof.ts): sent, or checked.
+        // The last screen's link (email-proof.ts): sent, or sent to another address.
         if (name === 'prove-email') {
           calls.invoked.push({ name, body: options.body });
-          const asked = options.body as { code?: string };
+          const asked = options.body as { change?: string };
           return Promise.resolve({
-            data: asked.code ? { proved: calls.proved } : { sent: true },
+            data: asked.change ? { changed: true, sent: true } : { sent: true },
             error: null,
           });
         }
@@ -418,9 +417,9 @@ vi.mock('@/lib/supabase', () => ({
         calls.termsAgreed = String(args?.p_version);
         return Promise.resolve({ data: null, error: null });
       }
-      // The last screen's address to confirm (2026-12-07), kept out of the order too.
-      if (name === 'my_unproven_email')
-        return Promise.resolve({ data: calls.unproven, error: null });
+      // The last screen's address to confirm (2026-12-08), kept out of the order too.
+      if (name === 'my_email_proof')
+        return Promise.resolve({ data: calls.emailProof, error: null });
       if (name === 'qr_code_details') {
         const answer = Promise.resolve({ data: calls.qrDetails, error: null });
         return Object.assign(answer, { maybeSingle: () => answer });
@@ -620,8 +619,7 @@ beforeEach(() => {
   calls.otpError = null;
   calls.otpOptions = null;
   calls.inviteSignup = false;
-  calls.unproven = null;
-  calls.proved = true;
+  calls.emailProof = null;
   calls.resetRedirect = null;
   calls.user = { email: 'dana@example.com', user_metadata: {} };
   calls.invited = true;
@@ -1000,7 +998,11 @@ describe('joining by email', () => {
     await fillDoor('Dana@Example.com ');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
-    expect(await screen.findByText('Check your email')).toBeInTheDocument();
+    expect(await screen.findByText('Confirm your email')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Tap its button, on any device, to finish joining/),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).toBeNull();
     expect(calls.order).toEqual(['signUp:dana@example.com']);
     expect(calls.signUpPassword?.length).toBeGreaterThanOrEqual(24);
     expect(calls.signUpOptions?.emailRedirectTo).toContain('/join?confirmed=1');
@@ -1023,9 +1025,9 @@ describe('joining by email', () => {
     expect(screen.queryByText('Check your email')).toBeNull();
   });
 
-  // The owner, 2026-12-07: let straight in, the address is confirmed by a
-  // code typed on the last screen, "that way the delay is not an issue".
-  it('let straight in by an invite, emails the code for the last screen ahead', async () => {
+  // The owner, 2026-12-07: let straight in, the address is confirmed on the
+  // last screen, "that way the delay is not an issue"; by a link since 2026-12-08.
+  it('let straight in by an invite, emails the link for the last screen ahead', async () => {
     calls.inviteSignup = true;
     await openInvite();
     await fillDoor('dana@example.com');
@@ -1036,25 +1038,28 @@ describe('joining by email', () => {
         name: 'invite-signup',
         body: expect.objectContaining({ email: 'dana@example.com', token: 'tok-123' }) as unknown,
       },
-      { name: 'prove-email', body: { send: true } },
+      { name: 'prove-email', body: { send: true, link: true } },
     ]);
     expect(calls.order).not.toContain('signUp:dana@example.com');
   });
 
-  // The owner, 2026-10-28: a code typed here, no link to open.
-  it('checks the emailed code as soon as all six digits are typed', async () => {
+  // The owner, 2026-12-08: "verify e-mail by clicking link in e-mail", in
+  // place of the code typed here since 2026-10-28.
+  it('goes on once the emailed link is opened in this browser, with nothing typed', async () => {
     await openJoin();
     await fillDoor('dana@example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    await userEvent.type(await screen.findByLabelText('Code from the email'), '12 34 56');
-    expect(calls.order).toContain('verifyOtp:email:dana@example.com:123456');
+    await screen.findByText('Confirm your email');
+    openEmailedLink();
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(calls.order.filter((c) => c.startsWith('verifyOtp'))).toEqual([]);
   });
 
   it('never asks whether the address is invited before it is confirmed', async () => {
     await openJoin();
     await fillDoor('dana@example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    await screen.findByText('Check your email');
+    await screen.findByText('Confirm your email');
     expect(calls.order.filter((c) => c === 'my_invite_status' || c === 'claim_invite')).toEqual([]);
   });
 
@@ -1146,7 +1151,7 @@ describe('joining by email', () => {
         code: 'over_email_send_rate_limit',
         message: 'For security purposes, you can only request this after 59 seconds.',
       };
-      await userEvent.click(await screen.findByRole('button', { name: 'Send it again' }));
+      await userEvent.click(await screen.findByRole('button', { name: 'Resend email' }));
       expect(await screen.findByRole('alert')).toHaveTextContent(TOO_MANY);
     });
   });
@@ -1155,9 +1160,12 @@ describe('joining by email', () => {
     await openJoin();
     await fillDoor('dana@example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    expect(await screen.findByRole('button', { name: /Send it again in \d+s/ })).toBeDisabled();
-    await userEvent.click(screen.getByRole('button', { name: 'Use a different address' }));
+    expect(await screen.findByRole('button', { name: /Resend email in \d+s/ })).toBeDisabled();
+    expect(window.sessionStorage.getItem('sciclub.awaitingConfirmation')).toBe('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Change email' }));
+    expect(await screen.findByRole('heading', { name: 'Join the club' })).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toHaveValue('dana@example.com');
+    expect(window.sessionStorage.getItem('sciclub.awaitingConfirmation')).toBeNull();
   });
 
   it('sends the link once however many times a slow resend is pressed', async () => {
@@ -1167,13 +1175,13 @@ describe('joining by email', () => {
     });
     await joinUnconfirmed();
 
-    const button = await screen.findByRole('button', { name: 'Send it again' });
+    const button = await screen.findByRole('button', { name: 'Resend email' });
     await userEvent.click(button);
     expect(screen.getByRole('button', { name: 'Sending…' })).toBeDisabled();
     fireEvent.click(screen.getByRole('button', { name: 'Sending…' }));
     fireEvent.click(screen.getByRole('button', { name: 'Sending…' }));
     answer?.();
-    expect(await screen.findByRole('button', { name: /Send it again in \d+s/ })).toBeDisabled();
+    expect(await screen.findByRole('button', { name: /Resend email in \d+s/ })).toBeDisabled();
     expect(calls.order.filter((c) => c.startsWith('resend:'))).toEqual([
       'resend:signup:dana@example.com',
     ]);
@@ -1297,7 +1305,7 @@ describe('the invite link', () => {
     expect(await screen.findByText('You got an invite from Wojtek.')).toBeInTheDocument();
     await fillDoor('hidden.relay@privaterelay.example');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    await screen.findByText('Check your email');
+    await screen.findByText('Confirm your email');
     // Nothing claimed yet: there is no session to claim it with.
     expect(calls.order).not.toContain('claim_invite');
 
@@ -1441,7 +1449,7 @@ describe('the invite link', () => {
     await userEvent.type(screen.getByLabelText('Email'), 'dana.s@example.com');
     expect(screen.queryByText(/the address your invitation was sent to/i)).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    await screen.findByText('Check your email');
+    await screen.findByText('Confirm your email');
     expect(calls.order).toContain('signUp:dana.s@example.com');
   });
 
@@ -2825,29 +2833,45 @@ describe('the passkey offer after joining', () => {
   });
 });
 
-// The owner, 2026-12-07: "We verify the emailed code as the last screen".
-describe('the emailed code as the last screen', () => {
-  it('asks for it after the profile is saved, and goes on once it is right', async () => {
-    calls.unproven = 'dana@example.com';
-    calls.proved = false;
+// The owner, 2026-12-07: "We verify the emailed code as the last screen";
+// then, 2026-12-08: "For e-mail it should be e-mail me a link. With e-mails
+// let's use links. It is easier than copying and pasting a code. So instead
+// of the last screen being a code, have it be a blocking message in the app,
+// verify e-mail by clicking link in e-mail. With a resend e-mail button or
+// change e-mail button".
+describe('the emailed link as the last screen', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
+  it('holds after the profile is saved, and goes on once the link is opened', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    calls.emailProof = { address: 'dana@example.com', declined: false };
     await reachBirthday('Dana');
     await enterBirthday('1990-04-02');
     await userEvent.click(await screen.findByRole('button', { name: /Finish later/ }));
-    expect(await screen.findByText('Check your email')).toBeInTheDocument();
+    expect(await screen.findByText('Confirm your email')).toBeInTheDocument();
     expect(calls.submitted?.displayName).toBe('Dana');
-    expect(screen.queryByRole('button', { name: 'Use a different address' })).toBeNull();
-    await userEvent.type(screen.getByLabelText('Code from the email'), '111111');
-    expect(await screen.findByRole('alert')).toHaveTextContent('That code has expired');
-    expect(screen.queryByRole('heading', { name: 'Home' })).toBeNull();
+    expect(screen.getByText('dana@example.com')).toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.getByRole('button', { name: /Resend email in \d+s/ })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Change email' })).toBeInTheDocument();
 
-    calls.proved = true;
-    await userEvent.clear(screen.getByLabelText('Code from the email'));
-    await userEvent.type(screen.getByLabelText('Code from the email'), '123456');
+    // Still waiting: the screen asks again, and holds.
+    act(() => {
+      vi.advanceTimersByTime(PROOF_POLL_MS);
+    });
+    await act(() => Promise.resolve());
+    expect(screen.queryByRole('heading', { name: 'Home' })).toBeNull();
+    expect(screen.getByText('Confirm your email')).toBeInTheDocument();
+
+    // The link opened, here or on another device: nothing left to confirm.
+    calls.emailProof = null;
+    act(() => {
+      vi.advanceTimersByTime(PROOF_POLL_MS);
+    });
     expect(await screen.findByRole('heading', { name: 'Home' })).toBeInTheDocument();
-    expect(calls.invoked).toEqual([
-      { name: 'prove-email', body: { code: '111111' } },
-      { name: 'prove-email', body: { code: '123456' } },
-    ]);
+    expect(calls.invoked).toEqual([]);
   });
 });
 
@@ -3470,7 +3494,7 @@ describe('confirming on another device', () => {
     await screen.findByRole('heading', { name: 'Join the club' });
     await fillDoor('dana@example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
-    await screen.findByText('Check your email');
+    await screen.findByText('Confirm your email');
   }
   const tries = () => calls.order.filter((c) => c.startsWith('signInWithPassword')).length;
   afterEach(() => {
@@ -3486,7 +3510,7 @@ describe('confirming on another device', () => {
     await waitFor(() => {
       expect(tries()).toBe(1);
     });
-    expect(screen.getByText('Check your email')).toBeInTheDocument();
+    expect(screen.getByText('Confirm your email')).toBeInTheDocument();
 
     calls.passwordError = null;
     act(() => {

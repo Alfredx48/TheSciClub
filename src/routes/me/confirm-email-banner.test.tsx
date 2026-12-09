@@ -4,15 +4,17 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const state = vi.hoisted(() => ({
   address: null as string | null,
-  send: vi.fn(),
-  confirm: vi.fn(),
+  send: vi.fn<() => Promise<string>>(),
+  recheck: vi.fn(),
   announce: vi.fn(),
 }));
 
 vi.mock('@/lib/email-proof', () => ({
   useUnprovenEmail: () => state.address,
-  sendEmailCode: () => state.send() as Promise<string>,
-  confirmEmailCode: (code: string) => state.confirm(code) as Promise<string>,
+  sendEmailLink: () => state.send(),
+  recheckUnprovenEmail: () => {
+    state.recheck();
+  },
 }));
 vi.mock('@/lib/announce', () => ({ useAnnounce: () => state.announce }));
 
@@ -21,43 +23,38 @@ const { ConfirmEmailBanner } = await import('@/routes/me/confirm-email-banner');
 beforeEach(() => {
   state.address = 'sam@example.com';
   state.send.mockReset().mockResolvedValue('sent');
-  state.confirm.mockReset().mockResolvedValue('proved');
+  state.recheck.mockReset();
   state.announce.mockReset();
 });
 
-// The owner, 2026-11-04: in now, confirm the email from Me.
+// The owner, 2026-11-04: in now, confirm the email from Me. A link since
+// 2026-12-08: "With e-mails let's use links".
 describe('confirm your email', () => {
-  it('emails a code, then confirms with it', async () => {
+  it('emails a link, with nothing to type', async () => {
     render(<ConfirmEmailBanner />);
     expect(screen.getByRole('heading', { name: 'Confirm your email' })).toBeInTheDocument();
     expect(screen.getByText(/sam@example\.com is yours/)).toBeInTheDocument();
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
     expect(state.send).toHaveBeenCalledTimes(1);
-    expect(state.announce).toHaveBeenCalledWith('We emailed a code to sam@example.com.');
-    await userEvent.type(screen.getByLabelText('Code'), '012 345');
-    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
-    expect(state.confirm).toHaveBeenCalledWith('012345');
-    expect(state.announce).toHaveBeenCalledWith('Your email is confirmed.');
+    expect(state.announce).toHaveBeenCalledWith('We emailed a link to sam@example.com.');
+    expect(
+      screen.getByText(/We emailed a link to sam@example\.com\. Tap its confirm button/),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole('textbox')).toBeNull();
   });
 
-  it('asks for six digits before trying', async () => {
+  it('asks again on coming back from the email', async () => {
     render(<ConfirmEmailBanner />);
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
-    await userEvent.type(screen.getByLabelText('Code'), '123');
-    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
-    expect(state.confirm).not.toHaveBeenCalled();
-    expect(screen.getByRole('alert')).toHaveTextContent('Enter the 6-digit code');
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
+    document.dispatchEvent(new Event('visibilitychange'));
+    expect(state.recheck).toHaveBeenCalled();
   });
 
-  it('says a wrong code, and to wait before another', async () => {
-    state.confirm.mockResolvedValue('refused');
+  it('says to wait before another', async () => {
     state.send.mockResolvedValueOnce('sent').mockResolvedValueOnce('wait');
     render(<ConfirmEmailBanner />);
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a code' }));
-    await userEvent.type(screen.getByLabelText('Code'), '999999');
-    await userEvent.click(screen.getByRole('button', { name: 'Confirm' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('expired or is not right');
-    await userEvent.click(screen.getByRole('button', { name: 'Send another code' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Resend email' }));
     expect(await screen.findByRole('alert')).toHaveTextContent('Wait a minute');
   });
 

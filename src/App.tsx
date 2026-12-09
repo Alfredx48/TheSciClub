@@ -85,6 +85,7 @@ const loadAdmin = () => import('@/routes/admin/page');
 const loadAppSignIn = () => import('@/routes/app-sign-in/page');
 const loadAuthConfirm = () => import('@/routes/auth-confirm/page');
 const loadAuthNotMe = () => import('@/routes/auth-not-me/page');
+const loadAuthProveEmail = () => import('@/routes/auth-prove-email/page');
 const loadGroupMembers = () => import('@/routes/chat/group-members');
 const loadNewGroup = () => import('@/routes/chat/new-group');
 const loadNewMessage = () => import('@/routes/chat/new-message');
@@ -133,6 +134,7 @@ const AdminPage = lazy(loadAdmin);
 const AppSignInPage = lazy(loadAppSignIn);
 const AuthConfirmPage = lazy(loadAuthConfirm);
 const AuthNotMePage = lazy(loadAuthNotMe);
+const AuthProveEmailPage = lazy(loadAuthProveEmail);
 const GroupMembersPage = lazy(loadGroupMembers);
 const NewGroupPage = lazy(loadNewGroup);
 const NewMessagePage = lazy(loadNewMessage);
@@ -284,6 +286,7 @@ const SCREENS: [RegExp, () => Promise<unknown>][] = [
   [/^\/reset-password\/?$/, loadResetPassword],
   [/^\/auth\/confirm\.html\/?$/, loadAuthConfirm],
   [/^\/auth\/not-me\.html\/?$/, loadAuthNotMe],
+  [/^\/auth\/prove-email\.html\/?$/, loadAuthProveEmail],
   [/^\/app-sign-in\/?$/, loadAppSignIn],
 ];
 
@@ -745,6 +748,16 @@ function AppRoutes() {
           element={
             <InLight>
               <AuthNotMePage />
+            </InLight>
+          }
+        />
+        {/* The email that confirms a new member's address: Tap to confirm,
+          or This was not me (the owner, 2026-12-08). No session needed. */}
+        <Route
+          path="/auth/prove-email.html"
+          element={
+            <InLight>
+              <AuthProveEmailPage />
             </InLight>
           }
         />

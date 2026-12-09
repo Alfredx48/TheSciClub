@@ -2,13 +2,16 @@
  * prove-email: a member who joined with an unproven address confirms it from
  * Me (the owner, 2026-11-04; 20261104110000).
  *
- * `POST { send: true }` with the caller's JWT emails their own address a
- * code; `POST { code }` confirms it. The rules are in handler.ts.
+ * `POST { send: true, link: true }` with the caller's JWT emails their own
+ * address a link (the owner, 2026-12-08; 20261208160000); `{ send: true }`
+ * alone a code, which `{ code }` confirms; `{ change }` swaps in a new
+ * address. The rules are in handler.ts.
  *
  * Secrets, shared with send-invite: RESEND_API_KEY and INVITE_FROM. SUPABASE_URL,
  * SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
 
+import { SITE_URL } from './compose.ts';
 import { type Deps, proveEmail } from './handler.ts';
 
 declare const Deno: {
@@ -21,6 +24,7 @@ const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const INVITE_FROM = Deno.env.get('INVITE_FROM') ?? '';
+const SITE = (Deno.env.get('SITE_URL') ?? SITE_URL).replace(/\/+$/, '');
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -62,9 +66,17 @@ const deps: Deps = {
     if (!response.ok) return null;
     return ((await response.json()) as { id?: string }).id ?? null;
   },
-  async start(account, codeHash) {
-    const address = await rpc('start_email_proof', { p_account: account, p_code_hash: codeHash });
+  async start(account, codeHash, link) {
+    const address = await rpc('start_email_proof', {
+      p_account: account,
+      p_code_hash: codeHash,
+      p_link: link,
+    });
     return typeof address === 'string' ? address : null;
+  },
+  async change(account, address) {
+    const answer = await rpc('change_unproven_email', { p_account: account, p_address: address });
+    return typeof answer === 'string' ? answer : 'failed';
   },
   async finish(account, codeHash) {
     return (
@@ -90,6 +102,12 @@ const deps: Deps = {
     const [value = 0] = crypto.getRandomValues(new Uint32Array(1));
     return String(value % 1_000_000).padStart(6, '0');
   },
+  newToken() {
+    return Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) =>
+      byte.toString(16).padStart(2, '0'),
+    ).join('');
+  },
+  siteUrl: SITE,
 };
 
 Deno.serve(async (request) => {

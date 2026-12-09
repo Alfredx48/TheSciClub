@@ -7,7 +7,7 @@ import { GoogleInBrowserButton } from '@/components/google-in-browser-button';
 import { OpeningIcon } from '@/components/opening-icon';
 import { PasswordReveal } from '@/components/password-reveal';
 import { appleSignInEnabled } from '@/lib/apple-sign-in';
-import { CODE_LENGTH, CONFIRMATION_FROM } from '@/lib/auth-email';
+import { CONFIRMATION_FROM } from '@/lib/auth-email';
 import type { BrowserSignIn } from '@/lib/browser-sign-in';
 import type { GoogleInBrowser } from '@/lib/google-in-browser';
 import { currentInstallPlatform } from '@/lib/install';
@@ -654,9 +654,9 @@ function JoinFields({
           </button>
         </p>
       ) : null}
-      {/* No password (the owner, 2026-12-07): a code to the address, checked
-          on the last screen of joining. */}
-      <Fine>We email you a code. You type it at the end, after the questions.</Fine>
+      {/* No password (the owner, 2026-12-07): the address is confirmed by an
+          emailed link, not a code (the owner, 2026-12-08). */}
+      <Fine>We email you a link to confirm it. Nothing to type.</Fine>
     </>
   );
 }
@@ -698,89 +698,6 @@ export function ForgotStep({ data, set, sent }: FieldsProps & { sent: boolean })
   );
 }
 
-export function CheckEmailStep({
-  email,
-  secondsLeft,
-  busy,
-  onResend,
-  onChangeAddress,
-  onCode,
-  linkToo = true,
-  why = 'Type it here to carry on.',
-  from = CONFIRMATION_FROM,
-}: {
-  email: string;
-  secondsLeft: number;
-  /** Off while sending: the wait starts only once the server answers. */
-  busy: boolean;
-  onResend: () => void;
-  /** None on the last screen of joining: the account is made with this address. */
-  onChangeAddress?: (() => void) | undefined;
-  /** A whole code typed (the owner, 2026-10-28): checked at once. */
-  onCode: (code: string) => void;
-  /** Whether the email's link works too: not for signing in or confirming later. */
-  linkToo?: boolean;
-  /** What the code is for, after "We sent a code to …". */
-  why?: string;
-  /** The sender, when it is known: Auth's emails, not the club's own (prove-email). */
-  from?: string | null;
-}) {
-  const [code, setCode] = useState('');
-  const codeRef = useAutoFocus();
-  return (
-    <>
-      <Question>Check your email</Question>
-      <Sub>
-        We sent a {CODE_LENGTH}-digit code to <b className="text-ink">{email}</b>
-        {from ? (
-          <>
-            , from <b className="text-ink">{from}</b>
-          </>
-        ) : null}
-        . {why} Look in spam if it does not arrive in a minute.
-      </Sub>
-      <label htmlFor="signup-code" className="mt-5 block font-bold text-[0.8125rem] text-ink">
-        Code from the email
-      </label>
-      <input
-        ref={codeRef}
-        id="signup-code"
-        inputMode="numeric"
-        autoComplete="one-time-code"
-        maxLength={CODE_LENGTH}
-        value={code}
-        disabled={busy}
-        onChange={(e) => {
-          const next = e.target.value.replace(/\D/g, '').slice(0, CODE_LENGTH);
-          setCode(next);
-          if (next.length === CODE_LENGTH) onCode(next);
-        }}
-        className={CODE_INPUT}
-      />
-      {linkToo ? (
-        <Sub>Or open the link in the email: this screen goes on by itself once you have.</Sub>
-      ) : null}
-      <button
-        type="button"
-        disabled={busy || secondsLeft > 0}
-        onClick={onResend}
-        className="mt-5 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis disabled:opacity-50"
-      >
-        {busy ? 'Sending…' : secondsLeft > 0 ? `Send it again in ${secondsLeft}s` : 'Send it again'}
-      </button>
-      {onChangeAddress ? (
-        <button
-          type="button"
-          onClick={onChangeAddress}
-          className="mt-1 flex min-h-[44px] w-full items-center justify-center font-bold text-[0.875rem] text-emphasis"
-        >
-          Use a different address
-        </button>
-      ) : null}
-    </>
-  );
-}
-
 /**
  * Waiting for an emailed link (the owner, 2026-12-08: "With e-mails let's use
  * links ... verify e-mail by clicking link in e-mail. With a resend e-mail
@@ -797,8 +714,14 @@ export function CheckEmailLinkStep({
   onResend,
   onChangeAddress,
   from = CONFIRMATION_FROM,
+  anyDevice = false,
 }: {
   email: string;
+  /**
+   * Joining: the link can be opened anywhere, and this screen goes on by
+   * itself (useSignInOnceConfirmed). Signing in, it signs in where it opens.
+   */
+  anyDevice?: boolean;
   /** The sender, when it is known: Auth's emails, not the club's own (prove-email). */
   from?: string | null;
   title?: string;
@@ -820,7 +743,11 @@ export function CheckEmailLinkStep({
             , from <b className="text-ink">{from}</b>
           </>
         ) : null}
-        . Open it on this device to {what}. Look in spam if it does not arrive in a minute.
+        .{' '}
+        {anyDevice
+          ? `Tap its button, on any device, to ${what}. This screen moves on once you confirm.`
+          : `Open it on this device to ${what}.`}{' '}
+        Look in spam if it does not arrive in a minute.
       </Sub>
       <button
         type="button"

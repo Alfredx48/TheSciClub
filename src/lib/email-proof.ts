@@ -132,6 +132,109 @@ export async function unprovenEmailNow(): Promise<string | null> {
   }
 }
 
+export interface EmailProof {
+  address: string;
+  /** Its owner tapped This was not me: only another address moves on. */
+  declined: boolean;
+}
+
+/**
+ * The last screen of joining, read now and not shared (the owner,
+ * 2026-12-08; 20261208160000): the address waiting for its link, null when
+ * there is nothing to confirm, 'failed' when it could not be read.
+ */
+export async function emailProofNow(): Promise<EmailProof | null | 'failed'> {
+  try {
+    const { data, error } = (await getSupabase().rpc('my_email_proof')) as {
+      data: unknown;
+      error: Failure | null;
+    };
+    if (error) return 'failed';
+    if (data === null) return null;
+    const { address, declined } = (data ?? {}) as { address?: unknown; declined?: unknown };
+    if (typeof address !== 'string') return 'failed';
+    return { address, declined: declined === true };
+  } catch {
+    return 'failed';
+  }
+}
+
+/**
+ * Emails a link to the address (the owner, 2026-12-08: "With e-mails let's
+ * use links"); 'wait' when one went in the last minute, too many lately, or
+ * its owner said it was not them.
+ */
+export async function sendEmailLink(): Promise<'sent' | 'wait' | 'failed'> {
+  try {
+    const result = await getSupabase().functions.invoke<{ sent?: unknown }>('prove-email', {
+      body: { send: true, link: true },
+    });
+    if (result.error) return 'failed';
+    return result.data?.sent === true ? 'sent' : 'wait';
+  } catch {
+    return 'failed';
+  }
+}
+
+export type EmailChange = 'sent' | 'unsent' | 'bad' | 'same' | 'blocked' | 'taken' | 'failed';
+
+/** Puts a new address in place of the unproven one, and emails it the link. */
+export async function changeUnprovenEmail(address: string): Promise<EmailChange> {
+  try {
+    const result = await getSupabase().functions.invoke<{
+      changed?: unknown;
+      sent?: unknown;
+      reason?: unknown;
+    }>('prove-email', { body: { change: address.trim() } });
+    if (result.error) return 'failed';
+    if (result.data?.changed === true) return result.data.sent === true ? 'sent' : 'unsent';
+    const reason = result.data?.reason;
+    return reason === 'bad' || reason === 'same' || reason === 'blocked' || reason === 'taken'
+      ? reason
+      : 'failed';
+  } catch {
+    return 'failed';
+  }
+}
+
+/** The emailed link's page, signed in or not: the link itself is the proof. */
+export async function proveEmailByLink(
+  account: string,
+  token: string,
+): Promise<'proved' | 'done' | 'gone' | 'failed'> {
+  try {
+    const { data, error } = (await getSupabase().rpc('prove_email_by_link', {
+      p_account: account,
+      p_token: token,
+    })) as { data: unknown; error: Failure | null };
+    if (error) return 'failed';
+    if (data === 'proved' || data === 'done' || data === 'gone') {
+      if (data !== 'gone') recheckUnprovenEmail();
+      return data;
+    }
+    return 'failed';
+  } catch {
+    return 'failed';
+  }
+}
+
+/** This was not me: true when a waiting link was ended. */
+export async function declineEmailProof(
+  account: string,
+  token: string,
+): Promise<'declined' | 'nothing' | 'failed'> {
+  try {
+    const { data, error } = (await getSupabase().rpc('decline_email_proof', {
+      p_account: account,
+      p_token: token,
+    })) as { data: unknown; error: Failure | null };
+    if (error) return 'failed';
+    return data === true ? 'declined' : 'nothing';
+  } catch {
+    return 'failed';
+  }
+}
+
 /** Emails a code; false when one went in the last minute, or too many lately. */
 export async function sendEmailCode(): Promise<'sent' | 'wait' | 'failed'> {
   try {
