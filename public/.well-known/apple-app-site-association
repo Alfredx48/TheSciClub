@@ -10,6 +10,7 @@
           { "/": "/join", "?": { "confirmed": "?*" }, "exclude": true },
           { "/": "/join", "?": { "invite": "?*" }, "comment": "An emailed invite" },
           { "/": "/join", "?": { "from": "?*" }, "comment": "A QR code (qr-codes.ts)" },
+          { "/": "/join", "?": { "text": "?*" }, "comment": "A texted invite (text-invites.ts)" },
           { "/": "/join", "exclude": true },
           { "/": "/me", "?": { "google": "?*" }, "exclude": true },
           { "/": "/me", "?": { "apple": "?*" }, "exclude": true },
