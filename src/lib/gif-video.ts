@@ -1,5 +1,4 @@
-import { decompressFrames, type ParsedFrame, parseGIF } from 'gifuct-js';
-import { ArrayBufferTarget, Muxer } from 'mp4-muxer';
+import type { ParsedFrame } from 'gifuct-js';
 import { encodeStill, fittedSize } from '@/lib/image';
 
 /**
@@ -7,6 +6,7 @@ import { encodeStill, fittedSize } from '@/lib/image';
  * H.264 is about a tenth, and a phone plays it on its video chip. Made on the sender's phone:
  * gifuct-js reads the frames (Safari has no ImageDecoder), the browser's VideoEncoder writes
  * them. Null wherever that cannot be done, and the GIF goes up as a still photograph, as before.
+ * Both libraries load only when a GIF is sent, not with the app (about 40KB).
  */
 
 /** A stored attachment that is a GIF's video. */
@@ -32,21 +32,14 @@ export interface GifVideo {
   poster: Blob;
 }
 
-/** Whether these bytes are a GIF with more than one frame. */
-export function isMovingGif(bytes: ArrayBuffer): boolean {
-  const head = new Uint8Array(bytes, 0, Math.min(6, bytes.byteLength));
-  if (String.fromCharCode(...head) !== 'GIF89a' && String.fromCharCode(...head) !== 'GIF87a') {
-    return false;
-  }
-  try {
-    return parseGIF(bytes).frames.filter((frame) => 'image' in frame).length > 1;
-  } catch {
-    return false;
-  }
+/** Whether the bytes begin as a GIF. */
+function isGif(bytes: ArrayBuffer): boolean {
+  const head = String.fromCharCode(...new Uint8Array(bytes, 0, Math.min(6, bytes.byteLength)));
+  return head === 'GIF89a' || head === 'GIF87a';
 }
 
 /** Frame delays in ms, as a browser would play them. */
-export function playedDelays(delays: readonly number[]): number[] {
+function playedDelays(delays: readonly number[]): number[] {
   return delays.map((delay) => (delay < 20 ? SLOW_DELAY_MS : delay));
 }
 
@@ -54,7 +47,11 @@ export async function gifToVideo(file: Blob): Promise<GifVideo | null> {
   if (typeof VideoEncoder === 'undefined' || typeof VideoFrame === 'undefined') return null;
   try {
     const bytes = await file.arrayBuffer();
-    if (!isMovingGif(bytes)) return null;
+    if (!isGif(bytes)) return null;
+    const [{ decompressFrames, parseGIF }, { ArrayBufferTarget, Muxer }] = await Promise.all([
+      import('gifuct-js'),
+      import('mp4-muxer'),
+    ]);
     const gif = parseGIF(bytes);
     const frames = decompressFrames(gif, true).slice(0, MAX_FRAMES);
     if (frames.length < 2) return null;
