@@ -9,6 +9,7 @@ import { reportFilesKeptAsPages } from '@/lib/files-as-pages';
 import { takeHandoff } from '@/lib/home-screen-handoff';
 import { currentAppleDevice } from '@/lib/install';
 import { startPageSpeed } from '@/lib/page-speed';
+import { watchRedLines } from '@/lib/red-lines';
 import { registerWorker } from '@/lib/register-worker';
 import { stayCurrent } from '@/lib/stay-current';
 import { getSupabase } from '@/lib/supabase';
@@ -49,6 +50,8 @@ startActiveDay();
 startPageSpeed((samples) => Promise.resolve(getSupabase().rpc('log_page_speed', { samples })));
 // The app's crashes, for administrators (app-errors.ts): never who.
 startAppErrors((errors) => Promise.resolve(getSupabase().rpc('log_app_errors', { errors })));
+// Every red error line a member sees is counted in Admin › Errors.
+watchRedLines();
 
 const pathname = window.location.pathname;
 preloadScreen(pathname);

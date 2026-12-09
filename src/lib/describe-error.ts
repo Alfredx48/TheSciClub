@@ -11,6 +11,9 @@
  * plus `console.error`. No code and no known phrase is taken as ours: PostgREST always sends one.
  */
 
+import { noteDatabase } from '@/lib/app-errors';
+import { noteOutOfStep } from '@/lib/out-of-step';
+
 /** The shape supabase-js hands back, and what a thrown `Error` has in common with it. */
 export interface Failure {
   message: string;
@@ -128,10 +131,7 @@ export function describeError(error: Failure, context?: string | ErrorContext): 
   if (code === '23503' || code === 'PGRST116') {
     return lead(ctx.attempt, ctx.missing ?? 'That is not there any more.');
   }
-  if (DRIFT_CODES.has(code)) {
-    console.error(error);
-    return UPDATING_FAILURE;
-  }
+  if (DRIFT_CODES.has(code)) return outOfStep(error);
 
   for (const [pattern, sentence] of AUTH) {
     if (pattern.test(code) || pattern.test(message)) return sentence;
@@ -152,10 +152,7 @@ export function describeError(error: Failure, context?: string | ErrorContext): 
     return lead(ctx.attempt, ctx.duplicate ?? 'That one is already there.');
   if (message.includes('violates foreign key constraint'))
     return lead(ctx.attempt, ctx.missing ?? 'That is not there any more.');
-  if (DRIFT.test(message)) {
-    console.error(error);
-    return UPDATING_FAILURE;
-  }
+  if (DRIFT.test(message)) return outOfStep(error);
   if (!message) return unknown(error, ctx);
   return message;
 }
@@ -188,5 +185,18 @@ function checkConstraint(message: string, ctx: ErrorContext): string {
 
 function unknown(error: Failure, ctx: ErrorContext): string {
   console.error(error);
+  noteDatabase('unknown', error);
   return lead(ctx.attempt, GENERIC_FAILURE);
+}
+
+/**
+ * A table, column or function the app asked for is not there: the database
+ * and this copy of the app no longer match. Logged with its own words, and
+ * the whole app offers an update and the website (out-of-step-notice.tsx).
+ */
+function outOfStep(error: Failure): string {
+  console.error(error);
+  noteDatabase('out of step', error);
+  noteOutOfStep();
+  return UPDATING_FAILURE;
 }

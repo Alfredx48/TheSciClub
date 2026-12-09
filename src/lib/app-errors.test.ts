@@ -67,3 +67,41 @@ describe('the app reports its crashes', () => {
     ).toBe('assets/a.js:2:3');
   });
 });
+
+// The owner, 2026-12-09: "Can we make sure to log this as well as any other
+// errors, which I have seen in red". A database change this copy of the app
+// does not know is logged with the database's own words, the code first.
+describe('the database’s own words behind a sentence', () => {
+  it('logs a missing table or column, and an unknown code, once a load', async () => {
+    vi.useFakeTimers();
+    const sent = vi.fn((_errors: unknown[]) => Promise.resolve());
+    startAppErrors(sent);
+    const { describeError } = await import('@/lib/describe-error');
+    const consoleError = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    const missing = { code: '42703', message: 'column members.nickname does not exist' };
+    describeError(missing, 'Could not load your profile.');
+    describeError(missing, 'Could not load your profile.');
+    describeError({ code: 'XX000', message: 'something odd for sam@example.com' });
+    consoleError.mockRestore();
+    vi.advanceTimersByTime(3000);
+    expect(sent.mock.calls[0]?.[0]).toMatchObject([
+      {
+        kind: 'database',
+        source: 'out of step',
+        message: '42703: column members.nickname does not exist',
+      },
+      { kind: 'database', source: 'unknown', message: 'XX000: something odd for <email>' },
+    ]);
+  });
+
+  it('counts a line once, whichever counted it first', () => {
+    vi.useFakeTimers();
+    const sent = vi.fn((_errors: unknown[]) => Promise.resolve());
+    startAppErrors(sent);
+    noteShown('send', 'Not sent.');
+    noteShown('red line', 'Not sent.');
+    vi.advanceTimersByTime(3000);
+    expect(sent.mock.calls[0]?.[0]).toMatchObject([{ kind: 'shown', source: 'send' }]);
+    expect(sent.mock.calls[0]?.[0]).toHaveLength(1);
+  });
+});

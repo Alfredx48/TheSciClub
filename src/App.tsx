@@ -16,6 +16,7 @@ import { DebugPanel } from '@/components/debug-panel';
 import { DisplaySheetProvider, useOpenDisplaySheet } from '@/components/display-sheet';
 import { InstalledApp } from '@/components/installed-app';
 import { NativeShell } from '@/components/native-shell';
+import { OutOfStepNotice } from '@/components/out-of-step-notice';
 import { RequireMember } from '@/components/require-member';
 import { UpdateNudge } from '@/components/update-nudge';
 import { UpdateRequired } from '@/components/update-required';
@@ -602,6 +603,9 @@ export default function App() {
         <ShareRefCapture />
         <FollowNotification />
         <AppRoutes />
+        {/* Over every screen, onboarding included: the database has moved on
+            from this copy of the app (src/lib/out-of-step.ts). */}
+        <OutOfStepNotice />
       </AnnounceProvider>
     </AccessibilityProvider>
   );
