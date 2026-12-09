@@ -13,15 +13,14 @@ import { SmsOptInForm } from '@/routes/me/text-messages';
  */
 export default function TextMessagesPage() {
   return (
-    <LegalPage title="Text messages" updated="December 7, 2026">
+    <LegalPage title="Text messages" updated="December 9, 2026">
       <Section title="What they are">
         <P>
           {SMS_PROGRAM} come from The SCI Club, a private community for adults living with spinal
           cord injury and their families, operated by Alfred Shaheen. Apart from the sign-in codes
           people ask for (below), we text only members who say yes, with updates that help them take
-          part in the club: messages from members, notifications they haven’t seen, introductions to
-          other members, and reminders for events they are going to and to finish their profile. The
-          club sends no advertising.
+          part in the club: messages from members, missed notifications, and reminders for events
+          they are going to. The club sends no advertising.
         </P>
       </Section>
 

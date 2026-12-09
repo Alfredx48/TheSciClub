@@ -15,10 +15,9 @@ export const SMS_PROGRAM = 'The SCI Club texts';
 
 export const SMS_CONSENT =
   'Yes, text me at this number from The SCI Club with updates that help me take part: ' +
-  'messages from members, notifications I haven’t seen, introductions to other members, ' +
-  'and reminders for events I’m going to and to finish my profile. Message frequency ' +
-  'varies. Message and data rates may apply. Reply HELP for help or STOP to stop at any ' +
-  'time. Not required to be a member.';
+  'messages from members, missed notifications, and reminders for events I’m going to. ' +
+  'Message frequency varies. Message and data rates may apply. Reply HELP for help or STOP ' +
+  'to stop at any time. Not required to be a member.';
 
 /** The yes at its start, shown in bold beside the box (components/sms-consent-words.tsx). */
 export const SMS_CONSENT_YES = SMS_CONSENT.slice(0, SMS_CONSENT.indexOf(':') + 1);

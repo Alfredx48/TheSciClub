@@ -38,6 +38,16 @@ export default function PrivacyPage() {
           </List>
         </Note>
       ) : null}
+      <Note title="What changed on December 9, 2026">
+        <List>
+          <li>
+            <b>Changed:</b> the list of texts is shorter: messages from members, missed
+            notifications, and reminders for events you are going to. Introductions to other members
+            and reminders to finish your profile come as notifications, and are texted only if you
+            miss them.
+          </li>
+        </List>
+      </Note>
       <Note title="What changed on December 6, 2026">
         <List>
           <li>
@@ -681,12 +691,11 @@ export default function PrivacyPage() {
           we will text, either while joining, on the optional phone-number step, or later on Me →
           Account → Phone → Texts from the club. The box is never ticked for you. We keep that
           number, when you said yes, and the words you agreed to. We text you updates that help you
-          take part in the club: messages from members, notifications you haven’t seen,
-          introductions to other members, and reminders for events you are going to and to finish
-          your profile. Message frequency varies. Message and data rates may apply. Reply HELP for
-          help, or STOP to any text to stop them; you can also turn texts off on Me → Account.
-          Saying yes is not required to be a member. The texts are sent through our text-message
-          provider.
+          take part in the club: messages from members, missed notifications, and reminders for
+          events you are going to. Message frequency varies. Message and data rates may apply. Reply
+          HELP for help, or STOP to any text to stop them; you can also turn texts off on Me →
+          Account. Saying yes is not required to be a member. The texts are sent through our
+          text-message provider.
         </P>
         <P>
           <b>

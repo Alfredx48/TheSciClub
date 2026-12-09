@@ -280,8 +280,7 @@ export default function TermsPage() {
           </li>
           <li>
             <b>What we text:</b> updates that help you take part in the club: messages from members,
-            notifications you haven’t seen, introductions to other members, and reminders for events
-            you are going to and to finish your profile.
+            missed notifications, and reminders for events you are going to.
           </li>
           <li>
             <b>Only if you say yes.</b> You ask for texts by giving a mobile number and ticking the

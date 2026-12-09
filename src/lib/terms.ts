@@ -20,7 +20,7 @@ export const TERMS_VERSION = '2026-12-06';
 export const TERMS_UPDATED = 'December 6, 2026';
 
 /** The Privacy page's own date: its newest "What changed on" note. */
-export const PRIVACY_UPDATED = 'December 6, 2026';
+export const PRIVACY_UPDATED = 'December 9, 2026';
 
 type Failure = Parameters<typeof describeError>[0];
 
