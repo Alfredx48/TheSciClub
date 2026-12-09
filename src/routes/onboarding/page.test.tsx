@@ -56,6 +56,9 @@ const calls = vi.hoisted(() => {
     invited: true,
     /** Whether anybody can join (20261014000000): only what the doors say. */
     joiningOpen: false,
+    /** Welcome back's check (20261208170000): no account has it, or it cannot be asked. */
+    accountMissing: false,
+    accountCheckFails: false,
     /** The terms version this account agreed to (20261029080000); null is none yet. */
     termsAgreed: null as string | null,
     /** The versions agree_to_terms was sent, in turn. */
@@ -394,6 +397,11 @@ vi.mock('@/lib/supabase', () => ({
       // the order the other tests read.
       if (name === 'joining_is_open')
         return Promise.resolve({ data: calls.joiningOpen, error: null });
+      // Welcome back's check (20261208170000), kept out of the order too.
+      if (name === 'sign_in_account_exists')
+        return calls.accountCheckFails
+          ? Promise.resolve({ data: null, error: { message: 'no such function' } })
+          : Promise.resolve({ data: !calls.accountMissing, error: null });
       // The blocked screen's list (20261029030000), kept out of the order too.
       if (name === 'invite_request_choices')
         return Promise.resolve({
@@ -624,6 +632,8 @@ beforeEach(() => {
   calls.user = { email: 'dana@example.com', user_metadata: {} };
   calls.invited = true;
   calls.joiningOpen = false;
+  calls.accountMissing = false;
+  calls.accountCheckFails = false;
   // Agreed already, so the other tests open at the first question.
   calls.termsAgreed = TERMS_VERSION;
   calls.agreedTo = [];
@@ -1761,7 +1771,10 @@ describe('signing in with email', () => {
     await openSignIn();
     await fillDoor('nobody@example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
-    expect(await screen.findByRole('alert')).toHaveTextContent('No account uses this email.');
+    expect(
+      await screen.findByRole('heading', { name: 'No account with this email' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/so nothing was sent/)).toBeInTheDocument();
     expect(screen.queryByText('Check your email')).toBeNull();
   });
 
@@ -1774,7 +1787,7 @@ describe('signing in with email', () => {
     await openSignIn();
     await fillDoor('nobody@example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
-    await screen.findByRole('alert');
+    await screen.findByRole('heading', { name: 'No account with this email' });
     expect(shown.list).toEqual([
       expect.stringMatching(/^sign in: email\|No account uses this email/),
     ]);
@@ -1785,6 +1798,38 @@ describe('signing in with email', () => {
         name: 'Request an invite {"email":"nobody@example.com"}',
       }),
     ).toBeInTheDocument();
+  });
+
+  // The owner, 2026-12-08: "First check if the number or email is in the system
+  // then send a code if it is or show a redirect screen explaining the number or
+  // email is not in the system with one button to try a different account and
+  // another to request an invite".
+  it('checks for an account first, sends nothing without one, and offers another try', async () => {
+    shown.list = [];
+    calls.accountMissing = true;
+    await openSignIn();
+    await fillDoor('nobody@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
+    expect(
+      await screen.findByRole('heading', { name: 'No account with this email' }),
+    ).toBeInTheDocument();
+    expect(screen.getByText('nobody@example.com')).toBeInTheDocument();
+    expect(calls.order.some((o) => o.startsWith('signInWithOtp'))).toBe(false);
+    expect(calls.otpOptions).toBeNull();
+    expect(shown.list).toEqual([
+      expect.stringMatching(/^sign in: email\|No account uses this email/),
+    ]);
+    await userEvent.click(screen.getByRole('button', { name: 'Try a different account' }));
+    expect(await screen.findByText('Welcome back')).toBeInTheDocument();
+    expect(screen.getByLabelText('Email')).toHaveValue('');
+  });
+
+  it('sends as before when the check cannot be asked', async () => {
+    calls.accountCheckFails = true;
+    await openSignIn();
+    await fillDoor('sam@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
+    expect(await screen.findByText('Check your email')).toBeInTheDocument();
   });
 
   it('offers no Request an invite for other errors', async () => {

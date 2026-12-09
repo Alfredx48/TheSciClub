@@ -3,6 +3,7 @@ import { describeError } from '@/lib/describe-error';
 import { heldInviteToken } from '@/lib/invite-token';
 import { toE164 } from '@/lib/phone';
 import { heldQrCode } from '@/lib/qr-codes';
+import { signInAccountExists } from '@/lib/sign-in-account';
 import { hintSignIn } from '@/lib/sign-in-record';
 import { getSupabase } from '@/lib/supabase';
 
@@ -91,6 +92,11 @@ export async function sendSignInCode(phone: string, door: 'signin' | 'join'): Pr
   const e164 = toE164(phone);
   if (e164 === null) return { ok: false, error: 'Enter a 10-digit US mobile number.' };
   const joining = door === 'join';
+  // Welcome back asks first, and texts nothing to a number no account has
+  // (the owner, 2026-12-08; membership is not secret).
+  if (!joining && (await signInAccountExists({ phone: e164 })) === false) {
+    return { ok: false, error: NO_ACCOUNT_FOR_NUMBER };
+  }
   const token = joining ? heldInviteToken() : null;
   const code = joining ? heldQrCode() : null;
   const { error } = await getSupabase().auth.signInWithOtp({
