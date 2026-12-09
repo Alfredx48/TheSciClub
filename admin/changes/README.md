@@ -70,7 +70,9 @@ Claude: found that the list only followed messages from other people, and asked 
     side would make them much smaller, as with a computer's screenshots in a
     laptop's window), and the wheel, the arrow keys or the buttons go to the
     next screen; on a phone one picture, a swipe sideways for the other and
-    a swipe up or down for the next screen. So the pairing is what makes a
+    a swipe up or down for the next screen. A picture shown on its own can
+    be made larger with a tap, a pinch or the Zoom button, so a computer's
+    screenshot can be read on a phone. So the pairing is what makes a
     change readable: a picture whose label pairs with nothing is a screen of
     its own. `Before` and `After` alone are enough for a change to one
     screen. A screen that is new has only an `After: …`.

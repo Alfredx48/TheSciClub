@@ -1,4 +1,13 @@
-import { Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, X } from 'lucide-react';
+import {
+  Check,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronUp,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
 import {
   type CSSProperties,
   type RefObject,
@@ -26,6 +35,11 @@ import { useDialogFocus } from '@/lib/dialog-focus';
  * before and after stand side by side, as tall as fits. On a phone each has the whole width, and
  * a swipe sideways goes from the before to the after. The buttons do the same for whoever does
  * not swipe: up and down at the top, Before and After under the picture.
+ *
+ * A picture shown on its own can be made larger (the owner, 2026-12-07, of a computer's
+ * screenshot squeezed to a phone's width: "Yes, make it zoom"): a tap or a click on it, a pinch,
+ * or the Zoom button under it. Larger, it is moved about by dragging, and swipes move it, not
+ * the screens, until it is small again.
  *
  * Both: focus goes inside, stays inside, and goes back to the tile on closing.
  */
@@ -164,6 +178,15 @@ interface Room {
 const UNDER = 88;
 /** Narrower than this is a phone: one picture at a time. */
 const PHONE = 640;
+/** How much larger a tap or the Zoom button makes a picture, and the most a pinch does. */
+const ZOOM = 2.5;
+const MOST = 4;
+
+/** The picture that is larger than it fits, and by how much. */
+interface Zoomed {
+  url: string;
+  scale: number;
+}
 
 /**
  * Whether a screen's pictures are shown one at a time, not side by side. On a phone always. On a
@@ -194,6 +217,8 @@ function Picture({
   alone,
   shape,
   onShape,
+  scale,
+  onScale,
 }: {
   shot: ScreenShot;
   /** How many pictures its screen has. */
@@ -202,20 +227,147 @@ function Picture({
   alone: boolean;
   shape: number | undefined;
   onShape: (shape: number) => void;
+  /** How much larger than it fits it is shown: 1 is as it fits. */
+  scale: number;
+  /** Makes it larger or smaller; none where it stands beside another. */
+  onScale: ((scale: number) => void) | undefined;
 }) {
+  const box = useRef<HTMLDivElement | null>(null);
+  const picture = useRef<HTMLImageElement | null>(null);
+  // What a change of size is about: a place in the picture, as parts of its width and height,
+  // that stays under the same place in its box (the finger, or between two fingers).
+  const about = useRef<{ fx: number; fy: number; px: number; py: number } | null>(null);
+  const was = useRef(1);
+  const pinch = useRef<{ apart: number; scale: number } | null>(null);
+
+  const zoomAt = (to: number, x: number, y: number) => {
+    const frame = box.current?.getBoundingClientRect();
+    const within = picture.current?.getBoundingClientRect();
+    if (!onScale) return;
+    if (frame && within && within.width > 0 && within.height > 0) {
+      about.current = {
+        fx: Math.min(1, Math.max(0, (x - within.left) / within.width)),
+        fy: Math.min(1, Math.max(0, (y - within.top) / within.height)),
+        px: x - frame.left,
+        py: y - frame.top,
+      };
+    }
+    onScale(to);
+  };
+
+  // Once it is laid out at its new size, its box is scrolled so the place stays where it was.
+  // Made larger by the button, with no place said, it is its middle that shows.
+  useLayoutEffect(() => {
+    const frame = box.current;
+    const within = picture.current;
+    const place = about.current;
+    const before = was.current;
+    about.current = null;
+    was.current = scale;
+    if (!frame || !within || scale <= 1) return;
+    if (place) {
+      frame.scrollLeft = within.offsetLeft + place.fx * within.offsetWidth - place.px;
+      frame.scrollTop = within.offsetTop + place.fy * within.offsetHeight - place.py;
+    } else if (before <= 1) {
+      frame.scrollLeft = (frame.scrollWidth - frame.clientWidth) / 2;
+      frame.scrollTop = (frame.scrollHeight - frame.clientHeight) / 2;
+    }
+  }, [scale]);
+
+  // Two fingers moved apart or together make it larger or smaller, about the place between
+  // them. The browser's own pinch would make the whole viewer larger, buttons and all.
+  useEffect(() => {
+    const frame = box.current;
+    if (!frame || !onScale) return;
+    const spread = (touches: TouchList) => {
+      const one = touches[0];
+      const two = touches[1];
+      if (touches.length !== 2 || !one || !two) return null;
+      return {
+        apart: Math.hypot(one.clientX - two.clientX, one.clientY - two.clientY),
+        x: (one.clientX + two.clientX) / 2,
+        y: (one.clientY + two.clientY) / 2,
+      };
+    };
+    const onStart = (event: TouchEvent) => {
+      const fingers = spread(event.touches);
+      pinch.current = fingers && fingers.apart > 0 ? { apart: fingers.apart, scale } : null;
+    };
+    const onMove = (event: TouchEvent) => {
+      const from = pinch.current;
+      const fingers = spread(event.touches);
+      if (!from || !fingers) return;
+      event.preventDefault();
+      const to = (from.scale * fingers.apart) / from.apart;
+      zoomAt(Math.min(MOST, Math.max(1, to)), fingers.x, fingers.y);
+    };
+    const onEnd = (event: TouchEvent) => {
+      if (event.touches.length >= 2) return;
+      // Let go a hair larger than it fits, it would look as it fits and not swipe.
+      if (pinch.current && scale > 1 && scale < 1.1) onScale(1);
+      pinch.current = null;
+    };
+    const still = (event: Event) => {
+      event.preventDefault();
+    };
+    frame.addEventListener('touchstart', onStart, { passive: true });
+    frame.addEventListener('touchmove', onMove, { passive: false });
+    frame.addEventListener('touchend', onEnd);
+    frame.addEventListener('touchcancel', onEnd);
+    // Safari's own name for a pinch.
+    frame.addEventListener('gesturestart', still);
+    return () => {
+      frame.removeEventListener('touchstart', onStart);
+      frame.removeEventListener('touchmove', onMove);
+      frame.removeEventListener('touchend', onEnd);
+      frame.removeEventListener('touchcancel', onEnd);
+      frame.removeEventListener('gesturestart', still);
+    };
+  });
+
   const tall = `calc((100cqh - ${String(UNDER)}px) * ${String(shape ?? 1)})`;
+  const fits = alone
+    ? `min(calc(100cqw - 1.5rem), ${tall})`
+    : `min(calc((100cqw - ${String(beside + 2)}rem) / ${String(beside)}), ${tall})`;
   const style: CSSProperties | undefined =
     shape === undefined
       ? undefined
       : {
-          width: alone
-            ? `min(calc(100cqw - 1.5rem), ${tall})`
-            : `min(calc((100cqw - ${String(beside + 2)}rem) / ${String(beside)}), ${tall})`,
+          width: scale > 1 ? `calc(${fits} * ${String(scale)})` : fits,
           aspectRatio: String(shape),
         };
+  const image = (
+    // biome-ignore lint/a11y/useKeyWithClickEvents: a tap on the picture is the quick way; the Zoom button under it is the named one.
+    <img
+      ref={picture}
+      src={shot.url}
+      alt={shot.label}
+      draggable={false}
+      onLoad={(event) => {
+        const { naturalWidth, naturalHeight } = event.currentTarget;
+        if (naturalWidth > 0 && naturalHeight > 0) onShape(naturalWidth / naturalHeight);
+      }}
+      onClick={
+        onScale
+          ? (event) => {
+              if (scale > 1) onScale(1);
+              else zoomAt(ZOOM, event.clientX, event.clientY);
+            }
+          : undefined
+      }
+      style={style}
+      className={`h-auto select-none rounded-[8px] shadow-[0_18px_48px_rgba(0,0,0,.5)] ${
+        shape === undefined ? 'w-px opacity-0' : ''
+      } ${alone ? 'm-auto max-w-none flex-none' : ''} ${
+        onScale ? (scale > 1 ? 'cursor-zoom-out' : 'cursor-zoom-in') : ''
+      }`}
+    />
+  );
   return (
     <figure
-      className={`m-0 flex flex-none snap-center flex-col items-center gap-2 ${alone ? 'w-full' : ''}`}
+      className={`m-0 flex flex-none snap-center flex-col items-center gap-2 ${
+        alone ? 'h-full w-full' : ''
+      }`}
     >
       {/*
         Which it is, above it, where the eye starts. One at a time, a screen's pictures are named
@@ -226,19 +378,21 @@ function Picture({
           {shot.caption}
         </figcaption>
       ) : null}
-      <img
-        src={shot.url}
-        alt={shot.label}
-        draggable={false}
-        onLoad={(event) => {
-          const { naturalWidth, naturalHeight } = event.currentTarget;
-          if (naturalWidth > 0 && naturalHeight > 0) onShape(naturalWidth / naturalHeight);
-        }}
-        style={style}
-        className={`h-auto select-none rounded-[8px] shadow-[0_18px_48px_rgba(0,0,0,.5)] ${
-          shape === undefined ? 'w-px opacity-0' : ''
-        }`}
-      />
+      {alone ? (
+        // Its box is the whole page: as it fits, the picture stands in its middle; larger, the
+        // box scrolls, and a swipe that reaches its edge does not go on to the next screen.
+        <div
+          ref={box}
+          data-zoomed={scale > 1 ? '' : undefined}
+          className={`relative flex h-full w-full [touch-action:pan-x_pan-y] ${
+            scale > 1 ? 'overflow-auto overscroll-contain [color-scheme:dark]' : 'overflow-hidden'
+          }`}
+        >
+          {image}
+        </div>
+      ) : (
+        image
+      )}
     </figure>
   );
 }
@@ -254,6 +408,8 @@ function Page({
   alone,
   shapes,
   onShape,
+  zoom,
+  onZoom,
   onClose,
 }: {
   screen: ShotScreen;
@@ -267,15 +423,22 @@ function Page({
   alone: boolean;
   shapes: Readonly<Record<string, number>>;
   onShape: (url: string, shape: number) => void;
+  /** The picture that is larger than it fits, if one is. */
+  zoom: Zoomed | null;
+  onZoom: (url: string, scale: number) => void;
   onClose: () => void;
 }) {
   const row = useRef<HTMLDivElement | null>(null);
   const mine = Math.min(side, screen.shots.length - 1);
-  const across = usePages(row, mine, screen.shots.length, false, alone, onSide);
+  // A picture on its own, whether its screen has one or shows one at a time, has the page.
+  const one = alone || screen.shots.length === 1;
+  const across = usePages(row, mine, screen.shots.length, false, one, onSide);
   const { jump, kept } = across;
   useLayoutEffect(() => {
     if (kept.current !== mine) jump(mine);
   }, [mine, jump, kept]);
+  const showing = screen.shots[across.at];
+  const larger = showing !== undefined && zoom?.url === showing.url && zoom.scale > 1;
 
   return (
     <section aria-label={screen.name} className="flex h-full snap-start snap-always flex-col">
@@ -292,7 +455,7 @@ function Page({
           if (!event.target.closest('img, figcaption')) onClose();
         }}
         className={`flex min-h-0 flex-1 items-center [scrollbar-width:none] ${
-          alone
+          one
             ? 'snap-x snap-mandatory overflow-x-auto overscroll-x-contain'
             : 'justify-center gap-4 overflow-x-hidden px-4'
         }`}
@@ -302,58 +465,98 @@ function Page({
             key={shot.url}
             shot={shot}
             beside={screen.shots.length}
-            alone={alone}
+            alone={one}
             shape={shapes[shot.url]}
             onShape={(shape) => {
               onShape(shot.url, shape);
             }}
+            scale={zoom?.url === shot.url ? zoom.scale : 1}
+            onScale={
+              one
+                ? (scale) => {
+                    onZoom(shot.url, scale);
+                  }
+                : undefined
+            }
           />
         ))}
       </div>
-      {alone ? (
-        // One picture shows at a time: which, and a press for the other. The one showing is
-        // filled and ticked: of two, filled or not alone is easy to take the wrong way round.
-        <fieldset className="m-0 flex justify-center gap-2 border-0 px-3 pt-2 pb-3">
-          <legend className="sr-only">Which picture of this screen</legend>
-          {screen.shots.map((shot, index) => (
-            <button
-              key={shot.url}
-              type="button"
-              aria-pressed={across.at === index}
-              onClick={() => {
-                across.go(index);
-              }}
-              className={`flex min-h-12 min-w-28 max-w-[45cqw] items-center justify-center gap-1.5 rounded-full border px-5 font-semibold text-[0.9375rem] ${
-                across.at === index
-                  ? 'border-white bg-white text-[#0A1D36]'
-                  : 'border-white/50 bg-transparent text-white'
-              }`}
-            >
-              {across.at === index ? (
-                <Check className="h-4 w-4 flex-none" aria-hidden="true" />
-              ) : null}
-              <span className="truncate">{shot.caption}</span>
-            </button>
-          ))}
-        </fieldset>
+      {one ? (
+        <div className="flex items-center justify-center gap-4 px-3 pt-2 pb-3">
+          {screen.shots.length > 1 ? (
+            // One picture shows at a time: which, and a press for the other. The one showing is
+            // filled and ticked: of two, filled or not alone is easy to take the wrong way round.
+            <fieldset className="m-0 flex min-w-0 gap-2 border-0 p-0">
+              <legend className="sr-only">Which picture of this screen</legend>
+              {screen.shots.map((shot, index) => (
+                <button
+                  key={shot.url}
+                  type="button"
+                  aria-pressed={across.at === index}
+                  onClick={() => {
+                    across.go(index);
+                  }}
+                  className={`flex min-h-12 min-w-28 max-w-[36cqw] items-center justify-center gap-1.5 rounded-full border px-5 font-semibold text-[0.9375rem] ${
+                    across.at === index
+                      ? 'border-white bg-white text-[#0A1D36]'
+                      : 'border-white/50 bg-transparent text-white'
+                  }`}
+                >
+                  {across.at === index ? (
+                    <Check className="h-4 w-4 flex-none" aria-hidden="true" />
+                  ) : null}
+                  <span className="truncate">{shot.caption}</span>
+                </button>
+              ))}
+            </fieldset>
+          ) : null}
+          {/* The named way to make the picture larger, for whoever does not tap it or pinch. */}
+          <button
+            type="button"
+            aria-label={larger ? 'Zoom out' : 'Zoom in'}
+            title={larger ? 'Zoom out' : 'Zoom in'}
+            onClick={() => {
+              if (showing) onZoom(showing.url, larger ? 1 : ZOOM);
+            }}
+            className={`grid h-12 w-12 flex-none place-items-center rounded-full border transition-colors ${
+              larger
+                ? 'border-white bg-white text-[#0A1D36]'
+                : 'border-white/50 bg-transparent text-white hover:bg-white/15'
+            }`}
+          >
+            {larger ? (
+              <ZoomOut className="h-5 w-5" aria-hidden="true" />
+            ) : (
+              <ZoomIn className="h-5 w-5" aria-hidden="true" />
+            )}
+          </button>
+        </div>
       ) : null}
     </section>
   );
 }
 
 /**
- * How to get to what is not showing, in a line at the foot: a swipe and a wheel are not seen
- * until somebody says they are there.
+ * How to get to what is not showing, in a line at the foot: a swipe, a wheel and a tap to zoom
+ * are not seen until somebody says they are there.
  */
-function hint(phone: boolean, pair: boolean, several: boolean): string {
+function hint(phone: boolean, pair: boolean, several: boolean, zoom: 'no' | 'can' | 'in'): string {
   if (phone) {
+    if (zoom === 'in') return 'Drag to move around the picture. Tap it to zoom out';
     const ways = [
       ...(pair ? ['sideways for before and after'] : []),
       ...(several ? ['up or down for the other screens'] : []),
     ];
-    return ways.length > 0 ? `Swipe ${ways.join(', ')}` : '';
+    return [
+      ...(zoom === 'can' ? ['Tap or pinch the picture to zoom.'] : []),
+      ...(ways.length > 0 ? [`Swipe ${ways.join(', ')}`] : []),
+    ].join(' ');
+  }
+  if (zoom === 'in') {
+    return 'Click the picture to zoom out · Scroll, or the arrow keys, to move around it';
   }
   return [
+    ...(zoom === 'can' ? ['Click the picture to zoom'] : []),
     ...(pair ? ['Left and right arrow keys for before and after'] : []),
     ...(several ? ['Scroll, or the up and down arrow keys, for the other screens'] : []),
   ].join(' · ');
@@ -374,7 +577,11 @@ export function ScreensViewer({
 }) {
   const dialog = useRef<HTMLDivElement | null>(null);
   const track = useRef<HTMLDivElement | null>(null);
-  const pages = usePages(track, open.screen, screens.length, true);
+  // A picture made larger is small again once another screen or another picture shows.
+  const [zoom, setZoom] = useState<Zoomed | null>(null);
+  const pages = usePages(track, open.screen, screens.length, true, undefined, () => {
+    setZoom(null);
+  });
   const { at } = pages;
   const [room, setRoom] = useState<Room | null>(null);
   const [side, setSide] = useState(open.shot);
@@ -404,6 +611,15 @@ export function ScreensViewer({
       const box = track.current;
       if (!box) return;
       const now = pages.kept.current;
+      // A picture made larger is what the arrow keys move.
+      const larger = box.querySelector<HTMLElement>('[data-zoomed]');
+      if (larger && event.key.startsWith('Arrow')) {
+        event.preventDefault();
+        const by = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -80 : 80;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') larger.scrollLeft += by;
+        else larger.scrollTop += by;
+        return;
+      }
       if (event.key === 'ArrowUp' || event.key === 'PageUp') {
         event.preventDefault();
         pages.go(now - 1);
@@ -440,6 +656,8 @@ export function ScreensViewer({
       const size = Math.abs(event.deltaY);
       // Sideways is a screen's own row; with Control it is the browser's zoom.
       if (event.ctrlKey || size <= Math.abs(event.deltaX)) return;
+      // Over a picture made larger, the wheel moves the picture.
+      if (event.target instanceof Element && event.target.closest('[data-zoomed]')) return;
       event.preventDefault();
       const now = Date.now();
       const was = wheel.current;
@@ -465,9 +683,16 @@ export function ScreensViewer({
   );
   const here = screens[at];
   const phone = room !== null && room.wide < PHONE;
-  const said = hint(phone, apart[at] === true, several);
+  // A picture on its own can be made larger: where a screen has one, or shows one at a time.
+  const alone = screens.map((screen, index) => apart[index] === true || screen.shots.length === 1);
+  const said = hint(
+    phone,
+    apart[at] === true,
+    several,
+    alone[at] !== true ? 'no' : zoom !== null && zoom.scale > 1 ? 'in' : 'can',
+  );
   // The line keeps its room on every screen: one that came and went would move the pictures.
-  const hinted = several || apart.some(Boolean);
+  const hinted = several || alone.some(Boolean);
   // Under the screen's name: where it is among the screens, and the change they are of.
   const under = [
     ...(several ? [`Screen ${String(at + 1)} of ${String(screens.length)}`] : []),
@@ -546,11 +771,18 @@ export function ScreensViewer({
             key={screen.shots[0]?.url}
             screen={screen}
             side={side}
-            onSide={setSide}
+            onSide={(to) => {
+              setSide(to);
+              setZoom(null);
+            }}
             alone={apart[index] === true}
             shapes={shapes}
             onShape={(url, shape) => {
               setShapes((known) => (known[url] === shape ? known : { ...known, [url]: shape }));
+            }}
+            zoom={zoom}
+            onZoom={(url, scale) => {
+              setZoom(scale > 1 ? { url, scale } : null);
             }}
             onClose={onClose}
           />

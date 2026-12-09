@@ -1,0 +1,452 @@
+import { useState } from 'react';
+
+/**
+ * Members › Onboarding: every way into the club, screen by screen (the owner,
+ * 2026-12-08: "Let's put a page on admin for the full onboarding flow for the
+ * different paths"). Written by hand from the app's code, so it says what a
+ * person sees: each screen's title, its buttons, what it sends and where it
+ * leads. A step marked "On tests" is not on the live app yet.
+ */
+
+interface Step {
+  /** The screen's title, as the person sees it. */
+  screen: string;
+  /** What it says or asks, in short. */
+  says?: string;
+  /** Its buttons, word for word. */
+  buttons?: readonly string[];
+  /** What goes out, and to whom. */
+  sends?: string;
+  /** Where it leads. */
+  next?: string;
+  /** On the tests app, not live yet. */
+  tests?: boolean;
+  /** A picture of it, from the change log (pushed to tests). */
+  shot?: string;
+}
+
+interface Path {
+  key: string;
+  title: string;
+  who: string;
+  steps: readonly Step[];
+}
+
+const QUESTIONS = 'The questions, then Home (see "After the account is made")';
+
+const JOINING: readonly Path[] = [
+  {
+    key: 'door',
+    title: 'The first screen',
+    who: 'Anybody opening the club signed out. A device that has signed in before opens on Welcome back instead.',
+    steps: [
+      {
+        screen: 'The SCI Club',
+        says: 'Meet peers, mentors, and find SCI events.',
+        buttons: ['Log in to your account', 'Request an invite'],
+        next: 'With an invite, event code or open joining, the buttons are Join the club and I already have an account, with "No invite yet? Request an invite" under them.',
+      },
+    ],
+  },
+  {
+    key: 'invite-email',
+    title: 'Joining from an emailed invite, at the invited address',
+    who: 'Someone who tapped the link in their invite email.',
+    steps: [
+      {
+        screen: 'The SCI Club',
+        says: '"<Name>, you have an invite from <inviter>."',
+        buttons: ['Join the club', 'I already have an account'],
+      },
+      {
+        screen: 'Join the club',
+        says: '"You got an invite from <inviter>." The invited address is filled in.',
+        buttons: ['Text me a code', 'Continue', 'More ways to join', 'Already a member? Sign in'],
+        next: 'Continue with the invited address makes the account at once, already confirmed. Nothing is emailed.',
+      },
+      { screen: 'Before you join', next: QUESTIONS },
+    ],
+  },
+  {
+    key: 'invite-other',
+    title: 'Joining by an invite link or event code, with another email',
+    who: 'An emailed invite used with a different address, or an event code (?from=) that lets people in.',
+    steps: [
+      {
+        screen: 'Join the club',
+        says: 'Any address typed. A near-miss of the invited one asks "Did you mean …?" with Use this.',
+        buttons: ['Continue'],
+        sends:
+          'The account is made, but the address is not confirmed yet. An email goes to it at once: Tap to confirm, and This was not me.',
+        tests: true,
+        shot: '2026-12-08-join-email-link-the-email.jpg',
+      },
+      { screen: 'Before you join', next: QUESTIONS },
+      {
+        screen: 'Confirm your email',
+        says: '"We emailed a link to <address>. Tap its confirm button, on any device… This screen moves on once you confirm."',
+        buttons: ['Resend email', 'Change email'],
+        next: 'Moves on by itself once the link is confirmed, then Home. Leaving it unconfirmed, Me shows a Confirm your email card.',
+        tests: true,
+        shot: '2026-12-08-join-email-link-last-screen.jpg',
+      },
+      {
+        screen: 'Change email',
+        says: '"Wrong address? Type the right one. We email a new link, and the old one stops working."',
+        buttons: ['Email me a link', 'Keep <address>'],
+        tests: true,
+        shot: '2026-12-08-join-email-link-change.jpg',
+      },
+      {
+        screen: 'Tap to confirm, in the email',
+        says: 'Opens a page that asks once more, so a mail service opening links cannot confirm it.',
+        buttons: ['Confirm my email'],
+        next: '"Your email is confirmed. Go back to the app: it moves on by itself."',
+        tests: true,
+        shot: '2026-12-08-join-email-link-confirm-page.jpg',
+      },
+      {
+        screen: 'This was not me, in the email',
+        says: 'For whoever really owns the address.',
+        buttons: ['This was not me'],
+        next: '"We will not use this address." The link stops, no more emails go there, a line goes to Health › Crashes & errors, and the joiner must type another address.',
+        tests: true,
+        shot: '2026-12-08-join-email-not-me-joiner.jpg',
+      },
+    ],
+  },
+  {
+    key: 'email-plain',
+    title: 'Joining by email with no link or code',
+    who: 'Someone typing an address that is on the invite list, or anyone while joining is open.',
+    steps: [
+      {
+        screen: 'Join the club',
+        buttons: ['Continue'],
+        sends: 'A "Tap to confirm" email to the address, before the account exists.',
+      },
+      {
+        screen: 'Confirm your email',
+        says: '"Tap its button, on any device, to finish joining."',
+        buttons: ['Resend email', 'Change email'],
+        next: 'Moves on by itself once tapped, to Before you join and the questions.',
+      },
+      {
+        screen: "This email isn't on the list",
+        says: 'For an address with no invite.',
+        next: 'See "Not invited".',
+      },
+    ],
+  },
+  {
+    key: 'phone',
+    title: 'Joining by number',
+    who: 'A texted invite (/join?text=), a number on the invite list, or an event code that lets people in.',
+    steps: [
+      {
+        screen: 'Join the club',
+        buttons: ['Text me a code', 'Join with this number (texted invite)'],
+        sends:
+          'A texted invite goes straight in. Otherwise a 6-digit code by text, if the number is let in; if not, nothing is sent.',
+      },
+      {
+        screen: 'Check your texts',
+        buttons: ['Text it again', 'Use a different number'],
+      },
+      {
+        screen: 'How should we tell you about new messages?',
+        says: 'Texts, an email, or both. With an email typed the button is Send the link, which emails Tap to confirm and This was not me.',
+      },
+      { screen: 'Before you join', next: `${QUESTIONS}. No phone question: they gave one.` },
+    ],
+  },
+  {
+    key: 'google-apple',
+    title: 'Joining with Google or Apple',
+    who: 'Under More ways to join. Always makes an account; the invite is checked after.',
+    steps: [
+      {
+        screen: 'Continue with Google / Continue with Apple',
+        says: 'On the iPhone Home Screen web app, Google finishes in the browser. The store app uses its own sheets.',
+      },
+      {
+        screen: 'Checking your invitation',
+        next: 'Invited: Before you join and the questions. Not: see "Not invited".',
+      },
+    ],
+  },
+  {
+    key: 'blocked',
+    title: 'Not invited',
+    who: 'An email or number with no invite, or a Google or Apple account whose address has none.',
+    steps: [
+      {
+        screen: "This email isn't on the list / This number isn't on the list",
+        says: '"You tried <address>." Nothing is sent.',
+        buttons: ['Request an invite', 'Try another email', 'Sign out (Google or Apple)'],
+      },
+      {
+        screen: 'Did you receive an invite under a different email address?',
+        says: 'Google or Apple only. A code is emailed only if that address was invited; the screen says the same either way.',
+        buttons: ['Send a code', 'Send a new code', 'Use a different address'],
+        next: 'The right code moves the invite to this account, then Before you join.',
+      },
+    ],
+  },
+  {
+    key: 'questions',
+    title: 'After the account is made',
+    who: 'Everyone who joins. Progress is saved at each step, and the app comes back to it.',
+    steps: [
+      { screen: 'Before you join', says: 'The terms.', buttons: ['Continue'] },
+      { screen: 'What is your name?', says: 'Required.' },
+      { screen: 'Pick a username', says: 'Required; suggestions offered.' },
+      {
+        screen: 'When is your birthday?',
+        says: 'Required, 18 or older. Moves on by itself once the year is typed.',
+        buttons: ['Finish later — enter the club'],
+      },
+      {
+        screen: 'Your spinal cord (optional)',
+        buttons: ['Rather not say', 'Finish later — enter the club'],
+      },
+      {
+        screen: 'Where do you live?',
+        buttons: ['Rather not say', 'Finish later — enter the club'],
+      },
+      {
+        screen: 'What is your phone number?',
+        says: 'Optional. Not asked of those who joined by number.',
+        buttons: ['Skip for now'],
+      },
+      { screen: 'Add a photo?', buttons: ['Enter the club', 'Skip for now'] },
+      {
+        screen: 'Confirm your email',
+        says: 'Only for an address not confirmed yet (see the second path).',
+        tests: true,
+      },
+      {
+        screen: 'Home',
+        says: 'Every tab shows its tips the first time. A shared link (an event, a post) opens there instead of Home.',
+        tests: true,
+      },
+    ],
+  },
+];
+
+const SIGNING_IN: readonly Path[] = [
+  {
+    key: 'signin-phone',
+    title: 'Welcome back, by number',
+    who: 'A member signing in with the number on their account.',
+    steps: [
+      {
+        screen: 'Welcome back',
+        says: '"Sign in with a link to your email, a code to your number, or the way you joined."',
+        buttons: ['Text me a code', 'Email me a link', 'More ways to sign in'],
+        next: 'Asks first whether an account has the number.',
+        tests: true,
+      },
+      { screen: 'Check your texts', buttons: ['Text it again', 'Use a different number'] },
+      {
+        screen: 'A number only on a profile',
+        says: "Given on a profile before codes, never confirmed. Texted a code all the same; typing it makes it the account's number, signs in, and emails the account to say so.",
+      },
+    ],
+  },
+  {
+    key: 'signin-email',
+    title: 'Welcome back, by email',
+    who: 'A member signing in with their email.',
+    steps: [
+      {
+        screen: 'Welcome back',
+        buttons: ['Email me a link'],
+        sends:
+          '"Tap to sign in", from hello@thesciclub.com. Lasts an hour, works once. It also shows a code, for older apps.',
+        tests: true,
+      },
+      {
+        screen: 'Check your email',
+        says: '"Open it on this device to sign in."',
+        buttons: ['Resend email', 'Change email'],
+        next: 'On an iPhone with the store app, the link opens the app signed in. Anywhere else it opens the browser signed in.',
+        tests: true,
+      },
+    ],
+  },
+  {
+    key: 'signin-more',
+    title: 'Welcome back, more ways',
+    who: 'Under More ways to sign in.',
+    steps: [
+      {
+        screen: 'More ways to sign in',
+        buttons: [
+          'Sign in with a password',
+          'Sign in with a passkey (once one is on the device)',
+          'Sign in with Google',
+          'Sign in with Apple',
+        ],
+      },
+      {
+        screen: 'Forgot your password?',
+        buttons: ['Send the link', 'Back to sign in'],
+      },
+      {
+        screen: 'Sign in faster next time?',
+        says: 'Only after a password sign-in, with no passkey yet. Not now waits 30 days. Never while joining.',
+        buttons: ['Set up a passkey', 'Not now'],
+      },
+    ],
+  },
+  {
+    key: 'no-account',
+    title: 'No account',
+    who: 'Welcome back with a number or email no account has. Nothing is sent, and it counts in Health › Crashes & errors.',
+    steps: [
+      {
+        screen: 'No account with this number / No account with this email',
+        says: '"We couldn\'t find an account with <it>, so no code was sent. Check it for a typo." Then how else they may have joined.',
+        buttons: ['Try a different account', 'Request an invite'],
+        tests: true,
+        shot: '2026-12-08-check-account-first-number.jpg',
+      },
+    ],
+  },
+  {
+    key: 'request',
+    title: 'Request an invite',
+    who: 'From the first screen, Welcome back, Not invited or No account (the number or email comes along).',
+    steps: [
+      {
+        screen: 'Request an invite',
+        says: 'Name, a number or an email (either is enough), and how they heard about the club.',
+        buttons: ['Send request'],
+        tests: true,
+        shot: '2026-12-08-request-invite-either-after.jpg',
+      },
+      {
+        screen: 'Request sent',
+        buttons: ['Done'],
+        next: 'Shows under Members › Invites for an administrator to answer.',
+      },
+      {
+        screen: "You're already in",
+        says: "A member's email or number gets a sign-in code instead, and no request goes.",
+        tests: true,
+      },
+    ],
+  },
+];
+
+function Heading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="mt-6 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em] first:mt-3">
+      {children}
+    </h2>
+  );
+}
+
+function OnTests() {
+  return (
+    <span className="ml-2 inline-block rounded-full bg-gold/25 px-2 py-px align-middle font-bold text-[0.6875rem] text-gold-ink">
+      On tests
+    </span>
+  );
+}
+
+function StepRow({ step, n }: { step: Step; n: number }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <li className="flex gap-3 border-line border-b px-3 py-2.5 text-[0.8125rem] leading-[1.45] last:border-b-0">
+      <span className="w-5 flex-none pt-px text-right font-extrabold font-head text-grey">{n}</span>
+      <span className="min-w-0 flex-1">
+        <span className="font-bold text-ink">{step.screen}</span>
+        {step.tests ? <OnTests /> : null}
+        {step.says ? <span className="block text-ink2">{step.says}</span> : null}
+        {step.buttons ? (
+          <span className="mt-1 flex flex-wrap gap-1.5">
+            {step.buttons.map((label) => (
+              <span
+                key={label}
+                className="rounded-[8px] border border-line bg-canvas px-2 py-0.5 font-bold text-[0.75rem] text-emphasis"
+              >
+                {label}
+              </span>
+            ))}
+          </span>
+        ) : null}
+        {step.sends ? (
+          <span className="mt-1 block text-ink2">
+            <span className="font-bold">Sends: </span>
+            {step.sends}
+          </span>
+        ) : null}
+        {step.next ? (
+          <span className="mt-1 block text-grey">
+            <span className="font-bold">Then: </span>
+            {step.next}
+          </span>
+        ) : null}
+        {step.shot ? (
+          <>
+            <button
+              type="button"
+              aria-expanded={open}
+              onClick={() => {
+                setOpen(!open);
+              }}
+              className="mt-1 min-h-[32px] font-bold text-[0.75rem] text-emphasis underline"
+            >
+              {open ? 'Hide the screen' : 'See the screen'}
+            </button>
+            {open ? (
+              <img
+                src={`/on-tests/shots/${step.shot}`}
+                alt={step.screen}
+                loading="lazy"
+                className="mt-1 block w-full max-w-[260px] rounded-[10px] border border-line"
+              />
+            ) : null}
+          </>
+        ) : null}
+      </span>
+    </li>
+  );
+}
+
+function PathCard({ path }: { path: Path }) {
+  return (
+    <section aria-labelledby={`flow-${path.key}`} className="mt-3">
+      <h3 id={`flow-${path.key}`} className="font-bold font-head text-[0.9375rem] text-ink">
+        {path.title}
+      </h3>
+      <p className="mt-0.5 mb-1.5 text-[0.75rem] text-grey leading-[1.45]">{path.who}</p>
+      <ol className="overflow-hidden rounded-[14px] border border-line bg-paper">
+        {path.steps.map((step, index) => (
+          <StepRow key={`${step.screen}-${String(index)}`} step={step} n={index + 1} />
+        ))}
+      </ol>
+    </section>
+  );
+}
+
+export function OnboardingFlowSection() {
+  return (
+    <div className="pt-3 pb-8">
+      <p className="text-[0.8125rem] text-ink2 leading-[1.5]">
+        Every way into the club, screen by screen: what each screen says, its buttons, what it sends
+        and where it leads. Steps marked <OnTests /> are on the tests app and not live yet.
+      </p>
+      <Heading>Joining</Heading>
+      {JOINING.map((path) => (
+        <PathCard key={path.key} path={path} />
+      ))}
+      <Heading>Signing in</Heading>
+      {SIGNING_IN.map((path) => (
+        <PathCard key={path.key} path={path} />
+      ))}
+    </div>
+  );
+}
