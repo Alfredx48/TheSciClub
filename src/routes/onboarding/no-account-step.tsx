@@ -24,13 +24,14 @@ export function NoAccountStep({
     <div>
       <Question>No account with this {what}</Question>
       <Sub>
-        No account signs in with <b className="text-emphasis">{shown}</b>, so nothing was sent.
+        We couldn't find an account with <b className="text-emphasis">{shown}</b>, so no{' '}
+        {kind === 'phone' ? 'code' : 'link'} was sent. Check it for a typo.
       </Sub>
       <Sub>
         {kind === 'phone'
           ? 'Joined with email, Google or Apple? Sign in that way, then add your number on Me → Account.'
           : 'Joined with your number, Google or Apple? Sign in that way.'}{' '}
-        New to the club? Ask for an invite.
+        Got an invite? Open its link to join. New to the club? Request an invite.
       </Sub>
       <div className="mt-6">
         <PrimaryButton type="button" onClick={onTryAnother}>

@@ -1774,7 +1774,7 @@ describe('signing in with email', () => {
     expect(
       await screen.findByRole('heading', { name: 'No account with this email' }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/so nothing was sent/)).toBeInTheDocument();
+    expect(screen.getByText(/so no link was sent/)).toBeInTheDocument();
     expect(screen.queryByText('Check your email')).toBeNull();
   });
 
