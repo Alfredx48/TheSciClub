@@ -54,6 +54,16 @@ const PLAIN: [RegExp, string][] = [
 
 /** One sentence anyone can read; the kind decides the words when the message is not known. */
 export function plainCrash(kind: string, message: string): string {
+  // What the database said behind a sentence the member saw (app-errors.ts, noteDatabase).
+  if (
+    kind === 'database' &&
+    /^(PGRST20[25]|42883|42P01|42703)\b|does not exist|schema cache/.test(message)
+  ) {
+    return 'The app asked the database for a table, column or function that is not there: this copy of the app and the database no longer match. The member was shown a pop-up to update the app or open the website (on the website, to reload).';
+  }
+  if (kind === 'database') {
+    return 'The database refused something in a way the app has no sentence for. The member saw “Something went wrong. Try again in a minute.”';
+  }
   for (const [pattern, sentence] of PLAIN) {
     if (pattern.test(message)) return sentence;
   }
