@@ -4,6 +4,7 @@ import {
   forgetDestination,
   heldDestination,
   holdDestination,
+  joinedDestination,
   signInDestination,
   signInDoor,
   signInDoorFor,
@@ -52,6 +53,24 @@ describe('a destination kept on this device', () => {
     expect(arrivalDestination('?next=%2Fevents%2Fe1')).toBe('/events/e1');
     forgetDestination();
     expect(arrivalDestination('?invite=abc')).toBe('/home');
+  });
+
+  // The owner, 2026-12-08: "Why am I sent to the me tab when I finish
+  // onboarding it should go to home".
+  it('keeps no tab of its own, so joining after signing out on Me ends on Home', () => {
+    holdDestination('/me');
+    holdDestination('/me?tab=account');
+    expect(heldDestination()).toBeNull();
+    expect(arrivalDestination('')).toBe('/home');
+    window.localStorage.setItem(
+      'sciclub.destination',
+      JSON.stringify({ to: '/me', at: Date.now() }),
+    );
+    expect(heldDestination()).toBeNull();
+    expect(joinedDestination('/me')).toBe('/home');
+    expect(joinedDestination('/events/')).toBe('/home');
+    expect(joinedDestination('/events/e1')).toBe('/events/e1');
+    expect(joinedDestination('/messages')).toBe('/messages');
   });
 
   it('keeps nothing unsafe, and forgets one a month old', () => {

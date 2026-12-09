@@ -52,10 +52,22 @@ function storage(): Storage | null {
   }
 }
 
-/** Keeps a destination other than Home, as signInDestination would allow it. */
+/**
+ * A tab's own page, opened signed out (Me after signing out, say): no shared
+ * link, so nothing to keep for later (the owner, 2026-12-08: "Why am I sent
+ * to the me tab when I finish onboarding it should go to home").
+ */
+const TAB_ROOTS = /^\/(home|peers|chat|events|me)\/?(?:[?#]|$)/;
+
+/** Where joining ends: Home, unless a shared link was being followed. */
+export function joinedDestination(destination: string): string {
+  return TAB_ROOTS.test(destination) ? '/home' : destination;
+}
+
+/** Keeps a destination other than a tab's own page, as signInDestination would allow it. */
 export function holdDestination(destination: string): void {
   const safe = signInDestination(`?${new URLSearchParams({ next: destination }).toString()}`);
-  if (safe === '/home') return;
+  if (safe === '/home' || TAB_ROOTS.test(safe)) return;
   storage()?.setItem(HELD_KEY, JSON.stringify({ to: safe, at: Date.now() }));
 }
 
@@ -68,7 +80,7 @@ export function heldDestination(now: number = Date.now()): string | null {
     if (typeof held.to !== 'string' || typeof held.at !== 'number') return null;
     if (now - held.at > HELD_DAYS * 86_400_000) return null;
     const safe = signInDestination(`?${new URLSearchParams({ next: held.to }).toString()}`);
-    return safe === '/home' ? null : safe;
+    return safe === '/home' || TAB_ROOTS.test(safe) ? null : safe;
   } catch {
     return null;
   }

@@ -84,6 +84,7 @@ import {
   arrivalDestination,
   forgetDestination,
   holdDestination,
+  joinedDestination,
   signInDestination,
 } from '@/lib/sign-in-destination';
 import { smsNumber } from '@/lib/sms-consent';
@@ -1185,7 +1186,8 @@ export default function OnboardingPage() {
     // Me → Settings has the switch.
     // No passkey offer either (the owner, 2026-11-14): it waits for a later
     // sign-in with a password. Me → Sign-in has it meanwhile.
-    void navigate(destination, { replace: true });
+    // Joining ends on Home, unless a shared link was being followed.
+    void navigate(joinedDestination(destination), { replace: true });
   }
 
   if (account.status === 'error') return <AccountProblem account={account} />;
@@ -1205,7 +1207,7 @@ export default function OnboardingPage() {
         <ProveEmailStep
           initial={proveAddress}
           onProved={() => {
-            void navigate(destination, { replace: true });
+            void navigate(joinedDestination(destination), { replace: true });
           }}
         />
       </main>
