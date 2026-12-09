@@ -23,6 +23,7 @@ import {
 } from './discussion';
 import { InviteLogSection } from './invite-log';
 import { LoadTests } from './load-tests';
+import { OnboardingFlowSection } from './onboarding-flow';
 import { ShareBoardSection } from './share-board';
 import { getSupabase } from './supabase';
 import { Crashes, Health, Releases, Sent } from './watch';
@@ -413,6 +414,7 @@ type View =
   | 'stats'
   | 'feedback'
   | 'invites'
+  | 'onboarding'
   | 'keys'
   | 'crashes'
   | 'bugs'
@@ -427,6 +429,7 @@ const VIEWS: readonly View[] = [
   'stats',
   'feedback',
   'invites',
+  'onboarding',
   'keys',
   'crashes',
   'bugs',
@@ -454,7 +457,7 @@ type Area = 'stats' | 'health' | 'members' | 'building';
 const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
   { value: 'stats', label: 'Stats', views: ['app-speed', 'stats'] },
   { value: 'health', label: 'Health', views: ['health', 'crashes', 'load', 'keys'] },
-  { value: 'members', label: 'Members', views: ['invites', 'feedback', 'sent'] },
+  { value: 'members', label: 'Members', views: ['invites', 'onboarding', 'feedback', 'sent'] },
   { value: 'building', label: 'Building', views: ['changes', 'releases', 'bugs', 'discussion'] },
 ];
 const areaOf = (view: View): Area =>
@@ -474,6 +477,8 @@ const PARTS: readonly { value: View; label: string }[] = [
   { value: 'keys', label: 'Keys & renewals' },
   // Every invite email, QR code and invite link (the owner, 2026-11-25).
   { value: 'invites', label: 'Invites' },
+  // Every way into the club, screen by screen (the owner, 2026-12-08).
+  { value: 'onboarding', label: 'Onboarding' },
   // Every post in the App Feedback room, triaged and answered here (the owner, 2026-12-03).
   { value: 'feedback', label: 'App feedback' },
   { value: 'sent', label: 'Sent' },
@@ -640,6 +645,8 @@ function Views({ name }: { name: string | null }) {
             <InviteResults />
             <InviteLogSection />
           </>
+        ) : view === 'onboarding' ? (
+          <OnboardingFlowSection />
         ) : view === 'keys' ? (
           <div className="pt-3">
             <SignInSection health={apple.health} renewals={renewals} onRenewed={onRenewed} />
