@@ -36,7 +36,8 @@ export default function AppSignInPage() {
   // The iPhone app's "Continue sign in using your browser" (browser-sign-in.ts):
   // any way of signing in here, and a way back to the app.
   const fromApp = params.get(FROM_PARAM) === FROM_APP;
-  const asked = fromApp ? 'Continue sign in using your browser' : 'Sign in with Google';
+  // Not the button's name: the app's own may be older than this page.
+  const asked = fromApp ? 'sign in through your browser' : 'tap Sign in with Google';
   const [phase, setPhase] = useState<Phase>('loading');
   const [email, setEmail] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -122,7 +123,7 @@ export default function AppSignInPage() {
   if (!PAIRING.test(pairing) || phase === 'refused') {
     return (
       <Message title="This sign-in cannot be used">
-        Go back to the SCI Club app and tap {asked} again.
+        Go back to the SCI Club app and {asked} again.
       </Message>
     );
   }

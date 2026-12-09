@@ -598,7 +598,7 @@ async function signInByPassword(email: string, password = 'correct horse') {
  * password wait (the owner, 2026-12-08). Left alone if it is already open.
  */
 async function openMoreWays() {
-  const more = screen.getByRole('button', { name: /More ways to (sign in|join)/ });
+  const more = screen.getByRole('button', { name: /(More|Other) ways to (sign in|join)/ });
   if (more.getAttribute('aria-expanded') !== 'true') await userEvent.click(more);
 }
 
@@ -2155,13 +2155,33 @@ describe('Google, Apple and passkeys', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
       await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
-      expect(
-        screen.getByText(
-          'Sign in with a link to your email, a code to your number, or the way you joined.',
-        ),
-      ).toBeInTheDocument();
+      // The browser first in the iPhone app (the owner, 2026-12-09).
+      expect(screen.getByText(/^Sign in through your browser/)).toBeInTheDocument();
       // Never the website's ways: no widget, no redirect.
       expect(calls.onToken).toBeNull();
+    });
+
+    // The owner, 2026-12-09: "have the [browser] option, and phone number below, but hide the
+    // other options behind other ways to login … change the text to something else, 'sign in
+    // via browser ( no password)'".
+    it('on an iPhone, Welcome back leads with the browser and keeps the email under Other ways', async () => {
+      onAnIphone(true);
+      renderJoin();
+      await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
+      expect(
+        screen.getByRole('button', { name: 'Sign in via browser (no password)' }),
+      ).toBeInTheDocument();
+      expect(screen.queryByLabelText('Email')).toBeNull();
+      expect(screen.queryByRole('button', { name: 'Email me a link' })).toBeNull();
+      await openMoreWays();
+      expect(screen.getByRole('button', { name: 'Sign in with a password' })).toBeInTheDocument();
+      await userEvent.click(screen.getByRole('button', { name: 'Sign in with email' }));
+      expect(screen.getByLabelText('Email')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
+      expect(
+        screen.getByText(/^Sign in through your browser.* a link to your email\.$/),
+      ).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: 'Other ways to sign in' })).toBeInTheDocument();
     });
 
     it('without Google’s iOS client, offers Apple alone and tells Google members what to do', async () => {
@@ -2170,12 +2190,9 @@ describe('Google, Apple and passkeys', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
       await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
-      expect(screen.queryByRole('button', { name: /Google|Other ways/ })).toBeNull();
-      expect(
-        screen.getByText(
-          'Sign in with a link to your email, a code to your number, or the way you joined.',
-        ),
-      ).toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: /Google/ })).toBeNull();
+      // The browser first in the iPhone app (the owner, 2026-12-09).
+      expect(screen.getByText(/^Sign in through your browser/)).toBeInTheDocument();
     });
 
     it('signs in with Apple’s sheet, then asks the club, and fills in the name Apple gave', async () => {
