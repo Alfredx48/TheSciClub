@@ -31,6 +31,15 @@ vi.mock('@/lib/grants', async (importOriginal) => ({
 }));
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
+    // The editor reads the one description the list leaves out.
+    from: () => ({
+      select: () => ({
+        eq: () => ({
+          maybeSingle: () =>
+            Promise.resolve({ data: { description: 'About the organization' }, error: null }),
+        }),
+      }),
+    }),
     rpc: (name: string, args: Record<string, unknown>) => {
       if (name === 'organization_requests_waiting') {
         return Promise.resolve({ data: db.requests, error: null });
@@ -80,7 +89,8 @@ const organization = (id = 'org'): Organization => ({
   name: `Organization ${id}`,
   shortCode: 'ORG',
   city: 'Test city',
-  description: 'About the organization',
+  // As the shared list has it.
+  description: '',
   tags: ['Support'],
   canInvite: true,
   logoPath: null,
@@ -152,7 +162,12 @@ describe('organization management', () => {
     await waitFor(() => {
       expect(db.rpc).toHaveBeenCalledWith(
         'save_organization',
-        expect.objectContaining({ organization: 'org', name: 'Renamed organization' }),
+        expect.objectContaining({
+          organization: 'org',
+          name: 'Renamed organization',
+          // Not the list's empty one, which would wipe it.
+          description: 'About the organization',
+        }),
       );
     });
   });

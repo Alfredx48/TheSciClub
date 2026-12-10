@@ -17,7 +17,8 @@ interface OrganizationRow {
   name: string;
   /** Null when its own site names no place (20261028310000). */
   city: string | null;
-  description: string;
+  /** Not in the list's read (lib/organization-descriptions.ts). */
+  description?: string | null;
   tags: string[] | null;
   can_invite: boolean;
   logo_path: string | null;
@@ -63,7 +64,7 @@ export function toOrganization(row: OrganizationRow): Organization {
     shortCode: row.short_code,
     name: row.name,
     city: row.city ?? '',
-    description: row.description,
+    description: row.description ?? '',
     tags: row.tags ?? [],
     canInvite: row.can_invite,
     logoPath: row.logo_path,
@@ -141,9 +142,13 @@ function forgetDirectory() {
 onForgetSharedReads(forgetDirectory);
 onCalendarChanged(forgetDirectory);
 
-/** 20261105100000: the same rows, its places read in one pass. */
+/**
+ * 20261105100000: the same rows, its places read in one pass. Without the
+ * descriptions, which the screens that show or search them read on their own
+ * (lib/organization-descriptions.ts).
+ */
 const DIRECTORY_VIEW =
-  'id, short_code, name, city, description, tags, can_invite, logo_path, state, category, summary, joins_need_approval, collects_rsvps, anonymous_reviews, organization_places';
+  'id, short_code, name, city, tags, can_invite, logo_path, state, category, summary, joins_need_approval, collects_rsvps, anonymous_reviews, organization_places';
 const DIRECTORY =
   'id, short_code, name, city, description, tags, can_invite, logo_path, state, category, summary, joins_need_approval, collects_rsvps, anonymous_reviews, organization_places(id, position, label, address, city, state, postal_code, note, url)';
 /** Before 20261103030000: no contact note or page for a place. */

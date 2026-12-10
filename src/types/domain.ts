@@ -671,6 +671,10 @@ export interface Organization {
   shortCode: string;
   name: string;
   city: string;
+  /**
+   * Empty in the shared list: a screen that shows or searches it asks for it
+   * (useWithDescriptions in lib/organization-descriptions.ts).
+   */
   description: string;
   tags: string[];
   /** Whether this organization can put numbers on the list. */
