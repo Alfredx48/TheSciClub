@@ -50,7 +50,8 @@ select id, timestamp,
        log_attributes['request.headers.user_agent'] as agent,
        log_attributes['request.cf.colo'] as colo
   from logs
- where source = 'edge_logs'${after ? `\n   and timestamp >= parseDateTime64BestEffort('${after.replace(/[^0-9T:.\-Z ]/g, '')}', 6)` : ''}
+ where source = 'edge_logs'
+   and coalesce(log_attributes['request.method'], '') != 'OPTIONS'${after ? `\n   and timestamp >= parseDateTime64BestEffort('${after.replace(/[^0-9T:.\-Z ]/g, '')}', 6)` : ''}
  order by timestamp, id
  limit ${PAGE}`;
 }
