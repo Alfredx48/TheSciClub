@@ -139,26 +139,22 @@ export async function newerVersion({
   }
 }
 
-export type StoreAnswer = { newer: string } | 'nothing newer' | 'unknown';
-
 /**
- * What the App Store has for this copy, for the pop-up when something breaks:
- * a newer version, put off or not; nothing newer, so updating cannot help; or
- * unknown, when it cannot be told.
+ * Whether the App Store has nothing newer than this copy, so that updating
+ * cannot help. False when it cannot be told.
  */
-export async function storeHas({
+export async function nothingNewerInStore({
   version = installedVersion,
   latest = storeVersion,
 }: {
   version?: () => Promise<string>;
   latest?: () => Promise<string | null>;
-} = {}): Promise<StoreAnswer> {
+} = {}): Promise<boolean> {
   try {
     const [mine, store] = await Promise.all([version(), latest()]);
-    if (store === null) return 'unknown';
-    return isOlder(mine, store) ? { newer: store } : 'nothing newer';
+    return store !== null && !isOlder(mine, store);
   } catch {
-    return 'unknown';
+    return false;
   }
 }
 
