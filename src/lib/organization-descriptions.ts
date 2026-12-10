@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
 import type { Failure } from '@/lib/describe-error';
 import { readPages } from '@/lib/read-pages';
-import { onForgetSharedReads } from '@/lib/shared-reads';
+import { onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import type { Organization } from '@/types/domain';
 
@@ -61,13 +61,14 @@ function subscribe(listener: () => void): () => void {
   };
 }
 
-/** At sign-out, and when this device saves an organization. */
+/** At sign-out, account change, pause, block, and when this device saves an organization. */
 export function forgetOrganizationDescriptions(): void {
   generation += 1;
   reading = false;
   keep(null);
 }
 onForgetSharedReads(forgetOrganizationDescriptions);
+onDirectoryChanged(forgetOrganizationDescriptions);
 
 /** A failed read keeps what there was, and the next screen to open asks again. */
 async function readAll(): Promise<void> {

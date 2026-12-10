@@ -428,6 +428,7 @@ export default function EventsPage() {
     return organizations.filter((organization) => hosting.has(organization.id));
   }, [organizations, inSegment]);
 
+  const reloadGoing = goingRead.reload;
   const { saved: rsvpSheetFor, sheet: rsvpSheet } = useRsvpSheet(memberId);
   const onRsvp = useCallback(
     (event: ClubEvent, next: RsvpStatus | null) => {
@@ -440,13 +441,14 @@ export default function EventsPage() {
         if (result.ok) {
           viewer.reload();
           reload?.();
+          reloadGoing?.();
           rsvpSheetFor(event, next, (again) => {
             onRsvp(event, again);
           });
         } else setWriteError(result.error ?? 'Could not save that.');
       });
     },
-    [memberId, viewer, reload, rsvpSheetFor],
+    [memberId, viewer, reload, reloadGoing, rsvpSheetFor],
   );
 
   // The RSVP choice lives in the URL (as the segment) but is one of the

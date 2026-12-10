@@ -24,8 +24,12 @@ vi.mock('@/lib/supabase', () => ({
 }));
 
 const { signOut } = await import('@/lib/account');
+await import('@/lib/organizations');
+await import('@/lib/organization-descriptions');
 
 const KEPT = 'thesciclub.signed-photos';
+const KEPT_ORGS = 'thesciclub.organizations';
+const KEPT_ORG_DESCS = 'club:organization-descriptions';
 
 beforeEach(() => {
   auth.error = null;
@@ -34,6 +38,8 @@ beforeEach(() => {
     KEPT,
     JSON.stringify({ 'seed/a.webp': { url: 'https://signed.test/a', until: Date.now() + 60_000 } }),
   );
+  localStorage.setItem(KEPT_ORGS, JSON.stringify({ at: Date.now(), organizations: [] }));
+  localStorage.setItem(KEPT_ORG_DESCS, JSON.stringify({ at: Date.now(), byId: {} }));
 });
 
 describe('signOut', () => {
@@ -42,9 +48,11 @@ describe('signOut', () => {
     expect(auth.options).toEqual({ scope: 'local' });
   });
 
-  it('forgets the photograph URLs kept for this member', async () => {
+  it('forgets the photograph URLs and device caches kept for this member', async () => {
     expect(await signOut()).toEqual({ ok: true });
     expect(localStorage.getItem(KEPT)).toBeNull();
+    expect(localStorage.getItem(KEPT_ORGS)).toBeNull();
+    expect(localStorage.getItem(KEPT_ORG_DESCS)).toBeNull();
   });
 
   it('keeps them while the member is, in fact, still signed in', async () => {

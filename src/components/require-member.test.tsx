@@ -181,6 +181,28 @@ describe('RequireMember', () => {
     expect(mounts).toBe(2);
     expect(forgotten.urls).toHaveBeenCalledTimes(1);
     expect(forgotten.reads).toHaveBeenCalledTimes(1);
+    expect(forgotten.reads).toHaveBeenLastCalledWith({ keepOwnRow: false });
+
+    account.current = { status: 'suspended', userId: 'u2', isAdmin: false, displayName: 'Other' };
+    rerender(tree());
+    expect(forgotten.urls).toHaveBeenCalledTimes(2);
+    expect(forgotten.reads).toHaveBeenCalledTimes(2);
+    expect(forgotten.reads).toHaveBeenLastCalledWith({ keepOwnRow: true });
+  });
+
+  it('forgets device-kept caches even when opened cold into paused or signed-out', () => {
+    account.current = { status: 'suspended', userId: 'u1', isAdmin: false, displayName: 'Dana' };
+    const { unmount } = renderGuarded();
+    expect(forgotten.urls).toHaveBeenCalledTimes(1);
+    expect(forgotten.reads).toHaveBeenCalledWith({ keepOwnRow: true });
+    unmount();
+
+    forgotten.urls.mockClear();
+    forgotten.reads.mockClear();
+    account.current = { status: 'signed-out', userId: null, isAdmin: false, displayName: null };
+    renderGuarded();
+    expect(forgotten.urls).toHaveBeenCalledTimes(1);
+    expect(forgotten.reads).toHaveBeenCalledWith({ keepOwnRow: false });
   });
 
   it('forgets what was signed and read when the member signs out', () => {
