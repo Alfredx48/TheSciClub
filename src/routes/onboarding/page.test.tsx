@@ -1051,9 +1051,12 @@ describe('joining by email', () => {
 
     expect(await screen.findByText('Confirm your email')).toBeInTheDocument();
     expect(
-      screen.getByText(/Tap its button, on any device, to finish joining/),
+      screen.getByText(
+        /Tap the button in it, on any device, to finish joining, or type its 6-digit code here/,
+      ),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('textbox')).toBeNull();
+    // The email's code as the link's backup (the owner, 2026-12-10).
+    expect(screen.getByLabelText('Code from the email')).toBeInTheDocument();
     expect(calls.order).toEqual(['signUp:dana@example.com']);
     expect(calls.signUpPassword?.length).toBeGreaterThanOrEqual(24);
     expect(calls.signUpOptions?.emailRedirectTo).toContain('/join?confirmed=1');
@@ -1635,18 +1638,18 @@ describe('signing in with email', () => {
 
   // The owner, 2026-12-08: "For e-mail it should be e-mail me a link. With
   // e-mails let's use links. It is easier than copying and pasting a code".
-  it('emails a link, with no account made, and nothing to type', async () => {
+  it('emails a link, with no account made, and its code as the backup', async () => {
     await openSignIn();
     expect(screen.queryByLabelText(/password/i)).toBeNull();
     expect(screen.queryByRole('button', { name: 'Forgot password?' })).toBeNull();
-    expect(screen.getByText('We email you a link to sign in with.')).toBeInTheDocument();
+    expect(screen.getByText('We email you a link and a code to sign in with.')).toBeInTheDocument();
     await fillDoor('Dana@Example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
     expect(await screen.findByText('Check your email')).toBeInTheDocument();
     expect(screen.getByText('dana@example.com').parentElement).toHaveTextContent(
-      'We emailed a link to dana@example.com, from hello@thesciclub.com. Open it on this device to sign in.',
+      'We emailed a link and a code to dana@example.com, from hello@thesciclub.com. Tap the button in it on this device to sign in, or type its 6-digit code here: you go on as soon as it is in.',
     );
-    expect(screen.queryByLabelText('Code from the email')).toBeNull();
+    expect(screen.getByLabelText('Code from the email')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Resend email in \d+s$/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Change email' })).toBeInTheDocument();
     expect(calls.order).toEqual(['signInWithOtp:dana@example.com']);
@@ -1654,6 +1657,20 @@ describe('signing in with email', () => {
       shouldCreateUser: false,
       emailRedirectTo: `${window.location.origin}/home`,
     });
+  });
+
+  // The owner, 2026-12-10: "If they have issues with the link then they can just enter the
+  // 6 digit code?"
+  it('signs in by the code in the email, typed when the link will not do', async () => {
+    await openSignIn();
+    await askForLink('dana@example.com');
+    await userEvent.type(screen.getByLabelText('Code from the email'), '482 913');
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(calls.order).toEqual([
+      'signInWithOtp:dana@example.com',
+      'verifyOtp:email:dana@example.com:482913',
+      'my_invite_status',
+    ]);
   });
 
   it('goes on by itself once the link is opened in this browser', async () => {
@@ -2196,33 +2213,22 @@ describe('Google, Apple and passkeys', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
       await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
-      // The browser first in the iPhone app (the owner, 2026-12-09).
-      expect(screen.getByText(/^Sign in through your browser/)).toBeInTheDocument();
+      // Welcome back as on the website (the owner, 2026-12-10).
+      expect(screen.getByText(/^Sign in with a link to your email/)).toBeInTheDocument();
       // Never the website's ways: no widget, no redirect.
       expect(calls.onToken).toBeNull();
     });
 
-    // The owner, 2026-12-09: "have the [browser] option, and phone number below, but hide the
-    // other options behind other ways to login … change the text to something else, 'sign in
-    // via browser ( no password)'".
-    it('on an iPhone, Welcome back leads with the browser and keeps the email under Other ways', async () => {
+    // The owner, 2026-12-10: "Can we have the iphone mimic web and just have the link that is
+    // sent to their e-mail open the iphone app?"
+    it('on an iPhone, Welcome back is the website’s, with no browser sign-in', async () => {
       onAnIphone(true);
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-      expect(
-        screen.getByRole('button', { name: 'Sign in via browser (no password)' }),
-      ).toBeInTheDocument();
-      expect(screen.queryByLabelText('Email')).toBeNull();
-      expect(screen.queryByRole('button', { name: 'Email me a link' })).toBeNull();
-      await openMoreWays();
-      expect(screen.getByRole('button', { name: 'Sign in with a password' })).toBeInTheDocument();
-      await userEvent.click(screen.getByRole('button', { name: 'Sign in with email' }));
+      expect(screen.queryByRole('button', { name: /via browser/ })).toBeNull();
       expect(screen.getByLabelText('Email')).toBeInTheDocument();
       expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
-      expect(
-        screen.getByText(/^Sign in through your browser.* a link to your email\.$/),
-      ).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Other ways to sign in' })).toBeInTheDocument();
+      expect(screen.getByText(/^Sign in with a link to your email/)).toBeInTheDocument();
     });
 
     it('without Google’s iOS client, offers Apple alone and tells Google members what to do', async () => {
@@ -2232,8 +2238,6 @@ describe('Google, Apple and passkeys', () => {
       await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Google/ })).toBeNull();
-      // The browser first in the iPhone app (the owner, 2026-12-09).
-      expect(screen.getByText(/^Sign in through your browser/)).toBeInTheDocument();
     });
 
     it('signs in with Apple’s sheet, then asks the club, and fills in the name Apple gave', async () => {

@@ -7,7 +7,7 @@ import { GoogleInBrowserButton } from '@/components/google-in-browser-button';
 import { OpeningIcon } from '@/components/opening-icon';
 import { PasswordReveal } from '@/components/password-reveal';
 import { appleSignInEnabled } from '@/lib/apple-sign-in';
-import { CONFIRMATION_FROM } from '@/lib/auth-email';
+import { CODE_LENGTH, CONFIRMATION_FROM } from '@/lib/auth-email';
 import type { BrowserSignIn } from '@/lib/browser-sign-in';
 import type { GoogleInBrowser } from '@/lib/google-in-browser';
 import { currentInstallPlatform } from '@/lib/install';
@@ -565,7 +565,7 @@ function SignInFields({
           </button>
         </>
       ) : (
-        <Fine>We email you a link to sign in with.</Fine>
+        <Fine>We email you a link and a code to sign in with.</Fine>
       )}
     </>
   );
@@ -745,9 +745,12 @@ export function ForgotStep({ data, set, sent }: FieldsProps & { sent: boolean })
 /**
  * Waiting for an emailed link (the owner, 2026-12-08: "With e-mails let's use
  * links ... verify e-mail by clicking link in e-mail. With a resend e-mail
- * button or change e-mail button"). Nothing to type: the link signs in, or
- * confirms, wherever it is opened, and this screen goes on by itself when it
- * is opened in this browser.
+ * button or change e-mail button"). The link signs in, or confirms, wherever
+ * it is opened, and this screen goes on by itself when it is opened in this
+ * browser. The same email carries a code, typed here when the link does not
+ * work (the owner, 2026-12-10: "Could we have a backup, click the link or
+ * enter this code ... If they have issues with the link then they can just
+ * enter the 6 digit code?"): opened in another app or on another device.
  */
 export function CheckEmailLinkStep({
   email,
@@ -757,6 +760,7 @@ export function CheckEmailLinkStep({
   busy,
   onResend,
   onChangeAddress,
+  onCode,
   from = CONFIRMATION_FROM,
   anyDevice = false,
 }: {
@@ -776,12 +780,15 @@ export function CheckEmailLinkStep({
   busy: boolean;
   onResend: () => void;
   onChangeAddress: () => void;
+  /** The email's code, typed whole: checked at once. */
+  onCode: (code: string) => void;
 }) {
+  const [code, setCode] = useState('');
   return (
     <>
       <Question>{title}</Question>
       <Sub>
-        We emailed a link to <b className="text-ink">{email}</b>
+        We emailed a link and a code to <b className="text-ink">{email}</b>
         {from ? (
           <>
             , from <b className="text-ink">{from}</b>
@@ -789,15 +796,32 @@ export function CheckEmailLinkStep({
         ) : null}
         .{' '}
         {anyDevice
-          ? `Tap its button, on any device, to ${what}. This screen moves on once you confirm.`
-          : `Open it on this device to ${what}.`}{' '}
+          ? `Tap the button in it, on any device, to ${what}, or type its ${CODE_LENGTH}-digit code here. This screen moves on once you confirm.`
+          : `Tap the button in it on this device to ${what}, or type its ${CODE_LENGTH}-digit code here: you go on as soon as it is in.`}{' '}
         Look in spam if it does not arrive in a minute.
       </Sub>
+      <label htmlFor="email-code" className="mt-5 block font-bold text-[0.8125rem] text-ink">
+        Code from the email
+      </label>
+      <input
+        id="email-code"
+        inputMode="numeric"
+        autoComplete="one-time-code"
+        maxLength={CODE_LENGTH + 2}
+        value={code}
+        disabled={busy}
+        onChange={(e) => {
+          const next = e.target.value.replace(/\D/g, '').slice(0, CODE_LENGTH);
+          setCode(next);
+          if (next.length === CODE_LENGTH) onCode(next);
+        }}
+        className={CODE_INPUT}
+      />
       <button
         type="button"
         disabled={busy || secondsLeft > 0}
         onClick={onResend}
-        className="mt-6 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis disabled:opacity-50"
+        className="mt-5 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis disabled:opacity-50"
       >
         {busy ? 'Sending…' : secondsLeft > 0 ? `Resend email in ${secondsLeft}s` : 'Resend email'}
       </button>

@@ -18,8 +18,9 @@ import {
   sendPasswordReset,
   signInWithEmail,
   signUpWithEmail,
+  verifySignUpCode,
 } from '@/lib/auth-email';
-import { useBrowserSignIn } from '@/lib/browser-sign-in';
+import type { BrowserSignIn } from '@/lib/browser-sign-in';
 import { describeError } from '@/lib/describe-error';
 import { type EmailProof, emailProofNow, sendEmailLink } from '@/lib/email-proof';
 import {
@@ -222,7 +223,6 @@ export default function OnboardingPage() {
   const [moreOpen, setMoreOpen] = useState(false);
   // The iPhone app's Welcome back keeps the email under Other ways to sign
   // in, behind the browser and the number (the owner, 2026-12-09).
-  const [signInEmailChosen, setSignInEmailChosen] = useState(false);
   // The last screen of joining by email with a code: the address to confirm.
   const [proveAddress, setProveAddress] = useState<EmailProof | null>(null);
   const [blockedEmail, setBlockedEmail] = useState<string | null>(null);
@@ -830,9 +830,13 @@ export default function OnboardingPage() {
   // On an iPhone's Home Screen, Google goes by way of Chrome or Safari. Here
   // rather than on the button, so the sign-in is collected on any door.
   const googleInBrowser = useGoogleInBrowser();
-  // The iPhone app, signed in by the browser's sign-in. Here too, so it is
-  // collected whichever screen the app comes back to.
-  const browserSignIn = useBrowserSignIn();
+  // The iPhone app's "Sign in via browser" is no longer offered (the owner,
+  // 2026-12-10: "Can we have the iphone mimic web and just have the link that
+  // is sent to their e-mail open the iphone app?"): the emailed link opens the
+  // app, and its code is the way in when it does not. Welcome back is the
+  // website's. A sign-in the browser already sent is still taken by
+  // native-shell.ts (takeAppHandoff).
+  const browserSignIn: BrowserSignIn | null = null;
 
   // Open while the Home Screen app waits on a Google sign-in, so its "Finish in
   // Chrome" is not hidden behind Apple.
@@ -1047,6 +1051,16 @@ export default function OnboardingPage() {
     setError(null);
     setNotice(null);
     const result = await verifySignInCode(signInPhone, code);
+    setBusy(false);
+    if (!result.ok) setError(result.error);
+  }
+
+  /** The code in the email, typed on Check your email when its link will not do. */
+  async function submitEmailCode(code: string) {
+    setBusy(true);
+    setError(null);
+    setNotice(null);
+    const result = await verifySignUpCode(cleanEmail(data.email), code);
     setBusy(false);
     if (!result.ok) setError(result.error);
   }
@@ -1437,11 +1451,7 @@ export default function OnboardingPage() {
               ? 'Try again'
               : 'Continue';
 
-  // Welcome back in the iPhone app with the email still folded away: the
-  // browser's button and the number's are the ways, so no Sign in here.
-  const emailFolded = step === 'signin' && browserSignIn !== null && !signInEmailChosen;
   const showPrimary =
-    !emailFolded &&
     step !== 'check-email' &&
     step !== 'check-phone' &&
     !(step === 'forgot' && forgotSent) &&
@@ -1530,17 +1540,6 @@ export default function OnboardingPage() {
                 step === 'signin' && !usePassword
                   ? () => {
                       setUsePassword(true);
-                      setSignInEmailChosen(true);
-                      setMoreOpen(false);
-                      setError(null);
-                    }
-                  : null
-              }
-              other={step === 'signin' && browserSignIn !== null}
-              onEmail={
-                emailFolded
-                  ? () => {
-                      setSignInEmailChosen(true);
                       setMoreOpen(false);
                       setError(null);
                     }
@@ -1671,7 +1670,6 @@ export default function OnboardingPage() {
           ways={ways}
           phoneWay={phoneWay('signin')}
           notice={notice}
-          emailShown={!emailFolded}
           emailWay={{
             usePassword,
             onForgot: () => {
@@ -1703,7 +1701,7 @@ export default function OnboardingPage() {
           }
         />
       ) : null}
-      {/* Welcome back by email: a link, nothing to type (the owner, 2026-12-08). */}
+      {/* Welcome back by email: a link, or its code (the owner, 2026-12-08, 2026-12-10). */}
       {step === 'check-email' && emailCodeFor === 'signin' ? (
         <CheckEmailLinkStep
           email={cleanEmail(data.email)}
@@ -1712,6 +1710,9 @@ export default function OnboardingPage() {
           busy={busy}
           onResend={() => {
             void resend();
+          }}
+          onCode={(code) => {
+            void submitEmailCode(code);
           }}
           onChangeAddress={() => {
             setError(null);
@@ -1730,6 +1731,9 @@ export default function OnboardingPage() {
           busy={busy}
           onResend={() => {
             void resend();
+          }}
+          onCode={(code) => {
+            void submitEmailCode(code);
           }}
           onChangeAddress={() => {
             setError(null);
