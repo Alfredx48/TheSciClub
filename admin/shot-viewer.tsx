@@ -540,11 +540,17 @@ function Page({
  * How to get to what is not showing, in a line at the foot: a swipe, a wheel and a tap to zoom
  * are not seen until somebody says they are there.
  */
-function hint(phone: boolean, pair: boolean, several: boolean, zoom: 'no' | 'can' | 'in'): string {
+function hint(
+  phone: boolean,
+  pair: boolean,
+  several: boolean,
+  zoom: 'no' | 'can' | 'in',
+  between: string,
+): string {
   if (phone) {
     if (zoom === 'in') return 'Drag to move around the picture. Tap it to zoom out';
     const ways = [
-      ...(pair ? ['sideways for before and after'] : []),
+      ...(pair ? [`sideways for ${between}`] : []),
       ...(several ? ['up or down for the other screens'] : []),
     ];
     return [
@@ -557,7 +563,7 @@ function hint(phone: boolean, pair: boolean, several: boolean, zoom: 'no' | 'can
   }
   return [
     ...(zoom === 'can' ? ['Click the picture to zoom'] : []),
-    ...(pair ? ['Left and right arrow keys for before and after'] : []),
+    ...(pair ? [`Left and right arrow keys for ${between}`] : []),
     ...(several ? ['Scroll, or the up and down arrow keys, for the other screens'] : []),
   ].join(' · ');
 }
@@ -566,6 +572,7 @@ export function ScreensViewer({
   screens,
   open,
   title,
+  between = 'before and after',
   onClose,
 }: {
   screens: readonly ShotScreen[];
@@ -573,6 +580,8 @@ export function ScreensViewer({
   open: { screen: number; shot: number };
   /** What the change is called. */
   title: string;
+  /** What a screen's two pictures are, for the line at the foot: "before and after" unless said. */
+  between?: string;
   onClose: () => void;
 }) {
   const dialog = useRef<HTMLDivElement | null>(null);
@@ -690,6 +699,7 @@ export function ScreensViewer({
     apart[at] === true,
     several,
     alone[at] !== true ? 'no' : zoom !== null && zoom.scale > 1 ? 'in' : 'can',
+    between,
   );
   // The line keeps its room on every screen: one that came and went would move the pictures.
   const hinted = several || alone.some(Boolean);

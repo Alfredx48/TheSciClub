@@ -67,6 +67,12 @@
 .flow-tree li:only-child::after {
   display: none;
 }
+/* An only child needs no room beside it: its parent has that already, and down a chain of
+   screens it added up until a chart was wider than the page. */
+.flow-tree li:only-child {
+  padding-right: 0;
+  padding-left: 0;
+}
 .flow-tree ul:has(> li:only-child)::before {
   height: 32px;
 }

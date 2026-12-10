@@ -517,8 +517,9 @@ export function OnboardingFlowSection() {
       <Heading>Flow charts</Heading>
       <p className="mt-1 text-[0.75rem] text-grey leading-[1.45]">
         One chart per way in, from the first screen down. The words above a box are what the person
-        tapped. Tap a picture to see it full size; Web and iPhone mark where the two differ. Scroll
-        sideways in a chart to see all its branches.
+        tapped; words in italics are a condition. Press a box with a solid outline to see its
+        screen, the website's and the iPhone app's where the two differ. A box with a dashed outline
+        has no picture. On a narrow screen, scroll sideways in a chart for all its branches.
       </p>
       <FlowCharts />
       <Heading>Joining, step by step</Heading>

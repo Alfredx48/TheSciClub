@@ -1,13 +1,22 @@
+import { Image as ImageIcon } from 'lucide-react';
+import { useState } from 'react';
+import { ScreensViewer } from './shot-viewer';
+
 /**
  * Members › Onboarding's flow charts (the owner, 2026-12-09: "I think we need
  * flow charts on the onboarding page with screenshots. Have different
  * sections… start at the top with the landing page and branch out depending
  * on what the user clicks on going down in the flow chart").
  *
- * One chart per way in. Each box is a screen with its picture; the words
- * above a box are what the person tapped or did to get there. Pictures are
- * the tests app's (admin/changes/shots on tests, served at /on-tests/shots),
- * retaken whenever an onboarding screen changes.
+ * One chart per way in. Each box is a screen, in words; the words above a box
+ * are what the person tapped or did to get there. The pictures are not in the
+ * chart (the owner, the same day, of a chart with one in every box: "It is hard
+ * to navigate the screenshots. Can we stick with simpler to follow flowchart
+ * and when you click on a box it shows the relevant screenshots?"): a box that
+ * has them is a button, and a press opens them large, the website beside the
+ * iPhone app where the two differ (ScreensViewer). Pictures are the tests
+ * app's (admin/changes/shots on tests, served at /on-tests/shots), retaken
+ * whenever an onboarding screen changes.
  */
 
 /** One picture: the website, the iPhone app, or both when they look the same. */
@@ -279,10 +288,11 @@ const CHARTS: readonly Chart[] = [
       note: 'No screen of its own: it opens Join the club.',
       next: [
         {
+          // Its branches are the QR code's, and drawn there only: twice made this chart twice
+          // as wide as any other.
           when: 'If opened in time',
           screen: 'Join the club',
-          note: '"You got an invite from <maker>."',
-          next: joinWays(true),
+          note: '"You got an invite from <maker>." From here, the same as Scans a QR code, above.',
           shots: [both('onboarding-both-join.jpg')],
         },
         {
@@ -297,63 +307,68 @@ const CHARTS: readonly Chart[] = [
   },
 ];
 
-function Pictures({ shots, screen }: { shots: readonly Shot[]; screen: string }) {
-  const pair = shots.length > 1;
+/** What a box with pictures says under its words: that a press shows them, and whether two. */
+function seeLabel(shots: readonly Shot[]): string {
+  return shots.length > 1 ? 'See both screens' : 'See the screen';
+}
+
+const BOX = 'block w-[136px] rounded-[10px] border px-2 py-1.5 text-center';
+
+function Words({ node }: { node: FlowNode }) {
   return (
-    <span className="mt-1.5 flex justify-center gap-1.5">
-      {shots.map((shot) => (
-        <a
-          key={shot.file}
-          href={`${SHOTS}${shot.file}`}
-          target="_blank"
-          rel="noreferrer"
-          className="block"
-          title={`${screen}, ${shot.label}: open full size`}
-        >
-          {pair ? (
-            <span className="mb-0.5 block font-bold text-[0.5625rem] text-grey uppercase tracking-[0.08em]">
-              {shot.label === 'Website' ? 'Web' : 'iPhone'}
-            </span>
-          ) : null}
-          <img
-            src={`${SHOTS}${shot.file}`}
-            alt={`${screen}, ${shot.label}`}
-            loading="lazy"
-            className={`block rounded-[6px] border border-line ${pair ? 'w-[76px]' : 'w-[120px]'}`}
-          />
-        </a>
-      ))}
-    </span>
+    <>
+      <span className="block font-bold text-[0.75rem] text-ink leading-[1.3]">{node.screen}</span>
+      {node.note ? (
+        <span className="mt-0.5 block text-[0.6875rem] text-ink2 leading-[1.35]">{node.note}</span>
+      ) : null}
+    </>
   );
 }
 
-function Node({ node }: { node: FlowNode }) {
+function Node({ node, onOpen }: { node: FlowNode; onOpen: (node: FlowNode) => void }) {
+  const shots = node.shots ?? [];
   return (
     <li>
       {node.when ? (
-        <span className="flow-via mb-1 block max-w-[170px] text-center text-[0.6875rem] text-grey italic leading-[1.3]">
+        <span className="flow-via mb-1 block max-w-[136px] text-center text-[0.6875rem] text-grey italic leading-[1.3]">
           {node.when}
         </span>
       ) : node.via ? (
-        <span className="flow-via mb-1 block max-w-[170px] text-center font-bold text-[0.6875rem] text-emphasis leading-[1.3]">
+        <span className="flow-via mb-1 block max-w-[136px] text-center font-bold text-[0.6875rem] text-emphasis leading-[1.3]">
           {node.via}
         </span>
       ) : null}
-      <span className="block w-[170px] rounded-[10px] border border-line bg-paper px-2 py-1.5 text-center">
-        <span className="block font-bold text-[0.75rem] text-ink leading-[1.3]">{node.screen}</span>
-        {node.note ? (
-          <span className="mt-0.5 block text-[0.6875rem] text-ink2 leading-[1.35]">
-            {node.note}
+      {shots.length > 0 ? (
+        // A screen with pictures is a button: its words stay short, and a press shows the screen.
+        <button
+          type="button"
+          aria-haspopup="dialog"
+          onClick={() => {
+            onOpen(node);
+          }}
+          className={`${BOX} cursor-pointer border-emphasis bg-paper transition-colors hover:bg-emphasis/10`}
+        >
+          <Words node={node} />
+          {/* Underlined, as a link is: the outline alone did not say the box can be pressed. */}
+          <span className="mt-1 flex items-center justify-center gap-1 font-bold text-[0.6875rem] text-emphasis">
+            <ImageIcon className="h-3 w-3 flex-none" aria-hidden="true" />
+            <span className="underline underline-offset-2">{seeLabel(shots)}</span>
           </span>
-        ) : null}
-        {node.shots && node.shots.length > 0 ? (
-          <Pictures shots={node.shots} screen={node.screen} />
-        ) : null}
-      </span>
+        </button>
+      ) : (
+        // No picture: a step with no screen of its own, or one not photographed.
+        <span className={`${BOX} border-grey border-dashed bg-transparent`}>
+          <Words node={node} />
+        </span>
+      )}
       {node.next && node.next.length > 0 ? (
         <ul>
           {node.next.map((child, index) => (
-            <Node key={`${child.via ?? ''}-${child.screen}-${String(index)}`} node={child} />
+            <Node
+              key={`${child.via ?? ''}-${child.screen}-${String(index)}`}
+              node={child}
+              onOpen={onOpen}
+            />
           ))}
         </ul>
       ) : null}
@@ -367,6 +382,9 @@ function centre(box: HTMLDivElement | null) {
 }
 
 export function FlowCharts() {
+  // The box whose pictures are open, and the chart it is in.
+  const [open, setOpen] = useState<{ node: FlowNode; chart: string } | null>(null);
+  const shots = open?.node.shots ?? [];
   return (
     <>
       {CHARTS.map((chart) => (
@@ -380,11 +398,37 @@ export function FlowCharts() {
             className="overflow-x-auto rounded-[14px] border border-line bg-canvas p-3"
           >
             <ul className="flow-tree">
-              <Node node={chart.root} />
+              <Node
+                node={chart.root}
+                onOpen={(node) => {
+                  setOpen({ node, chart: chart.title });
+                }}
+              />
             </ul>
           </div>
         </section>
       ))}
+      {open && shots.length > 0 ? (
+        <ScreensViewer
+          title={open.chart}
+          between="the website and the iPhone app"
+          open={{ screen: 0, shot: 0 }}
+          screens={[
+            {
+              name: open.node.screen,
+              shots: shots.map((shot) => ({
+                url: `${SHOTS}${shot.file}`,
+                label: `${open.node.screen}, ${shot.label}`,
+                // Named only where there are two to tell apart.
+                caption: shots.length > 1 ? shot.label : '',
+              })),
+            },
+          ]}
+          onClose={() => {
+            setOpen(null);
+          }}
+        />
+      ) : null}
     </>
   );
 }
