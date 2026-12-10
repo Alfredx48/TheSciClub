@@ -194,6 +194,9 @@ describe('what counts as a write', () => {
     expect(isWrite('GET', at('/rest/v1/chat_rooms'))).toBe(false);
     expect(isWrite('HEAD', at('/rest/v1/chat_rooms'))).toBe(false);
     expect(isWrite('POST', at('/rest/v1/rpc/chat_my_threads'))).toBe(false);
+    expect(isWrite('POST', at('/rest/v1/rpc/chat_send_typing'))).toBe(false);
+    expect(isWrite('POST', at('/rest/v1/rpc/chat_watch_topic'))).toBe(false);
+    expect(isWrite('POST', at('/rest/v1/rpc/chat_unwatch_topic'))).toBe(false);
     expect(isWrite('POST', at('/rest/v1/rpc/chat_post_scores'))).toBe(false);
     expect(isWrite('POST', at('/rest/v1/rpc/home_feed'))).toBe(false);
     // Notes this device's kind on opening; no tab shows it (2026-11-23).

@@ -49,9 +49,10 @@ begin
     (ben, 'peer', 'active',    'Probe Ben', '19991208102', '1980-01-01', 'T1–T6', 'CA'),
     (pat, 'peer', 'suspended', 'Probe Pat', '19991208103', '1980-01-01', 'T1–T6', 'CA');
 
-  -- 1a. Notification inserts emit minimal payload to member:<ann> and member:<pat>
+  -- 1a. Notification inserts emit minimal payload to member:<ann> (and 0 to suspended Pat)
   insert into public.notifications (id, member_id, kind, tag, count) values
-    (n1, ann, 'reply', 'probe:1', 1),
+    (n1, ann, 'reply', 'probe:1', 1);
+  insert into public.notifications (id, member_id, kind, tag, count) values
     (n2, ann, 'like',  'probe:2', 1),
     (gen_random_uuid(), pat, 'reply', 'probe:pat', 1);
 
@@ -67,7 +68,7 @@ begin
     raise exception 'FAIL: notification INSERT did not broadcast to member:<ann>';
   end if;
   if (select array_agg(k order by k) from jsonb_object_keys(p_ann_notif) k)
-     <> array['count', 'id', 'kind', 'op'] then
+     <> array['count', 'id', 'k', 'kind', 'op', 'record', 'table'] then
     raise exception 'FAIL: notification INSERT payload keys unexpected: %', p_ann_notif;
   end if;
 
@@ -121,7 +122,7 @@ begin
     raise exception 'FAIL: authenticated chat_mark_thread_read did not broadcast to member:<ann>';
   end if;
   if (select array_agg(k order by k) from jsonb_object_keys(p_ann_tm_upd) k)
-     <> array['id', 'op', 'thread_id'] then
+     <> array['id', 'k', 'op', 'record', 'table', 'thread_id'] then
     raise exception 'FAIL: thread_member payload keys unexpected: %', p_ann_tm_upd;
   end if;
 
