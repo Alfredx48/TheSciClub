@@ -4,12 +4,12 @@ surface: iPhone app
 type: improved
 ux: medium
 ---
-Asking to update now looks the same each time: a small card with an Update button. When something fails because the app is out of date, that card comes forward and also offers the website, and it does not ask someone who already has the newest app to update.
-Before, the two looked different, and after a failure the app said to update even with nothing newer to get.
+Asking to update is now one pop-up in the middle of the screen, whether a newer version is out or something has failed because the app is out of date. Someone who already has the newest app is sent to the website instead of being told to update.
+Before, a newer version showed as a card above the tab bar, and after a failure the app said to update even with nothing newer to get.
 
 ![Before](shots/2026-12-09-out-of-step-app.jpg)
-![The card when a newer version is out](shots/2026-12-09-one-update-card.jpg)
-![The card when something fails](shots/2026-12-09-one-update-card-broken.jpg)
+![A newer version is out](shots/2026-12-09-one-update-popup.jpg)
+![Something failed](shots/2026-12-09-one-update-popup-broken.jpg)
 
 ## Prompts
 
@@ -18,3 +18,7 @@ Before, the two looked different, and after a failure the app said to update eve
 Claude: said one shows because a newer version is out, the other because something has failed.
 
 > Can you combine them so there isn’t two different pop ups? Add Anatols saftey net feature combining the best of both
+
+Claude: gave both the look of the small card above the tab bar.
+
+> I like Anatols pop up more use that one

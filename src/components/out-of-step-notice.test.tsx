@@ -12,14 +12,14 @@ vi.mock('@/lib/standalone', async (original) => ({
   isNative: () => native.on,
 }));
 
-const appStore = vi.hoisted(() => ({ answer: 'unknown' }));
+const appStore = vi.hoisted(() => ({ nothingNewer: false }));
 vi.mock('@/lib/app-update', async (original) => ({
   ...(await original<object>()),
-  storeHas: () => Promise.resolve(appStore.answer),
+  nothingNewerInStore: () => Promise.resolve(appStore.nothingNewer),
 }));
 
 afterEach(() => {
-  appStore.answer = 'unknown';
+  appStore.nothingNewer = false;
   resetOutOfStep();
   native.on = false;
   vi.restoreAllMocks();
@@ -54,7 +54,7 @@ describe('a database this copy of the app does not match', () => {
 
   it('in an iPhone app that is already the newest: the website, not an update', async () => {
     native.on = true;
-    appStore.answer = 'nothing newer';
+    appStore.nothingNewer = true;
     vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('ios');
     render(<OutOfStepNotice />);
     outOfStep();
