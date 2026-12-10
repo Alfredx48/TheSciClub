@@ -54,9 +54,13 @@ export function AttachmentGrid({
   const loadNow = eager === 'first' || (eager === 'near' && near);
   // Tiles draw the small copy; the viewer opens the photograph.
   const local = useContext(LocalPhotos);
+  // The store app keeps each tile on the phone once it is near the screen, not before: a long
+  // chat would otherwise download every photograph in it (src/lib/phone-pictures.ts).
+  const keep = eager === 'first' || near || typeof IntersectionObserver === 'undefined';
   const stored = useSmallCopies(
     paths.filter((path) => !path.startsWith('local:')),
     bucket,
+    { keep },
   );
   const small = new Map(stored.small);
   for (const path of paths) {
@@ -75,7 +79,8 @@ export function AttachmentGrid({
     bucket,
   );
 
-  if (shown.length === 0) return null;
+  // Watched while nothing is drawn yet, so the store app learns when to fetch the tiles.
+  if (shown.length === 0) return keep ? null : <div ref={grid} />;
   const single = shown.length === 1;
   const filled = fill && single;
   const tiles = shown.slice(0, TILES);
@@ -83,10 +88,7 @@ export function AttachmentGrid({
 
   return (
     <>
-      <div
-        ref={eager === 'near' ? grid : undefined}
-        className={`mt-2 grid gap-1.5 ${single ? 'grid-cols-1' : 'grid-cols-2'}`}
-      >
+      <div ref={grid} className={`mt-2 grid gap-1.5 ${single ? 'grid-cols-1' : 'grid-cols-2'}`}>
         {tiles.map((path, index) => (
           <button
             key={path}

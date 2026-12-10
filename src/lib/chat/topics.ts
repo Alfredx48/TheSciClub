@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
-import { MAX_ATTACHMENTS } from '@/lib/chat/attachments';
+import { MAX_ATTACHMENTS, useForgetTakenOff } from '@/lib/chat/attachments';
 import { toLinkPreview } from '@/lib/chat/link-preview';
 import { liveByBroadcast } from '@/lib/chat/live-broadcast';
 import { POST_MAX_WORDS } from '@/lib/chat/post-length';
@@ -497,6 +497,8 @@ export function useTopicPosts(
 
   const [topic, setTopic] = useState<ChatTopic | null>(null);
   const [posts, setPosts] = useState<ChatPost[]>([]);
+  // A photograph removed or edited off a post leaves this device's copies.
+  useForgetTakenOff(posts);
   const [lastReadAt, setLastReadAt] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

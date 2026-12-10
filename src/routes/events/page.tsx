@@ -487,7 +487,7 @@ export default function EventsPage() {
     grouped,
     organizationsById,
   ]);
-  usePhotoUrls(listPhotoPaths);
+  usePhotoUrls(listPhotoPaths, 'full', { keep: false });
   // The search box says its own words; this is the filters behind the circle.
   const headerFilterCount = showingList
     ? filterCount

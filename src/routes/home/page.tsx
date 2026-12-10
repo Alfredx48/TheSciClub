@@ -262,9 +262,10 @@ export default function HomePage() {
     }
     return { avatars: [...avatars], chat: [...chat], previews: [...previews] };
   }, [settled, shown, authors]);
-  usePhotoUrls(mediaPaths.avatars, 'tiny');
-  useSmallCopies(mediaPaths.chat, CHAT_BUCKET);
-  useAttachmentUrls(mediaPaths.previews, 'link-previews');
+  // Signed ahead for the cards; the cards themselves keep the pictures they draw.
+  usePhotoUrls(mediaPaths.avatars, 'tiny', { keep: false });
+  useSmallCopies(mediaPaths.chat, CHAT_BUCKET, { keep: false });
+  useAttachmentUrls(mediaPaths.previews, 'link-previews', { keep: false });
 
   // Debug mode (the owner, 2026-11-18: "when the user sees the text of the
   // posts", and "what are the constituent parts"): the moment the posts are
