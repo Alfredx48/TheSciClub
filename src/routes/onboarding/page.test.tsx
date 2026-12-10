@@ -1052,7 +1052,7 @@ describe('joining by email', () => {
     expect(await screen.findByText('Confirm your email')).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Tap the button in it, on any device, to finish joining, or type its 6-digit code here/,
+        /Tap the button in it, on any device, to finish joining, or enter its 6-digit code below/,
       ),
     ).toBeInTheDocument();
     // The email's code as the link's backup (the owner, 2026-12-10).
@@ -1631,6 +1631,19 @@ describe('signing in with email', () => {
     expect(screen.getByText('Welcome back')).toBeInTheDocument();
   });
 
+  // The owner, 2026-12-10: "If a user taps on an invite link and then taps on I already have an
+  // account, let's prefill the appropriate field with the e-mail or phone number encoded in the
+  // link."
+  it('fills Welcome back with the email and number the invite was sent with', async () => {
+    vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+    calls.inviteAddress = 'dana@example.com';
+    calls.inviteGuest = { name: 'Dana Ruiz', phone: '4155550144', event_id: '' };
+    renderJoin('/join?invite=tok-123');
+    await userEvent.click(await screen.findByRole('button', { name: 'I already have an account' }));
+    expect(await screen.findByLabelText('Email')).toHaveValue('dana@example.com');
+    expect(screen.getByLabelText('Mobile number')).toHaveValue('(415) 555-0144');
+  });
+
   it('lets the browser offer a passkey in the email box', async () => {
     await openSignIn();
     expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'username webauthn');
@@ -1647,7 +1660,7 @@ describe('signing in with email', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
     expect(await screen.findByText('Check your email')).toBeInTheDocument();
     expect(screen.getByText('dana@example.com').parentElement).toHaveTextContent(
-      'We emailed a link and a code to dana@example.com, from hello@thesciclub.com. Tap the button in it on this device to sign in, or type its 6-digit code here: you go on as soon as it is in.',
+      'We emailed a link and a code to dana@example.com, from hello@thesciclub.com. Tap the button in it on this device to sign in, or enter its 6-digit code below to go straight in.',
     );
     expect(screen.getByLabelText('Code from the email')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /^Resend email in \d+s$/ })).toBeDisabled();
@@ -1671,6 +1684,27 @@ describe('signing in with email', () => {
       'verifyOtp:email:dana@example.com:482913',
       'my_invite_status',
     ]);
+  });
+
+  // The owner, 2026-12-10: "add the paste button and the hint".
+  it('pastes the code copied from the email', async () => {
+    const readText = vi.fn(() => Promise.resolve('Your code: 482 913'));
+    Object.defineProperty(navigator, 'clipboard', { value: { readText }, configurable: true });
+    await openSignIn();
+    await askForLink('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Paste code' }));
+    expect(await screen.findByText('What is your name?')).toBeInTheDocument();
+    expect(calls.order).toContain('verifyOtp:email:dana@example.com:482913');
+  });
+
+  it('says so when what was copied is not a code', async () => {
+    const readText = vi.fn(() => Promise.resolve('hello'));
+    Object.defineProperty(navigator, 'clipboard', { value: { readText }, configurable: true });
+    await openSignIn();
+    await askForLink('dana@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Paste code' }));
+    expect(await screen.findByText(/No 6-digit code was copied/)).toBeInTheDocument();
+    expect(calls.order.filter((c) => c.startsWith('verifyOtp'))).toEqual([]);
   });
 
   it('goes on by itself once the link is opened in this browser', async () => {

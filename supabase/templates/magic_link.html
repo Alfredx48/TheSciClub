@@ -7,7 +7,8 @@
       <a href="{{ .SiteURL }}/auth/confirm.html?type=email&token_hash={{ .TokenHash }}&next={{ .RedirectTo }}" style="display:inline-block;padding:16px 28px;background:#111111;color:#ffffff;font-size:20px;font-weight:bold;text-decoration:none;border-radius:8px;">Tap to sign in</a>
     </p>
     <p style="margin:0 0 8px;">Or type this code where you asked to sign in:</p>
-    <p style="margin:0 0 28px;font-size:34px;font-weight:bold;letter-spacing:4px;font-family:'Courier New',Courier,monospace;">{{ .Token }}</p>
+    <p style="margin:0 0 8px;font-size:34px;font-weight:bold;letter-spacing:4px;font-family:'Courier New',Courier,monospace;">{{ .Token }}</p>
+    <p style="margin:0 0 28px;">To copy it, press and hold the code and tap Copy. Then tap Paste code where you asked to sign in.</p>
     <p style="margin:0 0 20px;">The button and the code work once and last an hour. If you did not ask for them, ignore this email: nobody can sign in without this email.</p>
   </body>
 </html>
