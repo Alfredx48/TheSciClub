@@ -1,5 +1,7 @@
+import { Image as ImageIcon } from 'lucide-react';
 import { useState } from 'react';
-import { app, both, FlowCharts, one, SHOTS, type Shot, web } from './onboarding-flow-charts';
+import { app, both, FlowCharts, one, type Shot, viewerShots, web } from './onboarding-flow-charts';
+import { ScreensViewer } from './shot-viewer';
 
 /**
  * Members › Onboarding: every way into the club, screen by screen (the owner,
@@ -417,8 +419,7 @@ function seeLabel(shots: readonly Shot[]): string {
   return 'See the screen';
 }
 
-function StepRow({ step, n }: { step: Step; n: number }) {
-  const [open, setOpen] = useState(false);
+function StepRow({ step, n, onOpen }: { step: Step; n: number; onOpen: () => void }) {
   return (
     <li className="flex gap-3 border-line border-b px-3 py-2.5 text-[0.8125rem] leading-[1.45] last:border-b-0">
       <span className="w-5 flex-none pt-px text-right font-extrabold font-head text-grey">{n}</span>
@@ -451,39 +452,15 @@ function StepRow({ step, n }: { step: Step; n: number }) {
           </span>
         ) : null}
         {step.shots && step.shots.length > 0 ? (
-          <>
-            <button
-              type="button"
-              aria-expanded={open}
-              onClick={() => {
-                setOpen(!open);
-              }}
-              className="mt-1 min-h-[32px] font-bold text-[0.75rem] text-emphasis underline"
-            >
-              {open
-                ? step.shots.length > 1
-                  ? 'Hide the screens'
-                  : 'Hide the screen'
-                : seeLabel(step.shots)}
-            </button>
-            {open ? (
-              <span className="mt-1 flex flex-wrap gap-3">
-                {step.shots.map((shot) => (
-                  <figure key={shot.file} className="m-0 w-full max-w-[270px]">
-                    <figcaption className="mb-1 font-bold text-[0.6875rem] text-grey uppercase tracking-[0.08em]">
-                      {shot.label}
-                    </figcaption>
-                    <img
-                      src={`${SHOTS}${shot.file}`}
-                      alt={`${step.screen}, ${shot.label}`}
-                      loading="lazy"
-                      className="block w-full rounded-[10px] border border-line"
-                    />
-                  </figure>
-                ))}
-              </span>
-            ) : null}
-          </>
+          <button
+            type="button"
+            aria-haspopup="dialog"
+            onClick={onOpen}
+            className="mt-1 flex min-h-[32px] items-center gap-1 font-bold text-[0.75rem] text-emphasis"
+          >
+            <ImageIcon className="h-3.5 w-3.5 flex-none" aria-hidden="true" />
+            <span className="underline underline-offset-2">{seeLabel(step.shots)}</span>
+          </button>
         ) : null}
       </span>
     </li>
@@ -491,6 +468,11 @@ function StepRow({ step, n }: { step: Step; n: number }) {
 }
 
 function PathCard({ path }: { path: Path }) {
+  // The owner, 2026-12-09, asked that the lists open their pictures in the viewer the flow
+  // charts use, not unfolded in the list. It holds every pictured step of this path, opened on
+  // the one pressed, so the path can be gone through a screen at a time.
+  const pictured = path.steps.filter((step) => step.shots && step.shots.length > 0);
+  const [open, setOpen] = useState<number | null>(null);
   return (
     <section aria-labelledby={`flow-${path.key}`} className="mt-3">
       <h3 id={`flow-${path.key}`} className="font-bold font-head text-[0.9375rem] text-ink">
@@ -499,9 +481,30 @@ function PathCard({ path }: { path: Path }) {
       <p className="mt-0.5 mb-1.5 text-[0.75rem] text-grey leading-[1.45]">{path.who}</p>
       <ol className="overflow-hidden rounded-[14px] border border-line bg-paper">
         {path.steps.map((step, index) => (
-          <StepRow key={`${step.screen}-${String(index)}`} step={step} n={index + 1} />
+          <StepRow
+            key={`${step.screen}-${String(index)}`}
+            step={step}
+            n={index + 1}
+            onOpen={() => {
+              setOpen(pictured.indexOf(step));
+            }}
+          />
         ))}
       </ol>
+      {open !== null && open >= 0 ? (
+        <ScreensViewer
+          title={path.title}
+          between="the website and the iPhone app"
+          open={{ screen: open, shot: 0 }}
+          screens={pictured.map((step) => ({
+            name: step.screen,
+            shots: viewerShots(step.screen, step.shots ?? []),
+          }))}
+          onClose={() => {
+            setOpen(null);
+          }}
+        />
+      ) : null}
     </section>
   );
 }

@@ -1,6 +1,6 @@
 import { Image as ImageIcon } from 'lucide-react';
 import { useState } from 'react';
-import { ScreensViewer } from './shot-viewer';
+import { type ScreenShot, ScreensViewer } from './shot-viewer';
 
 /**
  * Members › Onboarding's flow charts (the owner, 2026-12-09: "I think we need
@@ -376,6 +376,16 @@ function Node({ node, onOpen }: { node: FlowNode; onOpen: (node: FlowNode) => vo
   );
 }
 
+/** A screen's pictures as the viewer takes them. */
+export function viewerShots(screen: string, shots: readonly Shot[]): ScreenShot[] {
+  return shots.map((shot) => ({
+    url: `${SHOTS}${shot.file}`,
+    label: `${screen}, ${shot.label}`,
+    // Named only where there are two to tell apart.
+    caption: shots.length > 1 ? shot.label : '',
+  }));
+}
+
 /** A chart wider than the page opens scrolled to its middle, where its first screen is. */
 function centre(box: HTMLDivElement | null) {
   if (box) box.scrollLeft = (box.scrollWidth - box.clientWidth) / 2;
@@ -413,17 +423,7 @@ export function FlowCharts() {
           title={open.chart}
           between="the website and the iPhone app"
           open={{ screen: 0, shot: 0 }}
-          screens={[
-            {
-              name: open.node.screen,
-              shots: shots.map((shot) => ({
-                url: `${SHOTS}${shot.file}`,
-                label: `${open.node.screen}, ${shot.label}`,
-                // Named only where there are two to tell apart.
-                caption: shots.length > 1 ? shot.label : '',
-              })),
-            },
-          ]}
+          screens={[{ name: open.node.screen, shots: viewerShots(open.node.screen, shots) }]}
           onClose={() => {
             setOpen(null);
           }}
