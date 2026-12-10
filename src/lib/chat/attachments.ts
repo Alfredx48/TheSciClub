@@ -33,12 +33,14 @@ export const MAX_SOURCE_BYTES = 10 * 1024 * 1024;
 export const CHAT_THUMB_EDGE = 800;
 
 /**
- * How long storage signs a URL for. A chat photograph's is an hour. A face, a logo and a link
- * card's picture are a day (2026-12-02): every member can read those, and each signing is a
- * request and a database read that a phone opened every few hours need not make again.
+ * How long storage signs a URL for: a day. A face, a logo and a link card's picture since
+ * 2026-12-02, a chat photograph since 2026-12-10. A phone may keep a picture only until its URL
+ * runs out (storage sends no other cache time), and a URL signed again is a new address, so a
+ * chat photograph signed for an hour was downloaded again every hour and every open: pictures were
+ * 95% of the data the club sent, over the plan's 5 GB a month.
  */
 const SIGNED_FOR_SECONDS: Record<SignedBucket, number> = {
-  chat: 3600,
+  chat: 24 * 3600,
   photos: 24 * 3600,
   'link-previews': 24 * 3600,
 };
@@ -156,14 +158,17 @@ const signed = new Map<string, { url: string; until: number }>();
 const cacheKey = (bucket: SignedBucket, path: string) => `${bucket}\n${path}`;
 
 /**
- * The photos and link-previews buckets' URLs outlive a reload; chat's do not.
+ * Every bucket's URLs outlive a reload.
  *
  * A re-signed URL is a new URL, so the browser downloaded every face again (Peers reload 1,060ms
  * vs 580ms; HANDOFF.md, "Home, step 6"). `photos` is readable by every member anyway, and a link
- * card's picture is its page's public one (2026-12-02); a chat URL opens a private photo, so it
- * stays in memory. All cleared on sign-out (account.tsx).
+ * card's picture is its page's public one (2026-12-02). A chat URL opens a private photo, so until
+ * 2026-12-10 it stayed in memory; but the store app has no service worker to keep pictures, so
+ * every open downloaded every chat photo again. It is kept on the member's own phone now, for its
+ * day, like a face. All cleared on sign-out (account.tsx).
  */
 const KEPT_KEYS: Partial<Record<SignedBucket, string>> = {
+  chat: 'thesciclub.signed-chat',
   photos: 'thesciclub.signed-photos',
   'link-previews': 'thesciclub.signed-link-previews',
 };

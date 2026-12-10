@@ -361,7 +361,9 @@ describe('across a reload', () => {
     });
   });
 
-  it('never keeps a chat photograph’s URL, and keeps a link card’s picture', async () => {
+  // 2026-12-10: a chat photograph's URL is kept too, so the store app, which has no service
+  // worker, stops downloading every chat photo again on every open. Signing out forgets it.
+  it('keeps a chat photograph’s URL and a link card’s picture, apart from the faces', async () => {
     renderHook(() => useAttachmentUrls(['threads/t1/x.webp']));
     renderHook(() => useAttachmentUrls(['0a1b.jpg'], 'link-previews'));
     render(<Face path="seed/a.webp" />);
@@ -372,18 +374,19 @@ describe('across a reload', () => {
       expect(localStorage.getItem(KEPT)).toContain('seed/a.webp');
     });
     expect(localStorage.getItem('thesciclub.signed-link-previews')).toContain('0a1b.jpg');
-    const everythingKept = Object.keys(localStorage)
-      .map((key) => localStorage.getItem(key))
-      .join('\n');
-    expect(everythingKept).not.toContain('threads/t1/x.webp');
+    expect(localStorage.getItem('thesciclub.signed-chat')).toContain('threads/t1/x.webp');
+    expect(localStorage.getItem(KEPT)).not.toContain('threads/t1/x.webp');
   });
 
   it('forgets every kept URL on a reset, which is what signing out does', async () => {
     render(<Face path="seed/a.webp" />);
+    renderHook(() => useAttachmentUrls(['threads/t1/x.webp']));
     await waitFor(() => {
       expect(localStorage.getItem(KEPT)).toContain('seed/a.webp');
+      expect(localStorage.getItem('thesciclub.signed-chat')).toContain('threads/t1/x.webp');
     });
     resetAttachmentUrls();
     expect(localStorage.getItem(KEPT)).toBeNull();
+    expect(localStorage.getItem('thesciclub.signed-chat')).toBeNull();
   });
 });
