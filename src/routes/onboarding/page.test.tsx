@@ -1644,6 +1644,19 @@ describe('signing in with email', () => {
     expect(screen.getByLabelText('Mobile number')).toHaveValue('(415) 555-0144');
   });
 
+  // The owner, 2026-12-10: "Can we also move the e-mail above the phone? I think we should
+  // prioritize e-mail..".
+  it('puts the email and its button above the number', async () => {
+    vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+    await openSignIn();
+    const link = screen.getByRole('button', { name: 'Email me a link' });
+    const number = screen.getByLabelText('Mobile number');
+    expect(screen.getByLabelText('Email').compareDocumentPosition(link)).toBe(
+      Node.DOCUMENT_POSITION_FOLLOWING,
+    );
+    expect(link.compareDocumentPosition(number)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+
   it('lets the browser offer a passkey in the email box', async () => {
     await openSignIn();
     expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'username webauthn');
@@ -2247,22 +2260,28 @@ describe('Google, Apple and passkeys', () => {
       await userEvent.click(screen.getByRole('button', { name: 'Already a member? Sign in' }));
       await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
-      // Welcome back as on the website (the owner, 2026-12-10).
-      expect(screen.getByText(/^Sign in with a link to your email/)).toBeInTheDocument();
+      // The browser first in the iPhone app, back again (the owner, 2026-12-10).
+      expect(screen.getByText(/^Sign in through your browser/)).toBeInTheDocument();
       // Never the website's ways: no widget, no redirect.
       expect(calls.onToken).toBeNull();
     });
 
-    // The owner, 2026-12-10: "Can we have the iphone mimic web and just have the link that is
-    // sent to their e-mail open the iphone app?"
-    it('on an iPhone, Welcome back is the website’s, with no browser sign-in', async () => {
+    // The owner, 2026-12-10: "Yes, bring the button back on tests. Can we also move the e-mail
+    // above the phone? I think we should prioritize e-mail..".
+    it('on an iPhone, Welcome back leads with the browser, then the email, then the number', async () => {
       onAnIphone(true);
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-      expect(screen.queryByRole('button', { name: /via browser/ })).toBeNull();
-      expect(screen.getByLabelText('Email')).toBeInTheDocument();
-      expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
-      expect(screen.getByText(/^Sign in with a link to your email/)).toBeInTheDocument();
+      const browser = screen.getByRole('button', { name: 'Sign in via browser (no password)' });
+      const email = screen.getByLabelText('Email');
+      const link = screen.getByRole('button', { name: 'Email me a link' });
+      expect(
+        browser.compareDocumentPosition(email) & Node.DOCUMENT_POSITION_FOLLOWING,
+      ).toBeTruthy();
+      expect(email.compareDocumentPosition(link) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+      expect(
+        screen.getByText('Sign in through your browser or with a link to your email.'),
+      ).toBeInTheDocument();
     });
 
     it('without Google’s iOS client, offers Apple alone and tells Google members what to do', async () => {
@@ -2272,6 +2291,8 @@ describe('Google, Apple and passkeys', () => {
       await openMoreWays();
       expect(screen.getByRole('button', { name: 'Sign in with Apple' })).toBeInTheDocument();
       expect(screen.queryByRole('button', { name: /Google/ })).toBeNull();
+      // The browser first in the iPhone app (the owner, 2026-12-10).
+      expect(screen.getByText(/^Sign in through your browser/)).toBeInTheDocument();
     });
 
     it('signs in with Apple’s sheet, then asks the club, and fills in the name Apple gave', async () => {

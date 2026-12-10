@@ -1,4 +1,4 @@
-import { ChevronDown, ClipboardPaste, KeyRound } from 'lucide-react';
+import { ChevronDown, ClipboardPaste, KeyRound, Loader2 } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BrowserSignInButton } from '@/components/browser-sign-in-button';
@@ -21,6 +21,8 @@ import { cn } from '@/lib/utils';
 import {
   Field,
   Fine,
+  LinkButton,
+  PrimaryButton,
   Question,
   Sub,
   useAutoFocus,
@@ -352,17 +354,27 @@ export interface EmailWay {
   onForgot: () => void;
 }
 
-/** The iPhone app's Welcome back, with the browser first (the owner, 2026-12-09). */
-const BROWSER_HINT = 'Sign in through your browser, or with a code to your number.';
-const BROWSER_ONLY_HINT = 'Sign in through your browser.';
-const BROWSER_EMAIL_HINT =
-  'Sign in through your browser, with a code to your number, or a link to your email.';
-const BROWSER_ONLY_EMAIL_HINT = 'Sign in through your browser or with a link to your email.';
+/**
+ * The iPhone app's Welcome back: the browser first, back again (the owner,
+ * 2026-12-10: "Yes, bring the button back on tests"), then the email, then the
+ * number.
+ */
+const BROWSER_HINT =
+  'Sign in through your browser, with a link to your email, or a code to your number.';
+const BROWSER_NO_PHONE_HINT = 'Sign in through your browser or with a link to your email.';
 
-function signInHint(browser: boolean, phone: boolean, email: boolean): string {
+function signInHint(browser: boolean, phone: boolean): string {
   if (!browser) return SIGN_IN_HINT;
-  if (email) return phone ? BROWSER_EMAIL_HINT : BROWSER_ONLY_EMAIL_HINT;
-  return phone ? BROWSER_HINT : BROWSER_ONLY_HINT;
+  return phone ? BROWSER_HINT : BROWSER_NO_PHONE_HINT;
+}
+
+/** Welcome back's email button, right under the email (the owner, 2026-12-10). */
+export interface EmailButton {
+  label: string;
+  disabled: boolean;
+  working: boolean;
+  /** With the password open: back to the link, under Sign in. */
+  onLinkInstead: (() => void) | null;
 }
 
 export function SignInStep({
@@ -372,27 +384,27 @@ export function SignInStep({
   notice,
   phoneWay = null,
   emailWay,
-  emailShown = true,
+  emailButton,
 }: FieldsProps & {
   ways: WaysIn;
   notice: string | null;
   phoneWay?: PhoneWay | null;
   emailWay: EmailWay;
-  /**
-   * False in the iPhone app until Other ways to sign in opens the email (the
-   * owner, 2026-12-09: "have the [browser] option, and phone number below,
-   * but hide the other options behind other ways to login").
-   */
-  emailShown?: boolean;
+  emailButton: EmailButton;
 }) {
-  // Two boxes, the number and the email, each with an example in it, and
-  // Google and Apple under them, below the fold (the owner, 2026-12-08: "We
-  // should have two boxes, one for e-mail and another for phone number with
-  // examples in each").
+  // The email first, with its own button under it, then the number (the
+  // owner, 2026-12-10: "Can we also move the e-mail above the phone? I think
+  // we should prioritize e-mail.."). In the iPhone app, the browser above
+  // both: somebody who joined on the website gets the app from its nudge and
+  // signs in here with no password (the owner, 2026-12-10: "people will
+  // create an account in their browser. Get a nudge to download the app and
+  // download it. Ideally sign in is easy there"). Google and Apple under
+  // them, below the fold.
+  const browser = ways.browserSignIn;
   return (
     <>
       <Question>Welcome back</Question>
-      <Sub>{signInHint(ways.browserSignIn !== null, phoneWay !== null, emailShown)}</Sub>
+      <Sub>{signInHint(browser !== null, phoneWay !== null)}</Sub>
       {/* No Terms line (the owner, 2026-12-08: "They already went over it in
           onboarding"): anybody who has not agreed, somebody new by Google or
           Apple included, is shown Before you join after signing in. */}
@@ -401,25 +413,39 @@ export function SignInStep({
           {notice}
         </p>
       ) : null}
-      {ways.browserSignIn ? (
-        <BrowserSignInButton signIn={ways.browserSignIn} disabled={ways.busy} />
-      ) : null}
-      {phoneWay ? (
+      {browser ? (
         <>
-          <PhoneWayIn way={phoneWay} busy={ways.busy} mode="signin" />
-          {emailShown ? <Divider>or</Divider> : null}
+          <BrowserSignInButton signIn={browser} disabled={ways.busy} />
+          <Divider>or</Divider>
         </>
       ) : null}
-      {/* No focus with the number above it: neither box is the one to
-          start in, and a keyboard over the number would hide it. Opened
-          from Other ways to sign in, the email is what was asked for. */}
-      {emailShown ? (
-        <SignInFields
-          data={data}
-          set={set}
-          emailWay={emailWay}
-          focus={!phoneWay || ways.browserSignIn !== null}
-        />
+      {/* No focus with the browser or the number there: neither box is the
+          one to start in, and the keyboard would cover them. */}
+      <SignInFields data={data} set={set} emailWay={emailWay} focus={!phoneWay && !browser} />
+      <div className="mt-4">
+        {browser ? (
+          // Not a second gold button under the browser's: the number's blue.
+          <button
+            type="submit"
+            disabled={emailButton.disabled || emailButton.working}
+            className={`${SOCIAL_BUTTON} bg-action text-white`}
+          >
+            {emailButton.working ? <Loader2 className="h-4 w-4 animate-spin" /> : emailButton.label}
+          </button>
+        ) : (
+          <PrimaryButton disabled={emailButton.disabled || emailButton.working}>
+            {emailButton.working ? <Loader2 className="h-4 w-4 animate-spin" /> : emailButton.label}
+          </PrimaryButton>
+        )}
+        {emailButton.onLinkInstead ? (
+          <LinkButton onClick={emailButton.onLinkInstead}>Email me a link instead</LinkButton>
+        ) : null}
+      </div>
+      {phoneWay ? (
+        <>
+          <Divider>or</Divider>
+          <PhoneWayIn way={phoneWay} busy={ways.busy} mode="signin" />
+        </>
       ) : null}
     </>
   );
@@ -512,16 +538,11 @@ function SignInFields({
   focus,
 }: FieldsProps & { emailWay: EmailWay; focus: boolean }) {
   const { usePassword, onForgot } = emailWay;
+  // Its button is right under it, so no footer to bring up over the keyboard.
   const emailRef = useAutoFocus(focus);
-  const emailLabel = useRef<HTMLLabelElement>(null);
-  useRevealFooterOnKeyboard(emailLabel);
   return (
     <>
-      <label
-        ref={emailLabel}
-        htmlFor="email"
-        className="mt-5 block font-bold text-[0.8125rem] text-ink"
-      >
+      <label htmlFor="email" className="mt-5 block font-bold text-[0.8125rem] text-ink">
         Email
       </label>
       <Field
