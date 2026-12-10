@@ -8,9 +8,10 @@
  * pictures the club sent, and pictures 95% of all it sent, over the plan's 5 GB a month.
  *
  * So in the store app the page keeps each picture itself, in IndexedDB, under its bucket and
- * path, and draws it from a `blob:` URL. Who may see a picture is unchanged: the page is only
- * given a kept picture for a path that has a signed URL now, so storage has said yes within the
- * day (src/lib/chat/attachments.ts). A kept picture leaves:
+ * path, and draws it from a `blob:` URL. A kept picture is drawn at once, without asking storage
+ * first (the owner, 2026-12-10: the member has seen it already, and waiting on the slow database
+ * to sign it again only held the screen up); only a picture not kept yet is signed, to download
+ * it. A kept picture leaves:
  *
  *   - on sign-out, with everything (`forgetAllOnPhone`);
  *   - when storage refuses it at the daily check (`sweepPhone`): the member lost access, left
@@ -88,6 +89,11 @@ function run<T>(
 /** The kept picture's URL, if this run has drawn it already: there on the first render. */
 export function phonePictureUrl(key: string): string | undefined {
   return local.get(key);
+}
+
+/** The kept copy's URL, or null: looks on the phone only, never asks storage. */
+export function findOnPhone(key: string): Promise<string | null> {
+  return keepOnPhone(key, '', false);
 }
 
 /**

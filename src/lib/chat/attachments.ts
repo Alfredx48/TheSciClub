@@ -2,8 +2,16 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
 import { gifToVideo } from '@/lib/gif-video';
 import { preparePhoto, prepareThumb } from '@/lib/image';
-import { forgetKeptPictures, forgetKeptPicturesFor } from '@/lib/kept-pictures';
 import {
+  findKeptPicture,
+  forgetKeptPictures,
+  forgetKeptPicturesFor,
+  keptAddress,
+  keptPictureUrl,
+  sweepKeptPictures,
+} from '@/lib/kept-pictures';
+import {
+  findOnPhone,
   forgetAllOnPhone,
   forgetOnPhone,
   keepOnPhone,
@@ -204,7 +212,10 @@ const KEPT_KEYS: Partial<Record<SignedBucket, string>> = {
   'link-previews': 'thesciclub.signed-link-previews',
 };
 
+/** A small copy storage said is not there, remembered for its day (chat since 2026-12-10, so an old
+ * photograph without one is not signed again on every open only to learn that). */
 const KEPT_MISSING_KEYS: Partial<Record<SignedBucket, string>> = {
+  chat: 'thesciclub.missing-chat',
   photos: 'thesciclub.missing-photos',
   'link-previews': 'thesciclub.missing-link-previews',
 };
@@ -339,6 +350,7 @@ export function resetAttachmentUrls(): void {
     for (const storedUnder of Object.values(KEPT_KEYS)) localStorage.removeItem(storedUnder);
     for (const storedUnder of Object.values(KEPT_MISSING_KEYS))
       localStorage.removeItem(storedUnder);
+    localStorage.removeItem(KEPT_SWEPT_AT);
   } catch {
     // Nothing was kept where storage is blocked.
   }
@@ -522,11 +534,11 @@ const unkept = new Set<string>();
 let sweepStarted = false;
 
 /**
- * Asks storage again for pictures the store app keeps, a hundred at a time; answers those it
+ * Asks storage again for pictures this device keeps, a hundred at a time; answers those it
  * refused. Refreshes their signed URLs on the way. Nothing is answered for a bucket it could not
  * ask (offline), so nothing is dropped for that.
  */
-async function refusedOnPhone(keys: string[]): Promise<string[]> {
+async function refusedByStorage(keys: string[]): Promise<string[]> {
   const byBucket = new Map<SignedBucket, string[]>();
   for (const key of keys) {
     const [bucket, path] = key.split('\n') as [SignedBucket, string | undefined];
@@ -558,28 +570,70 @@ async function refusedOnPhone(keys: string[]): Promise<string[]> {
   return refused;
 }
 
+/** This device's kept copy of a path, if this page has drawn it already. */
+function keptNow(native: boolean, bucket: SignedBucket, path: string): string | undefined {
+  const at = cacheKey(bucket, path);
+  return native ? phonePictureUrl(at) : keptPictureUrl(at);
+}
+
 /**
- * In the store app, the phone's own copy for each signed path (src/lib/phone-pictures.ts); a
- * path whose copy is not ready yet is absent, so no <img> downloads it a second time.
+ * What to draw for each path: the kept copy where there is one; otherwise its signed URL — on the
+ * website, whose service worker downloads and keeps it, but in the store app only for a picture
+ * that could not be kept, so no <img> downloads a picture the page is already downloading.
  */
-function onPhone(bucket: SignedBucket, urls: Map<string, string>): Map<string, string> {
+function toDraw(
+  native: boolean,
+  bucket: SignedBucket,
+  paths: readonly string[],
+  urls: Map<string, string>,
+): Map<string, string> {
   const out = new Map<string, string>();
-  for (const [path, url] of urls) {
-    const key = cacheKey(bucket, path);
-    const kept = phonePictureUrl(key);
+  for (const path of paths) {
+    const kept = keptNow(native, bucket, path);
+    const url = urls.get(path);
     if (kept) out.set(path, kept);
-    else if (unkept.has(key)) out.set(path, url);
+    else if (url && (!native || unkept.has(cacheKey(bucket, path)))) out.set(path, url);
   }
   return out;
 }
 
+const KEPT_SWEPT_AT = 'thesciclub.kept-swept';
+
+/** Whether the website's once-a-day check is due; marks it done if so. */
+function webSweepDue(now = Date.now()): boolean {
+  try {
+    if (now - Number(localStorage.getItem(KEPT_SWEPT_AT) ?? 0) < 24 * 3600 * 1000) return false;
+    localStorage.setItem(KEPT_SWEPT_AT, String(now));
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** The once-a-day check of what this device keeps, ten seconds after the first pictures. */
+function startSweep(native: boolean): void {
+  if (sweepStarted) return;
+  sweepStarted = true;
+  setTimeout(() => {
+    if (native) void sweepPhone(refusedByStorage);
+    else if (webSweepDue()) void sweepKeptPictures(refusedByStorage);
+  }, 10_000);
+}
+
+const SUPABASE_URL = (import.meta.env.VITE_SUPABASE_URL as string | undefined) ?? '';
+
 /**
- * Signed URLs for the paths given, as they arrive; a path with no URL is absent. Cached URLs are
- * there on the first render, so a face does not blink to its initials.
+ * URLs to draw the paths given with, as they arrive; a path with none is absent.
  *
- * In the store app each is the phone's kept copy instead, downloaded once (2026-12-10). `keep`
- * false only signs, and draws what is kept already: for a screen that warms URLs for another, and
- * for photographs still far off screen, which the app does not download before they are near.
+ * A picture this device keeps (the website's service worker, src/lib/kept-pictures.ts; the store
+ * app's own store, src/lib/phone-pictures.ts) is drawn straight from it, without asking storage
+ * to sign it first (the owner, 2026-12-10: the member has seen it already, and waiting on the slow
+ * database held the screen up). Only what is not kept is signed, to be downloaded once. Cached
+ * signed URLs are there on the first render, so a face does not blink to its initials.
+ *
+ * `keep` false only signs, and draws what is kept already: for a screen that warms URLs for
+ * another, and for photographs still far off screen, which the store app does not download
+ * before they are near.
  */
 export function useAttachmentUrls(
   paths: readonly string[],
@@ -598,26 +652,45 @@ export function useAttachmentUrls(
 
   useEffect(() => {
     if (!key) return;
-    let live = true;
-    void signUrls(bucket, key.split('\n')).then((urls) => {
-      if (!live) return;
+    // Asked after each await, as a call: a plain flag reads to the linter as never changing.
+    const life = { live: true };
+    const gone = () => !life.live;
+    const all = key.split('\n');
+    void (async () => {
+      startSweep(native);
+      // 1. What this device keeps, looked up on the device. The website needs no lookup for a
+      //    path with a signed URL still good: its worker answers that URL from the kept copy.
+      const signedNow = cachedUrls(bucket, all);
+      const look = all.filter(
+        (path) => !keptNow(native, bucket, path) && (native || !signedNow.has(path)),
+      );
+      const found = await Promise.all(
+        look.map((path) =>
+          native
+            ? findOnPhone(cacheKey(bucket, path))
+            : findKeptPicture(cacheKey(bucket, path), keptAddress(SUPABASE_URL, bucket, path)),
+        ),
+      );
+      if (gone()) return;
+      if (found.some(Boolean)) setReady((n) => n + 1);
+      // 2. The rest are signed, to be downloaded (and kept) once.
+      const rest = all.filter((path) => !keptNow(native, bucket, path));
+      if (rest.length === 0) return;
+      const urls = await signUrls(bucket, rest);
+      if (gone()) return;
       setArrived({ key, urls });
-      if (!native) return;
-      if (!sweepStarted) {
-        sweepStarted = true;
-        setTimeout(() => void sweepPhone(refusedOnPhone), 10_000);
-      }
+      if (!native || !keep) return;
       for (const [path, url] of urls) {
         const at = cacheKey(bucket, path);
         if (phonePictureUrl(at) || unkept.has(at)) continue;
-        void keepOnPhone(at, url, keep).then((kept) => {
-          if (!kept && keep) unkept.add(at);
-          if (live) setReady((n) => n + 1);
+        void keepOnPhone(at, url).then((kept) => {
+          if (!kept) unkept.add(at);
+          if (!gone()) setReady((n) => n + 1);
         });
       }
-    });
+    })();
     return () => {
-      live = false;
+      life.live = false;
     };
   }, [key, bucket, native, keep]);
 
@@ -627,7 +700,10 @@ export function useAttachmentUrls(
       ? arrived.urls
       : cachedUrls(bucket, key.split('\n'));
   // biome-ignore lint/correctness/useExhaustiveDependencies: `ready` is the signal to look again.
-  return useMemo(() => (native ? onPhone(bucket, urls) : urls), [native, bucket, urls, ready]);
+  return useMemo(
+    () => (key ? toDraw(native, bucket, key.split('\n'), urls) : NONE),
+    [native, bucket, key, urls, ready],
+  );
 }
 
 /**
