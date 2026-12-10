@@ -12,6 +12,7 @@
  * Both are this member's own, already on this device, and both go at sign-out
  * (lib/account.tsx) so the next person on it sees neither.
  */
+import { onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { sessionStorageKey } from '@/lib/url-session';
 
 const MEMBER_KEY = 'club:last-member';
@@ -90,12 +91,11 @@ export function lastHomeFeed(userId: string): unknown[] | null {
   }
 }
 
-/** At sign-out, or when the door turns somebody away: nothing of theirs stays. */
-export function forgetLastSeen(): void {
+/** Forget cached Home feeds (e.g. after a block, so hidden posts cannot flash on reopen). */
+export function forgetHomeFeeds(): void {
   const store = storage();
   if (!store) return;
   try {
-    store.removeItem(MEMBER_KEY);
     for (let i = store.length - 1; i >= 0; i--) {
       const key = store.key(i);
       if (key?.startsWith(FEED_PREFIX)) store.removeItem(key);
@@ -104,3 +104,18 @@ export function forgetLastSeen(): void {
     // Blocked: there was nothing kept either.
   }
 }
+
+/** At sign-out, account change, or pause: nothing of theirs stays. */
+export function forgetLastSeen(): void {
+  const store = storage();
+  if (!store) return;
+  try {
+    store.removeItem(MEMBER_KEY);
+  } catch {
+    // Blocked: there was nothing kept either.
+  }
+  forgetHomeFeeds();
+}
+
+onForgetSharedReads(forgetLastSeen);
+onDirectoryChanged(forgetHomeFeeds);

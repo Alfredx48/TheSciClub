@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAccount } from '@/lib/account';
+import { resetAttachmentUrls } from '@/lib/chat/attachments';
 import type { ChatWriteResult } from '@/lib/chat/threads';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { directoryChanged } from '@/lib/shared-reads';
@@ -32,6 +33,7 @@ const UNBLOCK_FAILED = { attempt: 'They are still blocked.' };
 export async function blockMember(memberId: string): Promise<ChatWriteResult<null>> {
   const { error } = await getSupabase().rpc('block_member', { member: memberId });
   if (error) return { ok: false, error: describeError(error, BLOCK_FAILED) };
+  resetAttachmentUrls();
   directoryChanged();
   return { ok: true, value: null };
 }

@@ -193,7 +193,7 @@ export interface MembersState {
 export type DirectoryUse = 'deck' | 'names';
 
 /** A kept read older than this is read again, behind it, when a screen opens. */
-export const DIRECTORY_FRESH_MS = 60_000;
+export const DIRECTORY_FRESH_MS = 10 * 60_000;
 
 type DirectoryRead = { members: BrowseMember[]; error: null } | { members: null; error: string };
 

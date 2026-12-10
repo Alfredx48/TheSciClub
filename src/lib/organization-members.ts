@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
+import { calendarChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -288,6 +289,7 @@ export async function setJoinsNeedApproval(
       p_needed: needed,
     });
     if (error) return { ok: false, error: describeError(error, refusal) };
+    calendarChanged();
     return { ok: true };
   } catch (e) {
     return { ok: false, error: describeThrown(e, refusal) };
@@ -306,6 +308,7 @@ export async function setCollectsRsvps(
       p_collects: collects,
     });
     if (error) return { ok: false, error: describeError(error, refusal) };
+    calendarChanged();
     return { ok: true };
   } catch (e) {
     return { ok: false, error: describeThrown(e, refusal) };
@@ -324,6 +327,7 @@ export async function setOrganizationSummary(
       p_summary: summary,
     });
     if (error) return { ok: false, error: describeError(error, refusal) };
+    calendarChanged();
     return { ok: true };
   } catch (e) {
     return { ok: false, error: describeThrown(e, refusal) };

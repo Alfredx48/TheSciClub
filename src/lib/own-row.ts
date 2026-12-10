@@ -1,5 +1,5 @@
 import { onKeptReadsStale } from '@/lib/kept-reads';
-import { onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
+import { isKeepingOwnRow, onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import { ownRowRead } from '@/lib/wheelie-toast';
 
@@ -78,6 +78,7 @@ export type SharedRow =
 let kept: { at: number; read: Promise<SharedRow> } | null = null;
 
 export function ownRowChanged(): void {
+  if (isKeepingOwnRow()) return;
   kept = null;
 }
 

@@ -148,6 +148,7 @@ export async function saveOrganizationLogo(
       // Its failure is not reported: the new logo is saved either way.
       await supabase.storage.from(PHOTOS_BUCKET).remove([previous]);
     }
+    calendarChanged();
     return { ok: true, path };
   } catch (error) {
     return { ok: false, error: describeThrown(error, LOGO_REFUSAL) };
@@ -157,9 +158,12 @@ export async function saveOrganizationLogo(
 export async function removeOrganization(id: string) {
   try {
     const { error } = await getSupabase().rpc('admin_remove_organization', { organization: id });
-    return error
-      ? { ok: false, error: describeError(error, 'The organization was not removed.') }
-      : { ok: true };
+    if (error) {
+      return { ok: false, error: describeError(error, 'The organization was not removed.') };
+    }
+    forgetOrganizationDescriptions();
+    calendarChanged();
+    return { ok: true };
   } catch (error) {
     return { ok: false, error: describeThrown(error, 'The organization was not removed.') };
   }

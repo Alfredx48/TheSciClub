@@ -356,7 +356,9 @@ export function useOwnAccount({
       // changed, so only another person, a sign-out, or their own account
       // changing reads again.
       if (event === 'SIGNED_OUT') {
+        resetAttachmentUrls();
         void forgetDrafts();
+        forgetSharedReads();
         forgetLastSeen();
       }
       if (event === 'INITIAL_SESSION' || !answered) return;

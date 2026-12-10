@@ -6,6 +6,7 @@ import {
   rememberMember,
   saveHomeFeed,
 } from '@/lib/home/last-seen';
+import { directoryChanged, forgetSharedReads } from '@/lib/shared-reads';
 import { sessionStorageKey } from '@/lib/url-session';
 
 // The owner, 2026-11-21: the app opens on what this device last saw. Only for
@@ -56,5 +57,20 @@ describe('what this device last saw', () => {
       JSON.stringify({ at: Date.now() - 8 * 24 * 60 * 60 * 1000, rows: [{ id: 't1' }] }),
     );
     expect(lastHomeFeed('u1')).toBeNull();
+  });
+
+  it('clears cached home feeds on block (directoryChanged) and clears everything on forgetSharedReads', () => {
+    rememberMember({ userId: 'u1', isAdmin: false, displayName: 'Jan' });
+    saveHomeFeed('u1', [{ id: 't1' }]);
+    signedInAs('u1');
+
+    directoryChanged();
+    expect(lastHomeFeed('u1')).toBeNull();
+    expect(lastMember()).toEqual({ userId: 'u1', isAdmin: false, displayName: 'Jan' });
+
+    saveHomeFeed('u1', [{ id: 't1' }]);
+    forgetSharedReads();
+    expect(lastHomeFeed('u1')).toBeNull();
+    expect(lastMember()).toBeNull();
   });
 });

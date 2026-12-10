@@ -8,13 +8,25 @@
  * loading the Supabase client ahead of a test file's mock of it.
  */
 const forgetters = new Set<() => void>();
+let keepingOwnRow = false;
 
 export function onForgetSharedReads(forget: () => void): void {
   forgetters.add(forget);
 }
 
-export function forgetSharedReads(): void {
-  for (const forget of forgetters) forget();
+/** True while `forgetSharedReads({ keepOwnRow: true })` is clearing club caches on pause. */
+export function isKeepingOwnRow(): boolean {
+  return keepingOwnRow;
+}
+
+export function forgetSharedReads(options: { keepOwnRow?: boolean } = {}): void {
+  const prev = keepingOwnRow;
+  keepingOwnRow = Boolean(options.keepOwnRow);
+  try {
+    for (const forget of forgetters) forget();
+  } finally {
+    keepingOwnRow = prev;
+  }
 }
 
 const changeListeners = new Set<() => void>();

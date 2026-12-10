@@ -3,6 +3,7 @@ import { describeError, describeThrown, type Failure } from '@/lib/describe-erro
 import type { EventPhoto, MorePhotoChange } from '@/lib/events';
 import { preparePhoto } from '@/lib/image';
 import { PHOTOS_BUCKET } from '@/lib/photos';
+import { calendarChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -290,12 +291,14 @@ export function reportReview(reviewId: string, note: string) {
   );
 }
 
-export function setAnonymousReviews(organizationId: string, allowed: boolean) {
-  return write(
+export async function setAnonymousReviews(organizationId: string, allowed: boolean) {
+  const result = await write(
     'set_organization_anonymous_reviews',
     { p_organization: organizationId, p_allowed: allowed },
     'That was not saved. Try again.',
   );
+  if (result.ok) calendarChanged();
+  return result;
 }
 
 export interface ReportedReview {

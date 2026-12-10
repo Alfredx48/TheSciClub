@@ -1,4 +1,6 @@
 import { describeError, describeThrown } from '@/lib/describe-error';
+import { keptReadsStale } from '@/lib/kept-reads';
+import { rsvpChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -27,7 +29,10 @@ export async function setEventDeclined(
       p_event: eventId,
       p_declined: declined,
     });
-    return error ? { ok: false, error: describeError(error, REFUSAL) } : { ok: true };
+    if (error) return { ok: false, error: describeError(error, REFUSAL) };
+    rsvpChanged();
+    keptReadsStale();
+    return { ok: true };
   } catch (e) {
     return { ok: false, error: describeThrown(e, REFUSAL) };
   }

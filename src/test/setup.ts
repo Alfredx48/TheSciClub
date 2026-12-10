@@ -16,7 +16,9 @@ import { forgetSharedReads } from '@/lib/shared-reads';
 afterEach(cleanup);
 
 /** Reads shared between screens start from nothing in each test (lib/shared-reads.ts). */
-afterEach(forgetSharedReads);
+afterEach(() => {
+  forgetSharedReads();
+});
 
 /** Each test's first focus is a return of its own (lib/page-return.ts). */
 afterEach(resetPageReturnForTest);
