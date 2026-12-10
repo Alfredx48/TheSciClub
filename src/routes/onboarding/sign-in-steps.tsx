@@ -22,7 +22,6 @@ import {
   Field,
   Fine,
   LinkButton,
-  PrimaryButton,
   Question,
   Sub,
   useAutoFocus,
@@ -423,20 +422,17 @@ export function SignInStep({
           one to start in, and the keyboard would cover them. */}
       <SignInFields data={data} set={set} emailWay={emailWay} focus={!phoneWay && !browser} />
       <div className="mt-4">
-        {browser ? (
-          // Not a second gold button under the browser's: the number's blue.
-          <button
-            type="submit"
-            disabled={emailButton.disabled || emailButton.working}
-            className={`${SOCIAL_BUTTON} bg-action text-white`}
-          >
-            {emailButton.working ? <Loader2 className="h-4 w-4 animate-spin" /> : emailButton.label}
-          </button>
-        ) : (
-          <PrimaryButton disabled={emailButton.disabled || emailButton.working}>
-            {emailButton.working ? <Loader2 className="h-4 w-4 animate-spin" /> : emailButton.label}
-          </PrimaryButton>
-        )}
+        {/* The number's blue, on the website too (the owner, 2026-12-10: "Yes,
+            match them"): empty, the gold one looked fainter than Text me a
+            code under it, and the email is the one to lead. In the app it is
+            also not a second gold button under the browser's. */}
+        <button
+          type="submit"
+          disabled={emailButton.disabled || emailButton.working}
+          className={`${SOCIAL_BUTTON} bg-action text-white`}
+        >
+          {emailButton.working ? <Loader2 className="h-4 w-4 animate-spin" /> : emailButton.label}
+        </button>
         {emailButton.onLinkInstead ? (
           <LinkButton onClick={emailButton.onLinkInstead}>Email me a link instead</LinkButton>
         ) : null}
