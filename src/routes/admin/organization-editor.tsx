@@ -5,6 +5,7 @@ import { useAnnounce } from '@/lib/announce';
 import { useFormDraft } from '@/lib/form-draft';
 import { squareOnOwnGround } from '@/lib/image';
 import { ORGANIZATION_CATEGORIES, type OrganizationCategory } from '@/lib/organization-categories';
+import { readDescription } from '@/lib/organization-descriptions';
 import {
   logoFillsTile,
   type OrganizationDraft,
@@ -40,20 +41,7 @@ const hasLogoFile = (logo: LogoChange) => logo.kind === 'new';
 const field =
   'mt-1 min-h-[44px] w-full rounded-[11px] border border-line bg-paper px-3 py-2 text-[1rem] text-ink';
 
-/**
- * The one form for an organization. An administrator's saves. A new one from
- * anybody else is sent to the administrators instead (20261101010000), without
- * a logo or the vouching box, which are theirs to set. `request` opens what a
- * member sent, and saving it approves it.
- */
-export function OrganizationEditor({
-  organization,
-  draftKey,
-  administrator,
-  request,
-  onSaved,
-  onCancel,
-}: {
+interface EditorProps {
   organization: Organization | null;
   draftKey?: string | undefined;
   administrator: boolean;
@@ -61,7 +49,81 @@ export function OrganizationEditor({
   /** `warning` when the organization saved and its new logo did not. */
   onSaved: (warning?: string) => void;
   onCancel: () => void;
-}) {
+}
+
+/**
+ * The one form for an organization. An administrator's saves. A new one from
+ * anybody else is sent to the administrators instead (20261101010000), without
+ * a logo or the vouching box, which are theirs to set. `request` opens what a
+ * member sent, and saving it approves it.
+ *
+ * The list carries no descriptions, and a form opened without one would save
+ * an empty one over it. So an organization's is read before its form opens.
+ */
+export function OrganizationEditor(props: EditorProps) {
+  const id = props.organization?.id;
+  const [read, setRead] = useState<{ description: string | null } | null>(null);
+  const [attempt, setAttempt] = useState(0);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Try again reads again.
+  useEffect(() => {
+    if (!id) return;
+    let live = true;
+    setRead(null);
+    void readDescription(id).then((description) => {
+      if (live) setRead({ description });
+    });
+    return () => {
+      live = false;
+    };
+  }, [id, attempt]);
+
+  if (!props.organization) return <OrganizationForm {...props} />;
+  if (typeof read?.description === 'string') {
+    return (
+      <OrganizationForm
+        {...props}
+        organization={{ ...props.organization, description: read.description }}
+      />
+    );
+  }
+  return (
+    <div className="mt-3">
+      <p role="status" className="text-[0.9375rem] text-grey">
+        {read ? 'Could not load this organization.' : 'Loading…'}
+      </p>
+      <div className="mt-2 flex gap-2">
+        {read ? (
+          <button
+            type="button"
+            onClick={() => {
+              setAttempt((n) => n + 1);
+            }}
+            className="min-h-[44px] rounded-lg bg-action px-4 font-bold text-white"
+          >
+            Try again
+          </button>
+        ) : null}
+        <button
+          type="button"
+          onClick={props.onCancel}
+          className="min-h-[44px] rounded-lg border border-line px-4 font-bold text-ink"
+        >
+          Cancel
+        </button>
+      </div>
+    </div>
+  );
+}
+
+function OrganizationForm({
+  organization,
+  draftKey,
+  administrator,
+  request,
+  onSaved,
+  onCancel,
+}: EditorProps) {
   const asking = !organization && !administrator;
   const newDraftKey = organization || request ? undefined : draftKey;
   const {

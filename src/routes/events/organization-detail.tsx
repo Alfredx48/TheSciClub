@@ -1,11 +1,12 @@
 import { ChevronRight } from 'lucide-react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { OwnBack } from '@/components/back-line';
 import { MemberAvatar } from '@/components/member-avatar';
 import { useAccount } from '@/lib/account';
 import { useEvents } from '@/lib/events';
 import { useOrganizationGrants } from '@/lib/grants';
+import { useWithDescriptions } from '@/lib/organization-descriptions';
 import { useOrganizationFollows } from '@/lib/organization-follows';
 import {
   fetchOrganizationMembers,
@@ -59,6 +60,9 @@ export default function OrganizationDetailPage() {
   const location = useLocation();
   const back = backToEvents(location);
   const { byId, loading } = useOrganizations();
+  const listed = id ? byId.get(id) : undefined;
+  const alone = useMemo(() => (listed ? [listed] : []), [listed]);
+  const [described] = useWithDescriptions(alone);
   const follows = useOrganizationFollows();
   const { events } = useEvents({ organizationId: id ?? '00000000-0000-0000-0000-000000000000' });
   const { grants } = useOrganizationGrants(id);
@@ -251,7 +255,7 @@ export default function OrganizationDetailPage() {
         {/* The small Markdown events use: paragraphs, bold, lists, links. */}
         <EventDescription
           html=""
-          text={organization.description}
+          text={described?.description ?? ''}
           className="mt-2.5 text-[0.8875rem] text-ink leading-[1.52] [&_a]:font-semibold [&_a]:text-emphasis [&_a]:underline [&_a]:[overflow-wrap:anywhere] [&_li]:ml-5 [&_li]:mt-1 [&_ol]:mt-2 [&_ol]:list-decimal [&_p:first-child]:mt-0 [&_p]:mt-2.5 [&_strong]:font-bold [&_ul]:mt-2 [&_ul]:list-disc"
         />
 

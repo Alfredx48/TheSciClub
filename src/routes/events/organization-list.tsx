@@ -3,6 +3,7 @@ import { useMemo, useState } from 'react';
 import { FilterChip } from '@/components/filter-sheet-shell';
 import { californiaToday, type Grant, grantStatus, useGrantsByOrganization } from '@/lib/grants';
 import { NO_CATEGORY } from '@/lib/organization-categories';
+import { useWithDescriptions } from '@/lib/organization-descriptions';
 import { runsSport } from '@/lib/organization-sports';
 import { matchesSearch, searchWords } from '@/lib/search';
 import { FollowButton } from '@/routes/events/follow-button';
@@ -243,9 +244,11 @@ export function useDirectory(
   const grants = useGrantsByOrganization();
   const today = californiaToday();
   const counts = useMemo(() => eventCounts(events), [events]);
+  // The search and the sport filters read the descriptions too.
+  const described = useWithDescriptions(organizations);
   const shown = useMemo(
     () =>
-      [...organizations]
+      [...described]
         .filter((organization) =>
           matchesDirectory(organization, filters, {
             grants: grants.get(organization.id),
@@ -259,7 +262,7 @@ export function useDirectory(
             ? byNearestThenActivity(milesAway, counts)
             : byCalendarActivity(counts),
         ),
-    [organizations, filters, grants, counts, following, today, milesAway],
+    [described, filters, grants, counts, following, today, milesAway],
   );
   return { shown, grants, counts, today };
 }

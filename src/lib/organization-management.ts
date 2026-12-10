@@ -1,6 +1,7 @@
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { preparePhoto, squareOnOwnGround } from '@/lib/image';
 import type { OrganizationCategory } from '@/lib/organization-categories';
+import { forgetOrganizationDescriptions } from '@/lib/organization-descriptions';
 import { PHOTOS_BUCKET } from '@/lib/photos';
 import { calendarChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
@@ -77,7 +78,10 @@ export async function saveOrganization(
       })) as { error: Failure | null };
       if (unset) return { ok: false, error: describeError(unset, 'Its type was not saved.') };
     }
-    if (!error) calendarChanged();
+    if (!error) {
+      forgetOrganizationDescriptions();
+      calendarChanged();
+    }
     return error
       ? {
           ok: false,
