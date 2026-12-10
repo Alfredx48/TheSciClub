@@ -1,4 +1,4 @@
-import { ChevronDown, KeyRound } from 'lucide-react';
+import { ChevronDown, ClipboardPaste, KeyRound } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BrowserSignInButton } from '@/components/browser-sign-in-button';
@@ -787,6 +787,34 @@ export function CheckEmailLinkStep({
   onCode: (code: string) => void;
 }) {
   const [code, setCode] = useState('');
+  const [pasteProblem, setPasteProblem] = useState<string | null>(null);
+  // Copied from the email by pressing and holding the code (the owner,
+  // 2026-12-10: "add the paste button and the hint"). Not where the browser
+  // cannot read the clipboard; Safari asks with its own Paste bubble first.
+  const canPaste =
+    typeof navigator !== 'undefined' &&
+    'clipboard' in navigator &&
+    typeof navigator.clipboard.readText === 'function';
+  async function paste() {
+    setPasteProblem(null);
+    let text: string;
+    try {
+      text = await navigator.clipboard.readText();
+    } catch {
+      setPasteProblem('Could not paste. Type the code instead.');
+      return;
+    }
+    const found = new RegExp(`\\b\\d{${CODE_LENGTH}}\\b`).exec(text.replace(/[\s-]/g, ''));
+    const digits = found?.[0] ?? text.replace(/\D/g, '');
+    if (digits.length !== CODE_LENGTH) {
+      setPasteProblem(
+        `No ${CODE_LENGTH}-digit code was copied. In the email, press and hold the code, then tap Copy.`,
+      );
+      return;
+    }
+    setCode(digits);
+    onCode(digits);
+  }
   return (
     <>
       <Question>{title}</Question>
@@ -799,8 +827,8 @@ export function CheckEmailLinkStep({
         ) : null}
         .{' '}
         {anyDevice
-          ? `Tap the button in it, on any device, to ${what}, or type its ${CODE_LENGTH}-digit code here. This screen moves on once you confirm.`
-          : `Tap the button in it on this device to ${what}, or type its ${CODE_LENGTH}-digit code here: you go on as soon as it is in.`}{' '}
+          ? `Tap the button in it, on any device, to ${what}, or enter its ${CODE_LENGTH}-digit code below. This screen moves on once you confirm.`
+          : `Tap the button in it on this device to ${what}, or enter its ${CODE_LENGTH}-digit code below to go straight in.`}{' '}
         Look in spam if it does not arrive in a minute.
       </Sub>
       <label htmlFor="email-code" className="mt-5 block font-bold text-[0.8125rem] text-ink">
@@ -820,6 +848,24 @@ export function CheckEmailLinkStep({
         }}
         className={CODE_INPUT}
       />
+      {canPaste ? (
+        <button
+          type="button"
+          disabled={busy}
+          onClick={() => {
+            void paste();
+          }}
+          className="mt-3 flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis disabled:opacity-50"
+        >
+          <ClipboardPaste aria-hidden className="size-5" />
+          Paste code
+        </button>
+      ) : null}
+      {pasteProblem ? (
+        <p role="status" className="mt-2 font-bold text-[0.875rem] text-ink leading-[1.5]">
+          {pasteProblem}
+        </p>
+      ) : null}
       <button
         type="button"
         disabled={busy || secondsLeft > 0}

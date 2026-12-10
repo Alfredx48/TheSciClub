@@ -431,6 +431,10 @@ export default function OnboardingPage() {
         displayName: d.displayName.trim() === '' && name ? name : d.displayName,
         phone: d.phone.trim() === '' && phone ? formatPhoneInput(phone) : d.phone,
       }));
+      // Welcome back's number too, so I already have an account opens with
+      // both filled in (the owner, 2026-12-10: "let's prefill the appropriate
+      // field with the e-mail or phone number encoded in the link").
+      if (phone) setSignInPhone((now) => (now.trim() === '' ? formatPhoneInput(phone) : now));
       // Kept on the device as their registration would have been, so it
       // outlasts a round trip to Google or Apple, and the event opens once
       // they are in.
