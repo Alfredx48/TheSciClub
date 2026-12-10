@@ -17,6 +17,12 @@ const db = vi.hoisted(() => {
 vi.mock('@/lib/account', () => ({ useAccount: () => ({ status: 'member', userId: 'u1' }) }));
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
+    auth: {
+      getSession: () => Promise.resolve({ data: { session: { user: { id: 'u1' } } }, error: null }),
+    },
+    realtime: {
+      setAuth: () => Promise.resolve(),
+    },
     rpc: (name: string) => {
       db.calls.push(name);
       return Promise.resolve({ data: [db.row], error: null });
@@ -133,15 +139,23 @@ describe.each(cases)('$name in a second tab', ({ drawn, mount }) => {
 });
 
 describe('the realtime for another device', () => {
-  it('watches only this member’s private broadcast channel for notifications and threads', () => {
+  it('watches only this member’s private broadcast channel for notifications and threads', async () => {
     renderHook(useBadgeRealtime);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
     expect(db.channels).toHaveLength(1);
     expect(db.channels[0]).toEqual({
       topic: 'member:u1',
       options: { config: { private: true } },
       events: [
+        { kind: 'broadcast', event: 'INSERT' },
+        { kind: 'broadcast', event: 'UPDATE' },
+        { kind: 'broadcast', event: 'DELETE' },
         { kind: 'broadcast', event: 'notification' },
         { kind: 'broadcast', event: 'thread_member' },
+        { kind: 'broadcast', event: 'control' },
+        { kind: 'broadcast', event: 'typing' },
       ],
     });
   });

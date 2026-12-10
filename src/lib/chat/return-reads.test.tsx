@@ -19,6 +19,13 @@ vi.mock('@/lib/supabase', () => ({
   getSupabase: () => {
     const db = pagedDatabase(state.tables);
     return {
+      auth: {
+        getSession: () =>
+          Promise.resolve({ data: { session: { user: { id: 'me' } } }, error: null }),
+      },
+      realtime: {
+        setAuth: () => Promise.resolve(),
+      },
       from: (table: string) => {
         const query = db.from(table);
         const { then, maybeSingle } = query;
@@ -224,6 +231,7 @@ describe('back to a hidden topic', () => {
       chat_post_likes: 1,
       chat_post_scores: 1,
       chat_post_view_counts: 1,
+      chat_watch_topic: 1,
       my_badge_counts: 1,
     });
     const mark = state.sent.indexOf('chat_mark_topic_read_through');
@@ -243,6 +251,7 @@ describe('back to a hidden topic', () => {
       chat_post_reactions: 1,
       chat_post_likes: 1,
       chat_post_scores: 1,
+      chat_watch_topic: 1,
       my_badge_counts: 1,
     });
   });

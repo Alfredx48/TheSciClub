@@ -113,6 +113,14 @@ export function useAccount(): Account {
 
 const GUARD_COLUMNS = ['id', 'is_admin', 'display_name', 'status'];
 
+const recheckListeners = new Set<() => void>();
+
+/** Force RequireMember / useOwnAccount to re-read the own member row right away. */
+export function recheckOwnAccount(): void {
+  ownRowChanged();
+  for (const listener of recheckListeners) listener();
+}
+
 function same(a: Account, b: Account): boolean {
   return (
     a.status === b.status &&
@@ -160,6 +168,17 @@ export function useOwnAccount({
   // A good answer is in hand, so a failed refresh need not replace it.
   const known = useRef(false);
   const [attempt, setAttempt] = useState(0);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const trigger = () => {
+      setAttempt((current) => current + 1);
+    };
+    recheckListeners.add(trigger);
+    return () => {
+      recheckListeners.delete(trigger);
+    };
+  }, [enabled]);
 
   const retry = useCallback(() => {
     ownRowChanged();

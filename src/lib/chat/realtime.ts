@@ -1,5 +1,11 @@
 import { REALTIME_SUBSCRIBE_STATES } from '@supabase/supabase-js';
 import { useEffect, useRef } from 'react';
+import {
+  isReturnOnlyInBroadcast,
+  liveByBroadcast,
+  reconnectBroadcastOnReturn,
+  watchLiveRows,
+} from '@/lib/chat/live-broadcast';
 import { onPageReturn, pageHidden } from '@/lib/page-return';
 import { getSupabase } from '@/lib/supabase';
 
@@ -74,6 +80,9 @@ export function inFilter(column: string, ids: readonly string[]): string | null 
   return `${column}=in.(${unique.join(',')})`;
 }
 
+/** Close idle channels after the tab has been hidden this long (reopened on return). */
+export const HIDDEN_CLOSE_MS = 60_000;
+
 /**
  * Channels are named per subscription, not per table: with a shared name, one watcher
  * unsubscribing would take the other's events with it.
@@ -106,14 +115,62 @@ export function useRealtimeRows({
   useEffect(() => {
     if (!enabled) return;
 
-    const supabase = getSupabase();
-    channelCount += 1;
-    const channel = supabase.channel(`chat:${table}:${channelCount}`);
-    let subscribed = false;
-
     const fire = () => {
       if (!pageHidden()) latest.current();
     };
+    const fireReturn = () => {
+      if (pageHidden()) return;
+      if (latestReturn.current) latestReturn.current();
+      else latest.current();
+    };
+
+    // Per-member Broadcast mode (default since 20261210010000; set
+    // VITE_LIVE_UPDATES=postgres_changes to fall back): one private `member:<uid>` channel.
+    if (liveByBroadcast()) {
+      // Room and topic counts on /chat and /chat/rooms/:id refresh on return instead of live.
+      if (isReturnOnlyInBroadcast(table)) {
+        return onPageReturn(fireReturn);
+      }
+      let hadFirstSubscribe = false;
+      const stopWatch = watchLiveRows({
+        table,
+        filter,
+        row: (record, event) => {
+          if (pageHidden()) return;
+          if (event === 'DELETE') {
+            if (hearDeletes && record) latestDelete.current?.(record);
+            return;
+          }
+          if (latestRow.current && record) latestRow.current(record, event);
+          else latest.current();
+        },
+        subscribed: (reopenedFromHidden) => {
+          const first = !hadFirstSubscribe;
+          hadFirstSubscribe = true;
+          if (reopenedFromHidden && !first) return;
+          if (first && latestFirst.current) {
+            if (!pageHidden()) latestFirst.current();
+          } else fire();
+        },
+        blocksChanged: fire,
+      });
+      const stopReturn = onPageReturn(() => {
+        reconnectBroadcastOnReturn();
+        fireReturn();
+      });
+      return () => {
+        stopReturn();
+        stopWatch();
+      };
+    }
+
+    const supabase = getSupabase();
+    type Channel = ReturnType<typeof supabase.channel>;
+    let activeChannel: Channel | null = null;
+    let closeTimer: ReturnType<typeof setTimeout> | null = null;
+    let hadFirstSubscribe = false;
+    let skipReopenSubscribe = false;
+
     const changed =
       (event: 'INSERT' | 'UPDATE') => (payload?: { new?: Record<string, unknown> }) => {
         if (pageHidden()) return;
@@ -122,47 +179,100 @@ export function useRealtimeRows({
         else latest.current();
       };
 
-    channel
-      // No DELETE unless asked (onDelete): removal is a soft UPDATE. A whole topic's
-      // delete (20260927040000) is not heard: Realtime cannot filter deletes; rooms catch up on focus.
-      .on(
-        'postgres_changes',
-        { event: 'INSERT', schema: 'public', table, ...(filter ? { filter } : {}) },
-        changed('INSERT'),
-      )
-      .on(
-        'postgres_changes',
-        { event: 'UPDATE', schema: 'public', table, ...(filter ? { filter } : {}) },
-        changed('UPDATE'),
-      );
-    if (hearDeletes)
-      channel.on(
-        'postgres_changes',
-        { event: 'DELETE', schema: 'public', table },
-        (payload?: { old?: Record<string, unknown> }) => {
-          const old = payload?.old;
-          if (!pageHidden() && old && typeof old === 'object') latestDelete.current?.(old);
-        },
-      );
-    channel.subscribe((status) => {
-      // First subscribe and every reconnection (see the header).
-      if (status !== REALTIME_SUBSCRIBE_STATES.SUBSCRIBED) return;
-      const first = !subscribed;
-      subscribed = true;
-      if (first && latestFirst.current) {
-        if (!pageHidden()) latestFirst.current();
-      } else fire();
-    });
+    const clearCloseTimer = () => {
+      if (closeTimer !== null) {
+        clearTimeout(closeTimer);
+        closeTimer = null;
+      }
+    };
 
-    // Focus or shown again, heard once (src/lib/page-return.ts).
+    const openChannel = (fromReturn = false) => {
+      if (activeChannel) return;
+      channelCount += 1;
+      const channel = supabase.channel(`chat:${table}:${channelCount}`);
+      activeChannel = channel;
+      if (fromReturn) skipReopenSubscribe = true;
+
+      channel
+        // Separate INSERT and UPDATE bindings (never event: '*'): deletes cannot be filtered or
+        // RLS-checked, so DELETE is only attached when explicitly requested via onDelete.
+        .on(
+          'postgres_changes',
+          { event: 'INSERT', schema: 'public', table, ...(filter ? { filter } : {}) },
+          changed('INSERT'),
+        )
+        .on(
+          'postgres_changes',
+          { event: 'UPDATE', schema: 'public', table, ...(filter ? { filter } : {}) },
+          changed('UPDATE'),
+        );
+      if (hearDeletes)
+        channel.on(
+          'postgres_changes',
+          { event: 'DELETE', schema: 'public', table },
+          (payload?: { old?: Record<string, unknown> }) => {
+            const old = payload?.old;
+            if (!pageHidden() && old && typeof old === 'object') latestDelete.current?.(old);
+          },
+        );
+      channel.subscribe((status) => {
+        // Ignore stale events from a channel already torn down while hidden.
+        if (activeChannel !== channel || status !== REALTIME_SUBSCRIBE_STATES.SUBSCRIBED) return;
+        const first = !hadFirstSubscribe;
+        hadFirstSubscribe = true;
+        if (skipReopenSubscribe) {
+          // The return's own catch-up already ran when this channel was reopened.
+          skipReopenSubscribe = false;
+          return;
+        }
+        if (first && latestFirst.current) {
+          if (!pageHidden()) latestFirst.current();
+        } else fire();
+      });
+    };
+
+    const scheduleHiddenClose = () => {
+      clearCloseTimer();
+      if (!activeChannel) return;
+      closeTimer = setTimeout(() => {
+        closeTimer = null;
+        if (!pageHidden() || !activeChannel) return;
+        const closing = activeChannel;
+        activeChannel = null;
+        skipReopenSubscribe = false;
+        void supabase.removeChannel(closing);
+      }, HIDDEN_CLOSE_MS);
+    };
+
+    const onVisibility = () => {
+      if (pageHidden()) {
+        scheduleHiddenClose();
+      } else {
+        clearCloseTimer();
+      }
+    };
+
+    openChannel(false);
+    if (pageHidden()) scheduleHiddenClose();
+    document.addEventListener('visibilitychange', onVisibility);
+
+    // Focus or shown again, heard once (src/lib/page-return.ts). If the channel
+    // was closed while hidden, reopen it and run the single catch-up now.
     const stopReturn = onPageReturn(() => {
-      if (latestReturn.current) latestReturn.current();
-      else fire();
+      clearCloseTimer();
+      if (!activeChannel) openChannel(true);
+      fireReturn();
     });
 
     return () => {
+      clearCloseTimer();
+      document.removeEventListener('visibilitychange', onVisibility);
       stopReturn();
-      void supabase.removeChannel(channel);
+      if (activeChannel) {
+        const closing = activeChannel;
+        activeChannel = null;
+        void supabase.removeChannel(closing);
+      }
     };
   }, [table, filter, enabled, hearDeletes]);
 }

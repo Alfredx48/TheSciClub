@@ -23,6 +23,16 @@ const db = vi.hoisted(() => {
 vi.mock('@/lib/account', () => ({ useAccount: () => db.account }));
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
+    auth: {
+      getSession: () =>
+        Promise.resolve({
+          data: { session: db.account.userId ? { user: { id: db.account.userId } } : null },
+          error: null,
+        }),
+    },
+    realtime: {
+      setAuth: () => Promise.resolve(),
+    },
     rpc: (name: string) => {
       db.calls.push(name);
       db.at.push(Date.now());
@@ -145,7 +155,7 @@ describe('one badge request', () => {
     await wait(1000);
     expect(db.calls).toHaveLength(1);
     listen();
-    await wait(5000);
+    await wait(6500);
     expect(db.calls).toHaveLength(2);
   });
 
@@ -319,6 +329,7 @@ describe('one badge request', () => {
       useBadgeRealtime();
       return useEveryBadge();
     });
+    await wait(0);
     expect(db.channels).toEqual(['member:u1']);
     act(() => {
       for (const subscribed of db.subscribed) subscribed('SUBSCRIBED');
@@ -329,22 +340,56 @@ describe('one badge request', () => {
     await wait(6000);
     act(() => {
       db.handlers.get('notification')?.({
-        payload: { op: 'INSERT', id: 'n1', kind: 'direct', count: 1 },
+        payload: {
+          op: 'INSERT',
+          id: 'n1',
+          kind: 'direct',
+          count: 1,
+          k: 'row',
+          table: 'notifications',
+          record: { id: 'n1', kind: 'direct', member_id: 'u1' },
+        },
       });
     });
     expect(notifications).toEqual([
-      { row: { op: 'INSERT', id: 'n1', kind: 'direct', count: 1 }, event: 'INSERT' },
+      { row: { id: 'n1', kind: 'direct', member_id: 'u1' }, event: 'INSERT' },
     ]);
-    await wait(1000);
+    await wait(2500);
     expect(db.calls).toHaveLength(2);
 
     await wait(6000);
     act(() => {
-      db.handlers.get('thread_member')?.({ payload: { op: 'INSERT', thread_id: 't1' } });
-      db.handlers.get('thread_member')?.({ payload: { op: 'UPDATE', thread_id: 't1' } });
+      db.handlers.get('thread_member')?.({
+        payload: {
+          op: 'INSERT',
+          thread_id: 't1',
+          k: 'row',
+          table: 'chat_thread_members',
+          record: { thread_id: 't1', member_id: 'u1' },
+        },
+      });
+      db.handlers.get('thread_member')?.({
+        payload: {
+          op: 'UPDATE',
+          thread_id: 't1',
+          k: 'row',
+          table: 'chat_thread_members',
+          record: { thread_id: 't1', member_id: 'u1' },
+        },
+      });
+      // Another member's read receipt on the same channel is filtered out of badges/thread list.
+      db.handlers.get('thread_member')?.({
+        payload: {
+          op: 'UPDATE',
+          thread_id: 't1',
+          k: 'row',
+          table: 'chat_thread_members',
+          record: { thread_id: 't1', member_id: 'other-member' },
+        },
+      });
     });
     expect(threads).toEqual(['INSERT', 'UPDATE']);
-    await wait(1000);
+    await wait(2500);
     expect(db.calls).toHaveLength(3);
 
     // Reconnection catches up both badges and Chat's conversation list.
@@ -353,11 +398,24 @@ describe('one badge request', () => {
       for (const subscribed of db.subscribed) subscribed('SUBSCRIBED');
     });
     expect(threads).toEqual(['INSERT', 'UPDATE', 'RECONNECT']);
-    await wait(1000);
+    await wait(2500);
     expect(db.calls).toHaveLength(4);
 
     stopNotif();
     stopThread();
+  });
+
+  it('adds jitter when asked so a group burst does not recount in the same millisecond', async () => {
+    renderHook(useEveryBadge);
+    await wait(0);
+    await wait(10_000);
+    act(() => {
+      badgesChanged(1200);
+    });
+    await wait(2199);
+    expect(db.calls).toHaveLength(1);
+    await wait(1);
+    expect(db.calls).toHaveLength(2);
   });
 
   it('does not open a member broadcast channel for a suspended account', async () => {

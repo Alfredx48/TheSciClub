@@ -1,6 +1,7 @@
-import { REALTIME_SUBSCRIBE_STATES, type RealtimeChannel } from '@supabase/supabase-js';
 import { useEffect, useSyncExternalStore } from 'react';
 import { useAccount } from '@/lib/account';
+import { resetLiveBroadcastForTest } from '@/lib/chat/live-broadcast';
+import { useRealtimeRows } from '@/lib/chat/realtime';
 import { onReturnSettled, pageHidden, returnPending } from '@/lib/page-return';
 import { onReadElsewhere } from '@/lib/read-elsewhere';
 import { getSupabase } from '@/lib/supabase';
@@ -98,6 +99,12 @@ async function load() {
 export const BADGE_MS = 5000;
 /** A change waits this long, so its echoes (the read it caused) ask once. */
 export const SETTLE_MS = 1000;
+/** Spread Realtime-triggered recounts so a group burst does not hit Postgres in one millisecond. */
+export const BADGE_JITTER_MS = 1500;
+
+function realtimeJitter(): number {
+  return Math.floor(Math.random() * BADGE_JITTER_MS);
+}
 
 let timer: ReturnType<typeof setTimeout> | null = null;
 let lastRun = Number.NEGATIVE_INFINITY;
@@ -113,9 +120,10 @@ function run() {
 }
 
 /** Recount every badge: once per BADGE_MS, the last change always counted. */
-export function badgesChanged(): void {
+export function badgesChanged(extraDelayMs = 0): void {
   if (timer || mounted === 0 || pageHidden() || !reader.key) return;
-  timer = setTimeout(run, Math.max(SETTLE_MS, lastRun + BADGE_MS - Date.now()));
+  const base = Math.max(SETTLE_MS, lastRun + BADGE_MS - Date.now());
+  timer = setTimeout(run, base + Math.max(0, extraDelayMs));
 }
 
 /** A read of this member's own is under way: the recount waits for it. */
@@ -206,17 +214,23 @@ function channelListening(name: string, wanted: number) {
   else badgesChanged();
 }
 
+function onNotificationsChanged() {
+  badgesChanged();
+}
+
 function start() {
   // A read in another tab (src/lib/read-elsewhere.ts).
-  stopHearing = onReadElsewhere(badgesChanged);
-  window.addEventListener(NOTIFICATIONS_CHANGED, badgesChanged);
+  stopHearing = onReadElsewhere(() => {
+    badgesChanged();
+  });
+  window.addEventListener(NOTIFICATIONS_CHANGED, onNotificationsChanged);
   stopReturn = onReturnSettled(onReturn);
   // On opening, once listening; hidden, on the return.
   if (!pageHidden()) firstCount();
 }
 
 function stop() {
-  window.removeEventListener(NOTIFICATIONS_CHANGED, badgesChanged);
+  window.removeEventListener(NOTIFICATIONS_CHANGED, onNotificationsChanged);
   stopHearing?.();
   stopHearing = null;
   stopReturn?.();
@@ -302,33 +316,23 @@ function notifyMemberThread(event: MemberThreadEvent): void {
   for (const listener of memberThreadListeners) listener(event);
 }
 
-/**
- * Track in-flight removeChannel calls per topic: the Supabase client hands back
- * a channel still leaving if requested immediately (e.g. React StrictMode),
- * which then cannot be joined again (same pattern as src/lib/chat/typing.ts).
- */
-const leavingChannels = new Map<string, Promise<unknown>>();
-
-function broadcastOp(payload: Record<string, unknown> | undefined): 'INSERT' | 'UPDATE' {
-  return payload?.op === 'INSERT' ? 'INSERT' : 'UPDATE';
-}
+const ignore = () => undefined;
 
 /**
- * The tab bar's realtime for every badge: one private Broadcast channel per
- * active member (`member:<member_id>`, 20261208131000) carrying server-trigger
- * signals for their notifications and conversation rows (a read on another
- * device, being added to a group). Replaces two postgres_changes subscriptions
- * that previously kept Realtime's WAL polling running 24/7.
+ * The tab bar's realtime for every badge: subscribes through `useRealtimeRows`
+ * so Broadcast mode shares the single private `member:<member_id>` channel
+ * with every Chat screen (no duplicate subscription or channel) and
+ * `VITE_LIVE_UPDATES=postgres_changes` falls back cleanly for badges too.
  *
  * First subscribe still catches up via `channelListening` (within
- * FIRST_COUNT_WAIT_MS); every reconnection recounts badges and notifies Chat so
- * nothing missed during a socket drop is lost (src/lib/chat/realtime.ts).
+ * FIRST_COUNT_WAIT_MS); every reconnection or block change recounts badges and
+ * notifies Chat so nothing missed during a socket drop is lost.
  */
 export function useBadgeRealtime(): void {
   const account = useAccount();
   // Only active members are authorized on member:<id> (suspended accounts count 0).
   const memberId = account.status === 'member' ? account.userId : null;
-  const wanted = memberId ? 1 : 0;
+  const wanted = memberId ? 2 : 0;
   useEffect(() => {
     channelsWanted = wanted;
     return () => {
@@ -336,73 +340,43 @@ export function useBadgeRealtime(): void {
     };
   }, [wanted]);
 
-  useEffect(() => {
-    if (!memberId) return;
+  const onRealtimeChange = () => {
+    badgesChanged(realtimeJitter());
+  };
 
-    const supabase = getSupabase();
-    const topic = `member:${memberId}`;
-    let cancelled = false;
-    let subscribed = false;
-    let channel: RealtimeChannel | null = null;
+  useRealtimeRows({
+    table: 'notifications',
+    filter: memberId ? `member_id=eq.${memberId}` : undefined,
+    onChange: onRealtimeChange,
+    onRow: (row, event) => {
+      onRealtimeChange();
+      for (const listener of notificationRowListeners) listener(row, event);
+    },
+    // The return's own recount covers it.
+    onReturn: ignore,
+    onFirstSubscribe: () => {
+      channelListening('notifications', wanted);
+    },
+    enabled: Boolean(memberId),
+  });
 
-    const start = () => {
-      if (cancelled) return;
-      const next = supabase.channel(topic, { config: { private: true } });
-      channel = next;
-      next
-        .on('broadcast', { event: 'notification' }, (message?: { payload?: unknown }) => {
-          if (pageHidden()) return;
-          const payload =
-            message?.payload && typeof message.payload === 'object'
-              ? (message.payload as Record<string, unknown>)
-              : undefined;
-          const op = broadcastOp(payload);
-          badgesChanged();
-          if (payload) {
-            for (const listener of notificationRowListeners) listener(payload, op);
-          }
-        })
-        .on('broadcast', { event: 'thread_member' }, (message?: { payload?: unknown }) => {
-          if (pageHidden()) return;
-          const payload =
-            message?.payload && typeof message.payload === 'object'
-              ? (message.payload as Record<string, unknown>)
-              : undefined;
-          badgesChanged();
-          notifyMemberThread(broadcastOp(payload));
-        })
-        .subscribe((status) => {
-          if (status !== REALTIME_SUBSCRIBE_STATES.SUBSCRIBED) return;
-          const first = !subscribed;
-          subscribed = true;
-          if (pageHidden()) return;
-          if (first) {
-            channelListening('member', 1);
-          } else {
-            badgesChanged();
-            notifyMemberThread('RECONNECT');
-          }
-        });
-    };
-
-    const before = leavingChannels.get(topic);
-    if (before) void before.then(start);
-    else start();
-
-    return () => {
-      cancelled = true;
-      const active = channel;
-      channel = null;
-      if (!active) return;
-      const gone: Promise<unknown> = supabase
-        .removeChannel(active)
-        .catch(() => undefined)
-        .finally(() => {
-          if (leavingChannels.get(topic) === gone) leavingChannels.delete(topic);
-        });
-      leavingChannels.set(topic, gone);
-    };
-  }, [memberId]);
+  useRealtimeRows({
+    table: 'chat_thread_members',
+    filter: memberId ? `member_id=eq.${memberId}` : undefined,
+    onChange: () => {
+      onRealtimeChange();
+      notifyMemberThread('RECONNECT');
+    },
+    onRow: (_row, event) => {
+      onRealtimeChange();
+      notifyMemberThread(event);
+    },
+    onReturn: ignore,
+    onFirstSubscribe: () => {
+      channelListening('chat_thread_members', wanted);
+    },
+    enabled: Boolean(memberId),
+  });
 }
 
 /** For tests: forget everything between them. */
@@ -422,7 +396,7 @@ export function resetBadgesForTest(): void {
   if (firstCountTimer) clearTimeout(firstCountTimer);
   firstCountTimer = null;
   listening.clear();
-  leavingChannels.clear();
+  resetLiveBroadcastForTest();
   channelsWanted = 0;
   firstAsked = false;
 }
