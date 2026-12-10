@@ -21,6 +21,7 @@ export function WelcomeScreen({
   joiningOpen = false,
   registered = null,
   invite = null,
+  checkingInvite = false,
 }: {
   onJoin: () => void;
   onSignIn: () => void;
@@ -35,8 +36,17 @@ export function WelcomeScreen({
   joiningOpen?: boolean;
   /** Just registered for a public event (src/lib/event-audience.ts). */
   registered?: { organizer?: string } | null;
-  /** Came by an invite's link: who it is for and from, first names, where known. */
+  /**
+   * Came by an invite's link, or a code that lets them in: who it is for and
+   * from, first names, where known.
+   */
   invite?: { name: string | null; from: string | null } | null;
+  /**
+   * Came by a code, and the club has not said yet whether it invites them:
+   * neither line, with its room kept, so somebody who scanned a live code is
+   * not first told "No invite yet?".
+   */
+  checkingInvite?: boolean;
 }) {
   return (
     <main className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-canvas">
@@ -138,6 +148,10 @@ export function WelcomeScreen({
         {invite ? (
           <p className="mt-1.5 text-center font-bold text-[0.875rem] text-emphasis">
             {inviteLine(invite)}
+          </p>
+        ) : checkingInvite ? (
+          <p aria-hidden="true" className="mt-1.5 text-[0.875rem]">
+            &nbsp;
           </p>
         ) : joiningOpen || !mayJoin ? null : (
           <p className="mt-1.5 text-center text-[0.78125rem] text-grey">

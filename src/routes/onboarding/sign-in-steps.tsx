@@ -15,7 +15,7 @@ import type { NativeWaysIn } from '@/lib/native-sign-in';
 import { passkeyRemembered, passkeysAvailable } from '@/lib/passkeys';
 import { formatPhoneInput, isCompletePhone } from '@/lib/phone';
 import { PHONE_CODE_LENGTH } from '@/lib/phone-sign-in';
-import type { QrCodeDetails } from '@/lib/qr-codes';
+import { codeInvites, codeMaker, type QrCodeDetails } from '@/lib/qr-codes';
 import { isNative } from '@/lib/standalone';
 import { cn } from '@/lib/utils';
 import {
@@ -604,9 +604,6 @@ export function JoinStep({
   // Came by an invite, a texted one or a live code: who it is from comes
   // first, in bold (the owner, 2026-12-07: "If the person came from an invite
   // link, we should say at the top, you got an invite from X").
-  const codeFrom = fromCode?.inviterName
-    ? `${fromCode.inviterName}${fromCode.organizationName ? ` at ${fromCode.organizationName}` : ''}`
-    : null;
   return (
     <>
       <Question>Join the club</Question>
@@ -615,9 +612,9 @@ export function JoinStep({
           `Invite accepted: you’re going. ${way} to finish. What you entered is saved for the next steps.`
         ) : invited ? (
           <InviteFrom from={inviteFrom} way={way} />
-        ) : fromCode && (fromCode.joiningOpen || fromCode.admits) ? (
+        ) : fromCode && codeInvites(fromCode) ? (
           // An org admin's code lets them in while it is live (20261028960000).
-          <InviteFrom from={codeFrom} way={way} />
+          <InviteFrom from={codeMaker(fromCode)} way={way} />
         ) : fromCode ? (
           <AskForInvite who={fromCode} />
         ) : joiningOpen ? (
