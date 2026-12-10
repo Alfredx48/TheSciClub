@@ -613,10 +613,20 @@ export function Composer({
       ref={cover}
       className={
         full
-          ? 'fixed inset-x-0 z-[70] flex flex-col bg-paper px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2.5'
+          ? 'screen-above-keyboard fixed inset-x-0 top-[var(--cover-top)] z-[70] flex h-[var(--cover-height)] flex-col bg-paper px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2.5'
           : 'flex-none border-line border-t bg-paper px-3.5 py-2.5'
       }
-      style={full ? { top: screen?.top ?? 0, height: screen?.height ?? '100dvh' } : undefined}
+      // In the apps the keyboard lies over the screen, which keeps its height, so
+      // screen-above-keyboard ends the cover at the keyboard instead (index.css; the owner,
+      // 2026-12-10: the end of a long message and Send were under it, out of reach).
+      style={
+        full
+          ? ({
+              '--cover-top': `${String(screen?.top ?? 0)}px`,
+              '--cover-height': screen ? `${String(screen.height)}px` : '100dvh',
+            } as React.CSSProperties)
+          : undefined
+      }
     >
       {/* The keyboard on an iPhone is see-through, so the cover reaches on under it (the owner,
           2026-11-21: the conversation showed through the keys). */}

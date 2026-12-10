@@ -985,6 +985,11 @@ a[href]:not([class^="rounded"]):not([class*=" rounded"]):not(:has(div, p, img, h
 :root[data-installed-app]:not([data-native-app])[data-keyboard] .screen-above-keyboard {
   bottom: calc(100% - var(--keyboard-top, 100%));
 }
+/* One sized to the visible screen (the full-screen message box) gives its
+ * height up to the keyboard's top. */
+:root[data-keyboard][data-keyboard] .screen-above-keyboard {
+  height: auto;
+}
 /* A sheet at the bottom on a phone. Some become a panel in the middle of the
  * screen from 48rem (`md:bottom-auto`), others from 64rem (`lg:bottom-auto`):
  * a panel moves to the middle of what is left above the keyboard instead, as

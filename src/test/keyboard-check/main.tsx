@@ -4,6 +4,7 @@ import '../../index.css';
 import { createRoot } from 'react-dom/client';
 import { MemoryRouter } from 'react-router-dom';
 import { startKeepTypingInView } from '../../lib/keep-typing-in-view';
+import { Composer } from '../../routes/chat/composer';
 import { ReportSheet } from '../../routes/chat/report-sheet';
 import { ShareSheet } from '../../routes/chat/share-post';
 
@@ -40,6 +41,14 @@ const cases: Record<string, () => React.ReactNode> = {
       {filler}
       <input type="text" aria-label="At the end" className="border p-2" />
     </div>
+  ),
+  // A message box opened full screen, sized to the visible screen (the owner, 2026-12-10).
+  composer: () => (
+    <Composer
+      placeholder="Message"
+      sendLabel="Send this message"
+      onSend={() => Promise.resolve(null)}
+    />
   ),
   // A sheet inside the app's frame, which ends at the keyboard itself (the filter sheets).
   frame: () => (
