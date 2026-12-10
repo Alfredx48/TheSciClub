@@ -20,7 +20,7 @@ import {
   signUpWithEmail,
   verifySignUpCode,
 } from '@/lib/auth-email';
-import type { BrowserSignIn } from '@/lib/browser-sign-in';
+import { useBrowserSignIn } from '@/lib/browser-sign-in';
 import { describeError } from '@/lib/describe-error';
 import { type EmailProof, emailProofNow, sendEmailLink } from '@/lib/email-proof';
 import {
@@ -834,13 +834,12 @@ export default function OnboardingPage() {
   // On an iPhone's Home Screen, Google goes by way of Chrome or Safari. Here
   // rather than on the button, so the sign-in is collected on any door.
   const googleInBrowser = useGoogleInBrowser();
-  // The iPhone app's "Sign in via browser" is no longer offered (the owner,
-  // 2026-12-10: "Can we have the iphone mimic web and just have the link that
-  // is sent to their e-mail open the iphone app?"): the emailed link opens the
-  // app, and its code is the way in when it does not. Welcome back is the
-  // website's. A sign-in the browser already sent is still taken by
-  // native-shell.ts (takeAppHandoff).
-  const browserSignIn: BrowserSignIn | null = null;
+  // The iPhone app, signed in by the browser's sign-in. Here too, so it is
+  // collected whichever screen the app comes back to. Taken away and brought
+  // back the same day (the owner, 2026-12-10: "Yes, bring the button back on
+  // tests"): it is how somebody who joined on the website, and got the app
+  // from its nudge, signs in to the app with no password.
+  const browserSignIn = useBrowserSignIn();
 
   // Open while the Home Screen app waits on a Google sign-in, so its "Finish in
   // Chrome" is not hidden behind Apple.
@@ -1455,7 +1454,10 @@ export default function OnboardingPage() {
               ? 'Try again'
               : 'Continue';
 
+  // Welcome back's email button is under the email, above the number
+  // (SignInStep), not down here.
   const showPrimary =
+    step !== 'signin' &&
     step !== 'check-email' &&
     step !== 'check-phone' &&
     !(step === 'forgot' && forgotSent) &&
@@ -1519,18 +1521,6 @@ export default function OnboardingPage() {
             <PrimaryButton disabled={!ready || working}>
               {working ? <Loader2 className="h-4 w-4 animate-spin" /> : primaryLabel}
             </PrimaryButton>
-          ) : null}
-          {/* Back from the password (under More ways, right under Sign in, the owner, 2026-12-08). */}
-          {step === 'signin' && usePassword ? (
-            <LinkButton
-              onClick={() => {
-                set({ password: '' });
-                setUsePassword(false);
-                setError(null);
-              }}
-            >
-              Email me a link instead
-            </LinkButton>
           ) : null}
           {step === 'signin' || step === 'join' ? (
             <OtherWaysIn
@@ -1674,6 +1664,20 @@ export default function OnboardingPage() {
           ways={ways}
           phoneWay={phoneWay('signin')}
           notice={notice}
+          emailButton={{
+            label: primaryLabel,
+            disabled: !ready,
+            working,
+            // Back from the password (under More ways, right under Sign in,
+            // the owner, 2026-12-08).
+            onLinkInstead: usePassword
+              ? () => {
+                  set({ password: '' });
+                  setUsePassword(false);
+                  setError(null);
+                }
+              : null,
+          }}
           emailWay={{
             usePassword,
             onForgot: () => {
