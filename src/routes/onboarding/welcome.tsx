@@ -22,6 +22,7 @@ export function WelcomeScreen({
   registered = null,
   invite = null,
   checkingInvite = false,
+  expiredInvite = false,
 }: {
   onJoin: () => void;
   onSignIn: () => void;
@@ -47,6 +48,12 @@ export function WelcomeScreen({
    * not first told "No invite yet?".
    */
   checkingInvite?: boolean;
+  /**
+   * Came by a code the club says is not live any more: said, with the way to
+   * ask for an invite, so they are not left wondering why nothing names one
+   * (the owner, 2026-12-10). Not while anybody can join: they can all the same.
+   */
+  expiredInvite?: boolean;
 }) {
   return (
     <main className="mx-auto flex h-dvh w-full max-w-[480px] flex-col bg-canvas">
@@ -152,6 +159,16 @@ export function WelcomeScreen({
         ) : checkingInvite ? (
           <p aria-hidden="true" className="mt-1.5 text-[0.875rem]">
             &nbsp;
+          </p>
+        ) : expiredInvite && !joiningOpen ? (
+          <p className="mt-1.5 text-center text-[0.875rem] text-ink">
+            <b className="font-bold">This invite has expired.</b>{' '}
+            <Link
+              to="/request-invite"
+              className="font-bold text-emphasis underline decoration-2 underline-offset-2"
+            >
+              Request an invite
+            </Link>
           </p>
         ) : joiningOpen || !mayJoin ? null : (
           <p className="mt-1.5 text-center text-[0.78125rem] text-grey">

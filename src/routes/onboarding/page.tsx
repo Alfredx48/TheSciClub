@@ -73,11 +73,11 @@ import {
   verifySignInCode,
 } from '@/lib/phone-sign-in';
 import {
+  askQrCode,
   captureQrCode,
   claimHeldQrCode,
   codeInvites,
   codeMaker,
-  fetchQrCodeDetails,
   forgetQrCode,
   QR_PARAM,
   type QrCodeDetails,
@@ -282,10 +282,15 @@ export default function OnboardingPage() {
   // nothing (unknown, turned off, its maker no longer an administrator).
   const [fromCode, setFromCode] = useState<QrCodeDetails | null>(null);
   const [codeChecked, setCodeChecked] = useState(heldCode === null);
+  // The club answered that the code is not live any more: the first screen
+  // says so to whoever just came by it (the owner, 2026-12-10). Not when the
+  // club could not be asked, which says nothing of the code.
+  const [codeGone, setCodeGone] = useState(false);
   useEffect(() => {
     if (heldCode === null) return;
-    void fetchQrCodeDetails(heldCode).then((details) => {
-      setFromCode(details);
+    void askQrCode(heldCode).then((answer) => {
+      setFromCode(answer.details);
+      setCodeGone(answer.gone);
       setCodeChecked(true);
     });
   }, [heldCode]);
@@ -1329,6 +1334,7 @@ export default function OnboardingPage() {
               : null
         }
         checkingInvite={heldCode !== null && !codeChecked}
+        expiredInvite={cameByCode && codeGone}
         registered={onTheList ? registered : null}
         onJoin={() => {
           void startJoining();

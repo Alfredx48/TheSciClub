@@ -793,12 +793,15 @@ describe("an administrator's QR code", () => {
     expect(screen.queryByText(/No invite yet/)).toBeNull();
     live.unmount();
 
-    // A code that says nothing is no invite: the first screen does not say it is.
+    // A code the club says is not live is no invite: the first screen says it
+    // has expired, with the way to ask for one (the owner, 2026-12-10).
     window.localStorage.clear();
     calls.qrDetails = null;
     renderJoin('/join?from=turned-off');
-    expect(await screen.findByText(/No invite yet/)).toBeInTheDocument();
+    expect(await screen.findByText('This invite has expired.')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Request an invite' })).toBeInTheDocument();
     expect(screen.queryByText(/have an invite/)).toBeNull();
+    expect(screen.queryByText(/No invite yet/)).toBeNull();
     expect(screen.queryByLabelText('Email')).toBeNull();
   });
 
