@@ -5,6 +5,7 @@ import {
   isMemberPhoto,
   MAX_ATTACHMENTS,
   MAX_SOURCE_BYTES,
+  picturesTakenOff,
   resetAttachmentUrls,
 } from '@/lib/chat/attachments';
 import { PICTURE_CACHE } from '@/lib/kept-pictures';
@@ -79,5 +80,20 @@ describe('signing out', () => {
     resetAttachmentUrls();
     expect(cleared).toHaveBeenCalledWith(PICTURE_CACHE);
     vi.unstubAllGlobals();
+  });
+});
+
+describe('picturesTakenOff', () => {
+  it('names a photograph removed or edited off a message, not one only scrolled away', () => {
+    const before = [
+      { id: 'm1', attachments: ['t/a.webp', 't/b.webp'] },
+      { id: 'm2', attachments: ['t/c.webp'] },
+      { id: 'm3', attachments: ['t/d.webp'] },
+    ];
+    const after = [
+      { id: 'm1', attachments: ['t/a.webp'] },
+      { id: 'm2', attachments: [] },
+    ];
+    expect(picturesTakenOff(before, after)).toEqual(['t/b.webp', 't/c.webp']);
   });
 });

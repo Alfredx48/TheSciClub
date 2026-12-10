@@ -16,7 +16,11 @@
  * shown (shared-reads.ts), so the old copy is simply never asked for and leaves when newer
  * pictures push it out.
  *
- * The store app has no service worker (its files are in the app), so nothing is kept there.
+ * A picture the page sees taken off a message or a post, or a face changed, is let go at once
+ * (`forgetKeptPicturesFor`, 2026-12-10).
+ *
+ * The store app has no service worker (its files are in the app); it keeps pictures itself
+ * (src/lib/phone-pictures.ts).
  */
 export const PICTURE_CACHE = 'club:pictures';
 /** About 50 MB at the sizes the club stores; the oldest go first. */
@@ -35,5 +39,22 @@ export async function forgetKeptPictures(): Promise<void> {
     await caches.delete(PICTURE_CACHE);
   } catch {
     // No cache storage here (the store app, a test, a blocked browser): nothing was kept.
+  }
+}
+
+/** These pictures leave the website's copy (taken off a message, a face changed). */
+export async function forgetKeptPicturesFor(
+  bucket: string,
+  paths: readonly string[],
+): Promise<void> {
+  if (paths.length === 0) return;
+  try {
+    const cache = await caches.open(PICTURE_CACHE);
+    const names = new Set(paths.map((path) => `/storage/v1/object/sign/${bucket}/${path}`));
+    for (const request of await cache.keys()) {
+      if (names.has(decodeURI(new URL(request.url).pathname))) await cache.delete(request);
+    }
+  } catch {
+    // No cache storage here: nothing was kept.
   }
 }

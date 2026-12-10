@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
 import { holdBadgesFor } from '@/lib/badges';
-import { deleteAttachments, MAX_ATTACHMENTS } from '@/lib/chat/attachments';
+import { deleteAttachments, MAX_ATTACHMENTS, useForgetTakenOff } from '@/lib/chat/attachments';
 import { toLinkPreview } from '@/lib/chat/link-preview';
 import { CHAT_NOTICES, type ChatMessage, type ChatNotice, type ChatThread } from '@/lib/chat/types';
 import { unreadChanged } from '@/lib/chat/unread';
@@ -425,6 +425,8 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
 
   const [thread, setThread] = useState<ChatThread | null>(null);
   const [loaded, setLoaded] = useState<LoadedMessages>({ messages: [], earlier: false });
+  // A photograph removed or edited off a message leaves this device's copies.
+  useForgetTakenOff(loaded.messages);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [stale, setStale] = useState<string | null>(null);
