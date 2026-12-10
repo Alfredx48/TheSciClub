@@ -2,6 +2,7 @@ import { lazy, Suspense, useContext, useRef, useState } from 'react';
 import { type SignedBucket, useAttachmentUrls, useSmallCopies } from '@/lib/chat/attachments';
 import { debugMediaLoaded, debugMediaShown } from '@/lib/debug-log';
 import { useNearScreen } from '@/lib/near-screen';
+import { isNative } from '@/lib/standalone';
 import { LocalPhotos } from '@/routes/chat/local-photos';
 
 const PhotoViewer = lazy(() =>
@@ -56,7 +57,10 @@ export function AttachmentGrid({
   const local = useContext(LocalPhotos);
   // The store app keeps each tile on the phone once it is near the screen, not before: a long
   // chat would otherwise download every photograph in it (src/lib/phone-pictures.ts).
-  const keep = eager === 'first' || near || typeof IntersectionObserver === 'undefined';
+  const native = isNative();
+  const keep = !native || eager === 'first' || near || typeof IntersectionObserver === 'undefined';
+  // Watched for the store app always, and on the website only where it loads ahead.
+  const watch = native || eager === 'near' ? grid : undefined;
   const stored = useSmallCopies(
     paths.filter((path) => !path.startsWith('local:')),
     bucket,
@@ -80,7 +84,7 @@ export function AttachmentGrid({
   );
 
   // Watched while nothing is drawn yet, so the store app learns when to fetch the tiles.
-  if (shown.length === 0) return keep ? null : <div ref={grid} />;
+  if (shown.length === 0) return keep ? null : <div ref={watch} />;
   const single = shown.length === 1;
   const filled = fill && single;
   const tiles = shown.slice(0, TILES);
@@ -88,7 +92,7 @@ export function AttachmentGrid({
 
   return (
     <>
-      <div ref={grid} className={`mt-2 grid gap-1.5 ${single ? 'grid-cols-1' : 'grid-cols-2'}`}>
+      <div ref={watch} className={`mt-2 grid gap-1.5 ${single ? 'grid-cols-1' : 'grid-cols-2'}`}>
         {tiles.map((path, index) => (
           <button
             key={path}

@@ -390,3 +390,34 @@ describe('across a reload', () => {
     expect(localStorage.getItem('thesciclub.signed-chat')).toBeNull();
   });
 });
+
+// 2026-12-10 (the owner): a picture this device keeps is drawn straight from it. Signing it again
+// first only held the screen up on the slow database; only a picture not kept is signed.
+describe('a picture this device keeps', () => {
+  it('is drawn without asking storage to sign it, and a picture not kept is signed', async () => {
+    const kept = '/storage/v1/object/sign/chat/threads/t1/kept.webp';
+    vi.stubGlobal('caches', {
+      open: () =>
+        Promise.resolve({
+          match: (address: string) =>
+            Promise.resolve(
+              address.endsWith(kept) ? new Response(new Blob([new Uint8Array([1])])) : undefined,
+            ),
+        }),
+    });
+    const made = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:kept');
+    try {
+      const { result } = renderHook(() =>
+        useAttachmentUrls(['threads/t1/kept.webp', 'threads/t1/new.webp']),
+      );
+      await waitFor(() => {
+        expect(result.current.get('threads/t1/kept.webp')).toBe('blob:kept');
+        expect(result.current.get('threads/t1/new.webp')).toMatch(/^https:\/\/signed\.test\//);
+      });
+      expect(storage.calls).toEqual([{ bucket: 'chat', paths: ['threads/t1/new.webp'] }]);
+    } finally {
+      made.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+});
