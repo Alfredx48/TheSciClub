@@ -63,6 +63,19 @@ export interface QrCodeDetails {
   admits: boolean;
 }
 
+/** A code that lets whoever holds it join: a live one, or any while anybody can. */
+export function codeInvites(code: QrCodeDetails): boolean {
+  return code.joiningOpen || code.admits;
+}
+
+/** Who a code is from, as the first screen and Join say it: "Sam at NorCal SCI". */
+export function codeMaker(code: QrCodeDetails): string | null {
+  if (!code.inviterName) return null;
+  return code.organizationName
+    ? `${code.inviterName} at ${code.organizationName}`
+    : code.inviterName;
+}
+
 /** Null for a code that is unknown, turned off, or whose maker is no longer an administrator. */
 export async function fetchQrCodeDetails(code: string): Promise<QrCodeDetails | null> {
   try {

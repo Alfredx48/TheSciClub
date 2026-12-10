@@ -74,6 +74,8 @@ import {
 import {
   captureQrCode,
   claimHeldQrCode,
+  codeInvites,
+  codeMaker,
   fetchQrCodeDetails,
   forgetQrCode,
   QR_PARAM,
@@ -290,8 +292,11 @@ export default function OnboardingPage() {
   // Only what the doors say; the database decides who gets in.
   const joiningOpen = useJoiningIsOpen();
   // An invitation opens on the Welcome screen, which says who it is from (the
-  // owner, 2026-11-15); it went straight to joining before. A scanned code
-  // does: it was held up so that somebody would join.
+  // owner, 2026-11-15); it went straight to joining before. A scanned code or
+  // its link does too (the owner, 2026-12-10: "we need to start on the main
+  // page as it introduces the app to people. Otherwise it is kind of weird to
+  // fall straight on a page asking fro your info"); it went straight to
+  // joining until then.
   // Sent from an event's registration to one door (public-event/next-step.tsx).
   const door = (useLocation().state as { door?: unknown } | null)?.door;
   // A device somebody has signed in on before opens on Welcome back (the owner,
@@ -299,9 +304,9 @@ export default function OnboardingPage() {
   // A texted invitation opens on the first screen, as an emailed one does:
   // Join the club there goes straight in (the owner, 2026-12-07).
   const [step, setStep] = useState<Step>(() =>
-    cameByCode || door === 'join'
+    door === 'join'
       ? 'join'
-      : cameByText
+      : cameByCode || cameByText
         ? 'welcome'
         : door === 'signin' || (!onTheList && signedInHereBefore())
           ? 'signin'
@@ -367,8 +372,8 @@ export default function OnboardingPage() {
     // Universal Link) arrives here, not in the first render: keep it too.
     const linked = captureInviteToken(params.toString()) !== null && params.has(INVITE_PARAM);
     const coded = captureQrCode(params.toString()) !== null && params.has(QR_PARAM);
-    // A code goes on to joining; an invite's link opens on Welcome, which says so.
-    if (coded) setStep((now) => (DOORS.includes(now) ? 'join' : now));
+    // A code opens on Welcome, as an invite's link does, which says who it is from.
+    if (coded) setStep((now) => (DOORS.includes(now) ? 'welcome' : now));
     else if (linked) {
       setStep((now) => (DOORS.includes(now) ? 'welcome' : now));
       // Signed out only, as the address below; before the answer, that effect asks.
@@ -1295,7 +1300,14 @@ export default function OnboardingPage() {
       <WelcomeScreen
         mayJoin={mayJoin}
         joiningOpen={joiningOpen}
-        invite={invited || heldInviteToken() !== null || textInvite !== null ? inviteNames : null}
+        invite={
+          invited || heldInviteToken() !== null || textInvite !== null
+            ? inviteNames
+            : fromCode !== null && codeInvites(fromCode)
+              ? { name: null, from: codeMaker(fromCode) }
+              : null
+        }
+        checkingInvite={heldCode !== null && !codeChecked}
         registered={onTheList ? registered : null}
         onJoin={() => {
           void startJoining();

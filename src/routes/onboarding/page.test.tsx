@@ -764,9 +764,47 @@ describe('while anybody can join', () => {
 describe("an administrator's QR code", () => {
   const ALFRED = { inviter_name: 'Alfred', event_name: 'Abilities Expo LA' };
 
-  it('goes straight to joining, and says who invited them while anybody can join', async () => {
+  /** A scanned code opens on the first screen; Join the club there opens Join. */
+  async function joinByCode(path = '/join?from=abc123') {
+    const view = renderJoin(path);
+    await userEvent.click(await screen.findByRole('button', { name: 'Join the club' }));
+    return view;
+  }
+
+  // The owner, 2026-12-10: "we need to start on the main page as it introduces
+  // the app to people. Otherwise it is kind of weird to fall straight on a
+  // page asking fro your info". It went straight to Join before.
+  it('opens on the first screen, which says who it is from, and asks nothing yet', async () => {
+    calls.qrDetails = {
+      inviter_name: 'Sam',
+      event_name: null,
+      joining_open: false,
+      contact_email: null,
+      organization_name: 'NorCal SCI',
+      admits: true,
+    };
+    const live = renderJoin('/join?from=abc123');
+    expect(
+      await screen.findByText('You have an invite from Sam at NorCal SCI.'),
+    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Join the club' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'I already have an account' })).toBeInTheDocument();
+    expect(screen.queryByLabelText('Email')).toBeNull();
+    expect(screen.queryByText(/No invite yet/)).toBeNull();
+    live.unmount();
+
+    // A code that says nothing is no invite: the first screen does not say it is.
+    window.localStorage.clear();
+    calls.qrDetails = null;
+    renderJoin('/join?from=turned-off');
+    expect(await screen.findByText(/No invite yet/)).toBeInTheDocument();
+    expect(screen.queryByText(/have an invite/)).toBeNull();
+    expect(screen.queryByLabelText('Email')).toBeNull();
+  });
+
+  it('says who invited them on Join too, while anybody can join', async () => {
     calls.qrDetails = { ...ALFRED, joining_open: true, contact_email: null };
-    renderJoin('/join?from=abc123');
+    await joinByCode();
     expect(await screen.findByText('You got an invite from Alfred.')).toBeInTheDocument();
     // "Join with any email", no "or account" (the owner, 2026-12-08).
     expect(screen.getByText(/Join with any email\./)).toBeInTheDocument();
@@ -796,7 +834,7 @@ describe("an administrator's QR code", () => {
       organization_name: 'NorCal SCI',
       admits: true,
     };
-    renderJoin('/join?from=abc123');
+    await joinByCode();
     expect(
       await screen.findByText('You got an invite from Sam at NorCal SCI.'),
     ).toBeInTheDocument();
@@ -817,7 +855,7 @@ describe("an administrator's QR code", () => {
       organization_name: 'NorCal SCI',
       admits: true,
     };
-    const first = renderJoin('/join?from=abc123');
+    const first = await joinByCode();
     const number = await screen.findByLabelText('Mobile number');
     const email = screen.getByLabelText('Email');
     expect(number.compareDocumentPosition(email) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
@@ -834,7 +872,7 @@ describe("an administrator's QR code", () => {
     // A code that does not let them in: both boxes all the same.
     window.localStorage.clear();
     calls.qrDetails = { ...ALFRED, joining_open: false, contact_email: 'alfred@example.com' };
-    const second = renderJoin('/join?from=abc123');
+    const second = await joinByCode();
     expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
     expect(screen.getByLabelText('Email')).toBeInTheDocument();
     second.unmount();
@@ -861,7 +899,7 @@ describe("an administrator's QR code", () => {
   it('says phone number or email under Join the club when the number box is on', async () => {
     vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
     calls.qrDetails = { ...ALFRED, joining_open: true, contact_email: null };
-    renderJoin('/join?from=abc123');
+    await joinByCode();
     expect(await screen.findByText('You got an invite from Alfred.')).toBeInTheDocument();
     expect(screen.getByText(/Join with your phone number or an email\./)).toBeInTheDocument();
   });
@@ -870,7 +908,7 @@ describe("an administrator's QR code", () => {
   // to make it correspond to the phone number entry".
   it('names the phone number first in the invitation-only line when its box is on top', async () => {
     vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
-    renderJoin('/join?from=turned-off');
+    await joinByCode('/join?from=turned-off');
     expect(await screen.findByLabelText('Mobile number')).toBeInTheDocument();
     expect(
       screen.getByText(/Use the phone number or email address you were invited at/),
@@ -904,7 +942,7 @@ describe("an administrator's QR code", () => {
 
   it('says who to ask, with their email, while joining is closed', async () => {
     calls.qrDetails = { ...ALFRED, joining_open: false, contact_email: 'alfred@example.com' };
-    renderJoin('/join?from=abc123');
+    await joinByCode();
     expect(
       await screen.findByText(/Joining is by invitation right now\. Ask Alfred for an invite\./),
     ).toBeInTheDocument();
@@ -917,7 +955,7 @@ describe("an administrator's QR code", () => {
   it('says the same on the closed door when the sign-up is refused', async () => {
     calls.qrDetails = { ...ALFRED, joining_open: false, contact_email: 'alfred@example.com' };
     calls.signUpError = { message: 'This email is not on the invite list.', status: 403 };
-    renderJoin('/join?from=abc123');
+    await joinByCode();
     await screen.findByText(/Ask Alfred for an invite/);
     await fillDoor('dana@example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
@@ -927,7 +965,7 @@ describe("an administrator's QR code", () => {
   });
 
   it('reads like any join page for a code that says nothing', async () => {
-    renderJoin('/join?from=turned-off');
+    await joinByCode('/join?from=turned-off');
     expect(await screen.findByRole('button', { name: 'Continue' })).toBeInTheDocument();
     expect(screen.getByText('Joining is by invitation only.')).toBeInTheDocument();
     expect(screen.getByText(/Use the email address you were invited at/)).toBeInTheDocument();

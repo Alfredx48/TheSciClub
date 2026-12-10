@@ -272,11 +272,22 @@ const CHARTS: readonly Chart[] = [
     key: 'qr',
     title: 'Scans a QR code',
     who: "An administrator's or an organization admin's code, for an event or a place. It lets in whoever scans it while it is live, even while the club is invite only, and they join as invited by its maker. A code can expire: an expired one opens like the expired link below.",
+    // The first screen first, as an invite's link (the owner, 2026-12-10: "we need to start on
+    // the main page as it introduces the app to people"); a code opened Join until then.
     root: {
-      screen: 'Join the club',
-      note: '"You got an invite from <maker> at <organization>." No first screen: a code opens Join.',
-      shots: [both('onboarding-both-qr-join.jpg')],
-      next: joinWays(true),
+      screen: 'The SCI Club',
+      note: '"You have an invite from <maker> at <organization>."',
+      shots: [both('onboarding-both-qr-welcome.jpg')],
+      next: [
+        {
+          via: 'Join the club',
+          screen: 'Join the club',
+          note: '"You got an invite from <maker> at <organization>."',
+          shots: [both('onboarding-both-qr-join.jpg')],
+          next: joinWays(true),
+        },
+        SIGN_IN_INSTEAD,
+      ],
     },
   },
   {
@@ -285,22 +296,31 @@ const CHARTS: readonly Chart[] = [
     who: 'The same code shared as a link: 72 hours unless its maker picks another time, 24 hours for a question shared from the club as an invite. What counts is when it was opened: someone who opened it in time and finishes later is still let in.',
     root: {
       screen: 'thesciclub.com/join?from=…',
-      note: 'No screen of its own: it opens Join the club.',
+      note: 'No screen of its own: it opens the first screen.',
       next: [
         {
           // Its branches are the QR code's, and drawn there only: twice made this chart twice
           // as wide as any other.
           when: 'If opened in time',
-          screen: 'Join the club',
-          note: '"You got an invite from <maker>." From here, the same as Scans a QR code, above.',
-          shots: [both('onboarding-both-join.jpg')],
+          screen: 'The SCI Club',
+          note: '"You have an invite from <maker>." From here, the same as Scans a QR code, above.',
+          shots: [both('onboarding-both-qr-welcome.jpg')],
         },
         {
           when: 'If opened after it expired',
-          screen: 'Join the club',
-          note: '"Joining is by invitation only." As if there were no link.',
-          shots: [both('onboarding-both-expired-link-join.jpg')],
-          next: joinWays(false),
+          screen: 'The SCI Club',
+          note: 'Names no invite: "No invite yet? Request an invite" under the buttons.',
+          shots: [both('onboarding-both-expired-link-welcome.jpg')],
+          next: [
+            {
+              via: 'Join the club',
+              screen: 'Join the club',
+              note: '"Joining is by invitation only." As if there were no link.',
+              shots: [both('onboarding-both-expired-link-join.jpg')],
+              next: joinWays(false),
+            },
+            SIGN_IN_INSTEAD,
+          ],
         },
       ],
     },

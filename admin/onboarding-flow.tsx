@@ -48,7 +48,7 @@ const JOINING: readonly Path[] = [
         says: 'Meet peers, mentors, and find SCI events.',
         buttons: ['Log in to your account', 'Request an invite'],
         shots: [both('onboarding-both-door.jpg')],
-        next: 'With an invite, event code or open joining, the buttons are Join the club and I already have an account, with "No invite yet? Request an invite" under them.',
+        next: 'With an invite, a QR code or open joining, the buttons are Join the club and I already have an account. Under them an invite or a live code says who it is from; a code that has expired gets "No invite yet? Request an invite".',
       },
     ],
   },
@@ -74,7 +74,7 @@ const JOINING: readonly Path[] = [
   {
     key: 'invite-other',
     title: 'Joining by an invite link or event code, with another email',
-    who: 'An emailed invite used with a different address, or an event code (?from=) that lets people in.',
+    who: 'An emailed invite used with a different address, or a QR code or its link (?from=) that lets people in. Both open on the first screen; these are the steps after Join the club there.',
     steps: [
       {
         screen: 'Join the club',
