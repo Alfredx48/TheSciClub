@@ -139,6 +139,29 @@ export async function newerVersion({
   }
 }
 
+export type StoreAnswer = { newer: string } | 'nothing newer' | 'unknown';
+
+/**
+ * What the App Store has for this copy, for the pop-up when something breaks:
+ * a newer version, put off or not; nothing newer, so updating cannot help; or
+ * unknown, when it cannot be told.
+ */
+export async function storeHas({
+  version = installedVersion,
+  latest = storeVersion,
+}: {
+  version?: () => Promise<string>;
+  latest?: () => Promise<string | null>;
+} = {}): Promise<StoreAnswer> {
+  try {
+    const [mine, store] = await Promise.all([version(), latest()]);
+    if (store === null) return 'unknown';
+    return isOlder(mine, store) ? { newer: store } : 'nothing newer';
+  } catch {
+    return 'unknown';
+  }
+}
+
 /** Checked after first content on cold start, and at most every 6 hours on return. iOS app only. */
 export function useNewerVersion(
   ready: () => Promise<void> = afterFirstContent,

@@ -12,7 +12,14 @@ vi.mock('@/lib/standalone', async (original) => ({
   isNative: () => native.on,
 }));
 
+const appStore = vi.hoisted(() => ({ answer: 'unknown' }));
+vi.mock('@/lib/app-update', async (original) => ({
+  ...(await original<object>()),
+  storeHas: () => Promise.resolve(appStore.answer),
+}));
+
 afterEach(() => {
+  appStore.answer = 'unknown';
   resetOutOfStep();
   native.on = false;
   vi.restoreAllMocks();
@@ -43,6 +50,17 @@ describe('a database this copy of the app does not match', () => {
     ).toBe(APP_STORE_URL);
     expect(screen.getByRole('button', { name: 'Open www.thesciclub.com' })).toBeTruthy();
     expect(WEBSITE_URL).toBe('https://www.thesciclub.com');
+  });
+
+  it('in an iPhone app that is already the newest: the website, not an update', async () => {
+    native.on = true;
+    appStore.answer = 'nothing newer';
+    vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('ios');
+    render(<OutOfStepNotice />);
+    outOfStep();
+    expect(await screen.findByRole('alertdialog', { name: 'Something didn’t load' })).toBeTruthy();
+    expect(screen.queryByRole('link', { name: /App Store/ })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Open www.thesciclub.com' })).toBeTruthy();
   });
 
   it('in the Android app: the Play Store', () => {

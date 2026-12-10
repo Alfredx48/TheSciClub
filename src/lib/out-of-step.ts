@@ -37,6 +37,11 @@ export function useOutOfStep(): boolean {
   return useSyncExternalStore(subscribe, () => state === 'shown');
 }
 
+/** True from the first time it shows, put away or not. */
+export function useOutOfStepRaised(): boolean {
+  return useSyncExternalStore(subscribe, () => state !== 'none');
+}
+
 /** For tests. */
 export function resetOutOfStep(): void {
   state = 'none';
