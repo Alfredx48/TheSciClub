@@ -76,27 +76,45 @@ export function codeMaker(code: QrCodeDetails): string | null {
     : code.inviterName;
 }
 
-/** Null for a code that is unknown, turned off, or whose maker is no longer an administrator. */
-export async function fetchQrCodeDetails(code: string): Promise<QrCodeDetails | null> {
+/**
+ * What the club says of a code. `gone`: it answered, and the code is not live
+ * (expired, turned off, never made, its maker no longer an administrator), so
+ * whoever came by it can be told. Neither details nor `gone`: it could not be
+ * asked (a refusal, no connection), which says nothing about the code.
+ */
+export async function askQrCode(
+  code: string,
+): Promise<{ details: QrCodeDetails | null; gone: boolean }> {
+  const unasked = { details: null, gone: false };
   try {
     const { data, error } = await getSupabase()
       .rpc('qr_code_details', { p_code: code })
       .maybeSingle();
     const row: unknown = data;
-    if (error || !row || typeof row !== 'object') return null;
+    if (error) return unasked;
+    if (row === null || row === undefined) return { details: null, gone: true };
+    if (typeof row !== 'object') return unasked;
     const r = row as Record<string, unknown>;
-    if (r.inviter_name !== null && typeof r.inviter_name !== 'string') return null;
+    if (r.inviter_name !== null && typeof r.inviter_name !== 'string') return unasked;
     return {
-      inviterName: r.inviter_name,
-      eventName: typeof r.event_name === 'string' ? r.event_name : null,
-      joiningOpen: r.joining_open === true,
-      contactEmail: typeof r.contact_email === 'string' ? r.contact_email : null,
-      organizationName: typeof r.organization_name === 'string' ? r.organization_name : null,
-      admits: r.admits === true,
+      details: {
+        inviterName: r.inviter_name,
+        eventName: typeof r.event_name === 'string' ? r.event_name : null,
+        joiningOpen: r.joining_open === true,
+        contactEmail: typeof r.contact_email === 'string' ? r.contact_email : null,
+        organizationName: typeof r.organization_name === 'string' ? r.organization_name : null,
+        admits: r.admits === true,
+      },
+      gone: false,
     };
   } catch {
-    return null;
+    return unasked;
   }
+}
+
+/** Null for a code that is unknown, turned off, or whose maker is no longer an administrator. */
+export async function fetchQrCodeDetails(code: string): Promise<QrCodeDetails | null> {
+  return (await askQrCode(code)).details;
 }
 
 /**

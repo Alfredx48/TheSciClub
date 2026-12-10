@@ -309,7 +309,7 @@ const CHARTS: readonly Chart[] = [
         {
           when: 'If opened after it expired',
           screen: 'The SCI Club',
-          note: 'Names no invite: "No invite yet? Request an invite" under the buttons.',
+          note: '"This invite has expired. Request an invite" under the buttons.',
           shots: [both('onboarding-both-expired-link-welcome.jpg')],
           next: [
             {

@@ -48,7 +48,7 @@ const JOINING: readonly Path[] = [
         says: 'Meet peers, mentors, and find SCI events.',
         buttons: ['Log in to your account', 'Request an invite'],
         shots: [both('onboarding-both-door.jpg')],
-        next: 'With an invite, a QR code or open joining, the buttons are Join the club and I already have an account. Under them an invite or a live code says who it is from; a code that has expired gets "No invite yet? Request an invite".',
+        next: 'With an invite, a QR code or open joining, the buttons are Join the club and I already have an account. Under them an invite or a live code says who it is from; a code that has expired gets "This invite has expired. Request an invite".',
       },
     ],
   },

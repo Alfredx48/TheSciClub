@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  askQrCode,
   captureQrCode,
   claimHeldQrCode,
   createQrCode,
@@ -136,6 +137,20 @@ describe('what a code says', () => {
     db.error = null;
     db.throws = true;
     expect(await fetchQrCodeDetails('abc123')).toBeNull();
+  });
+
+  // The owner, 2026-12-10: the first screen says so when a scanned code has
+  // expired. Only when the club answered: a failed ask says nothing of the code.
+  it('says a code is gone only when the club answered that it is not live', async () => {
+    expect(await askQrCode('dead')).toEqual({ details: null, gone: true });
+    db.error = { message: 'nope' };
+    expect(await askQrCode('abc123')).toEqual({ details: null, gone: false });
+    db.error = null;
+    db.throws = true;
+    expect(await askQrCode('abc123')).toEqual({ details: null, gone: false });
+    db.throws = false;
+    db.data = { inviter_name: 'Alfred', joining_open: true };
+    expect((await askQrCode('abc123')).gone).toBe(false);
   });
 });
 
