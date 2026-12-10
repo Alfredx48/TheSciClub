@@ -59,8 +59,19 @@ function maxHeight(visible: number): number {
 /** Past about three lines the box offers to open full screen (the owner, 2026-11-21). */
 const OFFER_FULL_SCREEN = 100;
 
+/**
+ * What is visible above the keyboard. In the apps the keyboard lies over the screen, which
+ * keeps its height, so what the app knows of it is taken off (keyboard-room.ts,
+ * native-shell.ts; the owner, 2026-12-10: a long message's end and Send were under it).
+ */
 function visibleHeight(): number {
-  return window.visualViewport?.height ?? window.innerHeight;
+  const visible = window.visualViewport?.height ?? window.innerHeight;
+  const root = document.documentElement;
+  if (!('keyboard' in root.dataset)) return visible;
+  const top = Number.parseFloat(root.style.getPropertyValue('--keyboard-top'));
+  if (top > 0) return Math.min(visible, top);
+  const keyboard = Number.parseFloat(root.style.getPropertyValue('--keyboard-height'));
+  return keyboard > 0 ? Math.min(visible, window.innerHeight - keyboard) : visible;
 }
 
 /**
@@ -387,8 +398,15 @@ export function Composer({
       if (element) setLong(fitToContent(element));
     };
     viewport.addEventListener('resize', refit);
+    // The apps' keyboard does not resize the screen; they say so on the root instead.
+    const keyboard = new MutationObserver(refit);
+    keyboard.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['data-keyboard', 'style'],
+    });
     return () => {
       viewport.removeEventListener('resize', refit);
+      keyboard.disconnect();
     };
   }, []);
 

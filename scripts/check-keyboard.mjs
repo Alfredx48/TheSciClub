@@ -41,6 +41,12 @@ const CASES = [
     box: 'textarea',
     send: 'button[aria-label="Send this message"]',
   },
+  {
+    name: 'thread',
+    fill: 'textarea',
+    box: 'textarea',
+    send: 'button[aria-label="Send this message"]',
+  },
 ];
 
 const server = await createServer({ configFile: path.join(here, 'keyboard-check.config.ts') });

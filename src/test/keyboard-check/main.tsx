@@ -50,6 +50,18 @@ const cases: Record<string, () => React.ReactNode> = {
       onSend={() => Promise.resolve(null)}
     />
   ),
+  // The same box at the foot of a conversation, inside the app's frame (the owner, 2026-12-10).
+  thread: () => (
+    <div className="flex h-dvh flex-col overflow-hidden">
+      <header className="flex-none p-4">A conversation</header>
+      <div className="flex-1 overflow-y-auto px-4">{filler}</div>
+      <Composer
+        placeholder="Message"
+        sendLabel="Send this message"
+        onSend={() => Promise.resolve(null)}
+      />
+    </div>
+  ),
   // A sheet inside the app's frame, which ends at the keyboard itself (the filter sheets).
   frame: () => (
     <div className="relative flex h-dvh flex-col overflow-clip">
