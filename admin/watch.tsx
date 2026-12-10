@@ -356,6 +356,7 @@ const CRASH_KINDS: Record<string, string> = {
   error: 'Something broke',
   promise: 'Something in the background failed',
   render: 'A screen failed to draw',
+  database: 'The database refused',
 };
 
 const DEVICE_NAMES: Record<string, string> = {
@@ -463,6 +464,7 @@ interface ShownRow {
 const SHOWN_WHERE: Record<string, string> = {
   photos: 'Adding photos',
   send: 'Sending',
+  'red line': 'An error line',
 };
 
 /**

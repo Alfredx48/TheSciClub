@@ -2,3 +2,84 @@
    this build's root is admin/, so Tailwind would otherwise look only here. */
 @import "../src/index.css";
 @source "../src";
+
+/* Members › Onboarding's flow charts (onboarding-flow-charts.tsx): boxes joined by lines, branching down. */
+.flow-tree,
+.flow-tree ul {
+  display: flex;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+.flow-tree {
+  width: max-content;
+  min-width: 100%;
+}
+.flow-tree ul {
+  position: relative;
+  padding-top: 16px;
+}
+.flow-tree ul::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  height: 16px;
+  border-left: 1.5px solid var(--color-grey);
+}
+.flow-tree li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 6px 0;
+  list-style: none;
+}
+.flow-tree li::before,
+.flow-tree li::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 50%;
+  width: 50%;
+  height: 16px;
+  border-top: 1.5px solid var(--color-grey);
+}
+.flow-tree li::after {
+  right: auto;
+  left: 50%;
+  border-left: 1.5px solid var(--color-grey);
+}
+.flow-tree li:first-child::before,
+.flow-tree li:last-child::after {
+  border: 0 none;
+}
+.flow-tree li:last-child::before {
+  border-right: 1.5px solid var(--color-grey);
+  border-top-right-radius: 6px;
+}
+.flow-tree li:first-child::after {
+  border-top-left-radius: 6px;
+}
+.flow-tree li:only-child::before {
+  display: none;
+}
+.flow-tree li:only-child::after {
+  display: none;
+}
+/* An only child needs no room beside it: its parent has that already, and down a chain of
+   screens it added up until a chart was wider than the page. */
+.flow-tree li:only-child {
+  padding-right: 0;
+  padding-left: 0;
+}
+.flow-tree ul:has(> li:only-child)::before {
+  height: 32px;
+}
+.flow-tree > li {
+  padding-top: 0;
+}
+.flow-tree > li::before,
+.flow-tree > li::after {
+  display: none;
+}
