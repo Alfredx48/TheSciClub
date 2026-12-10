@@ -66,11 +66,13 @@ export type PhotoSize = 'full' | 'thumb' | 'tiny';
 export function usePhotoUrls(
   paths: readonly (string | null | undefined)[],
   size: PhotoSize = 'full',
+  /** `keep: false` only signs ahead, for another screen: the store app downloads nothing. */
+  options: { keep?: boolean } = {},
 ): Map<string, string> {
   const given = paths.filter((path): path is string => Boolean(path));
-  const copies = useSmallCopies(size === 'thumb' ? given : [], PHOTOS_BUCKET);
-  const tiny = useTinyCopies(size === 'tiny' ? given : [], PHOTOS_BUCKET);
-  const urls = useAttachmentUrls(size === 'full' ? given : [], PHOTOS_BUCKET);
+  const copies = useSmallCopies(size === 'thumb' ? given : [], PHOTOS_BUCKET, options);
+  const tiny = useTinyCopies(size === 'tiny' ? given : [], PHOTOS_BUCKET, options);
+  const urls = useAttachmentUrls(size === 'full' ? given : [], PHOTOS_BUCKET, options);
   return size === 'thumb' ? copies.small : size === 'tiny' ? tiny : urls;
 }
 

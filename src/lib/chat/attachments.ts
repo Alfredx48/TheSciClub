@@ -1,9 +1,17 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
 import { gifToVideo } from '@/lib/gif-video';
 import { preparePhoto, prepareThumb } from '@/lib/image';
-import { forgetKeptPictures } from '@/lib/kept-pictures';
+import { forgetKeptPictures, forgetKeptPicturesFor } from '@/lib/kept-pictures';
+import {
+  forgetAllOnPhone,
+  forgetOnPhone,
+  keepOnPhone,
+  phonePictureUrl,
+  sweepPhone,
+} from '@/lib/phone-pictures';
 import { photoBroke } from '@/lib/shared-reads';
+import { isNative } from '@/lib/standalone';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -334,17 +342,56 @@ export function resetAttachmentUrls(): void {
   } catch {
     // Nothing was kept where storage is blocked.
   }
-  // The pictures themselves, which the service worker keeps (src/lib/kept-pictures.ts).
+  // The pictures themselves, which the service worker keeps (src/lib/kept-pictures.ts), or the
+  // store app (src/lib/phone-pictures.ts).
   void forgetKeptPictures();
+  void forgetAllOnPhone();
+  unkept.clear();
 }
 
-/** Drop these paths' URLs, so the next ask signs again (or finds no file). */
+/**
+ * Drop these paths' URLs, so the next ask signs again (or finds no file), and the pictures the
+ * phone kept for them (a face changed, a photograph taken off a message).
+ */
 export function forgetSignedUrls(bucket: SignedBucket, paths: readonly string[]): void {
   for (const path of paths) {
     signed.delete(cacheKey(bucket, path));
     missingCopies.delete(cacheKey(bucket, path));
+    unkept.delete(cacheKey(bucket, path));
   }
   saveKept(bucket);
+  void forgetKeptPicturesFor(bucket, paths);
+  void forgetOnPhone(paths.map((path) => cacheKey(bucket, path)));
+}
+
+/**
+ * The photographs a message or a post had and has no longer: removed, or taken out by an edit.
+ * Only items in both lists count; one gone from the list may only have scrolled out.
+ */
+export function picturesTakenOff(
+  before: readonly { id: string; attachments: readonly string[] }[],
+  after: readonly { id: string; attachments: readonly string[] }[],
+): string[] {
+  const now = new Map(after.map((item) => [item.id, new Set(item.attachments)]));
+  const gone: string[] = [];
+  for (const item of before) {
+    const still = now.get(item.id);
+    if (!still) continue;
+    for (const path of item.attachments) if (!still.has(path)) gone.push(path);
+  }
+  return gone;
+}
+
+/** A chat's messages or posts as shown: a photograph taken off one leaves this device. */
+export function useForgetTakenOff(
+  items: readonly { id: string; attachments: readonly string[] }[],
+): void {
+  const before = useRef(items);
+  useEffect(() => {
+    const gone = picturesTakenOff(before.current, items);
+    before.current = items;
+    if (gone.length > 0) forgetSignedUrls(CHAT_BUCKET, [...gone, ...gone.map(thumbPath)]);
+  }, [items]);
 }
 
 /** What the cache already holds for these paths, unexpired. */
@@ -470,34 +517,117 @@ async function signUrls(bucket: SignedBucket, paths: string[]): Promise<Map<stri
 
 const NONE = new Map<string, string>();
 
+/** Pictures the store app could not keep (a download refused): drawn from their signed URL. */
+const unkept = new Set<string>();
+let sweepStarted = false;
+
+/**
+ * Asks storage again for pictures the store app keeps, a hundred at a time; answers those it
+ * refused. Refreshes their signed URLs on the way. Nothing is answered for a bucket it could not
+ * ask (offline), so nothing is dropped for that.
+ */
+async function refusedOnPhone(keys: string[]): Promise<string[]> {
+  const byBucket = new Map<SignedBucket, string[]>();
+  for (const key of keys) {
+    const [bucket, path] = key.split('\n') as [SignedBucket, string | undefined];
+    if (!path || !(bucket in SIGNED_FOR_SECONDS)) continue;
+    byBucket.set(bucket, [...(byBucket.get(bucket) ?? []), path]);
+  }
+  const refused: string[] = [];
+  for (const [bucket, paths] of byBucket) {
+    for (let at = 0; at < paths.length; at += 100) {
+      const now = Date.now();
+      const { data, error } = await getSupabase()
+        .storage.from(bucket)
+        .createSignedUrls(paths.slice(at, at + 100), SIGNED_FOR_SECONDS[bucket]);
+      if (error) continue;
+      for (const row of data) {
+        if (!row.path) continue;
+        if (row.signedUrl) {
+          signed.set(cacheKey(bucket, row.path), {
+            url: row.signedUrl,
+            until: now + SIGNED_FOR_SECONDS[bucket] * 1000 - SPARE_MS,
+          });
+        } else {
+          refused.push(cacheKey(bucket, row.path));
+        }
+      }
+    }
+    saveKept(bucket);
+  }
+  return refused;
+}
+
+/**
+ * In the store app, the phone's own copy for each signed path (src/lib/phone-pictures.ts); a
+ * path whose copy is not ready yet is absent, so no <img> downloads it a second time.
+ */
+function onPhone(bucket: SignedBucket, urls: Map<string, string>): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const [path, url] of urls) {
+    const key = cacheKey(bucket, path);
+    const kept = phonePictureUrl(key);
+    if (kept) out.set(path, kept);
+    else if (unkept.has(key)) out.set(path, url);
+  }
+  return out;
+}
+
 /**
  * Signed URLs for the paths given, as they arrive; a path with no URL is absent. Cached URLs are
  * there on the first render, so a face does not blink to its initials.
+ *
+ * In the store app each is the phone's kept copy instead, downloaded once (2026-12-10). `keep`
+ * false only signs, and draws what is kept already: for a screen that warms URLs for another, and
+ * for photographs still far off screen, which the app does not download before they are near.
  */
 export function useAttachmentUrls(
   paths: readonly string[],
   bucket: SignedBucket = CHAT_BUCKET,
+  { keep = true }: { keep?: boolean } = {},
 ): Map<string, string> {
   // Keyed on the paths themselves: the array is a new identity every render.
   const key = paths.join('\n');
+  const native = isNative();
   const [arrived, setArrived] = useState<{ key: string; urls: Map<string, string> }>(() => ({
     key,
     urls: key ? cachedUrls(bucket, key.split('\n')) : NONE,
   }));
+  /** Bumped as kept pictures become ready, so they are drawn as they come. */
+  const [ready, setReady] = useState(0);
 
   useEffect(() => {
     if (!key) return;
     let live = true;
     void signUrls(bucket, key.split('\n')).then((urls) => {
-      if (live) setArrived({ key, urls });
+      if (!live) return;
+      setArrived({ key, urls });
+      if (!native) return;
+      if (!sweepStarted) {
+        sweepStarted = true;
+        setTimeout(() => void sweepPhone(refusedOnPhone), 10_000);
+      }
+      for (const [path, url] of urls) {
+        const at = cacheKey(bucket, path);
+        if (phonePictureUrl(at) || unkept.has(at)) continue;
+        void keepOnPhone(at, url, keep).then((kept) => {
+          if (!kept && keep) unkept.add(at);
+          if (live) setReady((n) => n + 1);
+        });
+      }
     });
     return () => {
       live = false;
     };
-  }, [key, bucket]);
+  }, [key, bucket, native, keep]);
 
-  if (!key) return NONE;
-  return arrived.key === key ? arrived.urls : cachedUrls(bucket, key.split('\n'));
+  const urls = !key
+    ? NONE
+    : arrived.key === key
+      ? arrived.urls
+      : cachedUrls(bucket, key.split('\n'));
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `ready` is the signal to look again.
+  return useMemo(() => (native ? onPhone(bucket, urls) : urls), [native, bucket, urls, ready]);
 }
 
 /**
@@ -509,13 +639,15 @@ export function useAttachmentUrls(
 export function useSmallCopies(
   paths: readonly string[],
   bucket: SignedBucket = CHAT_BUCKET,
+  options: { keep?: boolean } = {},
 ): { small: Map<string, string>; full: Map<string, string> } {
   const thumbs = useAttachmentUrls(
     paths.map((path) => thumbPath(path)),
     bucket,
+    options,
   );
   const withoutThumb = paths.filter((path) => copyMissing(bucket, thumbPath(path)));
-  const full = useAttachmentUrls(withoutThumb, bucket);
+  const full = useAttachmentUrls(withoutThumb, bucket, options);
   const small = new Map<string, string>();
   for (const path of paths) {
     const copy = thumbPath(path);
@@ -534,18 +666,21 @@ export function useSmallCopies(
 export function useTinyCopies(
   paths: readonly string[],
   bucket: SignedBucket = CHAT_BUCKET,
+  options: { keep?: boolean } = {},
 ): Map<string, string> {
   const tinies = useAttachmentUrls(
     paths.map((path) => tinyPath(path)),
     bucket,
+    options,
   );
   const withoutTiny = paths.filter((path) => copyMissing(bucket, tinyPath(path)));
   const thumbs = useAttachmentUrls(
     withoutTiny.map((path) => thumbPath(path)),
     bucket,
+    options,
   );
   const neither = withoutTiny.filter((path) => copyMissing(bucket, thumbPath(path)));
-  const photographs = useAttachmentUrls(neither, bucket);
+  const photographs = useAttachmentUrls(neither, bucket, options);
   const tiny = new Map<string, string>();
   for (const path of paths) {
     const url =
