@@ -34,6 +34,13 @@ const CASES = [
   { name: 'report', box: 'textarea' },
   { name: 'screen', box: 'input' },
   { name: 'frame', box: 'textarea' },
+  {
+    name: 'composer',
+    fill: 'textarea',
+    open: 'button[aria-label="Write full screen"]',
+    box: 'textarea',
+    send: 'button[aria-label="Send this message"]',
+  },
 ];
 
 const server = await createServer({ configFile: path.join(here, 'keyboard-check.config.ts') });
@@ -55,6 +62,8 @@ try {
     await page.goto(`${origin}/src/test/keyboard-check/index.html?case=${test.name}&mode=${mode}`);
     await page.locator(test.box).first().waitFor();
     if (test.pick) await page.locator(test.pick).check();
+    if (test.fill) await page.locator(test.fill).fill(Array(40).fill('A long message.').join('\n'));
+    if (test.open) await page.locator(test.open).click();
     await page.locator(test.box).first().focus();
     // The keyboard comes up: what the app sets when a phone says so.
     await page.evaluate(
