@@ -68,10 +68,13 @@ describe('the Content-Security-Policy', () => {
   });
 
   // Inline styles are allowed for Google's button. Their reach is what img-src
-  // and font-src allow, so those must stay the club's own and Supabase.
+  // and font-src allow, so those must stay the club's own, inline data:/blob:
+  // (Google's button draws its G logo as a data:image URI, making no network
+  // request), and Supabase.
   it('lets an inline style load nothing from anywhere new', () => {
     expect(directive('img-src')).toEqual([
       "'self'",
+      'data:',
       'blob:',
       'https://erijdvqnxavwezsbbojv.supabase.co',
     ]);
