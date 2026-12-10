@@ -1,6 +1,6 @@
 import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AskAfterSending } from '@/components/ask-after-sending';
 import { AccessibilityProvider } from '@/lib/accessibility';
 import type * as Notifications from '@/lib/push/notifications';
@@ -66,6 +66,12 @@ async function send() {
 }
 
 const QUESTION = 'Get notified when they reply?';
+
+// The question is loaded on first use. Loaded here, before the tests, so a busy machine's
+// first load is not inside a test's wait (2026-12-10).
+beforeAll(async () => {
+  await import('@/routes/onboarding/notifications-step');
+});
 
 beforeEach(() => {
   localStorage.clear();

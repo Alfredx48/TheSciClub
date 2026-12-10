@@ -1,5 +1,5 @@
 import '@testing-library/jest-dom/vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
 import { resetPageReturnForTest } from '@/lib/page-return';
 import { forgetSharedReads } from '@/lib/shared-reads';
@@ -14,6 +14,16 @@ import { forgetSharedReads } from '@/lib/shared-reads';
  * passes dishonest ones.
  */
 afterEach(cleanup);
+
+/**
+ * A find or waitFor gives up after 3 seconds, not Testing Library's 1.
+ *
+ * The whole suite runs a file per core, and on a busy machine a screen's first
+ * render, or code it loads on first use, can take over a second: the same
+ * tests failed there and passed alone, on main too (2026-12-10). A passing
+ * find still returns the moment it finds; only a failing one waits longer.
+ */
+configure({ asyncUtilTimeout: 3000 });
 
 /** Reads shared between screens start from nothing in each test (lib/shared-reads.ts). */
 afterEach(() => {

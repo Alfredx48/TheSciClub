@@ -261,6 +261,9 @@ describe('Home first load with embedded home_feed numbers', () => {
     expect(
       await screen.findByRole('link', { name: /Morning routine question/ }),
     ).toBeInTheDocument();
+    // The card can be found before React has run its effects, and a bump in that gap
+    // is lost when the counts are seeded after it: let them run first (2026-12-10).
+    await act(() => Promise.resolve());
     expect(screen.getByText('7 views')).toBeInTheDocument();
     expect(
       screen.getByRole('button', {

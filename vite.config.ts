@@ -273,6 +273,9 @@ export default defineConfig(({ mode }) => ({
   test: {
     environment: 'jsdom',
     setupFiles: ['./src/test/setup.ts'],
+    // 15 seconds a test, not 5: under the full suite's load a screen test's first
+    // render alone took over 5 (src/test/setup.ts).
+    testTimeout: 15_000,
     css: true,
     exclude: [
       ...configDefaults.exclude,

@@ -2,7 +2,7 @@ import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { type PropsWithChildren, useImperativeHandle, useRef } from 'react';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Blocks from '@/lib/blocks';
 import type * as Attachments from '@/lib/chat/attachments';
 import { memberDraftKey, writeDraft } from '@/lib/chat/drafts';
@@ -322,6 +322,12 @@ function renderTopic(path = '/chat/rooms/bowel/topics/t', repeatNotification = f
     </MemoryRouter>,
   );
 }
+
+// The page loads its reply box and share sheet on first use. Loaded here, before the
+// tests, so a busy machine's first load is not inside a test's wait (2026-12-10).
+beforeAll(async () => {
+  await Promise.all([import('@/routes/chat/post-composer'), import('@/routes/chat/share-post')]);
+});
 
 beforeEach(() => {
   localStorage.clear();
