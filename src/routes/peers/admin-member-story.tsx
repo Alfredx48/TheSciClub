@@ -46,6 +46,14 @@ interface StoryDevice {
   seenAt: string;
 }
 
+/** The club's app on iOS or Android with its store version, or the website as the release it was built as. */
+export interface AppVersion {
+  platform: 'web' | 'ios' | 'android';
+  /** "1.4 (52)" for the app (null from one built before it said); the build minute for the web. */
+  version: string | null;
+  seenAt: string;
+}
+
 export interface MemberStory {
   joinedAt: string;
   came: {
@@ -88,6 +96,17 @@ export interface MemberStory {
   activeDays: number;
   lastActive: string | null;
   recordedSince: string | null;
+  /** Days with any activity among the last 7 and 30, Pacific time (20261210200000); absent before it. */
+  activeLast7?: number;
+  activeLast30?: number;
+  /** The latest version of each way they come, newest first (20261210200000). */
+  appVersions?: AppVersion[];
+  /** The latest push, email and text the club sent them (20261210200000). */
+  lastSent?: {
+    push: { at: string; kind: string | null; outcome: string } | null;
+    email: { at: string; subject: string | null; outcome: string } | null;
+    text: { at: string } | null;
+  };
   /** Counts of what they have done (20261118160000); absent before it. */
   did?: {
     postsViewed: number;
@@ -429,8 +448,72 @@ export function notifySentence(story: MemberStory): string {
 }
 
 export function activeSentence(story: MemberStory): string | null {
+  if (story.activeLast7 !== undefined && story.activeLast30 !== undefined) {
+    // "Days active" is the row's label, so the numbers alone fit a phone's width on one line.
+    return `${String(story.activeLast7)} of the last 7 · ${String(story.activeLast30)} of the last 30`;
+  }
   if (!story.recordedSince) return null;
   return `On ${plural(story.activeDays, 'day')} since ${shortDate(story.recordedSince)}, when counting began`;
+}
+
+const HOUR_MS = 3_600_000;
+
+/**
+ * In hours, as the owner asked (2026-12-10): "Under an hour ago", "5 hours ago", and past two
+ * days "53 hours ago (2 days)", so a long absence still reads at a glance.
+ */
+export function hoursAgo(iso: string, now: number = Date.now()): string {
+  const hours = Math.floor((now - new Date(iso).getTime()) / HOUR_MS);
+  if (!(hours >= 1)) return 'Under an hour ago';
+  if (hours < 48) return `${plural(hours, 'hour')} ago`;
+  return `${hours.toLocaleString('en-US')} hours ago (${plural(Math.floor(hours / 24), 'day')})`;
+}
+
+/** "Under an hour ago", "5 hours ago", "3 days ago": when something was sent. */
+function sentAgo(iso: string, now: number): string {
+  const hours = Math.floor((now - new Date(iso).getTime()) / HOUR_MS);
+  if (!(hours >= 1)) return 'Under an hour ago';
+  if (hours < 48) return `${plural(hours, 'hour')} ago`;
+  return `${plural(Math.floor(hours / 24), 'day')} ago`;
+}
+
+const PLATFORM = { web: 'Web', ios: 'iOS app', android: 'Android app' } as const;
+
+/** "iOS app 1.4 (52)", "Web · release Dec 8, 3:37 PM": the release a build minute names. */
+export function appVersionLine(version: AppVersion): string {
+  if (version.platform !== 'web') {
+    return `${PLATFORM[version.platform]} ${version.version ?? '(an older build, which does not say)'}`;
+  }
+  const built = version.version ? new Date(`${version.version}Z`) : null;
+  if (!built || Number.isNaN(built.getTime())) return 'Web';
+  const time = built.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+  return `Web · release ${shortDate(built.toISOString())}, ${time}`;
+}
+
+/** The latest of each way the club reaches them: what it was, then when; or that none was sent. */
+export function sentLines(
+  sent: NonNullable<MemberStory['lastSent']>,
+  now: number = Date.now(),
+): { what: string; when: string | null }[] {
+  const how = (outcome: string) =>
+    outcome === 'sent' || outcome === 'delivered' ? '' : ` (${outcome})`;
+  return [
+    sent.push
+      ? {
+          what: `Notification · ${capital((sent.push.kind ?? 'push').replaceAll('_', ' '))}${how(sent.push.outcome)}`,
+          when: sentAgo(sent.push.at, now),
+        }
+      : { what: 'No notification sent', when: null },
+    sent.email
+      ? {
+          what: `Email · ${sent.email.subject ?? 'No subject'}${how(sent.email.outcome)}`,
+          when: sentAgo(sent.email.at, now),
+        }
+      : { what: 'No email sent', when: null },
+    sent.text
+      ? { what: 'Text · A sign-in code', when: sentAgo(sent.text.at, now) }
+      : { what: 'No text sent', when: null },
+  ];
 }
 
 const METHOD_PHRASE: Record<string, string> = {
@@ -571,7 +654,40 @@ function StoryCard({ story, shareJoin, requestNote }: StoryProps) {
           )
         }
       />
+      {story.appVersions ? (
+        <DetailRow
+          label="App version"
+          value={
+            story.appVersions.length ? (
+              <ul className="space-y-2">
+                {story.appVersions.map((version) => (
+                  <li key={version.platform}>{appVersionLine(version)}</li>
+                ))}
+              </ul>
+            ) : (
+              'None seen yet'
+            )
+          }
+        />
+      ) : null}
       <DetailRow label="Notifications" value={notifySentence(story)} />
+      {story.lastSent ? (
+        <DetailRow
+          label="Last sent"
+          value={
+            <ul className="space-y-2">
+              {sentLines(story.lastSent).map((line) => (
+                <li key={line.what}>
+                  {line.what}
+                  {line.when ? (
+                    <span className="block text-[0.78125rem] text-grey">{line.when}</span>
+                  ) : null}
+                </li>
+              ))}
+            </ul>
+          }
+        />
+      ) : null}
       <DetailRow
         label="Sign-in"
         value={
@@ -589,9 +705,7 @@ function StoryCard({ story, shareJoin, requestNote }: StoryProps) {
       />
       <DetailRow
         label="Last active"
-        value={
-          story.lastActive ? chatDayHeading(story.lastActive) : 'Not seen since counting began'
-        }
+        value={story.lastActive ? hoursAgo(story.lastActive) : 'Not seen since counting began'}
       />
       <DetailRow label="Days active" value={activeSentence(story)} />
     </div>
