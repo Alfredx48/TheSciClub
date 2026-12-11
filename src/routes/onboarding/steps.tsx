@@ -13,6 +13,7 @@ import { ageFrom, dateLabel, isAdult, MINIMUM_AGE } from '@/lib/injury';
 import { MEMBER_TEXT_MAX } from '@/lib/member-limits';
 import { formatPhoneInput, isCompletePhone } from '@/lib/phone';
 import {
+  holdUsername,
   isValidUsername,
   normalizeUsername,
   suggestUsernames,
@@ -235,6 +236,31 @@ export function UsernameStep({ data, set }: StepProps) {
       window.clearTimeout(timer);
     };
   }, [username, data.usernameChecked, set]);
+
+  // A name shown as available is held for them at once (the owner,
+  // 2026-12-11: "I was just told at the end the username was taken"), so it
+  // is still theirs at the last step, today or weeks later. If somebody else
+  // got to it first, the name is asked about again and reads as taken.
+  const held = useRef('');
+  useEffect(() => {
+    const checked = verdict === 'available' && data.usernameChecked === username;
+    if (!checked || !isValidUsername(username) || held.current === username) return;
+    held.current = username;
+    let cancelled = false;
+    let answered = false;
+    void holdUsername(username).then((ok) => {
+      answered = true;
+      if (cancelled || ok !== false) return;
+      held.current = '';
+      setVerdict('taken');
+      set({ usernameChecked: '' });
+    });
+    return () => {
+      cancelled = true;
+      // Left before the answer came: hold it again if they come back to it.
+      if (!answered) held.current = '';
+    };
+  }, [verdict, username, data.usernameChecked, set]);
 
   const message = !username
     ? ''

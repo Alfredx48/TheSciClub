@@ -39,6 +39,21 @@ export async function usernameAvailable(name: string): Promise<boolean | null> {
   return free;
 }
 
+/**
+ * Holds the name for this account while it joins (20261211000000), so nobody
+ * else can take it before the last step: the owner, 2026-12-11, was told at
+ * the end that the name they had picked was taken. True when it is held,
+ * false when it is taken, null when the club could not be asked (an older
+ * database without the hold, or no connection): the step then goes on as it
+ * did before holds, and the last step still refuses a taken name.
+ */
+export async function holdUsername(name: string): Promise<boolean | null> {
+  const result = await getSupabase().rpc('hold_username', { name });
+  const held = result.data as unknown;
+  if (result.error || typeof held !== 'boolean') return null;
+  return held;
+}
+
 /** Said when the name is taken or reserved; the two read alike on purpose. */
 export const USERNAME_TAKEN = 'That username is taken.';
 
