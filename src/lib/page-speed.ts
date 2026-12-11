@@ -50,6 +50,7 @@ const SCREENS = [
   '/events/new',
   '/events/invites',
   '/events/organizations/:id',
+  '/events/organizations/:id/edit',
   '/events/organizations/:id/review',
   '/events/:id',
   '/events/:id/check-in',

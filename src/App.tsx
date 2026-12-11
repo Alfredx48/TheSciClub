@@ -99,6 +99,7 @@ const loadTopic = () => import('@/routes/chat/topic-page');
 const loadEventDetail = () => import('@/routes/events/event-detail');
 const loadEventForm = () => import('@/routes/events/event-form');
 const loadOrganizationDetail = () => import('@/routes/events/organization-detail');
+const loadOrganizationEdit = () => import('@/routes/events/organization-edit-page');
 const loadHomeNew = () => import('@/routes/home/new');
 const loadPublicEvent = () => import('@/routes/public-event/page');
 const loadStopEmails = () => import('@/routes/stop-emails/page');
@@ -148,6 +149,7 @@ const TopicPage = lazy(loadTopic);
 const EventDetailPage = lazy(loadEventDetail);
 const EventFormPage = lazy(loadEventForm);
 const OrganizationDetailPage = lazy(loadOrganizationDetail);
+const OrganizationEditPage = lazy(loadOrganizationEdit);
 const HomeNewPage = lazy(loadHomeNew);
 const PublicEventPage = lazy(loadPublicEvent);
 const StopEmailsPage = lazy(loadStopEmails);
@@ -260,6 +262,7 @@ const SCREENS: [RegExp, () => Promise<unknown>][] = [
   [/^\/events\/new\/?$/, loadEventForm],
   [/^\/events\/invites\/?$/, loadHeldInvites],
   [/^\/events\/organizations\/[^/]+\/review\/?$/, loadReview],
+  [/^\/events\/organizations\/[^/]+\/edit\/?$/, loadOrganizationEdit],
   [/^\/events\/organizations\/[^/]+\/?$/, loadOrganizationDetail],
   [/^\/events\/[^/]+\/edit\/?$/, loadEventForm],
   [/^\/events\/[^/]+\/guests\/?$/, loadGuestList],
@@ -532,6 +535,7 @@ function ShellContent() {
             />
             <Route path="/events/:id/check-ins" element={<CheckInsPage />} />
             <Route path="/events/organizations/:id" element={<OrganizationDetailPage />} />
+            <Route path="/events/organizations/:id/edit" element={<OrganizationEditPage />} />
             <Route path="/me" element={null} />
             {/* Administrators, org admins and professionals; the page sends
             anybody else to Me. */}
