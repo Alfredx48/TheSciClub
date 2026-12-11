@@ -1,11 +1,12 @@
 -- ============================================================================
--- App speed (20261205210000, 20261207180000)
+-- App speed (20261205210000, 20261207180000, 20261210210000)
 -- ============================================================================
 -- Only whoever reads the admin site reads it, and a session's requests are
 -- grouped into actions: one while each arrives within a second of the last
 -- answer and no new screen opened in between, the next once one starts later
--- or after a screen_opens boundary. Reads only, so it can be run against the
--- test project:
+-- or after a screen_opens boundary. Each finished day's numbers are kept, and
+-- the 30 day view reads them. Reads only, so it can be run against the test
+-- project:
 --
 --   psql "<database url>" -f supabase/tests/app-speed.sql
 --
@@ -127,5 +128,59 @@ select count(*) as rows_stored, min(screen) as screen
      from private.request_log_keys k
     where k.day = (now() at time zone 'America/Los_Angeles')::date
  );
+
+\echo ''
+\echo '== 7. 30 days: 30 daily slots, today counted from the raw log as in 7 days (expect: 30, 30, t, t, t) =='
+set local role authenticated;
+select set_config('request.jwt.claims',
+  json_build_object('sub', :'admin', 'role', 'authenticated')::text, true) is not null;
+select jsonb_array_length(m -> 'sections' -> 'all') as slots,
+       jsonb_array_length(m -> 'sections' -> 'home') as home_slots,
+       m ->> 'unit' = 'day' as daily,
+       m -> 'sections' -> 'all' -> 29 = w -> 'sections' -> 'all' -> 6 as today_as_in_7_days,
+       (m ->> 'since')::timestamptz >= (m ->> 'from')::timestamptz as since_in_the_window
+  from (select public.admin_app_speed('30d') as m, public.admin_app_speed('7d') as w) q;
+
+\echo ''
+\echo '== 8. a finished day is kept, and 30 days reads it as 7 days counts it (expect: t, t, t) =='
+reset role;
+-- Yesterday at noon Pacific: one action on Home, two requests.
+insert into public.request_log (id, at, method, endpoint, status, ms, visit, device)
+select 'kept-' || n,
+       (((now() at time zone 'America/Los_Angeles')::date - 1)::timestamp + interval '12 hours')
+         at time zone 'America/Los_Angeles' + n * interval '100 ms',
+       'POST', 'rpc:home_feed', 200, 200, 'kept-visit', 'iphone'
+  from generate_series(1, 2) as n;
+delete from public.app_speed_days
+ where day = (now() at time zone 'America/Los_Angeles')::date - 1;
+select private.keep_app_speed_days();
+create temp table kept_probe as
+select d.actions, d.rpcs_each, d.median_ms, d.average_ms, d.p90_ms, d.worst_ms, d.visits
+  from public.app_speed_days d
+ where d.day = (now() at time zone 'America/Los_Angeles')::date - 1 and d.section = 'home';
+grant select on kept_probe to authenticated;
+set local role authenticated;
+select set_config('request.jwt.claims',
+  json_build_object('sub', :'admin', 'role', 'authenticated')::text, true) is not null;
+select k.actions >= 1 as home_kept,
+       m -> 'sections' -> 'home' -> 28 = w -> 'sections' -> 'home' -> 5 as kept_as_counted,
+       (m -> 'sections' -> 'home' -> 28 ->> 0)::int = k.actions as read_from_the_table
+  from (select public.admin_app_speed('30d') as m, public.admin_app_speed('7d') as w) q, kept_probe k;
+
+\echo ''
+\echo '== 9. a day from before anything was kept has no point, and a second keep does nothing (expect: t, t, t) =='
+reset role;
+create temp table kept_count as select count(*) as n, max(kept_at) as newest from public.app_speed_days;
+update public.app_speed_days set kept_at = kept_at + interval '1 day';
+select private.keep_app_speed_days();
+select (select count(*) from public.app_speed_days) = c.n as nothing_added,
+       (select max(kept_at) from public.app_speed_days) = c.newest + interval '1 day' as nothing_counted_again
+  from kept_count c;
+delete from public.app_speed_days
+ where day = (now() at time zone 'America/Los_Angeles')::date - 20;
+set local role authenticated;
+select set_config('request.jwt.claims',
+  json_build_object('sub', :'admin', 'role', 'authenticated')::text, true) is not null;
+select public.admin_app_speed('30d') -> 'sections' -> 'all' -> 9 = 'null'::jsonb as not_kept_is_empty;
 
 rollback;
