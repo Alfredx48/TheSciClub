@@ -83,6 +83,10 @@ const calls = vi.hoisted(() => {
     addressGate: null as Promise<void> | null,
     /** Usernames the club says are taken. */
     taken: [] as string[],
+    /** Usernames held for this account (20261211000000), in order. */
+    held: [] as string[],
+    /** Usernames somebody else holds first: the hold says no, then they read as taken. */
+    heldByOthers: [] as string[],
     suggestions: ['dana', 'dana.s', 'dana_s'] as string[],
     checked: [] as string[],
     submitted: null as Record<string, unknown> | null,
@@ -419,6 +423,16 @@ vi.mock('@/lib/supabase', () => ({
       // Agreeing to the terms (20261029080000), kept out of the order too.
       if (name === 'my_terms_agreement')
         return Promise.resolve({ data: calls.termsAgreed, error: null });
+      // Kept out of the order: it rides along with the username check.
+      if (name === 'hold_username') {
+        const wanted = String(args?.name);
+        if (calls.heldByOthers.includes(wanted)) {
+          calls.taken.push(wanted);
+          return Promise.resolve({ data: false, error: null });
+        }
+        calls.held.push(wanted);
+        return Promise.resolve({ data: true, error: null });
+      }
       if (name === 'agree_to_terms') {
         if (calls.agreeError) return Promise.resolve({ data: null, error: { message: 'offline' } });
         calls.agreedTo.push(String(args?.p_version));
@@ -648,6 +662,8 @@ beforeEach(() => {
   calls.addressAskedWith = null;
   calls.addressGate = null;
   calls.taken = [];
+  calls.held = [];
+  calls.heldByOthers = [];
   calls.suggestions = ['dana', 'dana.s', 'dana_s'];
   calls.checked = [];
   calls.submitted = null;
@@ -2709,6 +2725,30 @@ describe('the username', () => {
     await userEvent.type(screen.getByLabelText('Username'), 'dana_taken');
     expect(await screen.findByText('@dana_taken is taken. Try another.')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
+  });
+
+  // The owner, 2026-12-11: "I was just told at the end the username was taken".
+  it('holds a name the moment it shows as available', async () => {
+    await reachUsername('Dana', true);
+    await waitFor(() => {
+      expect(calls.held).toEqual(['dana']);
+    });
+    await userEvent.clear(screen.getByLabelText('Username'));
+    await userEvent.type(screen.getByLabelText('Username'), 'dana_free');
+    await screen.findByText('@dana_free is available.');
+    await waitFor(() => {
+      expect(calls.held).toEqual(['dana', 'dana_free']);
+    });
+  });
+
+  it('says taken when somebody else held the name first', async () => {
+    calls.heldByOthers = ['dana_late'];
+    await reachUsername();
+    await userEvent.clear(screen.getByLabelText('Username'));
+    await userEvent.type(screen.getByLabelText('Username'), 'dana_late');
+    expect(await screen.findByText('@dana_late is taken. Try another.')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Continue' })).toBeDisabled();
+    expect(calls.held).not.toContain('dana_late');
   });
 
   it('does not ask the database about a name that cannot be one', async () => {

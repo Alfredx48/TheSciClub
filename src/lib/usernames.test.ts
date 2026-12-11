@@ -20,7 +20,8 @@ vi.mock('@/lib/supabase', () => ({
 }));
 
 const usernamesModule = await import('@/lib/usernames');
-const { isValidUsername, normalizeUsername, suggestUsernames, usernameAvailable } = usernamesModule;
+const { holdUsername, isValidUsername, normalizeUsername, suggestUsernames, usernameAvailable } =
+  usernamesModule;
 
 beforeEach(() => {
   db.asked = [];
@@ -83,6 +84,21 @@ describe('usernameAvailable', () => {
   it('is null, not no, when it could not be asked', async () => {
     db.answer = { data: null, error: { message: 'offline' } };
     expect(await usernameAvailable('dana')).toBeNull();
+  });
+});
+
+describe('holdUsername', () => {
+  it('passes the database’s yes or no', async () => {
+    db.answer = { data: true, error: null };
+    expect(await holdUsername('dana')).toBe(true);
+    db.answer = { data: false, error: null };
+    expect(await holdUsername('dana')).toBe(false);
+    expect(db.asked[0]).toEqual({ name: 'hold_username', args: { name: 'dana' } });
+  });
+
+  it('is null, not no, when it could not be asked, as on a database without holds', async () => {
+    db.answer = { data: null, error: { message: 'Could not find the function' } };
+    expect(await holdUsername('dana')).toBeNull();
   });
 });
 
