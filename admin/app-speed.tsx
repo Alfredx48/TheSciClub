@@ -17,15 +17,20 @@ import { getSupabase } from './supabase';
  *    action only: the logs have no connection or drawing time.
  * 3. Users: active users, left; page loads per user, right. Counted by sign-in session, so a
  *    member signed in on two devices counts twice.
+ *
+ * 30 days (the owner, 2026-12-10: "Can we add a 30 day view"): the logs are kept 7 days, so the
+ * database keeps each finished day's numbers instead (public.app_speed_days, 20261210210000) and
+ * says in `since` where they begin. A day from before that has no point, not a zero.
  */
 
-type Span = 'hour' | '48h' | '7d';
+type Span = 'hour' | '48h' | '7d' | '30d';
 type Section = 'all' | 'home' | 'peers' | 'chats' | 'events' | 'me' | 'notifications' | 'wheelies';
 
 const SPANS: readonly (readonly [Span, string])[] = [
   ['hour', 'Last hour'],
   ['48h', '48 hours'],
   ['7d', '7 days'],
+  ['30d', '30 days'],
 ];
 const SECTIONS: readonly (readonly [Section, string])[] = [
   ['all', 'Whole app'],
@@ -46,6 +51,8 @@ interface Speed {
   unit: ChartUnit;
   from: string;
   through: string | null;
+  /** 30 days only: where the kept days begin. */
+  since?: string | null;
   buckets: number;
   sections: Record<Section, Point[]>;
 }
@@ -112,10 +119,31 @@ export function AppSpeed() {
   // time or a ratio has no value there, and its line breaks.
   const newest = speed?.through ? new Date(speed.through).getTime() : 0;
   const start = speed ? new Date(speed.from).getTime() : 0;
+  // Two hours' leeway: a bucket's start is counted in 24-hour steps, a day off by an hour
+  // across a clock change.
+  const since = speed?.since ? new Date(speed.since).getTime() - 2 * 3_600_000 : 0;
   const count = (k: number) =>
-    points.map((p, i) =>
-      p ? (p[k] ?? null) : start + i * STEP_MS[speed?.unit ?? 'minute'] <= newest ? 0 : null,
-    );
+    points.map((p, i) => {
+      if (p) return p[k] ?? null;
+      const from = start + i * STEP_MS[speed?.unit ?? 'minute'];
+      return from >= since && from <= newest ? 0 : null;
+    });
+  // Said only while the 30 days are not all there yet: since when, and when they will be.
+  const day = (ms: number) =>
+    new Date(ms).toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      timeZone: 'America/Los_Angeles',
+    });
+  const savedFrom = speed?.since ? new Date(speed.since).getTime() : 0;
+  const filling =
+    savedFrom > start + STEP_MS.day / 2
+      ? // Noon of each day, so a clock change cannot move it to the day before.
+        {
+          since: day(savedFrom + STEP_MS.day / 2),
+          full: day(savedFrom + 29 * STEP_MS.day + STEP_MS.day / 2),
+        }
+      : null;
   const unit = speed?.unit ?? 'minute';
   const per = PER[unit];
   const through = speed?.through
@@ -149,7 +177,8 @@ export function AppSpeed() {
         page load is any page opening or tap, with the requests it sets off. Delay is the server’s
         part, from the first request to the last answer; members also wait for their connection and
         for the screen to draw. A break in a line is a time with nothing to measure, and the last
-        minute, hour or day may still be filling.
+        minute, hour or day may still be filling. The logs go back 7 days, so the 30 days view is
+        drawn from each day’s numbers, saved when the day ends.
       </p>
 
       <div className="mt-2">
@@ -170,6 +199,14 @@ export function AppSpeed() {
           className="mt-3 rounded-[11px] border border-destructive/30 bg-destructive/5 px-3 py-2.5 text-[0.8125rem] text-destructive leading-[1.45]"
         >
           Could not read the logs: {error}
+        </p>
+      ) : null}
+
+      {filling ? (
+        <p className="mt-3 rounded-[11px] border border-line bg-paper px-3 py-2.5 text-[0.8125rem] text-ink2 leading-[1.45]">
+          <b className="font-bold text-ink">Daily numbers have been saved since {filling.since}.</b>{' '}
+          Earlier days were never saved, so these charts start there and reach a full 30 days around{' '}
+          {filling.full}. Until then, 7 days shows the same days larger.
         </p>
       ) : null}
 
