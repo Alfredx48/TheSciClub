@@ -1,3 +1,4 @@
+import { appVersion } from '@/lib/installed-app';
 import { isNative, isStandalone } from '@/lib/standalone';
 import { getSupabase } from '@/lib/supabase';
 
@@ -110,6 +111,8 @@ async function note(): Promise<boolean> {
       : 'light',
     p_notifications: notificationPermission(),
     p_app_built: import.meta.env.VITE_APP_BUILT ?? null,
+    // The store app's own version, "1.4 (52)"; null on the website (20261210200000).
+    p_app_version: await appVersion(),
   });
   return true;
 }
