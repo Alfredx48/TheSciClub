@@ -36,7 +36,7 @@ insert into storage.objects (bucket_id, name, owner_id) values ('photos', 'organ
 select public.set_organization_logo(:'org', 'organizations/' || :'org' || '/second.webp') = 'organizations/' || :'org' || '/first.webp' as returns_previous;
 select logo_path = 'organizations/' || :'org' || '/second.webp' as logo_replaced from public.organizations where id = :'org';
 
-\echo '== 3. uploads outside what the caller edits: expect four ERRORs (row-level security) =='
+\echo '== 3. uploads outside what the caller edits: expect three ERRORs (row-level security), then t =='
 savepoint other_folder;
 insert into storage.objects (bucket_id, name, owner_id) values ('photos', 'organizations/' || :'other' || '/x.webp', auth.uid()::text);
 rollback to other_folder;
@@ -46,11 +46,14 @@ rollback to not_a_uuid;
 savepoint folder_root;
 insert into storage.objects (bucket_id, name, owner_id) values ('photos', 'organizations/x.webp', auth.uid()::text);
 rollback to folder_root;
--- A representative who is not an organization account edits nothing.
+-- An org admin who is a person, not the organization's account, may too
+-- (20261210230000; until then they edited nothing).
 set local request.jwt.claims='{"sub":"aaaaaaaa-9191-0000-0000-000000000003","role":"authenticated"}';
-savepoint representative_upload;
-insert into storage.objects (bucket_id, name, owner_id) values ('photos', 'organizations/' || :'org' || '/rep.webp', auth.uid()::text);
-rollback to representative_upload;
+with added as (
+  insert into storage.objects (bucket_id, name, owner_id)
+  values ('photos', 'organizations/' || :'org' || '/rep.webp', auth.uid()::text) returning 1
+)
+select count(*) = 1 as org_admin_uploads from added;
 
 \echo '== 4. pointing a logo where it should not: expect five ERRORs =='
 set local request.jwt.claims='{"sub":"aaaaaaaa-9191-0000-0000-000000000004","role":"authenticated"}';

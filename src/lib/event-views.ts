@@ -12,7 +12,7 @@ const SEEN_KEY = 'sciclub.eventsViewed';
 type Count = number | string;
 
 /** Once per event per visit, so a refresh or coming back is not another view. */
-function firstThisVisit(key: string): boolean {
+export function firstThisVisit(key: string): boolean {
   try {
     const seen = new Set<string>(
       JSON.parse(window.sessionStorage.getItem(SEEN_KEY) ?? '[]') as string[],

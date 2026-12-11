@@ -462,9 +462,12 @@ function OrganizationForm({
             }}
           />
           <p id="organization-city-hint" className="-mt-2 text-[0.75rem] text-grey">
-            Empty when its own site names no place.
+            {administrator
+              ? 'Empty when its own site names no place.'
+              : 'Leave it empty when there is no one city.'}
           </p>
           <OrganizationLocations
+            administrator={administrator}
             places={places}
             onChange={(next) => {
               setForm((current) => ({ ...current, places: next }));

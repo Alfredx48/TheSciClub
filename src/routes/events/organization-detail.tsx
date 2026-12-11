@@ -1,4 +1,4 @@
-import { ChevronRight } from 'lucide-react';
+import { ChevronRight, Pencil } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { OwnBack } from '@/components/back-line';
@@ -16,6 +16,7 @@ import {
   useOrganizationChat,
   useOrganizationMemberCount,
 } from '@/lib/organization-members';
+import { useRecordOrganizationView } from '@/lib/organization-page-stats';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
 import { averageRating, type StarChoice, useReviews } from '@/lib/reviews';
@@ -28,6 +29,7 @@ import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { OrganizationGrants } from '@/routes/events/organization-grants';
 import { OrganizationJoinSetting } from '@/routes/events/organization-join-setting';
 import { OrganizationMemberRemove } from '@/routes/events/organization-member-remove';
+import { OrganizationPageStatsCard } from '@/routes/events/organization-page-stats';
 import { organizationTown, placesOf } from '@/routes/events/organization-places';
 import { OrganizationReviewSetting } from '@/routes/events/organization-review-setting';
 import { OrganizationReviews } from '@/routes/events/organization-reviews';
@@ -82,6 +84,8 @@ export default function OrganizationDetailPage() {
   const seesMembers =
     account.status === 'member' && (account.isAdmin || (id !== undefined && mine.ids.has(id)));
   const [roster, setRoster] = useState<OrganizationMember[] | null>(null);
+  // A visit, once per visit; an org admin's own are left out by the database.
+  useRecordOrganizationView(listed ? listed.id : null, memberId !== null);
 
   const readRoster = useCallback(() => {
     if (!id) return;
@@ -174,7 +178,21 @@ export default function OrganizationDetailPage() {
                 ← {backLabel(location)}
               </button>
             </OwnBack>
-            <ShareOrganizationButton id={organization.id} name={organization.name} />
+            {/* Edit beside Share, for those who may change it (the owner,
+                2026-12-10: "add one for org and club admins"). */}
+            <div className="flex flex-none items-center">
+              {seesMembers ? (
+                <Link
+                  to={`/events/organizations/${organization.id}/edit`}
+                  aria-label={`Edit ${organization.name}`}
+                  className="-mt-2.5 inline-flex min-h-11 flex-none items-center gap-1.5 rounded-full px-3 text-[#B9CADF] text-[0.8125rem] hover:bg-white/10"
+                >
+                  <Pencil aria-hidden="true" className="h-[14px] w-[14px]" />
+                  Edit
+                </Link>
+              ) : null}
+              <ShareOrganizationButton id={organization.id} name={organization.name} />
+            </div>
           </div>
 
           <div className="flex items-center gap-[13px]">
@@ -366,6 +384,7 @@ export default function OrganizationDetailPage() {
 
         {seesMembers ? (
           <>
+            <OrganizationPageStatsCard organizationId={organization.id} allowed={seesMembers} />
             <OrganizationSummarySetting
               organizationId={organization.id}
               summary={organization.summary ?? null}

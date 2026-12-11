@@ -57,9 +57,12 @@ export function placesToSave(places: PlaceDraft[]): OrganizationPlace[] | string
 export function OrganizationLocations({
   places,
   onChange,
+  administrator = true,
 }: {
   places: PlaceDraft[];
   onChange: (next: PlaceDraft[]) => void;
+  /** An org admin edits their own organization, so is not told to copy its website. */
+  administrator?: boolean;
 }) {
   const set = (index: number, change: Partial<OrganizationPlace>) => {
     onChange(places.map((place, i) => (i === index ? { ...place, ...change } : place)));
@@ -77,10 +80,11 @@ export function OrganizationLocations({
         Locations
       </h4>
       <p id="organization-locations-hint" className="text-[0.8125rem] text-grey leading-[1.45]">
-        Only as its own website shows them. A street address it publishes gets an exact pin. A P.O.
-        box or a mailbox at a shipping store is not a street address: leave it blank, and the
-        location shows at its city’s middle. Without a state it is not on the map. Addresses are
-        suggested as you type; keep only what its website shows.
+        {administrator ? 'Only as its own website shows them. ' : ''}A street address
+        {administrator ? ' it publishes' : ''} gets an exact pin. A P.O. box or a mailbox at a
+        shipping store is not a street address: leave it blank, and the location shows at its city’s
+        middle. Without a state it is not on the map. Addresses are suggested as you type
+        {administrator ? '; keep only what its website shows.' : '.'}
       </p>
       {places.length === 0 ? (
         <p className="text-[0.875rem] text-ink2">No locations yet: it is not on the map.</p>
