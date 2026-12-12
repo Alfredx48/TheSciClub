@@ -83,7 +83,17 @@ export async function setOrganizationMember(
  * as nobody is told when they leave. Removing an org admin is refused by the
  * database, which says to unlink them under Representatives first.
  */
-export function MemberOrganizations({ memberId }: { memberId: string }) {
+export function MemberOrganizations({
+  memberId,
+  showLegend = true,
+  onChanged,
+}: {
+  memberId: string;
+  /** Off in a sheet whose heading already says it. */
+  showLegend?: boolean;
+  /** After an organization is added or removed. */
+  onChanged?: () => void;
+}) {
   const { organizations, byId, loading: organizationsLoading } = useOrganizations();
   const [memberships, setMemberships] = useState<Membership[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -107,6 +117,7 @@ export function MemberOrganizations({ memberId }: { memberId: string }) {
     if (result.ok) {
       if (belongs) setAdding('');
       await load();
+      onChanged?.();
     } else setError(result.error);
     setBusy(null);
   }
@@ -117,7 +128,9 @@ export function MemberOrganizations({ memberId }: { memberId: string }) {
 
   return (
     <fieldset className="min-w-0 sm:col-span-2">
-      <legend className="mb-2 font-bold text-[0.75rem] text-grey">Organizations</legend>
+      <legend className={showLegend ? 'mb-2 font-bold text-[0.75rem] text-grey' : 'sr-only'}>
+        Organizations
+      </legend>
       {memberships === null ? (
         error ? null : (
           <p role="status" className="flex items-center gap-2 text-[0.8125rem] text-grey">

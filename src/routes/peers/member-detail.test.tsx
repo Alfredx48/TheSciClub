@@ -14,6 +14,8 @@ const state = vi.hoisted(() => ({
   partner: false,
   // The viewer's own answer to "Which describes you best?".
   myType: null as string | null,
+  /** The viewer is one of the club's administrators. */
+  admin: false,
 }));
 vi.mock('@/lib/club-partners', async (importOriginal) => ({
   ...(await importOriginal<typeof ClubPartners>()),
@@ -33,7 +35,7 @@ vi.mock('@/lib/members', () => ({
 // Somebody is always signed in here. The Message button is not drawn without a
 // viewer — and not drawn on the viewer's own card, which is its own test below.
 vi.mock('@/lib/account', () => ({
-  useAccount: () => ({ status: 'member', userId: 'me', isAdmin: false, displayName: 'Alex' }),
+  useAccount: () => ({ status: 'member', userId: 'me', isAdmin: state.admin, displayName: 'Alex' }),
 }));
 
 // Stubbed, and it has to be: `.env.local` points at the hosted project, so an
@@ -817,6 +819,33 @@ describe('an administrator’s profile', () => {
     renderDetail();
     expect(screen.getByText('Mentor')).toBeInTheDocument();
     expect(screen.queryByText('Admin')).not.toBeInTheDocument();
+  });
+});
+
+// The owner, 2026-12-12: "I actually want to be able to change their
+// membership through the three dot menu on the peers profile page."
+vi.mock('@/routes/peers/organizations-sheet', () => ({
+  OrganizationsSheet: ({ displayName }: { displayName: string }) => (
+    <div role="dialog" aria-label={`${displayName}’s organizations`} />
+  ),
+}));
+
+describe('changing somebody’s organizations', () => {
+  it('is in the ••• for an administrator, and opens the sheet', async () => {
+    state.admin = true;
+    state.current = ok(makeMember({ displayName: 'Jordan' }));
+    renderDetail();
+    await userEvent.click(screen.getByRole('button', { name: 'Actions for Jordan' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Change Jordan’s organizations…' }));
+    expect(screen.getByRole('dialog', { name: 'Jordan’s organizations' })).toBeInTheDocument();
+    state.admin = false;
+  });
+
+  it('is not there for anybody else', async () => {
+    state.current = ok(makeMember({ displayName: 'Jordan' }));
+    renderDetail();
+    await userEvent.click(screen.getByRole('button', { name: 'Actions for Jordan' }));
+    expect(screen.queryByRole('button', { name: /organizations…/ })).not.toBeInTheDocument();
   });
 });
 
