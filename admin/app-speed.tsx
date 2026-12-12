@@ -21,6 +21,9 @@ import { getSupabase } from './supabase';
  * 30 days (the owner, 2026-12-10: "Can we add a 30 day view"): the logs are kept 7 days, so the
  * database keeps each finished day's numbers instead (public.app_speed_days, 20261210210000) and
  * says in `since` where they begin. A day from before that has no point, not a zero.
+ *
+ * Both 7 and 30 days are whole days ending with yesterday (the owner, 2026-12-12: "ignore the
+ * current day, which is not complete and can skew the stats"; 20261215000000).
  */
 
 type Span = 'hour' | '48h' | '7d' | '30d';
@@ -137,11 +140,11 @@ export function AppSpeed() {
     });
   const savedFrom = speed?.since ? new Date(speed.since).getTime() : 0;
   const filling =
-    savedFrom > start + STEP_MS.day / 2
+    span === '30d' && savedFrom > start + STEP_MS.day / 2
       ? // Noon of each day, so a clock change cannot move it to the day before.
         {
           since: day(savedFrom + STEP_MS.day / 2),
-          full: day(savedFrom + 29 * STEP_MS.day + STEP_MS.day / 2),
+          full: day(savedFrom + 30 * STEP_MS.day + STEP_MS.day / 2),
         }
       : null;
   const unit = speed?.unit ?? 'minute';
@@ -177,8 +180,9 @@ export function AppSpeed() {
         page load is any page opening or tap, with the requests it sets off. Delay is the server’s
         part, from the first request to the last answer; members also wait for their connection and
         for the screen to draw. A break in a line is a time with nothing to measure, and the last
-        minute, hour or day may still be filling. The logs go back 7 days, so the 30 days view is
-        drawn from each day’s numbers, saved when the day ends.
+        minute or hour may still be filling. 7 days and 30 days are whole days and end with
+        yesterday, so a day still filling does not skew the numbers. The logs go back 7 days, so the
+        30 days view is drawn from each day’s numbers, saved when the day ends.
       </p>
 
       <div className="mt-2">
