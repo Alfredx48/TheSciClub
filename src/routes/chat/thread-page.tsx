@@ -23,6 +23,7 @@ import {
   uploadAttachments,
   useAttachmentUrls,
 } from '@/lib/chat/attachments';
+import { authorName } from '@/lib/chat/author-name';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { memberDraftKey } from '@/lib/chat/drafts';
 import { acknowledgeImportant, markImportant, useThreadImportant } from '@/lib/chat/important';
@@ -201,10 +202,13 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
 
   // Who else is writing now (lib/chat/typing.ts). Nobody to write to in a pair
   // whose other half has left. Only the roster, and nobody this member blocked:
-  // their messages are hidden here too.
+  // their messages are hidden here too. Having blocked somebody here, this
+  // member's own typing goes through the database, which keeps it from them.
+  const blockedSomebodyHere = memberIds.some((id) => blocks.ids.has(id) || blockedHere.has(id));
   const typing = useTyping(
     thread?.kind === 'direct' && thread.otherMemberId === null ? undefined : threadId,
     account.userId,
+    blockedSomebodyHere,
   );
   const typers = typing.typing.filter(
     (id) => memberIds.includes(id) && !blocks.ids.has(id) && !blockedHere.has(id),
@@ -410,8 +414,10 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
 
   const nameOf = (message: ChatMessage): string => {
     if (message.authorId === account.userId) return 'you';
-    return (
-      (message.authorId ? authors.get(message.authorId)?.displayName : null) ?? 'a deleted member'
+    return authorName(
+      message.authorId,
+      message.authorId ? authors.get(message.authorId) : null,
+      'a deleted member',
     );
   };
 
@@ -762,9 +768,11 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
                       who={
                         message.authorId === account.userId
                           ? 'You'
-                          : ((message.authorId
-                              ? authors.get(message.authorId)?.displayName
-                              : null) ?? 'A deleted member')
+                          : authorName(
+                              message.authorId,
+                              message.authorId ? authors.get(message.authorId) : null,
+                              'A deleted member',
+                            )
                       }
                       addedYou={message.subjectId === account.userId}
                       // As on a bubble: somebody else's, and not a former member's.

@@ -163,8 +163,9 @@ export async function fetchChatAuthors(ids: string[]): Promise<Map<string, ChatA
 /**
  * The authors behind a set of ids, as a map, filling in as they arrive.
  *
- * Callers pass whatever ids they have and read `byId.get(id) ?? null`. Nulls
- * and unknowns are the same thing to them: both render as "Deleted member".
+ * Callers pass whatever ids they have and read `byId.get(id) ?? null`, and
+ * draw the name with `authorName` (./author-name.ts), which tells an id still being looked up
+ * from a member who has gone.
  */
 export function useChatAuthors(ids: (string | null)[]): Map<string, ChatAuthor> {
   const [byId, setById] = useState<Map<string, ChatAuthor>>(() => new Map(cache));

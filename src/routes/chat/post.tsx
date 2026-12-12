@@ -6,10 +6,12 @@ import {
   AnonymousAvatarLink,
   AvatarLink,
   FormerMemberAvatar,
+  LoadingMemberAvatar,
   MemberAvatar,
 } from '@/components/member-avatar';
 import { PartnerLabel } from '@/components/partner-label';
 import { anonymousName, anonymousNote } from '@/lib/chat/anonymous';
+import { authorName } from '@/lib/chat/author-name';
 import { firstClubLink } from '@/lib/chat/club-links';
 import type { PostVote } from '@/lib/chat/likes';
 import { chatTime } from '@/lib/chat/time';
@@ -22,6 +24,7 @@ import { ClubLinkCard } from '@/routes/chat/club-link-card';
 import { EarlierVersions } from '@/routes/chat/earlier-versions';
 import { PostLikes } from '@/routes/chat/like-button';
 import { LinkPreviewCard } from '@/routes/chat/link-preview-card';
+import { LoadingName } from '@/routes/chat/loading-name';
 import { POST_TEXT, PostBody } from '@/routes/chat/post-body';
 import type { ReactionBarProps } from '@/routes/chat/reaction-bar';
 import { ReportControl } from '@/routes/chat/report-control';
@@ -183,7 +186,9 @@ export function Post({
   const anonymous = post.anonymous === true;
   const name =
     organizationName ??
-    (anonymous ? anonymousName(post.byAsker) : author ? author.displayName : 'a deleted member');
+    (anonymous
+      ? anonymousName(post.byAsker)
+      : authorName(post.authorId, author, 'a deleted member'));
   const note = anonymous ? anonymousNote(writer) : null;
   // The club's own event or topic draws its own card (club-link-card.tsx).
   const clubLink = post.removedAt ? null : firstClubLink(post.body);
@@ -314,6 +319,8 @@ export function Post({
                   photoPath={author.photoPath}
                   photoAlt={author.photoAlt}
                 />
+              ) : post.authorId ? (
+                <LoadingMemberAvatar />
               ) : (
                 <FormerMemberAvatar />
               )}
@@ -337,8 +344,10 @@ export function Post({
                   // text.
                   author.displayName
                 )
+              ) : post.authorId ? (
+                <LoadingName />
               ) : (
-                'Deleted member'
+                authorName(post.authorId, author)
               )}
               {author?.level ? (
                 <span className="ml-[7px] font-semibold text-[0.78125rem] text-grey">

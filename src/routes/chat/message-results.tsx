@@ -1,5 +1,6 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
+import { authorName } from '@/lib/chat/author-name';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { type MessageHit, snippetAround } from '@/lib/chat/message-search';
 import { chatTime } from '@/lib/chat/time';
@@ -58,8 +59,7 @@ export function MessageResults({
           const name =
             hit.authorId === viewerId
               ? 'You'
-              : ((hit.authorId ? authors.get(hit.authorId)?.displayName : null) ??
-                'Deleted member');
+              : authorName(hit.authorId, hit.authorId ? authors.get(hit.authorId) : null);
           return (
             <li key={hit.id} className="border-line border-b last:border-b-0">
               <Link

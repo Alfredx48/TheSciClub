@@ -10,6 +10,15 @@ const db = vi.hoisted(() => ({
   onRow: null as ((row: Record<string, unknown>) => void) | null,
   watch: vi.fn(),
   reads: 0,
+  heard: null as ((member: string, at: string) => void) | null,
+}));
+vi.mock('@/lib/chat/typing', () => ({
+  hearReads: (_thread: string, listener: (member: string, at: string) => void) => {
+    db.heard = listener;
+    return () => {
+      db.heard = null;
+    };
+  },
 }));
 vi.mock('@/lib/chat/realtime', () => ({
   useRealtimeRows: (options: {
@@ -57,6 +66,7 @@ beforeEach(() => {
   db.onChange = null;
   db.onRow = null;
   db.reads = 0;
+  db.heard = null;
   db.watch.mockClear();
 });
 
@@ -150,6 +160,25 @@ describe('live receipt reads', () => {
     expect(db.reads).toBe(before);
   });
 
+  it('applies a read said phone to phone, only for the roster, never backwards', async () => {
+    const { result } = renderHook(() => useThreadReadReceipts('thread'));
+    await waitFor(() => {
+      expect(result.current?.get('other')).toBe('-infinity');
+    });
+    const before = db.reads;
+    act(() => {
+      db.heard?.('other', '2026-10-08T13:00:00.5+00:00');
+      // Somebody not in the conversation is not added by what a phone says.
+      db.heard?.('stranger', '2026-10-08T13:00:00+00:00');
+      // Nor is a time without its zone, nor an earlier one.
+      db.heard?.('other', '2026-10-08T14:00:00');
+      db.heard?.('other', '2026-10-08T11:00:00+00:00');
+    });
+    expect(result.current?.get('other')).toBe('2026-10-08T13:00:00.5+00:00');
+    expect(result.current?.has('stranger')).toBe(false);
+    expect(readReceipt(message, 'direct', result.current)).toBe('Read');
+    expect(db.reads).toBe(before);
+  });
   it('reads the roster again when a change is not shaped as expected', async () => {
     const { result } = renderHook(() => useThreadReadReceipts('thread'));
     await waitFor(() => {

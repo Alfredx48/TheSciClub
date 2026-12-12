@@ -125,6 +125,14 @@ begin
      <> array['id', 'k', 'op', 'record', 'table', 'thread_id'] then
     raise exception 'FAIL: thread_member payload keys unexpected: %', p_ann_tm_upd;
   end if;
+  -- The time read through rides along (20261212100000), so open receipts
+  -- apply it without every phone re-reading the conversation's roster.
+  if (select array_agg(k order by k) from jsonb_object_keys(p_ann_tm_upd -> 'record') k)
+     <> array['last_read_at', 'member_id', 'thread_id']
+     or (p_ann_tm_upd -> 'record' ->> 'last_read_at')::timestamptz is distinct from
+        (select last_read_at from public.chat_thread_members where thread_id = t1 and member_id = ann) then
+    raise exception 'FAIL: thread_member record lacks the time read through: %', p_ann_tm_upd;
+  end if;
 
   -- 2-6. Privacy matrix on realtime.messages (SELECT + INSERT)
   for who in

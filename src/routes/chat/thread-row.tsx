@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { LevelHighlight } from '@/components/injury-stage-pill';
 import { FormerMemberAvatar, GroupAvatar, MemberAvatar } from '@/components/member-avatar';
+import { authorName } from '@/lib/chat/author-name';
 import { noticeText, threadTitle } from '@/lib/chat/threads';
 import { chatTime } from '@/lib/chat/time';
 import type { ChatAuthor, ChatThread } from '@/lib/chat/types';
@@ -69,7 +70,10 @@ export function ThreadRow({
   const who = mine
     ? 'You: '
     : thread.kind === 'group'
-      ? `${lastAuthor?.displayName ?? 'Deleted member'}: `
+      ? lastAuthor || !thread.lastAuthorId
+        ? `${authorName(thread.lastAuthorId, lastAuthor)}: `
+        : // Their name still being looked up: the words alone until it comes.
+          ''
       : '';
 
   const last = thread.lastReaction
@@ -79,7 +83,7 @@ export function ThreadRow({
       : thread.lastNotice
         ? noticeText(
             thread.lastNotice,
-            mine ? 'You' : (lastAuthor?.displayName ?? 'A deleted member'),
+            mine ? 'You' : authorName(thread.lastAuthorId, lastAuthor, 'A deleted member'),
             thread.lastBody ?? '',
             false,
           )

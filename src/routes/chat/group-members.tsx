@@ -5,6 +5,7 @@ import { LevelHighlight } from '@/components/injury-stage-pill';
 import { FormerMemberAvatar, GroupAvatar, MemberAvatar } from '@/components/member-avatar';
 import { useAccount } from '@/lib/account';
 import { useAttachmentUrls } from '@/lib/chat/attachments';
+import { authorName } from '@/lib/chat/author-name';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { addToGroup, leaveGroup, useThreadRoster } from '@/lib/chat/groups';
 import { useMyThreads } from '@/lib/chat/threads';
@@ -200,7 +201,7 @@ export default function GroupMembersPage() {
                         {author.displayName}
                       </Link>
                     ) : (
-                      (author?.displayName ?? 'Deleted member')
+                      authorName(memberId, author)
                     )}
                     {memberId === viewerId ? (
                       <span className="font-normal text-grey"> — you</span>

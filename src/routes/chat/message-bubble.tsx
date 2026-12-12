@@ -3,7 +3,13 @@ import { cloneElement, type ReactElement } from 'react';
 import { Link } from 'react-router-dom';
 import { LevelHighlight } from '@/components/injury-stage-pill';
 import { LinkedText } from '@/components/linked-text';
-import { AvatarLink, FormerMemberAvatar, MemberAvatar } from '@/components/member-avatar';
+import {
+  AvatarLink,
+  FormerMemberAvatar,
+  LoadingMemberAvatar,
+  MemberAvatar,
+} from '@/components/member-avatar';
+import { authorName } from '@/lib/chat/author-name';
 import { firstClubLink } from '@/lib/chat/club-links';
 import type { SharedPost } from '@/lib/chat/shared-posts';
 import { chatTimeLong, messageTime } from '@/lib/chat/time';
@@ -11,6 +17,7 @@ import type { ChatAuthor, ChatMessage } from '@/lib/chat/types';
 import { AttachmentGrid } from '@/routes/chat/attachment-grid';
 import { ClubLinkCard } from '@/routes/chat/club-link-card';
 import { LinkPreviewCard } from '@/routes/chat/link-preview-card';
+import { LoadingName } from '@/routes/chat/loading-name';
 import type { ReactionBarProps } from '@/routes/chat/reaction-bar';
 import { ReportControl } from '@/routes/chat/report-control';
 import { SharedPostCard } from '@/routes/chat/shared-post-card';
@@ -120,7 +127,7 @@ export function MessageBubble({
   // an administrator taking it down are different facts, and rolling them
   // together would hide a moderation decision behind second thoughts.
   const gone = message.removedByAdmin ? 'Removed by an administrator.' : 'Removed by its author.';
-  const name = author ? author.displayName : 'a deleted member';
+  const name = authorName(message.authorId, author, 'a deleted member');
   // The club's own event or topic draws its own card (club-link-card.tsx).
   const clubLink = removed ? null : firstClubLink(message.body);
   const whose = mine ? 'your' : `${name}'s`;
@@ -345,6 +352,8 @@ export function MessageBubble({
             photoPath={author.photoPath}
             photoAlt={author.photoAlt}
           />
+        ) : message.authorId ? (
+          <LoadingMemberAvatar />
         ) : (
           <FormerMemberAvatar />
         )}
@@ -361,8 +370,10 @@ export function MessageBubble({
               // a page that says "no such member" is worse than plain text.
               author.displayName
             )
+          ) : message.authorId ? (
+            <LoadingName />
           ) : (
-            'Deleted member'
+            authorName(message.authorId, author)
           )}
           {author?.level ? (
             <>

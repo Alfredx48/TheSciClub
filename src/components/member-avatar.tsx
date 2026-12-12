@@ -132,6 +132,22 @@ export function FormerMemberAvatar({ className }: { className?: string | undefin
 }
 
 /**
+ * A member whose name and face are still being looked up (2026-12-12): the
+ * same square, blank and pulsing, never the dash of somebody who has left.
+ */
+export function LoadingMemberAvatar({ className }: { className?: string | undefined }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        'block h-[34px] w-[34px] flex-none animate-pulse rounded-[11px] bg-line',
+        className,
+      )}
+    />
+  );
+}
+
+/**
  * The tile for an anonymous post (20261120100000): the former member's square,
  * with a hat and glasses rather than a dash, so "Anonymous" never reads as
  * somebody who has left. Decorative; the name beside it says it.

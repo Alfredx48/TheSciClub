@@ -4,6 +4,7 @@ import { holdBadgesFor } from '@/lib/badges';
 import { deleteAttachments, MAX_ATTACHMENTS, useForgetTakenOff } from '@/lib/chat/attachments';
 import { toLinkPreview } from '@/lib/chat/link-preview';
 import { CHAT_NOTICES, type ChatMessage, type ChatNotice, type ChatThread } from '@/lib/chat/types';
+import { sayRead } from '@/lib/chat/typing';
 import { unreadChanged } from '@/lib/chat/unread';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { useKeptRead } from '@/lib/kept-reads';
@@ -280,6 +281,9 @@ export function useMyThreads(): MyThreadsState {
 /** How many messages a conversation reads at a time, newest first. */
 export const MESSAGE_PAGE = 100;
 
+/** An open conversation tells the database how far it has read at most this often (2026-12-12). */
+export const READ_WRITE_EVERY = 10_000;
+
 /** The server's order: oldest first, by time and then id. */
 export function messageOrder(a: ChatMessage, b: ChatMessage): number {
   if (a.createdAt !== b.createdAt) return a.createdAt < b.createdAt ? -1 : 1;
@@ -445,25 +449,72 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
   // Only ever incremented, so two pending bubbles cannot collide on a key.
   const pendingCount = useRef(0);
 
+  // The read mark the database has yet to be told, and when it was last told.
+  const unwritten = useRef<{ thread: string; message: string } | null>(null);
+  const lastWritten = useRef(Number.NEGATIVE_INFINITY);
+  const writeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
   // Silent on failure: unread is a convenience. The tab bar's dot is told.
+  const writeRead = useCallback(() => {
+    if (writeTimer.current) clearTimeout(writeTimer.current);
+    writeTimer.current = null;
+    const mark = unwritten.current;
+    unwritten.current = null;
+    if (!mark) return;
+    lastWritten.current = Date.now();
+    const written = getSupabase()
+      .rpc('chat_mark_thread_read_through', { thread: mark.thread, message: mark.message })
+      .then(() => {
+        unreadChanged();
+        // Its notifications are seen now, so the icon drops by them.
+        announceNotificationsChanged();
+      });
+    // The badges wait for it, so the new message's own count sees it read.
+    holdBadgesFor(written);
+    holdReturn(written);
+  }, []);
+
+  /*
+   * Read through a message (2026-12-12). The others with the conversation open
+   * hear it at once, phone to phone (src/lib/chat/typing.ts). The database is
+   * told at once when it has not been for READ_WRITE_EVERY (opening the
+   * conversation, a message after a quiet spell), else when that time is up,
+   * with the newest mark: in a busy conversation one write in ten seconds, not
+   * one for every message by every member. Leaving the conversation or the
+   * app tells it straight away (below), so the unread dot is right after.
+   */
   const markThrough = useCallback(
-    (through: string | undefined) => {
+    (through: ChatMessage | undefined) => {
       if (!threadId || !through || document.visibilityState !== 'visible') return;
-      if (marked.current === through) return;
-      marked.current = through;
-      const mark = getSupabase()
-        .rpc('chat_mark_thread_read_through', { thread: threadId, message: through })
-        .then(() => {
-          unreadChanged();
-          // Its notifications are seen now, so the icon drops by them.
-          announceNotificationsChanged();
-        });
-      // The badges wait for it, so the new message's own count sees it read.
-      holdBadgesFor(mark);
-      holdReturn(mark);
+      if (marked.current === through.id) return;
+      marked.current = through.id;
+      if (memberId) sayRead(threadId, memberId, through.createdAt);
+      unwritten.current = { thread: threadId, message: through.id };
+      const wait = lastWritten.current + READ_WRITE_EVERY - Date.now();
+      if (wait <= 0) writeRead();
+      else writeTimer.current ??= setTimeout(writeRead, wait);
     },
-    [threadId],
+    [threadId, memberId, writeRead],
   );
+
+  // Going (another conversation, another screen) or hidden: the mark waiting
+  // is written now, not left to a timer that may never run. The next
+  // conversation opened is told at once, whenever this one last was.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new conversation is what ends this one.
+  useEffect(() => {
+    // Back in front, the return's catch-up is told at once too, so the
+    // unread dot it recounts sees this conversation read.
+    const hidden = () => {
+      if (document.visibilityState !== 'visible') writeRead();
+      else lastWritten.current = Number.NEGATIVE_INFINITY;
+    };
+    document.addEventListener('visibilitychange', hidden);
+    return () => {
+      document.removeEventListener('visibilitychange', hidden);
+      writeRead();
+      lastWritten.current = Number.NEGATIVE_INFINITY;
+    };
+  }, [threadId, writeRead]);
 
   const messagesQuery = useCallback(
     (signal: AbortSignal) =>
@@ -512,7 +563,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         setError(null);
         setStale(null);
         setLoading(false);
-        if (found) markThrough(page.at(-1)?.id);
+        if (found) markThrough(page.at(-1));
       } catch (e) {
         if (aborted()) return;
         failed(describeThrown(e, 'Could not load the conversation.'));
@@ -604,7 +655,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         setLoaded((current) =>
           arrived.reduce((acc, message) => upsertMessage(acc, message), current),
         );
-        markThrough(arrived.at(-1)?.id);
+        markThrough(arrived.at(-1));
         if (arrived.some((message) => message.notice !== null)) {
           const threads = await readThread(signal);
           if (aborted()) return;
@@ -645,7 +696,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
           const message = toMessage(data);
           setLoaded((current) => upsertMessage(current, message));
           const newest = split(now.current.messages).confirmed.at(-1);
-          if (!newest || messageOrder(message, newest) >= 0) markThrough(message.id);
+          if (!newest || messageOrder(message, newest) >= 0) markThrough(message);
           // A rename or a new picture changes the header.
           if (message.notice) {
             const threads = await readThread(signal);
