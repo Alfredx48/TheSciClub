@@ -126,9 +126,10 @@ describe('long conversations and topics', () => {
     expect(result.current.messages[0]?.body).toBe('Message 905');
     expect(result.current.messages.at(-1)?.body).toBe('Message 1004');
     await waitFor(() => {
-      expect(state.sent).toHaveBeenCalledWith('chat_mark_thread_read_through', {
-        thread: 'thread',
-        message: 'row-1004',
+      expect(state.sent).toHaveBeenCalledWith('chat_viewing', {
+        p_thread: 'thread',
+        p_viewing: true,
+        p_read_through: 'row-1004',
       });
     });
     expect(state.rpc).not.toHaveBeenCalledWith('chat_mark_thread_read', expect.anything());
@@ -164,16 +165,18 @@ describe('read markers in background tabs', () => {
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
-    expect(state.rpc).not.toHaveBeenCalledWith('chat_mark_thread_read_through', expect.anything());
+    // Hidden, it says nothing: not viewing, and no read mark.
+    expect(state.rpc).not.toHaveBeenCalledWith('chat_viewing', expect.anything());
     visibility.mockReturnValue('visible');
     await act(async () => {
       document.dispatchEvent(new Event('visibilitychange'));
       await Promise.resolve();
     });
     await waitFor(() => {
-      expect(state.rpc).toHaveBeenCalledWith('chat_mark_thread_read_through', {
-        thread: 'thread',
-        message: 'row-1004',
+      expect(state.rpc).toHaveBeenCalledWith('chat_viewing', {
+        p_thread: 'thread',
+        p_viewing: true,
+        p_read_through: 'row-1004',
       });
     });
   });
