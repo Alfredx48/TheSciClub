@@ -99,7 +99,9 @@ function RobotsAsMembers() {
         <strong className="text-ink">
           1 robot is about {ROBOT_TO_MEMBERS[0]} to {ROBOT_TO_MEMBERS[1]} members online at once
         </strong>{' '}
-        (an estimate, not yet measured).
+        (an estimate, not yet measured). In one shared conversation, as on a call, it is closer to 1
+        to 1: a robot acting every 15 seconds makes about as many requests as a person did (see
+        Group tests below).
       </p>
       <div className="mt-2 overflow-x-auto">
         <table className="text-[0.8125rem] tabular-nums">
@@ -673,6 +675,159 @@ function Nights({ nights }: { nights: Night[] }) {
   );
 }
 
+/** One group test: robots all in one conversation, acting on the same beat (the owner, 2026-12-11). */
+interface GroupTest {
+  date: string;
+  label: string;
+  /** 'made-up' members, or a 'copy' of the live club's data. */
+  data: 'made-up' | 'copy';
+  robots: number;
+  /** Seconds between rounds: every robot acts once a round. */
+  pace: number;
+  /** Minutes it ran before finishing or being stopped. */
+  minutes: number;
+  /** True when it was stopped before its full time. */
+  stopped: boolean;
+  perMinute: number;
+  perRobot: number;
+  /** Seconds a message took to appear on the others' screens: half of them, and the slowest tenth. */
+  typical: number | null;
+  slow: number | null;
+  serverErrors: number;
+  notSeen: number;
+  passed: boolean;
+  how: string;
+}
+
+interface GroupTests {
+  call: {
+    label: string;
+    people: number;
+    devices: number;
+    perMinute: number;
+    perDevice: number;
+    what: string;
+  };
+  tests: GroupTest[];
+}
+
+/**
+ * Four people tried the app together on a video call on 2026-12-11 and the database stalled
+ * (the owner: "why did the loadtest not show the same?"). The nightly groups spread robots over
+ * many conversations; these put them all in one, acting at the same moments, and count the
+ * requests each makes. Read from /group-tests.json (admin/public), written by the load-test kit's
+ * report/group_export.py.
+ */
+function GroupTestsSection() {
+  const [data, setData] = useState<GroupTests | null>(null);
+  useEffect(() => {
+    let live = true;
+    void fetch('/group-tests.json', { cache: 'no-store' })
+      .then((response) => (response.ok ? (response.json() as Promise<GroupTests>) : null))
+      .catch(() => null)
+      .then((body) => {
+        if (live && body && Array.isArray(body.tests)) setData(body);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+  if (!data) return null;
+  const cell = 'px-2 py-1.5 align-top tabular-nums';
+  const head = 'px-2 py-1 font-semibold';
+  return (
+    <section aria-labelledby="group-heading" className="mt-5">
+      <h2 id="group-heading" className={SECTION_HEAD}>
+        Group tests: everyone in one conversation
+      </h2>
+      <p className="mt-1 max-w-[70ch] text-[0.8125rem] text-ink2 leading-[1.5]">
+        The nightly groups spread robots over many conversations. On a call, everybody is in the
+        same conversation at the same moment, sending, typing and opening photos together. These
+        tests put robots in one conversation and have them all act on the same beat, then count the
+        requests each one makes to the database.
+      </p>
+      <div className={cn(CARD, 'mt-2')}>
+        <h3 className="font-semibold text-ink">{data.call.label}</h3>
+        <p className="mt-1 max-w-[70ch] text-[0.8125rem] text-ink2 leading-[1.5]">
+          {data.call.what}{' '}
+          <strong className="text-ink">
+            About {n0(data.call.perMinute)} requests a minute from {data.call.devices} devices,
+            about {n0(data.call.perDevice)} a minute for each of the busiest.
+          </strong>
+        </p>
+      </div>
+      <div className="mt-2 overflow-x-auto">
+        <table className="w-full min-w-[34rem] text-[0.75rem]">
+          <caption className="sr-only">Group tests, one row each</caption>
+          <thead>
+            <tr className="text-left text-ink">
+              <th scope="col" className={head}>
+                Test
+              </th>
+              <th scope="col" className={head}>
+                Robots
+              </th>
+              <th scope="col" className={head}>
+                Requests a minute
+              </th>
+              <th scope="col" className={head}>
+                A message arrives in
+              </th>
+              <th scope="col" className={head}>
+                Result
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {data.tests.map((t) => (
+              <tr
+                key={`${t.date}-${t.data}-${String(t.robots)}-${String(t.pace)}`}
+                className="border-line border-t"
+              >
+                <th
+                  scope="row"
+                  className={cn(cell, 'text-left font-medium text-ink')}
+                  title={t.how}
+                >
+                  {t.label}
+                  <span className="block font-normal text-ink2">
+                    {t.data === 'copy' ? 'Copy of the live club' : 'Made-up club'}, a round every{' '}
+                    {t.pace} s
+                  </span>
+                </th>
+                <td className={cell}>{t.robots}</td>
+                <td className={cell}>
+                  {n0(t.perMinute)}
+                  <span className="block text-ink2">{n0(t.perRobot)} each</span>
+                </td>
+                <td className={cell}>
+                  {sec(t.typical)}
+                  <span className="block text-ink2">slowest tenth {sec(t.slow)}</span>
+                </td>
+                <td className={cell}>
+                  {t.passed ? (
+                    <span className="text-ink">✓ Handled</span>
+                  ) : (
+                    <span className="text-destructive">
+                      {t.stopped
+                        ? `✗ Stopped after ${String(t.minutes)} min`
+                        : '✗ Ran its time, with problems'}
+                      <span className="block text-ink2">
+                        {t.serverErrors ? `${String(t.serverErrors)} server errors` : 'too slow'}
+                        {t.notSeen ? `, ${String(t.notSeen)} not seen in 60 s` : ''}
+                      </span>
+                    </span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  );
+}
+
 export function LoadTests() {
   const [nights, setNights] = useState<Night[] | 'loading' | 'failed'>('loading');
   useEffect(() => {
@@ -704,6 +859,7 @@ export function LoadTests() {
         worse. {nights.length} nights since {nights[0]?.label}.
       </p>
       <RobotsAsMembers />
+      <GroupTestsSection />
       <h2 className={cn(SECTION_HEAD, 'mt-4')}>
         Latest: {last.label}
         {last.release ? (
@@ -746,6 +902,14 @@ export function LoadTests() {
             [
               'Server error',
               'The database or a server refused or timed out. Members would see a page that does not load.',
+            ],
+            [
+              'Group test',
+              'Robots all in one conversation, acting on the same beat, as four people on a call do. A round is when each of them sends, looks around or sends a photo.',
+            ],
+            [
+              'Request',
+              'Each time the app asks the database for something. Opening a page takes a few; a busy minute takes hundreds.',
             ],
             ['Typical page', 'Half of the pages loaded at least this fast.'],
             [
