@@ -30,7 +30,6 @@ import { EventContactsSection } from '@/routes/admin/event-contacts-section';
 import { InviteForm } from '@/routes/admin/invite-form';
 import { JoinTally } from '@/routes/admin/join-tally';
 import { JoiningSection } from '@/routes/admin/joining-section';
-import { MemberOrganizations } from '@/routes/admin/member-organizations';
 import {
   type AdminInvite,
   type AdminMember,
@@ -1453,7 +1452,6 @@ function Row({
               </div>
             </fieldset>
           ) : null}
-          {member.isSeed ? null : <MemberOrganizations memberId={member.id} />}
           <fieldset className="min-w-0">
             <legend className="mb-2 font-bold text-[0.75rem] text-grey">Membership</legend>
             <div className="flex flex-wrap gap-2">

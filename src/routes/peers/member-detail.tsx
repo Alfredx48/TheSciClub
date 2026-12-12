@@ -34,6 +34,7 @@ import { FamilySheet } from '@/routes/peers/family-sheet';
 import { IntroduceSheet } from '@/routes/peers/introduce-sheet';
 import { gradientFor, initialsOf, SummaryLine } from '@/routes/peers/member-card';
 import { MentorSheet, mentorActionLabel, useMentorActions } from '@/routes/peers/mentor-controls';
+import { OrganizationsSheet } from '@/routes/peers/organizations-sheet';
 import { Chips, childrenLabel, DetailRow, Section } from '@/routes/peers/profile-parts';
 
 export { childrenLabel };
@@ -446,9 +447,11 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
   const [introducing, setIntroducing] = useState(false);
   const [choosingMentor, setChoosingMentor] = useState(false);
   const [linkingFamily, setLinkingFamily] = useState(false);
+  const [changingOrganizations, setChangingOrganizations] = useState(false);
+  const [organizationsRead, setOrganizationsRead] = useState(0);
   // By the address's id, so it is read with the profile rather than after it.
   const { family, reload: reloadFamily } = useMemberFamily(id);
-  const memberOrganizations = useMemberOrganizations(id);
+  const memberOrganizations = useMemberOrganizations(id, organizationsRead);
   const me = useOwnMember(account.userId).member;
   const canConnect = useICanConnect(account.userId);
   const reports = useMyReports();
@@ -482,6 +485,11 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
     if (wasLinkingFamily.current && !linkingFamily) menuButton.current?.focus();
     wasLinkingFamily.current = linkingFamily;
   }, [linkingFamily]);
+  const wasChangingOrganizations = useRef(false);
+  useEffect(() => {
+    if (wasChangingOrganizations.current && !changingOrganizations) menuButton.current?.focus();
+    wasChangingOrganizations.current = changingOrganizations;
+  }, [changingOrganizations]);
   const wasIntroducing = useRef(false);
   useEffect(() => {
     if (wasIntroducing.current && !introducing) menuButton.current?.focus();
@@ -608,6 +616,17 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
                     </button>
                   ))
                 )}
+                {/* The club's administrators (20261212000000). */}
+                {account.isAdmin && !member.isSeed && member.type !== 'organization' ? (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setChangingOrganizations(true);
+                    }}
+                  >
+                    Change {member.displayName}’s organizations…
+                  </button>
+                ) : null}
                 {/* An org admin's or a professional's (20261031110000). */}
                 {canConnect ? (
                   <button
@@ -714,6 +733,18 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
             }}
             onSent={() => {
               setIntroducing(false);
+            }}
+          />
+        ) : null}
+        {changingOrganizations ? (
+          <OrganizationsSheet
+            memberId={member.id}
+            displayName={member.displayName}
+            onChanged={() => {
+              setOrganizationsRead((n) => n + 1);
+            }}
+            onClose={() => {
+              setChangingOrganizations(false);
             }}
           />
         ) : null}

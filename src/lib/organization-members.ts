@@ -87,9 +87,10 @@ export function useOrganizationMemberCount(organizationId: string | undefined, r
 }
 
 /** The organizations on somebody's profile. */
-export function useMemberOrganizations(memberId: string | undefined) {
+export function useMemberOrganizations(memberId: string | undefined, revision = 0) {
   const [ids, setIds] = useState<string[]>([]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `revision` is only a trigger to read again.
   useEffect(() => {
     if (!memberId) return;
     let live = true;
@@ -102,7 +103,7 @@ export function useMemberOrganizations(memberId: string | undefined) {
     return () => {
       live = false;
     };
-  }, [memberId]);
+  }, [memberId, revision]);
 
   return ids;
 }
