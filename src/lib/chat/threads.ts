@@ -281,8 +281,14 @@ export function useMyThreads(): MyThreadsState {
 /** How many messages a conversation reads at a time, newest first. */
 export const MESSAGE_PAGE = 100;
 
-/** An open conversation tells the database how far it has read at most this often (2026-12-12). */
-export const READ_WRITE_EVERY = 10_000;
+/**
+ * An open conversation renews its viewing mark this often (20261212110000); the
+ * database forgets it 45 s after the last renewal.
+ */
+export const VIEWING_EVERY = 30_000;
+
+/** Opening a conversation waits this long for its first read mark to send with the viewing mark. */
+const VIEWING_GRACE = 1_000;
 
 /** The server's order: oldest first, by time and then id. */
 export function messageOrder(a: ChatMessage, b: ChatMessage): number {
@@ -449,72 +455,95 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
   // Only ever incremented, so two pending bubbles cannot collide on a key.
   const pendingCount = useRef(0);
 
-  // The read mark the database has yet to be told, and when it was last told.
-  const unwritten = useRef<{ thread: string; message: string } | null>(null);
-  const lastWritten = useRef(Number.NEGATIVE_INFINITY);
-  const writeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-
-  // Silent on failure: unread is a convenience. The tab bar's dot is told.
-  const writeRead = useCallback(() => {
-    if (writeTimer.current) clearTimeout(writeTimer.current);
-    writeTimer.current = null;
-    const mark = unwritten.current;
-    unwritten.current = null;
-    if (!mark) return;
-    lastWritten.current = Date.now();
-    const written = getSupabase()
-      .rpc('chat_mark_thread_read_through', { thread: mark.thread, message: mark.message })
-      .then(() => {
-        unreadChanged();
-        // Its notifications are seen now, so the icon drops by them.
-        announceNotificationsChanged();
-      });
-    // The badges wait for it, so the new message's own count sees it read.
-    holdBadgesFor(written);
-    holdReturn(written);
-  }, []);
-
   /*
-   * Read through a message (2026-12-12). The others with the conversation open
-   * hear it at once, phone to phone (src/lib/chat/typing.ts). The database is
-   * told at once when it has not been for READ_WRITE_EVERY (opening the
-   * conversation, a message after a quiet spell), else when that time is up,
-   * with the newest mark: in a busy conversation one write in ten seconds, not
-   * one for every message by every member. Leaving the conversation or the
-   * app tells it straight away (below), so the unread dot is right after.
+   * The database is told this conversation is on screen (20261212110000):
+   * on opening and on coming back to the app, every VIEWING_EVERY while it
+   * stays, and on leaving or hiding it. While it is, the member gets no push,
+   * bell row or dot for its messages. How far they have read goes along in
+   * the same request: the first mark since it came on screen at once, so the
+   * unread dot clears on opening, the rest with the next renewal or on
+   * leaving. The others hear each mark at once, phone to phone
+   * (src/lib/chat/typing.ts). In a busy conversation that is about two small
+   * writes a minute for each phone, not one for every message by every member.
    */
+  const unwritten = useRef<string | null>(null);
+  const readTold = useRef(false);
+  const tell = useRef<((viewing: boolean) => void) | null>(null);
+
   const markThrough = useCallback(
     (through: ChatMessage | undefined) => {
       if (!threadId || !through || document.visibilityState !== 'visible') return;
       if (marked.current === through.id) return;
       marked.current = through.id;
       if (memberId) sayRead(threadId, memberId, through.createdAt);
-      unwritten.current = { thread: threadId, message: through.id };
-      const wait = lastWritten.current + READ_WRITE_EVERY - Date.now();
-      if (wait <= 0) writeRead();
-      else writeTimer.current ??= setTimeout(writeRead, wait);
+      unwritten.current = through.id;
+      if (!readTold.current) tell.current?.(true);
     },
-    [threadId, memberId, writeRead],
+    [threadId, memberId],
   );
 
-  // Going (another conversation, another screen) or hidden: the mark waiting
-  // is written now, not left to a timer that may never run. The next
-  // conversation opened is told at once, whenever this one last was.
-  // biome-ignore lint/correctness/useExhaustiveDependencies: a new conversation is what ends this one.
   useEffect(() => {
-    // Back in front, the return's catch-up is told at once too, so the
-    // unread dot it recounts sees this conversation read.
-    const hidden = () => {
-      if (document.visibilityState !== 'visible') writeRead();
-      else lastWritten.current = Number.NEGATIVE_INFINITY;
+    if (!threadId) return;
+    let viewing = false;
+    let next: ReturnType<typeof setTimeout> | undefined;
+    const shown = () => document.visibilityState === 'visible';
+    // Silent on failure: unread is a convenience. The tab bar's dot is told.
+    const say = (on: boolean) => {
+      clearTimeout(next);
+      next = undefined;
+      const through = unwritten.current;
+      unwritten.current = null;
+      if (through) readTold.current = true;
+      viewing = on;
+      const told = Promise.resolve(
+        getSupabase().rpc('chat_viewing', {
+          p_thread: threadId,
+          p_viewing: on,
+          p_read_through: through,
+        }),
+      ).then(() => {
+        if (!through) return;
+        unreadChanged();
+        // Its notifications are seen now, so the icon drops by them.
+        announceNotificationsChanged();
+      });
+      // Renewed VIEWING_EVERY after the last word, while it stays in front.
+      if (on) {
+        next = setTimeout(() => {
+          if (shown()) say(true);
+        }, VIEWING_EVERY);
+      }
+      if (!through) return;
+      // The badges wait for it, so the new message's own count sees it read.
+      holdBadgesFor(told);
+      holdReturn(told);
     };
-    document.addEventListener('visibilitychange', hidden);
+    tell.current = say;
+    // On screen: told after a moment, so the first read mark (the page or the
+    // return's catch-up) goes in the same request, unless it comes sooner.
+    const enter = () => {
+      readTold.current = false;
+      viewing = true;
+      clearTimeout(next);
+      next = setTimeout(() => {
+        say(true);
+      }, VIEWING_GRACE);
+    };
+    if (shown()) enter();
+    const onVisibility = () => {
+      if (shown()) {
+        if (!viewing) enter();
+      } else if (viewing || unwritten.current) say(false);
+    };
+    document.addEventListener('visibilitychange', onVisibility);
     return () => {
-      document.removeEventListener('visibilitychange', hidden);
-      writeRead();
-      lastWritten.current = Number.NEGATIVE_INFINITY;
+      clearTimeout(next);
+      document.removeEventListener('visibilitychange', onVisibility);
+      if (tell.current === say) tell.current = null;
+      if (viewing || unwritten.current) say(false);
+      readTold.current = false;
     };
-  }, [threadId, writeRead]);
+  }, [threadId]);
 
   const messagesQuery = useCallback(
     (signal: AbortSignal) =>

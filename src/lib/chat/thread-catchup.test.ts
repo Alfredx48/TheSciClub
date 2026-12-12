@@ -82,8 +82,8 @@ vi.mock('@/lib/supabase', () => ({
             }),
         };
       }
-      if (name === 'chat_mark_thread_read_through') {
-        if (typeof args?.message === 'string') db.marked.push(args.message);
+      if (name === 'chat_viewing') {
+        if (typeof args?.p_read_through === 'string') db.marked.push(args.p_read_through);
         return Promise.resolve({ data: null, error: null });
       }
       return { abortSignal: () => Promise.resolve({ data: null, error: null }) };
@@ -154,8 +154,8 @@ describe('conversation first-subscribe catchUp', () => {
 
     // A message arrives in the gap before subscribe completes: catchUp appends it
     // and marks it read, still without re-reading chat_my_threads. The database
-    // was told a moment ago (m1), so it hears of m2 within READ_WRITE_EVERY, or
-    // as the conversation is left (2026-12-12).
+    // was told a moment ago (m1), so it hears of m2 with the next viewing
+    // renewal, or as the conversation is left (2026-12-12).
     db.messages.push(msg('m2', '2026-12-07T00:01:05Z', 'Sent in the gap'));
     act(() => {
       result.current.catchUp?.();

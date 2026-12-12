@@ -189,13 +189,13 @@ describe('back to a hidden conversation', () => {
     expect(tally()).toEqual({
       chat_my_threads: 1,
       chat_messages: 1,
-      chat_mark_thread_read_through: 1,
+      chat_viewing: 1,
       chat_message_reactions: 1,
       my_badge_counts: 1,
     });
     // After the mark, not before it.
     expect(state.sent.indexOf('my_badge_counts')).toBeGreaterThan(
-      state.sent.indexOf('chat_mark_thread_read_through'),
+      state.sent.indexOf('chat_viewing'),
     );
   });
 
@@ -204,6 +204,7 @@ describe('back to a hidden conversation', () => {
     await wait(10_000);
     await hiddenWhile(() => undefined);
     expect(tally()).toEqual({
+      chat_viewing: 1,
       chat_my_threads: 1,
       chat_messages: 1,
       chat_message_reactions: 1,

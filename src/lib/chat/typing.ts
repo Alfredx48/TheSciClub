@@ -33,7 +33,8 @@ import { getSupabase } from '@/lib/supabase';
  * Read marks: as a member reads, their app says how far ("read" with the
  * newest message's time), so the others' receipts move at once. The database
  * still keeps each member's mark, for unread dots and for whoever opens the
- * conversation later, but at most every READ_WRITE_EVERY (src/lib/chat/threads.ts).
+ * conversation later, sent with the viewing mark every VIEWING_EVERY and on
+ * leaving (src/lib/chat/threads.ts).
  *
  * What a member says is not checked against who they are: another member of
  * the same conversation could name somebody else as typing, or as having
