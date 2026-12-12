@@ -136,33 +136,53 @@ describe('useTyping', () => {
     expect(channel.sent.slice(-2).map((s) => s.event)).toEqual(['typing', 'stopped']);
   });
 
-  it('uses member:<uid> and chat_send_typing RPC by default without opening typing:<thread>', async () => {
-    const { result } = renderHook(() => useTyping('thread-1', 'me'));
+  it('says typing phone to phone by default, still hears the member channel, and goes through the database only for a blocker', async () => {
+    const { result, rerender } = renderHook(
+      ({ blocker }: { blocker: boolean }) => useTyping('thread-2', 'me', blocker),
+      { initialProps: { blocker: false } },
+    );
+    // Its own conversation: the first test's line lingers (LINGER) under fake timers.
     for (let i = 0; i < 6; i += 1) {
       await act(() => Promise.resolve());
     }
 
-    expect(bus.channels).toHaveLength(1);
-    expect(only().topic).toBe('member:me');
+    const line = bus.channels.find((c) => c.topic === 'typing:thread-2');
+    const member = bus.channels.find((c) => c.topic === 'member:me');
+    if (!line || !member) throw new Error('both channels');
+    expect(line.config).toMatchObject({ private: true });
 
+    // Heard both ways: phone to phone, and over the member channel (a
+    // blocker's typing, and apps from before, through the database).
     act(() => {
-      only().hear.typing?.({
-        payload: { k: 'typing', thread_id: 'thread-1', member: 'ben', said: 'typing' },
+      line.hear.typing?.({ payload: { member: 'ann' } });
+      member.hear.typing?.({
+        payload: { k: 'typing', thread_id: 'thread-2', member: 'ben', said: 'typing' },
       });
       // Typing for another thread is ignored.
-      only().hear.typing?.({
-        payload: { k: 'typing', thread_id: 'thread-other', member: 'ann', said: 'typing' },
+      member.hear.typing?.({
+        payload: { k: 'typing', thread_id: 'thread-other', member: 'cat', said: 'typing' },
       });
     });
-    expect(result.current.typing).toEqual(['ben']);
+    expect(result.current.typing).toEqual(['ann', 'ben']);
 
+    // Said phone to phone: the database is not asked.
     act(() => {
       result.current.typed(true);
       result.current.typed(false);
     });
+    expect(line.sent.map((s) => s.event)).toEqual(['typing', 'stopped']);
+    expect(bus.rpcs).toEqual([]);
+
+    // Having blocked somebody here: through the database, which keeps it from them.
+    rerender({ blocker: true });
+    act(() => {
+      result.current.typed(true);
+      result.current.typed(false);
+    });
+    expect(line.sent).toHaveLength(2);
     expect(bus.rpcs).toEqual([
-      { name: 'chat_send_typing', args: { p_thread: 'thread-1', p_said: 'typing' } },
-      { name: 'chat_send_typing', args: { p_thread: 'thread-1', p_said: 'stopped' } },
+      { name: 'chat_send_typing', args: { p_thread: 'thread-2', p_said: 'typing' } },
+      { name: 'chat_send_typing', args: { p_thread: 'thread-2', p_said: 'stopped' } },
     ]);
   });
 });

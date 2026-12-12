@@ -5,22 +5,40 @@ import { pageHidden } from '@/lib/page-return';
 import { getSupabase } from '@/lib/supabase';
 
 /**
- * Who is typing in a conversation: the three dots of Messages and WhatsApp
- * (the owner, 2026-11-18).
+ * Who is typing in a conversation, and how far its members have read: said
+ * phone to phone (the owner, 2026-11-18; read marks 2026-12-12).
  *
- * Nothing is stored. Each app says "typing" over a Realtime broadcast channel,
- * `typing:<thread id>`, while its member writes, and "stopped" when they send,
- * empty the box, go quiet or leave. The channel is private: Realtime lets only
- * the conversation's members join it (20261118140000).
+ * Nothing is stored. The apps with a conversation open share a Realtime
+ * broadcast channel, `typing:<thread id>`. The channel is private: Realtime
+ * lets only the conversation's members join it (20261118140000), a check made
+ * once as a phone joins. After that what is said goes from phone to phone
+ * without touching the database.
  *
- * A message can be lost (a tunnel, a closed lid), so neither side trusts the
- * other to say "stopped": the writer repeats "typing" every SAY_EVERY while
- * keys come, and a reader forgets anyone not heard from for FORGET_AFTER.
+ * From 20261210010000 to 2026-12-12 typing went through the database instead
+ * (`chat_send_typing`, a function and a write for every "typing"), and with
+ * four people writing at once in one conversation the database slowed to a
+ * crawl (the owner, 2026-12-12: "It should just be thrown to Phone"). It is
+ * kept for one case: a member who has blocked somebody in the conversation.
+ * Everybody on the channel hears everything, and the person they blocked must
+ * not see them typing, so their typing goes through the database, which sends
+ * it only to those allowed. A member who was blocked does not know it, so
+ * their typing goes phone to phone, and the blocker's app hides it (the
+ * caller keeps to the roster and drops the people this member blocked).
+ *
+ * Typing: the writer says "typing" every SAY_EVERY while keys come, and
+ * "stopped" when they send, empty the box, go quiet or leave. A message can
+ * be lost (a tunnel, a closed lid), so neither side trusts the other to say
+ * "stopped": a reader forgets anyone not heard from for FORGET_AFTER.
+ *
+ * Read marks: as a member reads, their app says how far ("read" with the
+ * newest message's time), so the others' receipts move at once. The database
+ * still keeps each member's mark, for unread dots and for whoever opens the
+ * conversation later, but at most every READ_WRITE_EVERY (src/lib/chat/threads.ts).
  *
  * What a member says is not checked against who they are: another member of
- * the same conversation could name somebody else as typing. Dots are all it
- * could draw, and only for the conversation's own members (the caller keeps to
- * its roster).
+ * the same conversation could name somebody else as typing, or as having
+ * read. Dots and a receipt are all it could draw, only for the conversation's
+ * own members, and the database's own marks replace a receipt on the next read.
  */
 
 /** While keys keep coming, "typing" again this often. */
@@ -33,21 +51,25 @@ export const FORGET_AFTER = 7_000;
 const LINGER = 2_000;
 
 type Said = 'typing' | 'stopped';
-type Listener = (said: Said, memberId: string) => void;
+type TypingListener = (said: Said, memberId: string) => void;
+/** A member has read through the message written at `at` (its `created_at`). */
+export type ReadListener = (memberId: string, at: string) => void;
 
 interface Line {
   users: number;
-  listeners: Set<Listener>;
+  typing: Set<TypingListener>;
+  reads: Set<ReadListener>;
   channel: RealtimeChannel | null;
   joined: boolean;
   timer: ReturnType<typeof setTimeout> | null;
 }
 
 /**
- * One channel per conversation, shared. The Supabase client hands back the
- * channel it already has for a name, even one still leaving, which then cannot
- * be joined again: so a screen that closes and opens (React's StrictMode, a
- * quick back and forth) keeps its line, and a new one waits for the old to go.
+ * One channel per conversation, shared by the screens that use it. The
+ * Supabase client hands back the channel it already has for a name, even one
+ * still leaving, which then cannot be joined again: so a screen that closes
+ * and opens (React's StrictMode, a quick back and forth) keeps its line, and a
+ * new one waits for the old to go.
  */
 const lines = new Map<string, Line>();
 const leaving = new Map<string, Promise<unknown>>();
@@ -60,14 +82,29 @@ function open(threadId: string): Line {
     existing.users += 1;
     return existing;
   }
-  const line: Line = { users: 1, listeners: new Set(), channel: null, joined: false, timer: null };
+  const line: Line = {
+    users: 1,
+    typing: new Set(),
+    reads: new Set(),
+    channel: null,
+    joined: false,
+    timer: null,
+  };
   lines.set(threadId, line);
   const start = () => {
     if (lines.get(threadId) !== line) return;
     const hear = (said: Said) => (message: { payload?: { member?: unknown } }) => {
+      if (pageHidden()) return;
       const member = message.payload?.member;
       if (typeof member !== 'string') return;
-      for (const listener of line.listeners) listener(said, member);
+      for (const listener of [...line.typing]) listener(said, member);
+    };
+    const hearRead = (message: { payload?: { member?: unknown; at?: unknown } }) => {
+      if (pageHidden()) return;
+      const member = message.payload?.member;
+      const at = message.payload?.at;
+      if (typeof member !== 'string' || typeof at !== 'string') return;
+      for (const listener of [...line.reads]) listener(member, at);
     };
     const channel = getSupabase().channel(`typing:${threadId}`, {
       config: { private: true, broadcast: { self: false } },
@@ -76,6 +113,7 @@ function open(threadId: string): Line {
     channel
       .on('broadcast', { event: 'typing' }, hear('typing'))
       .on('broadcast', { event: 'stopped' }, hear('stopped'))
+      .on('broadcast', { event: 'read' }, hearRead)
       .subscribe((status) => {
         line.joined = status === REALTIME_SUBSCRIBE_STATES.SUBSCRIBED;
       });
@@ -104,18 +142,46 @@ function close(threadId: string, line: Line) {
   }, LINGER);
 }
 
-function say(line: Line | null, threadId: string | undefined, said: Said, memberId: string) {
-  if (liveByBroadcast()) {
+function send(line: Line | null | undefined, event: string, payload: Record<string, string>) {
+  if (!line?.channel || !line.joined) return;
+  void line.channel.send({ type: 'broadcast', event, payload }).catch(() => undefined);
+}
+
+function say(
+  line: Line | null,
+  threadId: string | undefined,
+  said: Said,
+  memberId: string,
+  throughDatabase: boolean,
+) {
+  // Only the blocker's typing, and only where the database sends it on.
+  if (throughDatabase && liveByBroadcast()) {
     if (!threadId) return;
     void Promise.resolve(
       getSupabase().rpc('chat_send_typing', { p_thread: threadId, p_said: said }),
     ).catch(() => undefined);
     return;
   }
-  if (!line?.channel || !line.joined) return;
-  void line.channel
-    .send({ type: 'broadcast', event: said, payload: { member: memberId } })
-    .catch(() => undefined);
+  send(line, said, { member: memberId });
+}
+
+/**
+ * Tell the others with this conversation open that `memberId` has read
+ * through the message written at `at`. Free: phone to phone, and nothing at
+ * all when no screen here has the conversation's channel open.
+ */
+export function sayRead(threadId: string, memberId: string, at: string): void {
+  send(lines.get(threadId), 'read', { member: memberId, at });
+}
+
+/** Hear the others' read marks in a conversation while it is open. */
+export function hearReads(threadId: string, listener: ReadListener): () => void {
+  const line = open(threadId);
+  line.reads.add(listener);
+  return () => {
+    line.reads.delete(listener);
+    close(threadId, line);
+  };
 }
 
 export interface Typing {
@@ -127,21 +193,28 @@ export interface Typing {
 
 /**
  * `threadId` undefined (no conversation, or nobody left to write to) and
- * nothing is joined. `me` is never listed.
+ * nothing is joined. `me` is never listed. `throughDatabase`: this member has
+ * blocked somebody in the conversation (see the header).
  */
-export function useTyping(threadId: string | undefined, me: string | null): Typing {
+export function useTyping(
+  threadId: string | undefined,
+  me: string | null,
+  throughDatabase = false,
+): Typing {
   const [typing, setTyping] = useState<readonly string[]>([]);
   const line = useRef<Line | null>(null);
   const saying = useRef(false);
   const lastSaid = useRef(0);
   const quiet = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const viaDatabase = useRef(throughDatabase);
+  viaDatabase.current = throughDatabase;
 
   const stop = useCallback(() => {
     if (quiet.current) clearTimeout(quiet.current);
     quiet.current = null;
     if (!saying.current) return;
     saying.current = false;
-    if (me) say(line.current, threadId, 'stopped', me);
+    if (me) say(line.current, threadId, 'stopped', me, viaDatabase.current);
   }, [me, threadId]);
 
   useEffect(() => {
@@ -154,7 +227,7 @@ export function useTyping(threadId: string | undefined, me: string | null): Typi
       clearTimeout(heard.get(memberId));
       if (heard.delete(memberId)) show();
     };
-    const listener: Listener = (said, memberId) => {
+    const listener: TypingListener = (said, memberId) => {
       if (memberId === me) return;
       if (said === 'stopped') {
         forget(memberId);
@@ -176,24 +249,17 @@ export function useTyping(threadId: string | undefined, me: string | null): Typi
     };
     document.addEventListener('visibilitychange', hidden);
 
-    if (liveByBroadcast()) {
-      const stopWatch = watchLiveTyping(threadId, listener);
-      return () => {
-        document.removeEventListener('visibilitychange', hidden);
-        stop();
-        stopWatch();
-        for (const timer of heard.values()) clearTimeout(timer);
-        setTyping([]);
-      };
-    }
-
     const current = open(threadId);
     line.current = current;
-    current.listeners.add(listener);
+    current.typing.add(listener);
+    // Still heard over the member's own channel: a blocker's typing, and apps
+    // from before 2026-12-12, which send all their typing through the database.
+    const stopWatch = liveByBroadcast() ? watchLiveTyping(threadId, listener) : null;
     return () => {
       document.removeEventListener('visibilitychange', hidden);
       stop();
-      current.listeners.delete(listener);
+      stopWatch?.();
+      current.typing.delete(listener);
       for (const timer of heard.values()) clearTimeout(timer);
       line.current = null;
       setTyping([]);
@@ -209,7 +275,7 @@ export function useTyping(threadId: string | undefined, me: string | null): Typi
       }
       const now = Date.now();
       if (!saying.current || now - lastSaid.current >= SAY_EVERY) {
-        say(line.current, threadId, 'typing', me);
+        say(line.current, threadId, 'typing', me, viaDatabase.current);
         saying.current = true;
         lastSaid.current = now;
       }

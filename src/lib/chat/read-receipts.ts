@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useRealtimeRows } from '@/lib/chat/realtime';
 import type { ChatMessage, ThreadKind } from '@/lib/chat/types';
+import { hearReads } from '@/lib/chat/typing';
 import { readPages } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
 
@@ -121,6 +122,21 @@ export function useThreadReadReceipts(threadId: string | undefined) {
     },
     [threadId, reload],
   );
+  // Said phone to phone as the others read (src/lib/chat/typing.ts), before
+  // the database has it: applied the same way, only for someone on the
+  // roster, and never to put a mark back.
+  useEffect(() => {
+    if (!threadId) return;
+    return hearReads(threadId, (member, at) => {
+      if (!ZONED.test(at) || instant(at) === null) return;
+      setReads((old) => {
+        const before = old?.get(member);
+        if (!old || before === undefined || !later(at, before)) return old;
+        return new Map(old).set(member, at);
+      });
+    });
+  }, [threadId]);
+
   useRealtimeRows({
     table: 'chat_thread_members',
     filter: threadId ? `thread_id=eq.${threadId}` : undefined,

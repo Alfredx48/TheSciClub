@@ -134,7 +134,7 @@ beforeEach(() => {
 
 describe('conversation first-subscribe catchUp', () => {
   it('shows a message sent in the gap without re-reading chat_my_threads', async () => {
-    const { result } = renderHook(() => useThreadMessages('th-1'));
+    const { result, unmount } = renderHook(() => useThreadMessages('th-1'));
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
@@ -153,7 +153,9 @@ describe('conversation first-subscribe catchUp', () => {
     expect(db.myThreadsCalls).toBe(1);
 
     // A message arrives in the gap before subscribe completes: catchUp appends it
-    // and marks it read, still without re-reading chat_my_threads.
+    // and marks it read, still without re-reading chat_my_threads. The database
+    // was told a moment ago (m1), so it hears of m2 within READ_WRITE_EVERY, or
+    // as the conversation is left (2026-12-12).
     db.messages.push(msg('m2', '2026-12-07T00:01:05Z', 'Sent in the gap'));
     act(() => {
       result.current.catchUp?.();
@@ -162,6 +164,8 @@ describe('conversation first-subscribe catchUp', () => {
       expect(result.current.messages.map((m) => m.body)).toEqual(['First', 'Sent in the gap']);
     });
     expect(db.myThreadsCalls).toBe(1);
-    expect(db.marked).toContain('m2');
+    expect(db.marked).toEqual(['m1']);
+    unmount();
+    expect(db.marked).toEqual(['m1', 'm2']);
   });
 });
