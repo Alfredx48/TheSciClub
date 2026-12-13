@@ -105,6 +105,7 @@ const QUIET_RPCS = new Set([
   'chat_my_important',
   'chat_post_scores',
   'chat_send_typing',
+  'chat_viewing',
   'chat_thread_important',
   'chat_unwatch_topic',
   'chat_watch_topic',
@@ -195,6 +196,7 @@ const QUIET_PREFIXES = [
   'chat_topic_room',
   'chat_topic_opening_posts',
   'chat_my_threads',
+  'chat_thread_details',
   'chat_shared_posts',
   'chat_post_view_counts',
 ];

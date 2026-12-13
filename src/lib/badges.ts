@@ -67,10 +67,21 @@ export interface BadgeRow {
   icon_kinds: number;
 }
 
+// A five-second throttle alone can still pile up ten concurrent requests
+// during a 50-second stall. Carry one trailing refresh per account instead.
+let recount: { generation: number; again: boolean } | null = null;
+
 async function load() {
   const asked = generation;
   const { key, notifications } = reader;
   if (!key) return;
+  if (recount?.generation === asked) {
+    recount.again = true;
+    return;
+  }
+  const pending = { generation: asked, again: false };
+  recount = pending;
+  lastRun = Date.now();
   try {
     const { data, error } = (await getSupabase().rpc('my_badge_counts')) as {
       data: BadgeRow[] | null;
@@ -92,6 +103,11 @@ async function load() {
     });
   } catch {
     if (asked === generation) publish({ ...counts, chatUnread: 0 });
+  } finally {
+    if (recount === pending) {
+      recount = null;
+      if (asked === generation && pending.again) badgesChanged();
+    }
   }
 }
 
@@ -111,14 +127,19 @@ let timerSetAt = Number.NEGATIVE_INFINITY;
 let lastRun = Number.NEGATIVE_INFINITY;
 // When counts last came with another answer (takeBadgeCounts).
 let takenAt = Number.NEGATIVE_INFINITY;
-// Reads this tab is making; a recount waits for them to land.
+// Read marks change the count. Sending only defers an already requested count.
 let reading = 0;
+let deferred = false;
 
 function run() {
   timer = null;
   // Hidden or mid-return: the return recounts. Mid-read: its end asks again.
-  if (pageHidden() || reading > 0 || returnPending()) return;
-  lastRun = Date.now();
+  if (pageHidden() || returnPending()) return;
+  if (reading > 0) {
+    deferred = true;
+    return;
+  }
+  deferred = false;
   void load();
 }
 
@@ -155,18 +176,23 @@ export function takeBadgeCounts(row: BadgeRow, askedAt: number): void {
   }
 }
 
-/** A read of this member's own is under way: the recount waits for it. */
-export function holdBadgesFor(read: PromiseLike<unknown>): void {
+/**
+ * A read of this member's own, or something they are sending, is under way:
+ * the recount waits for it, so it does not compete with the send.
+ */
+export function holdBadgesFor(read: PromiseLike<unknown>, reason: 'read' | 'send' = 'read'): void {
+  const started = generation;
   reading += 1;
   let held = true;
   const done = () => {
     if (!held) return;
     held = false;
     clearTimeout(giveUp);
+    if (started !== generation) return;
     reading -= 1;
-    badgesChanged();
+    if (reason === 'read' || (deferred && reading === 0)) badgesChanged();
   };
-  // A read that never answers holds nothing for long.
+  // A request that never answers holds nothing for long.
   const giveUp = setTimeout(done, BADGE_MS);
   read.then(done, done);
 }
@@ -214,7 +240,6 @@ function countNow() {
   if (firstCountTimer) clearTimeout(firstCountTimer);
   firstCountTimer = null;
   if (pageHidden() || !reader.key) return;
-  lastRun = Date.now();
   void load();
 }
 
@@ -275,6 +300,9 @@ function setReader(next: Reader) {
   if (next.key === reader.key && next.notifications === reader.notifications) return;
   reader = next;
   generation += 1;
+  reading = 0;
+  deferred = false;
+  recount = null;
   publish(NONE);
   // A different member's channels open afresh.
   listening.clear();
@@ -416,12 +444,14 @@ export function resetBadgesForTest(): void {
   lastRun = Number.NEGATIVE_INFINITY;
   takenAt = Number.NEGATIVE_INFINITY;
   timerSetAt = Number.NEGATIVE_INFINITY;
-  reading = 0;
   stopReturn?.();
   stopReturn = null;
   counts = NONE;
   reader = { key: null, notifications: false };
   generation += 1;
+  reading = 0;
+  deferred = false;
+  recount = null;
   subscribers.clear();
   stopHearing?.();
   stopHearing = null;

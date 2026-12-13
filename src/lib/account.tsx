@@ -6,7 +6,7 @@ import { resetAttachmentUrls } from '@/lib/chat/attachments';
 import { forgetDrafts } from '@/lib/chat/drafts';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { takeEarlyStart } from '@/lib/early-start';
-import { readHomeFeed } from '@/lib/home/feed-read';
+import { type FeedRead, readHomeFeed } from '@/lib/home/feed-read';
 import { forgetLastSeen, lastMember, rememberMember } from '@/lib/home/last-seen';
 import { DEFAULT_HOME_VIEW } from '@/lib/home/types';
 import { ownRowChanged, readOwnRow, type SharedRow, seedOwnRow } from '@/lib/own-row';
@@ -59,7 +59,7 @@ export interface Account {
   displayName: string | null;
   error?: string;
   retry?: () => void;
-  takeInitialHomeFeed?: () => Promise<unknown[] | null> | undefined;
+  takeInitialHomeFeed?: () => Promise<FeedRead> | undefined;
   /**
    * Let in on what this device last saw (lib/home/last-seen.ts) while the
    * door's own read is still out: screens draw what they kept, and read the
@@ -259,7 +259,7 @@ export function useOwnAccount({
             )
           : readOwnRow(GUARD_COLUMNS, readOpts);
         // First Home only. The feed obeys RLS and the shell still waits for membership.
-        let initialHomeFeed: Promise<unknown[] | null> | undefined;
+        let initialHomeFeed: Promise<FeedRead> | undefined;
         if (refresh === '/home' && !known.current && session?.access_token) {
           earlyFeed = new AbortController();
           const { signal } = earlyFeed;

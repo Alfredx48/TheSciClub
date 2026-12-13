@@ -17,12 +17,7 @@ import { FormerMemberAvatar, GroupAvatar, MemberAvatar } from '@/components/memb
 import { motionReduced } from '@/lib/accessibility';
 import { useAccount } from '@/lib/account';
 import { useMyBlocks } from '@/lib/blocks';
-import {
-  attachmentFolder,
-  deleteAttachments,
-  uploadAttachments,
-  useAttachmentUrls,
-} from '@/lib/chat/attachments';
+import { attachmentFolder, uploadAttachments, useAttachmentUrls } from '@/lib/chat/attachments';
 import { authorName } from '@/lib/chat/author-name';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { memberDraftKey } from '@/lib/chat/drafts';
@@ -88,6 +83,9 @@ export default function ThreadPage() {
 
 function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   const account = useAccount();
+  // Whether read marks may go phone to phone: set below, once the roster
+  // (which comes with the conversation's own read) and the blocks are known.
+  const peerReads = useRef(false);
   const {
     thread,
     messages,
@@ -110,7 +108,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     send,
     edit,
     remove,
-  } = useThreadMessages(threadId);
+  } = useThreadMessages(threadId, peerReads);
   // The messages' own read brought their reactions; only others are read here.
   const reactions = useReactions(
     'message',
@@ -120,6 +118,14 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   );
   // The roster came with the thread; live read positions are applied over it.
   const reads = useThreadReadReceipts(threadId, { roster, reread: rereadThread });
+  const blocks = useMyBlocks();
+  const [blockedHere, setBlockedHere] = useState<ReadonlySet<string>>(new Set());
+  const memberIds = useMemo(() => (reads ? [...reads.keys()] : []), [reads]);
+  const blockedSomebodyHere = memberIds.some((id) => blocks.ids.has(id) || blockedHere.has(id));
+  // Private broadcasts reach every subscriber. Use the server's filtered
+  // path until block and roster checks have both finished successfully.
+  const peerSignals = !!reads && !blocks.loading && !blocks.error && !blockedSomebodyHere;
+  peerReads.current = peerSignals;
   // Important messages (20261113140000): the gold ones, the banner, who acknowledged.
   const important = useThreadImportant(threadId, thread?.kind === 'group');
   const importantById = new Map(important.items.map((item) => [item.messageId, item]));
@@ -177,9 +183,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   const [reportingId, setReportingId] = useState<string | null>(null);
   // Block from a message's •••: hidden here at once, and by the database on
   // the next read. Focus then goes to the heading, as the bubble is gone.
-  const blocks = useMyBlocks();
   const navigate = useNavigate();
-  const [blockedHere, setBlockedHere] = useState<ReadonlySet<string>>(new Set());
   const [blocking, setBlocking] = useState<{ id: string; name: string } | null>(null);
   const [blockedCount, setBlockedCount] = useState(0);
   const heading = useRef<HTMLHeadingElement | null>(null);
@@ -213,18 +217,16 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
 
   // Who an "@" can suggest here and whose typing shows: derived from the
   // read-receipts roster of chat_thread_members so the table is read once.
-  const memberIds = useMemo(() => (reads ? [...reads.keys()] : []), [reads]);
   const mentionScope = useMemo(() => ({ among: memberIds }), [memberIds]);
 
   // Who else is writing now (lib/chat/typing.ts). Nobody to write to in a pair
   // whose other half has left. Only the roster, and nobody this member blocked:
   // their messages are hidden here too. Having blocked somebody here, this
   // member's own typing goes through the database, which keeps it from them.
-  const blockedSomebodyHere = memberIds.some((id) => blocks.ids.has(id) || blockedHere.has(id));
   const typing = useTyping(
     thread?.kind === 'direct' && thread.otherMemberId === null ? undefined : threadId,
     account.userId,
-    blockedSomebodyHere,
+    !peerSignals,
   );
   const typers = typing.typing.filter(
     (id) => memberIds.includes(id) && !blocks.ids.has(id) && !blockedHere.has(id),
@@ -968,8 +970,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
           }
           onSend={async (body, files, replyTo) => {
             // Files first, under this thread's folder, which is what the read
-            // policy checks; then the row that names them. A refused row takes
-            // its files back out — see attachments.ts.
+            // policy checks. The send hook handles confirmed refusals.
             let paths: string[] = [];
             if (files.length > 0) {
               const up = await uploadAttachments(files, attachmentFolder('thread', thread.id));
@@ -977,10 +978,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
               paths = up.value;
             }
             const problem = await send(body, paths, replyTo ?? null);
-            if (problem) {
-              void deleteAttachments(paths);
-              return problem;
-            }
+            if (problem) return problem;
             setReplyingTo(null);
             return null;
           }}

@@ -5,7 +5,9 @@
 -- my_unseen_notification_count_outside_chat(), read as each member, against
 -- the bell and Me's dot as 20261104205000 wrote them (copied below as
 -- pg_temp.old_bell and pg_temp.old_outside, the reference), the Chat dot
--- (chat_unread_count, unchanged) and the push badge (notification_badge).
+-- against chat_unread_count as 20261208121000 wrote it (pg_temp.old_chat,
+-- since 20261212120000 reads each of its rules once) and the push badge
+-- (notification_badge).
 --
 -- Named people with expected numbers, then 40 made at random with every
 -- kind of notification, read again after each change: block, unblock,
@@ -128,6 +130,47 @@ create function pg_temp.old_outside() returns integer language sql stable set se
   where listed.seen_at is null;
 $ref$;
 
+-- The Chat dot before 20261212120000, word for word (run as the member's
+-- own definer function was: as the table owner, here the script's role).
+create function pg_temp.old_chat() returns integer language sql stable set search_path = '' as $ref$
+  with me as materialized (
+    select m.id, m.is_admin as admin
+      from public.members m
+     where m.id = auth.uid() and m.status = 'active'
+  ),
+  my_blocks as materialized (
+    select b.blocker_id, b.blocked_id
+      from public.member_blocks b
+     where b.blocker_id = (select id from me)
+        or (b.blocked_id = (select id from me) and not coalesce((select admin from me), false))
+  )
+  select count(*)::int
+    from me
+    join public.chat_thread_members mine on mine.member_id = me.id
+   where exists (
+       select 1 from public.chat_messages n
+        where n.thread_id = mine.thread_id
+          and n.created_at > mine.last_read_at
+          and n.author_id is distinct from me.id
+          and not exists (
+            select 1 from my_blocks b
+             where (b.blocker_id = me.id and b.blocked_id = n.author_id)
+                or (b.blocked_id = me.id and b.blocker_id = n.author_id)
+          )
+     )
+     and not exists (
+       select 1 from public.chat_threads t
+       join public.chat_thread_members o on o.thread_id = t.id
+       join my_blocks b on b.blocker_id = me.id and b.blocked_id = o.member_id
+        where t.id = mine.thread_id
+          and t.kind = 'direct'
+     )
+     and not exists (
+       select 1 from public.chat_thread_mutes q
+        where q.thread_id = mine.thread_id and q.member_id = me.id
+     );
+$ref$;
+
 create function pg_temp.id(n int) returns uuid language sql immutable as
 $$ select ('ba5e0000-0000-4000-8000-' || lpad(n::text, 12, '0'))::uuid $$;
 
@@ -183,6 +226,17 @@ insert into public.chat_messages (id, thread_id, author_id, body, created_at, re
   (pg_temp.id(211), pg_temp.id(108), pg_temp.id(12), 'Probe', now() - interval '5 minutes', null),
   (pg_temp.id(212), pg_temp.id(109), pg_temp.id(13), 'Probe', now() - interval '5 minutes', null),
   (pg_temp.id(213), pg_temp.id(110), pg_temp.id(14), 'Probe', now() - interval '5 minutes', null);
+-- 111 G5: Al, Dee and Eve; Dee wrote since their hour. Dee blocked Al, but an
+-- administrator still hears from those who blocked them (until they step down).
+insert into public.chat_threads (id, kind, name) values (pg_temp.id(111), 'group', 'Probe group 11');
+insert into public.chat_thread_members (thread_id, member_id, last_read_at)
+select pg_temp.id(111), pg_temp.id(m), now() - interval '1 hour' from unnest(array[4, 5, 7]) m;
+insert into public.chat_messages (id, thread_id, author_id, body, created_at) values
+  (pg_temp.id(214), pg_temp.id(111), pg_temp.id(4), 'Probe', now() - interval '5 minutes');
+-- A message with no author in Ana-Cy: the direct conversation with somebody
+-- Ana blocked stays dark all the same.
+insert into public.chat_messages (id, thread_id, author_id, body, created_at) values
+  (pg_temp.id(215), pg_temp.id(106), null, 'Probe', now() - interval '5 minutes');
 
 insert into public.chat_rooms (id, name, description, category, sort_order, opened_at) values
   ('probe-ba5e-open',   'Probe ba5e open',   'For the probe.', 'Life', 9391, now()),
@@ -381,6 +435,21 @@ delete from public.notifications n where n.introduction_id is not null
 
 set local session_replication_role = origin;
 
+-- The fixture deliberately bypasses every trigger. Seed only its counters,
+-- as the unread migration does for existing rows. Later changes run normally.
+do $$
+begin
+  if to_regclass('private.chat_unread_facts') is not null then
+    insert into private.chat_unread_facts(thread_id,member_id,read_through,unread)
+    select tm.thread_id,tm.member_id,tm.last_read_at,
+      (select count(*) from public.chat_messages m where m.thread_id=tm.thread_id
+       and m.created_at>tm.last_read_at and m.author_id is distinct from tm.member_id)
+    from public.chat_thread_members tm
+    where tm.member_id::text like 'ba5e0000-0000-4000-8000-%'
+    on conflict do nothing;
+  end if;
+end $$;
+
 -- ------------------------------------------------------------ the checks
 create function pg_temp.check_true(ok boolean, label text) returns void language plpgsql as $$
 begin if ok is distinct from true then raise exception 'FAIL: %', label; end if; raise notice 'PASS: %', label; end $$;
@@ -398,7 +467,7 @@ begin
   four := format('%s/%s/%s/%s', chat, public.my_unseen_notification_count(),
                  public.my_unseen_notification_count_outside_chat(), public.my_unseen_notification_kinds());
   reset role;
-  reference := format('%s/%s/%s/%s', chat, pg_temp.old_bell(), pg_temp.old_outside(),
+  reference := format('%s/%s/%s/%s', pg_temp.old_chat(), pg_temp.old_bell(), pg_temp.old_outside(),
                       coalesce(public.notification_badge(member), 0));
 end $$;
 
@@ -430,9 +499,9 @@ end $$;
 
 \echo ''
 \echo '== numbers are chat unread / bell / Me (outside chat) / icon kinds =='
-\echo 'expect: Ana 2/11/8/8, Al 0/5/5/5, Ola 0/2/2/2, Max 0/60/60/1, Pat 0/60/60/1, Cam 0/100/20/2, Su 0/0/0/0, Rex 0/0/0/0, Le 0/1/1/1, Bo 4/0/0/0'
+\echo 'expect: Ana 2/11/8/8, Al 1/5/5/5, Ola 0/2/2/2, Max 0/60/60/1, Pat 0/60/60/1, Cam 0/100/20/2, Su 0/0/0/0, Rex 0/0/0/0, Le 0/1/1/1, Bo 4/0/0/0'
 select pg_temp.check_member(1,  '2/11/8/8',  'Ana: muted, left, blocked both ways, closed room, removed, introductions');
-select pg_temp.check_member(7,  '0/5/5/5',   'Al, administrator: reports, closed room, blocked by Dee');
+select pg_temp.check_member(7,  '1/5/5/5',   'Al, administrator: reports, closed room, blocked by Dee (still hears her in G5)');
 select pg_temp.check_member(9,  '0/2/2/2',   'Ola, org admin of one live and one removed organization');
 select pg_temp.check_member(10, '0/60/60/1', 'Max, 120: the newest 100');
 select pg_temp.check_member(11, '0/60/60/1', 'Pat, exactly 100 and one older');
@@ -503,20 +572,20 @@ update public.chat_messages set removed_at = now(), body = '' where id in (pg_te
 select set_config('request.jwt.claims', json_build_object('sub', pg_temp.id(7), 'role', 'authenticated')::text, true);
 update public.chat_posts set removed_at = now() where id in (pg_temp.id(311), pg_temp.id(4101), pg_temp.id(4102));
 select pg_temp.check_everyone('after messages and posts removed');
-\echo 'expect: Ana 2/7/5/5 (the reaction on 202, and the like, mention and reaction on 311, gone), Al 0/4/4/4 (the like on 311 gone)'
+\echo 'expect: Ana 2/7/5/5 (the reaction on 202, and the like, mention and reaction on 311, gone), Al 1/4/4/4 (the like on 311 gone)'
 select pg_temp.check_member(1, '2/7/5/5', 'Ana, after removals');
-select pg_temp.check_member(7, '0/4/4/4', 'Al, after removals');
+select pg_temp.check_member(7, '1/4/4/4', 'Al, after removals');
 
 update public.chat_rooms set opened_at = null where id = 'probe-ba5e-open';
 select pg_temp.check_everyone('after closing the open room');
-\echo 'expect: Al 0/4/4/4 (an administrator still reads a closed room), Ana 2/6/4/4 (the reply gone)'
-select pg_temp.check_member(7, '0/4/4/4', 'Al, room closed');
+\echo 'expect: Al 1/4/4/4 (an administrator still reads a closed room), Ana 2/6/4/4 (the reply gone)'
+select pg_temp.check_member(7, '1/4/4/4', 'Al, room closed');
 select pg_temp.check_member(1, '2/6/4/4', 'Ana, room closed');
 
 update public.members set is_admin = false where id in (pg_temp.id(7), pg_temp.id(1003));
 delete from public.organization_representatives where member_id in (pg_temp.id(9), pg_temp.id(1005));
 select pg_temp.check_everyone('after an administrator and org admins step down');
-\echo 'expect: Al 0/0/0/2 (reports, closed room and join request gone; the icon keeps its own rules), Ola 0/0/0/2'
+\echo 'expect: Al 0/0/0/2 (reports, closed room, join request and Dee''s message in G5 gone; the icon keeps its own rules), Ola 0/0/0/2'
 select pg_temp.check_member(7, '0/0/0/2', 'Al, no longer an administrator');
 select pg_temp.check_member(9, '0/0/0/2', 'Ola, no longer an org admin');
 

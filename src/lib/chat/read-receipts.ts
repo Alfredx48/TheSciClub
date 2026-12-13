@@ -68,6 +68,7 @@ export function useThreadReadReceipts(threadId: string | undefined, from?: ReadP
   const roster = from?.roster;
   const reread = from?.reread;
   const [reads, setReads] = useState<Map<string, string> | null>(null);
+  const scheduled = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inFlight = useRef<AbortController | null>(null);
 
   // A newer position heard live while a read was out is kept.
@@ -83,6 +84,8 @@ export function useThreadReadReceipts(threadId: string | undefined, from?: ReadP
   }, []);
 
   const reload = useCallback(async () => {
+    if (scheduled.current) clearTimeout(scheduled.current);
+    scheduled.current = null;
     if (seeded) {
       reread?.();
       return;
@@ -116,10 +119,15 @@ export function useThreadReadReceipts(threadId: string | undefined, from?: ReadP
   }, [threadId, seeded, reread, adopt]);
 
   useEffect(() => {
-    if (seeded) return;
+    const stop = () => {
+      if (scheduled.current) clearTimeout(scheduled.current);
+      scheduled.current = null;
+      inFlight.current?.abort();
+    };
+    if (seeded) return stop;
     setReads(null);
     void reload();
-    return () => inFlight.current?.abort();
+    return stop;
   }, [reload, seeded]);
 
   // The conversation's roster, each time it is read.
@@ -129,8 +137,8 @@ export function useThreadReadReceipts(threadId: string | undefined, from?: ReadP
     else setReads(null);
   }, [seeded, roster, adopt]);
 
-  // A changed row is applied as it came, not read again: each message moved
-  // every reader's row, and each move re-read the roster for everybody.
+  // Older broadcasts carry IDs only. Group those changes into
+  // one RLS-scoped roster read. Full Postgres Changes rows still apply locally.
   const onRow = useCallback(
     (row: Record<string, unknown>) => {
       const member = row.member_id;
@@ -142,7 +150,7 @@ export function useThreadReadReceipts(threadId: string | undefined, from?: ReadP
         !ZONED.test(at) ||
         instant(at) === null
       ) {
-        void reload();
+        scheduled.current ??= setTimeout(() => void reload(), 250);
         return;
       }
       setReads((old) => {

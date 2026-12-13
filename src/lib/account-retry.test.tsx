@@ -232,7 +232,7 @@ it.each(['sign-out', 'switch'])('discards a pending feed after %s', async (chang
       state.onChange?.('SIGNED_OUT', null);
     }
     finishFeed({ data: [{ title: 'First member’s post' }], error: null });
-    expect(await delivered).toBeNull();
+    expect(await delivered).toEqual({ failed: 'aborted' });
   });
   expect(signal?.aborted).toBe(true);
   expect(take?.()).toBeUndefined();

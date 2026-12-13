@@ -2,6 +2,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { watchForAppleRefreshToken } from '@/lib/apple-web-token';
 import { noticeWrites } from '@/lib/kept-reads';
 import { timedFetch } from '@/lib/page-speed';
+import { paceReads } from '@/lib/read-pacing';
 import { watchForRecoveryLink } from '@/lib/recovery-link';
 import { watchSignIns } from '@/lib/sign-in-record';
 import { acceptSessionFromUrl, sessionStorageKey } from '@/lib/url-session';
@@ -36,13 +37,17 @@ export function getSupabase(): SupabaseClient {
   const detectSessionInUrl = acceptSessionFromUrl(sessionStorageKey(url));
   // Every request is timed for page speed (src/lib/page-speed.ts); a write
   // lets the kept tabs' reads go (src/lib/kept-reads.ts).
-  const global = { fetch: noticeWrites(timedFetch()) };
+  const global = { fetch: noticeWrites(paceReads(timedFetch())) };
+  // Let the screen decide when to recover. The SDK otherwise retries failed
+  // table reads before our caller can coalesce them or show a stale state.
+  const db = { retry: false };
   client = import.meta.env.VITE_PASSKEYS
     ? createClient(url, key, {
         auth: { detectSessionInUrl, experimental: { passkey: true } },
+        db,
         global,
       })
-    : createClient(url, key, { auth: { detectSessionInUrl }, global });
+    : createClient(url, key, { auth: { detectSessionInUrl }, db, global });
   // Before the client's first await, so a reset link it reads is seen.
   watchForRecoveryLink(client);
   // Likewise, so the session it reads from the address is reported, and

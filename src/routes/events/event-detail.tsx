@@ -658,7 +658,7 @@ export default function EventDetailPage() {
             </>
           ) : null}
 
-          <EventViewsLine eventId={event.id} allowed={canSeeCheckIns} />
+          <EventViewsLine eventId={event.id} allowed={managesHosts} />
 
           <EventAudienceSection
             event={event}

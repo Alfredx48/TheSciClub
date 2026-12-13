@@ -33,7 +33,7 @@ vi.mock('@/lib/supabase', () => ({
         []
       ).at(-1);
       const data =
-        name === 'chat_my_threads'
+        name === 'chat_thread_details'
           ? [{ id: 'thread', kind: 'direct' }]
           : name === 'chat_topic_open' && !missing
             ? [{ my_last_read_at: null, viewed_by_me: null, numbers: null, ...state.topic }]

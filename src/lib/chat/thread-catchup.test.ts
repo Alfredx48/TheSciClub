@@ -45,6 +45,7 @@ const msg = (id: string, createdAt: string, body: string): MessageFixture => ({
 const db = vi.hoisted(() => ({
   myThreadsCalls: 0,
   threadReads: 0,
+  failReceipt: false,
   marked: [] as string[],
   orFilters: [] as (string | null)[],
   messages: [] as MessageFixture[],
@@ -57,7 +58,8 @@ vi.mock('@/lib/account', () => ({
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
     rpc: (name: string, args?: Record<string, unknown>) => {
-      if (name === 'chat_my_threads') {
+      // Neither should be read: the conversation reads its own thread.
+      if (name === 'chat_my_threads' || name === 'chat_thread_details') {
         db.myThreadsCalls += 1;
         return {
           abortSignal: () =>
@@ -112,7 +114,7 @@ vi.mock('@/lib/supabase', () => ({
       }
       if (name === 'chat_viewing') {
         if (typeof args?.p_read_through === 'string') db.marked.push(args.p_read_through);
-        return Promise.resolve({ data: null, error: null });
+        return Promise.resolve({ data: null, error: db.failReceipt ? { code: '57014' } : null });
       }
       return { abortSignal: () => Promise.resolve({ data: null, error: null }) };
     },
@@ -157,6 +159,7 @@ beforeEach(() => {
   db.myThreadsCalls = 0;
   db.threadReads = 0;
   db.marked = [];
+  db.failReceipt = false;
   db.orFilters = [];
   db.messages = [msg('m1', '2026-12-07T00:01:00Z', 'First')];
 });
@@ -198,4 +201,31 @@ describe('conversation first-subscribe catchUp', () => {
     unmount();
     expect(db.marked).toEqual(['m1', 'm2']);
   });
+});
+
+it('carries an unconfirmed read mark through to exit without another message', async () => {
+  // The opening's own mark comes with chat_open_thread; a later one goes with
+  // chat_viewing, and one that fails is kept until the database takes it.
+  const { result, unmount } = renderHook(() => useThreadMessages('th-1'));
+  await waitFor(() => {
+    expect(db.marked).toEqual(['m1']);
+  });
+  db.messages.push(msg('m2', '2026-12-07T00:01:05Z', 'Later'));
+  act(() => {
+    result.current.catchUp?.();
+  });
+  await waitFor(() => {
+    expect(result.current.messages).toHaveLength(2);
+  });
+  db.failReceipt = true;
+  const hidden = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
+  await act(async () => {
+    document.dispatchEvent(new Event('visibilitychange'));
+    await Promise.resolve();
+  });
+  expect(db.marked).toEqual(['m1', 'm2']);
+  hidden.mockRestore();
+  db.failReceipt = false;
+  unmount();
+  expect(db.marked).toEqual(['m1', 'm2', 'm2']);
 });

@@ -9,6 +9,7 @@ interface Account {
 const db = vi.hoisted(() => {
   const account: Account = { status: 'member', userId: 'u1' };
   return {
+    pending: null as Promise<void> | null,
     calls: [] as string[],
     at: [] as number[],
     account,
@@ -36,6 +37,7 @@ vi.mock('@/lib/supabase', () => ({
     rpc: (name: string) => {
       db.calls.push(name);
       db.at.push(Date.now());
+      if (db.pending) return db.pending.then(() => ({ data: [db.row], error: null }));
       return Promise.resolve({ data: [db.row], error: null });
     },
     channel: (topic: string) => {
@@ -100,6 +102,7 @@ const wait = (ms: number) =>
 beforeEach(() => {
   vi.useFakeTimers();
   resetBadgesForTest();
+  db.pending = null;
   db.calls = [];
   db.at = [];
   db.icon = [];
@@ -263,6 +266,25 @@ describe('one badge request', () => {
     expect(db.calls).toHaveLength(2);
     stop();
     visibility.mockRestore();
+  });
+
+  it('a send defers a pending recount without creating one of its own', async () => {
+    renderHook(useEveryBadge);
+    await wait(10_000);
+    holdBadgesFor(Promise.resolve(), 'send');
+    await wait(10_000);
+    expect(db.calls).toHaveLength(1);
+    let finish: () => void = () => undefined;
+    const send = new Promise<void>((resolve) => {
+      finish = resolve;
+    });
+    holdBadgesFor(send, 'send');
+    badgesChanged();
+    await wait(2000);
+    expect(db.calls).toHaveLength(1);
+    finish();
+    await wait(4000);
+    expect(db.calls).toHaveLength(2);
   });
 
   it('waits for this tab’s own read, then counts it and its echoes once', async () => {
@@ -439,4 +461,22 @@ describe('one badge request', () => {
     expect(db.calls).toHaveLength(2);
     expect(result.current).toEqual({ chat: 0, bell: 1, loaded: true, me: 1 });
   });
+});
+
+it('keeps one recount in flight through a long stall and catches up once', async () => {
+  let release!: () => void;
+  db.pending = new Promise<void>((resolve) => {
+    release = resolve;
+  });
+  renderHook(useEveryBadge);
+  await wait(1);
+  for (let i = 0; i < 10; i++) {
+    badgesChanged();
+    await wait(5000);
+  }
+  expect(db.calls).toEqual(['my_badge_counts']);
+  db.pending = null;
+  release();
+  await wait(6000);
+  expect(db.calls).toEqual(['my_badge_counts', 'my_badge_counts']);
 });
