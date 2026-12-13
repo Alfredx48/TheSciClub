@@ -47,6 +47,13 @@ export interface LiveRowListener {
   subscribed: (reopenedFromHidden: boolean, joinedLive?: boolean) => void;
   /** Called on `{"k":"blocks"}` so active screens immediately refetch through RLS. */
   blocksChanged: () => void;
+  /**
+   * While the page was hidden, something came or may have come that a
+   * catch-up by timestamps cannot see: a `{"k":"blocks"}` frame, or the
+   * channel closed (BROADCAST_HIDDEN_CLOSE_MS), so frames went unheard. The
+   * return should read the screen again rather than only what changed.
+   */
+  missedWhileHidden?: () => void;
 }
 
 export type LiveTypingListener = (said: TypingSaid, memberId: string) => void;
@@ -154,8 +161,9 @@ function handleBlocks(): void {
   } finally {
     keepingChannelAcrossForget = false;
   }
-  if (!pageHidden()) {
-    for (const listener of [...rowListeners]) listener.blocksChanged();
+  for (const listener of [...rowListeners]) {
+    if (pageHidden()) listener.missedWhileHidden?.();
+    else listener.blocksChanged();
   }
 }
 
@@ -167,6 +175,7 @@ function onVisibilityChange(): void {
       hiddenTimer = null;
       if (!pageHidden()) return;
       tearDownChannel();
+      for (const listener of [...rowListeners]) listener.missedWhileHidden?.();
     }, BROADCAST_HIDDEN_CLOSE_MS);
   } else {
     clearHiddenTimer();

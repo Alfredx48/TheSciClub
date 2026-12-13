@@ -190,8 +190,7 @@ describe('back to a hidden conversation', () => {
     expect(result.current.messages).toHaveLength(26);
     expect(tally()).toEqual({
       chat_threads: 1,
-      // What changed, and a check of what is on screen.
-      chat_messages: 2,
+      chat_messages: 1,
       chat_viewing: 1,
       chat_message_reactions: 1,
       my_badge_counts: 1,
@@ -209,8 +208,7 @@ describe('back to a hidden conversation', () => {
     expect(tally()).toEqual({
       chat_threads: 1,
       chat_viewing: 1,
-      // What changed, and a check of what is on screen.
-      chat_messages: 2,
+      chat_messages: 1,
       chat_message_reactions: 1,
       my_badge_counts: 1,
     });
