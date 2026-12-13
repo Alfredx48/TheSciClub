@@ -108,6 +108,16 @@ Claude: found that the list only followed messages from other people, and asked 
     once the entry is written, `node admin/prompt-thread.mjs --check
     <the entry>` lists every prompt typed since its first that it lacks, and
     the ones just before it. Each is added or left out on purpose.
+  - **A hook checks it at commit (2026-12-13).** Sessions still wrote the
+    entry from memory and skipped `--check`, so entries kept the last
+    refinement ("Yes, match them") and lost the prompt that asked for the
+    change. `admin/entry-prompts-hook.mjs` runs before every `git commit` in
+    a Claude Code session (`.claude/settings.json`; a session that starts
+    outside the repository needs it in its own settings). The first time it
+    sees an entry as it is, it holds the commit and lists the prompts typed
+    just before the entry's first and those since that it lacks. Add the ones
+    that belong and commit again: the same entry is not held twice, so a
+    prompt left out on purpose costs one look.
 
 **The repository is public, and so are the prompts.** Before you write one
 down, take out, with a short note in square brackets in its place
