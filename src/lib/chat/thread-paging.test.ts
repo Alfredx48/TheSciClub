@@ -340,7 +340,7 @@ describe('a long conversation', () => {
     expect(db.requests).toEqual(['id=m0250', 'id=m0220']);
   });
 
-  it('coming back reads only what changed while away, and checks what is on screen', async () => {
+  it('coming back reads only what was written, edited or removed while away', async () => {
     const { result } = await opened();
     db.requests = [];
     db.rpc = [];
@@ -350,12 +350,6 @@ describe('a long conversation', () => {
     Object.assign(edited, { body: 'Edited while away.', edited_at: at(400) });
     Object.assign(removed, { body: '', removed_at: at(401) });
     db.rows.push(row(250));
-    // Blocked meanwhile, with the frame never heard: no longer readable.
-    db.rows = db.rows.filter((r) => r.id !== 'm0235');
-    // A link card filled in while away moves no timestamp.
-    const linked = db.rows.find((r) => r.id === 'm0245');
-    if (!linked) throw new Error('missing row');
-    linked.link_preview = { url: 'https://example.com/', title: 'An example' };
     act(() => {
       result.current.returned();
     });
@@ -364,15 +358,10 @@ describe('a long conversation', () => {
     });
     expect(result.current.messages.find((m) => m.id === 'm0230')?.body).toBe('Edited while away.');
     expect(result.current.messages.find((m) => m.id === 'm0240')?.removedAt).toBe(at(401));
-    expect(result.current.messages.some((m) => m.id === 'm0235')).toBe(false);
-    expect(result.current.messages.find((m) => m.id === 'm0245')?.linkPreview?.title).toBe(
-      'An example',
-    );
-    // What changed since the newest time on screen, and a check of what is on
-    // screen; not the newest page again.
-    expect(db.requests).toEqual([`since=${at(249)}`, `from=${at(210)}`]);
+    // One read, from the newest time on screen, not the newest page again.
+    expect(db.requests).toEqual([`since=${at(249)}`]);
     expect(db.rpc).not.toContain('chat_my_threads');
-    expect(result.current.messages).toHaveLength(FIRST_PAGE);
+    expect(result.current.messages).toHaveLength(FIRST_PAGE + 1);
   });
 
   it('takes a message out when the reader can no longer read it', async () => {

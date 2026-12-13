@@ -45,9 +45,11 @@ export interface RealtimeRowsOptions {
   onRow?: (row: Record<string, unknown>, event: 'INSERT' | 'UPDATE') => void;
   /**
    * Given, a return calls this instead of `onChange`: for a read that goes
-   * with the screen's own catch-up rather than beside it.
+   * with the screen's own catch-up rather than beside it. `missed` (per-member
+   * Broadcast only): while hidden a block frame came, or the channel closed
+   * and frames went unheard, so a read of only what changed may not do.
    */
-  onReturn?: () => void;
+  onReturn?: (how: { missed: boolean }) => void;
   /**
    * Given, the first subscribe calls this instead of `onChange` (2026-11-23).
    * The screen's own first read was a moment ago, so the catch-up only has to
@@ -124,9 +126,9 @@ export function useRealtimeRows({
     const fire = () => {
       if (!pageHidden()) latest.current();
     };
-    const fireReturn = () => {
+    const fireReturn = (missed = false) => {
       if (pageHidden()) return;
-      if (latestReturn.current) latestReturn.current();
+      if (latestReturn.current) latestReturn.current({ missed });
       else latest.current();
     };
 
@@ -138,6 +140,8 @@ export function useRealtimeRows({
         return onPageReturn(fireReturn);
       }
       let hadFirstSubscribe = false;
+      // A block, or a closed channel, while hidden: said to `onReturn`.
+      let missed = false;
       const stopWatch = watchLiveRows({
         table,
         filter,
@@ -159,10 +163,15 @@ export function useRealtimeRows({
           } else fire();
         },
         blocksChanged: fire,
+        missedWhileHidden: () => {
+          missed = true;
+        },
       });
       const stopReturn = onPageReturn(() => {
         reconnectBroadcastOnReturn();
-        fireReturn();
+        if (pageHidden()) return;
+        fireReturn(missed);
+        missed = false;
       });
       return () => {
         stopReturn();

@@ -145,7 +145,9 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   // Live: a changed row is applied as it came (a removal arrives as an
   // UPDATE). The first subscribe catches up on messages newer than the newest
   // shown, unless the channel was already live as the screen opened; a return
-  // reads what changed while away; a reconnect reads the newest page again.
+  // reads what changed while away, or the newest page again when something may
+  // have been missed (a block, which no timestamp shows); a reconnect reads
+  // the newest page again.
   useRealtimeRows({
     table: 'chat_messages',
     filter: threadId ? `thread_id=eq.${threadId}` : undefined,
@@ -153,7 +155,10 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     onFirstSubscribe: ({ joinedLive }) => {
       if (!joinedLive) (catchUp ?? reload)();
     },
-    onReturn: returned,
+    onReturn: ({ missed }) => {
+      if (missed) reload();
+      else returned();
+    },
     onRow: changed,
     enabled: Boolean(threadId),
   });
