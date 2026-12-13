@@ -249,11 +249,20 @@ self.addEventListener('push', (event) => {
 
 // Persist a click across worker suspension and activation, so a resumed app
 // can collect it even when Safari could not focus or message its old window.
+//
+// Kept for PENDING_FOR_MS even once a window has opened it (2026-12-13: on an
+// iPhone, a tap with the Home Screen app in the background opened Home). iOS
+// can wake the old page, which takes the click and answers, and then start the
+// app afresh at its start_url, /, which is Home. The new page asks, and the
+// click had already been forgotten. Now it is marked with the window that
+// opened it: that window is not sent it again, any other is.
 const NAVIGATION_CACHE = 'club:notification-navigation';
 const NAVIGATION_KEY = new URL('/__notification-navigation', self.location.origin).href;
 interface PendingNavigation {
   path: string;
   at: number;
+  /** The window that opened it, which is not sent it again. */
+  opened?: string;
 }
 
 async function rememberNavigation(waiting: PendingNavigation) {
@@ -267,7 +276,19 @@ async function readNavigation(): Promise<PendingNavigation | null> {
   if (!saved) return null;
   const waiting = (await saved.json()) as PendingNavigation;
   if (typeof waiting.path !== 'string' || !Number.isFinite(waiting.at)) return null;
-  return { path: safePath(waiting.path, self.location.origin), at: waiting.at };
+  return {
+    path: safePath(waiting.path, self.location.origin),
+    at: waiting.at,
+    ...(typeof waiting.opened === 'string' ? { opened: waiting.opened } : {}),
+  };
+}
+
+/** Marks the click opened by `client`, unless a later click has replaced it. */
+async function openedNavigation(waiting: PendingNavigation, client: Client) {
+  const saved = await readNavigation().catch(() => null);
+  if (saved?.path === waiting.path && saved.at === waiting.at) {
+    await rememberNavigation({ path: waiting.path, at: waiting.at, opened: client.id });
+  }
 }
 
 async function forgetNavigation(waiting: PendingNavigation) {
@@ -322,7 +343,7 @@ self.addEventListener('notificationclick', (event) => {
       // A focus rejection must not abort delivery to an already-open app.
       await target.focus().catch(() => undefined);
       if (await askToOpen(target, path)) {
-        await forgetNavigation(waiting);
+        await openedNavigation(waiting, target);
         return;
       }
       // An app too old to answer, or one still starting. Keep the click for
@@ -340,11 +361,12 @@ self.addEventListener('message', (event) => {
     (async () => {
       const waiting = await readNavigation().catch(() => null);
       if (!waiting) return;
-      if (Date.now() - waiting.at < PENDING_FOR_MS && (await askToOpen(client, waiting.path))) {
+      if (Date.now() - waiting.at >= PENDING_FOR_MS) {
         await forgetNavigation(waiting);
-      } else if (Date.now() - waiting.at >= PENDING_FOR_MS) {
-        await forgetNavigation(waiting);
+        return;
       }
+      if (waiting.opened !== undefined && waiting.opened === client.id) return;
+      if (await askToOpen(client, waiting.path)) await openedNavigation(waiting, client);
     })(),
   );
 });
