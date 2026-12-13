@@ -1,5 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type * as Attachments from '@/lib/chat/attachments';
 import {
   beforeFilter,
   dropMessage,
@@ -7,6 +8,7 @@ import {
   MESSAGE_PAGE,
   mergeEarlier,
   mergeNewest,
+  resetThreadDetailsForTest,
   upsertMessage,
   useThreadMessages,
 } from '@/lib/chat/threads';
@@ -21,7 +23,17 @@ const db = vi.hoisted(() => ({
   requests: [] as string[],
   fail: false,
   threadFound: true,
+  /** A database from before chat_thread_details. */
+  detailsMissing: false,
+  receiptFails: false,
+  insert: vi.fn<() => Promise<unknown>>(),
+  removeFiles: vi.fn(),
   rpc: [] as string[],
+}));
+
+vi.mock('@/lib/chat/attachments', async (original) => ({
+  ...(await original<typeof Attachments>()),
+  deleteAttachments: db.removeFiles,
 }));
 
 vi.mock('@/lib/account', () => ({ useAccount: () => ({ status: 'member', userId: 'me' }) }));
@@ -42,14 +54,20 @@ vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
     rpc: (name: string) => {
       db.rpc.push(name);
+      const one = [{ id: 't1', kind: 'group', member_count: 3 }];
+      const all = [{ id: 'other', kind: 'direct', member_count: 2 }, ...one];
       const data =
-        name === 'chat_my_threads' && db.threadFound
-          ? [{ id: 't1', kind: 'group', member_count: 3 }]
-          : null;
+        name === 'chat_thread_details' && db.threadFound
+          ? one
+          : name === 'chat_my_threads' && db.threadFound
+            ? all
+            : null;
       const result = () =>
-        db.fail
-          ? { data: null, error: { message: 'timeout', code: '57014' } }
-          : { data, error: null };
+        name === 'chat_thread_details' && db.detailsMissing
+          ? { data: null, error: { message: 'no function', code: 'PGRST202' } }
+          : db.fail || (db.receiptFails && name === 'chat_viewing')
+            ? { data: null, error: { message: 'timeout', code: '57014' } }
+            : { data, error: null };
       return {
         abortSignal: () => Promise.resolve(result()),
         then: (resolve: (value: unknown) => unknown) => Promise.resolve(resolve(result())),
@@ -76,6 +94,8 @@ vi.mock('@/lib/supabase', () => ({
         return { data: rows.slice(first, last + 1), error: null };
       };
       const query = {
+        insert: () => query,
+        single: db.insert,
         select: () => query,
         eq: (column: string, value: unknown) => {
           if (column === 'id') described.push(`id=${String(value)}`);
@@ -157,7 +177,9 @@ beforeEach(() => {
   db.requests = [];
   db.fail = false;
   db.threadFound = true;
+  db.detailsMissing = false;
   db.rpc = [];
+  resetThreadDetailsForTest();
 });
 
 describe('laying the newest page over what is loaded', () => {
@@ -234,6 +256,69 @@ const opened = async () => {
 };
 
 describe('a long conversation', () => {
+  it('releases a stuck send after 15 seconds and reconciles with a read only', async () => {
+    const { result, unmount } = await opened();
+    vi.useFakeTimers();
+    try {
+      db.insert.mockReset().mockReturnValueOnce(new Promise(() => undefined));
+      db.removeFiles.mockClear();
+      await act(async () => {
+        const sending = result.current.send('Hello', ['thread/photo']);
+        await vi.advanceTimersByTimeAsync(15_000);
+        expect(await sending).toContain('confirm delivery');
+      });
+      expect(result.current.messages.some((m) => m.pending)).toBe(false);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(5000);
+      });
+      expect(db.requests).toHaveLength(2);
+      expect(db.insert).toHaveBeenCalledTimes(1);
+      expect(db.removeFiles).not.toHaveBeenCalled();
+    } finally {
+      unmount();
+      vi.useRealTimers();
+    }
+  });
+
+  it.each([0, 408, 503, 'thrown', 403])(
+    'clears the pending bubble after %s and only deletes photos on refusal',
+    async (status) => {
+      db.insert.mockReset();
+      db.removeFiles.mockClear();
+      if (status === 'thrown') db.insert.mockRejectedValueOnce(new Error('Lost response'));
+      else
+        db.insert.mockResolvedValueOnce({
+          data: null,
+          status,
+          error: { message: 'failed', code: status === 403 ? '42501' : '' },
+        });
+      const { result } = await opened();
+      await act(async () => {
+        const problem = await result.current.send('Hello', ['thread/photo']);
+        expect(problem).toBeTruthy();
+        if (status !== 403) expect(problem).toContain('confirm delivery');
+      });
+      expect(result.current.messages.some((m) => m.pending)).toBe(false);
+      expect(db.insert).toHaveBeenCalledTimes(1);
+      expect(db.removeFiles).toHaveBeenCalledTimes(status === 403 ? 1 : 0);
+    },
+  );
+
+  it('treats an explicit database cancellation as a failed send without replaying it', async () => {
+    db.insert.mockReset().mockResolvedValueOnce({
+      data: null,
+      status: 500,
+      error: { code: '57014', message: 'canceling statement due to statement timeout' },
+    });
+    db.removeFiles.mockClear();
+    const { result } = await opened();
+    await act(async () => {
+      expect(await result.current.send('Hello', ['thread/photo'])).toContain('wasn’t sent');
+    });
+    expect(db.insert).toHaveBeenCalledTimes(1);
+    expect(db.removeFiles).toHaveBeenCalledTimes(1);
+  });
+
   it('opens with one read of the newest page', async () => {
     const { result } = await opened();
     expect(db.requests).toEqual(['']);
@@ -331,6 +416,63 @@ describe('a long conversation', () => {
     await waitFor(() => {
       expect(result.current.stale).toBeNull();
     });
+  });
+
+  it('allows the next refresh to save a failed read receipt', async () => {
+    db.receiptFails = true;
+    const { result } = await opened();
+    db.receiptFails = false;
+    const marks = () => db.rpc.filter((n) => n === 'chat_viewing').length;
+    expect(marks()).toBe(1);
+    act(() => {
+      result.current.reload();
+    });
+    await waitFor(() => {
+      expect(marks()).toBe(2);
+    });
+  });
+
+  it('reads its own row, and the whole list only where that function is missing', async () => {
+    const { result } = await opened();
+    expect(db.rpc.filter((n) => n !== 'chat_viewing')).toEqual(['chat_thread_details']);
+    expect(result.current.thread?.id).toBe('t1');
+    resetThreadDetailsForTest();
+    db.detailsMissing = true;
+    db.rpc = [];
+    const older = await opened();
+    expect(older.result.current.thread?.id).toBe('t1');
+    act(() => {
+      older.result.current.reload();
+    });
+    await waitFor(() => {
+      expect(db.rpc.filter((n) => n === 'chat_my_threads')).toHaveLength(2);
+    });
+    // Asked once; after PGRST202 it goes straight to the list.
+    expect(db.rpc.filter((n) => n === 'chat_thread_details')).toHaveLength(1);
+  });
+
+  it('re-reads once, later, when live fetches fail, not once per message', async () => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0);
+    const { result } = await opened();
+    db.requests = [];
+    db.fail = true;
+    act(() => {
+      for (const id of ['m0250', 'm0251', 'm0252', 'm0253']) result.current.changed({ id });
+    });
+    await waitFor(() => {
+      expect(db.requests).toHaveLength(4);
+    });
+    expect(db.requests.filter((r) => r === '')).toEqual([]);
+    db.fail = false;
+    db.rows.push(row(250), row(251), row(252), row(253));
+    await waitFor(
+      () => {
+        expect(result.current.messages.at(-1)?.id).toBe('m0253');
+      },
+      { timeout: 3000 },
+    );
+    expect(db.requests.filter((r) => r === '')).toEqual(['']);
+    random.mockRestore();
   });
 
   it('shows the error when the first read fails', async () => {

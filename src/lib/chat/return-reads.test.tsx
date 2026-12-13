@@ -46,7 +46,7 @@ vi.mock('@/lib/supabase', () => ({
       removeChannel: () => Promise.resolve('ok'),
       rpc: (name: string) => {
         const data =
-          name === 'chat_my_threads'
+          name === 'chat_thread_details'
             ? [{ id: 'thread', kind: 'direct' }]
             : name === 'chat_topic_for'
               ? [{ id: 'topic', room_id: 'room', author_id: 'other', view_count: 1 }]
@@ -187,7 +187,7 @@ describe('back to a hidden conversation', () => {
     });
     expect(result.current.messages).toHaveLength(26);
     expect(tally()).toEqual({
-      chat_my_threads: 1,
+      chat_thread_details: 1,
       chat_messages: 1,
       chat_viewing: 1,
       chat_message_reactions: 1,
@@ -205,7 +205,7 @@ describe('back to a hidden conversation', () => {
     await hiddenWhile(() => undefined);
     expect(tally()).toEqual({
       chat_viewing: 1,
-      chat_my_threads: 1,
+      chat_thread_details: 1,
       chat_messages: 1,
       chat_message_reactions: 1,
       my_badge_counts: 1,

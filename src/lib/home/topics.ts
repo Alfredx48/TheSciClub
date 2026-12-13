@@ -7,7 +7,7 @@ import { type ChatRoomRow, toRoom } from '@/lib/chat/rooms';
 import { POST_COLUMNS, type PostRow, toPost } from '@/lib/chat/topics';
 import type { ChatPost, ChatRoom } from '@/lib/chat/types';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
-import { HOME_TOPIC_LIMIT, readHomeFeed } from '@/lib/home/feed-read';
+import { type FeedRead, feedFailed, HOME_TOPIC_LIMIT, readHomeFeed } from '@/lib/home/feed-read';
 import { lastHomeFeed, saveHomeFeed } from '@/lib/home/last-seen';
 import {
   DEFAULT_HOME_VIEW,
@@ -18,6 +18,7 @@ import {
   type HomeView,
 } from '@/lib/home/types';
 import { useKeptRead } from '@/lib/kept-reads';
+import { backsOff, type FailureKind, failureKind, pacedMessage } from '@/lib/read-pacing';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -390,19 +391,19 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
   const userId = account?.userId ?? null;
   // Let in on what this device last saw: draw what was kept, read once the door has answered.
   const provisional = account?.provisional === true;
-  const [state, setState] = useState<HomeTopicsState>(
-    () =>
-      lastShown(userId, view) ?? {
-        topics: [],
-        posts: [],
-        loading: true,
-        error: null,
-        readAt: null,
-      },
-  );
+  /** Whose session the cards on screen were read or kept under. */
+  const heldFor = useRef<string | null>(null);
+  /** The choice whose cards this device kept from its last opening, drawn first. */
+  const keptChoice = useRef<string | null>(null);
+  const [state, setState] = useState<HomeTopicsState>(() => {
+    const last = lastShown(userId, view);
+    if (last) keptChoice.current = `home:${view.show}:${view.sort}`;
+    heldFor.current = userId;
+    return last ?? { topics: [], posts: [], loading: true, error: null, readAt: null };
+  });
   const kept = useKeptRead();
   const takeInitialHomeFeed = account?.takeInitialHomeFeed;
-  const startingFeed = useRef<Promise<unknown[] | null> | undefined>(undefined);
+  const startingFeed = useRef<Promise<FeedRead> | undefined>(undefined);
   const { show, sort } = view;
   /** The choice the state now holds. */
   const held = useRef<string | null>(null);
@@ -424,7 +425,16 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
     if (held.current !== null && held.current !== key) {
       setState((before) => (before.loading ? before : { ...before, loading: true }));
     }
-    const fail = (error: string) => {
+    const fail = (error: string, kind: FailureKind = 'other') => {
+      // A busy server or a lost connection leaves the cards already on screen
+      // for this choice (read by this screen, or kept by this device for this
+      // member, who the door has let in), with the error above them; a refusal
+      // or anything else clears them (lib/read-pacing.ts).
+      const same = held.current === key || keptChoice.current === key;
+      if (backsOff(kind) && same && heldFor.current === userId && userId !== null) {
+        setState((before) => ({ ...before, loading: false, error }));
+        return;
+      }
       setState({ topics: [], posts: [], loading: false, error, readAt: null });
     };
 
@@ -448,6 +458,8 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
         readAt: performance.now(),
       });
       held.current = key;
+      heldFor.current = userId;
+      keptChoice.current = null;
       landed();
     }
 
@@ -456,14 +468,21 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
         const supabase = getSupabase();
         if (!chosen) startingFeed.current ??= takeInitialHomeFeed?.();
         const initial = chosen ? undefined : startingFeed.current;
-        const prefetched = initial ? await initial : null;
+        let result = await (initial ?? readHomeFeed({ show, sort }, controller.signal));
         if (aborted()) return;
         if (initial) startingFeed.current = undefined;
-        const feed = (prefetched ?? (await readHomeFeed({ show, sort }, controller.signal))) as
-          | FeedRow[]
-          | null;
-        if (aborted()) return;
-        if (feed) {
+        // The account let its own start go (another sign-in event): read here,
+        // once, paced like any other read.
+        if (initial && feedFailed(result) && result.failed === 'aborted') {
+          result = await readHomeFeed({ show, sort }, controller.signal);
+          if (aborted()) return;
+        }
+        if (feedFailed(result)) {
+          fail(pacedMessage(result.failed, ATTEMPT), result.failed);
+          return;
+        }
+        if (result !== 'missing') {
+          const feed = result as FeedRow[];
           const { topics, rooms, numbers } = fromFeed(feed);
           land(feed, topics, rooms, numbers);
           // What the next opening draws at once (lib/home/last-seen.ts).
@@ -508,7 +527,7 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
                 .abortSignal(controller.signal))) as Result<TopicRow[]>;
         if (aborted()) return;
         if (topicRows.error) {
-          fail(describeError(topicRows.error, ATTEMPT));
+          fail(describeError(topicRows.error, ATTEMPT), failureKind(topicRows.error));
           return;
         }
         const rows = topicRows.data ?? [];
@@ -521,7 +540,7 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
         land(rows, topics);
       } catch (e) {
         if (aborted()) return;
-        fail(describeThrown(e, ATTEMPT));
+        fail(describeThrown(e, ATTEMPT), failureKind(e));
       }
     }
 

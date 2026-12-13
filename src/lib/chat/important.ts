@@ -96,10 +96,6 @@ export function useThreadImportant(
       });
   }, [threadId, isGroup]);
 
-  useEffect(() => {
-    reload();
-  }, [reload]);
-
   // The two tables are watched apart and say the same things together (both connect, both hear
   // a return), so what they ask for at once is read once.
   const soon = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -110,14 +106,6 @@ export function useThreadImportant(
       reload();
     }, RELOAD_TOGETHER_MS);
   }, [reload]);
-  useEffect(
-    () => () => {
-      if (soon.current) clearTimeout(soon.current);
-      soon.current = null;
-    },
-    [],
-  );
-
   const live = Boolean(threadId) && isGroup;
   const filter = threadId ? `thread_id=eq.${threadId}` : undefined;
   useRealtimeRows({
@@ -127,6 +115,22 @@ export function useThreadImportant(
     enabled: live,
   });
   useRealtimeRows({ table: 'chat_important_acks', filter, onChange: reloadSoon, enabled: live });
+
+  // Register both listeners before the initial snapshot. An already connected
+  // member channel calls back synchronously, so this read covers that signal.
+  // A later connection still schedules the catch-up across the gap.
+  useEffect(() => {
+    const cancel = () => {
+      if (soon.current) clearTimeout(soon.current);
+      soon.current = null;
+    };
+    cancel();
+    reload();
+    return () => {
+      cancel();
+      generation.current += 1;
+    };
+  }, [reload]);
 
   return { ...state, reload };
 }

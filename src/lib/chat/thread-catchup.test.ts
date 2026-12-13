@@ -4,7 +4,7 @@ import { afterFilter, useThreadMessages } from '@/lib/chat/threads';
 
 /**
  * First-subscribe catch-up for a conversation: reads only messages strictly
- * newer than the newest message already shown, skips re-reading chat_my_threads
+ * newer than the newest message already shown, skips re-reading chat_thread_details
  * when nothing arrived, and still shows a message sent in the gap between the
  * initial read and the live subscription opening.
  */
@@ -42,7 +42,8 @@ const msg = (id: string, createdAt: string, body: string): MessageFixture => ({
 });
 
 const db = vi.hoisted(() => ({
-  myThreadsCalls: 0,
+  detailsCalls: 0,
+  failReceipt: false,
   marked: [] as string[],
   orFilters: [] as (string | null)[],
   messages: [] as MessageFixture[],
@@ -55,8 +56,8 @@ vi.mock('@/lib/account', () => ({
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
     rpc: (name: string, args?: Record<string, unknown>) => {
-      if (name === 'chat_my_threads') {
-        db.myThreadsCalls += 1;
+      if (name === 'chat_thread_details') {
+        db.detailsCalls += 1;
         return {
           abortSignal: () =>
             Promise.resolve({
@@ -84,7 +85,7 @@ vi.mock('@/lib/supabase', () => ({
       }
       if (name === 'chat_viewing') {
         if (typeof args?.p_read_through === 'string') db.marked.push(args.p_read_through);
-        return Promise.resolve({ data: null, error: null });
+        return Promise.resolve({ data: null, error: db.failReceipt ? { code: '57014' } : null });
       }
       return { abortSignal: () => Promise.resolve({ data: null, error: null }) };
     },
@@ -126,23 +127,24 @@ vi.mock('@/lib/supabase', () => ({
 }));
 
 beforeEach(() => {
-  db.myThreadsCalls = 0;
+  db.detailsCalls = 0;
   db.marked = [];
+  db.failReceipt = false;
   db.orFilters = [];
   db.messages = [msg('m1', '2026-12-07T00:01:00Z', 'First')];
 });
 
 describe('conversation first-subscribe catchUp', () => {
-  it('shows a message sent in the gap without re-reading chat_my_threads', async () => {
+  it('shows a message sent in the gap without re-reading chat_thread_details', async () => {
     const { result, unmount } = renderHook(() => useThreadMessages('th-1'));
     await waitFor(() => {
       expect(result.current.loading).toBe(false);
     });
     expect(result.current.messages.map((m) => m.body)).toEqual(['First']);
-    expect(db.myThreadsCalls).toBe(1);
+    expect(db.detailsCalls).toBe(1);
 
     // Nothing arrived before first subscribe: catchUp queries only newer messages
-    // and skips chat_my_threads.
+    // and skips chat_thread_details.
     act(() => {
       result.current.catchUp?.();
     });
@@ -150,10 +152,10 @@ describe('conversation first-subscribe catchUp', () => {
       expect(db.orFilters).toHaveLength(2);
     });
     expect(db.orFilters[1]).toBe(afterFilter({ id: 'm1', createdAt: '2026-12-07T00:01:00Z' }));
-    expect(db.myThreadsCalls).toBe(1);
+    expect(db.detailsCalls).toBe(1);
 
     // A message arrives in the gap before subscribe completes: catchUp appends it
-    // and marks it read, still without re-reading chat_my_threads. The database
+    // and marks it read, still without re-reading chat_thread_details. The database
     // was told a moment ago (m1), so it hears of m2 with the next viewing
     // renewal, or as the conversation is left (2026-12-12).
     db.messages.push(msg('m2', '2026-12-07T00:01:05Z', 'Sent in the gap'));
@@ -163,9 +165,20 @@ describe('conversation first-subscribe catchUp', () => {
     await waitFor(() => {
       expect(result.current.messages.map((m) => m.body)).toEqual(['First', 'Sent in the gap']);
     });
-    expect(db.myThreadsCalls).toBe(1);
+    expect(db.detailsCalls).toBe(1);
     expect(db.marked).toEqual(['m1']);
     unmount();
     expect(db.marked).toEqual(['m1', 'm2']);
   });
+});
+
+it('carries an unconfirmed read through to exit without another message', async () => {
+  db.failReceipt = true;
+  const { unmount } = renderHook(() => useThreadMessages('th-1'));
+  await waitFor(() => {
+    expect(db.marked).toEqual(['m1']);
+  });
+  db.failReceipt = false;
+  unmount();
+  expect(db.marked).toEqual(['m1', 'm1']);
 });

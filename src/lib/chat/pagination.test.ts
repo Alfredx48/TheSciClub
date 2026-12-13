@@ -26,7 +26,7 @@ vi.mock('@/lib/supabase', () => ({
     rpc: (name: string, args: Record<string, unknown>) => {
       state.rpc(name, args);
       const data =
-        name === 'chat_my_threads'
+        name === 'chat_thread_details'
           ? [{ id: 'thread', kind: 'direct' }]
           : name === 'chat_topic_for'
             ? [state.topic]

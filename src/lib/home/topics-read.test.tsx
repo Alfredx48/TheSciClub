@@ -8,6 +8,7 @@ import { keptReadsStale } from '@/lib/kept-reads';
 
 const db = vi.hoisted(() => ({
   /** What `home_feed` answers; null is a database without it. */
+  feedCode: 'PGRST202',
   feed: null as unknown[] | null,
   rpcs: [] as string[],
   calls: [] as unknown[][],
@@ -22,7 +23,7 @@ vi.mock('@/lib/supabase', () => ({
         return Promise.resolve(
           name === 'home_feed' && db.feed
             ? { data: db.feed, error: null }
-            : { data: null, error: { code: 'PGRST202', message: 'no such function' } },
+            : { data: null, error: { code: db.feedCode, message: 'failed' } },
         );
       },
     }),
@@ -89,6 +90,7 @@ vi.mock('@/lib/supabase', () => ({
 }));
 
 beforeEach(() => {
+  db.feedCode = 'PGRST202';
   db.feed = null;
   db.rpcs = [];
   db.calls = [];
@@ -271,4 +273,15 @@ it('keeps its cards while it reads the same choice again', async () => {
     expect(reads()).toBe(2);
   });
   expect(seen).not.toContain(true);
+});
+
+it('does not repeat ranking through legacy endpoints after a timeout', async () => {
+  db.feedCode = '57014';
+  const { result } = renderHook(() => useHomeTopics());
+  await waitFor(() => {
+    expect(result.current.loading).toBe(false);
+  });
+  expect(result.current.error).toBeTruthy();
+  expect(db.rpcs).toEqual(['home_feed']);
+  expect(db.calls).toEqual([]);
 });

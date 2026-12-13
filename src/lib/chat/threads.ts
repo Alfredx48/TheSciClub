@@ -9,7 +9,8 @@ import { unreadChanged } from '@/lib/chat/unread';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { useKeptRead } from '@/lib/kept-reads';
 import { announceNotificationsChanged } from '@/lib/notifications';
-import { holdReturn } from '@/lib/page-return';
+import { holdReturn, pageHidden } from '@/lib/page-return';
+import { pacedDelay } from '@/lib/read-pacing';
 import { readPages } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
 
@@ -17,7 +18,7 @@ import { getSupabase } from '@/lib/supabase';
  * Direct conversations: the chat half of Chat.
  *
  * `chat_my_threads()` gives each row's other member, group size, last message and unread in one
- * call (not four queries a row); it is `security invoker`, so RLS scopes it. Messages are read and
+ * call (not four queries a row); the function checks membership and blocks. Messages are read and
  * written on `chat_messages` directly; only what touches another's row goes through a function
  * (create, mark read by the server's clock, remove). The database blanks a removed body, so the
  * words never arrive; no `chat_messages_visible` view, because realtime reads tables.
@@ -219,6 +220,7 @@ export interface MyThreadsState {
   loading: boolean;
   error: string | null;
   reload: () => void;
+  messageChanged: (id: string) => void;
 }
 
 /** Every conversation the viewer is in, newest activity first. */
@@ -231,7 +233,16 @@ export function useMyThreads(): MyThreadsState {
   const inFlight = useRef<AbortController | null>(null);
   const kept = useKeptRead();
 
+  const pending = useRef(new Set<string>());
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
+  const cancelChanges = useCallback(() => {
+    clearTimeout(timer.current);
+    timer.current = undefined;
+    pending.current.clear();
+  }, []);
+
   const load = useCallback(async () => {
+    cancelChanges();
     inFlight.current?.abort();
     const controller = new AbortController();
     inFlight.current = controller;
@@ -260,23 +271,132 @@ export function useMyThreads(): MyThreadsState {
       setThreads([]);
       setError(describeThrown(e, 'Could not load your conversations.'));
       setLoading(false);
+    } finally {
+      if (inFlight.current === controller) inFlight.current = null;
     }
-  }, [kept]);
+  }, [kept, cancelChanges]);
+
+  // A private broadcast contains IDs only. Reload one authorized preview
+  // for a burst in one conversation. Several conversations share one list
+  // read. Never cancel a slow list read just because more messages arrived.
+  const messageChanged = useCallback(
+    (id: string) => {
+      pending.current.add(id);
+      if (timer.current !== undefined) return;
+      const drain = async () => {
+        if (pageHidden()) {
+          cancelChanges();
+          return;
+        }
+        if (inFlight.current) {
+          timer.current = setTimeout(drain, 500);
+          return;
+        }
+        const ids = [...pending.current];
+        cancelChanges();
+        const threadId = ids[0];
+        if (ids.length !== 1 || !threadId || threadDetailsMissing) {
+          void load();
+          return;
+        }
+        const controller = new AbortController();
+        inFlight.current = controller;
+        try {
+          const result = await readThreadRow(threadId, controller.signal);
+          if (controller.signal.aborted) return;
+          if (result.error) throw new Error(result.error.message);
+          const row = result.data;
+          setThreads((previous) => {
+            const rest = previous.filter((t) => t.id !== threadId);
+            if (!row) return rest;
+            return [toThread(row), ...rest].sort(
+              (a, b) => Date.parse(b.lastMessageAt) - Date.parse(a.lastMessageAt),
+            );
+          });
+        } catch {
+          // A failed preview may have been removed. Stop showing its old body.
+          if (!controller.signal.aborted) {
+            setThreads((previous) => previous.filter((t) => t.id !== threadId));
+            setError('Could not update your conversations.');
+            cancelChanges();
+            timer.current = setTimeout(
+              () => {
+                cancelChanges();
+                if (!pageHidden()) void load();
+              },
+              2000 + Math.random() * 1000,
+            );
+          }
+        } finally {
+          if (inFlight.current === controller) inFlight.current = null;
+        }
+      };
+      timer.current = setTimeout(drain, 850 + Math.random() * 650);
+    },
+    [cancelChanges, load],
+  );
 
   useEffect(() => {
     // A kept tab shown again within the minute (lib/kept-reads.ts).
     if (!kept.fresh('threads')) void load();
     return () => {
+      cancelChanges();
       inFlight.current?.abort();
     };
-  }, [load, kept]);
+  }, [load, kept, cancelChanges]);
 
   const reload = useCallback(() => {
     void load();
   }, [load]);
 
-  return { threads, loading, error, reload };
+  return { threads, loading, error, reload, messageChanged };
 }
+
+/**
+ * Whether this database has `chat_thread_details(thread)`. Unknown until the
+ * first call; false once PostgREST says it has no such function (PGRST202),
+ * so an older database is asked for the whole list from then on, not twice.
+ */
+let threadDetailsMissing = false;
+
+/** For tests: forget what the last database said. */
+export function resetThreadDetailsForTest() {
+  threadDetailsMissing = false;
+}
+
+/**
+ * One conversation's list row, or null when the viewer is not in it. Read on
+ * its own (`chat_thread_details`, the same row as `chat_my_threads`, scoped by
+ * the same membership and visibility checks), not by reading every conversation to find one. Only a missing
+ * function falls back to the whole list; any other failure is the caller's.
+ */
+async function readThreadRow(
+  threadId: string,
+  signal: AbortSignal,
+): Promise<Result<ThreadRow | null>> {
+  if (!threadDetailsMissing) {
+    const { data, error } = (await getSupabase()
+      .rpc('chat_thread_details', { thread: threadId })
+      .abortSignal(signal)) as Result<ThreadRow[]>;
+    if (error?.code !== 'PGRST202') {
+      if (error) return { data: null, error };
+      return { data: (data ?? []).find((row) => row.id === threadId) ?? null, error: null };
+    }
+    threadDetailsMissing = true;
+  }
+  const { data, error } = (await getSupabase()
+    .rpc('chat_my_threads')
+    .abortSignal(signal)) as Result<ThreadRow[]>;
+  if (error) return { data: null, error };
+  return { data: (data ?? []).find((row) => row.id === threadId) ?? null, error: null };
+}
+
+/**
+ * How long to wait before re-reading after the `failures`th failure in a row:
+ * 2 s doubling to 30 s, each somewhere in its upper half, so the members of a
+ * group who all failed on the same message do not all come back together.
+ */
+export const recoveryDelay = pacedDelay;
 
 /** How many messages a conversation reads at a time, newest first. */
 export const MESSAGE_PAGE = 100;
@@ -410,7 +530,7 @@ export interface ThreadMessagesState {
   /** First-subscribe catch-up: read only messages newer than the newest shown. */
   catchUp?: () => void;
   /** A live change to one row: fetch just that message. */
-  changed: (row: Record<string, unknown>) => void;
+  changed: (row: Record<string, unknown> | string[]) => void;
   /**
    * Append a bubble, write it, and take it back out if it is refused. Words,
    * the paths of photographs already uploaded under this thread, and the
@@ -424,12 +544,15 @@ export interface ThreadMessagesState {
 }
 
 /**
- * One conversation: its `chat_my_threads` row and newest MESSAGE_PAGE messages, with Show earlier
+ * One conversation: its row (`chat_thread_details`, see readThreadRow) and newest MESSAGE_PAGE messages, with Show earlier
  * for the rest. A live change fetches one message; a reconnect or return re-reads the newest page
  * over what is loaded. Then it marks the thread read by the server's clock. A thread the viewer
  * is not in is `thread: null` with no error: an absence, not a refusal.
  */
-export function useThreadMessages(threadId: string | undefined): ThreadMessagesState {
+export function useThreadMessages(
+  threadId: string | undefined,
+  allowPeerReads = false,
+): ThreadMessagesState {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
 
@@ -451,6 +574,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
   const refreshing = useRef<Promise<void> | null>(null);
   const again = useRef(false);
   const marked = useRef<string | null>(null);
+
   const fetches = useRef(new Map<string, number>());
   // Only ever incremented, so two pending bubbles cannot collide on a key.
   const pendingCount = useRef(0);
@@ -466,6 +590,8 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
    * (src/lib/chat/typing.ts). In a busy conversation that is about two small
    * writes a minute for each phone, not one for every message by every member.
    */
+  const peerReads = useRef(allowPeerReads);
+  peerReads.current = allowPeerReads;
   const unwritten = useRef<string | null>(null);
   const readTold = useRef(false);
   const tell = useRef<((viewing: boolean) => void) | null>(null);
@@ -475,7 +601,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       if (!threadId || !through || document.visibilityState !== 'visible') return;
       if (marked.current === through.id) return;
       marked.current = through.id;
-      if (memberId) sayRead(threadId, memberId, through.createdAt);
+      if (memberId && peerReads.current) sayRead(threadId, memberId, through.createdAt);
       unwritten.current = through.id;
       if (!readTold.current) tell.current?.(true);
     },
@@ -483,16 +609,24 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
   );
 
   useEffect(() => {
-    if (!threadId) return;
+    if (!threadId || !memberId) return;
     let viewing = false;
     let next: ReturnType<typeof setTimeout> | undefined;
-    const shown = () => document.visibilityState === 'visible';
+    const visible = () => document.visibilityState === 'visible';
     // Silent on failure: unread is a convenience. The tab bar's dot is told.
     const say = (on: boolean) => {
       clearTimeout(next);
       next = undefined;
+      // Never suppress notifications while a conversation has failed to open.
+      if (on && !shown.current) {
+        next = setTimeout(() => {
+          if (visible()) say(true);
+        }, VIEWING_EVERY);
+        return;
+      }
       const through = unwritten.current;
-      unwritten.current = null;
+      // Keep the latest position until the database confirms it. The next
+      // heartbeat or exit can then carry it even if the network drops.
       if (through) readTold.current = true;
       viewing = on;
       const told = Promise.resolve(
@@ -501,16 +635,29 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
           p_viewing: on,
           p_read_through: through,
         }),
-      ).then(() => {
-        if (!through) return;
-        unreadChanged();
-        // Its notifications are seen now, so the icon drops by them.
-        announceNotificationsChanged();
-      });
+      )
+        .then(({ error }) => {
+          if (!through || tell.current !== say || unwritten.current !== through) return;
+          if (error) {
+            readTold.current = false;
+            marked.current = null;
+            return;
+          }
+          unwritten.current = null;
+          unreadChanged();
+          // Its notifications are seen now, so the icon drops by them.
+          announceNotificationsChanged();
+        })
+        .catch(() => {
+          if (through && tell.current === say && unwritten.current === through) {
+            readTold.current = false;
+            marked.current = null;
+          }
+        });
       // Renewed VIEWING_EVERY after the last word, while it stays in front.
       if (on) {
         next = setTimeout(() => {
-          if (shown()) say(true);
+          if (visible()) say(true);
         }, VIEWING_EVERY);
       }
       if (!through) return;
@@ -529,9 +676,9 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         say(true);
       }, VIEWING_GRACE);
     };
-    if (shown()) enter();
+    if (visible()) enter();
     const onVisibility = () => {
-      if (shown()) {
+      if (visible()) {
         if (!viewing) enter();
       } else if (viewing || unwritten.current) say(false);
     };
@@ -541,9 +688,10 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       document.removeEventListener('visibilitychange', onVisibility);
       if (tell.current === say) tell.current = null;
       if (viewing || unwritten.current) say(false);
+      unwritten.current = null;
       readTold.current = false;
     };
-  }, [threadId]);
+  }, [threadId, memberId]);
 
   const messagesQuery = useCallback(
     (signal: AbortSignal) =>
@@ -555,8 +703,20 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     [threadId],
   );
 
-  const readThread = useCallback(async (signal: AbortSignal) => {
-    return (await getSupabase().rpc('chat_my_threads').abortSignal(signal)) as Result<ThreadRow[]>;
+  const readThread = useCallback(
+    (signal: AbortSignal) => readThreadRow(threadId ?? '', signal),
+    [threadId],
+  );
+
+  // A failed single read or catch-up re-reads the newest page once, later,
+  // not at once: in a busy group under a struggling database each live
+  // message would otherwise send a whole page read back to it (2026-12-11).
+  const recovery = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const failures = useRef(0);
+  const recovered = useCallback(() => {
+    failures.current = 0;
+    if (recovery.current) clearTimeout(recovery.current);
+    recovery.current = null;
   }, []);
 
   const fetchNewest = useCallback(
@@ -576,14 +736,15 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
             .order('created_at', { ascending: false })
             .order('id', { ascending: false })
             .range(0, MESSAGE_PAGE),
-        ])) as [Result<ThreadRow[]>, Result<MessageRow[]>];
+        ])) as [Result<ThreadRow | null>, Result<MessageRow[]>];
         if (aborted()) return;
         const failure = threads.error ?? rows.error;
         if (failure) {
           failed(describeError(failure, 'Could not load the conversation.'));
           return;
         }
-        const found = (threads.data ?? []).find((row) => row.id === threadId) ?? null;
+        recovered();
+        const found = threads.data;
         const all = rows.data ?? [];
         const page = all.slice(0, MESSAGE_PAGE).reverse().map(toMessage);
         setThread(found ? toThread(found) : null);
@@ -598,7 +759,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         failed(describeThrown(e, 'Could not load the conversation.'));
       }
     },
-    [threadId, readThread, messagesQuery, markThrough],
+    [threadId, readThread, messagesQuery, markThrough, recovered],
   );
 
   // One at a time; a request meanwhile runs once more after it.
@@ -635,11 +796,15 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     life.current = controller;
     shown.current = false;
     marked.current = null;
+
     refreshing.current = null;
+    failures.current = 0;
     void refresh();
     // Shown again: the screen's realtime reads once (src/lib/chat/realtime.ts).
     return () => {
       controller.abort();
+      if (recovery.current) clearTimeout(recovery.current);
+      recovery.current = null;
     };
   }, [threadId, refresh]);
 
@@ -647,10 +812,57 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     void refresh();
   }, [refresh]);
 
+  // Once at a time, and later after each failure in a row; a success resets it.
+  // Reconnects and returns still read at once (reload): they cover a gap.
+  const recover = useCallback(() => {
+    if (recovery.current || !life.current || life.current.signal.aborted) return;
+    failures.current += 1;
+    recovery.current = setTimeout(() => {
+      recovery.current = null;
+      void refresh();
+    }, recoveryDelay(failures.current));
+  }, [refresh]);
+
+  // The header (a rename, a new picture): one read at a time, and once more
+  // if another notice came meanwhile, however many arrive together.
+  const headerReading = useRef(false);
+  const headerAgain = useRef(false);
+  const rereadHeader = useCallback(
+    (signal: AbortSignal) => {
+      if (headerReading.current) {
+        headerAgain.current = true;
+        return;
+      }
+      headerReading.current = true;
+      // Read through a function: it changes while the read is awaited.
+      const more = () => headerAgain.current && !signal.aborted;
+      void (async () => {
+        try {
+          do {
+            headerAgain.current = false;
+            const { data, error: failure } = await readThread(signal);
+            if (signal.aborted) return;
+            if (failure) {
+              recover();
+              return;
+            }
+            if (data) setThread(toThread(data));
+          } while (more());
+        } catch {
+          if (!signal.aborted) recover();
+        } finally {
+          headerReading.current = false;
+        }
+      })();
+    },
+    [readThread, recover],
+  );
+
   // First-subscribe catch-up: the initial read ran moments before the socket
   // subscribed, so ask only for messages strictly newer than the newest shown.
-  // Re-reads chat_my_threads only if a notice arrived, and falls back to full
-  // refresh if the initial read failed or a full page arrived in the gap.
+  // Re-reads the header only if a notice arrived, and falls back to a full
+  // refresh if a full page arrived in the gap; a failure (its own or the
+  // initial read's) re-reads later (recover), not at once.
   const catchUp = useCallback(() => {
     void (async () => {
       if (refreshing.current) await refreshing.current;
@@ -659,7 +871,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       const aborted = () => signal.aborted;
       if (aborted()) return;
       if (!shown.current) {
-        void refresh();
+        recover();
         return;
       }
       const newest = split(now.current.messages).confirmed.at(-1);
@@ -671,7 +883,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
           .range(0, MESSAGE_PAGE)) as Result<MessageRow[]>;
         if (aborted()) return;
         if (failure) {
-          void refresh();
+          recover();
           return;
         }
         const rows = data ?? [];
@@ -685,59 +897,73 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
           arrived.reduce((acc, message) => upsertMessage(acc, message), current),
         );
         markThrough(arrived.at(-1));
-        if (arrived.some((message) => message.notice !== null)) {
-          const threads = await readThread(signal);
-          if (aborted()) return;
-          const found = (threads.data ?? []).find((row) => row.id === threadId);
-          if (found) setThread(toThread(found));
-        }
+        if (arrived.some((message) => message.notice !== null)) rereadHeader(signal);
       } catch {
-        if (!aborted()) void refresh();
+        if (!aborted()) recover();
       }
     })();
-  }, [threadId, refresh, messagesQuery, markThrough, readThread]);
+  }, [threadId, refresh, recover, messagesQuery, markThrough, rereadHeader]);
 
   const changed = useCallback(
-    (row: Record<string, unknown>) => {
-      const id = row.id;
+    (row: Record<string, unknown> | string[]) => {
+      const id = Array.isArray(row) ? row[0] : row.id;
       const signal = life.current?.signal;
-      if (typeof id !== 'string' || !signal || !shown.current) {
+      if (typeof id !== 'string' || !signal) {
         void refresh();
         return;
       }
+      if (!shown.current) {
+        // Still opening: read once more after it, as the change may be newer.
+        // Opening failed: later, not once per message.
+        if (refreshing.current) void refresh();
+        else recover();
+        return;
+      }
       // The latest fetch of a message wins, whatever order they come back in.
-      const turn = (fetches.current.get(id) ?? 0) + 1;
-      fetches.current.set(id, turn);
+      const ids = Array.isArray(row) ? row : [id];
+      const turns = new Map<string, number>();
+      for (const key of ids) {
+        const turn = (fetches.current.get(key) ?? 0) + 1;
+        fetches.current.set(key, turn);
+        turns.set(key, turn);
+      }
       void (async () => {
         try {
-          const { data, error: failure } = (await messagesQuery(signal)
-            .eq('id', id)
-            .maybeSingle()) as Result<MessageRow>;
-          if (signal.aborted || fetches.current.get(id) !== turn) return;
-          if (failure) {
-            void refresh();
+          const query = messagesQuery(signal);
+          const result =
+            ids.length === 1
+              ? ((await query.eq('id', id).maybeSingle()) as Result<MessageRow>)
+              : ((await query.in('id', ids)) as Result<MessageRow[]>);
+          if (signal.aborted) return;
+          if (result.error) {
+            recover();
             return;
           }
-          if (!data) {
-            setLoaded((current) => dropMessage(current, id));
-            return;
-          }
-          const message = toMessage(data);
-          setLoaded((current) => upsertMessage(current, message));
+          const fresh = ids.filter((key) => fetches.current.get(key) === turns.get(key));
+          const rows =
+            result.data == null ? [] : Array.isArray(result.data) ? result.data : [result.data];
+          const byId = new Map(rows.map((row) => [row.id, toMessage(row)]));
+          const updates = fresh.map((key) => ({ key, message: byId.get(key) }));
+          setLoaded((current) =>
+            updates.reduce(
+              (acc, { key, message }) =>
+                message ? upsertMessage(acc, message) : dropMessage(acc, key),
+              current,
+            ),
+          );
+          const arrived = updates
+            .flatMap(({ message }) => (message ? [message] : []))
+            .sort(messageOrder);
+          const last = arrived.at(-1);
           const newest = split(now.current.messages).confirmed.at(-1);
-          if (!newest || messageOrder(message, newest) >= 0) markThrough(message);
-          // A rename or a new picture changes the header.
-          if (message.notice) {
-            const threads = await readThread(signal);
-            const found = (threads.data ?? []).find((r) => r.id === threadId);
-            if (found && fetches.current.get(id) === turn) setThread(toThread(found));
-          }
+          if (last && (!newest || messageOrder(last, newest) >= 0)) markThrough(last);
+          if (arrived.some((message) => message.notice)) rereadHeader(signal);
         } catch {
-          if (!signal.aborted) void refresh();
+          if (!signal.aborted) recover();
         }
       })();
     },
-    [threadId, refresh, messagesQuery, readThread, markThrough],
+    [refresh, recover, messagesQuery, rereadHeader, markThrough],
   );
 
   /** Everything from `from` (inclusive, by time) up to the oldest loaded. */
@@ -821,8 +1047,10 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       attachments: string[] = [],
       replyTo: string | null = null,
     ): Promise<string | null> => {
-      if (!threadId) return 'This conversation is gone.';
-      if (!memberId) return 'You are signed out.';
+      if (!threadId || !memberId) {
+        if (attachments.length) void deleteAttachments(attachments);
+        return !threadId ? 'This conversation is gone.' : 'You are signed out.';
+      }
 
       pendingCount.current += 1;
       const pendingId = `pending:${pendingCount.current}`;
@@ -851,10 +1079,30 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         ],
       }));
 
-      const result = await sendMessage(threadId, memberId, body, attachments, replyTo);
+      // Bound the wait even if the SDK is waiting for a session before fetch.
+      // This starts after uploads. Aborting cannot prove the insert rolled back.
+      const controller = new AbortController();
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const deadline = new Promise<ReturnType<typeof unconfirmedSend>>((resolve) => {
+        timer = setTimeout(() => {
+          resolve(unconfirmedSend());
+          controller.abort();
+        }, 15_000);
+      });
+      const result = await Promise.race([
+        sendMessage(threadId, memberId, body, attachments, replyTo, null, controller.signal).catch(
+          unconfirmedSend,
+        ),
+        deadline,
+      ]);
+      clearTimeout(timer);
       if (!result.ok) {
         // The undo: a bubble must never stay on screen having never been saved.
         setLoaded((current) => dropMessage(current, pendingId));
+        // The insert may have committed before its response was lost. Keep
+        // uploaded photos and reconcile via a read, never a second write.
+        if ('unconfirmed' in result) recover();
+        else if (attachments.length) void deleteAttachments(attachments);
         return result.error;
       }
       const saved = result.value;
@@ -867,7 +1115,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       );
       return null;
     },
-    [threadId, memberId],
+    [threadId, memberId, recover],
   );
 
   const edit = useCallback(async (messageId: string, body: string): Promise<string | null> => {
@@ -958,6 +1206,14 @@ const MESSAGE_REFUSALS = {
   },
 };
 
+function unconfirmedSend() {
+  return {
+    ok: false,
+    unconfirmed: true,
+    error: 'We couldn’t confirm delivery. Check the conversation before sending again.',
+  } as const;
+}
+
 /** Say something. The insert policy is what decides; this only asks. */
 export async function sendMessage(
   threadId: string,
@@ -968,8 +1224,10 @@ export async function sendMessage(
   replyTo: string | null = null,
   /** A post from a room to share, drawn as a card (shared-posts.ts). */
   sharedPostId: string | null = null,
+  signal?: AbortSignal,
 ): Promise<ChatWriteResult<ChatMessage>> {
-  const { data, error } = (await getSupabase()
+  // One promise for both: a query builder sends again each time it is awaited.
+  const insert = getSupabase()
     .from('chat_messages')
     // Only the columns insert is granted on (20260918070000); any other fails with
     // `permission denied`. reply_to only when set, for databases without the column.
@@ -981,10 +1239,22 @@ export async function sendMessage(
       ...(replyTo ? { reply_to: replyTo } : {}),
       ...(sharedPostId ? { shared_post_id: sharedPostId } : {}),
     })
-    .select(MESSAGE_COLUMNS)
-    .single()) as Result<MessageRow>;
+    .select(MESSAGE_COLUMNS);
+  if (signal) insert.abortSignal(signal);
+  const request = Promise.resolve(insert.single());
+  holdBadgesFor(request, 'send');
+  const { data, error, status } = (await request) as Result<MessageRow> & { status?: number };
+  // A PostgreSQL cancellation rolls the transaction back. An HTTP timeout
+  // alone cannot tell us whether the message was committed.
+  if (error?.code === '57014')
+    return {
+      ok: false,
+      error: 'The server timed out. Your message wasn’t sent. Please try again.',
+    };
+  if (status === 0 || status === 408 || (status !== undefined && status >= 500))
+    return unconfirmedSend();
   if (error) return { ok: false, error: describeError(error, MESSAGE_REFUSALS) };
-  if (!data) return { ok: false, error: 'The message was not sent.' };
+  if (!data) return unconfirmedSend();
   return { ok: true, value: toMessage(data) };
 }
 

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { BackLink } from '@/components/back-link';
 import { CardsShown } from '@/components/cards-shown';
@@ -17,6 +17,7 @@ import { ROOM_SORTS, type RoomCategory, type RoomSort } from '@/lib/chat/types';
 import { useMinute } from '@/lib/chat/use-minute';
 import { useOrganizations } from '@/lib/organizations';
 import { useCoalesced } from '@/lib/use-coalesced';
+import { useDeferredRefresh } from '@/lib/use-deferred-refresh';
 import { ChatBreadcrumb } from '@/routes/chat/breadcrumb';
 import { ListingGrid } from '@/routes/chat/listing-grid';
 import { MuteButton } from '@/routes/chat/mute-button';
@@ -112,6 +113,17 @@ export default function RoomPage() {
   // the chat_posts trigger moves last_post_at and reply_count on the topic row.
   // One subscription rather than a second on chat_posts, which cannot be
   // filtered by room anyway. At most once per 1.5 s, the last change kept.
+  const statsDirty = useDeferredRefresh(reloadStats, 30000, 25000);
+  useEffect(() => {
+    if (roomId) statsDirty.cancel();
+    return statsDirty.cancel;
+  }, [roomId, statsDirty]);
+  const topicChanged = useCoalesced(() => {
+    reload();
+    statsDirty();
+    likes.reload();
+    reloadOpeners();
+  });
   const reloadRest = useCoalesced(() => {
     reloadStats();
     likes.reload();
@@ -126,7 +138,11 @@ export default function RoomPage() {
   useRealtimeRows({
     table: 'chat_topics',
     filter: roomId ? `room_id=eq.${roomId}` : undefined,
-    onChange: reloadAll,
+    onChange: () => {
+      statsDirty.cancel();
+      reloadAll();
+    },
+    onRow: topicChanged,
     // A topic or reply in the moment before the connection opened: check the
     // topic list alone, and re-read stats, opening posts and likes only if it moved.
     onFirstSubscribe: () => {

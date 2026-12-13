@@ -160,6 +160,23 @@ describe('live receipt reads', () => {
     expect(db.reads).toBe(before);
   });
 
+  it('combines a burst of ID-only group receipts into one roster read', async () => {
+    const { result } = renderHook(() => useThreadReadReceipts('thread'));
+    await waitFor(() => {
+      expect(result.current?.has('other')).toBe(true);
+    });
+    const before = db.reads;
+    act(() => {
+      for (const member of ['a', 'b', 'c', 'd']) {
+        db.onRow?.({ thread_id: 'thread', member_id: member });
+      }
+    });
+    expect(db.reads).toBe(before);
+    await waitFor(() => {
+      expect(db.reads).toBe(before + 1);
+    });
+  });
+
   it('applies a read said phone to phone, only for the roster, never backwards', async () => {
     const { result } = renderHook(() => useThreadReadReceipts('thread'));
     await waitFor(() => {

@@ -17,12 +17,7 @@ import { FormerMemberAvatar, GroupAvatar, MemberAvatar } from '@/components/memb
 import { motionReduced } from '@/lib/accessibility';
 import { useAccount } from '@/lib/account';
 import { useMyBlocks } from '@/lib/blocks';
-import {
-  attachmentFolder,
-  deleteAttachments,
-  uploadAttachments,
-  useAttachmentUrls,
-} from '@/lib/chat/attachments';
+import { attachmentFolder, uploadAttachments, useAttachmentUrls } from '@/lib/chat/attachments';
 import { authorName } from '@/lib/chat/author-name';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { memberDraftKey } from '@/lib/chat/drafts';
@@ -88,6 +83,14 @@ export default function ThreadPage() {
 
 function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   const account = useAccount();
+  const reads = useThreadReadReceipts(threadId);
+  const blocks = useMyBlocks();
+  const [blockedHere, setBlockedHere] = useState<ReadonlySet<string>>(new Set());
+  const memberIds = useMemo(() => (reads ? [...reads.keys()] : []), [reads]);
+  const blockedSomebodyHere = memberIds.some((id) => blocks.ids.has(id) || blockedHere.has(id));
+  // Private broadcasts reach every subscriber. Use the server's filtered
+  // path until block and roster checks have both finished successfully.
+  const peerSignals = !!reads && !blocks.loading && !blocks.error && !blockedSomebodyHere;
   const {
     thread,
     messages,
@@ -105,14 +108,13 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     send,
     edit,
     remove,
-  } = useThreadMessages(threadId);
+  } = useThreadMessages(threadId, peerSignals);
   const reactions = useReactions(
     'message',
     messages.filter((m) => !m.pending && !m.notice && m.removedAt === null).map((m) => m.id),
     account.userId,
     { within: threadId },
   );
-  const reads = useThreadReadReceipts(threadId);
   // Important messages (20261113140000): the gold ones, the banner, who acknowledged.
   const important = useThreadImportant(threadId, thread?.kind === 'group');
   const importantById = new Map(important.items.map((item) => [item.messageId, item]));
@@ -135,15 +137,42 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   );
   const shared = useSharedPosts(sharedMessageIds);
 
-  // Live: a changed row fetches just that message (a removal arrives as an
-  // UPDATE); first subscribe catches up only on messages newer than the newest
-  // shown; reconnects and page returns read the newest page again.
+  // A burst in a group needs one authorized read and one receipt. The
+  // channel carries only IDs. Keep URLs bounded even on very busy threads.
+  const changedRef = useRef(changed);
+  changedRef.current = changed;
+  const incoming = useMemo(() => {
+    const ids = new Set<string>();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const clear = () => {
+      clearTimeout(timer);
+      timer = undefined;
+      ids.clear();
+    };
+    const flush = () => {
+      const [id, ...more] = ids;
+      clear();
+      if (id && document.visibilityState !== 'hidden')
+        changedRef.current(more.length ? [id, ...more] : { id });
+    };
+    const enqueue = (row: Record<string, unknown>) => {
+      if (typeof row.id !== 'string' || !threadId) {
+        changedRef.current(row);
+        return;
+      }
+      ids.add(row.id);
+      if (ids.size >= 50) flush();
+      else timer ??= setTimeout(flush, 75);
+    };
+    return { enqueue, clear };
+  }, [threadId]);
+  useLayoutEffect(() => incoming.clear, [incoming]);
   useRealtimeRows({
     table: 'chat_messages',
     filter: threadId ? `thread_id=eq.${threadId}` : undefined,
     onChange: reload,
     onFirstSubscribe: catchUp ?? reload,
-    onRow: changed,
+    onRow: incoming.enqueue,
     enabled: Boolean(threadId),
   });
 
@@ -161,9 +190,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   const [reportingId, setReportingId] = useState<string | null>(null);
   // Block from a message's •••: hidden here at once, and by the database on
   // the next read. Focus then goes to the heading, as the bubble is gone.
-  const blocks = useMyBlocks();
   const navigate = useNavigate();
-  const [blockedHere, setBlockedHere] = useState<ReadonlySet<string>>(new Set());
   const [blocking, setBlocking] = useState<{ id: string; name: string } | null>(null);
   const [blockedCount, setBlockedCount] = useState(0);
   const heading = useRef<HTMLHeadingElement | null>(null);
@@ -197,18 +224,16 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
 
   // Who an "@" can suggest here and whose typing shows: derived from the
   // read-receipts roster of chat_thread_members so the table is read once.
-  const memberIds = useMemo(() => (reads ? [...reads.keys()] : []), [reads]);
   const mentionScope = useMemo(() => ({ among: memberIds }), [memberIds]);
 
   // Who else is writing now (lib/chat/typing.ts). Nobody to write to in a pair
   // whose other half has left. Only the roster, and nobody this member blocked:
   // their messages are hidden here too. Having blocked somebody here, this
   // member's own typing goes through the database, which keeps it from them.
-  const blockedSomebodyHere = memberIds.some((id) => blocks.ids.has(id) || blockedHere.has(id));
   const typing = useTyping(
     thread?.kind === 'direct' && thread.otherMemberId === null ? undefined : threadId,
     account.userId,
-    blockedSomebodyHere,
+    !peerSignals,
   );
   const typers = typing.typing.filter(
     (id) => memberIds.includes(id) && !blocks.ids.has(id) && !blockedHere.has(id),
@@ -951,8 +976,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
           }
           onSend={async (body, files, replyTo) => {
             // Files first, under this thread's folder, which is what the read
-            // policy checks; then the row that names them. A refused row takes
-            // its files back out — see attachments.ts.
+            // policy checks. The send hook handles confirmed refusals.
             let paths: string[] = [];
             if (files.length > 0) {
               const up = await uploadAttachments(files, attachmentFolder('thread', thread.id));
@@ -960,10 +984,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
               paths = up.value;
             }
             const problem = await send(body, paths, replyTo ?? null);
-            if (problem) {
-              void deleteAttachments(paths);
-              return problem;
-            }
+            if (problem) return problem;
             setReplyingTo(null);
             return null;
           }}

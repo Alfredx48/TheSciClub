@@ -23,6 +23,7 @@ interface FakeChannel {
 
 const bus = vi.hoisted(() => ({
   channels: [] as FakeChannel[],
+  pending: null as Promise<unknown> | null,
   rpcs: [] as { name: string; args: Record<string, unknown> }[],
 }));
 
@@ -34,6 +35,7 @@ vi.mock('@/lib/supabase', () => ({
     realtime: { setAuth: () => Promise.resolve() },
     rpc(name: string, args: Record<string, unknown>) {
       bus.rpcs.push({ name, args });
+      if (bus.pending) return bus.pending;
       return Promise.resolve({ data: null, error: null });
     },
     channel(topic: string, params: { config: unknown }): FakeChannel {
@@ -66,6 +68,7 @@ beforeEach(() => {
   vi.useFakeTimers();
   bus.channels = [];
   bus.rpcs = [];
+  bus.pending = null;
   resetLiveBroadcastForTest();
 });
 afterEach(() => {
@@ -134,6 +137,39 @@ describe('useTyping', () => {
       result.current.typed(false);
     });
     expect(channel.sent.slice(-2).map((s) => s.event)).toEqual(['typing', 'stopped']);
+  });
+
+  it('keeps typing pulses from piling up and drops stale retries during an outage', async () => {
+    const { result } = renderHook(() => useTyping('filtered', 'me', true));
+    let finish: () => void = () => undefined;
+    bus.pending = new Promise((resolve) => {
+      finish = () => {
+        resolve({ error: { code: '57014' } });
+      };
+    });
+    act(() => {
+      result.current.typed(true);
+      vi.advanceTimersByTime(SAY_EVERY);
+      result.current.typed(true);
+    });
+    expect(bus.rpcs).toHaveLength(1);
+    await act(async () => {
+      finish();
+      await vi.advanceTimersByTimeAsync(SAY_EVERY);
+    });
+    bus.pending = null;
+    act(() => {
+      result.current.typed(true);
+    });
+    expect(bus.rpcs).toHaveLength(1);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(FORGET_AFTER);
+    });
+    expect(bus.rpcs.filter((call) => call.args.p_said === 'typing')).toHaveLength(1);
+    act(() => {
+      result.current.typed(true);
+    });
+    expect(bus.rpcs.filter((call) => call.args.p_said === 'typing')).toHaveLength(2);
   });
 
   it('says typing phone to phone by default, still hears the member channel, and goes through the database only for a blocker', async () => {

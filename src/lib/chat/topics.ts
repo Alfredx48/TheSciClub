@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
+import { holdBadgesFor } from '@/lib/badges';
 import { MAX_ATTACHMENTS, useForgetTakenOff } from '@/lib/chat/attachments';
 import { toLinkPreview } from '@/lib/chat/link-preview';
 import { liveByBroadcast } from '@/lib/chat/live-broadcast';
@@ -752,22 +753,26 @@ export async function createTopic(
   anonymous = false,
   organizationAuthorId?: string,
 ): Promise<ChatWriteResult<string>> {
-  const { data, error } = (await getSupabase().rpc(
-    organizationAuthorId
-      ? 'chat_create_topic_as_organization'
-      : anonymous
-        ? 'chat_create_topic_anonymously'
-        : 'chat_create_topic',
-    {
-      room: roomId,
-      title,
-      body,
-      attachments,
-      ...(organizationAuthorId ? { organization: organizationAuthorId } : {}),
-      // Only when true, so an ordinary topic is the same call it always was.
-      ...(question ? { question: true } : {}),
-    },
-  )) as Result<string>;
+  const request = Promise.resolve(
+    getSupabase().rpc(
+      organizationAuthorId
+        ? 'chat_create_topic_as_organization'
+        : anonymous
+          ? 'chat_create_topic_anonymously'
+          : 'chat_create_topic',
+      {
+        room: roomId,
+        title,
+        body,
+        attachments,
+        ...(organizationAuthorId ? { organization: organizationAuthorId } : {}),
+        // Only when true, so an ordinary topic is the same call it always was.
+        ...(question ? { question: true } : {}),
+      },
+    ),
+  );
+  holdBadgesFor(request, 'send');
+  const { data, error } = (await request) as Result<string>;
   if (error) {
     return {
       ok: false,
@@ -817,21 +822,25 @@ export async function sendPost(
    */
   anonymous = false,
 ): Promise<ChatWriteResult<ChatPost>> {
-  const { data, error } = (await getSupabase()
-    .from('chat_posts')
-    // reply_to is named only when there is one, so a plain post still lands
-    // on a database that predates the column. The trigger behind it refuses
-    // a parent in another topic, a removed one, or a reply, in a sentence.
-    .insert({
-      topic_id: topicId,
-      author_id: anonymous ? null : authorId,
-      body,
-      attachments,
-      ...(replyTo ? { reply_to: replyTo } : {}),
-      ...(anonymous ? { anonymous: true } : {}),
-    })
-    .select(POST_COLUMNS)
-    .single()) as Result<PostRow>;
+  const request = Promise.resolve(
+    getSupabase()
+      .from('chat_posts')
+      // reply_to is named only when there is one, so a plain post still lands
+      // on a database that predates the column. The trigger behind it refuses
+      // a parent in another topic, a removed one, or a reply, in a sentence.
+      .insert({
+        topic_id: topicId,
+        author_id: anonymous ? null : authorId,
+        body,
+        attachments,
+        ...(replyTo ? { reply_to: replyTo } : {}),
+        ...(anonymous ? { anonymous: true } : {}),
+      })
+      .select(POST_COLUMNS)
+      .single(),
+  );
+  holdBadgesFor(request, 'send');
+  const { data, error } = (await request) as Result<PostRow>;
   if (error) return { ok: false, error: describeError(error, POST_REFUSALS) };
   if (!data) return { ok: false, error: 'Your reply was not posted.' };
   if (!anonymous) earnedWheelies(WHEELIE_POINTS.reply, 'for replying');

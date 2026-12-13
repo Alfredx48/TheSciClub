@@ -21,6 +21,7 @@ import {
 import { onPageReturn } from '@/lib/page-return';
 import { matchesSearch } from '@/lib/search';
 import { useCoalesced } from '@/lib/use-coalesced';
+import { useDeferredRefresh } from '@/lib/use-deferred-refresh';
 import { matchesChatSearch, splitShown } from '@/routes/chat/conversation-filters';
 import { MessageResults } from '@/routes/chat/message-results';
 import { RoomCard, RoomCategoryLabel } from '@/routes/chat/room-card';
@@ -92,6 +93,7 @@ export default function ChatPage() {
     loading: threadsLoading,
     error: threadsError,
     reload: reloadThreads,
+    messageChanged,
   } = useMyThreads();
 
   // Messages in this member's own conversations, one subscription for all of
@@ -107,6 +109,10 @@ export default function ChatPage() {
     table: 'chat_messages',
     filter: messagesFilter ?? undefined,
     onChange: reloadThreadsSoon,
+    onRow: (row) => {
+      if (typeof row.thread_id === 'string') messageChanged(row.thread_id);
+      else reloadThreadsSoon();
+    },
     enabled: messagesFilter !== null,
   });
   // A conversation this member is added to is outside the chat_messages filter
@@ -128,18 +134,20 @@ export default function ChatPage() {
     };
   }, [readerId, messagesFilter, reloadThreadsSoon]);
   const showRooms = segment === 'all' || segment === 'rooms';
-  // Every topic in a room they can read, unfiltered: rooms are the club's, so
-  // a narrowing would leave out next to nothing. Subscribed only while rooms
-  // and their stats are on screen (All or Rooms); hidden segments don't hold
-  // these channels open.
-  // Every reply in every room changes a topic: recount at most once per 1.5 s.
+  // Broadcast mode already refreshes on return only. In the Postgres
+  // Changes fallback collapse topic activity into a staggered refresh.
   const reloadStatsSoon = useCoalesced(reloadStats);
-  // Counts, not messages: the first subscribe reads nothing, as the screen has
-  // just read them (2026-11-23: rooms and counts were read twice on opening).
-  // A change or a return reads them again.
+  const statsDirty = useDeferredRefresh(reloadStatsSoon, 30000, 25000);
+  useEffect(() => {
+    if (!showRooms) statsDirty.cancel();
+  }, [showRooms, statsDirty]);
   useRealtimeRows({
     table: 'chat_topics',
-    onChange: reloadStatsSoon,
+    onRow: statsDirty,
+    onChange: () => {
+      statsDirty.cancel();
+      reloadStatsSoon();
+    },
     onFirstSubscribe: nothing,
     enabled: showRooms,
   });

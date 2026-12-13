@@ -40,6 +40,14 @@ describe('the reads index.html starts', () => {
     expect(takeEarlyStart('u1')).toBeUndefined();
   });
 
+  it.each([429, 500, 503, 504])('does not replay a busy Home request (%i)', async (status) => {
+    start('u1');
+    // index.html rejects with the numeric response status.
+    // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
+    if (window.__clubEarly) window.__clubEarly.feed = Promise.reject(status);
+    expect(await takeEarlyStart('u1')?.feed).toEqual({ failed: 'busy' });
+  });
+
   it('are not taken once the page has been open a while', () => {
     start('u1', Date.now() - 60_000);
     expect(takeEarlyStart('u1')).toBeUndefined();

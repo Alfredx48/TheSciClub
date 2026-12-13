@@ -1,5 +1,5 @@
 import { REALTIME_SUBSCRIBE_STATES, type RealtimeChannel } from '@supabase/supabase-js';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { liveByBroadcast, watchLiveTyping } from '@/lib/chat/live-broadcast';
 import { pageHidden } from '@/lib/page-return';
 import { getSupabase } from '@/lib/supabase';
@@ -148,19 +148,38 @@ function send(line: Line | null | undefined, event: string, payload: Record<stri
   void line.channel.send({ type: 'broadcast', event, payload }).catch(() => undefined);
 }
 
+// A typing pulse is obsolete by the next pulse. Never queue or replay one.
+// A stop can still clear an indicator promptly, even during a slow pulse.
+function typingSender(thread: string | undefined, me: string | null) {
+  let busyUntil = 0;
+  const pending = new Set<Said>();
+  return (said: Said) => {
+    if (!thread || !me) return;
+    if (pending.has(said) || Date.now() < busyUntil) return;
+    pending.add(said);
+    const failed = () => {
+      busyUntil = Date.now() + FORGET_AFTER;
+    };
+    void Promise.resolve(getSupabase().rpc('chat_send_typing', { p_thread: thread, p_said: said }))
+      .then(({ error }) => {
+        if (error) failed();
+      }, failed)
+      .finally(() => {
+        pending.delete(said);
+      });
+  };
+}
+
 function say(
   line: Line | null,
-  threadId: string | undefined,
   said: Said,
   memberId: string,
   throughDatabase: boolean,
+  filtered: ReturnType<typeof typingSender>,
 ) {
-  // Only the blocker's typing, and only where the database sends it on.
-  if (throughDatabase && liveByBroadcast()) {
-    if (!threadId) return;
-    void Promise.resolve(
-      getSupabase().rpc('chat_send_typing', { p_thread: threadId, p_said: said }),
-    ).catch(() => undefined);
+  // Never fall back to a group broadcast when visibility is uncertain.
+  if (throughDatabase) {
+    if (liveByBroadcast()) filtered(said);
     return;
   }
   send(line, said, { member: memberId });
@@ -207,6 +226,7 @@ export function useTyping(
   const saying = useRef(false);
   const lastSaid = useRef(0);
   const quiet = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const filtered = useMemo(() => typingSender(threadId, me), [threadId, me]);
   const viaDatabase = useRef(throughDatabase);
   viaDatabase.current = throughDatabase;
 
@@ -215,8 +235,8 @@ export function useTyping(
     quiet.current = null;
     if (!saying.current) return;
     saying.current = false;
-    if (me) say(line.current, threadId, 'stopped', me, viaDatabase.current);
-  }, [me, threadId]);
+    if (me) say(line.current, 'stopped', me, viaDatabase.current, filtered);
+  }, [me, filtered]);
 
   useEffect(() => {
     if (!threadId || !me) return;
@@ -276,14 +296,14 @@ export function useTyping(
       }
       const now = Date.now();
       if (!saying.current || now - lastSaid.current >= SAY_EVERY) {
-        say(line.current, threadId, 'typing', me, viaDatabase.current);
+        say(line.current, 'typing', me, viaDatabase.current, filtered);
         saying.current = true;
         lastSaid.current = now;
       }
       if (quiet.current) clearTimeout(quiet.current);
       quiet.current = setTimeout(stop, QUIET_AFTER);
     },
-    [me, threadId, stop],
+    [me, stop, filtered],
   );
 
   return { typing, typed };

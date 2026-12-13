@@ -27,6 +27,11 @@ import ThreadPage from '@/routes/chat/thread-page';
 
 const db = vi.hoisted(() => ({
   reads: new Map<string, string>(),
+  rosterMissing: false,
+  blockLoading: false,
+  blockError: null as string | null,
+  typingRoute: vi.fn(),
+  receiptRoute: vi.fn(),
   thread: null as ChatThread | null,
   messages: [] as ChatMessage[],
   loading: false,
@@ -75,8 +80,8 @@ vi.mock('@/lib/blocks', async (importOriginal) => ({
   useMyBlocks: () => ({
     blocked: [],
     ids: blocks.ids,
-    loading: false,
-    error: null,
+    loading: db.blockLoading,
+    error: db.blockError,
     reload: blocks.reload,
   }),
   blockMember: blocks.block,
@@ -126,42 +131,48 @@ vi.mock('@/lib/chat/realtime', () => ({
 }));
 
 vi.mock('@/lib/chat/typing', () => ({
-  useTyping: () => ({ typing: [], typed: () => undefined }),
+  useTyping: (_thread: string, _member: string, filtered: boolean) => {
+    db.typingRoute(filtered);
+    return { typing: [], typed: () => undefined };
+  },
 }));
 
 vi.mock('@/lib/chat/threads', async (importOriginal) => ({
   ...(await importOriginal<typeof Threads>()),
-  useThreadMessages: () => ({
-    thread: db.thread,
-    messages: db.messages,
-    loading: db.loading,
-    error: db.error,
-    stale: db.stale,
-    hasEarlier: db.hasEarlier,
-    loadingEarlier: false,
-    earlierError: null,
-    loadEarlier: db.loadEarlier,
-    reveal: db.reveal,
-    reload: () => undefined,
-    changed: () => undefined,
-    send: (body: string, _attachments: string[] = [], replyTo: string | null = null) => {
-      db.sent.push([body, replyTo]);
-      return Promise.resolve(db.sendFailure);
-    },
-    edit: (id: string, body: string) => {
-      if (!db.editFailure) db.edited.push([id, body]);
-      return Promise.resolve(db.editFailure);
-    },
-    remove: (id: string) => {
-      db.removed.push(id);
-      return Promise.resolve(null);
-    },
-  }),
+  useThreadMessages: (_thread: string, peer: boolean) => {
+    db.receiptRoute(peer);
+    return {
+      thread: db.thread,
+      messages: db.messages,
+      loading: db.loading,
+      error: db.error,
+      stale: db.stale,
+      hasEarlier: db.hasEarlier,
+      loadingEarlier: false,
+      earlierError: null,
+      loadEarlier: db.loadEarlier,
+      reveal: db.reveal,
+      reload: () => undefined,
+      changed: () => undefined,
+      send: (body: string, _attachments: string[] = [], replyTo: string | null = null) => {
+        db.sent.push([body, replyTo]);
+        return Promise.resolve(db.sendFailure);
+      },
+      edit: (id: string, body: string) => {
+        if (!db.editFailure) db.edited.push([id, body]);
+        return Promise.resolve(db.editFailure);
+      },
+      remove: (id: string) => {
+        db.removed.push(id);
+        return Promise.resolve(null);
+      },
+    };
+  },
 }));
 
 vi.mock('@/lib/chat/read-receipts', async (importOriginal) => ({
   ...(await importOriginal<typeof ReadReceipts>()),
-  useThreadReadReceipts: () => db.reads,
+  useThreadReadReceipts: () => (db.rosterMissing ? null : db.reads),
 }));
 
 vi.mock('@/lib/chat/authors', () => ({
@@ -267,6 +278,11 @@ beforeEach(() => {
   blocks.reload.mockReset();
   blocks.block.mockReset().mockResolvedValue({ ok: true, value: null });
   db.reads = new Map();
+  db.rosterMissing = false;
+  db.blockLoading = false;
+  db.blockError = null;
+  db.typingRoute.mockClear();
+  db.receiptRoute.mockClear();
   db.thread = thread();
   db.messages = [];
   db.loading = false;
@@ -293,6 +309,19 @@ beforeEach(() => {
 });
 
 describe('a conversation', () => {
+  it.each(['loading', 'failed', 'no roster', 'blocked', 'clear'])(
+    'routes typing and receipts safely with block checks %s',
+    (state) => {
+      db.rosterMissing = state === 'no roster';
+      db.reads = new Map([['jan', '-infinity']]);
+      db.blockLoading = state === 'loading';
+      db.blockError = state === 'failed' ? 'offline' : null;
+      if (state === 'blocked') blocks.ids = new Set(['jan']);
+      renderThread();
+      expect(db.typingRoute).toHaveBeenLastCalledWith(state !== 'clear');
+      expect(db.receiptRoute).toHaveBeenLastCalledWith(state === 'clear');
+    },
+  );
   it('is headed by the other member, their level, and a way to their profile', () => {
     renderThread();
     expect(screen.getByRole('heading', { name: 'Jan' })).toBeInTheDocument();
