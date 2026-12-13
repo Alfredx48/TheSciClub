@@ -3,6 +3,9 @@ import { useAccount } from '@/lib/account';
 import { holdBadgesFor } from '@/lib/badges';
 import { deleteAttachments, MAX_ATTACHMENTS, useForgetTakenOff } from '@/lib/chat/attachments';
 import { toLinkPreview } from '@/lib/chat/link-preview';
+import type { ThreadNotify } from '@/lib/chat/mutes';
+import type { ReactionRow } from '@/lib/chat/reactions';
+import { later } from '@/lib/chat/read-receipts';
 import { CHAT_NOTICES, type ChatMessage, type ChatNotice, type ChatThread } from '@/lib/chat/types';
 import { sayRead } from '@/lib/chat/typing';
 import { unreadChanged } from '@/lib/chat/unread';
@@ -117,10 +120,109 @@ interface MessageRow {
   link_preview: unknown;
   shared_post_id: string | null;
   subject_id?: string | null;
+  /** Embedded by MESSAGE_SELECT; RLS hides the same reactions it hides alone. */
+  chat_message_reactions?: ReactionRow[] | null;
 }
 
 const MESSAGE_COLUMNS =
   'id, thread_id, author_id, body, attachments, created_at, removed_at, removed_by_admin, edited_at, reply_to, notice, link_preview, shared_post_id, subject_id';
+
+/** A conversation's messages with their reactions, in one read. */
+const MESSAGE_SELECT = `${MESSAGE_COLUMNS}, chat_message_reactions(target_id, member_id, emoji)`;
+
+/**
+ * A live frame that carries the whole row (20261213000000), not only its id.
+ * Older servers send the id alone, and that row is read back instead.
+ */
+export function isWholeMessageRow(
+  row: Record<string, unknown>,
+): row is Record<string, unknown> & MessageRow {
+  return (
+    typeof row.id === 'string' &&
+    typeof row.thread_id === 'string' &&
+    typeof row.body === 'string' &&
+    typeof row.created_at === 'string' &&
+    'author_id' in row &&
+    'removed_at' in row &&
+    'edited_at' in row &&
+    'notice' in row &&
+    'attachments' in row
+  );
+}
+
+/**
+ * One conversation's thread, with its roster (read positions) and the
+ * reader's own notification choice. RLS shows only the reader's own mute and
+ * mention-only rows. They embed one-to-one, so each is an object or null.
+ */
+const THREAD_SELECT =
+  'id, kind, name, event_id, created_at, last_message_at, photo_path, chat_thread_members(member_id, last_read_at, chat_thread_mutes(member_id), chat_thread_mention_only(member_id))';
+
+interface OneThreadRow {
+  id: string;
+  kind: string;
+  name: string | null;
+  event_id: string | null;
+  created_at: string;
+  last_message_at: string;
+  photo_path: string | null;
+  chat_thread_members:
+    | {
+        member_id: string;
+        last_read_at: string;
+        chat_thread_mutes?: unknown;
+        chat_thread_mention_only?: unknown;
+      }[]
+    | null;
+}
+
+/** An embedded one-to-one row: there, whether it came as an object or a list. */
+function present(embedded: unknown): boolean {
+  return Array.isArray(embedded) ? embedded.length > 0 : Boolean(embedded);
+}
+
+/**
+ * The header's thread, as chat_my_threads would give it for this one row:
+ * the count is the whole roster, and a pair's other member is the one who is
+ * not the reader. What the list alone needs (last message, unread) is empty.
+ */
+export function toOneThread(
+  row: OneThreadRow,
+  memberId: string | null,
+): { thread: ChatThread; roster: ReadonlyMap<string, string>; notify: ThreadNotify } {
+  const members = row.chat_thread_members ?? [];
+  const others = members
+    .map((m) => m.member_id)
+    .filter((id) => id !== memberId)
+    .sort();
+  const mine = members.find((m) => m.member_id === memberId);
+  const notify: ThreadNotify = present(mine?.chat_thread_mutes)
+    ? 'off'
+    : present(mine?.chat_thread_mention_only)
+      ? 'mentions'
+      : 'all';
+  return {
+    thread: {
+      id: row.id,
+      kind: row.kind === 'group' ? 'group' : 'direct',
+      name: row.name,
+      eventId: row.event_id,
+      createdAt: row.created_at,
+      lastMessageAt: row.last_message_at,
+      memberCount: members.length,
+      otherMemberId: row.kind === 'group' ? null : (others[0] ?? null),
+      lastBody: null,
+      lastAuthorId: null,
+      lastAt: null,
+      lastRemoved: false,
+      unread: false,
+      photoPath: row.photo_path ?? null,
+      lastNotice: null,
+    },
+    roster: new Map(members.map((m) => [m.member_id, m.last_read_at])),
+    notify,
+  };
+}
 
 function toMessage(row: MessageRow): ChatMessage {
   return {
@@ -278,7 +380,7 @@ export function useMyThreads(): MyThreadsState {
   return { threads, loading, error, reload };
 }
 
-/** How many messages a conversation reads at a time, newest first. */
+/** How many messages Show earlier, and a catch-up, read at a time. */
 export const MESSAGE_PAGE = 100;
 
 /**
@@ -289,6 +391,12 @@ export const VIEWING_EVERY = 30_000;
 
 /** Opening a conversation waits this long for its first read mark to send with the viewing mark. */
 const VIEWING_GRACE = 1_000;
+
+/**
+ * How many messages a conversation opens with, newest first: about three
+ * screens. A hundred drew a hundred bubbles before the first was seen.
+ */
+export const FIRST_PAGE = 40;
 
 /** The server's order: oldest first, by time and then id. */
 export function messageOrder(a: ChatMessage, b: ChatMessage): number {
@@ -389,6 +497,29 @@ export function afterFilter(message: Pick<ChatMessage, 'createdAt' | 'id'>): str
   return `created_at.gt.${at},and(created_at.eq.${at},id.gt.${message.id})`;
 }
 
+/**
+ * The latest time anything loaded was written, edited or removed, by the
+ * server's clock. Everything that changed after these were read carries a
+ * later time, so a return asks only for those.
+ */
+export function changedSince(
+  messages: readonly Pick<ChatMessage, 'createdAt' | 'editedAt' | 'removedAt'>[],
+): string | null {
+  let latest: string | null = null;
+  for (const message of messages) {
+    for (const at of [message.createdAt, message.editedAt, message.removedAt]) {
+      if (at && (latest === null || later(at, latest))) latest = at;
+    }
+  }
+  return latest;
+}
+
+/** PostgREST's "written, edited or removed after this time". */
+export function sinceFilter(at: string): string {
+  const quoted = `"${at}"`;
+  return `created_at.gt.${quoted},edited_at.gt.${quoted},removed_at.gt.${quoted}`;
+}
+
 export interface ThreadMessagesState {
   /** The thread itself, or null while loading and when it cannot be read. */
   thread: ChatThread | null;
@@ -409,8 +540,18 @@ export interface ThreadMessagesState {
   reload: () => void;
   /** First-subscribe catch-up: read only messages newer than the newest shown. */
   catchUp?: () => void;
-  /** A live change to one row: fetch just that message. */
-  changed: (row: Record<string, unknown>) => void;
+  /** Back on the screen: read only what changed while away, and the roster. */
+  returned: () => void;
+  /** A live change to one row: applied as it came, or that message read back. */
+  changed: (row: Record<string, unknown>, event?: 'INSERT' | 'UPDATE') => void;
+  /** member → last_read_at, read with the thread; null until it is. */
+  roster: ReadonlyMap<string, string> | null;
+  /** Read the thread and its roster again. */
+  rereadThread: () => void;
+  /** The reader's notification choice, read with the thread. */
+  notify: ThreadNotify | null;
+  /** The reactions each read of messages brought, by message. */
+  reactions: ReadonlyMap<string, readonly ReactionRow[]>;
   /**
    * Append a bubble, write it, and take it back out if it is refused. Words,
    * the paths of photographs already uploaded under this thread, and the
@@ -424,16 +565,24 @@ export interface ThreadMessagesState {
 }
 
 /**
- * One conversation: its `chat_my_threads` row and newest MESSAGE_PAGE messages, with Show earlier
- * for the rest. A live change fetches one message; a reconnect or return re-reads the newest page
- * over what is loaded. Then it marks the thread read by the server's clock. A thread the viewer
- * is not in is `thread: null` with no error: an absence, not a refusal.
+ * One conversation, kept as data: the thread and its roster, the newest FIRST_PAGE messages with
+ * their reactions, and Show earlier for the rest. Opening is two reads side by side (the thread
+ * with its roster and the reader's notification choice; the messages with their reactions), not
+ * the reader's whole list of conversations. A live change arrives as its row and is applied as it
+ * came (20261213000000); only a frame without the row is read back. A return reads only what
+ * changed while away. The thread is marked read by the server's clock, at most every few seconds.
+ * A thread the viewer is not in is `thread: null` with no error: an absence, not a refusal.
  */
 export function useThreadMessages(threadId: string | undefined): ThreadMessagesState {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
 
   const [thread, setThread] = useState<ChatThread | null>(null);
+  const [roster, setRoster] = useState<ReadonlyMap<string, string> | null>(null);
+  const [notify, setNotify] = useState<ThreadNotify | null>(null);
+  const [reactions, setReactions] = useState<ReadonlyMap<string, readonly ReactionRow[]>>(
+    () => new Map(),
+  );
   const [loaded, setLoaded] = useState<LoadedMessages>({ messages: [], earlier: false });
   // A photograph removed or edited off a message leaves this device's copies.
   useForgetTakenOff(loaded.messages);
@@ -452,6 +601,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
   const again = useRef(false);
   const marked = useRef<string | null>(null);
   const fetches = useRef(new Map<string, number>());
+  const threadReads = useRef(0);
   // Only ever incremented, so two pending bubbles cannot collide on a key.
   const pendingCount = useRef(0);
 
@@ -549,15 +699,64 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     (signal: AbortSignal) =>
       getSupabase()
         .from('chat_messages')
-        .select(MESSAGE_COLUMNS)
+        .select(MESSAGE_SELECT)
         .eq('thread_id', threadId ?? '')
         .abortSignal(signal),
     [threadId],
   );
 
-  const readThread = useCallback(async (signal: AbortSignal) => {
-    return (await getSupabase().rpc('chat_my_threads').abortSignal(signal)) as Result<ThreadRow[]>;
+  // The reactions each read brought, for useReactions to take as read.
+  const remember = useCallback((rows: readonly MessageRow[]) => {
+    const embedded = rows.filter((row) => Array.isArray(row.chat_message_reactions));
+    if (embedded.length === 0) return;
+    setReactions((old) => {
+      const next = new Map(old);
+      for (const row of embedded) next.set(row.id, row.chat_message_reactions ?? []);
+      return next;
+    });
   }, []);
+
+  const readThread = useCallback(
+    async (signal: AbortSignal) =>
+      (await getSupabase()
+        .from('chat_threads')
+        .select(THREAD_SELECT)
+        .eq('id', threadId ?? '')
+        .abortSignal(signal)
+        .maybeSingle()) as Result<OneThreadRow>,
+    [threadId],
+  );
+
+  const takeThread = useCallback(
+    (row: OneThreadRow | null) => {
+      if (!row) {
+        setThread(null);
+        setRoster(null);
+        setNotify(null);
+        return;
+      }
+      const one = toOneThread(row, memberId);
+      setThread(one.thread);
+      setRoster(one.roster);
+      setNotify(one.notify);
+    },
+    [memberId],
+  );
+
+  // The thread alone: a rename or new picture, or a roster a live frame
+  // could not update. The newest of overlapping reads wins.
+  const rereadThread = useCallback(() => {
+    const signal = life.current?.signal;
+    if (!threadId || !signal || !shown.current) return;
+    threadReads.current += 1;
+    const turn = threadReads.current;
+    void readThread(signal)
+      .then(({ data, error: failure }) => {
+        if (signal.aborted || turn !== threadReads.current || failure) return;
+        takeThread(data);
+      })
+      .catch(() => undefined);
+  }, [threadId, readThread, takeThread]);
 
   const fetchNewest = useCallback(
     async (signal: AbortSignal) => {
@@ -569,25 +768,27 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         setLoading(false);
       };
       try {
-        const [threads, rows] = (await Promise.all([
+        threadReads.current += 1;
+        const [one, rows] = (await Promise.all([
           readThread(signal),
           // One more than a page says whether there is anything before it.
           messagesQuery(signal)
             .order('created_at', { ascending: false })
             .order('id', { ascending: false })
-            .range(0, MESSAGE_PAGE),
-        ])) as [Result<ThreadRow[]>, Result<MessageRow[]>];
+            .range(0, FIRST_PAGE),
+        ])) as [Result<OneThreadRow>, Result<MessageRow[]>];
         if (aborted()) return;
-        const failure = threads.error ?? rows.error;
+        const failure = one.error ?? rows.error;
         if (failure) {
           failed(describeError(failure, 'Could not load the conversation.'));
           return;
         }
-        const found = (threads.data ?? []).find((row) => row.id === threadId) ?? null;
+        const found = one.data ?? null;
         const all = rows.data ?? [];
-        const page = all.slice(0, MESSAGE_PAGE).reverse().map(toMessage);
-        setThread(found ? toThread(found) : null);
-        setLoaded((current) => mergeNewest(current, page, all.length > MESSAGE_PAGE));
+        const page = all.slice(0, FIRST_PAGE).reverse().map(toMessage);
+        takeThread(found);
+        remember(all);
+        setLoaded((current) => mergeNewest(current, page, all.length > FIRST_PAGE));
         shown.current = found !== null;
         setError(null);
         setStale(null);
@@ -598,7 +799,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         failed(describeThrown(e, 'Could not load the conversation.'));
       }
     },
-    [threadId, readThread, messagesQuery, markThrough],
+    [threadId, readThread, messagesQuery, markThrough, takeThread, remember],
   );
 
   // One at a time; a request meanwhile runs once more after it.
@@ -637,7 +838,6 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     marked.current = null;
     refreshing.current = null;
     void refresh();
-    // Shown again: the screen's realtime reads once (src/lib/chat/realtime.ts).
     return () => {
       controller.abort();
     };
@@ -647,12 +847,14 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     void refresh();
   }, [refresh]);
 
-  // First-subscribe catch-up: the initial read ran moments before the socket
-  // subscribed, so ask only for messages strictly newer than the newest shown.
-  // Re-reads chat_my_threads only if a notice arrived, and falls back to full
-  // refresh if the initial read failed or a full page arrived in the gap.
-  const catchUp = useCallback(() => {
-    void (async () => {
+  /**
+   * Messages matching `filter`, oldest first, laid over what is loaded. The
+   * thread is read beside them when `withThread`, and after them when one of
+   * them is a change to the group. More than a page, a failure, or nothing
+   * shown yet: the newest page is read again instead.
+   */
+  const readSince = useCallback(
+    async (filter: (newest: ChatMessage | undefined) => string | null, withThread: boolean) => {
       if (refreshing.current) await refreshing.current;
       const signal = life.current?.signal;
       if (!threadId || !signal) return;
@@ -662,52 +864,94 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         void refresh();
         return;
       }
-      const newest = split(now.current.messages).confirmed.at(-1);
+      const confirmed = split(now.current.messages).confirmed;
+      const narrowing = filter(confirmed.at(-1));
       try {
         const base = messagesQuery(signal);
-        const { data, error: failure } = (await (newest ? base.or(afterFilter(newest)) : base)
-          .order('created_at')
-          .order('id')
-          .range(0, MESSAGE_PAGE)) as Result<MessageRow[]>;
+        if (withThread) threadReads.current += 1;
+        const turn = threadReads.current;
+        const [found, one] = await Promise.all([
+          (narrowing ? base.or(narrowing) : base)
+            .order('created_at')
+            .order('id')
+            .range(0, MESSAGE_PAGE) as unknown as Promise<Result<MessageRow[]>>,
+          withThread ? readThread(signal) : Promise.resolve(null),
+        ]);
         if (aborted()) return;
-        if (failure) {
+        if (found.error || one?.error) {
           void refresh();
           return;
         }
-        const rows = data ?? [];
-        if (rows.length === 0) return;
+        if (one && turn === threadReads.current) takeThread(one.data);
+        const rows = found.data ?? [];
         if (rows.length > MESSAGE_PAGE) {
           void refresh();
           return;
         }
+        remember(rows);
         const arrived = rows.map(toMessage);
-        setLoaded((current) =>
-          arrived.reduce((acc, message) => upsertMessage(acc, message), current),
-        );
-        markThrough(arrived.at(-1));
-        if (arrived.some((message) => message.notice !== null)) {
-          const threads = await readThread(signal);
-          if (aborted()) return;
-          const found = (threads.data ?? []).find((row) => row.id === threadId);
-          if (found) setThread(toThread(found));
+        if (arrived.length > 0) {
+          setLoaded((current) =>
+            arrived.reduce((acc, message) => upsertMessage(acc, message), current),
+          );
         }
+        const newest = [...confirmed, ...arrived].reduce<ChatMessage | undefined>(
+          (top, m) => (!top || messageOrder(m, top) > 0 ? m : top),
+          undefined,
+        );
+        markThrough(newest);
+        if (!withThread && arrived.some((message) => message.notice !== null)) rereadThread();
       } catch {
         if (!aborted()) void refresh();
       }
-    })();
-  }, [threadId, refresh, messagesQuery, markThrough, readThread]);
+    },
+    [threadId, refresh, messagesQuery, markThrough, readThread, takeThread, remember, rereadThread],
+  );
+
+  // First-subscribe catch-up: the opening read ran moments before the socket
+  // subscribed, so ask only for messages strictly newer than the newest shown.
+  const catchUp = useCallback(() => {
+    void readSince((newest) => (newest ? afterFilter(newest) : null), false);
+  }, [readSince]);
+
+  // Back on the screen: what was written, edited or removed while away, and
+  // the thread with its roster (read positions, the reader's notification
+  // choice), instead of the newest page and the whole list of conversations.
+  const returned = useCallback(() => {
+    const run = readSince(() => {
+      const since = changedSince(split(now.current.messages).confirmed);
+      return since ? sinceFilter(since) : null;
+    }, true);
+    holdReturn(run);
+  }, [readSince]);
 
   const changed = useCallback(
-    (row: Record<string, unknown>) => {
+    (row: Record<string, unknown>, event?: 'INSERT' | 'UPDATE') => {
       const id = row.id;
       const signal = life.current?.signal;
       if (typeof id !== 'string' || !signal || !shown.current) {
         void refresh();
         return;
       }
-      // The latest fetch of a message wins, whatever order they come back in.
+      // The latest word on a message wins, whatever order fetches come back in.
       const turn = (fetches.current.get(id) ?? 0) + 1;
       fetches.current.set(id, turn);
+      const apply = (message: ChatMessage) => {
+        setLoaded((current) => upsertMessage(current, message));
+        const newest = split(now.current.messages).confirmed.at(-1);
+        if (!newest || messageOrder(message, newest) >= 0) markThrough(message);
+        // A rename or a new picture changes the header.
+        if (message.notice) rereadThread();
+      };
+      // The frame carries the row (20261213000000), already limited to those
+      // who may read it: applied as it came, nothing read back.
+      if (isWholeMessageRow(row)) {
+        if (row.thread_id !== threadId) return;
+        // Just written, so nobody has reacted to it yet: nothing to read.
+        if (event === 'INSERT') remember([{ ...row, chat_message_reactions: [] }]);
+        apply(toMessage(row));
+        return;
+      }
       void (async () => {
         try {
           const { data, error: failure } = (await messagesQuery(signal)
@@ -722,22 +966,14 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
             setLoaded((current) => dropMessage(current, id));
             return;
           }
-          const message = toMessage(data);
-          setLoaded((current) => upsertMessage(current, message));
-          const newest = split(now.current.messages).confirmed.at(-1);
-          if (!newest || messageOrder(message, newest) >= 0) markThrough(message);
-          // A rename or a new picture changes the header.
-          if (message.notice) {
-            const threads = await readThread(signal);
-            const found = (threads.data ?? []).find((r) => r.id === threadId);
-            if (found && fetches.current.get(id) === turn) setThread(toThread(found));
-          }
+          remember([data]);
+          apply(toMessage(data));
         } catch {
           if (!signal.aborted) void refresh();
         }
       })();
     },
-    [threadId, refresh, messagesQuery, readThread, markThrough],
+    [threadId, refresh, messagesQuery, markThrough, rereadThread, remember],
   );
 
   /** Everything from `from` (inclusive, by time) up to the oldest loaded. */
@@ -758,6 +994,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         );
         if (signal.aborted) return null;
         if (result.error) return describeError(result.error, 'Could not load earlier messages.');
+        remember(result.data ?? []);
         const page = (result.data ?? []).map(toMessage);
         setLoaded((current) => mergeEarlier(current, page, true, oldest.id));
         return null;
@@ -770,11 +1007,12 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       if (signal.aborted) return null;
       if (failure) return describeError(failure, 'Could not load earlier messages.');
       const all = data ?? [];
+      remember(all);
       const page = all.slice(0, MESSAGE_PAGE).reverse().map(toMessage);
       setLoaded((current) => mergeEarlier(current, page, all.length > MESSAGE_PAGE, oldest.id));
       return null;
     },
-    [threadId, messagesQuery],
+    [threadId, messagesQuery, remember],
   );
 
   const loadEarlier = useCallback(async () => {
@@ -918,7 +1156,12 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     reveal,
     reload,
     catchUp,
+    returned,
     changed,
+    roster,
+    rereadThread,
+    notify,
+    reactions,
     send,
     edit,
     remove,

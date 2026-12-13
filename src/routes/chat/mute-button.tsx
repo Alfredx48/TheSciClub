@@ -94,13 +94,16 @@ export function ThreadNotifyButton({
   threadId,
   group,
   className,
+  known,
 }: {
   threadId: string;
   group: boolean;
   className?: string;
+  /** Read with the conversation; given, it is not read again. */
+  known?: ThreadNotify | null;
 }) {
   const { userId } = useAccount();
-  const { notify, busy, error, choose } = useThreadNotify(threadId, userId);
+  const { notify, busy, error, choose } = useThreadNotify(threadId, userId, known);
   const [open, setOpen] = useState(false);
   const close = useCallback(() => {
     setOpen(false);

@@ -1,3 +1,48 @@
+/** One `column.op.value` condition of a PostgREST or() filter, as a test. */
+function condition(text: string): (row: Record<string, unknown>) => boolean {
+  const group = /^(and|or)\((.*)\)$/.exec(text);
+  if (group) {
+    const parts = splitTop(group[2] ?? '').map(condition);
+    return group[1] === 'and'
+      ? (row) => parts.every((test) => test(row))
+      : (row) => parts.some((test) => test(row));
+  }
+  const match = /^([a-z_]+)\.(eq|gt|gte|lt|lte)\.(.*)$/.exec(text);
+  if (!match) throw new Error(`unexpected filter ${text}`);
+  const [, column = '', op, raw = ''] = match;
+  const value = raw.replace(/^"(.*)"$/, '$1');
+  return (row) => {
+    const cell = row[column];
+    if (typeof cell !== 'string' && typeof cell !== 'number') return false;
+    const compared = String(cell).localeCompare(value);
+    if (op === 'eq') return compared === 0;
+    if (op === 'gt') return compared > 0;
+    if (op === 'gte') return compared >= 0;
+    if (op === 'lt') return compared < 0;
+    return compared <= 0;
+  };
+}
+
+/** Commas outside parentheses and quotes. */
+function splitTop(text: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let quoted = false;
+  let start = 0;
+  for (let i = 0; i < text.length; i += 1) {
+    const c = text[i];
+    if (c === '"') quoted = !quoted;
+    else if (!quoted && c === '(') depth += 1;
+    else if (!quoted && c === ')') depth -= 1;
+    else if (!quoted && depth === 0 && c === ',') {
+      parts.push(text.slice(start, i));
+      start = i + 1;
+    }
+  }
+  parts.push(text.slice(start));
+  return parts;
+}
+
 /** A REST boundary with the same default row cap as the local API.
  * Tests keep the real hooks and force them to request subsequent pages.
  */
@@ -20,6 +65,11 @@ export function pagedDatabase(tables: Record<string, Record<string, unknown>[]>)
       },
       lte: (column: string, value: string) => {
         rows = rows.filter((row) => String(row[column]) <= value);
+        return query;
+      },
+      or: (filter: string) => {
+        const test = condition(`or(${filter})`);
+        rows = rows.filter(test);
         return query;
       },
       in: (column: string, values: unknown[]) => {
