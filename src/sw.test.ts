@@ -64,8 +64,11 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
+let windows = 0;
 function windowClient(url = '/home') {
+  windows += 1;
   return {
+    id: `window-${String(windows)}`,
     type: 'window',
     url: `${origin}${url}`,
     focused: false,
@@ -112,9 +115,27 @@ describe('system notification clicks', () => {
       await click(path);
       expect(client.postMessage).toHaveBeenCalledWith({ type: NAVIGATE, path }, expect.any(Array));
       expect(client.navigate).not.toHaveBeenCalled();
-      expect(saved.size).toBe(0);
+      // Kept, for a page iOS may start afresh (below), but not sent here again.
+      await collect(client);
+      expect(client.postMessage).toHaveBeenCalledOnce();
     },
   );
+
+  // 2026-12-13: on an iPhone, a tap with the Home Screen app in the background
+  // opened Home. The old page took the click, then iOS started the app afresh
+  // at /, and the new page found nothing waiting.
+  it('still gives a click its old window opened to a page started afresh', async () => {
+    const path = '/chat/t/thread?message=m3';
+    const old = windowClient('/chat');
+    clients.matchAll.mockResolvedValue([old]);
+    await click(path);
+    expect(old.postMessage).toHaveBeenCalledOnce();
+    const fresh = windowClient('/home');
+    await collect(fresh);
+    expect(fresh.postMessage).toHaveBeenCalledWith({ type: NAVIGATE, path }, expect.any(Array));
+    await collect(fresh);
+    expect(fresh.postMessage).toHaveBeenCalledOnce();
+  });
 
   it('sends another navigation when the destination is already open', async () => {
     const path = '/chat/t/thread?message=m1';
@@ -132,7 +153,6 @@ describe('system notification clicks', () => {
     const client = windowClient();
     await collect(client);
     expect(client.postMessage).toHaveBeenCalledWith({ type: NAVIGATE, path }, expect.any(Array));
-    expect(saved.size).toBe(0);
     await collect(client);
     expect(client.postMessage).toHaveBeenCalledOnce();
   });
@@ -149,7 +169,6 @@ describe('system notification clicks', () => {
     const resumed = windowClient();
     await collect(resumed);
     expect(resumed.postMessage).toHaveBeenCalledWith({ type: NAVIGATE, path }, expect.any(Array));
-    expect(saved.size).toBe(0);
   });
 
   it('expires a click so opening the app later does not redirect unexpectedly', async () => {
