@@ -112,6 +112,21 @@ vi.mock('@/lib/supabase', () => ({
           return query;
         },
         or: (filter: string) => {
+          // sinceFilter: written, edited or removed after a time.
+          const since = /^created_at\.gt\."([^"]+)",edited_at\.gt\."\1",removed_at\.gt\."\1"$/.exec(
+            filter,
+          );
+          if (since) {
+            const after = since[1] ?? '';
+            described.push(`since=${after}`);
+            tests.push((row) =>
+              ['created_at', 'edited_at', 'removed_at'].some((c) => {
+                const value = row[c];
+                return typeof value === 'string' && value > after;
+              }),
+            );
+            return query;
+          }
           described.push('before');
           tests.push(before(filter));
           return query;
@@ -323,6 +338,30 @@ describe('a long conversation', () => {
     expect(result.current.messages.at(-1)?.id).toBe('m0251');
     expect(result.current.messages.find((m) => m.id === 'm0230')?.body).toBe('Edited live.');
     expect(db.requests).toEqual(['id=m0250', 'id=m0220']);
+  });
+
+  it('coming back reads only what was written, edited or removed while away', async () => {
+    const { result } = await opened();
+    db.requests = [];
+    db.rpc = [];
+    const edited = db.rows.find((r) => r.id === 'm0230');
+    const removed = db.rows.find((r) => r.id === 'm0240');
+    if (!edited || !removed) throw new Error('missing rows');
+    Object.assign(edited, { body: 'Edited while away.', edited_at: at(400) });
+    Object.assign(removed, { body: '', removed_at: at(401) });
+    db.rows.push(row(250));
+    act(() => {
+      result.current.returned();
+    });
+    await waitFor(() => {
+      expect(result.current.messages.at(-1)?.id).toBe('m0250');
+    });
+    expect(result.current.messages.find((m) => m.id === 'm0230')?.body).toBe('Edited while away.');
+    expect(result.current.messages.find((m) => m.id === 'm0240')?.removedAt).toBe(at(401));
+    // One read, from the newest time on screen, not the newest page again.
+    expect(db.requests).toEqual([`since=${at(249)}`]);
+    expect(db.rpc).not.toContain('chat_my_threads');
+    expect(result.current.messages).toHaveLength(FIRST_PAGE + 1);
   });
 
   it('takes a message out when the reader can no longer read it', async () => {
