@@ -485,6 +485,37 @@ export function dropMessage(current: LoadedMessages, id: string): LoadedMessages
     : current;
 }
 
+/**
+ * After a time away: drops each message in `checked` (those on screen when
+ * the check was asked) that the reader can no longer read (not in
+ * `readable`), and draws a link card that was filled in meanwhile. Anything
+ * else, such as a message that arrived live during the check, is left.
+ */
+export function recheck(
+  current: LoadedMessages,
+  checked: ReadonlySet<string>,
+  readable: ReadonlyMap<string, unknown>,
+): LoadedMessages {
+  let changed = false;
+  const messages: ChatMessage[] = [];
+  for (const message of current.messages) {
+    if (!checked.has(message.id)) {
+      messages.push(message);
+      continue;
+    }
+    if (!readable.has(message.id)) {
+      changed = true;
+      continue;
+    }
+    const card = message.linkPreview ? null : toLinkPreview(readable.get(message.id));
+    if (card) {
+      changed = true;
+      messages.push({ ...message, linkPreview: card });
+    } else messages.push(message);
+  }
+  return changed ? { ...current, messages } : current;
+}
+
 /** PostgREST's "strictly before this message", in server order. */
 export function beforeFilter(message: Pick<ChatMessage, 'createdAt' | 'id'>): string {
   const at = `"${message.createdAt}"`;
@@ -852,6 +883,13 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
    * thread is read beside them when `withThread`, and after them when one of
    * them is a change to the group. More than a page, a failure, or nothing
    * shown yet: the newest page is read again instead.
+   *
+   * `withThread` is a return, after a time away, so beside them goes a check
+   * of every message on screen: which ids the reader may still read, and
+   * their link cards. A message the reader can no longer read (somebody
+   * blocked them while the phone was locked, and that frame was never heard)
+   * is taken off; a card filled in while away (link_preview_save, which moves
+   * no timestamp the filter could see) is drawn.
    */
   const readSince = useCallback(
     async (filter: (newest: ChatMessage | undefined) => string | null, withThread: boolean) => {
@@ -870,15 +908,26 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         const base = messagesQuery(signal);
         if (withThread) threadReads.current += 1;
         const turn = threadReads.current;
-        const [found, one] = await Promise.all([
+        const oldest = confirmed[0];
+        const [found, one, still] = await Promise.all([
           (narrowing ? base.or(narrowing) : base)
             .order('created_at')
             .order('id')
             .range(0, MESSAGE_PAGE) as unknown as Promise<Result<MessageRow[]>>,
           withThread ? readThread(signal) : Promise.resolve(null),
+          withThread && oldest
+            ? (getSupabase()
+                .from('chat_messages')
+                .select('id, link_preview')
+                .eq('thread_id', threadId)
+                .gte('created_at', oldest.createdAt)
+                .abortSignal(signal) as unknown as Promise<
+                Result<Pick<MessageRow, 'id' | 'link_preview'>[]>
+              >)
+            : Promise.resolve(null),
         ]);
         if (aborted()) return;
-        if (found.error || one?.error) {
+        if (found.error || one?.error || still?.error) {
           void refresh();
           return;
         }
@@ -894,6 +943,12 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
           setLoaded((current) =>
             arrived.reduce((acc, message) => upsertMessage(acc, message), current),
           );
+        }
+        if (still?.data && oldest) {
+          const cards = new Map(still.data.map((row) => [row.id, row.link_preview]));
+          for (const row of rows) cards.set(row.id, row.link_preview);
+          const checked = new Set(confirmed.map((m) => m.id));
+          setLoaded((current) => recheck(current, checked, cards));
         }
         const newest = [...confirmed, ...arrived].reduce<ChatMessage | undefined>(
           (top, m) => (!top || messageOrder(m, top) > 0 ? m : top),

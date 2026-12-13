@@ -15,8 +15,10 @@ import { getSupabase } from '@/lib/supabase';
  * Realtime reads tables and applies their select policy (not views, see 20260918120000); the
  * filter only narrows what RLS already allows.
  *
- * The event is a signal to refetch, not a payload to splice in: counts, unread state and faces
- * are computed in SQL and cannot be rebuilt from one row.
+ * Most events are a signal to refetch: counts, unread state and faces are computed in SQL and
+ * cannot be rebuilt from one row. An open conversation's messages, reactions and read marks
+ * are the exception: their frames carry the row (20261213000000), already limited to those who
+ * may read it, and the screen applies it as it came (`onRow`).
  *
  * **Must not be dropped:** every (re)subscribe and every focus refetches. Realtime does not
  * replay what it missed while the socket was down (sleep, tunnel, wifi handover), so a screen
