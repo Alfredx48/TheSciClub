@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useAccount } from '@/lib/account';
 import type { ChatEdit } from '@/lib/chat/types';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
@@ -26,7 +26,7 @@ export interface EditsState {
   reload: () => void;
 }
 
-interface EditRow {
+export interface EditRow {
   id: string;
   post_id: string | null;
   message_id: string | null;
@@ -38,9 +38,10 @@ interface EditRow {
   title?: string | null;
 }
 
-const EDIT_COLUMNS = 'id, post_id, message_id, body, attachments, edited_by, replaced_at, title';
+export const EDIT_COLUMNS =
+  'id, post_id, message_id, body, attachments, edited_by, replaced_at, title';
 
-function toEdit(row: EditRow): ChatEdit {
+export function toEdit(row: EditRow): ChatEdit {
   return {
     id: row.id,
     postId: row.post_id,
@@ -73,7 +74,16 @@ export function groupEdits(edits: readonly ChatEdit[]): {
 
 const EMPTY = { byPost: new Map<string, ChatEdit[]>(), byMessage: new Map<string, ChatEdit[]>() };
 
-export function useEdits(postIds: readonly string[], messageIds: readonly string[]): EditsState {
+export function useEdits(
+  postIds: readonly string[],
+  messageIds: readonly string[],
+  /**
+   * Earlier versions the screen's own read brought, by post (a topic's posts
+   * embed theirs). When it covers every post asked about and no message is,
+   * nothing is read here, and a new map (the screen read again) is taken as is.
+   */
+  known?: ReadonlyMap<string, readonly ChatEdit[]>,
+): EditsState {
   const account = useAccount();
   const isAdmin = account.status === 'member' && account.isAdmin;
   // The ids as one string, so the effect re-runs when the set changes and
@@ -87,10 +97,25 @@ export function useEdits(postIds: readonly string[], messageIds: readonly string
   // Bumped by reload, so the effect runs again for the same ids.
   const [attempt, setAttempt] = useState(0);
 
+  // Brought with the screen's own read: nothing to wait for. A later read of
+  // the screen is a new map, so a save or a live edit shows without asking here.
+  const fromKnown = useMemo(() => {
+    if (!known || messageKey !== '') return null;
+    const posts = postKey === '' ? [] : postKey.split(',');
+    if (!posts.every((id) => known.has(id))) return null;
+    const byPost = new Map<string, ChatEdit[]>();
+    for (const id of posts) {
+      const list = known.get(id);
+      if (list && list.length > 0) byPost.set(id, [...list]);
+    }
+    return byPost;
+  }, [known, postKey, messageKey]);
+  const covered = fromKnown !== null;
+
   useEffect(() => {
     // Read, not only depended on: biome counts an unread dependency as a
     // spare one, and a re-run for the same ids is the whole point of it.
-    if (attempt < 0) return;
+    if (attempt < 0 || covered) return;
     if (account.status !== 'member' || (postKey === '' && messageKey === '')) {
       setGrouped(EMPTY);
       setLoading(false);
@@ -174,11 +199,14 @@ export function useEdits(postIds: readonly string[], messageIds: readonly string
     return () => {
       controller.abort();
     };
-  }, [account.status, postKey, messageKey, attempt]);
+  }, [account.status, postKey, messageKey, attempt, covered]);
 
   const reload = useCallback(() => {
     setAttempt((n) => n + 1);
   }, []);
 
+  if (fromKnown) {
+    return { byPost: fromKnown, byMessage: EMPTY.byMessage, loading: false, error: null, reload };
+  }
   return { byPost: grouped.byPost, byMessage: grouped.byMessage, loading, error, reload };
 }

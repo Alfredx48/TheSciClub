@@ -1,12 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
 import { MAX_ATTACHMENTS, useForgetTakenOff } from '@/lib/chat/attachments';
+import { EDIT_COLUMNS, type EditRow, toEdit } from '@/lib/chat/edits';
 import { toLinkPreview } from '@/lib/chat/link-preview';
 import { liveByBroadcast } from '@/lib/chat/live-broadcast';
 import { POST_MAX_WORDS } from '@/lib/chat/post-length';
+import type { ReactionRow } from '@/lib/chat/reactions';
 import { useRealtimeRows } from '@/lib/chat/realtime';
 import { flushTopicRead, markTopicRead } from '@/lib/chat/topic-read-mark';
-import type { ChatPost, ChatTopic, RoomSort } from '@/lib/chat/types';
+import type { ChatEdit, ChatPost, ChatTopic, RoomSort } from '@/lib/chat/types';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { missingFunction } from '@/lib/device';
 import { holdReturn } from '@/lib/page-return';
@@ -451,10 +453,90 @@ async function readOneTopic(
   return { data: all.data?.find((row) => row.id === topicId) ?? null, error: all.error };
 }
 
+/**
+ * A topic's posts with what hangs off each, in one read: its reactions, who
+ * liked it and its earlier versions. RLS applies to each embedded table as it
+ * does to a read of its own, so nothing comes that a separate read would not.
+ */
+export const POST_SELECT = `${POST_COLUMNS}, chat_post_reactions(target_id, member_id, emoji), chat_post_likes(member_id, liked_at), chat_edits(${EDIT_COLUMNS})`;
+
+interface PostWithRow extends PostRow {
+  chat_post_reactions?: ReactionRow[] | null;
+  chat_post_likes?: { member_id: string; liked_at: string }[] | null;
+  chat_edits?: EditRow[] | null;
+}
+
+/** What the posts' read brought for each post, for the hooks that would otherwise read it. */
+export interface PostExtras {
+  reactions: ReadonlyMap<string, readonly ReactionRow[]>;
+  /** Who liked each post, first liker first. */
+  likers: ReadonlyMap<string, readonly string[]>;
+  /** Earlier versions, oldest first. */
+  edits: ReadonlyMap<string, readonly ChatEdit[]>;
+}
+
+/**
+ * The rows each post embedded, over what was held (null: start afresh). Null
+ * when nothing was embedded, so the hooks read for themselves as before.
+ */
+export function withExtras(
+  held: PostExtras | null,
+  rows: readonly PostWithRow[],
+): PostExtras | null {
+  const reactions = new Map(held?.reactions);
+  const likers = new Map(held?.likers);
+  const edits = new Map(held?.edits);
+  let brought = false;
+  for (const row of rows) {
+    if (Array.isArray(row.chat_post_reactions)) {
+      reactions.set(row.id, row.chat_post_reactions);
+      brought = true;
+    }
+    if (Array.isArray(row.chat_post_likes)) {
+      likers.set(
+        row.id,
+        [...row.chat_post_likes]
+          .sort(
+            (a, b) =>
+              a.liked_at.localeCompare(b.liked_at) || a.member_id.localeCompare(b.member_id),
+          )
+          .map((like) => like.member_id),
+      );
+      brought = true;
+    }
+    if (Array.isArray(row.chat_edits)) {
+      edits.set(
+        row.id,
+        [...row.chat_edits].sort((a, b) => a.replaced_at.localeCompare(b.replaced_at)).map(toEdit),
+      );
+      brought = true;
+    }
+  }
+  return brought ? { reactions, likers, edits } : held;
+}
+
+/** The posts held, with these written over or added, in server order. */
+export function upsertPosts(held: readonly ChatPost[], arrived: readonly ChatPost[]): ChatPost[] {
+  const byId = new Map(held.map((post) => [post.id, post]));
+  for (const post of arrived) byId.set(post.id, post);
+  return [...byId.values()].sort(byPostTime);
+}
+
+/** PostgREST's "strictly after this post", in server order. */
+export function afterPost(post: Pick<ChatPost, 'createdAt' | 'id'>): string {
+  const at = `"${post.createdAt}"`;
+  return `created_at.gt.${at},and(created_at.eq.${at},id.gt.${post.id})`;
+}
+
 export interface TopicPostsState {
   /** The topic itself, or null while loading or when it cannot be read. */
   topic: ChatTopic | null;
   posts: ChatPost[];
+  /**
+   * Each post's reactions, likers and earlier versions, as the posts' read
+   * brought them; null when it brought none (the hooks then read their own).
+   */
+  extras: PostExtras | null;
   /** The reader's own last_read_at, as it was *before* this visit marked it. */
   lastReadAt: string | null;
   loading: boolean;
@@ -463,10 +545,13 @@ export interface TopicPostsState {
   /** Reload, and know when it has landed. */
   refresh: () => Promise<void>;
   /**
-   * The live connection's first catch-up (useTopicRealtime): the posts alone,
-   * and the whole topic again only if they changed. True when they had.
+   * Posts written after the newest one held, and the topic's row again if
+   * any were: for the live connection's first moment and after a send. True
+   * when some arrived.
    */
   catchUp: () => Promise<boolean>;
+  /** A live change to one post: that post alone is read, with what hangs off it. */
+  changed: (row: Record<string, unknown>, event?: 'INSERT' | 'UPDATE') => void;
   /**
    * The room the topic is in now, when the address names another: it was
    * moved (chat_move_topic) after the link was made. Null otherwise.
@@ -475,18 +560,25 @@ export interface TopicPostsState {
 }
 
 /**
- * One topic and its posts.
+ * One topic and its posts, kept as data for the open screen.
  *
- * Three reads rather than one, and each is a different question:
+ * Four reads at once, each a different question:
  *
  *  - `chat_topic_for(topic)`, for the title, the reply count and the view
  *    count. The view count only exists inside that function.
- *  - `chat_posts`, for the posts.
+ *  - `chat_posts`, for the posts, with each post's reactions, likes and
+ *    earlier versions embedded (POST_SELECT), which the screen hands to
+ *    useReactions, usePostLikes and useEdits instead of each reading them.
  *  - the reader's own `chat_topic_reads` row, read *before* it is overwritten,
  *    so the screen knows where the reader had got to.
+ *  - `chat_topic_viewed_by_me`, so the view count includes this visit.
  *
  * Then it marks the topic read. Marking is a function and sets the server's
  * clock, so nothing here sends a timestamp.
+ *
+ * After that, a live change reads only the post it names (changed), and the
+ * first moment of the live connection and a send read only posts newer than
+ * the newest held (catchUp). A reconnect or a return reads everything again.
  */
 export function useTopicPosts(
   roomId: string | undefined,
@@ -497,6 +589,7 @@ export function useTopicPosts(
 
   const [topic, setTopic] = useState<ChatTopic | null>(null);
   const [posts, setPosts] = useState<ChatPost[]>([]);
+  const [extras, setExtras] = useState<PostExtras | null>(null);
   // A photograph removed or edited off a post leaves this device's copies.
   useForgetTakenOff(posts);
   const [lastReadAt, setLastReadAt] = useState<string | null>(null);
@@ -506,9 +599,29 @@ export function useTopicPosts(
   const inFlight = useRef<AbortController | null>(null);
   // This visit has marked once already.
   const opened = useRef(false);
-  // The read now landing, and the posts it set, for catchUp.
+  // The read now landing, for what must come after it.
   const running = useRef<Promise<void>>(Promise.resolve());
+  // The posts as last set, for reads that add to them.
   const shown = useRef<ChatPost[]>([]);
+  // Aborted when the topic changes or the screen goes.
+  const life = useRef<AbortController | null>(null);
+  // The newest read of each post wins, whatever order they come back in.
+  const turns = useRef(new Map<string, number>());
+
+  const show = useCallback((next: ChatPost[]) => {
+    shown.current = next;
+    setPosts(next);
+  }, []);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new topic is a new life.
+  useEffect(() => {
+    const controller = new AbortController();
+    life.current = controller;
+    turns.current = new Map();
+    return () => {
+      controller.abort();
+    };
+  }, [topicId]);
 
   const load = useCallback(async () => {
     if (!roomId || !topicId) {
@@ -524,10 +637,10 @@ export function useTopicPosts(
     try {
       const [topics, postRows, reads, seen] = (await Promise.all([
         readOneTopic(topicId, roomId, controller.signal),
-        readPages<PostRow>((from, to) =>
+        readPages<PostWithRow>((from, to) =>
           supabase
             .from('chat_posts')
-            .select(POST_COLUMNS)
+            .select(POST_SELECT)
             .eq('topic_id', topicId)
             .order('created_at')
             .order('id')
@@ -552,7 +665,7 @@ export function useTopicPosts(
           : Promise.resolve({ data: null, error: null }),
       ])) as [
         Result<TopicRow | null>,
-        Result<PostRow[]>,
+        Result<PostWithRow[]>,
         Result<{ last_read_at: string }>,
         Result<boolean | null>,
       ];
@@ -594,9 +707,9 @@ export function useTopicPosts(
           ? { ...toTopic(found), viewCount: Number(found.view_count) + (counted ? 1 : 0) }
           : null,
       );
-      const drawn = (postRows.data ?? []).map(toPost);
-      shown.current = drawn;
-      setPosts(drawn);
+      const rows = postRows.data ?? [];
+      show(rows.map(toPost));
+      setExtras(withExtras(null, rows));
       setLastReadAt(reads.data?.last_read_at ?? null);
       setError(null);
       setLoading(false);
@@ -605,7 +718,7 @@ export function useTopicPosts(
       // got to, and this is the visit that moves it. A failure is silent.
       // Only the first load of a visit marks through the same post again;
       // reloads mark only when the newest post moved (topic-read-mark.ts).
-      const through = postRows.data?.at(-1)?.id;
+      const through = rows.at(-1)?.id;
       if (found && through) {
         markTopicRead(topicId, through, !opened.current);
         opened.current = true;
@@ -615,7 +728,7 @@ export function useTopicPosts(
       setError(describeThrown(e, 'Could not load the topic.'));
       setLoading(false);
     }
-  }, [roomId, topicId, memberId]);
+  }, [roomId, topicId, memberId, show]);
 
   useEffect(() => {
     running.current = load();
@@ -643,54 +756,167 @@ export function useTopicPosts(
     void refresh();
   }, [refresh]);
 
-  // The screen's first read was a moment before the live connection opened:
-  // only a post written in that moment can be missing, so the posts alone are
-  // read, not the topic, the read mark and the view (2026-11-23: each was read
-  // twice on every opening).
+  // The topic's row again, for its reply count, when a post came or went.
+  // The view count only ever goes up from what is drawn: this visit's own
+  // was added above before the server had it.
+  const rereadTopic = useCallback(
+    async (signal: AbortSignal) => {
+      if (!roomId || !topicId) return;
+      const { data } = await readOneTopic(topicId, roomId, signal);
+      if (signal.aborted || data?.room_id !== roomId) return;
+      setTopic((held) =>
+        held?.id === data.id
+          ? {
+              ...held,
+              ...toTopic(data),
+              viewCount: Math.max(held.viewCount, Number(data.view_count)),
+            }
+          : held,
+      );
+    },
+    [roomId, topicId],
+  );
+
+  // Marks through the newest post held, if it is newer than where this visit
+  // marked (topic-read-mark.ts skips a mark that does not move).
+  const markNewest = useCallback(() => {
+    const newest = shown.current.at(-1);
+    if (topicId && newest) markTopicRead(topicId, newest.id, false);
+  }, [topicId]);
+
+  // The live connection's first moment, and a send: only posts after the
+  // newest held can be missing (2026-11-23: each was read twice on every
+  // opening; 2026-12-13: and then the whole topic again, not only the new).
   const catchUp = useCallback(async () => {
     await running.current;
-    if (!roomId || !topicId) return false;
-    const { data, error } = await readPages<PostRow>((from, to) =>
+    const signal = life.current?.signal;
+    const newest = shown.current.at(-1);
+    if (!roomId || !topicId || !signal || signal.aborted || !newest) return false;
+    // A function, so the check after the read is not taken as already known.
+    const gone = () => signal.aborted;
+    const { data, error: failure } = await readPages<PostWithRow>((from, to) =>
       getSupabase()
         .from('chat_posts')
-        .select(POST_COLUMNS)
+        .select(POST_SELECT)
         .eq('topic_id', topicId)
+        .or(afterPost(newest))
         .order('created_at')
         .order('id')
-        .range(from, to),
+        .range(from, to)
+        .abortSignal(signal),
     );
-    const same =
-      !error && !!data && JSON.stringify(data.map(toPost)) === JSON.stringify(shown.current);
-    if (same) return false;
-    await refresh();
+    if (gone()) return false;
+    if (failure) {
+      await refresh();
+      return true;
+    }
+    const rows = data ?? [];
+    if (rows.length === 0) return false;
+    show(upsertPosts(shown.current, rows.map(toPost)));
+    setExtras((held) => withExtras(held, rows));
+    markNewest();
+    await rereadTopic(signal);
     return true;
-  }, [roomId, topicId, refresh]);
+  }, [roomId, topicId, refresh, show, markNewest, rereadTopic]);
 
-  return { topic, posts, lastReadAt, loading, error, reload, refresh, catchUp, movedTo };
+  const changed = useCallback(
+    (row: Record<string, unknown>, event?: 'INSERT' | 'UPDATE') => {
+      const id = row.id;
+      const signal = life.current?.signal;
+      if (typeof row.topic_id === 'string' && row.topic_id !== topicId) return;
+      if (typeof id !== 'string' || !topicId || !signal) {
+        void refresh();
+        return;
+      }
+      const turn = (turns.current.get(id) ?? 0) + 1;
+      turns.current.set(id, turn);
+      const gone = () => signal.aborted || turns.current.get(id) !== turn;
+      void (async () => {
+        try {
+          // After the opening read, so it is not overwritten by an older one.
+          await running.current;
+          if (signal.aborted) return;
+          const held = shown.current.find((post) => post.id === id);
+          // A new post moves the reply count: its row at the same time.
+          const counted = !held && event !== 'UPDATE' ? rereadTopic(signal) : null;
+          const { data, error: failure } = (await getSupabase()
+            .from('chat_posts')
+            .select(POST_SELECT)
+            .eq('id', id)
+            .eq('topic_id', topicId)
+            .abortSignal(signal)
+            .maybeSingle()) as Result<PostWithRow>;
+          await counted;
+          if (gone()) return;
+          if (failure) {
+            void refresh();
+            return;
+          }
+          // Gone from what the reader may see (a block, a move): off the page.
+          if (!data) {
+            if (held) {
+              show(shown.current.filter((post) => post.id !== id));
+              void rereadTopic(signal);
+            }
+            return;
+          }
+          const post = toPost(data);
+          show(upsertPosts(shown.current, [post]));
+          setExtras((before) => withExtras(before, [data]));
+          if (!held) markNewest();
+          // Removed or put back: the count moves.
+          else if ((held.removedAt === null) !== (post.removedAt === null)) {
+            void rereadTopic(signal);
+          }
+          if (!held && !counted) void rereadTopic(signal);
+        } catch {
+          if (!signal.aborted) void refresh();
+        }
+      })();
+    },
+    [topicId, refresh, show, markNewest, rereadTopic],
+  );
+
+  return {
+    topic,
+    posts,
+    extras,
+    lastReadAt,
+    loading,
+    error,
+    reload,
+    refresh,
+    catchUp,
+    changed,
+    movedTo,
+  };
 }
 
 /** Refresh open-topic watcher TTL (3 min server-side) every 2 minutes while visible. */
 export const TOPIC_WATCH_HEARTBEAT_MS = 120_000;
 
 /**
- * A topic's posts, live. A change (and a reconnect or return) reads the posts
- * again; the likes go after them, so new posts and missed likes are one read.
- * In Broadcast mode, registers this member as watching the open topic so the
- * database only sends post/reaction frames to whoever actually has it open.
+ * A topic's posts, live. One post's change reads that post alone, with its
+ * likes, reactions and earlier versions; a reconnect or a return reads the
+ * whole topic again. In Broadcast mode, registers this member as watching the
+ * open topic so the database only sends post/reaction frames to whoever
+ * actually has it open, and the first catch-up waits for that registration,
+ * since a post written before it was never sent here.
  */
 export function useTopicRealtime(
   topicId: string | undefined,
-  posts: Pick<TopicPostsState, 'refresh' | 'catchUp'>,
+  posts: Pick<TopicPostsState, 'refresh' | 'catchUp' | 'changed' | 'extras'>,
   edits: { reload: () => void },
   likes: { reload: () => void },
 ): void {
+  const watching = useRef<Promise<unknown>>(Promise.resolve());
   useEffect(() => {
     if (!topicId || !liveByBroadcast()) return;
     const watch = () => {
       if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
-      void Promise.resolve(getSupabase().rpc('chat_watch_topic', { p_topic: topicId })).catch(
-        () => undefined,
-      );
+      watching.current = Promise.resolve(
+        getSupabase().rpc('chat_watch_topic', { p_topic: topicId }),
+      ).catch(() => undefined);
     };
     const unwatch = () => {
       void Promise.resolve(getSupabase().rpc('chat_unwatch_topic', { p_topic: topicId })).catch(
@@ -711,23 +937,31 @@ export function useTopicRealtime(
     };
   }, [topicId]);
 
+  // Without embedded rows (posts.extras null) the likes and edits read their own.
+  const brought = posts.extras !== null;
   useRealtimeRows({
     table: 'chat_posts',
     filter: topicId ? `topic_id=eq.${topicId}` : undefined,
     onChange: () => {
-      void posts.refresh().then(likes.reload);
-      // An edit arrives as an update to the post; its earlier version is a
-      // new row here.
-      edits.reload();
-    },
-    // A post in the moment before the connection opened: then the likes and
-    // edits too, as for any change.
-    onFirstSubscribe: () => {
-      void posts.catchUp().then((changed) => {
-        if (!changed) return;
+      void posts.refresh().then(() => {
+        if (brought) return;
         likes.reload();
         edits.reload();
       });
+    },
+    onRow: (row, event) => {
+      posts.changed(row, event);
+    },
+    // A post in the moment before the connection opened, or before this
+    // member was registered as watching: only posts after the newest held.
+    onFirstSubscribe: () => {
+      void watching.current
+        .then(() => posts.catchUp())
+        .then((arrived) => {
+          if (!arrived || brought) return;
+          likes.reload();
+          edits.reload();
+        });
     },
     enabled: Boolean(topicId),
   });

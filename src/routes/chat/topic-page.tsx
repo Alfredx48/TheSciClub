@@ -222,7 +222,7 @@ export default function TopicPage() {
   const account = useAccount();
   const { rooms, loading: roomsLoading } = useChatRooms();
   const topicPosts = useTopicPosts(roomId, topicId);
-  const { topic, posts, lastReadAt, loading, error, reload, movedTo } = topicPosts;
+  const { topic, posts, extras, lastReadAt, loading, error, reload, movedTo } = topicPosts;
   // Block from a post's •••: hidden here at once, and by the database on the
   // next read. Focus then goes to the heading, as the post is gone.
   const blocks = useMyBlocks();
@@ -298,13 +298,18 @@ export default function TopicPage() {
     () => posts.filter((post) => post.editedAt !== null).map((post) => post.id),
     [posts],
   );
-  const edits = useEdits(editedIds, []);
+  // Reactions, likes and earlier versions come with the posts (topics.ts):
+  // the hooks take them rather than each reading them again.
+  const edits = useEdits(editedIds, [], extras?.edits);
   const standingIds = useMemo(
     () => posts.filter((post) => post.removedAt === null).map((post) => post.id),
     [posts],
   );
-  const reactions = useReactions('post', standingIds, account.userId, { within: topicId });
-  const likes = usePostLikes(standingIds);
+  const reactions = useReactions('post', standingIds, account.userId, {
+    within: topicId,
+    known: extras?.reactions,
+  });
+  const likes = usePostLikes(standingIds, undefined, extras?.likers);
   // Counted after this visit's read-through write lands, not before it too.
   const views = usePostViews(standingIds, { afterVisit: true });
 
@@ -782,7 +787,8 @@ export default function TopicPage() {
           const result = await sendPost(replyTopic, account.userId, body, paths, to.id, anonymous);
           if (!result.ok) return result.error;
           setReplyingTo(null);
-          reload();
+          // Only what is newer than the newest post held: this one.
+          void topicPosts.catchUp();
           return null;
         }}
       />
@@ -1104,7 +1110,7 @@ export default function TopicPage() {
                     anonymous,
                   );
                   if (!result.ok) return result.error;
-                  reload();
+                  void topicPosts.catchUp();
                   return null;
                 }}
               />

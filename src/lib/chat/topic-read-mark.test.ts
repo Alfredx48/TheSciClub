@@ -166,3 +166,76 @@ describe('bursts', () => {
     expect(marks()).toEqual(['post-1', 'post-1']);
   });
 });
+
+describe('the open topic keeps up without reading it all again (2026-12-13)', () => {
+  it('hands over what the posts brought, and a live change or catch-up reads only what it names', async () => {
+    state.tables.chat_posts = [
+      {
+        ...post(1),
+        chat_post_reactions: [{ target_id: 'post-1', member_id: 'x', emoji: '❤️' }],
+        chat_post_likes: [
+          { member_id: 'late', liked_at: '2026-01-02T00:00:00Z' },
+          { member_id: 'early', liked_at: '2026-01-01T00:00:00Z' },
+        ],
+        chat_edits: [],
+      },
+      { ...post(2), chat_post_reactions: [], chat_post_likes: [], chat_edits: [] },
+    ];
+    const { result, unmount } = renderHook(() => useTopicPosts('room', 'topic'));
+    await waitFor(() => {
+      expect(result.current.posts).toHaveLength(2);
+    });
+    expect(result.current.extras?.reactions.get('post-1')).toHaveLength(1);
+    expect(result.current.extras?.likers.get('post-1')).toEqual(['early', 'late']);
+    expect(result.current.extras?.edits.get('post-2')).toEqual([]);
+
+    // Post 1 changes with no frame for it; a frame names post 3 alone.
+    const [first, second] = state.tables.chat_posts;
+    state.tables.chat_posts = [
+      { ...first, body: 'Changed unseen' },
+      second ?? {},
+      {
+        ...post(3),
+        chat_post_reactions: [],
+        chat_post_likes: [{ member_id: 'me', liked_at: 'x' }],
+      },
+    ];
+    const topicReads = () => state.sent.mock.calls.filter(([n]) => n === 'chat_topic_for').length;
+    const before = topicReads();
+    act(() => {
+      result.current.changed({ id: 'post-3', topic_id: 'topic' }, 'INSERT');
+    });
+    await waitFor(() => {
+      expect(result.current.posts.map((p) => p.id)).toEqual(['post-1', 'post-2', 'post-3']);
+    });
+    expect(result.current.posts[0]?.body).toBe('Post 1');
+    expect(result.current.extras?.likers.get('post-3')).toEqual(['me']);
+    expect(result.current.extras?.reactions.get('post-1')).toHaveLength(1);
+    // A new post moves the reply count: the topic's row once more.
+    await waitFor(() => {
+      expect(topicReads()).toBe(before + 1);
+    });
+
+    // A frame for another topic is not this one's.
+    act(() => {
+      result.current.changed({ id: 'post-1', topic_id: 'elsewhere' }, 'UPDATE');
+    });
+
+    // The catch-up asks only for posts after the newest held.
+    state.tables.chat_posts = [...state.tables.chat_posts, post(4)];
+    let arrived = false;
+    await act(async () => {
+      arrived = await result.current.catchUp();
+    });
+    expect(arrived).toBe(true);
+    expect(result.current.posts.map((p) => p.id)).toEqual(['post-1', 'post-2', 'post-3', 'post-4']);
+    expect(result.current.posts[0]?.body).toBe('Post 1');
+    await act(async () => {
+      arrived = await result.current.catchUp();
+    });
+    expect(arrived).toBe(false);
+
+    unmount();
+    expect(marks()).toEqual(['post-2', 'post-4']);
+  });
+});
