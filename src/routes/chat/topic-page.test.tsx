@@ -6,6 +6,7 @@ import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Blocks from '@/lib/blocks';
 import type * as Attachments from '@/lib/chat/attachments';
 import { memberDraftKey, writeDraft } from '@/lib/chat/drafts';
+import type * as Edits from '@/lib/chat/edits';
 import type * as Likes from '@/lib/chat/likes';
 import type * as Reactions from '@/lib/chat/reactions';
 import type * as Reports from '@/lib/chat/reports';
@@ -120,7 +121,8 @@ vi.mock('@/lib/chat/likes', async (importOriginal) => ({
 
 // chat_edits is administrators' reading; the hook has its own test, and an
 // unmocked read here would reach for the network.
-vi.mock('@/lib/chat/edits', () => ({
+vi.mock('@/lib/chat/edits', async (importOriginal) => ({
+  ...(await importOriginal<typeof Edits>()),
   useEdits: () => ({
     byPost: db.edits,
     byMessage: new Map(),
@@ -171,6 +173,8 @@ vi.mock('@/lib/chat/topics', async (importOriginal) => ({
     loading: false,
     error: null,
     reload: () => undefined,
+    extras: null,
+    catchUp: () => Promise.resolve(false),
     movedTo: db.movedTo,
   }),
   useTopicIsQuestion: (id: string | undefined) => {

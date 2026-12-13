@@ -326,6 +326,12 @@ function countsFromInitial(
 export function usePostLikes(
   postIds: readonly string[],
   initial?: ReadonlyMap<string, InitialPostLikes>,
+  /**
+   * Who liked each post, first liker first, as the screen's own read brought
+   * them (a topic's posts embed their likes). Those posts' likes are not read
+   * again here, only their scores; a new map (the screen read again) is a new read.
+   */
+  likers?: ReadonlyMap<string, readonly string[]>,
 ): PostLikesState {
   const account = useAccount();
   const announce = useAnnounce();
@@ -383,6 +389,13 @@ export function usePostLikes(
     attempt: number;
   } | null>(null);
   const kept = useKeptRead();
+  // Each new `likers` is a new read of the screen: its likes are drawn even
+  // when the kept read below would otherwise skip.
+  const likersSeen = useRef<{ map: typeof likers; turn: number }>({ map: likers, turn: 0 });
+  if (likersSeen.current.map !== likers) {
+    likersSeen.current = { map: likers, turn: likersSeen.current.turn + 1 };
+  }
+  const likersTurn = likers ? likersSeen.current.turn : -1;
 
   useEffect(
     () => () => {
@@ -438,7 +451,7 @@ export function usePostLikes(
       if (seeded.current?.attempt === attempt) return;
     }
     // A kept tab shown again within the minute (lib/kept-reads.ts).
-    const read = `${memberId}|${key}|${attempt}`;
+    const read = `${memberId}|${key}|${attempt}|${likersTurn}`;
     if (kept.fresh(read)) return;
     const landed = kept.start(read);
     const controller = new AbortController();
@@ -458,8 +471,16 @@ export function usePostLikes(
               error: Failure | null;
             }>,
         ).catch(() => ({ data: null, error: null }));
+        // What the screen's read brought is not asked for again.
+        const brought: LikeRow[] = [];
+        const missing: string[] = [];
+        for (const id of ids) {
+          const who = likers?.get(id);
+          if (who) for (const member_id of who) brought.push({ post_id: id, member_id });
+          else missing.push(id);
+        }
         // Batched and paged: one read was capped at 1,000 likes and put every id in the URL.
-        const { data, error: failed } = await readInBatches<LikeRow>(ids, (batch) =>
+        const asked = await readInBatches<LikeRow>(missing, (batch) =>
           readPages<LikeRow>((first, last) =>
             getSupabase()
               .from('chat_post_likes')
@@ -472,6 +493,8 @@ export function usePostLikes(
               .abortSignal(controller.signal),
           ),
         );
+        const failed = asked.error;
+        const data = asked.error ? null : [...brought, ...(asked.data ?? [])];
         const scored = await scoreRead;
         if (controller.signal.aborted) return;
         if (failed) {
@@ -517,7 +540,7 @@ export function usePostLikes(
     return () => {
       controller.abort();
     };
-  }, [memberId, key, attempt, kept, initial]);
+  }, [memberId, key, attempt, kept, initial, likers, likersTurn]);
 
   const loadLikesFor = useCallback(
     (postId: string) => {
