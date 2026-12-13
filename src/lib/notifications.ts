@@ -104,7 +104,12 @@ function toNotification(row: Row): AppNotification {
     place: row.place,
     excerpt: row.excerpt,
     detail: row.detail,
-    url: row.url ?? '/home',
+    // Who joined on an invite opens their profile, not the invites page (the owner,
+    // 2026-12-13); actor_id is them.
+    url:
+      row.kind === 'invite_joined' && row.actor_id
+        ? `/peers/${row.actor_id}`
+        : (row.url ?? '/home'),
   };
 }
 

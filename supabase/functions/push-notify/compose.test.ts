@@ -331,9 +331,21 @@ describe('compose', () => {
   });
 
   it('says who joined on an invite', () => {
-    expect(compose(owed({ kind: 'invite_joined', actor_name: 'Ana', body: null }))).toMatchObject({
+    expect(
+      compose(
+        owed({
+          kind: 'invite_joined',
+          actor_name: 'Ana',
+          body: null,
+          url: '/invites',
+          tag: 'joined:m-ana',
+        }),
+      ),
+    ).toMatchObject({
       title: 'Somebody you invited joined',
       body: 'Ana joined the club.',
+      // Their profile, not the invites page (2026-12-13).
+      url: '/peers/m-ana?n=joined%3Am-ana',
     });
   });
 

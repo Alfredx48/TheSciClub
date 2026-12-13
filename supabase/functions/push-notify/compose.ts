@@ -341,8 +341,17 @@ export function compose(owed: Owed): PushMessage | null {
         body: 'A member reported something. Open Admin to see it.',
         ...where,
       };
-    case 'invite_joined':
-      return { title: 'Somebody you invited joined', body: `${name} joined the club.`, ...where };
+    // Opens who joined, not the invites page (the owner, 2026-12-13). The
+    // tag is 'joined:' and their id.
+    case 'invite_joined': {
+      const joined = owed.tag.startsWith('joined:') ? owed.tag.slice('joined:'.length) : '';
+      return {
+        title: 'Somebody you invited joined',
+        body: `${name} joined the club.`,
+        ...where,
+        ...(joined ? { url: withTag(`/peers/${joined}`, owed.tag) } : {}),
+      };
+    }
     // Somebody asked for an invite (20261029030000): subject is the
     // organization, detail their name. Only the org admin's own devices.
     case 'invite_request': {
