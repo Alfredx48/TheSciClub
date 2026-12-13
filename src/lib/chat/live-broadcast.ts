@@ -39,8 +39,12 @@ export interface LiveRowListener {
   table: string;
   filter: string | undefined;
   row: (record: LiveRow | undefined, event: LiveEvent) => void;
-  /** Called on channel subscribe (first time and reconnects). */
-  subscribed: (reopenedFromHidden: boolean) => void;
+  /**
+   * Called on channel subscribe (first time and reconnects). `joinedLive`: the
+   * channel was already live when this listener was added, so nothing done
+   * after that moment can be missed.
+   */
+  subscribed: (reopenedFromHidden: boolean, joinedLive?: boolean) => void;
   /** Called on `{"k":"blocks"}` so active screens immediately refetch through RLS. */
   blocksChanged: () => void;
 }
@@ -332,7 +336,7 @@ function maybeCleanup(): void {
 export function watchLiveRows(listener: LiveRowListener): () => void {
   rowListeners.add(listener);
   bindVisibility();
-  if (bus?.live) listener.subscribed(false);
+  if (bus?.live) listener.subscribed(false, true);
   else void ensureConnected(false);
 
   return () => {

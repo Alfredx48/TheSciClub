@@ -338,7 +338,7 @@ it('checks the topic list alone on first subscribe and reloads stats, openers an
   renderRoom();
 
   await act(async () => {
-    db.realtime?.onFirstSubscribe?.();
+    db.realtime?.onFirstSubscribe?.({ joinedLive: false });
     await Promise.resolve();
   });
   expect(db.catchUp).toHaveBeenCalledTimes(1);
@@ -348,7 +348,7 @@ it('checks the topic list alone on first subscribe and reloads stats, openers an
 
   db.catchUpChanged = true;
   await act(async () => {
-    db.realtime?.onFirstSubscribe?.();
+    db.realtime?.onFirstSubscribe?.({ joinedLive: false });
     await Promise.resolve();
   });
   expect(db.catchUp).toHaveBeenCalledTimes(2);

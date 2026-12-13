@@ -52,8 +52,12 @@ export interface RealtimeRowsOptions {
    * cover that moment: a cheaper read, such as the posts alone, which re-reads
    * the rest only if something did arrive. Reconnections still call
    * `onChange`: those cover a gap of any length.
+   *
+   * `joinedLive` (per-member Broadcast only): the member's channel was already
+   * live when this screen started listening, so a read the screen started at
+   * the same time missed nothing, and the catch-up can be skipped.
    */
-  onFirstSubscribe?: () => void;
+  onFirstSubscribe?: (info: { joinedLive: boolean }) => void;
   /**
    * Given, deletes are heard too, with the old row's key only. Realtime cannot
    * filter a delete, so this hears every one on the table and must check it.
@@ -144,12 +148,12 @@ export function useRealtimeRows({
           if (latestRow.current && record) latestRow.current(record, event);
           else latest.current();
         },
-        subscribed: (reopenedFromHidden) => {
+        subscribed: (reopenedFromHidden, joinedLive = false) => {
           const first = !hadFirstSubscribe;
           hadFirstSubscribe = true;
           if (reopenedFromHidden && !first) return;
           if (first && latestFirst.current) {
-            if (!pageHidden()) latestFirst.current();
+            if (!pageHidden()) latestFirst.current({ joinedLive });
           } else fire();
         },
         blocksChanged: fire,
@@ -226,7 +230,7 @@ export function useRealtimeRows({
           return;
         }
         if (first && latestFirst.current) {
-          if (!pageHidden()) latestFirst.current();
+          if (!pageHidden()) latestFirst.current({ joinedLive: false });
         } else fire();
       });
     };

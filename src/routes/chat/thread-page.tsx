@@ -101,18 +101,25 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     reveal,
     reload,
     catchUp,
+    returned,
     changed,
+    roster,
+    rereadThread,
+    notify,
+    reactions: knownReactions,
     send,
     edit,
     remove,
   } = useThreadMessages(threadId);
+  // The messages' own read brought their reactions; only others are read here.
   const reactions = useReactions(
     'message',
     messages.filter((m) => !m.pending && !m.notice && m.removedAt === null).map((m) => m.id),
     account.userId,
-    { within: threadId },
+    { within: threadId, known: knownReactions },
   );
-  const reads = useThreadReadReceipts(threadId);
+  // The roster came with the thread; live read positions are applied over it.
+  const reads = useThreadReadReceipts(threadId, { roster, reread: rereadThread });
   // Important messages (20261113140000): the gold ones, the banner, who acknowledged.
   const important = useThreadImportant(threadId, thread?.kind === 'group');
   const importantById = new Map(important.items.map((item) => [item.messageId, item]));
@@ -135,14 +142,18 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   );
   const shared = useSharedPosts(sharedMessageIds);
 
-  // Live: a changed row fetches just that message (a removal arrives as an
-  // UPDATE); first subscribe catches up only on messages newer than the newest
-  // shown; reconnects and page returns read the newest page again.
+  // Live: a changed row is applied as it came (a removal arrives as an
+  // UPDATE). The first subscribe catches up on messages newer than the newest
+  // shown, unless the channel was already live as the screen opened; a return
+  // reads what changed while away; a reconnect reads the newest page again.
   useRealtimeRows({
     table: 'chat_messages',
     filter: threadId ? `thread_id=eq.${threadId}` : undefined,
     onChange: reload,
-    onFirstSubscribe: catchUp ?? reload,
+    onFirstSubscribe: ({ joinedLive }) => {
+      if (!joinedLive) (catchUp ?? reload)();
+    },
+    onReturn: returned,
     onRow: changed,
     enabled: Boolean(threadId),
   });
@@ -650,6 +661,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
               threadId={thread.id}
               group={thread.kind === 'group'}
               className="flex-none"
+              known={notify}
             />
           </div>
         </div>
