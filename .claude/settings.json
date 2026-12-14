@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "f=\"$CLAUDE_PROJECT_DIR/admin/entry-prompts-hook.mjs\"; [ -f \"$f\" ] && node \"$f\" || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

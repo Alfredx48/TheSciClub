@@ -62,8 +62,8 @@ jobs:
           last=$(git describe --tags --abbrev=0 --match 'release-*' HEAD 2>/dev/null || true)
           if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/main ] && [ -n "$last" ] && \
              ! git diff --name-only "$last" HEAD \
-               | grep -qvE '^(admin/|cloudflare/admin/|vite\.admin\.config\.ts$|supabase/templates/magic_link\.html$|CLAUDE\.md$)'; then
-            echo "Only the admin site or CLAUDE.md changed since $last: the app is not redeployed."
+               | grep -qvE '^(admin/|cloudflare/admin/|vite\.admin\.config\.ts$|supabase/templates/magic_link\.html$|CLAUDE\.md$|\.claude/)'; then
+            echo "Only the admin site, CLAUDE.md or .claude/ changed since $last: the app is not redeployed."
             echo "app=no" >> "$GITHUB_OUTPUT"
           else
             echo "app=yes" >> "$GITHUB_OUTPUT"
