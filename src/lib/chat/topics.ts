@@ -2,7 +2,9 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
 import { holdBadgesFor } from '@/lib/badges';
 import { MAX_ATTACHMENTS, useForgetTakenOff } from '@/lib/chat/attachments';
+import { AUTHOR_COLUMNS, type ChatAuthorRow, rememberChatAuthors } from '@/lib/chat/authors';
 import { EDIT_COLUMNS, type EditRow, toEdit } from '@/lib/chat/edits';
+import type { PostScore, Vote } from '@/lib/chat/likes';
 import { toLinkPreview } from '@/lib/chat/link-preview';
 import { liveByBroadcast } from '@/lib/chat/live-broadcast';
 import { POST_MAX_WORDS } from '@/lib/chat/post-length';
@@ -454,17 +456,120 @@ async function readOneTopic(
   return { data: all.data?.find((row) => row.id === topicId) ?? null, error: all.error };
 }
 
+/** One post's numbers as chat_topic_open brings them (20261213100000). */
+interface NumbersRow {
+  score: number;
+  my_vote: number;
+  boost: number | null;
+  /** Null once removed. */
+  views: number | null;
+  /** The reader is already among the views, or wrote it. */
+  seen: boolean;
+}
+
+interface OpenTopicRow extends TopicRow {
+  my_last_read_at: string | null;
+  viewed_by_me: boolean | null;
+  numbers: Record<string, NumbersRow> | null;
+}
+
+interface OpenTopic {
+  row: TopicRow;
+  /** The reader's last_read_at before this visit. */
+  lastReadAt: string | null;
+  /** Null: not known (a database before 20261204000000). */
+  viewedByMe: boolean | null;
+  /** Null: a database before 20261213100000, so the hooks read their own. */
+  numbers: Record<string, NumbersRow> | null;
+}
+
+/**
+ * The topic as its page opens it, in one call (chat_topic_open): its row, the
+ * reader's last_read_at and whether they are a viewer, and every post's score,
+ * vote and view count. Before 20261213100000, the three reads it replaced.
+ */
+async function readOpenTopic(
+  topicId: string,
+  roomId: string,
+  memberId: string | null,
+  signal: AbortSignal,
+  /** False for a re-read, which wants only the row and the numbers. */
+  full = true,
+): Promise<Result<OpenTopic | null>> {
+  const supabase = getSupabase();
+  const open = (await supabase
+    .rpc('chat_topic_open', { topic: topicId })
+    .abortSignal(signal)) as Result<OpenTopicRow[]>;
+  if (!missingFunction(open.error)) {
+    const row = open.data?.[0];
+    return {
+      data: row
+        ? {
+            row,
+            lastReadAt: row.my_last_read_at,
+            viewedByMe: row.viewed_by_me,
+            numbers: row.numbers,
+          }
+        : null,
+      error: open.error,
+    };
+  }
+  if (!full) {
+    const one = await readOneTopic(topicId, roomId, signal);
+    return {
+      data: one.data ? { row: one.data, lastReadAt: null, viewedByMe: null, numbers: null } : null,
+      error: one.error,
+    };
+  }
+  const [topics, reads, seen] = (await Promise.all([
+    readOneTopic(topicId, roomId, signal),
+    memberId
+      ? supabase
+          .from('chat_topic_reads')
+          .select('last_read_at')
+          .eq('topic_id', topicId)
+          .eq('member_id', memberId)
+          // Before maybeSingle(), not after: that one returns a promise
+          // rather than the builder, so the signal has nowhere to go.
+          .abortSignal(signal)
+          .maybeSingle()
+      : Promise.resolve({ data: null, error: null }),
+    memberId
+      ? supabase.rpc('chat_topic_viewed_by_me', { topic: topicId }).abortSignal(signal)
+      : Promise.resolve({ data: null, error: null }),
+  ])) as [Result<TopicRow | null>, Result<{ last_read_at: string }>, Result<boolean | null>];
+  return {
+    data: topics.data
+      ? {
+          row: topics.data,
+          lastReadAt: reads.data?.last_read_at ?? null,
+          viewedByMe: seen.error ? null : seen.data,
+          numbers: null,
+        }
+      : null,
+    error: topics.error,
+  };
+}
+
 /**
  * A topic's posts with what hangs off each, in one read: its reactions, who
- * liked it and its earlier versions. RLS applies to each embedded table as it
- * does to a read of its own, so nothing comes that a separate read would not.
+ * liked it, its earlier versions and who wrote it. RLS applies to each
+ * embedded table as it does to a read of its own, so nothing comes that a
+ * separate read would not; an anonymous post has no author to embed.
  */
-export const POST_SELECT = `${POST_COLUMNS}, chat_post_reactions(target_id, member_id, emoji), chat_post_likes(member_id, liked_at), chat_edits(${EDIT_COLUMNS})`;
+export const POST_SELECT = `${POST_COLUMNS}, chat_post_reactions(target_id, member_id, emoji), chat_post_likes(member_id, liked_at), chat_edits(${EDIT_COLUMNS}), author:chat_authors!chat_posts_author_id_fkey(${AUTHOR_COLUMNS})`;
 
 interface PostWithRow extends PostRow {
   chat_post_reactions?: ReactionRow[] | null;
   chat_post_likes?: { member_id: string; liked_at: string }[] | null;
   chat_edits?: EditRow[] | null;
+  author?: ChatAuthorRow | null;
+}
+
+/** The authors the posts brought, for every screen that draws them, so none reads them. */
+function rememberAuthors(rows: readonly PostWithRow[]): void {
+  const authors = rows.flatMap((row) => (row.author ? [row.author] : []));
+  if (authors.length > 0) rememberChatAuthors(authors);
 }
 
 /** What the posts' read brought for each post, for the hooks that would otherwise read it. */
@@ -474,6 +579,53 @@ export interface PostExtras {
   likers: ReadonlyMap<string, readonly string[]>;
   /** Earlier versions, oldest first. */
   edits: ReadonlyMap<string, readonly ChatEdit[]>;
+  /**
+   * Each post's score, the reader's vote and an administrator's boost, from
+   * chat_topic_open; null before 20261213100000 (usePostLikes reads them).
+   */
+  scores: ReadonlyMap<string, PostScore> | null;
+  /**
+   * Each post's view count with this visit in it (it marks the topic read
+   * through its newest post, which counts the reader on every post they did
+   * not write); null before 20261213100000 (usePostViews reads them).
+   */
+  views: ReadonlyMap<string, number> | null;
+}
+
+const NO_EXTRAS: PostExtras = {
+  reactions: new Map(),
+  likers: new Map(),
+  edits: new Map(),
+  scores: null,
+  views: null,
+};
+
+/** The numbers chat_topic_open brought, over what was held. A new entry only where one moved. */
+export function withNumbers(
+  held: PostExtras | null,
+  numbers: Record<string, NumbersRow> | null,
+): PostExtras | null {
+  if (!numbers) return held;
+  const base = held ?? NO_EXTRAS;
+  const scores = new Map(base.scores);
+  const views = new Map(base.views);
+  for (const [id, row] of Object.entries(numbers)) {
+    const score: PostScore = {
+      score: row.score,
+      myVote: Math.sign(row.my_vote) as Vote,
+      boost: row.boost,
+    };
+    // The same entry where nothing moved, so what is drawn for it stays (usePostLikes).
+    const before = scores.get(id);
+    const same =
+      before?.score === score.score &&
+      before.myVote === score.myVote &&
+      before.boost === score.boost;
+    if (!same) scores.set(id, score);
+    if (row.views === null) views.delete(id);
+    else views.set(id, row.views + (row.seen ? 0 : 1));
+  }
+  return { ...base, scores, views };
 }
 
 /**
@@ -513,7 +665,7 @@ export function withExtras(
       brought = true;
     }
   }
-  return brought ? { reactions, likers, edits } : held;
+  return brought ? { ...(held ?? NO_EXTRAS), reactions, likers, edits } : held;
 }
 
 /** The posts held, with these written over or added, in server order. */
@@ -522,6 +674,9 @@ export function upsertPosts(held: readonly ChatPost[], arrived: readonly ChatPos
   for (const post of arrived) byId.set(post.id, post);
   return [...byId.values()].sort(byPostTime);
 }
+
+/** A post id is letters, digits and hyphens: nothing that could open another filter. */
+const POST_ID = /^[0-9a-z-]+$/i;
 
 /** PostgREST's "strictly after this post", in server order. */
 export function afterPost(post: Pick<ChatPost, 'createdAt' | 'id'>): string {
@@ -636,8 +791,8 @@ export function useTopicPosts(
     const supabase = getSupabase();
 
     try {
-      const [topics, postRows, reads, seen] = (await Promise.all([
-        readOneTopic(topicId, roomId, controller.signal),
+      const [topicRead, postRows] = (await Promise.all([
+        readOpenTopic(topicId, roomId, memberId, controller.signal),
         readPages<PostWithRow>((from, to) =>
           supabase
             .from('chat_posts')
@@ -646,33 +801,13 @@ export function useTopicPosts(
             .order('created_at')
             .order('id')
             .range(from, to)
-            .abortSignal(controller.signal),
+            .abortSignal(controller.signal)
+            .overrideTypes<PostWithRow[], { merge: false }>(),
         ),
-        memberId
-          ? supabase
-              .from('chat_topic_reads')
-              .select('last_read_at')
-              .eq('topic_id', topicId)
-              .eq('member_id', memberId)
-              // Before maybeSingle(), not after: that one returns a promise
-              // rather than the builder, so the signal has nowhere to go.
-              .abortSignal(controller.signal)
-              .maybeSingle()
-          : Promise.resolve({ data: null, error: null }),
-        memberId
-          ? supabase
-              .rpc('chat_topic_viewed_by_me', { topic: topicId })
-              .abortSignal(controller.signal)
-          : Promise.resolve({ data: null, error: null }),
-      ])) as [
-        Result<TopicRow | null>,
-        Result<PostWithRow[]>,
-        Result<{ last_read_at: string }>,
-        Result<boolean | null>,
-      ];
+      ])) as [Result<OpenTopic | null>, Result<PostWithRow[]>];
       if (aborted()) return;
 
-      const failure = topics.error ?? postRows.error;
+      const failure = topicRead.error ?? postRows.error;
       if (failure) {
         setError(describeError(failure, 'Could not load the topic.'));
         setLoading(false);
@@ -680,7 +815,8 @@ export function useTopicPosts(
       }
 
       // In another room: moved, which the check below tells apart.
-      const found = topics.data?.room_id === roomId ? topics.data : null;
+      const open = topicRead.data?.row.room_id === roomId ? topicRead.data : null;
+      const found = open?.row ?? null;
       if (!found) {
         // Not in this room: moved since the address was made, or gone.
         const where = (await supabase
@@ -701,7 +837,7 @@ export function useTopicPosts(
       // (20261016020000). Nor for one who liked or reacted from Home, already
       // counted (20261019000000); without that answer, the read row decides.
       const counted =
-        (seen.error || seen.data === null ? reads.data === null : !seen.data) &&
+        (open?.viewedByMe == null ? open?.lastReadAt == null : !open.viewedByMe) &&
         found?.author_id !== memberId;
       setTopic(
         found
@@ -709,9 +845,11 @@ export function useTopicPosts(
           : null,
       );
       const rows = postRows.data ?? [];
+      // Before the posts are drawn, so their authors are drawn with them.
+      rememberAuthors(rows);
       show(rows.map(toPost));
-      setExtras(withExtras(null, rows));
-      setLastReadAt(reads.data?.last_read_at ?? null);
+      setExtras(withNumbers(withExtras(null, rows), open?.numbers ?? null));
+      setLastReadAt(open?.lastReadAt ?? null);
       setError(null);
       setLoading(false);
 
@@ -757,25 +895,27 @@ export function useTopicPosts(
     void refresh();
   }, [refresh]);
 
-  // The topic's row again, for its reply count, when a post came or went.
-  // The view count only ever goes up from what is drawn: this visit's own
-  // was added above before the server had it.
+  // The topic's row again, for its reply count, when a post came or went,
+  // with every post's numbers. The view count only ever goes up from what is
+  // drawn: this visit's own was added above before the server had it.
   const rereadTopic = useCallback(
     async (signal: AbortSignal) => {
       if (!roomId || !topicId) return;
-      const { data } = await readOneTopic(topicId, roomId, signal);
-      if (signal.aborted || data?.room_id !== roomId) return;
+      const { data } = await readOpenTopic(topicId, roomId, memberId, signal, false);
+      if (signal.aborted || data?.row.room_id !== roomId) return;
+      const row = data.row;
       setTopic((held) =>
-        held?.id === data.id
+        held?.id === row.id
           ? {
               ...held,
-              ...toTopic(data),
-              viewCount: Math.max(held.viewCount, Number(data.view_count)),
+              ...toTopic(row),
+              viewCount: Math.max(held.viewCount, Number(row.view_count)),
             }
           : held,
       );
+      setExtras((held) => withNumbers(held, data.numbers));
     },
-    [roomId, topicId],
+    [roomId, topicId, memberId],
   );
 
   // Marks through the newest post held, if it is newer than where this visit
@@ -804,7 +944,8 @@ export function useTopicPosts(
         .order('created_at')
         .order('id')
         .range(from, to)
-        .abortSignal(signal),
+        .abortSignal(signal)
+        .overrideTypes<PostWithRow[], { merge: false }>(),
     );
     if (gone()) return false;
     if (failure) {
@@ -813,6 +954,7 @@ export function useTopicPosts(
     }
     const rows = data ?? [];
     if (rows.length === 0) return false;
+    rememberAuthors(rows);
     show(upsertPosts(shown.current, rows.map(toPost)));
     setExtras((held) => withExtras(held, rows));
     markNewest();
@@ -825,7 +967,7 @@ export function useTopicPosts(
       const id = row.id;
       const signal = life.current?.signal;
       if (typeof row.topic_id === 'string' && row.topic_id !== topicId) return;
-      if (typeof id !== 'string' || !topicId || !signal) {
+      if (typeof id !== 'string' || !POST_ID.test(id) || !topicId || !signal) {
         void refresh();
         return;
       }
@@ -838,38 +980,52 @@ export function useTopicPosts(
           await running.current;
           if (signal.aborted) return;
           const held = shown.current.find((post) => post.id === id);
+          const fresh = !held && event !== 'UPDATE';
           // A new post moves the reply count: its row at the same time.
-          const counted = !held && event !== 'UPDATE' ? rereadTopic(signal) : null;
-          const { data, error: failure } = (await getSupabase()
-            .from('chat_posts')
-            .select(POST_SELECT)
-            .eq('id', id)
-            .eq('topic_id', topicId)
-            .abortSignal(signal)
-            .maybeSingle()) as Result<PostWithRow>;
+          const counted = fresh ? rereadTopic(signal) : null;
+          // A new post brings anything else written after the newest held, so
+          // a post written as the topic opened, before this member was
+          // watching it, comes with the next one (2026-12-13: in place of
+          // reading after every opening). An edit or a removal: that post alone.
+          const newest = shown.current.at(-1);
+          const { data, error: failure } = await readPages<PostWithRow>((from, to) => {
+            const query = getSupabase()
+              .from('chat_posts')
+              .select(POST_SELECT)
+              .eq('topic_id', topicId);
+            return (
+              fresh && newest ? query.or(`id.eq.${id},${afterPost(newest)}`) : query.eq('id', id)
+            )
+              .order('created_at')
+              .order('id')
+              .range(from, to)
+              .abortSignal(signal)
+              .overrideTypes<PostWithRow[], { merge: false }>();
+          });
           await counted;
           if (gone()) return;
           if (failure) {
             void refresh();
             return;
           }
+          const rows = data ?? [];
+          const row = rows.find((one) => one.id === id);
           // Gone from what the reader may see (a block, a move): off the page.
-          if (!data) {
-            if (held) {
-              show(shown.current.filter((post) => post.id !== id));
-              void rereadTopic(signal);
-            }
-            return;
-          }
-          const post = toPost(data);
-          show(upsertPosts(shown.current, [post]));
-          setExtras((before) => withExtras(before, [data]));
-          if (!held) markNewest();
-          // Removed or put back: the count moves.
-          else if ((held.removedAt === null) !== (post.removedAt === null)) {
+          if (!row && held) {
+            show(shown.current.filter((post) => post.id !== id));
             void rereadTopic(signal);
           }
-          if (!held && !counted) void rereadTopic(signal);
+          if (rows.length === 0) return;
+          const arrived = rows.filter((one) => !shown.current.some((post) => post.id === one.id));
+          rememberAuthors(rows);
+          show(upsertPosts(shown.current, rows.map(toPost)));
+          setExtras((before) => withExtras(before, rows));
+          if (arrived.length > 0) markNewest();
+          // Removed or put back: the count moves.
+          const post = row ? toPost(row) : null;
+          if (held && post && (held.removedAt === null) !== (post.removedAt === null)) {
+            void rereadTopic(signal);
+          } else if (arrived.length > 0 && !counted) void rereadTopic(signal);
         } catch {
           if (!signal.aborted) void refresh();
         }
@@ -953,9 +1109,12 @@ export function useTopicRealtime(
     onRow: (row, event) => {
       posts.changed(row, event);
     },
-    // A post in the moment before the connection opened, or before this
-    // member was registered as watching: only posts after the newest held.
-    onFirstSubscribe: () => {
+    // The member's channel was already live (joinedLive): nothing to catch up
+    // on but a post in the moment before this member was registered as
+    // watching, which the next new post brings (changed). A cold start, the
+    // channel opening as the topic does: only posts after the newest held.
+    onFirstSubscribe: ({ joinedLive }) => {
+      if (joinedLive) return;
       void watching.current
         .then(() => posts.catchUp())
         .then((arrived) => {

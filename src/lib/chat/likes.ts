@@ -332,6 +332,12 @@ export function usePostLikes(
    * again here, only their scores; a new map (the screen read again) is a new read.
    */
   likers?: ReadonlyMap<string, readonly string[]>,
+  /**
+   * Each post's score, the reader's vote and an administrator's boost, as the
+   * screen's own read brought them (a topic's chat_topic_open). Those posts'
+   * scores are not read here.
+   */
+  given?: ReadonlyMap<string, PostScore>,
 ): PostLikesState {
   const account = useAccount();
   const announce = useAnnounce();
@@ -389,13 +395,26 @@ export function usePostLikes(
     attempt: number;
   } | null>(null);
   const kept = useKeptRead();
-  // Each new `likers` is a new read of the screen: its likes are drawn even
-  // when the kept read below would otherwise skip.
-  const likersSeen = useRef<{ map: typeof likers; turn: number }>({ map: likers, turn: 0 });
-  if (likersSeen.current.map !== likers) {
-    likersSeen.current = { map: likers, turn: likersSeen.current.turn + 1 };
+  // Each new `likers` or `given` is a new read of the screen: it is drawn
+  // even when the kept read below would otherwise skip.
+  const screenSeen = useRef<{ likers: typeof likers; given: typeof given; turn: number }>({
+    likers,
+    given,
+    turn: 0,
+  });
+  if (screenSeen.current.likers !== likers || screenSeen.current.given !== given) {
+    screenSeen.current = { likers, given, turn: screenSeen.current.turn + 1 };
   }
-  const likersTurn = likers ? likersSeen.current.turn : -1;
+  const screenTurn = likers || given ? screenSeen.current.turn : -1;
+  // What the screen brought for each post when it was last drawn. The screen
+  // hands the same entry back for a post it did not read again; that post
+  // keeps what is drawn, a vote made since included (2026-12-13).
+  const applied = useRef<{
+    likers: Map<string, readonly string[]>;
+    given: Map<string, PostScore>;
+  }>({ likers: new Map(), given: new Map() });
+  const byPostRef = useRef(byPost);
+  byPostRef.current = byPost;
 
   useEffect(
     () => () => {
@@ -451,7 +470,7 @@ export function usePostLikes(
       if (seeded.current?.attempt === attempt) return;
     }
     // A kept tab shown again within the minute (lib/kept-reads.ts).
-    const read = `${memberId}|${key}|${attempt}|${likersTurn}`;
+    const read = `${memberId}|${key}|${attempt}|${screenTurn}`;
     if (kept.fresh(read)) return;
     const landed = kept.start(read);
     const controller = new AbortController();
@@ -459,10 +478,24 @@ export function usePostLikes(
 
     async function load() {
       try {
+        // A post the screen did not read again (it hands back the same entry), and
+        // one with a vote on its way, stay as drawn.
+        const asDrawn = (id: string, entry: unknown, last: unknown) =>
+          entry === last || pending.current.has(id);
+        const keptScores = new Map<string, PostScore>();
+        const scoreIds: string[] = [];
+        for (const id of ids) {
+          const score = given?.get(id);
+          const held = scoresRef.current.get(id);
+          if (!score) scoreIds.push(id);
+          else if (held && asDrawn(id, score, applied.current.given.get(id)))
+            keptScores.set(id, held);
+          else keptScores.set(id, score);
+        }
         // The scores beside the names. Without them (a database before 20261118180000, or a
         // failed read) the score is the likes: never a reason to draw no likes at all.
         const scoreRead = readInBatches<ScoreRow>(
-          ids,
+          scoreIds,
           (batch) =>
             getSupabase()
               .rpc('chat_post_scores', { post_ids: batch })
@@ -476,7 +509,12 @@ export function usePostLikes(
         const missing: string[] = [];
         for (const id of ids) {
           const who = likers?.get(id);
-          if (who) for (const member_id of who) brought.push({ post_id: id, member_id });
+          const keep =
+            who &&
+            loadedLikesRef.current.has(id) &&
+            asDrawn(id, who, applied.current.likers.get(id));
+          const list = keep ? (byPostRef.current.get(id) ?? []) : who;
+          if (list) for (const member_id of list) brought.push({ post_id: id, member_id });
           else missing.push(id);
         }
         // Batched and paged: one read was capped at 1,000 likes and put every id in the URL.
@@ -509,20 +547,31 @@ export function usePostLikes(
         setByPost(groupLikes(data ?? []));
         setLikeCounts(NO_COUNTS);
         setLoadedLikes(new Set(ids));
-        setScores(
-          scored.error || !scored.data
-            ? NO_SCORES
-            : new Map(
-                scored.data.map((row) => [
-                  row.post_id,
-                  {
-                    score: row.score,
-                    myVote: Math.sign(row.my_vote) as Vote,
-                    boost: row.boost,
-                  },
-                ]),
-              ),
-        );
+        const nextScores = new Map(keptScores);
+        if (!scored.error) {
+          for (const row of scored.data ?? []) {
+            nextScores.set(row.post_id, {
+              score: row.score,
+              myVote: Math.sign(row.my_vote) as Vote,
+              boost: row.boost,
+            });
+          }
+        }
+        setScores(nextScores.size > 0 ? nextScores : NO_SCORES);
+        applied.current = {
+          likers: new Map(
+            ids.flatMap((id) => {
+              const who = likers?.get(id);
+              return who ? [[id, who] as const] : [];
+            }),
+          ),
+          given: new Map(
+            ids.flatMap((id) => {
+              const score = given?.get(id);
+              return score ? [[id, score] as const] : [];
+            }),
+          ),
+        };
         setKnown(new Set(ids));
         setError(null);
         setSettled(key);
@@ -540,7 +589,7 @@ export function usePostLikes(
     return () => {
       controller.abort();
     };
-  }, [memberId, key, attempt, kept, initial, likers, likersTurn]);
+  }, [memberId, key, attempt, kept, initial, likers, given, screenTurn]);
 
   const loadLikesFor = useCallback(
     (postId: string) => {

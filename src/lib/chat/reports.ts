@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { useAccount } from '@/lib/account';
 import type { ChatWriteResult } from '@/lib/chat/threads';
 import type { ChatReport, ReportedProfile } from '@/lib/chat/types';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
+import { sessionRead } from '@/lib/session-read';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -150,74 +151,50 @@ export interface MyReportsState {
 export function useMyReports(): MyReportsState {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
-
-  const [postIds, setPostIds] = useState<Set<string>>(new Set());
-  const [messageIds, setMessageIds] = useState<Set<string>>(new Set());
-  const [memberIds, setMemberIds] = useState<Set<string>>(new Set());
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const inFlight = useRef<AbortController | null>(null);
-
-  const load = useCallback(async () => {
-    if (!memberId) {
-      setPostIds(new Set());
-      setMessageIds(new Set());
-      setMemberIds(new Set());
-      setLoading(false);
-      return;
-    }
-    inFlight.current?.abort();
-    const controller = new AbortController();
-    inFlight.current = controller;
-    const aborted = () => controller.signal.aborted;
-
-    try {
-      // See the header: no .eq() here, and the reason is not laziness.
-      const { data, error: failure } = (await getSupabase()
-        .from('chat_reports')
-        .select('post_id, message_id, profile_id')
-        .abortSignal(controller.signal)) as Result<
-        { post_id: string | null; message_id: string | null; profile_id: string | null }[]
-      >;
-      if (aborted()) return;
-      if (failure) {
-        setPostIds(new Set());
-        setMessageIds(new Set());
-        setMemberIds(new Set());
-        setError(describeError(failure, 'Could not read what you have reported.'));
-        setLoading(false);
-        return;
-      }
-      const rows = data ?? [];
-      setPostIds(new Set(rows.map((r) => r.post_id).filter((id): id is string => id !== null)));
-      setMessageIds(
-        new Set(rows.map((r) => r.message_id).filter((id): id is string => id !== null)),
-      );
-      setMemberIds(
-        new Set(rows.map((r) => r.profile_id).filter((id): id is string => id !== null)),
-      );
-      setError(null);
-      setLoading(false);
-    } catch (e) {
-      if (aborted()) return;
-      setError(describeThrown(e, 'Could not read what you have reported.'));
-      setLoading(false);
-    }
-  }, [memberId]);
-
-  useEffect(() => {
-    void load();
-    return () => {
-      inFlight.current?.abort();
-    };
-  }, [load]);
-
-  const reload = useCallback(() => {
-    void load();
-  }, [load]);
-
-  return { postIds, messageIds, memberIds, loading, error, reload };
+  const { value, loading, error, reload } = useReportsRead(memberId);
+  return { ...value, loading, error, reload };
 }
+
+interface Reported {
+  postIds: Set<string>;
+  messageIds: Set<string>;
+  memberIds: Set<string>;
+}
+
+const NOTHING_REPORTED: Reported = {
+  postIds: new Set(),
+  messageIds: new Set(),
+  memberIds: new Set(),
+};
+
+const ids = (values: (string | null)[]) =>
+  new Set(values.filter((id): id is string => id !== null));
+
+/** Read once and shared by every screen (session-read.ts). */
+const useReportsRead = sessionRead<Reported>(async (_memberId, signal) => {
+  try {
+    // See the header: no .eq() here, and the reason is not laziness.
+    const { data, error } = (await getSupabase()
+      .from('chat_reports')
+      .select('post_id, message_id, profile_id')
+      .abortSignal(signal)) as Result<
+      { post_id: string | null; message_id: string | null; profile_id: string | null }[]
+    >;
+    if (error)
+      return { value: null, error: describeError(error, 'Could not read what you have reported.') };
+    const rows = data ?? [];
+    return {
+      value: {
+        postIds: ids(rows.map((r) => r.post_id)),
+        messageIds: ids(rows.map((r) => r.message_id)),
+        memberIds: ids(rows.map((r) => r.profile_id)),
+      },
+      error: null,
+    };
+  } catch (e) {
+    return { value: null, error: describeThrown(e, 'Could not read what you have reported.') };
+  }
+}, NOTHING_REPORTED);
 
 interface ReportRow {
   id: string;

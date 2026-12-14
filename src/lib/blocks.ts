@@ -1,8 +1,9 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import { useAccount } from '@/lib/account';
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
 import type { ChatWriteResult } from '@/lib/chat/threads';
 import { describeError, describeThrown } from '@/lib/describe-error';
+import { sessionRead } from '@/lib/session-read';
 import { directoryChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
@@ -64,63 +65,34 @@ interface BlockRow {
   created_at: string;
 }
 
+const NONE: BlockedMember[] = [];
+
+/** Read once and shared by every screen (session-read.ts). */
+const useBlocksRead = sessionRead<BlockedMember[]>(async (memberId, signal) => {
+  try {
+    const { data, error } = await getSupabase()
+      .from('member_blocks')
+      .select('blocked_id, created_at')
+      .eq('blocker_id', memberId)
+      .order('created_at', { ascending: false })
+      .abortSignal(signal)
+      .overrideTypes<BlockRow[], { merge: false }>();
+    if (error)
+      return { value: null, error: describeError(error, 'Could not read who you have blocked.') };
+    return {
+      value: data.map((r) => ({ memberId: r.blocked_id, blockedAt: r.created_at })),
+      error: null,
+    };
+  } catch (e) {
+    return { value: null, error: describeThrown(e, 'Could not read who you have blocked.') };
+  }
+}, NONE);
+
 /** The members the viewer has blocked. */
 export function useMyBlocks(): MyBlocksState {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
-  const [blocked, setBlocked] = useState<BlockedMember[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-  const [attempt, setAttempt] = useState(0);
-
-  useEffect(() => {
-    // Read so reload() re-runs this.
-    if (attempt < 0) return;
-    if (!memberId) {
-      setBlocked([]);
-      setLoading(false);
-      return;
-    }
-    const controller = new AbortController();
-    const aborted = () => controller.signal.aborted;
-    async function load() {
-      try {
-        const { data, error: failed } = await getSupabase()
-          .from('member_blocks')
-          .select('blocked_id, created_at')
-          .eq('blocker_id', memberId)
-          .order('created_at', { ascending: false })
-          .abortSignal(controller.signal)
-          .overrideTypes<BlockRow[], { merge: false }>();
-        if (aborted()) return;
-        if (failed) {
-          setError(describeError(failed, 'Could not read who you have blocked.'));
-        } else {
-          setBlocked(data.map((r) => ({ memberId: r.blocked_id, blockedAt: r.created_at })));
-          setError(null);
-        }
-      } catch (e) {
-        if (aborted()) return;
-        setError(describeThrown(e, 'Could not read who you have blocked.'));
-      }
-      setLoading(false);
-    }
-    void load();
-    return () => {
-      controller.abort();
-    };
-  }, [memberId, attempt]);
-
-  const reload = useCallback(() => {
-    setAttempt((n) => n + 1);
-  }, []);
-
+  const { value: blocked, loading, error, reload } = useBlocksRead(memberId);
   const ids = useMemo(() => new Set(blocked.map((b) => b.memberId)), [blocked]);
-  return {
-    blocked,
-    ids,
-    loading,
-    error,
-    reload,
-  };
+  return { blocked, ids, loading, error, reload };
 }

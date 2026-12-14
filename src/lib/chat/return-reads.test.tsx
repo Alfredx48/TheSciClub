@@ -48,8 +48,23 @@ vi.mock('@/lib/supabase', () => ({
         const data =
           name === 'chat_thread_details'
             ? [{ id: 'thread', kind: 'direct' }]
-            : name === 'chat_topic_for'
-              ? [{ id: 'topic', room_id: 'room', author_id: 'other', view_count: 1 }]
+            : name === 'chat_topic_open'
+              ? [
+                  {
+                    id: 'topic',
+                    room_id: 'room',
+                    author_id: 'other',
+                    view_count: 1,
+                    my_last_read_at: null,
+                    viewed_by_me: false,
+                    numbers: Object.fromEntries(
+                      (state.tables.chat_posts ?? []).map((post) => [
+                        String(post.id),
+                        { score: 0, my_vote: 0, boost: null, views: 1, seen: false },
+                      ]),
+                    ),
+                  },
+                ]
               : name === 'my_badge_counts'
                 ? [{ chat_unread: 0, unseen: 0, unseen_outside_chat: 0, icon_kinds: 0 }]
                 : null;
@@ -114,14 +129,19 @@ function useConversation() {
   return messages;
 }
 
-// As topic-page.tsx wires a topic.
+// As topic-page.tsx wires a topic: the hooks take what the topic's reads brought.
 function useTopic() {
   useTabBar();
   const topic = useTopicPosts('room', 'topic');
   const ids = useMemo(() => topic.posts.map((p) => p.id), [topic.posts]);
-  useReactions('post', ids, 'me', { within: 'topic' });
-  const likes = usePostLikes(ids);
-  usePostViews(ids, { afterVisit: true });
+  useReactions('post', ids, 'me', { within: 'topic', known: topic.extras?.reactions });
+  const likes = usePostLikes(
+    ids,
+    undefined,
+    topic.extras?.likers,
+    topic.extras?.scores ?? undefined,
+  );
+  usePostViews(topic.extras?.views ? [] : ids, { afterVisit: true });
   useTopicRealtime('topic', topic, { reload: () => undefined }, likes);
   return topic;
 }
@@ -224,22 +244,20 @@ describe('back to a hidden topic', () => {
       for (let n = 5; n < 8; n += 1) state.tables.chat_posts?.push(row(n));
     });
     expect(result.current.posts).toHaveLength(8);
+    // Scores and view counts come with the topic (chat_topic_open), this
+    // visit counted in, so nothing reads them after the mark. This database
+    // embeds nothing in the posts, so reactions and likes read their own.
     expect(tally()).toEqual({
-      chat_topic_for: 1,
+      chat_topic_open: 1,
       chat_posts: 1,
-      chat_topic_reads: 1,
-      chat_topic_viewed_by_me: 1,
       chat_mark_topic_read_through: 1,
       chat_post_reactions: 1,
       chat_post_likes: 1,
-      chat_post_scores: 1,
-      chat_post_view_counts: 1,
       chat_watch_topic: 1,
       my_badge_counts: 1,
     });
     const mark = state.sent.indexOf('chat_mark_topic_read_through');
     expect(state.sent.indexOf('my_badge_counts')).toBeGreaterThan(mark);
-    expect(state.sent.indexOf('chat_post_view_counts')).toBeGreaterThan(mark);
   });
 
   it('with nothing new, catches up its reactions and likes once, with no mark', async () => {
@@ -247,13 +265,10 @@ describe('back to a hidden topic', () => {
     await wait(10_000);
     await hiddenWhile(() => undefined);
     expect(tally()).toEqual({
-      chat_topic_for: 1,
+      chat_topic_open: 1,
       chat_posts: 1,
-      chat_topic_reads: 1,
-      chat_topic_viewed_by_me: 1,
       chat_post_reactions: 1,
       chat_post_likes: 1,
-      chat_post_scores: 1,
       chat_watch_topic: 1,
       my_badge_counts: 1,
     });

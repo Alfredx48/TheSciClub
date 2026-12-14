@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Attachments from '@/lib/chat/attachments';
+import type * as Authors from '@/lib/chat/authors';
 import type * as Likes from '@/lib/chat/likes';
 import type * as Reactions from '@/lib/chat/reactions';
 import type * as ChatRooms from '@/lib/chat/rooms';
@@ -94,7 +95,8 @@ vi.mock('@/lib/chat/rooms', async (importOriginal) => ({
   useChatRooms: () => ({ rooms: db.rooms, loading: false, error: null, reload: () => undefined }),
 }));
 
-vi.mock('@/lib/chat/authors', () => ({
+vi.mock('@/lib/chat/authors', async (importOriginal) => ({
+  ...(await importOriginal<typeof Authors>()),
   useChatAuthors: () => db.authors,
 }));
 

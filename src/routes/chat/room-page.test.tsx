@@ -2,6 +2,7 @@ import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import type * as Authors from '@/lib/chat/authors';
 import type * as Likes from '@/lib/chat/likes';
 import type * as Realtime from '@/lib/chat/realtime';
 import type * as ChatRooms from '@/lib/chat/rooms';
@@ -109,7 +110,8 @@ vi.mock('@/lib/chat/topics', async (importOriginal) => ({
   }),
 }));
 
-vi.mock('@/lib/chat/authors', () => ({
+vi.mock('@/lib/chat/authors', async (importOriginal) => ({
+  ...(await importOriginal<typeof Authors>()),
   useChatAuthors: () => new Map(),
 }));
 
