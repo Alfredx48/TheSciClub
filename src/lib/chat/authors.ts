@@ -69,9 +69,9 @@ onDirectoryChanged(readAuthorsAgain);
 onPhotoBroke(readAuthorsAgain);
 onFacesStale(readAuthorsAgain);
 
-/** What a face and a byline need, read alone or embedded in another read. */
-export const AUTHOR_COLUMNS =
-  'id, display_name, username, photo_path, photo_alt, avatar_color, level_range, exact_level, injury_type, condition_name, injury_stage, injury_band, is_admin, has_profile';
+import { AUTHOR_COLUMNS } from '@/lib/chat/author-columns';
+
+export { AUTHOR_COLUMNS };
 
 export interface ChatAuthorRow {
   id: string;

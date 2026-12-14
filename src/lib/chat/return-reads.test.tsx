@@ -44,30 +44,40 @@ vi.mock('@/lib/supabase', () => ({
         return channel;
       },
       removeChannel: () => Promise.resolve('ok'),
-      rpc: (name: string) => {
+      rpc: (name: string, args?: Record<string, unknown>) => {
+        const newest = state.tables.chat_messages?.at(-1);
         const data =
-          name === 'chat_my_threads'
-            ? [{ id: 'thread', kind: 'direct' }]
-            : name === 'chat_topic_open'
-              ? [
-                  {
-                    id: 'topic',
-                    room_id: 'room',
-                    author_id: 'other',
-                    view_count: 1,
-                    my_last_read_at: null,
-                    viewed_by_me: false,
-                    numbers: Object.fromEntries(
-                      (state.tables.chat_posts ?? []).map((post) => [
-                        String(post.id),
-                        { score: 0, my_vote: 0, boost: null, views: 1, seen: false },
-                      ]),
-                    ),
-                  },
-                ]
-              : name === 'my_badge_counts'
-                ? [{ chat_unread: 0, unseen: 0, unseen_outside_chat: 0, icon_kinds: 0 }]
-                : null;
+          name === 'chat_open_thread'
+            ? {
+                thread: { id: 'thread', kind: 'direct', chat_thread_members: [] },
+                read_through:
+                  args?.p_mark && newest ? { id: newest.id, created_at: newest.created_at } : null,
+                badges: args?.p_mark
+                  ? { chat_unread: 0, unseen: 0, unseen_outside_chat: 0, icon_kinds: 0 }
+                  : null,
+              }
+            : name === 'chat_my_threads'
+              ? [{ id: 'thread', kind: 'direct' }]
+              : name === 'chat_topic_open'
+                ? [
+                    {
+                      id: 'topic',
+                      room_id: 'room',
+                      author_id: 'other',
+                      view_count: 1,
+                      my_last_read_at: null,
+                      viewed_by_me: false,
+                      numbers: Object.fromEntries(
+                        (state.tables.chat_posts ?? []).map((post) => [
+                          String(post.id),
+                          { score: 0, my_vote: 0, boost: null, views: 1, seen: false },
+                        ]),
+                      ),
+                    },
+                  ]
+                : name === 'my_badge_counts'
+                  ? [{ chat_unread: 0, unseen: 0, unseen_outside_chat: 0, icon_kinds: 0 }]
+                  : null;
         const answer = () => {
           state.sent.push(name);
           return later().then(() => ({ data, error: null }));
@@ -200,7 +210,7 @@ afterEach(() => {
 });
 
 describe('back to a hidden conversation', () => {
-  it('reads it once, marks it once, and counts the badges once, after the mark', async () => {
+  it('reads it once, and marks it and counts the badges in the same call', async () => {
     const { result } = renderHook(useConversation);
     await wait(10_000);
     expect(result.current.messages).toHaveLength(5);
@@ -208,29 +218,23 @@ describe('back to a hidden conversation', () => {
       for (let n = 5; n < 26; n += 1) state.tables.chat_messages?.push(row(n));
     });
     expect(result.current.messages).toHaveLength(26);
+    // chat_open_thread reads the thread, marks it and counts the badges after
+    // the mark (20261215200000): no chat_viewing or my_badge_counts beside it.
     expect(tally()).toEqual({
-      chat_threads: 1,
+      chat_open_thread: 1,
       chat_messages: 1,
-      chat_viewing: 1,
       chat_message_reactions: 1,
-      my_badge_counts: 1,
     });
-    // After the mark, not before it.
-    expect(state.sent.indexOf('my_badge_counts')).toBeGreaterThan(
-      state.sent.indexOf('chat_viewing'),
-    );
   });
 
-  it('with nothing new, catches up once and counts once, with no mark', async () => {
+  it('with nothing new, catches up once, with nothing beside it', async () => {
     renderHook(useConversation);
     await wait(10_000);
     await hiddenWhile(() => undefined);
     expect(tally()).toEqual({
-      chat_threads: 1,
-      chat_viewing: 1,
+      chat_open_thread: 1,
       chat_messages: 1,
       chat_message_reactions: 1,
-      my_badge_counts: 1,
     });
   });
 });

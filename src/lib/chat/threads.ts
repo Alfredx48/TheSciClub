@@ -1,7 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useAccount } from '@/lib/account';
-import { holdBadgesFor } from '@/lib/badges';
+import { type BadgeRow, holdBadgesFor, takeBadgeCounts } from '@/lib/badges';
 import { deleteAttachments, MAX_ATTACHMENTS, useForgetTakenOff } from '@/lib/chat/attachments';
+import { AUTHOR_COLUMNS } from '@/lib/chat/author-columns';
+import { type ChatAuthorRow, rememberChatAuthors } from '@/lib/chat/authors';
 import { toLinkPreview } from '@/lib/chat/link-preview';
 import type { ThreadNotify } from '@/lib/chat/mutes';
 import type { ReactionRow } from '@/lib/chat/reactions';
@@ -11,8 +13,10 @@ import { sayRead } from '@/lib/chat/typing';
 import { unreadChanged } from '@/lib/chat/unread';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { useKeptRead } from '@/lib/kept-reads';
+import { rememberMentions } from '@/lib/mentions';
 import { announceNotificationsChanged } from '@/lib/notifications';
 import { holdReturn } from '@/lib/page-return';
+import { tellOtherTabs } from '@/lib/read-elsewhere';
 import { readPages } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
 
@@ -122,13 +126,30 @@ interface MessageRow {
   subject_id?: string | null;
   /** Embedded by MESSAGE_SELECT; RLS hides the same reactions it hides alone. */
   chat_message_reactions?: ReactionRow[] | null;
+  /** Embedded by MESSAGE_SELECT: the byline, as chat_authors gives it. */
+  author?: ChatAuthorRow | null;
+  /** Embedded by MESSAGE_SELECT (20261215200000): who the @names point to. */
+  mentioned?: MentionedRow[] | null;
+}
+
+interface MentionedRow {
+  id: string;
+  username: string | null;
+  has_profile: boolean;
 }
 
 const MESSAGE_COLUMNS =
   'id, thread_id, author_id, body, attachments, created_at, removed_at, removed_by_admin, edited_at, reply_to, notice, link_preview, shared_post_id, subject_id';
 
-/** A conversation's messages with their reactions, in one read. */
-const MESSAGE_SELECT = `${MESSAGE_COLUMNS}, chat_message_reactions(target_id, member_id, emoji)`;
+/** A conversation's messages with their reactions, authors and mentions, in one read. */
+const MESSAGE_SELECT = `${MESSAGE_COLUMNS}, chat_message_reactions(target_id, member_id, emoji), author:chat_authors!author_id(${AUTHOR_COLUMNS}), mentioned:mentioned_members(id, username, has_profile)`;
+
+/** What chat_open_thread answers (20261215200000). */
+interface OpenedRow {
+  thread: OneThreadRow | null;
+  read_through: { id: string; created_at: string } | null;
+  badges: BadgeRow | null;
+}
 
 /**
  * A live frame that carries the whole row (20261213000000), not only its id.
@@ -152,12 +173,10 @@ export function isWholeMessageRow(
 
 /**
  * One conversation's thread, with its roster (read positions) and the
- * reader's own notification choice. RLS shows only the reader's own mute and
- * mention-only rows. They embed one-to-one, so each is an object or null.
+ * reader's own notification choice, as chat_open_thread gives it
+ * (20261215200000): RLS shows only the reader's own mute and mention-only
+ * rows, each an object or null.
  */
-const THREAD_SELECT =
-  'id, kind, name, event_id, created_at, last_message_at, photo_path, chat_thread_members(member_id, last_read_at, chat_thread_mutes(member_id), chat_thread_mention_only(member_id))';
-
 interface OneThreadRow {
   id: string;
   kind: string;
@@ -584,6 +603,14 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     () => new Map(),
   );
   const [loaded, setLoaded] = useState<LoadedMessages>({ messages: [], earlier: false });
+  // Resolved once messages just set are on screen (the next commit), so a
+  // return held on a read settles after the screen's other hooks have seen
+  // them (reactions).
+  const drawn = useRef<(() => void) | null>(null);
+  useEffect(() => {
+    drawn.current?.();
+    drawn.current = null;
+  });
   // A photograph removed or edited off a message leaves this device's copies.
   useForgetTakenOff(loaded.messages);
   const [loading, setLoading] = useState(true);
@@ -616,18 +643,63 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
    * (src/lib/chat/typing.ts). In a busy conversation that is about two small
    * writes a minute for each phone, not one for every message by every member.
    */
-  const unwritten = useRef<string | null>(null);
+  const unwritten = useRef<{ id: string; at: string } | null>(null);
   const readTold = useRef(false);
   const tell = useRef<((viewing: boolean) => void) | null>(null);
+  // How far the reader has read, by time: a mark never goes back.
+  const markedAt = useRef<string | null>(null);
+  /*
+   * Opening (and coming back) reads the conversation with chat_open_thread,
+   * which says it is on screen and marks it read through its newest message
+   * in the same call, and brings the badges counted after that
+   * (20261215200000). While that call is out, a mark waits for its answer;
+   * after it, the viewing loop goes on as if it had said so itself.
+   */
+  const opening = useRef<Promise<unknown> | null>(null);
+  const viewingSaid = useRef<(() => void) | null>(null);
 
   const markThrough = useCallback(
     (through: ChatMessage | undefined) => {
       if (!threadId || !through || document.visibilityState !== 'visible') return;
       if (marked.current === through.id) return;
+      if (markedAt.current && Date.parse(through.createdAt) <= Date.parse(markedAt.current)) {
+        return;
+      }
       marked.current = through.id;
+      markedAt.current = through.createdAt;
       if (memberId) sayRead(threadId, memberId, through.createdAt);
-      unwritten.current = through.id;
+      unwritten.current = { id: through.id, at: through.createdAt };
+      if (opening.current) return;
       if (!readTold.current) tell.current?.(true);
+    },
+    [threadId, memberId],
+  );
+
+  // chat_open_thread's answer: its mark and badges taken as if sent from here.
+  const opened = useCallback(
+    (answer: OpenedRow | null, askedAt: number) => {
+      if (!threadId || !answer?.thread) {
+        // Nothing marked: a mark waiting goes the usual way.
+        if (unwritten.current && !readTold.current) tell.current?.(true);
+        return;
+      }
+      const through = answer.read_through;
+      if (
+        through &&
+        !(markedAt.current && Date.parse(through.created_at) < Date.parse(markedAt.current))
+      ) {
+        marked.current = through.id;
+        markedAt.current = through.created_at;
+        if (memberId) sayRead(threadId, memberId, through.created_at);
+      }
+      const waiting = unwritten.current;
+      if (waiting && through && Date.parse(waiting.at) <= Date.parse(through.created_at)) {
+        unwritten.current = null;
+      }
+      viewingSaid.current?.();
+      if (answer.badges) takeBadgeCounts(answer.badges, askedAt);
+      // Other tabs of this app count again; this one has its numbers.
+      tellOtherTabs();
     },
     [threadId, memberId],
   );
@@ -641,7 +713,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     const say = (on: boolean) => {
       clearTimeout(next);
       next = undefined;
-      const through = unwritten.current;
+      const through = unwritten.current?.id ?? null;
       unwritten.current = null;
       if (through) readTold.current = true;
       viewing = on;
@@ -669,14 +741,25 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       holdReturn(told);
     };
     tell.current = say;
+    // chat_open_thread said it, with the mark: renewed VIEWING_EVERY from now.
+    const said = () => {
+      readTold.current = true;
+      viewing = true;
+      clearTimeout(next);
+      next = setTimeout(() => {
+        if (shown()) say(true);
+      }, VIEWING_EVERY);
+    };
+    viewingSaid.current = said;
     // On screen: told after a moment, so the first read mark (the page or the
-    // return's catch-up) goes in the same request, unless it comes sooner.
+    // return's catch-up) goes in the same request, unless it comes sooner. An
+    // open call out then says it itself (`opened`).
     const enter = () => {
       readTold.current = false;
       viewing = true;
       clearTimeout(next);
       next = setTimeout(() => {
-        say(true);
+        if (!opening.current) say(true);
       }, VIEWING_GRACE);
     };
     if (shown()) enter();
@@ -690,6 +773,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       clearTimeout(next);
       document.removeEventListener('visibilitychange', onVisibility);
       if (tell.current === say) tell.current = null;
+      if (viewingSaid.current === said) viewingSaid.current = null;
       if (viewing || unwritten.current) say(false);
       readTold.current = false;
     };
@@ -707,6 +791,15 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
 
   // The reactions each read brought, for useReactions to take as read.
   const remember = useCallback((rows: readonly MessageRow[]) => {
+    const authors = rows.flatMap((row) => (row.author ? [row.author] : []));
+    if (authors.length > 0) rememberChatAuthors(authors);
+    const read = rows.filter((row) => Array.isArray(row.mentioned));
+    if (read.length > 0) {
+      rememberMentions(
+        read.map((row) => row.body),
+        read.flatMap((row) => row.mentioned ?? []),
+      );
+    }
     const embedded = rows.filter((row) => Array.isArray(row.chat_message_reactions));
     if (embedded.length === 0) return;
     setReactions((old) => {
@@ -716,15 +809,33 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     });
   }, []);
 
+  // The thread with its roster; `mark` (on screen) marks it read and counts
+  // the badges in the same call (chat_open_thread, 20261215200000).
   const readThread = useCallback(
-    async (signal: AbortSignal) =>
-      (await getSupabase()
-        .from('chat_threads')
-        .select(THREAD_SELECT)
-        .eq('id', threadId ?? '')
-        .abortSignal(signal)
-        .maybeSingle()) as Result<OneThreadRow>,
-    [threadId],
+    async (signal: AbortSignal, mark: boolean): Promise<Result<OneThreadRow>> => {
+      const marking = mark && document.visibilityState === 'visible';
+      const askedAt = Date.now();
+      const call = Promise.resolve(
+        getSupabase()
+          .rpc('chat_open_thread', { p_thread: threadId ?? '', p_mark: marking })
+          .abortSignal(signal),
+      ) as Promise<Result<OpenedRow>>;
+      if (marking) {
+        opening.current = call;
+        holdReturn(call);
+      }
+      let answer: Result<OpenedRow> = { data: null, error: null };
+      try {
+        answer = await call;
+        return { data: answer.data?.thread ?? null, error: answer.error };
+      } finally {
+        if (marking) {
+          if (opening.current === call) opening.current = null;
+          if (!signal.aborted) opened(answer.error ? null : answer.data, askedAt);
+        }
+      }
+    },
+    [threadId, opened],
   );
 
   const takeThread = useCallback(
@@ -750,7 +861,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
     if (!threadId || !signal || !shown.current) return;
     threadReads.current += 1;
     const turn = threadReads.current;
-    void readThread(signal)
+    void readThread(signal, false)
       .then(({ data, error: failure }) => {
         if (signal.aborted || turn !== threadReads.current || failure) return;
         takeThread(data);
@@ -770,7 +881,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       try {
         threadReads.current += 1;
         const [one, rows] = (await Promise.all([
-          readThread(signal),
+          readThread(signal, true),
           // One more than a page says whether there is anything before it.
           messagesQuery(signal)
             .order('created_at', { ascending: false })
@@ -875,7 +986,7 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
             .order('created_at')
             .order('id')
             .range(0, MESSAGE_PAGE) as unknown as Promise<Result<MessageRow[]>>,
-          withThread ? readThread(signal) : Promise.resolve(null),
+          withThread ? readThread(signal, true) : Promise.resolve(null),
         ]);
         if (aborted()) return;
         if (found.error || one?.error) {
@@ -901,6 +1012,12 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
         );
         markThrough(newest);
         if (!withThread && arrived.some((message) => message.notice !== null)) rereadThread();
+        if (arrived.length > 0) {
+          await new Promise<void>((resolve) => {
+            drawn.current = resolve;
+            setTimeout(resolve, 100);
+          });
+        }
       } catch {
         if (!aborted()) void refresh();
       }
@@ -984,13 +1101,14 @@ export function useThreadMessages(threadId: string | undefined): ThreadMessagesS
       const oldest = split(now.current.messages).confirmed[0];
       if (!oldest) return null;
       if (from) {
-        const result = await readPages<MessageRow>((first, last) =>
-          messagesQuery(signal)
-            .gte('created_at', from.createdAt)
-            .or(beforeFilter(oldest))
-            .order('created_at')
-            .order('id')
-            .range(first, last),
+        const result = await readPages<MessageRow>(
+          (first, last) =>
+            messagesQuery(signal)
+              .gte('created_at', from.createdAt)
+              .or(beforeFilter(oldest))
+              .order('created_at')
+              .order('id')
+              .range(first, last) as unknown as Promise<Result<MessageRow[]>>,
         );
         if (signal.aborted) return null;
         if (result.error) return describeError(result.error, 'Could not load earlier messages.');

@@ -84,6 +84,32 @@ vi.mock('@/lib/supabase', () => ({
             }),
         };
       }
+      // The thread, marked through its newest message (20261215200000).
+      if (name === 'chat_open_thread') {
+        db.threadReads += 1;
+        const newest = db.messages.at(-1);
+        if (args?.p_mark && newest) db.marked.push(newest.id);
+        return {
+          abortSignal: () =>
+            Promise.resolve({
+              data: {
+                thread: {
+                  id: 'th-1',
+                  kind: 'direct',
+                  name: null,
+                  chat_thread_members: [
+                    { member_id: 'me', last_read_at: '2026-12-07T00:00:00Z' },
+                    { member_id: 'jan', last_read_at: '2026-12-07T00:00:00Z' },
+                  ],
+                },
+                read_through:
+                  args?.p_mark && newest ? { id: newest.id, created_at: newest.created_at } : null,
+                badges: null,
+              },
+              error: null,
+            }),
+        };
+      }
       if (name === 'chat_viewing') {
         if (typeof args?.p_read_through === 'string') db.marked.push(args.p_read_through);
         return Promise.resolve({ data: null, error: null });
@@ -91,29 +117,6 @@ vi.mock('@/lib/supabase', () => ({
       return { abortSignal: () => Promise.resolve({ data: null, error: null }) };
     },
     from: (table: string) => {
-      if (table === 'chat_threads') {
-        const one = {
-          select: () => one,
-          eq: () => one,
-          abortSignal: () => one,
-          maybeSingle: () => {
-            db.threadReads += 1;
-            return Promise.resolve({
-              data: {
-                id: 'th-1',
-                kind: 'direct',
-                name: null,
-                chat_thread_members: [
-                  { member_id: 'me', last_read_at: '2026-12-07T00:00:00Z' },
-                  { member_id: 'jan', last_read_at: '2026-12-07T00:00:00Z' },
-                ],
-              },
-              error: null,
-            });
-          },
-        };
-        return one;
-      }
       let orClause: string | null = null;
       let descending = false;
       const query = {

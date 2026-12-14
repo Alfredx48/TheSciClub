@@ -28,6 +28,10 @@ vi.mock('@/lib/supabase', () => ({
       // A database before 20261213100000 has no chat_topic_open.
       const missing = name === 'chat_topic_open' && state.olderDatabase;
       const error = missing ? { code: 'PGRST202', message: 'Could not find the function' } : null;
+      const newest = (
+        (state.tables as { chat_messages?: { id: string; created_at: string }[] }).chat_messages ??
+        []
+      ).at(-1);
       const data =
         name === 'chat_my_threads'
           ? [{ id: 'thread', kind: 'direct' }]
@@ -35,7 +39,16 @@ vi.mock('@/lib/supabase', () => ({
             ? [{ my_last_read_at: null, viewed_by_me: null, numbers: null, ...state.topic }]
             : name === 'chat_topic_for'
               ? [state.topic]
-              : null;
+              : name === 'chat_open_thread'
+                ? {
+                    thread: { id: 'thread', kind: 'direct', chat_thread_members: [] },
+                    read_through:
+                      args.p_mark && newest
+                        ? { id: newest.id, created_at: newest.created_at }
+                        : null,
+                    badges: null,
+                  }
+                : null;
       return {
         abortSignal: () => {
           state.sent(name, args);
@@ -140,13 +153,13 @@ describe('long conversations and topics', () => {
     expect(result.current.hasEarlier).toBe(true);
     expect(result.current.messages[0]?.body).toBe(`Message ${1005 - FIRST_PAGE}`);
     expect(result.current.messages.at(-1)?.body).toBe('Message 1004');
-    await waitFor(() => {
-      expect(state.sent).toHaveBeenCalledWith('chat_viewing', {
-        p_thread: 'thread',
-        p_viewing: true,
-        p_read_through: 'row-1004',
-      });
+    // Marked, and said to be on screen, by the same call that read the
+    // thread (20261215200000): no chat_viewing of its own.
+    expect(state.sent).toHaveBeenCalledWith('chat_open_thread', {
+      p_thread: 'thread',
+      p_mark: true,
     });
+    expect(state.rpc).not.toHaveBeenCalledWith('chat_viewing', expect.anything());
     expect(state.rpc).not.toHaveBeenCalledWith('chat_mark_thread_read', expect.anything());
   });
   it('delivers every topic post and uses the delivered read boundary', async () => {
@@ -182,16 +195,19 @@ describe('read markers in background tabs', () => {
     });
     // Hidden, it says nothing: not viewing, and no read mark.
     expect(state.rpc).not.toHaveBeenCalledWith('chat_viewing', expect.anything());
+    expect(state.rpc).toHaveBeenCalledWith('chat_open_thread', {
+      p_thread: 'thread',
+      p_mark: false,
+    });
     visibility.mockReturnValue('visible');
     await act(async () => {
       document.dispatchEvent(new Event('visibilitychange'));
       await Promise.resolve();
     });
     await waitFor(() => {
-      expect(state.rpc).toHaveBeenCalledWith('chat_viewing', {
+      expect(state.rpc).toHaveBeenCalledWith('chat_open_thread', {
         p_thread: 'thread',
-        p_viewing: true,
-        p_read_through: 'row-1004',
+        p_mark: true,
       });
     });
   });

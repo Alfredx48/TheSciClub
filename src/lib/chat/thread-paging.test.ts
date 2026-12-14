@@ -42,10 +42,22 @@ vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
     rpc: (name: string) => {
       db.rpc.push(name);
+      // The thread and its roster, read beside the messages (20261215200000).
+      const thread = {
+        id: 't1',
+        kind: 'group',
+        name: 'Group',
+        chat_thread_members: ['me', 'jan', 'kim'].map((member_id) => ({
+          member_id,
+          last_read_at: at(0),
+        })),
+      };
       const data =
-        name === 'chat_my_threads' && db.threadFound
-          ? [{ id: 't1', kind: 'group', member_count: 3 }]
-          : null;
+        name === 'chat_open_thread'
+          ? { thread: db.threadFound ? thread : null, read_through: null, badges: null }
+          : name === 'chat_my_threads' && db.threadFound
+            ? [{ id: 't1', kind: 'group', member_count: 3 }]
+            : null;
       const result = () =>
         db.fail
           ? { data: null, error: { message: 'timeout', code: '57014' } }
@@ -55,31 +67,7 @@ vi.mock('@/lib/supabase', () => ({
         then: (resolve: (value: unknown) => unknown) => Promise.resolve(resolve(result())),
       };
     },
-    from: (table: string) => {
-      // The thread and its roster, read beside the messages.
-      if (table === 'chat_threads') {
-        const thread = {
-          id: 't1',
-          kind: 'group',
-          name: 'Group',
-          chat_thread_members: ['me', 'jan', 'kim'].map((member_id) => ({
-            member_id,
-            last_read_at: at(0),
-          })),
-        };
-        const one = {
-          select: () => one,
-          eq: () => one,
-          abortSignal: () => one,
-          maybeSingle: () =>
-            Promise.resolve(
-              db.fail
-                ? { data: null, error: { message: 'timeout', code: '57014' } }
-                : { data: db.threadFound ? thread : null, error: null },
-            ),
-        };
-        return one;
-      }
+    from: () => {
       const tests: ((row: Row) => boolean)[] = [];
       const described: string[] = [];
       const order: { column: string; ascending: boolean }[] = [];
