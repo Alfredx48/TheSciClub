@@ -73,3 +73,25 @@ select public.admin_keep_change_load('abcdefabcdef', 'abcdef12', now(), 99, 0.5,
 select per_day as kept from public.admin_change_loads() where change_key = 'abcdefabcdef';
 
 rollback;
+
+-- 20261213151000. Exercise a repeated summary, an endpoint move and removal.
+begin;
+\set ON_ERROR_STOP on
+insert into public.request_log_5min (bucket, endpoint, requests, errors)
+select date_trunc('day', now()) + i * interval '5 min', 'rpc:cache_probe', 7, 0
+  from generate_series(0, 1) i;
+update public.request_log_5min set requests = 9 where endpoint = 'rpc:cache_probe';
+update public.request_log_5min set endpoint = 'rpc:cache_moved'
+ where endpoint = 'rpc:cache_probe' and bucket = date_trunc('day', now());
+delete from public.request_log_5min where endpoint = 'rpc:cache_probe';
+do $$
+begin
+  if exists (select from private.request_counts_6h where endpoint = 'rpc:cache_probe')
+    or not exists (select from private.request_counts_6h
+                    where endpoint = 'rpc:cache_moved' and requests = 9 and samples = 1)
+    or has_table_privilege('authenticated', 'private.request_counts_6h', 'select')
+  then raise exception 'Request counts or grants changed unexpectedly';
+  end if;
+end;
+$$;
+rollback;

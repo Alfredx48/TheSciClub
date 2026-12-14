@@ -1,0 +1,67 @@
+import { afterEach, expect, it, vi } from 'vitest';
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.resetModules();
+});
+
+it.each([403, 404, 500])(
+  'stops before reading logs when the secret check returns %i',
+  async (status) => {
+    const serve = vi.fn<(handler: (request: Request) => Promise<Response>) => void>();
+    const fetch = vi.fn().mockResolvedValue(new Response(null, { status }));
+    vi.stubGlobal('fetch', fetch);
+    vi.stubGlobal('Deno', {
+      env: {
+        get: (key: string) => (key === 'SUPABASE_URL' ? 'https://example.invalid' : 'fixture'),
+      },
+      serve,
+    });
+    await import('./index');
+    const handler = serve.mock.calls[0]?.[0];
+    if (!handler) throw new Error('No request handler registered');
+    const response = await handler(
+      new Request('https://example.invalid', {
+        method: 'POST',
+        headers: { 'x-request-logs-secret': 'unverified' },
+      }),
+    );
+    expect(response.status).toBe(status === 403 ? 401 : 503);
+    expect(fetch).toHaveBeenCalledTimes(1);
+    expect(fetch.mock.calls[0]?.[0]).toContain('/rpc/request_logs_copied_through');
+  },
+);
+
+it('checks the secret before reading a bounded window', async () => {
+  const serve = vi.fn<(handler: (request: Request) => Promise<Response>) => void>();
+  const through = new Date(Date.now() - 30 * 60_000);
+  const from = new Date(through.getTime() - 5 * 60_000).toISOString();
+  const fetch = vi
+    .fn()
+    .mockResolvedValueOnce(Response.json(through.toISOString()))
+    .mockResolvedValueOnce(Response.json({ result: [] }));
+  vi.stubGlobal('fetch', fetch);
+  vi.stubGlobal('Deno', {
+    env: { get: (key: string) => (key === 'SUPABASE_URL' ? 'https://example.invalid' : 'fixture') },
+    serve,
+  });
+  await import('./index');
+  const handler = serve.mock.calls[0]?.[0];
+  if (!handler) throw new Error('No request handler registered');
+  const url = 'https://example.invalid';
+  expect((await handler(new Request(url, { method: 'POST' }))).status).toBe(401);
+  expect(fetch).not.toHaveBeenCalled();
+  const response = await handler(
+    new Request(url, {
+      method: 'POST',
+      headers: { 'x-request-logs-secret': 'verified' },
+    }),
+  );
+  expect(response.status).toBe(200);
+  expect(fetch).toHaveBeenCalledTimes(2);
+  expect(fetch.mock.calls[0]?.[0]).toContain('/rpc/request_logs_copied_through');
+  expect(new URL(String(fetch.mock.calls[1]?.[0])).searchParams.get('iso_timestamp_start')).toBe(
+    from,
+  );
+  expect(await response.json()).toMatchObject({ from, read: 0, added: 0 });
+});

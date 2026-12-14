@@ -1,5 +1,5 @@
 -- ============================================================================
--- Request logs (20261122040000, 20261122050000)
+-- Request logs (20261122040000, 20261122050000, 20261213150000)
 -- ============================================================================
 -- Only administrators read them; nobody else, not even through the tables;
 -- only the copy, with the vault's secret, writes them; a session is never
@@ -23,6 +23,12 @@ rollback;
 begin;
 
 \echo ''
+\echo '== 1b. where the copy left off, with a wrong secret (expect: Not the request-log copy) =='
+select public.request_logs_copied_through('wrong');
+rollback;
+begin;
+
+\echo ''
 \echo '== 2. a session is stored scrambled (expect: 1, then t) =='
 select public.store_request_logs(
   (select decrypted_secret from vault.decrypted_secrets where name = 'request_logs_secret'),
@@ -30,16 +36,23 @@ select public.store_request_logs(
 select visit is not null and visit not like '%probe-session%' as scrambled
   from public.request_log where id = 'probe-2';
 
+\echo '== 2b. where the copy left off, with the secret (expect: t) =='
+select public.request_logs_copied_through(
+  (select decrypted_secret from vault.decrypted_secrets where name = 'request_logs_secret'))
+  >= '2026-11-22T03:00:00Z' as left_off;
+
 select id as member from public.members
  where not is_admin and status = 'active' and type <> 'organization' limit 1 \gset
 select id as admin from public.members where is_admin and status = 'active' limit 1 \gset
 
-\echo '== 3. a member reads nothing (expect: permission denied, then Only administrators x4) =='
+\echo '== 3. a member reads nothing (expect: permission denied, then permission denied, then Only administrators x4) =='
 set local role authenticated;
 select set_config('request.jwt.claims',
   json_build_object('sub', :'member', 'role', 'authenticated')::text, true) is not null;
 savepoint s;
 select count(*) from public.request_log;
+rollback to savepoint s;
+select public.request_logs_copied_through('wrong');
 rollback to savepoint s;
 select count(*) from public.admin_request_timeline(1);
 rollback to savepoint s;

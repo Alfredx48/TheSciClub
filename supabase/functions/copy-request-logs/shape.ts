@@ -96,3 +96,27 @@ export function keep(row: LogRow): Kept {
     colo: row.colo ?? '',
   };
 }
+
+/** The widest read: what every run read before it knew where the last left off. */
+export const WINDOW_MINUTES = 40;
+/** Read again this much before the newest copied request, for any written to the logs late. */
+export const MARGIN_MINUTES = 5;
+
+/**
+ * Where a run's read starts (20261213150000): five minutes before the newest
+ * request already copied, never more than 40 minutes back; the 40 when nothing
+ * is copied yet or the verified answer has no usable timestamp.
+ */
+export function windowStart(end: Date, copiedThrough: string | null): Date {
+  const widest = end.getTime() - WINDOW_MINUTES * 60_000;
+  const through = copiedThrough ? Date.parse(copiedThrough) : Number.NaN;
+  const from = through - MARGIN_MINUTES * 60_000;
+  if (!Number.isFinite(from) || through > end.getTime()) return new Date(widest);
+  return new Date(Math.max(widest, from));
+}
+
+/** A log row's moment as a Date, or null when it cannot be read. */
+export function dateOf(timestamp: string | number): Date | null {
+  const at = new Date(Date.parse(isoOf(timestamp)));
+  return Number.isNaN(at.getTime()) ? null : at;
+}
