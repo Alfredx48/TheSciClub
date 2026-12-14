@@ -11,7 +11,7 @@ import { pagedDatabase } from '@/test/paged-database';
 // was built and never sent for a month, and a test of `rpc` alone passed.
 const state = vi.hoisted(() => {
   const topic: Record<string, unknown> = { id: 'topic', room_id: 'room' };
-  return { tables: {}, rpc: vi.fn(), sent: vi.fn(), topic };
+  return { tables: {}, rpc: vi.fn(), sent: vi.fn(), topic, olderDatabase: false };
 });
 vi.mock('@/lib/account', () => ({ useAccount: () => ({ status: 'member', userId: 'me' }) }));
 vi.mock('@/lib/chat/unread', () => ({ unreadChanged: vi.fn() }));
@@ -25,20 +25,25 @@ vi.mock('@/lib/supabase', () => ({
     removeChannel: () => Promise.resolve('ok'),
     rpc: (name: string, args: Record<string, unknown>) => {
       state.rpc(name, args);
+      // A database before 20261213100000 has no chat_topic_open.
+      const missing = name === 'chat_topic_open' && state.olderDatabase;
+      const error = missing ? { code: 'PGRST202', message: 'Could not find the function' } : null;
       const data =
         name === 'chat_my_threads'
           ? [{ id: 'thread', kind: 'direct' }]
-          : name === 'chat_topic_for'
-            ? [state.topic]
-            : null;
+          : name === 'chat_topic_open' && !missing
+            ? [{ my_last_read_at: null, viewed_by_me: null, numbers: null, ...state.topic }]
+            : name === 'chat_topic_for'
+              ? [state.topic]
+              : null;
       return {
         abortSignal: () => {
           state.sent(name, args);
-          return Promise.resolve({ data, error: null });
+          return Promise.resolve({ data, error });
         },
         then: (resolve: (value: unknown) => unknown) => {
           state.sent(name, args);
-          return Promise.resolve(resolve({ data, error: null }));
+          return Promise.resolve(resolve({ data, error }));
         },
       };
     },
@@ -65,6 +70,7 @@ beforeEach(() => {
     chat_threads: [{ id: 'thread', kind: 'direct', chat_thread_members: [] }],
   };
   state.topic = { id: 'topic', room_id: 'room' };
+  state.olderDatabase = false;
 });
 
 afterEach(() => vi.restoreAllMocks());
@@ -80,7 +86,7 @@ describe('a topic’s views on a first visit', () => {
     });
     expect(result.current.topic?.viewCount).toBe(3);
     // The one topic, never the whole room's list.
-    expect(state.sent).toHaveBeenCalledWith('chat_topic_for', { topic: 'topic' });
+    expect(state.sent).toHaveBeenCalledWith('chat_topic_open', { topic: 'topic' });
     expect(state.rpc).not.toHaveBeenCalledWith('chat_topics_for', expect.anything());
   });
 
@@ -93,7 +99,7 @@ describe('a topic’s views on a first visit', () => {
     expect(result.current.topic?.viewCount).toBe(0);
   });
 
-  it('carries is_question from chat_topic_for when present and leaves it undefined on older databases', async () => {
+  it('carries is_question when present, and on older databases reads the topic as before', async () => {
     state.topic = {
       id: 'topic',
       room_id: 'room',
@@ -109,11 +115,15 @@ describe('a topic’s views on a first visit', () => {
     unmount();
 
     state.topic = { id: 'topic', room_id: 'room', author_id: 'other', view_count: 0 };
+    state.olderDatabase = true;
     const older = renderHook(() => useTopicPosts('room', 'topic'));
     await waitFor(() => {
       expect(older.result.current.loading).toBe(false);
     });
     expect(older.result.current.topic?.isQuestion).toBeUndefined();
+    expect(older.result.current.topic?.viewCount).toBe(1);
+    expect(state.sent).toHaveBeenCalledWith('chat_topic_for', { topic: 'topic' });
+    expect(older.result.current.extras?.scores ?? null).toBeNull();
   });
 });
 

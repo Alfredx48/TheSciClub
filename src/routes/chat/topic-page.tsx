@@ -298,8 +298,9 @@ export default function TopicPage() {
     () => posts.filter((post) => post.editedAt !== null).map((post) => post.id),
     [posts],
   );
-  // Reactions, likes and earlier versions come with the posts (topics.ts):
-  // the hooks take them rather than each reading them again.
+  // Reactions, likes, earlier versions and authors come with the posts, and
+  // scores and view counts with the topic (topics.ts): the hooks take them
+  // rather than each reading them again.
   const edits = useEdits(editedIds, [], extras?.edits);
   const standingIds = useMemo(
     () => posts.filter((post) => post.removedAt === null).map((post) => post.id),
@@ -309,9 +310,12 @@ export default function TopicPage() {
     within: topicId,
     known: extras?.reactions,
   });
-  const likes = usePostLikes(standingIds, undefined, extras?.likers);
-  // Counted after this visit's read-through write lands, not before it too.
-  const views = usePostViews(standingIds, { afterVisit: true });
+  const likes = usePostLikes(standingIds, undefined, extras?.likers, extras?.scores ?? undefined);
+  // Brought with the topic, this visit counted in; otherwise read after this
+  // visit's read-through write lands, not before it too.
+  const broughtViews = extras?.views ?? null;
+  const readViews = usePostViews(broughtViews ? [] : standingIds, { afterVisit: true });
+  const views = broughtViews ? { loading: false, byPost: broughtViews } : readViews;
 
   useTopicRealtime(topicId, topicPosts, edits, likes);
 

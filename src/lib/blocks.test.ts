@@ -1,8 +1,19 @@
+import { renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { forgetSharedReads } from '@/lib/shared-reads';
 
 const rpc = vi.hoisted(() => ({
   calls: [] as [string, unknown][],
   error: null as { message: string; code: string } | null,
+}));
+const blocks = vi.hoisted(() => ({
+  /** Who each member has blocked, as the database would answer them. */
+  of: new Map<string, string[]>(),
+  reads: [] as string[],
+}));
+const account = vi.hoisted(() => ({ userId: 'kit' }));
+vi.mock('@/lib/account', () => ({
+  useAccount: () => ({ status: 'member', userId: account.userId }),
 }));
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
@@ -10,14 +21,43 @@ vi.mock('@/lib/supabase', () => ({
       rpc.calls.push([name, args]);
       return Promise.resolve({ data: null, error: rpc.error });
     },
+    from: () => {
+      let blocker = '';
+      const query = {
+        select: () => query,
+        eq: (_column: string, id: string) => {
+          blocker = id;
+          return query;
+        },
+        order: () => query,
+        abortSignal: () => query,
+        overrideTypes: () => {
+          blocks.reads.push(blocker);
+          const data = (blocks.of.get(blocker) ?? []).map((id) => ({
+            blocked_id: id,
+            created_at: '2026-12-13T10:00:00Z',
+          }));
+          return Promise.resolve({ data, error: null });
+        },
+      };
+      return query;
+    },
   }),
 }));
 
-const { CANT_MESSAGE, blockExplainer, blockMember, unblockMember } = await import('@/lib/blocks');
+const { CANT_MESSAGE, blockExplainer, blockMember, unblockMember, useMyBlocks } = await import(
+  '@/lib/blocks'
+);
 
 beforeEach(() => {
   rpc.calls = [];
   rpc.error = null;
+  blocks.of = new Map([
+    ['kit', ['bo']],
+    ['ana', []],
+  ]);
+  blocks.reads = [];
+  account.userId = 'kit';
 });
 
 describe('blockExplainer', () => {
@@ -71,5 +111,39 @@ describe('the refusal a blocked member sees', () => {
         },
       ),
     ).toBe(CANT_MESSAGE);
+  });
+});
+
+describe('who the member blocked, read once for every screen (2026-12-13)', () => {
+  it('is read once, never shown to another member, and read again after a block', async () => {
+    const first = renderHook(() => useMyBlocks());
+    const second = renderHook(() => useMyBlocks());
+    await waitFor(() => {
+      expect([...first.result.current.ids]).toEqual(['bo']);
+    });
+    expect([...second.result.current.ids]).toEqual(['bo']);
+    expect(blocks.reads).toEqual(['kit']);
+
+    // A block from another device: the live frame forgets shared reads.
+    blocks.of.set('kit', ['bo', 'cy']);
+    forgetSharedReads();
+    await waitFor(() => {
+      expect([...first.result.current.ids]).toEqual(['bo', 'cy']);
+    });
+    expect([...second.result.current.ids]).toEqual(['bo', 'cy']);
+    expect(blocks.reads).toEqual(['kit', 'kit']);
+    first.unmount();
+    second.unmount();
+
+    // Somebody else signs in on the phone: nothing of the last member's shows.
+    account.userId = 'ana';
+    const next = renderHook(() => useMyBlocks());
+    expect(next.result.current.loading).toBe(true);
+    expect(next.result.current.blocked).toEqual([]);
+    await waitFor(() => {
+      expect(next.result.current.loading).toBe(false);
+    });
+    expect(next.result.current.blocked).toEqual([]);
+    expect(blocks.reads).toEqual(['kit', 'kit', 'ana']);
   });
 });

@@ -5,6 +5,7 @@ import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-rou
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Blocks from '@/lib/blocks';
 import type * as Attachments from '@/lib/chat/attachments';
+import type * as Authors from '@/lib/chat/authors';
 import { memberDraftKey, writeDraft } from '@/lib/chat/drafts';
 import type * as Edits from '@/lib/chat/edits';
 import type * as Likes from '@/lib/chat/likes';
@@ -216,7 +217,8 @@ vi.mock('@/lib/chat/topics', async (importOriginal) => ({
   },
 }));
 
-vi.mock('@/lib/chat/authors', () => ({
+vi.mock('@/lib/chat/authors', async (importOriginal) => ({
+  ...(await importOriginal<typeof Authors>()),
   useChatAuthors: () => db.authors,
 }));
 

@@ -20,7 +20,18 @@ vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
     ...pagedDatabase(state.tables),
     rpc: (name: string, args: Record<string, unknown>) => {
-      const data = name === 'chat_topic_for' ? [{ id: 'topic', room_id: 'room' }] : null;
+      const data =
+        name === 'chat_topic_open'
+          ? [
+              {
+                id: 'topic',
+                room_id: 'room',
+                my_last_read_at: null,
+                viewed_by_me: null,
+                numbers: null,
+              },
+            ]
+          : null;
       const result = () => ({
         data,
         error: state.fail && name === 'chat_mark_topic_read_through' ? { message: 'down' } : null,
@@ -81,7 +92,7 @@ describe('a topic is marked read only when something changed', () => {
       });
     }
     await waitFor(() => {
-      expect(state.sent.mock.calls.filter(([n]) => n === 'chat_topic_for')).toHaveLength(4);
+      expect(state.sent.mock.calls.filter(([n]) => n === 'chat_topic_open')).toHaveLength(4);
     });
     expect(marks()).toEqual(['post-2']);
   });
@@ -189,46 +200,72 @@ describe('the open topic keeps up without reading it all again (2026-12-13)', ()
     expect(result.current.extras?.likers.get('post-1')).toEqual(['early', 'late']);
     expect(result.current.extras?.edits.get('post-2')).toEqual([]);
 
-    // Post 1 changes with no frame for it; a frame names post 3 alone.
+    // Post 1 changes with no frame for it. Post 3 was written as the topic
+    // opened, before it was watched, so no frame came for it; one names post 4.
     const [first, second] = state.tables.chat_posts;
     state.tables.chat_posts = [
       { ...first, body: 'Changed unseen' },
       second ?? {},
+      { ...post(3), chat_post_reactions: [], chat_post_likes: [] },
       {
-        ...post(3),
+        ...post(4),
         chat_post_reactions: [],
         chat_post_likes: [{ member_id: 'me', liked_at: 'x' }],
       },
     ];
-    const topicReads = () => state.sent.mock.calls.filter(([n]) => n === 'chat_topic_for').length;
+    const topicReads = () => state.sent.mock.calls.filter(([n]) => n === 'chat_topic_open').length;
     const before = topicReads();
     act(() => {
-      result.current.changed({ id: 'post-3', topic_id: 'topic' }, 'INSERT');
+      result.current.changed({ id: 'post-4', topic_id: 'topic' }, 'INSERT');
     });
     await waitFor(() => {
-      expect(result.current.posts.map((p) => p.id)).toEqual(['post-1', 'post-2', 'post-3']);
+      expect(result.current.posts.map((p) => p.id)).toEqual([
+        'post-1',
+        'post-2',
+        'post-3',
+        'post-4',
+      ]);
     });
     expect(result.current.posts[0]?.body).toBe('Post 1');
-    expect(result.current.extras?.likers.get('post-3')).toEqual(['me']);
+    expect(result.current.extras?.likers.get('post-4')).toEqual(['me']);
     expect(result.current.extras?.reactions.get('post-1')).toHaveLength(1);
-    // A new post moves the reply count: the topic's row once more.
+    // New posts move the reply count: the topic's row once more.
     await waitFor(() => {
       expect(topicReads()).toBe(before + 1);
     });
+
+    // An edit reads that post alone.
+    state.tables.chat_posts = state.tables.chat_posts.map((row) =>
+      row.id === 'post-2' ? { ...row, body: 'Edited' } : row,
+    );
+    act(() => {
+      result.current.changed({ id: 'post-2', topic_id: 'topic' }, 'UPDATE');
+    });
+    await waitFor(() => {
+      expect(result.current.posts[1]?.body).toBe('Edited');
+    });
+    expect(result.current.posts[0]?.body).toBe('Post 1');
+    expect(topicReads()).toBe(before + 1);
 
     // A frame for another topic is not this one's.
     act(() => {
       result.current.changed({ id: 'post-1', topic_id: 'elsewhere' }, 'UPDATE');
     });
 
-    // The catch-up asks only for posts after the newest held.
-    state.tables.chat_posts = [...state.tables.chat_posts, post(4)];
+    // The catch-up (a cold start, a send) asks only for posts after the newest held.
+    state.tables.chat_posts = [...state.tables.chat_posts, post(5)];
     let arrived = false;
     await act(async () => {
       arrived = await result.current.catchUp();
     });
     expect(arrived).toBe(true);
-    expect(result.current.posts.map((p) => p.id)).toEqual(['post-1', 'post-2', 'post-3', 'post-4']);
+    expect(result.current.posts.map((p) => p.id)).toEqual([
+      'post-1',
+      'post-2',
+      'post-3',
+      'post-4',
+      'post-5',
+    ]);
     expect(result.current.posts[0]?.body).toBe('Post 1');
     await act(async () => {
       arrived = await result.current.catchUp();
@@ -236,6 +273,6 @@ describe('the open topic keeps up without reading it all again (2026-12-13)', ()
     expect(arrived).toBe(false);
 
     unmount();
-    expect(marks()).toEqual(['post-2', 'post-4']);
+    expect(marks()).toEqual(['post-2', 'post-5']);
   });
 });
