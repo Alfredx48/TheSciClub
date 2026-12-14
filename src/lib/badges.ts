@@ -60,7 +60,7 @@ function publish(next: BadgeCounts) {
   for (const notify of subscribers) notify();
 }
 
-interface BadgeRow {
+export interface BadgeRow {
   chat_unread: number;
   unseen: number;
   unseen_outside_chat: number;
@@ -123,7 +123,10 @@ function realtimeJitter(): number {
 }
 
 let timer: ReturnType<typeof setTimeout> | null = null;
+let timerSetAt = Number.NEGATIVE_INFINITY;
 let lastRun = Number.NEGATIVE_INFINITY;
+// When counts last came with another answer (takeBadgeCounts).
+let takenAt = Number.NEGATIVE_INFINITY;
 // Read marks change the count. Sending only defers an already requested count.
 let reading = 0;
 let deferred = false;
@@ -144,7 +147,33 @@ function run() {
 export function badgesChanged(extraDelayMs = 0): void {
   if (timer || mounted === 0 || pageHidden() || !reader.key) return;
   const base = Math.max(SETTLE_MS, lastRun + BADGE_MS - Date.now());
+  timerSetAt = Date.now();
   timer = setTimeout(run, base + Math.max(0, extraDelayMs));
+}
+
+/**
+ * The four counts, as another answer brought them (chat_open_thread,
+ * 20261215200000, counts them after its read mark): taken as a recount would
+ * be, and a recount asked for before that answer was asked is not needed.
+ * One asked after it (something new meanwhile) still runs.
+ */
+export function takeBadgeCounts(row: BadgeRow, askedAt: number): void {
+  if (!reader.key) return;
+  const { notifications } = reader;
+  publish({
+    chatUnread: row.chat_unread,
+    unseen: notifications ? row.unseen : 0,
+    unseenOutsideChat: notifications ? row.unseen_outside_chat : 0,
+    iconKinds: notifications ? row.icon_kinds : 0,
+    loaded: true,
+  });
+  lastRun = Date.now();
+  takenAt = lastRun;
+  if (timer && timerSetAt <= askedAt) cancel();
+  if (firstCountTimer) {
+    clearTimeout(firstCountTimer);
+    firstCountTimer = null;
+  }
 }
 
 /**
@@ -178,6 +207,8 @@ function cancel() {
 // are in it too.
 function onReturn(held: boolean) {
   if (mounted === 0 || !reader.key) return;
+  // The return's own reads brought them (takeBadgeCounts).
+  if (Date.now() - takenAt < BADGE_MS) return;
   if (held) cancel();
   else if (timer) return;
   const wait = Math.max(held ? SETTLE_MS : 0, lastRun + BADGE_MS - Date.now());
@@ -411,6 +442,8 @@ export function useBadgeRealtime(): void {
 export function resetBadgesForTest(): void {
   cancel();
   lastRun = Number.NEGATIVE_INFINITY;
+  takenAt = Number.NEGATIVE_INFINITY;
+  timerSetAt = Number.NEGATIVE_INFINITY;
   stopReturn?.();
   stopReturn = null;
   counts = NONE;

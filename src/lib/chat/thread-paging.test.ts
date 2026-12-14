@@ -22,7 +22,6 @@ const db = vi.hoisted(() => ({
   requests: [] as string[],
   fail: false,
   threadFound: true,
-  receiptFails: false,
   insert: vi.fn<() => Promise<unknown>>(),
   removeFiles: vi.fn(),
   rpc: [] as string[],
@@ -51,16 +50,24 @@ vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
     rpc: (name: string) => {
       db.rpc.push(name);
-      const one = [{ id: 't1', kind: 'group', member_count: 3 }];
-      const all = [{ id: 'other', kind: 'direct', member_count: 2 }, ...one];
+      // The thread and its roster, read beside the messages (20261215200000).
+      const thread = {
+        id: 't1',
+        kind: 'group',
+        name: 'Group',
+        chat_thread_members: ['me', 'jan', 'kim'].map((member_id) => ({
+          member_id,
+          last_read_at: at(0),
+        })),
+      };
       const data =
-        name === 'chat_thread_details' && db.threadFound
-          ? one
+        name === 'chat_open_thread'
+          ? { thread: db.threadFound ? thread : null, read_through: null, badges: null }
           : name === 'chat_my_threads' && db.threadFound
-            ? all
+            ? [{ id: 't1', kind: 'group', member_count: 3 }]
             : null;
       const result = () =>
-        db.fail || (db.receiptFails && name === 'chat_viewing')
+        db.fail
           ? { data: null, error: { message: 'timeout', code: '57014' } }
           : { data, error: null };
       return {
@@ -68,31 +75,7 @@ vi.mock('@/lib/supabase', () => ({
         then: (resolve: (value: unknown) => unknown) => Promise.resolve(resolve(result())),
       };
     },
-    from: (table: string) => {
-      // The thread and its roster, read beside the messages.
-      if (table === 'chat_threads') {
-        const thread = {
-          id: 't1',
-          kind: 'group',
-          name: 'Group',
-          chat_thread_members: ['me', 'jan', 'kim'].map((member_id) => ({
-            member_id,
-            last_read_at: at(0),
-          })),
-        };
-        const one = {
-          select: () => one,
-          eq: () => one,
-          abortSignal: () => one,
-          maybeSingle: () =>
-            Promise.resolve(
-              db.fail
-                ? { data: null, error: { message: 'timeout', code: '57014' } }
-                : { data: db.threadFound ? thread : null, error: null },
-            ),
-        };
-        return one;
-      }
+    from: () => {
       const tests: ((row: Row) => boolean)[] = [];
       const described: string[] = [];
       const order: { column: string; ascending: boolean }[] = [];
@@ -487,20 +470,6 @@ describe('a long conversation', () => {
     });
     await waitFor(() => {
       expect(result.current.stale).toBeNull();
-    });
-  });
-
-  it('allows the next refresh to save a failed read receipt', async () => {
-    db.receiptFails = true;
-    const { result } = await opened();
-    db.receiptFails = false;
-    const marks = () => db.rpc.filter((n) => n === 'chat_viewing').length;
-    expect(marks()).toBe(1);
-    act(() => {
-      result.current.reload();
-    });
-    await waitFor(() => {
-      expect(marks()).toBe(2);
     });
   });
 

@@ -265,6 +265,28 @@ function flush(): Promise<void> {
   return flushing;
 }
 
+/**
+ * The members some words' @names point to, as another read brought them
+ * (a conversation's messages embed them, 20261215200000), so nothing is
+ * asked for them. A name found in the words and not among them is nobody;
+ * past the database's 20 names a message, the rest are left to be asked.
+ */
+export function rememberMentions(
+  words: readonly string[],
+  rows: readonly { id: string; username: string | null; has_profile: boolean }[],
+): void {
+  for (const row of rows) {
+    if (row.username) {
+      known.set(row.username.toLowerCase(), { id: row.id, hasProfile: row.has_profile });
+    }
+  }
+  for (const text of words) {
+    const names = mentionedUsernames(text);
+    if (names.length > 20) continue;
+    for (const name of names) if (!known.has(name)) known.set(name, null);
+  }
+}
+
 export async function resolveMentions(names: readonly string[]): Promise<void> {
   const wanted = names.filter((name) => !known.has(name));
   if (wanted.length === 0) return;
