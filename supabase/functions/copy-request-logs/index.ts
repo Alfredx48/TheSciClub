@@ -1,5 +1,5 @@
 /**
- * copy-request-logs: copies the last 40 minutes of Supabase's own request
+ * copy-request-logs: copies up to the last 40 minutes of Supabase's own request
  * logs into public.request_log, without personal details (20261122040000;
  * the owner, 2026-11-21). Supabase keeps them a day on the free plan; the
  * club keeps them a week, and 5-minute summaries for 90 days.
@@ -7,6 +7,10 @@
  * Called every 30 minutes through pg_net by private.copy_request_logs with
  * the vault's request_logs_secret, which store_request_logs checks. Deployed
  * with verify_jwt = false, like push-notify: the caller is the database.
+ *
+ * Verify the secret through request_logs_copied_through (20261213150000)
+ * before reading logs. Start five minutes before the newest copied request
+ * to allow for late arrivals. Apply the lookup migration before deploying.
  *
  * Reads the logs page by page (the API gives 1,000 rows a call; found
  * 2026-11-21 when a busy 40 minutes copied only its oldest 1,000) through the Management API (GET
@@ -20,7 +24,7 @@
  * SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
 
-import { keep, type LogRow } from './shape.ts';
+import { dateOf, keep, type LogRow, windowStart } from './shape.ts';
 
 declare const Deno: {
   env: { get(name: string): string | undefined };
@@ -31,7 +35,6 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const LOGS_READ_TOKEN = Deno.env.get('LOGS_READ_TOKEN') ?? '';
 const PROJECT_REF = new URL(SUPABASE_URL || 'https://x.supabase.co').hostname.split('.')[0];
-const WINDOW_MINUTES = 40;
 /** The logs answer at most 1,000 rows a call: read page after page, oldest first. */
 const PAGE = 1000;
 /** 30,000 requests in 40 minutes is far past the club's busiest; a guard, not a goal. */
@@ -69,16 +72,31 @@ Deno.serve(async (request) => {
     return reply(500, { error: 'not configured' });
   }
 
+  const secret = request.headers.get('x-request-logs-secret') ?? '';
+  if (!secret) return reply(401, { error: 'not the copy' });
+
   const end = new Date();
-  const start = new Date(end.getTime() - WINDOW_MINUTES * 60_000);
   const headers: Record<string, string> = {
     apikey: SERVICE_KEY,
     'Content-Type': 'application/json',
   };
   if (!SERVICE_KEY.startsWith('sb_')) headers.Authorization = `Bearer ${SERVICE_KEY}`;
-  const secret = request.headers.get('x-request-logs-secret') ?? '';
+
+  // The lookup also authenticates the caller. Never query the log API
+  // when the database could not verify the secret.
+  const through = await fetch(`${SUPABASE_URL}/rest/v1/rpc/request_logs_copied_through`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({ p_secret: secret }),
+  });
+  if (through.status === 401 || through.status === 403)
+    return reply(401, { error: 'not the copy' });
+  if (!through.ok) return reply(503, { error: 'log copy unavailable' });
+  const answer: unknown = await through.json();
+  const start = windowStart(end, typeof answer === 'string' ? answer : null);
 
   let after: string | null = null;
+  let afterAt: Date | null = null;
   let read = 0;
   let added = 0;
   let pages = 0;
@@ -87,7 +105,8 @@ Deno.serve(async (request) => {
     pages += 1;
     const query = new URLSearchParams({
       sql: sqlAfter(after),
-      iso_timestamp_start: start.toISOString(),
+      // Later pages ask only from where the last ended, not the whole window again.
+      iso_timestamp_start: (afterAt ?? start).toISOString(),
       iso_timestamp_end: end.toISOString(),
     });
     const logs = await fetch(
@@ -128,6 +147,13 @@ Deno.serve(async (request) => {
     const last = body.result.at(-1);
     if (body.result.length < PAGE || !last || fresh.length === 0) break;
     after = String(last.timestamp);
+    afterAt = dateOf(last.timestamp);
   }
-  return reply(200, { read, added, pages, full: pages >= MAX_PAGES });
+  return reply(200, {
+    read,
+    added,
+    pages,
+    full: pages >= MAX_PAGES,
+    from: start.toISOString(),
+  });
 });
