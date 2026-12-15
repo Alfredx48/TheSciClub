@@ -126,6 +126,8 @@ onRsvpChanged(forgetEventLists);
 interface EventRow {
   id: string;
   title: string;
+  /** The reader's own answer, when a read asks for it (fetchEventsAndOwnRsvps). */
+  event_rsvps?: { member_id: string; status: unknown }[] | null;
   /** Not in a list's read (LIST_COLUMNS). */
   description?: string;
   description_html?: string;
@@ -334,9 +336,22 @@ export async function fetchEventsByRefs(
   ids: readonly string[],
   shortLinks: readonly string[] = [],
 ): Promise<ClubEvent[]> {
+  return (await fetchEventsAndOwnRsvps(ids, shortLinks, null)).events;
+}
+
+/**
+ * fetchEventsByRefs, carrying the signed-in `memberId`'s own answers in the
+ * same read, so a card needs no `event_rsvps` read of its own. A found event
+ * missing from `rsvps` has no answer.
+ */
+export async function fetchEventsAndOwnRsvps(
+  ids: readonly string[],
+  shortLinks: readonly string[],
+  memberId: string | null,
+): Promise<{ events: ClubEvent[]; rsvps: Map<string, RsvpStatus> }> {
   const uniqueIds = [...new Set(ids)];
   const uniqueLinks = [...new Set(shortLinks.map((link) => link.toLowerCase()))];
-  if (uniqueIds.length === 0 && uniqueLinks.length === 0) return [];
+  if (uniqueIds.length === 0 && uniqueLinks.length === 0) return { events: [], rsvps: new Map() };
   const supabase = getSupabase();
   const taxonomyRead = shared<TagRow>('tags', () =>
     readPages<TagRow>((first, last) =>
@@ -348,7 +363,9 @@ export async function fetchEventsByRefs(
       supabase.from('data_feeds').select('id, timezone').order('id').range(first, last),
     ),
   );
-  const columns = `${LIST_COLUMNS}, short_link, ${EMBEDDED}`;
+  // "members read own rsvps" is event_rsvps' only read rule: the reader's
+  // own answer alone comes. PostgREST refuses a filter on what an RPC embeds.
+  const columns = `${LIST_COLUMNS}, short_link, ${EMBEDDED}${memberId ? ', event_rsvps(member_id,status)' : ''}`;
   const runPaged = (
     source: 'visible_events' | 'events',
     apply: (
@@ -420,7 +437,14 @@ export async function fetchEventsByRefs(
   const failure = [tags, feeds].find((result) => result.error);
   if (failure?.error) throw new Error(describeError(failure.error, 'Could not load events.'));
   const rows = events.data ?? [];
-  return toEvents({
+  const rsvps = new Map<string, RsvpStatus>();
+  for (const row of rows) {
+    // A session may change while the batch is pending. Never attribute an
+    // embedded answer to the account that queued it without matching the id.
+    const status = row.event_rsvps?.find((answer) => answer.member_id === memberId)?.status;
+    if (status === 'going' || status === 'interested') rsvps.set(row.id, status);
+  }
+  const found = toEvents({
     events: rows,
     eventTags: rows.flatMap((row) =>
       (row.event_tags ?? []).map(({ tag_id }) => ({ event_id: row.id, tag_id })),
@@ -433,6 +457,7 @@ export async function fetchEventsByRefs(
       ((feeds.data ?? []) as { id: string; timezone: string }[]).map((f) => [f.id, f.timezone]),
     ),
   });
+  return { events: found, rsvps };
 }
 
 /**

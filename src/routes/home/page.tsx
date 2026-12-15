@@ -199,9 +199,8 @@ export default function HomePage() {
   }, [drawAll, settled]);
   const drawn = drawAll ? shown : shown.slice(0, FIRST_CARDS);
 
-  // Event-link cards across all posts in the feed share one `visible_events`
-  // read and one `event_rsvps` read rather than splitting between the first
-  // six cards and the deferred wave two frames later.
+  // Prefetch event cards with the viewer’s RSVP in the same batch, including
+  // the cards drawn two frames after the first six.
   const eventLinkRefs = useMemo(() => {
     if (!settled) return [];
     const refs: string[] = [];

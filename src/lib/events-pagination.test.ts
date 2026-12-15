@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { Activity, createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { setRsvp, useAttendeesByEvent, useEvents } from '@/lib/events';
+import { fetchEventsAndOwnRsvps, setRsvp, useAttendeesByEvent, useEvents } from '@/lib/events';
 import { keptReadsStale } from '@/lib/kept-reads';
 import { calendarChanged } from '@/lib/shared-reads';
 import { pagedDatabase } from '@/test/paged-database';
@@ -22,6 +22,10 @@ vi.mock('@/lib/supabase', () => ({
     const from = db.from;
     return {
       ...db,
+      rpc: (name: string) => {
+        if (name !== 'visible_events') throw new Error(name);
+        return from('events');
+      },
       from: (table: string) => {
         if (table === 'event_rsvps') {
           const ok = Promise.resolve({ error: null });
@@ -70,6 +74,16 @@ beforeEach(() => {
 });
 
 describe('large calendars', () => {
+  it('matches each event answer to the account that requested the cards', async () => {
+    const rows = state.tables.events;
+    if (!rows?.[0] || !rows[1]) throw new Error('Expected two fixtures');
+    rows[0].event_rsvps = [{ member_id: 'other', status: 'going' }];
+    rows[1].event_rsvps = [{ member_id: 'me', status: 'interested' }];
+    const { events, rsvps } = await fetchEventsAndOwnRsvps(['event-0000', 'event-0001'], [], 'me');
+    expect(events).toHaveLength(2);
+    expect([...rsvps]).toEqual([['event-0001', 'interested']]);
+  });
+
   it('includes upcoming events beyond 1000 old rows, with complete tags and counts', async () => {
     const { result } = renderHook(() => useEvents({ from: '2026-10-08T00:00:00Z' }));
     await waitFor(() => {

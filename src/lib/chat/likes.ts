@@ -133,8 +133,8 @@ export async function likePost(postId: string, memberId: string): Promise<ChatWr
       { onConflict: 'post_id,member_id', ignoreDuplicates: true },
     );
   if (error) return { ok: false, error: describeError(error, LIKE_FAILED) };
-  // A like is a view (20261019000000).
-  announcePostViewsChanged();
+  // A like is a view (20261019000000): only this post's count can have moved.
+  announcePostViewsChanged([postId]);
   return { ok: true, value: null };
 }
 
@@ -146,7 +146,7 @@ export async function unlikePost(postId: string, memberId: string): Promise<Chat
     .eq('post_id', postId)
     .eq('member_id', memberId);
   if (error) return { ok: false, error: describeError(error, UNLIKE_FAILED) };
-  announcePostViewsChanged();
+  announcePostViewsChanged([postId]);
   return { ok: true, value: null };
 }
 
