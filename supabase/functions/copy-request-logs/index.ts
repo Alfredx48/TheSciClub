@@ -1,15 +1,11 @@
 /**
- * copy-request-logs: copies Supabase's own request logs into
- * public.request_log, without personal details (20261122040000; the owner,
- * 2026-11-21). Each run reads from where the last one ended to 5 minutes ago,
- * so no log is read twice: every read counts against Supabase's Log Query
- * allowance (20261214000000; the owner, 2026-12-14). Supabase keeps them a day on the free plan; the
+ * copy-request-logs: copies the last 40 minutes of Supabase's own request
+ * logs into public.request_log, without personal details (20261122040000;
+ * the owner, 2026-11-21). Supabase keeps them a day on the free plan; the
  * club keeps them a week, and 5-minute summaries for 90 days.
  *
- * Called once an hour through pg_net by private.copy_request_logs with the
- * vault's request_logs_secret, which store_request_logs checks. Its body is
- * {"from": <how far the last run copied>}; after a run the function reports
- * how far it got through request_logs_copied. Deployed
+ * Called every 30 minutes through pg_net by private.copy_request_logs with
+ * the vault's request_logs_secret, which store_request_logs checks. Deployed
  * with verify_jwt = false, like push-notify: the caller is the database.
  *
  * Reads the logs page by page (the API gives 1,000 rows a call; found
@@ -24,7 +20,7 @@
  * SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
 
-import { keep, type LogRow, startFrom } from './shape.ts';
+import { keep, type LogRow } from './shape.ts';
 
 declare const Deno: {
   env: { get(name: string): string | undefined };
@@ -35,11 +31,10 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const LOGS_READ_TOKEN = Deno.env.get('LOGS_READ_TOKEN') ?? '';
 const PROJECT_REF = new URL(SUPABASE_URL || 'https://x.supabase.co').hostname.split('.')[0];
-/** Logs can arrive a little late: stop 5 minutes short of now. */
-const SETTLE_MINUTES = 5;
+const WINDOW_MINUTES = 40;
 /** The logs answer at most 1,000 rows a call: read page after page, oldest first. */
 const PAGE = 1000;
-/** 30,000 requests in an hour is far past the club's busiest; a guard, not a goal. */
+/** 30,000 requests in 40 minutes is far past the club's busiest; a guard, not a goal. */
 const MAX_PAGES = 30;
 
 /** Each page starts after the last row of the one before (`after`). */
@@ -75,9 +70,8 @@ Deno.serve(async (request) => {
     return reply(500, { error: 'not configured' });
   }
 
-  const end = new Date(Date.now() - SETTLE_MINUTES * 60_000);
-  const start = startFrom(await request.json().catch(() => null), end);
-  if (start.getTime() >= end.getTime()) return reply(200, { read: 0, added: 0, pages: 0 });
+  const end = new Date();
+  const start = new Date(end.getTime() - WINDOW_MINUTES * 60_000);
   const headers: Record<string, string> = {
     apikey: SERVICE_KEY,
     'Content-Type': 'application/json',
@@ -136,12 +130,5 @@ Deno.serve(async (request) => {
     if (body.result.length < PAGE || !last || fresh.length === 0) break;
     after = String(last.timestamp);
   }
-  // A run cut short by MAX_PAGES still moves the mark: the rest is not read again.
-  const marked = await fetch(`${SUPABASE_URL}/rest/v1/rpc/request_logs_copied`, {
-    method: 'POST',
-    headers,
-    body: JSON.stringify({ p_secret: secret, p_until: end.toISOString() }),
-  });
-  if (!marked.ok) console.error(`copy-request-logs: marking answered ${marked.status}`);
-  return reply(200, { read, added, pages, full: pages >= MAX_PAGES, until: end.toISOString() });
+  return reply(200, { read, added, pages, full: pages >= MAX_PAGES });
 });
