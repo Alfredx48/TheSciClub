@@ -10,6 +10,7 @@
  */
 
 import * as cheerio from 'cheerio';
+import { checkAnswer } from './http.js';
 import { zonedPartsToUtc } from './timezone.js';
 
 const PAGE_URL = 'https://naturetrack.org/naturetrack-freedom-trax/';
@@ -177,7 +178,7 @@ export class NatureTrackTraxScraper {
       headers: { 'User-Agent': USER_AGENT, Accept: 'text/html' },
       signal: AbortSignal.timeout(30000),
     });
-    if (!res.ok) throw new Error(`NatureTrack: ${PAGE_URL} answered ${res.status}.`);
+    checkAnswer(res, PAGE_URL);
     return parseSchedule(await res.text());
   }
 }

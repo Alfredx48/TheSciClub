@@ -19,6 +19,7 @@
  */
 
 import * as cheerio from 'cheerio';
+import { checkAnswer } from './http.js';
 import { convertRichText } from './rich-text.js';
 import { reinterpretInstant, zonedParts } from './timezone.js';
 
@@ -135,7 +136,7 @@ export class NorCalSCIEventsJsonScraper {
       signal: AbortSignal.timeout(this.timeout),
     });
 
-    if (!res.ok) throw new Error(`${url} returned HTTP ${res.status}`);
+    checkAnswer(res, url);
 
     const contentType = res.headers.get('content-type') || '';
     if (!contentType.includes('json')) {
