@@ -17,6 +17,8 @@ export interface DueText {
   name: string | null;
   which: 'instant' | 'roundup';
   items: NotificationItem[];
+  /** The text's short code (20261215110000): thesciclub.com/t/<link>. */
+  link?: string | null;
 }
 
 /** Lines shown before "and N more". */
@@ -27,15 +29,23 @@ export function plain(text: string): string {
   return text.replace(/[“”]/g, '"').replace(/[‘’]/g, "'").replace(/…/g, '...');
 }
 
+/**
+ * The short link, without "https://" (phones make "thesciclub.com/t/..." a
+ * link as they find it, and every character counts); the whole address when
+ * there is no code.
+ */
+function linkTo(due: DueText, base: string, path: string): string {
+  return due.link ? `${base.replace(/^https?:\/\//, '')}/t/${due.link}` : `${base}${path}`;
+}
+
 export function notificationText(due: DueText, site: string): string {
   const base = site.replace(/\/+$/, '');
   const items = due.items;
   const stop = 'Reply STOP to stop.';
   const only = items.length === 1 ? items[0] : undefined;
   if (only) {
-    return plain(
-      `The SCI Club: ${notificationLine(only)}. ${base}${only.url ?? '/notifications'} ${stop}`,
-    );
+    const link = linkTo(due, base, only.url ?? '/notifications');
+    return plain(`The SCI Club: ${notificationLine(only)}. ${link} ${stop}`);
   }
   const shown = items.slice(0, SHOWN).map(notificationLine).join('; ');
   const more = items.length > SHOWN ? `, and ${items.length - SHOWN} more` : '';
@@ -43,5 +53,7 @@ export function notificationText(due: DueText, site: string): string {
     due.which === 'roundup'
       ? `${items.length} things waiting for you`
       : `${items.length} new things for you`;
-  return plain(`The SCI Club: ${opening}: ${shown}${more}. ${base}/notifications ${stop}`);
+  return plain(
+    `The SCI Club: ${opening}: ${shown}${more}. ${linkTo(due, base, '/notifications')} ${stop}`,
+  );
 }

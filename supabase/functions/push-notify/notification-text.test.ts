@@ -25,6 +25,30 @@ describe('a notification text', () => {
     expect(text).toMatch(/^[\x20-\x7E]+$/);
   });
 
+  // 20261215110000: with its short code, one text's length, not two.
+  it('links by its short code when it has one', () => {
+    const text = notificationText(
+      {
+        phone: '+15555550123',
+        name: 'Sam',
+        which: 'roundup',
+        items: [
+          {
+            ...reply,
+            count: 3,
+            place: 'Does anyone know if insurance covers a larger quantity based on the brand?',
+          },
+        ],
+        link: 'k3x9p',
+      },
+      'https://thesciclub.com',
+    );
+    expect(text).toBe(
+      'The SCI Club: 3 new replies to your post "Does anyone know if insurance covers a larger quantity base...". thesciclub.com/t/k3x9p Reply STOP to stop.',
+    );
+    expect(text.length).toBeLessThanOrEqual(160);
+  });
+
   it('names two and counts the rest', () => {
     const items = [reply, { ...reply, actor: 'Riley Chen' }, { ...reply, actor: 'Morgan' }];
     expect(

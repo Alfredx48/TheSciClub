@@ -103,6 +103,7 @@ const loadOrganizationEdit = () => import('@/routes/events/organization-edit-pag
 const loadHomeNew = () => import('@/routes/home/new');
 const loadPublicEvent = () => import('@/routes/public-event/page');
 const loadStopEmails = () => import('@/routes/stop-emails/page');
+const loadTextLink = () => import('@/routes/text-link/page');
 const loadRegisterForEvent = () => import('@/routes/public-event/register');
 const loadGuestList = () => import('@/routes/events/guest-list');
 const loadSeriesDates = () => import('@/routes/events/series-dates');
@@ -153,6 +154,7 @@ const OrganizationEditPage = lazy(loadOrganizationEdit);
 const HomeNewPage = lazy(loadHomeNew);
 const PublicEventPage = lazy(loadPublicEvent);
 const StopEmailsPage = lazy(loadStopEmails);
+const TextLinkPage = lazy(loadTextLink);
 const RegisterForEventPage = lazy(loadRegisterForEvent);
 const GuestListPage = lazy(loadGuestList);
 const SeriesDatesPage = lazy(loadSeriesDates);
@@ -823,6 +825,8 @@ function AppRoutes() {
             </InLight>
           }
         />
+        {/* A notification text's short link (20261215110000): opens where it goes. */}
+        <Route path="/t/:code" element={<TextLinkPage />} />
         {/* A guest's Unsubscribe, for anybody with the link (20261202140000). */}
         <Route
           path="/stop/:id"

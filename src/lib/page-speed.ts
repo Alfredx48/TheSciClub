@@ -79,6 +79,7 @@ const SCREENS = [
   '/share',
   '/stats',
   '/stop/:id',
+  '/t/:id',
   '/terms',
   '/text-messages',
 ];
