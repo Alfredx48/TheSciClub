@@ -104,7 +104,10 @@ const HEADER = /^([A-Z][A-Za-z.'’ -]*?),\s*([A-Z]{2})\b\s*(?:[-–—]\s*(.+?)
 const CONTACT = new RegExp(`^(?:([A-Za-z][A-Za-z .'-]*):\\s*)?(${EMAIL})$`, 'i');
 const LOCATION = /^location:\s*(.*)$/i;
 const DATES = /^(?:upcoming\s+)?dates?:\s*(.*)$/i;
-const LINK_LINE = /^(?:sign[ -]?up:?\s*)?(https?:\/\/\S+)$/i;
+const LINK_LINE = /^(?:sign[ -]?up(?: here)?:?\s*)?(https?:\/\/\S+)$/i;
+// Lines the page puts under a meetup's dates that are not dates.
+const SIGN_UP = /^sign[ -]?up(?: here)?:?$/i;
+const NOTE = /^walk[- ]?ins?(?: are)? welcome[.!]*$/i;
 
 /** Spaces as one, no zero-width joiners (the page ends a link with one). */
 const clean = (text) =>
@@ -314,6 +317,10 @@ export function readMeetups(html) {
         meetup.signUpUrl ??= webLink(line.links[0]?.href ?? link[1]);
         meetup.lines.push(line);
         inDates = false;
+        continue;
+      }
+      if (SIGN_UP.test(line.text) || NOTE.test(line.text)) {
+        meetup.lines.push(line);
         continue;
       }
       if (inDates && line.text.startsWith('(')) {
