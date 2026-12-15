@@ -1,0 +1,71 @@
+-- ============================================================================
+-- Notifications by text, for members the club cannot email
+-- ============================================================================
+-- 20261215100000: a member with no email the club can use who said yes to
+-- texts is due a text on the emails' rules; nobody who stopped texts, never
+-- said yes, or has an email the club can use; a STOP from Twilio stops them.
+--
+-- The clock is tomorrow at 2 pm in California, so the probe does not depend
+-- on when it runs.
+--
+--   psql -h 127.0.0.1 -p 54322 -U postgres -d postgres -f supabase/tests/notification-texts.sql
+--
+-- Rolls back.
+-- ============================================================================
+
+\set ON_ERROR_STOP off
+\pset pager off
+
+begin;
+
+create temp table clock as
+  select ((now() at time zone 'America/Los_Angeles')::date + 1 + interval '14 hours') at time zone 'America/Los_Angeles' as at14;
+
+-- Ann and Bea and Cal joined by phone; Dee has an email. Ann said yes to
+-- texts, Bea said yes and stopped, Cal never said, Dee said yes too.
+insert into auth.users (id, instance_id, aud, role, email, email_confirmed_at, phone) values
+  ('12121510-0000-4000-8000-00000000000a', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', null, null, '15555550101'),
+  ('12121510-0000-4000-8000-00000000000b', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', null, null, '15555550102'),
+  ('12121510-0000-4000-8000-00000000000c', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', null, null, '15555550103'),
+  ('12121510-0000-4000-8000-00000000000d', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'dee@probe.example', now(), null),
+  ('12121510-0000-4000-8000-00000000000e', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'eve@probe.example', now(), null);
+insert into public.members (id, type, status, display_name, birth_date, level_range, state, city, is_admin) values
+  ('12121510-0000-4000-8000-00000000000a', 'peer', 'active', 'Ann Probe', '1980-01-01', 'T1–T6', 'CA', 'Sacramento', false),
+  ('12121510-0000-4000-8000-00000000000b', 'peer', 'active', 'Bea Probe', '1980-01-01', 'T1–T6', 'CA', 'Sacramento', false),
+  ('12121510-0000-4000-8000-00000000000c', 'peer', 'active', 'Cal Probe', '1980-01-01', 'T1–T6', 'CA', 'Sacramento', false),
+  ('12121510-0000-4000-8000-00000000000d', 'peer', 'active', 'Dee Probe', '1980-01-01', 'T1–T6', 'CA', 'Sacramento', false),
+  ('12121510-0000-4000-8000-00000000000e', 'peer', 'active', 'Eve Probe', '1980-01-01', 'T1–T6', 'CA', 'Sacramento', false);
+insert into public.sms_consents (member_id, phone, consent_text, opted_out_at, opted_out_by) values
+  ('12121510-0000-4000-8000-00000000000a', '+15555550101', repeat('Yes, text me. ', 5), null, null),
+  ('12121510-0000-4000-8000-00000000000b', '+15555550102', repeat('Yes, text me. ', 5), now(), 'member'),
+  ('12121510-0000-4000-8000-00000000000d', '+15555550104', repeat('Yes, text me. ', 5), null, null);
+
+-- Eve mentions each of them an hour before the clock; none has a phone the
+-- club can notify, so each is due right away.
+insert into public.notifications (member_id, kind, tag, actor_id, created_at)
+  select m, 'mention', 'probe:' || m, '12121510-0000-4000-8000-00000000000e', (select at14 from clock) - interval '1 hour'
+    from unnest(array['12121510-0000-4000-8000-00000000000a', '12121510-0000-4000-8000-00000000000b',
+                      '12121510-0000-4000-8000-00000000000c', '12121510-0000-4000-8000-00000000000d']::uuid[]) m;
+
+-- Texts: Ann only (expect: Ann Probe | instant).
+select m.display_name, d.which from clock, private.notification_texts_due(clock.at14) d
+  join public.members m on m.id = d.member_id where m.display_name like '% Probe' order by 1;
+
+-- Emails: Dee only; Ann, Bea and Cal have no email (expect: Dee Probe | instant).
+select m.display_name, d.which from clock, private.notification_emails_due(clock.at14) d
+  join public.members m on m.id = d.member_id where m.display_name like '% Probe' order by 1;
+
+-- STOP: a wrong secret is refused (expect: 42501) ...
+savepoint stop;
+select public.sms_stopped('not the secret', '+15555550101');
+rollback to savepoint stop;
+
+-- ... and Twilio's STOP stops Ann's texts (expect: stop_reply, and no texts due).
+select public.sms_stopped(
+  (select s.decrypted_secret from vault.decrypted_secrets s where s.name = 'push_notify_secret'),
+  '+15555550101');
+select c.opted_out_by from public.sms_consents c where c.member_id = '12121510-0000-4000-8000-00000000000a';
+select count(*) as texts_due from clock, private.notification_texts_due(clock.at14) d
+  join public.members m on m.id = d.member_id where m.display_name like '% Probe';
+
+rollback;

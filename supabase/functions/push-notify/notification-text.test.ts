@@ -1,0 +1,39 @@
+import { describe, expect, it } from 'vitest';
+import { notificationText } from './notification-text.ts';
+
+// 20261215100000: notification texts say how to stop (carriers require it)
+// and stay in plain characters, so each part holds 160 of them, not 70.
+describe('a notification text', () => {
+  const reply = {
+    kind: 'reply',
+    count: 1,
+    actor: 'Jordan Lee',
+    place: 'Who’s tried a standing frame?',
+    detail: null,
+    url: '/chat/topic/t1',
+    at: '2026-12-14T01:25:00Z',
+  };
+
+  it('says who and where, links to it, and says how to stop', () => {
+    const text = notificationText(
+      { phone: '+15555550123', name: 'Sam', which: 'roundup', items: [reply] },
+      'https://thesciclub.com/',
+    );
+    expect(text).toBe(
+      'The SCI Club: Jordan Lee replied to your post "Who\'s tried a standing frame?". https://thesciclub.com/chat/topic/t1 Reply STOP to stop.',
+    );
+    expect(text).toMatch(/^[\x20-\x7E]+$/);
+  });
+
+  it('names two and counts the rest', () => {
+    const items = [reply, { ...reply, actor: 'Riley Chen' }, { ...reply, actor: 'Morgan' }];
+    expect(
+      notificationText(
+        { phone: '+15555550123', name: null, which: 'instant', items },
+        'https://x.org',
+      ),
+    ).toBe(
+      'The SCI Club: 3 new things for you: Jordan Lee replied to your post "Who\'s tried a standing frame?"; Riley Chen replied to your post "Who\'s tried a standing frame?", and 1 more. https://x.org/notifications Reply STOP to stop.',
+    );
+  });
+});

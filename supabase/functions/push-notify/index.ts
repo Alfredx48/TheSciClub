@@ -32,6 +32,7 @@ import { type DueChange, eventChangeEmail } from './event-change-email.ts';
 import { EVENTS } from './events.ts';
 import { type DueInvite, memberInviteEmail } from './invite-email.ts';
 import { type DueNotifications, notificationEmail } from './notification-email.ts';
+import { type DueText, notificationText } from './notification-text.ts';
 import { type DueEmail, reminderEmail } from './reminder-email.ts';
 import { type DueWaiting, waitingEmail } from './waiting-email.ts';
 import { sendPush } from './webpush.ts';
@@ -57,6 +58,12 @@ const APNS = apnsKeys((name) => Deno.env.get(name));
 const MESSAGE_WAIT_MS = 3000;
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const EMAIL_FROM = Deno.env.get('INVITE_FROM') ?? '';
+/** Texts (20261215100000): the account claim-number uses, and the Messaging Service that sends. */
+const TWILIO_ACCOUNT_SID = Deno.env.get('TWILIO_ACCOUNT_SID') ?? '';
+const TWILIO_AUTH_TOKEN = Deno.env.get('TWILIO_AUTH_TOKEN') ?? '';
+const TWILIO_MESSAGING_SERVICE = Deno.env.get('TWILIO_MESSAGING_SERVICE_SID') ?? '';
+/** Twilio's answer for a number that replied STOP. */
+const TWILIO_UNSUBSCRIBED = 21610;
 
 function reply(status: number, body: Record<string, unknown>): Response {
   return new Response(JSON.stringify(body), {
@@ -251,8 +258,9 @@ Deno.serve(async (request) => {
             : event === 'notification_email'
               ? await emailNotifications(secret, key)
               : 0;
+  const texted = event === 'notification_email' ? await textNotifications(secret, key) : 0;
 
-  return reply(200, { owed: owed.length, sent, skipped, forgotten: gone.length, emailed });
+  return reply(200, { owed: owed.length, sent, skipped, forgotten: gone.length, emailed, texted });
 });
 
 /**
@@ -384,6 +392,64 @@ async function emailNotifications(secret: string, key: unknown): Promise<number>
     }
   }
   return emailed;
+}
+
+/**
+ * A member's notifications by text (20261215100000), for a member the club
+ * cannot email who said yes to texts, on the emails' rules and run.
+ * notification_texts records and returns each one due, so it is not asked
+ * while texts cannot be sent. One Twilio refuses is logged, not retried; a
+ * number that replied STOP is marked stopped.
+ */
+async function textNotifications(secret: string, key: unknown): Promise<number> {
+  if (!TWILIO_ACCOUNT_SID || !TWILIO_AUTH_TOKEN || !TWILIO_MESSAGING_SERVICE) {
+    console.log('push-notify: Twilio messaging is not set; no notification texts');
+    return 0;
+  }
+  const dueResponse = await rpc('notification_texts', { p_secret: secret, p_key: key });
+  if (!dueResponse.ok) {
+    console.error(
+      'push-notify: notification_texts failed',
+      dueResponse.status,
+      await dueResponse.text(),
+    );
+    return 0;
+  }
+  const due = (await dueResponse.json()) as DueText[];
+  let texted = 0;
+  for (const row of due) {
+    if (row.items.length === 0 || !row.phone) continue;
+    try {
+      const sent = await fetch(
+        `https://api.twilio.com/2010-04-01/Accounts/${TWILIO_ACCOUNT_SID}/Messages.json`,
+        {
+          method: 'POST',
+          headers: {
+            Authorization: `Basic ${btoa(`${TWILIO_ACCOUNT_SID}:${TWILIO_AUTH_TOKEN}`)}`,
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+          body: new URLSearchParams({
+            MessagingServiceSid: TWILIO_MESSAGING_SERVICE,
+            To: row.phone,
+            Body: notificationText(row, SITE),
+          }),
+        },
+      );
+      if (sent.ok) {
+        texted++;
+        continue;
+      }
+      const answer = (await sent.json().catch(() => null)) as { code?: number } | null;
+      if (answer?.code === TWILIO_UNSUBSCRIBED) {
+        await rpc('sms_stopped', { p_secret: secret, p_phone: row.phone });
+      } else {
+        console.error('push-notify: a notification text was refused', sent.status, answer?.code);
+      }
+    } catch (e) {
+      console.error('push-notify: a notification text failed', e);
+    }
+  }
+  return texted;
 }
 
 /**
