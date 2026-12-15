@@ -472,7 +472,7 @@ verify_jwt = false
 [functions.admin-digest]
 verify_jwt = false
 
-# Called every 30 minutes by private.copy_request_logs, with the vault's
+# Called once an hour by private.copy_request_logs, with the vault's
 # request_logs_secret, which store_request_logs checks (20261122040000).
 [functions.copy-request-logs]
 verify_jwt = false

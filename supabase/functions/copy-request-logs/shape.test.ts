@@ -52,15 +52,15 @@ describe('where a run starts reading', () => {
   const end = new Date('2026-12-11T10:44:00Z');
   const at = (start: Date) => start.toISOString();
 
-  it('starts five minutes before the newest copied request, never more than 40 back', () => {
+  it('starts five minutes before the newest copied request, never more than 70 back', () => {
     // The database's answer, as PostgREST gives it: microseconds and an offset.
     expect(at(windowStart(end, '2026-12-11T10:13:58.123456+00:00'))).toBe(
       '2026-12-11T10:08:58.123Z',
     );
-    expect(at(windowStart(end, '2026-12-11T08:00:00+00:00'))).toBe('2026-12-11T10:04:00.000Z');
-    // Nothing copied yet, no lookup, nonsense, or a moment after now: the old 40.
+    expect(at(windowStart(end, '2026-12-11T08:00:00+00:00'))).toBe('2026-12-11T09:34:00.000Z');
+    // Nothing copied yet, no lookup, nonsense, or a moment after now: the widest, 70.
     for (const answer of [null, '', 'not a time', '2026-12-11T10:45:00+00:00'])
-      expect(at(windowStart(end, answer))).toBe('2026-12-11T10:04:00.000Z');
+      expect(at(windowStart(end, answer))).toBe('2026-12-11T09:34:00.000Z');
   });
 
   it('starts a later page at the last row, whatever form the logs give it in', () => {

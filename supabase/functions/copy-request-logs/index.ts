@@ -1,10 +1,10 @@
 /**
- * copy-request-logs: copies up to the last 40 minutes of Supabase's own request
+ * copy-request-logs: copies up to the last 70 minutes of Supabase's own request
  * logs into public.request_log, without personal details (20261122040000;
  * the owner, 2026-11-21). Supabase keeps them a day on the free plan; the
  * club keeps them a week, and 5-minute summaries for 90 days.
  *
- * Called every 30 minutes through pg_net by private.copy_request_logs with
+ * Called once an hour through pg_net by private.copy_request_logs with
  * the vault's request_logs_secret, which store_request_logs checks. Deployed
  * with verify_jwt = false, like push-notify: the caller is the database.
  *
@@ -37,7 +37,7 @@ const LOGS_READ_TOKEN = Deno.env.get('LOGS_READ_TOKEN') ?? '';
 const PROJECT_REF = new URL(SUPABASE_URL || 'https://x.supabase.co').hostname.split('.')[0];
 /** The logs answer at most 1,000 rows a call: read page after page, oldest first. */
 const PAGE = 1000;
-/** 30,000 requests in 40 minutes is far past the club's busiest; a guard, not a goal. */
+/** 30,000 requests in 70 minutes is far past the club's busiest; a guard, not a goal. */
 const MAX_PAGES = 30;
 
 /** Each page starts after the last row of the one before (`after`). */
