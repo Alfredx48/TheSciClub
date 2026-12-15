@@ -1,12 +1,13 @@
 import { useEffect, useState } from 'react';
 import { Navigate, useParams } from 'react-router-dom';
-import { getSupabase } from '@/lib/supabase';
+import { textLinkPath } from './follow';
 
 /**
- * /t/:code, the short link in a notification text (20261215110000, the
- * owner, 2026-12-15): asks where the code goes and opens it there, where the
- * page itself decides who may see it (signed out, the sign-in comes first).
- * A code that is not one, or is over 30 days old, opens the notifications.
+ * /t/:code, a notification text's short link (20261215110000): opens where
+ * the code goes, where the page itself decides who may see it (signed out,
+ * the sign-in comes first); a code that goes nowhere opens the notifications.
+ * Texts link to /notifications?t=<code> instead until every iPhone app in use
+ * knows this page (an older app shows "Page not found" for it; follow.ts).
  */
 export default function TextLinkPage() {
   const { code = '' } = useParams();
@@ -14,16 +15,9 @@ export default function TextLinkPage() {
 
   useEffect(() => {
     const run = { cancelled: false };
-    void (async () => {
-      const { data, error } = (await getSupabase().rpc('text_link', { p_code: code })) as {
-        data: unknown;
-        error: unknown;
-      };
-      if (run.cancelled) return;
-      // Only a path in the app, never another site.
-      const path = !error && typeof data === 'string' && /^\/[^/\\]/.test(data) ? data : null;
-      setTo(path ?? '/notifications');
-    })();
+    void textLinkPath(code).then((path) => {
+      if (!run.cancelled) setTo(path ?? '/notifications');
+    });
     return () => {
       run.cancelled = true;
     };

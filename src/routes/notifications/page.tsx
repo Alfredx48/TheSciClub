@@ -47,6 +47,7 @@ import {
 } from '@/lib/notifications';
 import { cn } from '@/lib/utils';
 import { importantWords } from '@/routes/chat/important';
+import { useTextLinkCode } from '@/routes/text-link/follow';
 
 /**
  * Everything the club notified a member about in the last thirty days
@@ -103,6 +104,8 @@ const KIND_ICON: Record<NotificationKind, LucideIcon> = {
 
 export default function NotificationsPage() {
   useMinute();
+  // A notification text's link: on to what it was about (text-link/follow.ts).
+  useTextLinkCode();
   const navigate = useNavigate();
   const [items, setItems] = useState<AppNotification[]>([]);
   const [loading, setLoading] = useState(true);

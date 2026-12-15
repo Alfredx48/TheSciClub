@@ -30,17 +30,31 @@ export function plain(text: string): string {
 }
 
 /**
- * The short link, without "https://" (phones make "thesciclub.com/t/..." a
+ * The short link, without "https://" (phones make "thesciclub.com/..." a
  * link as they find it, and every character counts); the whole address when
  * there is no code.
  */
 function linkTo(due: DueText, base: string, path: string): string {
-  return due.link ? `${base.replace(/^https?:\/\//, '')}/t/${due.link}` : `${base}${path}`;
+  // /notifications, not /t/: an iPhone app from before the codes opens its
+  // notifications and ignores the code, rather than "Page not found".
+  return due.link
+    ? `${base.replace(/^https?:\/\//, '')}/notifications?t=${due.link}`
+    : `${base}${path}`;
+}
+
+/** A post's title in a text: 50 characters, not the bell's 60, to fit one text. */
+const TITLE = 50;
+
+function shortTitles(item: NotificationItem): NotificationItem {
+  const place = item.place?.trim() ?? '';
+  return place.length > TITLE
+    ? { ...item, place: `${place.slice(0, TITLE - 1).trimEnd()}…` }
+    : item;
 }
 
 export function notificationText(due: DueText, site: string): string {
   const base = site.replace(/\/+$/, '');
-  const items = due.items;
+  const items = due.items.map(shortTitles);
   const stop = 'Reply STOP to stop.';
   const only = items.length === 1 ? items[0] : undefined;
   if (only) {

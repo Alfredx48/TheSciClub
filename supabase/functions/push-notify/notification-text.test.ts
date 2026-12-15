@@ -25,7 +25,8 @@ describe('a notification text', () => {
     expect(text).toMatch(/^[\x20-\x7E]+$/);
   });
 
-  // 20261215110000: with its short code, one text's length, not two.
+  // 20261215110000: with its short code, one text's length, not two; by
+  // /notifications, which every iPhone app in use knows.
   it('links by its short code when it has one', () => {
     const text = notificationText(
       {
@@ -44,7 +45,7 @@ describe('a notification text', () => {
       'https://thesciclub.com',
     );
     expect(text).toBe(
-      'The SCI Club: 3 new replies to your post "Does anyone know if insurance covers a larger quantity base...". thesciclub.com/t/k3x9p Reply STOP to stop.',
+      'The SCI Club: 3 new replies to your post "Does anyone know if insurance covers a larger qua...". thesciclub.com/notifications?t=k3x9p Reply STOP to stop.',
     );
     expect(text.length).toBeLessThanOrEqual(160);
   });
