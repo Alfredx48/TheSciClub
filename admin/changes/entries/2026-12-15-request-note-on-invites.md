@@ -15,3 +15,7 @@ Before, that list said only "<name> (asked for an invite)".
 > For people that request invites, let's make sure to show the note they sent in admin so we know how they came to the club.
 
 > In admin under invites when someone requests an invite can you also include the message they wrote right now it just says (asked for an invite)
+
+Claude: It shows "How they heard of the club, in their words: “…”" under the invite.
+
+> Remove the in their own word the quotes already make that obvious

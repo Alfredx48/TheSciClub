@@ -2082,7 +2082,7 @@ function InviteRow({
         </span>
         {requestNote ? (
           <span className="mt-1 block text-[0.75rem] text-ink2 [overflow-wrap:anywhere]">
-            How they heard of the club, in their words: “{requestNote}”
+            How they heard of the club: “{requestNote}”
           </span>
         ) : null}
       </span>
