@@ -7,7 +7,7 @@ import {
   wordsBesideClubLink,
 } from '@/lib/chat/club-link-parse';
 import { describeError, describeThrown } from '@/lib/describe-error';
-import { cachedViewerRsvp, fetchEventsByRefs } from '@/lib/events';
+import { cachedViewerRsvp, fetchEventsAndOwnRsvps } from '@/lib/events';
 import { markdownToPlain } from '@/lib/markdown';
 import { readPages } from '@/lib/read-pages';
 import { onCalendarChanged, onForgetSharedReads, onRsvpChanged } from '@/lib/shared-reads';
@@ -102,9 +102,10 @@ export function useClubTopic(topicId: string | null): ClubTopicState {
 // Multiple cards on screen (a thread or Home, including Home's deferred cards
 // prefetched up front) enqueue their lookups during the same turn and flush
 // together: one `visible_events` query for both event ids and short links
-// (populating both caches so short links never need a second round trip), and
-// one `event_rsvps` query for the member. Cached in memory until sign-out,
-// calendar changes, or RSVP changes.
+// (populating both caches so short links never need a second round trip),
+// carrying the member's own answers when a card or Home's prefetch asked
+// before it went, else one `event_rsvps` query. Cached in memory until
+// sign-out, calendar changes, or RSVP changes.
 
 const shortLinkCache = new Map<string, string | null>();
 const shortLinkInFlight = new Map<string, Promise<string | null>>();
@@ -132,6 +133,16 @@ const pendingRsvps = new Map<
 >();
 let rsvpFlushTimer: ReturnType<typeof setTimeout> | null = null;
 
+type OwnAnswers = Map<string, RsvpStatus> | null;
+/** The member whose answers the next event read carries, and that read's answers. */
+let nextEventRead: {
+  memberId: string;
+  answers: Promise<OwnAnswers>;
+  settle: (answers: OwnAnswers) => void;
+} | null = null;
+/** Own answers coming with an event read already sent, by rsvpKey. */
+const rsvpWithEvents = new Map<string, Promise<RsvpStatus | null>>();
+
 let cacheGeneration = 0;
 const refreshListeners = new Set<() => void>();
 const ownRsvpListeners = new Set<(key: string, status: RsvpStatus | null) => void>();
@@ -158,6 +169,9 @@ export function resetClubLinks(): void {
   pendingShortLinks.clear();
   pendingEvents.clear();
   pendingRsvps.clear();
+  nextEventRead?.settle(null);
+  nextEventRead = null;
+  rsvpWithEvents.clear();
   shortLinkCache.clear();
   shortLinkInFlight.clear();
   eventCache.clear();
@@ -175,6 +189,7 @@ function invalidateClubRsvps(): void {
   eventInFlight.clear();
   rsvpCache.clear();
   rsvpInFlight.clear();
+  rsvpWithEvents.clear();
   allOwnRsvpsLoaded.clear();
   allOwnRsvpsInFlight.clear();
   notifyRefresh();
@@ -199,8 +214,29 @@ function flushEventLookups(): void {
   const generation = cacheGeneration;
   const ids = eventBatch.map(([id]) => id);
   const links = shortLinkBatch.map(([link]) => link);
-  void fetchEventsByRefs(ids, links)
-    .then((events) => {
+  const own = nextEventRead;
+  nextEventRead = null;
+  const memberId = own?.memberId ?? null;
+  const riding = new Map<string, Promise<RsvpStatus | null>>();
+  if (own) {
+    for (const id of ids) {
+      const key = rsvpKey(own.memberId, id);
+      if (rsvpCache.has(key) || rsvpWithEvents.has(key)) continue;
+      const answer = own.answers.then((answers) => answers?.get(id) ?? null);
+      riding.set(key, answer);
+      rsvpWithEvents.set(key, answer);
+    }
+  }
+  void fetchEventsAndOwnRsvps(ids, links, memberId)
+    .then(({ events, rsvps }) => {
+      if (memberId && generation === cacheGeneration) {
+        // Not found is not drawn, so it needs no answer either.
+        for (const id of ids) rsvpCache.set(rsvpKey(memberId, id), rsvps.get(id) ?? null);
+        for (const event of events) {
+          rsvpCache.set(rsvpKey(memberId, event.id), rsvps.get(event.id) ?? null);
+        }
+      }
+      own?.settle(generation === cacheGeneration ? rsvps : null);
       const byId = new Map<string, ClubEvent>();
       const byShortLink = new Map<string, ClubEvent>();
       for (const event of events) {
@@ -225,10 +261,14 @@ function flushEventLookups(): void {
       }
     })
     .catch(() => {
+      own?.settle(null);
       for (const [, waiter] of shortLinkBatch) waiter.resolve(null);
       for (const [, waiter] of eventBatch) waiter.resolve(null);
     })
     .finally(() => {
+      for (const [key, answer] of riding) {
+        if (rsvpWithEvents.get(key) === answer) rsvpWithEvents.delete(key);
+      }
       for (const [link, waiter] of shortLinkBatch) {
         if (shortLinkInFlight.get(link) === waiter.promise) shortLinkInFlight.delete(link);
       }
@@ -268,6 +308,18 @@ function lookupEvent(eventId: string): Promise<ClubEvent | null> {
 }
 
 const rsvpKey = (memberId: string, eventId: string) => `${memberId}\n${eventId}`;
+
+/** Have the event read not yet sent carry `memberId`'s answers; null if it carries another's. */
+function answersWithNextEventRead(memberId: string): Promise<OwnAnswers> | null {
+  if (!nextEventRead) {
+    let settle!: (answers: OwnAnswers) => void;
+    const answers = new Promise<OwnAnswers>((done) => {
+      settle = done;
+    });
+    nextEventRead = { memberId, answers, settle };
+  }
+  return nextEventRead.memberId === memberId ? nextEventRead.answers : null;
+}
 
 /**
  * Read every RSVP for `memberId` in one own-rows query when a screen carries
@@ -380,8 +432,12 @@ function lookupRsvp(eventId: string, memberId: string): Promise<RsvpStatus | nul
   if (allOwnRsvpsLoaded.has(memberId)) return Promise.resolve(null);
   const allRunning = allOwnRsvpsInFlight.get(memberId);
   if (allRunning) return allRunning.then(() => rsvpCache.get(key) ?? null);
-  const running = rsvpInFlight.get(key);
+  const running = rsvpInFlight.get(key) ?? rsvpWithEvents.get(key);
   if (running) return running;
+  if (pendingEvents.has(eventId)) {
+    const answers = answersWithNextEventRead(memberId);
+    if (answers) return answers.then((found) => found?.get(eventId) ?? null);
+  }
   let resolve!: (status: RsvpStatus | null) => void;
   const promise = new Promise<RsvpStatus | null>((done) => {
     resolve = done;
@@ -399,26 +455,24 @@ function lookupRsvp(eventId: string, memberId: string): Promise<RsvpStatus | nul
 
 /**
  * Enqueue every event link a screen knows about (such as all posts in Home's
- * feed before its deferred cards mount) so they share one `visible_events` read
- * and one `event_rsvps` read instead of splitting across paint waves.
+ * feed before its deferred cards mount) so they share one `visible_events`
+ * read, carrying the member's answers, instead of splitting across paint waves.
  */
 export function prefetchClubEventLinks(refs: readonly string[], memberId: string | null): void {
   if (refs.length === 0) return;
   const unique = [...new Set(refs.map((ref) => ref.toLowerCase()))];
-  let hasShortLinks = false;
   for (const ref of unique) {
     if (IS_UUID.test(ref)) {
       void lookupEvent(ref);
+      if (memberId) void lookupRsvp(ref, memberId);
     } else {
-      hasShortLinks = true;
-      void lookupShortLink(ref);
+      const generation = cacheGeneration;
+      const found = lookupShortLink(ref);
+      if (memberId && pendingShortLinks.has(ref)) void answersWithNextEventRead(memberId);
+      void found.then((id) => {
+        if (id && memberId && generation === cacheGeneration) void lookupRsvp(id, memberId);
+      });
     }
-  }
-  if (!memberId) return;
-  if (hasShortLinks) {
-    void loadAllOwnRsvps(memberId);
-  } else {
-    for (const ref of unique) void lookupRsvp(ref, memberId);
   }
 }
 

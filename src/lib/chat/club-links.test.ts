@@ -12,20 +12,30 @@ import { calendarChanged, forgetSharedReads, rsvpChanged } from '@/lib/shared-re
 import { makeEvent } from '@/test/factory';
 
 const db = vi.hoisted(() => ({
-  refBatches: [] as { ids: string[]; shortLinks: string[] }[],
+  refBatches: [] as { ids: string[]; shortLinks: string[]; memberId?: string }[],
   rsvpBatches: [] as string[][],
 }));
 
 vi.mock('@/lib/events', () => ({
   cachedViewerRsvp: () => undefined,
-  fetchEventsByRefs: (ids: readonly string[], shortLinks: readonly string[] = []) => {
-    db.refBatches.push({ ids: [...ids], shortLinks: [...shortLinks] });
-    return Promise.resolve([
+  fetchEventsAndOwnRsvps: (
+    ids: readonly string[],
+    shortLinks: readonly string[],
+    memberId: string | null,
+  ) => {
+    db.refBatches.push({
+      ids: [...ids],
+      shortLinks: [...shortLinks],
+      ...(memberId ? { memberId } : {}),
+    });
+    const events = [
       ...ids.map((id) => makeEvent({ id, title: `Event ${id}` })),
       ...shortLinks.map((shortLink) =>
         makeEvent({ id: `id-${shortLink}`, shortLink, title: `Event ${shortLink}` }),
       ),
-    ]);
+    ];
+    const rsvps = new Map(memberId ? events.map((event) => [event.id, 'going' as const]) : []);
+    return Promise.resolve({ events, rsvps });
   },
 }));
 
@@ -117,10 +127,13 @@ describe("a link to the club's own event or topic", () => {
       expect(first.result.current.r1.status).toBe('going');
       expect(first.result.current.r2.status).toBe('going');
     });
-    // Both ids and short links share ONE event read, and short-link events are
-    // already in cache so mounting SharedEventCard makes no second read.
-    expect(db.refBatches).toEqual([{ ids: ['e1', 'e2'], shortLinks: ['picnic', 'ski'] }]);
-    expect(db.rsvpBatches).toHaveLength(1);
+    // Both ids and short links share ONE event read, carrying the cards'
+    // answers, and short-link events are already in cache so mounting
+    // SharedEventCard makes no second read.
+    expect(db.refBatches).toEqual([
+      { ids: ['e1', 'e2'], shortLinks: ['picnic', 'ski'], memberId: 'me' },
+    ]);
+    expect(db.rsvpBatches).toHaveLength(0);
 
     // Mounting another card for the resolved short link or same event hits cache.
     const second = renderHook(() => ({
@@ -134,7 +147,7 @@ describe("a link to the club's own event or topic", () => {
     expect(second.result.current.e1?.id).toBe('e1');
     expect(second.result.current.r1.status).toBe('going');
     expect(db.refBatches).toHaveLength(1);
-    expect(db.rsvpBatches).toHaveLength(1);
+    expect(db.rsvpBatches).toHaveLength(0);
 
     // Answering RSVP on one card updates any sibling card for that event at once.
     act(() => {
@@ -153,10 +166,11 @@ describe("a link to the club's own event or topic", () => {
       r1: useOwnRsvp('e1', 'me'),
     }));
     await waitFor(() => {
-      expect(db.refBatches).toHaveLength(2);
-      expect(db.rsvpBatches).toHaveLength(2);
+      expect(afterRsvp.result.current.r1.status).toBe('going');
     });
-    expect(db.refBatches[1]).toEqual({ ids: ['e1'], shortLinks: [] });
+    expect(db.refBatches).toHaveLength(2);
+    expect(db.refBatches[1]).toEqual({ ids: ['e1'], shortLinks: [], memberId: 'me' });
+    expect(db.rsvpBatches).toHaveLength(0);
 
     // Calendar change and sign-out clear short links too.
     afterRsvp.unmount();
@@ -170,7 +184,7 @@ describe("a link to the club's own event or topic", () => {
     expect(db.refBatches[2]).toEqual({ ids: [], shortLinks: ['picnic'] });
   });
 
-  it('prefetchClubEventLinks batches deferred cards and mixed short links into one read each', async () => {
+  it('prefetchClubEventLinks reads deferred cards and mixed short links, with answers, in one read', async () => {
     const id1 = '11111111-1111-4111-8111-111111111111';
     const id2 = '22222222-2222-4222-8222-222222222222';
     prefetchClubEventLinks([id1, id2], 'me');
@@ -188,10 +202,10 @@ describe("a link to the club's own event or topic", () => {
     }));
     expect(secondWave.result.current.e2?.id).toBe(id2);
     expect(secondWave.result.current.r2.status).toBe('going');
-    expect(db.refBatches).toEqual([{ ids: [id1, id2], shortLinks: [] }]);
-    expect(db.rsvpBatches).toEqual([[id1, id2]]);
+    expect(db.refBatches).toEqual([{ ids: [id1, id2], shortLinks: [], memberId: 'me' }]);
+    expect(db.rsvpBatches).toEqual([]);
 
-    // Mixed UUID + short-link feed also makes one event read and one RSVP read.
+    // A mixed UUID + short-link feed reads no list of every answer the member gave.
     firstWave.unmount();
     secondWave.unmount();
     resetClubLinks();
@@ -214,7 +228,16 @@ describe("a link to the club's own event or topic", () => {
     }));
     expect(resolvedCard.result.current.event?.id).toBe('id-picnic');
     expect(resolvedCard.result.current.rsvp.status).toBe('going');
-    expect(db.refBatches).toEqual([{ ids: [id1], shortLinks: ['picnic'] }]);
-    expect(db.rsvpBatches).toEqual([['*']]);
+    expect(db.refBatches).toEqual([{ ids: [id1], shortLinks: ['picnic'], memberId: 'me' }]);
+    expect(db.rsvpBatches).toEqual([]);
+
+    // A card for an event already read without answers still asks for its own.
+    resolvedCard.unmount();
+    mixed.unmount();
+    const later = renderHook(() => useOwnRsvp('e9', 'me'));
+    await waitFor(() => {
+      expect(later.result.current.status).toBe('going');
+    });
+    expect(db.rsvpBatches).toEqual([['e9']]);
   });
 });

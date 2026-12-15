@@ -382,7 +382,7 @@ export function useReactions(
         });
         announce(emoji ? 'Reaction saved.' : 'Reaction removed.');
         // A reaction to a post is a view (20261019000000).
-        if (kind === 'post') announcePostViewsChanged();
+        if (kind === 'post') announcePostViewsChanged([target]);
         void read([target]);
         return true;
       } catch (e) {

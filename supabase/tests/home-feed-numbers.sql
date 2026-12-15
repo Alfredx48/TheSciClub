@@ -149,7 +149,39 @@ begin
     raise exception 'Blocked member likes/reactions leaked into Ann home_feed: o1=% o2=%', o1, o2;
   end if;
 
-  -- 5. Anon cannot execute home_feed.
+  -- Cached plans and shared totals must recheck the current member each time.
+  if has_function_privilege('anon', 'private.home_card_numbers(uuid[])', 'execute') then
+    raise exception 'anon may read Home numbers';
+  end if;
+  if (select count(*) from private.home_card_numbers(array[p_one, p_two])) <> 2 then
+    raise exception 'standing openings missing';
+  end if;
+  perform public.block_member(bob);
+  if exists (select from private.home_card_numbers(array[p_one, p_two])) then
+    raise exception 'blocked author visible';
+  end if;
+
+  perform set_config('role', 'postgres', true);
+  update public.chat_posts set removed_at = now() where id = p_one;
+  update public.members set status = 'suspended' where id = cal;
+  perform set_config('role', 'authenticated', true);
+  perform set_config('request.jwt.claims', json_build_object('sub', cal, 'role', 'authenticated')::text, true);
+  if exists (select from private.home_card_numbers(array[p_one, p_two])) or public.home_feed() <> '[]'::jsonb then
+    raise exception 'suspended reader sees Home';
+  end if;
+  perform set_config('request.jwt.claims', json_build_object('sub', bob, 'role', 'authenticated')::text, true);
+  if exists (select from private.home_card_numbers(array[p_one])) or
+     not exists (select from private.home_card_numbers(array[p_two])) then
+    raise exception 'removed post visible or standing post missing';
+  end if;
+  perform set_config('role', 'postgres', true);
+  update public.chat_rooms set opened_at = null where id = 'probe-1207-feed-numbers';
+  perform set_config('role', 'authenticated', true);
+  if exists (select from private.home_card_numbers(array[p_two])) then
+    raise exception 'closed room visible';
+  end if;
+
+  -- Anon cannot execute home_feed.
   if has_function_privilege('anon', 'public.home_feed(text, text, integer)', 'execute') then
     raise exception 'anon should not have execute on home_feed';
   end if;

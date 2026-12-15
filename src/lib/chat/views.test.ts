@@ -1,6 +1,6 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { announcePostViewsChanged, usePostViews } from '@/lib/chat/views';
+import { announcePostViewsChanged, bumpPostViews, usePostViews } from '@/lib/chat/views';
 
 const db = vi.hoisted(() => ({
   member: true,
@@ -79,6 +79,48 @@ describe('post views', () => {
     expect(db.calls).toHaveLength(2);
   });
 
+  it("after a vote or reaction on Home's seeded cards, reads only that post's count again", async () => {
+    // home_feed brought every count: no read on opening (20261207090000).
+    const initial = new Map([
+      ['one', 4],
+      ['two', 9],
+    ]);
+    const { result } = renderHook(() => usePostViews(['one', 'two'], { initial }));
+    expect(result.current.byPost.get('one')).toBe(4);
+    await act(() => Promise.resolve());
+    expect(db.calls).toEqual([]);
+    // The upvote counted a view on 'one'; 'two' moved too, but nothing here touched it.
+    db.rows = [
+      { post_id: 'one', view_count: 5 },
+      { post_id: 'two', view_count: 10 },
+    ];
+    act(() => {
+      announcePostViewsChanged(['one', 'elsewhere']);
+    });
+    await waitFor(() => {
+      expect(result.current.byPost.get('one')).toBe(5);
+    });
+    expect(db.calls).toEqual([['one']]);
+    expect(result.current.byPost.get('two')).toBe(9);
+    // A post not on this screen reads nothing; an unnamed change (a topic's
+    // read-through) still reads every count.
+    act(() => {
+      announcePostViewsChanged(['elsewhere']);
+    });
+    act(() => {
+      announcePostViewsChanged();
+    });
+    await waitFor(() => {
+      expect(result.current.byPost.get('two')).toBe(10);
+    });
+    expect(db.calls).toEqual([['one'], ['one', 'two']]);
+    // And a view seen on Home after it still adds one to what was read.
+    act(() => {
+      bumpPostViews(['two']);
+    });
+    expect(result.current.byPost.get('two')).toBe(11);
+  });
+
   it('keeps the counts drawn while it reads them again', async () => {
     db.rows = [{ post_id: 'one', view_count: 4 }];
     const { result } = renderHook(() => usePostViews(['one']));
@@ -105,6 +147,37 @@ describe('post views', () => {
     await waitFor(() => {
       expect(result.current.byPost.get('one')).toBe(5);
     });
+  });
+
+  it('ignores an older view refresh after a second vote or a feed replacement', async () => {
+    const { result, rerender } = renderHook((initial) => usePostViews(['one'], { initial }), {
+      initialProps: new Map([['one', 1]]),
+    });
+    for (const replace of [false, true]) {
+      let release: () => void = () => undefined;
+      db.hold = new Promise<void>((resolve) => {
+        release = resolve;
+      });
+      db.rows = [{ post_id: 'one', view_count: 2 }];
+      act(() => {
+        announcePostViewsChanged(['one']);
+      });
+      db.hold = null;
+      if (replace) {
+        rerender(new Map([['one', 4]]));
+      } else {
+        db.rows = [{ post_id: 'one', view_count: 3 }];
+        await act(async () => {
+          announcePostViewsChanged(['one']);
+          await Promise.resolve();
+        });
+      }
+      await act(async () => {
+        release();
+        await Promise.resolve();
+      });
+      expect(result.current.byPost.get('one')).toBe(replace ? 4 : 3);
+    }
   });
 
   it('does not invent zero counts when the database refuses the read', async () => {

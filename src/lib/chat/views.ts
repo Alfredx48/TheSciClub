@@ -6,9 +6,14 @@ import { getSupabase } from '@/lib/supabase';
 
 const CHANGED = 'club-post-views-changed';
 
-/** Refresh after the read-through write lands, so this visit is counted too. */
-export function announcePostViewsChanged() {
-  window.dispatchEvent(new Event(CHANGED));
+/**
+ * Refresh after a write that may count a view lands, so this visit is counted too.
+ * `postIds`: the only posts whose count it can have moved (a vote or a reaction);
+ * a screen already showing counts reads just those again instead of all of them.
+ * Without it (a topic's read-through), every count on screen is read again.
+ */
+export function announcePostViewsChanged(postIds?: readonly string[]) {
+  window.dispatchEvent(new CustomEvent(CHANGED, { detail: postIds ? [...postIds] : undefined }));
 }
 
 const bumpListeners = new Set<(ids: readonly string[]) => void>();
@@ -78,7 +83,6 @@ export function usePostViews(
   const [visited, setVisited] = useState(!afterVisit);
   // New posts on a return wait for its read mark, then read once.
   const waited = useRef(false);
-
   useEffect(() => {
     const onBump = (ids: readonly string[]) => {
       setState((current) => {
@@ -119,15 +123,59 @@ export function usePostViews(
   }, [visited]);
 
   useEffect(() => {
-    const refresh = () => {
+    // Ignore stale results when the feed changes or two taps overlap.
+    const controllers = new Map<string, AbortController>();
+    const refresh = (event: Event) => {
+      const named = (event as CustomEvent<readonly string[] | undefined>).detail;
+      // Counts already on screen for these posts (Home's from home_feed, or a
+      // read): a vote or a reaction can move only its own post's count, so
+      // read that one, not every card's (2026-12-15: each upvote on Home read
+      // all forty again).
+      if (named && memberId && key && shown.current === key) {
+        const onScreen = new Set(key.split(','));
+        const ids = [...new Set(named)].filter((id) => onScreen.has(id));
+        if (ids.length === 0) return;
+        const controller = new AbortController();
+        for (const id of ids) controllers.set(id, controller);
+        void (async () => {
+          try {
+            const { data, error } = (await getSupabase()
+              .rpc('chat_post_view_counts', { post_ids: ids })
+              .abortSignal(controller.signal)) as {
+              data: { post_id: string; view_count: number | string }[] | null;
+              error: unknown;
+            };
+            if (controller.signal.aborted || error || !data) return;
+            const fresh = data.filter((row) => controllers.get(row.post_id) === controller);
+            if (!fresh.length) return;
+            setState((current) => {
+              if (initial && current.source !== initial) return current;
+              const next = new Map(current.byPost);
+              for (const row of fresh) next.set(row.post_id, Number(row.view_count));
+              return { ...current, byPost: next };
+            });
+          } catch {
+            // The counts drawn stay; the next full read corrects them.
+          } finally {
+            for (const id of ids) {
+              if (controllers.get(id) === controller) controllers.delete(id);
+            }
+          }
+        })();
+        return;
+      }
+      for (const controller of controllers.values()) controller.abort();
+      controllers.clear();
       setVisited(true);
       setAttempt((n) => n + 1);
     };
     window.addEventListener(CHANGED, refresh);
     return () => {
       window.removeEventListener(CHANGED, refresh);
+      for (const controller of controllers.values()) controller.abort();
+      controllers.clear();
     };
-  }, []);
+  }, [key, memberId, initial]);
 
   useEffect(() => {
     if (attempt < 0) return;
@@ -189,6 +237,10 @@ export function usePostViews(
         setState({
           byPost: new Map(rows.map((row) => [row.post_id, Number(row.view_count)])),
           loading: false,
+          // Read since home_feed's numbers came: drawn instead of them. Without
+          // it a refresh on Home was read and never shown, and every +1 after
+          // it was hidden too, until 2026-12-15.
+          source: initial,
         });
         landed();
       } catch {
