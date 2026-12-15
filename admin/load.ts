@@ -12,12 +12,19 @@
  *     falls by the day on its own. Under a day after the release it is too early to tell.
  *   - a change on its way: a guess. A new call runs about as often as the busiest live call
  *     beside it in the code (an upper guess); one taken out saves what it takes now.
+ *
+ * What a change took away counts as much as what it added (the owner, 2026-12-14: "account for
+ * RPCs that went away with each change"): a call it took out, one its entry says it replaced,
+ * and one it left only as a fallback for a database without the newer function, which stops
+ * once the migration is applied. Each saves what it took before.
  */
 
 export interface DatabaseCall {
   /** As the request logs name it: rpc:<function> or table:<name>. */
   endpoint: string;
-  kind: 'added' | 'removed' | 'rewritten' | 'fallback';
+  kind: 'added' | 'removed' | 'replaced' | 'touched' | 'rewritten' | 'fallback';
+  /** A fallback the change took off the main path: it stops once the migration is applied. */
+  replaced?: boolean;
   /** Quoted names within a few lines of a new call. */
   near?: string[];
   /** Made inside a loop: once for each item. */
@@ -37,7 +44,15 @@ export interface RequestCounts {
 export interface CallLoad {
   endpoint: string;
   /** What the figure is. */
-  kind: 'new' | 'more' | 'fewer' | 'taken out' | 'rewritten' | 'fallback';
+  kind:
+    | 'new'
+    | 'more'
+    | 'fewer'
+    | 'taken out'
+    | 'replaced'
+    | 'now a fallback'
+    | 'rewritten'
+    | 'fallback';
   /** Extra requests a day it brings (less than nothing when it saves some). */
   perDay: number;
   /** How the figure was come by. */
@@ -159,6 +174,28 @@ export function liveRate(counts: RequestCounts, endpoint: string): number {
   return perDayOf(rate(counts, counts.endpoints[endpoint], end - 7 * DAY, end));
 }
 
+/**
+ * A call the change takes away: taken out of the code, replaced as its entry says, or left only
+ * as a fallback.
+ */
+export function goesAway(call: DatabaseCall): boolean {
+  return (
+    call.kind === 'removed' ||
+    call.kind === 'replaced' ||
+    (call.kind === 'fallback' && !!call.replaced)
+  );
+}
+
+/** What a call taken away is listed as, and what is said of it. */
+function away(call: DatabaseCall): { kind: CallLoad['kind']; note?: string } {
+  if (call.kind === 'replaced')
+    return { kind: 'replaced', note: "the change's entry says it replaces this call" };
+  if (call.kind === 'fallback') {
+    return { kind: 'now a fallback', note: 'stops once the newer function is in the database' };
+  }
+  return { kind: 'taken out' };
+}
+
 /** A quoted name as the live call it is, if it is one. */
 function liveName(counts: RequestCounts, name: string): string | null {
   for (const endpoint of [`rpc:${name}`, `table:${name}`]) {
@@ -201,13 +238,13 @@ export function estimateLoad(calls: DatabaseCall[], counts: RequestCounts): Load
   const out: CallLoad[] = [];
   for (const call of calls) {
     const now = liveRate(counts, call.endpoint);
-    if (call.kind === 'removed') {
+    if (goesAway(call)) {
       if (now > 0) {
         out.push({
           endpoint: call.endpoint,
-          kind: 'taken out',
+          kind: away(call).kind,
           perDay: -now,
-          basis: `${fmt(now)} a day now`,
+          basis: [`${fmt(now)} a day today`, away(call).note].filter(Boolean).join('; '),
           perItem: false,
           at: call.at,
         });
@@ -225,6 +262,8 @@ export function estimateLoad(calls: DatabaseCall[], counts: RequestCounts): Load
       });
       continue;
     }
+    // Still made, from fewer places or more: only the request logs can say how often.
+    if (call.kind === 'touched') continue;
     if (call.kind === 'rewritten') {
       if (now > 0) {
         out.push({
@@ -308,7 +347,8 @@ export function measureLoad(
   for (const call of calls) {
     if (seen.has(call.endpoint)) continue;
     seen.add(call.endpoint);
-    if (call.kind === 'fallback') {
+    const gone = goesAway(call);
+    if (call.kind === 'fallback' && !gone) {
       out.push({
         endpoint: call.endpoint,
         kind: 'fallback',
@@ -325,7 +365,7 @@ export function measureLoad(
     const firstAt = first < 0 ? before : Date.parse(counts.from) + first * step;
     const beforeFrom = Math.max(weekBefore, firstAt);
     const takenOut = context.takenOutAt?.get(call.endpoint);
-    const outAt = takenOut !== undefined && call.kind !== 'removed' ? Date.parse(takenOut) : null;
+    const outAt = takenOut !== undefined && !gone ? Date.parse(takenOut) : null;
     const until =
       outAt !== null && outAt > after ? start + Math.floor((outAt - start) / step) * step : last;
     const b = rate(counts, series, beforeFrom, before);
@@ -350,19 +390,20 @@ export function measureLoad(
       continue;
     }
     const extra = tooShort ? 0 : (perDayOf(a) - perDayOf(b)) / shared;
-    if (call.kind === 'removed' && shared === 1 && perDayOf(a) >= 1) {
+    const note = gone ? away(call).note : undefined;
+    if (note) notes.push(note);
+    if (gone && call.kind !== 'fallback' && shared === 1 && perDayOf(a) >= 1) {
       notes.push('what still comes is from copies of the app not yet updated');
     }
     out.push({
       endpoint: call.endpoint,
-      kind:
-        call.kind === 'removed'
-          ? 'taken out'
-          : call.kind === 'rewritten' && Math.abs(extra) < 1
-            ? 'rewritten'
-            : extra >= 0
-              ? 'more'
-              : 'fewer',
+      kind: gone
+        ? away(call).kind
+        : call.kind === 'rewritten' && Math.abs(extra) < 1
+          ? 'rewritten'
+          : extra >= 0
+            ? 'more'
+            : 'fewer',
       perDay: extra,
       basis: [
         `${fmt(perDayOf(b))} a day before${b.days < 7 ? ` (since it was first made, ${day(beforeFrom)})` : ''}, ${fmt(perDayOf(a))} since`,

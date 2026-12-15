@@ -29,6 +29,7 @@ import {
   estimateLoad,
   FLAG_PER_DAY,
   FLAG_SHARE,
+  goesAway,
   type KeptLoad,
   keptLoad,
   type Load,
@@ -307,8 +308,7 @@ export function measureContexts(releases: Release[]): (change: Change) => Measur
     for (const change of release.changes) {
       releaseOf.set(change.sha, release);
       for (const call of change.calls ?? []) {
-        if (call.kind === 'removed')
-          removals.push({ endpoint: call.endpoint, at: timeOf(release, change) });
+        if (goesAway(call)) removals.push({ endpoint: call.endpoint, at: timeOf(release, change) });
       }
     }
   }
@@ -318,7 +318,9 @@ export function measureContexts(releases: Release[]): (change: Change) => Measur
     const sharedWith = new Map<string, number>();
     for (const other of release.changes) {
       for (const endpoint of new Set(
-        (other.calls ?? []).filter((call) => call.kind !== 'fallback').map((call) => call.endpoint),
+        (other.calls ?? [])
+          .filter((call) => call.kind !== 'fallback' || goesAway(call))
+          .map((call) => call.endpoint),
       )) {
         sharedWith.set(endpoint, (sharedWith.get(endpoint) ?? 0) + 1);
       }
@@ -340,8 +342,15 @@ export function measureContexts(releases: Release[]): (change: Change) => Measur
  */
 export function loadOf(change: Change, source: LoadSource): Load | null {
   const saved = source.kept?.get(change.key);
-  if (saved && source.releasedAt.has(change.sha)) return keptLoad(saved);
   const { counts } = source;
+  // A figure saved before taken-away calls were counted (2026-12-14) lacks them: measured
+  // again while the request counts still reach back to its release.
+  const lacks = (change.calls ?? []).some(
+    (call) => goesAway(call) && !saved?.calls.some((c) => c.endpoint === call.endpoint),
+  );
+  const releasedAt = source.releasedAt.get(change.sha);
+  if (saved && releasedAt !== undefined && !(lacks && counts && measurable(releasedAt, counts)))
+    return keptLoad(saved);
   if (!counts || !change.calls || change.calls.length === 0) return null;
   const released = source.releasedAt.get(change.sha);
   if (released === undefined) return estimateLoad(change.calls, counts);
@@ -1373,7 +1382,12 @@ export function loadWords(load: Load): string {
   if (load.unknown > 0 && load.calls.every((call) => call.unknown === true || call.perDay === 0)) {
     return `Database load · ${unknown}`;
   }
-  const share = load.perDay !== 0 ? ` (${percent(load.share)} of all requests)` : '';
+  const share =
+    load.perDay > 0
+      ? ` (${percent(load.share)} of all requests)`
+      : load.perDay < 0
+        ? ` (saves ${percent(load.share)} of all requests)`
+        : '';
   const each =
     load.how === 'estimated' && load.calls.some((call) => call.perItem)
       ? ', more for each item in a list'
@@ -1397,6 +1411,8 @@ const CALL_KIND: Record<CallKind, string> = {
   more: 'called more',
   fewer: 'called less',
   'taken out': 'taken out',
+  replaced: 'replaced',
+  'now a fallback': 'now only a fallback',
   rewritten: 'rewritten function',
   fallback: 'fallback only',
 };
@@ -1429,6 +1445,11 @@ function loadNote(load: Load): string {
   if (load.calls.some((call) => call.kind !== 'rewritten' && !call.unknown && call.perDay > 0)) {
     notes.push(
       'A guess: a new call runs about as often as the busiest live call beside it in the code, so it may be less.',
+    );
+  }
+  if (load.calls.some((call) => call.perDay < 0)) {
+    notes.push(
+      "A call the change takes out, replaces or keeps only as a fallback is subtracted at today's figure; a fallback's saving starts once its migration is applied. Once released, the request logs say what it really saved.",
     );
   }
   if (load.unknown > 0) {

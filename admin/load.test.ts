@@ -51,6 +51,29 @@ describe('database load', () => {
     expect(measureLoad(calls, '2026-12-10T12:00:00Z', counts)?.tooEarly).toBe(true);
   });
 
+  // 2026-12-14: what a change brought in was added and what it replaced never taken off.
+  it('takes off what a change replaced, or left only as a fallback', () => {
+    const calls = [
+      { endpoint: 'table:events_to_ask', kind: 'added' as const, near: ['events'] },
+      { endpoint: 'table:events', kind: 'replaced' as const },
+      { endpoint: 'rpc:home_feed', kind: 'fallback' as const, replaced: true },
+      { endpoint: 'rpc:still_made', kind: 'touched' as const },
+    ];
+    const guess = estimateLoad(calls, counts);
+    // +200 as often as events, −200 for events, −100 for home_feed once the migration is in.
+    expect(guess?.calls.map((c) => [c.endpoint, c.kind, c.perDay])).toEqual([
+      ['table:events_to_ask', 'more', 200],
+      ['table:events', 'replaced', -200],
+      ['rpc:home_feed', 'now a fallback', -100],
+    ]);
+    expect(guess?.perDay).toBe(-100);
+    // Once released, measured like one taken out, not left at nothing as a fallback.
+    const measured = measureLoad(calls, release, counts);
+    expect(measured?.calls.find((c) => c.endpoint === 'rpc:home_feed')?.kind).toBe(
+      'now a fallback',
+    );
+  });
+
   // 2026-12-08: a release that cut a quarter of all requests made calls it left alone look like
   // more load; two changes released together were each given the same rise; a call brought in
   // two days before counted from zero; a feature taken out still read as added load.

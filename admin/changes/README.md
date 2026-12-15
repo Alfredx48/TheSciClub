@@ -58,6 +58,14 @@ Claude: found that the list only followed messages from other people, and asked 
   screenshots says so. Leave `ux` out of a change nobody sees (speed, the
   database, a script). `ux: yes`, a UX change with no size said, is still
   read; give a size instead.
+- `replaces` (2026-12-14): the database calls the change stops making that its
+  code cannot show going away, comma-separated: `replaces: chat_my_threads,
+  table:chat_posts` (a bare name is a function). A screen that stops using a
+  hook, or a call swapped for one made in another file, leaves the old call's
+  code where it was, so its load would only be added and never taken off.
+  The change log subtracts what each one took before. Calls taken out of the
+  code, and calls left only as a fallback for a database without the newer
+  function, are found on their own; leave them out.
 - Then two lines: what changed, and how it was before.
 - Screenshots for every UX change, before and after, of **every screen that
   changed**, not only the main one:
