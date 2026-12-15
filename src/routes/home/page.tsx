@@ -37,6 +37,7 @@ import { PhotoCard } from '@/routes/home/photo-card';
 import { SurveyCard } from '@/routes/home/survey-card';
 import { type CardLikes, TopicCard } from '@/routes/home/topic-card';
 import { useDeferredProfileAsk } from '@/routes/home/use-profile-ask';
+import { FeedRow } from './feed-row';
 
 const HomeFilterSheet = lazy(() =>
   import('@/routes/home/filter-sheet').then((m) => ({ default: m.HomeFilterSheet })),
@@ -50,6 +51,7 @@ const ProfileCard = lazy(() =>
 
 /** Drawn first on opening; the rest come a frame later. Enough to fill a tall phone. */
 const FIRST_CARDS = 6;
+const EAGER_MEDIA = 2;
 
 /**
  * Home: recent posts and photographs. Every card leads to something that
@@ -219,17 +221,15 @@ export default function HomePage() {
     });
   }, [eventLinkRefs, memberId]);
 
-  // Sign avatar, attachment, and link-preview paths for all `shown` posts in
-  // the same first commit as the first six cards so the deferred wave two
-  // frames later reuses those signed URLs instead of firing a second set of
-  // `createSignedUrls` calls per bucket.
+  // Batch the top cards immediately. Later rows request media as they
+  // approach the viewport, including after keyboard focus or scroll restoration.
   const mediaPaths = useMemo(() => {
     if (!settled)
       return { avatars: [] as string[], chat: [] as string[], previews: [] as string[] };
     const avatars = new Set<string>();
     const chat = new Set<string>();
     const previews = new Set<string>();
-    for (const item of shown) {
+    for (const item of shown.slice(0, EAGER_MEDIA)) {
       if (item.kind !== 'topic' && item.kind !== 'photo') continue;
       const { topic } = item;
       const opening = topic.opening;
@@ -446,7 +446,7 @@ export default function HomePage() {
                   <ul className="arrive">
                     {drawn.map((item, index) => (
                       <Fragment key={item.key}>
-                        <li className="mb-[11px]">{draw(item, index)}</li>
+                        <FeedRow eager={index < EAGER_MEDIA}>{draw(item, index)}</FeedRow>
                         {/* Below the first card (the owner, 2026-10-28): what
                             members think of the app. */}
                         {index === 0 ? (

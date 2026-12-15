@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
 import { preparePhoto, prepareThumb } from '@/lib/image';
 import {
@@ -9,6 +9,7 @@ import {
   keptPictureUrl,
   sweepKeptPictures,
 } from '@/lib/kept-pictures';
+import { MediaReady } from '@/lib/media-ready';
 import {
   findOnPhone,
   forgetAllOnPhone,
@@ -618,7 +619,7 @@ export function useAttachmentUrls(
   { keep = true }: { keep?: boolean } = {},
 ): Map<string, string> {
   // Keyed on the paths themselves: the array is a new identity every render.
-  const key = paths.join('\n');
+  const key = useContext(MediaReady) ? paths.join('\n') : '';
   const native = isNative();
   const [arrived, setArrived] = useState<{ key: string; urls: Map<string, string> }>(() => ({
     key,
