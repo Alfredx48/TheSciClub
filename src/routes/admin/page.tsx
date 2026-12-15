@@ -20,6 +20,7 @@ import {
   type StaffOrganizations,
 } from '@/lib/club-partners';
 import { describeThrown } from '@/lib/describe-error';
+import { useRequestNotes } from '@/lib/invite-request-notes';
 import { useJoiningSetting } from '@/lib/joining';
 import { useOrganizations } from '@/lib/organizations';
 import { strikePath } from '@/lib/strike-conversations';
@@ -134,6 +135,8 @@ const ADMIN_MEASURE = 'max-w-[960px]';
  */
 export default function AdminPage() {
   const account = useAccount();
+  // What each person who asked for an invite wrote, beside that invite.
+  const requestNotes = useRequestNotes();
   const [search, setSearch] = useState('');
   // The rows read so far: the database searches and pages (20261029230000).
   const [members, setMembers] = useState<AdminMember[]>([]);
@@ -820,6 +823,7 @@ export default function AdminPage() {
                       <InviteRow
                         key={invite.id}
                         invite={invite}
+                        requestNote={requestNotes.byInvite.get(invite.id) ?? null}
                         busy={busyId === invite.id}
                         onRevoke={() => {
                           act(invite.id, () => revokeInvite(invite.id));
@@ -864,6 +868,7 @@ export default function AdminPage() {
                         <InviteRow
                           key={invite.id}
                           invite={invite}
+                          requestNote={requestNotes.byInvite.get(invite.id) ?? null}
                           times={times}
                           busy={busyId === invite.id}
                           onRevoke={() => {
@@ -2017,6 +2022,7 @@ function InviteStateText({ invite }: { invite: AdminInvite }) {
 
 function InviteRow({
   invite,
+  requestNote = null,
   times = 1,
   busy,
   onRevoke,
@@ -2025,6 +2031,8 @@ function InviteRow({
   onBlock,
 }: {
   invite: AdminInvite;
+  /** What they wrote when they asked for this invite. */
+  requestNote?: string | null;
   /** How many times this address has been invited and withdrawn. */
   times?: number;
   busy: boolean;
@@ -2072,6 +2080,11 @@ function InviteRow({
           {invite.note ? ` · ${invite.note}` : ''}
           {times > 1 ? ` · withdrawn ${times} times` : ''}
         </span>
+        {requestNote ? (
+          <span className="mt-1 block text-[0.75rem] text-ink2 [overflow-wrap:anywhere]">
+            How they heard of the club, in their words: “{requestNote}”
+          </span>
+        ) : null}
       </span>
 
       {busy ? (
