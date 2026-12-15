@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deviceOf, endpointOf, keep } from './shape.ts';
+import { deviceOf, endpointOf, keep, startFrom } from './shape.ts';
 
 // The owner, 2026-11-21: request logs without personal details (20261122040000).
 describe('what is kept of a request', () => {
@@ -44,5 +44,22 @@ describe('what is kept of a request', () => {
       colo: 'SJC',
     });
     expect(Object.keys(kept)).not.toContain('agent');
+  });
+});
+
+// The owner, 2026-12-14: read each log once (20261214000000).
+describe('where a copy starts', () => {
+  const end = new Date('2026-12-14T12:00:00Z');
+  it('starts where the last copy ended', () => {
+    expect(startFrom({ from: '2026-12-14T10:55:00+00:00' }, end).toISOString()).toBe(
+      '2026-12-14T10:55:00.000Z',
+    );
+  });
+  it('reads the last 65 minutes with no mark, a bad one or one too old', () => {
+    const first = '2026-12-14T10:55:00.000Z';
+    expect(startFrom({ from: null }, end).toISOString()).toBe(first);
+    expect(startFrom(null, end).toISOString()).toBe(first);
+    expect(startFrom({ from: 'soon' }, end).toISOString()).toBe(first);
+    expect(startFrom({ from: '2026-12-14T08:59:00Z' }, end).toISOString()).toBe(first);
   });
 });

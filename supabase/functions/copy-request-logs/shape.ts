@@ -96,3 +96,18 @@ export function keep(row: LogRow): Kept {
     colo: row.colo ?? '',
   };
 }
+
+/** No mark yet, or a stale one: read the last 65 minutes. */
+const FIRST_MINUTES = 65;
+/** Never read further back than this, whatever the mark says. */
+const MAX_BACK_MINUTES = 180;
+/** Where to read from: the mark the database sent, kept within reason. */
+export function startFrom(body: unknown, end: Date): Date {
+  const first = new Date(end.getTime() - FIRST_MINUTES * 60_000);
+  const from = (body as { from?: unknown } | null)?.from;
+  if (typeof from !== 'string') return first;
+  const at = new Date(from);
+  if (Number.isNaN(at.getTime())) return first;
+  if (at.getTime() < end.getTime() - MAX_BACK_MINUTES * 60_000) return first;
+  return at;
+}
