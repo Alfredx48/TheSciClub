@@ -2,6 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import {
   databaseCalls,
+  entryCalls,
   pacificDay,
   parseEntry,
   sizeOf,
@@ -205,7 +206,7 @@ describe('a change’s database calls', () => {
     expect(by['rpc:event_seen']).toMatchObject({ kind: 'added', perItem: true });
     // Gone from its file; one still made elsewhere in the file was only moved.
     expect(by['rpc:old_count']).toMatchObject({ kind: 'removed' });
-    expect(by['rpc:still_here']).toBeUndefined();
+    expect(by['rpc:still_here']).toMatchObject({ kind: 'touched' });
     expect(by['rpc:note_here']).toMatchObject({ kind: 'removed', at: 'src/lib/here.ts' });
     // Replaced in public; another schema's function and a comment are not calls.
     expect(by['rpc:home_feed']).toMatchObject({ kind: 'rewritten' });
@@ -253,11 +254,61 @@ describe('a change’s database calls', () => {
 
     expect(by['rpc:my_me_summary']).toMatchObject({ kind: 'added' });
     // Moved, not new: as many places make it as before.
-    expect(by['rpc:my_invited_by']).toBeUndefined();
-    expect(by['rpc:i_am_partner']).toBeUndefined();
+    expect(by['rpc:my_invited_by']).toMatchObject({ kind: 'touched' });
+    expect(by['rpc:i_am_partner']).toMatchObject({ kind: 'touched' });
     // Moved into a loop: now once for each item.
     expect(by['rpc:my_organizations']).toMatchObject({ kind: 'added', perItem: true });
     // Made only while the database lacks the newer function: listed, not guessed at.
     expect(by['rpc:i_can_connect']).toMatchObject({ kind: 'fallback' });
+  });
+
+  // 2026-12-14: load estimates added what a change brought in and never took off what it
+  // replaced: reads left only as a fallback, and calls swapped out in code the diff cannot show.
+  it('lists the calls a change took away: off the main path, touched, or replaced per its entry', () => {
+    const files = {
+      'src/lib/me.ts': [
+        "const { data } = await supabase.rpc('my_me_summary');",
+        'if (error?.code === "PGRST202") {',
+        "  await supabase.rpc('my_invited_by');",
+        '}',
+      ],
+      'src/lib/chat.ts': ["await supabase.rpc('chat_my_threads');"],
+    };
+    const diff = [
+      'diff --git a/src/lib/me.ts b/src/lib/me.ts',
+      '--- a/src/lib/me.ts',
+      '+++ b/src/lib/me.ts',
+      '@@ -1,2 +1,4 @@',
+      "-await supabase.rpc('my_invited_by');",
+      "-await supabase.rpc('chat_my_threads');",
+      "+const { data } = await supabase.rpc('my_me_summary');",
+      '+if (error?.code === "PGRST202") {',
+      "+  await supabase.rpc('my_invited_by');",
+      '+}',
+      'diff --git a/src/lib/chat.ts b/src/lib/chat.ts',
+      '--- a/src/lib/chat.ts',
+      '+++ b/src/lib/chat.ts',
+      '@@ -0,0 +1,1 @@',
+      "+await supabase.rpc('chat_my_threads');",
+    ].join('\n');
+    const code = databaseCalls(diff, [], (path) => files[path] ?? []);
+    const by = Object.fromEntries(code.map((c) => [c.endpoint, c]));
+    // Taken off the main path: it stops once the migration is applied.
+    expect(by['rpc:my_invited_by']).toMatchObject({ kind: 'fallback', replaced: true });
+    // Moved, still made: measured once released, not guessed at.
+    expect(by['rpc:chat_my_threads']).toMatchObject({ kind: 'touched' });
+
+    const entry = parseEntry(
+      '---\ntitle: Me in one read\nreplaces: chat_my_threads, `table:chat_posts`\n---\nWords.\n',
+    );
+    expect(entry.replaces).toEqual(['rpc:chat_my_threads', 'table:chat_posts']);
+    const all = Object.fromEntries(
+      entryCalls(code, entry.replaces).map((c) => [c.endpoint, c.kind]),
+    );
+    expect(all).toMatchObject({
+      'rpc:chat_my_threads': 'replaced',
+      'table:chat_posts': 'replaced',
+      'rpc:my_me_summary': 'added',
+    });
   });
 });

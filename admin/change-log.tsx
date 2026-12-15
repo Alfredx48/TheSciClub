@@ -1,4 +1,4 @@
-import { Images, Share2 } from 'lucide-react';
+import { Images } from 'lucide-react';
 import {
   type CSSProperties,
   createContext,
@@ -29,6 +29,7 @@ import {
   estimateLoad,
   FLAG_PER_DAY,
   FLAG_SHARE,
+  goesAway,
   type KeptLoad,
   keptLoad,
   type Load,
@@ -41,6 +42,7 @@ import {
   signed,
   toKeep,
 } from './load';
+import { ShareLink } from './share-link';
 import { ScreensViewer } from './shot-viewer';
 import { getSupabase } from './supabase';
 
@@ -306,8 +308,7 @@ export function measureContexts(releases: Release[]): (change: Change) => Measur
     for (const change of release.changes) {
       releaseOf.set(change.sha, release);
       for (const call of change.calls ?? []) {
-        if (call.kind === 'removed')
-          removals.push({ endpoint: call.endpoint, at: timeOf(release, change) });
+        if (goesAway(call)) removals.push({ endpoint: call.endpoint, at: timeOf(release, change) });
       }
     }
   }
@@ -317,7 +318,9 @@ export function measureContexts(releases: Release[]): (change: Change) => Measur
     const sharedWith = new Map<string, number>();
     for (const other of release.changes) {
       for (const endpoint of new Set(
-        (other.calls ?? []).filter((call) => call.kind !== 'fallback').map((call) => call.endpoint),
+        (other.calls ?? [])
+          .filter((call) => call.kind !== 'fallback' || goesAway(call))
+          .map((call) => call.endpoint),
       )) {
         sharedWith.set(endpoint, (sharedWith.get(endpoint) ?? 0) + 1);
       }
@@ -339,8 +342,15 @@ export function measureContexts(releases: Release[]): (change: Change) => Measur
  */
 export function loadOf(change: Change, source: LoadSource): Load | null {
   const saved = source.kept?.get(change.key);
-  if (saved && source.releasedAt.has(change.sha)) return keptLoad(saved);
   const { counts } = source;
+  // A figure saved before taken-away calls were counted (2026-12-14) lacks them: measured
+  // again while the request counts still reach back to its release.
+  const lacks = (change.calls ?? []).some(
+    (call) => goesAway(call) && !saved?.calls.some((c) => c.endpoint === call.endpoint),
+  );
+  const releasedAt = source.releasedAt.get(change.sha);
+  if (saved && releasedAt !== undefined && !(lacks && counts && measurable(releasedAt, counts)))
+    return keptLoad(saved);
   if (!counts || !change.calls || change.calls.length === 0) return null;
   const released = source.releasedAt.get(change.sha);
   if (released === undefined) return estimateLoad(change.calls, counts);
@@ -1372,7 +1382,12 @@ export function loadWords(load: Load): string {
   if (load.unknown > 0 && load.calls.every((call) => call.unknown === true || call.perDay === 0)) {
     return `Database load · ${unknown}`;
   }
-  const share = load.perDay !== 0 ? ` (${percent(load.share)} of all requests)` : '';
+  const share =
+    load.perDay > 0
+      ? ` (${percent(load.share)} of all requests)`
+      : load.perDay < 0
+        ? ` (saves ${percent(load.share)} of all requests)`
+        : '';
   const each =
     load.how === 'estimated' && load.calls.some((call) => call.perItem)
       ? ', more for each item in a list'
@@ -1396,6 +1411,8 @@ const CALL_KIND: Record<CallKind, string> = {
   more: 'called more',
   fewer: 'called less',
   'taken out': 'taken out',
+  replaced: 'replaced',
+  'now a fallback': 'now only a fallback',
   rewritten: 'rewritten function',
   fallback: 'fallback only',
 };
@@ -1428,6 +1445,11 @@ function loadNote(load: Load): string {
   if (load.calls.some((call) => call.kind !== 'rewritten' && !call.unknown && call.perDay > 0)) {
     notes.push(
       'A guess: a new call runs about as often as the busiest live call beside it in the code, so it may be less.',
+    );
+  }
+  if (load.calls.some((call) => call.perDay < 0)) {
+    notes.push(
+      "A call the change takes out, replaces or keeps only as a fallback is subtracted at today's figure; a fallback's saving starts once its migration is applied. Once released, the request logs say what it really saved.",
     );
   }
   if (load.unknown > 0) {
@@ -1671,62 +1693,16 @@ function ChangeBody({
 
 /**
  * A link to this one change, to send in a chat (the owner, 2026-12-03): /change/<key>, which
- * opens the change log where the change is now (site.tsx). A phone offers its share sheet; a
- * computer copies the link, to paste where it is wanted.
+ * opens the change log where the change is now (site.tsx).
  */
 function ShareChange({ change }: { change: Change }) {
-  // Copied, or the link to copy by hand where copying was refused.
-  const [said, setSaid] = useState<'copied' | 'by-hand' | null>(null);
-  const url = `${window.location.origin}/change/${change.key}`;
   const title = change.entry?.title ?? change.title;
-  const share = async () => {
-    const touch = window.matchMedia('(pointer: coarse)').matches;
-    if (touch && typeof navigator.share === 'function') {
-      try {
-        await navigator.share({ title, url });
-        return;
-      } catch (thrown) {
-        // Closing the sheet is a choice, not a failure; anything else falls back to copying.
-        if (thrown instanceof DOMException && thrown.name === 'AbortError') return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      setSaid('copied');
-    } catch {
-      // Copying refused (an older browser, or one that asks first).
-      setSaid('by-hand');
-    }
-  };
   return (
-    <>
-      {/* As tall as a finger needs on a phone, without making the grey line taller. */}
-      <button
-        type="button"
-        onClick={() => {
-          void share();
-        }}
-        aria-label={`Share a link to this change: ${title}`}
-        className="-my-3 inline-flex min-h-11 items-center gap-1 px-1.5 align-middle font-semibold text-ink2 underline underline-offset-2 md:-my-1 md:min-h-6"
-      >
-        <Share2 aria-hidden="true" className="h-3.5 w-3.5" />
-        share
-      </button>
-      <span role="status">{said === 'copied' ? ' Link copied' : ''}</span>
-      {said === 'by-hand' ? (
-        <label className="mt-1.5 block text-[0.75rem] text-ink2">
-          Copy this link:
-          <input
-            readOnly
-            value={url}
-            onFocus={(event) => {
-              event.currentTarget.select();
-            }}
-            className="mt-0.5 block min-h-11 w-full rounded-[8px] border border-line bg-paper px-2 text-[1rem] text-ink md:min-h-8 md:text-[0.8125rem]"
-          />
-        </label>
-      ) : null}
-    </>
+    <ShareLink
+      url={`${window.location.origin}/change/${change.key}`}
+      title={title}
+      label={`Share a link to this change: ${title}`}
+    />
   );
 }
 

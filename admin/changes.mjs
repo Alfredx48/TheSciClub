@@ -26,6 +26,7 @@ import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync
 import path from 'node:path';
 import {
   databaseCalls,
+  entryCalls,
   pacificDay,
   parseEntry,
   parsePastPrompts,
@@ -192,7 +193,7 @@ function change(commit, branch) {
       ? entry.thread
       : null;
   const surface = entry?.surface ?? surfaceOf(commit.files, commit.subject);
-  const calls = callsOf(commit, branch);
+  const calls = callsOf(commit, branch, entry?.replaces ?? []);
   return {
     sha: commit.hash.slice(0, 8),
     key: key(commit.subject),
@@ -231,8 +232,13 @@ const MIGRATION = /^supabase\/migrations\/.*\.sql$/;
  * what is not on main yet, and for main's last CALLS_DAYS days. Admin › Change log turns them
  * into how many requests a day each change adds, from the request logs.
  */
-function callsOf(commit, branch) {
+function callsOf(commit, branch, replaces) {
   if (branch === 'main' && Date.parse(commit.at) < Date.now() - CALLS_DAYS * 86_400_000) return [];
+  return entryCalls(codeCalls(commit), replaces);
+}
+
+/** The calls its code adds, takes out or rewrites. */
+function codeCalls(commit) {
   const code = commit.files.filter(
     (file) => APP_CODE.test(file) && !/\.test\.|__tests__/.test(file),
   );

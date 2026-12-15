@@ -5,6 +5,7 @@ import { useCanChange } from '@/routes/admin/can-change';
 import type { Change, ChangeLogData } from './change-log';
 import { type Fix, type FixLog, fixOf, resolvedReply, told } from './feedback-fix';
 import { AppLink, linkClass, when } from './invite-log';
+import { ShareLink } from './share-link';
 import { getSupabase } from './supabase';
 
 /**
@@ -532,12 +533,25 @@ function FeedbackDetail({
             </select>
           </label>
         ) : null}
-        <AppLink
-          to={`/chat/rooms/${encodeURIComponent(item.room_id)}/topics/${item.topic_id}`}
-          className={`${linkClass} mb-3 ml-auto text-[0.8125rem] text-emphasis`}
-        >
-          Open in the app
-        </AppLink>
+        <span className="mb-1 ml-auto flex flex-wrap items-center justify-end gap-x-3 text-[0.8125rem] sm:mb-3">
+          {/* A link to this feedback, to send in a chat (the owner, 2026-12-14): the same short
+              address the assigning chat message carries (site.tsx, /feedback/). */}
+          <ShareLink
+            url={`${window.location.origin}/feedback/${item.topic_id.slice(0, 8)}`}
+            title={item.title}
+            label={`Share a link to this feedback: ${item.title}`}
+            byHandClassName="order-last basis-full"
+            look="text-emphasis"
+            saidClassName="order-first text-grey"
+            word="Share"
+          />
+          <AppLink
+            to={`/chat/rooms/${encodeURIComponent(item.room_id)}/topics/${item.topic_id}`}
+            className={`${linkClass} text-emphasis`}
+          >
+            Open in the app
+          </AppLink>
+        </span>
       </div>
 
       {assignedNote ? (

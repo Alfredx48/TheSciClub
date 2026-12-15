@@ -214,6 +214,7 @@ export function testsAdded(patch) {
  *   surface: Chat
  *   type: fix
  *   ux: small
+ *   replaces: chat_my_threads, table:chat_posts
  *   ---
  *   Two lines in plain words: what changed, and what it was like before.
  *
@@ -268,7 +269,37 @@ export function parseEntry(text) {
     thread: parseThread(below),
     // Written after its change went out: the change's commit first line, whole.
     for: field('for') ?? null,
+    // The database calls it replaces, where its code cannot show it (entryCalls).
+    replaces: (field('replaces') ?? '')
+      .split(/[\s,]+/)
+      .map((name) => name.replace(/[`'"()]/g, ''))
+      .filter((name) => /^((rpc|table):)?[a-z][a-z0-9_]{2,62}$/.test(name))
+      .map((name) => (name.includes(':') ? name : `rpc:${name}`)),
   };
+}
+
+/**
+ * A change's calls with the ones its entry says it replaces (the owner, 2026-12-14: "account for
+ * RPCs that went away with each change"): a screen that stops using a hook, or a call swapped for
+ * one in another file, leaves the old call's code where it was, so only the entry can say.
+ * A call the code already lists as taken out stays so; one only touched, or a fallback, is marked
+ * replaced; any other is added as replaced.
+ */
+export function entryCalls(calls, replaces) {
+  if (replaces.length === 0) return calls;
+  const out = calls.map((call) =>
+    !replaces.includes(call.endpoint)
+      ? call
+      : call.kind === 'touched'
+        ? { ...call, kind: 'replaced' }
+        : call.kind === 'fallback'
+          ? { ...call, replaced: true }
+          : call,
+  );
+  for (const endpoint of replaces) {
+    if (!out.some((call) => call.endpoint === endpoint)) out.push({ endpoint, kind: 'replaced' });
+  }
+  return out;
 }
 
 /**
@@ -356,6 +387,8 @@ const CODE_FILE = /\.(ts|tsx|js|mjs)$/;
 /** How far above a call a fallback is looked for, in lines, and what says one. */
 const FALLBACK_LINES = 15;
 const FALLBACK = /PGRST202|legacy|fallback/i;
+/** A line that is only a comment: a name in it is not a call. */
+const COMMENT = /^\s*(\/\/|\/\*|\*)/;
 
 /**
  * The database calls a change adds, takes out or rewrites (the owner, 2026-12-03: "estimate RPC
@@ -367,7 +400,18 @@ const FALLBACK = /PGRST202|legacy|fallback/i;
  *              `near`, the quoted names within NEAR lines of it, as the file is left: whichever
  *              of them is a live call is the guess at how often the new one runs. `perItem` when
  *              it is made inside a loop.
- *   removed    a call a file no longer makes anywhere.
+ *   removed    a call a file no longer makes anywhere (a comment that names it is not a call).
+ *   touched    a call made before that the change takes a place of out, or moves, but that is
+ *              still made (2026-12-14): it may now run more or less often, which only the request
+ *              logs can say, so it is measured once released and not guessed at before.
+ *
+ * Calls that went away count too (the owner, 2026-12-14: "they only count the RPC count for new
+ * functions, but do not subtract the RPC counts that the new functions replaced"):
+ *
+ *   - `replaced` on a fallback: one the change took off the main path, so that it runs only
+ *     while the database lacks the newer function. Once the migration is applied it stops.
+ *   - What the code cannot show (a screen that stops using a hook, a call swapped for one in
+ *     another file) its entry says, as `replaces:` (entryCalls).
  *
  * A call taken out of one place and made again in another, or a line that makes it edited, is
  * the same call moved, not a new one: no more places make it than before (the owner,
@@ -448,7 +492,11 @@ export function databaseCalls(diff, sql, after) {
         // calls (2026-12-08: Online now's removal, its whole file, listed none).
         if (!file) {
           if (was) gone.set(endpoint, was);
-        } else if (!lines().some((l) => l.includes(`'${m[2]}'`) || l.includes(`"${m[2]}"`))) {
+        } else if (
+          !lines().some(
+            (l) => !COMMENT.test(l) && (l.includes(`'${m[2]}'`) || l.includes(`"${m[2]}"`)),
+          )
+        ) {
           gone.set(endpoint, file);
         }
       }
@@ -502,11 +550,25 @@ export function databaseCalls(diff, sql, after) {
     const out = takenOut.get(call.endpoint) ?? 0;
     return !call.perItem && out > 0 && (putIn.get(call.endpoint) ?? 0) <= out;
   };
-  const calls = [...added.values()]
-    .filter((call) => !moved(call))
-    .map(({ fallback, ...call }) => (fallback ? { ...call, kind: 'fallback' } : call));
+  const calls = [];
+  for (const { fallback, ...call } of added.values()) {
+    // Taken out of the main path and made from then on only as a fallback.
+    const replaced = fallback && (takenOut.get(call.endpoint) ?? 0) > 0;
+    if (replaced) {
+      calls.push({ ...call, kind: 'fallback', replaced });
+    } else if (moved(call)) {
+      calls.push({ endpoint: call.endpoint, kind: 'touched', at: call.at });
+    } else if (fallback) {
+      calls.push({ ...call, kind: 'fallback' });
+    } else {
+      calls.push(call);
+    }
+  }
   for (const [endpoint, where] of gone) {
     if (!added.has(endpoint)) calls.push({ endpoint, kind: 'removed', at: where });
+  }
+  for (const endpoint of takenOut.keys()) {
+    if (!added.has(endpoint) && !gone.has(endpoint)) calls.push({ endpoint, kind: 'touched' });
   }
   for (const fn of fns) {
     if (!added.has(`rpc:${fn}`)) calls.push({ endpoint: `rpc:${fn}`, kind: 'rewritten' });
