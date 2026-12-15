@@ -97,14 +97,17 @@ export function keep(row: LogRow): Kept {
   };
 }
 
-/** The widest read: what every run read before it knew where the last left off. */
-export const WINDOW_MINUTES = 40;
+/**
+ * The widest read: an hour between runs and some to spare (20261214000000;
+ * every run read 40 minutes every 30 before it knew where the last left off).
+ */
+export const WINDOW_MINUTES = 70;
 /** Read again this much before the newest copied request, for any written to the logs late. */
 export const MARGIN_MINUTES = 5;
 
 /**
  * Where a run's read starts (20261213150000): five minutes before the newest
- * request already copied, never more than 40 minutes back; the 40 when nothing
+ * request already copied, never more than 70 minutes back; the 70 when nothing
  * is copied yet or the verified answer has no usable timestamp.
  */
 export function windowStart(end: Date, copiedThrough: string | null): Date {
