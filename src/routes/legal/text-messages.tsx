@@ -59,16 +59,8 @@ export default function TextMessagesPage() {
       <Section title="What members receive">
         <List>
           <li>
-            “The SCI Club: Hi [Name], your profile is almost done. Add your photo and city so
-            members near you can find you: https://thesciclub.com/me. Reply STOP to opt out.”
-          </li>
-          <li>
             “The SCI Club: [Name] sent you a message. Read and reply at https://thesciclub.com/chat.
             Reply STOP to opt out.”
-          </li>
-          <li>
-            “The SCI Club: [Admin name] has connected you with [Name]. Say hello:
-            https://thesciclub.com/introductions/[ID]. Reply STOP to opt out.”
           </li>
           <li>
             “The SCI Club: Reminder, [Event] is tomorrow at [Time] at [Place]. Details:
