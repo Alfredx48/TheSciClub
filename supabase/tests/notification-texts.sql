@@ -1,9 +1,10 @@
 -- ============================================================================
 -- Notifications by text, for members the club cannot email
 -- ============================================================================
--- 20261215100000: a member with no email the club can use who said yes to
+-- 20261215100000 and 20261215110000: a member with no email the club can use who said yes to
 -- texts is due a text on the emails' rules; nobody who stopped texts, never
--- said yes, or has an email the club can use; a STOP from Twilio stops them.
+-- said yes, or has an email the club can use; a STOP from Twilio stops them;
+-- and the texts' short links.
 --
 -- The clock is tomorrow at 2 pm in California, so the probe does not depend
 -- on when it runs.
@@ -54,6 +55,17 @@ select m.display_name, d.which from clock, private.notification_texts_due(clock.
 -- Emails: Dee only; Ann, Bea and Cal have no email (expect: Dee Probe | instant).
 select m.display_name, d.which from clock, private.notification_emails_due(clock.at14) d
   join public.members m on m.id = d.member_id where m.display_name like '% Probe' order by 1;
+
+-- Short links (20261215110000): a code goes where it was made for, typed in
+-- any case (expect the path twice); a code that is not one goes nowhere
+-- (expect null); a code can never go to another site (expect 23514).
+create temp table code as
+  select private.new_text_link('12121510-0000-4000-8000-00000000000a', '/chat/rooms/probe/topics/t1') as c;
+select public.text_link((select c from code)) as goes, public.text_link(upper((select c from code))) as goes_upper;
+select public.text_link('zzzzz') as nowhere;
+savepoint away;
+select private.new_text_link('12121510-0000-4000-8000-00000000000a', '//elsewhere.example/x');
+rollback to savepoint away;
 
 -- STOP: a wrong secret is refused (expect: 42501) ...
 savepoint stop;
