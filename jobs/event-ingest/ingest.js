@@ -570,6 +570,12 @@ export async function withOneRetry(run, { pauseMs = 30_000, onRetry = () => {} }
   }
 }
 
+/** The run's last lines: how many failed, then each one and why. */
+export function failureSummary(failures, feedCount) {
+  const count = `${failures.length} of ${feedCount} feeds failed:`;
+  return `\n${count}\n${failures.map((line) => `  - ${line}`).join('\n')}`;
+}
+
 async function main() {
   const dryRun = process.argv.includes('--dry-run');
   const feedArg = process.argv.find((arg) => arg.startsWith('--feed='));
@@ -587,7 +593,11 @@ async function main() {
 
   if (dryRun) log('Dry run — nothing will be written.\n');
 
-  let failed = 0;
+  const failures = [];
+  const fail = (what, error) => {
+    failures.push(`${what}: ${error.message}`);
+    console.error(`  FAILED: ${error.message}`);
+  };
   for (const feed of feeds) {
     try {
       await withOneRetry(
@@ -595,11 +605,10 @@ async function main() {
         { onRetry: (error) => log(`  failed (${error.message}); trying once more in 30 seconds`) },
       );
     } catch (error) {
-      failed++;
       // One broken feed must not stop the other. A site that changed its markup
       // is a normal Tuesday, and the club should still get the calendar that
       // still works.
-      console.error(`  FAILED: ${error.message}`);
+      fail(feed.name, error);
     }
   }
 
@@ -608,26 +617,26 @@ async function main() {
     try {
       await placeMemberCities(supabase, { dryRun });
     } catch (error) {
-      failed++;
-      console.error(`  FAILED: ${error.message}`);
+      fail("Members' cities", error);
     }
     try {
       await placeMemberZips(supabase, { dryRun });
     } catch (error) {
-      failed++;
-      console.error(`  FAILED: ${error.message}`);
+      fail("Members' zips", error);
     }
     // Any event whose pin is for an older address, including hand-added ones.
     try {
       await placeStaleEvents(supabase, { dryRun });
     } catch (error) {
-      failed++;
-      console.error(`  FAILED: ${error.message}`);
+      fail('Stale places', error);
     }
   }
 
-  if (failed > 0) {
-    console.error(`\n${failed} of ${feeds.length} feeds failed.`);
+  if (failures.length > 0) {
+    console.error(failureSummary(failures, feeds.length));
+    // On the run's own page too, not only at the bottom of the log.
+    if (process.env.GITHUB_ACTIONS)
+      for (const line of failures) console.log(`::error title=Event ingest::${line}`);
     process.exitCode = 1;
   } else {
     log('\nDone.');
