@@ -294,6 +294,20 @@ describe('meetupEvents', () => {
     expect(read.warnings).toContain('Berkeley, CA: no hours read');
   });
 
+  // 2026-12-10 the page added these under every meetup's dates, and five runs read none.
+  it('reads dates followed by "Walk ins welcome!" or "Sign up here:" and a link', () => {
+    const page = PAGE.replace(
+      'Fridays | 6PM - 9PM<br>',
+      'Fridays | 6PM - 9PM<br>Walk ins welcome!<br><strong>Sign up here:</strong><br><a href="https://example.org/su">https://example.org/su</a><br>',
+    );
+    const read = meetupEvents(readMeetups(page), { now });
+    const berkeley = read.events.filter((e) => e.location.includes('Berkeley'));
+    expect(berkeley.map((e) => e.external_id)).toEqual(of('Berkeley').map((e) => e.external_id));
+    expect(berkeley[0].registration_url).toBe('https://example.org/su');
+    expect(berkeley[0].description).toContain('Walk ins welcome!');
+    expect(read.warnings.join()).not.toMatch(/Berkeley/);
+  });
+
   it('follows a changed time, keeping the same dates', () => {
     const page = PAGE.replace('Fridays | 6PM - 9PM', 'Fridays | 5PM - 8PM');
     const moved = meetupEvents(readMeetups(page), { now }).events.filter((e) =>
