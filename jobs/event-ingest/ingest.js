@@ -40,6 +40,7 @@ import { classifyFormat, classifyTags, containsContactDetails } from './classify
 import { ActiveNetEventsScraper } from './scrapers/activenet-events.js';
 import { AdaptiveRecHubEventsScraper } from './scrapers/adaptiverechub-events.js';
 import { geocodeEvents, geocodeKey } from './scrapers/geocode.js';
+import { didNotLoad } from './scrapers/http.js';
 import { IcsEventsScraper } from './scrapers/ics-events.js';
 import { MyCalendarEventsScraper } from './scrapers/mycalendar-events.js';
 import { NatureTrackTraxScraper } from './scrapers/naturetrack-trax.js';
@@ -570,10 +571,21 @@ export async function withOneRetry(run, { pauseMs = 30_000, onRetry = () => {} }
   }
 }
 
-/** The run's last lines: how many failed, then each one and why. */
-export function failureSummary(failures, feedCount) {
-  const count = `${failures.length} of ${feedCount} feeds failed:`;
-  return `\n${count}\n${failures.map((line) => `  - ${line}`).join('\n')}`;
+/**
+ * The run's last lines: each feed that failed and why, then each site that
+ * did not load. Only a failure turns the run red; a site that did not answer
+ * is tried again the next night.
+ */
+export function runSummary(failures, notLoaded, feedCount) {
+  const list = (lines) => lines.map((line) => `  - ${line}`).join('\n');
+  const parts = [];
+  if (failures.length > 0)
+    parts.push(`${failures.length} of ${feedCount} feeds failed:\n${list(failures)}`);
+  if (notLoaded.length > 0)
+    parts.push(
+      `${notLoaded.length} of ${feedCount} sites did not load (not counted as failed; tried again tomorrow):\n${list(notLoaded)}`,
+    );
+  return `\n${parts.join('\n\n')}`;
 }
 
 async function main() {
@@ -594,6 +606,7 @@ async function main() {
   if (dryRun) log('Dry run — nothing will be written.\n');
 
   const failures = [];
+  const notLoaded = [];
   const fail = (what, error) => {
     failures.push(`${what}: ${error.message}`);
     console.error(`  FAILED: ${error.message}`);
@@ -608,7 +621,10 @@ async function main() {
       // One broken feed must not stop the other. A site that changed its markup
       // is a normal Tuesday, and the club should still get the calendar that
       // still works.
-      fail(feed.name, error);
+      if (didNotLoad(error)) {
+        notLoaded.push(`${feed.name}: ${error.message}`);
+        log(`  did not load: ${error.message}`);
+      } else fail(feed.name, error);
     }
   }
 
@@ -632,15 +648,16 @@ async function main() {
     }
   }
 
-  if (failures.length > 0) {
-    console.error(failureSummary(failures, feeds.length));
+  if (failures.length > 0 || notLoaded.length > 0) {
+    console.error(runSummary(failures, notLoaded, feeds.length));
     // On the run's own page too, not only at the bottom of the log.
-    if (process.env.GITHUB_ACTIONS)
+    if (process.env.GITHUB_ACTIONS) {
       for (const line of failures) console.log(`::error title=Event ingest::${line}`);
-    process.exitCode = 1;
-  } else {
-    log('\nDone.');
+      for (const line of notLoaded) console.log(`::warning title=Did not load::${line}`);
+    }
   }
+  if (failures.length > 0) process.exitCode = 1;
+  else log('\nDone.');
 }
 
 // Only when run directly, so the exported helpers can be imported by a test.

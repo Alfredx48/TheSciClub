@@ -13,8 +13,28 @@ export async function fetchText(url, init = {}) {
     headers: { 'User-Agent': USER_AGENT, Accept: '*/*', ...(init.headers ?? {}) },
     signal: AbortSignal.timeout(30000),
   });
-  if (!res.ok) throw new Error(`${url} answered ${res.status}.`);
+  checkAnswer(res, url);
   return res.text();
+}
+
+/** A site that did not answer, or answered with its own error: it may be back tomorrow. */
+export class SiteDidNotLoad extends Error {}
+
+/** Throws for a refused page; a 5xx or 429 as SiteDidNotLoad, a 404 or 403 as a real failure. */
+export function checkAnswer(res, url) {
+  if (res.ok) return;
+  const message = `${url} answered ${res.status}.`;
+  throw res.status >= 500 || res.status === 429 ? new SiteDidNotLoad(message) : new Error(message);
+}
+
+/** True when the page never loaded (no answer, timed out, server error), not when it was unreadable. */
+export function didNotLoad(error) {
+  return (
+    error instanceof SiteDidNotLoad ||
+    error?.name === 'TimeoutError' ||
+    error?.name === 'AbortError' ||
+    (error instanceof TypeError && error.message === 'fetch failed')
+  );
 }
 
 export async function fetchJson(url, init = {}) {

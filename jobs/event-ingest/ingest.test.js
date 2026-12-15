@@ -10,6 +10,7 @@ import {
   withGeocodedLocation,
   withOneRetry,
 } from './ingest.js';
+import { checkAnswer, didNotLoad } from './scrapers/http.js';
 
 const ORGANIZATIONS = [
   { id: 'ncs', name: 'NorCal SCI', short_code: 'NCS', aliases: [] },
@@ -335,5 +336,26 @@ describe('an event’s city', () => {
     expect(eventCity(event, false, null)).toBe('Long Island City');
     expect(eventCity(event, true, null)).toBe('New York');
     expect(eventCity({ city: null }, false, { city: 'Davis' })).toBe('Davis');
+  });
+});
+
+describe('didNotLoad', () => {
+  // Only a page that loaded but could not be read turns the night's run red.
+  it('tells a site that did not answer from one that answered wrongly', () => {
+    const thrownBy = (status) => {
+      try {
+        checkAnswer({ ok: false, status }, 'https://example.org');
+      } catch (error) {
+        return error;
+      }
+    };
+    expect(didNotLoad(thrownBy(503))).toBe(true);
+    expect(didNotLoad(thrownBy(429))).toBe(true);
+    expect(didNotLoad(new TypeError('fetch failed'))).toBe(true);
+    expect(didNotLoad(new DOMException('timed out', 'TimeoutError'))).toBe(true);
+    expect(didNotLoad(thrownBy(404))).toBe(false);
+    expect(didNotLoad(thrownBy(403))).toBe(false);
+    expect(didNotLoad(new SyntaxError('Unexpected token < in JSON'))).toBe(false);
+    expect(didNotLoad(new Error('ParaCliffHangers: no meetups read'))).toBe(false);
   });
 });
