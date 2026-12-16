@@ -1,5 +1,6 @@
 -- ============================================================================
--- A topic opens in one call, and its posts carry their numbers (20261213100000)
+-- A topic opens in one call, and its posts carry their numbers (20261213100000,
+-- 20261215210000)
 -- ============================================================================
 -- chat_topic_open and chat_post_numbers say what chat_topic_for,
 -- chat_topic_viewed_by_me, chat_post_scores and chat_post_view_counts say, and
