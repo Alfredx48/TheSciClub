@@ -17,8 +17,13 @@ export interface DueText {
   name: string | null;
   which: 'instant' | 'roundup';
   items: NotificationItem[];
-  /** The text's short code (20261215110000): thesciclub.com/t/<link>. */
+  /** The text's short code (20261215110000). */
   link?: string | null;
+  /**
+   * Every way the member comes knows /t/<code> (20261216110000): the website,
+   * or a store app built after it. Else /notifications?t=<code>.
+   */
+  short_link?: boolean | null;
 }
 
 /** Lines shown before "and N more". */
@@ -35,11 +40,11 @@ export function plain(text: string): string {
  * there is no code.
  */
 function linkTo(due: DueText, base: string, path: string): string {
-  // /notifications, not /t/: an iPhone app from before the codes opens its
+  if (!due.link) return `${base}${path}`;
+  const host = base.replace(/^https?:\/\//, '');
+  // /notifications otherwise: a store app from before /t/ opens its
   // notifications and ignores the code, rather than "Page not found".
-  return due.link
-    ? `${base.replace(/^https?:\/\//, '')}/notifications?t=${due.link}`
-    : `${base}${path}`;
+  return due.short_link ? `${host}/t/${due.link}` : `${host}/notifications?t=${due.link}`;
 }
 
 /** A post's title in a text: 50 characters, not the bell's 60, to fit one text. */
