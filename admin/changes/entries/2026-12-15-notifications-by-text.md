@@ -3,7 +3,7 @@ title: Members who joined by phone get their notifications by text
 surface: Notifications
 type: new
 ---
-A member the club cannot email who said yes to texts when they joined now gets by text what other members get by email: a message or mention right away when no phone of theirs can be notified, and the morning roundup of replies and messages still unread, at the same times and with the same daily limit. A text tells only notifications with something new in the last three days, so the first ones do not bring up weeks-old messages. Each text says who and where with a short link (thesciclub.com/notifications?t= and five letters and digits, kept 30 days) so most fit in one text; an iPhone app from before this opens its notifications, and newer ones and the website go straight to what the text was about, never the words, and ends "Reply STOP to stop"; a member who replies STOP gets no more.
+A member the club cannot email who said yes to texts when they joined now gets by text what other members get by email: a message or mention right away when no phone of theirs can be notified, and the morning roundup of replies and messages still unread, at the same times and with the same daily limit. A text tells only notifications with something new in the last three days, so the first ones do not bring up weeks-old messages. Each text says who and where with a short link, five letters and digits kept 30 days, so most fit in one text: thesciclub.com/t/ and the code for a member who uses the website or a store app newer than this, and thesciclub.com/notifications?t= and the code for anyone else, since a store app from before this knows only that page and opens their notifications; newer ones and the website go straight to what the text was about, never the words, and ends "Reply STOP to stop"; a member who replies STOP gets no more.
 Before, notification emails needed an email address, so a member who joined with only a phone number heard nothing but push, and nothing at all with notifications off.
 
 ## Prompts
@@ -37,3 +37,9 @@ Claude: confirmed that the App Store app carries its own pages, so an older one 
 Claude: asked again whether to limit the texts to notifications from the last three days.
 
 > Yes limit to last 3 days
+
+> [A word on the club's texting setup.] Can we pre-empt this change by adding a /n page which is just short for /notification. We can push this now and it will save a lot of characters on links
+
+Claude: a new page reaches the App Store app only with a new App Store build, and /t/ is already shorter; offered to send /t/ links to members whose apps already know them.
+
+> Yes that sounds good.

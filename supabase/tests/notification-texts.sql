@@ -1,10 +1,11 @@
 -- ============================================================================
 -- Notifications by text, for members the club cannot email
 -- ============================================================================
--- 20261215100000, 20261215110000 and 20261216100000: a member with no email the club can use who said yes to
+-- 20261215100000, 20261215110000, 20261216100000 and 20261216110000: a member with no email the club can use who said yes to
 -- texts is due a text on the emails' rules; nobody who stopped texts, never
 -- said yes, or has an email the club can use; a STOP from Twilio stops them;
--- the texts' short links; and a text tells only the last three days.
+-- the texts' short links, /t/ only where the member's apps know it; and a
+-- text tells only the last three days.
 --
 -- The clock is tomorrow at 2 pm in California, so the probe does not depend
 -- on when it runs.
@@ -72,6 +73,20 @@ select public.text_link('zzzzz') as nowhere;
 savepoint away;
 select private.new_text_link('12121510-0000-4000-8000-00000000000a', '//elsewhere.example/x');
 rollback to savepoint away;
+
+-- /t/ links (20261216110000) only where every way Ann comes knows them: never
+-- seen (expect f); the website (t); also an iPhone app built before /t/ (f);
+-- that iPhone app updated (t).
+select private.knows_short_text_links('12121510-0000-4000-8000-00000000000a') as never_seen;
+insert into public.member_device_checks (member_id, seen_at, surface, os, app_built) values
+  ('12121510-0000-4000-8000-00000000000a', now() - interval '3 days', 'browser', 'iOS', '2026-12-16T09:00');
+select private.knows_short_text_links('12121510-0000-4000-8000-00000000000a') as website;
+insert into public.member_device_checks (member_id, seen_at, surface, os, app_built) values
+  ('12121510-0000-4000-8000-00000000000a', now() - interval '2 days', 'app', 'iOS', '2026-12-01T09:00');
+select private.knows_short_text_links('12121510-0000-4000-8000-00000000000a') as old_app;
+insert into public.member_device_checks (member_id, seen_at, surface, os, app_built) values
+  ('12121510-0000-4000-8000-00000000000a', now() - interval '1 day', 'app', 'iOS', '2026-12-20T09:00');
+select private.knows_short_text_links('12121510-0000-4000-8000-00000000000a') as updated_app;
 
 -- STOP: a wrong secret is refused (expect: 42501) ...
 savepoint stop;
