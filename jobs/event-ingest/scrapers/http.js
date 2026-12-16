@@ -14,7 +14,42 @@ export async function fetchText(url, init = {}) {
     signal: AbortSignal.timeout(30000),
   });
   checkAnswer(res, url);
-  return res.text();
+  return readPage(res, url);
+}
+
+let lastPage = null;
+
+/**
+ * A page's text, kept as the last page read so a feed that cannot be read can
+ * show how its page began. SiteGround's bot check is a page too, sent to
+ * GitHub's servers now and then in place of the real one (thecil.org and
+ * naturetrack.org, 2026-12-08 and 2026-12-15): that is a site that did not
+ * load, not one whose markup changed.
+ */
+export async function readPage(res, url) {
+  const text = await res.text();
+  lastPage = { url, text };
+  if (isBotCheck(text)) {
+    throw new SiteDidNotLoad(`${url} answered with SiteGround's bot check, not the page.`);
+  }
+  return text;
+}
+
+/** SiteGround's bot check: a short page that sends the browser on to /.well-known/sgcaptcha/. */
+export function isBotCheck(text) {
+  return /\/\.well-known\/sgcaptcha\b/i.test(text.slice(0, 5000));
+}
+
+/** The last page read, and forgetting it before the next feed. */
+export const lastPageRead = () => lastPage;
+export const forgetLastPage = () => {
+  lastPage = null;
+};
+
+/** How a page begins, on one line: for the run's log, when it could not be read. */
+export function pageSample(text, length = 300) {
+  const line = text.replace(/\s+/g, ' ').trim();
+  return line.length > length ? `${line.slice(0, length).trimEnd()}…` : line;
 }
 
 /** A site that did not answer, or answered with its own error: it may be back tomorrow. */

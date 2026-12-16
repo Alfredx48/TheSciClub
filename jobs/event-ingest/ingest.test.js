@@ -10,7 +10,7 @@ import {
   withGeocodedLocation,
   withOneRetry,
 } from './ingest.js';
-import { checkAnswer, didNotLoad } from './scrapers/http.js';
+import { checkAnswer, didNotLoad, lastPageRead, pageSample, readPage } from './scrapers/http.js';
 
 const ORGANIZATIONS = [
   { id: 'ncs', name: 'NorCal SCI', short_code: 'NCS', aliases: [] },
@@ -357,5 +357,19 @@ describe('didNotLoad', () => {
     expect(didNotLoad(thrownBy(403))).toBe(false);
     expect(didNotLoad(new SyntaxError('Unexpected token < in JSON'))).toBe(false);
     expect(didNotLoad(new Error('ParaCliffHangers: no meetups read'))).toBe(false);
+  });
+
+  it('counts SiteGround’s bot check as a site that did not load, and keeps the page read', async () => {
+    // Sent to GitHub's servers in place of thecil.org's data and naturetrack.org's page.
+    const answer = (text) => ({ text: async () => text });
+    const botCheck =
+      '<html><head><meta http-equiv="refresh" content="0;/.well-known/sgcaptcha/?r=%2Fevents%2F"></head></html>';
+    const thrown = await readPage(answer(botCheck), 'https://example.org/events/').catch((e) => e);
+    expect(didNotLoad(thrown)).toBe(true);
+    expect(lastPageRead()).toEqual({ url: 'https://example.org/events/', text: botCheck });
+
+    const page = '<!DOCTYPE html><html><body><h2>Events</h2></body></html>';
+    expect(await readPage(answer(page), 'https://example.org/')).toBe(page);
+    expect(pageSample(`${'word '.repeat(100)}`, 20)).toBe('word word word word…');
   });
 });

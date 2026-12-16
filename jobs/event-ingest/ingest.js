@@ -40,7 +40,7 @@ import { classifyFormat, classifyTags, containsContactDetails } from './classify
 import { ActiveNetEventsScraper } from './scrapers/activenet-events.js';
 import { AdaptiveRecHubEventsScraper } from './scrapers/adaptiverechub-events.js';
 import { geocodeEvents, geocodeKey } from './scrapers/geocode.js';
-import { didNotLoad } from './scrapers/http.js';
+import { didNotLoad, forgetLastPage, lastPageRead, pageSample } from './scrapers/http.js';
 import { IcsEventsScraper } from './scrapers/ics-events.js';
 import { MyCalendarEventsScraper } from './scrapers/mycalendar-events.js';
 import { NatureTrackTraxScraper } from './scrapers/naturetrack-trax.js';
@@ -619,6 +619,7 @@ async function main() {
     console.error(`  FAILED: ${error.message}`);
   };
   for (const feed of feeds) {
+    forgetLastPage();
     try {
       await withOneRetry(
         () => ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun }),
@@ -631,7 +632,13 @@ async function main() {
       if (didNotLoad(error)) {
         notLoaded.push(`${feed.name}: ${error.message}`);
         log(`  did not load: ${error.message}`);
-      } else fail(feed.name, error);
+      } else {
+        fail(feed.name, error);
+        // What the site actually sent: a redesign and a page in place of the
+        // real one fail alike, and only this tells them apart.
+        const page = lastPageRead();
+        if (page) console.error(`  the page began (${page.url}): ${pageSample(page.text)}`);
+      }
     }
   }
 
