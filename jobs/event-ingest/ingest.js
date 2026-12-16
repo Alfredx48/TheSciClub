@@ -502,6 +502,8 @@ async function ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun 
   }
 
   if (payloads.length === 0) {
+    // Still fetched: a calendar between seasons must not look like a broken one.
+    await touchFeed(supabase, feed);
     log('  nothing to write');
     return { scraped: scraped.length, written: 0, changed };
   }
@@ -547,14 +549,19 @@ async function ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun 
     await syncTags(supabase, eventId, classifyTags(event), tagIdsBySlug);
   }
 
-  const { error: touchError } = await supabase
-    .from('data_feeds')
-    .update({ last_fetched_at: new Date().toISOString() })
-    .eq('id', feed.id);
-  if (touchError) log(`  ! could not update last_fetched_at: ${touchError.message}`);
+  await touchFeed(supabase, feed);
 
   log(`  wrote ${written.length} events`);
   return { scraped: scraped.length, written: written.length, changed };
+}
+
+/** Marks the feed as read now, whether or not it had anything to write. */
+async function touchFeed(supabase, feed) {
+  const { error } = await supabase
+    .from('data_feeds')
+    .update({ last_fetched_at: new Date().toISOString() })
+    .eq('id', feed.id);
+  if (error) log(`  ! could not update last_fetched_at: ${error.message}`);
 }
 
 /**
