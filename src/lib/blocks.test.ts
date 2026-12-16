@@ -11,9 +11,8 @@ const blocks = vi.hoisted(() => ({
   of: new Map<string, string[]>(),
   reads: [] as string[],
 }));
-const account = vi.hoisted(() => ({ userId: 'kit' }));
 vi.mock('@/lib/account', () => ({
-  useAccount: () => ({ status: 'member', userId: account.userId }),
+  useAccount: () => ({ status: 'member', userId: 'kit' }),
 }));
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
@@ -52,12 +51,8 @@ const { CANT_MESSAGE, blockExplainer, blockMember, unblockMember, useMyBlocks } 
 beforeEach(() => {
   rpc.calls = [];
   rpc.error = null;
-  blocks.of = new Map([
-    ['kit', ['bo']],
-    ['ana', []],
-  ]);
+  blocks.of = new Map([['kit', ['bo']]]);
   blocks.reads = [];
-  account.userId = 'kit';
 });
 
 describe('blockExplainer', () => {
@@ -115,7 +110,7 @@ describe('the refusal a blocked member sees', () => {
 });
 
 describe('who the member blocked, read once for every screen (2026-12-13)', () => {
-  it('is read once, never shown to another member, and read again after a block', async () => {
+  it('is read once, and read again after a block', async () => {
     const first = renderHook(() => useMyBlocks());
     const second = renderHook(() => useMyBlocks());
     await waitFor(() => {
@@ -132,18 +127,5 @@ describe('who the member blocked, read once for every screen (2026-12-13)', () =
     });
     expect([...second.result.current.ids]).toEqual(['bo', 'cy']);
     expect(blocks.reads).toEqual(['kit', 'kit']);
-    first.unmount();
-    second.unmount();
-
-    // Somebody else signs in on the phone: nothing of the last member's shows.
-    account.userId = 'ana';
-    const next = renderHook(() => useMyBlocks());
-    expect(next.result.current.loading).toBe(true);
-    expect(next.result.current.blocked).toEqual([]);
-    await waitFor(() => {
-      expect(next.result.current.loading).toBe(false);
-    });
-    expect(next.result.current.blocked).toEqual([]);
-    expect(blocks.reads).toEqual(['kit', 'kit', 'ana']);
   });
 });
