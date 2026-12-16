@@ -83,14 +83,9 @@ export default function ThreadPage() {
 
 function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   const account = useAccount();
-  const reads = useThreadReadReceipts(threadId);
-  const blocks = useMyBlocks();
-  const [blockedHere, setBlockedHere] = useState<ReadonlySet<string>>(new Set());
-  const memberIds = useMemo(() => (reads ? [...reads.keys()] : []), [reads]);
-  const blockedSomebodyHere = memberIds.some((id) => blocks.ids.has(id) || blockedHere.has(id));
-  // Private broadcasts reach every subscriber. Use the server's filtered
-  // path until block and roster checks have both finished successfully.
-  const peerSignals = !!reads && !blocks.loading && !blocks.error && !blockedSomebodyHere;
+  // Whether read marks may go phone to phone: set below, once the roster
+  // (which comes with the conversation's own read) and the blocks are known.
+  const peerReads = useRef(false);
   const {
     thread,
     messages,
@@ -104,17 +99,33 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     reveal,
     reload,
     catchUp,
+    returned,
     changed,
+    roster,
+    rereadThread,
+    notify,
+    reactions: knownReactions,
     send,
     edit,
     remove,
-  } = useThreadMessages(threadId, peerSignals);
+  } = useThreadMessages(threadId, peerReads);
+  // The messages' own read brought their reactions; only others are read here.
   const reactions = useReactions(
     'message',
     messages.filter((m) => !m.pending && !m.notice && m.removedAt === null).map((m) => m.id),
     account.userId,
-    { within: threadId },
+    { within: threadId, known: knownReactions },
   );
+  // The roster came with the thread; live read positions are applied over it.
+  const reads = useThreadReadReceipts(threadId, { roster, reread: rereadThread });
+  const blocks = useMyBlocks();
+  const [blockedHere, setBlockedHere] = useState<ReadonlySet<string>>(new Set());
+  const memberIds = useMemo(() => (reads ? [...reads.keys()] : []), [reads]);
+  const blockedSomebodyHere = memberIds.some((id) => blocks.ids.has(id) || blockedHere.has(id));
+  // Private broadcasts reach every subscriber. Use the server's filtered
+  // path until block and roster checks have both finished successfully.
+  const peerSignals = !!reads && !blocks.loading && !blocks.error && !blockedSomebodyHere;
+  peerReads.current = peerSignals;
   // Important messages (20261113140000): the gold ones, the banner, who acknowledged.
   const important = useThreadImportant(threadId, thread?.kind === 'group');
   const importantById = new Map(important.items.map((item) => [item.messageId, item]));
@@ -137,42 +148,24 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   );
   const shared = useSharedPosts(sharedMessageIds);
 
-  // A burst in a group needs one authorized read and one receipt. The
-  // channel carries only IDs. Keep URLs bounded even on very busy threads.
-  const changedRef = useRef(changed);
-  changedRef.current = changed;
-  const incoming = useMemo(() => {
-    const ids = new Set<string>();
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const clear = () => {
-      clearTimeout(timer);
-      timer = undefined;
-      ids.clear();
-    };
-    const flush = () => {
-      const [id, ...more] = ids;
-      clear();
-      if (id && document.visibilityState !== 'hidden')
-        changedRef.current(more.length ? [id, ...more] : { id });
-    };
-    const enqueue = (row: Record<string, unknown>) => {
-      if (typeof row.id !== 'string' || !threadId) {
-        changedRef.current(row);
-        return;
-      }
-      ids.add(row.id);
-      if (ids.size >= 50) flush();
-      else timer ??= setTimeout(flush, 75);
-    };
-    return { enqueue, clear };
-  }, [threadId]);
-  useLayoutEffect(() => incoming.clear, [incoming]);
+  // Live: a changed row is applied as it came (a removal arrives as an
+  // UPDATE). The first subscribe catches up on messages newer than the newest
+  // shown, unless the channel was already live as the screen opened; a return
+  // reads what changed while away, or the newest page again when something may
+  // have been missed (a block, which no timestamp shows); a reconnect reads
+  // the newest page again.
   useRealtimeRows({
     table: 'chat_messages',
     filter: threadId ? `thread_id=eq.${threadId}` : undefined,
     onChange: reload,
-    onFirstSubscribe: catchUp ?? reload,
-    onRow: incoming.enqueue,
+    onFirstSubscribe: ({ joinedLive }) => {
+      if (!joinedLive) (catchUp ?? reload)();
+    },
+    onReturn: ({ missed }) => {
+      if (missed) reload();
+      else returned();
+    },
+    onRow: changed,
     enabled: Boolean(threadId),
   });
 
@@ -675,6 +668,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
               threadId={thread.id}
               group={thread.kind === 'group'}
               className="flex-none"
+              known={notify}
             />
           </div>
         </div>

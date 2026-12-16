@@ -39,10 +39,21 @@ export interface LiveRowListener {
   table: string;
   filter: string | undefined;
   row: (record: LiveRow | undefined, event: LiveEvent) => void;
-  /** Called on channel subscribe (first time and reconnects). */
-  subscribed: (reopenedFromHidden: boolean) => void;
+  /**
+   * Called on channel subscribe (first time and reconnects). `joinedLive`: the
+   * channel was already live when this listener was added, so nothing done
+   * after that moment can be missed.
+   */
+  subscribed: (reopenedFromHidden: boolean, joinedLive?: boolean) => void;
   /** Called on `{"k":"blocks"}` so active screens immediately refetch through RLS. */
   blocksChanged: () => void;
+  /**
+   * While the page was hidden, something came or may have come that a
+   * catch-up by timestamps cannot see: a `{"k":"blocks"}` frame, or the
+   * channel closed (BROADCAST_HIDDEN_CLOSE_MS), so frames went unheard. The
+   * return should read the screen again rather than only what changed.
+   */
+  missedWhileHidden?: () => void;
 }
 
 export type LiveTypingListener = (said: TypingSaid, memberId: string) => void;
@@ -150,8 +161,9 @@ function handleBlocks(): void {
   } finally {
     keepingChannelAcrossForget = false;
   }
-  if (!pageHidden()) {
-    for (const listener of [...rowListeners]) listener.blocksChanged();
+  for (const listener of [...rowListeners]) {
+    if (pageHidden()) listener.missedWhileHidden?.();
+    else listener.blocksChanged();
   }
 }
 
@@ -163,6 +175,7 @@ function onVisibilityChange(): void {
       hiddenTimer = null;
       if (!pageHidden()) return;
       tearDownChannel();
+      for (const listener of [...rowListeners]) listener.missedWhileHidden?.();
     }, BROADCAST_HIDDEN_CLOSE_MS);
   } else {
     clearHiddenTimer();
@@ -332,7 +345,7 @@ function maybeCleanup(): void {
 export function watchLiveRows(listener: LiveRowListener): () => void {
   rowListeners.add(listener);
   bindVisibility();
-  if (bus?.live) listener.subscribed(false);
+  if (bus?.live) listener.subscribed(false, true);
   else void ensureConnected(false);
 
   return () => {

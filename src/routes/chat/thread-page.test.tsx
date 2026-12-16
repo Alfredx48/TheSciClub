@@ -31,7 +31,7 @@ const db = vi.hoisted(() => ({
   blockLoading: false,
   blockError: null as string | null,
   typingRoute: vi.fn(),
-  receiptRoute: vi.fn(),
+  receiptRoute: vi.fn<(peer: { current: boolean }) => void>(),
   thread: null as ChatThread | null,
   messages: [] as ChatMessage[],
   loading: false,
@@ -139,7 +139,7 @@ vi.mock('@/lib/chat/typing', () => ({
 
 vi.mock('@/lib/chat/threads', async (importOriginal) => ({
   ...(await importOriginal<typeof Threads>()),
-  useThreadMessages: (_thread: string, peer: boolean) => {
+  useThreadMessages: (_thread: string, peer: { current: boolean }) => {
     db.receiptRoute(peer);
     return {
       thread: db.thread,
@@ -319,7 +319,8 @@ describe('a conversation', () => {
       if (state === 'blocked') blocks.ids = new Set(['jan']);
       renderThread();
       expect(db.typingRoute).toHaveBeenLastCalledWith(state !== 'clear');
-      expect(db.receiptRoute).toHaveBeenLastCalledWith(state === 'clear');
+      // Set as the screen renders, once the roster and blocks are known.
+      expect(db.receiptRoute.mock.lastCall?.[0].current).toBe(state === 'clear');
     },
   );
   it('is headed by the other member, their level, and a way to their profile', () => {

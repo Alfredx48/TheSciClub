@@ -102,12 +102,13 @@ function useConversation() {
     'message',
     messages.messages.map((m) => m.id),
     'me',
-    { within: 'thread' },
+    { within: 'thread', known: messages.reactions },
   );
   useRealtimeRows({
     table: 'chat_messages',
     filter: 'thread_id=eq.thread',
     onChange: messages.reload,
+    onReturn: messages.returned,
     onRow: messages.changed,
   });
   return messages;
@@ -171,6 +172,7 @@ beforeEach(() => {
     chat_message_reactions: [],
     chat_post_reactions: [],
     chat_post_likes: [],
+    chat_threads: [{ id: 'thread', kind: 'direct', chat_thread_members: [] }],
   };
 });
 afterEach(() => {
@@ -187,7 +189,7 @@ describe('back to a hidden conversation', () => {
     });
     expect(result.current.messages).toHaveLength(26);
     expect(tally()).toEqual({
-      chat_thread_details: 1,
+      chat_threads: 1,
       chat_messages: 1,
       chat_viewing: 1,
       chat_message_reactions: 1,
@@ -204,8 +206,8 @@ describe('back to a hidden conversation', () => {
     await wait(10_000);
     await hiddenWhile(() => undefined);
     expect(tally()).toEqual({
+      chat_threads: 1,
       chat_viewing: 1,
-      chat_thread_details: 1,
       chat_messages: 1,
       chat_message_reactions: 1,
       my_badge_counts: 1,

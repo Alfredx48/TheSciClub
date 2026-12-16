@@ -108,13 +108,28 @@ export function useThreadImportant(
   }, [reload]);
   const live = Boolean(threadId) && isGroup;
   const filter = threadId ? `thread_id=eq.${threadId}` : undefined;
+  // Read just above as the screen opened: joining a channel already live
+  // missed nothing, so the first subscribe does not read them a second time.
+  const caughtUp = useCallback(
+    ({ joinedLive }: { joinedLive: boolean }) => {
+      if (!joinedLive) reloadSoon();
+    },
+    [reloadSoon],
+  );
   useRealtimeRows({
     table: 'chat_important_messages',
     filter,
     onChange: reloadSoon,
+    onFirstSubscribe: caughtUp,
     enabled: live,
   });
-  useRealtimeRows({ table: 'chat_important_acks', filter, onChange: reloadSoon, enabled: live });
+  useRealtimeRows({
+    table: 'chat_important_acks',
+    filter,
+    onChange: reloadSoon,
+    onFirstSubscribe: caughtUp,
+    enabled: live,
+  });
 
   // Register both listeners before the initial snapshot. An already connected
   // member channel calls back synchronously, so this read covers that signal.

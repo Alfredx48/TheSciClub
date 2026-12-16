@@ -1,6 +1,6 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { resetLiveBroadcastForTest } from '@/lib/chat/live-broadcast';
+import { BROADCAST_HIDDEN_CLOSE_MS, resetLiveBroadcastForTest } from '@/lib/chat/live-broadcast';
 import { HIDDEN_CLOSE_MS, useRealtimeRows } from '@/lib/chat/realtime';
 import { resetPageReturnForTest } from '@/lib/page-return';
 
@@ -401,6 +401,52 @@ describe('per-member Broadcast mode (default when VITE_LIVE_UPDATES is unset)', 
 
     control?.fire({ payload: { k: 'paused' } });
     expect(bus.removed).toContain(`member:${bus.userId}`);
+  });
+
+  it('tells the return that a block came, or the channel closed, while hidden', async () => {
+    const back = vi.fn();
+    renderHook(() => {
+      useRealtimeRows({
+        table: 'chat_messages',
+        filter: 'thread_id=eq.t1',
+        onChange: () => undefined,
+        onReturn: back,
+      });
+    });
+    await flush();
+    only().status('SUBSCRIBED');
+    const visibility = vi.spyOn(document, 'visibilityState', 'get');
+    vi.useFakeTimers();
+    const away = (forMs: number, meanwhile: () => void = () => undefined) => {
+      visibility.mockReturnValue('hidden');
+      document.dispatchEvent(new Event('visibilitychange'));
+      meanwhile();
+      vi.advanceTimersByTime(forMs);
+      visibility.mockReturnValue('visible');
+      document.dispatchEvent(new Event('visibilitychange'));
+    };
+    try {
+      away(10_000);
+      expect(back).toHaveBeenLastCalledWith({ missed: false });
+
+      // Blocked from another device while the phone was locked.
+      away(10_000, () => {
+        only()
+          .handlers.find((h) => h.event === 'control')
+          ?.fire({ payload: { k: 'blocks' } });
+      });
+      expect(back).toHaveBeenLastCalledWith({ missed: true });
+      away(10_000);
+      expect(back).toHaveBeenLastCalledWith({ missed: false });
+
+      // Away long enough for the channel to close: its frames went unheard.
+      away(BROADCAST_HIDDEN_CLOSE_MS + 1000);
+      expect(back).toHaveBeenLastCalledWith({ missed: true });
+      expect(back).toHaveBeenCalledTimes(4);
+    } finally {
+      vi.useRealTimers();
+      visibility.mockRestore();
+    }
   });
 
   it('leaves the channel when Realtime refuses it as unauthorized', async () => {

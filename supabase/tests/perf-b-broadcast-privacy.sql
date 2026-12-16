@@ -1,5 +1,5 @@
 -- ============================================================================
--- Per-member Broadcast privacy & delivery probe (20261210010000)
+-- Per-member Broadcast privacy & delivery probe (20261210010000, 20261213000000)
 -- ============================================================================
 -- Verifies every Broadcast trigger, join policy, open-topic watcher RPC, and
 -- typing RPC on local throwaway Postgres (begin ... rollback):
@@ -11,11 +11,13 @@
 --      - Signed-out (`anon`) is refused all Broadcast RPCs and join checks.
 --      - No duplicate member:* policy or duplicate notifications /
 --        chat_thread_members broadcast triggers exist.
---   2. Active-member delivery & IDs-only payloads:
---      - `chat_messages`, `chat_message_reactions`, `chat_posts`,
---        `chat_post_reactions`, `notifications`, `chat_important_messages`,
---        `chat_important_acks`, `event_check_ins` emit ONLY IDs/kind/op/count
---        on `member:<recipient>` (no message/post body or detail text!).
+--   2. Active-member delivery & payloads:
+--      - `chat_messages` carries the message row and `chat_message_reactions`
+--        who reacted with what (20261213000000), to the recipients who may
+--        read them and nobody else (sections 5 and 8 check the blocks).
+--      - `chat_posts`, `chat_post_reactions`, `notifications`,
+--        `chat_important_messages`, `chat_important_acks`, `event_check_ins`
+--        emit ONLY IDs/kind/op/count (no post body or detail text!).
 --   3. Pause cut-off (zero delay):
 --      - Updating `members.status` -> `'suspended'` sends `{"k":"paused"}` to
 --        `member:<uid>` and clears their `private.chat_topic_watchers` rows.
@@ -40,7 +42,8 @@
 --        receives 0 frames.
 --      - Closed room topics never send to non-admins even if they call
 --        `chat_watch_topic`.
---   6. Live read receipts size cap:
+--   6. Live read receipts size cap, and the time read in the frame
+--      (20261213000000: before it the screen re-read the roster each time):
 --      - `chat_thread_members` UPDATE fans out to other members in a direct
 --        chat and in a group of <= 10 members, and does NOT fan out to other
 --        members in a group of 11 members (only the reader's own channel).
@@ -54,8 +57,8 @@
 --        compatible top-level op/id/kind/count/thread_id keys.
 --   8. Set-based big-group broadcast & > 25 typing cap:
 --      - 26-member group `chat_messages` INSERT delivers private broadcast
---        frames with IDs-only payloads to active unblocked members (including
---        admin exception), and 0 frames to paused or blocked members.
+--        frames with the message's words to active unblocked members
+--        (including admin exception), and 0 frames to paused or blocked members.
 --      - `chat_send_typing` sends 0 frames in a 26-member group and resumes
 --        sending at 25 members (still excluding paused and blocked members).
 --   9. Undo (`supabase/undo/20261210010000.sql`) cleanly restores staging's
@@ -262,7 +265,7 @@ begin
 end;
 $$;
 
--- ----------------------------------------- 2. Active delivery + IDs-only payload
+-- ----------------------------------------- 2. Active delivery + payload
 select pg_temp.mark_baseline();
 
 insert into public.chat_messages (id, thread_id, author_id, body) values
@@ -278,11 +281,10 @@ begin
    limit 1;
   perform pg_temp.check_true(p is not null, 'active group member receives chat_messages frame');
   perform pg_temp.check_true(
-    not exists (
-      select 1 from pg_temp.new_frames('22222222-4150-0000-0000-000000000002'::uuid)
-       where payload::text like '%SECRET_BODY_4150%'
-    ),
-    'chat_messages payload carries ids only, no body'
+    p -> 'record' ->> 'body' = 'SECRET_BODY_4150'
+      and p -> 'record' ->> 'author_id' = 'aaaaaaaa-4150-0000-0000-00000000000a'
+      and p -> 'record' ? 'created_at' and p -> 'record' ? 'removed_at',
+    'chat_messages frame carries the message row (20261213000000)'
   );
   perform pg_temp.check_true(
     not exists (select 1 from pg_temp.new_frames('33333333-4150-0000-0000-000000000003'::uuid)),
@@ -488,6 +490,24 @@ begin
   );
   perform pg_temp.check_true(
     exists (
+      select 1 from pg_temp.new_frames('aaaaaaaa-4150-0000-0000-00000000000a'::uuid)
+       where payload ->> 'table' = 'chat_message_reactions'
+         and payload -> 'record' ->> 'member_id' = 'bbbbbbbb-4150-0000-0000-00000000000b'
+         and payload -> 'record' ->> 'emoji' = '😂'
+    ),
+    'unblocked Ana receives who reacted and with what (20261213000000)'
+  );
+  perform pg_temp.check_true(
+    not exists (
+      select 1 from realtime.messages m
+       where not exists (select 1 from pg_temp.seen_ids s where s.id = m.id)
+         and m.topic = 'member:22222222-4150-0000-0000-000000000002'
+         and m.payload::text like '%Bo in shared group%'
+    ),
+    'blocker Kit is never sent the words of Bo''s message'
+  );
+  perform pg_temp.check_true(
+    exists (
       select 1 from pg_temp.new_frames('99999999-4150-0000-0000-000000000009'::uuid)
        where payload ->> 'table' = 'chat_messages'
          and payload -> 'record' ->> 'id' = '41501000-0000-0000-0000-000000000003'
@@ -544,8 +564,12 @@ begin
          and payload ->> 'op' = 'UPDATE'
          and payload ->> 'table' = 'chat_thread_members'
          and payload -> 'record' ->> 'thread_id' = '41500000-0000-0000-0000-000000000001'
+         and (payload -> 'record' ->> 'last_read_at')::timestamptz = (
+           select tm.last_read_at from public.chat_thread_members tm
+            where tm.thread_id = '41500000-0000-0000-0000-000000000001'
+              and tm.member_id = 'aaaaaaaa-4150-0000-0000-00000000000a')
     ),
-    'direct chat read receipt fans out to other member'
+    'direct chat read receipt fans out to other member, with the time read (20261213000000)'
   );
   perform pg_temp.check_true(
     exists (
@@ -771,12 +795,17 @@ begin
     'set-based 26-member group message sends to all 24 active unblocked members with valid row ids'
   );
   perform pg_temp.check_true(
-    not exists (
+    (select count(*) from realtime.messages m
+      where not exists (select 1 from pg_temp.seen_ids s where s.id = m.id)
+        and m.payload -> 'record' ->> 'body' = 'Big group secret body 26') = 24
+    and not exists (
       select 1 from realtime.messages m
        where not exists (select 1 from pg_temp.seen_ids s where s.id = m.id)
          and m.payload::text like '%Big group secret body 26%'
+         and m.topic in ('member:22222222-4150-0000-0000-000000000002',
+                         'member:11111111-4150-0000-0000-000000000001')
     ),
-    'set-based big-group message payloads stay IDs-only (no body text)'
+    'big-group message words go to the 24 who may read them, never to blocker Kit or paused Su'
   );
   perform pg_temp.check_true(
     not exists (select 1 from pg_temp.new_frames('22222222-4150-0000-0000-000000000002'::uuid)),

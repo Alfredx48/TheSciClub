@@ -1,7 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useRealtimeRows } from '@/lib/chat/realtime';
-import { useThreadMessages } from '@/lib/chat/threads';
+import { FIRST_PAGE, useThreadMessages } from '@/lib/chat/threads';
 import { resetTopicReadMarks } from '@/lib/chat/topic-read-mark';
 import { useTopicPosts } from '@/lib/chat/topics';
 import { pagedDatabase } from '@/test/paged-database';
@@ -58,7 +58,12 @@ beforeEach(() => {
     author_id: 'other',
     attachments: [],
   }));
-  state.tables = { chat_messages: rows, chat_posts: rows, chat_topic_reads: [] };
+  state.tables = {
+    chat_messages: rows,
+    chat_posts: rows,
+    chat_topic_reads: [],
+    chat_threads: [{ id: 'thread', kind: 'direct', chat_thread_members: [] }],
+  };
   state.topic = { id: 'topic', room_id: 'room' };
 });
 
@@ -121,9 +126,9 @@ describe('long conversations and topics', () => {
       expect(result.current.loading).toBe(false);
     });
     expect(result.current.error).toBeNull();
-    expect(result.current.messages).toHaveLength(100);
+    expect(result.current.messages).toHaveLength(FIRST_PAGE);
     expect(result.current.hasEarlier).toBe(true);
-    expect(result.current.messages[0]?.body).toBe('Message 905');
+    expect(result.current.messages[0]?.body).toBe(`Message ${1005 - FIRST_PAGE}`);
     expect(result.current.messages.at(-1)?.body).toBe('Message 1004');
     await waitFor(() => {
       expect(state.sent).toHaveBeenCalledWith('chat_viewing', {

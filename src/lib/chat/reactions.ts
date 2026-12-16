@@ -98,10 +98,17 @@ export function useReactions(
     live = true,
     within,
     initial,
+    known,
   }: {
     live?: boolean;
     within?: string | undefined;
     initial?: ReadonlyMap<string, InitialPostReactions> | undefined;
+    /**
+     * Rows the screen's own read already brought (a conversation's messages
+     * embed theirs): taken as read, so only targets without them are read
+     * here. A new map (the screen read again) is applied over what is held.
+     */
+    known?: ReadonlyMap<string, readonly ReactionRow[]> | undefined;
   } = {},
 ): ReactionsState {
   const key = [...new Set(ids)].sort().join(',');
@@ -141,6 +148,8 @@ export function useReactions(
   summariesNow.current = summaries;
   const seededInitial = useRef<ReadonlyMap<string, InitialPostReactions> | undefined>(undefined);
   const controllers = useRef(new Set<AbortController>());
+  // Which of `known`'s entries are in the store, by identity.
+  const appliedKnown = useRef(new Map<string, readonly ReactionRow[]>());
   // Back from hidden: everything is read again, once, with the screen's own
   // catch-up (its new messages or posts in the same read).
   const catchUp = useRef(false);
@@ -215,6 +224,7 @@ export function useReactions(
       controllers.current.clear();
       asked.current = { scope, ids: new Set() };
       written.current = new Map();
+      appliedKnown.current = new Map();
       seededInitial.current = undefined;
       setStore({ scope, byTarget: new Map() });
       setSummaries({ scope, byTarget: new Map() });
@@ -236,8 +246,35 @@ export function useReactions(
       });
       setSummaries({ scope, source: initial, byTarget: new Map(initial) });
     }
+    if (known && memberId) {
+      const fresh = new Map<string, readonly ReactionRow[]>();
+      for (const target of wanted) {
+        const rows = known.get(target);
+        if (!rows || appliedKnown.current.get(target) === rows) continue;
+        // A write of the reader's own is in flight: its own read follows it.
+        if (busy.current.has(`${scope}:${target}`)) continue;
+        fresh.set(target, rows);
+      }
+      if (fresh.size > 0) {
+        for (const [target, rows] of fresh) {
+          asked.current.ids.add(target);
+          appliedKnown.current.set(target, rows);
+        }
+        setStore((old) => {
+          if (old.scope !== scope) return old;
+          const next = new Map(old.byTarget);
+          for (const [target, rows] of fresh) {
+            next.set(
+              target,
+              rows.map((r) => ({ target_id: target, member_id: r.member_id, emoji: r.emoji })),
+            );
+          }
+          return { scope, byTarget: next };
+        });
+      }
+    }
     void read(wanted.filter((t) => !asked.current.ids.has(t) && !initial?.has(t)));
-  }, [scope, wanted, read, initial]);
+  }, [scope, wanted, read, initial, known, memberId]);
 
   const loadTarget = useCallback(
     (target: string) => {

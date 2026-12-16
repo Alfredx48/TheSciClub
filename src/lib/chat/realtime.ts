@@ -15,8 +15,10 @@ import { getSupabase } from '@/lib/supabase';
  * Realtime reads tables and applies their select policy (not views, see 20260918120000); the
  * filter only narrows what RLS already allows.
  *
- * The event is a signal to refetch, not a payload to splice in: counts, unread state and faces
- * are computed in SQL and cannot be rebuilt from one row.
+ * Most events are a signal to refetch: counts, unread state and faces are computed in SQL and
+ * cannot be rebuilt from one row. An open conversation's messages, reactions and read marks
+ * are the exception: their frames carry the row (20261213000000), already limited to those who
+ * may read it, and the screen applies it as it came (`onRow`).
  *
  * **Must not be dropped:** every (re)subscribe and every focus refetches. Realtime does not
  * replay what it missed while the socket was down (sleep, tunnel, wifi handover), so a screen
@@ -43,17 +45,23 @@ export interface RealtimeRowsOptions {
   onRow?: (row: Record<string, unknown>, event: 'INSERT' | 'UPDATE') => void;
   /**
    * Given, a return calls this instead of `onChange`: for a read that goes
-   * with the screen's own catch-up rather than beside it.
+   * with the screen's own catch-up rather than beside it. `missed` (per-member
+   * Broadcast only): while hidden a block frame came, or the channel closed
+   * and frames went unheard, so a read of only what changed may not do.
    */
-  onReturn?: () => void;
+  onReturn?: (how: { missed: boolean }) => void;
   /**
    * Given, the first subscribe calls this instead of `onChange` (2026-11-23).
    * The screen's own first read was a moment ago, so the catch-up only has to
    * cover that moment: a cheaper read, such as the posts alone, which re-reads
    * the rest only if something did arrive. Reconnections still call
    * `onChange`: those cover a gap of any length.
+   *
+   * `joinedLive` (per-member Broadcast only): the member's channel was already
+   * live when this screen started listening, so a read the screen started at
+   * the same time missed nothing, and the catch-up can be skipped.
    */
-  onFirstSubscribe?: () => void;
+  onFirstSubscribe?: (info: { joinedLive: boolean }) => void;
   /**
    * Given, deletes are heard too, with the old row's key only. Realtime cannot
    * filter a delete, so this hears every one on the table and must check it.
@@ -118,9 +126,9 @@ export function useRealtimeRows({
     const fire = () => {
       if (!pageHidden()) latest.current();
     };
-    const fireReturn = () => {
+    const fireReturn = (missed = false) => {
       if (pageHidden()) return;
-      if (latestReturn.current) latestReturn.current();
+      if (latestReturn.current) latestReturn.current({ missed });
       else latest.current();
     };
 
@@ -132,6 +140,8 @@ export function useRealtimeRows({
         return onPageReturn(fireReturn);
       }
       let hadFirstSubscribe = false;
+      // A block, or a closed channel, while hidden: said to `onReturn`.
+      let missed = false;
       const stopWatch = watchLiveRows({
         table,
         filter,
@@ -144,19 +154,24 @@ export function useRealtimeRows({
           if (latestRow.current && record) latestRow.current(record, event);
           else latest.current();
         },
-        subscribed: (reopenedFromHidden) => {
+        subscribed: (reopenedFromHidden, joinedLive = false) => {
           const first = !hadFirstSubscribe;
           hadFirstSubscribe = true;
           if (reopenedFromHidden && !first) return;
           if (first && latestFirst.current) {
-            if (!pageHidden()) latestFirst.current();
+            if (!pageHidden()) latestFirst.current({ joinedLive });
           } else fire();
         },
         blocksChanged: fire,
+        missedWhileHidden: () => {
+          missed = true;
+        },
       });
       const stopReturn = onPageReturn(() => {
         reconnectBroadcastOnReturn();
-        fireReturn();
+        if (pageHidden()) return;
+        fireReturn(missed);
+        missed = false;
       });
       return () => {
         stopReturn();
@@ -226,7 +241,7 @@ export function useRealtimeRows({
           return;
         }
         if (first && latestFirst.current) {
-          if (!pageHidden()) latestFirst.current();
+          if (!pageHidden()) latestFirst.current({ joinedLive: false });
         } else fire();
       });
     };

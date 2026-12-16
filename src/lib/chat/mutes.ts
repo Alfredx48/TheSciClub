@@ -181,12 +181,23 @@ export async function setThreadNotify(
   return { ok: true };
 }
 
-export function useThreadNotify(threadId: string, userId: string | null) {
-  const [notify, setState] = useState<ThreadNotify | null>(null);
+export function useThreadNotify(
+  threadId: string,
+  userId: string | null,
+  /** Already read with the conversation (src/lib/chat/threads.ts): not read again. */
+  known?: ThreadNotify | null,
+) {
+  const [notify, setState] = useState<ThreadNotify | null>(() =>
+    known != null && mutesOffered() ? known : null,
+  );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    if (known !== undefined) {
+      if (known !== null && mutesOffered()) setState(known);
+      return;
+    }
     if (!userId || !mutesOffered()) return;
     let live = true;
     readThreadNotify(threadId, userId)
@@ -199,7 +210,7 @@ export function useThreadNotify(threadId: string, userId: string | null) {
     return () => {
       live = false;
     };
-  }, [threadId, userId]);
+  }, [threadId, userId, known]);
 
   const choose = useCallback(
     (next: ThreadNotify) => {

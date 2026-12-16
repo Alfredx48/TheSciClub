@@ -59,6 +59,16 @@ const TOPIC_PATH =
   process.env.RELEASE_SPEED_TOPIC ??
   '/chat/rooms/general/topics/8f00c016-783d-4e43-a0c0-25c0aa3a2132';
 
+/**
+ * A big group conversation on the test project: 30 made-up robots and 2,000
+ * messages with replies and reactions, the size of live's biggest group, with
+ * the robot member above added to it. Opening a group once took 13 requests
+ * and read every conversation to draw one header, so a release that brings
+ * those back is flagged here.
+ */
+const GROUP_PATH =
+  process.env.RELEASE_SPEED_GROUP ?? '/chat/t/0bb10000-0000-4000-8000-000000000001';
+
 const ROOT = resolve(process.cwd());
 const WORK = resolve(process.env.RELEASE_SPEED_DIR ?? join(ROOT, 'release-speed'));
 const SUPABASE_URL = need('VITE_SUPABASE_URL');
@@ -363,6 +373,15 @@ try {
           try {
             record(b, 'Opening a topic', await opening(phone, origin, { path: TOPIC_PATH }));
             record(b, 'First tap on Reply', await firstReply(phone));
+          } finally {
+            await phone.context.close();
+          }
+        }
+        // The big group conversation, in a fresh phone.
+        {
+          const phone = await slowPhone(browser, signedIn);
+          try {
+            record(b, 'Opening a big group', await opening(phone, origin, { path: GROUP_PATH }));
           } finally {
             await phone.context.close();
           }

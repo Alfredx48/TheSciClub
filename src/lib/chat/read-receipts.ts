@@ -16,8 +16,8 @@ function instant(value: string): bigint | null {
   return BigInt(milliseconds) * 1000n + BigInt(fraction.padEnd(6, '0').slice(3, 6));
 }
 
-/** True when `a` is a later time than `b`. */
-function later(a: string, b: string): boolean {
+/** True when `a` is a later time than `b`, to the microsecond. */
+export function later(a: string, b: string): boolean {
   const x = instant(a);
   const y = instant(b);
   return x !== null && (y === null || x > y);
@@ -45,17 +45,51 @@ export function readReceipt(
   return kind === 'direct' ? 'Read' : `Read by ${readers} of ${recipients}`;
 }
 
-/** Receipt refreshes never reload messages or mark this member's thread read.
- * Keeping the two separate prevents a receipt update from producing another one.
- * RLS already limits roster reads and realtime events to this conversation's members.
+/** Where each member has read to, from a roster read elsewhere. */
+export interface ReadPositions {
+  /** member → last_read_at, or null until the roster is read (or it failed). */
+  roster: ReadonlyMap<string, string> | null;
+  /** Read the roster again: a live change came without its time. */
+  reread: () => void;
+}
+
+/**
+ * Who has read how far. Receipt refreshes never reload messages or mark this
+ * member's thread read, so a receipt update cannot produce another one. RLS
+ * already limits roster reads and realtime events to this conversation's
+ * members.
+ *
+ * Given `from` (the conversation's own read, src/lib/chat/threads.ts), the
+ * roster is not read here at all: it came with the conversation, and live
+ * changes are applied over it. Without it, it is read here.
  */
-export function useThreadReadReceipts(threadId: string | undefined) {
+export function useThreadReadReceipts(threadId: string | undefined, from?: ReadPositions) {
+  const seeded = from !== undefined;
+  const roster = from?.roster;
+  const reread = from?.reread;
   const [reads, setReads] = useState<Map<string, string> | null>(null);
   const scheduled = useRef<ReturnType<typeof setTimeout> | null>(null);
   const inFlight = useRef<AbortController | null>(null);
+
+  // A newer position heard live while a read was out is kept.
+  const adopt = useCallback((rows: Iterable<readonly [string, string]>) => {
+    setReads((old) => {
+      const next = new Map<string, string>();
+      for (const [member, at] of rows) {
+        const heard = old?.get(member);
+        next.set(member, heard && later(heard, at) ? heard : at);
+      }
+      return next;
+    });
+  }, []);
+
   const reload = useCallback(async () => {
     if (scheduled.current) clearTimeout(scheduled.current);
     scheduled.current = null;
+    if (seeded) {
+      reread?.();
+      return;
+    }
     inFlight.current?.abort();
     const controller = new AbortController();
     inFlight.current = controller;
@@ -64,13 +98,13 @@ export function useThreadReadReceipts(threadId: string | undefined) {
       return;
     }
     try {
-      const result = await readPages<{ member_id: string; last_read_at: string }>((from, to) =>
+      const result = await readPages<{ member_id: string; last_read_at: string }>((first, last) =>
         getSupabase()
           .from('chat_thread_members')
           .select('member_id, last_read_at')
           .eq('thread_id', threadId)
           .order('member_id')
-          .range(from, to)
+          .range(first, last)
           .abortSignal(controller.signal),
       );
       if (controller.signal.aborted) return;
@@ -78,32 +112,30 @@ export function useThreadReadReceipts(threadId: string | undefined) {
         setReads(null);
         return;
       }
-      // A newer position heard live while this read was out is kept.
-      setReads((old) => {
-        const next = new Map<string, string>();
-        for (const row of result.data ?? []) {
-          const heard = old?.get(row.member_id);
-          next.set(
-            row.member_id,
-            heard && later(heard, row.last_read_at) ? heard : row.last_read_at,
-          );
-        }
-        return next;
-      });
+      adopt((result.data ?? []).map((row) => [row.member_id, row.last_read_at] as const));
     } catch {
       if (!controller.signal.aborted) setReads(null);
     }
-  }, [threadId]);
+  }, [threadId, seeded, reread, adopt]);
 
   useEffect(() => {
-    setReads(null);
-    void reload();
-    return () => {
+    const stop = () => {
       if (scheduled.current) clearTimeout(scheduled.current);
       scheduled.current = null;
       inFlight.current?.abort();
     };
-  }, [reload]);
+    if (seeded) return stop;
+    setReads(null);
+    void reload();
+    return stop;
+  }, [reload, seeded]);
+
+  // The conversation's roster, each time it is read.
+  useEffect(() => {
+    if (!seeded) return;
+    if (roster) adopt(roster);
+    else setReads(null);
+  }, [seeded, roster, adopt]);
 
   // Older broadcasts carry IDs only. Group those changes into
   // one RLS-scoped roster read. Full Postgres Changes rows still apply locally.
@@ -148,8 +180,13 @@ export function useThreadReadReceipts(threadId: string | undefined) {
     table: 'chat_thread_members',
     filter: threadId ? `thread_id=eq.${threadId}` : undefined,
     enabled: Boolean(threadId),
+    // Seeded, the conversation re-reads the roster on a reconnect or return.
     onChange: () => {
-      void reload();
+      if (!seeded) void reload();
+    },
+    // The roster was read a moment ago, with the conversation or just above.
+    onFirstSubscribe: ({ joinedLive }) => {
+      if (!seeded && !joinedLive) void reload();
     },
     onRow,
   });

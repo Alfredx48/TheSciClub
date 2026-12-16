@@ -4,11 +4,10 @@ import type * as Attachments from '@/lib/chat/attachments';
 import {
   beforeFilter,
   dropMessage,
+  FIRST_PAGE,
   type LoadedMessages,
-  MESSAGE_PAGE,
   mergeEarlier,
   mergeNewest,
-  resetThreadDetailsForTest,
   upsertMessage,
   useThreadMessages,
 } from '@/lib/chat/threads';
@@ -23,8 +22,6 @@ const db = vi.hoisted(() => ({
   requests: [] as string[],
   fail: false,
   threadFound: true,
-  /** A database from before chat_thread_details. */
-  detailsMissing: false,
   receiptFails: false,
   insert: vi.fn<() => Promise<unknown>>(),
   removeFiles: vi.fn(),
@@ -63,17 +60,39 @@ vi.mock('@/lib/supabase', () => ({
             ? all
             : null;
       const result = () =>
-        name === 'chat_thread_details' && db.detailsMissing
-          ? { data: null, error: { message: 'no function', code: 'PGRST202' } }
-          : db.fail || (db.receiptFails && name === 'chat_viewing')
-            ? { data: null, error: { message: 'timeout', code: '57014' } }
-            : { data, error: null };
+        db.fail || (db.receiptFails && name === 'chat_viewing')
+          ? { data: null, error: { message: 'timeout', code: '57014' } }
+          : { data, error: null };
       return {
         abortSignal: () => Promise.resolve(result()),
         then: (resolve: (value: unknown) => unknown) => Promise.resolve(resolve(result())),
       };
     },
-    from: () => {
+    from: (table: string) => {
+      // The thread and its roster, read beside the messages.
+      if (table === 'chat_threads') {
+        const thread = {
+          id: 't1',
+          kind: 'group',
+          name: 'Group',
+          chat_thread_members: ['me', 'jan', 'kim'].map((member_id) => ({
+            member_id,
+            last_read_at: at(0),
+          })),
+        };
+        const one = {
+          select: () => one,
+          eq: () => one,
+          abortSignal: () => one,
+          maybeSingle: () =>
+            Promise.resolve(
+              db.fail
+                ? { data: null, error: { message: 'timeout', code: '57014' } }
+                : { data: db.threadFound ? thread : null, error: null },
+            ),
+        };
+        return one;
+      }
       const tests: ((row: Row) => boolean)[] = [];
       const described: string[] = [];
       const order: { column: string; ascending: boolean }[] = [];
@@ -108,6 +127,21 @@ vi.mock('@/lib/supabase', () => ({
           return query;
         },
         or: (filter: string) => {
+          // sinceFilter: written, edited or removed after a time.
+          const since = /^created_at\.gt\."([^"]+)",edited_at\.gt\."\1",removed_at\.gt\."\1"$/.exec(
+            filter,
+          );
+          if (since) {
+            const after = since[1] ?? '';
+            described.push(`since=${after}`);
+            tests.push((row) =>
+              ['created_at', 'edited_at', 'removed_at'].some((c) => {
+                const value = row[c];
+                return typeof value === 'string' && value > after;
+              }),
+            );
+            return query;
+          }
           described.push('before');
           tests.push(before(filter));
           return query;
@@ -177,9 +211,7 @@ beforeEach(() => {
   db.requests = [];
   db.fail = false;
   db.threadFound = true;
-  db.detailsMissing = false;
   db.rpc = [];
-  resetThreadDetailsForTest();
 });
 
 describe('laying the newest page over what is loaded', () => {
@@ -319,19 +351,25 @@ describe('a long conversation', () => {
     expect(db.removeFiles).toHaveBeenCalledTimes(1);
   });
 
-  it('opens with one read of the newest page', async () => {
+  it('opens with one read of the newest page, and the thread without the list of conversations', async () => {
     const { result } = await opened();
     expect(db.requests).toEqual(['']);
-    expect(result.current.messages).toHaveLength(MESSAGE_PAGE);
+    expect(db.rpc).not.toContain('chat_my_threads');
+    expect(result.current.messages).toHaveLength(FIRST_PAGE);
     expect(result.current.messages.at(-1)?.id).toBe('m0249');
     expect(result.current.hasEarlier).toBe(true);
+    expect(result.current.thread?.memberCount).toBe(3);
+    expect(result.current.roster?.size).toBe(3);
   });
 
   it('shows earlier messages a page at a time, until there are none', async () => {
     const { result } = await opened();
     await act(() => result.current.loadEarlier());
-    expect(result.current.messages).toHaveLength(200);
-    expect(result.current.messages[0]?.id).toBe('m0050');
+    expect(result.current.messages).toHaveLength(140);
+    expect(result.current.messages[0]?.id).toBe('m0110');
+    expect(result.current.hasEarlier).toBe(true);
+    await act(() => result.current.loadEarlier());
+    expect(result.current.messages).toHaveLength(240);
     expect(result.current.hasEarlier).toBe(true);
     await act(() => result.current.loadEarlier());
     expect(result.current.messages).toHaveLength(250);
@@ -343,6 +381,8 @@ describe('a long conversation', () => {
   it('pages through messages that share one timestamp', async () => {
     db.rows = Array.from({ length: 150 }, (_, n) => row(n, { created_at: at(0) }));
     const { result } = await opened();
+    await act(() => result.current.loadEarlier());
+    expect(result.current.messages).toHaveLength(140);
     await act(() => result.current.loadEarlier());
     expect(result.current.messages).toHaveLength(150);
     expect(result.current.hasEarlier).toBe(false);
@@ -358,16 +398,48 @@ describe('a long conversation', () => {
     await waitFor(() => {
       expect(result.current.messages.at(-1)?.id).toBe('m0250');
     });
-    const target = db.rows.find((r) => r.id === 'm0200');
+    const target = db.rows.find((r) => r.id === 'm0220');
     if (target) target.body = 'Edited.';
     act(() => {
-      result.current.changed({ id: 'm0200' });
+      result.current.changed({ id: 'm0220' });
     });
     await waitFor(() => {
-      expect(result.current.messages.find((m) => m.id === 'm0200')?.body).toBe('Edited.');
+      expect(result.current.messages.find((m) => m.id === 'm0220')?.body).toBe('Edited.');
     });
-    expect(db.requests).toEqual(['id=m0250', 'id=m0200']);
-    expect(result.current.messages).toHaveLength(MESSAGE_PAGE + 1);
+    expect(db.requests).toEqual(['id=m0250', 'id=m0220']);
+    expect(result.current.messages).toHaveLength(FIRST_PAGE + 1);
+    // A frame that carries the row (20261213000000) is applied with no read.
+    act(() => {
+      result.current.changed(row(251));
+      result.current.changed(row(230, { body: 'Edited live.', edited_at: at(300) }));
+    });
+    expect(result.current.messages.at(-1)?.id).toBe('m0251');
+    expect(result.current.messages.find((m) => m.id === 'm0230')?.body).toBe('Edited live.');
+    expect(db.requests).toEqual(['id=m0250', 'id=m0220']);
+  });
+
+  it('coming back reads only what was written, edited or removed while away', async () => {
+    const { result } = await opened();
+    db.requests = [];
+    db.rpc = [];
+    const edited = db.rows.find((r) => r.id === 'm0230');
+    const removed = db.rows.find((r) => r.id === 'm0240');
+    if (!edited || !removed) throw new Error('missing rows');
+    Object.assign(edited, { body: 'Edited while away.', edited_at: at(400) });
+    Object.assign(removed, { body: '', removed_at: at(401) });
+    db.rows.push(row(250));
+    act(() => {
+      result.current.returned();
+    });
+    await waitFor(() => {
+      expect(result.current.messages.at(-1)?.id).toBe('m0250');
+    });
+    expect(result.current.messages.find((m) => m.id === 'm0230')?.body).toBe('Edited while away.');
+    expect(result.current.messages.find((m) => m.id === 'm0240')?.removedAt).toBe(at(401));
+    // One read, from the newest time on screen, not the newest page again.
+    expect(db.requests).toEqual([`since=${at(249)}`]);
+    expect(db.rpc).not.toContain('chat_my_threads');
+    expect(result.current.messages).toHaveLength(FIRST_PAGE + 1);
   });
 
   it('takes a message out when the reader can no longer read it', async () => {
@@ -408,7 +480,7 @@ describe('a long conversation', () => {
     });
     expect(result.current.error).toBeNull();
     expect(result.current.thread).not.toBeNull();
-    expect(result.current.messages).toHaveLength(MESSAGE_PAGE);
+    expect(result.current.messages).toHaveLength(FIRST_PAGE);
     db.fail = false;
     act(() => {
       result.current.reload();
@@ -430,25 +502,6 @@ describe('a long conversation', () => {
     await waitFor(() => {
       expect(marks()).toBe(2);
     });
-  });
-
-  it('reads its own row, and the whole list only where that function is missing', async () => {
-    const { result } = await opened();
-    expect(db.rpc.filter((n) => n !== 'chat_viewing')).toEqual(['chat_thread_details']);
-    expect(result.current.thread?.id).toBe('t1');
-    resetThreadDetailsForTest();
-    db.detailsMissing = true;
-    db.rpc = [];
-    const older = await opened();
-    expect(older.result.current.thread?.id).toBe('t1');
-    act(() => {
-      older.result.current.reload();
-    });
-    await waitFor(() => {
-      expect(db.rpc.filter((n) => n === 'chat_my_threads')).toHaveLength(2);
-    });
-    // Asked once; after PGRST202 it goes straight to the list.
-    expect(db.rpc.filter((n) => n === 'chat_thread_details')).toHaveLength(1);
   });
 
   it('re-reads once, later, when live fetches fail, not once per message', async () => {
