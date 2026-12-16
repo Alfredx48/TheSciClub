@@ -214,6 +214,7 @@ function change(commit, branch) {
             shots: entry.shots,
             ...(entry.ux ? { ux: true } : {}),
             ...(entry.uxSize ? { uxSize: entry.uxSize } : {}),
+            ...(entry.noPrompts && !entry.prompts.length ? { noPrompts: entry.noPrompts } : {}),
           },
         }
       : {}),

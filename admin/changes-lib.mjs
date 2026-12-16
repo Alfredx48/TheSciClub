@@ -269,6 +269,9 @@ export function parseEntry(text) {
     thread: parseThread(below),
     // Written after its change went out: the change's commit first line, whole.
     for: field('for') ?? null,
+    // Why it quotes no prompts, where none were typed (`prompts: none, an automated run`):
+    // without it, an entry with no "## Prompts" is held at commit and marked in the change log.
+    noPrompts: field('prompts') ?? null,
     // The database calls it replaces, where its code cannot show it (entryCalls).
     replaces: (field('replaces') ?? '')
       .split(/[\s,]+/)

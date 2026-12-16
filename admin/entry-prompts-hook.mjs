@@ -15,6 +15,10 @@
 // that belong and commits again; the same entry, unchanged, then goes through, so a prompt left
 // out on purpose (about something else, or only "Stage it") does not hold anything up.
 //
+// One kind is held every time (the owner, 2026-12-15, when two entries reached the change log with
+// no prompts at all): an entry with no "## Prompts" and no `prompts: none, <why>` in its header,
+// with or without a session record to compare. Committing it again unchanged no longer lets it by.
+//
 // Reads the hook's JSON on stdin; prints a decision on stdout. Anything unexpected lets the
 // command through: a check that cannot run must never stop work.
 import { execFileSync } from 'node:child_process';
@@ -60,9 +64,8 @@ const when = (at) => (at ? at.slice(0, 16).replace('T', ' ') : '');
  */
 export function entryReport(file, text, prompts) {
   const written = parseEntry(text)?.prompts ?? [];
-  if (written.length === 0) {
-    return `${file} has no "## Prompts". Every entry ends with the whole thread that led to it: run \`node admin/prompt-thread.mjs\` and quote it as admin/changes/README.md says.`;
-  }
+  // None at all is promptless()'s to say, every time.
+  if (written.length === 0) return null;
   const places = placesOf(written, prompts);
   const found = places.filter((at) => at >= 0);
   // Written in another session (a change carried over, or somebody else's entry touched up):
@@ -90,6 +93,16 @@ export function entryReport(file, text, prompts) {
     for (const { turn } of left) lines.push(`  ${when(turn.at)}  ${short(turn.text, 160)}`);
   }
   return lines.join('\n');
+}
+
+/**
+ * What to say about an entry that quotes no prompts and gives no reason (held every time), or
+ * null. An entry that cannot be read is left to the change log.
+ */
+export function promptless(file, text) {
+  const entry = parseEntry(text);
+  if (!entry || entry.prompts.length > 0 || entry.noPrompts) return null;
+  return `${file} has no "## Prompts". Every entry ends with the whole thread that led to it: run \`node admin/prompt-thread.mjs\` and quote it as admin/changes/README.md says. Where nobody typed any (an automated run), say so in its header instead, \`prompts: none, <why>\`. Until it has one or the other, this commit is held every time.`;
 }
 
 /** The entries a commit in `dir` would add or change: staged, or every tracked change with -a. */
@@ -126,17 +139,28 @@ function ledger(session) {
 export function decide(input) {
   const command = input?.tool_input?.command;
   if (typeof command !== 'string' || !isCommit(command)) return null;
-  const record = input.transcript_path;
-  if (!record || !existsSync(record)) return null;
   const dir = commitFolder(command, input.cwd ?? process.cwd());
   const entries = entriesCommitted(dir, command);
   if (entries.length === 0) return null;
-  const prompts = threadOf(linesOf(record)).filter((turn) => turn.by === 'person');
+  const record = input.transcript_path;
+  const prompts =
+    record && existsSync(record)
+      ? threadOf(linesOf(record)).filter((turn) => turn.by === 'person')
+      : null;
   const seen = ledger(input.session_id);
   const reports = [];
   const hashes = [];
+  let always = false;
   for (const { name, full } of entries) {
     const text = readFileSync(full, 'utf8');
+    const none = promptless(name, text);
+    if (none) {
+      reports.push(none);
+      always = true;
+      continue;
+    }
+    // Without the session's record there is nothing to compare its prompts with.
+    if (!prompts) continue;
     const hash = createHash('sha256').update(`${name}\n${text}`).digest('hex');
     if (seen.has(hash)) continue;
     const report = entryReport(name, text, prompts);
@@ -152,7 +176,9 @@ export function decide(input) {
     '',
     ...reports.flatMap((report) => [report, '']),
     'Add each prompt that belongs: the one that started the work, and every correction, question and answer along the way. Leave out only what was about something else or only released it ("Stage it"). Apply the README\'s rule to each (names, contact details, pasted text) before writing it down.',
-    'Then run the same commit again: this entry, as it is then, will not be held a second time.',
+    always
+      ? 'Then run the commit again. An entry with no prompts and no reason is held every time; any other, as it is then, will not be held a second time.'
+      : 'Then run the same commit again: this entry, as it is then, will not be held a second time.',
   ].join('\n');
 }
 

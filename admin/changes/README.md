@@ -39,6 +39,11 @@ Claude: found that the list only followed messages from other people, and asked 
 - `for`: only for an entry written after its change was pushed (`tests` is
   never rewritten): that change's commit first line, whole. Left out, the
   entry belongs to the commit it came in.
+- `prompts` (2026-12-15): only where nobody typed any prompts for the change
+  (a scheduled or automated run): `prompts: none, <why>`. The change log shows
+  the reason in their place. Without it, an entry with no `## Prompts` is
+  marked "No prompts" in the change log, and the commit hook holds its commit
+  every time, not once.
 - `ux` (2026-12-07): for a UX change, one where a screen looks or works
   differently for whoever uses it, how big that change is for them: `small`,
   `medium`, `large` or `huge`. Judge it by what the person meets, not by the

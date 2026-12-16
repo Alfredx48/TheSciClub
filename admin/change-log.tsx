@@ -81,6 +81,8 @@ export interface Change {
     ux?: boolean;
     /** How big a change that is for whoever uses the screen (`ux: large`). */
     uxSize?: UxSize;
+    /** Why its entry quotes no prompts (`prompts: none, an automated run`), where it says. */
+    noPrompts?: string;
   };
   /** What the person typed that led to it, in order. From its entry, or the past's list. */
   prompts?: string[];
@@ -1132,6 +1134,18 @@ const TYPES = { new: 'New', improved: 'Improved', fix: 'Fix' } as const;
 const ENTRIES_FROM = '2026-11-26T08:00:00.000Z';
 /** A UX change has screenshots of every screen it changed from here on: midnight Pacific. */
 const UX_SHOTS_FROM = '2026-12-07T08:00:00.000Z';
+/**
+ * A change whose entry quotes no prompts, and says no reason, from when entries were asked for
+ * (the owner, 2026-12-15: "I am not seeing the prompts Alfred is using to generate his changes").
+ */
+export function lacksPrompts(change: Change): boolean {
+  return Boolean(
+    change.entry &&
+      !change.entry.noPrompts &&
+      !(change.prompts && change.prompts.length > 0) &&
+      change.at >= ENTRIES_FROM,
+  );
+}
 const TAG = 'mr-1.5 rounded-full border border-line px-1.5 py-px font-semibold text-[0.6875rem]';
 
 /**
@@ -1685,6 +1699,15 @@ function ChangeBody({
       <ChangeLoad change={change} />
       {change.prompts && change.prompts.length > 0 ? (
         <Prompts prompts={change.prompts} thread={change.thread} by={change.by} />
+      ) : lacksPrompts(change) ? (
+        // Every entry ends with the prompts that led to it (CLAUDE.md, The change log).
+        <p className="mt-1.5 font-semibold text-[0.8125rem] text-destructive">
+          No prompts, and no reason given
+        </p>
+      ) : change.entry?.noPrompts ? (
+        <p className="mt-1.5 text-[0.8125rem] text-ink2">
+          No prompts: {change.entry.noPrompts.replace(/^none\s*[,:;.\u2014-]?\s*/i, '') || 'none'}
+        </p>
       ) : null}
       {comments ? <ChangeComments change={commented(change)} /> : null}
     </>
@@ -2009,6 +2032,7 @@ function OnTests({
   const ticked =
     ready instanceof Map ? changes.filter((change) => ready.has(change.key)).length : 0;
   const unwritten = changes.filter((c) => !c.entry && c.at >= ENTRIES_FROM).length;
+  const unprompted = changes.filter(lacksPrompts).length;
   const sized = changes.flatMap((change) => (change.size ? [change.size] : []));
   const uxChanges = changes.filter(isUx);
   const testsTotal = changes.reduce((sum, change) => sum + Math.max(0, change.tests ?? 0), 0);
@@ -2143,6 +2167,14 @@ function OnTests({
                 <>
                   <dt className="text-grey">No entry</dt>
                   <dd>{count(unwritten, 'change')} with no summary written yet</dd>
+                </>
+              ) : null}
+              {unprompted > 0 ? (
+                <>
+                  <dt className="text-grey">No prompts</dt>
+                  <dd className="text-destructive">
+                    {count(unprompted, 'entry', 'entries')} with no prompts and no reason given
+                  </dd>
                 </>
               ) : null}
             </dl>
