@@ -11,7 +11,7 @@
  */
 
 import * as cheerio from 'cheerio';
-import { checkAnswer } from './http.js';
+import { checkAnswer, readPage } from './http.js';
 import { zonedPartsToUtc } from './timezone.js';
 
 const PAGE_URL = 'https://naturetrack.org/naturetrack-freedom-trax/';
@@ -215,7 +215,7 @@ export class NatureTrackTraxScraper {
       signal: AbortSignal.timeout(30000),
     });
     checkAnswer(res, PAGE_URL);
-    return parseSchedule(await res.text());
+    return parseSchedule(await readPage(res, PAGE_URL));
   }
 }
 
