@@ -1,10 +1,10 @@
 -- ============================================================================
 -- Notifications by text, for members the club cannot email
 -- ============================================================================
--- 20261215100000 and 20261215110000: a member with no email the club can use who said yes to
+-- 20261215100000, 20261215110000 and 20261216100000: a member with no email the club can use who said yes to
 -- texts is due a text on the emails' rules; nobody who stopped texts, never
 -- said yes, or has an email the club can use; a STOP from Twilio stops them;
--- and the texts' short links.
+-- the texts' short links; and a text tells only the last three days.
 --
 -- The clock is tomorrow at 2 pm in California, so the probe does not depend
 -- on when it runs.
@@ -48,8 +48,14 @@ insert into public.notifications (member_id, kind, tag, actor_id, created_at)
     from unnest(array['12121510-0000-4000-8000-00000000000a', '12121510-0000-4000-8000-00000000000b',
                       '12121510-0000-4000-8000-00000000000c', '12121510-0000-4000-8000-00000000000d']::uuid[]) m;
 
--- Texts: Ann only (expect: Ann Probe | instant).
-select m.display_name, d.which from clock, private.notification_texts_due(clock.at14) d
+-- Ann also has a mention left unread from four days ago: too old to text
+-- (20261216100000), and an email would still tell it.
+insert into public.notifications (member_id, kind, tag, actor_id, created_at)
+  select '12121510-0000-4000-8000-00000000000a', 'mention', 'probe:old', '12121510-0000-4000-8000-00000000000e',
+         at14 - interval '4 days' from clock;
+
+-- Texts: Ann only, the recent mention alone (expect: Ann Probe | instant | 1).
+select m.display_name, d.which, cardinality(d.ids) as told from clock, private.notification_texts_due(clock.at14) d
   join public.members m on m.id = d.member_id where m.display_name like '% Probe' order by 1;
 
 -- Emails: Dee only; Ann, Bea and Cal have no email (expect: Dee Probe | instant).
