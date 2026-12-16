@@ -3,7 +3,8 @@
  * https://naturetrack.org/naturetrack-freedom-trax/.
  *
  * The schedule is an Elementor block: one <ul> per outing, three items each —
- * place, date ("October 24th", no year) and hours ("11-3", no am/pm). Only
+ * place, date ("October 24th", no year) and hours ("11-3", no am/pm). Since
+ * 2026-12 it is one card per outing instead (readCards). Only
  * this block is read, so NatureTrack's other programs never reach the club.
  * The place's map links are ignored: on 2026-10-20 two of three pointed at
  * the wrong beach.
@@ -83,6 +84,36 @@ function describe(registrationUrl) {
   };
 }
 
+const CARD_PLACE = /^(?:freedom\s+)?trax\s*(?:@|at)\s*/i;
+
+/**
+ * The schedule as cards, as the page has shown it since 2026-12: per outing a
+ * date tile ("Dec", "13"), the place as a heading ("Trax @ Bolsa Chica State
+ * Park"), then the date ("December 13, 2025") and the hours ("11am–2pm"). Read
+ * up to the next heading of the schedule's own level, as
+ * [place, date, hours] like the lists.
+ */
+function readCards($, heading) {
+  const all = $('h1, h2, h3, h4, h5, h6, p, li').toArray();
+  const level = Number(heading.get(0).name.slice(1));
+  const cards = [];
+  let card = null;
+  for (const el of all.slice(all.indexOf(heading.get(0)) + 1)) {
+    const text = $(el).text().replace(/\s+/g, ' ').trim();
+    const sub = /^h([1-6])$/i.exec(el.name);
+    if (sub && Number(sub[1]) <= level) break;
+    if (sub) {
+      card = [text.replace(CARD_PLACE, ''), null, null];
+      cards.push(card);
+      continue;
+    }
+    if (!card || !text) continue;
+    if (!card[1] && parseMonthDay(text)) card[1] = text;
+    else if (!card[2] && parseHours(text)) card[2] = text;
+  }
+  return cards;
+}
+
 /** Every outing in the schedule block. Throws if the block is gone, so a redesign turns the run red. */
 export function parseSchedule(html, now = new Date()) {
   const $ = cheerio.load(html);
@@ -116,6 +147,8 @@ export function parseSchedule(html, now = new Date()) {
     });
   }
 
+  if (lists.length === 0) lists.push(...readCards($, heading));
+
   const events = [];
   const seen = new Set();
   for (const [place, dateText, hoursText] of lists) {
@@ -127,7 +160,10 @@ export function parseSchedule(html, now = new Date()) {
       );
       continue;
     }
-    const year = nearestYear(monthDay, now);
+    // A year the page gives is taken as given: a card left up from last year
+    // must not become this year's outing.
+    const stated = /\b(20\d{2})\b/.exec(dateText);
+    const year = stated ? Number(stated[1]) : nearestYear(monthDay, now);
     const date = `${year}-${String(monthDay.month).padStart(2, '0')}-${String(monthDay.day).padStart(2, '0')}`;
     const at = (minutes) =>
       zonedPartsToUtc(

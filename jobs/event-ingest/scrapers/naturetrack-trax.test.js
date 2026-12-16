@@ -87,6 +87,24 @@ describe('parseSchedule', () => {
     );
   });
 
+  it('reads the cards the page shows since 2026-12, taking a year it gives as given', () => {
+    // The page's shape on 2026-12-15: lists gave way to cards, each with a
+    // heading, and the run read nothing at all.
+    const card = (place, date, hours) => `
+      <div class="elementor-element e-con"><p>${date.slice(0, 3)}</p><p>13</p></div>
+      <div class="elementor-element e-con"><h3>Trax @ ${place}</h3><p>${date}</p><p>${hours}</p></div>
+      <p><a href="#trax-monthly">Register →</a></p>`;
+    const cards = page(
+      card('Bolsa Chica State Park', 'December 13, 2025', '11am–2pm') +
+        card('Leadbetter Beach', 'January 9, 2027', '10am–1pm'),
+    );
+    const read = parseSchedule(cards, new Date('2026-12-15T19:00:00Z'));
+    expect(read.map((e) => [e.title, e.start_time, e.end_time])).toEqual([
+      ['Freedom Trax at Leadbetter Beach', '2027-01-09T18:00:00.000Z', '2027-01-09T21:00:00.000Z'],
+    ]);
+    expect(read[0].registration_url).toBe('https://naturetrack.org/borrow-a-freedom-trax/');
+  });
+
   it('returns nothing, without throwing, when the schedule is empty', () => {
     expect(parseSchedule(page(''), now)).toEqual([]);
   });
