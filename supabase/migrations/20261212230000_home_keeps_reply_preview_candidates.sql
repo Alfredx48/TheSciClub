@@ -215,8 +215,12 @@ revoke all on function private.home_reply_previews_of(uuid[]),
   private.home_reply_previews_rebuild(), private.home_reply_previews_drift()
   from public, anon, authenticated;
 
-lock table public.chat_posts, private.chat_topic_openings, private.chat_post_engagement
-  in share row exclusive mode;
+-- In a DO block because the Supabase CLI applies a file without BEGIN, where a
+-- bare LOCK TABLE is refused; the lock still lasts until the file commits.
+do $$ begin
+  lock table public.chat_posts, private.chat_topic_openings, private.chat_post_engagement
+    in share row exclusive mode;
+end $$;
 
 -- Names sort after chat_posts_home_opening_* and before keep_home_rank_*, so
 -- the opening is current when these run and the lock order stays one way.

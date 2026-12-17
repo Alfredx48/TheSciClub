@@ -79,8 +79,12 @@ $$;
 revoke all on function private.refresh_home_rank(uuid),private.keep_home_rank(),
   private.home_rank_at(private.home_ranks,timestamptz) from public,anon,authenticated;
 
-lock table public.chat_topics,private.chat_topic_openings,private.chat_post_engagement
-  in share row exclusive mode;
+-- In a DO block because the Supabase CLI applies a file without BEGIN, where a
+-- bare LOCK TABLE is refused; the lock still lasts until the file commits.
+do $$ begin
+  lock table public.chat_topics,private.chat_topic_openings,private.chat_post_engagement
+    in share row exclusive mode;
+end $$;
 create trigger keep_home_rank_topic after insert or update of last_post_at,author_id
   on public.chat_topics for each row execute function private.keep_home_rank();
 create trigger keep_home_rank_opening after insert or update or delete
