@@ -379,10 +379,10 @@ const SIGNING_IN: readonly Path[] = [
     steps: [
       {
         screen: 'Request an invite',
-        says: 'Name, a number or an email (either is enough), and how they heard about the club.',
+        says: 'Name, an email or a number (either is enough), and how they heard about the club.',
         buttons: ['Send request'],
         tests: true,
-        shots: [one('2026-12-08-request-invite-either-after.jpg')],
+        shots: [one('2026-12-16-request-invite-after.jpg')],
       },
       {
         screen: 'Request sent',

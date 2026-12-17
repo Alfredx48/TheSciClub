@@ -235,6 +235,31 @@ export function InviteRequestPanel({
           <p className="mt-1.5 text-[1rem] text-ink">{phone}</p>
         </>
       ) : null}
+      {/* The email above the number (the owner, 2026-12-16: "For requesting an
+          invite, can we put email up top?"), as on Welcome back. */}
+      <label htmlFor="request-email" className={LABEL}>
+        {phone || typedPhoneOk ? (
+          <>
+            Email <span className="font-normal text-grey">(optional)</span>
+          </>
+        ) : (
+          'Email'
+        )}
+      </label>
+      <input
+        id="request-email"
+        type="email"
+        inputMode="email"
+        autoComplete="email"
+        autoCapitalize="none"
+        placeholder="you@example.com"
+        maxLength={254}
+        value={email}
+        onChange={(e) => {
+          setEmail(e.target.value);
+        }}
+        className={FIELD}
+      />
       {askPhone && !phone ? (
         <>
           <label htmlFor="request-phone" className={LABEL}>
@@ -256,32 +281,10 @@ export function InviteRequestPanel({
           {/* Either is enough (the owner, 2026-12-08: "when requesting an invite with a
               phone number the email is not required same visa bersa"). */}
           <p className="mt-1.5 text-[0.78125rem] text-grey">
-            A number or an email is enough. Both is fine too.
+            An email or a number is enough. Both is fine too.
           </p>
         </>
       ) : null}
-      <label htmlFor="request-email" className={LABEL}>
-        {phone || typedPhoneOk ? (
-          <>
-            Email <span className="font-normal text-grey">(optional)</span>
-          </>
-        ) : (
-          'Email'
-        )}
-      </label>
-      <input
-        id="request-email"
-        type="email"
-        inputMode="email"
-        autoComplete="email"
-        autoCapitalize="none"
-        maxLength={254}
-        value={email}
-        onChange={(e) => {
-          setEmail(e.target.value);
-        }}
-        className={FIELD}
-      />
       <label htmlFor="request-note" className={LABEL}>
         How did you hear about the club?
       </label>
@@ -297,8 +300,9 @@ export function InviteRequestPanel({
         className={FIELD}
       />
       <p className="mt-2 text-[0.78125rem] text-grey leading-[1.45]">
-        The SCI Club sees your name, {phone || askPhone ? 'number, email' : 'email'} and answer,
-        only to decide whether to invite you.
+        The SCI Club sees your name,{' '}
+        {phone ? 'number, email' : askPhone ? 'email, number' : 'email'} and answer, only to decide
+        whether to invite you.
       </p>
       {error ? (
         <p role="alert" className="mt-3 text-[0.8125rem] text-destructive">
