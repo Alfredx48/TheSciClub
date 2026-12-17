@@ -86,6 +86,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   // Whether read marks may go phone to phone: set below, once the roster
   // (which comes with the conversation's own read) and the blocks are known.
   const peerReads = useRef(false);
+  const largeGroup = useRef(false);
   const {
     thread,
     messages,
@@ -108,7 +109,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     send,
     edit,
     remove,
-  } = useThreadMessages(threadId, peerReads);
+  } = useThreadMessages(threadId, peerReads, largeGroup);
   // The messages' own read brought their reactions; only others are read here.
   const reactions = useReactions(
     'message',
@@ -129,6 +130,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   // path until block and roster checks have both finished successfully.
   const peerSignals = !!reads && !blocks.loading && !blocks.error && !blockedSomebodyHere;
   peerReads.current = peerSignals;
+  largeGroup.current = memberIds.length >= 20;
   // Important messages (20261113140000): the gold ones, the banner, who acknowledged.
   const important = useThreadImportant(threadId, thread?.kind === 'group');
   const importantById = new Map(important.items.map((item) => [item.messageId, item]));
@@ -232,6 +234,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     thread?.kind === 'direct' && thread.otherMemberId === null ? undefined : threadId,
     account.userId,
     !peerSignals,
+    memberIds.length >= 20,
   );
   const typers = typing.typing.filter(
     (id) => memberIds.includes(id) && !blocks.ids.has(id) && !blockedHere.has(id),
@@ -831,7 +834,11 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
                       shared.cards.get(message.id) ??
                       (shared.answered.has(message.id) ? null : undefined)
                     }
-                    receipt={readReceipt(message, thread.kind, reads)}
+                    receipt={
+                      message.authorId === account.userId
+                        ? readReceipt(message, thread.kind, reads)
+                        : null
+                    }
                     quoteName={quoteOf(message)?.name ?? null}
                     quoteText={quoteOf(message)?.text ?? null}
                     flash={flashId === message.id}
