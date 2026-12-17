@@ -114,6 +114,11 @@ let visibilityBound = false;
 let openingFor: string | null = null;
 let keepingChannelAcrossForget = false;
 
+/** Block changes clear cached reads while keeping the same signed-in member. */
+export function keepingChatChannels(): boolean {
+  return keepingChannelAcrossForget;
+}
+
 function listenerCount(): number {
   let typingCount = 0;
   for (const set of typingListeners.values()) typingCount += set.size;

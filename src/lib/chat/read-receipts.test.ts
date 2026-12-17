@@ -177,6 +177,38 @@ describe('live receipt reads', () => {
     });
   });
 
+  it('combines large group marks without adding strangers or moving backwards', () => {
+    vi.useFakeTimers();
+    const roster = new Map<string, string>();
+    for (let i = 0; i < 50; i++) roster.set(String(i), '2026-10-08T10:00:00Z');
+    const reread = vi.fn();
+    const { result, unmount } = renderHook(() =>
+      useThreadReadReceipts('thread', { roster, reread }),
+    );
+    try {
+      const before = result.current;
+      act(() => {
+        db.heard?.('1', '2026-10-08T13:00:00Z');
+        db.heard?.('1', '2026-10-08T12:00:00Z');
+        db.heard?.('2', '2026-10-08T09:00:00Z');
+        db.heard?.('3', '2026-10-08T11:00:00Z');
+        db.heard?.('stranger', '2026-10-08T13:00:00Z');
+      });
+      expect(result.current).toBe(before);
+      act(() => {
+        vi.advanceTimersByTime(150);
+      });
+      expect(result.current?.get('1')).toBe('2026-10-08T13:00:00Z');
+      expect(result.current?.get('2')).toBe('2026-10-08T10:00:00Z');
+      expect(result.current?.get('3')).toBe('2026-10-08T11:00:00Z');
+      expect(result.current?.has('stranger')).toBe(false);
+      expect(reread).not.toHaveBeenCalled();
+    } finally {
+      unmount();
+      vi.useRealTimers();
+    }
+  });
+
   it('applies a read said phone to phone, only for the roster, never backwards', async () => {
     const { result } = renderHook(() => useThreadReadReceipts('thread'));
     await waitFor(() => {

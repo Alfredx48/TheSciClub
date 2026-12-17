@@ -10,6 +10,7 @@ import {
   sayRead,
   useTyping,
 } from '@/lib/chat/typing';
+import { forgetSharedReads } from '@/lib/shared-reads';
 
 /**
  * The timing, which is the part that goes wrong unseen: dots that never go
@@ -95,6 +96,19 @@ const only = () => {
 };
 
 describe('useTyping', () => {
+  it('skips quick sends but announces sustained typing in large groups', () => {
+    vi.stubEnv('VITE_LIVE_UPDATES', 'postgres_changes');
+    const { result } = renderHook(() => useTyping('large-typing', 'me', false, true));
+    const channel = only();
+    result.current.typed(true);
+    result.current.typed(false);
+    vi.advanceTimersByTime(250);
+    expect(channel.sent).toEqual([]);
+    result.current.typed(true);
+    vi.advanceTimersByTime(200);
+    expect(channel.sent).toEqual([{ event: 'typing', member: 'me' }]);
+  });
+
   it('joins privately, shows others until they stop or go quiet, and says typing sparingly in postgres_changes fallback', () => {
     vi.stubEnv('VITE_LIVE_UPDATES', 'postgres_changes');
     const { result } = renderHook(() => useTyping('thread-1', 'me'));
@@ -235,6 +249,40 @@ describe('useTyping', () => {
 });
 
 describe('sayRead', () => {
+  it('forgets queued marks and lingering channels at sign-out', () => {
+    const stop = hearReads('signed-out', () => undefined);
+    const channel = bus.channels.find((c) => c.topic === 'typing:signed-out');
+    sayRead('signed-out', 'me', '2026-12-16T10:00:00Z', true);
+    stop();
+    forgetSharedReads();
+    vi.advanceTimersByTime(1500);
+    expect(channel?.reads).toEqual([]);
+  });
+
+  it('cancels a queued receipt when peer broadcasts become unsafe', () => {
+    const { rerender } = renderHook(
+      (blocked: boolean) => useTyping('private-group', 'me', blocked, true),
+      { initialProps: false },
+    );
+    const channel = bus.channels.find((c) => c.topic === 'typing:private-group');
+    sayRead('private-group', 'me', '2026-12-16T10:00:00Z', true);
+    rerender(true);
+    vi.advanceTimersByTime(1500);
+    expect(channel?.reads).toEqual([]);
+  });
+
+  it('defers and combines large group marks even on the first message', () => {
+    const stop = hearReads('large', () => undefined);
+    const channel = bus.channels.find((c) => c.topic === 'typing:large');
+    sayRead('large', 'me', '2026-12-16T10:00:00Z', true);
+    sayRead('large', 'me', '2026-12-16T10:00:01Z', true);
+    vi.advanceTimersByTime(500);
+    expect(channel?.reads).toEqual([]);
+    stop();
+    vi.advanceTimersByTime(950);
+    expect(channel?.reads).toEqual(['2026-12-16T10:00:01Z']);
+  });
+
   it('says the first mark at once, then only the newest each READ_EVERY, never one twice', () => {
     const stop = hearReads('thread-reads', () => undefined);
     const channel = bus.channels.find((c) => c.topic === 'typing:thread-reads');

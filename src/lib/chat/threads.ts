@@ -850,10 +850,13 @@ export function useThreadMessages(
    * is made, so it can follow this hook's own read of the roster.
    */
   peerReads: { readonly current: boolean } = NO_PEER_READS,
+  largeGroup: { readonly current: boolean } = NO_PEER_READS,
 ): ThreadMessagesState {
   // Held in a ref of its own, so the callbacks below read it as it is now.
   const peerAllowed = useRef(peerReads);
   peerAllowed.current = peerReads;
+  const groupSizeFlag = useRef(largeGroup);
+  groupSizeFlag.current = largeGroup;
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
 
@@ -929,7 +932,8 @@ export function useThreadMessages(
       }
       marked.current = through.id;
       markedAt.current = through.createdAt;
-      if (memberId && peerAllowed.current.current) sayRead(threadId, memberId, through.createdAt);
+      if (memberId && peerAllowed.current.current)
+        sayRead(threadId, memberId, through.createdAt, groupSizeFlag.current.current);
       unwritten.current = { id: through.id, at: through.createdAt };
       if (opening.current) return;
       if (!readTold.current) tell.current?.(true);
@@ -953,7 +957,7 @@ export function useThreadMessages(
         marked.current = through.id;
         markedAt.current = through.created_at;
         if (memberId && peerAllowed.current.current)
-          sayRead(threadId, memberId, through.created_at);
+          sayRead(threadId, memberId, through.created_at, groupSizeFlag.current.current);
       }
       const waiting = unwritten.current;
       if (waiting && through && Date.parse(waiting.at) <= Date.parse(through.created_at)) {

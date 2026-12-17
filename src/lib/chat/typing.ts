@@ -1,7 +1,8 @@
 import { REALTIME_SUBSCRIBE_STATES, type RealtimeChannel } from '@supabase/supabase-js';
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { liveByBroadcast, watchLiveTyping } from '@/lib/chat/live-broadcast';
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { keepingChatChannels, liveByBroadcast, watchLiveTyping } from '@/lib/chat/live-broadcast';
 import { pageHidden } from '@/lib/page-return';
+import { onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -132,6 +133,7 @@ function open(threadId: string): Line {
       .on('broadcast', { event: 'stopped' }, hear('stopped'))
       .on('broadcast', { event: 'read' }, hearRead)
       .subscribe((status) => {
+        if (lines.get(threadId) !== line) return;
         line.joined = status === REALTIME_SUBSCRIBE_STATES.SUBSCRIBED;
       });
   };
@@ -141,26 +143,41 @@ function open(threadId: string): Line {
   return line;
 }
 
+function cancelReads(line: Line) {
+  if (line.readTimer) clearTimeout(line.readTimer);
+  line.readTimer = null;
+  line.readWaiting.clear();
+}
+
 function close(threadId: string, line: Line) {
   line.users -= 1;
-  if (line.users > 0) return;
+  if (line.users > 0 || lines.get(threadId) !== line) return;
   line.timer = setTimeout(() => {
-    lines.delete(threadId);
-    // READ_EVERY is shorter than LINGER, so a waiting mark has gone by now.
-    if (line.readTimer) clearTimeout(line.readTimer);
-    line.readTimer = null;
-    line.readWaiting.clear();
-    const channel = line.channel;
-    line.joined = false;
-    if (!channel) return;
-    const gone: Promise<unknown> = getSupabase()
-      .removeChannel(channel)
-      .catch(() => undefined)
-      .finally(() => {
-        if (leaving.get(threadId) === gone) leaving.delete(threadId);
-      });
-    leaving.set(threadId, gone);
+    leave(threadId, line);
   }, LINGER);
+}
+
+onForgetSharedReads(() => {
+  for (const [threadId, line] of lines) {
+    if (keepingChatChannels()) cancelReads(line);
+    else leave(threadId, line);
+  }
+});
+
+function leave(threadId: string, line: Line) {
+  if (line.timer) clearTimeout(line.timer);
+  lines.delete(threadId);
+  cancelReads(line);
+  const channel = line.channel;
+  line.joined = false;
+  if (!channel) return;
+  const gone: Promise<unknown> = getSupabase()
+    .removeChannel(channel)
+    .catch(() => undefined)
+    .finally(() => {
+      if (leaving.get(threadId) === gone) leaving.delete(threadId);
+    });
+  leaving.set(threadId, gone);
 }
 
 /** True when it went out (the channel is joined). */
@@ -224,17 +241,20 @@ function say(
  * Tell the others with this conversation open that `memberId` has read
  * through the message written at `at`. Free: phone to phone, and nothing at
  * all when no screen here has the conversation's channel open. The caller
- * only moves a mark forward, so the newest one said wins. The first mark goes
- * at once; marks within READ_EVERY of it go together as one, the newest, and
+ * only moves a mark forward, so the newest one said wins. Large groups stagger
+ * the first mark. Waiting marks go together as one, the newest, and
  * a mark already said is not said again.
  */
-export function sayRead(threadId: string, memberId: string, at: string): void {
+export function sayRead(threadId: string, memberId: string, at: string, largeGroup = false): void {
   const line = lines.get(threadId);
   if (!line) return;
   if (line.readSaid.get(memberId) === at && !line.readWaiting.has(memberId)) return;
   line.readWaiting.set(memberId, at);
   if (line.readTimer) return;
-  const wait = line.readLast + READ_EVERY - Date.now();
+  // Spread large group receipts out after delivery. Even the longest delay
+  // stays below LINGER so leaving a conversation still flushes the mark.
+  const delay = largeGroup ? 600 + Math.floor(Math.random() * 800) : 0;
+  const wait = Math.max(delay, line.readLast + READ_EVERY - Date.now());
   if (wait <= 0) sayWaitingReads(line);
   else
     line.readTimer = setTimeout(() => {
@@ -268,6 +288,7 @@ export function useTyping(
   threadId: string | undefined,
   me: string | null,
   throughDatabase = false,
+  largeGroup = false,
 ): Typing {
   const [typing, setTyping] = useState<readonly string[]>([]);
   const line = useRef<Line | null>(null);
@@ -275,12 +296,21 @@ export function useTyping(
   // Whether a "typing" went out since the last "stopped": none, none to take back.
   const said = useRef(false);
   const lastSaid = useRef(0);
+  const start = useRef<ReturnType<typeof setTimeout> | null>(null);
   const quiet = useRef<ReturnType<typeof setTimeout> | null>(null);
   const filtered = useMemo(() => typingSender(threadId, me), [threadId, me]);
   const viaDatabase = useRef(throughDatabase);
   viaDatabase.current = throughDatabase;
+  // A block or an unavailable roster can invalidate a queued peer receipt.
+  useLayoutEffect(() => {
+    if (!throughDatabase || !threadId || !me) return;
+    const current = lines.get(threadId);
+    if (current?.readWaiting.delete(me) && !current.readWaiting.size) cancelReads(current);
+  }, [throughDatabase, threadId, me]);
 
   const stop = useCallback(() => {
+    if (start.current) clearTimeout(start.current);
+    start.current = null;
     if (quiet.current) clearTimeout(quiet.current);
     quiet.current = null;
     if (!saying.current) return;
@@ -342,20 +372,26 @@ export function useTyping(
 
   const typed = useCallback(
     (hasWords: boolean) => {
-      if (!hasWords || pageHidden() || !me) {
+      if (!hasWords || pageHidden() || !me || !line.current) {
         stop();
         return;
       }
-      const now = Date.now();
-      if (!saying.current || now - lastSaid.current >= SAY_EVERY) {
+      // Avoid flashing a typing indicator across the group for a quick paste and send.
+      const pulse = () => {
+        start.current = null;
+        if (pageHidden()) return;
         if (say(line.current, 'typing', me, viaDatabase.current, filtered)) said.current = true;
         saying.current = true;
-        lastSaid.current = now;
+        lastSaid.current = Date.now();
+      };
+      if (!start.current && (!saying.current || Date.now() - lastSaid.current >= SAY_EVERY)) {
+        if (largeGroup && !saying.current) start.current = setTimeout(pulse, 200);
+        else pulse();
       }
       if (quiet.current) clearTimeout(quiet.current);
       quiet.current = setTimeout(stop, QUIET_AFTER);
     },
-    [me, stop, filtered],
+    [me, stop, filtered, largeGroup],
   );
 
   return { typing, typed };

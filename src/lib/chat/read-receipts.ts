@@ -164,16 +164,40 @@ export function useThreadReadReceipts(threadId: string | undefined, from?: ReadP
   // Said phone to phone as the others read (src/lib/chat/typing.ts), before
   // the database has it: applied the same way, only for someone on the
   // roster, and never to put a mark back.
+  const batchReads = useRef(false);
+  batchReads.current = (reads?.size ?? 0) >= 20;
   useEffect(() => {
     if (!threadId) return;
-    return hearReads(threadId, (member, at) => {
-      if (!ZONED.test(at) || instant(at) === null) return;
+    let pending = new Map<string, string>();
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const flush = () => {
+      timer = undefined;
+      const changes = pending;
+      pending = new Map();
       setReads((old) => {
-        const before = old?.get(member);
-        if (!old || before === undefined || !later(at, before)) return old;
-        return new Map(old).set(member, at);
+        if (!old) return old;
+        let next = old;
+        for (const [member, at] of changes) {
+          const before = old.get(member);
+          if (before === undefined || !later(at, before)) continue;
+          if (next === old) next = new Map(old);
+          next.set(member, at);
+        }
+        return next;
       });
+    };
+    const stop = hearReads(threadId, (member, at) => {
+      if (!ZONED.test(at) || instant(at) === null) return;
+      const previous = pending.get(member);
+      if (!previous || later(at, previous)) pending.set(member, at);
+      if (timer !== undefined) return;
+      if (batchReads.current) timer = setTimeout(flush, 150);
+      else flush();
     });
+    return () => {
+      clearTimeout(timer);
+      stop();
+    };
   }, [threadId]);
 
   useRealtimeRows({
