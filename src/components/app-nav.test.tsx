@@ -124,7 +124,22 @@ describe('the bar’s realtime', () => {
       </MemoryRouter>,
     );
     expect(useRealtimeRows).not.toHaveBeenCalled();
-    expect(useBadgeRealtime).toHaveBeenCalled();
+    expect(useBadgeRealtime).toHaveBeenCalledWith(true);
+  });
+
+  it('subscribes after a brief Home opening', async () => {
+    const { useBadgeRealtime } = await import('@/lib/badges');
+    vi.useFakeTimers();
+    render(
+      <MemoryRouter initialEntries={['/home']}>
+        <AppNav />
+      </MemoryRouter>,
+    );
+    expect(useBadgeRealtime).toHaveBeenLastCalledWith(false);
+    act(() => {
+      vi.advanceTimersByTime(650);
+    });
+    expect(useBadgeRealtime).toHaveBeenLastCalledWith(true);
   });
 });
 

@@ -1,4 +1,4 @@
-import { renderHook, waitFor } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 // 2026-12-07: every opening asked my_unproven_email, though an address once
@@ -77,4 +77,32 @@ describe('an email to confirm', () => {
     await opening();
     expect(state.calls).toBe(2);
   });
+});
+
+it('cancels a pending Home reminder on unmount and checks on a settled visit', async () => {
+  vi.resetModules();
+  const { useUnprovenEmail } = await import('@/lib/email-proof');
+  const before = location.href;
+  const ready = () => Promise.resolve();
+  vi.useFakeTimers();
+  try {
+    history.replaceState(null, '', '/home');
+    const first = renderHook(() => useUnprovenEmail(ready));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(500);
+    });
+    first.unmount();
+    renderHook(() => useUnprovenEmail(ready));
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1799);
+    });
+    expect(state.calls).toBe(0);
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(1);
+    });
+    expect(state.calls).toBe(1);
+  } finally {
+    history.replaceState(null, '', before);
+    vi.useRealTimers();
+  }
 });

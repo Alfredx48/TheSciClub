@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
+  arrivedMessage,
   FOLLOW_SCROLL_SLACK,
+  keepArrived,
   noticeText,
   QUOTE_LENGTH,
   quoteText,
@@ -165,5 +167,58 @@ describe('noticeText', () => {
     expect(noticeText('introduced', 'You', 'Both C6 in San Jose.', false)).toBe(
       'You connected them because you thought they’d be a good fit',
     );
+  });
+});
+
+describe('a new message on the Chat list from its live row', () => {
+  const row = (o: Record<string, unknown> = {}) => ({
+    id: 'm2',
+    thread_id: 'g1',
+    author_id: 'other',
+    body: 'Anyone going Saturday?',
+    attachments: [],
+    created_at: '2026-09-01T10:05:00.123456+00:00',
+    removed_at: null,
+    removed_by_admin: false,
+    edited_at: null,
+    reply_to: null,
+    notice: null,
+    link_preview: null,
+    shared_post_id: null,
+    subject_id: null,
+    ...o,
+  });
+
+  it('shows at once, and a read asked before it came cannot put the older one back', () => {
+    const group = thread({ id: 'g1', kind: 'group', otherMemberId: null });
+    const quiet = thread({ id: 'd1', lastMessageAt: '2026-09-01T10:03:00Z' });
+    const reaction = { emoji: '❤️', memberId: 'other', body: 'Hello.' };
+    const message = arrivedMessage(row(), 'me', 2);
+    if (!message) throw new Error('a whole row');
+    const arrived = new Map([[message.threadId, message]]);
+
+    // A read asked before the frame (seq 1) answers with the older line.
+    const [first, second] = keepArrived([quiet, { ...group, lastReaction: reaction }], arrived, 1);
+    expect(first).toMatchObject({
+      id: 'g1',
+      lastBody: 'Anyone going Saturday?',
+      lastAuthorId: 'other',
+      lastAt: '2026-09-01T10:05:00.123456+00:00',
+      lastMessageAt: '2026-09-01T10:05:00.123456+00:00',
+      lastReaction: null,
+      unread: true,
+    });
+    expect(second?.id).toBe('d1');
+
+    // A read asked after it has the last word, even one without it (a block,
+    // a removal): nothing the frame said is laid over it.
+    const answered = { ...group, lastBody: 'Hello.', unread: false };
+    expect(keepArrived([answered], arrived, 2)).toEqual([answered]);
+
+    // The reader's own words from another device leave unread as it was, and
+    // a removed or partial row is left to the read.
+    expect(arrivedMessage(row({ author_id: 'me' }), 'me', 3)?.othersWords).toBe(false);
+    expect(arrivedMessage(row({ removed_at: '2026-09-01T10:06:00Z' }), 'me', 3)).toBeNull();
+    expect(arrivedMessage({ id: 'm2', thread_id: 'g1' }, 'me', 3)).toBeNull();
   });
 });

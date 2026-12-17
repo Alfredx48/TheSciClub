@@ -78,17 +78,34 @@ export function saveHomeFeed(userId: string, rows: readonly unknown[]): void {
 }
 
 /** Home's last feed for this member, if a week old or newer. */
-export function lastHomeFeed(userId: string): unknown[] | null {
+export function lastHomeFeed(userId: string, maxAge = FEED_KEEP_MS): unknown[] | null {
   try {
     const kept = JSON.parse(storage()?.getItem(`${FEED_PREFIX}${userId}`) ?? 'null') as {
       at?: unknown;
       rows?: unknown;
     } | null;
-    if (!kept || typeof kept.at !== 'number' || Date.now() - kept.at > FEED_KEEP_MS) return null;
+    if (
+      !kept ||
+      typeof kept.at !== 'number' ||
+      kept.at > Date.now() ||
+      Date.now() - kept.at > maxAge
+    )
+      return null;
     return Array.isArray(kept.rows) ? kept.rows : null;
   } catch {
     return null;
   }
+}
+
+export function backgroundFeedDelay(): number {
+  return 1500 + Math.floor(Math.random() * 1500);
+}
+
+export function homeRefreshDelay(userId: string): number {
+  // During a stalled read, a reload should not immediately launch yet another
+  // ranking. Still refresh after the same brief pause on a settled page.
+  const feed = lastHomeFeed(userId, 60_000);
+  return feed?.length ? backgroundFeedDelay() : 0;
 }
 
 /** Forget cached Home feeds (e.g. after a block, so hidden posts cannot flash on reopen). */

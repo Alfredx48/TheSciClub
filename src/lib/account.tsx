@@ -6,8 +6,8 @@ import { resetAttachmentUrls } from '@/lib/chat/attachments';
 import { forgetDrafts } from '@/lib/chat/drafts';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { takeEarlyStart } from '@/lib/early-start';
-import { type FeedRead, readHomeFeed } from '@/lib/home/feed-read';
-import { forgetLastSeen, lastMember, rememberMember } from '@/lib/home/last-seen';
+import { type InitialFeed, readHomeFeed } from '@/lib/home/feed-read';
+import { forgetLastSeen, homeRefreshDelay, lastMember, rememberMember } from '@/lib/home/last-seen';
 import { DEFAULT_HOME_VIEW } from '@/lib/home/types';
 import { ownRowChanged, readOwnRow, type SharedRow, seedOwnRow } from '@/lib/own-row';
 import { forgetThisDevice } from '@/lib/push/notifications';
@@ -59,7 +59,7 @@ export interface Account {
   displayName: string | null;
   error?: string;
   retry?: () => void;
-  takeInitialHomeFeed?: () => Promise<FeedRead> | undefined;
+  takeInitialHomeFeed?: () => Promise<InitialFeed> | undefined;
   /**
    * Let in on what this device last saw (lib/home/last-seen.ts) while the
    * door's own read is still out: screens draw what they kept, and read the
@@ -259,14 +259,19 @@ export function useOwnAccount({
             )
           : readOwnRow(GUARD_COLUMNS, readOpts);
         // First Home only. The feed obeys RLS and the shell still waits for membership.
-        let initialHomeFeed: Promise<FeedRead> | undefined;
+        let initialHomeFeed: Promise<InitialFeed> | undefined;
         if (refresh === '/home' && !known.current && session?.access_token) {
           earlyFeed = new AbortController();
           const { signal } = earlyFeed;
           const token = session.access_token;
+          const refreshFeed = () =>
+            readHomeFeed(DEFAULT_HOME_VIEW, signal, token, homeRefreshDelay(userId));
           initialHomeFeed = early
-            ? early.feed.then((rows) => rows ?? readHomeFeed(DEFAULT_HOME_VIEW, signal, token))
-            : readHomeFeed(DEFAULT_HOME_VIEW, signal, token);
+            ? early.feed.then(async (rows) => {
+                if (Array.isArray(rows) && rows.length > 0) return { preview: rows };
+                return rows ?? refreshFeed();
+              })
+            : refreshFeed();
         }
         const shared = await membership;
         if (aborted() || request !== revision) return;

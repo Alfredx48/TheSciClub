@@ -198,7 +198,23 @@ export function AppNav() {
   // The bar is on every screen, so somebody writing to you while you read an
   // event is heard here: each unmuted message writes this member a
   // notification row (notifications_record), so no club-wide message feed.
-  useBadgeRealtime();
+  // Avoid opening a private socket for a fleeting Home visit. Once connected,
+  // keep it through navigation. Other routes subscribe immediately.
+  const onHome = location.pathname === '/home';
+  const [ready, setReady] = useState(!onHome);
+  useEffect(() => {
+    if (ready) return;
+    const timer = setTimeout(
+      () => {
+        setReady(true);
+      },
+      onHome ? 650 : 0,
+    );
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [onHome, ready]);
+  useBadgeRealtime(ready || !onHome);
 
   // Bottom bar on a phone, top bar on a desktop.
   //

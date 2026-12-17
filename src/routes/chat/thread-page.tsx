@@ -1,6 +1,7 @@
 import { Search, X } from 'lucide-react';
 import {
   Fragment,
+  memo,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -37,12 +38,10 @@ import { announceNotificationsChanged } from '@/lib/notifications';
 import { Composer } from '@/routes/chat/composer';
 import { DeleteConversation } from '@/routes/chat/delete-conversation';
 import { ImportantBanner, ImportantPeopleSheet } from '@/routes/chat/important';
-import { MessageBubble, type Quote } from '@/routes/chat/message-bubble';
 import { ThreadNotifyButton } from '@/routes/chat/mute-button';
-import { NoticeLine } from '@/routes/chat/notice-line';
-import { ReactionBar } from '@/routes/chat/reaction-bar';
 import { ReportSheet } from '@/routes/chat/report-sheet';
 import { SWIPE_MAX, useSwipeDates } from '@/routes/chat/swipe-dates';
+import { ThreadMessage, useReactionSlices, useRowActions } from '@/routes/chat/thread-rows';
 import { ThreadSearch } from '@/routes/chat/thread-search';
 import { TypingDots, typingSentence } from '@/routes/chat/typing-dots';
 import { BlockMemberSheet } from '@/routes/peers/block-sheet';
@@ -116,6 +115,9 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     account.userId,
     { within: threadId, known: knownReactions },
   );
+  // One message's view of the reactions, the same object while it is unchanged,
+  // so a reaction or a new message redraws only the bubbles it concerns.
+  const reactionsFor = useReactionSlices(reactions);
   // The roster came with the thread; live read positions are applied over it.
   const reads = useThreadReadReceipts(threadId, { roster, reread: rereadThread });
   const blocks = useMyBlocks();
@@ -195,6 +197,8 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
       ),
     [messages, blocks.ids, blockedHere],
   );
+  // For the quote over a reply, found without a search per bubble.
+  const messageById = useMemo(() => new Map(messages.map((m) => [m.id, m])), [messages]);
   // The newest photographs load at once; older ones as they are scrolled
   // near (the owner, 2026-11-22).
   const photosFirst = useMemo(
@@ -347,7 +351,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   // owner, 2026-11-20: "every time I type a message I have to scroll to the
   // bottom"; theirs was announced by New messages ↓ like anybody's).
   const newestMine = account.userId !== null && messages.at(-1)?.authorId === account.userId;
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!opened.current || newestId === seen.current) return;
     seen.current = newestId;
     if (!newestId) return;
@@ -356,7 +360,8 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     // Held means the reader is at the bottom, whatever the arithmetic says now
     // that the new message has already made the list taller.
     const distance = element.scrollHeight - element.scrollTop - element.clientHeight;
-    if (newestMine || pin.holding() || shouldFollowScroll(distance)) toBottom('smooth');
+    if (pin.holding() || shouldFollowScroll(distance)) toBottom('auto');
+    else if (newestMine) toBottom('smooth');
     else setBehind(true);
   }, [newestId, newestMine, toBottom, pin]);
 
@@ -440,25 +445,12 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   };
 
   /** The quote over a reply: the message it answers, found in the list. */
-  const quoteOf = (message: ChatMessage): Quote | null => {
+  const quoteOf = (message: ChatMessage): { name: string; text: string } | null => {
     if (!message.replyTo) return null;
-    const target = messages.find((candidate) => candidate.id === message.replyTo);
+    const target = messageById.get(message.replyTo);
     // "You" as a heading over the quote, where the reply bar says "you".
     const name = target ? nameOf(target) : 'Earlier message';
-    return {
-      id: message.replyTo,
-      name: name === 'you' ? 'You' : name,
-      text: quoteText(target),
-    };
-  };
-
-  /** Block, on somebody else's message while they are still a member. */
-  const blockOffer = (message: ChatMessage) => {
-    const author = message.authorId ? authors.get(message.authorId) : undefined;
-    if (!author || author.id === account.userId || message.pending) return undefined;
-    return () => {
-      setBlocking({ id: author.id, name: author.displayName });
-    };
+    return { name: name === 'you' ? 'You' : name, text: quoteText(target) };
   };
 
   /** Scroll the quoted message into view and light it up once. */
@@ -527,6 +519,32 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
         setRemovingId(null);
       });
   }
+
+  // What a row's controls do. The rows hold `rowActions`, which never changes,
+  // so they can be skipped; it calls these, the newest, set after each commit.
+  const rowActions = useRowActions({
+    quoteTap: showQuoted,
+    edit: (id) => {
+      setEditingId(id);
+    },
+    reply: (message) => {
+      setEditingId(null);
+      setReplyingTo(message);
+    },
+    remove: removeMessage,
+    report: (id) => {
+      setReportingId(id);
+    },
+    block: (id, name) => {
+      setBlocking({ id, name });
+    },
+    showWho: (id) => {
+      setWhoFor(id);
+    },
+    toggleImportant: (id) => {
+      toggleImportant(id, !importantById.has(id));
+    },
+  });
 
   if (loading) {
     return (
@@ -779,109 +797,31 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
                   </p>
                 ) : null}
                 <div className="relative">
-                  {message.notice ? (
-                    <NoticeLine
-                      key={message.id}
-                      message={message}
-                      notice={message.notice}
-                      who={
-                        message.authorId === account.userId
-                          ? 'You'
-                          : authorName(
-                              message.authorId,
-                              message.authorId ? authors.get(message.authorId) : null,
-                              'A deleted member',
-                            )
-                      }
-                      addedYou={message.subjectId === account.userId}
-                      // As on a bubble: somebody else's, and not a former member's.
-                      canReport={message.authorId !== null && message.authorId !== account.userId}
-                      reported={reports.messageIds.has(message.id)}
-                      onReport={() => {
-                        setReportingId(message.id);
-                      }}
-                    />
-                  ) : (
-                    <MessageBubble
-                      key={message.id}
-                      message={message}
-                      photosFirst={photosFirst.has(message.id)}
-                      reactions={
-                        <ReactionBar
-                          target={message.id}
-                          what={
-                            message.body ||
-                            (message.sharedPostId ? 'this shared post' : 'this photograph')
-                          }
-                          quoted={Boolean(message.body)}
-                          state={reactions}
-                          readerId={account.userId}
-                        />
-                      }
-                      author={message.authorId ? (authors.get(message.authorId) ?? null) : null}
-                      mine={message.authorId === account.userId}
-                      sharedPost={
-                        shared.cards.get(message.id) ??
-                        (shared.answered.has(message.id) ? null : undefined)
-                      }
-                      receipt={readReceipt(message, thread.kind, reads)}
-                      quote={quoteOf(message)}
-                      onQuoteTap={showQuoted}
-                      flash={flashId === message.id}
-                      // The author's own, standing, while there is a conversation
-                      // to edit in. chat_edit_message decides; this only asks.
-                      canEdit={!gone && message.authorId === account.userId && !message.pending}
-                      editing={edited?.id === message.id}
-                      onEdit={() => {
-                        setEditingId(message.id);
-                      }}
-                      canReply={!gone && !message.pending}
-                      onReply={() => {
-                        setEditingId(null);
-                        setReplyingTo(message);
-                      }}
-                      // Own messages only, even for an administrator: a thread they could reach as
-                      // one would not be private. See 20260918100000.
-                      canRemove={message.authorId === account.userId}
-                      onRemove={() => {
-                        removeMessage(message.id);
-                      }}
-                      removing={removingId === message.id}
-                      // Somebody else's, and not a former member's: a report names
-                      // who wrote it, and they have already left the club.
-                      canReport={
-                        message.authorId !== null &&
-                        message.authorId !== account.userId &&
-                        !message.pending
-                      }
-                      reported={reports.messageIds.has(message.id)}
-                      onReport={() => {
-                        setReportingId(message.id);
-                      }}
-                      onBlock={blockOffer(message)}
-                      important={
-                        importantById.has(message.id)
-                          ? {
-                              acknowledged: importantById.get(message.id)?.acknowledged.length ?? 0,
-                              asked: importantById.get(message.id)?.asked.length ?? 0,
-                              onShowWho: () => {
-                                setWhoFor(message.id);
-                              },
-                            }
-                          : null
-                      }
-                      onToggleImportant={
-                        important.canMark &&
-                        thread.kind === 'group' &&
-                        !message.pending &&
-                        message.removedAt === null
-                          ? () => {
-                              toggleImportant(message.id, !importantById.has(message.id));
-                            }
-                          : undefined
-                      }
-                    />
-                  )}
+                  <ThreadMessage
+                    message={message}
+                    author={message.authorId ? (authors.get(message.authorId) ?? null) : null}
+                    readerId={account.userId}
+                    gone={gone}
+                    photosFirst={photosFirst.has(message.id)}
+                    reactions={reactionsFor(message.id)}
+                    sharedPost={
+                      shared.cards.get(message.id) ??
+                      (shared.answered.has(message.id) ? null : undefined)
+                    }
+                    receipt={readReceipt(message, thread.kind, reads)}
+                    quoteName={quoteOf(message)?.name ?? null}
+                    quoteText={quoteOf(message)?.text ?? null}
+                    flash={flashId === message.id}
+                    editing={edited?.id === message.id}
+                    removing={removingId === message.id}
+                    reported={reports.messageIds.has(message.id)}
+                    importantAcknowledged={
+                      importantById.get(message.id)?.acknowledged.length ?? null
+                    }
+                    importantAsked={importantById.get(message.id)?.asked.length ?? 0}
+                    canMarkImportant={important.canMark && thread.kind === 'group'}
+                    actions={rowActions}
+                  />
                   {message.pending ? null : (
                     // Slides in at the right as the list slides left; on a wide
                     // screen it is always there, in the margin (the owner,
@@ -1042,7 +982,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
  * A message's date at the right edge: with its time while the list is swiped
  * left, and alone, always, on a wide screen, where the margin has room.
  */
-function SwipedDate({
+const SwipedDate = memo(function SwipedDate({
   iso,
   opacity,
   below,
@@ -1065,4 +1005,4 @@ function SwipedDate({
       {swiped ? <span className="block whitespace-nowrap">{time}</span> : null}
     </span>
   );
-}
+});
