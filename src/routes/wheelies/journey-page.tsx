@@ -8,9 +8,11 @@ import { useChatAuthors } from '@/lib/chat/authors';
 import { chatTime } from '@/lib/chat/time';
 import { matchesSearch } from '@/lib/search';
 import {
+  LEADERBOARD_POINTS,
   pointsInWords,
   SPOKES,
   useWheelieBreakdown,
+  useWheeliePoints,
   useWheeliesCatchUp,
   WHEEL_LEVELS,
   type WheelieBreakdown,
@@ -37,6 +39,10 @@ export default function JourneyPage() {
   // Opening their own counts the club's stored totals (Me's card, the leaderboards), which
   // are otherwise counted once a night (20261203210000).
   useWheeliesCatchUp(own);
+  const admin = account.status === 'member' && account.isAdmin;
+  // The reader's own total, wherever History is opened: the leaderboards open at 300.
+  const myPoints = useWheeliePoints(me);
+  const boards = admin || (myPoints ?? 0) >= LEADERBOARD_POINTS;
   const author = useChatAuthors(own || !memberId ? [] : [memberId]).get(memberId ?? '');
   const first = author?.displayName.trim().split(/\s+/)[0];
 
@@ -64,12 +70,7 @@ export default function JourneyPage() {
             There are no Wheelie points to show here.
           </p>
         ) : (
-          <Journey
-            breakdown={breakdown}
-            own={own}
-            first={first}
-            admin={account.status === 'member' && account.isAdmin}
-          />
+          <Journey breakdown={breakdown} own={own} first={first} admin={admin} boards={boards} />
         )}
       </div>
     </div>
@@ -81,12 +82,15 @@ function Journey({
   own,
   first,
   admin,
+  boards,
 }: {
   breakdown: WheelieBreakdown;
   own: boolean;
   first: string | undefined;
   /** The leaderboard is for admins to see for now (the owner, 2026-11-20). */
   admin: boolean;
+  /** The reader may open the leaderboards: 300 Wheelie points in all, or an administrator. */
+  boards: boolean;
 }) {
   const wheel = wheelOf(breakdown.total);
   const [search, setSearch] = useState('');
@@ -141,12 +145,14 @@ function Journey({
             >
               More about Wheelie points
             </Link>
-            <Link
-              to="/wheelie-points/leaderboards"
-              className="inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
-            >
-              Leaderboards
-            </Link>
+            {boards ? (
+              <Link
+                to="/wheelie-points/leaderboards"
+                className="inline-flex min-h-[44px] items-center font-semibold text-[0.8125rem] text-emphasis underline underline-offset-2"
+              >
+                Leaderboards
+              </Link>
+            ) : null}
           </p>
         </div>
       </div>
