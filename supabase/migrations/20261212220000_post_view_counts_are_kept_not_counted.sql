@@ -55,9 +55,13 @@
 
 -- Nothing writes to the counted tables while the triggers are put on and the
 -- counts worked out, so no write falls between the two.
-lock table public.chat_posts, public.chat_topic_reads, public.chat_post_views,
-           public.chat_post_likes, public.chat_post_reactions
-  in share row exclusive mode;
+-- In a DO block because the Supabase CLI applies a file without BEGIN, where a
+-- bare LOCK TABLE is refused; the lock still lasts until the file commits.
+do $$ begin
+  lock table public.chat_posts, public.chat_topic_reads, public.chat_post_views,
+             public.chat_post_likes, public.chat_post_reactions
+    in share row exclusive mode;
+end $$;
 
 -- ----------------------------------------------------------------------------
 -- 1. Where the counts are kept

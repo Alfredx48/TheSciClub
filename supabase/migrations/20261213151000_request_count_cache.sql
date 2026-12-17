@@ -56,7 +56,11 @@ begin
 end $$;
 revoke all on function private.update_request_counts_6h() from public,anon,authenticated;
 
-lock table public.request_log_5min in share row exclusive mode;
+-- In a DO block because the Supabase CLI applies a file without BEGIN, where a
+-- bare LOCK TABLE is refused; the lock still lasts until the file commits.
+do $$ begin
+  lock table public.request_log_5min in share row exclusive mode;
+end $$;
 insert into private.request_counts_6h
   select date_bin('6 hours',bucket,timestamptz '2000-01-01 00:00+00'),endpoint,
          sum(requests),count(*) from public.request_log_5min group by 1,2;

@@ -86,7 +86,11 @@ end $$;
 
 revoke all on function private.chat_unread_facts_on_member(),
   private.chat_unread_facts_on_message() from public,anon,authenticated;
-lock table public.chat_messages,public.chat_thread_members in share row exclusive mode;
+-- In a DO block because the Supabase CLI applies a file without BEGIN, where a
+-- bare LOCK TABLE is refused; the lock still lasts until the file commits.
+do $$ begin
+  lock table public.chat_messages,public.chat_thread_members in share row exclusive mode;
+end $$;
 create trigger chat_messages_unread_facts
   after insert or delete or update of thread_id,author_id,created_at on public.chat_messages
   for each row execute function private.chat_unread_facts_on_message();
