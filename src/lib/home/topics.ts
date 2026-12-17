@@ -7,8 +7,8 @@ import { type ChatRoomRow, toRoom } from '@/lib/chat/rooms';
 import { POST_COLUMNS, type PostRow, toPost } from '@/lib/chat/topics';
 import type { ChatPost, ChatRoom } from '@/lib/chat/types';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
-import { type FeedRead, feedFailed, HOME_TOPIC_LIMIT, readHomeFeed } from '@/lib/home/feed-read';
-import { lastHomeFeed, saveHomeFeed } from '@/lib/home/last-seen';
+import { feedFailed, HOME_TOPIC_LIMIT, type InitialFeed, readHomeFeed } from '@/lib/home/feed-read';
+import { backgroundFeedDelay, lastHomeFeed, saveHomeFeed } from '@/lib/home/last-seen';
 import {
   DEFAULT_HOME_VIEW,
   type HomeReply,
@@ -368,14 +368,20 @@ function postsOf(rows: readonly TopicRow[]): ChatPost[] {
  * on opening while the new is read (the owner, 2026-11-21). Only the default
  * view, the one a member opens on.
  */
-function lastShown(userId: string | null, view: HomeView): HomeTopicsState | null {
+function lastShown(
+  userId: string | null,
+  view: HomeView,
+): { state: HomeTopicsState; feed: FeedRow[] } | null {
   if (!userId || view.show !== DEFAULT_HOME_VIEW.show || view.sort !== DEFAULT_HOME_VIEW.sort) {
     return null;
   }
   const feed = lastHomeFeed(userId) as FeedRow[] | null;
   if (!feed || feed.length === 0) return null;
   try {
-    return { ...fromFeed(feed), posts: postsOf(feed), loading: false, error: null, readAt: null };
+    return {
+      state: { ...fromFeed(feed), posts: postsOf(feed), loading: false, error: null, readAt: null },
+      feed,
+    };
   } catch {
     // Kept by an older copy of the app in another shape: read as before.
     return null;
@@ -395,15 +401,25 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
   const heldFor = useRef<string | null>(null);
   /** The choice whose cards this device kept from its last opening, drawn first. */
   const keptChoice = useRef<string | null>(null);
+  /**
+   * The home_feed rows behind the cards on screen, for whom and which choice.
+   * A read that answers the same rows (the usual reload, or a kept tab read
+   * again) then keeps the cards as they are instead of drawing them all again.
+   */
+  const heldFeed = useRef<{ key: string; userId: string | null; rows: string } | null>(null);
   const [state, setState] = useState<HomeTopicsState>(() => {
     const last = lastShown(userId, view);
-    if (last) keptChoice.current = `home:${view.show}:${view.sort}`;
+    const key = `home:${view.show}:${view.sort}`;
+    if (last) {
+      keptChoice.current = key;
+      heldFeed.current = { key, userId, rows: JSON.stringify(last.feed) };
+    }
     heldFor.current = userId;
-    return last ?? { topics: [], posts: [], loading: true, error: null, readAt: null };
+    return last?.state ?? { topics: [], posts: [], loading: true, error: null, readAt: null };
   });
   const kept = useKeptRead();
   const takeInitialHomeFeed = account?.takeInitialHomeFeed;
-  const startingFeed = useRef<Promise<FeedRead> | undefined>(undefined);
+  const startingFeed = useRef<Promise<InitialFeed> | undefined>(undefined);
   const { show, sort } = view;
   /** The choice the state now holds. */
   const held = useRef<string | null>(null);
@@ -435,6 +451,7 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
         setState((before) => ({ ...before, loading: false, error }));
         return;
       }
+      heldFeed.current = null;
       setState({ topics: [], posts: [], loading: false, error, readAt: null });
     };
 
@@ -448,6 +465,7 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
       // The opener can be in both lists once; the cards' names and faces came
       // with the topics: no second read.
       const posts = postsOf(rows);
+      heldFeed.current = null;
       setState({
         topics,
         ...(rooms ? { rooms } : {}),
@@ -471,6 +489,28 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
         let result = await (initial ?? readHomeFeed({ show, sort }, controller.signal));
         if (aborted()) return;
         if (initial) startingFeed.current = undefined;
+        if (typeof result === 'object' && 'preview' in result) {
+          const preview = result.preview as FeedRow[];
+          if (!keptChoice.current) {
+            setState({
+              ...fromFeed(preview),
+              posts: postsOf(preview),
+              loading: false,
+              error: null,
+              readAt: null,
+            });
+            keptChoice.current = key;
+            heldFor.current = userId;
+            if (userId) saveHomeFeed(userId, preview);
+          }
+          result = await readHomeFeed(
+            { show, sort },
+            controller.signal,
+            undefined,
+            backgroundFeedDelay(),
+          );
+          if (aborted()) return;
+        }
         // The account let its own start go (another sign-in event): read here,
         // once, paced like any other read.
         if (initial && feedFailed(result) && result.failed === 'aborted') {
@@ -483,8 +523,25 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
         }
         if (result !== 'missing') {
           const feed = result as FeedRow[];
-          const { topics, rooms, numbers } = fromFeed(feed);
-          land(feed, topics, rooms, numbers);
+          const rows = JSON.stringify(feed);
+          const same = heldFeed.current;
+          if (same?.key === key && same.userId === userId && same.rows === rows) {
+            // Nothing changed since the cards on screen: keep them, and say it was read.
+            setState((before) => ({
+              ...before,
+              loading: false,
+              error: null,
+              readAt: performance.now(),
+            }));
+            held.current = key;
+            heldFor.current = userId;
+            keptChoice.current = null;
+            landed();
+          } else {
+            const { topics, rooms, numbers } = fromFeed(feed);
+            land(feed, topics, rooms, numbers);
+            heldFeed.current = { key, userId, rows };
+          }
           // What the next opening draws at once (lib/home/last-seen.ts).
           if (!chosen && userId) saveHomeFeed(userId, feed);
           return;

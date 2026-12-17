@@ -90,6 +90,37 @@ begin
     raise exception 'FAIL: leaving left Ben viewing';
   end if;
 
+  insert into private.chat_viewing(thread_id, member_id, until)
+    values (t1, ben, clock_timestamp() + interval '30 seconds'),
+           (t1, cal, clock_timestamp() + interval '30 seconds');
+  perform set_config('sciclub.message_push', 'untouched', true);
+  insert into public.chat_messages(thread_id, author_id, body) values (t1, ann, 'All viewing');
+  if current_setting('sciclub.message_push') <> 'untouched' then
+    raise exception 'FAIL: all viewers still ran notification processing';
+  end if;
+  update private.chat_viewing set until = now() - interval '1 second' where member_id = ben;
+  insert into public.chat_messages(thread_id, author_id, body) values (t1, ann, 'One away');
+  if not exists (select 1 from public.notifications where member_id = ben and thread_id = t1) then
+    raise exception 'FAIL: expired viewer did not get a notification';
+  end if;
+  -- Advance twice (including the empty suffix), then rewind. The counters
+  -- must agree with the underlying messages even for a backdated insert.
+  foreach read_at in array array[now()+interval '1 hour', now()+interval '2 hours',
+                                 now()-interval '1 day'] loop
+    update public.chat_thread_members set last_read_at=read_at
+      where thread_id=t1 and member_id=ben;
+    insert into public.chat_messages(thread_id,author_id,body,created_at)
+      values(t1,ann,'Counter probe',now()-interval '1 minute');
+    if not exists (
+      select 1 from private.chat_unread_facts f
+       where f.thread_id=t1 and f.member_id=ben and f.read_through=read_at
+         and f.unread=(select count(*) from public.chat_messages m
+                       where m.thread_id=t1 and m.created_at>read_at
+                         and m.author_id is distinct from ben)
+    ) then
+      raise exception 'FAIL: unread counter disagrees after read through %',read_at;
+    end if;
+  end loop;
   raise notice 'PASS: viewing skips the bell row and dot; leaving reads and stops viewing';
 end;
 $$;

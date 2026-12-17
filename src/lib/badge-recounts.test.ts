@@ -480,3 +480,52 @@ it('keeps one recount in flight through a long stall and catches up once', async
   await wait(6000);
   expect(db.calls).toEqual(['my_badge_counts', 'my_badge_counts']);
 });
+
+it('keeps the original badge deadline across a same-tab reload', async () => {
+  const first = renderHook(useEveryBadge);
+  await wait(1000);
+  first.unmount();
+  resetBadgesForTest();
+  db.row.unseen = 7;
+  const next = renderHook(useEveryBadge);
+  await wait(3999);
+  expect(next.result.current.bell).toBe(5);
+  expect(db.calls).toHaveLength(1);
+  await wait(1);
+  expect(next.result.current.bell).toBe(7);
+  expect(db.calls).toHaveLength(2);
+});
+
+it('never restores a different member’s counts on reload', async () => {
+  const first = renderHook(useEveryBadge);
+  await wait(100);
+  first.unmount();
+  resetBadgesForTest();
+  db.account.userId = 'u2';
+  db.row.unseen = 1;
+  const next = renderHook(useEveryBadge);
+  await wait(0);
+  expect(next.result.current.bell).toBe(1);
+  expect(db.calls).toHaveLength(2);
+});
+
+it('lets Home start first and counts at the original one-second deadline', async () => {
+  const before = location.href;
+  try {
+    history.replaceState(null, '', '/home');
+    renderHook(() => {
+      useBadgeRealtime();
+      return useEveryBadge();
+    });
+    await wait(200);
+    act(() => {
+      for (const subscribed of db.subscribed) subscribed('SUBSCRIBED');
+    });
+    await wait(799);
+    expect(db.calls).toHaveLength(0);
+    await wait(1);
+    expect(db.calls).toEqual(['my_badge_counts']);
+  } finally {
+    history.replaceState(null, '', before);
+  }
+});

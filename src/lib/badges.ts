@@ -4,6 +4,7 @@ import { resetLiveBroadcastForTest } from '@/lib/chat/live-broadcast';
 import { useRealtimeRows } from '@/lib/chat/realtime';
 import { onReturnSettled, pageHidden, returnPending } from '@/lib/page-return';
 import { onReadElsewhere } from '@/lib/read-elsewhere';
+import { onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -55,6 +56,54 @@ let generation = 0;
 let mounted = 0;
 const subscribers = new Set<() => void>();
 
+// Keep the existing five-second throttle across rapid reloads in this tab.
+const BADGE_CACHE = 'club:badge-counts';
+onForgetSharedReads(() => {
+  try {
+    sessionStorage.removeItem(BADGE_CACHE);
+  } catch {
+    // Storage may be disabled.
+  }
+});
+
+function rememberCounts() {
+  if (!reader.notifications || !reader.key || !counts.loaded) return;
+  try {
+    sessionStorage.setItem(BADGE_CACHE, JSON.stringify({ key: reader.key, at: lastRun, counts }));
+  } catch {
+    // Optional cache.
+  }
+}
+
+function restoreCounts() {
+  if (!reader.notifications || !reader.key || counts.loaded) return false;
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(BADGE_CACHE) ?? 'null') as {
+      key: string;
+      at: number;
+      counts: BadgeCounts;
+    } | null;
+    if (saved?.key !== reader.key || !Number.isFinite(saved.at)) return false;
+    const remaining = saved.at + BADGE_MS - Date.now();
+    if (remaining <= 0 || remaining > BADGE_MS) return false;
+    const { chatUnread, unseen, unseenOutsideChat, iconKinds } = saved.counts;
+    if (
+      ![chatUnread, unseen, unseenOutsideChat, iconKinds].every(
+        (value) => Number.isSafeInteger(value) && value >= 0,
+      )
+    )
+      return false;
+    lastRun = saved.at;
+    cancel();
+    timerSetAt = Date.now();
+    timer = setTimeout(run, remaining);
+    publish({ chatUnread, unseen, unseenOutsideChat, iconKinds, loaded: true });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 function publish(next: BadgeCounts) {
   counts = next;
   for (const notify of subscribers) notify();
@@ -101,6 +150,7 @@ async function load() {
       iconKinds: notifications ? row.icon_kinds : 0,
       loaded: true,
     });
+    rememberCounts();
   } catch {
     if (asked === generation) publish({ ...counts, chatUnread: 0 });
   } finally {
@@ -169,6 +219,7 @@ export function takeBadgeCounts(row: BadgeRow, askedAt: number): void {
   });
   lastRun = Date.now();
   takenAt = lastRun;
+  rememberCounts();
   if (timer && timerSetAt <= askedAt) cancel();
   if (firstCountTimer) {
     clearTimeout(firstCountTimer);
@@ -236,10 +287,19 @@ let channelsWanted = 0;
 /** This reader has had a count asked (or one is waiting to be). */
 let firstAsked = false;
 
+let homeCountAt = 0;
+
 function countNow() {
   if (firstCountTimer) clearTimeout(firstCountTimer);
   firstCountTimer = null;
-  if (pageHidden() || !reader.key) return;
+  if (pageHidden() || !reader.key || restoreCounts()) return;
+  // Let Home's first cards use the connection first. A subscription arriving
+  // early must not bring this request forward or extend the original deadline.
+  const remaining = homeCountAt - Date.now();
+  if (remaining > 0) {
+    firstCountTimer = setTimeout(countNow, remaining);
+    return;
+  }
   void load();
 }
 
@@ -250,6 +310,7 @@ function countNow() {
  */
 function firstCount() {
   firstAsked = true;
+  homeCountAt = window.location.pathname === '/home' ? Date.now() + FIRST_COUNT_WAIT_MS : 0;
   if (firstCountTimer) clearTimeout(firstCountTimer);
   firstCountTimer = setTimeout(() => {
     if (channelsWanted === 0 || listening.size >= channelsWanted) countNow();
@@ -387,10 +448,10 @@ const ignore = () => undefined;
  * FIRST_COUNT_WAIT_MS); every reconnection or block change recounts badges and
  * notifies Chat so nothing missed during a socket drop is lost.
  */
-export function useBadgeRealtime(): void {
+export function useBadgeRealtime(enabled = true): void {
   const account = useAccount();
   // Only active members are authorized on member:<id> (suspended accounts count 0).
-  const memberId = account.status === 'member' ? account.userId : null;
+  const memberId = enabled && account.status === 'member' ? account.userId : null;
   const wanted = memberId ? 2 : 0;
   useEffect(() => {
     channelsWanted = wanted;

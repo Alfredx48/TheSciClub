@@ -3,6 +3,7 @@ import { Activity } from 'react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { AccountContext } from '@/lib/account-context';
 import { useChatAuthors } from '@/lib/chat/authors';
+import { saveHomeFeed } from '@/lib/home/last-seen';
 import { HOME_TOPIC_LIMIT, useHomeTopics } from '@/lib/home/topics';
 import { keptReadsStale } from '@/lib/kept-reads';
 
@@ -90,6 +91,7 @@ vi.mock('@/lib/supabase', () => ({
 }));
 
 beforeEach(() => {
+  localStorage.clear();
   db.feedCode = 'PGRST202';
   db.feed = null;
   db.rpcs = [];
@@ -124,6 +126,44 @@ it('reuses the pending cold Home feed across the development effect replay', asy
   expect(result.current.error).toBeNull();
   expect(takeInitialHomeFeed).toHaveBeenCalledTimes(1);
   expect(db.rpcs).toEqual([]);
+});
+
+it('replaces the cold preview with a full feed before marking Home fresh', async () => {
+  vi.useFakeTimers();
+  try {
+    const row = { id: 'first', room_id: 'room', title: 'First', opening: [], replies: [], ord: 0 };
+    db.feed = [row, { ...row, id: 'next', ord: 1 }];
+    const takeInitialHomeFeed = () => Promise.resolve({ preview: [row] });
+    const { result, unmount } = renderHook(() => useHomeTopics(), {
+      wrapper: ({ children }) => (
+        <AccountContext.Provider
+          value={{
+            status: 'member',
+            userId: 'a1',
+            isAdmin: false,
+            displayName: 'Ana',
+            takeInitialHomeFeed,
+          }}
+        >
+          {children}
+        </AccountContext.Provider>
+      ),
+    });
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(result.current.topics.map((topic) => topic.id)).toEqual(['first']);
+    expect(result.current.readAt).toBeNull();
+    await act(async () => {
+      await vi.advanceTimersByTimeAsync(3000);
+    });
+    expect(result.current.topics.map((topic) => topic.id)).toEqual(['first', 'next']);
+    expect(result.current.readAt).not.toBeNull();
+    expect(db.rpcs).toEqual(['home_feed']);
+    unmount();
+  } finally {
+    vi.useRealTimers();
+  }
 });
 
 it('requests only eligible rooms before limiting Home topics, including for an admin', async () => {
@@ -284,4 +324,59 @@ it('does not repeat ranking through legacy endpoints after a timeout', async () 
   expect(result.current.error).toBeTruthy();
   expect(db.rpcs).toEqual(['home_feed']);
   expect(db.calls).toEqual([]);
+});
+
+// On a reload Home draws the feed this device kept, then reads it again; when
+// the read answers the same rows, the cards on screen stay as they are rather
+// than every card being worked out and drawn a second time.
+it('keeps the kept cards as they are when the fresh feed answers the same', async () => {
+  const feed = [
+    {
+      id: 'kept',
+      room_id: 'bowel',
+      title: 'Kept',
+      author_id: 'a1',
+      created_at: '2026-10-10T10:00:00Z',
+      last_post_at: '2026-10-10T10:00:00Z',
+      reply_count: 0,
+      is_question: false,
+      ord: 0,
+      room: {
+        id: 'bowel',
+        name: 'Bowel care',
+        description: '',
+        category: 'Body',
+        icon: null,
+        sort_order: 1,
+        opened_at: '2026-10-10T10:00:00Z',
+        show_in_home: true,
+        created_by: null,
+      },
+      previews: [],
+      author: { id: 'a1', display_name: 'Ana' },
+      opening: [],
+      replies: [],
+    },
+  ];
+  saveHomeFeed('a1', feed);
+  db.feed = structuredClone(feed);
+  const { result } = renderHook(() => useHomeTopics(), {
+    wrapper: ({ children }) => (
+      <AccountContext.Provider
+        value={{ status: 'member', userId: 'a1', isAdmin: false, displayName: 'Ana' }}
+      >
+        {children}
+      </AccountContext.Provider>
+    ),
+  });
+  const kept = result.current;
+  expect(kept.topics.map((topic) => topic.id)).toEqual(['kept']);
+  expect(kept.readAt).toBeNull();
+  await waitFor(() => {
+    expect(result.current.readAt).not.toBeNull();
+  });
+  expect(db.rpcs).toEqual(['home_feed']);
+  expect(result.current.topics).toBe(kept.topics);
+  expect(result.current.posts).toBe(kept.posts);
+  expect(result.current.rooms).toBe(kept.rooms);
 });

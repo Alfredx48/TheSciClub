@@ -1,7 +1,15 @@
 import { act, renderHook } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetLiveBroadcastForTest } from '@/lib/chat/live-broadcast';
-import { FORGET_AFTER, QUIET_AFTER, SAY_EVERY, useTyping } from '@/lib/chat/typing';
+import {
+  FORGET_AFTER,
+  hearReads,
+  QUIET_AFTER,
+  READ_EVERY,
+  SAY_EVERY,
+  sayRead,
+  useTyping,
+} from '@/lib/chat/typing';
 
 /**
  * The timing, which is the part that goes wrong unseen: dots that never go
@@ -16,9 +24,10 @@ interface FakeChannel {
   config: unknown;
   hear: Record<string, Hear>;
   sent: { event: string; member: unknown }[];
+  reads: unknown[];
   on: (kind: string, filter: { event: string }, hear: Hear) => FakeChannel;
   subscribe: (callback: (status: string) => void) => FakeChannel;
-  send: (message: { event: string; payload: { member: unknown } }) => Promise<string>;
+  send: (message: { event: string; payload: { member: unknown; at?: unknown } }) => Promise<string>;
 }
 
 const bus = vi.hoisted(() => ({
@@ -44,6 +53,7 @@ vi.mock('@/lib/supabase', () => ({
         config: params.config,
         hear: {},
         sent: [],
+        reads: [],
         on(_kind, filter, hear) {
           channel.hear[filter.event] = hear;
           return channel;
@@ -54,6 +64,7 @@ vi.mock('@/lib/supabase', () => ({
         },
         send(message) {
           channel.sent.push({ event: message.event, member: message.payload.member });
+          if (message.event === 'read') channel.reads.push(message.payload.at);
           return Promise.resolve('ok');
         },
       };
@@ -220,5 +231,31 @@ describe('useTyping', () => {
       { name: 'chat_send_typing', args: { p_thread: 'thread-2', p_said: 'typing' } },
       { name: 'chat_send_typing', args: { p_thread: 'thread-2', p_said: 'stopped' } },
     ]);
+  });
+});
+
+describe('sayRead', () => {
+  it('says the first mark at once, then only the newest each READ_EVERY, never one twice', () => {
+    const stop = hearReads('thread-reads', () => undefined);
+    const channel = bus.channels.find((c) => c.topic === 'typing:thread-reads');
+    if (!channel) throw new Error('no channel');
+    const t1 = '2026-12-16T10:00:00.000001+00:00';
+    const t2 = '2026-12-16T10:00:00.000002+00:00';
+    const t3 = '2026-12-16T10:00:01.000000+00:00';
+
+    sayRead('thread-reads', 'me', t1);
+    expect(channel.reads).toEqual([t1]);
+    // A burst of messages read: one pulse with the newest mark.
+    sayRead('thread-reads', 'me', t1);
+    sayRead('thread-reads', 'me', t2);
+    sayRead('thread-reads', 'me', t3);
+    expect(channel.reads).toEqual([t1]);
+    vi.advanceTimersByTime(READ_EVERY);
+    expect(channel.reads).toEqual([t1, t3]);
+    // The same mark again (a return to the app) is not said again.
+    sayRead('thread-reads', 'me', t3);
+    vi.advanceTimersByTime(READ_EVERY);
+    expect(channel.reads).toEqual([t1, t3]);
+    stop();
   });
 });

@@ -342,10 +342,95 @@ export interface MyThreadsState {
   error: string | null;
   reload: () => void;
   messageChanged: (id: string) => void;
+  /** A new message's live row, shown on its conversation's line at once. */
+  messageArrived: (row: Record<string, unknown>) => void;
+}
+
+/**
+ * A new message as its live frame carried it (20261213000000): the whole row,
+ * sent only to the members who may read it, the same rule as the list's own
+ * read (private.live_member_sees_actor and my_hidden_member_ids). `seq` orders
+ * it against the list's reads.
+ */
+export interface ArrivedMessage {
+  seq: number;
+  threadId: string;
+  body: string;
+  authorId: string | null;
+  at: string;
+  notice: ChatNotice | null;
+  /** Somebody else's words: the line turns unread, as the list's read would. */
+  othersWords: boolean;
+}
+
+/** A new message's frame as the list shows it; null for anything not a whole row. */
+export function arrivedMessage(
+  row: Record<string, unknown>,
+  readerId: string | null,
+  seq: number,
+): ArrivedMessage | null {
+  if (!isWholeMessageRow(row) || row.removed_at !== null) return null;
+  return {
+    seq,
+    threadId: row.thread_id,
+    body: row.body,
+    authorId: row.author_id,
+    at: row.created_at,
+    notice: toNotice(row.notice),
+    othersWords: readerId !== null && row.author_id !== readerId,
+  };
+}
+
+/**
+ * A conversation's line with a new message on it, as `chat_my_threads` would
+ * draw it: the newest words, and no reaction line, as a reaction only shows
+ * when it came after the last message. Unchanged when the line already shows
+ * something as new or newer.
+ */
+export function showArrived(thread: ChatThread, message: ArrivedMessage): ChatThread {
+  if (thread.id !== message.threadId) return thread;
+  const at = Date.parse(message.at);
+  if (Number.isNaN(at)) return thread;
+  if (thread.lastAt !== null && Date.parse(thread.lastAt) >= at) return thread;
+  return {
+    ...thread,
+    lastMessageAt: Date.parse(thread.lastMessageAt) >= at ? thread.lastMessageAt : message.at,
+    lastBody: message.body,
+    lastAuthorId: message.authorId,
+    lastAt: message.at,
+    lastRemoved: false,
+    lastNotice: message.notice,
+    lastReaction: null,
+    unread: thread.unread || message.othersWords,
+  };
+}
+
+const byActivity = (a: ChatThread, b: ChatThread) =>
+  Date.parse(b.lastMessageAt) - Date.parse(a.lastMessageAt);
+
+/**
+ * What a read of the list answered, with the messages that arrived live after
+ * it was asked (`seq` past `askedAt`) laid back over it: the read could not
+ * have seen them, and drawing it as it came would put an older message back
+ * on the line until the next read. What arrived before it was asked, the read
+ * has seen, and its answer is the last word (a removal, a block, unread).
+ */
+export function keepArrived(
+  read: readonly ChatThread[],
+  arrived: ReadonlyMap<string, ArrivedMessage>,
+  askedAt: number,
+): ChatThread[] {
+  const threads = read.map((thread) => {
+    const message = arrived.get(thread.id);
+    return message && message.seq > askedAt ? showArrived(thread, message) : thread;
+  });
+  return threads.some((thread, i) => thread !== read[i]) ? threads.sort(byActivity) : threads;
 }
 
 /** Every conversation the viewer is in, newest activity first. */
 export function useMyThreads(): MyThreadsState {
+  const account = useAccount();
+  const readerId = account.status === 'member' ? account.userId : null;
   const [threads, setThreads] = useState<ChatThread[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -353,6 +438,18 @@ export function useMyThreads(): MyThreadsState {
   // cancels whichever is running. The same shape as useChatRooms.
   const inFlight = useRef<AbortController | null>(null);
   const kept = useKeptRead();
+  // New messages shown from their live rows, by conversation, until a read
+  // asked after them answers (keepArrived).
+  const arrived = useRef(new Map<string, ArrivedMessage>());
+  const arrivals = useRef(0);
+  /** A read asked at `askedAt` answered for these conversations (all: null). */
+  const answered = useCallback((askedAt: number, ids: readonly string[] | null) => {
+    for (const [id, message] of arrived.current) {
+      if (message.seq <= askedAt && (ids === null || ids.includes(id))) {
+        arrived.current.delete(id);
+      }
+    }
+  }, []);
 
   const pending = useRef(new Set<string>());
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -369,6 +466,7 @@ export function useMyThreads(): MyThreadsState {
     inFlight.current = controller;
     const aborted = () => controller.signal.aborted;
     const landed = kept.start('threads');
+    const askedAt = arrivals.current;
 
     try {
       const { data, error: failure } = (await getSupabase()
@@ -383,7 +481,8 @@ export function useMyThreads(): MyThreadsState {
         setLoading(false);
         return;
       }
-      setThreads((data ?? []).map(toThread));
+      answered(askedAt, null);
+      setThreads(keepArrived((data ?? []).map(toThread), arrived.current, askedAt));
       setError(null);
       setLoading(false);
       landed();
@@ -395,11 +494,13 @@ export function useMyThreads(): MyThreadsState {
     } finally {
       if (inFlight.current === controller) inFlight.current = null;
     }
-  }, [kept, cancelChanges]);
+  }, [kept, cancelChanges, answered]);
 
-  // A private broadcast contains IDs only. Reload one authorized preview
-  // for a burst in one conversation. Several conversations share one list
-  // read. Never cancel a slow list read just because more messages arrived.
+  // Re-read one authorized line for a burst in one conversation. Several
+  // conversations share one list read. Never cancel a slow list read just
+  // because more messages arrived. A new message is on its line before this
+  // (messageArrived); the read still follows, for what the frame cannot say
+  // (unread as the database counts it, a removal, a reaction).
   const messageChanged = useCallback(
     (id: string) => {
       pending.current.add(id);
@@ -422,21 +523,24 @@ export function useMyThreads(): MyThreadsState {
         }
         const controller = new AbortController();
         inFlight.current = controller;
+        const askedAt = arrivals.current;
         try {
           const result = await readThreadRow(threadId, controller.signal);
           if (controller.signal.aborted) return;
           if (result.error) throw new Error(result.error.message);
           const row = result.data;
+          answered(askedAt, [threadId]);
           setThreads((previous) => {
             const rest = previous.filter((t) => t.id !== threadId);
             if (!row) return rest;
-            return [toThread(row), ...rest].sort(
-              (a, b) => Date.parse(b.lastMessageAt) - Date.parse(a.lastMessageAt),
+            return [...keepArrived([toThread(row)], arrived.current, askedAt), ...rest].sort(
+              byActivity,
             );
           });
         } catch {
           // A failed preview may have been removed. Stop showing its old body.
           if (!controller.signal.aborted) {
+            arrived.current.delete(threadId);
             setThreads((previous) => previous.filter((t) => t.id !== threadId));
             setError('Could not update your conversations.');
             cancelChanges();
@@ -454,7 +558,31 @@ export function useMyThreads(): MyThreadsState {
       };
       timer.current = setTimeout(drain, 850 + Math.random() * 650);
     },
-    [cancelChanges, load],
+    [cancelChanges, load, answered],
+  );
+
+  // The frame carries the new message's whole row (20261213000000), so its
+  // conversation's line shows it now rather than after the jittered re-read
+  // above, which the caller still asks for (messageChanged).
+  const messageArrived = useCallback(
+    (row: Record<string, unknown>) => {
+      if (pageHidden()) return;
+      const message = arrivedMessage(row, readerId, arrivals.current + 1);
+      if (!message) return;
+      arrivals.current = message.seq;
+      arrived.current.set(message.threadId, message);
+      setThreads((previous) => {
+        const at = previous.findIndex((t) => t.id === message.threadId);
+        const line = previous[at];
+        if (!line) return previous;
+        const shown = showArrived(line, message);
+        if (shown === line) return previous;
+        const next = [...previous];
+        next[at] = shown;
+        return next.sort(byActivity);
+      });
+    },
+    [readerId],
   );
 
   useEffect(() => {
@@ -470,7 +598,7 @@ export function useMyThreads(): MyThreadsState {
     void load();
   }, [load]);
 
-  return { threads, loading, error, reload, messageChanged };
+  return { threads, loading, error, reload, messageChanged, messageArrived };
 }
 
 /**

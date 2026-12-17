@@ -48,6 +48,12 @@ export const SAY_EVERY = 3_000;
 export const QUIET_AFTER = 5_000;
 /** Not heard from for this long and a reader lets the dots go. */
 export const FORGET_AFTER = 7_000;
+/**
+ * Read marks go out at most this often per conversation. In a busy group every
+ * reader says a mark for nearly every message, and each is heard by every
+ * other member: one pulse carrying the newest mark replaces a burst.
+ */
+export const READ_EVERY = 1_000;
 /** A closed screen keeps its channel this long, so coming straight back reuses it. */
 const LINGER = 2_000;
 
@@ -63,6 +69,12 @@ interface Line {
   channel: RealtimeChannel | null;
   joined: boolean;
   timer: ReturnType<typeof setTimeout> | null;
+  /** The last read mark that went out, by member: the same one is not said twice. */
+  readSaid: Map<string, string>;
+  /** Marks waiting for the next READ_EVERY pulse, the newest by member. */
+  readWaiting: Map<string, string>;
+  readTimer: ReturnType<typeof setTimeout> | null;
+  readLast: number;
 }
 
 /**
@@ -90,6 +102,10 @@ function open(threadId: string): Line {
     channel: null,
     joined: false,
     timer: null,
+    readSaid: new Map(),
+    readWaiting: new Map(),
+    readTimer: null,
+    readLast: 0,
   };
   lines.set(threadId, line);
   const start = () => {
@@ -130,6 +146,10 @@ function close(threadId: string, line: Line) {
   if (line.users > 0) return;
   line.timer = setTimeout(() => {
     lines.delete(threadId);
+    // READ_EVERY is shorter than LINGER, so a waiting mark has gone by now.
+    if (line.readTimer) clearTimeout(line.readTimer);
+    line.readTimer = null;
+    line.readWaiting.clear();
     const channel = line.channel;
     line.joined = false;
     if (!channel) return;
@@ -143,9 +163,24 @@ function close(threadId: string, line: Line) {
   }, LINGER);
 }
 
-function send(line: Line | null | undefined, event: string, payload: Record<string, string>) {
-  if (!line?.channel || !line.joined) return;
+/** True when it went out (the channel is joined). */
+function send(
+  line: Line | null | undefined,
+  event: string,
+  payload: Record<string, string>,
+): boolean {
+  if (!line?.channel || !line.joined) return false;
   void line.channel.send({ type: 'broadcast', event, payload }).catch(() => undefined);
+  return true;
+}
+
+function sayWaitingReads(line: Line) {
+  line.readTimer = null;
+  line.readLast = Date.now();
+  for (const [member, at] of line.readWaiting) {
+    if (send(line, 'read', { member, at })) line.readSaid.set(member, at);
+  }
+  line.readWaiting.clear();
 }
 
 // A typing pulse is obsolete by the next pulse. Never queue or replay one.
@@ -176,22 +211,35 @@ function say(
   memberId: string,
   throughDatabase: boolean,
   filtered: ReturnType<typeof typingSender>,
-) {
+): boolean {
   // Never fall back to a group broadcast when visibility is uncertain.
   if (throughDatabase) {
     if (liveByBroadcast()) filtered(said);
-    return;
+    return true;
   }
-  send(line, said, { member: memberId });
+  return send(line, said, { member: memberId });
 }
 
 /**
  * Tell the others with this conversation open that `memberId` has read
  * through the message written at `at`. Free: phone to phone, and nothing at
- * all when no screen here has the conversation's channel open.
+ * all when no screen here has the conversation's channel open. The caller
+ * only moves a mark forward, so the newest one said wins. The first mark goes
+ * at once; marks within READ_EVERY of it go together as one, the newest, and
+ * a mark already said is not said again.
  */
 export function sayRead(threadId: string, memberId: string, at: string): void {
-  send(lines.get(threadId), 'read', { member: memberId, at });
+  const line = lines.get(threadId);
+  if (!line) return;
+  if (line.readSaid.get(memberId) === at && !line.readWaiting.has(memberId)) return;
+  line.readWaiting.set(memberId, at);
+  if (line.readTimer) return;
+  const wait = line.readLast + READ_EVERY - Date.now();
+  if (wait <= 0) sayWaitingReads(line);
+  else
+    line.readTimer = setTimeout(() => {
+      sayWaitingReads(line);
+    }, wait);
 }
 
 /** Hear the others' read marks in a conversation while it is open. */
@@ -224,6 +272,8 @@ export function useTyping(
   const [typing, setTyping] = useState<readonly string[]>([]);
   const line = useRef<Line | null>(null);
   const saying = useRef(false);
+  // Whether a "typing" went out since the last "stopped": none, none to take back.
+  const said = useRef(false);
   const lastSaid = useRef(0);
   const quiet = useRef<ReturnType<typeof setTimeout> | null>(null);
   const filtered = useMemo(() => typingSender(threadId, me), [threadId, me]);
@@ -235,6 +285,8 @@ export function useTyping(
     quiet.current = null;
     if (!saying.current) return;
     saying.current = false;
+    if (!said.current) return;
+    said.current = false;
     if (me) say(line.current, 'stopped', me, viaDatabase.current, filtered);
   }, [me, filtered]);
 
@@ -296,7 +348,7 @@ export function useTyping(
       }
       const now = Date.now();
       if (!saying.current || now - lastSaid.current >= SAY_EVERY) {
-        say(line.current, 'typing', me, viaDatabase.current, filtered);
+        if (say(line.current, 'typing', me, viaDatabase.current, filtered)) said.current = true;
         saying.current = true;
         lastSaid.current = now;
       }

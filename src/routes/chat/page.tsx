@@ -94,6 +94,7 @@ export default function ChatPage() {
     error: threadsError,
     reload: reloadThreads,
     messageChanged,
+    messageArrived,
   } = useMyThreads();
 
   // Messages in this member's own conversations, one subscription for all of
@@ -109,9 +110,15 @@ export default function ChatPage() {
     table: 'chat_messages',
     filter: messagesFilter ?? undefined,
     onChange: reloadThreadsSoon,
-    onRow: (row) => {
-      if (typeof row.thread_id === 'string') messageChanged(row.thread_id);
-      else reloadThreadsSoon();
+    onRow: (row, event) => {
+      if (typeof row.thread_id !== 'string') {
+        reloadThreadsSoon();
+        return;
+      }
+      // A new message's frame is its whole row: on its line now, and the
+      // line is read again shortly after, as before, for the last word.
+      if (event === 'INSERT') messageArrived(row);
+      messageChanged(row.thread_id);
     },
     enabled: messagesFilter !== null,
   });

@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   forgetLastSeen,
+  homeRefreshDelay,
   lastHomeFeed,
   lastMember,
   rememberMember,
@@ -49,6 +50,24 @@ describe('what this device last saw', () => {
     expect(lastMember()).toBeNull();
     expect(lastHomeFeed('u1')).toBeNull();
     expect(lastHomeFeed('u2')).toBeNull();
+  });
+
+  it('paces only a recent non-empty feed belonging to this member', () => {
+    saveHomeFeed('u1', [{ id: 't1' }]);
+    expect(homeRefreshDelay('u1')).toBeGreaterThanOrEqual(1500);
+    expect(homeRefreshDelay('u2')).toBe(0);
+    saveHomeFeed('u1', []);
+    expect(homeRefreshDelay('u1')).toBe(0);
+    localStorage.setItem(
+      'club:home-feed:u1',
+      JSON.stringify({ at: Date.now() - 11_000, rows: [{}] }),
+    );
+    expect(homeRefreshDelay('u1')).toBeGreaterThanOrEqual(1500);
+    localStorage.setItem(
+      'club:home-feed:u1',
+      JSON.stringify({ at: Date.now() - 61_000, rows: [{}] }),
+    );
+    expect(homeRefreshDelay('u1')).toBe(0);
   });
 
   it('does not open on a feed more than a week old', () => {

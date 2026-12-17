@@ -70,6 +70,20 @@
 
 begin;
 
+-- Replacing the trigger function can silently reset the per-function setting
+-- from 20261213020000. Only the plan is shared across recipients.
+do $$
+begin
+  if not exists (
+    select 1 from pg_proc
+     where oid = 'private.live_update_send()'::regprocedure
+       and 'plan_cache_mode=force_generic_plan' = any(proconfig)
+  ) then
+    raise exception 'live_update_send is missing the reusable query plan setting';
+  end if;
+end;
+$$;
+
 create function pg_temp.check_true(ok boolean, label text) returns void language plpgsql as $$
 begin
   if ok is true then

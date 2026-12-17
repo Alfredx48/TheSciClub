@@ -117,8 +117,8 @@ export function waitLeft(key: string, now: number = Date.now()): number {
  * failures earned. Resolves early, without reading, when `signal` aborts;
  * the caller checks `signal.aborted` as it would after any await.
  */
-export function paced(key: string, signal: AbortSignal): Promise<void> {
-  const ms = waitLeft(key);
+export function paced(key: string, signal: AbortSignal, minimum = 0): Promise<void> {
+  const ms = Math.max(minimum, waitLeft(key));
   if (ms === 0 || signal.aborted) return Promise.resolve();
   return new Promise((resolve) => {
     const done = () => {

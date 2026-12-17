@@ -65,6 +65,7 @@ export function SurveyCard({
 
   useEffect(() => {
     let live = true;
+    let timer: ReturnType<typeof setTimeout> | undefined;
     const load = () => {
       void readSurvey().then((found) => {
         if (live && found) setSurvey(found);
@@ -74,11 +75,13 @@ export function SurveyCard({
       load();
     } else {
       void ready().then(() => {
-        if (live) load();
+        // Give the feed priority and cancel work for a fleeting visit.
+        if (live) timer = setTimeout(load, 1200);
       });
     }
     return () => {
       live = false;
+      clearTimeout(timer);
     };
   }, [ready]);
 

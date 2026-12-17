@@ -32,11 +32,28 @@
  * events/format.ts writes it.
  */
 
+const formatters = new Map<string, Intl.DateTimeFormat>();
+const formatted = new Map<string, Record<string, string>>();
+
 function partsIn(date: Date, timeZone: string | undefined, options: Intl.DateTimeFormatOptions) {
   // en-US for the same reason events/format.ts gives: the surrounding prose is
   // English and these strings sit in fixed columns.
-  const formatter = new Intl.DateTimeFormat('en-US', { ...options, timeZone });
-  return Object.fromEntries(formatter.formatToParts(date).map((part) => [part.type, part.value]));
+  const key = JSON.stringify([timeZone ?? date.getTimezoneOffset(), options]);
+  const instant = `${key}:${date.getTime()}`;
+  const cached = formatted.get(instant);
+  if (cached) return cached;
+  let formatter = formatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat('en-US', { ...options, timeZone });
+    if (formatters.size >= 32) formatters.clear();
+    formatters.set(key, formatter);
+  }
+  const parts = Object.fromEntries(
+    formatter.formatToParts(date).map((part) => [part.type, part.value]),
+  );
+  if (formatted.size >= 1024) formatted.clear();
+  formatted.set(instant, parts);
+  return parts;
 }
 
 /** The calendar day in the given zone, as a sortable `2026-09-18`. */

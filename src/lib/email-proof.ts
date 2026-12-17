@@ -92,7 +92,9 @@ export function useUnprovenEmail(ready: () => Promise<void> = afterFirstContent)
   useEffect(() => {
     if (!memberId) return;
     let live = true;
+    let reminder: ReturnType<typeof setTimeout> | undefined;
     const read = () => {
+      clearTimeout(reminder);
       void unprovenEmail(memberId).then((address) => {
         if (live) setState({ memberId, address });
       });
@@ -101,12 +103,17 @@ export function useUnprovenEmail(ready: () => Promise<void> = afterFirstContent)
       read();
     } else {
       void ready().then(() => {
-        if (live) read();
+        if (!live) return;
+        // The Home reminder can wait for the cards. Explicit email changes
+        // and the joining screen still check immediately.
+        if (window.location.pathname === '/home') reminder = setTimeout(read, 1800);
+        else read();
       });
     }
     window.addEventListener(CHANGED, read);
     return () => {
       live = false;
+      clearTimeout(reminder);
       window.removeEventListener(CHANGED, read);
     };
   }, [memberId, ready]);

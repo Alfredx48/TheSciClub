@@ -101,11 +101,11 @@
             member.catch(() => undefined);
             const path = location.pathname.replace(/\/+$/, '');
             const feed =
-              path === '' || path === '/home'
+              (path === '' || path === '/home') && !localStorage.getItem('club:home-feed:' + session.user.id)
                 ? fetch(url + '/rest/v1/rpc/home_feed', {
                     method: 'POST',
                     headers: Object.assign({ 'Content-Type': 'application/json' }, headers),
-                    body: JSON.stringify({ p_show: 'all', p_sort: 'ranking', max_rows: 40 }),
+                    body: JSON.stringify({ p_show: 'all', p_sort: 'ranking', max_rows: 6 }),
                   }).then(json)
                 : null;
             if (feed) feed.catch(() => undefined);

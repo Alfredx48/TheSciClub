@@ -8,6 +8,7 @@ import { getSupabase } from '@/lib/supabase';
  * start a second expensive ranking and the member is told what happened.
  */
 export type FeedRead = unknown[] | 'missing' | FeedFailed;
+export type InitialFeed = FeedRead | { preview: unknown[] };
 export interface FeedFailed {
   failed: FailureKind;
 }
@@ -32,9 +33,10 @@ export async function readHomeFeed(
   view: HomeView,
   signal: AbortSignal,
   accessToken?: string,
+  minimumDelay = 0,
 ): Promise<FeedRead> {
   const key = homeFeedKey(view);
-  await paced(key, signal);
+  await paced(key, signal, minimumDelay);
   const cancelled = () => signal.aborted;
   if (cancelled()) return { failed: 'aborted' };
   try {
