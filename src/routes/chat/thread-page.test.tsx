@@ -592,12 +592,47 @@ describe('dates in a conversation', () => {
 });
 
 describe('a long conversation', () => {
+  it('reveals local history before requesting another page', async () => {
+    db.messages = Array.from({ length: 40 }, (_, i) => message({ id: `m${i}` }));
+    db.hasEarlier = true;
+    renderThread();
+    expect(document.getElementById('message-m0')).toBeNull();
+    expect(document.getElementById('message-m39')).toBeInTheDocument();
+    const earlier = screen.getByRole('button', { name: 'Show earlier messages' });
+    await userEvent.click(earlier);
+    expect(document.getElementById('message-m0')).toBeInTheDocument();
+    expect(db.loadEarlier).not.toHaveBeenCalled();
+    await userEvent.click(earlier);
+    expect(db.loadEarlier).toHaveBeenCalledTimes(1);
+  });
+
+  it('keeps an older linked message mounted without fetching it again', () => {
+    db.messages = Array.from({ length: 40 }, (_, i) => message({ id: `m${i}` }));
+    Element.prototype.scrollIntoView = vi.fn();
+    try {
+      renderThread('/chat/t/th1?message=m1');
+      expect(document.getElementById('message-m1')).toBeInTheDocument();
+      expect(db.reveal).not.toHaveBeenCalled();
+    } finally {
+      Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
+    }
+  });
+
   it('offers Show earlier while older messages exist, and asks for them', async () => {
     db.messages = [message({ id: 'm1' })];
     db.hasEarlier = true;
-    renderThread();
+    const view = renderThread();
     await userEvent.click(screen.getByRole('button', { name: 'Show earlier messages' }));
     expect(db.loadEarlier).toHaveBeenCalledTimes(1);
+    db.messages = Array.from({ length: 40 }, (_, i) => message({ id: `m${40 - i}` }));
+    view.rerender(
+      <MemoryRouter initialEntries={['/chat/t/th1']}>
+        <Routes>
+          <Route path="/chat/t/:threadId" element={<ThreadPage />} />
+        </Routes>
+      </MemoryRouter>,
+    );
+    expect(document.getElementById('message-m40')).toBeInTheDocument();
   });
 
   it('offers nothing once the whole conversation is loaded', () => {
@@ -687,6 +722,7 @@ describe('staying on the newest message while photographs load', () => {
         }
       },
     );
+    db.messages = Array.from({ length: 40 }, (_, i) => message({ id: `m${i}` }));
     renderThread();
     const box = (await screen.findByRole('log')).parentElement;
     if (!box) throw new Error('The log has no scrolling box around it.');

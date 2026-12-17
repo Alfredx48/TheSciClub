@@ -9,6 +9,7 @@ import {
   useRef,
   useState,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { Link, useLocation, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { HeaderBack } from '@/components/back-line';
 import { BackLink } from '@/components/back-link';
@@ -295,6 +296,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   const wantedMessage = searchParams.get('message');
   const { key: navigationKey } = useLocation();
   const wantedNavigation = wantedMessage ? `${wantedMessage}:${navigationKey}` : null;
+  const [readingHistory, setReadingHistory] = useState(false);
   const shownFor = useRef<string | null>(null);
   // A linked message older than the newest page is read back to, once.
   const [seeking, setSeeking] = useState<string | null>(null);
@@ -322,6 +324,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     seen.current = newestId;
     const target = wantedMessage ? document.getElementById(`message-${wantedMessage}`) : null;
     if (target) {
+      setReadingHistory(true);
       pin.hold(() => {
         target.scrollIntoView({ block: 'center' });
       });
@@ -401,7 +404,13 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   // Show earlier keeps what the reader was looking at where it was: the
   // distance from the bottom is put back once the earlier messages are drawn.
   const keepFromBottom = useRef<number | null>(null);
-  const oldestId = messages[0]?.id;
+  // Bound layout work while following live chat. Keep the complete history
+  // in memory for quotes, receipts and navigation. Once the reader goes back,
+  // leave the list intact so incoming messages cannot displace their anchor.
+  const windowed = !readingHistory && !wantedMessage && shown.length > 32;
+  const rendered = windowed ? shown.slice(-32) : shown;
+  const lastTop = useRef(0);
+  const oldestId = rendered[0]?.id;
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new oldest message is why it runs.
   useLayoutEffect(() => {
     const element = scroller.current;
@@ -409,22 +418,27 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     if (!element || kept === null) return;
     keepFromBottom.current = null;
     element.scrollTop = element.scrollHeight - kept;
+    lastTop.current = element.scrollTop;
   }, [oldestId]);
   function showEarlier() {
     const element = scroller.current;
     if (element) keepFromBottom.current = element.scrollHeight - element.scrollTop;
     pin.release();
-    void loadEarlier();
+    setReadingHistory(true);
+    if (!windowed) void loadEarlier();
   }
 
   /**
    * Coming back down to the newest message takes the hold up again, without a jump. Only on the
    * way down: doing it on a small scroll up pulled the reader back (the owner, 2026-10-26).
    */
-  const lastTop = useRef(0);
   function onScroll() {
     const element = scroller.current;
     if (!element) return;
+    if (!readingHistory && element.scrollTop < lastTop.current && !pin.holding()) {
+      if (windowed) keepFromBottom.current = element.scrollHeight - element.scrollTop;
+      setReadingHistory(true);
+    }
     const goingDown = element.scrollTop > lastTop.current;
     lastTop.current = element.scrollTop;
     if (pin.holding() || !goingDown) return;
@@ -455,6 +469,11 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
 
   /** Scroll the quoted message into view and light it up once. */
   function showQuoted(messageId: string) {
+    pin.release();
+    if (!readingHistory)
+      flushSync(() => {
+        setReadingHistory(true);
+      });
     const element = document.getElementById(`message-${messageId}`);
     if (!element) return;
     element.scrollIntoView({ block: 'center', behavior: motionReduced() ? 'auto' : 'smooth' });
@@ -525,6 +544,10 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   const rowActions = useRowActions({
     quoteTap: showQuoted,
     edit: (id) => {
+      if (windowed && scroller.current) {
+        keepFromBottom.current = scroller.current.scrollHeight - scroller.current.scrollTop;
+        setReadingHistory(true);
+      }
       setEditingId(id);
     },
     reply: (message) => {
@@ -752,7 +775,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
           aria-live="polite"
           aria-label={`Messages with ${title}`}
         >
-          {hasEarlier ? (
+          {windowed || hasEarlier ? (
             <div className="mb-2.5 flex flex-col items-center gap-1">
               <button
                 type="button"
@@ -788,10 +811,10 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
                 : 'Whatever you write here is between the two of you.'}
             </p>
           ) : (
-            shown.map((message, index) => (
+            rendered.map((message, index) => (
               <Fragment key={message.id}>
                 {index === 0 ||
-                !sameChatDay(shown[index - 1]?.createdAt ?? '', message.createdAt) ? (
+                !sameChatDay(rendered[index - 1]?.createdAt ?? '', message.createdAt) ? (
                   <p className="mt-1 mb-3 text-center font-semibold text-[0.6875rem] text-grey">
                     {chatDayHeading(message.createdAt)}
                   </p>
