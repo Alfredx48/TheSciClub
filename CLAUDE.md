@@ -152,7 +152,9 @@ week in seven lines. Most of it is read from git; what git cannot say is in
   (admin/changes/README.md). A hook runs that check before each `git commit`
   with an entry and holds the commit once (2026-12-13): when it does, start
   the thread where the work started and add what belongs, then commit again.
-  The change log shows them under the change.
+  An entry with no prompts at all is held every time (2026-12-15), until it
+  quotes them or says why none were typed (`prompts: none, <why>`), and the
+  change log marks it "No prompts". The change log shows them under the change.
   **They are public too**: first take out names (of anybody but the people
   who build the club, and of organizations that take part in it), contact
   details, codes, anything pasted or said by somebody else, and personal
