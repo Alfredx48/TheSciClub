@@ -429,6 +429,10 @@ export function monthAfterStarts(month: string): string {
 
 // --------------------------------------------- the leaderboards for all --
 
+/** The leaderboards are for members with this many Wheelie points in all, and list only
+ * them (public.wheelie_board, 20261217130000). Administrators may read them with fewer. */
+export const LEADERBOARD_POINTS = 300;
+
 /** How far back a board counts (20261203130000): rolling days, or every point. */
 export type BoardWindow = 'week' | 'days30' | 'lifetime';
 

@@ -24,6 +24,8 @@ const EVERYONE = 'everyone';
  * reader's largest organization, or everyone when they have none
  * (public.wheelie_board, 20261203130000). The monthly board and the Hall of
  * Top Wheelies stay for administrators at /wheelie-points/leaderboard.
+ * From 300 Wheelie points in all (20261217130000): History links here only then, and the
+ * boards list only members with 300 or more.
  */
 export default function LeaderboardsPage() {
   const account = useAccount();
