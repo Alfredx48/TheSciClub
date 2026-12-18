@@ -277,7 +277,8 @@ export function rememberMentions(
 ): void {
   for (const row of rows) {
     if (row.username) {
-      known.set(row.username.toLowerCase(), { id: row.id, hasProfile: row.has_profile });
+      const name = row.username.toLowerCase();
+      known.set(name, { id: row.id, hasProfile: row.has_profile });
     }
   }
   for (const text of words) {

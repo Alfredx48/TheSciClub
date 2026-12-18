@@ -120,13 +120,23 @@ function toAuthor(row: ChatAuthorRow): ChatAuthor {
 }
 
 /** Authors that came embedded in another read (Home's topics). */
-export function rememberChatAuthors(rows: readonly ChatAuthorRow[]): void {
+export function rememberChatAuthors(
+  rows: readonly ChatAuthorRow[],
+  /**
+   * Bylines kept on the device (lib/chat/device-cache.ts): only for authors
+   * not read since, and stale, so the next screen to draw them reads them
+   * once (their injury fields and directory link are not kept).
+   */
+  { keepKnown = false }: { keepKnown?: boolean } = {},
+): void {
   let moved = false;
   for (const row of rows) {
     const before = cache.get(row.id);
+    if (keepKnown && (before || missing.has(row.id))) continue;
     if (before && before.photoPath !== row.photo_path) moved = true;
     cache.set(row.id, toAuthor(row));
-    stale.delete(row.id);
+    if (keepKnown) stale.add(row.id);
+    else stale.delete(row.id);
   }
   // A face changed in another read: open screens redraw it, reading nothing.
   if (moved) tellAuthorWatchers();
@@ -167,7 +177,11 @@ export async function fetchChatAuthors(ids: string[]): Promise<Map<string, ChatA
  * draw the name with `authorName` (./author-name.ts), which tells an id still being looked up
  * from a member who has gone.
  */
-export function useChatAuthors(ids: (string | null)[]): Map<string, ChatAuthor> {
+export function useChatAuthors(
+  ids: (string | null)[],
+  /** `read: false` draws only what is known and asks for nothing (yet). */
+  { read = true }: { read?: boolean } = {},
+): Map<string, ChatAuthor> {
   const [byId, setById] = useState<Map<string, ChatAuthor>>(() => new Map(cache));
   const [round, setRound] = useState(0);
   useEffect(() => {
@@ -187,16 +201,21 @@ export function useChatAuthors(ids: (string | null)[]): Map<string, ChatAuthor> 
   const key = [...new Set(ids.filter((id): id is string => Boolean(id)))].sort().join(',');
 
   useEffect(() => {
-    if (!key) return;
+    // Not read yet (a kept copy unchecked): nobody counts as shown.
+    if (!key || !read) return;
     const self = Symbol();
     shownIds.set(self, key.split(','));
     return () => {
       shownIds.delete(self);
     };
-  }, [key]);
+  }, [key, read]);
 
   useEffect(() => {
     if (!key || round < 0) return;
+    if (!read) {
+      setById(new Map(cache));
+      return;
+    }
     let live = true;
     void fetchChatAuthors(key.split(',')).then((map) => {
       if (live) setById(map);
@@ -204,7 +223,7 @@ export function useChatAuthors(ids: (string | null)[]): Map<string, ChatAuthor> 
     return () => {
       live = false;
     };
-  }, [key, round]);
+  }, [key, round, read]);
 
   // Authors already known (remembered with the read that named them) are
   // drawn on the first render, not "…" until the effect has run.

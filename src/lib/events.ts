@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import type { EventWhen } from '@/lib/event-over';
 import { preparePhoto } from '@/lib/image';
@@ -757,14 +757,47 @@ let viewerCache: { memberId: string; data: ViewerData; at: number } | null = nul
 let viewerInFlight: { memberId: string; read: Promise<ViewerReadResult> } | null = null;
 
 /** Forget the shared viewer RSVP cache (on RSVP/calendar changes, sign-out, or reload). */
-export function forgetViewerEvents(): void {
-  viewerCache = null;
-  viewerInFlight = null;
+let viewerGeneration = 0;
+// Hidden tabs detach their effects. Keep acknowledged changes until a
+// successful read supersedes them, even if no Events screen is listening.
+let viewerSession = 0;
+let savedAnswers: { memberId: string; changes: Map<string, RsvpStatus | null> } | null = null;
+function rememberAnswer(
+  session: number,
+  memberId: string,
+  eventId: string,
+  answer: RsvpStatus | null,
+) {
+  if (session !== viewerSession) return;
+  if (savedAnswers?.memberId !== memberId) savedAnswers = { memberId, changes: new Map() };
+  savedAnswers.changes.set(eventId, answer);
 }
 
-onForgetSharedReads(forgetViewerEvents);
+const viewerListeners = new Set<() => void>();
+function subscribeViewer(refresh: () => void) {
+  viewerListeners.add(refresh);
+  return () => {
+    viewerListeners.delete(refresh);
+  };
+}
+function viewerVersion() {
+  return viewerGeneration;
+}
+export function forgetViewerEvents(): void {
+  viewerGeneration++;
+  viewerCache = null;
+  viewerInFlight = null;
+  for (const refresh of viewerListeners) refresh();
+}
+
+onForgetSharedReads(() => {
+  viewerSession++;
+  savedAnswers = null;
+  forgetViewerEvents();
+});
 onRsvpChanged(forgetViewerEvents);
 onCalendarChanged(forgetViewerEvents);
+onDirectoryChanged(forgetViewerEvents);
 
 function freshViewerData(memberId: string | null): ViewerData | null {
   if (!memberId || viewerCache?.memberId !== memberId) return null;
@@ -784,12 +817,11 @@ export function cachedViewerRsvp(
   return cached.rsvps.get(eventId) ?? null;
 }
 
-function readViewerEvents(memberId: string, force = false): Promise<ViewerReadResult> {
-  if (!force) {
-    const cached = freshViewerData(memberId);
-    if (cached) return Promise.resolve({ data: cached, error: null });
-    if (viewerInFlight?.memberId === memberId) return viewerInFlight.read;
-  }
+function readViewerEvents(memberId: string): Promise<ViewerReadResult> {
+  const cached = freshViewerData(memberId);
+  if (cached) return Promise.resolve({ data: cached, error: null });
+  if (viewerInFlight?.memberId === memberId) return viewerInFlight.read;
+  const generation = viewerGeneration;
   const read = (async (): Promise<ViewerReadResult> => {
     try {
       const supabase = getSupabase();
@@ -809,7 +841,10 @@ function readViewerEvents(memberId: string, force = false): Promise<ViewerReadRe
         return when ? [[row.event_id, when] as const] : [];
       });
       const data: ViewerData = { rsvps, whens: new Map(dated) };
-      viewerCache = { memberId, data, at: Date.now() };
+      if (generation === viewerGeneration) {
+        viewerCache = { memberId, data, at: Date.now() };
+        if (savedAnswers?.memberId === memberId) savedAnswers = null;
+      }
       return { data, error: null };
     } catch (e) {
       return { data: null, error: describeThrown(e, 'Could not load your events.') };
@@ -830,62 +865,61 @@ function readViewerEvents(memberId: string, force = false): Promise<ViewerReadRe
  * advisory.
  */
 export function useViewerEvents(memberId: string | null): ViewerState {
-  const initial = freshViewerData(memberId);
-  const [rsvps, setRsvps] = useState<Map<string, RsvpStatus>>(() => initial?.rsvps ?? new Map());
-  const [whens, setWhens] = useState<Map<string, EventWhen>>(() => initial?.whens ?? new Map());
-  const [loading, setLoading] = useState(() => Boolean(memberId) && initial === null);
-  const [error, setError] = useState<string | null>(null);
-
-  const kept = useKeptRead();
-  const load = useCallback(
-    (force: boolean, isLive: () => boolean) => {
-      const landed = kept.start(memberId ?? '');
-      if (!memberId) {
-        setRsvps(new Map());
-        setWhens(new Map());
-        setError(null);
-        setLoading(false);
-        return;
-      }
-      void readViewerEvents(memberId, force).then((result) => {
-        if (!isLive()) return;
-        if (result.error !== null) {
-          setError(result.error);
-          setLoading(false);
-          return;
-        }
-        setRsvps(result.data.rsvps);
-        setWhens(result.data.whens);
-        setError(null);
-        setLoading(false);
-        landed();
-      });
-    },
-    [memberId, kept],
-  );
-
-  useEffect(() => {
-    let live = true;
+  const generation = useSyncExternalStore(subscribeViewer, viewerVersion, viewerVersion);
+  const [empty] = useState<ViewerData>(() => ({ rsvps: new Map(), whens: new Map() }));
+  const [state, setState] = useState(() => {
     const cached = freshViewerData(memberId);
-    if (cached) {
-      setRsvps(cached.rsvps);
-      setWhens(cached.whens);
-      setError(null);
-      setLoading(false);
-      return;
+    return {
+      memberId,
+      data: cached,
+      loading: Boolean(memberId && !cached),
+      error: null as string | null,
+    };
+  });
+  const kept = useKeptRead();
+  useEffect(() => {
+    const key = JSON.stringify([memberId, generation]);
+    if (!memberId || kept.fresh(key)) return;
+    let live = true;
+    const landed = kept.start(key);
+    if (savedAnswers?.memberId === memberId) {
+      const changes = new Map(savedAnswers.changes);
+      setState((previous) => {
+        const current = previous.memberId === memberId ? previous.data : null;
+        const rsvps = new Map(current?.rsvps);
+        const whens = new Map(current?.whens);
+        for (const [event, answer] of changes) {
+          if (answer) rsvps.set(event, answer);
+          else {
+            rsvps.delete(event);
+            whens.delete(event);
+          }
+        }
+        return { memberId, data: { rsvps, whens }, error: null, loading: false };
+      });
     }
-    if (!kept.fresh(memberId ?? '')) load(false, () => live);
+    void readViewerEvents(memberId).then((result) => {
+      if (!live || generation !== viewerGeneration) return;
+      setState((previous) => ({
+        memberId,
+        data: result.data ?? (previous.memberId === memberId ? previous.data : null),
+        error: result.error,
+        loading: false,
+      }));
+      if (result.data) landed();
+    });
     return () => {
       live = false;
     };
-  }, [load, kept, memberId]);
-
-  const reload = useCallback(() => {
-    forgetViewerEvents();
-    load(true, () => true);
-  }, [load]);
-
-  return { rsvps, whens, loading, error, reload };
+  }, [memberId, kept, generation]);
+  const current = memberId && state.memberId === memberId ? state : null;
+  return {
+    rsvps: current?.data?.rsvps ?? empty.rsvps,
+    whens: current?.data?.whens ?? empty.whens,
+    loading: current?.loading ?? Boolean(memberId),
+    error: current?.error ?? null,
+    reload: forgetViewerEvents,
+  };
 }
 
 /* --------------------------------------------------------------- mutations */
@@ -918,6 +952,7 @@ export async function setRsvp(
   memberId: string,
   status: RsvpStatus | null,
 ): Promise<WriteResult> {
+  const session = viewerSession;
   try {
     const supabase = getSupabase();
     if (status === null) {
@@ -927,6 +962,7 @@ export async function setRsvp(
         .eq('event_id', eventId)
         .eq('member_id', memberId);
       if (error) return { ok: false, error: describeError(error, RSVP_REFUSAL) };
+      rememberAnswer(session, memberId, eventId, null);
       rsvpChanged();
       keptReadsStale();
       return { ok: true };
@@ -938,6 +974,7 @@ export async function setRsvp(
         { onConflict: 'event_id,member_id' },
       );
     if (error) return { ok: false, error: describeError(error, RSVP_REFUSAL) };
+    rememberAnswer(session, memberId, eventId, status);
     rsvpChanged();
     keptReadsStale();
     // Going: "Get a reminder before it starts?" (AskAfterSending).
@@ -952,9 +989,7 @@ export async function setRsvp(
 }
 
 /**
- * What is said once an RSVP is saved (see src/lib/announce.tsx). The buttons
- * change only after the re-read, so without this a screen reader hears the
- * press and then nothing.
+ * Confirm the save to screen readers without waiting for the next read.
  */
 export function rsvpSaved(status: RsvpStatus | null): string {
   if (status === 'going') return 'You are going.';

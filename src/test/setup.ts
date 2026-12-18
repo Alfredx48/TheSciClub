@@ -13,7 +13,12 @@ import { forgetSharedReads } from '@/lib/shared-reads';
  * finds the previous test's markup instead. That fails honest tests and, worse,
  * passes dishonest ones.
  */
-afterEach(cleanup);
+// Unmount before invalidating stores. A mounted subscriber would otherwise
+// start requests after its test has cleared the mocks.
+afterEach(() => {
+  cleanup();
+  forgetSharedReads();
+});
 
 /**
  * A find or waitFor gives up after 3 seconds, not Testing Library's 1.
@@ -24,11 +29,6 @@ afterEach(cleanup);
  * find still returns the moment it finds; only a failing one waits longer.
  */
 configure({ asyncUtilTimeout: 3000 });
-
-/** Reads shared between screens start from nothing in each test (lib/shared-reads.ts). */
-afterEach(() => {
-  forgetSharedReads();
-});
 
 /** Each test's first focus is a return of its own (lib/page-return.ts). */
 afterEach(resetPageReturnForTest);

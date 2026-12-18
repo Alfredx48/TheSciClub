@@ -4,7 +4,18 @@ import { type BadgeRow, holdBadgesFor, takeBadgeCounts } from '@/lib/badges';
 import { deleteAttachments, MAX_ATTACHMENTS, useForgetTakenOff } from '@/lib/chat/attachments';
 import { AUTHOR_COLUMNS } from '@/lib/chat/author-columns';
 import { type ChatAuthorRow, rememberChatAuthors } from '@/lib/chat/authors';
+import {
+  holdOnScreen,
+  KEPT_VERSION,
+  type KeptAuthor,
+  type KeptConversation,
+  type KeptHeader,
+  type KeptToken,
+  keptConversations,
+  mayDrawKept,
+} from '@/lib/chat/device-cache';
 import { toLinkPreview } from '@/lib/chat/link-preview';
+import { BROADCAST_HIDDEN_CLOSE_MS } from '@/lib/chat/live-broadcast';
 import type { ThreadNotify } from '@/lib/chat/mutes';
 import type { ReactionRow } from '@/lib/chat/reactions';
 import { later } from '@/lib/chat/read-receipts';
@@ -483,6 +494,8 @@ export function useMyThreads(): MyThreadsState {
       }
       answered(askedAt, null);
       setThreads(keepArrived((data ?? []).map(toThread), arrived.current, askedAt));
+      // A conversation no longer listed (left, removed, gone) is not kept.
+      void keptConversations().keepOnly((data ?? []).map((row) => row.id));
       setError(null);
       setLoading(false);
       landed();
@@ -530,6 +543,8 @@ export function useMyThreads(): MyThreadsState {
           if (result.error) throw new Error(result.error.message);
           const row = result.data;
           answered(askedAt, [threadId]);
+          // No longer listed (left, removed, gone): not kept on the device either.
+          if (!row) void keptConversations().drop(threadId);
           setThreads((previous) => {
             const rest = previous.filter((t) => t.id !== threadId);
             if (!row) return rest;
@@ -665,6 +680,41 @@ const VIEWING_GRACE = 1_000;
  */
 export const FIRST_PAGE = 40;
 
+/** A conversation is saved on the device this long after it last changed on screen. */
+export const KEEP_AFTER_MS = 1_500;
+/**
+ * How long opening waits for the device's copy before reading as if there
+ * were none: IndexedDB answers in milliseconds, but a WebView waking up can
+ * take longer, and the network is not kept waiting for it.
+ */
+export const KEPT_WAIT_MS = 150;
+
+/** The device's copy of one conversation, or nothing if it is slow or fails. */
+function readKept(
+  store: ReturnType<typeof keptConversations>,
+  memberId: string,
+  threadId: string,
+): Promise<KeptConversation | undefined> {
+  return keptWithin(store.read(memberId, threadId));
+}
+
+/** What the device store answers, or nothing if it is slow or fails. */
+async function keptWithin<T>(asked: Promise<T | undefined>): Promise<T | undefined> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  try {
+    return await Promise.race([
+      asked.catch(() => undefined),
+      new Promise<undefined>((resolve) => {
+        timer = setTimeout(() => {
+          resolve(undefined);
+        }, KEPT_WAIT_MS);
+      }),
+    ]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /** The server's order: oldest first, by time and then id. */
 export function messageOrder(a: ChatMessage, b: ChatMessage): number {
   if (a.createdAt !== b.createdAt) return a.createdAt < b.createdAt ? -1 : 1;
@@ -685,6 +735,36 @@ function split(messages: readonly ChatMessage[]) {
   };
 }
 
+// A live edit or removal may beat the older database response to the screen.
+// Take identity and other metadata from the read even when retaining newer text.
+function reconcileMessage(previous: ChatMessage | undefined, incoming: ChatMessage): ChatMessage {
+  if (!previous || incoming.removedAt) return incoming;
+  if (previous.removedAt) {
+    return {
+      ...incoming,
+      body: '',
+      attachments: [],
+      linkPreview: null,
+      removedAt: previous.removedAt,
+      removedByAdmin: previous.removedByAdmin,
+    };
+  }
+  if (previous.editedAt && (!incoming.editedAt || later(previous.editedAt, incoming.editedAt))) {
+    return {
+      ...incoming,
+      body: previous.body,
+      editedAt: previous.editedAt,
+      linkPreview: previous.linkPreview,
+    };
+  }
+  return incoming;
+}
+
+function reconcilePage(current: LoadedMessages, page: readonly ChatMessage[]): ChatMessage[] {
+  const byId = new Map(current.messages.map((m) => [m.id, m]));
+  return page.map((m) => reconcileMessage(byId.get(m.id), m));
+}
+
 /**
  * The newest page laid over what is loaded. Older messages already loaded stay
  * when the page reaches back to them; with a gap between (a long time
@@ -696,14 +776,15 @@ export function mergeNewest(
   more: boolean,
 ): LoadedMessages {
   const { confirmed, pending } = split(current.messages);
+  const checked = reconcilePage(current, page);
   const oldest = page[0];
-  if (!oldest || !more) return { messages: [...page, ...pending], earlier: false };
+  if (!oldest || !more) return { messages: [...checked, ...pending], earlier: false };
   const newest = confirmed.at(-1);
   if (!newest || messageOrder(newest, oldest) < 0) {
-    return { messages: [...page, ...pending], earlier: true };
+    return { messages: [...checked, ...pending], earlier: true };
   }
   const older = confirmed.filter((m) => messageOrder(m, oldest) < 0);
-  return { messages: [...older, ...page, ...pending], earlier: current.earlier };
+  return { messages: [...older, ...checked, ...pending], earlier: current.earlier };
 }
 
 /**
@@ -733,7 +814,9 @@ export function upsertMessage(current: LoadedMessages, message: ChatMessage): Lo
   if (current.messages.some((m) => m.id === message.id)) {
     return {
       ...current,
-      messages: current.messages.map((m) => (m.id === message.id ? message : m)),
+      messages: current.messages.map((m) =>
+        m.id === message.id ? reconcileMessage(m, message) : m,
+      ),
     };
   }
   const { confirmed, pending } = split(current.messages);
@@ -787,6 +870,151 @@ export function sinceFilter(at: string): string {
   return `created_at.gt.${quoted},edited_at.gt.${quoted},removed_at.gt.${quoted}`;
 }
 
+/**
+ * How long after a message was written or edited its link card may still be
+ * filled in: link_preview_retry asks again 5 to 10 minutes after
+ * (20261201210000), and the page takes a moment to answer.
+ */
+export const CARD_PENDING_MS = 20 * 60_000;
+const HAS_LINK = /(https?:\/\/|www\.)/i;
+
+/**
+ * The kept messages a read of what changed cannot vouch for, asked for by id
+ * beside it (lib/chat/device-cache.ts). A block, either way, hides every
+ * message of one author and moves no time: one of each other author's is
+ * asked for, and a missing one says the kept copy is not to be trusted. A
+ * link card filled in after sending moves no time either: a link without one,
+ * written or edited within CARD_PENDING_MS of the save, is asked for too. So
+ * is every `added` line naming a member: a deleted account's line loses its
+ * subject and has its words written again, and no time moves.
+ */
+export function keptProbes(
+  kept: Pick<KeptConversation, 'messages' | 'from'>,
+  memberId: string,
+): string[] {
+  // The server's clock on both sides: the kept point against the message's times.
+  const keptFrom = Date.parse(kept.from);
+  const byAuthor = new Map<string, string>();
+  const ids = new Set<string>();
+  // Oldest first, so each author's newest is the one asked for.
+  for (const message of kept.messages) {
+    if (message.authorId && message.authorId !== memberId)
+      byAuthor.set(message.authorId, message.id);
+    if (message.notice === 'added' && message.subjectId) ids.add(message.id);
+    if (
+      !message.linkPreview &&
+      !message.removedAt &&
+      HAS_LINK.test(message.body) &&
+      keptFrom - Date.parse(message.editedAt ?? message.createdAt) < CARD_PENDING_MS
+    ) {
+      ids.add(message.id);
+    }
+  }
+  for (const id of byAuthor.values()) ids.add(id);
+  return [...ids].sort();
+}
+
+/** PostgREST's "changed since the kept point (less the slack), or one of these". */
+export function keptFilter(from: string, probes: readonly string[]): string {
+  const since = sinceFilter(new Date(Date.parse(from) - 10_000).toISOString());
+  return probes.length > 0 ? `${since},id.in.(${probes.join(',')})` : since;
+}
+
+/**
+ * Whether what changed since a kept copy can be laid over it: everything that
+ * changed came in one read (`more` says it did not), every message asked for
+ * by id came back, and every one that came back still has the author it was
+ * kept with, and an `added` line its subject and words. A deleted account's
+ * messages lose their author (ON DELETE SET NULL) and move no time: the rest
+ * of theirs, kept, would still name them; so would the kept byline of an
+ * `added` line's subject. Otherwise the newest page replaces it.
+ */
+type Checked = Pick<ChatMessage, 'id' | 'authorId' | 'body' | 'notice' | 'subjectId'>;
+export function keptStillGood(
+  rows: readonly Checked[],
+  probes: readonly string[],
+  more: boolean,
+  kept: readonly Checked[],
+): boolean {
+  if (more) return false;
+  const was = new Map(kept.map((message) => [message.id, message]));
+  for (const row of rows) {
+    const before = was.get(row.id);
+    if (!before) continue;
+    if (before.authorId !== row.authorId) return false;
+    if (
+      before.notice === 'added' &&
+      ((before.subjectId ?? null) !== (row.subjectId ?? null) || before.body !== row.body)
+    ) {
+      return false;
+    }
+  }
+  const came = new Set(rows.map((row) => row.id));
+  return probes.every((id) => came.has(id));
+}
+
+/** What the header keeps of a conversation: never its roster or read positions. */
+export function toKeptHeader(thread: ChatThread, notify: ThreadNotify): KeptHeader {
+  return {
+    id: thread.id,
+    kind: thread.kind,
+    name: thread.name ?? null,
+    event_id: thread.eventId ?? null,
+    photo_path: thread.photoPath ?? null,
+    memberCount: thread.memberCount,
+    otherMemberId: thread.otherMemberId ?? null,
+    notify,
+  };
+}
+
+function fromKeptHeader(header: KeptHeader): ChatThread {
+  return {
+    id: header.id,
+    kind: header.kind,
+    name: header.name,
+    eventId: header.event_id,
+    // Not kept, and not drawn by the conversation's screen.
+    createdAt: '',
+    lastMessageAt: '',
+    memberCount: header.memberCount,
+    otherMemberId: header.otherMemberId,
+    lastBody: null,
+    lastAuthorId: null,
+    lastAt: null,
+    lastRemoved: false,
+    unread: false,
+    photoPath: header.photo_path,
+    lastNotice: null,
+  };
+}
+
+/** A byline's columns: what the device keeps of an author. */
+function toKeptAuthor(row: ChatAuthorRow): KeptAuthor {
+  return {
+    id: row.id,
+    display_name: row.display_name,
+    username: row.username ?? null,
+    photo_path: row.photo_path,
+    photo_alt: row.photo_alt,
+    avatar_color: row.avatar_color,
+    is_admin: row.is_admin,
+  };
+}
+
+/** A kept byline as a chat_authors row: no injury fields, no directory link. */
+function fromKeptAuthor(author: KeptAuthor): ChatAuthorRow {
+  return {
+    ...author,
+    level_range: null,
+    exact_level: null,
+    injury_type: null,
+    condition_name: null,
+    injury_stage: null,
+    injury_band: null,
+    has_profile: false,
+  };
+}
+
 export interface ThreadMessagesState {
   /** The thread itself, or null while loading and when it cannot be read. */
   thread: ChatThread | null;
@@ -829,6 +1057,11 @@ export interface ThreadMessagesState {
   edit: (messageId: string, body: string) => Promise<string | null>;
   /** Remove a message: the reader's own, or anybody's for an administrator. */
   remove: (messageId: string) => Promise<string | null>;
+  /**
+   * What is on screen came from the device and is not checked yet: nothing
+   * is read for it (reactions, photographs, shared posts) until it is.
+   */
+  keptOnly: boolean;
 }
 
 const NO_PEER_READS = { current: false } as const;
@@ -859,8 +1092,14 @@ export function useThreadMessages(
   groupSizeFlag.current = largeGroup;
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
+  // Let in on what this device last saw, the door's own read still out
+  // (lib/account.tsx): nothing kept is drawn until it says who this is.
+  const provisional = useRef(false);
+  provisional.current = account.status === 'member' && account.provisional === true;
 
   const [thread, setThread] = useState<ChatThread | null>(null);
+  // Drawn from the device and not yet checked (keptOnly below), for the screen.
+  const [fromDevice, setFromDevice] = useState(false);
   const [roster, setRoster] = useState<ReadonlyMap<string, string> | null>(null);
   const [notify, setNotify] = useState<ThreadNotify | null>(null);
   const [reactions, setReactions] = useState<ReadonlyMap<string, readonly ReactionRow[]>>(
@@ -922,6 +1161,28 @@ export function useThreadMessages(
    */
   const opening = useRef<Promise<unknown> | null>(null);
   const viewingSaid = useRef<(() => void) | null>(null);
+  /*
+   * Conversations kept on the device (lib/chat/device-cache.ts). Opening one
+   * draws the kept copy at once (`keptOnly` while it is all there is), and
+   * reads beside chat_open_thread only what changed since it was saved. Until
+   * that read lands nothing kept counts: nothing is
+   * marked read from it, and a refusal or a failure takes it off the screen.
+   */
+  const keptOnly = useRef(false);
+  const trusted = useRef<string | null>(null);
+  const replaceNext = useRef(false);
+  // The next newest read may start from the kept copy (the first, on opening).
+  const openKept = useRef(false);
+  // The last read that vouches for what is loaded: the device store's token
+  // as it started (a wipe after it refuses the save), and its oldest message.
+  const vouched = useRef<{
+    token: KeptToken | undefined;
+    from: ChatMessage | undefined;
+  } | null>(null);
+  // What a save keeps besides the messages: the header as read (never the
+  // roster), and the bylines the reads brought (never the @names).
+  const header = useRef<KeptHeader | null>(null);
+  const authorRows = useRef(new Map<string, KeptAuthor>());
 
   const markThrough = useCallback(
     (through: ChatMessage | undefined) => {
@@ -1094,6 +1355,7 @@ export function useThreadMessages(
   const remember = useCallback((rows: readonly MessageRow[]) => {
     const authors = rows.flatMap((row) => (row.author ? [row.author] : []));
     if (authors.length > 0) rememberChatAuthors(authors);
+    for (const author of authors) authorRows.current.set(author.id, toKeptAuthor(author));
     const read = rows.filter((row) => Array.isArray(row.mentioned));
     if (read.length > 0) {
       rememberMentions(
@@ -1142,17 +1404,21 @@ export function useThreadMessages(
   const takeThread = useCallback(
     (row: OneThreadRow | null) => {
       if (!row) {
+        header.current = null;
         setThread(null);
         setRoster(null);
         setNotify(null);
+        // Not (or no longer) in it: nothing of it stays on the device.
+        if (threadId) void keptConversations().drop(threadId);
         return;
       }
       const one = toOneThread(row, memberId);
+      header.current = toKeptHeader(one.thread, one.notify);
       setThread(one.thread);
       setRoster(one.roster);
       setNotify(one.notify);
     },
-    [memberId],
+    [memberId, threadId],
   );
 
   // The thread alone: a rename or new picture, or a roster a live frame
@@ -1170,26 +1436,186 @@ export function useThreadMessages(
       .catch(() => undefined);
   }, [threadId, readThread, takeThread]);
 
+  // The kept copy taken off unchecked: as if there had been none.
+  const unshowKept = useCallback(() => {
+    if (!keptOnly.current) return;
+    keptOnly.current = false;
+    setFromDevice(false);
+    header.current = null;
+    setThread(null);
+    setRoster(null);
+    setNotify(null);
+    setLoaded((current) => ({ messages: split(current.messages).pending, earlier: false }));
+  }, []);
+
+  useEffect(() => {
+    if (!fromDevice) return;
+    const timeout = setTimeout(() => {
+      if (!keptOnly.current) return;
+      unshowKept();
+      setLoading(true);
+    }, 3000);
+    return () => {
+      clearTimeout(timeout);
+    };
+  }, [fromDevice, unshowKept]);
+
   const fetchNewest = useCallback(
     async (signal: AbortSignal) => {
       if (!threadId) return;
       const aborted = () => signal.aborted;
       const failed = (text: string) => {
+        unshowKept();
         if (shown.current) setStale(text);
         else setError(text);
         setLoading(false);
       };
+      const store = keptConversations();
+      // Not offline, and not back from long away before the account is read
+      // again: a member paused meanwhile must not see what was kept.
+      const fromKept =
+        openKept.current &&
+        memberId !== null &&
+        !provisional.current &&
+        mayDrawKept(BROADCAST_HIDDEN_CLOSE_MS);
+      openKept.current = false;
+      // Taken, and answered, before anything is read: a wipe or drop after
+      // this refuses saving it. One another tab makes unheard while the token
+      // is still being read would otherwise count as before it. Queued with
+      // the kept copy's read, which waits for the store anyway. None in time:
+      // nothing of this read is saved.
+      const token = await keptWithin(store.token());
+      if (aborted()) return;
+      // One more than a page says whether there is anything before it.
+      const newestPage = () =>
+        messagesQuery(signal)
+          .order('created_at', { ascending: false })
+          .order('id', { ascending: false })
+          .range(0, FIRST_PAGE) as unknown as Promise<Result<MessageRow[]>>;
       try {
         threadReads.current += 1;
-        const [one, rows] = (await Promise.all([
-          readThread(signal, true),
-          // One more than a page says whether there is anything before it.
-          messagesQuery(signal)
-            .order('created_at', { ascending: false })
-            .order('id', { ascending: false })
-            .range(0, FIRST_PAGE),
-        ])) as [Result<OneThreadRow>, Result<MessageRow[]>];
+        // Asked at once, before the device is: it says who may see this.
+        const opening = readThread(signal, true);
+        let replacing = replaceNext.current;
+        replaceNext.current = false;
+        const kept = fromKept && memberId ? await readKept(store, memberId, threadId) : undefined;
         if (aborted()) return;
+        let one: Result<OneThreadRow>;
+        let rows: Result<MessageRow[]>;
+        if (kept && memberId) {
+          // Drawn now, checked by the reads below before anything counts.
+          // The timeout can clear this ref while the reads below are in flight.
+          const stillShowingCopy = () => keptOnly.current;
+          keptOnly.current = true;
+          setFromDevice(true);
+          // Bylines only, read again once shown (authors.ts): never taken
+          // over anything this session has read since.
+          if (kept.authors.length > 0) {
+            rememberChatAuthors(kept.authors.map(fromKeptAuthor), { keepKnown: true });
+          }
+          for (const author of kept.authors) {
+            if (!authorRows.current.has(author.id)) authorRows.current.set(author.id, author);
+          }
+          // The header only: no roster, so no read mark or typing goes phone
+          // to phone (thread-page.tsx) until the conversation's own read says
+          // who is in it now.
+          header.current = kept.header;
+          setThread(fromKeptHeader(kept.header));
+          setNotify(kept.header.notify);
+          setLoaded((current) => ({
+            messages: [...kept.messages, ...split(current.messages).pending],
+            earlier: kept.earlier,
+          }));
+          setLoading(false);
+
+          const probes = keptProbes(kept, memberId);
+          const cap = FIRST_PAGE + probes.length;
+          // With more before the oldest kept, only from it on: an older
+          // message would not be on screen (upsertMessage), and the bound
+          // keeps the read an index range in a conversation of thousands
+          // of messages. With nothing before it, not bounded: a message
+          // that committed late carries a created_at from before it went in,
+          // and may be older than the oldest kept.
+          const since = messagesQuery(signal);
+          const [opened, changed] = await Promise.all([
+            opening,
+            (kept.earlier && kept.messages[0]
+              ? since.gte('created_at', kept.messages[0].createdAt)
+              : since
+            )
+              .or(keptFilter(kept.from, probes))
+              .order('created_at')
+              .order('id')
+              .range(0, cap) as unknown as Promise<Result<MessageRow[]>>,
+          ]);
+          if (aborted()) return;
+          const failure = opened.error ?? changed.error;
+          if (failure) {
+            failed(describeError(failure, 'Could not load the conversation.'));
+            return;
+          }
+          if (!opened.data) {
+            // Not in it (left, removed, or it is gone): nothing kept stays.
+            unshowKept();
+            takeThread(null);
+            shown.current = false;
+            setError(null);
+            setLoading(false);
+            return;
+          }
+          const all = changed.data ?? [];
+          const arrived = all.map(toMessage);
+          if (keptStillGood(arrived, probes, all.length > cap, kept.messages)) {
+            recovered();
+            takeThread(opened.data);
+            remember(all);
+            const stillDisplayed = stillShowingCopy();
+            setLoaded((current) => {
+              // A slow check can outlive the provisional display. Restore the
+              // checked page with its changes, preserving concurrent arrivals.
+              const base = stillDisplayed
+                ? current
+                : current.messages.reduce((acc, message) => upsertMessage(acc, message), {
+                    messages: [...kept.messages],
+                    earlier: kept.earlier,
+                  });
+              return arrived.reduce((acc, message) => upsertMessage(acc, message), base);
+            });
+            keptOnly.current = false;
+            setFromDevice(false);
+            const newest = [...kept.messages, ...arrived].reduce<ChatMessage | undefined>(
+              (top, m) => (!top || messageOrder(m, top) > 0 ? m : top),
+              undefined,
+            );
+            // Read now, as a newest page would be: everything to here is in.
+            if (newest) trusted.current = newest.createdAt;
+            // From the oldest now on screen: a late one may be older than
+            // the oldest kept (only when nothing lies before it).
+            const oldest = [...kept.messages, ...arrived].reduce<ChatMessage | undefined>(
+              (low, m) => (!low || messageOrder(m, low) < 0 ? m : low),
+              undefined,
+            );
+            vouched.current = { token, from: kept.earlier ? kept.messages[0] : oldest };
+            shown.current = true;
+            setError(null);
+            setStale(null);
+            setLoading(false);
+            markThrough(newest);
+            return;
+          }
+          // Too much changed, or something kept is hidden, gone or no longer
+          // theirs: off the screen at once, and the newest page in its place,
+          // beside the thread already read.
+          unshowKept();
+          setLoading(true);
+          one = opened;
+          replacing = true;
+          rows = await newestPage();
+          if (aborted()) return;
+        } else {
+          [one, rows] = await Promise.all([opening, newestPage()]);
+          if (aborted()) return;
+        }
         const failure = one.error ?? rows.error;
         if (failure) {
           failed(describeError(failure, 'Could not load the conversation.'));
@@ -1199,9 +1625,22 @@ export function useThreadMessages(
         const found = one.data ?? null;
         const all = rows.data ?? [];
         const page = all.slice(0, FIRST_PAGE).reverse().map(toMessage);
+        keptOnly.current = false;
+        setFromDevice(false);
         takeThread(found);
         remember(all);
-        setLoaded((current) => mergeNewest(current, page, all.length > FIRST_PAGE));
+        setLoaded((current) =>
+          replacing
+            ? {
+                messages: [...reconcilePage(current, page), ...split(current.messages).pending],
+                earlier: all.length > FIRST_PAGE,
+              }
+            : mergeNewest(current, page, all.length > FIRST_PAGE),
+        );
+        // Everything up to this page's newest is on screen now.
+        const newest = page.at(-1);
+        if (newest) trusted.current = newest.createdAt;
+        vouched.current = { token, from: page[0] };
         shown.current = found !== null;
         setError(null);
         setStale(null);
@@ -1212,8 +1651,82 @@ export function useThreadMessages(
         failed(describeThrown(e, 'Could not load the conversation.'));
       }
     },
-    [threadId, readThread, messagesQuery, markThrough, takeThread, remember, recovered],
+    [
+      threadId,
+      memberId,
+      readThread,
+      messagesQuery,
+      markThrough,
+      takeThread,
+      remember,
+      recovered,
+      unshowKept,
+    ],
   );
+
+  /*
+   * Kept on the device (lib/chat/device-cache.ts): the newest FIRST_PAGE
+   * messages the last vouching read covered or that came after it, as long as
+   * no wipe came since it started. Saved a moment after the screen changes,
+   * on hiding, and on leaving.
+   */
+  const keep = useCallback(() => {
+    const held = vouched.current;
+    const kept = header.current;
+    const from = trusted.current;
+    if (!memberId || !threadId || !held || !kept || !from) return;
+    if (!shown.current || keptOnly.current) return;
+    const confirmed = split(now.current.messages).confirmed.filter((m) => m.threadId === threadId);
+    const start = held.from;
+    const covered = start ? confirmed.filter((m) => messageOrder(m, start) >= 0) : confirmed;
+    const messages = covered.slice(-FIRST_PAGE).map(({ pending: _pending, ...m }) => m);
+    const first = messages[0];
+    if (!first) return;
+    const named = new Set<string>();
+    for (const m of messages) {
+      if (m.authorId) named.add(m.authorId);
+      if (m.subjectId) named.add(m.subjectId);
+    }
+    void keptConversations().write(
+      {
+        v: KEPT_VERSION,
+        member: memberId,
+        thread: threadId,
+        savedAt: Date.now(),
+        from,
+        earlier: now.current.earlier || confirmed[0]?.id !== first.id,
+        header: kept,
+        messages,
+        authors: [...named].flatMap((id) => authorRows.current.get(id) ?? []),
+      },
+      held.token,
+    );
+  }, [memberId, threadId]);
+  const keepSoon = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => {
+    // Nothing on screen yet, or nothing to say whose: nothing to keep.
+    if (!threadId || !memberId || !thread || loaded.messages.length === 0) return;
+    if (keepSoon.current) clearTimeout(keepSoon.current);
+    keepSoon.current = setTimeout(() => {
+      keepSoon.current = null;
+      keep();
+    }, KEEP_AFTER_MS);
+  }, [loaded, thread, threadId, memberId, keep]);
+  // On screen here: a removal heard for it is applied, not a reason to drop it.
+  useEffect(() => (threadId ? holdOnScreen(threadId) : undefined), [threadId]);
+  useEffect(() => {
+    if (!threadId || !memberId) return;
+    const onHide = () => {
+      if (pageHidden()) keep();
+    };
+    document.addEventListener('visibilitychange', onHide);
+    return () => {
+      document.removeEventListener('visibilitychange', onHide);
+      if (keepSoon.current) clearTimeout(keepSoon.current);
+      keepSoon.current = null;
+      keep();
+    };
+  }, [threadId, memberId, keep]);
 
   // One at a time; a request meanwhile runs once more after it.
   const refresh = useCallback((): Promise<void> => {
@@ -1249,6 +1762,13 @@ export function useThreadMessages(
     life.current = controller;
     shown.current = false;
     marked.current = null;
+    keptOnly.current = false;
+    setFromDevice(false);
+    openKept.current = true;
+    trusted.current = null;
+    replaceNext.current = false;
+    vouched.current = null;
+    header.current = null;
 
     refreshing.current = null;
     failures.current = 0;
@@ -1297,8 +1817,18 @@ export function useThreadMessages(
       }
       const confirmed = split(now.current.messages).confirmed;
       const narrowing = filter(confirmed.at(-1));
+      const oldest = confirmed[0];
       try {
-        const base = messagesQuery(signal);
+        // With more before the oldest loaded, what changed before it is not on
+        // screen (upsertMessage leaves it out): bounded, the read is an index
+        // range in a conversation of thousands, whatever plan the database
+        // settles on. With nothing before it, not bounded: a
+        // message that committed late (its created_at is from before it went
+        // in) may be older than the oldest shown, and belongs on screen.
+        const base =
+          narrowing && oldest && now.current.earlier
+            ? messagesQuery(signal).gte('created_at', oldest.createdAt)
+            : messagesQuery(signal);
         if (withThread) threadReads.current += 1;
         const turn = threadReads.current;
         const [found, one] = await Promise.all([
@@ -1316,11 +1846,20 @@ export function useThreadMessages(
         if (one && turn === threadReads.current) takeThread(one.data);
         const rows = found.data ?? [];
         if (rows.length > MESSAGE_PAGE) {
+          replaceNext.current = true;
           void refresh();
           return;
         }
         remember(rows);
         const arrived = rows.map(toMessage);
+        // Unbounded (nothing before the oldest shown): a late message older
+        // than the oldest the last vouching read covered is covered now too.
+        const covered = vouched.current;
+        if (covered?.from && !now.current.earlier) {
+          for (const message of arrived) {
+            if (messageOrder(message, covered.from) < 0) covered.from = message;
+          }
+        }
         if (arrived.length > 0) {
           setLoaded((current) =>
             arrived.reduce((acc, message) => upsertMessage(acc, message), current),
@@ -1367,7 +1906,7 @@ export function useThreadMessages(
   const returned = useCallback(() => {
     const run = readSince(() => {
       const since = changedSince(split(now.current.messages).confirmed);
-      return since ? sinceFilter(since) : null;
+      return since ? keptFilter(since, []) : null;
     }, true);
     holdReturn(run);
   }, [readSince]);
@@ -1384,6 +1923,13 @@ export function useThreadMessages(
       const turn = (fetches.current.get(id) ?? 0) + 1;
       fetches.current.set(id, turn);
       const apply = (message: ChatMessage) => {
+        // Unbounded (nothing before the oldest shown): a late message older
+        // than the oldest the last vouching read covered is covered now too,
+        // as readSince takes it.
+        const covered = vouched.current;
+        if (covered?.from && !now.current.earlier && messageOrder(message, covered.from) < 0) {
+          covered.from = message;
+        }
         setLoaded((current) => upsertMessage(current, message));
         const newest = split(now.current.messages).confirmed.at(-1);
         if (!newest || messageOrder(message, newest) >= 0) markThrough(message);
@@ -1639,6 +2185,7 @@ export function useThreadMessages(
     rereadThread,
     notify,
     reactions,
+    keptOnly: fromDevice,
     send,
     edit,
     remove,

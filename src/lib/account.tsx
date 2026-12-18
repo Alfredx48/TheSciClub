@@ -3,11 +3,18 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'r
 import { AccountContext } from '@/lib/account-context';
 import { forgetTrail } from '@/lib/back-trail';
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
+import { forgetKeptConversations, keptDrawEpoch, memberConfirmed } from '@/lib/chat/device-cache';
 import { forgetDrafts } from '@/lib/chat/drafts';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { takeEarlyStart } from '@/lib/early-start';
 import { type InitialFeed, readHomeFeed } from '@/lib/home/feed-read';
-import { forgetLastSeen, homeRefreshDelay, lastMember, rememberMember } from '@/lib/home/last-seen';
+import {
+  forgetLastSeen,
+  homeGeneration,
+  homeRefreshDelay,
+  lastMember,
+  rememberMember,
+} from '@/lib/home/last-seen';
 import { DEFAULT_HOME_VIEW } from '@/lib/home/types';
 import { ownRowChanged, readOwnRow, type SharedRow, seedOwnRow } from '@/lib/own-row';
 import { forgetThisDevice } from '@/lib/push/notifications';
@@ -194,10 +201,13 @@ export function useOwnAccount({
     const controller = new AbortController();
     const aborted = () => controller.signal.aborted;
     const supabase = getSupabase();
-    const settle = (next: Account) => {
+    const settle = (next: Account, epoch?: number) => {
       known.current = next.status !== 'error';
       // What the next opening may start from: a member, and nobody else.
       if (next.status === 'member' && next.userId) {
+        // Read just now: a kept conversation may be drawn again
+        // (device-cache.ts), if this read started since the last return.
+        if (epoch !== undefined) memberConfirmed(epoch);
         rememberMember({
           userId: next.userId,
           isAdmin: next.isAdmin,
@@ -205,6 +215,8 @@ export function useOwnAccount({
         });
       } else if (next.status !== 'error') {
         forgetLastSeen();
+        // Signed out or not an active member: no conversation stays on the device.
+        void forgetKeptConversations();
       }
       setAccount((current) => (same(current, next) ? current : next));
     };
@@ -235,6 +247,8 @@ export function useOwnAccount({
       const userId = session?.user.id ?? null;
       reading = userId;
       const request = ++revision;
+      // Which return to the app this read vouches for (device-cache.ts).
+      const epoch = keptDrawEpoch();
       if (!userId) {
         if (!aborted()) {
           settle({ status: 'signed-out', userId: null, isAdmin: false, displayName: null });
@@ -261,6 +275,7 @@ export function useOwnAccount({
             )
           : readOwnRow(GUARD_COLUMNS, readOpts);
         // First Home only. The feed obeys RLS and the shell still waits for membership.
+        const generation = early?.generation ?? homeGeneration();
         let readyPreview: unknown[] | undefined;
         let initialHomeFeed: Promise<InitialFeed> | undefined;
         if (
@@ -302,26 +317,34 @@ export function useOwnAccount({
         }
         const status = statusFor(row);
         if (status !== 'member') earlyFeed?.abort();
-        settle({
-          status,
-          ...(status === 'member' && initialHomeFeed
-            ? {
-                peekHomePreview: () =>
-                  !aborted() && request === revision && initialHomeFeed ? readyPreview : undefined,
-                takeInitialHomeFeed: () => {
-                  if (aborted() || request !== revision) return undefined;
-                  const feed = initialHomeFeed;
-                  initialHomeFeed = undefined;
-                  readyPreview = undefined;
-                  return feed;
-                },
-              }
-            : {}),
-          userId,
-          isAdmin: Boolean(row?.is_admin),
-          displayName:
-            typeof row?.display_name === 'string' && row.display_name ? row.display_name : null,
-        });
+        settle(
+          {
+            status,
+            ...(status === 'member' && initialHomeFeed
+              ? {
+                  peekHomePreview: () =>
+                    !aborted() &&
+                    request === revision &&
+                    generation === homeGeneration() &&
+                    initialHomeFeed
+                      ? readyPreview
+                      : undefined,
+                  takeInitialHomeFeed: () => {
+                    if (aborted() || request !== revision) return undefined;
+                    const feed = generation === homeGeneration() ? initialHomeFeed : undefined;
+                    initialHomeFeed = undefined;
+                    readyPreview = undefined;
+                    return feed;
+                  },
+                }
+              : {}),
+            userId,
+            isAdmin: Boolean(row?.is_admin),
+            displayName:
+              typeof row?.display_name === 'string' && row.display_name ? row.display_name : null,
+          },
+          epoch,
+        );
       } catch (error) {
         if (aborted() || request !== revision) return;
         earlyFeed?.abort();
@@ -389,22 +412,27 @@ export function useOwnAccount({
 
     const onVisibility = () => {
       if (document.visibilityState !== 'visible' || aborted() || !answered) return;
+      // Keep the in-flight read until resolve starts its replacement.
+      // Its old drawing epoch cannot unlock conversations after a return.
+      const pending = revision;
       ownRowChanged();
       since = Date.now();
       void supabase.auth
         .getSession()
         .then(({ data, error }) => {
-          if (!error && !aborted()) void resolve(data.session);
+          if (!error && !aborted() && pending === revision) void resolve(data.session);
         })
         .catch(() => undefined);
     };
     document.addEventListener('visibilitychange', onVisibility);
+    window.addEventListener('online', onVisibility);
 
     return () => {
       controller.abort();
       earlyFeed?.abort();
       sub.subscription.unsubscribe();
       document.removeEventListener('visibilitychange', onVisibility);
+      window.removeEventListener('online', onVisibility);
     };
   }, [attempt, enabled, refresh]);
 
@@ -439,6 +467,9 @@ export async function signOut(): Promise<{ ok: boolean; error?: string }> {
     forgetSharedReads();
     // And what the next opening would have started from (lib/home/last-seen.ts).
     forgetLastSeen();
+    // And the conversations kept on the device (lib/chat/device-cache.ts),
+    // waiting at most a moment for the store.
+    await forgetKeptConversations();
   }
   return error
     ? { ok: false, error: describeError(error, 'You are still signed in.') }

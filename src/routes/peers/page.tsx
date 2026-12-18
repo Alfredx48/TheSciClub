@@ -4,6 +4,7 @@ import { CardsShown } from '@/components/cards-shown';
 import { FilterButton } from '@/components/filter-button';
 import { HeaderSearch } from '@/components/header-search';
 import { LoadingCards } from '@/components/loading-cards';
+import { MoreRows } from '@/components/more-rows';
 import { TwoWayToggle } from '@/components/two-way-toggle';
 import { useFilterPlace } from '@/lib/filter-place';
 import { useHome } from '@/lib/home-state';
@@ -68,6 +69,9 @@ const SEGMENTS = [
   ['mentors', 'Mentors'],
 ] as const;
 
+// Keep the entire directory searchable, but mount photos and cards only
+// as the reader approaches them. The button works without an observer.
+const PAGE = 24;
 export default function PeersPage() {
   const navigate = useNavigate();
   const { members, loading, error, signedOut } = useBrowseMembers('deck', { probeOnReturn: true });
@@ -156,13 +160,16 @@ export default function PeersPage() {
   );
   // Distance is the list's (the owner, 2026-11-03): the map shows everybody.
   const onMap = useMemo(
-    () => filterMembers(others, { ...filters, withinMiles: null }, segment),
-    [others, filters, segment],
+    () => (mapOpened ? filterMembers(others, { ...filters, withinMiles: null }, segment) : []),
+    [others, filters, segment, mapOpened],
   );
   // Those in the list as it stands without this choice, so it never offers nobody.
   const organizations = useMemo(
-    () => organizationsIn(filterMembers(others, { ...filters, organization: null }, segment, far)),
-    [others, filters, segment, far],
+    () =>
+      sheetOpen
+        ? organizationsIn(filterMembers(others, { ...filters, organization: null }, segment, far))
+        : [],
+    [others, filters, segment, far, sheetOpen],
   );
 
   const onTouchStart = useCallback((e: React.TouchEvent) => {
@@ -191,7 +198,16 @@ export default function PeersPage() {
   const filterCount =
     activeFilterCount(showingMap ? { ...filters, withinMiles: null } : filters, null, starting) +
     (!showingMap && shownSort !== 'name' ? 1 : 0);
-  const totalInSegment = filterMembers(others, EMPTY_MEMBER_FILTERS, segment).length;
+  const totalInSegment = useMemo(
+    () => filterMembers(others, EMPTY_MEMBER_FILTERS, segment).length,
+    [others, segment],
+  );
+  const [windowSize, setWindowSize] = useState({ filters, segment, limit: PAGE });
+  const limit =
+    windowSize.filters === filters && windowSize.segment === segment ? windowSize.limit : PAGE;
+  const more = useCallback(() => {
+    setWindowSize({ filters, segment, limit: limit + PAGE });
+  }, [filters, segment, limit]);
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
@@ -286,7 +302,7 @@ export default function PeersPage() {
                   with two cards nearly 500px wide each, which is a poster, not
                   a deck. */}
               <div className="grid grid-cols-1 gap-3.5 md:grid-cols-[repeat(auto-fill,minmax(300px,1fr))]">
-                {visible.map((member, index) => (
+                {visible.slice(0, limit).map((member, index) => (
                   <MemberCard
                     key={member.id}
                     member={member}
@@ -298,6 +314,11 @@ export default function PeersPage() {
                   />
                 ))}
               </div>
+              {visible.length > limit && (
+                <MoreRows key={limit} more={more}>
+                  Show more members
+                </MoreRows>
+              )}
             </div>
             {visible.length === 0 ? (
               <div className="px-6 py-10 text-center text-[0.875rem] text-grey leading-relaxed">

@@ -16,6 +16,7 @@ import { usePostViews } from '@/lib/chat/views';
 import { afterPaint, debugMark, debugScreenStart } from '@/lib/debug-log';
 import { toHomeTopics, useHomeTopics } from '@/lib/home/topics';
 import type { FeedItem, HomeSegment, HomeShow } from '@/lib/home/types';
+import { useNearScreen } from '@/lib/near-screen';
 import { usePhotoUrls } from '@/lib/photos';
 import { useSession } from '@/lib/session';
 import { QuickAsk } from '@/routes/chat/quick-ask';
@@ -187,27 +188,27 @@ export default function HomePage() {
   const settled = ready && !(waitingForCounts && shown.length === 0);
   const filterCount = activeFilterCount(filters) + (segment === 'everything' ? 0 : 1);
 
-  // The first cards are drawn alone, and the rest a frame later (the owner,
-  // 2026-11-21: drawing all forty at once held a slow phone a third of a
-  // second before any showed). Once all are drawn, they stay.
-  const [drawAll, setDrawAll] = useState(false);
+  // Paint two posts first. Keep the rest of the first screen ready, then
+  // mount the long tail when the reader approaches it. Search uses all rows.
+  const [firstScreen, setFirstScreen] = useState(false);
+  const [end, nearEnd] = useNearScreen();
   useEffect(() => {
-    if (drawAll || !settled) return;
+    if (firstScreen || !settled) return;
     let second = 0;
     const first = requestAnimationFrame(() => {
       second = requestAnimationFrame(() => {
-        setDrawAll(true);
+        setFirstScreen(true);
       });
     });
     return () => {
       cancelAnimationFrame(first);
       cancelAnimationFrame(second);
     };
-  }, [drawAll, settled]);
-  const drawn = drawAll ? shown : shown.slice(0, FIRST_CARDS);
+  }, [firstScreen, settled]);
+  const drawAll = nearEnd || typeof IntersectionObserver === 'undefined';
+  const drawn = drawAll ? shown : shown.slice(0, firstScreen ? FIRST_CARDS : 2);
 
-  // Prefetch event cards with the viewer’s RSVP in the same batch, including
-  // the cards drawn two frames after the first six.
+  // Prefetch linked events with the viewer's RSVP in one batch.
   const eventLinkRefs = useMemo(() => {
     if (!settled) return [];
     const refs: string[] = [];
@@ -453,7 +454,7 @@ export default function HomePage() {
               {failures.length > 0 ? <Problem sentences={failures} /> : null}
               {shown.length > 0 ? (
                 <>
-                  <ul className="arrive">
+                  <ul>
                     {drawn.map((item, index) => (
                       <Fragment key={item.key}>
                         <li className="mb-[11px]">{draw(item, index)}</li>
@@ -486,6 +487,9 @@ export default function HomePage() {
                       </Fragment>
                     ))}
                   </ul>
+                  {firstScreen && drawn.length < shown.length ? (
+                    <div ref={end} className="h-px" />
+                  ) : null}
                   <SeeMore segment={segment} />
                 </>
               ) : failures.length > 0 ? null : items.length > 0 ? (

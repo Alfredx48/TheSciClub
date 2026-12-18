@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useAccount } from '@/lib/account';
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
+import { forgetKeptConversations } from '@/lib/chat/device-cache';
 import type { ChatWriteResult } from '@/lib/chat/threads';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { sessionRead } from '@/lib/session-read';
@@ -35,6 +36,9 @@ export async function blockMember(memberId: string): Promise<ChatWriteResult<nul
   const { error } = await getSupabase().rpc('block_member', { member: memberId });
   if (error) return { ok: false, error: describeError(error, BLOCK_FAILED) };
   resetAttachmentUrls();
+  // Conversations kept on this device may hold theirs: all of them go, before
+  // the screen moves on (at most a moment: device-cache.ts).
+  await forgetKeptConversations();
   directoryChanged();
   return { ok: true, value: null };
 }
@@ -42,6 +46,13 @@ export async function blockMember(memberId: string): Promise<ChatWriteResult<nul
 export async function unblockMember(memberId: string): Promise<ChatWriteResult<null>> {
   const { error } = await getSupabase().rpc('unblock_member', { member: memberId });
   if (error) return { ok: false, error: describeError(error, UNBLOCK_FAILED) };
+  // Their messages are not in what this device kept (it was saved without
+  // them), and a reopening reads only what changed since: all of it goes, so
+  // the next opening reads them back. Unblocked by the other side while a
+  // conversation is closed, nothing here hears it: a kept copy without their
+  // messages lasts at most KEEP_FOR_MS (24 hours), or until more changed than
+  // one read brings.
+  await forgetKeptConversations();
   directoryChanged();
   return { ok: true, value: null };
 }

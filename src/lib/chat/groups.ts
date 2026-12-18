@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { forgetKeptConversation } from '@/lib/chat/device-cache';
 import type { ChatWriteResult } from '@/lib/chat/threads';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { getSupabase } from '@/lib/supabase';
@@ -206,6 +207,8 @@ export async function leaveGroup(
     .eq('thread_id', threadId)
     .eq('member_id', memberId);
   if (error) return { ok: false, error: describeError(error, 'You are still in the group.') };
+  // Its messages are not kept on this device any longer (waiting at most a moment).
+  await forgetKeptConversation(threadId);
   return { ok: true, value: null };
 }
 
