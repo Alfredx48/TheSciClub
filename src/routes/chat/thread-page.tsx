@@ -767,6 +767,9 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
 
       <div
         ref={scroller}
+        // Sliding a fixed-size window can leave its height unchanged. Browser
+        // anchoring would then move us off the bottom without a resize event.
+        style={windowed ? { overflowAnchor: 'none' } : undefined}
         onScroll={onScroll}
         className="relative flex-1 overflow-y-auto overflow-x-hidden px-4 pt-3 pb-2 md:px-6"
       >
