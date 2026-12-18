@@ -1,4 +1,4 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import {
   type EquipmentMaker,
@@ -9,6 +9,8 @@ import {
   useEquipmentMakers,
   useEquipmentRole,
 } from '@/lib/equipment';
+import { preparePhoto } from '@/lib/image';
+import { uploadPhoto, usePhotoUrl } from '@/lib/photos';
 
 /**
  * Changing a maker of the equipment wiki: its name, site, country and a few
@@ -67,6 +69,25 @@ function MakerForm({
   const [saving, setSaving] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const ids = { name: useId(), website: useId(), country: useId(), about: useId() };
+  // Its logo (20261217180000): uploaded at once, saved with the rest.
+  const [logoPath, setLogoPath] = useState<string | null>(maker.logoPath);
+  const [uploading, setUploading] = useState(false);
+  const logoUrl = usePhotoUrl(logoPath);
+  const fileInput = useRef<HTMLInputElement>(null);
+
+  const chooseLogo = async (file: File) => {
+    setUploading(true);
+    setProblem(null);
+    const prepared = await preparePhoto(file, 400, '#FFFFFF');
+    const path = `equipment/makers/${maker.slug}/${crypto.randomUUID()}.${prepared.ext}`;
+    const { error } = await uploadPhoto(path, prepared.blob);
+    setUploading(false);
+    if (error) {
+      setProblem(`The logo was not uploaded: ${error.message}`);
+      return;
+    }
+    setLogoPath(path);
+  };
 
   const name = draft.name.trim();
   const mergesInto = others.find(
@@ -91,6 +112,7 @@ function MakerForm({
     for (const key of ['name', 'website', 'country', 'about'] as const) {
       if (after[key] !== maker[key]) changes[key] = after[key];
     }
+    if (logoPath !== maker.logoPath) changes.logo_path = logoPath;
     if (Object.keys(changes).length === 0) {
       void navigate(makerPath(maker.slug), { replace: true });
       return;
@@ -194,6 +216,53 @@ function MakerForm({
             className={`${INPUT} py-2.5`}
           />
         </div>
+        <div>
+          <span className={label}>Logo</span>
+          <div className="flex items-center gap-3">
+            <span className="grid h-20 w-20 flex-none place-items-center overflow-hidden rounded-[14px] border border-line bg-white">
+              {logoUrl ? (
+                <img src={logoUrl} alt="" className="h-full w-full object-contain" />
+              ) : (
+                <span className="text-[0.75rem] text-grey">None</span>
+              )}
+            </span>
+            <input
+              ref={fileInput}
+              type="file"
+              accept="image/*"
+              className="hidden"
+              onChange={(e) => {
+                const file = e.target.files?.[0];
+                e.target.value = '';
+                if (file) void chooseLogo(file);
+              }}
+            />
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="button"
+                disabled={uploading}
+                onClick={() => fileInput.current?.click()}
+                className="min-h-[40px] rounded-full bg-tint px-4 font-bold font-head text-[0.875rem] text-ink2 hover:bg-line disabled:opacity-60"
+              >
+                {uploading ? 'Uploading…' : logoPath ? 'Replace logo' : 'Add a logo'}
+              </button>
+              {logoPath ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setLogoPath(null);
+                  }}
+                  className="min-h-[40px] rounded-full px-4 font-bold font-head text-[0.875rem] text-destructive hover:bg-tint"
+                >
+                  Remove
+                </button>
+              ) : null}
+            </div>
+          </div>
+          <p className="mt-1.5 text-[0.78125rem] text-grey leading-snug">
+            Kept by the club, so a reader's phone never contacts the maker's site.
+          </p>
+        </div>
 
         {problem ? (
           <p role="alert" className="text-[0.875rem] text-destructive">
@@ -204,7 +273,7 @@ function MakerForm({
         <div className="flex flex-wrap items-center gap-3 pt-1">
           <button
             type="submit"
-            disabled={saving}
+            disabled={saving || uploading}
             className="min-h-[48px] rounded-full bg-action px-6 font-bold font-head text-[0.9375rem] text-white hover:bg-action-hi disabled:opacity-60"
           >
             {saving

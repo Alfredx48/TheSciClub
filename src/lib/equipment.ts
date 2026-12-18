@@ -594,6 +594,8 @@ export interface EquipmentMaker {
   website: string;
   country: string;
   about: string;
+  /** The club's copy of its logo, on a square (20261217180000). */
+  logoPath: string | null;
 }
 
 /** Every maker, A to Z. */
@@ -602,14 +604,17 @@ export function useEquipmentMakers(): Loaded<EquipmentMaker[]> {
     try {
       const { data, error } = (await getSupabase()
         .from('equipment_makers')
-        .select('slug, name, website, country, about')
-        .order('name')) as { data: EquipmentMaker[] | null; error: Failure | null };
+        .select('slug, name, website, country, about, logo_path')
+        .order('name')) as {
+        data: (Omit<EquipmentMaker, 'logoPath'> & { logo_path: string | null })[] | null;
+        error: Failure | null;
+      };
       if (error) return { ok: false, error: describeError(error, 'Could not load the makers.') };
       return {
         ok: true,
-        value: (data ?? []).sort((a, b) =>
-          a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }),
-        ),
+        value: (data ?? [])
+          .map(({ logo_path, ...maker }) => ({ ...maker, logoPath: logo_path }))
+          .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })),
       };
     } catch (e) {
       return { ok: false, error: describeThrown(e, 'Could not load the makers.') };
@@ -622,7 +627,9 @@ export function makerPath(slug: string): string {
   return `/chat/wiki/m/${slug}`;
 }
 
-export type MakerChanges = Partial<Pick<EquipmentMaker, 'name' | 'website' | 'country' | 'about'>>;
+export type MakerChanges = Partial<
+  Pick<EquipmentMaker, 'name' | 'website' | 'country' | 'about'> & { logo_path: string | null }
+>;
 
 /**
  * An editor changes a maker. A name that is another maker's merges this one

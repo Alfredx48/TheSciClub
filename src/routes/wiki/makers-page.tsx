@@ -76,6 +76,12 @@ export default function EquipmentMakersPage() {
       return { maker, count: products.length, primary: primary?.[0] ?? null, cover };
     })
     .filter((row) => row.count > 0 || canEdit);
+  // Its logo where there is one (20261217180000), already a small square;
+  // else, or while the logo's address is fetched, a product's picture.
+  const logos = usePhotoUrls(
+    rows.map((row) => row.maker.logoPath),
+    'full',
+  );
   const pictures = usePhotoUrls(
     rows.map((row) => row.cover),
     'thumb',
@@ -194,6 +200,7 @@ export default function EquipmentMakersPage() {
             ) : null}
             <ul className="grid grid-cols-3 gap-2 md:gap-3">
               {list.map((row) => {
+                const logo = row.maker.logoPath ? logos.get(row.maker.logoPath) : undefined;
                 const picture = row.cover ? pictures.get(row.cover) : undefined;
                 return (
                   <li key={row.maker.slug} className="flex">
@@ -202,7 +209,15 @@ export default function EquipmentMakersPage() {
                       className="flex w-full flex-col overflow-hidden rounded-[14px] border border-line bg-paper shadow-[0_4px_12px_rgba(10,20,35,.08)] transition-shadow hover:shadow-[0_8px_20px_rgba(10,20,35,.16)]"
                     >
                       <span className="grid aspect-square place-items-center overflow-hidden bg-white">
-                        {picture ? (
+                        {logo ? (
+                          <img
+                            src={logo}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-contain"
+                          />
+                        ) : picture ? (
                           <img
                             src={picture}
                             alt=""

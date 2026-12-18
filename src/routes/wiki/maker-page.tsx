@@ -9,7 +9,7 @@ import {
   useEquipmentIndex,
   useEquipmentMakers,
 } from '@/lib/equipment';
-import { usePhotoUrls } from '@/lib/photos';
+import { usePhotoUrl, usePhotoUrls } from '@/lib/photos';
 import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
 import { PRODUCT_GRID, ProductCard } from '@/routes/wiki/cards';
 
@@ -30,6 +30,7 @@ export default function EquipmentMakerPage() {
     ),
     'model',
   );
+  const logo = usePhotoUrl(maker?.logoPath);
   const pictures = usePhotoUrls(
     products.map((p) => p.photoPath),
     'thumb',
@@ -76,9 +77,16 @@ export default function EquipmentMakerPage() {
     <div className="flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-[720px] px-4 pt-3 pb-6 md:px-6">
         <WikiBreadcrumbs trail={[{ label: 'Manufacturers', to: '/chat/wiki/makers' }]} />
-        {/* No initials tile (the owner, 2026-12-17): the products below are
-            the pictures. */}
-        <div className="flex items-start gap-3">
+        {/* Its logo where there is one (20261217180000); no initials tile
+            (the owner, 2026-12-17). */}
+        <div className="mt-1 flex items-start gap-3">
+          {logo ? (
+            <img
+              src={logo}
+              alt=""
+              className="h-16 w-16 flex-none rounded-[14px] border border-line bg-white object-contain"
+            />
+          ) : null}
           <div className="min-w-0 flex-1">
             <h1 className="font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">
               {maker.name}
