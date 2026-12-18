@@ -239,3 +239,23 @@ it.each(['sign-out', 'switch'])('discards a pending feed after %s', async (chang
   expect(result.current.userId).toBe(change === 'switch' ? 'other' : null);
   expect(result.current.takeInitialHomeFeed).toBeUndefined();
 });
+
+it('shares ready Home cards only until the signed-in member takes the feed', async () => {
+  state.error = null;
+  const cards = [{ id: 'first' }];
+  window.__clubEarly = {
+    user: 'me',
+    at: Date.now(),
+    member: Promise.resolve([{ id: 'me', status: 'active' }]),
+    feed: Promise.resolve(cards),
+  };
+  const { result } = renderHook(() => useOwnAccount({ refresh: '/home' }));
+  await waitFor(() => {
+    expect(result.current.status).toBe('member');
+  });
+  const account = result.current;
+  expect(account.peekHomePreview?.()).toEqual(cards);
+  expect(account.peekHomePreview?.()).toEqual(cards);
+  expect(await account.takeInitialHomeFeed?.()).toEqual({ preview: cards });
+  expect(account.peekHomePreview?.()).toBeUndefined();
+});

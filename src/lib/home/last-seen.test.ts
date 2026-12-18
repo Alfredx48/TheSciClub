@@ -3,9 +3,11 @@ import {
   forgetLastSeen,
   homeRefreshDelay,
   lastHomeFeed,
+  lastHomePreview,
   lastMember,
   rememberMember,
   saveHomeFeed,
+  saveHomePreview,
 } from '@/lib/home/last-seen';
 import { directoryChanged, forgetSharedReads } from '@/lib/shared-reads';
 import { sessionStorageKey } from '@/lib/url-session';
@@ -52,9 +54,27 @@ describe('what this device last saw', () => {
     expect(lastHomeFeed('u2')).toBeNull();
   });
 
+  it('keeps interrupted previews separate, short-lived and subject to block invalidation', () => {
+    saveHomePreview('u1', [{ id: 't1' }]);
+    expect(lastHomePreview('u1')).toEqual([{ id: 't1' }]);
+    expect(lastHomePreview('u2')).toBeNull();
+    expect(lastHomeFeed('u1')).toBeNull();
+    expect(homeRefreshDelay('u1')).toBe(0);
+    directoryChanged();
+    expect(lastHomePreview('u1')).toBeNull();
+    saveHomePreview('u1', [{}]);
+    saveHomeFeed('u1', []);
+    expect(lastHomePreview('u1')).toBeNull();
+    localStorage.setItem(
+      'club:home-preview:u1',
+      JSON.stringify({ at: Date.now() - 61000, rows: [{}] }),
+    );
+    expect(lastHomePreview('u1')).toBeNull();
+  });
+
   it('paces only a recent non-empty feed belonging to this member', () => {
     saveHomeFeed('u1', [{ id: 't1' }]);
-    expect(homeRefreshDelay('u1')).toBeGreaterThanOrEqual(1500);
+    expect(homeRefreshDelay('u1')).toBeGreaterThanOrEqual(11000);
     expect(homeRefreshDelay('u2')).toBe(0);
     saveHomeFeed('u1', []);
     expect(homeRefreshDelay('u1')).toBe(0);

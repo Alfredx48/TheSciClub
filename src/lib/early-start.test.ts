@@ -87,10 +87,19 @@ describe('the reads index.html starts', () => {
     >;
     fullRow.id = 'u1';
     fullRow.status = 'active';
-    vi.spyOn(window, 'fetch').mockImplementation((input) => {
+    const fetchMock = vi.spyOn(window, 'fetch').mockImplementation((input) => {
       const url = typeof input === 'string' ? input : input instanceof URL ? input.href : input.url;
       urls.push(url);
-      return Promise.resolve(new Response(JSON.stringify([fullRow]), { status: 200 }));
+      return Promise.resolve(
+        new Response(
+          JSON.stringify(
+            url.includes('/rpc/home_first_cards')
+              ? { member: fullRow, cards: [{ id: 'card' }] }
+              : [fullRow],
+          ),
+          { status: 200 },
+        ),
+      );
     });
 
     const runEarlyScript = () => {
@@ -103,14 +112,13 @@ describe('the reads index.html starts', () => {
     // Opening on / (installed app start_url) runs the early start.
     window.history.replaceState(null, '', '/');
     runEarlyScript();
-    expect(urls).toHaveLength(2);
-    const select = new URL(urls[0] ?? '').searchParams.get('select')?.split(',') ?? [];
-    expect(select).toEqual([...OWN_ROW_COLUMNS]);
-    expect(urls[1]).toContain('/rest/v1/rpc/home_feed');
+    expect(urls).toHaveLength(1);
+    expect(urls[0]).toContain('/rest/v1/rpc/home_first_cards');
 
     const early = takeEarlyStart('u1');
     expect(early).toBeDefined();
     if (!early) throw new Error('expected early start');
+    expect(await early.feed).toEqual([{ id: 'card' }]);
     const seeded = await seedOwnRow(early.member, early.at);
     expect(seeded?.error).toBeNull();
     // readOwnRow reuses the seeded row without calling Supabase.
@@ -122,6 +130,48 @@ describe('the reads index.html starts', () => {
     const partial = await seedOwnRow(Promise.resolve({ id: 'u1', status: 'active' }));
     expect(partial).toBeUndefined();
 
+    // With a stored feed the app only needs the member check on reload.
+    urls.length = 0;
+    localStorage.setItem(
+      'club:home-feed:u1',
+      JSON.stringify({ at: Date.now(), rows: [{ id: 'saved' }] }),
+    );
+    window.history.replaceState(null, '', '/home');
+    runEarlyScript();
+    expect(urls).toHaveLength(1);
+    expect(urls[0]).toContain('/rest/v1/members?select=');
+    expect(await takeEarlyStart('u1')?.feed).toBeNull();
+    for (const unusable of [
+      'bad JSON',
+      JSON.stringify({ at: Date.now(), rows: [] }),
+      JSON.stringify({ at: Date.now() - 8 * 86400000, rows: [{ id: 'expired' }] }),
+    ]) {
+      localStorage.setItem('club:home-feed:u1', unusable);
+      runEarlyScript();
+      expect(await takeEarlyStart('u1')?.feed).toEqual([{ id: 'card' }]);
+    }
+    localStorage.removeItem('club:home-feed:u1');
+
+    localStorage.setItem(
+      'club:home-preview:u1',
+      JSON.stringify({ at: Date.now(), rows: [{ id: 'first' }] }),
+    );
+    runEarlyScript();
+    expect(urls.at(-1)).toContain('/rest/v1/members?select=');
+    expect(await takeEarlyStart('u1')?.feed).toBeNull();
+    localStorage.removeItem('club:home-preview:u1');
+
+    fetchMock.mockResolvedValueOnce(new Response(JSON.stringify({ member: null, cards: null })));
+    runEarlyScript();
+    expect(await takeEarlyStart('u1')?.feed).toEqual([]);
+
+    // A missing RPC during rollout must allow the normal member and feed reads.
+    fetchMock.mockResolvedValueOnce(new Response(null, { status: 404 }));
+    runEarlyScript();
+    const unavailable = takeEarlyStart('u1');
+    await expect(unavailable?.member).rejects.toBe(404);
+    expect(await unavailable?.feed).toBeNull();
+
     // Any other path starts the member read only, not home_feed (a link or a
     // notification opens a conversation or an event cold).
     urls.length = 0;
@@ -130,6 +180,8 @@ describe('the reads index.html starts', () => {
     runEarlyScript();
     expect(urls).toHaveLength(1);
     expect(urls[0]).toContain('/rest/v1/members?select=');
+    const select = new URL(urls[0] ?? '').searchParams.get('select')?.split(',') ?? [];
+    expect(select).toEqual([...OWN_ROW_COLUMNS]);
     const other = takeEarlyStart('u1');
     expect(other?.member).toBeDefined();
     expect(await other?.feed).toBeNull();

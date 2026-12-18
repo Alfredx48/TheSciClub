@@ -17,6 +17,7 @@ import { sessionStorageKey } from '@/lib/url-session';
 
 const MEMBER_KEY = 'club:last-member';
 const FEED_PREFIX = 'club:home-feed:';
+const PREVIEW_PREFIX = 'club:home-preview:';
 const FEED_KEEP_MS = 7 * 24 * 60 * 60 * 1000;
 
 export interface LastMember {
@@ -71,7 +72,9 @@ export function lastMember(): LastMember | null {
 
 export function saveHomeFeed(userId: string, rows: readonly unknown[]): void {
   try {
-    storage()?.setItem(`${FEED_PREFIX}${userId}`, JSON.stringify({ at: Date.now(), rows }));
+    const store = storage();
+    store?.removeItem(PREVIEW_PREFIX + userId);
+    store?.setItem(FEED_PREFIX + userId, JSON.stringify({ at: Date.now(), rows }));
   } catch {
     // Full or blocked: Home reads as before next time.
   }
@@ -79,8 +82,38 @@ export function saveHomeFeed(userId: string, rows: readonly unknown[]): void {
 
 /** Home's last feed for this member, if a week old or newer. */
 export function lastHomeFeed(userId: string, maxAge = FEED_KEEP_MS): unknown[] | null {
+  return readSaved(FEED_PREFIX + userId, maxAge);
+}
+
+// If the app closes before the rest arrives, the same member can still
+// reopen on the two posts they saw. These never count as a complete feed.
+export function saveHomePreview(userId: string, rows: readonly unknown[]): void {
   try {
-    const kept = JSON.parse(storage()?.getItem(`${FEED_PREFIX}${userId}`) ?? 'null') as {
+    storage()?.setItem(PREVIEW_PREFIX + userId, JSON.stringify({ at: Date.now(), rows }));
+  } catch {
+    // Storage may be full or disabled.
+  }
+}
+
+export function forgetHomePreview(userId: string): void {
+  try {
+    storage()?.removeItem(PREVIEW_PREFIX + userId);
+  } catch {
+    // Storage may be disabled.
+  }
+}
+
+export function lastHomePreview(userId: string): unknown[] | null {
+  return readSaved(PREVIEW_PREFIX + userId, 60_000);
+}
+
+function readSaved(key: string, maxAge: number): unknown[] | null {
+  return savedRows(key, maxAge)?.rows ?? null;
+}
+
+function savedRows(key: string, maxAge: number): { at: number; rows: unknown[] } | null {
+  try {
+    const kept = JSON.parse(storage()?.getItem(key) ?? 'null') as {
       at?: unknown;
       rows?: unknown;
     } | null;
@@ -91,7 +124,7 @@ export function lastHomeFeed(userId: string, maxAge = FEED_KEEP_MS): unknown[] |
       Date.now() - kept.at > maxAge
     )
       return null;
-    return Array.isArray(kept.rows) ? kept.rows : null;
+    return Array.isArray(kept.rows) ? { at: kept.at, rows: kept.rows } : null;
   } catch {
     return null;
   }
@@ -102,10 +135,11 @@ export function backgroundFeedDelay(): number {
 }
 
 export function homeRefreshDelay(userId: string): number {
-  // During a stalled read, a reload should not immediately launch yet another
-  // ranking. Still refresh after the same brief pause on a settled page.
-  const feed = lastHomeFeed(userId, 60_000);
-  return feed?.length ? backgroundFeedDelay() : 0;
+  // A rapid reopen should not immediately repeat the same full ranking.
+  // Keep the refresh deadline tied to the saved read, even across reloads.
+  const saved = savedRows(FEED_PREFIX + userId, 60_000);
+  if (!saved?.rows.length) return 0;
+  return Math.max(0, saved.at + 10_000 - Date.now()) + backgroundFeedDelay();
 }
 
 /** Forget cached Home feeds (e.g. after a block, so hidden posts cannot flash on reopen). */
@@ -115,7 +149,7 @@ export function forgetHomeFeeds(): void {
   try {
     for (let i = store.length - 1; i >= 0; i--) {
       const key = store.key(i);
-      if (key?.startsWith(FEED_PREFIX)) store.removeItem(key);
+      if (key?.startsWith(FEED_PREFIX) || key?.startsWith(PREVIEW_PREFIX)) store.removeItem(key);
     }
   } catch {
     // Blocked: there was nothing kept either.

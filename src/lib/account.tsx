@@ -59,6 +59,8 @@ export interface Account {
   displayName: string | null;
   error?: string;
   retry?: () => void;
+  /** Peek during render, without consuming the one-shot read in StrictMode. */
+  peekHomePreview?: () => unknown[] | undefined;
   takeInitialHomeFeed?: () => Promise<InitialFeed> | undefined;
   /**
    * Let in on what this device last saw (lib/home/last-seen.ts) while the
@@ -259,8 +261,13 @@ export function useOwnAccount({
             )
           : readOwnRow(GUARD_COLUMNS, readOpts);
         // First Home only. The feed obeys RLS and the shell still waits for membership.
+        let readyPreview: unknown[] | undefined;
         let initialHomeFeed: Promise<InitialFeed> | undefined;
-        if (refresh === '/home' && !known.current && session?.access_token) {
+        if (
+          (refresh === '/home' || refresh === '/home/') &&
+          !known.current &&
+          session?.access_token
+        ) {
           earlyFeed = new AbortController();
           const { signal } = earlyFeed;
           const token = session.access_token;
@@ -268,7 +275,10 @@ export function useOwnAccount({
             readHomeFeed(DEFAULT_HOME_VIEW, signal, token, homeRefreshDelay(userId));
           initialHomeFeed = early
             ? early.feed.then(async (rows) => {
-                if (Array.isArray(rows) && rows.length > 0) return { preview: rows };
+                if (Array.isArray(rows) && rows.length > 0) {
+                  readyPreview = rows;
+                  return { preview: rows };
+                }
                 return rows ?? refreshFeed();
               })
             : refreshFeed();
@@ -296,10 +306,13 @@ export function useOwnAccount({
           status,
           ...(status === 'member' && initialHomeFeed
             ? {
+                peekHomePreview: () =>
+                  !aborted() && request === revision && initialHomeFeed ? readyPreview : undefined,
                 takeInitialHomeFeed: () => {
                   if (aborted() || request !== revision) return undefined;
                   const feed = initialHomeFeed;
                   initialHomeFeed = undefined;
+                  readyPreview = undefined;
                   return feed;
                 },
               }

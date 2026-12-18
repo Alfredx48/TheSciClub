@@ -14,6 +14,7 @@ import { flushTopicRead, markTopicRead } from '@/lib/chat/topic-read-mark';
 import type { ChatEdit, ChatPost, ChatTopic, RoomSort } from '@/lib/chat/types';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { missingFunction } from '@/lib/device';
+import { forgetHomeFeeds } from '@/lib/home/last-seen';
 import { holdReturn } from '@/lib/page-return';
 import { readPages } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
@@ -1182,6 +1183,7 @@ export async function createTopic(
   if (!data) return { ok: false, error: 'The post was not created.' };
   // Named: an anonymous topic or an organization's earns the member nothing.
   if (!anonymous && !organizationAuthorId) void earnedForTopic(data, question);
+  forgetHomeFeeds();
   return { ok: true, value: data };
 }
 
@@ -1237,6 +1239,7 @@ export async function sendPost(
   if (error) return { ok: false, error: describeError(error, POST_REFUSALS) };
   if (!data) return { ok: false, error: 'Your reply was not posted.' };
   if (!anonymous) earnedWheelies(WHEELIE_POINTS.reply, 'for replying');
+  forgetHomeFeeds();
   return { ok: true, value: toPost(data) };
 }
 
@@ -1288,6 +1291,7 @@ export async function editPost(
       }),
     };
   }
+  forgetHomeFeeds();
   return { ok: true, value: null };
 }
 
@@ -1304,6 +1308,7 @@ export async function removePost(postId: string): Promise<ChatWriteResult<string
   })) as Result<string[]>;
   if (error)
     return { ok: false, error: describeError(error, 'The post or reply was not removed.') };
+  forgetHomeFeeds();
   return { ok: true, value: data ?? [] };
 }
 
@@ -1326,6 +1331,7 @@ export async function deleteTopic(topicId: string): Promise<ChatWriteResult<stri
       }),
     };
   }
+  forgetHomeFeeds();
   return { ok: true, value: data ?? [] };
 }
 

@@ -8,7 +8,13 @@ import { POST_COLUMNS, type PostRow, toPost } from '@/lib/chat/topics';
 import type { ChatPost, ChatRoom } from '@/lib/chat/types';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { feedFailed, HOME_TOPIC_LIMIT, type InitialFeed, readHomeFeed } from '@/lib/home/feed-read';
-import { backgroundFeedDelay, lastHomeFeed, saveHomeFeed } from '@/lib/home/last-seen';
+import {
+  forgetHomePreview,
+  lastHomeFeed,
+  lastHomePreview,
+  saveHomeFeed,
+  saveHomePreview,
+} from '@/lib/home/last-seen';
 import {
   DEFAULT_HOME_VIEW,
   type HomeReply,
@@ -265,6 +271,8 @@ async function readShown(view: HomeView, signal: AbortSignal): Promise<string[] 
 }
 
 export interface HomeTopicsState {
+  /** Opening posts awaiting the full feed, including replies and controls. */
+  previewOnly?: boolean;
   topics: HomeTopicSummary[];
   rooms?: ChatRoom[];
   /** Embedded score, view, like and reaction numbers when `home_feed` carried them. */
@@ -388,6 +396,17 @@ function lastShown(
   }
 }
 
+function previewState(rows: FeedRow[]): HomeTopicsState {
+  return {
+    ...fromFeed(rows),
+    previewOnly: true,
+    posts: postsOf(rows),
+    loading: false,
+    error: null,
+    readAt: null,
+  };
+}
+
 /**
  * Read once, on arrival. Home does not subscribe to changes; the page's header
  * says why.
@@ -415,7 +434,29 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
       heldFeed.current = { key, userId, rows: JSON.stringify(last.feed) };
     }
     heldFor.current = userId;
-    return last?.state ?? { topics: [], posts: [], loading: true, error: null, readAt: null };
+    if (last) return last.state;
+    if (userId && view.show === 'all' && view.sort === 'ranking') {
+      const saved = lastHomePreview(userId);
+      if (saved?.length) {
+        try {
+          const initial = previewState(saved as FeedRow[]);
+          keptChoice.current = key;
+          return initial;
+        } catch {
+          // An older app may have saved a different shape.
+        }
+      }
+    }
+    // The member check and these cards share one response. Skip an empty
+    // first commit without waiting for a request that is still in flight.
+    if (userId && !provisional && view.show === 'all' && view.sort === 'ranking') {
+      const preview = account?.peekHomePreview?.();
+      if (preview?.length) {
+        keptChoice.current = key;
+        return previewState(preview as FeedRow[]);
+      }
+    }
+    return { topics: [], posts: [], loading: true, error: null, readAt: null };
   });
   const kept = useKeptRead();
   const takeInitialHomeFeed = account?.takeInitialHomeFeed;
@@ -451,6 +492,7 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
         setState((before) => ({ ...before, loading: false, error }));
         return;
       }
+      if (!chosen && userId && !backsOff(kind)) forgetHomePreview(userId);
       heldFeed.current = null;
       setState({ topics: [], posts: [], loading: false, error, readAt: null });
     };
@@ -492,22 +534,16 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
         if (typeof result === 'object' && 'preview' in result) {
           const preview = result.preview as FeedRow[];
           if (!keptChoice.current) {
-            setState({
-              ...fromFeed(preview),
-              posts: postsOf(preview),
-              loading: false,
-              error: null,
-              readAt: null,
-            });
+            setState(previewState(preview));
             keptChoice.current = key;
             heldFor.current = userId;
-            if (userId) saveHomeFeed(userId, preview);
           }
+          if (userId && !heldFeed.current) saveHomePreview(userId, preview);
           result = await readHomeFeed(
             { show, sort },
             controller.signal,
             undefined,
-            backgroundFeedDelay(),
+            250 + Math.floor(Math.random() * 500),
           );
           if (aborted()) return;
         }

@@ -121,3 +121,31 @@ describe('reporting each sign-in once', () => {
     });
   });
 });
+
+it('waits for Home and drops a sign-in that ended before the first cards', async () => {
+  vi.useFakeTimers();
+  window.__clubEarly = {
+    user: 'viewer',
+    at: Date.now(),
+    member: Promise.resolve([]),
+    feed: Promise.resolve([]),
+  };
+  try {
+    const { rpc, send } = fakeClient();
+    const start = send('INITIAL_SESSION', 'old');
+    await vi.advanceTimersByTimeAsync(0);
+    await start;
+    expect(rpc).not.toHaveBeenCalled();
+    const end = send('SIGNED_OUT', null);
+    await vi.advanceTimersByTimeAsync(1500);
+    await end;
+    expect(rpc).not.toHaveBeenCalled();
+    const next = send('SIGNED_IN', 'new');
+    await vi.advanceTimersByTimeAsync(0);
+    await next;
+    expect(rpc).toHaveBeenCalledTimes(1);
+  } finally {
+    window.__clubEarly = undefined;
+    vi.useRealTimers();
+  }
+});

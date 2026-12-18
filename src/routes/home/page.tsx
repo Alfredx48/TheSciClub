@@ -86,6 +86,7 @@ const NO_PEOPLE: never[] = [];
  * list was waiting on when its posts were drawn (lib/debug-log.ts).
  */
 const POST_REQUESTS = [
+  'rpc:home_first_cards',
   'rpc:home_feed',
   'rpc:home_topics_ranked',
   'rpc:home_topics_shown',
@@ -148,9 +149,13 @@ export default function HomePage() {
   );
   // Likes on every topic and photograph: one read for every opening post,
   // whichever pill is showing, so switching pills does not read again.
+  // The full feed brings all engagement together. Avoid three competing
+  // reads per preview. If it fails, let the retained posts load independently.
+  const waitingForCounts = topicRead.previewOnly && !topicRead.error;
   const openingPostIds = useMemo(
-    () => topics.flatMap((topic) => (topic.opening ? [topic.opening.id] : [])),
-    [topics],
+    () =>
+      waitingForCounts ? [] : topics.flatMap((topic) => (topic.opening ? [topic.opening.id] : [])),
+    [topics, waitingForCounts],
   );
   const reactions = useReactions('post', openingPostIds, memberId, {
     live: false,
@@ -159,7 +164,7 @@ export default function HomePage() {
   const likes = usePostLikes(openingPostIds, topicRead.numbers?.likes);
   const views = usePostViews(openingPostIds, { initial: topicRead.numbers?.views });
 
-  const settled = !(
+  const ready = !(
     topicRead.loading ||
     (loadAllRooms && topicRead.rooms === undefined && rooms.loading)
   );
@@ -180,6 +185,8 @@ export default function HomePage() {
     () => items.filter((item) => matchesFeedFilters(item, filters, filterContext)),
     [items, filters, filterContext],
   );
+  // Two opening posts cannot establish that a filtered feed is empty.
+  const settled = ready && !(waitingForCounts && shown.length === 0);
   const filterCount = activeFilterCount(filters) + (segment === 'everything' ? 0 : 1);
 
   // The first cards are drawn alone, and the rest a frame later (the owner,
@@ -295,7 +302,7 @@ export default function HomePage() {
 
   /** A standing opener's likes, drawn as unknown until they are read. */
   function likesFor(opening: ChatPost | null): CardLikes | undefined {
-    if (!opening) return undefined;
+    if (!opening || waitingForCounts) return undefined;
     return voteFor(likes, opening.id, memberId);
   }
 
@@ -311,7 +318,7 @@ export default function HomePage() {
             )}
             linkState={linkState}
             reactions={
-              item.topic.opening ? (
+              !waitingForCounts && item.topic.opening ? (
                 <ReactionBar
                   target={item.topic.opening.id}
                   what={item.topic.title}
@@ -330,7 +337,9 @@ export default function HomePage() {
             }
             likes={likesFor(item.topic.opening)}
             viewCount={
-              views.loading ? undefined : (views.byPost.get(item.topic.opening?.id ?? '') ?? null)
+              waitingForCounts || views.loading
+                ? undefined
+                : (views.byPost.get(item.topic.opening?.id ?? '') ?? null)
             }
             answerAs={memberId}
           />
@@ -343,7 +352,7 @@ export default function HomePage() {
             author={item.topic.authorId ? (authors.get(item.topic.authorId) ?? null) : null}
             linkState={linkState}
             reactions={
-              item.topic.opening ? (
+              !waitingForCounts && item.topic.opening ? (
                 <ReactionBar
                   target={item.topic.opening.id}
                   what={item.topic.title}
@@ -362,7 +371,9 @@ export default function HomePage() {
             }
             likes={likesFor(item.topic.opening)}
             viewCount={
-              views.loading ? undefined : (views.byPost.get(item.topic.opening?.id ?? '') ?? null)
+              waitingForCounts || views.loading
+                ? undefined
+                : (views.byPost.get(item.topic.opening?.id ?? '') ?? null)
             }
           />
         );
@@ -457,11 +468,13 @@ export default function HomePage() {
                         ) : null}
                         {/* A question from the administrators, when one is waiting:
                             third, apart from the feedback card under the first. */}
-                        {index === Math.min(2, shown.length - 1) ? (
+                        {!waitingForCounts && index === Math.min(2, shown.length - 1) ? (
                           <SurveyCard className="mb-[11px]" />
                         ) : null}
                         {/* Sixth (the owner, 2026-11-01), or last in a shorter feed. */}
-                        {profile.ask && index === Math.min(4, shown.length - 1) ? (
+                        {!waitingForCounts &&
+                        profile.ask &&
+                        index === Math.min(4, shown.length - 1) ? (
                           <Suspense fallback={null}>
                             <ProfileCard
                               ask={profile.ask}

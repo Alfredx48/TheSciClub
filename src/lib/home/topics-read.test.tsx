@@ -128,43 +128,57 @@ it('reuses the pending cold Home feed across the development effect replay', asy
   expect(db.rpcs).toEqual([]);
 });
 
-it('replaces the cold preview with a full feed before marking Home fresh', async () => {
-  vi.useFakeTimers();
-  try {
-    const row = { id: 'first', room_id: 'room', title: 'First', opening: [], replies: [], ord: 0 };
-    db.feed = [row, { ...row, id: 'next', ord: 1 }];
-    const takeInitialHomeFeed = () => Promise.resolve({ preview: [row] });
-    const { result, unmount } = renderHook(() => useHomeTopics(), {
-      wrapper: ({ children }) => (
-        <AccountContext.Provider
-          value={{
-            status: 'member',
-            userId: 'a1',
-            isAdmin: false,
-            displayName: 'Ana',
-            takeInitialHomeFeed,
-          }}
-        >
-          {children}
-        </AccountContext.Provider>
-      ),
-    });
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(0);
-    });
-    expect(result.current.topics.map((topic) => topic.id)).toEqual(['first']);
-    expect(result.current.readAt).toBeNull();
-    await act(async () => {
-      await vi.advanceTimersByTimeAsync(3000);
-    });
-    expect(result.current.topics.map((topic) => topic.id)).toEqual(['first', 'next']);
-    expect(result.current.readAt).not.toBeNull();
-    expect(db.rpcs).toEqual(['home_feed']);
-    unmount();
-  } finally {
-    vi.useRealTimers();
-  }
-});
+it.each([true, false])(
+  'replaces a preview before marking Home fresh (ready at mount: %s)',
+  async (ready) => {
+    vi.useFakeTimers();
+    try {
+      const row = {
+        id: 'first',
+        room_id: 'room',
+        title: 'First',
+        opening: [],
+        replies: [],
+        ord: 0,
+      };
+      db.feed = [row, { ...row, id: 'next', ord: 1 }];
+      const takeInitialHomeFeed = () => Promise.resolve({ preview: [row] });
+      const { result, unmount } = renderHook(() => useHomeTopics(), {
+        wrapper: ({ children }) => (
+          <AccountContext.Provider
+            value={{
+              status: 'member',
+              userId: 'a1',
+              isAdmin: false,
+              displayName: 'Ana',
+              peekHomePreview: () => (ready ? [row] : undefined),
+              takeInitialHomeFeed,
+            }}
+          >
+            {children}
+          </AccountContext.Provider>
+        ),
+      });
+      expect(result.current.loading).toBe(!ready);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(result.current.topics.map((topic) => topic.id)).toEqual(['first']);
+      expect(result.current.readAt).toBeNull();
+      expect(result.current.previewOnly).toBe(true);
+      await act(async () => {
+        await vi.advanceTimersByTimeAsync(750);
+      });
+      expect(result.current.topics.map((topic) => topic.id)).toEqual(['first', 'next']);
+      expect(result.current.readAt).not.toBeNull();
+      expect(result.current.previewOnly).toBeFalsy();
+      expect(db.rpcs).toEqual(['home_feed']);
+      unmount();
+    } finally {
+      vi.useRealTimers();
+    }
+  },
+);
 
 it('requests only eligible rooms before limiting Home topics, including for an admin', async () => {
   const { result } = renderHook(() => useHomeTopics());

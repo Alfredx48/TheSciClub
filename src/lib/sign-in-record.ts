@@ -1,5 +1,6 @@
 import type { Session, SupabaseClient } from '@supabase/supabase-js';
 import { noteSignedInHere, rememberWayIn, wayInOf } from '@/lib/last-way-in';
+import { afterFirstContent } from '@/lib/page-speed';
 import { isNative } from '@/lib/standalone';
 
 /**
@@ -92,17 +93,23 @@ async function report(client: SupabaseClient, id: string): Promise<void> {
       provider_hint: hint?.provider ?? null,
       via_home_screen: hint?.homeScreen ?? false,
     });
-    if (!error) markRecorded(id);
+    if (!error && reporting === id) markRecorded(id);
   } catch {
     // Offline: the next time the app opens.
   } finally {
-    reporting = null;
+    if (reporting === id) reporting = null;
   }
 }
 
 /** Called once, as the client is made. */
 export function watchSignIns(client: SupabaseClient): void {
+  // A fresh Home opening already has its member and first posts in flight.
+  // Give them priority over statistics, even if the account takes that read
+  // before the auth callback runs. A failed opening must not stall reporting.
+  const homeReady =
+    typeof window !== 'undefined' && window.__clubEarly?.feed ? afterFirstContent(1500) : undefined;
   client.auth.onAuthStateChange((event, session) => {
+    if (event === 'SIGNED_OUT') reporting = null;
     if (!session || (event !== 'SIGNED_IN' && event !== 'INITIAL_SESSION')) return;
     noteSignedInHere();
     const provider = readHint(Date.now())?.provider;
@@ -118,12 +125,17 @@ export function watchSignIns(client: SupabaseClient): void {
       }, 0);
     }
     const id = sessionIdOf(session);
+    if (id !== reporting) reporting = null;
     if (!id || id === reporting || id === recorded()) return;
     reporting = id;
     // After the callback: a Supabase call made inside it waits on the
     // client's own lock, which the callback is holding.
     setTimeout(() => {
-      void report(client, id);
+      const send = () => {
+        if (reporting === id) void report(client, id);
+      };
+      if (homeReady) void homeReady.then(send);
+      else send();
     }, 0);
   });
 }
