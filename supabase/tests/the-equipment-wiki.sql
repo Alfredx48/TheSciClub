@@ -31,7 +31,7 @@ insert into public.organization_representatives (organization_id, member_id) val
 set local role authenticated;
 
 \echo ''
-\echo '== 1. a member reads the handcycles (expect 109 | 8: the styles, 20261217170000) =='
+\echo '== 1. a member reads the handcycles (expect 185 | 13: the handcycles in their styles, 20261217170000, and the off-road wheelchairs but for 3 hidden, 20261218100000) =='
 select set_config('request.jwt.claims',
   '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
 select (select count(*) from public.equipment) as products,
@@ -198,7 +198,7 @@ select set_config('request.jwt.claims',
 select count(*) as admin_sees from public.my_notifications() where kind = 'wiki_suggestion';
 
 \echo ''
-\echo '== 22. makers (20261217160000): a member reads them, cannot change one (expect 36: the 35 and step 10's; then ERROR: Only administrators, org admins and mentors can change the equipment wiki.) =='
+\echo '== 22. makers (20261217160000): a member reads them, cannot change one (expect 70: the 69 and step 10's; then ERROR: Only administrators, org admins and mentors can change the equipment wiki.) =='
 select set_config('request.jwt.claims',
   '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
 select count(*) as makers from public.equipment_makers;
