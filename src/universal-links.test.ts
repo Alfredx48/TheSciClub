@@ -138,6 +138,14 @@ describe('the links that open the store app', () => {
     for (const path of ['/join', '/me', '/auth/confirm.html']) {
       expect(legacyPaths).not.toContain(path);
     }
+    // A notification text's short link, which Android 14 and earlier opened in the browser.
+    expect(
+      verified.some((filter) =>
+        [...filter.children].some(
+          (child) => child.getAttribute('android:pathAdvancedPattern') === '/t/[^.]*',
+        ),
+      ),
+    ).toBe(true);
 
     for (const candidate of [
       '/join?invite=one',

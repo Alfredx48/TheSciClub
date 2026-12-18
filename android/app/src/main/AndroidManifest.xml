@@ -133,6 +133,7 @@
                 <data android:pathAdvancedPattern="/chat/[^.]*" />
                 <data android:pathAdvancedPattern="/events/[^.]*" />
                 <data android:pathAdvancedPattern="/e/[^.]*" />
+                <data android:pathAdvancedPattern="/t/[^.]*" />
                 <data android:pathAdvancedPattern="/me/[^.]*" />
                 <data android:pathAdvancedPattern="/organizations/[^.]*" />
                 <data android:pathAdvancedPattern="/admin/[^.]*" />
