@@ -102,6 +102,19 @@ select m.display_name, m.is_bot, m.show_in_browse, m.show_on_map,
 \echo '== 6. nobody signs in as the bot (expect infinity) =='
 select banned_until from auth.users where id = :'bot';
 
+\echo ''
+\echo '== 6b. admin stats count members, not bots (20261217233000; expect f | t | t) =='
+select set_config('request.jwt.claims', '{"sub":"a0000000-0000-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+set local role authenticated;
+select exists (select 1 from public.admin_member_search() s where s.id = :'bot') as listed,
+       (select everyone from public.admin_member_counts()) as counted,
+       (public.admin_club_stats('all') ->> 'members')::bigint as stats_members \gset
+reset role;
+select :'listed' as listed,
+       :counted = (select count(*) from public.members where not is_bot) as counts_members_only,
+       :stats_members = (select count(*) from public.members where status = 'active' and not is_bot)
+         as stats_members_only;
+
 -- From here on, a program: anon, with the key in its header.
 select set_config('request.headers', json_build_object('x-club-api-key', :'key')::text, true) is not null as ok;
 select set_config('request.jwt.claims', '{"role":"anon"}', true) is not null as ok;
