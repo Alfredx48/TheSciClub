@@ -469,8 +469,10 @@ export default function HomePage() {
                         ) : null}
                         {/* A question from the administrators, when one is waiting:
                             third, apart from the feedback card under the first. */}
-                        {!waitingForCounts && index === Math.min(2, shown.length - 1) ? (
-                          <SurveyCard className="mb-[11px]" />
+                        {memberId &&
+                        !waitingForCounts &&
+                        index === Math.min(2, shown.length - 1) ? (
+                          <SurveyCard key={memberId} memberId={memberId} className="mb-[11px]" />
                         ) : null}
                         {/* Sixth (the owner, 2026-11-01), or last in a shorter feed. */}
                         {!waitingForCounts &&
