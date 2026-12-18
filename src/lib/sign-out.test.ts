@@ -24,6 +24,10 @@ vi.mock('@/lib/supabase', () => ({
 }));
 
 const { signOut } = await import('@/lib/account');
+const { keptForTest, openConversationCache, setKeptConversationsForTest } = await import(
+  '@/lib/chat/device-cache'
+);
+const { IDBFactory } = await import('fake-indexeddb');
 await import('@/lib/organizations');
 await import('@/lib/organization-descriptions');
 
@@ -53,6 +57,20 @@ describe('signOut', () => {
     expect(localStorage.getItem(KEPT)).toBeNull();
     expect(localStorage.getItem(KEPT_ORGS)).toBeNull();
     expect(localStorage.getItem(KEPT_ORG_DESCS)).toBeNull();
+  });
+
+  it('forgets the conversations kept on the device', async () => {
+    const kept = openConversationCache({ idb: new IDBFactory() });
+    setKeptConversationsForTest(kept);
+    await kept.idle();
+    try {
+      await kept.write(keptForTest('me', 't1'), kept.token());
+      expect(await kept.read('me', 't1')).toBeDefined();
+      expect(await signOut()).toEqual({ ok: true });
+      expect(await kept.read('me', 't1')).toBeUndefined();
+    } finally {
+      setKeptConversationsForTest(null);
+    }
   });
 
   it('keeps them while the member is, in fact, still signed in', async () => {

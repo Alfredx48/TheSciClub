@@ -70,11 +70,39 @@ export function lastMember(): LastMember | null {
   }
 }
 
-export function saveHomeFeed(userId: string, rows: readonly unknown[]): void {
+const GENERATION = 'club:home-generation';
+let fallback = '';
+export function homeGeneration(): string {
+  try {
+    return storage()?.getItem(GENERATION) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+const listeners = new Set<() => void>();
+export function watchHomeGeneration(refresh: () => void) {
+  const changed = (event: StorageEvent) => {
+    if (!event.key || event.key === GENERATION) refresh();
+  };
+  listeners.add(refresh);
+  window.addEventListener('storage', changed);
+  return () => {
+    listeners.delete(refresh);
+    window.removeEventListener('storage', changed);
+  };
+}
+
+export function saveHomeFeed(
+  userId: string,
+  rows: readonly unknown[],
+  generation = homeGeneration(),
+): void {
+  if (generation !== homeGeneration()) return;
   try {
     const store = storage();
     store?.removeItem(PREVIEW_PREFIX + userId);
-    store?.setItem(FEED_PREFIX + userId, JSON.stringify({ at: Date.now(), rows }));
+    store?.setItem(FEED_PREFIX + userId, JSON.stringify({ generation, at: Date.now(), rows }));
   } catch {
     // Full or blocked: Home reads as before next time.
   }
@@ -87,15 +115,24 @@ export function lastHomeFeed(userId: string, maxAge = FEED_KEEP_MS): unknown[] |
 
 // If the app closes before the rest arrives, the same member can still
 // reopen on the two posts they saw. These never count as a complete feed.
-export function saveHomePreview(userId: string, rows: readonly unknown[]): void {
+export function saveHomePreview(
+  userId: string,
+  rows: readonly unknown[],
+  generation = homeGeneration(),
+): void {
+  if (generation !== homeGeneration()) return;
   try {
-    storage()?.setItem(PREVIEW_PREFIX + userId, JSON.stringify({ at: Date.now(), rows }));
+    storage()?.setItem(
+      PREVIEW_PREFIX + userId,
+      JSON.stringify({ generation, at: Date.now(), rows }),
+    );
   } catch {
     // Storage may be full or disabled.
   }
 }
 
 export function forgetHomePreview(userId: string): void {
+  parsed = undefined;
   try {
     storage()?.removeItem(PREVIEW_PREFIX + userId);
   } catch {
@@ -111,14 +148,25 @@ function readSaved(key: string, maxAge: number): unknown[] | null {
   return savedRows(key, maxAge)?.rows ?? null;
 }
 
+// The refresh deadline and the first render use the same payload. Reuse it
+// only while both the key and the exact stored value still match.
+interface Snapshot {
+  generation?: string;
+  at?: unknown;
+  rows?: unknown;
+}
+let parsed: { key: string; raw: string; saved: Snapshot | null } | undefined;
 function savedRows(key: string, maxAge: number): { at: number; rows: unknown[] } | null {
   try {
-    const kept = JSON.parse(storage()?.getItem(key) ?? 'null') as {
-      at?: unknown;
-      rows?: unknown;
-    } | null;
+    const raw = storage()?.getItem(key);
+    if (!raw) return null;
+    if (parsed?.key !== key || parsed.raw !== raw) {
+      parsed = { key, raw, saved: JSON.parse(raw) as Snapshot | null };
+    }
+    const kept = parsed.saved;
     if (
       !kept ||
+      (kept.generation ?? '') !== homeGeneration() ||
       typeof kept.at !== 'number' ||
       kept.at > Date.now() ||
       Date.now() - kept.at > maxAge
@@ -145,6 +193,20 @@ export function homeRefreshDelay(userId: string): number {
 /** Forget cached Home feeds (e.g. after a block, so hidden posts cannot flash on reopen). */
 export function forgetHomeFeeds(): void {
   const store = storage();
+  parsed = undefined;
+  const next = `${Date.now()}-${Math.random()}`;
+  try {
+    store?.setItem(GENERATION, next);
+    fallback = store ? '' : next;
+  } catch {
+    fallback = next;
+    try {
+      store?.removeItem(GENERATION);
+    } catch {
+      /* Storage blocked. */
+    }
+  }
+  for (const refresh of listeners) refresh();
   if (!store) return;
   try {
     for (let i = store.length - 1; i >= 0; i--) {
@@ -159,9 +221,8 @@ export function forgetHomeFeeds(): void {
 /** At sign-out, account change, or pause: nothing of theirs stays. */
 export function forgetLastSeen(): void {
   const store = storage();
-  if (!store) return;
   try {
-    store.removeItem(MEMBER_KEY);
+    store?.removeItem(MEMBER_KEY);
   } catch {
     // Blocked: there was nothing kept either.
   }

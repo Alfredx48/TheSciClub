@@ -97,13 +97,14 @@
             const home = path === '' || path === '/home';
             // Match lastHomeFeed in lib/home/last-seen.ts. Empty, expired and
             // unreadable entries cannot supply cards while the app starts.
+            const generation = localStorage.getItem('club:home-generation') || '';
             let cached = false;
             if (home) {
               const usable = (prefix, limit) => {
                 try {
                   const saved = JSON.parse(localStorage.getItem(prefix + session.user.id));
                   const age = saved && Date.now() - saved.at;
-                  return saved && typeof saved.at === 'number' && age >= 0 && age <= limit &&
+                  return saved && (saved.generation || '') === generation && typeof saved.at === 'number' && age >= 0 && age <= limit &&
                     Array.isArray(saved.rows) && saved.rows.length > 0;
                 } catch { return false; }
               };
@@ -137,7 +138,7 @@
               ? first.then((result) => result.member && result.member.status === 'active' ? result.cards : [])
               : null;
             if (feed) feed.catch(() => undefined);
-            window.__clubEarly = { user: session.user.id, at: Date.now(), member: member, feed: feed };
+            window.__clubEarly = { generation, user: session.user.id, at: Date.now(), member: member, feed: feed };
           }
         }
       } catch {

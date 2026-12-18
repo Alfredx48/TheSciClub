@@ -1,5 +1,5 @@
 import { Megaphone } from 'lucide-react';
-import { cloneElement, type ReactElement } from 'react';
+import { cloneElement, type ReactElement, useContext } from 'react';
 import { Link } from 'react-router-dom';
 import { LevelHighlight } from '@/components/injury-stage-pill';
 import { LinkedText } from '@/components/linked-text';
@@ -14,6 +14,7 @@ import { firstClubLink } from '@/lib/chat/club-links';
 import type { SharedPost } from '@/lib/chat/shared-posts';
 import { chatTimeLong, messageTime } from '@/lib/chat/time';
 import type { ChatAuthor, ChatMessage } from '@/lib/chat/types';
+import { MediaReady } from '@/lib/media-ready';
 import { AttachmentGrid } from '@/routes/chat/attachment-grid';
 import { ClubLinkCard } from '@/routes/chat/club-link-card';
 import { LinkPreviewCard } from '@/routes/chat/link-preview-card';
@@ -188,7 +189,7 @@ export function MessageBubble({
         />
       ) : null}
       {clubLink ? (
-        <ClubLinkCard link={clubLink} />
+        <ReadyClubLinkCard link={clubLink} />
       ) : message.linkPreview ? (
         <LinkPreviewCard preview={message.linkPreview} />
       ) : null}
@@ -393,4 +394,9 @@ export function MessageBubble({
       </div>
     </div>
   );
+}
+
+/** A club link's card, read only once the message is checked (a copy drawn from the device is not). */
+function ReadyClubLinkCard({ link }: { link: Parameters<typeof ClubLinkCard>[0]['link'] }) {
+  return useContext(MediaReady) ? <ClubLinkCard link={link} /> : null;
 }

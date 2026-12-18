@@ -212,7 +212,13 @@ interface HeldDirectory {
 }
 let heldDirectory: HeldDirectory | null = null;
 
+// Only the most recent full profile, in memory for a quick return.
+// Never seed a profile from a partial picker row.
+let profile: { viewer: string; member: BrowseMember; at: number } | null = null;
+let directoryEpoch = 0;
 function forgetDirectory() {
+  directoryEpoch++;
+  profile = null;
   heldDirectory = null;
 }
 onForgetSharedReads(forgetDirectory);
@@ -466,35 +472,60 @@ onPhotoBroke(tellMemberWatchers);
 onFacesStale(tellMemberWatchers);
 
 export function useBrowseMember(id: string | undefined): MemberState {
-  const [state, setState] = useState<MemberState>({
-    member: null,
-    loading: true,
-    error: null,
-    signedOut: false,
-    notFound: false,
+  const account = useContext(AccountContext);
+  const viewer = account?.status === 'member' && !account.provisional ? account.userId : null;
+  const [state, setState] = useState<MemberState>(() => {
+    const recent =
+      profile?.viewer === viewer &&
+      profile.member.id === id &&
+      Date.now() >= profile.at &&
+      Date.now() - profile.at < 60_000 &&
+      navigator.onLine
+        ? profile.member
+        : null;
+    return {
+      member: recent,
+      loading: !recent,
+      error: null,
+      signedOut: false,
+      notFound: false,
+    };
   });
+  const [identity, setIdentity] = useState({ viewer, id });
+  if (identity.viewer !== viewer || identity.id !== id) {
+    setIdentity({ viewer, id });
+    setState({ member: null, loading: true, error: null, signedOut: false, notFound: false });
+  }
   // Bumped to read the row again, behind what is shown.
   const [round, setRound] = useState(0);
   // The id whose row is drawn: a re-read of it changes only a found row.
-  const shown = useRef<string | null>(null);
+  const shown = useRef<typeof identity | null>(null);
   useEffect(() => {
     const watcher = () => {
       setRound((n) => n + 1);
     };
+    const reset = () => {
+      shown.current = null;
+      setState({ member: null, loading: true, error: null, signedOut: false, notFound: false });
+      setRound((n) => n + 1);
+    };
+    directoryWatchers.add(reset);
     memberWatchers.add(watcher);
     const release = holdFacesFresh();
     return () => {
+      directoryWatchers.delete(reset);
       memberWatchers.delete(watcher);
       release();
     };
   }, []);
 
   useEffect(() => {
+    const epoch = directoryEpoch;
     const controller = new AbortController();
     const { signal } = controller;
     const aborted = () => signal.aborted;
     if (round < 0) return;
-    const again = id !== undefined && shown.current === id;
+    const again = id !== undefined && shown.current === identity;
 
     // Only the photo, and only a found row changes: what is shown stays up.
     async function refreshPhoto(memberId: string, signal: AbortSignal) {
@@ -526,11 +557,8 @@ export function useBrowseMember(id: string | undefined): MemberState {
         const supabase = getSupabase();
         const { data: sessionData } = await supabase.auth.getSession();
         if (aborted()) return;
-        if (again) {
-          await refreshPhoto(id, signal);
-          return;
-        }
-        if (!sessionData.session) {
+        if (!sessionData.session || (viewer && sessionData.session.user.id !== viewer)) {
+          profile = null;
           setState({
             member: null,
             loading: false,
@@ -541,6 +569,10 @@ export function useBrowseMember(id: string | undefined): MemberState {
           return;
         }
 
+        if (again) {
+          await refreshPhoto(id, signal);
+          return;
+        }
         // Taken whole rather than destructured: maybeSingle() types `data` as
         // `any`, and destructuring it would launder an untyped value into state
         // with nothing to flag it.
@@ -552,6 +584,7 @@ export function useBrowseMember(id: string | undefined): MemberState {
           .maybeSingle();
         if (aborted()) return;
         if (result.error) {
+          if (profile?.viewer === viewer && profile.member.id === id) profile = null;
           setState({
             member: null,
             loading: false,
@@ -562,9 +595,12 @@ export function useBrowseMember(id: string | undefined): MemberState {
           return;
         }
         const row = result.data as BrowseMemberRow | null;
-        shown.current = row ? id : null;
+        const member = row ? toMember(row) : null;
+        if (epoch !== directoryEpoch) return;
+        profile = member && viewer ? { viewer, member, at: Date.now() } : null;
+        shown.current = row ? identity : null;
         setState({
-          member: row ? toMember(row) : null,
+          member,
           loading: false,
           error: null,
           signedOut: false,
@@ -586,7 +622,7 @@ export function useBrowseMember(id: string | undefined): MemberState {
     return () => {
       controller.abort();
     };
-  }, [id, round]);
+  }, [id, round, viewer, identity]);
 
   return state;
 }

@@ -7,6 +7,12 @@ function condition(text: string): (row: Record<string, unknown>) => boolean {
       ? (row) => parts.every((test) => test(row))
       : (row) => parts.some((test) => test(row));
   }
+  const listed = /^([a-z_]+)\.in\.\((.*)\)$/.exec(text);
+  if (listed) {
+    const [, column = '', values = ''] = listed;
+    const wanted = new Set(values.split(','));
+    return (row) => wanted.has(String(row[column]));
+  }
   const match = /^([a-z_]+)\.(eq|gt|gte|lt|lte)\.(.*)$/.exec(text);
   if (!match) throw new Error(`unexpected filter ${text}`);
   const [, column = '', op, raw = ''] = match;

@@ -1,6 +1,7 @@
 import { REALTIME_SUBSCRIBE_STATES, type RealtimeChannel } from '@supabase/supabase-js';
 import { recheckOwnAccount } from '@/lib/account';
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
+import { forgetKeptConversations, heardMessageFrame } from '@/lib/chat/device-cache';
 import { forgetLastSeen } from '@/lib/home/last-seen';
 import { pageHidden } from '@/lib/page-return';
 import { directoryChanged, forgetSharedReads, onForgetSharedReads } from '@/lib/shared-reads';
@@ -251,7 +252,19 @@ async function openForMember(memberId: string, fromHidden: boolean): Promise<voi
   const deliverRow =
     (fallbackEvent?: LiveEvent, fallbackTable?: string) =>
     ({ payload }: { payload?: Record<string, unknown> }) => {
-      if (pageHidden() || !payload || typeof payload !== 'object') return;
+      if (!payload || typeof payload !== 'object') return;
+      if (payload.table === 'chat_messages') {
+        // A removal in a conversation kept on the device and closed here.
+        if (payload.k === 'row') {
+          heardMessageFrame(
+            parseOp(payload.op) ?? '',
+            payload.record && typeof payload.record === 'object'
+              ? (payload.record as LiveRow)
+              : undefined,
+          );
+        }
+      }
+      if (pageHidden()) return;
       if (payload.k === 'row' && typeof payload.table === 'string') {
         const event = parseOp(payload.op) ?? fallbackEvent;
         if (!event) return;
@@ -315,6 +328,8 @@ async function openForMember(memberId: string, fromHidden: boolean): Promise<voi
         for (const listener of [...rowListeners]) listener.subscribed(fromHiddenReopen);
         return;
       }
+      // Realtime cannot replay block and removal frames missed in a gap.
+      if (entry.live) void forgetKeptConversations();
       entry.live = false;
       // Refused (e.g. a paused member): leave cleanly instead of retrying forever.
       if (

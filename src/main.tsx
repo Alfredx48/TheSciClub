@@ -8,7 +8,7 @@ import { startDeviceCheck } from '@/lib/device-check';
 import { reportFilesKeptAsPages } from '@/lib/files-as-pages';
 import { takeHandoff } from '@/lib/home-screen-handoff';
 import { currentAppleDevice } from '@/lib/install';
-import { startPageSpeed } from '@/lib/page-speed';
+import { afterFirstContent, startPageSpeed } from '@/lib/page-speed';
 import { watchRedLines } from '@/lib/red-lines';
 import { registerWorker } from '@/lib/register-worker';
 import { stayCurrent } from '@/lib/stay-current';
@@ -42,10 +42,14 @@ window.addEventListener('vite:preloadError', (event) => {
   });
 });
 
-registerWorker();
-startDeviceCheck();
-// Each day a member uses the club, for Wheelie points' streaks.
+// Keep background checks out of the first card render, with a fallback
+// for routes that do not report cards.
+void afterFirstContent(1500).then(() => {
+  startDeviceCheck();
+});
+// Register immediately so the first press of the day still counts.
 startActiveDay();
+registerWorker();
 // How long this load and each request take, for administrators (page-speed.ts).
 startPageSpeed((samples) => Promise.resolve(getSupabase().rpc('log_page_speed', { samples })));
 // The app's crashes, for administrators (app-errors.ts): never who.

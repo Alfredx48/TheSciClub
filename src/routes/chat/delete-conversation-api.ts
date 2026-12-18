@@ -1,4 +1,5 @@
 import { attachmentFolder, CHAT_BUCKET } from '@/lib/chat/attachments';
+import { forgetKeptConversation } from '@/lib/chat/device-cache';
 import { describeError } from '@/lib/describe-error';
 import { getSupabase } from '@/lib/supabase';
 
@@ -49,5 +50,8 @@ export async function deleteConversation(
 
   const { error } = await supabase.rpc('chat_delete_conversation', { thread: threadId });
   if (error) return { ok: false, error: describeError(error, DELETE_REFUSAL) };
+  // 3. What this device kept of it, before the screen leaves: the drop also
+  //    refuses the save the screen makes as it goes (device-cache.ts).
+  await forgetKeptConversation(threadId);
   return { ok: true };
 }

@@ -11,6 +11,7 @@ import { DEFAULT_HOME_VIEW } from '@/lib/home/types';
 import { backsOff, failureKind, notePace } from '@/lib/read-pacing';
 
 interface EarlyStart {
+  generation?: string;
   user: string;
   at: number;
   member: Promise<unknown>;
@@ -27,6 +28,7 @@ declare global {
 const STALE_MS = 30_000;
 
 export interface EarlyReads {
+  generation?: string | undefined;
   /** When index.html started these reads. */
   at: number;
   /** The member's own row (every OWN_ROW_COLUMNS field), or null: none. */
@@ -47,6 +49,7 @@ export function takeEarlyStart(userId: string): EarlyReads | undefined {
   if (early?.user !== userId || Date.now() - early.at > STALE_MS) return undefined;
   return {
     at: early.at,
+    generation: early.generation,
     // The filter asks for one row: an empty list is no row, a member yet to join.
     member: early.member.then((rows) => {
       if (!Array.isArray(rows)) throw new Error('Unexpected answer.');

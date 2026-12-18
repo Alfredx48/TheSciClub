@@ -1,6 +1,7 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   forgetLastSeen,
+  homeGeneration,
   homeRefreshDelay,
   lastHomeFeed,
   lastHomePreview,
@@ -24,6 +25,15 @@ describe('what this device last saw', () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     localStorage.clear();
+  });
+
+  it('rejects full feeds and previews started before a block', () => {
+    const generation = homeGeneration();
+    directoryChanged();
+    saveHomeFeed('u1', [1], generation);
+    saveHomePreview('u1', [1], generation);
+    expect(lastHomeFeed('u1')).toBeNull();
+    expect(lastHomePreview('u1')).toBeNull();
   });
 
   const signedInAs = (id: string | null) => {

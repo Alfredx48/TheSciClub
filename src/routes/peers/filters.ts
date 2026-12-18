@@ -16,7 +16,7 @@
  */
 
 import type { MapContents, MapPoint } from '@/lib/map-data';
-import { matchesSearch } from '@/lib/search';
+import { matchesSearch, searchWords } from '@/lib/search';
 import { canonicalTopicsOf } from '@/routes/peers/topics';
 import {
   type BrowseMember,
@@ -70,8 +70,7 @@ function leaveOutChanges(filters: MemberFilters, starting: MemberFilters): numbe
 }
 
 /** Whether a member is one of those left out. */
-function leftOut(member: BrowseMember, filters: MemberFilters): boolean {
-  const out = new Set(filters.leaveOut);
+function leftOut(member: BrowseMember, out: ReadonlySet<PeersLeftOut>): boolean {
   if (out.has('professionals') && member.injuryType === 'professional') return true;
   if (
     out.has('sciPeers') &&
@@ -158,7 +157,7 @@ export function toggleFilter<K extends 'regions' | 'topics' | 'ages' | 'leaveOut
 }
 
 /** The start of any word of the name: "an" finds Mary Ann, "ry" finds nobody. */
-function matchesMemberSearch(member: BrowseMember, search: string): boolean {
+function matchesMemberSearch(member: BrowseMember, search: readonly string[]): boolean {
   return matchesSearch(member.displayName, search);
 }
 
@@ -308,9 +307,11 @@ export function filterMembers(
   const searching = chosen.search.trim() !== '';
   const filters = searching ? { ...EMPTY_MEMBER_FILTERS, search: chosen.search } : chosen;
   const far = searching ? null : chosenFar;
+  const out = new Set(filters.leaveOut);
+  const words = searchWords(filters.search);
   const kept = members.filter((member) => {
     if (!matchesSegment(member, segment)) return false;
-    if (leftOut(member, filters)) return false;
+    if (leftOut(member, out)) return false;
     if (!matchesLevel(member, filters)) return false;
     if (!matchesAge(member, filters)) return false;
     if (filters.role === 'mentors' && member.type !== 'mentor') return false;
@@ -333,7 +334,7 @@ export function filterMembers(
       const hit = filters.topics.some((t) => theirs.has(t.toLowerCase()));
       if (!hit) return false;
     }
-    return matchesMemberSearch(member, filters.search);
+    return matchesMemberSearch(member, words);
   });
 
   return kept;

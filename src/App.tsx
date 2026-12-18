@@ -30,6 +30,7 @@ import { LeaveHomeScreenHandoff } from '@/lib/home-screen-handoff';
 import { currentInstallPlatform, isHandheld } from '@/lib/install';
 import {
   keptReadsStale,
+  refreshTabReads,
   TabReadVersionContext,
   useRequestedTabReadVersion,
 } from '@/lib/kept-reads';
@@ -375,6 +376,17 @@ export function KeptTabs() {
   // screen no tab exists yet, and marking reads stale here discards the
   // early-start own-row seed before the detail screen can reuse it.
   const hasOpenedTab = opened.length > 0;
+  useEffect(() => {
+    const reconnect = () => {
+      if (document.visibilityState !== 'visible') return;
+      keptReadsStale();
+      if (current) refreshTabReads(current);
+    };
+    window.addEventListener('online', reconnect);
+    return () => {
+      window.removeEventListener('online', reconnect);
+    };
+  }, [current]);
   useEffect(() => {
     if (!current && hasOpenedTab) keptReadsStale();
   }, [current, hasOpenedTab]);

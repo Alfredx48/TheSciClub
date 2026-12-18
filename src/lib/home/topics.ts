@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { AccountContext } from '@/lib/account-context';
 import { AUTHOR_COLUMNS, type ChatAuthorRow, rememberChatAuthors } from '@/lib/chat/authors';
 import type { InitialPostLikes, Vote } from '@/lib/chat/likes';
@@ -10,10 +10,12 @@ import { describeError, describeThrown, type Failure } from '@/lib/describe-erro
 import { feedFailed, HOME_TOPIC_LIMIT, type InitialFeed, readHomeFeed } from '@/lib/home/feed-read';
 import {
   forgetHomePreview,
+  homeGeneration,
   lastHomeFeed,
   lastHomePreview,
   saveHomeFeed,
   saveHomePreview,
+  watchHomeGeneration,
 } from '@/lib/home/last-seen';
 import {
   DEFAULT_HOME_VIEW,
@@ -425,13 +427,15 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
    * A read that answers the same rows (the usual reload, or a kept tab read
    * again) then keeps the cards as they are instead of drawing them all again.
    */
-  const heldFeed = useRef<{ key: string; userId: string | null; rows: string } | null>(null);
+  const heldFeed = useRef<{ key: string; userId: string | null; rows: string | unknown[] } | null>(
+    null,
+  );
   const [state, setState] = useState<HomeTopicsState>(() => {
     const last = lastShown(userId, view);
     const key = `home:${view.show}:${view.sort}`;
     if (last) {
       keptChoice.current = key;
-      heldFeed.current = { key, userId, rows: JSON.stringify(last.feed) };
+      heldFeed.current = { key, userId, rows: last.feed };
     }
     heldFor.current = userId;
     if (last) return last.state;
@@ -458,6 +462,8 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
     }
     return { topics: [], posts: [], loading: true, error: null, readAt: null };
   });
+  const generation = useSyncExternalStore(watchHomeGeneration, homeGeneration, homeGeneration);
+  const previous = useRef(generation);
   const kept = useKeptRead();
   const takeInitialHomeFeed = account?.takeInitialHomeFeed;
   const startingFeed = useRef<Promise<InitialFeed> | undefined>(undefined);
@@ -466,13 +472,21 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
   const held = useRef<string | null>(null);
 
   useEffect(() => {
+    if (previous.current !== generation) {
+      previous.current = generation;
+      startingFeed.current = undefined;
+      held.current = null;
+      heldFeed.current = null;
+      keptChoice.current = null;
+      setState({ topics: [], posts: [], loading: true, error: null, readAt: null });
+    }
     if (provisional) return;
     // Shown again within the minute, nothing changed (lib/kept-reads.ts).
     const key = `home:${show}:${sort}`;
     // Unless what is held is another choice's: a choice gone back to is read again.
     if (kept.fresh(key) && held.current === key) return;
     const controller = new AbortController();
-    const aborted = () => controller.signal.aborted;
+    const aborted = () => controller.signal.aborted || generation !== homeGeneration();
     const landed = kept.start(key);
     const chosen = show !== 'all' || sort !== 'ranking';
     // Another choice: the last one's cards go while its own are read. The
@@ -538,7 +552,7 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
             keptChoice.current = key;
             heldFor.current = userId;
           }
-          if (userId && !heldFeed.current) saveHomePreview(userId, preview);
+          if (userId && !heldFeed.current) saveHomePreview(userId, preview, generation);
           result = await readHomeFeed(
             { show, sort },
             controller.signal,
@@ -561,7 +575,11 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
           const feed = result as FeedRow[];
           const rows = JSON.stringify(feed);
           const same = heldFeed.current;
-          if (same?.key === key && same.userId === userId && same.rows === rows) {
+          if (
+            same?.key === key &&
+            same.userId === userId &&
+            (typeof same.rows === 'string' ? same.rows : JSON.stringify(same.rows)) === rows
+          ) {
             // Nothing changed since the cards on screen: keep them, and say it was read.
             setState((before) => ({
               ...before,
@@ -579,7 +597,7 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
             heldFeed.current = { key, userId, rows };
           }
           // What the next opening draws at once (lib/home/last-seen.ts).
-          if (!chosen && userId) saveHomeFeed(userId, feed);
+          if (!chosen && userId) saveHomeFeed(userId, feed, generation);
           return;
         }
         const ranked = chosen ? null : await readRanked(controller.signal);
@@ -641,7 +659,10 @@ export function useHomeTopics(view: HomeView = DEFAULT_HOME_VIEW): HomeTopicsSta
     return () => {
       controller.abort();
     };
-  }, [kept, show, sort, takeInitialHomeFeed, provisional, userId]);
+  }, [kept, show, sort, takeInitialHomeFeed, provisional, userId, generation]);
 
+  if (previous.current !== generation) {
+    return { topics: [], posts: [], loading: true, error: null, readAt: null };
+  }
   return state;
 }

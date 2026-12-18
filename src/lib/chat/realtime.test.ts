@@ -1,5 +1,11 @@
 import { act, renderHook } from '@testing-library/react';
+import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  keptForTest,
+  openConversationCache,
+  setKeptConversationsForTest,
+} from '@/lib/chat/device-cache';
 import { BROADCAST_HIDDEN_CLOSE_MS, resetLiveBroadcastForTest } from '@/lib/chat/live-broadcast';
 import { HIDDEN_CLOSE_MS, useRealtimeRows } from '@/lib/chat/realtime';
 import { resetPageReturnForTest } from '@/lib/page-return';
@@ -402,6 +408,32 @@ describe('per-member Broadcast mode (default when VITE_LIVE_UPDATES is unset)', 
     control?.fire({ payload: { k: 'paused' } });
     expect(bus.removed).toContain(`member:${bus.userId}`);
   });
+
+  it.each(['blocks', 'paused'])(
+    'forgets the conversations kept on the device on {"k":"%s"}',
+    async (k) => {
+      const kept = openConversationCache({ idb: new IDBFactory() });
+      setKeptConversationsForTest(kept);
+      try {
+        renderHook(() => {
+          useRealtimeRows({ table: 'chat_messages', onChange: () => undefined });
+        });
+        await flush();
+        only().status('SUBSCRIBED');
+        await kept.write(keptForTest(bus.userId, 't1'), kept.token());
+        // A save of what was read before the frame, landing after it.
+        const before = kept.token();
+        only()
+          .handlers.find((h) => h.event === 'control')
+          ?.fire({ payload: { k } });
+        await kept.write(keptForTest(bus.userId, 't2'), before);
+        expect(await kept.read(bus.userId, 't1')).toBeUndefined();
+        expect(await kept.read(bus.userId, 't2')).toBeUndefined();
+      } finally {
+        setKeptConversationsForTest(null);
+      }
+    },
+  );
 
   it('tells the return that a block came, or the channel closed, while hidden', async () => {
     const back = vi.fn();

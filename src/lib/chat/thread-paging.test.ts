@@ -419,8 +419,8 @@ describe('a long conversation', () => {
     });
     expect(result.current.messages.find((m) => m.id === 'm0230')?.body).toBe('Edited while away.');
     expect(result.current.messages.find((m) => m.id === 'm0240')?.removedAt).toBe(at(401));
-    // One read, from the newest time on screen, not the newest page again.
-    expect(db.requests).toEqual([`since=${at(249)}`]);
+    // One bounded read, with ten seconds of overlap for late commits.
+    expect(db.requests).toEqual([`from=${at(210)} since=${at(239)}`]);
     expect(db.rpc).not.toContain('chat_my_threads');
     expect(result.current.messages).toHaveLength(FIRST_PAGE + 1);
   });

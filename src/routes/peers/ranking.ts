@@ -107,10 +107,9 @@ export function sortMembers<T extends BrowseMember>(
   miles: ReadonlyMap<string, number> = new Map(),
   now: Date = new Date(),
 ): T[] {
+  if (sort === 'name') return members.slice();
   const key = (member: T): number | null => {
     switch (sort) {
-      case 'name':
-        return 0;
       case 'newest':
         return -Date.parse(member.createdAt);
       case 'youngest':

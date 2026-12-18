@@ -124,6 +124,7 @@ vi.mock('@/lib/supabase', () => ({
       const query = {
         select: () => query,
         eq: () => query,
+        gte: () => query,
         abortSignal: () => query,
         or: (clause: string) => {
           orClause = clause;

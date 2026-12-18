@@ -1,4 +1,5 @@
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
+import { forgetKeptConversations } from '@/lib/chat/device-cache';
 import { describeError, type Failure } from '@/lib/describe-error';
 import { forgetThisDevice } from '@/lib/push/notifications';
 import { getSupabase } from '@/lib/supabase';
@@ -42,6 +43,9 @@ export async function deleteMyAccount(userId: string): Promise<{ ok: boolean; er
 
   await clearPhotoFolder(userId).catch(() => null);
 
+  // The conversations kept on this device, before the session goes (at most a
+  // moment: lib/chat/device-cache.ts).
+  await forgetKeptConversations();
   await supabase.auth.signOut({ scope: 'local' });
   resetAttachmentUrls();
   return { ok: true };

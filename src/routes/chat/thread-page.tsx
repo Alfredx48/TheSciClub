@@ -35,6 +35,7 @@ import type { ChatMessage } from '@/lib/chat/types';
 import { useTyping } from '@/lib/chat/typing';
 import { describeThrown } from '@/lib/describe-error';
 import { useHoldScroll } from '@/lib/hold-scroll';
+import { MediaReady } from '@/lib/media-ready';
 import { announceNotificationsChanged } from '@/lib/notifications';
 import { Composer } from '@/routes/chat/composer';
 import { DeleteConversation } from '@/routes/chat/delete-conversation';
@@ -106,14 +107,19 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     rereadThread,
     notify,
     reactions: knownReactions,
+    keptOnly,
     send,
     edit,
     remove,
   } = useThreadMessages(threadId, peerReads, largeGroup);
   // The messages' own read brought their reactions; only others are read here.
+  // Nothing for a copy drawn from the device until it is checked: it may hold
+  // messages the check takes away (threads.ts).
   const reactions = useReactions(
     'message',
-    messages.filter((m) => !m.pending && !m.notice && m.removedAt === null).map((m) => m.id),
+    keptOnly
+      ? []
+      : messages.filter((m) => !m.pending && !m.notice && m.removedAt === null).map((m) => m.id),
     account.userId,
     { within: threadId, known: knownReactions },
   );
@@ -132,7 +138,8 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   peerReads.current = peerSignals;
   largeGroup.current = memberIds.length >= 20;
   // Important messages (20261113140000): the gold ones, the banner, who acknowledged.
-  const important = useThreadImportant(threadId, thread?.kind === 'group');
+  // Not for a copy drawn from the device until it is checked (threads.ts).
+  const important = useThreadImportant(threadId, !keptOnly && thread?.kind === 'group');
   const importantById = new Map(important.items.map((item) => [item.messageId, item]));
   const waiting = account.userId
     ? important.items.filter(
@@ -148,8 +155,12 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   // Keyed on the shared-post message ids so plain messages do not re-read cards.
   const sharedMessageIds = useMemo(
     () =>
-      messages.filter((m) => m.sharedPostId && !m.pending && m.removedAt === null).map((m) => m.id),
-    [messages],
+      keptOnly
+        ? []
+        : messages
+            .filter((m) => m.sharedPostId && !m.pending && m.removedAt === null)
+            .map((m) => m.id),
+    [messages, keptOnly],
   );
   const shared = useSharedPosts(sharedMessageIds);
 
@@ -240,16 +251,16 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
     (id) => memberIds.includes(id) && !blocks.ids.has(id) && !blockedHere.has(id),
   );
 
-  const authors = useChatAuthors([
-    thread?.otherMemberId ?? null,
-    ...messages.map((message) => message.authorId),
-    ...typers,
-  ]);
+  // Drawn from what is known; read (the kept bylines again) once checked.
+  const authors = useChatAuthors(
+    [thread?.otherMemberId ?? null, ...messages.map((message) => message.authorId), ...typers],
+    { read: !keptOnly },
+  );
   const typingWho = typers.map((id) => authors.get(id) ?? null);
   const other = thread?.otherMemberId ? (authors.get(thread.otherMemberId) ?? null) : null;
   // Signed under the reader's token: a group's picture is as private as its
   // words. Empty for a pair, and for a group with none.
-  const picture = useAttachmentUrls(thread?.photoPath ? [thread.photoPath] : []);
+  const picture = useAttachmentUrls(thread?.photoPath && !keptOnly ? [thread.photoPath] : []);
   const title = thread ? threadTitle(thread, other?.displayName ?? null) : '';
   // A direct thread keeps its composer; one whose other half has gone does not.
   const gone = thread?.kind === 'direct' && thread.otherMemberId === null;
@@ -610,7 +621,8 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
           <MemberAvatar
             id={other.id}
             displayName={other.displayName}
-            photoPath={other.photoPath}
+            // Not signed for a copy drawn from the device until it is checked.
+            photoPath={keptOnly ? null : other.photoPath}
             photoAlt={other.photoAlt}
           />
         ) : (
@@ -814,61 +826,63 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
                 : 'Whatever you write here is between the two of you.'}
             </p>
           ) : (
-            rendered.map((message, index) => (
-              <Fragment key={message.id}>
-                {index === 0 ||
-                !sameChatDay(rendered[index - 1]?.createdAt ?? '', message.createdAt) ? (
-                  <p className="mt-1 mb-3 text-center font-semibold text-[0.6875rem] text-grey">
-                    {chatDayHeading(message.createdAt)}
-                  </p>
-                ) : null}
-                <div className="relative">
-                  <ThreadMessage
-                    message={message}
-                    author={message.authorId ? (authors.get(message.authorId) ?? null) : null}
-                    readerId={account.userId}
-                    gone={gone}
-                    photosFirst={photosFirst.has(message.id)}
-                    reactions={reactionsFor(message.id)}
-                    sharedPost={
-                      shared.cards.get(message.id) ??
-                      (shared.answered.has(message.id) ? null : undefined)
-                    }
-                    receipt={
-                      message.authorId === account.userId
-                        ? readReceipt(message, thread.kind, reads)
-                        : null
-                    }
-                    quoteName={quoteOf(message)?.name ?? null}
-                    quoteText={quoteOf(message)?.text ?? null}
-                    flash={flashId === message.id}
-                    editing={edited?.id === message.id}
-                    removing={removingId === message.id}
-                    reported={reports.messageIds.has(message.id)}
-                    importantAcknowledged={
-                      importantById.get(message.id)?.acknowledged.length ?? null
-                    }
-                    importantAsked={importantById.get(message.id)?.asked.length ?? 0}
-                    canMarkImportant={important.canMark && thread.kind === 'group'}
-                    actions={rowActions}
-                  />
-                  {message.pending ? null : (
-                    // Slides in at the right as the list slides left; on a wide
-                    // screen it is always there, in the margin (the owner,
-                    // 2026-11-11). The same as the time's tooltip and the day
-                    // heading, so hidden from screen readers.
-                    <SwipedDate
-                      iso={message.createdAt}
-                      opacity={swipe.offset / SWIPE_MAX}
-                      // Level with the bubble: under the name on somebody else's.
-                      below={
-                        !message.notice && message.authorId !== account.userId ? 'name' : 'top'
+            <MediaReady.Provider value={!keptOnly}>
+              {rendered.map((message, index) => (
+                <Fragment key={message.id}>
+                  {index === 0 ||
+                  !sameChatDay(rendered[index - 1]?.createdAt ?? '', message.createdAt) ? (
+                    <p className="mt-1 mb-3 text-center font-semibold text-[0.6875rem] text-grey">
+                      {chatDayHeading(message.createdAt)}
+                    </p>
+                  ) : null}
+                  <div className="relative">
+                    <ThreadMessage
+                      message={message}
+                      author={message.authorId ? (authors.get(message.authorId) ?? null) : null}
+                      readerId={account.userId}
+                      gone={gone || keptOnly}
+                      photosFirst={photosFirst.has(message.id)}
+                      reactions={reactionsFor(message.id)}
+                      sharedPost={
+                        shared.cards.get(message.id) ??
+                        (shared.answered.has(message.id) ? null : undefined)
                       }
+                      receipt={
+                        message.authorId === account.userId
+                          ? readReceipt(message, thread.kind, reads)
+                          : null
+                      }
+                      quoteName={quoteOf(message)?.name ?? null}
+                      quoteText={quoteOf(message)?.text ?? null}
+                      flash={flashId === message.id}
+                      editing={edited?.id === message.id}
+                      removing={removingId === message.id}
+                      reported={reports.messageIds.has(message.id)}
+                      importantAcknowledged={
+                        importantById.get(message.id)?.acknowledged.length ?? null
+                      }
+                      importantAsked={importantById.get(message.id)?.asked.length ?? 0}
+                      canMarkImportant={important.canMark && thread.kind === 'group'}
+                      actions={rowActions}
                     />
-                  )}
-                </div>
-              </Fragment>
-            ))
+                    {message.pending ? null : (
+                      // Slides in at the right as the list slides left; on a wide
+                      // screen it is always there, in the margin (the owner,
+                      // 2026-11-11). The same as the time's tooltip and the day
+                      // heading, so hidden from screen readers.
+                      <SwipedDate
+                        iso={message.createdAt}
+                        opacity={swipe.offset / SWIPE_MAX}
+                        // Level with the bubble: under the name on somebody else's.
+                        below={
+                          !message.notice && message.authorId !== account.userId ? 'name' : 'top'
+                        }
+                      />
+                    )}
+                  </div>
+                </Fragment>
+              ))}
+            </MediaReady.Provider>
           )}
           <TypingDots who={typingWho} group={thread.kind === 'group'} />
         </div>
@@ -893,7 +907,14 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
         </div>
       ) : null}
 
-      {gone ? (
+      {keptOnly ? (
+        <p
+          role="status"
+          className="flex-none border-line border-t bg-paper p-3 text-center text-grey text-sm"
+        >
+          Checking conversation…
+        </p>
+      ) : gone ? (
         <div className="flex-none border-line border-t bg-paper px-3.5 py-3">
           <p className="mx-auto w-full max-w-[720px] text-center text-[0.78125rem] text-grey leading-[1.45]">
             This member has left the club. What they wrote stays; there is nobody to reply to.

@@ -1,7 +1,13 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { Activity, createElement, type ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fetchEventsAndOwnRsvps, setRsvp, useAttendeesByEvent, useEvents } from '@/lib/events';
+import {
+  fetchEventsAndOwnRsvps,
+  setRsvp,
+  useAttendeesByEvent,
+  useEvents,
+  useViewerEvents,
+} from '@/lib/events';
 import { keptReadsStale } from '@/lib/kept-reads';
 import { calendarChanged } from '@/lib/shared-reads';
 import { pagedDatabase } from '@/test/paged-database';
@@ -31,6 +37,10 @@ vi.mock('@/lib/supabase', () => ({
           const ok = Promise.resolve({ error: null });
           const del = { eq: () => del, then: ok.then.bind(ok) };
           return {
+            select: () =>
+              state.tables.event_rsvps
+                ? { data: state.tables.event_rsvps, error: null }
+                : { data: null, error: { message: 'unavailable' } },
             upsert: () => ok,
             delete: () => del,
           };
@@ -206,6 +216,29 @@ describe('a kept tab showing again', () => {
     });
     expect(state.requests()).toBe(before);
     expect(result.current.events).toHaveLength(1005);
+  });
+
+  it('keeps saved and previously loaded answers when the refresh fails', async () => {
+    state.tables.event_rsvps = [{ event_id: 'one', status: 'going' }];
+    const { result } = renderHook(() => useViewerEvents('me'));
+    await waitFor(() => {
+      expect(result.current.rsvps.get('one')).toBe('going');
+    });
+    delete state.tables.event_rsvps;
+    await act(async () => {
+      await setRsvp('two', 'me', 'interested');
+    });
+    await waitFor(() => {
+      expect(result.current.error).toBeTruthy();
+    });
+    const reopened = renderHook(() => useViewerEvents('me'));
+    await waitFor(() => {
+      expect(reopened.result.current.rsvps.get('two')).toBe('interested');
+    });
+    expect([...result.current.rsvps]).toEqual([
+      ['one', 'going'],
+      ['two', 'interested'],
+    ]);
   });
 
   it('re-reads fresh RSVP counts after setRsvp instead of serving stale cached tallies', async () => {
