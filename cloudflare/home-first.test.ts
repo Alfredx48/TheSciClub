@@ -32,10 +32,14 @@ it('keeps the authenticated Home read private and scoped to this site', async ()
       new URL('https://db.example/rest/v1/rpc/home_first_cards'),
       expect.objectContaining({
         body: '{}',
-        redirect: 'error',
+        redirect: 'manual',
         headers: { authorization: 'Bearer a', apikey: 'key', 'content-type': 'application/json' },
       }),
     );
+    upstream.mockResolvedValueOnce(Response.redirect('https://other.example/'));
+    const redirected = await ask({ apikey: 'key', authorization: 'Bearer b' });
+    expect(redirected.status).toBe(502);
+    expect(redirected.headers.has('location')).toBe(false);
     upstream.mockResolvedValueOnce(new Response('{}', { status: 429 }));
     expect((await ask({ apikey: 'key', authorization: 'Bearer b' })).status).toBe(429);
   } finally {
