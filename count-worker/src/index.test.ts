@@ -1,4 +1,6 @@
 // @vitest-environment node
+/// <reference types="node" />
+import { runInNewContext } from 'node:vm';
 import { describe, expect, it } from 'vitest';
 import worker, { BEACON, type Env, KIND, page, script } from './index';
 
@@ -57,5 +59,26 @@ describe('the counting page', () => {
     // The pattern survives being written into the script.
     const written = /const KIND = (.+);/.exec(code)?.[1] ?? '';
     expect(written).toBe(String(KIND));
+  });
+
+  // 2026-12-18: each move was a step in the club's history, and the first
+  // press of Back undid the frame's instead of the screen's.
+  it('follows the club without adding a step to its history', () => {
+    const steps: string[] = [];
+    let hear: (event: unknown) => void = () => undefined;
+    const parent = {};
+    runInNewContext(script(['https://thesciclub.com']), {
+      parent,
+      location: { pathname: '/home' },
+      history: {
+        pushState: () => steps.push('added'),
+        replaceState: (_state: unknown, _title: string, url: string) => steps.push(url),
+      },
+      addEventListener: (_type: string, listener: typeof hear) => {
+        hear = listener;
+      },
+    });
+    hear({ source: parent, origin: 'https://thesciclub.com', data: '/chat/t/:id' });
+    expect(steps).toEqual(['/chat/t/:id']);
   });
 });

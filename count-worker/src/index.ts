@@ -20,11 +20,18 @@ const REPORTS = 'https://cloudflareinsights.com/cdn-cgi/rum';
 export const KIND = /^\/[A-Za-z0-9/:_-]{0,80}$/;
 const TOKEN = /^[0-9a-f]{32}$/;
 
-/** Follows the club's page: each kind it sends becomes this page's address. */
+/**
+ * Follows the club's page: each kind it sends becomes this page's address.
+ * In place of the last, never a step of its own: a frame's steps are in the
+ * club's own browser history, so every Back had to be pressed twice (a member,
+ * 2026-12-18). Still through pushState, which is what Cloudflare's script
+ * listens for in a browser with no Navigation API; it loads after this.
+ */
 export function script(origins: string[]): string {
   return `"use strict";
 const FROM = ${JSON.stringify(origins)};
 const KIND = ${String(KIND)};
+history.pushState = (state, title, url) => history.replaceState(state, title, url);
 addEventListener("message", (event) => {
   if (event.source !== parent || !FROM.includes(event.origin)) return;
   const kind = event.data;
