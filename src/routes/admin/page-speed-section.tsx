@@ -30,7 +30,7 @@ export interface SpeedRow {
 }
 
 type Failure = Parameters<typeof describeError>[0];
-type Read<T> = { ok: true; value: T } | { ok: false; error: string };
+type Read<T> = { ok: true; value: T } | { ok: false; error: string; missing?: boolean };
 
 const REFUSAL = 'Could not load page speed.';
 
@@ -43,7 +43,12 @@ async function rows(
       data: Record<string, unknown>[] | null;
       error: Failure | null;
     };
-    if (error) return { ok: false, error: describeError(error, REFUSAL) };
+    if (error)
+      return {
+        ok: false,
+        error: describeError(error, REFUSAL),
+        missing: error.code === 'PGRST202',
+      };
     return { ok: true, value: data ?? [] };
   } catch (thrown) {
     return { ok: false, error: describeThrown(thrown, REFUSAL) };
@@ -71,22 +76,30 @@ export async function fetchPageSpeed(days: number): Promise<Read<SpeedRow[]>> {
   };
 }
 
-/** One load timing over time (20261105000000): first-paint, cards-after-tap… */
-export async function fetchPageSpeedTrend(
-  days: number,
-  timing: string,
-): Promise<Read<TrendPoint[]>> {
-  const read = await rows('admin_page_speed_trend', { days, timing });
-  if (!read.ok) return read;
-  return {
-    ok: true,
-    value: read.value.map((row) => ({
-      bucket: text(row.bucket),
-      loads: Number(row.loads ?? 0),
-      p50: Number(row.p50_ms ?? 0),
-      p90: Number(row.p90_ms ?? 0),
-    })),
-  };
+function trendPoints(data: Record<string, unknown>[]): TrendPoint[] {
+  return data.map((row) => ({
+    bucket: text(row.bucket),
+    loads: Number(row.loads ?? 0),
+    p50: Number(row.p50_ms ?? 0),
+    p90: Number(row.p90_ms ?? 0),
+  }));
+}
+
+async function fetchTrends(days: number): Promise<Read<[TrendPoint[], TrendPoint[]]>> {
+  const read = await rows('admin_page_speed_trends', { days });
+  if (read.ok) {
+    const points = (metric: string) =>
+      trendPoints(read.value.filter((row) => row.metric === metric));
+    return { ok: true, value: [points('first-paint'), points('cards-after-tap')] };
+  }
+  // An older database still has the single-metric reader. Never double
+  // the work on a timeout or retry a refusal.
+  if (!read.missing) return read;
+  const single = (timing: string) => rows('admin_page_speed_trend', { days, timing });
+  const [opening, cards] = await Promise.all([single('first-paint'), single('cards-after-tap')]);
+  if (!opening.ok) return opening;
+  if (!cards.ok) return cards;
+  return { ok: true, value: [trendPoints(opening.value), trendPoints(cards.value)] };
 }
 
 /** Failed requests by what was asked and why (20261122060000). */
@@ -446,19 +459,17 @@ function PhoneSpeed() {
     setError(null);
     void Promise.all([
       fetchPageSpeed(Number(days)),
-      fetchPageSpeedTrend(Number(days), 'first-paint'),
-      fetchPageSpeedTrend(Number(days), 'cards-after-tap'),
+      fetchTrends(Number(days)),
       fetchPageSpeedByRelease(Number(days)),
       fetchPageSpeedFailures(Number(days)),
-    ]).then(([summary, opening, cards, byRelease, failed]) => {
+    ]).then(([summary, trends, byRelease, failed]) => {
       if (!live) return;
       if (!summary.ok) setError(summary.error);
-      else if (!opening.ok) setError(opening.error);
-      else if (!cards.ok) setError(cards.error);
+      else if (!trends.ok) setError(trends.error);
       else {
         setSpeed(summary.value);
-        setTrend(opening.value);
-        setCardsTrend(cards.value);
+        setTrend(trends.value[0]);
+        setCardsTrend(trends.value[1]);
         // Before 20261122030000 is applied there is nothing by release; the rest still shows.
         setReleases(byRelease.ok ? byRelease.value : []);
         setFailures(failed.ok ? failed.value : []);

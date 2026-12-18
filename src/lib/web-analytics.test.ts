@@ -21,6 +21,17 @@ function started(): ReturnType<typeof vi.fn> {
 }
 
 describe('counting visits in a frame on another origin', () => {
+  it('does not send loopback benchmark visits to the club counter', () => {
+    vi.stubGlobal('location', new URL('http://127.0.0.1:4187/home'));
+    try {
+      countVisit('/home');
+      vi.advanceTimersByTime(START_MS);
+      expect(frames()).toHaveLength(0);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   beforeEach(() => {
     vi.useFakeTimers();
     vi.stubEnv('PROD', true);

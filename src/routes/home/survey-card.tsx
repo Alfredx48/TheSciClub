@@ -25,36 +25,71 @@ const CHOICE =
   'min-h-[44px] rounded-[11px] border-[1.6px] border-line bg-paper px-3.5 py-2 text-left font-semibold text-[0.9375rem] text-ink hover:border-emphasis disabled:opacity-60';
 
 /** Cached in memory for the session; cleared after answering, dismissing or signing out. */
-let cachedSurvey: Promise<Survey | null> | null = null;
+let cachedSurvey: { memberId: string; result: Promise<Survey | null> } | null = null;
+
+// A rapid reload can wait for the last negative check to expire. Store no
+// question or answer, and still run the check if the member stays on Home.
+const EMPTY = 'club:survey-empty';
+const RECHECK = 15_000;
+function surveyDelay(memberId: string): number {
+  try {
+    const last = JSON.parse(sessionStorage.getItem(EMPTY) ?? 'null') as {
+      memberId?: unknown;
+      at?: unknown;
+    } | null;
+    if (last?.memberId !== memberId || typeof last.at !== 'number') return 1200;
+    const age = Date.now() - last.at;
+    if (age >= 0 && age < RECHECK) return Math.max(1200, RECHECK - age);
+  } catch {
+    // Storage unavailable or unreadable.
+  }
+  return 1200;
+}
 
 export function forgetSurveyCache(): void {
   cachedSurvey = null;
+  try {
+    sessionStorage.removeItem(EMPTY);
+  } catch {
+    // Storage is optional.
+  }
 }
 
 onForgetSharedReads(forgetSurveyCache);
 
-function readSurvey(): Promise<Survey | null> {
-  if (cachedSurvey) return cachedSurvey;
+function readSurvey(memberId: string): Promise<Survey | null> {
+  if (cachedSurvey?.memberId === memberId) return cachedSurvey.result;
   const run = Promise.resolve(getSupabase().rpc('my_survey'))
     .then(({ data, error: failed }) => {
       if (failed) {
-        if (cachedSurvey === run) cachedSurvey = null;
+        if (cachedSurvey?.result === run) cachedSurvey = null;
         return null;
+      }
+      if (cachedSurvey?.result !== run) return null;
+      if (data === null) {
+        cachedSurvey = null;
+        try {
+          sessionStorage.setItem(EMPTY, JSON.stringify({ memberId, at: Date.now() }));
+        } catch {
+          // Storage is optional.
+        }
       }
       return (data as Survey | null) ?? null;
     })
     .catch(() => {
-      if (cachedSurvey === run) cachedSurvey = null;
+      if (cachedSurvey?.result === run) cachedSurvey = null;
       return null;
     });
-  cachedSurvey = run;
+  cachedSurvey = { memberId, result: run };
   return run;
 }
 
 export function SurveyCard({
+  memberId,
   className,
   ready = afterFirstContent,
 }: {
+  memberId: string;
   className?: string;
   ready?: () => Promise<void>;
 }) {
@@ -67,23 +102,23 @@ export function SurveyCard({
     let live = true;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const load = () => {
-      void readSurvey().then((found) => {
+      void readSurvey(memberId).then((found) => {
         if (live && found) setSurvey(found);
       });
     };
-    if (cachedSurvey) {
+    if (cachedSurvey?.memberId === memberId) {
       load();
     } else {
       void ready().then(() => {
         // Give the feed priority and cancel work for a fleeting visit.
-        if (live) timer = setTimeout(load, 1200);
+        if (live) timer = setTimeout(load, surveyDelay(memberId));
       });
     }
     return () => {
       live = false;
       clearTimeout(timer);
     };
-  }, [ready]);
+  }, [ready, memberId]);
 
   if (!survey || state === 'gone') return null;
 

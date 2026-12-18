@@ -33,6 +33,9 @@ function tell(origin: string): void {
 /** Counts this page by its kind; the frame follows each page after. */
 export function countVisit(pathname: string, origin: string = COUNT_ORIGIN): void {
   if (origin === '' || isNative() || !import.meta.env.PROD) return;
+  // Local production builds used for load tests must not count as club visits.
+  if (origin === COUNT_HOME && ['localhost', '127.0.0.1', '[::1]'].includes(location.hostname))
+    return;
   wanted = screenOf(pathname);
   if (frame) {
     tell(origin);
