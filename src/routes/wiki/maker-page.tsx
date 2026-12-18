@@ -11,7 +11,7 @@ import {
 } from '@/lib/equipment';
 import { usePhotoUrls } from '@/lib/photos';
 import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
-import { MakerTile, PRODUCT_GRID, ProductCard } from '@/routes/wiki/cards';
+import { PRODUCT_GRID, ProductCard } from '@/routes/wiki/cards';
 
 /**
  * One maker of the equipment wiki (20261217160000): who they are, their
@@ -54,7 +54,7 @@ export default function EquipmentMakerPage() {
           to="/chat/wiki/makers"
           className="mt-4 inline-block font-bold font-head text-[0.9375rem] text-emphasis"
         >
-          All the makers
+          All the manufacturers
         </Link>
       </div>
     );
@@ -75,9 +75,10 @@ export default function EquipmentMakerPage() {
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-[720px] px-4 pt-3 pb-6 md:px-6">
-        <WikiBreadcrumbs trail={[{ label: 'Makers', to: '/chat/wiki/makers' }]} />
-        <div className="mt-1 flex items-start gap-3">
-          <MakerTile maker={maker} size={56} />
+        <WikiBreadcrumbs trail={[{ label: 'Manufacturers', to: '/chat/wiki/makers' }]} />
+        {/* No initials tile (the owner, 2026-12-17): the products below are
+            the pictures. */}
+        <div className="flex items-start gap-3">
           <div className="min-w-0 flex-1">
             <h1 className="font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">
               {maker.name}

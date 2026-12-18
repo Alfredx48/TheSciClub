@@ -1,37 +1,107 @@
-import { ChevronRight } from 'lucide-react';
-import { Link } from 'react-router-dom';
+import { Factory } from 'lucide-react';
+import { Link, useSearchParams } from 'react-router-dom';
 import { LoadingCards } from '@/components/loading-cards';
 import {
   categoriesByGroup,
+  type EquipmentMaker,
   makerPath,
+  sortEquipment,
   useCanEditEquipment,
   useEquipmentIndex,
   useEquipmentMakers,
 } from '@/lib/equipment';
+import { usePhotoUrls } from '@/lib/photos';
 import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
-import { MakerTile } from '@/routes/wiki/cards';
 
 /**
- * Every maker in the wiki, A to Z, across every kind of equipment (the owner,
- * 2026-12-17: makers are the wiki's own, not organizations). Each opens its
- * page of products. A maker with nothing members can see is left out, except
- * for editors.
+ * Every manufacturer in the wiki, across every kind of equipment (the owner,
+ * 2026-12-17: makers are the wiki's own, not organizations). Three a row,
+ * each with a picture of one of its products, its name and its country.
+ * Sorted by name, country or how many products it has, and grouped, if
+ * asked, by the kind of equipment it mostly makes. Both are in the address,
+ * so Back from a maker returns to the same list. A maker with nothing members
+ * can see is left out, except for editors.
  */
+
+type MakerSort = 'name' | 'country' | 'products';
+
+const SORTS: Record<MakerSort, string> = {
+  name: 'Name, A to Z',
+  country: 'Country',
+  products: 'Most products',
+};
+
+type MakerGrouping = 'none' | 'type';
+
+const GROUPINGS: Record<MakerGrouping, string> = {
+  none: 'Nothing',
+  type: 'Equipment type',
+};
+
+interface Row {
+  maker: EquipmentMaker;
+  count: number;
+  /** The kind of equipment it has most of in the wiki: Handcycles, Archery… */
+  primary: string | null;
+  cover: string | null;
+}
+
 export default function EquipmentMakersPage() {
   const makers = useEquipmentMakers();
   const index = useEquipmentIndex();
   const canEdit = useCanEditEquipment();
+  const [params, setParams] = useSearchParams();
+
+  const categories = index.value?.categories ?? [];
+  const groupOf = new Map(categories.map((c) => [c.id, c.groupName]));
+  const groupOrder = categoriesByGroup(categories).map(([group]) => group);
+  const rows: Row[] = (makers.value ?? [])
+    .map((maker) => {
+      const products = (index.value?.products ?? []).filter(
+        (p) => p.manufacturer === maker.name && (canEdit || !p.hidden),
+      );
+      const counts = groupOrder.map(
+        (group) =>
+          [group, products.filter((p) => groupOf.get(p.categoryId) === group).length] as const,
+      );
+      // The most; a tie goes to the kind the wiki lists first.
+      const primary = counts.reduce<readonly [string, number] | null>(
+        (best, next) => (next[1] > 0 && (!best || next[1] > best[1]) ? next : best),
+        null,
+      );
+      const inPrimary = products.filter((p) => groupOf.get(p.categoryId) === primary?.[0]);
+      const cover =
+        sortEquipment([...inPrimary, ...products], 'model').find((p) => p.photoPath && !p.hidden)
+          ?.photoPath ?? null;
+      return { maker, count: products.length, primary: primary?.[0] ?? null, cover };
+    })
+    .filter((row) => row.count > 0 || canEdit);
+  const pictures = usePhotoUrls(
+    rows.map((row) => row.cover),
+    'thumb',
+  );
+
+  const askedSort = params.get('sort');
+  const sortBy: MakerSort = askedSort && askedSort in SORTS ? (askedSort as MakerSort) : 'name';
+  const grouping: MakerGrouping = params.get('group') === 'type' ? 'type' : 'none';
+  const setParam = (key: string, next: string | null) => {
+    const copy = new URLSearchParams(params);
+    if (next === null) copy.delete(key);
+    else copy.set(key, next);
+    // Replace: a sort is not a place to go back to.
+    setParams(copy, { replace: true });
+  };
 
   if ((makers.loading && !makers.value) || (index.loading && !index.value)) {
     return (
       <div className="flex-1 overflow-y-auto px-4 pt-4">
         <div className="mx-auto w-full max-w-[720px]">
-          <LoadingCards label="Loading the makers…" count={6} height={72} />
+          <LoadingCards label="Loading the manufacturers…" count={3} height={160} />
         </div>
       </div>
     );
   }
-  if (makers.error || index.error || !makers.value || !index.value) {
+  if (makers.error || index.error) {
     return (
       <div className="px-6 py-10 text-center">
         <p className="text-[0.875rem] text-ink2">{makers.error ?? index.error}</p>
@@ -45,53 +115,122 @@ export default function EquipmentMakersPage() {
     );
   }
 
-  const { categories, products: all } = index.value;
-  const groupOf = new Map(categories.map((c) => [c.id, c.groupName]));
-  const groupOrder = categoriesByGroup(categories).map(([group]) => group);
-  const rows = makers.value
-    .map((maker) => {
-      const products = all.filter((p) => p.manufacturer === maker.name && (canEdit || !p.hidden));
-      const groups = groupOrder.filter((group) =>
-        products.some((p) => groupOf.get(p.categoryId) === group),
-      );
-      return { maker, count: products.length, groups };
-    })
-    .filter((row) => row.count > 0 || canEdit);
+  const byName = (a: Row, b: Row) =>
+    a.maker.name.localeCompare(b.maker.name, undefined, { sensitivity: 'base' });
+  const sorted = [...rows].sort((a, b) => {
+    if (sortBy === 'products') return b.count - a.count || byName(a, b);
+    if (sortBy === 'country') {
+      // Not known yet goes last, not first.
+      if (!a.maker.country !== !b.maker.country) return a.maker.country ? -1 : 1;
+      return a.maker.country.localeCompare(b.maker.country) || byName(a, b);
+    }
+    return byName(a, b);
+  });
+  const sections: [string | null, Row[]][] =
+    grouping === 'type'
+      ? [...groupOrder, null]
+          .map((group): [string | null, Row[]] => [
+            group,
+            sorted.filter((row) => row.primary === group),
+          ])
+          .filter(([, list]) => list.length > 0)
+      : [[null, sorted]];
+
+  const select =
+    'min-h-[36px] rounded-[10px] border-[1.6px] border-line bg-paper px-2 text-[0.8125rem] text-ink outline-none focus:border-emphasis';
 
   return (
     <div className="flex-1 overflow-y-auto">
       <div className="mx-auto w-full max-w-[720px] px-4 pt-3 pb-6 md:px-6">
         <WikiBreadcrumbs trail={[]} />
         <h1 className="mt-0.5 font-extrabold font-display text-[1.5625rem] text-ink leading-tight tracking-[-0.01em]">
-          Makers
+          Manufacturers
         </h1>
         <p className="mt-1.5 text-[0.8125rem] text-grey">
-          {rows.length} {rows.length === 1 ? 'maker' : 'makers'}, A to Z
+          {rows.length} {rows.length === 1 ? 'manufacturer' : 'manufacturers'}
         </p>
 
-        <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-          {rows.map(({ maker, count, groups }) => (
-            <li key={maker.slug}>
-              <Link
-                to={makerPath(maker.slug)}
-                className="flex items-center gap-3 rounded-[14px] border border-line bg-paper p-2.5 transition-colors hover:border-emphasis hover:bg-tint"
-              >
-                <MakerTile maker={maker} size={48} />
-                <span className="min-w-0 flex-1">
-                  <span className="block truncate font-bold font-head text-[0.9375rem] text-ink leading-snug">
-                    {maker.name}
-                  </span>
-                  <span className="mt-0.5 block truncate text-[0.78125rem] text-grey">
-                    {[maker.country, `${count} ${count === 1 ? 'product' : 'products'}`, ...groups]
-                      .filter(Boolean)
-                      .join(' · ')}
-                  </span>
-                </span>
-                <ChevronRight aria-hidden="true" className="h-4 w-4 flex-none text-grey" />
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1">
+          <label className="flex items-center gap-2 py-1.5 text-[0.8125rem] text-ink2">
+            <span className="font-semibold">Sort</span>
+            <select
+              value={sortBy}
+              onChange={(e) => {
+                setParam('sort', e.target.value === 'name' ? null : e.target.value);
+              }}
+              className={select}
+            >
+              {(Object.keys(SORTS) as MakerSort[]).map((key) => (
+                <option key={key} value={key}>
+                  {SORTS[key]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-2 py-1.5 text-[0.8125rem] text-ink2">
+            <span className="font-semibold">Group by</span>
+            <select
+              value={grouping}
+              onChange={(e) => {
+                setParam('group', e.target.value === 'none' ? null : e.target.value);
+              }}
+              className={select}
+            >
+              {(Object.keys(GROUPINGS) as MakerGrouping[]).map((key) => (
+                <option key={key} value={key}>
+                  {GROUPINGS[key]}
+                </option>
+              ))}
+            </select>
+          </label>
+        </div>
+
+        {sections.map(([group, list]) => (
+          <section key={group ?? 'all'} className={grouping === 'type' ? 'mt-5' : 'mt-3'}>
+            {grouping === 'type' ? (
+              <h2 className="mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]">
+                {group ?? 'Nothing listed yet'}
+              </h2>
+            ) : null}
+            <ul className="grid grid-cols-3 gap-2 md:gap-3">
+              {list.map((row) => {
+                const picture = row.cover ? pictures.get(row.cover) : undefined;
+                return (
+                  <li key={row.maker.slug} className="flex">
+                    <Link
+                      to={makerPath(row.maker.slug)}
+                      className="flex w-full flex-col overflow-hidden rounded-[14px] border border-line bg-paper shadow-[0_4px_12px_rgba(10,20,35,.08)] transition-shadow hover:shadow-[0_8px_20px_rgba(10,20,35,.16)]"
+                    >
+                      <span className="grid aspect-square place-items-center overflow-hidden bg-white">
+                        {picture ? (
+                          <img
+                            src={picture}
+                            alt=""
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-contain p-1.5"
+                          />
+                        ) : (
+                          <Factory aria-hidden="true" className="h-7 w-7 text-line" />
+                        )}
+                      </span>
+                      <span className="flex flex-1 flex-col border-line border-t px-2 py-2">
+                        <span className="line-clamp-2 font-bold font-head text-[0.8125rem] text-ink leading-tight [overflow-wrap:anywhere]">
+                          {row.maker.name}
+                        </span>
+                        {row.maker.country ? (
+                          <span className="mt-0.5 truncate text-[0.6875rem] text-grey">
+                            {row.maker.country}
+                          </span>
+                        ) : null}
+                      </span>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        ))}
       </div>
     </div>
   );

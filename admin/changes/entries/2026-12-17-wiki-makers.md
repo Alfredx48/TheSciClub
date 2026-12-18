@@ -3,7 +3,7 @@ title: Every maker in the wiki has its own page
 surface: Chat
 type: new
 ---
-The wiki has a Browse by maker row above the kinds of equipment, and each maker has a page with its site, country and every product of theirs; a product's maker links to it, and editors pick the maker from a list and can rename or merge makers.
+The wiki has a Manufacturers row above the kinds of equipment, and each maker has a page with its site, country and every product of theirs; a product's maker links to it, and editors pick the maker from a list and can rename or merge makers.
 Before, the maker was only a name typed on each product, and the research sheet spelled 35 handcycle makers 40 different ways.
 
 ## Prompts

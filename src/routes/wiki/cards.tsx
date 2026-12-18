@@ -75,38 +75,6 @@ export function ProductCard({
 
 export const PRODUCT_GRID = 'grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3.5';
 
-/** A maker's square: its initials on its own colours, as a member without a photo has. */
-export function MakerTile({
-  maker,
-  size,
-}: {
-  maker: { slug: string; name: string };
-  size: number;
-}) {
-  const [from, to] = gradientFor(maker.slug);
-  const initials = maker.name
-    .split(/[\s-]+/)
-    .filter((word) => /^[A-Za-z0-9]/.test(word))
-    .slice(0, 2)
-    .map((word) => word[0])
-    .join('')
-    .toUpperCase();
-  return (
-    <span
-      aria-hidden="true"
-      className="grid flex-none place-items-center rounded-[12px] font-extrabold font-display text-white"
-      style={{
-        width: size,
-        height: size,
-        fontSize: Math.round(size * 0.38),
-        background: `linear-gradient(150deg, ${from}, ${to})`,
-      }}
-    >
-      {initials || maker.name.slice(0, 1).toUpperCase()}
-    </span>
-  );
-}
-
 /**
  * A card that opens a part of the equipment wiki: a group (Handcycles) on the
  * Wiki pill, or one kind (Attachable handcycles) on a group's page. Its

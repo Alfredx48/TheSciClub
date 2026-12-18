@@ -107,7 +107,7 @@ function MakersBar({ products }: { products: readonly EquipmentSummary[] }) {
       className="mt-3 flex min-h-[48px] items-center gap-3 rounded-[14px] border border-line bg-paper px-3.5 transition-colors hover:border-emphasis hover:bg-tint"
     >
       <Factory aria-hidden="true" className="h-[18px] w-[18px] flex-none text-emphasis" />
-      <span className="flex-1 font-bold font-head text-[0.9375rem] text-ink">Browse by maker</span>
+      <span className="flex-1 font-bold font-head text-[0.9375rem] text-ink">Manufacturers</span>
       <span className="text-[0.8125rem] text-grey">{makers}</span>
       <ChevronRight aria-hidden="true" className="h-4 w-4 flex-none text-grey" />
     </Link>
