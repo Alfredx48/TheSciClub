@@ -13,11 +13,13 @@ export async function homeFirst(request: Request, url?: string, key?: string): P
   try {
     const response = await fetch(new URL('/rest/v1/rpc/home_first_cards', url), {
       method: 'POST',
-      redirect: 'error',
+      redirect: 'manual',
       headers: { authorization, apikey: key, 'content-type': 'application/json' },
       body: '{}',
       signal: request.signal,
     });
+    // Workers only support manual or follow. Never redirect a member's credentials.
+    if (response.status >= 300 && response.status < 400) return error(502);
     if (!response.ok) return error(response.status);
     return new Response(response.body, { headers });
   } catch {
