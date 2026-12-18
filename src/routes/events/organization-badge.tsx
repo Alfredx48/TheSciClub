@@ -1,7 +1,6 @@
-import { useState } from 'react';
 import { shortCodeFor } from '@/lib/member-tile';
 import { logoFillsTile } from '@/lib/organization-management';
-import { usePhotoUrl } from '@/lib/photos';
+import { photoLoading, usePhoto } from '@/lib/use-photo';
 import { cn } from '@/lib/utils';
 import type { Organization } from '@/types/domain';
 
@@ -44,15 +43,13 @@ export function OrganizationBadge({
   tight = false,
   className,
 }: OrganizationBadgeProps) {
-  const [logoFailed, setLogoFailed] = useState(false);
   // Above the early return: a hook runs on every render or none.
-  const logo = usePhotoUrl(organization?.logoPath);
+  const { url: logo, onError: logoFailed } = usePhoto(organization?.logoPath);
 
   const name = organization?.name ?? hostName ?? null;
   if (!name) return null;
 
   const letters = organization?.shortCode ?? shortCodeFor(name);
-  const showLogo = Boolean(logo) && !logoFailed;
 
   // In `em`, off the tile's own letters, so the tile grows with them. In pixels
   // a four-letter short code overflowed its own square at the largest text
@@ -100,15 +97,13 @@ export function OrganizationBadge({
       >
         {letters}
       </span>
-      {showLogo ? (
+      {logo ? (
         <img
-          src={logo ?? ''}
+          src={logo}
           alt=""
           referrerPolicy="no-referrer"
-          loading="lazy"
-          onError={() => {
-            setLogoFailed(true);
-          }}
+          loading={photoLoading(logo)}
+          onError={logoFailed}
           // White ground and padding because these are logos drawn for a white
           // page — several are dark marks that would vanish on the black tile.
           className={cn(
