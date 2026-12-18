@@ -15,8 +15,8 @@ import {
   useEquipmentIndex,
 } from '@/lib/equipment';
 import { usePhotoUrls } from '@/lib/photos';
-import { gradientFor } from '@/routes/peers/member-card';
 import { WikiBreadcrumbs } from '@/routes/wiki/breadcrumbs';
+import { PRODUCT_GRID, ProductCard } from '@/routes/wiki/cards';
 
 /**
  * One category of the equipment wiki: its products, each opening its own
@@ -149,74 +149,15 @@ export default function EquipmentCategoryPage() {
             None of these is {drive === 'all' ? 'listed' : DRIVE_LABELS[drive].toLowerCase()}.
           </p>
         ) : null}
-        {/* Big cards, as on Peers (the owner, 2026-12-07): the picture is most
-            of the card, the maker and model under it, and the price on a pill
-            when there is one. Not the drive: too much text. Two a row on a
-            phone, three on a wider screen. Makers' pictures are mostly on
-            white, so the picture is shown whole on white rather than under the
-            name as a member's photograph is. */}
-        <ul
-          className={
-            listed.length ? 'mt-3 grid grid-cols-2 gap-2.5 md:grid-cols-3 md:gap-3.5' : 'hidden'
-          }
-        >
-          {listed.map((product) => {
-            const picture = product.photoPath ? pictures.get(product.photoPath) : undefined;
-            const [from, to] = gradientFor(product.id);
-            return (
-              <li key={product.id} className="flex">
-                <Link
-                  to={`/chat/wiki/${product.id}`}
-                  className="flex w-full flex-col overflow-hidden rounded-[18px] border border-line bg-paper shadow-[0_6px_18px_rgba(10,20,35,.10)] transition-shadow hover:shadow-[0_10px_26px_rgba(10,20,35,.18)]"
-                >
-                  <span
-                    className="relative grid aspect-square place-items-center overflow-hidden bg-white"
-                    style={
-                      picture
-                        ? undefined
-                        : { background: `linear-gradient(150deg, ${from}, ${to})` }
-                    }
-                  >
-                    {picture ? (
-                      <img
-                        src={picture}
-                        alt=""
-                        loading="lazy"
-                        decoding="async"
-                        className="h-full w-full object-contain p-2.5"
-                      />
-                    ) : (
-                      <span
-                        aria-hidden="true"
-                        className="font-extrabold font-display text-[64px] text-white opacity-[0.16] tracking-[-0.01em]"
-                      >
-                        {product.manufacturer.slice(0, 2).toUpperCase()}
-                      </span>
-                    )}
-                    {product.hidden ? (
-                      <span className="absolute top-2 right-2 rounded-full bg-navy px-2 py-[4px] font-bold text-[0.625rem] text-white uppercase">
-                        Hidden
-                      </span>
-                    ) : null}
-                  </span>
-                  <span className="flex flex-1 flex-col items-start border-line border-t px-3 py-2.5">
-                    <span className="block w-full truncate font-semibold text-[0.75rem] text-grey">
-                      {product.manufacturer}
-                    </span>
-                    <span className="mt-0.5 block w-full font-extrabold font-display text-[1rem] text-ink leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">
-                      {product.model}
-                    </span>
-                    {/* No pill without a price (the owner, 2026-12-07). */}
-                    {product.priceUsd !== null ? (
-                      <span className="mt-2 rounded-full bg-tint px-2.5 py-[6px] font-bold text-[0.75rem] text-ink leading-none">
-                        ${Math.round(product.priceUsd).toLocaleString('en-US')}
-                      </span>
-                    ) : null}
-                  </span>
-                </Link>
-              </li>
-            );
-          })}
+        <ul className={listed.length ? `mt-3 ${PRODUCT_GRID}` : 'hidden'}>
+          {listed.map((product) => (
+            <li key={product.id} className="flex">
+              <ProductCard
+                product={product}
+                picture={product.photoPath ? pictures.get(product.photoPath) : undefined}
+              />
+            </li>
+          ))}
         </ul>
         <p className="mt-2 text-[0.75rem] text-grey leading-snug">
           Prices are in US dollars where the source gives one; each product's page has the price as

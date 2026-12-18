@@ -9,6 +9,7 @@ import {
   suggestEquipment,
   useEquipment,
   useEquipmentIndex,
+  useEquipmentMakers,
   useEquipmentRole,
 } from '@/lib/equipment';
 import { preparePhoto } from '@/lib/image';
@@ -103,6 +104,8 @@ export default function EquipmentEditPage() {
   const adding = id === undefined;
   const product = useEquipment(adding ? undefined : id);
   const index = useEquipmentIndex();
+  // The makers listed, offered as the maker is typed (20261217160000).
+  const makers = useEquipmentMakers();
   const role = useEquipmentRole();
 
   // Any other member edits too, as a suggestion (20261203230000), but adds
@@ -138,6 +141,7 @@ export default function EquipmentEditPage() {
       key={product.value?.row.updated_at ?? 'new'}
       row={product.value?.row ?? null}
       categories={index.value?.categories ?? []}
+      makers={(makers.value ?? []).map((m) => m.name)}
       startCategory={params.get('category')}
       suggest={role === 'member'}
     />
@@ -147,11 +151,14 @@ export default function EquipmentEditPage() {
 function EditForm({
   row,
   categories,
+  makers,
   startCategory,
   suggest,
 }: {
   row: EquipmentRow | null;
   categories: { id: string; name: string; groupName: string }[];
+  /** The makers' names, offered for Maker. A new one adds a maker when saved. */
+  makers: readonly string[];
   startCategory: string | null;
   /** A member who is not an editor: Save sends a suggestion, and the
       category, the picture and hiding are not offered. */
@@ -278,6 +285,7 @@ function EditForm({
               <Field
                 key={field}
                 field={field}
+                options={field === 'manufacturer' ? makers : undefined}
                 value={String(draft[field] ?? '')}
                 onChange={(value) => {
                   set(field, value);
@@ -468,13 +476,17 @@ function Group({
 function Field({
   field,
   value,
+  options,
   onChange,
 }: {
   field: string;
   value: string;
+  /** Offered as it is typed; anything else may still be typed. */
+  options?: readonly string[] | undefined;
   onChange: (value: string) => void;
 }) {
   const inputId = useId();
+  const listId = useId();
   const label = FIELD_LABELS[field] ?? field;
   const required = REQUIRED.has(field);
   const ref = useRef<HTMLTextAreaElement>(null);
@@ -510,12 +522,30 @@ function Field({
           inputMode={field === 'price_usd' ? 'decimal' : undefined}
           value={value}
           required={required}
+          list={options ? listId : undefined}
+          autoComplete={options ? 'off' : undefined}
           onChange={(e) => {
             onChange(e.target.value);
           }}
           className={INPUT}
         />
       )}
+      {options ? (
+        <>
+          <datalist id={listId}>
+            {options.map((option) => (
+              <option key={option} value={option} />
+            ))}
+          </datalist>
+          {field === 'manufacturer' &&
+          value.trim() &&
+          !options.some((o) => o.toLowerCase() === value.trim().toLowerCase()) ? (
+            <p className="mt-1 text-[0.78125rem] text-grey leading-snug">
+              Not listed yet: saving adds {value.trim()} as a new maker.
+            </p>
+          ) : null}
+        </>
+      ) : null}
     </div>
   );
 }

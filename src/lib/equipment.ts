@@ -575,6 +575,68 @@ export async function restoreEquipment(
 }
 
 // ---------------------------------------------------------------------------
+// Makers (20261217160000): a page each, across every kind of equipment. A
+// product's manufacturer is its maker's name.
+// ---------------------------------------------------------------------------
+
+export interface EquipmentMaker {
+  slug: string;
+  name: string;
+  website: string;
+  country: string;
+  about: string;
+}
+
+/** Every maker, A to Z. */
+export function useEquipmentMakers(): Loaded<EquipmentMaker[]> {
+  return useRead(async () => {
+    try {
+      const { data, error } = (await getSupabase()
+        .from('equipment_makers')
+        .select('slug, name, website, country, about')
+        .order('name')) as { data: EquipmentMaker[] | null; error: Failure | null };
+      if (error) return { ok: false, error: describeError(error, 'Could not load the makers.') };
+      return {
+        ok: true,
+        value: (data ?? []).sort((a, b) =>
+          a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }),
+        ),
+      };
+    } catch (e) {
+      return { ok: false, error: describeThrown(e, 'Could not load the makers.') };
+    }
+  }, 'makers');
+}
+
+/** A maker's page. */
+export function makerPath(slug: string): string {
+  return `/chat/wiki/m/${slug}`;
+}
+
+export type MakerChanges = Partial<Pick<EquipmentMaker, 'name' | 'website' | 'country' | 'about'>>;
+
+/**
+ * An editor changes a maker. A name that is another maker's merges this one
+ * into it; resolves to the slug of the maker that is left.
+ */
+export async function saveMaker(
+  slug: string,
+  changes: MakerChanges,
+): Promise<{ ok: true; slug: string } | { ok: false; error: string }> {
+  const refusal = { attempt: 'Nothing was saved.', missing: 'That maker is gone.' };
+  try {
+    const { data, error } = (await getSupabase().rpc('equipment_maker_save', {
+      p_slug: slug,
+      p_fields: changes,
+    })) as { data: string | null; error: Failure | null };
+    if (error) return { ok: false, error: describeError(error, refusal) };
+    return { ok: true, slug: data ?? slug };
+  } catch (e) {
+    return { ok: false, error: describeThrown(e, refusal) };
+  }
+}
+
+// ---------------------------------------------------------------------------
 // Suggestions (20261203230000): a member who is not an editor suggests a
 // change; an editor approves or declines it.
 // ---------------------------------------------------------------------------

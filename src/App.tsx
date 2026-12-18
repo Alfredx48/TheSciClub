@@ -187,6 +187,9 @@ const EquipmentEditPage = lazy(() => import('@/routes/wiki/edit-page'));
 const EquipmentGroupPage = lazy(() => import('@/routes/wiki/group-page'));
 const EquipmentSuggestionsPage = lazy(() => import('@/routes/wiki/suggestions-page'));
 const EquipmentHistoryPage = lazy(() => import('@/routes/wiki/history-page'));
+const EquipmentMakerEditPage = lazy(() => import('@/routes/wiki/maker-edit-page'));
+const EquipmentMakerPage = lazy(() => import('@/routes/wiki/maker-page'));
+const EquipmentMakersPage = lazy(() => import('@/routes/wiki/makers-page'));
 const EquipmentProductPage = lazy(() => import('@/routes/wiki/product-page'));
 
 function publicPage(load: () => Promise<{ default: ComponentType }>) {
@@ -509,6 +512,9 @@ function ShellContent() {
             <Route path="/chat/wiki/suggestions" element={<EquipmentSuggestionsPage />} />
             <Route path="/chat/wiki/g/:group" element={<EquipmentGroupPage />} />
             <Route path="/chat/wiki/c/:categoryId" element={<EquipmentCategoryPage />} />
+            <Route path="/chat/wiki/makers" element={<EquipmentMakersPage />} />
+            <Route path="/chat/wiki/m/:slug" element={<EquipmentMakerPage />} />
+            <Route path="/chat/wiki/m/:slug/edit" element={<EquipmentMakerEditPage />} />
             <Route path="/chat/wiki/:id" element={<EquipmentProductPage />} />
             <Route path="/chat/wiki/:id/edit" element={<EquipmentEditPage />} />
             <Route path="/chat/wiki/:id/history" element={<EquipmentHistoryPage />} />

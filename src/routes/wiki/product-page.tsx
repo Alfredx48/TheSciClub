@@ -8,11 +8,13 @@ import {
   FIELD_LABELS,
   groupSlug,
   kindsOf,
+  makerPath,
   missingFields,
   siteName,
   sourceLinks,
   useEquipment,
   useEquipmentIndex,
+  useEquipmentMakers,
   useEquipmentRole,
   useMySuggestions,
   withdrawSuggestion,
@@ -40,6 +42,9 @@ export default function EquipmentProductPage() {
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
   const picture = usePhotoUrl(value?.row.photo_path);
+  // The maker's page, by its name (20261217160000).
+  const makers = useEquipmentMakers();
+  const maker = makers.value?.find((m) => m.name === value?.row.manufacturer) ?? null;
 
   if (loading && !value) {
     return (
@@ -93,7 +98,17 @@ export default function EquipmentProductPage() {
             <p className="mt-0.5 text-[0.875rem] text-ink2">
               {/* No EQ number: it means nothing to a member (the owner,
                   2026-12-03). It stays in the address and on the Edit screen. */}
-              by <b className="font-semibold text-ink">{row.manufacturer}</b>
+              by{' '}
+              {maker ? (
+                <Link
+                  to={makerPath(maker.slug)}
+                  className="font-semibold text-emphasis hover:underline"
+                >
+                  {row.manufacturer}
+                </Link>
+              ) : (
+                <b className="font-semibold text-ink">{row.manufacturer}</b>
+              )}
             </p>
           </div>
 

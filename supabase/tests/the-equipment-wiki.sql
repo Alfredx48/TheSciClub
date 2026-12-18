@@ -197,4 +197,29 @@ select set_config('request.jwt.claims',
   '{"sub":"cccccccc-1201-0000-0000-00000000000c","role":"authenticated"}', true) is not null as ok;
 select count(*) as admin_sees from public.my_notifications() where kind = 'wiki_suggestion';
 
+\echo ''
+\echo '== 22. makers (20261217160000): a member reads them, cannot change one (expect 36: the 35 and step 10's; then ERROR: Only administrators, org admins and mentors can change the equipment wiki.) =='
+select set_config('request.jwt.claims',
+  '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+select count(*) as makers from public.equipment_makers;
+savepoint s22;
+select public.equipment_maker_save('sport-on', '{"about":"Probe"}');
+rollback to savepoint s22;
+
+\echo ''
+\echo '== 23. a product saved with another spelling takes the listed one; an unlisted maker is added (expect PRO ACTIV Reha-Technik | probe-bikes) =='
+select set_config('request.jwt.claims',
+  '{"sub":"eeeeeeee-1201-0000-0000-00000000000e","role":"authenticated"}', true) is not null as ok;
+select public.equipment_save('EQ-137', '{"manufacturer":"pro activ reha-technik"}') is not null as ok;
+select public.equipment_save(null, '{"category_id":"racing-handcycle","manufacturer":"Probe Bikes","model":"Probe"}') is not null as ok;
+select (select manufacturer from public.equipment where id = 'EQ-137') as maker,
+       (select slug from public.equipment_makers where name = 'Probe Bikes') as added;
+
+\echo ''
+\echo '== 24. renamed to a listed maker, the two merge, with a version kept (expect Sport-On | 0 | {manufacturer}) =='
+select public.equipment_maker_save('probe-bikes', '{"name":"sport-on"}');
+select (select manufacturer from public.equipment where model = 'Probe') as maker,
+       (select count(*) from public.equipment_makers where slug = 'probe-bikes') as left_over,
+       (select h.changed from public.equipment_history((select id from public.equipment where model = 'Probe')) h limit 1) as changed;
+
 rollback;
