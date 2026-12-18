@@ -2,7 +2,7 @@ import { HatGlasses } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { gradientFor, initialsOf } from '@/lib/member-tile';
 import type { PhotoSize } from '@/lib/photos';
-import { usePhoto } from '@/lib/use-photo';
+import { photoLoading, usePhoto } from '@/lib/use-photo';
 import { cn } from '@/lib/utils';
 
 /**
@@ -56,7 +56,7 @@ export function MemberAvatar({
           // caption is beside it.
           alt={photoAlt ?? ''}
           // A face per post in a long topic: fetched as the reader nears it.
-          loading="lazy"
+          loading={photoLoading(photo)}
           decoding="async"
           // A changed photo's old file: initials instead of a broken image.
           onError={onError}

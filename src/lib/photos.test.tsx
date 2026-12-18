@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetAttachmentUrls, useAttachmentUrls } from '@/lib/chat/attachments';
 import { thumbPath, usePhotoUrl } from '@/lib/photos';
 import { onPhotoBroke } from '@/lib/shared-reads';
+import { usePhoto } from '@/lib/use-photo';
 
 /**
  * Photographs and logos are drawn through signed URLs (HANDOFF.md "What Home is" step 6,
@@ -394,6 +395,35 @@ describe('across a reload', () => {
 // 2026-12-10 (the owner): a picture this device keeps is drawn straight from it. Signing it again
 // first only held the screen up on the slow database; only a picture not kept is signed.
 describe('a picture this device keeps', () => {
+  // Peers in the iPhone app, 2026-12-18: cards stayed blank until a profile was opened.
+  it('is drawn from storage instead when the kept copy will not draw', async () => {
+    const match = () => Promise.resolve(new Response(new Blob([new Uint8Array([1])])));
+    vi.stubGlobal('caches', {
+      open: () => Promise.resolve({ match, keys: () => Promise.resolve([]) }),
+    });
+    const made = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:dead');
+    const revoked = vi.spyOn(URL, 'revokeObjectURL').mockReturnValue(undefined);
+    try {
+      const { result } = renderHook(() => usePhoto('m1/profile-a.webp', 'thumb'));
+      await waitFor(() => {
+        expect(result.current.url).toBe('blob:dead');
+      });
+      act(() => {
+        result.current.onError();
+      });
+      await waitFor(() => {
+        expect(result.current.url).toBe(
+          'https://signed.test/photos/m1/profile-a.thumb.webp?token=t',
+        );
+      });
+      expect(broke.count).toBe(0);
+    } finally {
+      made.mockRestore();
+      revoked.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('is drawn without asking storage to sign it, and a picture not kept is signed', async () => {
     const kept = '/storage/v1/object/sign/chat/threads/t1/kept.webp';
     vi.stubGlobal('caches', {

@@ -5,7 +5,7 @@ import { gradientFor, initialsOf, shortCodeFor } from '@/lib/member-tile';
 import { useNearScreen } from '@/lib/near-screen';
 import { organizationByName, useOrganizations } from '@/lib/organizations';
 import { usePhotoUrl } from '@/lib/photos';
-import { usePhoto } from '@/lib/use-photo';
+import { photoLoading, usePhoto } from '@/lib/use-photo';
 import { cn } from '@/lib/utils';
 import { Blurred, STAND_IN_AGE, STAND_IN_PLACE, TeamName } from '@/routes/about/blurred';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
@@ -167,7 +167,7 @@ function PersonCard({
           alt=""
           // The first cards are the screen's largest picture; the rest load
           // before they are scrolled to (near-screen.ts).
-          loading={priority || near ? 'eager' : 'lazy'}
+          loading={photoLoading(small, priority || near)}
           fetchPriority={priority ? 'high' : near ? 'low' : 'auto'}
           decoding="async"
           className="absolute inset-0 h-full w-full object-cover object-[50%_28%]"
@@ -178,7 +178,7 @@ function PersonCard({
         <img
           src={photo}
           alt=""
-          loading={priority ? 'eager' : 'lazy'}
+          loading={photoLoading(photo, priority)}
           decoding="async"
           // Shown whole once it has loaded, never drawn in over the copy.
           className={cn(
