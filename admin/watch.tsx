@@ -1,6 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { SegmentPills } from '@/components/segment-pills';
 import { andList, plainCrash, plainScreen } from './crash-words';
+import { AppLink } from './invite-log';
 import { type PlatformSpeedRow, ReleasePlatformSpeed } from './release-platform-speed';
 import { getSupabase } from './supabase';
 
@@ -374,11 +375,15 @@ const DEVICE_NAMES: Record<string, string> = {
 };
 
 /** A device's kind, and its versions where known: "iPhone App Store app 1.4 (52), release 11-22 00:40". */
-function deviceLine(
+export function deviceLine(
   device: string | null,
   release: string | null,
   appVersion: string | null,
+  service: string | null = null,
 ): string {
+  // Not told by the app yet; the service it is on still says which store app.
+  if (!device && service === 'fcm') return 'Android Play Store app, version not known yet';
+  if (!device && service?.startsWith('apns')) return 'iPhone App Store app, version not known yet';
   if (!device) return 'device not known yet';
   const name = DEVICE_NAMES[device] ?? device;
   const parts = [appVersion ? `${name} ${appVersion}` : name];
@@ -552,10 +557,85 @@ interface Deliveries {
     device?: string | null;
     release?: string | null;
     app_version?: string | null;
+    /** Who it went to, if a member; missing before 20261217200000. */
+    to_id?: string | null;
+    to_name?: string | null;
+    /** A push about a group's messages: the group. */
+    about?: string | null;
   }[];
 }
 
 const GOOD = new Set(['sent', 'delivered']);
+
+type Show = 'all' | 'failed' | 'push' | 'email';
+
+const SHOW = [
+  ['all', 'All'],
+  ['failed', 'Did not arrive'],
+  ['push', 'Pushes'],
+  ['email', 'Emails'],
+] as const satisfies readonly (readonly [Show, string])[];
+
+/** The latest list, cut to what is asked for: failed emails and pushes, or emails only. */
+function shown<T extends { channel: string; outcome: string }>(rows: T[], show: Show): T[] {
+  if (show === 'failed') return rows.filter((r) => !GOOD.has(r.outcome));
+  if (show === 'email') return rows.filter((r) => r.channel === 'email');
+  if (show === 'push') return rows.filter((r) => r.channel === 'push');
+  return rows;
+}
+
+/**
+ * The list with each notification's pushes together: push-notify logs one notification's
+ * pushes, to every member and device it went to, in one statement, so they share their time,
+ * kind and group. One push alone stays a row of its own.
+ */
+export function bundled<
+  T extends { channel: string; kind: string | null; at: string; about?: string | null },
+>(rows: T[]): T[][] {
+  const out: T[][] = [];
+  const byKey = new Map<string, T[]>();
+  for (const r of rows) {
+    if (r.channel !== 'push') {
+      out.push([r]);
+      continue;
+    }
+    const key = `${r.kind ?? ''}|${r.about ?? ''}|${r.at}`;
+    const same = byKey.get(key);
+    if (same) same.push(r);
+    else {
+      const group = [r];
+      byKey.set(key, group);
+      out.push(group);
+    }
+  }
+  return out;
+}
+
+/**
+ * Why a push did not arrive, in plain words, from the reason push-notify logged
+ * (supabase/functions/push-notify/index.ts, deliver). Null for one it does not know,
+ * whose reason is shown as it is.
+ */
+export function pushWhy(reason: string | null, outcome: string): string | null {
+  const r = reason ?? '';
+  if (r === 'FCM credentials not set')
+    return 'Android notifications are not set up on the server yet, so no Android phone gets them. They start once the club’s Android notification key is added.';
+  if (r === 'APNs keys not set')
+    return 'iPhone app notifications are not set up on the server, so no iPhone app gets them. They start once the club’s Apple keys are added.';
+  if (r === 'VAPID keys not set')
+    return 'Browser notifications are not set up on the server, so no browser gets them.';
+  if (outcome === 'gone')
+    return 'This device stopped taking the club’s notifications (the app was removed or notifications were turned off), so the club no longer sends to it. They come back when the member opens the app again with notifications on.';
+  if (r === 'not a push address')
+    return 'The device’s saved address is broken, so nothing could be sent.';
+  if (r === 'FCM request failed') return 'Google’s notification service could not be reached.';
+  if (r.startsWith('FCM answered'))
+    return `Google’s notification service refused it (${r.slice(13)}).`;
+  if (r.startsWith('Apple ')) return `Apple refused it (${r.slice(6)}).`;
+  if (r.startsWith('answered '))
+    return `The browser’s notification service refused it (${r.slice(9)}).`;
+  return null;
+}
 
 const PUSH_KINDS: Record<string, string> = {
   admin_alert: 'admin alert',
@@ -941,11 +1021,126 @@ function ClickLine({ of }: { of: EmailClicksOf | undefined }) {
   );
 }
 
+type Delivered = Deliveries['latest'][number];
+
+/** Who an email or push went to: the member, linked to their profile, or why nobody is named. */
+function MemberName({ r }: { r: Delivered }) {
+  if (r.to_id && r.to_name)
+    return (
+      <AppLink
+        to={`/peers/${encodeURIComponent(r.to_id)}`}
+        className="font-semibold text-action underline underline-offset-2"
+      >
+        {r.to_name}
+      </AppLink>
+    );
+  return (
+    <>
+      {r.channel === 'email'
+        ? 'someone who is not a member yet'
+        : 'a member not recorded (pushes before 9 December)'}
+    </>
+  );
+}
+
+/** One notification's pushes to several members: how they went, why some did not, and who. */
+function PushBundle({
+  rows,
+  open,
+  onToggle,
+}: {
+  rows: Delivered[];
+  open: boolean;
+  onToggle: () => void;
+}) {
+  const first = rows[0];
+  if (!first) return null;
+  const outcomes = new Map<string, number>();
+  const whys = new Map<string, number>();
+  for (const r of rows) {
+    outcomes.set(r.outcome, (outcomes.get(r.outcome) ?? 0) + 1);
+    const why = pushWhy(r.reason, r.outcome) ?? (GOOD.has(r.outcome) ? null : r.reason);
+    if (why) whys.set(why, (whys.get(why) ?? 0) + 1);
+  }
+  const members = new Set(rows.map((r, i) => r.to_id ?? `unknown-${String(i)}`)).size;
+  // Those that did not arrive first, then by name.
+  const people = [...rows].sort(
+    (a, b) =>
+      Number(GOOD.has(a.outcome)) - Number(GOOD.has(b.outcome)) ||
+      (a.to_name ?? '').localeCompare(b.to_name ?? ''),
+  );
+  return (
+    <>
+      <span className="text-ink">
+        Push: {PUSH_KINDS[first.kind ?? ''] ?? first.kind ?? ''}
+        {first.about ? ` in ${first.about}` : ''}
+      </span>
+      <span className="block">
+        {[...outcomes].map(([outcome, n], i) => (
+          <span key={outcome}>
+            {i > 0 ? ' · ' : ''}
+            <span
+              className={
+                GOOD.has(outcome) ? 'font-semibold text-ink' : 'font-semibold text-destructive'
+              }
+            >
+              {n} {outcome}
+            </span>
+          </span>
+        ))}
+      </span>
+      <span className="block text-[0.75rem] text-ink">
+        For {members === 1 ? '1 member' : `${String(members)} members`}
+        {rows.length > members ? ` (${String(rows.length)} devices)` : ''}
+      </span>
+      {[...whys].map(([why, n]) => (
+        <span key={why} className="block text-[0.75rem] text-ink">
+          <span className="font-semibold">
+            Why {n === rows.length ? 'none arrived' : `${String(n)} did not arrive`}:
+          </span>{' '}
+          {why}
+        </span>
+      ))}
+      <span className="block text-[0.71875rem] text-grey">{when(first.at)}</span>
+      <button
+        type="button"
+        aria-expanded={open}
+        onClick={onToggle}
+        className="inline-flex min-h-11 items-center text-left font-semibold text-[0.75rem] text-action underline underline-offset-2"
+      >
+        {open ? 'Hide members' : `Show members (${String(members)})`}
+      </button>
+      {open ? (
+        <ul className="divide-y divide-line border-line border-t">
+          {people.map((r, i) => (
+            <li key={`${r.to_id ?? ''}-${String(i)}`} className="py-1 text-[0.75rem] text-ink">
+              <MemberName r={r} />{' '}
+              <span
+                className={
+                  GOOD.has(r.outcome) ? 'font-semibold text-ink2' : 'font-semibold text-destructive'
+                }
+              >
+                {r.outcome}
+              </span>
+              <span className="block text-[0.71875rem] text-grey">
+                {deviceLine(r.device ?? null, r.release ?? null, r.app_version ?? null, r.service)}
+                {r.reason ? ` · ${r.reason}` : ''}
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </>
+  );
+}
+
 export function Sent() {
   const [days, setDays] = useState('7');
   const [typed, setTyped] = useState('');
   const [email, setEmail] = useState('');
   const [open, setOpen] = useState<number | null>(null);
+  const [show, setShow] = useState<Show>('all');
+  const [openBundle, setOpenBundle] = useState<string | null>(null);
   const read = useRead(
     () => call<Deliveries>('admin_deliveries', { p_days: Number(days), p_email: email || null }),
     `${days}|${email}`,
@@ -971,7 +1166,9 @@ export function Sent() {
       <Note>
         Every notification the club pushed and every email it sent (sign-in codes, invites,
         reminders), and what became of them. Emails are reported by Resend, so a bounce shows here
-        with its reason. Addresses are never kept: to check one, type it below.
+        with its reason. Each one below names who it was for (a group's notification, once opened),
+        and a push that did not arrive says why. Addresses are never kept: to check one, type it
+        below.
       </Note>
       <SegmentPills segments={PERIODS} value={days} onChange={setDays} className="pt-1" />
       <form
@@ -1085,18 +1282,55 @@ export function Sent() {
               </>
             )}
             <p className="mt-3 font-semibold text-[0.8125rem] text-ink">
-              {email ? `Emails to ${email}` : 'Latest emails, and pushes that did not arrive'}
+              {email ? `Emails to ${email}` : 'Latest emails and pushes'}
             </p>
-            {d.latest.length === 0 ? (
+            {email ? null : (
+              <>
+                <SegmentPills segments={SHOW} value={show} onChange={setShow} className="pt-1" />
+                <Note>
+                  The newest 60 emails and 400 pushes in this time (100 that did not arrive, 300
+                  that did). A notification sent to several members is one row: open it to see them.
+                </Note>
+              </>
+            )}
+            {shown(d.latest, email ? 'all' : show).length === 0 ? (
               <Note>
                 {email
                   ? 'No emails to that address in this time.'
-                  : 'No emails, and every push arrived.'}
+                  : show === 'failed'
+                    ? 'Everything in this time arrived.'
+                    : 'Nothing in this time.'}
               </Note>
             ) : (
-              <ul className="mt-1 divide-y divide-line rounded-[12px] border border-line bg-paper text-[0.8125rem]">
-                {d.latest.map((r, i) => {
+              <ul className="mt-1 divide-y divide-line overflow-hidden rounded-[12px] border border-line bg-paper text-[0.8125rem]">
+                {bundled(shown(d.latest, email ? 'all' : show)).map((group, i) => {
+                  const r = group[0];
+                  if (!r) return null;
+                  if (group.length > 1) {
+                    const key = `${r.kind ?? ''}|${r.about ?? ''}|${r.at}`;
+                    return (
+                      <li
+                        key={key}
+                        className={`border-l-4 px-2.5 py-1.5 ${
+                          group.every((g) => GOOD.has(g.outcome))
+                            ? 'border-l-transparent'
+                            : group.some((g) => GOOD.has(g.outcome))
+                              ? 'border-l-destructive/30'
+                              : 'border-l-destructive'
+                        }`}
+                      >
+                        <PushBundle
+                          rows={group}
+                          open={openBundle === key}
+                          onToggle={() => {
+                            setOpenBundle(openBundle === key ? null : key);
+                          }}
+                        />
+                      </li>
+                    );
+                  }
                   const id = r.channel === 'email' && r.readable ? r.id : undefined;
+                  const why = r.channel === 'push' ? pushWhy(r.reason, r.outcome) : null;
                   const row = (
                     <>
                       <span
@@ -1110,9 +1344,17 @@ export function Sent() {
                       </span>{' '}
                       <span className="text-ink">
                         {r.channel === 'push'
-                          ? `push: ${PUSH_KINDS[r.kind ?? ''] ?? r.kind ?? ''}`
-                          : r.kind}
+                          ? `push: ${PUSH_KINDS[r.kind ?? ''] ?? r.kind ?? ''}${r.about ? ` in ${r.about}` : ''}`
+                          : `email: ${r.kind ?? ''}`}
                       </span>
+                      <span className="block text-[0.75rem] text-ink">
+                        {r.channel === 'push' ? 'For' : 'To'} <MemberName r={r} />
+                      </span>
+                      {why ? (
+                        <span className="block text-[0.75rem] text-ink">
+                          <span className="font-semibold">Why:</span> {why}
+                        </span>
+                      ) : null}
                       <span className="block text-[0.71875rem] text-grey">
                         {when(r.at)}
                         {r.service ? ` · ${r.service}` : ''}
@@ -1120,7 +1362,12 @@ export function Sent() {
                       </span>
                       {r.channel === 'push' ? (
                         <span className="block text-[0.71875rem] text-grey">
-                          {deviceLine(r.device ?? null, r.release ?? null, r.app_version ?? null)}
+                          {deviceLine(
+                            r.device ?? null,
+                            r.release ?? null,
+                            r.app_version ?? null,
+                            r.service,
+                          )}
                         </span>
                       ) : (
                         <ClickLine of={r.id === undefined ? undefined : clicksOf.get(r.id)} />
@@ -1128,21 +1375,23 @@ export function Sent() {
                     </>
                   );
                   return (
-                    <li key={`${r.at}-${String(i)}`} className="px-2.5 py-1.5">
+                    <li
+                      key={`${r.at}-${String(i)}`}
+                      className={`border-l-4 px-2.5 py-1.5 ${GOOD.has(r.outcome) ? 'border-l-transparent' : 'border-l-destructive'}`}
+                    >
                       {id !== undefined ? (
                         <>
+                          {row}
+                          {/* Only the words are the button: the row holds a link to the member. */}
                           <button
                             type="button"
                             aria-expanded={open === id}
                             onClick={() => {
                               setOpen(open === id ? null : id);
                             }}
-                            className="block w-full text-left"
+                            className="block py-1 text-left font-semibold text-[0.71875rem] text-action underline underline-offset-2"
                           >
-                            {row}
-                            <span className="block font-semibold text-[0.71875rem] text-action underline underline-offset-2">
-                              {open === id ? 'Hide the message' : 'Show the message'}
-                            </span>
+                            {open === id ? 'Hide the message' : 'Show the message'}
                           </button>
                           {open === id ? <EmailMessage id={id} /> : null}
                         </>
