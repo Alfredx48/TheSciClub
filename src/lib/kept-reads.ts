@@ -26,10 +26,12 @@ export function onKeptReadsStale(listener: () => void): void {
 onForgetSharedReads(keptReadsStale);
 
 export const TabReadVersionContext = createContext(0);
+const tabTaps = new Map<string, number>();
 const tabVersions = new Map<string, number>();
 const tabListeners = new Set<() => void>();
 
-export function refreshTabReads(tab: string): void {
+export function refreshTabReads(tab: string, reason: 'tap' | 'reconnect' = 'reconnect'): void {
+  if (reason === 'tap') tabTaps.set(tab, (tabTaps.get(tab) ?? 0) + 1);
   tabVersions.set(tab, (tabVersions.get(tab) ?? 0) + 1);
   for (const listener of tabListeners) listener();
 }
@@ -39,6 +41,11 @@ function subscribeTabs(listener: () => void): () => void {
   return () => {
     tabListeners.delete(listener);
   };
+}
+
+// Reconnecting refreshes reads without resetting a member's search.
+export function useTabTapVersion(tab: string): number {
+  return useSyncExternalStore(subscribeTabs, () => tabTaps.get(tab) ?? 0);
 }
 
 export function useRequestedTabReadVersion(tab: string): number {

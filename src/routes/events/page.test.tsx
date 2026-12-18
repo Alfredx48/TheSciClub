@@ -1,11 +1,15 @@
-import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AccountContext } from '@/lib/account-context';
 import type * as Events from '@/lib/events';
 import type * as Grants from '@/lib/grants';
-import { TabReadVersionContext } from '@/lib/kept-reads';
+import {
+  refreshTabReads,
+  TabReadVersionContext,
+  useRequestedTabReadVersion,
+} from '@/lib/kept-reads';
 import type { MapData } from '@/lib/map-data';
 import type { NearHome } from '@/lib/near-home';
 import type { ClubMapProps } from '@/routes/map/club-map';
@@ -316,26 +320,35 @@ describe('EventsPage', () => {
       expect(screen.getByText('Newly injured coffee')).toBeInTheDocument();
     });
 
-    // The owner, 2026-12-02: Events tapped in the tab bar clears the search;
-    // Back keeps it. The tab stays mounted, and only the bar's tap moves its
-    // read version (lib/kept-reads.ts).
-    it('clears the search when Events is tapped in the tab bar, and keeps it otherwise', async () => {
-      const page = (tapped: number) => (
-        <MemoryRouter initialEntries={['/events']}>
-          <TabReadVersionContext.Provider value={tapped}>
+    it.each([
+      ['/events', 'Search events', 'rugby'],
+      ['/events?segment=orgs', 'Search organizations', 'x'],
+    ])('keeps %s searches on reconnect and clears them on a tab tap', async (url, label, query) => {
+      function ConnectedEvents() {
+        const version = useRequestedTabReadVersion('/events');
+        return (
+          <TabReadVersionContext.Provider value={version}>
             <EventsPage />
           </TabReadVersionContext.Provider>
-        </MemoryRouter>
+        );
+      }
+      render(
+        <MemoryRouter initialEntries={[url]}>
+          <ConnectedEvents />
+        </MemoryRouter>,
       );
-      const { rerender } = render(page(0));
-      const search = screen.getByRole('searchbox', { name: 'Search events' });
-      await userEvent.type(search, 'rugby');
-      rerender(page(0));
-      expect(search).toHaveValue('rugby');
-      expect(screen.queryByText('Newly injured coffee')).toBeNull();
-      rerender(page(1));
-      expect(screen.getByRole('searchbox', { name: 'Search events' })).toHaveValue('');
-      expect(screen.getByText('Newly injured coffee')).toBeInTheDocument();
+      const search = screen.getByRole('searchbox', { name: label });
+      await userEvent.type(search, query);
+      act(() => {
+        refreshTabReads('/events');
+      });
+      expect(search).toHaveValue(query);
+      if (url === '/events') expect(screen.queryByText('Newly injured coffee')).toBeNull();
+      act(() => {
+        refreshTabReads('/events', 'tap');
+      });
+      expect(search).toHaveValue('');
+      if (url === '/events') expect(screen.getByText('Newly injured coffee')).toBeInTheDocument();
     });
 
     it('searches organizations under Organizations, and does not count it as a filter', async () => {

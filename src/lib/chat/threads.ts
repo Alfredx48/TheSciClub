@@ -689,16 +689,6 @@ export const KEEP_AFTER_MS = 1_500;
  */
 export const KEPT_WAIT_MS = 150;
 
-/** The device's copy of one conversation, or nothing if it is slow or fails. */
-function readKept(
-  store: ReturnType<typeof keptConversations>,
-  memberId: string,
-  threadId: string,
-): Promise<KeptConversation | undefined> {
-  return keptWithin(store.read(memberId, threadId));
-}
-
-/** What the device store answers, or nothing if it is slow or fails. */
 async function keptWithin<T>(asked: Promise<T | undefined>): Promise<T | undefined> {
   let timer: ReturnType<typeof setTimeout> | undefined;
   try {
@@ -845,23 +835,6 @@ export function beforeFilter(message: Pick<ChatMessage, 'createdAt' | 'id'>): st
 export function afterFilter(message: Pick<ChatMessage, 'createdAt' | 'id'>): string {
   const at = `"${message.createdAt}"`;
   return `created_at.gt.${at},and(created_at.eq.${at},id.gt.${message.id})`;
-}
-
-/**
- * The latest time anything loaded was written, edited or removed, by the
- * server's clock. Everything that changed after these were read carries a
- * later time, so a return asks only for those.
- */
-export function changedSince(
-  messages: readonly Pick<ChatMessage, 'createdAt' | 'editedAt' | 'removedAt'>[],
-): string | null {
-  let latest: string | null = null;
-  for (const message of messages) {
-    for (const at of [message.createdAt, message.editedAt, message.removedAt]) {
-      if (at && (latest === null || later(at, latest))) latest = at;
-    }
-  }
-  return latest;
 }
 
 /** PostgREST's "written, edited or removed after this time". */
@@ -1479,12 +1452,11 @@ export function useThreadMessages(
         !provisional.current &&
         mayDrawKept(BROADCAST_HIDDEN_CLOSE_MS);
       openKept.current = false;
-      // Taken, and answered, before anything is read: a wipe or drop after
-      // this refuses saving it. One another tab makes unheard while the token
-      // is still being read would otherwise count as before it. Queued with
-      // the kept copy's read, which waits for the store anyway. None in time:
-      // nothing of this read is saved.
-      const token = await keptWithin(store.token());
+      // One deadline for both the page and its stamp. Get the stamp before
+      // starting the server read so even a wipe we never hear refuses its save.
+      const snapshot =
+        fromKept && memberId ? await keptWithin(store.open(memberId, threadId)) : null;
+      const token = snapshot === null ? await keptWithin(store.token()) : snapshot?.token;
       if (aborted()) return;
       // One more than a page says whether there is anything before it.
       const newestPage = () =>
@@ -1494,11 +1466,11 @@ export function useThreadMessages(
           .range(0, FIRST_PAGE) as unknown as Promise<Result<MessageRow[]>>;
       try {
         threadReads.current += 1;
-        // Asked at once, before the device is: it says who may see this.
+        // The server is authoritative even when the device has a copy.
         const opening = readThread(signal, true);
         let replacing = replaceNext.current;
         replaceNext.current = false;
-        const kept = fromKept && memberId ? await readKept(store, memberId, threadId) : undefined;
+        const kept = snapshot?.entry;
         if (aborted()) return;
         let one: Result<OneThreadRow>;
         let rows: Result<MessageRow[]>;
@@ -1796,13 +1768,13 @@ export function useThreadMessages(
   }, [refresh]);
 
   /**
-   * Messages matching `filter`, oldest first, laid over what is loaded. The
+   * Missed messages, oldest first, laid over what is loaded. The
    * thread is read beside them when `withThread`, and after them when one of
    * them is a change to the group. More than a page, a failure, or nothing
    * shown yet: the newest page is read again instead.
    */
   const readSince = useCallback(
-    async (filter: (newest: ChatMessage | undefined) => string | null, withThread: boolean) => {
+    async (withThread: boolean) => {
       if (refreshing.current) await refreshing.current;
       const signal = life.current?.signal;
       if (!threadId || !signal) return;
@@ -1816,7 +1788,16 @@ export function useThreadMessages(
         return;
       }
       const confirmed = split(now.current.messages).confirmed;
-      const narrowing = filter(confirmed.at(-1));
+      // Live frames can arrive past a missed edit. Only a complete server
+      // read can advance the point used by the next return and device save.
+      const start = trusted.current;
+      const last = confirmed.at(-1);
+      const kept = confirmed.slice(-FIRST_PAGE);
+      const probes =
+        withThread && start && memberId
+          ? keptProbes({ messages: kept, from: start }, memberId)
+          : [];
+      const narrowing = withThread ? start && keptFilter(start, probes) : last && afterFilter(last);
       const oldest = confirmed[0];
       try {
         // With more before the oldest loaded, what changed before it is not on
@@ -1844,14 +1825,18 @@ export function useThreadMessages(
           return;
         }
         if (one && turn === threadReads.current) takeThread(one.data);
+        if (one && !one.data) return;
         const rows = found.data ?? [];
-        if (rows.length > MESSAGE_PAGE) {
+        const arrived = rows.map(toMessage);
+        if (
+          rows.length > MESSAGE_PAGE ||
+          (withThread && !keptStillGood(arrived, probes, false, kept))
+        ) {
           replaceNext.current = true;
           void refresh();
           return;
         }
         remember(rows);
-        const arrived = rows.map(toMessage);
         // Unbounded (nothing before the oldest shown): a late message older
         // than the oldest the last vouching read covered is covered now too.
         const covered = vouched.current;
@@ -1872,10 +1857,29 @@ export function useThreadMessages(
         markThrough(newest);
         if (!withThread && arrived.some((message) => message.notice !== null)) rereadThread();
         if (arrived.length > 0) {
-          await new Promise<void>((resolve) => {
-            drawn.current = resolve;
-            setTimeout(resolve, 100);
+          const committed = await new Promise<boolean>((resolve) => {
+            drawn.current = () => {
+              resolve(true);
+            };
+            setTimeout(() => {
+              resolve(false);
+            }, 100);
           });
+          if (!committed) return;
+        }
+        // Do not stamp a save until the merged rows are on screen. A
+        // superseded read or insert-only subscription cannot vouch for edits.
+        if (
+          one?.data &&
+          newest &&
+          !aborted() &&
+          turn === threadReads.current &&
+          covered &&
+          vouched.current === covered &&
+          trusted.current === start &&
+          (!start || later(newest.createdAt, start))
+        ) {
+          trusted.current = newest.createdAt;
         }
       } catch {
         if (!aborted()) recover();
@@ -1883,6 +1887,7 @@ export function useThreadMessages(
     },
     [
       threadId,
+      memberId,
       refresh,
       recover,
       messagesQuery,
@@ -1897,18 +1902,14 @@ export function useThreadMessages(
   // First-subscribe catch-up: the opening read ran moments before the socket
   // subscribed, so ask only for messages strictly newer than the newest shown.
   const catchUp = useCallback(() => {
-    void readSince((newest) => (newest ? afterFilter(newest) : null), false);
+    void readSince(false);
   }, [readSince]);
 
   // Back on the screen: what was written, edited or removed while away, and
   // the thread with its roster (read positions, the reader's notification
   // choice), instead of the newest page and the whole list of conversations.
   const returned = useCallback(() => {
-    const run = readSince(() => {
-      const since = changedSince(split(now.current.messages).confirmed);
-      return since ? keptFilter(since, []) : null;
-    }, true);
-    holdReturn(run);
+    holdReturn(readSince(true));
   }, [readSince]);
 
   const changed = useCallback(

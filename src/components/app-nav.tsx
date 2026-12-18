@@ -132,7 +132,7 @@ function useTabSpinner(location: Location): {
       const next = { tab, at: Date.now(), destination };
       pending.current = next;
       setTap(next);
-      refreshTabReads(tab);
+      refreshTabReads(tab, 'tap');
       return true;
     },
   };
