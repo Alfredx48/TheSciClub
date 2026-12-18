@@ -18,6 +18,9 @@ export interface EquipmentCategory {
   groupName: string;
   description: string;
   position: number;
+  /** What is good about this kind, and what is not (20261217170000). */
+  pros: string[];
+  cons: string[];
 }
 
 /** What a list needs of a product. */
@@ -327,6 +330,8 @@ interface CategoryRow {
   group_name: string;
   description: string;
   position: number;
+  pros: string[] | null;
+  cons: string[] | null;
 }
 
 interface SummaryRow {
@@ -342,6 +347,8 @@ interface SummaryRow {
   hidden_at: string | null;
 }
 
+const CATEGORY_COLUMNS = 'id, name, group_name, description, position, pros, cons';
+
 const SUMMARY_COLUMNS =
   'id, category_id, manufacturer, model, sub_type, propulsion, price, price_usd, photo_path, hidden_at';
 
@@ -352,6 +359,8 @@ function toCategory(row: CategoryRow): EquipmentCategory {
     groupName: row.group_name,
     description: row.description,
     position: row.position,
+    pros: row.pros ?? [],
+    cons: row.cons ?? [],
   };
 }
 
@@ -425,7 +434,7 @@ export function useEquipmentIndex(): Loaded<{
     try {
       const supabase = getSupabase();
       const [categories, products] = await Promise.all([
-        supabase.from('equipment_categories').select('id, name, group_name, description, position'),
+        supabase.from('equipment_categories').select(CATEGORY_COLUMNS),
         supabase.from('equipment').select(SUMMARY_COLUMNS).order('manufacturer').order('model'),
       ]);
       const failure = (categories.error ?? products.error) as Failure | null;
@@ -463,7 +472,7 @@ export function useEquipment(id: string | undefined): Loaded<{
         if (!data) return { ok: false, error: 'No such product.' };
         const category = (await supabase
           .from('equipment_categories')
-          .select('id, name, group_name, description, position')
+          .select(CATEGORY_COLUMNS)
           .eq('id', data.category_id)
           .maybeSingle()) as { data: CategoryRow | null };
         return {

@@ -1,3 +1,4 @@
+import { Check, X } from 'lucide-react';
 import { Link, useParams, useSearchParams } from 'react-router-dom';
 import { LoadingCards } from '@/components/loading-cards';
 import { SegmentPills } from '@/components/segment-pills';
@@ -109,6 +110,38 @@ export default function EquipmentCategoryPage() {
           {makers === 1 ? 'maker' : 'makers'}
           {range ? ` · ${range} where a price is listed` : ''}
         </p>
+
+        {/* A style's pros and cons, from the club's earlier handcycle guide
+            (20261217170000), side by side where there is room. */}
+        {category.pros.length > 0 || category.cons.length > 0 ? (
+          <div className="mt-3 grid gap-2.5 sm:grid-cols-2">
+            {(
+              [
+                ['Pros', category.pros, Check, 'text-[#1F7A4D]'],
+                ['Cons', category.cons, X, 'text-[#B4232A]'],
+              ] as const
+            ).map(([title, points, Icon, tone]) =>
+              points.length > 0 ? (
+                <section
+                  key={title}
+                  className="rounded-[14px] border border-line bg-paper px-3.5 py-3"
+                >
+                  <h2 className="font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]">
+                    {title}
+                  </h2>
+                  <ul className="mt-1.5 space-y-1.5">
+                    {points.map((point) => (
+                      <li key={point} className="flex gap-2 text-[0.875rem] text-ink leading-snug">
+                        <Icon aria-hidden="true" className={`mt-[3px] h-4 w-4 flex-none ${tone}`} />
+                        {point}
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ) : null,
+            )}
+          </div>
+        ) : null}
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3">
           {drives.length > 1 ? (

@@ -31,7 +31,7 @@ insert into public.organization_representatives (organization_id, member_id) val
 set local role authenticated;
 
 \echo ''
-\echo '== 1. a member reads the handcycles (expect 109 | 4) =='
+\echo '== 1. a member reads the handcycles (expect 109 | 8: the styles, 20261217170000) =='
 select set_config('request.jwt.claims',
   '{"sub":"aaaaaaaa-1201-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
 select (select count(*) from public.equipment) as products,
@@ -100,7 +100,7 @@ select (select model from public.equipment where id = 'EQ-133') as model,
 select set_config('request.jwt.claims',
   '{"sub":"cccccccc-1201-0000-0000-00000000000c","role":"authenticated"}', true) is not null as ok;
 select public.equipment_save(null,
-  '{"category_id":"racing-handcycle","manufacturer":"Probe Works","model":"Probe One"}') as added;
+  '{"category_id":"delta-road","manufacturer":"Probe Works","model":"Probe One"}') as added;
 
 \echo ''
 \echo '== 11. hidden, a member no longer reads it; an editor still does (expect 0 | 1) =='
@@ -211,7 +211,7 @@ rollback to savepoint s22;
 select set_config('request.jwt.claims',
   '{"sub":"eeeeeeee-1201-0000-0000-00000000000e","role":"authenticated"}', true) is not null as ok;
 select public.equipment_save('EQ-137', '{"manufacturer":"pro activ reha-technik"}') is not null as ok;
-select public.equipment_save(null, '{"category_id":"racing-handcycle","manufacturer":"Probe Bikes","model":"Probe"}') is not null as ok;
+select public.equipment_save(null, '{"category_id":"delta-road","manufacturer":"Probe Bikes","model":"Probe"}') is not null as ok;
 select (select manufacturer from public.equipment where id = 'EQ-137') as maker,
        (select slug from public.equipment_makers where name = 'Probe Bikes') as added;
 
