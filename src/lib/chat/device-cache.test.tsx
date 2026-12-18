@@ -301,7 +301,7 @@ describe('a conversation kept on the device', () => {
   });
 
   it('falls back within one deadline if the device never answers and does not save without a token', async () => {
-    const stalled = vi.spyOn(store, 'open').mockImplementation(() => new Promise(() => {}));
+    const stalled = vi.spyOn(store, 'open').mockImplementation(() => Promise.race([]));
     const token = vi.spyOn(store, 'token');
     try {
       const opened = renderHook(useConversation);
