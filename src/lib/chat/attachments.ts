@@ -532,7 +532,21 @@ const NONE = new Map<string, string>();
 
 /** Pictures the store app could not keep (a download refused): drawn from their signed URL. */
 const unkept = new Set<string>();
+/** Told when a kept copy would not draw, so the screens showing it look again. */
+const redrawers = new Set<(failed: ReadonlySet<string>) => void>();
 let sweepStarted = false;
+
+/**
+ * A copy this device kept would not draw: let it go, and draw these paths from their signed URLs
+ * for the rest of this page's life. The file itself is fine, so nothing else is read again.
+ */
+export function drawFromStorage(bucket: SignedBucket, paths: readonly string[]): void {
+  const failed = new Set(paths.map((path) => cacheKey(bucket, path)));
+  for (const key of failed) unkept.add(key);
+  void forgetKeptPicturesFor(bucket, paths);
+  void forgetOnPhone([...failed]);
+  for (const redraw of redrawers) redraw(failed);
+}
 
 /**
  * Asks storage again for pictures this device keeps, a hundred at a time; answers those it
@@ -650,7 +664,22 @@ export function useAttachmentUrls(
   }));
   /** Bumped as kept pictures become ready, so they are drawn as they come. */
   const [ready, setReady] = useState(0);
+  /** Bumped when a kept copy of one of these would not draw, so they are signed. */
+  const [round, setRound] = useState(0);
 
+  useEffect(() => {
+    if (!key) return;
+    const mine = key.split('\n').map((path) => cacheKey(bucket, path));
+    const redraw = (failed: ReadonlySet<string>) => {
+      if (mine.some((at) => failed.has(at))) setRound((n) => n + 1);
+    };
+    redrawers.add(redraw);
+    return () => {
+      redrawers.delete(redraw);
+    };
+  }, [key, bucket]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `round` is the signal to ask again.
   useEffect(() => {
     if (!key) return;
     // Asked after each await, as a call: a plain flag reads to the linter as never changing.
@@ -663,7 +692,10 @@ export function useAttachmentUrls(
       //    path with a signed URL still good: its worker answers that URL from the kept copy.
       const signedNow = cachedUrls(bucket, all);
       const look = all.filter(
-        (path) => !keptNow(native, bucket, path) && (native || !signedNow.has(path)),
+        (path) =>
+          !keptNow(native, bucket, path) &&
+          !unkept.has(cacheKey(bucket, path)) &&
+          (native || !signedNow.has(path)),
       );
       const found = await Promise.all(
         look.map((path) =>
@@ -693,17 +725,17 @@ export function useAttachmentUrls(
     return () => {
       life.live = false;
     };
-  }, [key, bucket, native, keep]);
+  }, [key, bucket, native, keep, round]);
 
   const urls = !key
     ? NONE
     : arrived.key === key
       ? arrived.urls
       : cachedUrls(bucket, key.split('\n'));
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `ready` is the signal to look again.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `ready` and `round` are the signals to look again.
   return useMemo(
     () => (key ? toDraw(native, bucket, key.split('\n'), urls) : NONE),
-    [native, bucket, key, urls, ready],
+    [native, bucket, key, urls, ready, round],
   );
 }
 
