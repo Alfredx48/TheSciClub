@@ -40,6 +40,14 @@ it('defers only a recent empty result for this member and rechecks without anoth
   const first = show('one');
   await wait(1200);
   first.unmount();
+  // Returning from another tab keeps the in-memory answer even past 15 s.
+  const revisit = show('one');
+  await wait(20000);
+  expect(rpc).toHaveBeenCalledTimes(1);
+  revisit.unmount();
+  // Simulate a new document with only the tab's recent negative check.
+  forgetSurveyCache();
+  sessionStorage.setItem('club:survey-empty', JSON.stringify({ memberId: 'one', at: Date.now() }));
   const again = show('one');
   await wait(14999);
   expect(rpc).toHaveBeenCalledTimes(1);

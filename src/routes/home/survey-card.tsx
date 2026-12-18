@@ -67,7 +67,7 @@ function readSurvey(memberId: string): Promise<Survey | null> {
       }
       if (cachedSurvey?.result !== run) return null;
       if (data === null) {
-        cachedSurvey = null;
+        // Keep the in-memory answer on tab switches. Only a reload needs the timestamp.
         try {
           sessionStorage.setItem(EMPTY, JSON.stringify({ memberId, at: Date.now() }));
         } catch {
