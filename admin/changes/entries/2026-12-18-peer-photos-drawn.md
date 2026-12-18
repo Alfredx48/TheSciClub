@@ -4,7 +4,7 @@ surface: Peers
 type: fix
 ux: small
 ---
-A photo the phone already keeps is now drawn at once, and if the kept copy will not draw, the card shows the one from the club instead.
+A photo the phone already keeps is now drawn at once, and if the kept copy will not draw, the card shows the one from the club instead. Organizations' logos on their badges do the same.
 Before, in the new iPhone test build, most cards on Peers stayed without their photo until you opened the member's profile.
 
 ![Before: Peers](shots/2026-12-18-peer-photos-before.jpg)
