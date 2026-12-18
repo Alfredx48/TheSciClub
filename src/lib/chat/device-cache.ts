@@ -105,7 +105,13 @@ export interface KeptToken {
   instance: string;
 }
 
+interface Opening {
+  token: KeptToken;
+  entry?: KeptConversation;
+}
+
 export interface ConversationCache {
+  open(member: string, thread: string): Promise<Opening | undefined>;
   read(member: string, thread: string): Promise<KeptConversation | undefined>;
   /**
    * Saved unless a wipe, or a drop of this conversation, was stamped after
@@ -476,62 +482,74 @@ export function openConversationCache({
       return true;
     }
   };
-  const cache: ConversationCache = {
-    token() {
-      if (unsafe()) return Promise.resolve(undefined);
-      const at = here;
-      return queue(async (db) => {
-        const transaction = db.transaction(META, 'readwrite');
-        const meta = transaction.objectStore(META);
-        const gen = meta.get(GEN);
-        const got = meta.get(INSTANCE);
-        let instance: string | undefined;
-        got.onsuccess = () => {
-          instance = instanceOf(got.result);
-          // Made before instances were: given one now.
-          if (!instance) {
-            instance = newInstance();
-            meta.put({ key: INSTANCE, id: instance });
+  // The saved page and its permission to write must come from one snapshot.
+  // Capture this tab's stamp before joining the queue, including on a cache miss.
+  async function snapshot(target?: {
+    member: string;
+    thread: string;
+  }): Promise<Opening | undefined> {
+    if (unsafe()) return undefined;
+    const asked = here;
+    const found = await queue(async (db) => {
+      const tx = db.transaction(target ? [META, STORE] : META);
+      const meta = tx.objectStore(META);
+      const gen = meta.get(GEN);
+      const instance = meta.get(INSTANCE);
+      const store = target ? tx.objectStore(STORE) : undefined;
+      const entry = store && target ? store.get(keyOf(target.member, target.thread)) : undefined;
+      const index = store?.index('member');
+      const all = index?.count();
+      const mine = target ? index?.count(target.member) : undefined;
+      await finished(tx);
+      const id = instanceOf(instance.result);
+      if (!id) {
+        // Legacy databases have no instance. Recheck under the write lock
+        // and discard the earlier snapshot instead of pairing it with a new token.
+        const init = db.transaction(META, 'readwrite');
+        const records = init.objectStore(META);
+        const version = records.get(GEN);
+        const current = records.get(INSTANCE);
+        let created: string | undefined;
+        current.onsuccess = () => {
+          created = instanceOf(current.result);
+          if (!created) {
+            created = newInstance();
+            records.put({ key: INSTANCE, id: created });
           }
         };
-        await finished(transaction);
-        if (!instance || unsafe()) return undefined;
-        return { gen: genOf(gen.result), here: at, instance };
-      });
+        await finished(init);
+        return created
+          ? {
+              token: { gen: genOf(version.result), here: asked, instance: created },
+              value: undefined,
+            }
+          : undefined;
+      }
+      if (target && all && mine && all.result > mine.result) {
+        const clean = db.transaction(STORE, 'readwrite');
+        othersOut(clean.objectStore(STORE), target.member);
+        await finished(clean);
+      }
+      return {
+        token: { gen: genOf(gen.result), here: asked, instance: id },
+        value: entry?.result as unknown,
+      };
+    });
+    if (!found || unsafe() || (target && refusedHere(asked, target.thread))) return undefined;
+    return target && usable(found.value, target.member, target.thread, now())
+      ? { token: found.token, entry: stripKey(found.value) }
+      : { token: found.token };
+  }
+
+  const cache: ConversationCache = {
+    open(member, thread) {
+      return snapshot({ member, thread });
+    },
+    async token() {
+      return (await snapshot())?.token;
     },
     async read(member, thread) {
-      if (unsafe()) return undefined;
-      const asked = here;
-      const found = await queue(async (db): Promise<{ entry: unknown; others: number }> => {
-        const transaction = db.transaction(STORE);
-        const store = transaction.objectStore(STORE);
-        let entry: unknown;
-        let others = 0;
-        const got = store.get(keyOf(member, thread));
-        got.onsuccess = () => {
-          entry = got.result;
-        };
-        const index = store.index('member');
-        const all = index.count();
-        const mine = index.count(member);
-        mine.onsuccess = () => {
-          others = all.result - mine.result;
-        };
-        await finished(transaction);
-        return { entry, others };
-      });
-      if (found && found.others > 0) {
-        // Rare (another account used this device): their entries out before
-        // anything of this member's is used.
-        await queue(async (db) => {
-          const transaction = db.transaction(STORE, 'readwrite');
-          othersOut(transaction.objectStore(STORE), member);
-          await finished(transaction);
-        });
-      }
-      // A wipe or a drop that came while it was out: as if nothing were kept.
-      if (unsafe() || !found || refusedHere(asked, thread)) return undefined;
-      return usable(found.entry, member, thread, now()) ? stripKey(found.entry) : undefined;
+      return (await snapshot({ member, thread }))?.entry;
     },
     async write(entry, token) {
       const held = await token;

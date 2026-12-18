@@ -1,5 +1,5 @@
 import { act, renderHook } from '@testing-library/react';
-import { IDBFactory } from 'fake-indexeddb';
+import { IDBDatabase, IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { pagedDatabase } from '@/test/paged-database';
 
@@ -128,7 +128,7 @@ const {
 const { unblockMember } = await import('@/lib/blocks');
 const { deleteConversation } = await import('@/routes/chat/delete-conversation-api');
 const { useReactions } = await import('@/lib/chat/reactions');
-const { FIRST_PAGE, useThreadMessages } = await import('@/lib/chat/threads');
+const { FIRST_PAGE, KEPT_WAIT_MS, useThreadMessages } = await import('@/lib/chat/threads');
 
 // A minute apart, as in most conversations.
 function at(minute: number) {
@@ -298,6 +298,83 @@ describe('a conversation kept on the device', () => {
       requests: { chat_open_thread: 1, chat_messages: 1, chat_message_reactions: 1 },
       rows: 1,
     });
+  });
+
+  it('falls back within one deadline if the device never answers and does not save without a token', async () => {
+    const stalled = vi.spyOn(store, 'open').mockImplementation(() => new Promise(() => {}));
+    const token = vi.spyOn(store, 'token');
+    try {
+      const opened = renderHook(useConversation);
+      await wait(KEPT_WAIT_MS + 20);
+      expect(state.started).toContain('chat_messages');
+      expect(token).not.toHaveBeenCalled();
+      await wait(3000);
+      expect(opened.result.current.messages).toHaveLength(FIRST_PAGE);
+      opened.unmount();
+      await settled();
+      expect(await store.read('me', 'thread')).toBeUndefined();
+    } finally {
+      stalled.mockRestore();
+      token.mockRestore();
+    }
+  });
+
+  it('opens a saved page and its write token in a single read-only transaction', async () => {
+    await openAndLeave();
+    const transactions = vi.spyOn(IDBDatabase.prototype, 'transaction');
+    try {
+      const again = renderHook(useConversation);
+      await wait(40);
+      expect(again.result.current.keptOnly).toBe(true);
+      expect(transactions.mock.calls.map(([, mode]) => mode ?? 'readonly')).toEqual(['readonly']);
+      again.unmount();
+    } finally {
+      transactions.mockRestore();
+    }
+  });
+
+  it('repairs an earlier missed edit even when a newer live message has arrived', async () => {
+    const open = renderHook(useConversation);
+    await wait(3000);
+    Object.assign(state.tables.chat_messages?.[30] ?? {}, {
+      body: 'Missed edit',
+      edited_at: at(60),
+    });
+    state.tables.chat_messages?.push(row(62));
+    act(() => {
+      open.result.current.changed(row(62), 'INSERT');
+    });
+    act(() => {
+      open.result.current.returned();
+    });
+    await wait(3000);
+    open.unmount();
+    await settled();
+    const saved = await store.read('me', 'thread');
+    expect(saved?.from).toBe(at(62));
+    expect(saved?.messages.find((m) => m.id === row(30).id)?.body).toBe('Missed edit');
+  });
+
+  it('reopens from the last complete return check after a busy conversation', async () => {
+    const open = renderHook(useConversation);
+    await wait(3000);
+    for (let n = 60; n < 105; n++) state.tables.chat_messages?.push(row(n));
+    act(() => {
+      open.result.current.returned();
+    });
+    await wait(3000);
+    expect(open.result.current.messages.at(-1)?.id).toBe('row-0104');
+    open.unmount();
+    await settled();
+    expect((await store.read('me', 'thread'))?.from).toBe(at(104));
+    state.tables.chat_messages?.push(row(105), row(106));
+    state.sent = [];
+    const again = renderHook(useConversation);
+    await wait(3000);
+    expect(again.result.current.messages.at(-1)?.id).toBe('row-0106');
+    expect(tally().chat_messages).toBe(1);
+    expect(messageRows()).toBeLessThanOrEqual(4);
+    again.unmount();
   });
 
   it('hides unchecked words on a stalled read, then restores the verified page', async () => {

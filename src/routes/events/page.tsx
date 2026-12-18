@@ -13,7 +13,7 @@ import { isEventOver } from '@/lib/event-over';
 import { setRsvp, useEvents, useViewerEvents } from '@/lib/events';
 import { useFilterPlace } from '@/lib/filter-place';
 import { useHome } from '@/lib/home-state';
-import { useTabReadVersion } from '@/lib/kept-reads';
+import { useTabTapVersion } from '@/lib/kept-reads';
 import { useMapData } from '@/lib/map-data';
 import { useNearHome } from '@/lib/near-home';
 import { useOrganizationFollows } from '@/lib/organization-follows';
@@ -191,7 +191,7 @@ export default function EventsPage() {
   // search continue to be filled out"). The tab stays mounted (App.tsx
   // KeptTabs), so only the bar's tap, which reads the tab again
   // (lib/kept-reads.ts), says which of the two it was.
-  const tabTap = useTabReadVersion();
+  const tabTap = useTabTapVersion('/events');
   const [searchSince, setSearchSince] = useState(tabTap);
   if (searchSince !== tabTap) {
     setSearchSince(tabTap);

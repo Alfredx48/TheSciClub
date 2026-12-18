@@ -110,18 +110,22 @@ vi.mock('@/lib/supabase', () => ({
           return query;
         },
         or: (filter: string) => {
-          // sinceFilter: written, edited or removed after a time.
+          // Return reads also check specific rows for missed visibility changes.
+          const [changes, checked] = filter.split(',id.in.(');
+          const ids = checked?.slice(0, -1).split(',') ?? [];
           const since = /^created_at\.gt\."([^"]+)",edited_at\.gt\."\1",removed_at\.gt\."\1"$/.exec(
-            filter,
+            changes ?? '',
           );
           if (since) {
             const after = since[1] ?? '';
             described.push(`since=${after}`);
-            tests.push((row) =>
-              ['created_at', 'edited_at', 'removed_at'].some((c) => {
-                const value = row[c];
-                return typeof value === 'string' && value > after;
-              }),
+            tests.push(
+              (row) =>
+                ids.includes(row.id) ||
+                ['created_at', 'edited_at', 'removed_at'].some((c) => {
+                  const value = row[c];
+                  return typeof value === 'string' && value > after;
+                }),
             );
             return query;
           }
