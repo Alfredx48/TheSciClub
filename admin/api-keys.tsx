@@ -63,7 +63,7 @@ const BUTTON =
 const QUIET =
   'min-h-11 rounded-full border border-line px-4 font-bold text-[0.8125rem] text-ink disabled:opacity-40';
 const INPUT =
-  'mt-1 min-h-11 w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 text-[1rem] text-ink outline-none focus:border-emphasis';
+  'mt-1 min-h-11 w-full rounded-[11px] border-[1.6px] border-line bg-paper px-3 py-2 font-normal text-[1rem] text-ink outline-none placeholder:text-grey/60 focus:border-emphasis';
 
 function day(iso: string): string {
   return new Date(iso).toLocaleDateString('en-US', {
@@ -145,8 +145,8 @@ function Keys() {
         </h2>
         <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
           A key lets a program outside the club reach only the group chats and rooms you give it,
-          read only or read and write. It posts as a bot of its own, marked “(bot)”. In a group chat
-          the bot is a member everyone can see. A key lasts a year, or until it is deleted.
+          read only or read and write. It posts as a bot of its own, marked “(bot)”. The key is
+          shown once, when it is made, and lasts a year or until it is deleted.
         </p>
       </section>
 
@@ -182,6 +182,7 @@ function Keys() {
         </div>
       )}
 
+      <h3 className="font-bold font-head text-[0.9375rem] text-ink">Active keys</h3>
       {problem ? (
         <p role="alert" className="text-[0.8125rem] text-destructive">
           Could not read the keys: {problem}
@@ -383,12 +384,14 @@ function MakeKey({ onCancel, onMade }: { onCancel: () => void; onMade: (made: Ma
       </h3>
       <label className="mt-3 block font-bold text-ink">
         Key name
-        <span className="block font-normal text-grey">For you: what the key is for.</span>
+        <span className="block font-normal text-grey">
+          What the key is for. Only administrators see it.
+        </span>
         <input
           className={INPUT}
           maxLength={80}
           value={name}
-          placeholder="Feature request agent"
+          placeholder="e.g. Feature request agent"
           onChange={(event) => {
             setName(event.target.value);
           }}
@@ -397,13 +400,13 @@ function MakeKey({ onCancel, onMade }: { onCancel: () => void; onMade: (made: Ma
       <label className="mt-3 block font-bold text-ink">
         Bot name
         <span className="block font-normal text-grey">
-          What members see beside what it writes. “(bot)” is added after it.
+          The name members see on everything the bot writes. “(bot)” is added after it.
         </span>
         <input
           className={INPUT}
           maxLength={40}
           value={botName}
-          placeholder="Feature helper"
+          placeholder="e.g. Feature helper"
           onChange={(event) => {
             setBotName(event.target.value);
           }}
@@ -425,7 +428,7 @@ function MakeKey({ onCancel, onMade }: { onCancel: () => void; onMade: (made: Ma
         <>
           <Pick
             legend="Group chats"
-            hint="Only group chats you are in. The bot joins each one, and everyone in it sees it there."
+            hint="Only group chats you are in. The bot joins each one, and everyone in the chat sees the bot there."
             empty="You are in no group chat a key can be given."
             options={choices.group_chats.map((chat) => ({
               key: `group_chat:${chat.id}`,
