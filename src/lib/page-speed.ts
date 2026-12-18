@@ -336,7 +336,9 @@ export function openingSteps(longTasks: readonly [number, number][] = []): [stri
     const data = resources.filter((entry) => entry.name.includes('/rest/v1/'));
     const asked = Math.min(...data.map((entry) => entry.startTime));
     if (Number.isFinite(asked)) steps.push(['data-asked', asked]);
-    const feed = data.find((entry) => entry.name.includes('/rest/v1/rpc/home_feed'));
+    const feed = data.find((entry) =>
+      /\/rest\/v1\/rpc\/home_(first_cards|feed)(?:[?]|$)/.test(entry.name),
+    );
     if (feed && feed.responseEnd > 0) steps.push(['feed-arrived', feed.responseEnd]);
   } catch {
     // No resource timings here: the other steps still go.

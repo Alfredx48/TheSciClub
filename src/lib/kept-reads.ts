@@ -125,6 +125,7 @@ const QUIET_RPCS = new Set([
   'event_view_stats',
   'event_visibility',
   'home_feed',
+  'home_first_cards',
   'home_topics_ranked',
   'i_am_partner',
   'i_can_connect',

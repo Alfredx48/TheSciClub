@@ -26,6 +26,7 @@ const db = vi.hoisted(() => ({
   topics: [] as HomeTopicSummary[],
   posts: [] as ChatPost[],
   topicsLoading: false,
+  previewOnly: false,
   topicsError: null as string | null,
   rooms: [] as ChatRoom[],
   events: [] as ClubEvent[],
@@ -86,6 +87,7 @@ vi.mock('@/lib/home/topics', async (importOriginal) => ({
     topics: db.topics,
     posts: db.posts,
     loading: db.topicsLoading,
+    previewOnly: db.previewOnly,
     error: db.topicsError,
   }),
 }));
@@ -200,6 +202,7 @@ beforeEach(() => {
     makePost({ topicId: 'closed' }),
   ];
   db.topicsLoading = false;
+  db.previewOnly = false;
   db.topicsError = null;
   db.events = [makeEvent({ id: 'swim', title: 'Adaptive swim night', startTime: soon(3) })];
   db.eventsAsked = 0;
@@ -390,6 +393,13 @@ describe('Home', () => {
       await show(user, 'Photos');
       expect(feed()).toHaveLength(1);
       expect(screen.getByRole('link', { name: 'Wheel covers I made' })).toBeInTheDocument();
+    });
+
+    it('waits for the full feed before declaring a filtered preview empty', () => {
+      db.previewOnly = true;
+      renderPage('/home?segment=questions');
+      expect(screen.queryByText(/^No questions yet/)).not.toBeInTheDocument();
+      expect(screen.getByRole('status')).toHaveTextContent('Loading…');
     });
 
     it('list only questions under Questions, under the box to ask one', () => {

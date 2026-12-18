@@ -12,6 +12,7 @@
 import eventPreview from '../netlify/edge-functions/event-preview.ts';
 import topicPreview from '../netlify/edge-functions/topic-preview.ts';
 import youtubeEmbed from '../netlify/edge-functions/youtube-embed.ts';
+import { homeFirst } from './home-first.ts';
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -41,6 +42,9 @@ export default {
       env: { get: (name: string) => settings[name] },
     };
     const url = new URL(request.url);
+    if (url.pathname === '/rest/v1/rpc/home_first_cards') {
+      return homeFirst(request, env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY);
+    }
     // The assets answer a .html path with a redirect to the path without; the
     // app frames /embed/youtube.html, so that page is served where it is asked.
     //
