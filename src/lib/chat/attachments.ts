@@ -644,6 +644,22 @@ export function useAttachmentUrls(
   /** Bumped when a kept copy of one of these would not draw, so they are signed. */
   const [round, setRound] = useState(0);
 
+  const urls = !key
+    ? NONE
+    : arrived.key === key
+      ? arrived.urls
+      : cachedUrls(bucket, key.split('\n'));
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `ready` and `round` are the signals to look again.
+  const drawing = useMemo(
+    () => (key ? toDraw(native, bucket, key.split('\n'), urls) : NONE),
+    [native, bucket, key, urls, ready, round],
+  );
+  /** What is on the screen now, for the look below to compare with. */
+  const onScreen = useRef(drawing);
+  useEffect(() => {
+    onScreen.current = drawing;
+  }, [drawing]);
+
   useEffect(() => {
     if (!key) return;
     const mine = key.split('\n').map((path) => cacheKey(bucket, path));
@@ -665,6 +681,12 @@ export function useAttachmentUrls(
     const all = key.split('\n');
     void (async () => {
       startSweep(native);
+      // Kept since this was drawn (another card's download): nothing below would tell it.
+      const late = all.some((path) => {
+        const kept = keptNow(native, bucket, path);
+        return kept !== undefined && onScreen.current.get(path) !== kept;
+      });
+      if (late) setReady((n) => n + 1);
       // 1. What this device keeps, looked up on the device. The website needs no lookup for a
       //    path with a signed URL still good: its worker answers that URL from the kept copy.
       const signedNow = cachedUrls(bucket, all);
@@ -704,16 +726,7 @@ export function useAttachmentUrls(
     };
   }, [key, bucket, native, keep, round]);
 
-  const urls = !key
-    ? NONE
-    : arrived.key === key
-      ? arrived.urls
-      : cachedUrls(bucket, key.split('\n'));
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `ready` and `round` are the signals to look again.
-  return useMemo(
-    () => (key ? toDraw(native, bucket, key.split('\n'), urls) : NONE),
-    [native, bucket, key, urls, ready, round],
-  );
+  return drawing;
 }
 
 /**

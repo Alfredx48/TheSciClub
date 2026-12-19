@@ -1,6 +1,7 @@
 import { act, render, renderHook, screen, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { resetAttachmentUrls, useAttachmentUrls } from '@/lib/chat/attachments';
+import { findKeptPicture } from '@/lib/kept-pictures';
 import { thumbPath, usePhotoUrl } from '@/lib/photos';
 import { onPhotoBroke } from '@/lib/shared-reads';
 import { usePhoto } from '@/lib/use-photo';
@@ -420,6 +421,35 @@ describe('a picture this device keeps', () => {
     } finally {
       made.mockRestore();
       revoked.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  // Home in the iPhone app, 2026-12-19: the picture was on the phone, and its card never drew it.
+  it('is drawn when it was kept after the card was first drawn', async () => {
+    const at = '/storage/v1/object/sign/chat/threads/t1/late.webp';
+    const address = `https://kept.test${at}`;
+    const match = () => Promise.resolve(new Response(new Blob([new Uint8Array([1])])));
+    const made = vi.spyOn(URL, 'createObjectURL').mockReturnValue('blob:late');
+    try {
+      const { result, rerender } = renderHook(
+        ({ keep }) => useAttachmentUrls(['threads/t1/late.webp'], 'chat', { keep }),
+        { initialProps: { keep: false } },
+      );
+      await waitFor(() => {
+        expect(result.current.get('threads/t1/late.webp')).toMatch(/^https:/);
+      });
+      // Another card keeps the same picture meanwhile; this one then comes near the screen.
+      vi.stubGlobal('caches', {
+        open: () => Promise.resolve({ match, keys: () => Promise.resolve([]) }),
+      });
+      await findKeptPicture('chat\nthreads/t1/late.webp', address);
+      rerender({ keep: true });
+      await waitFor(() => {
+        expect(result.current.get('threads/t1/late.webp')).toBe('blob:late');
+      });
+    } finally {
+      made.mockRestore();
       vi.unstubAllGlobals();
     }
   });
