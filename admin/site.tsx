@@ -26,7 +26,7 @@ import { LoadTests } from './load-tests';
 import { OnboardingFlowSection } from './onboarding-flow';
 import { ShareBoardSection } from './share-board';
 import { getSupabase } from './supabase';
-import { Crashes, Health, Releases, Sent } from './watch';
+import { Crashes, Health, NotificationSettingsSection, Releases, Sent } from './watch';
 
 /**
  * admin.thesciclub.com (the owner, 2026-11-22): the club's stats, speed and server logs on their
@@ -419,6 +419,7 @@ type View =
   | 'crashes'
   | 'bugs'
   | 'sent'
+  | 'notifications'
   | 'releases'
   | 'changes'
   | 'load'
@@ -434,6 +435,7 @@ const VIEWS: readonly View[] = [
   'crashes',
   'bugs',
   'sent',
+  'notifications',
   'releases',
   'changes',
   'load',
@@ -457,7 +459,11 @@ type Area = 'stats' | 'health' | 'members' | 'building';
 const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
   { value: 'stats', label: 'Stats', views: ['app-speed', 'stats'] },
   { value: 'health', label: 'Health', views: ['health', 'crashes', 'load', 'keys'] },
-  { value: 'members', label: 'Members', views: ['invites', 'onboarding', 'feedback', 'sent'] },
+  {
+    value: 'members',
+    label: 'Members',
+    views: ['invites', 'onboarding', 'feedback', 'sent', 'notifications'],
+  },
   { value: 'building', label: 'Building', views: ['changes', 'releases', 'bugs', 'discussion'] },
 ];
 const areaOf = (view: View): Area =>
@@ -482,6 +488,8 @@ const PARTS: readonly { value: View; label: string }[] = [
   // Every post in the App Feedback room, triaged and answered here (the owner, 2026-12-03).
   { value: 'feedback', label: 'App feedback' },
   { value: 'sent', label: 'Sent' },
+  // Who turns texts, emails, pushes and chats off (the owner, 2026-12-19).
+  { value: 'notifications', label: 'Notifications' },
   { value: 'changes', label: 'Change log' },
   { value: 'releases', label: 'Releases' },
   // The bugs members ran into and how we will catch the next one (the owner, 2026-12-04).
@@ -657,6 +665,8 @@ function Views({ name }: { name: string | null }) {
           <Bugs />
         ) : view === 'sent' ? (
           <Sent />
+        ) : view === 'notifications' ? (
+          <NotificationSettingsSection />
         ) : view === 'releases' ? (
           <Releases />
         ) : view === 'load' ? (

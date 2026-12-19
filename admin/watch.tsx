@@ -1411,6 +1411,305 @@ export function Sent() {
 }
 
 // ---------------------------------------------------------------------------
+// Notifications: who turns them off (admin_notification_settings, 20261219100000)
+// ---------------------------------------------------------------------------
+
+interface NotificationSettings {
+  members: number;
+  texts: {
+    saidYes: number;
+    on: number;
+    stopped: number;
+    stoppedThemselves: number;
+    stoppedByReply: number;
+    stoppedInPeriod: number;
+  };
+  email: {
+    switches: { setting: string; off: number; turnedOff: number; turnedOn: number }[];
+    anyOff: number;
+    allOff: number;
+    keptSince: string | null;
+  };
+  push: { noDevice: number; mutedKinds: { kind: string; members: number }[] };
+  mutes: {
+    groupMembers: number;
+    groupMutes: number;
+    groupMutedInPeriod: number;
+    topGroups: { name: string | null; muted: number; members: number }[];
+    directMembers: number;
+    roomMembers: number;
+    topicMembers: number;
+  };
+}
+
+/** Me › Settings › Email's switches, as the app names them (src/routes/me/email-settings.tsx). */
+const EMAIL_SWITCHES: Record<string, string> = {
+  email_messages: 'Messages and mentions',
+  email_roundup: 'Morning roundup',
+  email_event_reminders: 'Event reminders and changes',
+  email_waiting: 'Requests waiting on you',
+};
+
+/** The kinds a member can switch off on Me › Notifications (src/lib/push/notifications.ts). */
+const MUTED_KINDS: Record<string, string> = {
+  event_reminder: 'Events I am going to, the day before',
+  event_starting: 'Events I am going to, 10 minutes before',
+  event_changed: 'Changes to events I am going to',
+  check_in_reminder: 'Reminders to check in after an event',
+  checked_in: 'An organizer checking me in to an event',
+  important: 'A message marked Important in my groups',
+  event_followup: 'How an event I checked in to went',
+  org_events: 'New events from organizations I belong to',
+  event_notice: 'Events my organizations invite me to',
+  grant_open: 'Grants opening from organizations I belong to',
+  profile_reminder: 'Reminders to finish my profile',
+  reply_participant: 'Replies to posts I have replied to',
+  like: 'Likes on my posts and replies',
+  reaction: 'Reactions to my posts, replies and messages',
+  mention: 'Being mentioned in a post or reply',
+  group_add: 'Being added to a group',
+  introduction: 'Introductions to another member',
+  family_link: 'Family links',
+  invite_joined: 'Somebody I invited joining',
+  invite_request: 'Somebody asking me for an invite',
+  join_request: 'Somebody asking to join my organization',
+  calendar_invite: 'Events I add from my calendar',
+  organization_request: 'Requests to add an organization',
+  report: 'New reports, and the weekly count of blocks',
+};
+
+const LONG_PERIODS = [
+  ['7', '7 days'],
+  ['30', '30 days'],
+  ['90', '90 days'],
+] as const;
+
+/** "12 (8%)": a count and its share of the active members. */
+export function share(n: number, of: number): string {
+  if (of <= 0 || n === 0) return String(n);
+  const percent = (n / of) * 100;
+  return `${String(n)} (${percent < 1 ? '<1' : String(Math.round(percent))}%)`;
+}
+
+function Fact({ label, value, sub }: { label: string; value: string; sub?: string | undefined }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 border-line border-t py-1.5 first:border-t-0">
+      <dt className="text-[0.8125rem] text-ink">
+        {label}
+        {sub ? <span className="block text-[0.71875rem] text-ink2">{sub}</span> : null}
+      </dt>
+      <dd className="shrink-0 font-bold text-[0.875rem] text-ink tabular-nums">{value}</dd>
+    </div>
+  );
+}
+
+function Card({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className={`mt-3 ${CARD}`}>
+      <h3 className="mb-1 font-semibold text-[0.875rem] text-ink">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+function day(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'America/Los_Angeles',
+  });
+}
+
+export function NotificationSettingsSection() {
+  const [days, setDays] = useState('30');
+  const read = useRead(
+    () => call<NotificationSettings>('admin_notification_settings', { p_days: Number(days) }),
+    days,
+  );
+  return (
+    <div>
+      <Heading>Who turns notifications off</Heading>
+      <Note>
+        How many active members stopped texts, switched emails off, muted chats or get no
+        notifications on their phone or computer. Percentages are of all active members unless a
+        line says otherwise. The period changes only the “in the last” numbers.
+      </Note>
+      <SegmentPills segments={LONG_PERIODS} value={days} onChange={setDays} className="pt-2" />
+      <Waiting read={read}>
+        {(d) => {
+          // Email switches are recorded from the day this shipped: until the period is covered,
+          // say from when, not "in the last 90 days".
+          const kept = d.email.keptSince;
+          const covered =
+            kept !== null && Date.parse(kept) <= Date.now() - Number(days) * 86_400_000;
+          const emailPeriod = covered
+            ? `in the last ${days} days`
+            : kept
+              ? `since ${day(kept)}`
+              : '';
+          return (
+            <>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                <Tile
+                  value={String(d.texts.stopped)}
+                  label="stopped texts"
+                  sub={d.texts.saidYes > 0 ? `of ${String(d.texts.saidYes)} who said yes` : ''}
+                />
+                <Tile
+                  value={share(d.email.anyOff, d.members)}
+                  label="switched an email off"
+                  sub={`of ${String(d.members)} members`}
+                />
+                <Tile
+                  value={share(d.mutes.groupMembers, d.members)}
+                  label="muted a group chat"
+                  sub={`of ${String(d.members)} members`}
+                />
+              </div>
+
+              <Card title="Texts">
+                <dl>
+                  <Fact
+                    label="Stopped texts"
+                    value={share(d.texts.stopped, d.texts.saidYes)}
+                    sub={`Of those who said yes: ${String(d.texts.stoppedThemselves)} in the app, ${String(d.texts.stoppedByReply)} by replying STOP`}
+                  />
+                  <Fact
+                    label={`Stopped in the last ${days} days`}
+                    value={String(d.texts.stoppedInPeriod)}
+                  />
+                  <Fact label="Still get texts" value={String(d.texts.on)} />
+                  <Fact
+                    label="Said yes to texts"
+                    value={share(d.texts.saidYes, d.members)}
+                    sub="Members who never said yes get no texts and are not counted as stopped"
+                  />
+                </dl>
+                <FootNote>Counts only. Names and phone numbers are never shown here.</FootNote>
+              </Card>
+
+              <Card title="Emails">
+                <dl>
+                  <Fact
+                    label="Switched at least one off"
+                    value={share(d.email.anyOff, d.members)}
+                  />
+                  <Fact label="Switched all four off" value={share(d.email.allOff, d.members)} />
+                  {d.email.switches.map((e) => (
+                    <Fact
+                      key={e.setting}
+                      label={`“${EMAIL_SWITCHES[e.setting] ?? e.setting}” off`}
+                      value={share(e.off, d.members)}
+                      sub={
+                        kept
+                          ? `${String(e.turnedOff)} switched it off and ${String(e.turnedOn)} back on ${emailPeriod}`
+                          : undefined
+                      }
+                    />
+                  ))}
+                </dl>
+                <FootNote>
+                  {kept
+                    ? `Switching on and off is recorded from ${day(kept)}, so earlier changes are not in these numbers.`
+                    : 'Switching on and off is recorded from now on; nobody has switched one since.'}{' '}
+                  Members who joined by phone with no email are counted here too: these switches
+                  also stop their texts.
+                </FootNote>
+              </Card>
+
+              <Card title="Muted chats">
+                <dl>
+                  <Fact
+                    label="Muted a group chat"
+                    value={share(d.mutes.groupMembers, d.members)}
+                    sub={`${String(d.mutes.groupMutes)} group mutes in all, ${String(d.mutes.groupMutedInPeriod)} in the last ${days} days`}
+                  />
+                  <Fact
+                    label="Muted a direct conversation"
+                    value={share(d.mutes.directMembers, d.members)}
+                  />
+                  <Fact
+                    label="Muted a room"
+                    value={share(d.mutes.roomMembers, d.members)}
+                    sub="The club’s shared rooms of posts, apart from group chats"
+                  />
+                  <Fact
+                    label="Muted the replies to a post"
+                    value={share(d.mutes.topicMembers, d.members)}
+                  />
+                </dl>
+                {d.mutes.topGroups.length > 0 ? (
+                  <>
+                    <p className="mt-3 font-semibold text-[0.8125rem] text-ink">
+                      The groups muted by most
+                    </p>
+                    <dl>
+                      {d.mutes.topGroups.map((g, i) => (
+                        <Fact
+                          key={`${g.name ?? ''}-${String(i)}`}
+                          label={g.name ?? 'A group with no name'}
+                          value={`${String(g.muted)} of ${String(g.members)} members`}
+                        />
+                      ))}
+                    </dl>
+                  </>
+                ) : null}
+              </Card>
+
+              <Card title="Notifications on phones and computers">
+                <dl>
+                  <Fact
+                    label="Get none on any phone or computer"
+                    value={share(d.push.noDevice, d.members)}
+                    sub="Turned them off, never turned them on, or only use a device that cannot get them"
+                  />
+                </dl>
+                {d.push.mutedKinds.length > 0 ? (
+                  <>
+                    <p className="mt-3 font-semibold text-[0.8125rem] text-ink">
+                      Kinds switched off in the app’s notification settings
+                    </p>
+                    <dl>
+                      {d.push.mutedKinds.map((k) => (
+                        <Fact
+                          key={k.kind}
+                          label={`“${MUTED_KINDS[k.kind] ?? k.kind.replace(/_/g, ' ')}”`}
+                          value={share(k.members, d.members)}
+                        />
+                      ))}
+                    </dl>
+                  </>
+                ) : (
+                  <FootNote>Nobody has switched off a kind of notification.</FootNote>
+                )}
+              </Card>
+            </>
+          );
+        }}
+      </Waiting>
+    </div>
+  );
+}
+
+function Tile({ value, label, sub }: { value: string; label: string; sub: string }) {
+  return (
+    <div className="rounded-[12px] border border-line bg-paper px-2 py-2">
+      <p className="font-bold text-[1.0625rem] text-ink tabular-nums leading-tight">{value}</p>
+      <p className="mt-0.5 text-[0.75rem] text-ink leading-snug">{label}</p>
+      {sub ? <p className="text-[0.6875rem] text-ink2 leading-snug">{sub}</p> : null}
+    </div>
+  );
+}
+
+function FootNote({ children }: { children: ReactNode }) {
+  return (
+    <p className="mt-2 border-line border-t pt-2 text-[0.71875rem] text-ink2 leading-[1.45]">
+      {children}
+    </p>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Releases
 // ---------------------------------------------------------------------------
 
