@@ -1,5 +1,5 @@
 import { Capacitor } from '@capacitor/core';
-import { act, renderHook } from '@testing-library/react';
+import { act, renderHook, waitFor } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
   APP_UPDATE_URL,
@@ -14,7 +14,13 @@ import {
 } from '@/lib/app-update';
 
 vi.mock('@capacitor/app', () => ({
-  App: { getInfo: () => Promise.resolve({ version: '1.7.0' }) },
+  App: { getInfo: () => Promise.resolve({ version: '1.7.0', build: '9' }) },
+}));
+
+const play = vi.hoisted(() => ({ build: undefined as string | undefined }));
+vi.mock('@capacitor/core', async (original) => ({
+  ...(await original<object>()),
+  registerPlugin: () => ({ newerBuild: () => Promise.resolve({ build: play.build }) }),
 }));
 
 describe('the iPhone app update check', () => {
@@ -120,6 +126,36 @@ describe('the iPhone app update check', () => {
       await Promise.resolve();
     });
     expect(fetchMock).toHaveBeenCalledTimes(2);
+  });
+
+  it('on Android offers the Play Store build, by number, until Not now', async () => {
+    vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
+    const fetchMock = vi.fn();
+    vi.stubGlobal('fetch', fetchMock);
+    const ready = () => Promise.resolve();
+    play.build = '10';
+    const first = renderHook(() => useNewerVersion(ready));
+    await waitFor(() => {
+      expect(first.result.current[0]).toBe('10');
+    });
+    act(() => {
+      first.result.current[1]();
+    });
+    expect(first.result.current[0]).toBeNull();
+    expect(
+      await newerVersion({
+        version: () => Promise.resolve('9'),
+        latest: () => Promise.resolve('10'),
+      }),
+    ).toBeNull();
+    expect(
+      await newerVersion({
+        version: () => Promise.resolve('9'),
+        latest: () => Promise.resolve('11'),
+      }),
+    ).toBe('11');
+    expect(fetchMock).not.toHaveBeenCalled();
+    localStorage.clear();
   });
 
   it('checks iTunes store lookup after first content and at most every 6 hours on visibility return', async () => {

@@ -1,11 +1,10 @@
 import { Capacitor } from '@capacitor/core';
 import { useEffect, useState } from 'react';
 import { POPUP_MAIN_BUTTON, POPUP_OTHER_BUTTON, UpdatePopup } from '@/components/update-popup';
-import { APP_STORE_URL, nothingNewerInStore } from '@/lib/app-update';
+import { APP_STORE_URL, nothingNewerInStore, PLAY_STORE_URL } from '@/lib/app-update';
 import { dismissOutOfStep, useOutOfStep } from '@/lib/out-of-step';
 import { isNative } from '@/lib/standalone';
 
-export const PLAY_STORE_URL = 'https://play.google.com/store/apps/details?id=com.thesciclub.app';
 export const WEBSITE_URL = 'https://www.thesciclub.com';
 
 /**

@@ -1,8 +1,8 @@
 import { Capacitor } from '@capacitor/core';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { OutOfStepNotice, PLAY_STORE_URL, WEBSITE_URL } from '@/components/out-of-step-notice';
-import { APP_STORE_URL } from '@/lib/app-update';
+import { OutOfStepNotice, WEBSITE_URL } from '@/components/out-of-step-notice';
+import { APP_STORE_URL, PLAY_STORE_URL } from '@/lib/app-update';
 import { describeError, UPDATING_FAILURE } from '@/lib/describe-error';
 import { resetOutOfStep } from '@/lib/out-of-step';
 

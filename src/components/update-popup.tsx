@@ -7,7 +7,7 @@ export const POPUP_OTHER_BUTTON = `${BUTTON} border border-line bg-paper text-ac
 
 /**
  * The one pop-up for asking somebody to update, over the whole app: when the
- * App Store has a newer version (update-nudge.tsx), and when something breaks
+ * store has a newer version (update-nudge.tsx), and when something breaks
  * because this copy is out of date (out-of-step-notice.tsx). The owner,
  * 2026-12-09: one pop-up, not two. `children` are its buttons, above Not now.
  */
