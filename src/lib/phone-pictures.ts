@@ -35,6 +35,9 @@ interface Kept {
   shown: number;
 }
 
+/** How long a picture waits on the phone's own storage before it is downloaded instead. */
+const PHONE_ANSWERS_MS = 3000;
+
 /** key -> blob URL, for this run of the app. */
 const local = new Map<string, string>();
 const pending = new Map<string, { work: Promise<string | null>; download: boolean }>();
@@ -86,6 +89,17 @@ function run<T>(
   });
 }
 
+/** What the phone's storage answers, or undefined if it has stalled (iPhones' can). */
+function inTime<T>(answer: Promise<T>): Promise<T | undefined> {
+  return new Promise((resolve) => {
+    const timer = setTimeout(resolve, PHONE_ANSWERS_MS, undefined);
+    void answer.then((value) => {
+      clearTimeout(timer);
+      resolve(value);
+    });
+  });
+}
+
 /** The kept picture's URL, if this run has drawn it already: there on the first render. */
 export function phonePictureUrl(key: string): string | undefined {
   return local.get(key);
@@ -117,10 +131,10 @@ export function keepOnPhone(
   }
   const started = generation;
   const work = (async (): Promise<string | null> => {
-    const db = await open();
+    const db = await inTime(open());
     if (!db) return null;
     const now = Date.now();
-    const kept = await run<Kept | undefined>(db, 'readonly', (s) => s.get(key));
+    const kept = await inTime(run<Kept | undefined>(db, 'readonly', (s) => s.get(key)));
     let blob = kept?.blob;
     if (blob && kept && now - kept.shown > SHOWN_EVERY_MS) {
       void run(db, 'readwrite', (s) => s.put({ blob: kept.blob, shown: now }, key));
@@ -133,7 +147,10 @@ export function keepOnPhone(
       if (response.status !== 200 || !type.startsWith('image/')) return null;
       blob = await response.blob();
       if (started !== generation) return null;
-      await run(db, 'readwrite', (s) => s.put({ blob, shown: now }, key));
+      // Not waited for: the picture is here to draw, and a slow save kept it off the screen
+      // (2026-12-19). A sign-out's clearing is queued after it, so nothing is left behind.
+      const downloaded = blob;
+      void run(db, 'readwrite', (s) => s.put({ blob: downloaded, shown: now }, key));
     }
     if (started !== generation) return null;
     const url = URL.createObjectURL(blob);
