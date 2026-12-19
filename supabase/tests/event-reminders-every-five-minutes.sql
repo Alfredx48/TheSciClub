@@ -285,8 +285,10 @@ with made as (
   returning id, title
 )
 insert into probe_events select substr(title, 10), id from made;
-insert into public.event_check_ins (event_id, member_id)
-select id, 'a0000000-1105-0003-0000-000000000002' from probe_events where name like 'f-%';
+-- Check in during each event. A check-in now also earns a late follow-up.
+insert into public.event_check_ins (event_id, member_id, checked_in_at)
+select p.id, 'a0000000-1105-0003-0000-000000000002', e.start_time
+  from probe_events p join public.events e on e.id = p.id where p.name like 'f-%';
 
 select public.push_event_reminders();
 select public.push_event_reminders();
