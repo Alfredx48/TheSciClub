@@ -107,3 +107,30 @@ it('once a day, lets go of what storage now refuses and what has not been shown 
   resetPhonePicturesForTests();
   expect(await keepOnPhone(A, 'https://storage/sign/a', false)).toBeNull();
 });
+
+// Home and Peers in the iPhone app, 2026-12-18 and 19: pictures downloaded, yet not drawn until
+// the app was opened again.
+it('draws a downloaded picture without waiting for the phone to finish saving it', async () => {
+  const request = (result: unknown) => {
+    const made: { result: unknown; onsuccess?: () => void } = { result };
+    queueMicrotask(() => made.onsuccess?.());
+    return made;
+  };
+  const transaction = (_: string, mode: string) => {
+    const tx: { oncomplete?: () => void; objectStore: () => unknown } = {
+      objectStore: () => ({ get: () => ({ result: undefined }), put: () => ({}) }),
+    };
+    // A look answers; a write never does.
+    if (mode === 'readonly') queueMicrotask(() => tx.oncomplete?.());
+    return tx;
+  };
+  vi.stubGlobal('indexedDB', { open: () => request({ transaction }) });
+
+  const drawn = await Promise.race([
+    keepOnPhone(A, 'https://storage/sign/a'),
+    new Promise((resolve) => {
+      setTimeout(resolve, 200, 'still waiting');
+    }),
+  ]);
+  expect(drawn).toMatch(/^blob:/);
+});
