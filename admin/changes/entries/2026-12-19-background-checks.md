@@ -39,3 +39,7 @@ Several checks used to run together. The busiest now take turns, and the nightly
 > Go ahead and send me the private credential request again and keep working until all three runs pass.
 
 > Use Antigravity’s Claude and GPT models as well before the usage runs out.
+
+> Now run the same check on Supabase Free and show me the results before pushing.
+
+> Go ahead with your 4 recommendations and work with Neon and Claude Yearly until all three runs pass on Supabase Free. Test straight on Free, and make sure the email checks have real work to do.

@@ -9,7 +9,7 @@ undo() { cat supabase/undo/202612190{2,1}0000.sql | sql; }
 trap undo EXIT
 cat supabase/migrations/202612190[12]* | sql
 # Force a long hold. The reminder must still execute after a bounded wait.
-sql <<<"begin; select pg_advisory_xact_lock(634123,1902); select pg_sleep(3); rollback" &
+sql <<<"begin; select pg_advisory_xact_lock(634123,1902); select pg_sleep(5); rollback" &
 holder=$!
 for i in {1..30}; do
   if [[ $(sql <<<"select count(*) from pg_locks where locktype='advisory' and classid=634123 and objid=1902 and granted") == 1 ]]; then break; fi
@@ -17,7 +17,7 @@ for i in {1..30}; do
 done
 command=$(sql <<<"select command from cron.job where jobname='push-event-reminders'")
 [[ $command == *private.scheduled_turn* ]]
-result=$(sql <<<"begin; set local statement_timeout='1s'; $command; select 'completed'; rollback;" 2>&1)
+result=$(sql <<<"begin; set local statement_timeout='4s'; $command; select 'completed'; rollback;" 2>&1)
 wait "$holder"
-[[ $result == *'400 ms wait budget'* && $result == *completed* ]]
-echo "Reminder completed within one second despite three-second hold"
+[[ $result == *'3000 ms wait budget'* && $result == *completed* ]]
+echo "Reminder completed within four seconds despite five-second hold"

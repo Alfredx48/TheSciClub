@@ -19,7 +19,7 @@ begin
         ('notification-emails','public.notification_emails_send','1-59/15','1-59/15','*','*'),
         ('watch-the-app','private.watch_the_app','4-59/15','4-59/15','*','*'),
         ('notification-emails','public.notification_emails_send','1-59/5','1-59/5','*','*'),
-        ('snapshot-query-stats','private.snapshot_query_stats','3-59/15','11-59/15','*','*'),
+        ('snapshot-query-stats','private.snapshot_query_stats','3-59/15','12-59/15','*','*'),
         ('push-important-reminders','public.push_important_reminders','*/15','*/15','*','0-3,16-23'),
         ('waiting-emails','public.waiting_emails_send','20','20','*','0-2,16-23'),
         ('event-notices-auto','private.event_notices_auto','3-59/5','3-59/5','*','*'),
@@ -28,7 +28,7 @@ begin
         ('link-preview-retry','public.link_preview_retry','1-59/5','1-59/5','*','*'),
         ('push-daily','public.push_daily','0','0','16','16'),
         ('profile-reminders','public.profile_reminders_notify','10','10','16','16'),
-        ('refresh-wheelies','private.refresh_wheelies','5','5','8','8')
+        ('refresh-wheelies','private.refresh_wheelies','5','4','8','8')
       ) v(label, fn, before_phase, after_phase, old_hour, new_hour)
       join cron.job c on c.jobname = v.label and split_part(c.schedule, ' ', 1) = v.after_phase
   loop
