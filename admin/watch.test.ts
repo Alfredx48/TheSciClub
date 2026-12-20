@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bundled } from './watch';
+import { bundled, newestFirst } from './watch';
 
 // Admin › Sent: one notification's pushes, logged in one statement, are one row.
 describe('bundled', () => {
@@ -25,6 +25,26 @@ describe('bundled', () => {
       ['c'],
       ['d'],
       ['e'],
+    ]);
+  });
+});
+
+describe('newestFirst', () => {
+  it('puts 1.10 above 1.9 and a later build above an earlier one, an unknown version last', () => {
+    const store = ['1.9 (55)', null, '1.10 (60)', '1.10 (58)', '1.2 (12)'];
+    expect([...store].sort((a, b) => newestFirst('ios', a, b))).toEqual([
+      '1.10 (60)',
+      '1.10 (58)',
+      '1.9 (55)',
+      '1.2 (12)',
+      null,
+    ]);
+    const web = ['2026-12-01T03:10', '2026-12-19T03:12', null, '2026-11-30T23:59'];
+    expect([...web].sort((a, b) => newestFirst('home_screen', a, b))).toEqual([
+      '2026-12-19T03:12',
+      '2026-12-01T03:10',
+      '2026-11-30T23:59',
+      null,
     ]);
   });
 });

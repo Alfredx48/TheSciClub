@@ -26,7 +26,14 @@ import { LoadTests } from './load-tests';
 import { OnboardingFlowSection } from './onboarding-flow';
 import { ShareBoardSection } from './share-board';
 import { getSupabase } from './supabase';
-import { Crashes, Health, NotificationSettingsSection, Releases, Sent } from './watch';
+import {
+  AppVersionsSection,
+  Crashes,
+  Health,
+  NotificationSettingsSection,
+  Releases,
+  Sent,
+} from './watch';
 
 /**
  * admin.thesciclub.com (the owner, 2026-11-22): the club's stats, speed and server logs on their
@@ -420,6 +427,7 @@ type View =
   | 'bugs'
   | 'sent'
   | 'notifications'
+  | 'app-versions'
   | 'releases'
   | 'changes'
   | 'load'
@@ -436,6 +444,7 @@ const VIEWS: readonly View[] = [
   'bugs',
   'sent',
   'notifications',
+  'app-versions',
   'releases',
   'changes',
   'load',
@@ -457,7 +466,7 @@ const VIEWS: readonly View[] = [
  */
 type Area = 'stats' | 'health' | 'members' | 'building';
 const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
-  { value: 'stats', label: 'Stats', views: ['app-speed', 'stats'] },
+  { value: 'stats', label: 'Stats', views: ['app-speed', 'stats', 'app-versions'] },
   { value: 'health', label: 'Health', views: ['health', 'crashes', 'load', 'keys'] },
   {
     value: 'members',
@@ -475,6 +484,8 @@ const PARTS: readonly { value: View; label: string }[] = [
   { value: 'app-speed', label: 'App speed' },
   // How the club is used: each of its parts is a tab here (STATS_TABS), in place of this one.
   { value: 'stats', label: 'Stats' },
+  // Which version of the app members are on, by kind (the owner, 2026-12-19).
+  { value: 'app-versions', label: 'App versions' },
   { value: 'health', label: 'Overview' },
   { value: 'crashes', label: 'Crashes & errors' },
   // Each night's load test, for a reader who is not an engineer (the owner, 2026-12-03).
@@ -667,6 +678,8 @@ function Views({ name }: { name: string | null }) {
           <Sent />
         ) : view === 'notifications' ? (
           <NotificationSettingsSection />
+        ) : view === 'app-versions' ? (
+          <AppVersionsSection />
         ) : view === 'releases' ? (
           <Releases />
         ) : view === 'load' ? (

@@ -1710,6 +1710,213 @@ function FootNote({ children }: { children: ReactNode }) {
 }
 
 // ---------------------------------------------------------------------------
+// App versions (Stats)
+// ---------------------------------------------------------------------------
+
+type VersionKind = 'ios' | 'android' | 'home_screen' | 'browser';
+
+interface VersionCount {
+  version: string | null;
+  members: number;
+  firstSeen: string | null;
+  lastSeen: string | null;
+}
+
+interface AppVersions {
+  members: number;
+  recordedSince: string | null;
+  kinds: Partial<Record<VersionKind, VersionCount[]>>;
+  newest: Partial<Record<VersionKind, string>>;
+}
+
+const VERSION_KINDS: readonly { kind: VersionKind; title: string }[] = [
+  { kind: 'ios', title: 'iPhone and iPad app (App Store)' },
+  { kind: 'android', title: 'Android app (Google Play)' },
+  { kind: 'home_screen', title: 'Web app added to the Home Screen' },
+  { kind: 'browser', title: 'In a browser' },
+];
+
+/** How many web releases a card lists before folding the rest into one line. */
+const RELEASES_SHOWN = 5;
+
+const isStore = (kind: VersionKind) => kind === 'ios' || kind === 'android';
+
+/** "1.10 (60)" → [1, 10, 60]: the build in brackets counts last, as the stores do. */
+function versionParts(version: string): number[] {
+  const build = /\((\d+)\)/.exec(version)?.[1];
+  const dotted = version
+    .replace(/\(.*\)/, '')
+    .trim()
+    .split('.')
+    .map((part) => Number.parseInt(part, 10))
+    .map((n) => (Number.isNaN(n) ? 0 : n));
+  return build === undefined ? dotted : [...dotted, Number(build)];
+}
+
+/**
+ * Newest first, an unknown version last. A store app's "1.10 (60)" is newer than "1.9 (55)",
+ * which a plain string sort gets wrong; a web release is its build minute, which sorts as text.
+ */
+export function newestFirst(kind: VersionKind, a: string | null, b: string | null): number {
+  if (a === b) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  if (!isStore(kind)) return a < b ? 1 : -1;
+  const x = versionParts(a);
+  const y = versionParts(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) {
+    const diff = (y[i] ?? 0) - (x[i] ?? 0);
+    if (diff !== 0) return diff;
+  }
+  return a < b ? 1 : -1;
+}
+
+/** A web release's build minute (UTC), in Pacific time: its day, "December 18", and "7:12 PM". */
+function releaseWhen(built: string): { day: string; time: string } {
+  const at = new Date(`${built}Z`);
+  if (Number.isNaN(at.getTime())) return { day: built, time: '' };
+  const zone = { timeZone: 'America/Los_Angeles' } as const;
+  return {
+    day: at.toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...zone }),
+    time: at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', ...zone }),
+  };
+}
+
+function versionLabel(kind: VersionKind, version: string | null): string {
+  if (version === null) return 'Version not known';
+  return isStore(kind) ? `Version ${version}` : `${releaseWhen(version).day} release`;
+}
+
+/**
+ * Under a store version, when it first showed up. A release is named by its day, so its build
+ * time is only said when another release listed shares that day.
+ */
+function versionSub(kind: VersionKind, v: VersionCount, sameDay: boolean): string | undefined {
+  if (v.version === null) {
+    return isStore(kind)
+      ? 'An older app that does not say its version'
+      : 'An older copy that does not say its release';
+  }
+  if (!isStore(kind))
+    return sameDay ? `Built at ${releaseWhen(v.version).time} Pacific` : undefined;
+  return v.firstSeen ? `First seen ${day(v.firstSeen)}` : undefined;
+}
+
+export function AppVersionsSection() {
+  const [days, setDays] = useState('30');
+  const read = useRead(
+    () => call<AppVersions>('admin_app_versions', { p_days: Number(days) }),
+    days,
+  );
+  return (
+    <div>
+      <Heading>App versions</Heading>
+      <Note>
+        Which version each member had the last time they opened the club in the period. The store
+        apps change version when the member updates them; the web app and browsers take a new
+        release the next time they open.
+      </Note>
+      <SegmentPills segments={LONG_PERIODS} value={days} onChange={setDays} className="pt-2" />
+      <Waiting read={read}>
+        {(d) => (
+          <>
+            <p className="mt-3 text-[0.8125rem] text-ink2 leading-[1.45]">
+              {`${String(d.members)} members active in the last ${days} days. Somebody who uses two kinds, a phone and a computer say, counts in each.`}
+            </p>
+            {VERSION_KINDS.map((k) => {
+              const list = [...(d.kinds[k.kind] ?? [])].sort((a, b) =>
+                newestFirst(k.kind, a.version, b.version),
+              );
+              const total = list.reduce((sum, v) => sum + v.members, 0);
+              const newest = d.newest[k.kind] ?? null;
+              const onNewest = list.find((v) => v.version === newest)?.members ?? 0;
+              const listed = isStore(k.kind) ? list : list.slice(0, RELEASES_SHOWN);
+              const rest = list.slice(listed.length);
+              const restMembers = rest.reduce((sum, v) => sum + v.members, 0);
+              const releaseDays = listed.map((v) =>
+                v.version ? releaseWhen(v.version).day : null,
+              );
+              return (
+                <section key={k.kind} className={`mt-3 ${CARD}`}>
+                  <h3 className="font-semibold text-[0.875rem] text-ink">{k.title}</h3>
+                  <p className="mb-1 text-[0.75rem] text-ink2">
+                    {total
+                      ? `${String(total)} members, ${share(onNewest, total)} on the newest ${isStore(k.kind) ? 'version' : 'release'}`
+                      : `Nobody used it in the last ${days} days`}
+                  </p>
+                  {total ? (
+                    <dl>
+                      {listed.map((v, i) => (
+                        <VersionRow
+                          key={v.version ?? 'unknown'}
+                          label={versionLabel(k.kind, v.version)}
+                          newest={v.version !== null && v.version === newest}
+                          muted={v.version === null}
+                          value={share(v.members, total)}
+                          sub={versionSub(
+                            k.kind,
+                            v,
+                            releaseDays[i] !== null &&
+                              releaseDays.filter((other) => other === releaseDays[i]).length > 1,
+                          )}
+                        />
+                      ))}
+                    </dl>
+                  ) : null}
+                  {rest.length ? (
+                    <p className="border-line border-t pt-1.5 pb-0.5 text-[0.75rem] text-ink2">
+                      {`And ${share(restMembers, total)} on ${String(rest.length)} older releases`}
+                    </p>
+                  ) : null}
+                </section>
+              );
+            })}
+            {d.recordedSince ? (
+              <p className="mt-3 text-[0.71875rem] text-ink2 leading-[1.45]">
+                {`Versions have been noted since ${day(d.recordedSince)}, so no “first seen” is earlier.`}
+              </p>
+            ) : null}
+          </>
+        )}
+      </Waiting>
+    </div>
+  );
+}
+
+function VersionRow({
+  label,
+  newest,
+  muted,
+  value,
+  sub,
+}: {
+  label: string;
+  newest: boolean;
+  muted: boolean;
+  value: string;
+  sub?: string | undefined;
+}) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 border-line border-t py-1.5 first:border-t-0">
+      <dt className={`text-[0.8125rem] ${muted ? 'text-ink2' : 'text-ink'}`}>
+        {label}
+        {newest ? (
+          <span className="ml-1.5 rounded-full bg-canvas px-1.5 py-px font-semibold text-[0.6875rem] text-ink2">
+            newest
+          </span>
+        ) : null}
+        {sub ? <span className="block text-[0.71875rem] text-ink2">{sub}</span> : null}
+      </dt>
+      <dd
+        className={`shrink-0 text-[0.875rem] tabular-nums ${muted ? 'font-semibold text-ink2' : 'font-bold text-ink'}`}
+      >
+        {value}
+      </dd>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Releases
 // ---------------------------------------------------------------------------
 
