@@ -4,12 +4,12 @@
 create or replace function private.scheduled_turn()
 returns void language plpgsql volatile
 set search_path = ''
-set lock_timeout = '400ms'
+set lock_timeout = '3000ms'
 as $$
 begin
   perform pg_catalog.pg_advisory_xact_lock(634123, 1902);
 exception when lock_not_available then
-  raise warning 'Scheduled work exceeded the 400 ms wait budget, proceeding independently';
+  raise warning 'Scheduled work exceeded the 3000 ms wait budget, proceeding independently';
 end
 $$;
 revoke all on function private.scheduled_turn() from public, anon, authenticated, service_role;
@@ -67,7 +67,7 @@ revoke all on function private.event_and_seasonal_reminders() from public, anon,
 -- Apply after 20261219010000. No worker deploy. Undo: supabase/undo/20261219020000.sql
 -- Keep manually paused jobs paused, and leave absent or custom jobs alone.
 -- The UTC hours cover both Pacific offsets. SQL still decides local quiet hours.
--- Keep member delivery slots fixed. Move only query snapshots away from notices.
+-- Keep member delivery slots fixed. Move snapshots away from email and Wheelies away from events.
 -- Queue ordinary contention, then prefer delivery if the wait budget expires.
 -- History and nightly counting claim the same row before doing Wheelie work.
 do $$
@@ -96,7 +96,7 @@ begin
         ('notification-emails','public.notification_emails_send','1-59/15','1-59/15','*','*'),
         ('watch-the-app','private.watch_the_app','4-59/15','4-59/15','*','*'),
         ('notification-emails','public.notification_emails_send','1-59/5','1-59/5','*','*'),
-        ('snapshot-query-stats','private.snapshot_query_stats','3-59/15','11-59/15','*','*'),
+        ('snapshot-query-stats','private.snapshot_query_stats','3-59/15','12-59/15','*','*'),
         ('push-important-reminders','public.push_important_reminders','*/15','*/15','*','0-3,16-23'),
         ('waiting-emails','public.waiting_emails_send','20','20','*','0-2,16-23'),
         ('event-notices-auto','private.event_notices_auto','3-59/5','3-59/5','*','*'),
@@ -105,7 +105,7 @@ begin
         ('link-preview-retry','public.link_preview_retry','1-59/5','1-59/5','*','*'),
         ('push-daily','public.push_daily','0','0','16','16'),
         ('profile-reminders','public.profile_reminders_notify','10','10','16','16'),
-        ('refresh-wheelies','private.refresh_wheelies','5','5','8','8')
+        ('refresh-wheelies','private.refresh_wheelies','5','4','8','8')
       ) v(label, fn, before_phase, after_phase, old_hour, new_hour)
       join cron.job c on c.jobname = v.label and split_part(c.schedule, ' ', 1) = v.before_phase
   loop

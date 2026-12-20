@@ -2,12 +2,12 @@
 
 ## What changed
 
-Two SQL migrations against 8a1d0305. No Edge deployment, new service or new table.
+SQL migrations against 8a1d0305. No Edge deployment, new service or new table.
 
 * 20261219010000 resolves each combination of state and coordinates once per channel. It checks confirmed email addresses in bulk and uses the same consent, opt-out, mute, membership, quiet-hour and repetition rules. Keep the email eligibility predicate in sync with confirmed_email and email_unproven. An already emailed item alone cannot start a delivery.
-* 20261219020000 keeps the original email poll and moves the query snapshot eight minutes later. Existing five- and fifteen-minute cadences stay intact. One transition interval can be longer, so avoid a change during an incident. The link retry slot, five-minute event reminders and monitoring cadence stay put.
-* Nineteen jobs share one advisory lock. After 400 ms of contention a waiter logs a warning and proceeds independently to avoid losing a delivery. That protects delivery at the cost of possible overlap during a stall. Treat a timeout as a failed performance test. This guard does not cover asynchronous HTTP work, manual calls, autovacuum or every maintenance job.
-* The nightly Wheelie refresh claims the same five-minute marker as History. The hourly winner check still retries on failure and still judges eligibility when it runs. Do not postpone this until the following day.
+* 20261219020000 keeps the original email poll and moves the query snapshot nine minutes later. Existing five- and fifteen-minute cadences stay intact. One transition interval can be longer, so avoid a change during an incident. The link retry slot, five-minute event reminders and monitoring cadence stay put.
+* Nineteen jobs share one advisory lock. After three seconds of contention a waiter logs a warning and proceeds independently to avoid losing a delivery. That protects delivery at the cost of possible overlap during a stall. Treat a timeout as a failed performance test. This guard does not cover asynchronous HTTP work, manual calls, autovacuum or every maintenance job.
+* The points calculation checks just the relevant profile fields instead of converting each entire row to JSON. The nightly Wheelie refresh moves to 08:04 UTC, one minute ahead of event reminders, and claims the same five-minute marker as History. The hourly winner check still retries on failure and still judges eligibility when it runs. Do not postpone this until the following day.
 * Only the hours common to both Pacific offsets have standalone reminder and waiting-email checks. The existing event poll covers four reminder slots and one waiting-email slot daily at the seasonal boundary. This reduces 120 standalone starts to 59, with five additional useful calls inside the event poll. It eliminates 56 quiet-hour calls. A necessary poll can discover an empty queue.
 * Keep the five-minute event job active. Pausing it also pauses seasonal slots. The dispatcher respects the individual jobs' paused flags. A start delayed a full five minutes may miss the original slot. A caught failure in either seasonal block raises a warning so monitor logs as well as cron status. Cancellation of the transaction can affect both checks.
 
@@ -37,7 +37,7 @@ From the repository root, make the two migration and undo files available under 
 
 ## Before rollout
 
-Inspect cron.job schedules, commands and paused flags. Apply both migrations in order in one transaction on a test database and compare the inventory again. Custom commands remain unchanged. Check for long lock waits, missed reminders, double deliveries and accurate dashboards. Compare equal traffic and the same scheduled work across a full cycle with real cron and the API layer. Record completed work, database and member P95, active swap, disk I/O, lock waits and failures. Separate clock time waiting for the guard from time doing work. Restore 20261219020000 then 20261219010000 if needed. The latter restores main's functions. Save alternate branch definitions first if they differ.
+Inspect cron.job schedules, commands and paused flags. Apply the migrations in order in one transaction on a test database and compare the inventory again. Custom commands remain unchanged. Check for long lock waits, missed reminders, double deliveries and accurate dashboards. Compare equal traffic and the same scheduled work across a full cycle with real cron and the API layer. Record completed work, database and member P95, active swap, disk I/O, lock waits and failures. Separate clock time waiting for the guard from time doing work. Undo in reverse order, ending with 20261219020000 then 20261219010000 if needed. The latter restores main's functions. Save alternate branch definitions first if they differ.
 
 ## Independent validation and concurrent starts
 
@@ -49,7 +49,7 @@ These checks exclude browser, network, actual pushes, external functions and the
 
 ## Revised acceptance test
 
-Use two fresh copies of the isolated lab with identical synthetic data. Apply both migrations only to B. Run setup.sql and offline-http.sql as the lab owner and virtual.sql as postgres on both copies. The HTTP stub records intent only. The clock override covers the two quiet-hour gates, dispatch and notification selection. Other jobs use fixture or actual time. Check calendar.sql on B and quiet_hours.py for the Pacific windows. Run dispatch-test.sql on both to confirm working-path requests. Run verify.sql on a baseline copy with the repository SQL includes available. Run collision.sh on a separate baseline scratch clone.
+Use two fresh copies of the isolated lab with identical synthetic data. Apply the migrations only to B. Run setup.sql and offline-http.sql as the lab owner and virtual.sql as postgres on both copies. The HTTP stub records intent only. The clock override covers the two quiet-hour gates, dispatch and notification selection. Other jobs use fixture or actual time. Check calendar.sql on B and quiet_hours.py for the Pacific windows. Run dispatch-test.sql on both to confirm working-path requests. Run verify.sql on a baseline copy with the repository SQL includes available. Run collision.sh on a separate baseline scratch clone.
 
 Run accept.py with a new private evidence directory and the order before after, reversing the order for alternate comparisons. It drives two clients at ten transactions per second with a fixed seed. Each build has three pairs of three-minute windows with one collision start per scheduled minute. The audit compares window P95. It does not isolate requests directly coincident with the body of a job. Keep all attempts and report the variability of quiet windows. Mark an interruption, error, changed fingerprint or excessive noise as breaking the streak. Use three consecutive passes confirmed by the independent reviewer.
 
@@ -68,3 +68,9 @@ The original 200 ms wait expired on the third comparison when two jobs together 
 | 12 | 76.8 → 20.6 | 30.7 → 30.7 ms | 0 | 0 |
 
 Adding four seasonal reminder calls, one seasonal waiting-email call and a seventh of the weekly job at measured medians adds less than 0.04 s/day to the candidate estimate. Only eight candidate reads per comparison intersected SQL job bodies. Twenty jobs never changed rows or requested HTTP on this fixture. These comparisons establish window-level latency and scheduled SQL costs for the fixture only. Hosted throughput, actual delivery and the cost of every busy path remain unverified.
+
+## Hosted checks
+
+The 400 ms version failed the hosted collision test. The revised guard waits up to three seconds. This can delay a queued job by that much and still allows overlap during longer stalls. The candidate checks prior profile reminders in one grouped scan. Email dispatch skips the bell writer because only existing notifications can be due for email.
+
+For a hosted comparison, use a dedicated synthetic test project and a current disk budget. The local setup and virtual clock scripts must never run on a hosted project. Use isolated rollback transactions, compare due items with multiplicity and require a new notification_email request in the same transaction for every measured email job. Verify the original functions, permissions and schedules after rollback. Check native job history for interference and record any timeouts. A passing desktop run cannot establish hosted capacity.

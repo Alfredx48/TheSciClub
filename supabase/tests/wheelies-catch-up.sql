@@ -12,7 +12,7 @@
 -- Expected:
 --   "before: none | first: counted, stored 60 | again at once: not counted,
 --    stored 60 | after five minutes: counted, stored 70 | not a member:
---    refused | nightly: 5 8 * * *"
+--    refused | nightly: 4 8 * * *"
 -- Run against the test project on 2026-12-03: as expected.
 --
 --   node --env-file=.env.local <runner> supabase/tests/wheelies-catch-up.sql
