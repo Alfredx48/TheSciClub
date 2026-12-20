@@ -239,6 +239,63 @@ begin
        and n.kind in ('direct','group','mention','important','event_changed',
                       'reply','reply_participant','group_add')
   ) then return; end if;
+  -- One qualifying item is enough to wake delivery. Bound the sample before
+  -- checking members. A miss falls through to the full email and text checks.
+  -- The worker always selects recipients using the full rules.
+  if exists (
+    with candidate as materialized (
+      select n.member_id, n.thread_id, n.kind, e.through
+        from public.notifications n
+        left join private.notification_emailed e on e.notification_id = n.id
+       where n.read_at is null and n.created_at > now() - interval '3 days'
+         and n.kind in ('direct','group','reply','reply_participant','group_add','mention')
+         and (e.through is null or n.created_at > e.through)
+       limit 16
+    ), recipients as materialized (
+      select distinct m.id, m.email_roundup, m.zip, m.city, m.state,
+             n.kind in ('direct','group') as chat
+        from candidate n join public.members m on m.id=n.member_id
+       where m.status='active'
+         and not exists (select from public.chat_thread_mutes x
+                          where x.thread_id=n.thread_id and x.member_id=m.id)
+         and not exists (select from public.push_subscriptions s where s.member_id=m.id)
+         and exists (select from auth.users u where u.id=m.id
+                      and u.email is not null and u.email_confirmed_at is not null)
+         and not exists (select from private.unproven_emails u where u.account=m.id)
+         and case when n.kind in ('direct','group') then m.email_messages and exists (
+           select from public.chat_thread_members tm
+             join public.chat_messages cm on cm.thread_id=tm.thread_id
+            where tm.thread_id=n.thread_id and tm.member_id=m.id
+              and cm.created_at > greatest(tm.last_read_at, tm.joined_at,
+                                           coalesce(n.through, '-infinity'))
+              and cm.created_at <= now() - interval '10 minutes'
+              and cm.author_id is distinct from m.id and cm.removed_at is null
+         ) else m.email_roundup end
+    ), checked as materialized (
+      select m.id, m.chat, m.email_roundup,
+             coalesce(private.state_timezone(m.state, coalesce(z.latitude, city.latitude),
+                                              coalesce(z.longitude, city.longitude)),
+                      'America/Los_Angeles') as tz
+        from recipients m
+        left join public.zip_places z on z.zip=m.zip and z.state is not distinct from m.state
+        left join public.city_places city on city.city_key=lower(btrim(m.city)) and city.state=m.state
+    )
+    select from checked c
+     where (now() at time zone c.tz)::time >= '08:00'
+       and (now() at time zone c.tz)::time < '21:00'
+       -- For these kinds a roundup, when due, always contains the sampled
+       -- item. Otherwise an eligible chat can trigger an instant email.
+       and ((c.email_roundup and (now() at time zone c.tz)::time < '12:00'
+             and not exists (select from private.notification_emails_sent s
+                              where s.member_id=c.id and s.which='roundup'
+                                and (s.sent_at at time zone c.tz)::date=(now() at time zone c.tz)::date))
+            or (c.chat and (select count(*) from private.notification_emails_sent s
+                             where s.member_id=c.id and s.which='instant'
+                               and (s.sent_at at time zone c.tz)::date=(now() at time zone c.tz)::date) < 2))
+  ) then
+    perform public.push_notify_send('notification_email', jsonb_build_object('at', now()));
+    return;
+  end if;
   if exists (
     select 1 from private.notification_emails_due() d
       join public.notifications n on n.id = any(d.ids)

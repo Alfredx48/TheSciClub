@@ -39,9 +39,9 @@ begin
   -- Keep the normal error path for the ordinary five-minute check.
   if extra is null or not exists (
     select from cron.job j where j.jobname = extra and j.active
-      and (j.schedule, j.command) in (
-        ('*/15 0-3,16-23 * * *', 'select public.push_important_reminders() from private.scheduled_turn()'),
-        ('20 0-2,16-23 * * *', 'select public.waiting_emails_send() from private.scheduled_turn()')
+      and (j.jobname, j.schedule, j.command) in (
+        ('push-important-reminders','*/15 0-3,16-23 * * *', 'select public.push_important_reminders() from private.scheduled_turn()'),
+        ('waiting-emails','20 0-2,16-23 * * *', 'select public.waiting_emails_send() from private.scheduled_turn()')
       )
   ) then
     perform public.push_event_reminders();
