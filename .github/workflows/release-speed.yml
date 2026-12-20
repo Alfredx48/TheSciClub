@@ -10,6 +10,13 @@
 #
 # A flagged screen fails the run, so GitHub emails about it; the table is in
 # the run's summary either way.
+#
+# Then the save job sends the night's numbers to the LIVE database, where
+# Admin › Releases draws them (2026-12-20; scripts/release-speed-save.mjs). It
+# runs in environment site-live, for that project's VITE_SUPABASE_URL and
+# VITE_SUPABASE_ANON_KEY variables and its RELEASE_SPEED_RESULT_TOKEN secret,
+# the same value as live's vault secret release_speed_result_token. Without
+# the secret it says so and saves nothing.
 
 name: Release speed
 
@@ -80,3 +87,54 @@ jobs:
             release-speed/report.*
             release-speed/requests.md
           if-no-files-found: ignore
+
+  save:
+    needs: speed
+    # A flagged screen fails the speed job, and those nights are kept too.
+    if: always() && github.repository == 'Alfredx48/TheSciClub' && needs.speed.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: site-live
+    env:
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      RELEASE_SPEED_RESULT_TOKEN: ${{ secrets.RELEASE_SPEED_RESULT_TOKEN }}
+
+    steps:
+      - id: config
+        name: Check configuration
+        run: |
+          if [ -z "$RELEASE_SPEED_RESULT_TOKEN" ]; then
+            echo "::notice::Set the RELEASE_SPEED_RESULT_TOKEN secret of site-live to keep release speed in Admin."
+            exit 0
+          fi
+          echo "configured=true" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v5
+        if: steps.config.outputs.configured == 'true'
+        with:
+          persist-credentials: false
+          sparse-checkout: scripts/release-speed-save.mjs
+          sparse-checkout-cone-mode: false
+
+      - uses: actions/download-artifact@v4
+        if: steps.config.outputs.configured == 'true'
+        id: report
+        continue-on-error: true
+        with:
+          name: release-speed
+          path: release-speed
+
+      - uses: actions/setup-node@v5
+        if: steps.config.outputs.configured == 'true' && steps.report.outcome == 'success'
+        with:
+          node-version: 24
+
+      - name: Save
+        if: steps.config.outputs.configured == 'true' && steps.report.outcome == 'success'
+        run: |
+          if [ ! -f release-speed/report.json ]; then
+            echo "::notice::The speed job wrote no report.json: nothing to save."
+            exit 0
+          fi
+          node scripts/release-speed-save.mjs release-speed/report.json

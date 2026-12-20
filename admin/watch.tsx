@@ -3,6 +3,7 @@ import { SegmentPills } from '@/components/segment-pills';
 import { andList, plainCrash, plainScreen } from './crash-words';
 import { AppLink } from './invite-log';
 import { type PlatformSpeedRow, ReleasePlatformSpeed } from './release-platform-speed';
+import { ReleaseRequests, type ReleaseSpeedRow } from './release-requests';
 import { getSupabase } from './supabase';
 
 /**
@@ -1988,13 +1989,19 @@ export function Releases() {
     () => call<PlatformSpeedRow[]>('admin_page_speed_by_platform', { days: 30 }),
     'platform-speed',
   );
+  // The nightly release speed check's counts (admin/release-requests.tsx).
+  const nightly = useRead(
+    () => call<ReleaseSpeedRow[]>('admin_release_speed', { days: 90 }),
+    'release-requests',
+  );
 
   return (
     <div>
       <Heading>Releases</Heading>
       <Note>
-        Each time the app went out, what was in it, and how fast phones found it (typical times,
-        from page speed). A release that is slower than the one before is the first place to look.
+        Each time the app went out, what was in it, how fast phones found it (typical times, from
+        page speed) and how many requests its screens make to the database (the nightly check). A
+        release that is slower than the one before is the first place to look.
       </Note>
       {platformSpeed && !platformSpeed.ok && platformSpeed.code === 'PGRST202' ? (
         <div className="mt-3 rounded-[14px] border border-line bg-paper p-3">
@@ -2006,6 +2013,9 @@ export function Releases() {
         </div>
       ) : (
         <Waiting read={platformSpeed}>{(rows) => <ReleasePlatformSpeed rows={rows} />}</Waiting>
+      )}
+      {nightly && !nightly.ok && nightly.code === 'PGRST202' ? null : (
+        <Waiting read={nightly}>{(rows) => <ReleaseRequests rows={rows} />}</Waiting>
       )}
       <Waiting read={list}>
         {(releases) => (

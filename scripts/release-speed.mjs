@@ -26,7 +26,8 @@
  * network). Processor time, requests to the database and script downloaded
  * change only when the code does, so those are compared with the baseline.
  *
- * Writes release-speed/report.md and report.json; exits 1 if a build is
+ * Writes release-speed/report.md and report.json (which the workflow's save job
+ * sends to the live database for Admin › Releases); exits 1 if a build is
  * clearly worse than the baseline on any screen, so the night's run shows red
  * and GitHub says so by email.
  */
@@ -474,12 +475,28 @@ for (const measure of MEASURES) {
     lines.push(`| ${key} | ${cells.join(' | ')} |`);
   }
 }
+/** release-2026-12-19T0412 → 2026-12-19T04:12 (site.yml's tag); anything else → null. */
+function releaseMinute(ref) {
+  const m = /^release-(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})$/.exec(ref);
+  return m ? `${m[1]}T${m[2]}:${m[3]}` : null;
+}
 const json = {
   at: new Date().toISOString(),
   rounds: ROUNDS,
-  builds: builds.map((b) => ({
+  builds: builds.map((b, i) => ({
     ref: b.ref,
-    commit: git('rev-parse', '--short', b.ref),
+    commit: git('rev-parse', '--short=8', b.ref),
+    // The release's build minute, as Admin › Releases names it; null for tests.
+    release: releaseMinute(b.ref),
+    baseline: i === 0,
+    // The middle of the rounds, screen by screen: what the save job keeps in the
+    // database for Admin › Releases (scripts/release-speed-save.mjs).
+    middles: Object.fromEntries(
+      Object.keys(b.samples).map((k) => [
+        k,
+        Object.fromEntries(MEASURES.map((m) => [m.key, middle(b, k, m.key)])),
+      ]),
+    ),
     // The request lists are in requests.md.
     samples: Object.fromEntries(
       Object.entries(b.samples).map(([k, v]) => [k, v.map(({ urls, ...rest }) => rest)]),
