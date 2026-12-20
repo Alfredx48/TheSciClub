@@ -1784,22 +1784,46 @@ function releaseWhen(built: string): { day: string; time: string } {
 
 function versionLabel(kind: VersionKind, version: string | null): string {
   if (version === null) return 'Version not known';
-  return isStore(kind) ? `Version ${version}` : `${releaseWhen(version).day} release`;
+  if (!isStore(kind)) return `${releaseWhen(version).day} release`;
+  // "1.6 (71)" is version 1.6, build 71: said in words, so the build is not read as a count.
+  const parts = /^(.*?)\s*\((\d+)\)$/.exec(version);
+  return parts ? `Version ${parts[1] ?? ''}, build ${parts[2] ?? ''}` : `Version ${version}`;
+}
+
+/** App versions' periods: a day as well (the owner, 2026-12-20: "add a 1 day option"). */
+const VERSION_PERIODS = [['1', '1 day'], ...LONG_PERIODS] as const;
+
+const lastPeriod = (days: string) => (days === '1' ? 'the last 24 hours' : `the last ${days} days`);
+
+/** A Pacific day in words, "today" and "yesterday" said so. */
+export function seenDay(iso: string, now: Date = new Date()): string {
+  const pacific = (at: Date) => at.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const at = new Date(iso);
+  if (pacific(at) === pacific(now)) return 'today';
+  if (pacific(at) === pacific(new Date(now.getTime() - 86_400_000))) return 'yesterday';
+  return day(iso);
 }
 
 /**
- * Under a store version, when it first showed up. A release is named by its day, so its build
- * time is only said when another release listed shares that day.
+ * Under a version: when it was first and last seen on any member's device (the owner,
+ * 2026-12-20: "note down the last date a particular version was seen"). A release is named by
+ * its day, so its build time is only said when another release listed shares that day.
  */
 function versionSub(kind: VersionKind, v: VersionCount, sameDay: boolean): string | undefined {
   if (v.version === null) {
-    return isStore(kind)
+    const why = isStore(kind)
       ? 'An older app that does not say its version'
       : 'An older copy that does not say its release';
+    return v.lastSeen ? `${why}\nLast seen ${seenDay(v.lastSeen)}` : why;
   }
-  if (!isStore(kind))
-    return sameDay ? `Built at ${releaseWhen(v.version).time} Pacific` : undefined;
-  return v.firstSeen ? `First seen ${day(v.firstSeen)}` : undefined;
+  const seen = [
+    isStore(kind) && v.firstSeen ? `First seen ${day(v.firstSeen)}` : null,
+    v.lastSeen ? `last seen ${seenDay(v.lastSeen)}` : null,
+  ].filter((part): part is string => part !== null);
+  const built =
+    !isStore(kind) && sameDay ? `Built at ${releaseWhen(v.version).time} Pacific` : null;
+  const words = [built, ...seen].filter((part): part is string => part !== null).join(', ');
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : undefined;
 }
 
 export function AppVersionsSection() {
@@ -1814,14 +1838,15 @@ export function AppVersionsSection() {
       <Note>
         Which version each member had the last time they opened the club in the period. The store
         apps change version when the member updates them; the web app and browsers take a new
-        release the next time they open.
+        release the next time they open. Under each version is the last time any member’s device was
+        seen on it, whatever the period.
       </Note>
-      <SegmentPills segments={LONG_PERIODS} value={days} onChange={setDays} className="pt-2" />
+      <SegmentPills segments={VERSION_PERIODS} value={days} onChange={setDays} className="pt-2" />
       <Waiting read={read}>
         {(d) => (
           <>
             <p className="mt-3 text-[0.8125rem] text-ink2 leading-[1.45]">
-              {`${String(d.members)} members active in the last ${days} days. Somebody who uses two kinds, a phone and a computer say, counts in each.`}
+              {`${String(d.members)} members active in ${lastPeriod(days)}. Somebody who uses two kinds, a phone and a computer say, counts in each.`}
             </p>
             {VERSION_KINDS.map((k) => {
               const list = [...(d.kinds[k.kind] ?? [])].sort((a, b) =>
@@ -1842,7 +1867,7 @@ export function AppVersionsSection() {
                   <p className="mb-1 text-[0.75rem] text-ink2">
                     {total
                       ? `${String(total)} members, ${share(onNewest, total)} on the newest ${isStore(k.kind) ? 'version' : 'release'}`
-                      : `Nobody used it in the last ${days} days`}
+                      : `Nobody used it in ${lastPeriod(days)}`}
                   </p>
                   {total ? (
                     <dl>
@@ -1873,7 +1898,7 @@ export function AppVersionsSection() {
             })}
             {d.recordedSince ? (
               <p className="mt-3 text-[0.71875rem] text-ink2 leading-[1.45]">
-                {`Versions have been noted since ${day(d.recordedSince)}, so no “first seen” is earlier.`}
+                {`Dates are in Pacific time. Versions have only been noted since ${day(d.recordedSince)}, so no “first seen” can be earlier.`}
               </p>
             ) : null}
           </>
@@ -1905,7 +1930,9 @@ function VersionRow({
             newest
           </span>
         ) : null}
-        {sub ? <span className="block text-[0.71875rem] text-ink2">{sub}</span> : null}
+        {sub ? (
+          <span className="block whitespace-pre-line text-[0.71875rem] text-ink2">{sub}</span>
+        ) : null}
       </dt>
       <dd
         className={`shrink-0 text-[0.875rem] tabular-nums ${muted ? 'font-semibold text-ink2' : 'font-bold text-ink'}`}

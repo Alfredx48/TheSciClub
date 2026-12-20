@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bundled, newestFirst } from './watch';
+import { bundled, newestFirst, seenDay } from './watch';
 
 // Admin › Sent: one notification's pushes, logged in one statement, are one row.
 describe('bundled', () => {
@@ -46,5 +46,15 @@ describe('newestFirst', () => {
       '2026-11-30T23:59',
       null,
     ]);
+  });
+});
+
+describe('seenDay', () => {
+  it('says today and yesterday by the Pacific day, not the UTC one', () => {
+    // 6:30 PM Pacific on December 19 is already December 20 in UTC.
+    const now = new Date('2026-12-20T02:30:00Z');
+    expect(seenDay('2026-12-19T16:00:00Z', now)).toBe('today');
+    expect(seenDay('2026-12-19T07:00:00Z', now)).toBe('yesterday');
+    expect(seenDay('2026-12-17T20:00:00Z', now)).toBe('December 17');
   });
 });
