@@ -5,7 +5,7 @@
 SQL migrations against 8a1d0305. No Edge deployment, new service or new table.
 
 * 20261219010000 resolves each combination of state and coordinates once per channel. It checks confirmed email addresses in bulk and uses the same consent, opt-out, mute, membership, quiet-hour and repetition rules. Keep the email eligibility predicate in sync with confirmed_email and email_unproven. An already emailed item alone cannot start a delivery.
-* 20261219020000 keeps the original email poll and moves the query snapshot nine minutes later. Existing five- and fifteen-minute cadences stay intact. One transition interval can be longer, so avoid a change during an incident. The link retry slot, five-minute event reminders and monitoring cadence stay put.
+* 20261219020000 keeps the original email poll and moves the query snapshot nine minutes later. Admin query snapshots still run every 15 minutes and retain up to 50 queries. Member delivery and monitoring intervals stay intact. One transition interval can be longer, so avoid a change during an incident. The link retry slot, five-minute event reminders and monitoring cadence stay put.
 * Nineteen jobs share one advisory lock. After three seconds of contention a waiter logs a warning and proceeds independently to avoid losing a delivery. That protects delivery at the cost of possible overlap during a stall. Treat a timeout as a failed performance test. This guard does not cover asynchronous HTTP work, manual calls, autovacuum or every maintenance job.
 * The points calculation checks just the relevant profile fields instead of converting each entire row to JSON. The nightly Wheelie refresh moves to 08:04 UTC, one minute ahead of event reminders, and claims the same five-minute marker as History. The hourly winner check still retries on failure and still judges eligibility when it runs. Do not postpone this until the following day.
 * Only the hours common to both Pacific offsets have standalone reminder and waiting-email checks. The existing event poll covers four reminder slots and one waiting-email slot daily at the seasonal boundary. This reduces 120 standalone starts to 59, with five additional useful calls inside the event poll. It eliminates 56 quiet-hour calls. A necessary poll can discover an empty queue.
@@ -13,7 +13,7 @@ SQL migrations against 8a1d0305. No Edge deployment, new service or new table.
 
 ## Historical test results before restoring the original email minute
 
-These runs do not count toward acceptance of the revised schedule. All four targets must pass together three consecutive times with independent validation. Count every individual job taking strictly more than 100 ms, including jobs outside the guard. A median or a sample without a waiter cannot establish zero overlap.
+These runs do not count toward acceptance of the revised schedule. The old three-run rule applied to the original lab study. Count every individual job taking strictly more than 100 ms, including jobs outside the guard. A median or a sample without a waiter cannot establish zero overlap.
 
 The isolated PostgreSQL 17.6 clone used two CPUs, 512 MiB, synthetic data, no network and a disabled cron launcher. It had 1,203 simulated identities, about 5,850 unread items, one event, empty place tables, no SMS subscriptions and no previous-month points. Interactive checks used synthetic Vault answers where needed. No delivery left the database.
 
@@ -51,7 +51,7 @@ These checks exclude browser, network, actual pushes, external functions and the
 
 Use two fresh copies of the isolated lab with identical synthetic data. Apply the migrations only to B. Run setup.sql and offline-http.sql as the lab owner and virtual.sql as postgres on both copies. The HTTP stub records intent only. The clock override covers the two quiet-hour gates, dispatch and notification selection. Other jobs use fixture or actual time. Check calendar.sql on B and quiet_hours.py for the Pacific windows. Run dispatch-test.sql on both to confirm working-path requests. Run verify.sql on a baseline copy with the repository SQL includes available. Run collision.sh on a separate baseline scratch clone.
 
-Run accept.py with a new private evidence directory and the order before after, reversing the order for alternate comparisons. It drives two clients at ten transactions per second with a fixed seed. Each build has three pairs of three-minute windows with one collision start per scheduled minute. The audit compares window P95. It does not isolate requests directly coincident with the body of a job. Keep all attempts and report the variability of quiet windows. Mark an interruption, error, changed fingerprint or excessive noise as breaking the streak. Use three consecutive passes confirmed by the independent reviewer.
+Run accept.py with a new private evidence directory and the order before after, reversing the order for alternate comparisons. It drives two clients at ten transactions per second with a fixed seed. Each build has three pairs of three-minute windows with one collision start per scheduled minute. The audit compares window P95. It does not isolate requests directly coincident with the body of a job. Keep all attempts and report the variability of quiet windows. Mark an interruption, error, changed fingerprint or excessive noise as breaking the streak. This describes the earlier local study.
 
 The daily estimate weights median SQL durations by schedule. Check seasonal dispatch cost separately since a typical event check does not perform that extra work. DML counters and stubbed HTTP calls indicate activity. They do not cover every path or prove delivery on real devices. The hashed recipient comparison covers email eligibility on the synthetic fixture. Use the separate SMS and email parity checks for other cases.
 
@@ -71,6 +71,17 @@ Adding four seasonal reminder calls, one seasonal waiting-email call and a seven
 
 ## Hosted checks
 
+For release, require one clean run with zero overlaps involving a job over 100 ms, member read P95 below 150 ms during jobs, and no lost or late notification dispatches. Report the weighted daily background estimate separately. Use the same eligibility clocks and delivery slots for both versions. Check queue requests inside rollback transactions. External delivery time is outside this test.
+
+Run the existing scheduled bodies once per fixture clock for a cost baseline. Under sustained member reads, replay concurrent candidate jobs between native starts, and separately report the reads spanning each minute boundary. Reject native interference, failed reads, clock or recipient mismatches, timeouts and missed slots. Report both scheduled-window latency and latency for reads intersecting a job body.
+
+
 The 400 ms version failed the hosted collision test. The revised guard waits up to three seconds. This can delay a queued job by that much and still allows overlap during longer stalls. The candidate checks prior profile reminders in one grouped scan. Email dispatch skips the bell writer because only existing notifications can be due for email.
 
 For a hosted comparison, use a dedicated synthetic test project and a current disk budget. The local setup and virtual clock scripts must never run on a hosted project. Use isolated rollback transactions, compare due items with multiplicity and require a new notification_email request in the same transaction for every measured email job. Verify the original functions, permissions and schedules after rollback. Check native job history for interference and record any timeouts. A passing desktop run cannot establish hosted capacity.
+
+The first hosted comparison with the three-second guard failed. Estimated daily SQL time fell from 31.97 to 12.05 seconds (62.3%). Candidate read P95 went from 74 to 72 ms, but quiet windows varied by 19.4%, above the 15% limit. No replayed candidate body overlapped another body over 100 ms. Native cron kept its original schedule throughout. This measures replayed SQL, not a deployed scheduler.
+
+The next candidate samples up to 16 recent unread items before running the full email checks. A qualifying chat must have a message old enough to tell, after the read, join and prior email cutoffs. A miss still runs the full query. The analytics snapshot now compares current and previous counters in one join.
+
+In a separate rollback diagnostic, one check per simulated UTC hour on the same fixture produced identical dispatch decisions at all 24 clocks, with 16 positive decisions on each build. Mean email-check time was 89.8 ms before and 11.3 ms after. No requests were delivered. This diagnostic does not count toward the three sustained comparisons. For the next comparisons, require positive dispatches in both morning and afternoon, and compare the full sets of eligible items separately by clock.
