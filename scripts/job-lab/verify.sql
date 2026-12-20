@@ -37,9 +37,15 @@ do $$ begin
      or exists ((table expected except all table actual) union all (table actual except all table expected)) then
     raise exception 'Wrong recipient, clock, channel, count or notification';
   end if;
-  if (select count(*) from cron.job where command like '%pg_advisory_xact_lock(634123, 1902)%') <> 15
+  if (select count(*) from cron.job where command like '%private.scheduled_turn()%') <> 19
      or exists (select from cron.job j join prior p using(jobid) where j.active <> p.active) then
     raise exception 'Missing guard or changed active flag';
+  end if;
+  if exists (select from cron.job j join prior p using(jobid)
+              where j.jobname in ('notification-emails','link-preview-retry','push-event-reminders',
+                                  'event-change-emails','event-notices-auto','watch-the-app')
+                and j.schedule is distinct from p.schedule) then
+    raise exception 'Delivery or monitoring slot changed';
   end if;
   update private.wheelies_counted set at = now()-interval '6 minutes';
   execute (select command from cron.job where jobname='refresh-wheelies');
