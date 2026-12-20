@@ -17,7 +17,7 @@ def sql(statement):
 if run("docker", "inspect", box, "--format", "{{.HostConfig.NetworkMode}}") != "none" or sql("""
 select current_setting('cron.launch_active_jobs')='off' and current_setting('listen_addresses')=''
 and to_regclass('lab.mem') is not null
-and (select count(*) from cron.job where command like '%pg_advisory_xact_lock(634123, 1902)%')=15
+and (select count(*) from cron.job where command like '%private.scheduled_turn()%')=19
 """) != 't':
     raise SystemExit('Expected the isolated candidate lab')
 
@@ -26,13 +26,13 @@ select jobname,command from cron.job where active and command like 'select %'
 """).splitlines())
 schedule = [
     ['push-event-reminders','push-important-reminders','push-daily'],
-    ['link-preview-retry'],
-    ['event-change-emails','notification-emails'],
+    ['link-preview-retry','notification-emails'],
+    ['event-change-emails'],
     ['event-notices-auto'],
     ['watch-the-app'],
     ['push-event-reminders','grant-open-notify'],
-    ['link-preview-retry'],
-    ['notification-emails','event-change-emails','lift-strike-pauses','record-wheelie-winners'],
+    ['link-preview-retry','notification-emails'],
+    ['event-change-emails','lift-strike-pauses','record-wheelie-winners'],
     ['event-notices-auto'],
     ['watch-the-app']
 ]

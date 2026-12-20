@@ -16,8 +16,8 @@ for version in before after after before before after; do
     count=8
     case $job in
       snapshot-query-stats) weight=96 ;;
-      push-important-reminders) weight=96; if [[ $version == after ]]; then weight=56; fi ;;
-      waiting-emails) weight=24; if [[ $version == after ]]; then weight=13; fi ;;
+      push-important-reminders) weight=96; if [[ $version == after ]]; then weight=52; fi ;;
+      waiting-emails) weight=24; if [[ $version == after ]]; then weight=12; fi ;;
       record-*|lift-*|tidy-*|keep-*) weight=24; count=3 ;;
       refresh-*) weight=1; count=1 ;;
       *) weight=288 ;;

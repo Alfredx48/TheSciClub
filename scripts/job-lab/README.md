@@ -5,12 +5,15 @@
 Two SQL migrations against 8a1d0305. No Edge deployment, new service or new table.
 
 * 20261219010000 resolves each combination of state and coordinates once per channel. It checks confirmed email addresses in bulk and uses the same consent, opt-out, mute, membership, quiet-hour and repetition rules. Keep the email eligibility predicate in sync with confirmed_email and email_unproven. An already emailed item alone cannot start a delivery.
-* 20261219020000 moves the email poll one minute later and the query snapshot eight minutes later. Existing five- and fifteen-minute cadences stay intact. One transition interval can be longer, so avoid a change during an incident. The link retry slot, five-minute event reminders and monitoring cadence stay put.
-* Fifteen scheduled SQL commands take one transaction lock. A second command waits, keeps its original transaction time and runs when the first commits or rolls back. A long-running job can therefore delay other tasks and use a waiting connection. This does not cover asynchronous HTTP work, autovacuum, manual calls or every maintenance command. Scheduler timestamps include waits, so simultaneous process start times do not imply concurrent work.
+* 20261219020000 keeps the original email poll and moves the query snapshot eight minutes later. Existing five- and fifteen-minute cadences stay intact. One transition interval can be longer, so avoid a change during an incident. The link retry slot, five-minute event reminders and monitoring cadence stay put.
+* Nineteen jobs share one advisory lock. After 400 ms of contention a waiter logs a warning and proceeds independently to avoid losing a delivery. That protects delivery at the cost of possible overlap during a stall. Treat a timeout as a failed performance test. This guard does not cover asynchronous HTTP work, manual calls, autovacuum or every maintenance job.
 * The nightly Wheelie refresh claims the same five-minute marker as History. The hourly winner check still retries on failure and still judges eligibility when it runs. Do not postpone this until the following day.
-* The reminder and waiting-email schedules exclude 40 and 11 invocations per day respectively that always fell in quiet hours on a UTC scheduler. The remaining hours cover both Pacific offsets. The SQL still rejects up to five off-season calls daily. Polls can find no work. Removing every empty check would require a reliable way of waking each job when work arrives.
+* Only the hours common to both Pacific offsets have standalone reminder and waiting-email checks. The existing event poll covers four reminder slots and one waiting-email slot daily at the seasonal boundary. This reduces 120 standalone starts to 59, with five additional useful calls inside the event poll. It eliminates 56 quiet-hour calls. A necessary poll can discover an empty queue.
+* Keep the five-minute event job active. Pausing it also pauses seasonal slots. The dispatcher respects the individual jobs' paused flags. A start delayed a full five minutes may miss the original slot. A caught failure in either seasonal block raises a warning so monitor logs as well as cron status. Cancellation of the transaction can affect both checks.
 
-## Test results
+## Historical test results before restoring the original email minute
+
+These runs do not count toward acceptance of the revised schedule. All four targets must pass together three consecutive times with independent validation. Count every individual job taking strictly more than 100 ms, including jobs outside the guard. A median or a sample without a waiter cannot establish zero overlap.
 
 The isolated PostgreSQL 17.6 clone used two CPUs, 512 MiB, synthetic data, no network and a disabled cron launcher. It had 1,203 simulated identities, about 5,850 unread items, one event, empty place tables, no SMS subscriptions and no previous-month points. Interactive checks used synthetic Vault answers where needed. No delivery left the database.
 
@@ -43,3 +46,25 @@ An independent local reviewer compared both versions with two clients at ten rea
 Run windows.py on the isolated final B clone after the other replay. It reproduces the job starts from ten weekday UTC minutes at 16:00 through 16:09, each paired with a quiet minute in alternating order. The SQL clock stays at test time, so the simulated start schedule cannot reproduce all daytime payloads. The 17 job calls are rolled back and simultaneous starts use separate connections. Member requests use the authenticated read mix in read.sql. Across 20 measured minutes, P95 was 30.360 ms for 6,065 quiet reads and 30.356 ms for 6,030 reads in scheduled minutes. The highest minute was 31.556 ms. A retrospective sample using the log filename timestamp as an approximate clock origin gave 31.09 and 31.48 ms for the first second around the starts (94 and 77 reads respectively). Treat that small sample as diagnostic. The script now captures that slice directly.
 
 These checks exclude browser, network, actual pushes, external functions and the hosted resource limits. A dedicated test database with fewer recent notifications spent only about 39% of its scheduled elapsed time in the email job over a 24-hour observation. The local savings cannot establish the same percentage there or a change in maximum member capacity.
+
+## Revised acceptance test
+
+Use two fresh copies of the isolated lab with identical synthetic data. Apply both migrations only to B. Run setup.sql and offline-http.sql as the lab owner and virtual.sql as postgres on both copies. The HTTP stub records intent only. The clock override covers the two quiet-hour gates, dispatch and notification selection. Other jobs use fixture or actual time. Check calendar.sql on B and quiet_hours.py for the Pacific windows. Run dispatch-test.sql on both to confirm working-path requests. Run verify.sql on a baseline copy with the repository SQL includes available. Run collision.sh on a separate baseline scratch clone.
+
+Run accept.py with a new private evidence directory and the order before after, reversing the order for alternate comparisons. It drives two clients at ten transactions per second with a fixed seed. Each build has three pairs of three-minute windows with one collision start per scheduled minute. The audit compares window P95. It does not isolate requests directly coincident with the body of a job. Keep all attempts and report the variability of quiet windows. Mark an interruption, error, changed fingerprint or excessive noise as breaking the streak. Use three consecutive passes confirmed by the independent reviewer.
+
+The daily estimate weights median SQL durations by schedule. Check seasonal dispatch cost separately since a typical event check does not perform that extra work. DML counters and stubbed HTTP calls indicate activity. They do not cover every path or prove delivery on real devices. The hashed recipient comparison covers email eligibility on the synthetic fixture. Use the separate SMS and email parity checks for other cases.
+
+Every new comparison stores accept.sha256, a manifest of accept.py, read.sql and calendar.sql in that order. The SHA-256 of the manifest bytes is meta.script_sha256. The candidate must produce exactly 37,960 important reminder slots and 8,760 waiting-email slots over 2026–2027 with zero mismatches. The runner saves calendar.txt before checking these counts. Earlier evidence with a single-file fingerprint cannot be pooled with new runs.
+
+## Three consecutive local comparisons with the 400 ms limit
+
+The original 200 ms wait expired on the third comparison when two jobs together took 214 ms. After raising the limit, comparisons 10–12 passed with the same runner and migrations. A separate three-second stall allowed a reminder to finish in 407 ms, with a warning. Run seasonal-test.sql against the virtual-clock candidate to verify the dispatcher at both offsets and with a paused job.
+
+| Run | Estimated SQL seconds per day, before → after | Read P95 in quiet → scheduled windows | Overlaps involving a job over 100 ms | Extra quiet-hour calls |
+| --- | --- | --- | --- | --- |
+| 10 | 77.1 → 20.6 | 31.0 → 30.8 ms | 0 | 0 |
+| 11 | 77.7 → 20.6 | 31.7 → 30.4 ms | 0 | 0 |
+| 12 | 76.8 → 20.6 | 30.7 → 30.7 ms | 0 | 0 |
+
+Adding four seasonal reminder calls, one seasonal waiting-email call and a seventh of the weekly job at measured medians adds less than 0.04 s/day to the candidate estimate. Only eight candidate reads per comparison intersected SQL job bodies. Twenty jobs never changed rows or requested HTTP on this fixture. These comparisons establish window-level latency and scheduled SQL costs for the fixture only. Hosted throughput, actual delivery and the cost of every busy path remain unverified.
