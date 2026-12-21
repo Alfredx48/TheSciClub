@@ -40,8 +40,18 @@ const PAGE = 1000;
 /** 30,000 requests in 70 minutes is far past the club's busiest; a guard, not a goal. */
 const MAX_PAGES = 30;
 
-/** Each page starts after the last row of the one before (`after`). */
-function sqlAfter(after: string | null): string {
+/** A moment as the search's own words, from a log row or toISOString. */
+const moment = (at: string) =>
+  `parseDateTime64BestEffort('${at.replace(/[^0-9T:.\-Z ]/g, '')}', 6)`;
+
+/**
+ * One page, oldest first: from `from` (the window's start, then the last row
+ * of the page before) to `to`. The times are inside the search, not only in
+ * iso_timestamp_start and _end beside it: Supabase counts what a search
+ * scans, and says to filter in it (2026-12-21: about 170 MB an hourly run,
+ * for an hour's requests of about 3 MB).
+ */
+function sqlBetween(from: string, to: string): string {
   return `
 select id, timestamp,
        log_attributes['request.method'] as method,
@@ -53,7 +63,9 @@ select id, timestamp,
        log_attributes['request.headers.user_agent'] as agent,
        log_attributes['request.cf.colo'] as colo
   from logs
- where source = 'edge_logs'${after ? `\n   and timestamp >= parseDateTime64BestEffort('${after.replace(/[^0-9T:.\-Z ]/g, '')}', 6)` : ''}
+ where source = 'edge_logs'
+   and timestamp >= ${moment(from)}
+   and timestamp <= ${moment(to)}
  order by timestamp, id
  limit ${PAGE}`;
 }
@@ -104,7 +116,7 @@ Deno.serve(async (request) => {
   while (pages < MAX_PAGES) {
     pages += 1;
     const query = new URLSearchParams({
-      sql: sqlAfter(after),
+      sql: sqlBetween(after ?? start.toISOString(), end.toISOString()),
       // Later pages ask only from where the last ended, not the whole window again.
       iso_timestamp_start: (afterAt ?? start).toISOString(),
       iso_timestamp_end: end.toISOString(),
