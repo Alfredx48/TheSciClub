@@ -26,7 +26,7 @@ import { describeError, describeThrown, type Failure } from '@/lib/describe-erro
 import { useKeptRead } from '@/lib/kept-reads';
 import { rememberMentions } from '@/lib/mentions';
 import { announceNotificationsChanged } from '@/lib/notifications';
-import { holdReturn, pageHidden } from '@/lib/page-return';
+import { holdReturn, pageHidden, RETURN_WAIT_MS } from '@/lib/page-return';
 import { tellOtherTabs } from '@/lib/read-elsewhere';
 import { pacedDelay } from '@/lib/read-pacing';
 import { readPages } from '@/lib/read-pages';
@@ -1102,6 +1102,8 @@ export function useThreadMessages(
   const shown = useRef(false);
   const refreshing = useRef<Promise<void> | null>(null);
   const again = useRef(false);
+  // The catch-up a return set off, until it is on screen (reveal waits for it).
+  const catchingUp = useRef<Promise<void> | null>(null);
   const marked = useRef<string | null>(null);
 
   const fetches = useRef(new Map<string, number>());
@@ -1909,7 +1911,11 @@ export function useThreadMessages(
   // the thread with its roster (read positions, the reader's notification
   // choice), instead of the newest page and the whole list of conversations.
   const returned = useCallback(() => {
-    holdReturn(readSince(true));
+    const read = readSince(true).finally(() => {
+      if (catchingUp.current === read) catchingUp.current = null;
+    });
+    catchingUp.current = read;
+    holdReturn(read);
   }, [readSince]);
 
   const changed = useCallback(
@@ -2034,6 +2040,21 @@ export function useThreadMessages(
       const signal = life.current?.signal;
       if (now.current.messages.some((m) => m.id === messageId)) return true;
       if (!signal || !now.current.earlier) return false;
+      // A pressed notification brings the app back and asks for its message at
+      // once: the catch-up already out usually has it. Asked for on its own, it
+      // was a second read, and one answered first left the reader short of it.
+      if (catchingUp.current) {
+        let giveUp: ReturnType<typeof setTimeout> | undefined;
+        await Promise.race([
+          catchingUp.current,
+          new Promise<void>((resolve) => {
+            giveUp = setTimeout(resolve, RETURN_WAIT_MS);
+          }),
+        ]);
+        clearTimeout(giveUp);
+        if (signal.aborted) return false;
+        if (now.current.messages.some((m) => m.id === messageId)) return true;
+      }
       setLoadingEarlier(true);
       try {
         const { data } = (await messagesQuery(signal)
