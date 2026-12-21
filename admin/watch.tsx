@@ -1411,6 +1411,539 @@ export function Sent() {
 }
 
 // ---------------------------------------------------------------------------
+// Notifications: who turns them off (admin_notification_settings, 20261219100000)
+// ---------------------------------------------------------------------------
+
+interface NotificationSettings {
+  members: number;
+  texts: {
+    saidYes: number;
+    on: number;
+    stopped: number;
+    stoppedThemselves: number;
+    stoppedByReply: number;
+    stoppedInPeriod: number;
+  };
+  email: {
+    switches: { setting: string; off: number; turnedOff: number; turnedOn: number }[];
+    anyOff: number;
+    allOff: number;
+    keptSince: string | null;
+  };
+  push: { noDevice: number; mutedKinds: { kind: string; members: number }[] };
+  mutes: {
+    groupMembers: number;
+    groupMutes: number;
+    groupMutedInPeriod: number;
+    topGroups: { name: string | null; muted: number; members: number }[];
+    directMembers: number;
+    roomMembers: number;
+    topicMembers: number;
+  };
+}
+
+/** Me › Settings › Email's switches, as the app names them (src/routes/me/email-settings.tsx). */
+const EMAIL_SWITCHES: Record<string, string> = {
+  email_messages: 'Messages and mentions',
+  email_roundup: 'Morning roundup',
+  email_event_reminders: 'Event reminders and changes',
+  email_waiting: 'Requests waiting on you',
+};
+
+/** The kinds a member can switch off on Me › Notifications (src/lib/push/notifications.ts). */
+const MUTED_KINDS: Record<string, string> = {
+  event_reminder: 'Events I am going to, the day before',
+  event_starting: 'Events I am going to, 10 minutes before',
+  event_changed: 'Changes to events I am going to',
+  check_in_reminder: 'Reminders to check in after an event',
+  checked_in: 'An organizer checking me in to an event',
+  important: 'A message marked Important in my groups',
+  event_followup: 'How an event I checked in to went',
+  org_events: 'New events from organizations I belong to',
+  event_notice: 'Events my organizations invite me to',
+  grant_open: 'Grants opening from organizations I belong to',
+  profile_reminder: 'Reminders to finish my profile',
+  reply_participant: 'Replies to posts I have replied to',
+  like: 'Likes on my posts and replies',
+  reaction: 'Reactions to my posts, replies and messages',
+  mention: 'Being mentioned in a post or reply',
+  group_add: 'Being added to a group',
+  introduction: 'Introductions to another member',
+  family_link: 'Family links',
+  invite_joined: 'Somebody I invited joining',
+  invite_request: 'Somebody asking me for an invite',
+  join_request: 'Somebody asking to join my organization',
+  calendar_invite: 'Events I add from my calendar',
+  organization_request: 'Requests to add an organization',
+  report: 'New reports, and the weekly count of blocks',
+};
+
+const LONG_PERIODS = [
+  ['7', '7 days'],
+  ['30', '30 days'],
+  ['90', '90 days'],
+] as const;
+
+/** "12 (8%)": a count and its share of the active members. */
+export function share(n: number, of: number): string {
+  if (of <= 0 || n === 0) return String(n);
+  const percent = (n / of) * 100;
+  return `${String(n)} (${percent < 1 ? '<1' : String(Math.round(percent))}%)`;
+}
+
+function Fact({ label, value, sub }: { label: string; value: string; sub?: string | undefined }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 border-line border-t py-1.5 first:border-t-0">
+      <dt className="text-[0.8125rem] text-ink">
+        {label}
+        {sub ? <span className="block text-[0.71875rem] text-ink2">{sub}</span> : null}
+      </dt>
+      <dd className="shrink-0 font-bold text-[0.875rem] text-ink tabular-nums">{value}</dd>
+    </div>
+  );
+}
+
+function Card({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <section className={`mt-3 ${CARD}`}>
+      <h3 className="mb-1 font-semibold text-[0.875rem] text-ink">{title}</h3>
+      {children}
+    </section>
+  );
+}
+
+function day(iso: string): string {
+  return new Date(iso).toLocaleDateString('en-US', {
+    month: 'long',
+    day: 'numeric',
+    timeZone: 'America/Los_Angeles',
+  });
+}
+
+export function NotificationSettingsSection() {
+  const [days, setDays] = useState('30');
+  const read = useRead(
+    () => call<NotificationSettings>('admin_notification_settings', { p_days: Number(days) }),
+    days,
+  );
+  return (
+    <div>
+      <Heading>Who turns notifications off</Heading>
+      <Note>
+        How many active members stopped texts, switched emails off, muted chats or get no
+        notifications on their phone or computer. Percentages are of all active members unless a
+        line says otherwise. The period changes only the “in the last” numbers.
+      </Note>
+      <SegmentPills segments={LONG_PERIODS} value={days} onChange={setDays} className="pt-2" />
+      <Waiting read={read}>
+        {(d) => {
+          // Email switches are recorded from the day this shipped: until the period is covered,
+          // say from when, not "in the last 90 days".
+          const kept = d.email.keptSince;
+          const covered =
+            kept !== null && Date.parse(kept) <= Date.now() - Number(days) * 86_400_000;
+          const emailPeriod = covered
+            ? `in the last ${days} days`
+            : kept
+              ? `since ${day(kept)}`
+              : '';
+          return (
+            <>
+              <div className="mt-3 grid grid-cols-3 gap-2">
+                <Tile
+                  value={String(d.texts.stopped)}
+                  label="stopped texts"
+                  sub={d.texts.saidYes > 0 ? `of ${String(d.texts.saidYes)} who said yes` : ''}
+                />
+                <Tile
+                  value={share(d.email.anyOff, d.members)}
+                  label="switched an email off"
+                  sub={`of ${String(d.members)} members`}
+                />
+                <Tile
+                  value={share(d.mutes.groupMembers, d.members)}
+                  label="muted a group chat"
+                  sub={`of ${String(d.members)} members`}
+                />
+              </div>
+
+              <Card title="Texts">
+                <dl>
+                  <Fact
+                    label="Stopped texts"
+                    value={share(d.texts.stopped, d.texts.saidYes)}
+                    sub={`Of those who said yes: ${String(d.texts.stoppedThemselves)} in the app, ${String(d.texts.stoppedByReply)} by replying STOP`}
+                  />
+                  <Fact
+                    label={`Stopped in the last ${days} days`}
+                    value={String(d.texts.stoppedInPeriod)}
+                  />
+                  <Fact label="Still get texts" value={String(d.texts.on)} />
+                  <Fact
+                    label="Said yes to texts"
+                    value={share(d.texts.saidYes, d.members)}
+                    sub="Members who never said yes get no texts and are not counted as stopped"
+                  />
+                </dl>
+                <FootNote>Counts only. Names and phone numbers are never shown here.</FootNote>
+              </Card>
+
+              <Card title="Emails">
+                <dl>
+                  <Fact
+                    label="Switched at least one off"
+                    value={share(d.email.anyOff, d.members)}
+                  />
+                  <Fact label="Switched all four off" value={share(d.email.allOff, d.members)} />
+                  {d.email.switches.map((e) => (
+                    <Fact
+                      key={e.setting}
+                      label={`“${EMAIL_SWITCHES[e.setting] ?? e.setting}” off`}
+                      value={share(e.off, d.members)}
+                      sub={
+                        kept
+                          ? `${String(e.turnedOff)} switched it off and ${String(e.turnedOn)} back on ${emailPeriod}`
+                          : undefined
+                      }
+                    />
+                  ))}
+                </dl>
+                <FootNote>
+                  {kept
+                    ? `Switching on and off is recorded from ${day(kept)}, so earlier changes are not in these numbers.`
+                    : 'Switching on and off is recorded from now on; nobody has switched one since.'}{' '}
+                  Members who joined by phone with no email are counted here too: these switches
+                  also stop their texts.
+                </FootNote>
+              </Card>
+
+              <Card title="Muted chats">
+                <dl>
+                  <Fact
+                    label="Muted a group chat"
+                    value={share(d.mutes.groupMembers, d.members)}
+                    sub={`${String(d.mutes.groupMutes)} group mutes in all, ${String(d.mutes.groupMutedInPeriod)} in the last ${days} days`}
+                  />
+                  <Fact
+                    label="Muted a direct conversation"
+                    value={share(d.mutes.directMembers, d.members)}
+                  />
+                  <Fact
+                    label="Muted a room"
+                    value={share(d.mutes.roomMembers, d.members)}
+                    sub="The club’s shared rooms of posts, apart from group chats"
+                  />
+                  <Fact
+                    label="Muted the replies to a post"
+                    value={share(d.mutes.topicMembers, d.members)}
+                  />
+                </dl>
+                {d.mutes.topGroups.length > 0 ? (
+                  <>
+                    <p className="mt-3 font-semibold text-[0.8125rem] text-ink">
+                      The groups muted by most
+                    </p>
+                    <dl>
+                      {d.mutes.topGroups.map((g, i) => (
+                        <Fact
+                          key={`${g.name ?? ''}-${String(i)}`}
+                          label={g.name ?? 'A group with no name'}
+                          value={`${String(g.muted)} of ${String(g.members)} members`}
+                        />
+                      ))}
+                    </dl>
+                  </>
+                ) : null}
+              </Card>
+
+              <Card title="Notifications on phones and computers">
+                <dl>
+                  <Fact
+                    label="Get none on any phone or computer"
+                    value={share(d.push.noDevice, d.members)}
+                    sub="Turned them off, never turned them on, or only use a device that cannot get them"
+                  />
+                </dl>
+                {d.push.mutedKinds.length > 0 ? (
+                  <>
+                    <p className="mt-3 font-semibold text-[0.8125rem] text-ink">
+                      Kinds switched off in the app’s notification settings
+                    </p>
+                    <dl>
+                      {d.push.mutedKinds.map((k) => (
+                        <Fact
+                          key={k.kind}
+                          label={`“${MUTED_KINDS[k.kind] ?? k.kind.replace(/_/g, ' ')}”`}
+                          value={share(k.members, d.members)}
+                        />
+                      ))}
+                    </dl>
+                  </>
+                ) : (
+                  <FootNote>Nobody has switched off a kind of notification.</FootNote>
+                )}
+              </Card>
+            </>
+          );
+        }}
+      </Waiting>
+    </div>
+  );
+}
+
+function Tile({ value, label, sub }: { value: string; label: string; sub: string }) {
+  return (
+    <div className="rounded-[12px] border border-line bg-paper px-2 py-2">
+      <p className="font-bold text-[1.0625rem] text-ink tabular-nums leading-tight">{value}</p>
+      <p className="mt-0.5 text-[0.75rem] text-ink leading-snug">{label}</p>
+      {sub ? <p className="text-[0.6875rem] text-ink2 leading-snug">{sub}</p> : null}
+    </div>
+  );
+}
+
+function FootNote({ children }: { children: ReactNode }) {
+  return (
+    <p className="mt-2 border-line border-t pt-2 text-[0.71875rem] text-ink2 leading-[1.45]">
+      {children}
+    </p>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// App versions (Stats)
+// ---------------------------------------------------------------------------
+
+type VersionKind = 'ios' | 'android' | 'home_screen' | 'browser';
+
+interface VersionCount {
+  version: string | null;
+  members: number;
+  firstSeen: string | null;
+  lastSeen: string | null;
+}
+
+interface AppVersions {
+  members: number;
+  recordedSince: string | null;
+  kinds: Partial<Record<VersionKind, VersionCount[]>>;
+  newest: Partial<Record<VersionKind, string>>;
+}
+
+const VERSION_KINDS: readonly { kind: VersionKind; title: string }[] = [
+  { kind: 'ios', title: 'iPhone and iPad app (App Store)' },
+  { kind: 'android', title: 'Android app (Google Play)' },
+  { kind: 'home_screen', title: 'Web app added to the Home Screen' },
+  { kind: 'browser', title: 'In a browser' },
+];
+
+/** How many web releases a card lists before folding the rest into one line. */
+const RELEASES_SHOWN = 5;
+
+const isStore = (kind: VersionKind) => kind === 'ios' || kind === 'android';
+
+/** "1.10 (60)" → [1, 10, 60]: the build in brackets counts last, as the stores do. */
+function versionParts(version: string): number[] {
+  const build = /\((\d+)\)/.exec(version)?.[1];
+  const dotted = version
+    .replace(/\(.*\)/, '')
+    .trim()
+    .split('.')
+    .map((part) => Number.parseInt(part, 10))
+    .map((n) => (Number.isNaN(n) ? 0 : n));
+  return build === undefined ? dotted : [...dotted, Number(build)];
+}
+
+/**
+ * Newest first, an unknown version last. A store app's "1.10 (60)" is newer than "1.9 (55)",
+ * which a plain string sort gets wrong; a web release is its build minute, which sorts as text.
+ */
+export function newestFirst(kind: VersionKind, a: string | null, b: string | null): number {
+  if (a === b) return 0;
+  if (a === null) return 1;
+  if (b === null) return -1;
+  if (!isStore(kind)) return a < b ? 1 : -1;
+  const x = versionParts(a);
+  const y = versionParts(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i += 1) {
+    const diff = (y[i] ?? 0) - (x[i] ?? 0);
+    if (diff !== 0) return diff;
+  }
+  return a < b ? 1 : -1;
+}
+
+/** A web release's build minute (UTC), in Pacific time: its day, "December 18", and "7:12 PM". */
+function releaseWhen(built: string): { day: string; time: string } {
+  const at = new Date(`${built}Z`);
+  if (Number.isNaN(at.getTime())) return { day: built, time: '' };
+  const zone = { timeZone: 'America/Los_Angeles' } as const;
+  return {
+    day: at.toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...zone }),
+    time: at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', ...zone }),
+  };
+}
+
+function versionLabel(kind: VersionKind, version: string | null): string {
+  if (version === null) return 'Version not known';
+  if (!isStore(kind)) return `${releaseWhen(version).day} release`;
+  // "1.6 (71)" is version 1.6, build 71: said in words, so the build is not read as a count.
+  const parts = /^(.*?)\s*\((\d+)\)$/.exec(version);
+  return parts ? `Version ${parts[1] ?? ''}, build ${parts[2] ?? ''}` : `Version ${version}`;
+}
+
+/** App versions' periods: a day as well (the owner, 2026-12-20: "add a 1 day option"). */
+const VERSION_PERIODS = [['1', '1 day'], ...LONG_PERIODS] as const;
+
+const lastPeriod = (days: string) => (days === '1' ? 'the last 24 hours' : `the last ${days} days`);
+
+/** A Pacific day in words, "today" and "yesterday" said so. */
+export function seenDay(iso: string, now: Date = new Date()): string {
+  const pacific = (at: Date) => at.toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });
+  const at = new Date(iso);
+  if (pacific(at) === pacific(now)) return 'today';
+  if (pacific(at) === pacific(new Date(now.getTime() - 86_400_000))) return 'yesterday';
+  return day(iso);
+}
+
+/**
+ * Under a version: when it was first and last seen on any member's device (the owner,
+ * 2026-12-20: "note down the last date a particular version was seen"). A release is named by
+ * its day, so its build time is only said when another release listed shares that day.
+ */
+function versionSub(kind: VersionKind, v: VersionCount, sameDay: boolean): string | undefined {
+  if (v.version === null) {
+    const why = isStore(kind)
+      ? 'An older app that does not say its version'
+      : 'An older copy that does not say its release';
+    return v.lastSeen ? `${why}\nLast seen ${seenDay(v.lastSeen)}` : why;
+  }
+  const seen = [
+    isStore(kind) && v.firstSeen ? `First seen ${day(v.firstSeen)}` : null,
+    v.lastSeen ? `last seen ${seenDay(v.lastSeen)}` : null,
+  ].filter((part): part is string => part !== null);
+  const built =
+    !isStore(kind) && sameDay ? `Built at ${releaseWhen(v.version).time} Pacific` : null;
+  const words = [built, ...seen].filter((part): part is string => part !== null).join(', ');
+  return words ? words.charAt(0).toUpperCase() + words.slice(1) : undefined;
+}
+
+export function AppVersionsSection() {
+  const [days, setDays] = useState('30');
+  const read = useRead(
+    () => call<AppVersions>('admin_app_versions', { p_days: Number(days) }),
+    days,
+  );
+  return (
+    <div>
+      <Heading>App versions</Heading>
+      <Note>
+        Which version each member had the last time they opened the club in the period. The store
+        apps change version when the member updates them; the web app and browsers take a new
+        release the next time they open. Under each version is the last time any member’s device was
+        seen on it, whatever the period.
+      </Note>
+      <SegmentPills segments={VERSION_PERIODS} value={days} onChange={setDays} className="pt-2" />
+      <Waiting read={read}>
+        {(d) => (
+          <>
+            <p className="mt-3 text-[0.8125rem] text-ink2 leading-[1.45]">
+              {`${String(d.members)} members active in ${lastPeriod(days)}. Somebody who uses two kinds, a phone and a computer say, counts in each.`}
+            </p>
+            {VERSION_KINDS.map((k) => {
+              const list = [...(d.kinds[k.kind] ?? [])].sort((a, b) =>
+                newestFirst(k.kind, a.version, b.version),
+              );
+              const total = list.reduce((sum, v) => sum + v.members, 0);
+              const newest = d.newest[k.kind] ?? null;
+              const onNewest = list.find((v) => v.version === newest)?.members ?? 0;
+              const listed = isStore(k.kind) ? list : list.slice(0, RELEASES_SHOWN);
+              const rest = list.slice(listed.length);
+              const restMembers = rest.reduce((sum, v) => sum + v.members, 0);
+              const releaseDays = listed.map((v) =>
+                v.version ? releaseWhen(v.version).day : null,
+              );
+              return (
+                <section key={k.kind} className={`mt-3 ${CARD}`}>
+                  <h3 className="font-semibold text-[0.875rem] text-ink">{k.title}</h3>
+                  <p className="mb-1 text-[0.75rem] text-ink2">
+                    {total
+                      ? `${String(total)} members, ${share(onNewest, total)} on the newest ${isStore(k.kind) ? 'version' : 'release'}`
+                      : `Nobody used it in ${lastPeriod(days)}`}
+                  </p>
+                  {total ? (
+                    <dl>
+                      {listed.map((v, i) => (
+                        <VersionRow
+                          key={v.version ?? 'unknown'}
+                          label={versionLabel(k.kind, v.version)}
+                          newest={v.version !== null && v.version === newest}
+                          muted={v.version === null}
+                          value={share(v.members, total)}
+                          sub={versionSub(
+                            k.kind,
+                            v,
+                            releaseDays[i] !== null &&
+                              releaseDays.filter((other) => other === releaseDays[i]).length > 1,
+                          )}
+                        />
+                      ))}
+                    </dl>
+                  ) : null}
+                  {rest.length ? (
+                    <p className="border-line border-t pt-1.5 pb-0.5 text-[0.75rem] text-ink2">
+                      {`And ${share(restMembers, total)} on ${String(rest.length)} older releases`}
+                    </p>
+                  ) : null}
+                </section>
+              );
+            })}
+            {d.recordedSince ? (
+              <p className="mt-3 text-[0.71875rem] text-ink2 leading-[1.45]">
+                {`Dates are in Pacific time. Versions have only been noted since ${day(d.recordedSince)}, so no “first seen” can be earlier.`}
+              </p>
+            ) : null}
+          </>
+        )}
+      </Waiting>
+    </div>
+  );
+}
+
+function VersionRow({
+  label,
+  newest,
+  muted,
+  value,
+  sub,
+}: {
+  label: string;
+  newest: boolean;
+  muted: boolean;
+  value: string;
+  sub?: string | undefined;
+}) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 border-line border-t py-1.5 first:border-t-0">
+      <dt className={`text-[0.8125rem] ${muted ? 'text-ink2' : 'text-ink'}`}>
+        {label}
+        {newest ? (
+          <span className="ml-1.5 rounded-full bg-canvas px-1.5 py-px font-semibold text-[0.6875rem] text-ink2">
+            newest
+          </span>
+        ) : null}
+        {sub ? (
+          <span className="block whitespace-pre-line text-[0.71875rem] text-ink2">{sub}</span>
+        ) : null}
+      </dt>
+      <dd
+        className={`shrink-0 text-[0.875rem] tabular-nums ${muted ? 'font-semibold text-ink2' : 'font-bold text-ink'}`}
+      >
+        {value}
+      </dd>
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
 // Releases
 // ---------------------------------------------------------------------------
 
