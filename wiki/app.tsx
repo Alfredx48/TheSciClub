@@ -53,7 +53,7 @@ function pageFor(page: Page, day: string) {
           <Suspense
             fallback={<main className={`${WIDTH} min-h-dvh py-8 text-ink2`}>Loading…</main>}
           >
-            <OrganizationPage key={value} organization={organization} />
+            <OrganizationPage key={value} organization={organization} day={day} />
           </Suspense>
         ),
       };
@@ -67,14 +67,26 @@ function pageFor(page: Page, day: string) {
   return { title: null, body: <LandingPage day={day} /> };
 }
 
-export function App() {
-  const [shown, setShown] = useState<Shown>(() => ({
-    page: pageInAddress(),
-    part: window.location.hash,
-    back: !window.location.hash,
-  }));
-  const [day] = useState(() => today());
-  const { title, body } = pageFor(shown.page, day);
+export const titleOf = (page: Page, day: string): string => {
+  const { title } = pageFor(page, day);
+  return title ? `${title}: Able Bodied Wiki` : 'Able Bodied Wiki: find adaptive sports near you';
+};
+
+interface AppProps {
+  page: Page;
+  part?: string;
+  /** The day the page was written, so that it starts out as it was written. */
+  written: string;
+}
+
+export function App({ page, part = '', written }: AppProps) {
+  const [shown, setShown] = useState<Shown>({ page, part, back: !part });
+  const [day, setDay] = useState(written);
+  useEffect(() => {
+    setDay(today());
+  }, []);
+  const { body } = pageFor(shown.page, day);
+  const title = titleOf(shown.page, day);
 
   const open = useCallback<Open>((page, part) => {
     putInAddress(page, part);
@@ -92,9 +104,7 @@ export function App() {
   }, []);
 
   useLayoutEffect(() => {
-    document.title = title
-      ? `${title}: Able Bodied Wiki`
-      : 'Able Bodied Wiki: find adaptive sports near you';
+    document.title = title;
     if (shown.back) return;
     const part = shown.part ? document.getElementById(shown.part.slice(1)) : null;
     if (part) part.scrollIntoView();

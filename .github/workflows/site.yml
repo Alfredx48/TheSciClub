@@ -55,7 +55,8 @@ jobs:
       # CLAUDE.md is on the list too (the owner, 2026-11-30): it is the rules
       # for whoever works here and no part of the app, so a new rule does not
       # make installed apps reload. Only the file at the top of the repository.
-      # And log-worker/, which the log job below deploys (2026-12-21).
+      # And log-worker/, which the log job below deploys (2026-12-21), and the public
+      # wiki, a site of its own (wiki.yml).
       - name: What changed
         id: scope
         run: |
@@ -63,8 +64,8 @@ jobs:
           last=$(git describe --tags --abbrev=0 --match 'release-*' HEAD 2>/dev/null || true)
           if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/main ] && [ -n "$last" ] && \
              ! git diff --name-only "$last" HEAD \
-               | grep -qvE '^(admin/|cloudflare/admin/|log-worker/|vite\.admin\.config\.ts$|supabase/templates/magic_link\.html$|CLAUDE\.md$|\.claude/)'; then
-            echo "Only the admin site, the log Worker, CLAUDE.md or .claude/ changed since $last: the app is not redeployed."
+               | grep -qvE '^(admin/|cloudflare/admin/|log-worker/|wiki/|cloudflare/wiki/|vite\.wiki\.config\.ts$|scripts/prerender-wiki\.mjs$|vite\.admin\.config\.ts$|supabase/templates/magic_link\.html$|CLAUDE\.md$|\.claude/)'; then
+            echo "Only the admin site, the wiki, the log Worker, CLAUDE.md or .claude/ changed since $last: the app is not redeployed."
             echo "app=no" >> "$GITHUB_OUTPUT"
           else
             echo "app=yes" >> "$GITHUB_OUTPUT"

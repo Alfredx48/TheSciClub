@@ -1,24 +1,25 @@
-# Wiki preview: builds the public wiki (wiki/README.md) and deploys it to its own Worker, so it
-# can be tried at a real address before it is released. It touches neither thesciclub.com nor
+# Wiki: builds the public wiki (wiki/README.md) and deploys it to a Worker of its own: from main
+# to the one behind its real address (cloudflare/wiki-domain/), from the wiki's branch to its
+# preview, which search engines are kept out of. It touches neither thesciclub.com nor
 # tests.thesciclub.com, and reads no database.
 #
-# Pushes to the wiki's own branch only, never pull_request: a fork's code must not reach the
-# Cloudflare token.
+# Those pushes only, never pull_request: a fork's code must not reach the Cloudflare token.
 
-name: Wiki preview
+name: Wiki
 
 on:
   push:
-    branches: [claude/project-thread-3wxmu2]
+    branches: [main, claude/project-thread-3wxmu2]
     paths:
       - 'wiki/**'
       - 'jobs/event-ingest/camps.json'
       - 'cloudflare/wiki/**'
       - 'vite.wiki.config.ts'
+      - 'scripts/prerender-wiki.mjs'
       - '.github/workflows/wiki.yml'
 
 concurrency:
-  group: wiki-preview
+  group: wiki-${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -47,12 +48,15 @@ jobs:
         run: pnpm install --frozen-lockfile
 
       - name: Build
+        env:
+          VITE_WIKI_LIVE: ${{ github.ref == 'refs/heads/main' && '1' || '' }}
         run: pnpm build:wiki
 
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          WORKER: ${{ github.ref == 'refs/heads/main' && 'ablebodied-wiki' || 'ablebodied-wiki-preview' }}
         run: |
           pnpm dlx --allow-build=esbuild --allow-build=workerd wrangler@4.149.0 deploy \
-            --config cloudflare/wiki/wrangler.toml
+            --config cloudflare/wiki/wrangler.toml --name "$WORKER"

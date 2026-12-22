@@ -12,10 +12,10 @@ import {
 import { lazy, type ReactNode, Suspense, useMemo, useState } from 'react';
 import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
-import { today } from './dates';
 import { Fact } from './facts';
 import { FUNDERS } from './grants';
 import { QuadFriendly } from './icons';
+import { onOldWiki } from './old-wiki';
 import { type Details, detailsOf, type Equipment } from './organization-pages';
 import { isPlaced, type Organization, type Place, townOf } from './organizations';
 import { Join } from './sections';
@@ -166,7 +166,7 @@ function OneEquipment({ item }: { item: Equipment }) {
     <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper">
       {picture ? (
         <img
-          src={picture}
+          src={onOldWiki(picture)}
           alt=""
           loading="lazy"
           className="h-40 w-full bg-white object-contain p-2"
@@ -242,8 +242,13 @@ function missingOf(details: Details): string[] {
 const BUTTON =
   'flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-white px-5 font-bold hover:bg-white/10';
 
+interface PageProps {
+  organization: Organization;
+  day: string;
+}
+
 /** One organization: what it offers, where, with what, and how to reach it. */
-export function OrganizationPage({ organization }: { organization: Organization }) {
+export function OrganizationPage({ organization, day }: PageProps) {
   const { id, name, website, places } = organization;
   const details = detailsOf(organization);
   const {
@@ -269,7 +274,7 @@ export function OrganizationPage({ organization }: { organization: Organization 
     programs.length > 1 && `${programs.length} programs`,
   ].filter(Boolean);
   const [photo, ...otherPhotos] = photos;
-  const camps = campsFrom(today(), null).filter(({ org }) => org === id);
+  const camps = campsFrom(day, null).filter(({ org }) => org === id);
   const funder = FUNDERS.find(
     (one) => one.name === name || hostOf(one.website) === hostOf(website),
   );
@@ -331,7 +336,11 @@ export function OrganizationPage({ organization }: { organization: Organization 
         </div>
         {photo ? (
           <figure className="relative h-64 sm:h-80 lg:h-full">
-            <img src={photo.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            <img
+              src={onOldWiki(photo.src)}
+              alt=""
+              className="absolute inset-0 h-full w-full object-cover"
+            />
             <figcaption className="absolute right-0 bottom-0 rounded-tl-xl bg-navy/85 px-3 py-1.5 text-[0.875rem]">
               Photo: {photo.from}
             </figcaption>

@@ -1,11 +1,12 @@
 import { createContext, type MouseEvent, type ReactNode, use } from 'react';
 import { hrefOf, type Page } from './address';
+import { OLD_WIKI } from './old-wiki';
 
 export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
 export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
 export const LINK = 'font-bold text-emphasis underline underline-offset-4 hover:decoration-2';
 /** Until equipment has a page here, today's wiki has it. */
-export const HANDCYCLES = 'https://wiki.ablebodied.org/shelves/handcycle-manufacturers';
+export const HANDCYCLES = `${OLD_WIKI}/shelves/handcycle-manufacturers`;
 export const SUGGEST = 'https://ablebodied.org/update/';
 
 /** Opens a page, at one of its parts. */

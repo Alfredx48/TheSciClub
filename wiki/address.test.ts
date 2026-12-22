@@ -1,0 +1,23 @@
+import { expect, it } from 'vitest';
+import { hrefOf, pageInAddress } from './address';
+import redirects from './public/_redirects?raw';
+
+const at = (address: string) => pageInAddress(new URL(address, 'https://wiki.example'));
+
+it('opens a page by its address, also one of the first kind, and the front page for no page', () => {
+  expect(at(hrefOf('org=borp-adaptive-sports'))).toBe('org=borp-adaptive-sports');
+  expect(at('/?org=borp-adaptive-sports')).toBe('org=borp-adaptive-sports');
+  expect(at(hrefOf('camps='))).toBe('camps=');
+  expect(at('/org/nobody')).toBe('');
+});
+
+it("sends each of the old wiki's addresses once, to a page there is", () => {
+  const rules = redirects
+    .split('\n')
+    .filter((line) => line.startsWith('/'))
+    .map((line) => line.split(' '));
+  expect(new Set(rules.map(([from]) => from)).size).toBe(rules.length);
+  const here = rules.map(([, to = '']) => to).filter((to) => to.startsWith('/'));
+  expect(here.length).toBeGreaterThan(200);
+  expect(here.filter((to) => hrefOf(at(to)) !== to)).toEqual([]);
+});

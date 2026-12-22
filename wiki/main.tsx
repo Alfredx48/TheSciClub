@@ -1,7 +1,9 @@
 import './wiki.css';
 import { StrictMode } from 'react';
-import { createRoot } from 'react-dom/client';
+import { createRoot, hydrateRoot } from 'react-dom/client';
+import { pageInAddress } from './address';
 import { App } from './app';
+import { today } from './dates';
 
 // A part that is gone because a newer version is out: load that, once.
 const RELOADED = 'wiki-reloaded';
@@ -14,9 +16,14 @@ window.addEventListener('vite:preloadError', (event) => {
 
 const root = document.getElementById('root');
 if (root) {
-  createRoot(root).render(
+  const page = pageInAddress();
+  // Written out at build time (scripts/prerender-wiki.mjs), and for which page.
+  const { page: ready, day = today() } = root.dataset;
+  const app = (
     <StrictMode>
-      <App />
-    </StrictMode>,
+      <App page={page} part={window.location.hash} written={day} />
+    </StrictMode>
   );
+  if (ready === page) hydrateRoot(root, app);
+  else createRoot(root).render(app);
 }

@@ -9,6 +9,8 @@ import { defineConfig, type Plugin } from 'vite';
  * admin site's is. It has no Supabase client and no service worker.
  */
 const root = import.meta.dirname;
+/** Set when it is built for its real address: until then, search engines are kept out. */
+const LIVE = process.env.VITE_WIKI_LIVE === '1';
 const MAP_TILES = 'https://tiles.openfreemap.org';
 
 /** The app's fonts, which the shared stylesheet names, and the club's drawing. */
@@ -33,8 +35,8 @@ function headersFile(): Plugin {
     "script-src 'self'",
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
-    // The organizations' photos are still on today's wiki.
-    `img-src 'self' data: blob: https://wiki.ablebodied.org ${MAP_TILES}`,
+    // The organizations' photos are still on the old wiki, whose address becomes wiki1.
+    `img-src 'self' data: blob: https://wiki.ablebodied.org https://wiki1.ablebodied.org ${MAP_TILES}`,
     "font-src 'self'",
     `connect-src 'self' ${MAP_TILES}`,
     "object-src 'none'",
@@ -54,13 +56,11 @@ function headersFile(): Plugin {
           `  Content-Security-Policy: ${policy}`,
           '  X-Content-Type-Options: nosniff',
           '  Referrer-Policy: strict-origin-when-cross-origin',
-          '  X-Robots-Tag: noindex, nofollow',
+          ...(LIVE ? [] : ['  X-Robots-Tag: noindex, nofollow']),
           '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
-          '/index.html',
-          '  Cache-Control: no-cache',
-          '/',
           '  Cache-Control: no-cache',
           '/assets/*',
+          '  ! Cache-Control',
           '  Cache-Control: public, max-age=31536000, immutable',
           '',
         ].join('\n'),

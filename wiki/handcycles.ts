@@ -1,3 +1,4 @@
+import { OLD_WIKI } from './old-wiki';
 import atv from './pictures/bowhead-reach.webp';
 import offRoad from './pictures/bowhead-rogue.webp';
 import tadpole from './pictures/bowhead-rx.webp';
@@ -9,7 +10,7 @@ import gravel from './pictures/top-end-force-3.webp';
 import road from './pictures/top-end-force-g.webp';
 
 /** Until each has a page here, today's wiki lists the models of a style, with prices. */
-const STYLES_BOOK = 'https://wiki.ablebodied.org/books/handcycle-styles/page/';
+const STYLES_BOOK = `${OLD_WIKI}/books/handcycle-styles/page/`;
 
 export interface CycleStyle {
   name: string;

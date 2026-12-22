@@ -3,7 +3,7 @@ import { type FunderId, isFunder, isNeed, type NeedId } from './grants';
 import { organizationOf } from './organizations';
 import { isSport, type SportId } from './sports';
 
-/** A page of the wiki, as it is written in the address. One file serves them all. */
+/** A page of the wiki, as it is written in the address. `org=able-bodied` is at /org/able-bodied. */
 export type Page =
   | ''
   | `sport=${SportId}`
@@ -15,11 +15,23 @@ export type Page =
 
 const KEYS = ['sport', 'grants', 'grant', 'camp', 'camps', 'org'] as const;
 
-export const hrefOf = (page: Page, part = ''): string => `./${page && `?${page}`}${part}`;
+const pathOf = (page: Page): string => `/${page.replace('=', '/').replace(/\/$/, '')}`;
+
+export const hrefOf = (page: Page, part = ''): string => `${pathOf(page)}${part}`;
+
+/** What is asked for, as `?org=…` or, since 2026-12-22, `/org/…`: links to the first kind were sent out. */
+function askedFor({ pathname, search }: Pick<Location, 'pathname' | 'search'>): URLSearchParams {
+  const [, key = '', value = ''] = pathname.split('/');
+  return KEYS.some((one) => one === key)
+    ? new URLSearchParams([[key, value]])
+    : new URLSearchParams(search);
+}
 
 /** The page in the address, or the front page where it names none that exists. */
-export function pageInAddress(search = window.location.search): Page {
-  const asked = new URLSearchParams(search);
+export function pageInAddress(
+  address: Pick<Location, 'pathname' | 'search'> = window.location,
+): Page {
+  const asked = askedFor(address);
   const sport = asked.get('sport');
   if (isSport(sport)) return `sport=${sport}`;
   const funder = asked.get('grant');
@@ -35,11 +47,7 @@ export function pageInAddress(search = window.location.search): Page {
   return asked.has('grants') || asked.has('grant') ? 'grants=' : '';
 }
 
-/** Puts a page in the address. Anything else in the address stays as it is. */
+/** Puts a page in the address. */
 export function putInAddress(page: Page, part = '') {
-  const address = new URL(window.location.href);
-  for (const key of KEYS) address.searchParams.delete(key);
-  for (const [key, value] of new URLSearchParams(page)) address.searchParams.set(key, value);
-  address.hash = part;
-  window.history.pushState(null, '', address);
+  window.history.pushState(null, '', hrefOf(page, part));
 }

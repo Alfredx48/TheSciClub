@@ -1,7 +1,7 @@
-# The public wiki's preview on Cloudflare (wiki/README.md): static files on a Worker of its own,
+# The public wiki on Cloudflare (wiki/README.md): static files on a Worker of its own,
 # with no code, no database and no address of the club's. .github/workflows/wiki.yml builds it
-# (vite.wiki.config.ts) and deploys it. Its headers, which keep it out of search engines, are in
-# dist-wiki/_headers.
+# (vite.wiki.config.ts) and deploys it, from main as ablebodied-wiki. Its headers are in
+# dist-wiki/_headers; the preview's keep it out of search engines.
 
 name = "ablebodied-wiki-preview"
 compatibility_date = "2026-10-01"
@@ -10,3 +10,4 @@ preview_urls = false
 
 [assets]
 directory = "../../dist-wiki"
+not_found_handling = "404-page"

@@ -13,9 +13,14 @@ const words = (options: Intl.DateTimeFormatOptions) =>
 export const dayWords = (day: string): string =>
   words({ month: 'long', day: 'numeric', year: 'numeric' }).format(at(day));
 
-/** "February 25 – 28, 2027" */
+/**
+ * "February 25 – 28, 2027". Browsers differ in how thin the spaces around the dash are, and the
+ * page must come out as it was written at build time.
+ */
 export const rangeWords = (from: string, to: string): string =>
-  words({ month: 'long', day: 'numeric', year: 'numeric' }).formatRange(at(from), at(to));
+  words({ month: 'long', day: 'numeric', year: 'numeric' })
+    .formatRange(at(from), at(to))
+    .replace(/\s/g, ' ');
 
 export const monthAndYear = (day: string): string =>
   words({ month: 'long', year: 'numeric' }).format(at(day));
