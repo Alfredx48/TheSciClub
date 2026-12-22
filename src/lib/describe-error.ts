@@ -200,3 +200,13 @@ function outOfStep(error: Failure): string {
   noteOutOfStep();
   return UPDATING_FAILURE;
 }
+
+/**
+ * Auth's wait before the same address or number may be sent another code, in
+ * seconds. Said only when one went to it moments ago, from another tab or
+ * device perhaps, and that one is good; any other limit sent nothing.
+ */
+export function secondsUntilAnother(message: string): number | undefined {
+  const wait = /only request this after (\d+) seconds?/i.exec(message);
+  return wait ? Number(wait[1]) : undefined;
+}

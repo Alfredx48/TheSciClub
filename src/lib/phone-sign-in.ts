@@ -1,5 +1,5 @@
 import type { UserIdentity } from '@supabase/supabase-js';
-import { describeError } from '@/lib/describe-error';
+import { describeError, secondsUntilAnother } from '@/lib/describe-error';
 import { heldInviteToken } from '@/lib/invite-token';
 import { toE164 } from '@/lib/phone';
 import { heldQrCode } from '@/lib/qr-codes';
@@ -33,7 +33,19 @@ export const PHONE_CODE_LENGTH = 6;
 /** What signup_needs_an_invite answers for a phone sign-up, word for word. */
 export const NOT_INVITED_NUMBER = 'This number is not on the invite list.';
 
-export type Result = { ok: true } | { ok: false; error: string; notInvited?: boolean };
+export type Result =
+  | { ok: true }
+  /**
+   * `sentAlready`: seconds until this number may be texted another; the last
+   * one is good. `spent`: the code was right, and is used up without signing in.
+   */
+  | {
+      ok: false;
+      error: string;
+      notInvited?: boolean;
+      sentAlready?: number;
+      spent?: boolean;
+    };
 
 interface AuthFailure {
   status?: number | undefined;
@@ -50,7 +62,12 @@ function sendFailure(error: AuthFailure, attempt: string): Result {
     return { ok: false, error: NOT_INVITED_NUMBER, notInvited: true };
   }
   if (error.status === 429 || error.code === 'over_sms_send_rate_limit') {
-    return { ok: false, error: 'Too many codes asked for. Wait a minute, then try again.' };
+    const sentAlready = secondsUntilAnother(error.message);
+    return {
+      ok: false,
+      error: 'Too many codes asked for. Wait a minute, then try again.',
+      ...(sentAlready === undefined ? {} : { sentAlready }),
+    };
   }
   if (error.code === 'sms_send_failed') {
     return { ok: false, error: 'We could not text that number. Check it, or use another way in.' };
@@ -118,7 +135,7 @@ export async function sendSignInCode(phone: string, door: 'signin' | 'join'): Pr
   ) {
     return sendClaimCode(e164);
   }
-  if (!error) claiming = null;
+  if (!error) setClaiming(null);
   return error ? sendFailure(error, 'The code was not sent. Try again in a minute.') : { ok: true };
 }
 
@@ -138,7 +155,7 @@ export async function sendCodeIfMember(
     options: { channel: 'sms', shouldCreateUser: false },
   });
   if (!error) {
-    claiming = null;
+    setClaiming(null);
     return { ok: true, member: true };
   }
   if (error.code === 'otp_disabled' || /signups not allowed/i.test(error.message)) {
@@ -152,8 +169,31 @@ export async function sendCodeIfMember(
  * The number Welcome back texted through claim-number: no account signs in
  * with it yet, but a member may have given it on their profile before numbers
  * could sign in (20261204010000). Its code goes back there, not to Auth.
+ * Kept for the tab too: a release can reload the page while they are at their
+ * texts (src/lib/stay-current.ts), and the code would then go to the wrong one.
  */
-let claiming: string | null = null;
+const CLAIMING_KEY = 'club:claiming-number';
+
+function claiming(): string | null {
+  try {
+    return window.sessionStorage.getItem(CLAIMING_KEY) ?? claimingHere;
+  } catch {
+    return claimingHere;
+  }
+}
+
+/** For a browser that blocks storage: this page's own memory. */
+let claimingHere: string | null = null;
+
+function setClaiming(e164: string | null): void {
+  claimingHere = e164;
+  try {
+    if (e164 === null) window.sessionStorage.removeItem(CLAIMING_KEY);
+    else window.sessionStorage.setItem(CLAIMING_KEY, e164);
+  } catch {
+    // Storage blocked: claimingHere has it.
+  }
+}
 
 /**
  * Any US number gets the code, member's or not: who gave it is said only to
@@ -165,7 +205,7 @@ async function sendClaimCode(e164: string): Promise<Result> {
     body: { phone: e164 },
   });
   if (answer.data?.sent === true) {
-    claiming = e164;
+    setClaiming(e164);
     return { ok: true };
   }
   const status = (answer.error as { context?: { status?: number } } | null)?.context?.status;
@@ -193,13 +233,17 @@ async function claimWithCode(e164: string, token: string): Promise<Result> {
     };
   }
   if (data.claimed !== true) {
-    claiming = null;
-    return { ok: false, error: NO_ACCOUNT_FOR_NUMBER };
+    setClaiming(null);
+    return { ok: false, error: NO_ACCOUNT_FOR_NUMBER, spent: true };
   }
-  claiming = null;
+  setClaiming(null);
   if (typeof data.token !== 'string') {
     // The number is on the account now; the usual code signs in by it.
-    return { ok: false, error: 'Your number is added. Press Send a new code to sign in.' };
+    return {
+      ok: false,
+      error: 'Your number is added. Press Send a new code to sign in.',
+      spent: true,
+    };
   }
   const { error } = await getSupabase().auth.verifyOtp({ token_hash: data.token, type: 'email' });
   return error ? codeFailure(error) : { ok: true };
@@ -213,7 +257,7 @@ export async function verifySignInCode(phone: string, code: string): Promise<Res
   if (token === null) return { ok: false, error: `Enter the ${PHONE_CODE_LENGTH}-digit code.` };
   // A texted code begins a session as `otp`, as an emailed one does (20261202000000).
   hintSignIn({ provider: 'phone' });
-  if (claiming === e164) return claimWithCode(e164, token);
+  if (claiming() === e164) return claimWithCode(e164, token);
   const { error } = await getSupabase().auth.verifyOtp({
     phone: plus(e164),
     token,

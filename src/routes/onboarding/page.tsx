@@ -65,7 +65,7 @@ import {
   snoozePasskeyOffer,
   upgradeToPasskeyQuietly,
 } from '@/lib/passkeys';
-import { formatPhoneInput } from '@/lib/phone';
+import { formatPhoneInput, toE164 } from '@/lib/phone';
 import {
   NO_ACCOUNT_FOR_NUMBER,
   phoneSignInEnabled,
@@ -124,12 +124,12 @@ import {
 } from '@/routes/onboarding/progress';
 import { ProveEmailStep } from '@/routes/onboarding/prove-email-step';
 import {
-  forgetSignInEmail,
-  keepSignInEmail,
-  keptSignInEmail,
+  forgetCodeSent,
+  keepCodeSent,
+  keptCodeSent,
   RESEND_WAIT,
   resendWaitLeft,
-} from '@/routes/onboarding/sign-in-email-sent';
+} from '@/routes/onboarding/sign-in-code-sent';
 import {
   CheckEmailLinkStep,
   CheckPhoneStep,
@@ -192,7 +192,7 @@ type Phase = 'wizard' | 'blocked' | 'submitting' | 'passkey-check' | 'passkey' |
 /** Where the invite check is run from: the doors, before anybody is through. */
 const DOORS: Step[] = ['welcome', 'signin', 'forgot', 'join', 'check-email', 'check-phone'];
 
-/** How long ago an email went, in milliseconds, from the seconds left to wait for another. */
+/** How long ago a code went, in milliseconds, from the seconds left to wait for another. */
 const sentAgo = (left = 0) => Math.max(0, RESEND_WAIT - left) * 1000;
 
 /** How long the birthday is read back before the step goes on by itself. */
@@ -205,16 +205,19 @@ export default function OnboardingPage() {
   // Sent from an event's registration to one door (public-event/next-step.tsx).
   const door = (useLocation().state as { door?: unknown } | null)?.door;
   const [phase, setPhase] = useState<Phase>('wizard');
-  // Reloaded under Check your email, with the code still to be typed
-  // (sign-in-email-sent.ts). An invitation or Join opens its own screen.
+  // Reloaded under Check your email or Check your texts, with the code still
+  // to be typed (sign-in-code-sent.ts). An invitation, or being sent to the
+  // other door, opens its own screen.
   const [resumed] = useState(() => {
-    const kept = keptSignInEmail();
-    return kept?.open &&
-      door !== 'join' &&
-      ![INVITE_PARAM, QR_PARAM, TEXT_INVITE_PARAM].some((key) => params.has(key))
-      ? kept
-      : null;
+    if ([INVITE_PARAM, QR_PARAM, TEXT_INVITE_PARAM].some((key) => params.has(key))) return null;
+    for (const way of ['email', 'phone'] as const) {
+      const kept = keptCodeSent(way);
+      if (kept?.open && (!door || door === kept.door)) return { way, ...kept };
+    }
+    return null;
   });
+  const resumedEmail = resumed?.way === 'email' ? resumed.to : null;
+  const resumedPhone = resumed?.way === 'phone' ? resumed : null;
   // Just registered for a public event (src/lib/event-audience.ts): the
   // welcome page says so, and joining starts from what they typed.
   const [registered] = useState(pendingRegistration);
@@ -224,21 +227,23 @@ export default function OnboardingPage() {
     registered
       ? {
           ...INITIAL_ONBOARDING_DATA,
-          email: resumed?.address ?? registered.email,
+          email: resumedEmail ?? registered.email,
           displayName: registered.name,
           phone: formatPhoneInput(registered.phone),
         }
-      : { ...INITIAL_ONBOARDING_DATA, email: resumed?.address ?? '' },
+      : { ...INITIAL_ONBOARDING_DATA, email: resumedEmail ?? '' },
   );
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
   const [forgotSent, setForgotSent] = useState(false);
   const [resendLeft, setResendLeft] = useState(() => (resumed ? resendWaitLeft(resumed.at) : 0));
-  const [signInSentAt, setSignInSentAt] = useState(resumed?.at ?? null);
+  const [codeSentAt, setCodeSentAt] = useState(resumed?.at ?? null);
   // "Check your email" serves joining and signing in by a code (the owner,
   // 2026-12-07: codes for email and phone, no passwords).
-  const [emailCodeFor, setEmailCodeFor] = useState<'join' | 'signin'>(resumed ? 'signin' : 'join');
+  const [emailCodeFor, setEmailCodeFor] = useState<'join' | 'signin'>(
+    resumedEmail !== null ? 'signin' : 'join',
+  );
   // Welcome back by password, for members who have one (the owner, 2026-12-08).
   const [usePassword, setUsePassword] = useState(false);
   // Google, Apple, a passkey and the password, folded under More ways.
@@ -250,7 +255,7 @@ export default function OnboardingPage() {
   const [blockedEmail, setBlockedEmail] = useState<string | null>(null);
   // "Text me a code" (lib/phone-sign-in.ts): the number to sign in with, kept
   // apart from data.phone, the event hosts' number with its texts box.
-  const [signInPhone, setSignInPhone] = useState('');
+  const [signInPhone, setSignInPhone] = useState(resumedPhone?.to ?? '');
   // No account for the number or address typed: counted in Admin › Errors, and
   // Request an invite offered under it (the owner, 2026-12-08: "log an error and
   // have it in admin when users try to log in with a phone number that is not in
@@ -262,7 +267,7 @@ export default function OnboardingPage() {
     noAccount ? error : null,
   );
   // The door the code was asked from, for Back and "Use a different number".
-  const [phoneDoor, setPhoneDoor] = useState<'signin' | 'join'>('signin');
+  const [phoneDoor, setPhoneDoor] = useState<'signin' | 'join'>(resumedPhone?.door ?? 'signin');
   const [blockedPhone, setBlockedPhone] = useState<string | null>(null);
   // Refused at the join form (20261012040000): no account, so nothing to sign out of.
   const [blockedAtSignUp, setBlockedAtSignUp] = useState(false);
@@ -332,7 +337,9 @@ export default function OnboardingPage() {
   // Join the club there goes straight in (the owner, 2026-12-07).
   const [step, setStep] = useState<Step>(() =>
     resumed
-      ? 'check-email'
+      ? resumed.way === 'email'
+        ? 'check-email'
+        : 'check-phone'
       : door === 'join'
         ? 'join'
         : cameByCode || cameByText
@@ -345,12 +352,18 @@ export default function OnboardingPage() {
   useEffect(() => {
     if (account.status === 'loading' || account.status === 'error') return;
     if (account.status !== 'signed-out') {
-      forgetSignInEmail();
+      forgetCodeSent('email');
+      forgetCodeSent('phone');
       return;
     }
-    const kept = keptSignInEmail();
-    const open = step === 'check-email' && emailCodeFor === 'signin';
-    if (kept && kept.open !== open) keepSignInEmail({ ...kept, open });
+    const showing = {
+      email: step === 'check-email' && emailCodeFor === 'signin',
+      phone: step === 'check-phone',
+    };
+    for (const way of ['email', 'phone'] as const) {
+      const kept = keptCodeSent(way);
+      if (kept && kept.open !== showing[way]) keepCodeSent(way, { ...kept, open: showing[way] });
+    }
   }, [account.status, step, emailCodeFor]);
   // Shut again on every screen: Join and Welcome back each start folded.
   const [moreOn, setMoreOn] = useState(step);
@@ -525,7 +538,7 @@ export default function OnboardingPage() {
     }
     setStep('signin');
     // Its code went with it: the next one asked for is sent.
-    if (expired) forgetSignInEmail();
+    if (expired) forgetCodeSent('email');
     if (expired)
       setError('That link has expired or was already used. Sign in, or ask for a new one.');
     else if (google) setError('Google did not sign you in. Try again, or use your email.');
@@ -938,9 +951,9 @@ export default function OnboardingPage() {
 
   /** Check your email, for the sign-in email sent then. */
   function openSignInEmail(at: number) {
-    keepSignInEmail({ address: cleanEmail(data.email), at, open: true });
+    keepCodeSent('email', { to: cleanEmail(data.email), at, open: true, door: 'signin' });
     setAwaiting(null);
-    setSignInSentAt(at);
+    setCodeSentAt(at);
     setEmailCodeFor('signin');
     setResendLeft(resendWaitLeft(at));
     setStep('check-email');
@@ -952,8 +965,8 @@ export default function OnboardingPage() {
    * sent: Resend there is the way to another (the owner, 2026-12-22).
    */
   async function submitSignIn() {
-    const kept = keptSignInEmail();
-    if (kept?.address === cleanEmail(data.email)) {
+    const kept = keptCodeSent('email');
+    if (kept?.to === cleanEmail(data.email)) {
       setError(null);
       setNotice(null);
       openSignInEmail(kept.at);
@@ -1026,8 +1039,28 @@ export default function OnboardingPage() {
     setStep('check-email');
   }
 
-  /** Texts a code from either door; an uninvited number is refused before any text. */
+  /** Check your texts, for the code texted then. */
+  function openTextedCode(door: 'signin' | 'join', at: number) {
+    keepCodeSent('phone', { to: signInPhone, at, open: true, door });
+    setPhoneDoor(door);
+    setCodeSentAt(at);
+    setResendLeft(resendWaitLeft(at));
+    setStep('check-phone');
+  }
+
+  /**
+   * Texts a code from either door; an uninvited number is refused before any
+   * text. One on its way to the number from the same door opens its screen
+   * and texts nothing, as an email's does.
+   */
   async function submitPhone(door: 'signin' | 'join') {
+    const kept = keptCodeSent('phone');
+    if (kept?.door === door && toE164(kept.to) === toE164(signInPhone)) {
+      setError(null);
+      setNotice(null);
+      openTextedCode(door, kept.at);
+      return;
+    }
     setBusy(true);
     setError(null);
     setNotice(null);
@@ -1040,13 +1073,11 @@ export default function OnboardingPage() {
       setPhase('blocked');
       return;
     }
-    if (!result.ok) {
+    if (!result.ok && result.sentAlready === undefined) {
       setError(result.error);
       return;
     }
-    setPhoneDoor(door);
-    setResendLeft(RESEND_WAIT);
-    setStep('check-phone');
+    openTextedCode(door, Date.now() - (result.ok ? 0 : sentAgo(result.sentAlready)));
   }
 
   /**
@@ -1109,7 +1140,10 @@ export default function OnboardingPage() {
     setNotice(null);
     const result = await verifySignInCode(signInPhone, code);
     setBusy(false);
-    if (!result.ok) setError(result.error);
+    if (result.ok) return;
+    // Asked for again, a new one is texted.
+    if (result.spent) forgetCodeSent('phone');
+    setError(result.error);
   }
 
   /** The code in the email, typed on Check your email when its link will not do. */
@@ -1129,12 +1163,12 @@ export default function OnboardingPage() {
     setNotice(null);
     const result = await sendSignInCode(signInPhone, phoneDoor);
     setBusy(false);
-    if (!result.ok) {
+    if (!result.ok && result.sentAlready === undefined) {
       setError(result.error);
       return;
     }
-    setResendLeft(RESEND_WAIT);
-    setNotice('Texted again.');
+    openTextedCode(phoneDoor, Date.now() - (result.ok ? 0 : sentAgo(result.sentAlready)));
+    if (result.ok) setNotice('Texted again.');
   }
 
   // Something to join with: an invite's link, a texted invitation, a code,
@@ -1775,7 +1809,7 @@ export default function OnboardingPage() {
       {step === 'check-email' && emailCodeFor === 'signin' ? (
         <CheckEmailLinkStep
           email={cleanEmail(data.email)}
-          sentAt={signInSentAt}
+          sentAt={codeSentAt}
           what="sign in"
           secondsLeft={resendLeft}
           busy={busy}
@@ -1818,6 +1852,7 @@ export default function OnboardingPage() {
       {step === 'check-phone' ? (
         <CheckPhoneStep
           phone={signInPhone}
+          sentAt={codeSentAt}
           secondsLeft={resendLeft}
           busy={busy}
           onResend={() => {

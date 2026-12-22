@@ -1,4 +1,4 @@
-import { describeError } from '@/lib/describe-error';
+import { describeError, secondsUntilAnother } from '@/lib/describe-error';
 import { heldInviteToken } from '@/lib/invite-token';
 import { heldQrCode } from '@/lib/qr-codes';
 import { signInAccountExists } from '@/lib/sign-in-account';
@@ -128,13 +128,11 @@ export async function sendEmailSignInCode(email: string): Promise<
     return { ok: false, error: NO_ACCOUNT_FOR_EMAIL, noAccount: true };
   }
   if (error.status === 429 || error.code === 'over_email_send_rate_limit') {
-    // Said only of an address sent one in the last minute, from another tab or
-    // device perhaps. Any other limit sent nothing.
-    const wait = /only request this after (\d+) seconds?/i.exec(error.message);
+    const sentAlready = secondsUntilAnother(error.message);
     return {
       ok: false,
       error: 'Too many emails asked for. Wait a minute, then try again.',
-      ...(wait ? { sentAlready: Number(wait[1]) } : {}),
+      ...(sentAlready === undefined ? {} : { sentAlready }),
     };
   }
   return {

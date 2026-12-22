@@ -3813,6 +3813,26 @@ describe('a reload while a sign-in code is on its way', () => {
     expect(screen.queryByRole('alert')).toBeNull();
   });
 
+  it('does the same for a texted code: stays through a reload, and texts once', async () => {
+    vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+    const first = await openSignIn();
+    await userEvent.type(screen.getByLabelText('Mobile number'), '4155550144');
+    await userEvent.click(screen.getByRole('button', { name: 'Text me a code' }));
+    expect(await screen.findByText('Check your texts')).toBeInTheDocument();
+    first.unmount();
+
+    renderJoin();
+    expect(await screen.findByText('Check your texts')).toBeInTheDocument();
+    expect(screen.getByText('(415) 555-0144')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Text it again in \d+s/ })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Use a different number' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Text me a code' }));
+    expect(await screen.findByText(/^Text sent at/)).toBeInTheDocument();
+    expect(calls.order.filter((o) => o.startsWith('signInWithOtp'))).toEqual([
+      'signInWithOtp:+14155550144',
+    ]);
+  });
+
   it('is forgotten once signed in, so signing out does not bring it back', async () => {
     const first = await openSignIn();
     await askForLink('sam@example.com');
