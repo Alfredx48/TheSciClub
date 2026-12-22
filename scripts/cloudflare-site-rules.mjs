@@ -3,6 +3,10 @@
 
 const LIVE_REF = 'erijdvqnxavwezsbbojv';
 
+/** The speed and error log's Worker (log-worker/): the test site has one of its own. */
+const LOG = 'https://sciclub-speed.';
+const TEST_LOG = 'https://sciclub-speed-tests.';
+
 /** The paths the Worker gives headers of its own (netlify/edge-functions/youtube-embed.ts). */
 const OWN_HEADERS = ['/embed/youtube.html', '/embed/youtube'];
 
@@ -40,7 +44,10 @@ export function cloudflareHeaders(toml, testRef) {
       if (line === '[headers.values]') continue;
       const [key, text] = value(line);
       if (key === 'for') path = text;
-      else values.push(`  ${key}: ${testRef ? text.replaceAll(LIVE_REF, testRef) : text}`);
+      else
+        values.push(
+          `  ${key}: ${testRef ? text.replaceAll(LIVE_REF, testRef).replaceAll(LOG, TEST_LOG) : text}`,
+        );
     }
     if (!path) throw new Error('netlify.toml: a [[headers]] without for');
     out.push(path, ...values);
