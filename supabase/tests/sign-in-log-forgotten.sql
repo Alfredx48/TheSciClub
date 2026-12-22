@@ -30,6 +30,8 @@ insert into auth.users (id, instance_id, aud, role, email, email_confirmed_at) v
   ('bbbbbbbb-9191-0000-0000-000000000002', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'removed@probe.test', now()),
   ('cccccccc-9191-0000-0000-000000000003', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'other@probe.test', now()),
   ('eeeeeeee-9191-0000-0000-000000000005', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'admin@probe.test', now());
+-- Each signed in, by a session with their own id (20261222110000).
+insert into auth.sessions (id, user_id) select u.id, u.id from auth.users u where u.id::text like 'aaaaaaaa-%' or u.id::text like 'bbbbbbbb-%' or u.id::text like 'cccccccc-%' or u.id::text like 'eeeeeeee-%';
 
 insert into public.members (id, type, status, display_name, birth_date, level_range, state, is_admin) values
   ('aaaaaaaa-9191-0000-0000-000000000001', 'peer', 'active', 'Leaver',  '1980-01-01', 'T1–T6', 'CA', false),
@@ -77,7 +79,7 @@ select leaver, removed, other, lookalike from probe_counts;
 \echo ''
 \echo '== 1. a member cannot call the forgetting directly (expect ERROR: permission denied) =='
 select set_config('request.jwt.claims',
-  '{"sub":"cccccccc-9191-0000-0000-000000000003","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"cccccccc-9191-0000-0000-000000000003","role":"authenticated","session_id":"cccccccc-9191-0000-0000-000000000003"}', true) is not null as ok;
 set local role authenticated;
 savepoint direct_call;
 select private.forget_sign_in_log('aaaaaaaa-9191-0000-0000-000000000001');
@@ -87,7 +89,7 @@ reset role;
 \echo ''
 \echo '== 2. Leaver deletes their account (expect one row, delete_my_account empty) =='
 select set_config('request.jwt.claims',
-  '{"sub":"aaaaaaaa-9191-0000-0000-000000000001","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"aaaaaaaa-9191-0000-0000-000000000001","role":"authenticated","session_id":"aaaaaaaa-9191-0000-0000-000000000001"}', true) is not null as ok;
 set local role authenticated;
 select public.delete_my_account();
 reset role;
@@ -105,7 +107,7 @@ select (select count(*) from auth.users where id = 'aaaaaaaa-9191-0000-0000-0000
 \echo ''
 \echo '== 5. a member who is not an administrator cannot remove Removed (expect ERROR: Not an administrator) =='
 select set_config('request.jwt.claims',
-  '{"sub":"cccccccc-9191-0000-0000-000000000003","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"cccccccc-9191-0000-0000-000000000003","role":"authenticated","session_id":"cccccccc-9191-0000-0000-000000000003"}', true) is not null as ok;
 set local role authenticated;
 savepoint not_admin;
 select public.admin_delete_member('bbbbbbbb-9191-0000-0000-000000000002');
@@ -119,7 +121,7 @@ select removed from probe_counts;
 \echo ''
 \echo '== 7. Admin removes Removed (expect one row, admin_delete_member empty) =='
 select set_config('request.jwt.claims',
-  '{"sub":"eeeeeeee-9191-0000-0000-000000000005","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"eeeeeeee-9191-0000-0000-000000000005","role":"authenticated","session_id":"eeeeeeee-9191-0000-0000-000000000005"}', true) is not null as ok;
 set local role authenticated;
 select public.admin_delete_member('bbbbbbbb-9191-0000-0000-000000000002');
 reset role;

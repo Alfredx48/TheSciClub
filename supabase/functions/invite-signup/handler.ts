@@ -28,7 +28,9 @@
  * number confirmed. Only for the number it went to. The password is the
  * page's own, random and never shown, to sign in with this once; after, the
  * number signs in by a texted code as any other. A number that already has
- * an account is refused by Auth, so the link works once.
+ * an account is refused by Auth, so the link works once. The account is noted
+ * as joined by the link, so the number's first texted code ends the sign-ins
+ * from before it (20261222110000).
  */
 
 export const MIN_PASSWORD = 8;
@@ -63,6 +65,8 @@ export interface Deps {
   textInviteNumber(token: string): Promise<string | null>;
   /** Makes the account with the number confirmed: its id, or null if refused for any reason. */
   createConfirmedPhoneUser(number: string, password: string): Promise<string | null>;
+  /** Notes the account as joined by a texted link (note_texted_join). */
+  noteTextedJoin(account: string): Promise<boolean>;
 }
 
 async function byText(body: Record<string, unknown>, deps: Deps): Promise<{ created: boolean }> {
@@ -73,7 +77,11 @@ async function byText(body: Record<string, unknown>, deps: Deps): Promise<{ crea
   const number = usNumber(phone);
   if (!number || password.length < MIN_PASSWORD || !token.trim()) return { created: false };
   if ((await deps.textInviteNumber(token.trim())) !== number) return { created: false };
-  return { created: (await deps.createConfirmedPhoneUser(number, password)) !== null };
+  const account = await deps.createConfirmedPhoneUser(number, password);
+  if (!account) return { created: false };
+  if (await deps.noteTextedJoin(account)) return { created: true };
+  await deps.removeUser(account);
+  return { created: false };
 }
 
 async function make(

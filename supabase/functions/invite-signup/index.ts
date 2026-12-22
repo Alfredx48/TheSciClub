@@ -128,6 +128,14 @@ const deps: Deps = {
     const made = (await response.json()) as { id?: unknown };
     return typeof made.id === 'string' ? made.id : null;
   },
+  async noteTextedJoin(account) {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/note_texted_join`, {
+      method: 'POST',
+      headers: serviceHeaders,
+      body: JSON.stringify({ p_account: account }),
+    });
+    return response.ok && (await response.json()) === true;
+  },
 };
 
 Deno.serve(async (request) => {
