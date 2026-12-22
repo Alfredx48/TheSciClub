@@ -1,13 +1,21 @@
-import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { type Page, pageInAddress, putInAddress } from './address';
+import { CampPage } from './camp-page';
+import { campOf } from './camps';
 import { today } from './dates';
 import { FunderPage } from './funder-page';
 import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
 import { LandingPage } from './landing-page';
-import { type Open, OpenContext, Shell } from './shell';
+import { organizationOf } from './organizations';
+import { type Open, OpenContext, Shell, WIDTH } from './shell';
 import { SportPage } from './sport-page';
 import { isSport, sportName } from './sports';
+
+// What these pages say is most of the wiki's words, so they come when one is opened.
+const OrganizationPage = lazy(() =>
+  import('./organization-page').then(({ OrganizationPage }) => ({ default: OrganizationPage })),
+);
 
 /** A page, and the part of it to begin at. A new one each time, so that each is gone to. */
 interface Shown {
@@ -25,6 +33,24 @@ function pageFor(page: Page, day: string) {
   if (kind === 'grants') {
     const need = isNeed(value) ? value : null;
     return { title: 'Grant guide', body: <GrantsPage day={day} need={need} /> };
+  }
+  if (kind === 'camp') {
+    const camp = campOf(value);
+    if (camp) return { title: camp.name, body: <CampPage key={value} camp={camp} day={day} /> };
+  }
+  if (kind === 'org') {
+    const organization = organizationOf(value);
+    if (organization)
+      return {
+        title: organization.name,
+        body: (
+          <Suspense
+            fallback={<main className={`${WIDTH} min-h-dvh py-8 text-ink2`}>Loading…</main>}
+          >
+            <OrganizationPage key={value} organization={organization} />
+          </Suspense>
+        ),
+      };
   }
   const funder = funderOf(value);
   if (funder)

@@ -18,8 +18,6 @@ export interface Place {
   city?: string;
   region?: string;
   country?: string;
-  /** Its own page on the wiki, for one of several places. */
-  wiki?: string;
   latitude?: number;
   longitude?: number;
   organization: Organization;
@@ -28,9 +26,10 @@ export interface Place {
 /** An organization is listed once, however many places it has. */
 export interface Organization {
   id: string;
+  /** Its page's name in the address. */
+  slug: string;
   name: string;
   website?: string;
-  wiki?: string;
   places: Place[];
 }
 
@@ -48,6 +47,9 @@ export const ORGANIZATIONS: readonly Organization[] = (data as Row[])
     return organization;
   })
   .toSorted((a, b) => a.name.localeCompare(b.name, 'en', { ignorePunctuation: true }));
+
+export const organizationOf = (slug: string): Organization | undefined =>
+  ORGANIZATIONS.find((organization) => organization.slug === slug);
 
 const PLACES: readonly Place[] = ORGANIZATIONS.flatMap(({ places }) => places);
 

@@ -1,32 +1,11 @@
 import { ArrowRight, CalendarDays } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { CampLists } from './camp-cards';
+import { CAMPS, CAMPS_BEFORE } from './camps';
 import { dayWords } from './dates';
+import { Fact, List } from './facts';
 import { Get1Help2 } from './grant-cards';
 import { type Funder, GRANTS_CHECKED, type Grant, laterRounds, stateOf } from './grants';
 import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
-
-function Fact({ name, children }: { name: string; children: ReactNode }) {
-  return (
-    <div>
-      <dt className="font-bold">{name}</dt>
-      <dd className="mt-0.5">{children}</dd>
-    </div>
-  );
-}
-
-function List({ name, items = [] }: { name: string; items?: readonly string[] | undefined }) {
-  if (items.length === 0) return null;
-  return (
-    <div className="mb-5 break-inside-avoid">
-      <h4 className="font-bold text-[1.0625rem]">{name}</h4>
-      <ul className="mt-1 list-disc space-y-1 pl-5">
-        {items.map((item) => (
-          <li key={item}>{item}</li>
-        ))}
-      </ul>
-    </div>
-  );
-}
 
 function OneGrant({ grant, day }: { grant: Grant; day: string }) {
   const { state, words } = stateOf(grant, day);
@@ -90,6 +69,8 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
     campaign,
     grants,
   } = funder;
+  const camps = CAMPS.filter(({ by, to }) => by === id && to >= day);
+  const campsBefore = CAMPS_BEFORE.filter(({ by }) => by === id);
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
       <PageLink page="grants=" className={`${LINK} inline-flex min-h-11 items-center`}>
@@ -132,6 +113,12 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
               {tip}
             </p>
           ))}
+        </section>
+      )}
+      {camps.length + campsBefore.length > 0 && (
+        <section id="camps" className="mt-10">
+          <h2 className={HEADING}>Their camps</h2>
+          <CampLists coming={camps} before={campsBefore} />
         </section>
       )}
       <section className="mt-8 rounded-2xl border border-line bg-paper p-5 sm:p-6 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">

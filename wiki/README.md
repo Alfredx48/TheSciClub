@@ -14,9 +14,15 @@ site is: a change here never makes an installed app reload.
   programs: name, website, and each of its places with its town and sports. An
   organization is listed once, with a point on the map for every place it has.
   A place names the programs that meet there, and what to know before going,
-  such as that a chair is kept somewhere else. No emails, no people. It stands in
+  such as that a chair is kept somewhere else. No people. It stands in
   for a public, read-only view in the database, which replaces it when the
   organizations move there. `organizations.ts` is the only file that reads it.
+- Every organization has a page (`?org=`, by its `slug`), which the map and the list
+  open. What it says beyond the map is in `data/organization-pages.json`: what they
+  offer, addresses and days, equipment, contact, photos. It is loaded with the first
+  such page. Only an organization's own email is in it, never a person's, and what is
+  not known is left out: the page asks its readers for it. The photos are still on
+  today's wiki, and have to move before that does.
 - A sport's page is the same file with `?sport=` in its address (`app.tsx`).
   Cycling's also has the styles of handcycles (`handcycles.ts`): what they are
   good for, and how many models today's wiki lists of each.
@@ -25,7 +31,11 @@ site is: a change here never makes an installed app reload.
   grants on it: when to apply, how much, who can, what to prepare. The grant
   guide (`?grants=`) lists them all by date. They are in `data/grants.json`, which
   `grants.ts` reads; `campaign` marks a place to raise money, not a grant.
-- Grants and `camps.ts` come from each organizer's own page, with the day it was
+- Every camp to come has a page (`?camp=`), and is listed on the page of the
+  organization that runs it.
+- The camps are in `jobs/event-ingest/camps.json`, which the club's calendar is filled
+  from too.
+- Grants and camps come from each organizer's own page, with the day it was
   checked.
 - The map is drawn by MapLibre from OpenFreeMap: the club's own tiles cover
   the United States only, and answer only the club's addresses.

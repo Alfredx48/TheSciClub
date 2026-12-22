@@ -1,4 +1,4 @@
-import { ChevronDown, ExternalLink, Search } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import { Fragment, lazy, Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import {
   byOrganization,
@@ -11,6 +11,7 @@ import {
   type Placed,
   townOf,
 } from './organizations';
+import { PageLink } from './shell';
 import { isSport, type SportId, sportName } from './sports';
 
 // The map's code is far bigger than the rest of the page, so the page is there first.
@@ -35,39 +36,18 @@ function sportsLine(sports: readonly SportId[], first: SportId | null): string {
 
 const LINK = 'font-bold text-emphasis underline underline-offset-2';
 
-const OwnWebsite = () => (
-  <ExternalLink
-    role="img"
-    aria-label="Opens their own website"
-    className="ml-1.5 inline h-4 w-4 align-[-2px] text-ink2"
-  />
-);
-
 /** One of several places: its name and town, and which of the organization's programs are there. */
 function PlaceLine({ place }: { place: Place }) {
-  const label = [place.name, townOf(place)].filter(Boolean).join(', ');
   const { programs = [] } = place;
   return (
     <>
-      {place.wiki ? (
-        <a href={place.wiki} className="text-ink underline underline-offset-2">
-          {label}
-        </a>
-      ) : (
-        label
-      )}
+      {[place.name, townOf(place)].filter(Boolean).join(', ')}
       {programs.length > 0 && (
         <span className="block text-[0.9375rem] text-ink2">
-          {programs.map(({ name, link, note }, n) => (
+          {programs.map(({ name, note }, n) => (
             <Fragment key={name}>
               {n > 0 && (programs[n - 1]?.note ? '. ' : ', ')}
-              {link ? (
-                <a href={link} className="underline underline-offset-2">
-                  {name}
-                </a>
-              ) : (
-                name
-              )}
+              {name}
               {note && `. ${note}`}
             </Fragment>
           ))}
@@ -87,7 +67,7 @@ interface RowProps {
 }
 
 function Row({ organization, here, sport, onAll }: RowProps) {
-  const { name, website, wiki, places: all } = organization;
+  const { name, slug, places: all } = organization;
   const sports = [...new Set(here.flatMap((place) => place.sports))];
   const line = sports.length > 0 && (
     <span className="block text-[0.9375rem] text-ink2">{sportsLine(sports, sport)}</span>
@@ -98,12 +78,11 @@ function Row({ organization, here, sport, onAll }: RowProps) {
     const notes = (first.programs ?? []).flatMap(({ note }) => note ?? []);
     return (
       <li className="border-line border-b last:border-b-0">
-        <a
-          href={wiki ?? website}
+        <PageLink
+          page={`org=${slug}`}
           className="block px-4 py-3 text-ink hover:bg-tint focus-visible:outline-offset-[-3px]"
         >
           <span className={LINK}>{name}</span>
-          {!wiki && <OwnWebsite />}
           {where && <span className="block">{where}</span>}
           {line}
           {notes.map((note) => (
@@ -111,7 +90,7 @@ function Row({ organization, here, sport, onAll }: RowProps) {
               {note}
             </span>
           ))}
-        </a>
+        </PageLink>
       </li>
     );
   }
@@ -119,10 +98,9 @@ function Row({ organization, here, sport, onAll }: RowProps) {
   const named = here.slice(0, onAll && here.length > PLACES_NAMED + 1 ? PLACES_NAMED : undefined);
   return (
     <li className="border-line border-b px-4 py-3 last:border-b-0">
-      <a href={wiki ?? website} className={LINK}>
+      <PageLink page={`org=${slug}`} className={LINK}>
         {name}
-      </a>
-      {!wiki && <OwnWebsite />}
+      </PageLink>
       <ul className="mt-0.5">
         {named.map((place) => (
           <li key={place.id} className="py-0.5">

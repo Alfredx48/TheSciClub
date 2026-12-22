@@ -11,7 +11,11 @@ export function Get1Help2({ linked = true }: { linked?: boolean }) {
           Get 1:1 help applying for grants
         </h2>
         <p className="mt-1.5 max-w-[44rem] text-[1.0625rem]">
-          Get1Help2 is Able Bodied’s program for people who want their own handcycle. We help you
+          Get1Help2 is a program of{' '}
+          <a href="https://ablebodied.org" className={LINK}>
+            Able Bodied
+          </a>
+          , the nonprofit behind this wiki, for people who want their own handcycle. We help you
           choose one that fits you, guide you one on one through your grant applications, and help
           you create a tax-deductible fundraiser on{' '}
           {linked ? (
@@ -22,7 +26,7 @@ export function Get1Help2({ linked = true }: { linked?: boolean }) {
             'Help Hope Live'
           )}
           . There is an online meeting every month where people share how it is going. All we ask in
-          return is that you bring in at least two more people.
+          return is that you bring at least two more people into the program.
         </p>
       </div>
       <a

@@ -1,7 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import clubIcon from '../public/brand/sci-club-app-icon.svg?url';
+import { CampLists } from './camp-cards';
 import { CAMP_GUIDE, CAMPS, CAMPS_BEFORE, CAMPS_CHECKED } from './camps';
-import { dayOf, dayWords, monthOf, rangeWords } from './dates';
+import { dayWords } from './dates';
 import { Get1Help2, GrantCards } from './grant-cards';
 import { comingUp, GIVERS, GRANT_COUNT } from './grants';
 import { HEADING, LINK, PageLink } from './shell';
@@ -10,60 +11,12 @@ import type { SportId } from './sports';
 /** The camps still to come, for one sport or for all. */
 export function Camps({ day, sport }: { day: string; sport: SportId | null }) {
   const coming = CAMPS.filter(({ to, sports }) => to >= day && (!sport || sports.includes(sport)));
-  // All of last year's were for cycling.
-  const before = !sport || sport === 'cycling' ? CAMPS_BEFORE : [];
+  const before = CAMPS_BEFORE.filter(({ other }) => !sport || (sport === 'cycling' && !other));
   if (coming.length + before.length === 0) return null;
   return (
     <section id="camps" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Multi-day camps</h2>
-      {coming.length > 0 && (
-        <ul className="mt-5 grid gap-3 md:grid-cols-2">
-          {coming.map(({ name, where, from, to, about, link }) => (
-            <li
-              key={name}
-              className="flex gap-4 rounded-2xl border border-line bg-paper p-4 sm:p-5"
-            >
-              <div
-                aria-hidden="true"
-                className="grid h-16 w-16 shrink-0 content-center rounded-xl bg-navy text-center text-white"
-              >
-                <span className="font-bold text-[0.9375rem] leading-tight">{monthOf(from)}</span>
-                <span className="font-bold font-display text-[1.625rem] leading-none">
-                  {dayOf(from)}
-                </span>
-              </div>
-              <div>
-                <h3 className="font-bold text-[1.1875rem] leading-snug">
-                  <a href={link} className={LINK}>
-                    {name}
-                  </a>
-                </h3>
-                <p className="mt-1">
-                  {rangeWords(from, to)}
-                  <br />
-                  {where}
-                </p>
-                <p className="mt-1.5 text-ink2">{about}</p>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
-      {before.length > 0 && (
-        <h3 className="mt-7 font-bold text-[1.1875rem]">Held in 2026, no 2027 dates yet</h3>
-      )}
-      <ul className="mt-2 grid gap-x-8 md:grid-cols-2">
-        {before.map(({ name, where, when, link }) => (
-          <li key={name} className="border-line border-b py-3">
-            <a href={link} className={LINK}>
-              {name}
-            </a>
-            <span className="block text-ink2">
-              {where}. Was in {when}.
-            </span>
-          </li>
-        ))}
-      </ul>
+      <CampLists coming={coming} before={before} />
       <p className="mt-4 text-ink2">
         Dates checked on each organizer’s website, {dayWords(CAMPS_CHECKED)}.{' '}
         <a href={CAMP_GUIDE} className={LINK}>

@@ -1,6 +1,7 @@
 [
   {
     "id": "ORG-001",
+    "slug": "accessible-waters-and-adventures",
     "name": "Accessible Waters and Adventures",
     "website": "https://www.accessiblewatersandadventures.org",
     "places": [
@@ -17,9 +18,9 @@
   },
   {
     "id": "ORG-002",
+    "slug": "rocky-mountain-adaptive",
     "name": "Rocky Mountain Adaptive",
     "website": "https://rockymountainadaptive.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/rocky-mountain-adaptive",
     "places": [
       {
         "id": "ORG-002",
@@ -34,12 +35,12 @@
   },
   {
     "id": "ORG-003",
+    "slug": "challenge-alaska",
     "name": "Challenge Alaska",
     "website": "https://www.challengealaska.org/",
     "places": [
       {
         "id": "ORG-003",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/challenge-alaska",
         "city": "Anchorage",
         "region": "AK",
         "country": "USA",
@@ -64,7 +65,6 @@
       },
       {
         "id": "ORG-004",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/challenge-alaska-girdwood",
         "city": "Girdwood",
         "region": "AK",
         "country": "USA",
@@ -76,9 +76,9 @@
   },
   {
     "id": "ORG-005",
+    "slug": "southeast-alaska-independent-living-inc-outdoor-community",
     "name": "Southeast Alaska Independent Living, Inc. (SAIL) Outdoor Community Access (ORCA)",
     "website": "https://www.sailinc.org/orcarecreation-services",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/southeast-alaska-independent-living-inc-sail-outdoor-community-access-orca",
     "places": [
       {
         "id": "ORG-005",
@@ -104,9 +104,9 @@
   },
   {
     "id": "ORG-006",
+    "slug": "ozark-adaptive-sports-association",
     "name": "Ozark Adaptive Sports Association",
     "website": "https://www.ozasa.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/ozark-adaptive-sports-association",
     "places": [
       {
         "id": "ORG-006",
@@ -121,6 +121,7 @@
   },
   {
     "id": "ORG-007",
+    "slug": "ability360",
     "name": "Ability360",
     "website": "https://ability360.org/sports-fitness/",
     "places": [
@@ -149,9 +150,9 @@
   },
   {
     "id": "ORG-008",
+    "slug": "southern-arizona-adaptive-sports",
     "name": "Southern Arizona Adaptive Sports",
     "website": "https://www.soazadaptivesports.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/southern-arizona-adaptive-sports",
     "places": [
       {
         "id": "ORG-008",
@@ -166,9 +167,9 @@
   },
   {
     "id": "ORG-009",
+    "slug": "university-of-arizona-adaptive-athletics",
     "name": "University of Arizona Adaptive Athletics",
     "website": "https://adaptiveathletics.arizona.edu/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/university-of-arizona-adaptive-athletics",
     "places": [
       {
         "id": "ORG-009",
@@ -183,9 +184,9 @@
   },
   {
     "id": "ORG-010",
+    "slug": "kootenay-adaptive-sports-association",
     "name": "Kootenay Adaptive Sports Association",
     "website": "https://kootenayadaptive.wordpress.com",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/kootenay-adaptive-sports-association",
     "places": [
       {
         "id": "ORG-010",
@@ -200,9 +201,9 @@
   },
   {
     "id": "ORG-011",
+    "slug": "ability-first-sports",
     "name": "Ability First Sports",
     "website": "https://abilityfirstsports.org/year-round-activities/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/ability-first-sports",
     "places": [
       {
         "id": "ORG-011",
@@ -217,9 +218,9 @@
   },
   {
     "id": "ORG-012",
+    "slug": "able-bodied-inc",
     "name": "Able Bodied Inc.",
     "website": "https://ablebodied.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/able-bodied-san-jose",
     "places": [
       {
         "id": "ORG-012",
@@ -234,9 +235,9 @@
   },
   {
     "id": "ORG-014",
+    "slug": "access-mammoth",
     "name": "Access Mammoth",
     "website": "https://accessmammoth.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/disabled-sports-eastern-sierra",
     "places": [
       {
         "id": "ORG-014",
@@ -251,6 +252,7 @@
   },
   {
     "id": "ORG-015",
+    "slug": "accessible-off-road",
     "name": "Accessible Off-Road (AOR)",
     "website": "https://accessibleoffroad.org/",
     "places": [
@@ -264,6 +266,7 @@
   },
   {
     "id": "ORG-016",
+    "slug": "achieve-tahoe",
     "name": "Achieve Tahoe",
     "website": "https://www.achievetahoe.org/",
     "places": [
@@ -290,6 +293,7 @@
   },
   {
     "id": "ORG-018",
+    "slug": "adaptive-freedom-foundation",
     "name": "Adaptive Freedom Foundation",
     "website": "https://www.adaptivefreedomfoundation.org/",
     "places": [
@@ -306,6 +310,7 @@
   },
   {
     "id": "ORG-020",
+    "slug": "ampsurf",
     "name": "AmpSurf",
     "website": "https://www.ampsurf.org/",
     "places": [
@@ -322,6 +327,7 @@
   },
   {
     "id": "ORG-021",
+    "slug": "angel-city-sports",
     "name": "Angel City Sports",
     "website": "https://angelcitysports.org/",
     "places": [
@@ -338,6 +344,7 @@
   },
   {
     "id": "ORG-022",
+    "slug": "anza-borrego-desert-state-park",
     "name": "Anza-Borrego Desert State Park",
     "website": "https://www.parks.ca.gov/",
     "places": [
@@ -354,6 +361,7 @@
   },
   {
     "id": "ORG-023",
+    "slug": "bay-area-association-of-disabled-sailors",
     "name": "Bay Area Association of Disabled Sailors (BAADS)",
     "website": "https://www.baads.org/",
     "places": [
@@ -371,6 +379,7 @@
   },
   {
     "id": "ORG-024",
+    "slug": "bay-area-ridge-trail-council",
     "name": "Bay Area Ridge Trail Council",
     "website": "https://ridgetrail.org/",
     "places": [
@@ -387,6 +396,7 @@
   },
   {
     "id": "ORG-025",
+    "slug": "bear-valley-mountain-resort",
     "name": "Bear Valley Mountain Resort",
     "website": "https://www.bearvalley.com/",
     "places": [
@@ -403,9 +413,9 @@
   },
   {
     "id": "ORG-026",
+    "slug": "borp-adaptive-sports",
     "name": "BORP Adaptive Sports",
     "website": "https://www.borp.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/borp-adaptive-sports",
     "places": [
       {
         "id": "ORG-026-1",
@@ -644,6 +654,7 @@
   },
   {
     "id": "ORG-028",
+    "slug": "cal-poly-san-luis-obispo",
     "name": "Cal Poly San Luis Obispo",
     "website": "https://healthresearch.calpoly.edu/",
     "places": [
@@ -660,9 +671,9 @@
   },
   {
     "id": "ORG-030",
+    "slug": "california-international-marathon",
     "name": "California International Marathon",
     "website": "https://runcim.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/california-international-marathon",
     "places": [
       {
         "id": "ORG-030",
@@ -677,6 +688,7 @@
   },
   {
     "id": "ORG-031",
+    "slug": "california-state-parks-mendocino-sector-mendocino-land-trust",
     "name": "California State Parks Mendocino Sector / Mendocino Land Trust",
     "website": "https://www.mendocinolandtrust.org/",
     "places": [
@@ -818,9 +830,9 @@
   },
   {
     "id": "ORG-032",
+    "slug": "casa-colina-outdoor-adventures-and-wheelchair-sports-program",
     "name": "Casa Colina Outdoor Adventures and Wheelchair Sports Program",
     "website": "https://www.casacolina.org/programs-services/community-services/outdoor-adventures-and-wheelchair-sports/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/casa-colina-outdoor-adventures-and-wheelchair-sports-program",
     "places": [
       {
         "id": "ORG-032",
@@ -835,9 +847,9 @@
   },
   {
     "id": "ORG-033",
+    "slug": "central-california-adaptive-sports-center",
     "name": "Central California Adaptive Sports Center",
     "website": "https://www.centralcaladaptive.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/central-california-adaptive-sports-center",
     "places": [
       {
         "id": "ORG-033",
@@ -862,12 +874,12 @@
   },
   {
     "id": "ORG-034",
+    "slug": "challenged-athletes-foundation",
     "name": "Challenged Athletes Foundation (CAF)",
     "website": "https://www.challengedathletes.org/",
     "places": [
       {
         "id": "ORG-034",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/challenged-athletes-foundation-caf",
         "city": "San Diego",
         "region": "CA",
         "country": "USA",
@@ -878,7 +890,6 @@
       {
         "id": "ORG-035",
         "name": "Northern California",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/challenged-athletes-foundation-caf-norcal",
         "city": "San Francisco",
         "region": "CA",
         "country": "USA",
@@ -890,6 +901,7 @@
   },
   {
     "id": "ORG-037",
+    "slug": "challenged-sailors-san-diego",
     "name": "Challenged Sailors San Diego",
     "website": "https://www.challengedsailors.org",
     "places": [
@@ -907,6 +919,7 @@
   },
   {
     "id": "ORG-038",
+    "slug": "city-of-burbank-parks-and-recreation",
     "name": "City of Burbank Parks & Recreation",
     "website": "https://www.burbankca.gov/",
     "places": [
@@ -923,6 +936,7 @@
   },
   {
     "id": "ORG-039",
+    "slug": "city-of-los-angeles-recreation-and-parks",
     "name": "City of Los Angeles Recreation and Parks",
     "website": "https://adaptivesportsla.recreation.parks.lacity.gov",
     "places": [
@@ -939,9 +953,9 @@
   },
   {
     "id": "ORG-040",
+    "slug": "city-of-sacramento-access-leisure",
     "name": "City of Sacramento Access Leisure",
     "website": "https://www.cityofsacramento.gov/ypce/access-leisure",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/city-of-sacramento-access-leisure",
     "places": [
       {
         "id": "ORG-040-1",
@@ -1011,6 +1025,7 @@
   },
   {
     "id": "ORG-043",
+    "slug": "city-of-santa-barbara-parks-and-recreation",
     "name": "City of Santa Barbara Parks & Recreation",
     "website": "https://sbparksandrec.santabarbaraca.gov/",
     "places": [
@@ -1034,6 +1049,7 @@
   },
   {
     "id": "ORG-044",
+    "slug": "cottage-rehabilitation-hospital",
     "name": "Cottage Rehabilitation Hospital (Cottage Health)",
     "website": "https://www.cottagehealth.org/",
     "places": [
@@ -1050,6 +1066,7 @@
   },
   {
     "id": "ORG-045",
+    "slug": "crystal-cove-conservancy-crystal-cove-state-park",
     "name": "Crystal Cove Conservancy / Crystal Cove State Park",
     "website": "https://crystalcove.org/",
     "places": [
@@ -1072,6 +1089,7 @@
   },
   {
     "id": "ORG-047",
+    "slug": "east-bay-regional-park-district",
     "name": "East Bay Regional Park District",
     "website": "https://www.ebparks.org/",
     "places": [
@@ -1104,6 +1122,7 @@
   },
   {
     "id": "ORG-048",
+    "slug": "environmental-traveling-companions",
     "name": "Environmental Traveling Companions (ETC)",
     "website": "https://www.etctrips.org/",
     "places": [
@@ -1120,6 +1139,7 @@
   },
   {
     "id": "ORG-050",
+    "slug": "friends-of-santa-cruz-state-parks-ca-state-parks-santa-cruz",
     "name": "Friends of Santa Cruz State Parks / CA State Parks Santa Cruz District",
     "website": "https://thatsmypark.org/",
     "places": [
@@ -1257,6 +1277,7 @@
   },
   {
     "id": "ORG-051",
+    "slug": "golden-gate-national-recreation-area",
     "name": "Golden Gate National Recreation Area (NPS)",
     "website": "https://www.nps.gov/goga/",
     "places": [
@@ -1375,9 +1396,9 @@
   },
   {
     "id": "ORG-052",
+    "slug": "high-fives-foundation",
     "name": "High Fives Foundation",
     "website": "https://highfivesfoundation.org/adaptive-sport/cycling-mountain-bike/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/high-fives-foundation",
     "places": [
       {
         "id": "ORG-052",
@@ -1392,6 +1413,7 @@
   },
   {
     "id": "ORG-053",
+    "slug": "lgs-recreation",
     "name": "LGS Recreation (Los Gatos-Saratoga)",
     "website": "https://lgsrecreation.org/",
     "places": [
@@ -1408,6 +1430,7 @@
   },
   {
     "id": "ORG-054",
+    "slug": "life-rolls-on",
     "name": "Life Rolls On",
     "website": "https://www.liferollson.org/",
     "places": [
@@ -1421,6 +1444,7 @@
   },
   {
     "id": "ORG-055",
+    "slug": "marin-county-parks",
     "name": "Marin County Parks",
     "website": "https://parks.marincounty.gov/",
     "places": [
@@ -1437,9 +1461,9 @@
   },
   {
     "id": "ORG-056",
+    "slug": "los-angeles-marathon-handcycle-division",
     "name": "Los Angeles Marathon handcycle division",
     "website": "https://www.mccourtfoundation.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/los-angeles-marathon-handcycle-division",
     "places": [
       {
         "id": "ORG-056",
@@ -1454,6 +1478,7 @@
   },
   {
     "id": "ORG-057",
+    "slug": "midpeninsula-regional-open-space-district",
     "name": "Midpeninsula Regional Open Space District",
     "website": "https://www.openspace.org/",
     "places": [
@@ -1470,6 +1495,7 @@
   },
   {
     "id": "ORG-058",
+    "slug": "national-center-for-equine-facilitated-therapy",
     "name": "National Center for Equine Facilitated Therapy (NCEFT)",
     "website": "https://www.nceft.org/",
     "places": [
@@ -1486,9 +1512,9 @@
   },
   {
     "id": "ORG-059",
+    "slug": "northern-california-spinal-cord-injury-foundation",
     "name": "Northern California Spinal Cord Injury Foundation (NorCal SCI)",
     "website": "https://norcalsci.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/northern-california-spinal-cord-injury-foundation-norcal-sci",
     "places": [
       {
         "id": "ORG-059",
@@ -1503,6 +1529,7 @@
   },
   {
     "id": "ORG-060",
+    "slug": "paracliffhangers",
     "name": "ParaCliffHangers",
     "website": "https://www.paracliffhangers.org/",
     "places": [
@@ -1519,6 +1546,7 @@
   },
   {
     "id": "ORG-061",
+    "slug": "point-reyes-national-seashore",
     "name": "Point Reyes National Seashore (NPS)",
     "website": "https://www.nps.gov/pore/",
     "places": [
@@ -1551,9 +1579,9 @@
   },
   {
     "id": "ORG-062",
+    "slug": "ramp-recreation-access-motivating-people",
     "name": "RAMP - Recreation Access Motivating People (rampitup.org)",
     "website": "http://rampitup.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/ramp-recreation-access-motivating-people-rampituporg",
     "places": [
       {
         "id": "ORG-062",
@@ -1568,9 +1596,9 @@
   },
   {
     "id": "ORG-063",
+    "slug": "rancho-los-amigos-national-rehabilitation-center",
     "name": "Rancho Los Amigos National Rehabilitation Center",
     "website": "https://dhs.lacounty.gov/rancho/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/rancho-los-amigos-national-rehabilitation-center",
     "places": [
       {
         "id": "ORG-063",
@@ -1585,6 +1613,7 @@
   },
   {
     "id": "ORG-064",
+    "slug": "redwood-national-and-state-parks-redwood-parks-conservancy",
     "name": "Redwood National and State Parks / Redwood Parks Conservancy",
     "website": "https://redwoodparksconservancy.org/",
     "places": [
@@ -1633,6 +1662,7 @@
   },
   {
     "id": "ORG-065",
+    "slug": "ride-a-wave",
     "name": "Ride A Wave",
     "website": "https://www.rideawave.org/",
     "places": [
@@ -1649,6 +1679,7 @@
   },
   {
     "id": "ORG-066",
+    "slug": "ride-on-therapeutic-horsemanship",
     "name": "Ride On Therapeutic Horsemanship",
     "website": "https://www.rideon.org/",
     "places": [
@@ -1665,6 +1696,7 @@
   },
   {
     "id": "ORG-067",
+    "slug": "sacramento-state-aquatic-center",
     "name": "Sacramento State Aquatic Center",
     "website": "https://sacstateaquaticcenter.com/",
     "places": [
@@ -1681,6 +1713,7 @@
   },
   {
     "id": "ORG-068",
+    "slug": "santa-clara-county-parks",
     "name": "Santa Clara County Parks",
     "website": "https://parkhere.org/",
     "places": [
@@ -1697,6 +1730,7 @@
   },
   {
     "id": "ORG-069",
+    "slug": "shared-adventures",
     "name": "Shared Adventures",
     "website": "https://sharedadventures.org/",
     "places": [
@@ -1713,6 +1747,7 @@
   },
   {
     "id": "ORG-072",
+    "slug": "sierra-at-tahoe",
     "name": "Sierra-at-Tahoe",
     "website": "https://sierraattahoe.com/",
     "places": [
@@ -1729,6 +1764,7 @@
   },
   {
     "id": "ORG-073",
+    "slug": "sonoma-county-regional-parks",
     "name": "Sonoma County Regional Parks",
     "website": "https://parks.sonomacounty.ca.gov/",
     "places": [
@@ -1777,6 +1813,7 @@
   },
   {
     "id": "ORG-074",
+    "slug": "stoke-for-life-foundation",
     "name": "Stoke for Life Foundation",
     "website": "https://stokeforlife.org/",
     "places": [
@@ -1793,9 +1830,9 @@
   },
   {
     "id": "ORG-075",
+    "slug": "team-possabilities",
     "name": "Team Possabilities",
     "website": "https://teampossabilities.org/adaptive-sports/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/team-possabilities",
     "places": [
       {
         "id": "ORG-075",
@@ -1810,6 +1847,7 @@
   },
   {
     "id": "ORG-077",
+    "slug": "team-river-runner-palo-alto-chapter",
     "name": "Team River Runner - Palo Alto Chapter",
     "website": "https://www.teamriverrunner.org/",
     "places": [
@@ -1826,9 +1864,9 @@
   },
   {
     "id": "ORG-078",
+    "slug": "tour-de-big-bear",
     "name": "Tour de Big Bear",
     "website": "https://tourdebigbear.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/tour-de-big-bear",
     "places": [
       {
         "id": "ORG-078",
@@ -1843,6 +1881,7 @@
   },
   {
     "id": "ORG-079",
+    "slug": "trinidad-coastal-land-trust",
     "name": "Trinidad Coastal Land Trust",
     "website": "https://www.trinidadcoastallandtrust.org/",
     "places": [
@@ -1867,9 +1906,9 @@
   },
   {
     "id": "ORG-080",
+    "slug": "triumph-foundation",
     "name": "Triumph Foundation",
     "website": "https://triumph-foundation.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/triumph-foundation",
     "places": [
       {
         "id": "ORG-080",
@@ -1884,6 +1923,7 @@
   },
   {
     "id": "ORG-081",
+    "slug": "u-s-adaptive-recreation-center",
     "name": "U.S. Adaptive Recreation Center (USARC)",
     "website": "https://www.usarc.org/",
     "places": [
@@ -1900,6 +1940,7 @@
   },
   {
     "id": "ORG-082",
+    "slug": "valley-childrens-healthcare",
     "name": "Valley Children's Healthcare",
     "website": "https://www.valleychildrens.org/",
     "places": [
@@ -1916,9 +1957,9 @@
   },
   {
     "id": "ORG-083",
+    "slug": "city-of-san-diego-therapeutic-recreation-services",
     "name": "City of San Diego Therapeutic Recreation Services",
     "website": "https://sandiego.gov/event/soldier-ride-san-diego",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/wounded-warrior-project-city-of-san-diego",
     "places": [
       {
         "id": "ORG-083",
@@ -1997,6 +2038,7 @@
   },
   {
     "id": "ORG-084",
+    "slug": "yosemite-national-park",
     "name": "Yosemite National Park (NPS)",
     "website": "https://www.nps.gov/yose/",
     "places": [
@@ -2013,6 +2055,7 @@
   },
   {
     "id": "ORG-085",
+    "slug": "access-unbound",
     "name": "Access Unbound",
     "website": "https://www.accessunbound.org/",
     "places": [
@@ -2029,6 +2072,7 @@
   },
   {
     "id": "ORG-086",
+    "slug": "adaptive-action-sports",
     "name": "Adaptive Action Sports",
     "website": "https://adacs.org/",
     "places": [
@@ -2045,9 +2089,9 @@
   },
   {
     "id": "ORG-088",
+    "slug": "adaptive-adventures",
     "name": "Adaptive Adventures",
     "website": "https://adaptiveadventures.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-adventures",
     "places": [
       {
         "id": "ORG-088",
@@ -2125,9 +2169,9 @@
   },
   {
     "id": "ORG-090",
+    "slug": "adaptive-sports-association",
     "name": "Adaptive Sports Association (ASA)",
     "website": "https://asadurango.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-sports-association-asa",
     "places": [
       {
         "id": "ORG-090-1",
@@ -2197,9 +2241,9 @@
   },
   {
     "id": "ORG-092",
+    "slug": "adaptive-sports-center-of-crested-butte",
     "name": "Adaptive Sports Center of Crested Butte",
     "website": "https://www.adaptivesports.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-sports-center-of-crested-butte",
     "places": [
       {
         "id": "ORG-092",
@@ -2240,9 +2284,9 @@
   },
   {
     "id": "ORG-093",
+    "slug": "angletech-cycledifferent",
     "name": "Angletech / CycleDifferent",
     "website": "https://www.angletechcycles.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/angletech-cycledifferent",
     "places": [
       {
         "id": "ORG-093",
@@ -2257,6 +2301,7 @@
   },
   {
     "id": "ORG-094",
+    "slug": "boulder-county-parks-and-open-space",
     "name": "Boulder County Parks & Open Space",
     "website": "https://bouldercounty.gov/open-space/",
     "places": [
@@ -2273,9 +2318,9 @@
   },
   {
     "id": "ORG-095",
+    "slug": "breckenridge-outdoor-education-center",
     "name": "Breckenridge Outdoor Education Center",
     "website": "https://www.boec.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/breckenridge-outdoor-education-center",
     "places": [
       {
         "id": "ORG-095",
@@ -2417,6 +2462,7 @@
   },
   {
     "id": "ORG-096",
+    "slug": "challenge-aspen",
     "name": "Challenge Aspen",
     "website": "https://challengeaspen.org/",
     "places": [
@@ -2434,6 +2480,7 @@
   },
   {
     "id": "ORG-098",
+    "slug": "childrens-hospital-colorado",
     "name": "Children's Hospital Colorado",
     "website": "https://www.childrenscolorado.org/",
     "places": [
@@ -2466,6 +2513,7 @@
   },
   {
     "id": "ORG-099",
+    "slug": "city-of-aurora-parks-recreation-and-open-space",
     "name": "City of Aurora Parks, Recreation & Open Space",
     "website": "https://www.auroragov.org",
     "places": [
@@ -2505,9 +2553,9 @@
   },
   {
     "id": "ORG-101",
+    "slug": "city-of-boulder-open-space-and-mountain-parks",
     "name": "City of Boulder Open Space & Mountain Parks (OSMP)",
     "website": "https://bouldercolorado.gov/departments/open-space-mountain-parks",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/city-of-boulder-open-space-mountain-parks-osmp",
     "places": [
       {
         "id": "ORG-101",
@@ -2522,6 +2570,7 @@
   },
   {
     "id": "ORG-102",
+    "slug": "city-of-boulder-parks-and-recreation-expand",
     "name": "City of Boulder Parks & Recreation - EXPAND",
     "website": "https://bouldercolorado.gov/departments/parks-recreation",
     "places": [
@@ -2545,6 +2594,7 @@
   },
   {
     "id": "ORG-103",
+    "slug": "city-of-colorado-springs-parks-recreation-and-cultural",
     "name": "City of Colorado Springs Parks, Recreation & Cultural Services",
     "website": "https://coloradosprings.gov/parks",
     "places": [
@@ -2616,9 +2666,9 @@
   },
   {
     "id": "ORG-104",
+    "slug": "city-of-colorado-springs-therapeutic-recreation-program",
     "name": "City of Colorado Springs Therapeutic Recreation Program (TRP)",
     "website": "https://coloradosprings.gov/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/city-of-colorado-springs-therapeutic-recreation-program-trp",
     "places": [
       {
         "id": "ORG-104",
@@ -2633,6 +2683,7 @@
   },
   {
     "id": "ORG-105",
+    "slug": "city-of-fort-collins-adaptive-recreation-opportunities",
     "name": "City of Fort Collins - Adaptive Recreation Opportunities (ARO)",
     "website": "https://www.fortcollins.gov/",
     "places": [
@@ -2655,6 +2706,7 @@
   },
   {
     "id": "ORG-106",
+    "slug": "city-of-fort-collins-natural-areas",
     "name": "City of Fort Collins Natural Areas",
     "website": "https://www.fortcollins.gov/Activities/Parks-Natural-Areas-and-Trails/Natural-Areas",
     "places": [
@@ -2671,9 +2723,9 @@
   },
   {
     "id": "ORG-107",
+    "slug": "colorado-discover-ability",
     "name": "Colorado Discover Ability",
     "website": "https://www.cdagj.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/colorado-discover-ability",
     "places": [
       {
         "id": "ORG-107",
@@ -2714,6 +2766,7 @@
   },
   {
     "id": "ORG-108",
+    "slug": "colorado-parks-and-wildlife",
     "name": "Colorado Parks & Wildlife",
     "website": "https://cpw.state.co.us",
     "places": [
@@ -2833,9 +2886,9 @@
   },
   {
     "id": "ORG-115",
+    "slug": "colorado-springs-sports-corp",
     "name": "Colorado Springs Sports Corp",
     "website": "https://www.coloradospringssports.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/colorado-springs-sports-corp",
     "places": [
       {
         "id": "ORG-115",
@@ -2850,9 +2903,9 @@
   },
   {
     "id": "ORG-116",
+    "slug": "craig-hospital",
     "name": "Craig Hospital",
     "website": "https://craighospital.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/craig-hospital",
     "places": [
       {
         "id": "ORG-116-1",
@@ -2867,9 +2920,9 @@
   },
   {
     "id": "ORG-118",
+    "slug": "denver-century-ride",
     "name": "Denver Century Ride",
     "website": "https://www.denvercenturyride.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/denver-century-ride",
     "places": [
       {
         "id": "ORG-118",
@@ -2884,6 +2937,7 @@
   },
   {
     "id": "ORG-119",
+    "slug": "denver-parks-and-recreation",
     "name": "Denver Parks & Recreation",
     "website": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Parks-Recreation",
     "places": [
@@ -3012,6 +3066,7 @@
   },
   {
     "id": "ORG-121",
+    "slug": "ignite-adaptive-sports",
     "name": "Ignite Adaptive Sports",
     "website": "https://www.igniteadaptivesports.org/",
     "places": [
@@ -3029,9 +3084,9 @@
   },
   {
     "id": "ORG-122",
+    "slug": "jefferson-county-parks-and-open-space",
     "name": "Jefferson County Parks & Open Space (JCPOS)",
     "website": "https://www.jeffco.us/1244/Parks-Open-Space",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/jefferson-county-parks-open-space-jcpos",
     "places": [
       {
         "id": "ORG-122",
@@ -3062,9 +3117,9 @@
   },
   {
     "id": "ORG-123",
+    "slug": "jewish-family-service-of-colorado",
     "name": "Jewish Family Service of Colorado",
     "website": "https://jewishfamilyservice.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/jewish-family-service-of-colorado",
     "places": [
       {
         "id": "ORG-123",
@@ -3079,9 +3134,9 @@
   },
   {
     "id": "ORG-124",
+    "slug": "kids-mobility-network",
     "name": "Kids Mobility Network",
     "website": "https://kidsmobility.net/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/kids-mobility-network",
     "places": [
       {
         "id": "ORG-124",
@@ -3096,6 +3151,7 @@
   },
   {
     "id": "ORG-125",
+    "slug": "larimer-county-natural-resources",
     "name": "Larimer County Natural Resources",
     "website": "https://www.larimer.gov/naturalresources",
     "places": [
@@ -3112,6 +3168,7 @@
   },
   {
     "id": "ORG-126",
+    "slug": "montrose-recreation-district",
     "name": "Montrose Recreation District",
     "website": "https://montroserec.specialdistrict.org/",
     "places": [
@@ -3144,9 +3201,9 @@
   },
   {
     "id": "ORG-127",
+    "slug": "national-sports-center-for-the-disabled",
     "name": "National Sports Center for the Disabled (NSCD)",
     "website": "https://nscd.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/national-sports-center-for-the-disabled",
     "places": [
       {
         "id": "ORG-127",
@@ -3250,6 +3307,7 @@
   },
   {
     "id": "ORG-129",
+    "slug": "outdoor-buddies",
     "name": "Outdoor Buddies",
     "website": "https://www.outdoorbuddies.org/",
     "places": [
@@ -3263,6 +3321,7 @@
   },
   {
     "id": "ORG-130",
+    "slug": "paradox-sports",
     "name": "Paradox Sports",
     "website": "https://www.paradoxsports.org/",
     "places": [
@@ -3279,6 +3338,7 @@
   },
   {
     "id": "ORG-131",
+    "slug": "rocky-mountain-national-park",
     "name": "Rocky Mountain National Park",
     "website": "https://www.nps.gov/romo/",
     "places": [
@@ -3319,9 +3379,9 @@
   },
   {
     "id": "ORG-132",
+    "slug": "rocky-mountain-regional-va-medical-center-sci-d-recreational",
     "name": "Rocky Mountain Regional VA Medical Center - SCI/D Recreational Therapy",
     "website": "https://www.va.gov/eastern-colorado-health-care/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/rocky-mountain-regional-va-medical-center-scid-recreational-therapy",
     "places": [
       {
         "id": "ORG-132-1",
@@ -3342,9 +3402,9 @@
   },
   {
     "id": "ORG-133",
+    "slug": "steamboat-adaptive-recreational-sports-stars",
     "name": "Steamboat Adaptive Recreational Sports-STARS",
     "website": "https://www.steamboatstars.com",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/steamboat-adaptive-recreational-sports-stars",
     "places": [
       {
         "id": "ORG-133",
@@ -3400,9 +3460,9 @@
   },
   {
     "id": "ORG-134",
+    "slug": "steamboat-resort-steamboat-bike-park",
     "name": "Steamboat Resort - Steamboat Bike Park",
     "website": "https://www.steamboat.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/steamboat-resort-steamboat-bike-park",
     "places": [
       {
         "id": "ORG-134",
@@ -3417,9 +3477,9 @@
   },
   {
     "id": "ORG-135",
+    "slug": "telluride-adaptive-sports-program",
     "name": "Telluride Adaptive Sports Program (TASP)",
     "website": "https://tellurideadaptivesports.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/telluride-adaptive-sports-program",
     "places": [
       {
         "id": "ORG-135",
@@ -3444,6 +3504,7 @@
   },
   {
     "id": "ORG-137",
+    "slug": "the-independence-center",
     "name": "The Independence Center",
     "website": "https://www.theindependencecenter.org/",
     "places": [
@@ -3460,6 +3521,7 @@
   },
   {
     "id": "ORG-138",
+    "slug": "the-lockwood-foundation",
     "name": "The Lockwood Foundation",
     "website": "https://www.thelockwoodfoundation.org/",
     "places": [
@@ -3476,6 +3538,7 @@
   },
   {
     "id": "ORG-139",
+    "slug": "vail-and-beaver-creek-adaptive-programs",
     "name": "Vail & Beaver Creek Adaptive Programs (Vail Resorts)",
     "website": "https://www.vail.com",
     "places": [
@@ -3515,6 +3578,7 @@
   },
   {
     "id": "ORG-140",
+    "slug": "wilderness-on-wheels-foundation",
     "name": "Wilderness on Wheels Foundation",
     "website": "https://www.wildernessonwheels.org/",
     "places": [
@@ -3531,6 +3595,7 @@
   },
   {
     "id": "ORG-141",
+    "slug": "gaylord-sports-association",
     "name": "Gaylord Sports Association",
     "website": "https://sportsassociation.gaylord.org/",
     "places": [
@@ -3559,9 +3624,9 @@
   },
   {
     "id": "ORG-142",
+    "slug": "summit-adaptive-sports-inc",
     "name": "Summit Adaptive Sports, Inc.",
     "website": "https://www.summitadaptive.org/summer-fall-sports",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/summit-adaptive-sports",
     "places": [
       {
         "id": "ORG-142",
@@ -3576,9 +3641,9 @@
   },
   {
     "id": "ORG-143",
+    "slug": "memorial-healthcare-adaptive-sports-and-recreational-therapy",
     "name": "Memorial Healthcare Adaptive Sports and Recreational Therapy",
     "website": "https://www.mhs.net/services/rehabilitation/conditions-treatments-services/adaptive-sports",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/memorial-healthcare-adaptive-sports-and-recreational-therapy",
     "places": [
       {
         "id": "ORG-143",
@@ -3593,9 +3658,9 @@
   },
   {
     "id": "ORG-144",
+    "slug": "wounded-warriors-abilities-ranch",
     "name": "Wounded Warriors Abilities Ranch",
     "website": "https://woundedwarriorsabilitiesranch.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/wounded-warriors-abilities-ranch",
     "places": [
       {
         "id": "ORG-144",
@@ -3610,9 +3675,9 @@
   },
   {
     "id": "ORG-145",
+    "slug": "blazesports-america",
     "name": "BlazeSports America",
     "website": "https://www.blazesports.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/blazesports-america",
     "places": [
       {
         "id": "ORG-145",
@@ -3627,12 +3692,12 @@
   },
   {
     "id": "ORG-147",
+    "slug": "catalyst-sports",
     "name": "Catalyst Sports",
     "website": "https://catalystsports.org",
     "places": [
       {
         "id": "ORG-147",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/catalyst-sports-inc-nc",
         "city": "Asheville",
         "region": "NC",
         "country": "USA",
@@ -3642,7 +3707,6 @@
       },
       {
         "id": "ORG-148",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/catalyst-sports-inc-ga",
         "city": "Atlanta",
         "region": "GA",
         "country": "USA",
@@ -3652,7 +3716,6 @@
       },
       {
         "id": "ORG-149",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/catalyst-sports-augusta",
         "city": "Augusta",
         "region": "GA",
         "country": "USA",
@@ -3662,7 +3725,6 @@
       },
       {
         "id": "ORG-150",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/catalyst-sports-inc-tn",
         "city": "Knoxville",
         "region": "TN",
         "country": "USA",
@@ -3674,6 +3736,7 @@
   },
   {
     "id": "ORG-152",
+    "slug": "shepherd-center",
     "name": "Shepherd Center",
     "website": "https://shepherd.org/treatment/services-clinics/adaptive-sports/",
     "places": [
@@ -3705,9 +3768,9 @@
   },
   {
     "id": "ORG-154",
+    "slug": "adaptive-sports-iowa",
     "name": "Adaptive Sports Iowa",
     "website": "https://www.adaptivesportsiowa.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-sports-iowa",
     "places": [
       {
         "id": "ORG-154",
@@ -3722,6 +3785,7 @@
   },
   {
     "id": "ORG-155",
+    "slug": "higher-ground-sun-valley",
     "name": "Higher Ground Sun Valley",
     "website": "https://www.highergroundusa.org/",
     "places": [
@@ -3751,6 +3815,7 @@
   },
   {
     "id": "ORG-156",
+    "slug": "idaho-outdoor-field-house",
     "name": "Idaho Outdoor Field House",
     "website": "https://www.idahofieldhouse.org/fh-programs",
     "places": [
@@ -3767,9 +3832,9 @@
   },
   {
     "id": "ORG-157",
+    "slug": "valley-adaptive-sports",
     "name": "Valley Adaptive Sports",
     "website": "https://valleyadaptivesports.org/cycling/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/valley-adaptive-sports",
     "places": [
       {
         "id": "ORG-157",
@@ -3784,9 +3849,9 @@
   },
   {
     "id": "ORG-158",
+    "slug": "dare2tri",
     "name": "Dare2Tri",
     "website": "https://www.dare2tri.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/dare2tri",
     "places": [
       {
         "id": "ORG-158",
@@ -3801,9 +3866,9 @@
   },
   {
     "id": "ORG-159",
+    "slug": "great-lakes-adaptive-sports-association",
     "name": "Great Lakes Adaptive Sports Association (GLASA)",
     "website": "https://www.glasa.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/great-lakes-adaptive-sports-association-glasa",
     "places": [
       {
         "id": "ORG-159",
@@ -3831,9 +3896,9 @@
   },
   {
     "id": "ORG-160",
+    "slug": "shirley-ryan-abilitylab-adaptive-sports-and-fitness-program",
     "name": "Shirley Ryan AbilityLab Adaptive Sports and Fitness Program",
     "website": "https://www.sralab.org/services/adaptive-sports",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/shirley-ryan-abilitylab-adaptive-sports-and-fitness-program",
     "places": [
       {
         "id": "ORG-160",
@@ -3848,9 +3913,9 @@
   },
   {
     "id": "ORG-161",
+    "slug": "accessport-america",
     "name": "AccesSport America",
     "website": "https://goaccess.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/accessport-america",
     "places": [
       {
         "id": "ORG-161",
@@ -3865,9 +3930,9 @@
   },
   {
     "id": "ORG-162",
+    "slug": "all-out-adventures",
     "name": "All Out Adventures",
     "website": "https://www.alloutadventures.org/programs",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/all-out-adventures",
     "places": [
       {
         "id": "ORG-162",
@@ -3882,9 +3947,9 @@
   },
   {
     "id": "ORG-163",
+    "slug": "boston-marathon-handcycle-division",
     "name": "Boston Marathon handcycle division (B.A.A.)",
     "website": "https://www.baa.org/races/boston-marathon/info-for-para-adaptive-athletes/handcycle-program/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/boston-marathon-handcycle-division-baa",
     "places": [
       {
         "id": "ORG-163",
@@ -3899,12 +3964,12 @@
   },
   {
     "id": "ORG-165",
+    "slug": "spaulding-adaptive-sports-centers",
     "name": "Spaulding Adaptive Sports Centers",
     "website": "https://sasc.spauldingrehab.org/default.aspx",
     "places": [
       {
         "id": "ORG-165",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/spaulding-adaptive-sports-centers-spaulding-rehabilitation-network",
         "city": "Charlestown",
         "region": "MA",
         "country": "USA",
@@ -3941,7 +4006,6 @@
       {
         "id": "ORG-242",
         "name": "North Shore",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/spaulding-adaptive-sports-centers-north-shore",
         "city": "Salem",
         "region": "MA",
         "country": "USA",
@@ -3963,9 +4027,9 @@
   },
   {
     "id": "ORG-166",
+    "slug": "waypoint-adventure",
     "name": "Waypoint Adventure",
     "website": "https://ma.waypointadventure.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/waypoint-adventure",
     "places": [
       {
         "id": "ORG-166",
@@ -3980,9 +4044,9 @@
   },
   {
     "id": "ORG-167",
+    "slug": "medstar-national-rehabilitation-network",
     "name": "MedStar National Rehabilitation Network",
     "website": "https://www.medstarhealth.org/services/adaptive-sports-fitness-program",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/medstar-national-rehabilitation-network",
     "places": [
       {
         "id": "ORG-167",
@@ -3997,9 +4061,9 @@
   },
   {
     "id": "ORG-168",
+    "slug": "move-united",
     "name": "Move United",
     "website": "https://moveunitedsport.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/move-united",
     "places": [
       {
         "id": "ORG-168",
@@ -4031,9 +4095,9 @@
   },
   {
     "id": "ORG-169",
+    "slug": "adaptive-outdoor-education-center",
     "name": "Adaptive Outdoor Education Center",
     "website": "https://adaptiveoutdooreducationcenter.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-outdoor-education-center",
     "places": [
       {
         "id": "ORG-169",
@@ -4048,9 +4112,9 @@
   },
   {
     "id": "ORG-170",
+    "slug": "maine-adaptive-sports-and-recreation",
     "name": "Maine Adaptive Sports and Recreation",
     "website": "https://www.maineadaptive.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/maine-adaptive-sports-recreation",
     "places": [
       {
         "id": "ORG-170",
@@ -4065,9 +4129,9 @@
   },
   {
     "id": "ORG-171",
+    "slug": "pineland-farms",
     "name": "Pineland Farms",
     "website": "https://pinelandfarms.org/recreation/vast/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/pineland-farms",
     "places": [
       {
         "id": "ORG-171",
@@ -4082,9 +4146,9 @@
   },
   {
     "id": "ORG-172",
+    "slug": "kentwood-parks-and-recreation-department",
     "name": "Kentwood Parks & Recreation Department",
     "website": "https://www.kentwood.us/city_services/city_departments/parks_and_recreation/adaptive.php",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/kentwood-parks-recreation-department",
     "places": [
       {
         "id": "ORG-172",
@@ -4111,9 +4175,9 @@
   },
   {
     "id": "ORG-173",
+    "slug": "mary-free-bed-wheelchair-and-adaptive-sports",
     "name": "Mary Free Bed Wheelchair and Adaptive Sports",
     "website": "https://www.maryfreebed.com/specialties/wheelchair-adaptive-sports",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/mary-free-bed-wheelchair-and-adaptive-sports",
     "places": [
       {
         "id": "ORG-173",
@@ -4140,9 +4204,9 @@
   },
   {
     "id": "ORG-174",
+    "slug": "michigan-sports-unlimited",
     "name": "Michigan Sports Unlimited",
     "website": "https://michigansportsunlimited.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/michigan-sports-unlimited",
     "places": [
       {
         "id": "ORG-174",
@@ -4167,9 +4231,9 @@
   },
   {
     "id": "ORG-175",
+    "slug": "courage-kenny-rehabilitation-institute-twin-cities",
     "name": "Courage Kenny Rehabilitation Institute-Twin Cities",
     "website": "https://account.allinahealth.org/services/184",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/courage-kenny-rehabilitation-institute-twin-cities",
     "places": [
       {
         "id": "ORG-175",
@@ -4196,9 +4260,9 @@
   },
   {
     "id": "ORG-176",
+    "slug": "northland-adaptive-recreation",
     "name": "Northland Adaptive Recreation",
     "website": "https://www.northlandadaptive.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/northland-adaptive-recreation",
     "places": [
       {
         "id": "ORG-176",
@@ -4226,6 +4290,7 @@
   },
   {
     "id": "ORG-177",
+    "slug": "disabled-athlete-sports-association",
     "name": "Disabled Athlete Sports Association (DASA)",
     "website": "https://www.dasasports.org",
     "places": [
@@ -4253,9 +4318,9 @@
   },
   {
     "id": "ORG-178",
+    "slug": "dream-adaptive-recreation-inc",
     "name": "DREAM Adaptive Recreation, Inc.",
     "website": "https://www.dreamadaptive.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/dream-adaptive-recreation",
     "places": [
       {
         "id": "ORG-178",
@@ -4270,6 +4335,7 @@
   },
   {
     "id": "ORG-179",
+    "slug": "eagle-mount-billings",
     "name": "Eagle Mount - Billings",
     "website": "https://eaglemountbillings.org/",
     "places": [
@@ -4286,9 +4352,9 @@
   },
   {
     "id": "ORG-180",
+    "slug": "eagle-mount-bozeman",
     "name": "Eagle Mount - Bozeman",
     "website": "https://www.eaglemount.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/eagle-mount-bozeman",
     "places": [
       {
         "id": "ORG-180",
@@ -4303,6 +4369,7 @@
   },
   {
     "id": "ORG-181",
+    "slug": "missoula-adaptive-recreation-and-sports",
     "name": "Missoula Adaptive Recreation & Sports",
     "website": "https://www.missoulaadaptiverec.org/",
     "places": [
@@ -4319,9 +4386,9 @@
   },
   {
     "id": "ORG-182",
+    "slug": "central-maine-adaptive-sports",
     "name": "Central Maine Adaptive Sports",
     "website": "https://centralmaineadaptivesports.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/central-maine-adaptive-sports",
     "places": [
       {
         "id": "ORG-182",
@@ -4336,9 +4403,9 @@
   },
   {
     "id": "ORG-183",
+    "slug": "atrium-health-adaptive-sports-and-adventures-program",
     "name": "Atrium Health Adaptive Sports and Adventures Program (ASAP)",
     "website": "https://atriumhealth.org/medical-services/specialty-care/rehabilitation/adaptive-sports-and-adventures-program",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/atrium-health-adaptive-sports-and-adventures-program-asap",
     "places": [
       {
         "id": "ORG-183",
@@ -4353,9 +4420,9 @@
   },
   {
     "id": "ORG-184",
+    "slug": "north-carolina-adapted-sports",
     "name": "North Carolina Adapted Sports",
     "website": "https://www.ncadaptedsports.org/programs",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/north-carolina-adapted-sports",
     "places": [
       {
         "id": "ORG-184",
@@ -4370,9 +4437,9 @@
   },
   {
     "id": "ORG-186",
+    "slug": "granite-state-adaptive",
     "name": "Granite State Adaptive",
     "website": "https://www.gsadaptivesports.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/granite-state-adaptive",
     "places": [
       {
         "id": "ORG-186",
@@ -4387,6 +4454,7 @@
   },
   {
     "id": "ORG-187",
+    "slug": "mt-washington-valley-adaptive-sports",
     "name": "Mt. Washington Valley Adaptive Sports",
     "website": "https://mwvas.org/",
     "places": [
@@ -4403,6 +4471,7 @@
   },
   {
     "id": "ORG-188",
+    "slug": "new-england-disabled-sports",
     "name": "New England Disabled Sports",
     "website": "https://www.nedisabledsports.org",
     "places": [
@@ -4429,9 +4498,9 @@
   },
   {
     "id": "ORG-190",
+    "slug": "navigators-adaptive-sports-club",
     "name": "Navigators Adaptive Sports Club",
     "website": "https://www.navigatorsadaptivesports.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/navigators-adaptive-sports-club",
     "places": [
       {
         "id": "ORG-190",
@@ -4446,6 +4515,7 @@
   },
   {
     "id": "ORG-191",
+    "slug": "adaptive-sports-program-new-mexico",
     "name": "Adaptive Sports Program New Mexico",
     "website": "https://www.adaptivesportsprogram.org",
     "places": [
@@ -4472,9 +4542,9 @@
   },
   {
     "id": "ORG-192",
+    "slug": "all-season-adaptive-sports",
     "name": "All Season Adaptive Sports",
     "website": "https://www.allseasonadaptivesports.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/all-season-adaptive-sports",
     "places": [
       {
         "id": "ORG-192",
@@ -4489,9 +4559,9 @@
   },
   {
     "id": "ORG-194",
+    "slug": "go-unlimited",
     "name": "GO Unlimited",
     "website": "https://www.gounlimited.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/go-unlimited",
     "places": [
       {
         "id": "ORG-194",
@@ -4506,9 +4576,9 @@
   },
   {
     "id": "ORG-195",
+    "slug": "tread-setters-adaptive-cycling",
     "name": "Tread Setters Adaptive Cycling (Carrie Tingley Hospital Foundation)",
     "website": "https://carrietingleyhospitalfoundation.org/quality-life-program/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/tread-setters-adaptive-cycling-carrie-tingley-hospital-foundation",
     "places": [
       {
         "id": "ORG-195",
@@ -4523,9 +4593,9 @@
   },
   {
     "id": "ORG-196",
+    "slug": "burke-rehabilitation-hospital-adaptive-sports-program",
     "name": "Burke Rehabilitation Hospital Adaptive Sports Program",
     "website": "https://www.burke.org/medical-services/adaptive-sports-recreation/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/burke-rehabilitation-hospital-adaptive-sports-program",
     "places": [
       {
         "id": "ORG-196",
@@ -4540,6 +4610,7 @@
   },
   {
     "id": "ORG-197",
+    "slug": "rochester-accessible-adventures",
     "name": "Rochester Accessible Adventures",
     "website": "https://rochesteraccessibleadventures.org/",
     "places": [
@@ -4556,9 +4627,9 @@
   },
   {
     "id": "ORG-199",
+    "slug": "adaptive-sports-connection",
     "name": "Adaptive Sports Connection",
     "website": "https://adaptivesportsconnection.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-sports-connection",
     "places": [
       {
         "id": "ORG-199",
@@ -4573,9 +4644,9 @@
   },
   {
     "id": "ORG-200",
+    "slug": "adaptive-sports-ohio",
     "name": "Adaptive Sports Ohio (ASO)",
     "website": "https://www.adaptivesportsohio.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-sports-ohio-aso",
     "places": [
       {
         "id": "ORG-200",
@@ -4590,9 +4661,9 @@
   },
   {
     "id": "ORG-201",
+    "slug": "the-bridge-adaptive-sports-and-recreation",
     "name": "The Bridge Adaptive Sports & Recreation",
     "website": "https://www.thebridgeadaptive.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/the-bridge-adaptive-sports-and-recreation",
     "places": [
       {
         "id": "ORG-201",
@@ -4607,9 +4678,9 @@
   },
   {
     "id": "ORG-202",
+    "slug": "youth-challenge",
     "name": "Youth Challenge",
     "website": "https://www.youthchallengesports.com",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/youth-challenge",
     "places": [
       {
         "id": "ORG-202",
@@ -4638,6 +4709,7 @@
   },
   {
     "id": "ORG-203",
+    "slug": "the-center-for-individuals-with-physical-challenges",
     "name": "The Center for Individuals with Physical Challenges",
     "website": "https://www.tulsacenter.org/",
     "places": [
@@ -4654,6 +4726,7 @@
   },
   {
     "id": "ORG-204",
+    "slug": "university-of-central-oklahoma-endeavor-games",
     "name": "University of Central Oklahoma Endeavor Games",
     "website": "https://www.endeavorgames.org/edmond/",
     "places": [
@@ -4670,9 +4743,9 @@
   },
   {
     "id": "ORG-205",
+    "slug": "adaptive-sports-northwest",
     "name": "Adaptive Sports Northwest",
     "website": "https://adaptivesportsnw.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-sports-northwest",
     "places": [
       {
         "id": "ORG-205",
@@ -4783,9 +4856,9 @@
   },
   {
     "id": "ORG-206",
+    "slug": "oregon-adaptive-sports",
     "name": "Oregon Adaptive Sports",
     "website": "https://www.oregonadaptivesports.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/oregon-adaptive-sports",
     "places": [
       {
         "id": "ORG-206",
@@ -4896,9 +4969,9 @@
   },
   {
     "id": "ORG-207",
+    "slug": "pennsylvania-center-for-adapted-sports",
     "name": "Pennsylvania Center for Adapted Sports",
     "website": "https://www.centeronline.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/pennsylvania-center-for-adapted-sports",
     "places": [
       {
         "id": "ORG-207",
@@ -4922,9 +4995,9 @@
   },
   {
     "id": "ORG-208",
+    "slug": "steelwheelers",
     "name": "Steelwheelers",
     "website": "https://www.steelwheelers.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/steelwheelers",
     "places": [
       {
         "id": "ORG-208",
@@ -4939,9 +5012,9 @@
   },
   {
     "id": "ORG-209",
+    "slug": "three-rivers-adaptive-sports",
     "name": "Three Rivers Adaptive Sports",
     "website": "https://www.traspa.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/three-rivers-adaptive-sports",
     "places": [
       {
         "id": "ORG-209",
@@ -4956,9 +5029,9 @@
   },
   {
     "id": "ORG-210",
+    "slug": "bike-on-cycling-club",
     "name": "Bike-On Cycling Club",
     "website": "https://bike-on.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/bike-on-cycling-club",
     "places": [
       {
         "id": "ORG-210",
@@ -4973,9 +5046,9 @@
   },
   {
     "id": "ORG-211",
+    "slug": "empower-spinal-cord-injury-inc",
     "name": "Empower Spinal Cord Injury Inc.",
     "website": "https://www.empowersci.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/empower-spinal-cord-injury-inc",
     "places": [
       {
         "id": "ORG-211",
@@ -4990,9 +5063,9 @@
   },
   {
     "id": "ORG-212",
+    "slug": "adaptive-expeditions",
     "name": "Adaptive Expeditions",
     "website": "https://www.AdaptiveExpeditions.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-expeditions",
     "places": [
       {
         "id": "ORG-212",
@@ -5017,9 +5090,9 @@
   },
   {
     "id": "ORG-213",
+    "slug": "roger-c-peace-rehabilitation-hospital",
     "name": "Roger C Peace Rehabilitation Hospital (Prisma Health)",
     "website": "https://prismahealth.org/locations/hospitals/roger-c-peace-rehabilitation-hospital/programs-and-support",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/roger-c-peace-rehabilitation-hospital-prisma-health",
     "places": [
       {
         "id": "ORG-213",
@@ -5034,9 +5107,9 @@
   },
   {
     "id": "ORG-214",
+    "slug": "black-hills-ski-for-light",
     "name": "Black Hills Ski for Light",
     "website": "https://www.bhsfl.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/black-hills-ski-for-light",
     "places": [
       {
         "id": "ORG-214",
@@ -5051,9 +5124,9 @@
   },
   {
     "id": "ORG-215",
+    "slug": "sports-arts-and-recreation-of-chattanooga",
     "name": "Sports, Arts & Recreation of Chattanooga (SPARC)",
     "website": "https://www.sparctn.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/sports-arts-recreation-of-chattanooga-sparc",
     "places": [
       {
         "id": "ORG-215",
@@ -5068,9 +5141,9 @@
   },
   {
     "id": "ORG-216",
+    "slug": "kinetic-kids",
     "name": "Kinetic Kids",
     "website": "https://www.kinetickidstx.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/kinetic-kids",
     "places": [
       {
         "id": "ORG-216",
@@ -5085,9 +5158,9 @@
   },
   {
     "id": "ORG-217",
+    "slug": "rise-adaptive-sports",
     "name": "RISE Adaptive Sports",
     "website": "https://www.riseadaptivesports.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/rise-adaptive-sports",
     "places": [
       {
         "id": "ORG-217",
@@ -5102,9 +5175,9 @@
   },
   {
     "id": "ORG-218",
+    "slug": "university-of-texas-at-arlington",
     "name": "University of Texas at Arlington",
     "website": "https://www.uta.edu/student-affairs/movin-mavs/recreation/adaptive-athletics",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/university-of-texas-at-arlington",
     "places": [
       {
         "id": "ORG-218",
@@ -5119,9 +5192,9 @@
   },
   {
     "id": "ORG-219",
+    "slug": "common-ground-outdoor-adventures",
     "name": "Common Ground Outdoor Adventures",
     "website": "https://www.cgadventures.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/common-ground-outdoor-adventures",
     "places": [
       {
         "id": "ORG-219",
@@ -5147,9 +5220,9 @@
   },
   {
     "id": "ORG-220",
+    "slug": "national-ability-center",
     "name": "National Ability Center",
     "website": "https://nationalabilitycenter.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/national-ability-center",
     "places": [
       {
         "id": "ORG-220",
@@ -5173,9 +5246,9 @@
   },
   {
     "id": "ORG-221",
+    "slug": "ogden-valley-adaptive-sports",
     "name": "Ogden Valley Adaptive Sports",
     "website": "https://ogdenvalleyadaptive.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/ogden-valley-adaptive-sports",
     "places": [
       {
         "id": "ORG-221",
@@ -5190,9 +5263,9 @@
   },
   {
     "id": "ORG-222",
+    "slug": "trails",
     "name": "TRAILS",
     "website": "https://www.utrails.us/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/trails",
     "places": [
       {
         "id": "ORG-222",
@@ -5216,9 +5289,9 @@
   },
   {
     "id": "ORG-223",
+    "slug": "wasatch-adaptive-sports",
     "name": "Wasatch Adaptive Sports",
     "website": "https://wasatchadaptivesports.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/wasatch-adaptive-sports",
     "places": [
       {
         "id": "ORG-223",
@@ -5233,9 +5306,9 @@
   },
   {
     "id": "ORG-224",
+    "slug": "sportable",
     "name": "Sportable",
     "website": "https://www.sportable.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/sportable",
     "places": [
       {
         "id": "ORG-224",
@@ -5250,9 +5323,9 @@
   },
   {
     "id": "ORG-225",
+    "slug": "therapeutic-adventures-inc",
     "name": "Therapeutic Adventures, Inc.",
     "website": "https://taonline.org/v2/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/therapeutic-adventures-inc",
     "places": [
       {
         "id": "ORG-225",
@@ -5278,9 +5351,9 @@
   },
   {
     "id": "ORG-227",
+    "slug": "northeast-disabled-athletic-association",
     "name": "Northeast Disabled Athletic Association",
     "website": "https://www.disabledathletics.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/northeast-disabled-athletic-association",
     "places": [
       {
         "id": "ORG-227",
@@ -5295,6 +5368,7 @@
   },
   {
     "id": "ORG-228",
+    "slug": "vermont-adaptive-ski-and-sports",
     "name": "Vermont Adaptive Ski & Sports",
     "website": "https://www.vermontadaptive.org",
     "places": [
@@ -5310,7 +5384,6 @@
       },
       {
         "id": "ORG-229",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/vermont-adaptive-ski-sports-bolton-valley",
         "city": "Bolton Valley",
         "region": "VT",
         "country": "USA",
@@ -5332,7 +5405,6 @@
       {
         "id": "ORG-230",
         "name": "Bromley Mountain",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/vermont-adaptive-ski-sports-bromley-mountain",
         "city": "Peru",
         "region": "VT",
         "country": "USA",
@@ -5353,7 +5425,6 @@
       },
       {
         "id": "ORG-231",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/vermont-adaptive-ski-sports-burlington",
         "city": "Burlington",
         "region": "VT",
         "country": "USA",
@@ -5375,7 +5446,6 @@
       {
         "id": "ORG-232",
         "name": "Pico Mountain",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/vermont-adaptive-ski-sports-pico-mountain",
         "city": "Killington",
         "region": "VT",
         "country": "USA",
@@ -5397,7 +5467,6 @@
       {
         "id": "ORG-233",
         "name": "Stratton Mountain",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/vermont-adaptive-ski-sports-stratton-mountain",
         "city": "Stratton",
         "region": "VT",
         "country": "USA",
@@ -5419,7 +5488,6 @@
       {
         "id": "ORG-234",
         "name": "Sugarbush",
-        "wiki": "https://wiki.ablebodied.org/books/united-states/page/vermont-adaptive-ski-sports-sugarbush",
         "city": "Warren",
         "region": "VT",
         "country": "USA",
@@ -5442,9 +5510,9 @@
   },
   {
     "id": "ORG-235",
+    "slug": "outdoors-for-all-foundation",
     "name": "Outdoors for All Foundation",
     "website": "https://outdoorsforall.org",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/outdoors-for-all-foundation",
     "places": [
       {
         "id": "ORG-235",
@@ -5603,6 +5671,7 @@
   },
   {
     "id": "ORG-236",
+    "slug": "sturdy-dirty",
     "name": "Sturdy Dirty",
     "website": "https://www.sturdydirty.com/sturdy-dirty-enduro",
     "places": [
@@ -5619,9 +5688,9 @@
   },
   {
     "id": "ORG-238",
+    "slug": "just-hands-foundation",
     "name": "Just Hands Foundation",
     "website": "https://www.justhands.org/adaptive-mountain-biking",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/just-hands-foundation",
     "places": [
       {
         "id": "ORG-238",
@@ -5636,6 +5705,7 @@
   },
   {
     "id": "ORG-239",
+    "slug": "katies-komets",
     "name": "Katie's Komets",
     "website": "https://www.katieskomets.org/",
     "places": [
@@ -5648,6 +5718,7 @@
   },
   {
     "id": "ORG-243",
+    "slug": "three-trackers-of-ohio",
     "name": "Three Trackers of Ohio",
     "website": "http://www.3trackers.org/",
     "places": [
@@ -5660,6 +5731,7 @@
   },
   {
     "id": "ORG-244",
+    "slug": "umaise",
     "name": "UMAISE (University of Michigan Adaptive & Inclusive Sports Experience)",
     "website": "https://umaise.org/",
     "places": [
@@ -5672,9 +5744,9 @@
   },
   {
     "id": "ORG-420",
+    "slug": "adelante-on-wheels",
     "name": "Adelante on Wheels",
     "website": "https://adelanteonwheels.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/adelante-on-wheels",
     "places": [
       {
         "id": "ORG-420",
@@ -5688,9 +5760,9 @@
   },
   {
     "id": "ORG-421",
+    "slug": "asc-olympia",
     "name": "ASC Olympia",
     "website": "https://www.ascolympia.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/asc-olympia",
     "places": [
       {
         "id": "ORG-421",
@@ -5704,9 +5776,9 @@
   },
   {
     "id": "ORG-422",
+    "slug": "stichting-bea",
     "name": "Stichting BEA",
     "website": "https://stichtingbea.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/stichting-bea",
     "places": [
       {
         "id": "ORG-422",
@@ -5720,9 +5792,9 @@
   },
   {
     "id": "ORG-423",
+    "slug": "handbikevereniging-bocht-18",
     "name": "Handbikevereniging Bocht 18",
     "website": "https://handbikeverenigingbocht18.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/handbikevereniging-bocht-18",
     "places": [
       {
         "id": "ORG-423",
@@ -5736,9 +5808,9 @@
   },
   {
     "id": "ORG-424",
+    "slug": "wv-breda",
     "name": "WV Breda",
     "website": "https://www.wvbreda.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wv-breda",
     "places": [
       {
         "id": "ORG-424",
@@ -5752,9 +5824,9 @@
   },
   {
     "id": "ORG-425",
+    "slug": "gsc-emmen",
     "name": "GSC Emmen",
     "website": "https://gscemmen.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/gsc-emmen",
     "places": [
       {
         "id": "ORG-425",
@@ -5768,9 +5840,9 @@
   },
   {
     "id": "ORG-426",
+    "slug": "kwc-riverside-racing-handbike",
     "name": "KWC Riverside Racing Handbike",
     "website": "https://www.kwc-kampen.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/kwc-riverside-racing-handbike",
     "places": [
       {
         "id": "ORG-426",
@@ -5784,9 +5856,9 @@
   },
   {
     "id": "ORG-427",
+    "slug": "owc-oldenzaal",
     "name": "OWC Oldenzaal",
     "website": "https://www.owc-oldenzaal.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/owc-oldenzaal",
     "places": [
       {
         "id": "ORG-427",
@@ -5800,9 +5872,9 @@
   },
   {
     "id": "ORG-428",
+    "slug": "rwc-ahoy",
     "name": "RWC Ahoy",
     "website": "https://rwcahoy.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/rwc-ahoy",
     "places": [
       {
         "id": "ORG-428",
@@ -5816,9 +5888,9 @@
   },
   {
     "id": "ORG-429",
+    "slug": "wv-het-stadion",
     "name": "WV Het Stadion",
     "website": "https://www.wvhetstadion.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wv-het-stadion",
     "places": [
       {
         "id": "ORG-429",
@@ -5832,9 +5904,9 @@
   },
   {
     "id": "ORG-430",
+    "slug": "tml-dommelstreek",
     "name": "TML Dommelstreek",
     "website": "https://www.tmldommelstreek.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/tml-dommelstreek",
     "places": [
       {
         "id": "ORG-430",
@@ -5848,9 +5920,9 @@
   },
   {
     "id": "ORG-431",
+    "slug": "av-spirit",
     "name": "AV Spirit",
     "website": "https://avspiritlelystad.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/av-spirit",
     "places": [
       {
         "id": "ORG-431",
@@ -5864,9 +5936,9 @@
   },
   {
     "id": "ORG-432",
+    "slug": "handbikebattle",
     "name": "HandbikeBattle",
     "website": "https://www.handbikebattle.nl/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/handbikebattle",
     "places": [
       {
         "id": "ORG-432",
@@ -5880,9 +5952,9 @@
   },
   {
     "id": "ORG-433",
+    "slug": "rsg-hannover-94",
     "name": "RSG Hannover '94",
     "website": "http://rsghannover.de/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/rsg-hannover-94",
     "places": [
       {
         "id": "ORG-433",
@@ -5896,9 +5968,9 @@
   },
   {
     "id": "ORG-434",
+    "slug": "hsv-rollstuhlsport",
     "name": "HSV Rollstuhlsport",
     "website": "https://rollstuhlsport.hsv.de/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/hsv-rollstuhlsport",
     "places": [
       {
         "id": "ORG-434",
@@ -5912,9 +5984,9 @@
   },
   {
     "id": "ORG-435",
+    "slug": "rollstuhlsport-ludwigsburg",
     "name": "Rollstuhlsport Ludwigsburg",
     "website": "https://www.vfr-ludwigsburg.de/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/rollstuhlsport-ludwigsburg",
     "places": [
       {
         "id": "ORG-435",
@@ -5928,9 +6000,9 @@
   },
   {
     "id": "ORG-436",
+    "slug": "rsg-heidelberg-schlierbach",
     "name": "RSG Heidelberg-Schlierbach",
     "website": "https://www.rsg-heidelberg.de/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/rsg-heidelberg-schlierbach",
     "places": [
       {
         "id": "ORG-436",
@@ -5944,9 +6016,9 @@
   },
   {
     "id": "ORG-437",
+    "slug": "rolli-treff-franken",
     "name": "Rolli-Treff Franken",
     "website": "https://www.rolli-treff-franken.de/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/rolli-treff-franken",
     "places": [
       {
         "id": "ORG-437",
@@ -5960,9 +6032,9 @@
   },
   {
     "id": "ORG-438",
+    "slug": "handbike-ausfahrten-dresden",
     "name": "Handbike-Ausfahrten Dresden",
     "website": "https://www.sportinklusiv-sachsen.de/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/handbike-ausfahrten-dresden",
     "places": [
       {
         "id": "ORG-438",
@@ -5976,9 +6048,9 @@
   },
   {
     "id": "ORG-439",
+    "slug": "rollstuhl-sport-club-tirol-unterland",
     "name": "Rollstuhl Sport Club Tirol Unterland",
     "website": "https://www.rsctu.at/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/rollstuhl-sport-club-tirol-unterland",
     "places": [
       {
         "id": "ORG-439",
@@ -5992,9 +6064,9 @@
   },
   {
     "id": "ORG-440",
+    "slug": "swiss-paraplegics-association",
     "name": "Swiss Paraplegics Association (Rollstuhlsport Schweiz)",
     "website": "https://www.spv.ch/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/swiss-paraplegics-association-rollstuhlsport-schweiz",
     "places": [
       {
         "id": "ORG-440",
@@ -6008,9 +6080,9 @@
   },
   {
     "id": "ORG-441",
+    "slug": "rollstuhlclub-winterthur-schaffhausen",
     "name": "Rollstuhlclub Winterthur-Schaffhausen",
     "website": "https://rcwsh.ch/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/rollstuhlclub-winterthur-schaffhausen",
     "places": [
       {
         "id": "ORG-441",
@@ -6024,9 +6096,9 @@
   },
   {
     "id": "ORG-442",
+    "slug": "insuperabili",
     "name": "inSuperAbili",
     "website": "https://www.insuperabili.ch/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/insuperabili",
     "places": [
       {
         "id": "ORG-442",
@@ -6040,9 +6112,9 @@
   },
   {
     "id": "ORG-443",
+    "slug": "comite-departemental-handisport-de-lisere",
     "name": "Comité Départemental Handisport de l'Isère",
     "website": "https://www.isere-handisport.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/comite-departemental-handisport-de-lisere",
     "places": [
       {
         "id": "ORG-443",
@@ -6056,9 +6128,9 @@
   },
   {
     "id": "ORG-444",
+    "slug": "comite-departemental-handisport-de-la-haute-garonne",
     "name": "Comité Départemental Handisport de la Haute-Garonne",
     "website": "https://handisporthautegaronne.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/comite-departemental-handisport-de-la-haute-garonne",
     "places": [
       {
         "id": "ORG-444",
@@ -6072,9 +6144,9 @@
   },
   {
     "id": "ORG-445",
+    "slug": "handiamo",
     "name": "Handiamo",
     "website": "https://handiamo.com/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/handiamo",
     "places": [
       {
         "id": "ORG-445",
@@ -6088,9 +6160,9 @@
   },
   {
     "id": "ORG-446",
+    "slug": "veligo-location",
     "name": "Véligo Location",
     "website": "https://www.veligo-location.fr/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/veligo-location",
     "places": [
       {
         "id": "ORG-446",
@@ -6104,9 +6176,9 @@
   },
   {
     "id": "ORG-447",
+    "slug": "le-veloc",
     "name": "Le Vélo'c (TBM)",
     "website": "https://www.infotbm.com/fr/le-veloc.html",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/le-veloc-tbm",
     "places": [
       {
         "id": "ORG-447",
@@ -6120,9 +6192,9 @@
   },
   {
     "id": "ORG-448",
+    "slug": "vivez-mobilite",
     "name": "Vivez Mobilité",
     "website": "https://vivezmobilite.fr/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/vivez-mobilite",
     "places": [
       {
         "id": "ORG-448",
@@ -6136,9 +6208,9 @@
   },
   {
     "id": "ORG-449",
+    "slug": "asshav",
     "name": "ASSHAV",
     "website": "https://www.asshav.com/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/asshav",
     "places": [
       {
         "id": "ORG-449",
@@ -6152,9 +6224,9 @@
   },
   {
     "id": "ORG-450",
+    "slug": "ona-bikes",
     "name": "ONA Bikes",
     "website": "https://www.ona-bikes.com/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/ona-bikes",
     "places": [
       {
         "id": "ORG-450",
@@ -6168,9 +6240,9 @@
   },
   {
     "id": "ORG-451",
+    "slug": "station-velo-de-creon",
     "name": "Station Vélo de Créon",
     "website": "https://www.station-velo-creon.fr/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/station-velo-de-creon",
     "places": [
       {
         "id": "ORG-451",
@@ -6184,9 +6256,9 @@
   },
   {
     "id": "ORG-452",
+    "slug": "velofasto",
     "name": "Velofasto",
     "website": "https://www.velofasto.fr/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/velofasto",
     "places": [
       {
         "id": "ORG-452",
@@ -6200,9 +6272,9 @@
   },
   {
     "id": "ORG-453",
+    "slug": "au-velo-pour-tous",
     "name": "Au Vélo Pour Tous",
     "website": "https://www.au-velo-pour-tous.fr/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/au-velo-pour-tous",
     "places": [
       {
         "id": "ORG-453",
@@ -6216,9 +6288,9 @@
   },
   {
     "id": "ORG-454",
+    "slug": "carbone-zero",
     "name": "Carbone Zéro",
     "website": "https://carbone-zero.fr/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/carbone-zero",
     "places": [
       {
         "id": "ORG-454",
@@ -6232,9 +6304,9 @@
   },
   {
     "id": "ORG-455",
+    "slug": "road-runner-handi-sport",
     "name": "Road Runner Handi Sport",
     "website": "https://roadrunner-handisport.fr/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/road-runner-handi-sport",
     "places": [
       {
         "id": "ORG-455",
@@ -6245,9 +6317,9 @@
   },
   {
     "id": "ORG-456",
+    "slug": "as-handivienne",
     "name": "AS Handivienne",
     "website": "https://www.handivienne.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/as-handivienne",
     "places": [
       {
         "id": "ORG-456",
@@ -6261,9 +6333,9 @@
   },
   {
     "id": "ORG-457",
+    "slug": "montpellier-club-handisport",
     "name": "Montpellier Club Handisport",
     "website": "https://www.montpellier-club-handisport.fr/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/montpellier-club-handisport",
     "places": [
       {
         "id": "ORG-457",
@@ -6277,9 +6349,9 @@
   },
   {
     "id": "ORG-458",
+    "slug": "handiventure-leman",
     "name": "Handiventure Léman",
     "website": "https://www.handiventure-leman.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/handiventure-leman",
     "places": [
       {
         "id": "ORG-458",
@@ -6290,9 +6362,9 @@
   },
   {
     "id": "ORG-459",
+    "slug": "club-handisport-aixois",
     "name": "Club Handisport Aixois",
     "website": "https://clubhandiaix.fr/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/club-handisport-aixois",
     "places": [
       {
         "id": "ORG-459",
@@ -6306,9 +6378,9 @@
   },
   {
     "id": "ORG-460",
+    "slug": "active-sport-disabili",
     "name": "Active Sport Disabili",
     "website": "http://www.activesportdisabili.it/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/active-sport-disabili",
     "places": [
       {
         "id": "ORG-460",
@@ -6322,9 +6394,9 @@
   },
   {
     "id": "ORG-461",
+    "slug": "polha-varese",
     "name": "POLHA Varese",
     "website": "http://www.polhavarese.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/polha-varese",
     "places": [
       {
         "id": "ORG-461",
@@ -6338,9 +6410,9 @@
   },
   {
     "id": "ORG-462",
+    "slug": "obiettivo-3",
     "name": "Obiettivo 3",
     "website": "https://obiettivo3.com/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/obiettivo-3",
     "places": [
       {
         "id": "ORG-462",
@@ -6351,9 +6423,9 @@
   },
   {
     "id": "ORG-463",
+    "slug": "sbs-special-bergamo-sport",
     "name": "SBS Special Bergamo Sport",
     "website": "https://www.sbsbergamo.eu/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/sbs-special-bergamo-sport",
     "places": [
       {
         "id": "ORG-463",
@@ -6367,9 +6439,9 @@
   },
   {
     "id": "ORG-464",
+    "slug": "galm-verona",
     "name": "GALM Verona",
     "website": "https://www.galm.it/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/galm-verona",
     "places": [
       {
         "id": "ORG-464",
@@ -6383,9 +6455,9 @@
   },
   {
     "id": "ORG-465",
+    "slug": "fundacion-tambien",
     "name": "Fundación También",
     "website": "https://tambien.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/fundacion-tambien",
     "places": [
       {
         "id": "ORG-465",
@@ -6399,9 +6471,9 @@
   },
   {
     "id": "ORG-466",
+    "slug": "aspaym-comunidad-valenciana",
     "name": "ASPAYM Comunidad Valenciana",
     "website": "https://aspaymcv.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/aspaym-comunidad-valenciana",
     "places": [
       {
         "id": "ORG-466",
@@ -6415,9 +6487,9 @@
   },
   {
     "id": "ORG-467",
+    "slug": "associacao-salvador",
     "name": "Associação Salvador",
     "website": "https://associacaosalvador.com/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/associacao-salvador",
     "places": [
       {
         "id": "ORG-467",
@@ -6431,9 +6503,9 @@
   },
   {
     "id": "ORG-468",
+    "slug": "dansk-handcykelklub",
     "name": "Dansk Håndcykelklub",
     "website": "https://handbike.dk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/dansk-handcykelklub",
     "places": [
       {
         "id": "ORG-468",
@@ -6444,9 +6516,9 @@
   },
   {
     "id": "ORG-469",
+    "slug": "ballerup-atletik-klub",
     "name": "Ballerup Atletik Klub",
     "website": "https://ballerup-ak.dk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/ballerup-atletik-klub",
     "places": [
       {
         "id": "ORG-469",
@@ -6460,9 +6532,9 @@
   },
   {
     "id": "ORG-470",
+    "slug": "paracykling-danmark",
     "name": "Paracykling Danmark",
     "website": "https://paracykling.dk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/paracykling-danmark",
     "places": [
       {
         "id": "ORG-470",
@@ -6476,9 +6548,9 @@
   },
   {
     "id": "ORG-471",
+    "slug": "sigtuna-marsta-arlanda-ck",
     "name": "Sigtuna Märsta Arlanda CK (SMACK)",
     "website": "https://www.smack.se/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/sigtuna-marsta-arlanda-ck-smack",
     "places": [
       {
         "id": "ORG-471",
@@ -6492,9 +6564,9 @@
   },
   {
     "id": "ORG-472",
+    "slug": "grenland-sykleklubb",
     "name": "Grenland Sykleklubb",
     "website": "https://www.grenlandsk.no/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/grenland-sykleklubb",
     "places": [
       {
         "id": "ORG-472",
@@ -6508,9 +6580,9 @@
   },
   {
     "id": "ORG-473",
+    "slug": "cerni-kone",
     "name": "Černí koně",
     "website": "https://www.cernikone.cz/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/cerni-kone",
     "places": [
       {
         "id": "ORG-473",
@@ -6524,9 +6596,9 @@
   },
   {
     "id": "ORG-474",
+    "slug": "merek-se",
     "name": "MEREK SE",
     "website": "https://merekse.hu/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/merek-se",
     "places": [
       {
         "id": "ORG-474",
@@ -6540,9 +6612,9 @@
   },
   {
     "id": "ORG-475",
+    "slug": "handcycling-association-uk",
     "name": "Handcycling Association UK",
     "website": "https://www.handcycling.org.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/handcycling-association-uk",
     "places": [
       {
         "id": "ORG-475",
@@ -6553,9 +6625,9 @@
   },
   {
     "id": "ORG-476",
+    "slug": "experience-community",
     "name": "Experience Community",
     "website": "https://experiencecommunity.co.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/experience-community",
     "places": [
       {
         "id": "ORG-476",
@@ -6569,9 +6641,9 @@
   },
   {
     "id": "ORG-477",
+    "slug": "adaptiv-mobility",
     "name": "Adaptiv Mobility",
     "website": "https://adaptivmobility.co.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/adaptiv-mobility",
     "places": [
       {
         "id": "ORG-477",
@@ -6585,9 +6657,9 @@
   },
   {
     "id": "ORG-478",
+    "slug": "wheels-for-wellbeing",
     "name": "Wheels for Wellbeing",
     "website": "https://wheelsforwellbeing.org.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-wellbeing",
     "places": [
       {
         "id": "ORG-478",
@@ -6601,9 +6673,9 @@
   },
   {
     "id": "ORG-479",
+    "slug": "all-cycle-bath-and-west",
     "name": "All Cycle Bath & West",
     "website": "https://www.allcyclebathandwest.com/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/all-cycle-bath-west",
     "places": [
       {
         "id": "ORG-479",
@@ -6617,9 +6689,9 @@
   },
   {
     "id": "ORG-480",
+    "slug": "everybodys-cycling",
     "name": "Everybody's Cycling",
     "website": "https://www.everybodyscycling.org.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/everybodys-cycling",
     "places": [
       {
         "id": "ORG-480",
@@ -6633,9 +6705,9 @@
   },
   {
     "id": "ORG-481",
+    "slug": "get-cycling",
     "name": "Get Cycling",
     "website": "https://www.getcycling.org.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/get-cycling",
     "places": [
       {
         "id": "ORG-481",
@@ -6649,9 +6721,9 @@
   },
   {
     "id": "ORG-482",
+    "slug": "cycles4all",
     "name": "Cycles4All (Pavilion on the Park)",
     "website": "https://paviliononthepark.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/cycles4all-pavilion-on-the-park",
     "places": [
       {
         "id": "ORG-482",
@@ -6665,9 +6737,9 @@
   },
   {
     "id": "ORG-483",
+    "slug": "aigburth-community-cycle-club",
     "name": "Aigburth Community Cycle Club",
     "website": "https://aigburthcommunitycycleclub.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/aigburth-community-cycle-club",
     "places": [
       {
         "id": "ORG-483",
@@ -6681,9 +6753,9 @@
   },
   {
     "id": "ORG-484",
+    "slug": "pedal-power",
     "name": "Pedal Power",
     "website": "https://cardiffpedalpower.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/pedal-power",
     "places": [
       {
         "id": "ORG-484",
@@ -6697,9 +6769,9 @@
   },
   {
     "id": "ORG-485",
+    "slug": "bikeability-wales",
     "name": "BikeAbility Wales",
     "website": "https://www.bikeabilitywales.org.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/bikeability-wales",
     "places": [
       {
         "id": "ORG-485",
@@ -6713,9 +6785,9 @@
   },
   {
     "id": "ORG-486",
+    "slug": "beics-antur",
     "name": "Beics Antur",
     "website": "https://www.anturwaunfawr.org/en/beics-antur/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/beics-antur",
     "places": [
       {
         "id": "ORG-486",
@@ -6729,9 +6801,9 @@
   },
   {
     "id": "ORG-487",
+    "slug": "able2adventure",
     "name": "Able2Adventure",
     "website": "https://www.able2adventure.co.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/able2adventure",
     "places": [
       {
         "id": "ORG-487",
@@ -6745,9 +6817,9 @@
   },
   {
     "id": "ORG-488",
+    "slug": "the-bike-hub",
     "name": "The Bike Hub",
     "website": "https://thebikehub.ie/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/the-bike-hub",
     "places": [
       {
         "id": "ORG-488",
@@ -6761,9 +6833,9 @@
   },
   {
     "id": "ORG-489",
+    "slug": "feel-good-bikes",
     "name": "Feel Good Bikes",
     "website": "https://www.feelgoodbikerent.ie/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/feel-good-bikes",
     "places": [
       {
         "id": "ORG-489",
@@ -6777,9 +6849,9 @@
   },
   {
     "id": "ORG-490",
+    "slug": "handcycling-club-of-canada",
     "name": "Handcycling Club of Canada",
     "website": "https://handcycling.ca/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/handcycling-club-of-canada",
     "places": [
       {
         "id": "ORG-490",
@@ -6790,9 +6862,9 @@
   },
   {
     "id": "ORG-491",
+    "slug": "spinal-cord-injury-bc-adaptive-cycling",
     "name": "Spinal Cord Injury BC Adaptive Cycling",
     "website": "https://sci-bc.ca/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/spinal-cord-injury-bc-adaptive-cycling",
     "places": [
       {
         "id": "ORG-491",
@@ -6807,9 +6879,9 @@
   },
   {
     "id": "ORG-492",
+    "slug": "bc-mobility-opportunities-society",
     "name": "BC Mobility Opportunities Society (BCMOS)",
     "website": "https://bcmos.org/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/bc-mobility-opportunities-society-bcmos",
     "places": [
       {
         "id": "ORG-492",
@@ -6824,9 +6896,9 @@
   },
   {
     "id": "ORG-493",
+    "slug": "rad-society",
     "name": "RAD Society",
     "website": "https://www.radsociety.ca/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/rad-society",
     "places": [
       {
         "id": "ORG-493",
@@ -6841,9 +6913,9 @@
   },
   {
     "id": "ORG-494",
+    "slug": "whistler-adaptive-sports-program",
     "name": "Whistler Adaptive Sports Program",
     "website": "https://whistleradaptive.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/whistler-adaptive-sports-program",
     "places": [
       {
         "id": "ORG-494",
@@ -6858,9 +6930,9 @@
   },
   {
     "id": "ORG-495",
+    "slug": "accessible-sport-connection-manitoba",
     "name": "Accessible Sport Connection Manitoba",
     "website": "https://ascmanitoba.ca/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/accessible-sport-connection-manitoba",
     "places": [
       {
         "id": "ORG-495",
@@ -6875,9 +6947,9 @@
   },
   {
     "id": "ORG-496",
+    "slug": "break-the-boundary",
     "name": "Break the Boundary",
     "website": "https://www.breaktheboundary.com.au/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/break-the-boundary",
     "places": [
       {
         "id": "ORG-496",
@@ -6892,9 +6964,9 @@
   },
   {
     "id": "ORG-497",
+    "slug": "sargood-on-collaroy",
     "name": "Sargood on Collaroy",
     "website": "https://sargoodoncollaroy.com.au/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/sargood-on-collaroy",
     "places": [
       {
         "id": "ORG-497",
@@ -6909,9 +6981,9 @@
   },
   {
     "id": "ORG-498",
+    "slug": "parramatta-cycling-club",
     "name": "Parramatta Cycling Club",
     "website": "https://www.parramattacycling.com.au/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/parramatta-cycling-club",
     "places": [
       {
         "id": "ORG-498",
@@ -6926,9 +6998,9 @@
   },
   {
     "id": "ORG-499",
+    "slug": "adaptmtb",
     "name": "#AdaptMTB",
     "website": "https://www.adaptmtb.nz/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/adaptmtb",
     "places": [
       {
         "id": "ORG-499",
@@ -6939,9 +7011,9 @@
   },
   {
     "id": "ORG-500",
+    "slug": "disability-sport-auckland",
     "name": "Disability Sport Auckland",
     "website": "https://www.disabilitysportauckland.co.nz/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/disability-sport-auckland",
     "places": [
       {
         "id": "ORG-500",
@@ -6955,9 +7027,9 @@
   },
   {
     "id": "ORG-501",
+    "slug": "parafed-bay-of-plenty-cycling",
     "name": "Parafed Bay of Plenty Cycling",
     "website": "https://www.sporty.co.nz/parafedbayofplentycycling",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/parafed-bay-of-plenty-cycling",
     "places": [
       {
         "id": "ORG-501",
@@ -6971,9 +7043,9 @@
   },
   {
     "id": "ORG-502",
+    "slug": "para-cycling-federation-of-singapore",
     "name": "Para Cycling Federation of Singapore",
     "website": "https://www.paracycling.sg/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/para-cycling-federation-of-singapore",
     "places": [
       {
         "id": "ORG-502",
@@ -6987,9 +7059,9 @@
   },
   {
     "id": "ORG-503",
+    "slug": "japan-handbike-club",
     "name": "Japan Handbike Club",
     "website": "https://www.city.okayama.jp/dsearch/0000040092.html",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/japan-handbike-club",
     "places": [
       {
         "id": "ORG-503",
@@ -7003,9 +7075,9 @@
   },
   {
     "id": "ORG-504",
+    "slug": "u-s-c-with-w",
     "name": "U.S.C. with-W",
     "website": "https://sites.google.com/view/with-w-usc/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/usc-with-w",
     "places": [
       {
         "id": "ORG-504",
@@ -7019,9 +7091,9 @@
   },
   {
     "id": "ORG-505",
+    "slug": "beit-halochem",
     "name": "Beit Halochem (Zahal Disabled Veterans Organization)",
     "website": "https://zdvo.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/beit-halochem-zahal-disabled-veterans-organization",
     "places": [
       {
         "id": "ORG-505",
@@ -7035,9 +7107,9 @@
   },
   {
     "id": "ORG-506",
+    "slug": "chaeli-sports-and-recreation-club",
     "name": "Chaeli Sports & Recreation Club",
     "website": "https://chaelisports.co.za/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/chaeli-sports-recreation-club",
     "places": [
       {
         "id": "ORG-506",
@@ -7051,9 +7123,9 @@
   },
   {
     "id": "ORG-507",
+    "slug": "instituto-athlon",
     "name": "Instituto Athlon",
     "website": "https://institutoathlon.org.br/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/instituto-athlon",
     "places": [
       {
         "id": "ORG-507",
@@ -7067,9 +7139,9 @@
   },
   {
     "id": "ORG-508",
+    "slug": "bike-tour-sp",
     "name": "Bike Tour SP",
     "website": "https://biketoursp.com.br/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/bike-tour-sp",
     "places": [
       {
         "id": "ORG-508",
@@ -7083,9 +7155,9 @@
   },
   {
     "id": "ORG-509",
+    "slug": "cilsa",
     "name": "CILSA",
     "website": "https://www.cilsa.org/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/cilsa",
     "places": [
       {
         "id": "ORG-509",
@@ -7096,9 +7168,9 @@
   },
   {
     "id": "ORG-510",
+    "slug": "adapted-cycles",
     "name": "Adapted Cycles (Live! Cheshire)",
     "website": "http://livecheshire.org.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/adapted-cycles-live-cheshire",
     "places": [
       {
         "id": "ORG-510",
@@ -7112,12 +7184,12 @@
   },
   {
     "id": "ORG-511",
+    "slug": "wheels-for-all",
     "name": "Wheels for All",
     "website": "https://wheelsforall.org.uk",
     "places": [
       {
         "id": "ORG-511",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/harrow-wheels-for-all",
         "city": "Harrow",
         "country": "UK",
         "latitude": 51.59036,
@@ -7127,7 +7199,6 @@
       {
         "id": "ORG-513",
         "name": "John Charles Centre for Sport",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/adapted-cycling-at-john-charles-centre-for-sport",
         "city": "Leeds",
         "country": "UK",
         "latitude": 53.76432,
@@ -7137,7 +7208,6 @@
       {
         "id": "ORG-519",
         "name": "Croxteth Park",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-croxteth-park",
         "city": "Liverpool",
         "country": "UK",
         "latitude": 53.44058,
@@ -7147,7 +7217,6 @@
       {
         "id": "ORG-520",
         "name": "Birkenhead Park",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-birkenhead-park",
         "city": "Birkenhead",
         "country": "UK",
         "latitude": 53.39429,
@@ -7156,7 +7225,6 @@
       },
       {
         "id": "ORG-521",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-doncaster",
         "city": "Doncaster",
         "country": "UK",
         "latitude": 53.51509,
@@ -7166,7 +7234,6 @@
       {
         "id": "ORG-522",
         "name": "Epsom & Ewell",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-epsom-ewell",
         "city": "Epsom",
         "country": "UK",
         "latitude": 51.33604,
@@ -7176,7 +7243,6 @@
       {
         "id": "ORG-523",
         "name": "Hyndburn",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-hyndburn",
         "city": "Clayton-le-Moors",
         "country": "UK",
         "latitude": 53.78247,
@@ -7186,7 +7252,6 @@
       {
         "id": "ORG-524",
         "name": "Preston (UCLAN Sports Arena)",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-preston-uclan-sports-arena",
         "city": "Preston",
         "country": "UK",
         "latitude": 53.77742,
@@ -7196,7 +7261,6 @@
       {
         "id": "ORG-525",
         "name": "Salford",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-salford",
         "city": "Eccles",
         "country": "UK",
         "latitude": 53.48767,
@@ -7205,7 +7269,6 @@
       },
       {
         "id": "ORG-526",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-warrington",
         "city": "Warrington",
         "country": "UK",
         "latitude": 53.38711,
@@ -7214,7 +7277,6 @@
       },
       {
         "id": "ORG-527",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-woking",
         "city": "Woking",
         "country": "UK",
         "latitude": 51.30007,
@@ -7223,7 +7285,6 @@
       },
       {
         "id": "ORG-528",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-kendal",
         "city": "Kendal",
         "country": "UK",
         "latitude": 54.31543,
@@ -7232,7 +7293,6 @@
       },
       {
         "id": "ORG-529",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-colchester",
         "city": "Colchester",
         "country": "UK",
         "latitude": 51.92688,
@@ -7242,7 +7302,6 @@
       {
         "id": "ORG-530",
         "name": "Debdale Park",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-debdale-park",
         "city": "Manchester",
         "country": "UK",
         "latitude": 53.45928,
@@ -7252,7 +7311,6 @@
       {
         "id": "ORG-531",
         "name": "Kingston",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-kingston",
         "city": "Kingston upon Thames",
         "country": "UK",
         "latitude": 51.4054,
@@ -7262,7 +7320,6 @@
       {
         "id": "ORG-532",
         "name": "Clacton",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-clacton",
         "city": "Clacton-on-Sea",
         "country": "UK",
         "latitude": 51.79887,
@@ -7272,7 +7329,6 @@
       {
         "id": "ORG-533",
         "name": "Halewood",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-halewood",
         "city": "Liverpool",
         "country": "UK",
         "latitude": 53.36714,
@@ -7281,7 +7337,6 @@
       },
       {
         "id": "ORG-534",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-manningtree",
         "city": "Manningtree",
         "country": "UK",
         "latitude": 51.93724,
@@ -7291,7 +7346,6 @@
       {
         "id": "ORG-535",
         "name": "Dovercourt",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-dovercourt",
         "city": "Harwich",
         "country": "UK",
         "latitude": 51.92942,
@@ -7301,7 +7355,6 @@
       {
         "id": "ORG-536",
         "name": "Litherland Sports Park",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-litherland-sports-park",
         "city": "Litherland",
         "country": "UK",
         "latitude": 53.47879,
@@ -7311,7 +7364,6 @@
       {
         "id": "ORG-537",
         "name": "Marbury Country Park",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-marbury-country-park",
         "city": "Northwich",
         "country": "UK",
         "latitude": 53.2826,
@@ -7321,7 +7373,6 @@
       {
         "id": "ORG-538",
         "name": "Old Heath",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-old-heath",
         "city": "Colchester",
         "country": "UK",
         "latitude": 51.87919,
@@ -7330,7 +7381,6 @@
       },
       {
         "id": "ORG-539",
-        "wiki": "https://wiki.ablebodied.org/books/worldwide/page/wheels-for-all-braintree",
         "city": "Braintree",
         "country": "UK",
         "latitude": 51.8852,
@@ -7341,9 +7391,9 @@
   },
   {
     "id": "ORG-512",
+    "slug": "just-ride-southend",
     "name": "Just Ride Southend",
     "website": "https://justridesouthend.com/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/just-ride-southend",
     "places": [
       {
         "id": "ORG-512",
@@ -7357,9 +7407,9 @@
   },
   {
     "id": "ORG-514",
+    "slug": "newport-live-wheels-for-all",
     "name": "Newport Live Wheels for All",
     "website": "https://www.newportlive.co.uk/en/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/newport-live-wheels-for-all",
     "places": [
       {
         "id": "ORG-514",
@@ -7373,9 +7423,9 @@
   },
   {
     "id": "ORG-515",
+    "slug": "poynton-pedals-for-all",
     "name": "Poynton Pedals for All",
     "website": "https://poyntonpedalsforall.co.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/poynton-pedals-for-all",
     "places": [
       {
         "id": "ORG-515",
@@ -7389,9 +7439,9 @@
   },
   {
     "id": "ORG-516",
+    "slug": "cornwall-bicycle-project",
     "name": "Cornwall Bicycle Project",
     "website": "https://www.thecornwallbicycleproject.co.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/cornwall-bicycle-project",
     "places": [
       {
         "id": "ORG-516",
@@ -7405,9 +7455,9 @@
   },
   {
     "id": "ORG-517",
+    "slug": "trailnet-essex",
     "name": "Trailnet Essex",
     "website": "https://www.trailnet.org.uk/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/trailnet-essex",
     "places": [
       {
         "id": "ORG-517",
@@ -7421,9 +7471,9 @@
   },
   {
     "id": "ORG-518",
+    "slug": "watchtree-wheelers",
     "name": "Watchtree Wheelers",
     "website": "https://watchtree.co.uk/wheelers/",
-    "wiki": "https://wiki.ablebodied.org/books/worldwide/page/watchtree-wheelers",
     "places": [
       {
         "id": "ORG-518",
@@ -7437,9 +7487,9 @@
   },
   {
     "id": "ORG-540",
+    "slug": "access-mont-blanc",
     "name": "Access Mont Blanc",
     "website": "https://accessmontblanc.com/",
-    "wiki": "https://wiki.ablebodied.org/books/united-states/page/access-mt-blanc",
     "places": [
       {
         "id": "ORG-540",
@@ -7453,6 +7503,7 @@
   },
   {
     "id": "ORG-541",
+    "slug": "arcata-marsh-and-wildlife-sanctuary",
     "name": "Arcata Marsh & Wildlife Sanctuary",
     "website": "https://www.cityofarcata.org/340/Arcata-Marsh-Wildlife-Sanctuary",
     "places": [
@@ -7476,6 +7527,7 @@
   },
   {
     "id": "ORG-542",
+    "slug": "axis-dance-company",
     "name": "AXIS Dance Company",
     "website": "https://axisdance.org/",
     "places": [
@@ -7493,6 +7545,7 @@
   },
   {
     "id": "ORG-543",
+    "slug": "bair-island-aquatic-center",
     "name": "Bair Island Aquatic Center",
     "website": "https://www.gobair.org/",
     "places": [
@@ -7509,6 +7562,7 @@
   },
   {
     "id": "ORG-544",
+    "slug": "bay-area-wheelchair-tennis",
     "name": "Bay Area Wheelchair Tennis",
     "website": "https://playtennis.usta.com/bayareawheelchairtennis",
     "places": [
@@ -7526,6 +7580,7 @@
   },
   {
     "id": "ORG-545",
+    "slug": "break-the-barriers",
     "name": "Break the Barriers",
     "website": "https://breakthebarriers.org/",
     "places": [
@@ -7542,6 +7597,7 @@
   },
   {
     "id": "ORG-546",
+    "slug": "california-state-parks",
     "name": "California State Parks",
     "website": "https://www.parks.ca.gov/",
     "places": [
@@ -8225,6 +8281,7 @@
   },
   {
     "id": "ORG-547",
+    "slug": "camp-wamp",
     "name": "Camp Wamp",
     "website": "https://stephenjwamplerfoundation.org/",
     "places": [
@@ -8241,6 +8298,7 @@
   },
   {
     "id": "ORG-548",
+    "slug": "city-of-san-jose-therapeutic-recreation",
     "name": "City of San José Therapeutic Recreation",
     "website": "https://www.sanjoseca.gov/",
     "places": [
@@ -8304,6 +8362,7 @@
   },
   {
     "id": "ORG-549",
+    "slug": "equi-ed",
     "name": "Equi-Ed",
     "website": "https://www.equi-ed.org/",
     "places": [
@@ -8320,6 +8379,7 @@
   },
   {
     "id": "ORG-550",
+    "slug": "haggin-oaks-golf-complex",
     "name": "Haggin Oaks Golf Complex",
     "website": "https://www.hagginoaks.com/",
     "places": [
@@ -8336,6 +8396,7 @@
   },
   {
     "id": "ORG-551",
+    "slug": "halleck-creek-ranch",
     "name": "Halleck Creek Ranch",
     "website": "https://halleckcreekranch.org/",
     "places": [
@@ -8363,6 +8424,7 @@
   },
   {
     "id": "ORG-552",
+    "slug": "mt-shasta-nordic-center-and-sora",
     "name": "Mt. Shasta Nordic Center and SORA",
     "website": "https://siskiyououtdooralliance.org/",
     "places": [
@@ -8379,6 +8441,7 @@
   },
   {
     "id": "ORG-553",
+    "slug": "naturetrack",
     "name": "NatureTrack",
     "website": "https://naturetrack.org/",
     "places": [
@@ -8395,6 +8458,7 @@
   },
   {
     "id": "ORG-554",
+    "slug": "project-r-i-d-e",
     "name": "Project R.I.D.E.",
     "website": "https://projectride.org/",
     "places": [
@@ -8412,6 +8476,7 @@
   },
   {
     "id": "ORG-555",
+    "slug": "riekes-center",
     "name": "Riekes Center",
     "website": "https://www.riekes.org/",
     "places": [
@@ -8428,6 +8493,7 @@
   },
   {
     "id": "ORG-556",
+    "slug": "sci-fit",
     "name": "SCI-FIT",
     "website": "https://www.sci-fit.org/",
     "places": [
@@ -8495,6 +8561,7 @@
   },
   {
     "id": "ORG-557",
+    "slug": "society-for-disabilities",
     "name": "Society for disABILITIES",
     "website": "https://dodgeridge.com/adaptive-ski/",
     "places": [
@@ -8511,6 +8578,7 @@
   },
   {
     "id": "ORG-558",
+    "slug": "timpany-center",
     "name": "Timpany Center (San José State University)",
     "website": "https://www.sjsu.edu/timpany/",
     "places": [
@@ -8527,6 +8595,7 @@
   },
   {
     "id": "ORG-559",
+    "slug": "ucp-saddle-pals",
     "name": "UCP Saddle Pals",
     "website": "https://ucpsacto.org/",
     "places": [
@@ -8543,6 +8612,7 @@
   },
   {
     "id": "ORG-560",
+    "slug": "xenophon-therapeutic-riding-center",
     "name": "Xenophon Therapeutic Riding Center",
     "website": "https://www.xenophontrc.org/",
     "places": [
@@ -8559,6 +8629,7 @@
   },
   {
     "id": "ORG-561",
+    "slug": "city-of-coronado",
     "name": "City of Coronado",
     "website": "https://www.coronado.ca.us/",
     "places": [
@@ -8582,6 +8653,7 @@
   },
   {
     "id": "ORG-562",
+    "slug": "city-of-san-clemente-marine-safety",
     "name": "City of San Clemente Marine Safety",
     "website": "https://www.sanclemente.gov/",
     "places": [
@@ -8605,6 +8677,7 @@
   },
   {
     "id": "ORG-563",
+    "slug": "santa-barbara-county-parks",
     "name": "Santa Barbara County Parks",
     "website": "https://www.countyofsb.org/",
     "places": [
@@ -8660,6 +8733,7 @@
   },
   {
     "id": "ORG-564",
+    "slug": "uc-santa-barbara-department-of-recreation",
     "name": "UC Santa Barbara Department of Recreation",
     "website": "https://recreation.ucsb.edu/",
     "places": [
@@ -8683,6 +8757,7 @@
   },
   {
     "id": "ORG-565",
+    "slug": "friends-of-the-dunes",
     "name": "Friends of the Dunes",
     "website": "https://www.friendsofthedunes.org/",
     "places": [
@@ -8707,6 +8782,7 @@
   },
   {
     "id": "ORG-566",
+    "slug": "los-angeles-county-department-of-beaches-and-harbors",
     "name": "Los Angeles County Department of Beaches and Harbors",
     "website": "https://beaches.lacounty.gov/",
     "places": [
@@ -8887,6 +8963,7 @@
   },
   {
     "id": "ORG-567",
+    "slug": "city-of-encinitas-marine-safety",
     "name": "City of Encinitas Marine Safety",
     "website": "https://www.encinitasca.gov/",
     "places": [
@@ -8910,6 +8987,7 @@
   },
   {
     "id": "ORG-568",
+    "slug": "oc-parks",
     "name": "OC Parks (Orange County)",
     "website": "https://parks.oc.gov/",
     "places": [
@@ -8933,6 +9011,7 @@
   },
   {
     "id": "ORG-569",
+    "slug": "city-of-imperial-beach",
     "name": "City of Imperial Beach",
     "website": "https://www.imperialbeachca.gov/",
     "places": [
@@ -8956,6 +9035,7 @@
   },
   {
     "id": "ORG-570",
+    "slug": "city-of-oceanside-lifeguards",
     "name": "City of Oceanside Lifeguards",
     "website": "https://www.ci.oceanside.ca.us/",
     "places": [
@@ -8995,6 +9075,7 @@
   },
   {
     "id": "ORG-571",
+    "slug": "city-of-newport-beach-lifeguards",
     "name": "City of Newport Beach Lifeguards",
     "website": "https://www.newportbeachca.gov/",
     "places": [
@@ -9034,6 +9115,7 @@
   },
   {
     "id": "ORG-572",
+    "slug": "city-of-long-beach-marine-safety",
     "name": "City of Long Beach Marine Safety",
     "website": "https://longbeach.gov/",
     "places": [
@@ -9089,6 +9171,7 @@
   },
   {
     "id": "ORG-573",
+    "slug": "city-of-santa-monica",
     "name": "City of Santa Monica",
     "website": "https://www.santamonica.gov/",
     "places": [
@@ -9144,6 +9227,7 @@
   },
   {
     "id": "ORG-574",
+    "slug": "heal-the-bay-aquarium",
     "name": "Heal the Bay Aquarium",
     "website": "https://healthebay.org/aquarium/",
     "places": [
@@ -9167,6 +9251,7 @@
   },
   {
     "id": "ORG-575",
+    "slug": "ventura-harbor-patrol",
     "name": "Ventura Harbor Patrol",
     "website": "https://venturaharborpatrol.specialdistrict.org/",
     "places": [
@@ -9190,6 +9275,7 @@
   },
   {
     "id": "ORG-576",
+    "slug": "ventura-county-harbor-department",
     "name": "Ventura County Harbor Department",
     "website": "https://www.channelislandsharbor.org/",
     "places": [
@@ -9213,6 +9299,7 @@
   },
   {
     "id": "ORG-577",
+    "slug": "city-of-carpinteria",
     "name": "City of Carpinteria",
     "website": "https://carpinteriaca.gov/",
     "places": [
@@ -9236,6 +9323,7 @@
   },
   {
     "id": "ORG-578",
+    "slug": "city-of-capitola-lifeguard-service",
     "name": "City of Capitola Lifeguard Service",
     "website": "https://www.cityofcapitola.gov/",
     "places": [
@@ -9259,6 +9347,7 @@
   },
   {
     "id": "ORG-579",
+    "slug": "jacks-helping-hand",
     "name": "Jack's Helping Hand",
     "website": "https://jackshelpinghand.org/",
     "places": [
@@ -9298,6 +9387,7 @@
   },
   {
     "id": "ORG-580",
+    "slug": "city-of-santa-cruz-marine-safety",
     "name": "City of Santa Cruz Marine Safety",
     "website": "https://www.santacruzca.gov/",
     "places": [
@@ -9321,6 +9411,7 @@
   },
   {
     "id": "ORG-581",
+    "slug": "california-waterfowl",
     "name": "California Waterfowl",
     "website": "https://calwaterfowl.org/",
     "places": [
@@ -9367,6 +9458,7 @@
   },
   {
     "id": "ORG-582",
+    "slug": "giant-steps-therapeutic-equestrian-center",
     "name": "Giant Steps Therapeutic Equestrian Center",
     "website": "https://www.giantstepsriding.org/",
     "places": [
@@ -9384,6 +9476,7 @@
   },
   {
     "id": "ORG-583",
+    "slug": "ride-to-walk",
     "name": "Ride to Walk",
     "website": "https://ridetowalk.org/",
     "places": [
@@ -9400,6 +9493,7 @@
   },
   {
     "id": "ORG-584",
+    "slug": "hearts-therapeutic-equestrian-center",
     "name": "Hearts Therapeutic Equestrian Center",
     "website": "https://www.heartsriding.org/",
     "places": [
@@ -9416,6 +9510,7 @@
   },
   {
     "id": "ORG-585",
+    "slug": "the-j-f-shea-therapeutic-riding-center",
     "name": "The J.F. Shea Therapeutic Riding Center",
     "website": "https://sheacenter.org/",
     "places": [
@@ -9432,6 +9527,7 @@
   },
   {
     "id": "ORG-586",
+    "slug": "reins-therapeutic-horsemanship",
     "name": "REINS Therapeutic Horsemanship",
     "website": "https://reinsprogram.org/",
     "places": [
@@ -9448,6 +9544,7 @@
   },
   {
     "id": "ORG-587",
+    "slug": "camp-via-west",
     "name": "Camp Via West (AbilityPath)",
     "website": "https://campviawest.org/",
     "places": [
@@ -9464,6 +9561,7 @@
   },
   {
     "id": "ORG-588",
+    "slug": "san-diego-ducks-sled-hockey",
     "name": "San Diego Ducks Sled Hockey",
     "website": "https://www.sandiegogulls.com/gulls-hockey-programs/san-diego-gulls-sled-hockey",
     "places": [
@@ -9481,6 +9579,7 @@
   },
   {
     "id": "ORG-589",
+    "slug": "davids-chair-outdoor-mobility",
     "name": "David's Chair Outdoor Mobility",
     "website": "https://davidschair.org/",
     "places": [
@@ -9790,6 +9889,7 @@
   },
   {
     "id": "ORG-590",
+    "slug": "portland-parks-and-recreation",
     "name": "Portland Parks & Recreation",
     "website": "https://www.portland.gov/parks",
     "places": [
@@ -9817,6 +9917,7 @@
   },
   {
     "id": "ORG-591",
+    "slug": "city-of-eugene-adaptive-recreation",
     "name": "City of Eugene Adaptive Recreation",
     "website": "https://www.eugene-or.gov/134/Adaptive",
     "places": [
@@ -9834,6 +9935,7 @@
   },
   {
     "id": "ORG-592",
+    "slug": "adventures-without-limits",
     "name": "Adventures Without Limits",
     "website": "https://awloutdoors.org/",
     "places": [
@@ -9850,6 +9952,7 @@
   },
   {
     "id": "ORG-593",
+    "slug": "healing-reins",
     "name": "Healing Reins",
     "website": "https://healingreins.org/",
     "places": [
@@ -9866,6 +9969,7 @@
   },
   {
     "id": "ORG-594",
+    "slug": "forward-stride",
     "name": "Forward Stride",
     "website": "https://forwardstride.org/",
     "places": [
@@ -9882,6 +9986,7 @@
   },
   {
     "id": "ORG-595",
+    "slug": "university-of-oregon-physical-education-and-recreation",
     "name": "University of Oregon Physical Education and Recreation",
     "website": "https://rec.uoregon.edu/",
     "places": [
@@ -9899,6 +10004,7 @@
   },
   {
     "id": "ORG-596",
+    "slug": "willamalane-park-and-recreation-district",
     "name": "Willamalane Park and Recreation District",
     "website": "https://www.willamalane.org/",
     "places": [
@@ -9915,6 +10021,7 @@
   },
   {
     "id": "ORG-597",
+    "slug": "tillamook-coast",
     "name": "Tillamook Coast",
     "website": "https://tillamookcoast.com/",
     "places": [
@@ -9982,6 +10089,7 @@
   },
   {
     "id": "ORG-598",
+    "slug": "explore-lincoln-city",
     "name": "Explore Lincoln City",
     "website": "https://www.explorelincolncity.com/",
     "places": [
@@ -9999,6 +10107,7 @@
   },
   {
     "id": "ORG-599",
+    "slug": "sunset-empire-park-and-recreation-district",
     "name": "Sunset Empire Park & Recreation District",
     "website": "https://www.seasideor.com/",
     "places": [
@@ -10016,6 +10125,7 @@
   },
   {
     "id": "ORG-600",
+    "slug": "haystack-surf-and-crystals",
     "name": "Haystack Surf & Crystals",
     "website": "https://www.cannonbeach.org/plan-your-trip/beach-wheelchairs/",
     "places": [
@@ -10032,6 +10142,7 @@
   },
   {
     "id": "ORG-601",
+    "slug": "mt-hood-meadows",
     "name": "Mt. Hood Meadows",
     "website": "https://www.skihood.com/",
     "places": [
@@ -10048,6 +10159,7 @@
   },
   {
     "id": "ORG-602",
+    "slug": "team-river-runner",
     "name": "Team River Runner",
     "website": "https://www.teamriverrunner.org/",
     "places": [
@@ -10156,6 +10268,7 @@
   },
   {
     "id": "ORG-603",
+    "slug": "washington-state-parks",
     "name": "Washington State Parks",
     "website": "https://parks.wa.gov/",
     "places": [
@@ -10203,6 +10316,7 @@
   },
   {
     "id": "ORG-604",
+    "slug": "seattle-adaptive-sports",
     "name": "Seattle Adaptive Sports",
     "website": "https://www.seattleadaptivesports.org/",
     "places": [
@@ -10274,6 +10388,7 @@
   },
   {
     "id": "ORG-605",
+    "slug": "seattle-slam-wheelchair-rugby",
     "name": "Seattle Slam Wheelchair Rugby",
     "website": "https://seattleslam.org/",
     "places": [
@@ -10291,6 +10406,7 @@
   },
   {
     "id": "ORG-606",
+    "slug": "footloose-sailing-association",
     "name": "Footloose Sailing Association",
     "website": "https://footloosesailing.org/",
     "places": [
@@ -10308,6 +10424,7 @@
   },
   {
     "id": "ORG-607",
+    "slug": "parasport-spokane",
     "name": "ParaSport Spokane",
     "website": "https://www.parasportspokane.org/",
     "places": [
@@ -10357,6 +10474,7 @@
   },
   {
     "id": "ORG-608",
+    "slug": "rainier-adaptive-sports",
     "name": "Rainier Adaptive Sports",
     "website": "https://www.rainieradaptivesports.org/",
     "places": [
@@ -10400,6 +10518,7 @@
   },
   {
     "id": "ORG-609",
+    "slug": "northwest-association-for-blind-athletes",
     "name": "Northwest Association for Blind Athletes",
     "website": "https://nwaba.org/",
     "places": [
@@ -10416,6 +10535,7 @@
   },
   {
     "id": "ORG-610",
+    "slug": "university-of-washington-recreation",
     "name": "University of Washington Recreation",
     "website": "https://www.washington.edu/ima/",
     "places": [
@@ -10433,6 +10553,7 @@
   },
   {
     "id": "ORG-611",
+    "slug": "little-bit-therapeutic-riding-center",
     "name": "Little Bit Therapeutic Riding Center",
     "website": "https://www.littlebit.org/",
     "places": [
@@ -10449,6 +10570,7 @@
   },
   {
     "id": "ORG-612",
+    "slug": "city-of-spokane-parks-and-recreation",
     "name": "City of Spokane Parks and Recreation",
     "website": "https://my.spokanecity.org/recreation/therapeutic/",
     "places": [
@@ -10520,6 +10642,7 @@
   },
   {
     "id": "ORG-613",
+    "slug": "bainbridge-island-metro-park-and-recreation-district",
     "name": "Bainbridge Island Metro Park & Recreation District",
     "website": "https://www.biparks.org/",
     "places": [
@@ -10537,6 +10660,7 @@
   },
   {
     "id": "ORG-614",
+    "slug": "city-of-ocean-shores",
     "name": "City of Ocean Shores",
     "website": "https://www.osgov.com/",
     "places": [
@@ -10554,6 +10678,7 @@
   },
   {
     "id": "ORG-615",
+    "slug": "pacific-county-tourism-bureau",
     "name": "Pacific County Tourism Bureau (Evergreen Coast)",
     "website": "https://www.evergreencoastwa.com/",
     "places": [
@@ -10571,6 +10696,7 @@
   },
   {
     "id": "ORG-616",
+    "slug": "city-of-bellingham-parks-and-recreation",
     "name": "City of Bellingham Parks and Recreation",
     "website": "https://cob.org/",
     "places": [
@@ -10610,6 +10736,7 @@
   },
   {
     "id": "ORG-617",
+    "slug": "city-of-reno-adaptive-recreation",
     "name": "City of Reno Adaptive Recreation",
     "website": "https://reno.gov/parks-and-recreation/adaptive-recreation/",
     "places": [
@@ -10649,6 +10776,7 @@
   },
   {
     "id": "ORG-618",
+    "slug": "city-of-las-vegas-adaptive-recreation",
     "name": "City of Las Vegas Adaptive Recreation",
     "website": "https://www.lasvegasnevada.gov/",
     "places": [
@@ -10720,6 +10848,7 @@
   },
   {
     "id": "ORG-619",
+    "slug": "city-of-henderson-parks-and-recreation",
     "name": "City of Henderson Parks and Recreation",
     "website": "https://www.cityofhenderson.com/",
     "places": [
@@ -10759,6 +10888,7 @@
   },
   {
     "id": "ORG-620",
+    "slug": "nevada-state-parks",
     "name": "Nevada State Parks",
     "website": "https://parks.nv.gov/",
     "places": [
@@ -10786,6 +10916,7 @@
   },
   {
     "id": "ORG-621",
+    "slug": "kids-and-horses",
     "name": "Kids & Horses",
     "website": "https://kidsandhorses.org/",
     "places": [
@@ -10802,6 +10933,7 @@
   },
   {
     "id": "ORG-622",
+    "slug": "colorado-sled-hockey",
     "name": "Colorado Sled Hockey",
     "website": "https://coloradosledhockey.org/",
     "places": [
@@ -10816,6 +10948,7 @@
   },
   {
     "id": "ORG-623",
+    "slug": "colorado-adaptive-sports-foundation",
     "name": "Colorado Adaptive Sports Foundation",
     "website": "http://coloradoadaptivesports.org/",
     "places": [
@@ -10839,6 +10972,7 @@
   },
   {
     "id": "ORG-624",
+    "slug": "denver-barbarians-wheelchair-rugby-club",
     "name": "Denver Barbarians Wheelchair Rugby Club",
     "website": "https://www.facebook.com/p/Denver-Barbarians-Wheelchair-Rugby-Club-100092573891432/",
     "places": [
@@ -10856,6 +10990,7 @@
   },
   {
     "id": "ORG-625",
+    "slug": "colorado-rolling-rapids",
     "name": "Colorado Rolling Rapids (Colorado Rapids)",
     "website": "https://www.coloradorapids.com/",
     "places": [
@@ -10872,6 +11007,7 @@
   },
   {
     "id": "ORG-626",
+    "slug": "colorado-wheelchair-tennis-foundation",
     "name": "Colorado Wheelchair Tennis Foundation",
     "website": "http://www.cwtf.net/",
     "places": [
@@ -10888,6 +11024,7 @@
   },
   {
     "id": "ORG-627",
+    "slug": "denver-fencing-center",
     "name": "Denver Fencing Center",
     "website": "https://denverfencingcenter.com/",
     "places": [
@@ -10910,6 +11047,7 @@
   },
   {
     "id": "ORG-628",
+    "slug": "denver-curling-club",
     "name": "Denver Curling Club",
     "website": "https://denvercurlingclub.com/",
     "places": [
@@ -10933,6 +11071,7 @@
   },
   {
     "id": "ORG-629",
+    "slug": "community-sailing-of-colorado",
     "name": "Community Sailing of Colorado",
     "website": "https://www.communitysailing.org/",
     "places": [
@@ -10972,6 +11111,7 @@
   },
   {
     "id": "ORG-630",
+    "slug": "denver-adaptive-divers",
     "name": "Denver Adaptive Divers",
     "website": "https://denveradaptivedivers.org/",
     "places": [
@@ -10989,6 +11129,7 @@
   },
   {
     "id": "ORG-631",
+    "slug": "neuability",
     "name": "NeuAbility",
     "website": "https://www.neuability.org/",
     "places": [
@@ -11005,6 +11146,7 @@
   },
   {
     "id": "ORG-632",
+    "slug": "achilles-international",
     "name": "Achilles International",
     "website": "https://www.achillesinternational.org/",
     "places": [
@@ -11060,6 +11202,7 @@
   },
   {
     "id": "ORG-633",
+    "slug": "colorado-therapeutic-riding-center",
     "name": "Colorado Therapeutic Riding Center",
     "website": "https://ctrcinc.org/",
     "places": [
@@ -11076,6 +11219,7 @@
   },
   {
     "id": "ORG-634",
+    "slug": "hearts-and-horses",
     "name": "Hearts & Horses",
     "website": "https://heartsandhorses.org/",
     "places": [
@@ -11092,6 +11236,7 @@
   },
   {
     "id": "ORG-635",
+    "slug": "stablestrides",
     "name": "StableStrides",
     "website": "https://www.stablestrides.org/",
     "places": [
@@ -11108,6 +11253,7 @@
   },
   {
     "id": "ORG-636",
+    "slug": "affinity-ranch",
     "name": "Affinity Ranch",
     "website": "https://www.affinityranch.org/",
     "places": [
@@ -11124,6 +11270,7 @@
   },
   {
     "id": "ORG-637",
+    "slug": "colorado-springs-therapeutic-riding-center",
     "name": "Colorado Springs Therapeutic Riding Center",
     "website": "https://www.cstrc.org/",
     "places": [
@@ -11141,6 +11288,7 @@
   },
   {
     "id": "ORG-638",
+    "slug": "miracles-therapeutic-riding-center",
     "name": "Miracles Therapeutic Riding Center",
     "website": "https://www.miraclestrc.org/",
     "places": [
@@ -11157,6 +11305,7 @@
   },
   {
     "id": "ORG-639",
+    "slug": "harmony-acres-equestrian-center",
     "name": "Harmony Acres Equestrian Center",
     "website": "https://www.harmonyacresec.org/",
     "places": [
@@ -11173,6 +11322,7 @@
   },
   {
     "id": "ORG-640",
+    "slug": "temple-grandin-equine-center",
     "name": "Temple Grandin Equine Center (Colorado State University)",
     "website": "https://agsci.colostate.edu/",
     "places": [
@@ -11200,6 +11350,7 @@
   },
   {
     "id": "ORG-641",
+    "slug": "easterseals-colorado",
     "name": "Easterseals Colorado",
     "website": "https://co.easterseals.com/",
     "places": [
@@ -11223,6 +11374,7 @@
   },
   {
     "id": "ORG-642",
+    "slug": "miracle-league-of-metro-denver",
     "name": "Miracle League of Metro Denver",
     "website": "https://www.miracleleaguedenver.com/",
     "places": [
@@ -11240,6 +11392,7 @@
   },
   {
     "id": "ORG-643",
+    "slug": "colorado-junior-wheelchair-sports-camp",
     "name": "Colorado Junior Wheelchair Sports Camp",
     "website": "https://www.coloradojuniorwheelchairsportscamp.org",
     "places": [
@@ -11257,6 +11410,7 @@
   },
   {
     "id": "ORG-644",
+    "slug": "crossfit-roots",
     "name": "CrossFit Roots",
     "website": "https://crossfitroots.com/",
     "places": [
@@ -11273,6 +11427,7 @@
   },
   {
     "id": "ORG-645",
+    "slug": "great-sand-dunes-national-park-and-preserve",
     "name": "Great Sand Dunes National Park and Preserve",
     "website": "https://www.nps.gov/grsa/",
     "places": [
@@ -11290,6 +11445,7 @@
   },
   {
     "id": "ORG-646",
+    "slug": "sunlight-mountain-resort",
     "name": "Sunlight Mountain Resort",
     "website": "https://sunlightmtn.com/",
     "places": [
@@ -11306,6 +11462,7 @@
   },
   {
     "id": "ORG-647",
+    "slug": "monarch-mountain",
     "name": "Monarch Mountain",
     "website": "https://skimonarch.com/",
     "places": [
@@ -11322,6 +11479,7 @@
   },
   {
     "id": "ORG-648",
+    "slug": "vail-veterans-program",
     "name": "Vail Veterans Program",
     "website": "https://www.vailveteransprogram.org/",
     "places": [
@@ -11338,6 +11496,7 @@
   },
   {
     "id": "ORG-649",
+    "slug": "evergreen-park-and-recreation-district",
     "name": "Evergreen Park & Recreation District",
     "website": "https://www.evergreenrecreation.com/",
     "places": [
@@ -11360,6 +11519,7 @@
   },
   {
     "id": "ORG-650",
+    "slug": "city-of-longmont-recreation",
     "name": "City of Longmont Recreation",
     "website": "https://longmontcolorado.gov/",
     "places": [
@@ -11382,6 +11542,7 @@
   },
   {
     "id": "ORG-651",
+    "slug": "town-of-castle-rock-parks-and-recreation",
     "name": "Town of Castle Rock Parks and Recreation",
     "website": "https://www.crgov.com/",
     "places": [
@@ -11405,6 +11566,7 @@
   },
   {
     "id": "ORG-652",
+    "slug": "city-of-lakewood",
     "name": "City of Lakewood",
     "website": "https://www.lakewoodco.gov/",
     "places": [
@@ -11444,6 +11606,7 @@
   },
   {
     "id": "ORG-653",
+    "slug": "first-tee-colorado-rocky-mountains",
     "name": "First Tee - Colorado Rocky Mountains",
     "website": "https://firstteecoloradorockymountains.org/",
     "places": [

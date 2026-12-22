@@ -18,6 +18,8 @@ const CIRCLES = 'circles';
 const PINS = 'pins';
 const NAVY = '#102a4c';
 const GOLD = '#d4a83a';
+/** Clear of the map's credits, along its foot. */
+const PADDING = { top: 48, right: 48, bottom: 72, left: 48 };
 /** Half a 44px target around a tap. */
 const REACH = 22;
 /** Closer than this, places in one circle are at one address: list them instead of zooming. */
@@ -137,7 +139,8 @@ export function WikiMap({ places, onView, onPick, onFail }: Props) {
         container: box.current,
         style: STYLE,
         bounds: around(latest.current.places),
-        fitBoundsOptions: { padding: 48 },
+        // One place is shown with its town around it.
+        fitBoundsOptions: { padding: PADDING, maxZoom: 12 },
         // Under 0, so that the whole world fits on a phone.
         minZoom: -2,
         maxZoom: 17,
@@ -228,9 +231,7 @@ export function WikiMap({ places, onView, onPick, onFail }: Props) {
     void made.getSource<GeoJSONSource>(SOURCE)?.setData(featuresOf(places));
     // Another sport: show everywhere it is offered.
     if (places.length > 0) {
-      // Clear of the map's credits, along its foot.
-      const padding = { top: 48, right: 48, bottom: 72, left: 48 };
-      made.fitBounds(around(places), { padding, maxZoom: 9 });
+      made.fitBounds(around(places), { padding: PADDING, maxZoom: 9 });
     }
   }, [places]);
 

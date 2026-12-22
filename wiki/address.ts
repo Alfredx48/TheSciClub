@@ -1,10 +1,18 @@
+import { campOf } from './camps';
 import { type FunderId, isFunder, isNeed, type NeedId } from './grants';
+import { organizationOf } from './organizations';
 import { isSport, type SportId } from './sports';
 
 /** A page of the wiki, as it is written in the address. One file serves them all. */
-export type Page = '' | `sport=${SportId}` | `grants=${NeedId | ''}` | `grant=${FunderId}`;
+export type Page =
+  | ''
+  | `sport=${SportId}`
+  | `grants=${NeedId | ''}`
+  | `grant=${FunderId}`
+  | `camp=${string}`
+  | `org=${string}`;
 
-const KEYS = ['sport', 'grants', 'grant'] as const;
+const KEYS = ['sport', 'grants', 'grant', 'camp', 'org'] as const;
 
 export const hrefOf = (page: Page, part = ''): string => `./${page && `?${page}`}${part}`;
 
@@ -15,6 +23,10 @@ export function pageInAddress(search = window.location.search): Page {
   if (isSport(sport)) return `sport=${sport}`;
   const funder = asked.get('grant');
   if (isFunder(funder)) return `grant=${funder}`;
+  const camp = asked.get('camp');
+  if (camp !== null && campOf(camp)) return `camp=${camp}`;
+  const organization = asked.get('org');
+  if (organization !== null && organizationOf(organization)) return `org=${organization}`;
   const need = asked.get('grants');
   if (isNeed(need)) return `grants=${need}`;
   return asked.has('grants') || asked.has('grant') ? 'grants=' : '';
