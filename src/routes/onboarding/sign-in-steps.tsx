@@ -759,6 +759,17 @@ export function ForgotStep({ data, set, sent }: FieldsProps & { sent: boolean })
   );
 }
 
+/** So a code from an earlier email or text is not mistaken for this one. */
+function SentAt({ what, at }: { what: 'Email' | 'Text'; at: number | null }) {
+  if (at === null) return null;
+  return (
+    <p className="mt-4 text-[0.875rem] text-ink leading-[1.5]">
+      {what} sent at{' '}
+      <b>{new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</b>
+    </p>
+  );
+}
+
 /**
  * Waiting for an emailed link (the owner, 2026-12-08: "With e-mails let's use
  * links ... verify e-mail by clicking link in e-mail. With a resend e-mail
@@ -848,12 +859,7 @@ export function CheckEmailLinkStep({
           : `Tap the button in it on this device to ${what}, or enter its ${CODE_LENGTH}-digit code below to go straight in.`}{' '}
         Look in spam if it does not arrive in a minute.
       </Sub>
-      {sentAt !== null ? (
-        <p className="mt-4 text-[0.875rem] text-ink leading-[1.5]">
-          Email sent at{' '}
-          <b>{new Date(sentAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</b>
-        </p>
-      ) : null}
+      <SentAt what="Email" at={sentAt} />
       <label htmlFor="email-code" className="mt-5 block font-bold text-[0.8125rem] text-ink">
         Code from the email
       </label>
@@ -911,6 +917,7 @@ export function CheckEmailLinkStep({
 /** The texted code (lib/phone-sign-in.ts): typed whole, it is checked at once. */
 export function CheckPhoneStep({
   phone,
+  sentAt,
   secondsLeft,
   busy,
   onResend,
@@ -918,6 +925,8 @@ export function CheckPhoneStep({
   onCode,
 }: {
   phone: string;
+  /** When it was texted, in milliseconds. */
+  sentAt: number | null;
   secondsLeft: number;
   busy: boolean;
   onResend: () => void;
@@ -933,6 +942,7 @@ export function CheckPhoneStep({
         We texted a {PHONE_CODE_LENGTH}-digit code to <b className="text-ink">{phone}</b>. Type it
         here to carry on.
       </Sub>
+      <SentAt what="Text" at={sentAt} />
       <label htmlFor="phone-code" className="mt-5 block font-bold text-[0.8125rem] text-ink">
         Code from the text
       </label>

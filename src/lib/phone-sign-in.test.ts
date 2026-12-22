@@ -108,7 +108,10 @@ describe('signing in by text', () => {
     answers.push({ sent: true }, { claimed: true, token: 'hash' });
     await sendSignInCode('(415) 555-0101', 'signin');
     failWith.error = null;
-    expect(await verifySignInCode('(415) 555-0101', '123456')).toEqual({ ok: true });
+    // The page reloaded while they were at their texts: still claim-number's code.
+    vi.resetModules();
+    const reloaded = await import('@/lib/phone-sign-in');
+    expect(await reloaded.verifySignInCode('(415) 555-0101', '123456')).toEqual({ ok: true });
     expect(calls.at(-1)).toBe('auth.verifyOtp:[{"token_hash":"hash","type":"email"}]');
 
     calls.length = 0;
