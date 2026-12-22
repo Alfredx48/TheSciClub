@@ -195,6 +195,46 @@ Caching › Configuration › Browser Cache TTL must stay **Respect Existing
 Headers**, or it overrides them and apps sit on an old copy. Moving hosts
 again: read commit 529b7c9f first.
 
+## Read our copy of the logs, not Supabase's (owner, 2026-12-21)
+
+**Do not search Supabase's logs**: not through the Management API
+(`analytics/endpoints/logs`), an MCP server's log tool, the command line or
+the dashboard's Logs pages. Supabase counts everything a search scans, not
+what it returns, against a monthly limit. Reading our own tables does not
+count.
+
+An hourly job copies the requests into the database, without personal
+details. Look at Admin › Stats › App speed first, then read these tables
+(live's only when the person you are working for says so):
+
+| Table | What it has | Kept |
+| --- | --- | --- |
+| `public.request_log` | each request: `at`, `method`, `endpoint`, `status`, `ms`, `bytes`, `visit`, `device` | 7 days |
+| `public.request_log_5min` | each endpoint, every 5 minutes: `requests`, `errors`, `p50_ms`, `p90_ms`, `max_ms` | 90 days |
+| `public.query_stats` | the database's own queries: `calls`, `total_ms` | 30 days |
+
+`endpoint` reads `rpc:home_feed`, `table:events`, `auth:token` or
+`function:push-notify`. The slowest RPCs of the last day, for example:
+
+```sql
+select endpoint, count(*), round(avg(ms)) as avg_ms, max(ms) as max_ms
+  from public.request_log
+ where at > now() - interval '1 day' and endpoint like 'rpc:%'
+ group by endpoint
+ order by avg_ms desc
+ limit 20;
+```
+
+The newest rows can be an hour old: wait for the next copy rather than
+search the logs.
+
+The tables have no error messages, nor what sign-in, the edge functions and
+Postgres write to their own logs. When only those will do, ask the person
+you are working for first. Then make one search, of one source, with the
+time inside the SQL (`timestamp >= … and timestamp <= …`, an hour at most):
+the API's `iso_timestamp_start` and `iso_timestamp_end` alone are not enough.
+Never search in a loop or on a schedule; only `copy-request-logs` may.
+
 ## Screenshot review (owner, 2026-11-12)
 
 Before you show the person you are working for screenshots of a change,
