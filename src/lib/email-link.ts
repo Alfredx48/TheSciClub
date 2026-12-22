@@ -46,7 +46,8 @@ function sameSite(next: string | null, origin: string): string | null {
   if (!next) return null;
   try {
     const url = new URL(next, origin);
-    if (url.origin !== origin) return null;
+    // A path starting `//` is another site to the browser.
+    if (url.origin !== origin || url.pathname.startsWith('//')) return null;
     if (url.pathname === '/' && !url.search) return null;
     return `${url.pathname}${url.search}`;
   } catch {

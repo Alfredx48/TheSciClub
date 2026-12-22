@@ -45,7 +45,13 @@ describe('readEmailLink', () => {
   });
 
   it('never sends anybody to another site', () => {
-    for (const next of ['https://evil.example/join', '//evil.example/x', 'javascript:alert(1)']) {
+    for (const next of [
+      'https://evil.example/join',
+      '//evil.example/x',
+      `${ORIGIN}//evil.example/x`,
+      `${ORIGIN}/.//evil.example/x`,
+      'javascript:alert(1)',
+    ]) {
       expect(
         readEmailLink(`?type=email&token_hash=abc&next=${encodeURIComponent(next)}`, ORIGIN)?.to,
       ).toBe('/join?confirmed=1');

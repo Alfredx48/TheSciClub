@@ -113,6 +113,9 @@ describe('where a link goes in the store app', () => {
       inside: '/events/1?from=x#going',
     });
     expect(linkTarget('https://www.thesciclub.com/chat', app)).toEqual({ inside: '/chat' });
+    expect(linkTarget('https://thesciclub.com//evil.example/x', app)).toEqual({
+      inside: '/evil.example/x',
+    });
   });
 
   it('opens one of its own pages meant for a new tab from the website, in the in-app browser', () => {

@@ -46,7 +46,11 @@ export function linkTarget(href: string, appOrigin: string, newTab = false): Lin
     return newTab ? { outside: `${SITE_ORIGIN}${url.pathname}${url.search}${url.hash}` } : null;
   }
   if (url.protocol !== 'https:' && url.protocol !== 'http:') return null;
-  if (CLUB_ORIGINS.has(url.origin)) return { inside: `${url.pathname}${url.search}${url.hash}` };
+  if (CLUB_ORIGINS.has(url.origin)) {
+    // One slash first: a path starting `//` is another site.
+    const path = url.pathname.replace(/^\/+/, '/');
+    return { inside: `${path}${url.search}${url.hash}` };
+  }
   return { outside: url.href };
 }
 
