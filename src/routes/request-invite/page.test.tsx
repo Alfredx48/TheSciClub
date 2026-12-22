@@ -61,6 +61,7 @@ beforeEach(() => {
   codes.members = [];
   codes.sent = [];
   codes.checked = [];
+  window.sessionStorage.clear();
 });
 
 const { default: RequestInvitePage } = await import('@/routes/request-invite/page');
@@ -159,6 +160,32 @@ describe('asking for an invite', () => {
     await userEvent.type(screen.getByLabelText('Code from the email'), '123456');
     expect(await screen.findByRole('heading', { name: 'Join' })).toBeInTheDocument();
     expect(codes.checked).toEqual(['sam@example.com:123456']);
+  });
+
+  // A release reloads the page while they are at their email (2026-12-22):
+  // the code's screen came back as the form, and Send again sent another.
+  it('keeps a member’s code screen through a reload, and sends no second code', async () => {
+    codes.members = ['sam@example.com'];
+    const first = open();
+    await userEvent.type(screen.getByLabelText('Your name'), 'Sam');
+    await userEvent.type(screen.getByLabelText('Email'), 'sam@example.com');
+    await userEvent.type(screen.getByLabelText('How did you hear about the club?'), 'A friend');
+    await userEvent.click(screen.getByRole('button', { name: 'Send request' }));
+    expect(await screen.findByText('You’re already in')).toBeInTheDocument();
+    first.unmount();
+
+    open();
+    expect(screen.getByText('You’re already in')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /^Resend email in \d+s$/ })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Use a different email' }));
+    // Gone back to the form, the same address asked again opens the same code.
+    await userEvent.type(screen.getByLabelText('Your name'), 'Sam');
+    await userEvent.type(screen.getByLabelText('Email'), 'sam@example.com');
+    await userEvent.type(screen.getByLabelText('How did you hear about the club?'), 'A friend');
+    await userEvent.click(screen.getByRole('button', { name: 'Send request' }));
+    expect(await screen.findByText('You’re already in')).toBeInTheDocument();
+    expect(codes.sent).toEqual(['sam@example.com']);
+    expect(asked.requests).toEqual([]);
   });
 
   it('starts from an event registration on this device', () => {
