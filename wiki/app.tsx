@@ -2,6 +2,7 @@ import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } fro
 import { type Page, pageInAddress, putInAddress } from './address';
 import { CampPage } from './camp-page';
 import { campOf } from './camps';
+import { CampsPage } from './camps-page';
 import { today } from './dates';
 import { FunderPage } from './funder-page';
 import { funderOf, isNeed } from './grants';
@@ -34,6 +35,11 @@ function pageFor(page: Page, day: string) {
     const need = isNeed(value) ? value : null;
     return { title: 'Grant guide', body: <GrantsPage day={day} need={need} /> };
   }
+  if (kind === 'camps')
+    return {
+      title: 'Multi-day camps',
+      body: <CampsPage day={day} sport={isSport(value) ? value : null} />,
+    };
   if (kind === 'camp') {
     const camp = campOf(value);
     if (camp) return { title: camp.name, body: <CampPage key={value} camp={camp} day={day} /> };

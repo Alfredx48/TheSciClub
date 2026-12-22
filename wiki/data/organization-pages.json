@@ -427,7 +427,7 @@
     "cycling": "https://disabledsportseasternsierra.org",
     "offers": ["Handcycling lessons", "Handcycles to borrow or rent", "Handcycling events"],
     "cost": "$205 per 2.5-hour lesson, which includes equipment, instruction, and any necessary lift or Adventure Center tickets. A $50 cancellation fee applies to lesson cancellations. Scholarships are available.",
-    "season": "Summer June to September; winter programs December to April"
+    "cyclingSeason": "Summer June to September; winter programs December to April"
   },
   "ORG-015": {
     "about": [
@@ -673,7 +673,7 @@
     ],
     "cycling": "https://runcim.org/?p=463",
     "offers": ["Handcycling events"],
-    "season": "Annual, early December"
+    "cyclingSeason": "Annual, early December"
   },
   "ORG-031": {
     "about": [
@@ -1121,7 +1121,7 @@
     "address": "871 Figueroa Terrace, Los Angeles, CA",
     "cycling": "https://www.mccourtfoundation.org/para-athlete-race-rules-overview/",
     "offers": ["Handcycling events"],
-    "season": "Annual (March)"
+    "cyclingSeason": "Annual (March)"
   },
   "ORG-057": {
     "about": [
@@ -1166,7 +1166,7 @@
     "cycling": "https://norcalsci.org/news",
     "offers": ["Handcycling events"],
     "cost": "Free (RSVP)",
-    "season": "Spring-fall events"
+    "cyclingSeason": "Spring-fall events"
   },
   "ORG-060": {
     "about": [
@@ -1489,7 +1489,7 @@
       }
     ],
     "offers": ["Handcycling events"],
-    "season": "Annual",
+    "cyclingSeason": "Annual",
     "places": {
       "ORG-083-1": {
         "notes": {
@@ -1624,7 +1624,7 @@
     "cycling": "https://asadurango.com/summer-program/",
     "offers": ["Handcycling lessons", "Handcycles to borrow or rent"],
     "cost": "Call/email for pricing; financial assistance available",
-    "season": "Summer (starts June; registration opens May 1)",
+    "cyclingSeason": "Summer (starts June; registration opens May 1)",
     "places": {
       "ORG-090-2": {
         "address": "463 Turner Dr, Suite 105"
@@ -2141,7 +2141,7 @@
     "cycling": "https://www.jeffco.us/4845/Trails",
     "offers": ["Handcycles to borrow or rent"],
     "cost": "Free",
-    "season": "Mon-Fri, staff/volunteer availability",
+    "cyclingSeason": "Mon-Fri, staff/volunteer availability",
     "equipment": [
       {
         "name": "ReActive Adaptations Nuke",
@@ -2267,8 +2267,7 @@
       }
     ],
     "offers": ["Handcycling lessons", "Handcycling events"],
-    "cost": "Weekly Military Programs are offered for free.",
-    "season": "June-September",
+    "cyclingSeason": "June-September",
     "places": {
       "ORG-127-1": {
         "address": "15200 W 6th Ave",
@@ -2444,7 +2443,7 @@
     "cycling": "https://tellurideadaptivesports.org/programs/biking/",
     "offers": ["Handcycling lessons", "Handcycling events"],
     "cost": "Lessons cost $100-$150, but riders can qualify for scholarships and free lessons.",
-    "season": "Summer (June-September)",
+    "cyclingSeason": "Summer (June-September)",
     "equipment": [
       {
         "name": "Top End Force 3",

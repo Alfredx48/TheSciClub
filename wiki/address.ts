@@ -10,9 +10,10 @@ export type Page =
   | `grants=${NeedId | ''}`
   | `grant=${FunderId}`
   | `camp=${string}`
+  | `camps=${SportId | ''}`
   | `org=${string}`;
 
-const KEYS = ['sport', 'grants', 'grant', 'camp', 'org'] as const;
+const KEYS = ['sport', 'grants', 'grant', 'camp', 'camps', 'org'] as const;
 
 export const hrefOf = (page: Page, part = ''): string => `./${page && `?${page}`}${part}`;
 
@@ -25,6 +26,8 @@ export function pageInAddress(search = window.location.search): Page {
   if (isFunder(funder)) return `grant=${funder}`;
   const camp = asked.get('camp');
   if (camp !== null && campOf(camp)) return `camp=${camp}`;
+  const campsFor = asked.get('camps');
+  if (campsFor !== null) return `camps=${isSport(campsFor) ? campsFor : ''}`;
   const organization = asked.get('org');
   if (organization !== null && organizationOf(organization)) return `org=${organization}`;
   const need = asked.get('grants');

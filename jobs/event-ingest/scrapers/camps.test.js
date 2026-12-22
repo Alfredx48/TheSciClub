@@ -13,7 +13,8 @@ it('gives each camp its days, its state and the Camps filter', () => {
     expect([dayThere(event.start_time), dayThere(event.end_time)]).toEqual([camp.from, camp.to]);
     // The club's events last 31 days at most.
     expect(Date.parse(event.end_time) - Date.parse(event.start_time)).toBeLessThan(31 * 86_400_000);
-    expect(stateOfPlace(event.location)).not.toBeNull();
+    // Canada's are the only ones without a state.
+    if (!event.location.endsWith(', ON')) expect(stateOfPlace(event.location)).not.toBeNull();
     expect(classifyFormat(event)).toBe('in_person');
     expect(classifyTags(event)).toContain('camp');
   }

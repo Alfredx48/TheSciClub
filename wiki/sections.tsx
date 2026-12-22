@@ -1,28 +1,29 @@
 import { ArrowRight } from 'lucide-react';
 import clubIcon from '../public/brand/sci-club-app-icon.svg?url';
 import { CampLists } from './camp-cards';
-import { CAMP_GUIDE, CAMPS, CAMPS_BEFORE, CAMPS_CHECKED } from './camps';
-import { dayWords } from './dates';
+import { campsFrom } from './camps';
 import { Get1Help2, GrantCards } from './grant-cards';
 import { comingUp, GIVERS, GRANT_COUNT } from './grants';
-import { HEADING, LINK, PageLink } from './shell';
+import { HEADING, PageLink } from './shell';
 import type { SportId } from './sports';
 
-/** The camps still to come, for one sport or for all. */
+const NEXT_CAMPS = 6;
+
+/** The next camps with room, for one sport or for all, and the way to every one. */
 export function Camps({ day, sport }: { day: string; sport: SportId | null }) {
-  const coming = CAMPS.filter(({ to, sports }) => to >= day && (!sport || sports.includes(sport)));
-  const before = CAMPS_BEFORE.filter(({ other }) => !sport || (sport === 'cycling' && !other));
-  if (coming.length + before.length === 0) return null;
+  const coming = campsFrom(day, sport);
+  if (coming.length === 0) return null;
   return (
     <section id="camps" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Multi-day camps</h2>
-      <CampLists coming={coming} before={before} />
-      <p className="mt-4 text-ink2">
-        Dates checked on each organizer’s website, {dayWords(CAMPS_CHECKED)}.{' '}
-        <a href={CAMP_GUIDE} className={LINK}>
-          See the guide to the 2026 camps
-        </a>
-      </p>
+      <CampLists coming={coming.filter(({ full }) => !full).slice(0, NEXT_CAMPS)} before={[]} />
+      <PageLink
+        page={`camps=${sport ?? ''}`}
+        className="mt-5 inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-navy px-7 font-bold text-[1.0625rem] text-white"
+      >
+        {coming.length === 1 ? 'More about camps' : `See all ${coming.length} camps`}
+        <ArrowRight aria-hidden="true" className="h-5 w-5" />
+      </PageLink>
     </section>
   );
 }

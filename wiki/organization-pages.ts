@@ -34,6 +34,8 @@ export interface Details {
   offers?: readonly string[];
   cost?: string;
   season?: string;
+  /** When the handcycling is, for one that does other things too. */
+  cyclingSeason?: string;
   hours?: readonly string[];
   equipment?: readonly Equipment[];
   places?: Readonly<Record<string, PlaceDetails>>;

@@ -17,6 +17,9 @@ export const dayWords = (day: string): string =>
 export const rangeWords = (from: string, to: string): string =>
   words({ month: 'long', day: 'numeric', year: 'numeric' }).formatRange(at(from), at(to));
 
+export const monthAndYear = (day: string): string =>
+  words({ month: 'long', year: 'numeric' }).format(at(day));
+
 export const monthOf = (day: string): string => words({ month: 'short' }).format(at(day));
 export const dayOf = (day: string): string => words({ day: 'numeric' }).format(at(day));
 

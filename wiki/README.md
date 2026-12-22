@@ -33,6 +33,7 @@ site is: a change here never makes an installed app reload.
   `grants.ts` reads; `campaign` marks a place to raise money, not a grant.
 - Every camp to come has a page (`?camp=`), and is listed on the page of the
   organization that runs it.
+- `?camps=` lists every camp by month, and `?camps=snow` those for one sport.
 - The camps are in `jobs/event-ingest/camps.json`, which the club's calendar is filled
   from too.
 - Grants and camps come from each organizer's own page, with the day it was

@@ -46,7 +46,7 @@ export function PageLink({ page, part, current, className, children }: PageLinkP
 const NAV: readonly { page?: Page; part?: string; label: string }[] = [
   { part: '#map', label: 'Map' },
   { part: '#sports', label: 'Sports' },
-  { part: '#camps', label: 'Camps' },
+  { page: 'camps=', label: 'Camps' },
   { page: 'grants=', label: 'Grants' },
   { part: '#join', label: 'Join' },
 ];

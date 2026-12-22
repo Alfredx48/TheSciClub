@@ -11,7 +11,8 @@ import {
 } from 'lucide-react';
 import { lazy, type ReactNode, Suspense, useMemo, useState } from 'react';
 import { CampLists } from './camp-cards';
-import { CAMPS } from './camps';
+import { campsFrom } from './camps';
+import { today } from './dates';
 import { Fact } from './facts';
 import { FUNDERS } from './grants';
 import { QuadFriendly } from './icons';
@@ -76,7 +77,13 @@ function programsOf({ places }: Organization): { programs: Program[]; others: Pl
       if (found) found.places.push(place);
       else programs.set(name, { name, link, places: [place] });
     }
-  return { programs: [...programs.values()], others: places.filter((place) => !place.programs) };
+  const others = places.filter(
+    (place) =>
+      !place.programs &&
+      // The town alone says nothing next to a place that is there.
+      (place.name ?? !places.some((one) => one.name && townOf(one) === townOf(place))),
+  );
+  return { programs: [...programs.values()], others };
 }
 
 function PlaceList({
@@ -221,7 +228,11 @@ function missingOf(details: Details): string[] {
   const cycles = details.offers?.some((offer) => /^Handcycl.*(lessons|rent)/.test(offer));
   return [
     !details.cost && 'What it costs',
-    !details.season && !details.hours && notes.length === 0 && 'Days and season',
+    !details.season &&
+      !details.cyclingSeason &&
+      !details.hours &&
+      notes.length === 0 &&
+      'Days and season',
     cycles && !details.equipment && 'Which handcycles they have',
     !details.photos && 'A photo',
     !details.phone && !details.email && !called && 'A phone number or email',
@@ -235,7 +246,16 @@ const BUTTON =
 export function OrganizationPage({ organization }: { organization: Organization }) {
   const { id, name, website, places } = organization;
   const details = detailsOf(organization);
-  const { photos = [], offers = [], equipment = [], cost, season, hours, cycling } = details;
+  const {
+    photos = [],
+    offers = [],
+    equipment = [],
+    cost,
+    season,
+    cyclingSeason,
+    hours,
+    cycling,
+  } = details;
   const { address, phone, email, social = [] } = details;
   const { programs, others } = useMemo(() => programsOf(organization), [organization]);
   const placed = useMemo(() => places.filter(isPlaced), [places]);
@@ -249,7 +269,7 @@ export function OrganizationPage({ organization }: { organization: Organization 
     programs.length > 1 && `${programs.length} programs`,
   ].filter(Boolean);
   const [photo, ...otherPhotos] = photos;
-  const camps = CAMPS.filter(({ host }) => host === name);
+  const camps = campsFrom(today(), null).filter(({ org }) => org === id);
   const funder = FUNDERS.find(
     (one) => one.name === name || hostOf(one.website) === hostOf(website),
   );
@@ -350,10 +370,11 @@ export function OrganizationPage({ organization }: { organization: Organization 
                   ))}
                 </ul>
               )}
-              {(cost ?? season ?? hours) && (
+              {(cost ?? season ?? cyclingSeason ?? hours) && (
                 <dl className="mt-5 grid gap-x-8 gap-y-4 border-line border-t pt-5 sm:grid-cols-2">
                   {cost && <Fact name="Cost">{cost}</Fact>}
                   {season && <Fact name="When">{season}</Fact>}
+                  {cyclingSeason && <Fact name="Handcycling season">{cyclingSeason}</Fact>}
                   {hours && (
                     <Fact name="Hours">
                       {hours.map((line) => (

@@ -6,10 +6,16 @@ export interface Camp {
   /** Its page's name in the address. */
   id: string;
   name: string;
-  /** The organization that runs it, and its page here where it gives grants too. */
+  /** The organization that runs it, its id here where it has a page, and its page where it gives grants. */
   host: string;
+  org?: string;
+  /** Who runs it with them. */
+  with?: string;
+  nameInClub?: string;
   by?: FunderId;
   where: string;
+  /** The resort, park or building. */
+  at?: string;
   from: string;
   to: string;
   about: string;
@@ -19,11 +25,14 @@ export interface Camp {
   apply: string;
   /** `link` is where people sign up now, not only where to read about it. */
   open?: boolean;
+  full?: boolean;
   cost?: string;
   help?: string;
   who?: readonly string[];
   plan?: readonly string[];
   link: string;
+  /** Where to read about it, where `link` is only the form. */
+  page?: string;
   /** For the club's calendar: the town with its state's two letters, and its time zone. */
   place: string;
   timezone: string;
@@ -51,7 +60,8 @@ export const CAMPS = list.camps as readonly Camp[];
 /** Held in 2026, with no 2027 dates on the organizer's page yet. */
 export const CAMPS_BEFORE: readonly CampBefore[] = list.before;
 
-export const campOf = (id: string): Camp | undefined => CAMPS.find((camp) => camp.id === id);
+/** Still to come, for one sport or for all, the soonest first. */
+export const campsFrom = (day: string, sport: SportId | null): Camp[] =>
+  CAMPS.filter(({ to, sports }) => to >= day && (!sport || sports.includes(sport)));
 
-export const CAMP_GUIDE =
-  'https://wiki.ablebodied.org/books/2026/page/multi-day-handcycling-and-amtb-camps-2026';
+export const campOf = (id: string): Camp | undefined => CAMPS.find((camp) => camp.id === id);

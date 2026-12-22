@@ -18,9 +18,9 @@ export function campEvents(camps) {
         camp.about,
         camp.only,
         camp.who && `Who it is for: ${camp.who.join('. ')}.`,
-        `Sign-up: ${camp.apply.toLowerCase()}.`,
+        `Sign-up: ${camp.apply.charAt(0).toLowerCase()}${camp.apply.slice(1)}.`,
         camp.cost && `Cost: ${camp.cost}.`,
-        camp.help,
+        camp.help && `Help with the cost: ${camp.help}${/[.!]$/.test(camp.help) ? '' : '.'}`,
         camp.plan && `The plan: ${camp.plan.join('. ')}.`,
       ].filter(Boolean);
       return {
@@ -32,10 +32,11 @@ export function campEvents(camps) {
         ...allDayInstants({ first: camp.from, last: camp.to }, camp.timezone),
         all_day: true,
         timezone: camp.timezone,
-        url: camp.link,
+        url: camp.page ?? camp.link,
         // Only where people can sign up now: the card's button says Register.
         registration_url: camp.open ? camp.link : null,
-        host_name: camp.host,
+        // By its name in the club, where that is not the wiki's.
+        host_name: camp.nameInClub ?? camp.host,
         tags: [
           'camp',
           'adaptive-sport',

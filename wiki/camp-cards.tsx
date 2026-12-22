@@ -1,6 +1,11 @@
+import { Check } from 'lucide-react';
 import type { CAMPS_BEFORE, Camp } from './camps';
 import { dayOf, monthOf, rangeWords } from './dates';
 import { LINK, PageLink } from './shell';
+
+/** How to sign up, without whom to call or write: that is on the camp's page. */
+const inShort = (apply: string) =>
+  (apply.charAt(0).toLowerCase() + apply.slice(1)).replace(/:.*$/, '');
 
 /** The camps still to come, each of which opens its page, then those with no new dates yet. */
 export function CampLists({
@@ -14,7 +19,7 @@ export function CampLists({
     <>
       {coming.length > 0 && (
         <ul className="mt-5 grid gap-3 md:grid-cols-2">
-          {coming.map(({ id, name, where, from, to, about, only, apply }) => (
+          {coming.map(({ id, name, where, from, to, about, only, apply, full }) => (
             <li key={id} className="flex gap-4 rounded-2xl border border-line bg-paper p-4 sm:p-5">
               <div
                 aria-hidden="true"
@@ -36,10 +41,18 @@ export function CampLists({
                   <br />
                   {where}
                 </p>
-                <p className="mt-1.5 text-ink2">
-                  {about} {only}
+                {only && <p className="mt-1.5 font-bold">{only}</p>}
+                <p className="mt-1.5 text-ink2">{about}</p>
+                <p
+                  className={`mt-2.5 inline-flex items-center gap-1.5 rounded-full px-3 py-1 ${
+                    full ? 'bg-canvas text-ink2' : 'bg-tint font-bold text-emphasis'
+                  }`}
+                >
+                  {/^open(?!s)/i.test(apply) && (
+                    <Check aria-hidden="true" className="h-4.5 w-4.5" />
+                  )}
+                  Sign-up: {inShort(apply)}
                 </p>
-                <p className="mt-1.5">Sign-up: {apply.toLowerCase()}</p>
               </div>
             </li>
           ))}
