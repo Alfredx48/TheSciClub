@@ -28,6 +28,7 @@
   "include": [
     "vite.config.ts",
     "vite.admin.config.ts",
+    "vite.wiki.config.ts",
     "capacitor.config.ts",
     "native-csp.ts",
     "scripts"

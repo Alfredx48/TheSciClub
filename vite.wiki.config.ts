@@ -1,0 +1,80 @@
+import { cpSync } from 'node:fs';
+import path from 'node:path';
+import tailwindcss from '@tailwindcss/vite';
+import react from '@vitejs/plugin-react';
+import { defineConfig, type Plugin } from 'vite';
+
+/**
+ * The public wiki (wiki/README.md): its own build into dist-wiki/, apart from the app, as the
+ * admin site's is. It has no Supabase client and no service worker.
+ */
+const root = import.meta.dirname;
+const MAP_TILES = 'https://tiles.openfreemap.org';
+
+/** The app's fonts, which the shared stylesheet names, and the club's drawing. */
+function sharedFiles(): Plugin {
+  let outDir = '';
+  return {
+    name: 'wiki-shared-files',
+    apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
+    closeBundle() {
+      cpSync(path.join(root, 'public/fonts'), path.join(outDir, 'fonts'), { recursive: true });
+    },
+  };
+}
+
+/** Its headers: the page may talk to the map's server and nothing else, so never to a database. */
+function headersFile(): Plugin {
+  const policy = [
+    "default-src 'self'",
+    "script-src 'self'",
+    "worker-src 'self' blob:",
+    "style-src 'self' 'unsafe-inline'",
+    `img-src 'self' data: blob: ${MAP_TILES}`,
+    "font-src 'self'",
+    `connect-src 'self' ${MAP_TILES}`,
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+  ].join('; ');
+  return {
+    name: 'wiki-headers',
+    apply: 'build',
+    generateBundle() {
+      this.emitFile({
+        type: 'asset',
+        fileName: '_headers',
+        source: [
+          '/*',
+          `  Content-Security-Policy: ${policy}`,
+          '  X-Content-Type-Options: nosniff',
+          '  Referrer-Policy: strict-origin-when-cross-origin',
+          '  X-Robots-Tag: noindex, nofollow',
+          '  Permissions-Policy: camera=(), microphone=(), geolocation=()',
+          '/index.html',
+          '  Cache-Control: no-cache',
+          '/',
+          '  Cache-Control: no-cache',
+          '/assets/*',
+          '  Cache-Control: public, max-age=31536000, immutable',
+          '',
+        ].join('\n'),
+      });
+    },
+  };
+}
+
+export default defineConfig({
+  root: path.join(root, 'wiki'),
+  publicDir: path.join(root, 'wiki/public'),
+  plugins: [react(), tailwindcss(), sharedFiles(), headersFile()],
+  resolve: { alias: { '@': path.join(root, 'src') } },
+  build: {
+    outDir: path.join(root, 'dist-wiki'),
+    emptyOutDir: true,
+  },
+});

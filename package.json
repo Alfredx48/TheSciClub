@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build && node scripts/prerender-legal.mjs",
+    "dev:wiki": "vite --config vite.wiki.config.ts",
+    "build:wiki": "vite build --config vite.wiki.config.ts",
     "build:native": "tsc -b && vite build --mode native",
     "native:sync": "pnpm build:native && cap sync",
     "android:release": "pnpm native:sync && (cd android && ./gradlew bundleRelease) && node scripts/android-release-path.mjs",
