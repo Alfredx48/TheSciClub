@@ -369,7 +369,7 @@ export default function EventDetailPage() {
               2026-11-17: "make the details section on the event page pop out
               more ... a different color bubble ... up the font one size"). */}
           {hasDetails ? (
-            <section className="mt-5 rounded-[18px] border border-gold-dp/60 bg-gold-lt px-4 pt-3.5 pb-4">
+            <section className="mt-5 rounded-[18px] border border-gold-dp/60 bg-gold-lt px-4 pt-3.5 pb-4 [overflow-wrap:anywhere]">
               <h2 className="mb-2 font-extrabold font-head text-[0.75rem] text-gold-ink uppercase tracking-[0.13em]">
                 Details
               </h2>
