@@ -1,10 +1,12 @@
-import { type ReactNode, useState } from 'react';
+import { type ReactNode, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CODE_LENGTH, sendEmailSignInCode, verifySignUpCode } from '@/lib/auth-email';
 import { pendingRegistration } from '@/lib/event-audience';
 import { requestClubInvite } from '@/lib/invite-requests';
 import { formatPhoneInput, toE164 } from '@/lib/phone';
 import { sendCodeIfMember, verifySignInCode } from '@/lib/phone-sign-in';
+import { RESEND_WAIT, resendWaitLeft } from '@/routes/onboarding/sign-in-code-sent';
+import { forgetMemberCode, keepMemberCode, keptMemberCode, type MemberCode } from './member-code';
 
 /**
  * Asking for an invite: name, email, and how they heard about the club (the
@@ -31,6 +33,9 @@ import { sendCodeIfMember, verifySignInCode } from '@/lib/phone-sign-in';
  * member sends no request: a code goes to it, and typed here it logs them in
  * ("Just let them log in with the code sent to them"). Whether an address is
  * a member's is not kept secret (the owner, 2026-11-02 and 2026-12-07).
+ * That code's screen stays through a reload, says when the code went, and
+ * asking again opens it with nothing sent; Resend, after a minute, sends
+ * another (2026-12-22, as Welcome back: member-code.ts).
  */
 
 const FIELD =
@@ -65,9 +70,28 @@ export function InviteRequestPanel({
   const [error, setError] = useState<string | null>(null);
   const [sent, setSent] = useState(false);
   const [typedPhone, setTypedPhone] = useState(() => formatPhoneInput(initialPhone));
-  // A member's email or number: the code went there.
-  const [member, setMember] = useState<{ by: 'email' | 'phone'; to: string } | null>(null);
+  // A member's email or number: the code went there. Back after a reload.
+  const [member, setMemberState] = useState<MemberCode | null>(() => {
+    const kept = keptMemberCode();
+    return kept?.open ? kept : null;
+  });
+  const [resendLeft, setResendLeft] = useState(() => (member ? resendWaitLeft(member.at) : 0));
   const [code, setCode] = useState('');
+  function setMember(code: MemberCode) {
+    const next = { ...code, open: true };
+    keepMemberCode(next);
+    setMemberState(next);
+    setResendLeft(resendWaitLeft(next.at));
+  }
+  useEffect(() => {
+    if (!member || resendLeft <= 0) return;
+    const tick = window.setTimeout(() => {
+      setResendLeft(resendWaitLeft(member.at));
+    }, 1000);
+    return () => {
+      window.clearTimeout(tick);
+    };
+  }, [member, resendLeft]);
   const navigate = useNavigate();
 
   const emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email.trim());
@@ -87,21 +111,72 @@ export function InviteRequestPanel({
 
   /** A member's email or number gets a code, and no request goes. */
   async function codeIfMember(): Promise<boolean> {
+    // Asked again for the code already sent: its screen, and nothing sent.
+    const kept = keptMemberCode();
+    if (kept?.by === 'email' && emailOk && sameEmail(kept.to, email)) {
+      setMember(kept);
+      return true;
+    }
+    if (kept?.by === 'phone' && typedPhoneOk && toE164(kept.to) === toE164(typedPhone)) {
+      setMember(kept);
+      return true;
+    }
     if (emailOk) {
       const byEmail = await sendEmailSignInCode(email);
       if (byEmail.ok) {
-        setMember({ by: 'email', to: email.trim() });
+        setMember({ by: 'email', to: email.trim(), at: Date.now(), open: true });
+        return true;
+      }
+      // Auth sent this member's address one under a minute ago, from another
+      // tab or Welcome back: that code is good. (A non-member's address is
+      // refused before Auth is asked, so this is a member's.)
+      if (byEmail.sentAlready !== undefined) {
+        setMember({
+          by: 'email',
+          to: email.trim(),
+          at: sentAgo(byEmail.sentAlready),
+          open: true,
+        });
         return true;
       }
     }
     if (typedPhoneOk) {
       const byNumber = await sendCodeIfMember(typedPhone);
       if (byNumber.ok && byNumber.member) {
-        setMember({ by: 'phone', to: typedPhone });
+        setMember({ by: 'phone', to: typedPhone, at: Date.now(), open: true });
         return true;
       }
     }
     return false;
+  }
+
+  /** Another code, once a minute has passed. */
+  async function resend() {
+    if (!member || sending || resendLeft > 0) return;
+    setSending(true);
+    setError(null);
+    if (member.by === 'email') {
+      const result = await sendEmailSignInCode(member.to);
+      setSending(false);
+      if (result.ok) setMember({ ...member, at: Date.now() });
+      else if (result.sentAlready !== undefined)
+        setMember({ ...member, at: sentAgo(result.sentAlready) });
+      else setError(result.error);
+      return;
+    }
+    const result = await sendCodeIfMember(member.to);
+    setSending(false);
+    if (result.ok && result.member) setMember({ ...member, at: Date.now() });
+    else setError(result.ok ? 'The code was not sent. Try again in a minute.' : result.error);
+  }
+
+  /** Back to the form: another address, or a request after all. */
+  function startOver() {
+    // Kept, so the same address asked again opens this code rather than sending one.
+    if (member) keepMemberCode({ ...member, open: false });
+    setMemberState(null);
+    setCode('');
+    setError(null);
   }
 
   async function logIn(typed: string) {
@@ -117,6 +192,7 @@ export function InviteRequestPanel({
       setError(result.error);
       return;
     }
+    forgetMemberCode();
     void navigate('/join', { replace: true });
   }
 
@@ -150,6 +226,12 @@ export function InviteRequestPanel({
           <b className="break-all text-ink">{member.to}</b> belongs to a member of the club, so we{' '}
           {member.by === 'email' ? 'emailed' : 'texted'} it a code instead. Type it here to log in.
         </p>
+        <p className="mt-3 text-[0.875rem] text-ink leading-[1.5]">
+          {member.by === 'email' ? 'Email' : 'Text'} sent at{' '}
+          <b>
+            {new Date(member.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}
+          </b>
+        </p>
         <label htmlFor="member-code" className={LABEL}>
           Code from the {member.by === 'email' ? 'email' : 'text'}
         </label>
@@ -172,6 +254,23 @@ export function InviteRequestPanel({
             {error}
           </p>
         ) : null}
+        <button
+          type="button"
+          disabled={sending || resendLeft > 0}
+          onClick={() => {
+            void resend();
+          }}
+          className="mt-4 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis disabled:opacity-50"
+        >
+          {resendLabel(member.by, sending, resendLeft)}
+        </button>
+        <button
+          type="button"
+          onClick={startOver}
+          className="mt-1 flex min-h-[44px] w-full items-center justify-center font-bold text-[0.875rem] text-emphasis"
+        >
+          {member.by === 'email' ? 'Use a different email' : 'Use a different number'}
+        </button>
       </div>
     );
   }
@@ -318,4 +417,19 @@ export function InviteRequestPanel({
       </button>
     </form>
   );
+}
+
+function sameEmail(a: string, b: string): boolean {
+  return a.trim().toLowerCase() === b.trim().toLowerCase();
+}
+
+/** When the last code went, from Auth's "only request this after N seconds". */
+function sentAgo(secondsLeft: number): number {
+  return Date.now() - Math.max(0, RESEND_WAIT - secondsLeft) * 1000;
+}
+
+function resendLabel(by: 'email' | 'phone', sending: boolean, secondsLeft: number): string {
+  const what = by === 'email' ? 'email' : 'code';
+  if (sending) return 'Sending…';
+  return secondsLeft > 0 ? `Resend ${what} in ${secondsLeft}s` : `Resend ${what}`;
 }
