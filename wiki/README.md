@@ -5,6 +5,8 @@ The public face of the wiki, for people who are not signed in. Its own build
 site is: a change here never makes an installed app reload.
 
 - `pnpm dev:wiki` runs it, `pnpm build:wiki` builds it.
+- Its preview is a Worker of its own, which `.github/workflows/wiki.yml` deploys
+  on each push to the wiki's branch (`cloudflare/wiki/wrangler.toml`).
 - **It never reads members' data.** It has no Supabase client and no sign-in,
   and must not import anything that has one. Everything it shows is in `data/`
   or beside it, and is public already.
