@@ -485,10 +485,21 @@ export default function ProfileDetailsPage() {
                           that.
                         </p>
                       ) : age !== null ? (
-                        <p className="mt-1.5 text-[0.75rem] text-grey">
-                          {dateLabel(details.birthDate, 'day')}. Members see {age}, never the date
-                          itself.
-                        </p>
+                        <>
+                          <p className="mt-1.5 text-[0.75rem] text-grey">
+                            {dateLabel(details.birthDate, 'day')}.{' '}
+                            {details.showAge === false
+                              ? 'Other members see neither your age nor the date.'
+                              : 'Members see your age, never the date itself.'}
+                          </p>
+                          <AgeShown
+                            age={age}
+                            showAge={details.showAge}
+                            onChange={(showAge) => {
+                              set({ showAge });
+                            }}
+                          />
+                        </>
                       ) : null}
                     </Field>
                   </DetailsSection>
@@ -764,6 +775,39 @@ function Input({
       }}
       className={CONTROL}
     />
+  );
+}
+
+/**
+ * Whether members see the age worked out from the birthday (2026-12-22: "an
+ * option where people put down their birthday in their profile to hide their
+ * age"). Shown unless hidden; nothing offered where the database cannot keep
+ * the choice yet.
+ */
+function AgeShown({
+  age,
+  showAge,
+  onChange,
+}: {
+  age: number;
+  showAge: boolean | undefined;
+  onChange: (showAge: boolean) => void;
+}) {
+  if (showAge === undefined) return null;
+  return (
+    <label className="mt-3 block">
+      <span className="mb-1.5 block font-semibold text-[0.8125rem] text-ink">What members see</span>
+      <select
+        value={showAge ? 'age' : 'nothing'}
+        onChange={(event) => {
+          onChange(event.target.value === 'age');
+        }}
+        className="min-h-[44px] w-full rounded-[12px] border-[1.6px] border-line bg-paper px-3.5 text-[1rem] text-ink outline-none focus:border-emphasis"
+      >
+        <option value="age">My age: {age}</option>
+        <option value="nothing">Nothing (age hidden)</option>
+      </select>
+    </label>
   );
 }
 
