@@ -13,46 +13,17 @@
  * send-invite (without them, as on the test project, no notice is emailed). SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are the platform's.
  */
 
+import { CORS, corsReply, SUPABASE_URL, serviceHeaders, serviceRpc } from '../_shared/service.ts';
 import { claimNumber, type Deps } from './handler.ts';
 
-declare const Deno: {
-  env: { get(name: string): string | undefined };
-  serve(handler: (request: Request) => Response | Promise<Response>): void;
-};
-
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const TWILIO_ACCOUNT_SID = Deno.env.get('TWILIO_ACCOUNT_SID') ?? '';
 const TWILIO_AUTH_TOKEN = Deno.env.get('TWILIO_AUTH_TOKEN') ?? '';
 const VERIFY_SERVICE = Deno.env.get('TWILIO_VERIFY_SERVICE_SID') ?? '';
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const INVITE_FROM = Deno.env.get('INVITE_FROM') ?? '';
 
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
-
-function reply(status: number, body: Record<string, unknown>): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...CORS, 'Content-Type': 'application/json' },
-  });
-}
-
-const serviceHeaders: Record<string, string> = {
-  apikey: SERVICE_KEY,
-  'Content-Type': 'application/json',
-};
-if (!SERVICE_KEY.startsWith('sb_')) serviceHeaders.Authorization = `Bearer ${SERVICE_KEY}`;
-
 async function rpc(name: string, body: Record<string, unknown>): Promise<unknown> {
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: serviceHeaders,
-    body: JSON.stringify(body),
-  });
+  const response = await serviceRpc(name, body);
   if (!response.ok) {
     console.error(`claim-number: ${name} failed`, response.status);
     return null;
@@ -130,12 +101,12 @@ const deps: Deps = {
 
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-  if (request.method !== 'POST') return reply(405, { error: 'POST only' });
+  if (request.method !== 'POST') return corsReply(405, { error: 'POST only' });
   if (!TWILIO_ACCOUNT_SID || !TWILIO_AUTH_TOKEN || !VERIFY_SERVICE) {
     console.error('claim-number: a Twilio secret is not set');
-    return reply(500, { error: 'not configured' });
+    return corsReply(500, { error: 'not configured' });
   }
   const payload: unknown = await request.json().catch(() => null);
   const result = await claimNumber(payload, deps);
-  return reply(result.status, result.body);
+  return corsReply(result.status, result.body);
 });
