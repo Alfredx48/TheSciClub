@@ -227,7 +227,11 @@ export function WikiMap({ places, onView, onPick, onFail }: Props) {
     if (!made || !ready.current) return;
     void made.getSource<GeoJSONSource>(SOURCE)?.setData(featuresOf(places));
     // Another sport: show everywhere it is offered.
-    if (places.length > 0) made.fitBounds(around(places), { padding: 48, maxZoom: 9 });
+    if (places.length > 0) {
+      // Clear of the map's credits, along its foot.
+      const padding = { top: 48, right: 48, bottom: 72, left: 48 };
+      made.fitBounds(around(places), { padding, maxZoom: 9 });
+    }
   }, [places]);
 
   const zoom = (by: number) => map.current?.easeTo({ zoom: map.current.getZoom() + by });

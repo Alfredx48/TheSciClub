@@ -44,7 +44,7 @@ export const GRANTS: readonly Grant[] = [
     about: 'Sports equipment for people with paralysis: handcycles, monoskis, sport chairs.',
     link: 'https://kellybrushfoundation.org/theactivefund/',
     windows: [],
-    otherwise: 'Closed now. Next dates not announced yet',
+    otherwise: 'Usually opens in February. 2027 dates not posted yet',
   },
   {
     name: 'GoHawkeye',
@@ -69,6 +69,59 @@ export const GRANTS: readonly Grant[] = [
     link: 'https://www.challengedathletes.org/grants/adaptive-sports-equipment-grants/',
     windows: [],
     otherwise: 'Opens again in fall 2027',
+  },
+  {
+    name: 'Stronger Together',
+    amount: 'Varies',
+    about: 'From the Thomas E. Smith Foundation, for paralysis from spinal cord injury.',
+    link: 'https://thomasesmithfoundation.org/grant-application/',
+    windows: [],
+    otherwise: 'Opens again in January. Exact date not posted yet',
+  },
+  {
+    name: 'Bishstrong Foundation',
+    amount: 'Up to $5,000',
+    about: 'People in New England come first.',
+    link: 'https://www.bishstrongfoundation.org/grants/',
+    windows: [],
+    otherwise: 'Apply from February to March 31',
+  },
+  {
+    name: 'Ian Burkhart Foundation',
+    amount: '$3,500 on average',
+    about: 'For people with spinal cord injury.',
+    link: 'https://www.ianburkhartfoundation.org/request-help',
+    windows: [],
+    otherwise: 'Next round in spring. Dates not posted yet',
+  },
+];
+
+/** Those that take applications all year. */
+export const GRANTS_ALL_YEAR: readonly { name: string; about: string; link: string }[] = [
+  {
+    name: 'Kelly Brush scholarships',
+    about: 'Up to $500 for a camp, a clinic or trying equipment. For spinal cord injury.',
+    link: 'https://kbf.org/scholarships/',
+  },
+  {
+    name: 'Triumph Foundation',
+    about: 'Up to $2,000. Southern California comes first.',
+    link: 'https://triumph-foundation.org/outreach/grants-and-equipment/',
+  },
+  {
+    name: 'Project 34',
+    about: 'For spinal cord injury. Decided every quarter.',
+    link: 'https://projectthirtyfour.com/grant-application/',
+  },
+  {
+    name: 'Bryon Riesch Paralysis Foundation',
+    about: 'For spinal cord injury. Decided every quarter, Wisconsin comes first.',
+    link: 'https://brpf.org/charitable-grant-application/',
+  },
+  {
+    name: 'Stacy Fuson Foundation',
+    about: 'Sports and medical equipment.',
+    link: 'https://stacyfusonfoundation.org/',
   },
 ];
 

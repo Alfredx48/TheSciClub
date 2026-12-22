@@ -1,5 +1,4 @@
 import {
-  Bike,
   BowArrow,
   Dumbbell,
   FishingRod,
@@ -16,7 +15,7 @@ import {
   WavesLadder,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
-import { Horseshoe, Skis } from './icons';
+import { Handcycle, Horseshoe, Skis } from './icons';
 
 /** The kinds of sport on the landing page. A place can offer several. */
 export const SPORTS = [
@@ -24,7 +23,7 @@ export const SPORTS = [
     id: 'cycling',
     name: 'Cycling',
     about: 'Handcycles, trikes, tandems, mountain biking',
-    icon: Bike,
+    icon: Handcycle,
   },
   { id: 'paddling', name: 'Paddling', about: 'Kayaking, canoeing, rafting, rowing', icon: Kayak },
   {

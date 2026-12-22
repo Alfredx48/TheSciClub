@@ -1,0 +1,97 @@
+import { createContext, type MouseEvent, type ReactNode, use } from 'react';
+import { hrefOf } from './address';
+import type { SportId } from './sports';
+
+export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
+export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
+export const LINK = 'font-bold text-emphasis underline underline-offset-4 hover:decoration-2';
+/** Until equipment has a page here, today's wiki has it. */
+export const HANDCYCLES = 'https://wiki.ablebodied.org/shelves/handcycle-manufacturers';
+const SUGGEST = 'https://ablebodied.org/update/';
+
+/** Opens a sport's page, or the front page for null, at one of its parts. */
+export type Open = (sport: SportId | null, part?: string) => void;
+export const OpenContext = createContext<Open>(() => undefined);
+
+interface PageLinkProps {
+  sport: SportId | null;
+  /** An id on that page, with its #. */
+  part?: string;
+  className?: string;
+  children: ReactNode;
+}
+
+/** A link to another page of the wiki, which opens without loading everything again. */
+export function PageLink({ sport, part, className, children }: PageLinkProps) {
+  const open = use(OpenContext);
+  const onClick = (event: MouseEvent) => {
+    // Opened in a new tab, it is an ordinary link.
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    open(sport, part);
+  };
+  return (
+    <a href={hrefOf(sport, part)} onClick={onClick} className={className}>
+      {children}
+    </a>
+  );
+}
+
+const NAV = [
+  { part: '#map', label: 'Map' },
+  { part: '#sports', label: 'Sports' },
+  { part: '#camps', label: 'Camps' },
+  { part: '#grants', label: 'Grants' },
+  { part: '#join', label: 'Join' },
+];
+
+function Header() {
+  return (
+    <header className="border-line border-b bg-paper">
+      <div className={`${WIDTH} flex flex-wrap items-center justify-between gap-x-8`}>
+        <PageLink
+          sport={null}
+          className="flex min-h-14 items-center font-bold font-display text-[1.375rem] text-emphasis"
+        >
+          Able Bodied Wiki
+        </PageLink>
+        <nav aria-label="Main" className="-mx-2.5 flex flex-wrap">
+          {NAV.map(({ part, label }) => (
+            <PageLink
+              key={label}
+              sport={null}
+              part={part}
+              className="flex min-h-12 items-center px-2.5 font-bold text-ink underline-offset-4 hover:underline"
+            >
+              {label}
+            </PageLink>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+/** What every page has around it. */
+export function Shell({ children }: { children: ReactNode }) {
+  return (
+    <div className="min-h-dvh bg-canvas text-ink">
+      <Header />
+      {children}
+      <footer className="border-line border-t bg-paper">
+        <div className={`${WIDTH} flex flex-wrap items-center gap-x-8 gap-y-1 py-5`}>
+          <p>Something wrong or missing?</p>
+          <a href={SUGGEST} className={`${LINK} flex min-h-11 items-center`}>
+            Suggest an edit
+          </a>
+          <a href={HANDCYCLES} className={`${LINK} flex min-h-11 items-center`}>
+            Handcycles
+          </a>
+          <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
+            About Able Bodied
+          </a>
+        </div>
+      </footer>
+    </div>
+  );
+}

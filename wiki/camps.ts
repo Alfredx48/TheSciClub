@@ -1,3 +1,5 @@
+import type { SportId } from './sports';
+
 /** Multi-day camps. Dates and links are from each organizer's own page, checked on CAMPS_CHECKED. */
 export const CAMPS_CHECKED = '2026-12-22';
 
@@ -8,6 +10,7 @@ export interface Camp {
   to: string;
   about: string;
   link: string;
+  sports: readonly SportId[];
 }
 
 export const CAMPS: readonly Camp[] = [
@@ -18,6 +21,7 @@ export const CAMPS: readonly Camp[] = [
     to: '2027-02-28',
     about: 'A day each of downhill skiing or snowboarding, sled hockey and Nordic skiing.',
     link: 'https://challengedathletes.org/idaho/',
+    sports: ['snow', 'ice'],
   },
   {
     name: 'Turns & Berms',
@@ -27,6 +31,7 @@ export const CAMPS: readonly Camp[] = [
     about:
       'Skiing and adaptive mountain biking, with the Kelly Brush Foundation and Oregon Adaptive Sports.',
     link: 'https://kbf.org/camps/',
+    sports: ['snow', 'cycling'],
   },
   {
     name: 'Kelly Brush Foundation Mountain Bike Camp',
@@ -35,6 +40,7 @@ export const CAMPS: readonly Camp[] = [
     to: '2027-10-07',
     about: 'Adaptive mountain biking on the trails of northeast Vermont.',
     link: 'https://kbf.org/camps/',
+    sports: ['cycling'],
   },
   {
     name: 'AMBC Fall Fest',
@@ -43,10 +49,11 @@ export const CAMPS: readonly Camp[] = [
     to: '2027-11-06',
     about: 'A mountain bike festival that had handcycles to ride in 2026.',
     link: 'https://fallfest.ambcknox.org/',
+    sports: ['cycling'],
   },
 ];
 
-/** Held in 2026, with no 2027 dates on the organizer's page yet. */
+/** Held in 2026, with no 2027 dates on the organizer's page yet. All of them are for cycling. */
 export const CAMPS_BEFORE: readonly { name: string; where: string; when: string; link: string }[] =
   [
     {
