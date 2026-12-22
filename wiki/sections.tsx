@@ -3,7 +3,7 @@ import clubIcon from '../public/brand/sci-club-app-icon.svg?url';
 import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
 import { Get1Help2, GrantCards } from './grant-cards';
-import { comingUp, GIVERS, GRANT_COUNT } from './grants';
+import { comingUp, GRANT_COUNT } from './grants';
 import { HEADING, PageLink } from './shell';
 import type { SportId } from './sports';
 
@@ -34,8 +34,7 @@ export function Grants({ day }: { day: string }) {
     <section id="grants" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Grant guide</h2>
       <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
-        {GIVERS.length} organizations help pay for handcycles, monoskis and other equipment, and for
-        lessons, camps and therapy. These come up next.
+        Help paying for equipment, lessons, camps and therapy. These come up next.
       </p>
       <Get1Help2 />
       <GrantCards grants={comingUp(day, 6)} />

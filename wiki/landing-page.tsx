@@ -52,7 +52,7 @@ function Sports() {
               page={`sport=${id}`}
               className="flex h-full flex-col rounded-2xl border border-line bg-paper p-4 hover:border-emphasis"
             >
-              <Icon aria-hidden="true" className="h-8 w-8 text-emphasis" />
+              <Icon aria-hidden="true" className="h-8 w-8 self-start text-emphasis" />
               <span className="mt-3 font-bold text-[1.125rem] leading-snug">{name}</span>
               <span className="mt-1 hidden text-ink2 sm:block">{about}</span>
               <span className="mt-auto pt-2">{count} places</span>

@@ -3,37 +3,25 @@ import type { Listed } from './grants';
 import { LINK, PageLink } from './shell';
 
 /** The way to one-on-one help from Able Bodied. */
-export function Get1Help2({ linked = true }: { linked?: boolean }) {
+export function Get1Help2() {
   return (
     <div className="mt-5 rounded-2xl border-2 border-gold bg-paper p-5 sm:p-6 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
       <div>
-        <h2 className="font-bold font-display text-[1.375rem] leading-snug">
-          Get 1:1 help applying for grants
-        </h2>
+        <h2 className="font-bold font-display text-[1.375rem] leading-snug">Get1Help2</h2>
         <p className="mt-1.5 max-w-[44rem] text-[1.0625rem]">
-          Get1Help2 is a program of{' '}
+          An{' '}
           <a href="https://ablebodied.org" className={LINK}>
             Able Bodied
-          </a>
-          , the nonprofit behind this wiki, for people who want their own handcycle. We help you
-          choose one that fits you, guide you one on one through your grant applications, and help
-          you create a tax-deductible fundraiser on{' '}
-          {linked ? (
-            <PageLink page="grant=help-hope-live" className={LINK}>
-              Help Hope Live
-            </PageLink>
-          ) : (
-            'Help Hope Live'
-          )}
-          . There is an online meeting every month where people share how it is going. All we ask in
-          return is that you bring at least two more people into the program.
+          </a>{' '}
+          program. We guide you through grants and fundraising for your own handcycle. In return,
+          you help two more people do the same.
         </p>
       </div>
       <a
         href="https://ablebodied.org/#Get1Help2"
         className="mt-4 flex min-h-13 items-center justify-center gap-2 rounded-full bg-gold px-7 font-bold text-[1.0625rem] text-on-gold hover:bg-gold-hi lg:mt-0"
       >
-        Get help with a grant
+        Get started
         <ArrowRight aria-hidden="true" className="h-5 w-5" />
       </a>
     </div>

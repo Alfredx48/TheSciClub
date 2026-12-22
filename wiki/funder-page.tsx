@@ -136,7 +136,7 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
           Correct or add something
         </a>
       </section>
-      <Get1Help2 linked={!campaign} />
+      <Get1Help2 />
     </main>
   );
 }

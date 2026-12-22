@@ -32,12 +32,11 @@ export function GrantsPage({ day, need }: { day: string; need: NeedId | null }) 
         Grant guide
       </h1>
       <p className="mt-3 max-w-[42rem] text-[1.125rem]">
-        {GRANT_COUNT} grants from {GIVERS.length} organizations that help pay for equipment, camps,
-        therapy and more. Open one to see who can apply, and what to prepare.
+        {GRANT_COUNT} grants from {GIVERS.length} organizations.
       </p>
       <Get1Help2 />
       <h2 id="kinds" className="mt-9 scroll-mt-4 font-bold text-[1.1875rem]">
-        What do you need help paying for?
+        What for?
       </h2>
       <ul className="mt-3 flex flex-wrap gap-2">
         {kinds.map(({ page, name, on }) => (
@@ -55,7 +54,6 @@ export function GrantsPage({ day, need }: { day: string; need: NeedId | null }) 
           </li>
         ))}
       </ul>
-      <p className="mt-4">{grants.length} to look at</p>
       {GROUPS.map(({ state, name }) => {
         const group = grants.filter((one) => one.state === state);
         return (
@@ -68,10 +66,9 @@ export function GrantsPage({ day, need }: { day: string; need: NeedId | null }) 
         );
       })}
       <p className="mt-8 text-ink2">
-        Checked on {dayWords(GRANTS_CHECKED)} on the organizations’ own websites, except two that we
-        could not open. Look there before you apply, since dates change.{' '}
+        Checked {dayWords(GRANTS_CHECKED)}. Dates change, so look on their website too.{' '}
         <a href={SUGGEST} className={LINK}>
-          Tell us about a grant that’s missing
+          Add a missing grant
         </a>
       </p>
     </main>

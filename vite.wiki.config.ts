@@ -33,7 +33,8 @@ function headersFile(): Plugin {
     "script-src 'self'",
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: blob: ${MAP_TILES}`,
+    // The organizations' photos are still on today's wiki.
+    `img-src 'self' data: blob: https://wiki.ablebodied.org ${MAP_TILES}`,
     "font-src 'self'",
     `connect-src 'self' ${MAP_TILES}`,
     "object-src 'none'",
