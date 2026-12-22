@@ -2,7 +2,7 @@ import { lazy, Suspense, useEffect, useState } from 'react';
 import { SegmentPills } from '@/components/segment-pills';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { ONE_VISIT_IN } from '@/lib/page-speed';
-import { getSupabase } from '@/lib/supabase';
+import { type ReadStats, readDatabase } from '@/routes/admin/read-stats';
 import {
   RequestBars,
   SpeedTrendChart,
@@ -37,9 +37,10 @@ const REFUSAL = 'Could not load page speed.';
 async function rows(
   name: string,
   args: Record<string, unknown>,
+  read: ReadStats,
 ): Promise<Read<Record<string, unknown>[]>> {
   try {
-    const { data, error } = (await getSupabase().rpc(name, args)) as {
+    const { data, error } = (await read(name, args)) as {
       data: Record<string, unknown>[] | null;
       error: Failure | null;
     };
@@ -57,8 +58,11 @@ async function rows(
 
 const text = (value: unknown) => (typeof value === 'string' ? value : '');
 
-export async function fetchPageSpeed(days: number): Promise<Read<SpeedRow[]>> {
-  const read = await rows('admin_page_speed', { days });
+export async function fetchPageSpeed(
+  days: number,
+  from: ReadStats = readDatabase,
+): Promise<Read<SpeedRow[]>> {
+  const read = await rows('admin_page_speed', { days }, from);
   if (!read.ok) return read;
   return {
     ok: true,
@@ -85,8 +89,11 @@ function trendPoints(data: Record<string, unknown>[]): TrendPoint[] {
   }));
 }
 
-async function fetchTrends(days: number): Promise<Read<[TrendPoint[], TrendPoint[]]>> {
-  const read = await rows('admin_page_speed_trends', { days });
+async function fetchTrends(
+  days: number,
+  from: ReadStats,
+): Promise<Read<[TrendPoint[], TrendPoint[]]>> {
+  const read = await rows('admin_page_speed_trends', { days }, from);
   if (read.ok) {
     const points = (metric: string) =>
       trendPoints(read.value.filter((row) => row.metric === metric));
@@ -95,7 +102,7 @@ async function fetchTrends(days: number): Promise<Read<[TrendPoint[], TrendPoint
   // An older database still has the single-metric reader. Never double
   // the work on a timeout or retry a refusal.
   if (!read.missing) return read;
-  const single = (timing: string) => rows('admin_page_speed_trend', { days, timing });
+  const single = (timing: string) => rows('admin_page_speed_trend', { days, timing }, from);
   const [opening, cards] = await Promise.all([single('first-paint'), single('cards-after-tap')]);
   if (!opening.ok) return opening;
   if (!cards.ok) return cards;
@@ -111,8 +118,11 @@ export interface FailureRow {
   lastAt: string;
 }
 
-export async function fetchPageSpeedFailures(days: number): Promise<Read<FailureRow[]>> {
-  const read = await rows('admin_page_speed_failures', { days });
+export async function fetchPageSpeedFailures(
+  days: number,
+  from: ReadStats = readDatabase,
+): Promise<Read<FailureRow[]>> {
+  const read = await rows('admin_page_speed_failures', { days }, from);
   if (!read.ok) return read;
   return {
     ok: true,
@@ -157,8 +167,11 @@ export interface ReleaseRow {
 
 const msOrNull = (value: unknown) => (value === null || value === undefined ? null : Number(value));
 
-export async function fetchPageSpeedByRelease(days: number): Promise<Read<ReleaseRow[]>> {
-  const read = await rows('admin_page_speed_by_release', { days });
+export async function fetchPageSpeedByRelease(
+  days: number,
+  from: ReadStats = readDatabase,
+): Promise<Read<ReleaseRow[]>> {
+  const read = await rows('admin_page_speed_by_release', { days }, from);
   if (!read.ok) return read;
   return {
     ok: true,
@@ -369,7 +382,15 @@ function TableView({ label, children }: { label: string; children: React.ReactNo
   );
 }
 
-function TrendTable({ points, unit }: { points: TrendPoint[]; unit: 'hour' | 'day' }) {
+function TrendTable({
+  points,
+  unit,
+  everyVisit,
+}: {
+  points: TrendPoint[];
+  unit: 'hour' | 'day';
+  everyVisit: boolean;
+}) {
   return (
     <TableView label={`The ${unit === 'hour' ? 'hourly' : 'daily'} numbers as a table`}>
       <thead className="text-grey">
@@ -377,7 +398,7 @@ function TrendTable({ points, unit }: { points: TrendPoint[]; unit: 'hour' | 'da
           <th className="px-2 py-1.5 text-left font-semibold">
             {unit === 'hour' ? 'Hour' : 'Day'}
           </th>
-          <th className={HEAD}>Sampled times</th>
+          <th className={HEAD}>{everyVisit ? 'Times' : 'Sampled times'}</th>
           <th className={HEAD}>Typical</th>
           <th className={HEAD}>Slow end</th>
         </tr>
@@ -441,7 +462,17 @@ export function PageSpeedSection() {
   );
 }
 
-function PhoneSpeed() {
+/**
+ * The numbers from people's phones. `everyVisit` is the club's log at Cloudflare
+ * (admin/cloudflare-stats.tsx): the same screen, but nothing in it is a sample.
+ */
+export function PhoneSpeed({
+  read = readDatabase,
+  everyVisit = false,
+}: {
+  read?: ReadStats;
+  everyVisit?: boolean;
+}) {
   const [days, setDays] = useState<string>('7');
   const [speed, setSpeed] = useState<SpeedRow[] | null>(null);
   const [trend, setTrend] = useState<TrendPoint[] | null>(null);
@@ -458,10 +489,10 @@ function PhoneSpeed() {
     setReleases(null);
     setError(null);
     void Promise.all([
-      fetchPageSpeed(Number(days)),
-      fetchTrends(Number(days)),
-      fetchPageSpeedByRelease(Number(days)),
-      fetchPageSpeedFailures(Number(days)),
+      fetchPageSpeed(Number(days), read),
+      fetchTrends(Number(days), read),
+      fetchPageSpeedByRelease(Number(days), read),
+      fetchPageSpeedFailures(Number(days), read),
     ]).then(([summary, trends, byRelease, failed]) => {
       if (!live) return;
       if (!summary.ok) setError(summary.error);
@@ -478,9 +509,10 @@ function PhoneSpeed() {
     return () => {
       live = false;
     };
-  }, [days]);
+  }, [days, read]);
 
   const unit = days === '1' ? 'hour' : 'day';
+  const sampled = everyVisit ? 'measured' : 'sampled';
   const loads = speed?.filter((r) => r.kind === 'load') ?? [];
   const cardsOf = (screen: string, timing: string) =>
     loads.find((r) => r.screen === screen && r.metric === timing);
@@ -551,8 +583,8 @@ function PhoneSpeed() {
                               {seconds(row.p50)} / {seconds(row.p90)}
                               <span className="block text-[0.6875rem] text-grey">
                                 {few
-                                  ? `${String(row.samples)} sampled: too few to trust`
-                                  : `${String(row.samples)} sampled times`}
+                                  ? `${String(row.samples)} ${sampled}: too few to trust`
+                                  : `${String(row.samples)} ${sampled} times`}
                               </span>
                             </>
                           ) : (
@@ -576,7 +608,7 @@ function PhoneSpeed() {
           {cardsTrend.length > 0 ? (
             <>
               <SpeedTrendChart points={cardsTrend} unit={unit} />
-              <TrendTable points={cardsTrend} unit={unit} />
+              <TrendTable points={cardsTrend} unit={unit} everyVisit={everyVisit} />
             </>
           ) : (
             <p className="py-2 text-[0.8125rem] text-ink2">Nothing timed in this period yet.</p>
@@ -588,7 +620,7 @@ function PhoneSpeed() {
           {trend.length > 0 ? (
             <>
               <SpeedTrendChart points={trend} unit={unit} />
-              <TrendTable points={trend} unit={unit} />
+              <TrendTable points={trend} unit={unit} everyVisit={everyVisit} />
             </>
           ) : (
             <p className="py-2 text-[0.8125rem] text-ink2">No app opens in this period.</p>
@@ -598,7 +630,7 @@ function PhoneSpeed() {
               <thead className="text-grey">
                 <tr>
                   <th className="px-2 py-1.5 text-left font-semibold">Screen</th>
-                  <th className={HEAD}>Sampled opens</th>
+                  <th className={HEAD}>{everyVisit ? 'Opens' : 'Sampled opens'}</th>
                   <th className={HEAD}>Typical</th>
                   <th className={HEAD}>Slow end</th>
                 </tr>
@@ -624,7 +656,7 @@ function PhoneSpeed() {
                 <thead className="text-grey">
                   <tr>
                     <th className="px-2 py-1.5 text-left font-semibold">Request</th>
-                    <th className={HEAD}>Sampled</th>
+                    <th className={HEAD}>{everyVisit ? 'Times' : 'Sampled'}</th>
                     <th className={HEAD}>Typical</th>
                     <th className={HEAD}>Slow end</th>
                     <th className={HEAD}>Failed</th>
@@ -692,10 +724,11 @@ function PhoneSpeed() {
         </>
       )}
       <p className="mt-2 text-[0.75rem] text-grey leading-[1.45]">
-        Measured on people’s own devices, not tied to anybody, and kept 30 days. One visit in{' '}
-        {ONE_VISIT_IN} is measured, so every count here is a sample, about 1/{ONE_VISIT_IN} of the
-        real number. Typical (p50) is the middle time; the slow end (p90) is where one in ten took
-        longer.
+        Measured on people’s own devices, not tied to anybody, and kept 30 days.{' '}
+        {everyVisit
+          ? 'Every visit is measured, so counts here are real numbers.'
+          : `One visit in ${String(ONE_VISIT_IN)} is measured, so every count here is a sample, about 1/${String(ONE_VISIT_IN)} of the real number.`}{' '}
+        Typical (p50) is the middle time; the slow end (p90) is where one in ten took longer.
       </p>
     </div>
   );

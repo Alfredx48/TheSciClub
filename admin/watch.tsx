@@ -1,5 +1,7 @@
 import { type ReactNode, useEffect, useState } from 'react';
 import { SegmentPills } from '@/components/segment-pills';
+import { type ReadStats, readDatabase } from '@/routes/admin/read-stats';
+import { seconds } from '@/routes/admin/speed-charts';
 import { andList, plainCrash, plainScreen } from './crash-words';
 import { AppLink } from './invite-log';
 import { type PlatformSpeedRow, ReleasePlatformSpeed } from './release-platform-speed';
@@ -14,9 +16,13 @@ import { getSupabase } from './supabase';
 
 type Read<T> = { ok: true; value: T } | { ok: false; error: string; code?: string };
 
-async function call<T>(name: string, args: Record<string, unknown> = {}): Promise<Read<T>> {
+export async function call<T>(
+  name: string,
+  args: Record<string, unknown> = {},
+  read: ReadStats = readDatabase,
+): Promise<Read<T>> {
   try {
-    const { data, error } = (await getSupabase().rpc(name, args)) as {
+    const { data, error } = (await read(name, args)) as {
       data: T | null;
       error: { message: string; code: string } | null;
     };
@@ -27,7 +33,7 @@ async function call<T>(name: string, args: Record<string, unknown> = {}): Promis
   }
 }
 
-function useRead<T>(load: () => Promise<Read<T>>, key: string): Read<T> | null {
+export function useRead<T>(load: () => Promise<Read<T>>, key: string): Read<T> | null {
   const [read, setRead] = useState<Read<T> | null>(null);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `key` names what the read depends on.
   useEffect(() => {
@@ -43,7 +49,7 @@ function useRead<T>(load: () => Promise<Read<T>>, key: string): Read<T> | null {
   return read;
 }
 
-const PERIODS = [
+export const PERIODS = [
   ['1', '24 hours'],
   ['7', '7 days'],
   ['30', '30 days'],
@@ -53,11 +59,11 @@ export function Heading({ children }: { children: ReactNode }) {
   return <h2 className="mt-5 mb-2 font-bold font-head text-[1rem] text-ink">{children}</h2>;
 }
 
-function Note({ children }: { children: ReactNode }) {
+export function Note({ children }: { children: ReactNode }) {
   return <p className="text-[0.75rem] text-ink2 leading-[1.45]">{children}</p>;
 }
 
-function Waiting<T>({
+export function Waiting<T>({
   read,
   children,
 }: {
@@ -75,7 +81,7 @@ function Waiting<T>({
   return <>{children(read.value)}</>;
 }
 
-const CARD = 'rounded-[14px] border border-line bg-paper px-3 py-2.5';
+export const CARD = 'rounded-[14px] border border-line bg-paper px-3 py-2.5';
 
 function when(iso: string): string {
   return new Date(iso).toLocaleString('en-US', {
@@ -340,7 +346,7 @@ function UptimeStrip({ hours }: { hours: Uptime['hours'] }) {
 // Crashes
 // ---------------------------------------------------------------------------
 
-interface CrashRow {
+interface CrashRow extends Lead {
   kind: string;
   message: string;
   source: string | null;
@@ -360,7 +366,7 @@ const CRASH_KINDS: Record<string, string> = {
   database: 'The database refused',
 };
 
-const DEVICE_NAMES: Record<string, string> = {
+export const DEVICE_NAMES: Record<string, string> = {
   'iphone-store-app': 'iPhone App Store app',
   'iphone-app': 'iPhone Home Screen app',
   iphone: 'iPhone Safari',
@@ -391,10 +397,40 @@ export function deviceLine(
   return parts.join(', ');
 }
 
-export function Crashes() {
+/** The club's log at Cloudflare has it: when after the page was reached, and what came before. */
+interface Lead {
+  after_ms?: number | null;
+  before?: [name: string, sent: number, answered: number, status: number][];
+}
+
+/** The newest one's moment, and the requests just before it, for whoever fixes it. */
+function LeadUp({ of }: { of: Lead }) {
+  if (of.after_ms == null) return null;
+  const requests = of.before ?? [];
+  return (
+    <div className="mt-1 text-[0.71875rem] text-ink2 leading-[1.45]">
+      The newest came {seconds(of.after_ms)} after its page was reached
+      {requests.length ? ', after these requests:' : ', with no request before it.'}
+      {requests.length ? (
+        <ul className="font-mono text-ink">
+          {requests.map(([name, sent, answered, status]) => (
+            <li key={`${name}-${String(sent)}-${String(answered)}`}>
+              {name} · {seconds(answered - sent)}
+              {status >= 200 && status < 400
+                ? ''
+                : ` · ${status === 0 ? 'no connection' : `failed ${String(status)}`}`}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+    </div>
+  );
+}
+
+export function Crashes({ read = readDatabase }: { read?: ReadStats }) {
   const [days, setDays] = useState('7');
   const crashes = useRead(
-    () => call<CrashRow[]>('admin_app_errors', { p_days: Number(days) }),
+    () => call<CrashRow[]>('admin_app_errors', { p_days: Number(days) }, read),
     days,
   );
   return (
@@ -439,9 +475,10 @@ export function Crashes() {
                       {c.source ? `${c.source} · ` : ''}
                       {(c.screens ?? []).join(', ') || 'no screen'}
                       <br />
-                      Releases {(c.releases ?? []).join(', ') || 'unknown'}
+                      Releases {(c.releases ?? []).map(releaseName).join('; ') || 'unknown'}
                       {c.app_versions?.length ? ` · app ${c.app_versions.join(', ')}` : ''}
                     </p>
+                    <LeadUp of={c} />
                   </details>
                 </li>
               ))}
@@ -449,12 +486,12 @@ export function Crashes() {
           );
         }}
       </Waiting>
-      <ShownErrors days={days} />
+      <ShownErrors days={days} read={read} />
     </div>
   );
 }
 
-interface ShownRow {
+interface ShownRow extends Lead {
   message: string;
   source: string | null;
   screen: string | null;
@@ -477,9 +514,9 @@ const SHOWN_WHERE: Record<string, string> = {
  * these errors in admin"), one card for each screen they appeared on ("log them with the screen
  * they appear on"): admin_shown_errors, 20261204200000.
  */
-function ShownErrors({ days }: { days: string }) {
+function ShownErrors({ days, read }: { days: string; read: ReadStats }) {
   const shown = useRead(
-    () => call<ShownRow[]>('admin_shown_errors', { p_days: Number(days) }),
+    () => call<ShownRow[]>('admin_shown_errors', { p_days: Number(days) }, read),
     days,
   );
   return (
@@ -524,6 +561,14 @@ function ShownErrors({ days }: { days: string }) {
                       {c.first_at !== c.last_at ? `, first ${when(c.first_at)}` : ''}.
                       {c.screen ? <span className="text-grey"> ({c.screen})</span> : null}
                     </p>
+                    {c.after_ms == null ? null : (
+                      <details className="mt-0.5">
+                        <summary className="min-h-11 cursor-pointer content-center font-semibold text-[0.75rem] text-ink2 md:min-h-8">
+                          What led to it
+                        </summary>
+                        <LeadUp of={c} />
+                      </details>
+                    )}
                   </li>
                 );
               })}
@@ -1780,6 +1825,12 @@ function releaseWhen(built: string): { day: string; time: string } {
     day: at.toLocaleDateString('en-US', { month: 'long', day: 'numeric', ...zone }),
     time: at.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', ...zone }),
   };
+}
+
+/** "December 18, 10:11 PM", the same words everywhere a release is named in full. */
+function releaseName(built: string): string {
+  const { day, time } = releaseWhen(built);
+  return time ? `${day}, ${time}` : day;
 }
 
 function versionLabel(kind: VersionKind, version: string | null): string {
