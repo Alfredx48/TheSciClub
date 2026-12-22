@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SegmentPills } from '@/components/segment-pills';
 import { SmallButton } from '@/routes/admin/controls';
+import { type ReadStats, readDatabase } from '@/routes/admin/read-stats';
 import { seconds } from '@/routes/admin/speed-charts';
 import { bucketLabel, type ChartUnit, DualAxisChart } from './dual-axis-chart';
-import { getSupabase } from './supabase';
 
 /**
  * Stats › App speed (the owner, 2026-12-05: "implement the charts that we can get from the
@@ -71,7 +71,7 @@ const tenth = (n: number) => (Math.round(n * 10) / 10).toLocaleString('en-US');
 const HEADING = 'font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]';
 const CARD = 'rounded-[14px] border border-line bg-paper p-3';
 
-function useAppSpeed(span: Span) {
+function useAppSpeed(span: Span, read: ReadStats) {
   const [speed, setSpeed] = useState<Speed | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -80,10 +80,7 @@ function useAppSpeed(span: Span) {
   const load = useCallback(async () => {
     const ask = ++latest.current;
     setLoading(true);
-    const reply: { data: unknown; error: { message: string } | null } = await getSupabase().rpc(
-      'admin_app_speed',
-      { p_span: span },
-    );
+    const reply = await read('admin_app_speed', { p_span: span });
     const failed = reply.error;
     if (ask !== latest.current) return;
     setLoading(false);
@@ -93,17 +90,27 @@ function useAppSpeed(span: Span) {
     }
     setError(null);
     setSpeed(reply.data as Speed);
-  }, [span]);
+  }, [span, read]);
   useEffect(() => {
     void load();
   }, [load]);
   return { speed: speed?.span === span ? speed : null, error, loading, reload: load };
 }
 
-export function AppSpeed() {
+/**
+ * `atCloudflare`: the same three charts from the club's own log (admin/cloudflare-stats.tsx,
+ * the owner, 2026-12-21), where times are the phone's and a visit is one opening of the app.
+ */
+export function AppSpeed({
+  read = readDatabase,
+  atCloudflare = false,
+}: {
+  read?: ReadStats;
+  atCloudflare?: boolean;
+}) {
   const [span, setSpan] = useState<Span>('hour');
   const [section, setSection] = useState<Section>('all');
-  const { speed, error, loading, reload } = useAppSpeed(span);
+  const { speed, error, loading, reload } = useAppSpeed(span, read);
 
   const buckets = useMemo(() => {
     if (!speed) return [];
@@ -140,11 +147,11 @@ export function AppSpeed() {
     });
   const savedFrom = speed?.since ? new Date(speed.since).getTime() : 0;
   const filling =
-    span === '30d' && savedFrom > start + STEP_MS.day / 2
+    (span === '30d' || (atCloudflare && span === '7d')) && savedFrom > start + STEP_MS.day / 2
       ? // Noon of each day, so a clock change cannot move it to the day before.
         {
           since: day(savedFrom + STEP_MS.day / 2),
-          full: day(savedFrom + 30 * STEP_MS.day + STEP_MS.day / 2),
+          full: day(savedFrom + (speed?.buckets ?? 30) * STEP_MS.day + STEP_MS.day / 2),
         }
       : null;
   const unit = speed?.unit ?? 'minute';
@@ -157,6 +164,8 @@ export function AppSpeed() {
         timeZone: 'America/Los_Angeles',
       })
     : null;
+  // A sign-in session under Stats; at Cloudflare, one opening of the app: nothing says who.
+  const users = atCloudflare ? 'Visits' : 'Users';
   const label = SECTIONS.find(([value]) => value === section)?.[1] ?? 'Whole app';
 
   return (
@@ -175,14 +184,21 @@ export function AppSpeed() {
         </SmallButton>
       </div>
       <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
-        From the server’s request logs, copied every 30 minutes
-        {through ? ` (newest: ${through})` : ''}. Last hour is the hour up to the newest copy. A
-        page load is any page opening or tap, with the requests it sets off. Delay is the server’s
-        part, from the first request to the last answer; members also wait for their connection and
-        for the screen to draw. A break in a line is a time with nothing to measure, and the last
-        minute or hour may still be filling. 7 days and 30 days are whole days and end with
-        yesterday, so a day still filling does not skew the numbers. The logs go back 7 days, so the
-        30 days view is drawn from each day’s numbers, saved when the day ends.
+        {atCloudflare
+          ? 'From members’ phones and computers, which send what they measured when the app is put away'
+          : 'From the server’s request logs, copied every 8 hours'}
+        {through ? ` (newest: ${through})` : ''}. Last hour is the hour up to the newest{' '}
+        {atCloudflare ? 'entry' : 'copy'}. A page load is any page opening or tap, with the requests
+        it sets off. Delay is{' '}
+        {atCloudflare
+          ? 'what the phone waited, from the first request to the last answer, the member’s connection included, so it is longer than under Stats.'
+          : 'the server’s part, from the first request to the last answer; members also wait for their connection and for the screen to draw.'}{' '}
+        A break in a line is a time with nothing to measure, and the last minute or hour may still
+        be filling. 7 days and 30 days are whole days and end with yesterday, so a day still filling
+        does not skew the numbers.
+        {atCloudflare
+          ? ''
+          : ' The logs go back 7 days, so the 30 days view is drawn from each day’s numbers, saved when the day ends.'}
       </p>
 
       <div className="mt-2">
@@ -208,9 +224,13 @@ export function AppSpeed() {
 
       {filling ? (
         <p className="mt-3 rounded-[11px] border border-line bg-paper px-3 py-2.5 text-[0.8125rem] text-ink2 leading-[1.45]">
-          <b className="font-bold text-ink">Daily numbers have been saved since {filling.since}.</b>{' '}
-          Earlier days were never saved, so these charts start there and reach a full 30 days around{' '}
-          {filling.full}. Until then, 7 days shows the same days larger.
+          <b className="font-bold text-ink">
+            {atCloudflare ? 'The first whole day is' : 'Daily numbers have been saved since'}{' '}
+            {filling.since}.
+          </b>{' '}
+          Earlier days were never saved, so these charts start there and reach a full{' '}
+          {speed?.buckets ?? 30} days around {filling.full}.
+          {span === '30d' ? ' Until then, 7 days shows the same days larger.' : ''}
         </p>
       ) : null}
 
@@ -287,21 +307,21 @@ export function AppSpeed() {
           </div>
           <div className={CARD}>
             <DualAxisChart
-              title={`3. Users · ${label}`}
+              title={`3. ${users} · ${label}`}
               buckets={buckets}
               unit={unit}
               leftFormat={whole}
               rightFormat={tenth}
               series={[
                 {
-                  name: 'Active users',
+                  name: atCloudflare ? 'Visits' : 'Active users',
                   side: 'left',
                   color: 'var(--chart-1)',
                   values: count(6),
                   format: whole,
                 },
                 {
-                  name: 'Page loads per user',
+                  name: `Page loads per ${atCloudflare ? 'visit' : 'user'}`,
                   side: 'right',
                   color: 'var(--chart-2)',
                   dash: '5 4',
@@ -326,7 +346,7 @@ export function AppSpeed() {
                     <th className="py-1 pr-3 font-semibold">Average</th>
                     <th className="py-1 pr-3 font-semibold">90th pct</th>
                     <th className="py-1 pr-3 font-semibold">Worst</th>
-                    <th className="py-1 font-semibold">Users</th>
+                    <th className="py-1 font-semibold">{users}</th>
                   </tr>
                 </thead>
                 <tbody>

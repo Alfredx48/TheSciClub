@@ -13,6 +13,7 @@ import { AppSpeed } from './app-speed';
 import { Bugs } from './bugs';
 import { databaseComments, useChangeComments } from './change-comments';
 import { ChangeLog } from './change-log';
+import { CLOUDFLARE_TABS, type CloudflarePart, CloudflareStats } from './cloudflare-stats';
 import {
   ALL_TALK,
   AnswerBanner,
@@ -416,6 +417,7 @@ function Dashboard({ name, readOnly }: { name: string | null; readOnly: boolean 
 }
 
 type View =
+  | CloudflarePart
   | 'app-speed'
   | 'health'
   | 'stats'
@@ -433,6 +435,7 @@ type View =
   | 'load'
   | 'discussion';
 const VIEWS: readonly View[] = [
+  ...CLOUDFLARE_TABS.map((tab) => tab.value),
   'app-speed',
   'health',
   'stats',
@@ -464,9 +467,16 @@ const VIEWS: readonly View[] = [
  * not a row of their own under a "Usage" tab (the owner, 2026-12-06: "pop up all the tabs under
  * stats->usage to just the stats tab"). The address is as it was, ?view=stats&part=devices.
  */
-type Area = 'stats' | 'health' | 'members' | 'building';
+type Area = 'stats' | 'cloudflare' | 'health' | 'members' | 'building';
 const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
   { value: 'stats', label: 'Stats', views: ['app-speed', 'stats', 'app-versions'] },
+  // The same screens from the club's own log at Cloudflare, to compare with Stats before its
+  // copy of the server's logs stops (the owner, 2026-12-21).
+  {
+    value: 'cloudflare',
+    label: 'Cloudflare stats',
+    views: CLOUDFLARE_TABS.map((tab) => tab.value),
+  },
   { value: 'health', label: 'Health', views: ['health', 'crashes', 'load', 'keys'] },
   {
     value: 'members',
@@ -478,6 +488,9 @@ const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] =
 const areaOf = (view: View): Area =>
   AREAS.find((area) => area.views.includes(view))?.value ?? 'stats';
 
+const isCloudflare = (view: View): view is CloudflarePart =>
+  CLOUDFLARE_TABS.some((tab) => tab.value === view);
+
 /** Each part's tab, in its area's order. */
 const PARTS: readonly { value: View; label: string }[] = [
   // Three charts per section from the request logs (the owner, 2026-12-05).
@@ -486,6 +499,7 @@ const PARTS: readonly { value: View; label: string }[] = [
   { value: 'stats', label: 'Stats' },
   // Which version of the app members are on, by kind (the owner, 2026-12-19).
   { value: 'app-versions', label: 'App versions' },
+  ...CLOUDFLARE_TABS,
   { value: 'health', label: 'Overview' },
   { value: 'crashes', label: 'Crashes & errors' },
   // Each night's load test, for a reader who is not an engineer (the owner, 2026-12-03).
@@ -682,6 +696,8 @@ function Views({ name }: { name: string | null }) {
           <AppVersionsSection />
         ) : view === 'releases' ? (
           <Releases />
+        ) : isCloudflare(view) ? (
+          <CloudflareStats part={view} />
         ) : view === 'load' ? (
           <LoadTests />
         ) : view === 'changes' ? (

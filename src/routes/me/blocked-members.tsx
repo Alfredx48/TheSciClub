@@ -45,7 +45,9 @@ export function BlockedMembers() {
             Loading…
           </p>
         ) : error ? (
-          <p className="mt-3 text-[0.875rem] text-destructive leading-[1.45]">{error}</p>
+          <p role="alert" className="mt-3 text-[0.875rem] text-destructive leading-[1.45]">
+            {error}
+          </p>
         ) : blocked.length === 0 ? (
           <p className="mt-3 text-[0.875rem] text-grey leading-[1.45]">
             You haven't blocked anybody. To block a member, open their profile and press •••.

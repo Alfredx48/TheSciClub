@@ -58,6 +58,47 @@ describe('the app reports its crashes', () => {
     ]);
   });
 
+  // The privacy policy, 2026-12-21. The app's sentences that have somebody's words in them.
+  it.each([
+    [
+      'Shared with Ana B. Cruz. Not sent to Bo Lee and Weekend riders: It was not shared.',
+      'Not sent to some: It was not shared.',
+    ],
+    ['(555) 123-4567 is already on the list.', '<phone> is already on the list.'],
+    [
+      'Hill Rehab was approved, but Bo Lee was not made its org admin: try again.',
+      '<name> was approved, but <name> was not made its org admin: try again.',
+    ],
+    [
+      'Hill Rehab was saved, but its logo was not: too big.',
+      '<name> was saved, but its logo was not: too big.',
+    ],
+    ['Hill Rehab declined your membership.', '<name> declined your membership.'],
+    [
+      'Fill your last room before starting another. Bo’s van has nothing in it yet.',
+      'Fill your last room before starting another. <name> has nothing in it yet.',
+    ],
+    [
+      '{Bo Lee} would go out as typed: use {first name}.',
+      '<words> would go out as typed: use {first name}.',
+    ],
+    [
+      'Bo at the hospital.heic could not be read. Take it out and add it again.',
+      '<file> could not be read. Take it out and add it again.',
+    ],
+    [
+      'Bo at the hospital is not a picture. Pictures only.',
+      '<file> is not a picture. Pictures only.',
+    ],
+  ])('leaves out whose or which: %s', (shown, logged) => {
+    vi.useFakeTimers();
+    const sent = vi.fn((_errors: unknown[]) => Promise.resolve());
+    startAppErrors(sent);
+    noteShown('red line', shown);
+    vi.advanceTimersByTime(3000);
+    expect(sent.mock.calls[0]?.[0]).toMatchObject([{ message: logged }]);
+  });
+
   it('finds the first line of the app’s own code in a stack', () => {
     expect(
       sourceOf(

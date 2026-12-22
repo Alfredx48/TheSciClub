@@ -3,6 +3,7 @@ import { PHOTON_ORIGIN } from '@/lib/address-suggestions';
 import { APP_UPDATE_URL } from '@/lib/app-update';
 import { appYoutubeEmbedUrl } from '@/lib/chat/link-preview';
 import { TILES_ORIGIN } from '@/lib/map/tiles';
+import { VISIT_LOG } from '@/lib/visit-log';
 import { COUNT_HOME } from '@/lib/web-analytics';
 import SHELL from '../index.html?raw';
 import { APP_FRAMES, nativeCsp, webCsp } from '../native-csp';
@@ -83,10 +84,11 @@ describe('the Content-Security-Policy', () => {
 
   // The map's tiles come from the Worker the app points at, and nowhere else
   // outside: filling in its address is tiles.ts and this policy together.
-  it("reaches the map's tiles Worker", () => {
+  it("reaches the map's tiles Worker and the speed log's", () => {
     expect(directive('connect-src')).toContain(`${TILES_ORIGIN}/`);
     expect(directive('connect-src').filter((s) => s.includes('workers.dev'))).toEqual([
       `${TILES_ORIGIN}/`,
+      `${VISIT_LOG}/`,
     ]);
   });
 
@@ -187,7 +189,7 @@ describe("the store app's Content-Security-Policy", () => {
     }
   });
 
-  it('reaches Supabase, the geocoder, address suggestions, Google photos, the map tiles, the update file and the App Store lookup, nothing else of Google', () => {
+  it('reaches Supabase, the geocoder, address suggestions, Google photos, the map tiles, the speed log, the update file and the App Store lookup, nothing else of Google', () => {
     expect(appDirective('connect-src')).toEqual([
       "'self'",
       'capacitor://localhost',
@@ -197,6 +199,7 @@ describe("the store app's Content-Security-Policy", () => {
       'https://photon.komoot.io',
       'https://lh3.googleusercontent.com',
       `${TILES_ORIGIN}/`,
+      `${VISIT_LOG}/`,
       APP_UPDATE_URL,
       'https://itunes.apple.com/lookup',
     ]);

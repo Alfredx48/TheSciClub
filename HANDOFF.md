@@ -677,6 +677,11 @@ All live. Migration headers and the files named say how and why.
   account; `pnpm tiles-worker:deploy`, `pnpm map-tiles --upload`; a new
   build's files go up before the deploy that names them). Organization
   places data: `~/.cache/thesciclub-map/` on the owner's machine.
+- **Speed and error log**: the app sends each page opening, its requests' times
+  and any error shown to `log-worker/` (`src/lib/visit-log.ts`), a Worker with
+  its own SQLite inside, deployed by site.yml. Kept 30 days, daily totals
+  longer; Admin > Cloudflare stats reads it. It is to replace the copy of
+  Supabase's logs (every 8 hours).
 - **Events**: administrators and an organization's designated members add,
   change and delete them (Pacific time). A series' dates are rows made 92
   days ahead, extended nightly (`event-series-extend`). Administrators change
@@ -873,8 +878,8 @@ All live. Migration headers and the files named say how and why.
   secret key; it's off in Able-Bodied, which holds no secrets (2026-10-22).
   Dry run: `gh workflow run "Event ingest" --repo Alfredx48/TheSciClub -f
   dry_run=true`.
-- **Supabase logs** through the Management API: `…/analytics/endpoints/logs`,
-  `from logs where source_name = 'auth_logs'`.
+- **Logs**: read `public.request_log`, not Supabase's own logs, whose
+  searches count against a monthly limit (CLAUDE.md has the rule).
 
 ## Traps
 

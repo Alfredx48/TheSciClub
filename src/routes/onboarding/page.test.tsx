@@ -3759,3 +3759,90 @@ describe('confirming on another device', () => {
     expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
   });
 });
+
+// A release reloads a page left for the email or the text (stay-current.ts):
+// the code then had nowhere to be typed, and asking again was too soon.
+describe('a reload while a sign-in code is on its way', () => {
+  // A device signed in on before opens on Welcome back.
+  async function openSignIn() {
+    window.localStorage.setItem('club:signed-in-here', '1');
+    const page = renderJoin();
+    await screen.findByText('Welcome back');
+    return page;
+  }
+
+  it('stays on Check your email, still counting, until another address is wanted', async () => {
+    const first = await openSignIn();
+    await askForLink('sam@example.com');
+    first.unmount();
+
+    const second = renderJoin();
+    expect(await screen.findByText('Check your email')).toBeInTheDocument();
+    expect(screen.getByText(/sam@example\.com/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Resend email in \d+s/ })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Change email' }));
+    second.unmount();
+
+    renderJoin();
+    expect(screen.queryByText('Check your email')).toBeNull();
+  });
+
+  // The owner, 2026-12-22: "You should not send multiple emails. It should say
+  // email sent at time and let the user enter the code, instead of throwing an
+  // error".
+  it('opens the code screen when asked again, here or from another tab, and sends nothing', async () => {
+    const sends = () => calls.order.filter((o) => o.startsWith('signInWithOtp')).length;
+    const page = await openSignIn();
+    await askForLink('sam@example.com');
+    await userEvent.click(screen.getByRole('button', { name: 'Change email' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
+    expect(await screen.findByText(/^Email sent at/)).toBeInTheDocument();
+    expect(sends()).toBe(1);
+    page.unmount();
+
+    // Another tab knows of no email; Auth says one went moments ago.
+    window.sessionStorage.clear();
+    calls.otpError = {
+      message: 'For security purposes, you can only request this after 42 seconds.',
+      code: 'over_email_send_rate_limit',
+      status: 429,
+    };
+    await openSignIn();
+    await askForLink('sam@example.com');
+    expect(screen.getByRole('button', { name: /Resend email in 4[12]s/ })).toBeDisabled();
+    expect(screen.queryByRole('alert')).toBeNull();
+  });
+
+  it('does the same for a texted code: stays through a reload, and texts once', async () => {
+    vi.stubEnv('VITE_PHONE_SIGN_IN', '1');
+    const first = await openSignIn();
+    await userEvent.type(screen.getByLabelText('Mobile number'), '4155550144');
+    await userEvent.click(screen.getByRole('button', { name: 'Text me a code' }));
+    expect(await screen.findByText('Check your texts')).toBeInTheDocument();
+    first.unmount();
+
+    renderJoin();
+    expect(await screen.findByText('Check your texts')).toBeInTheDocument();
+    expect(screen.getByText('(415) 555-0144')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Text it again in \d+s/ })).toBeDisabled();
+    await userEvent.click(screen.getByRole('button', { name: 'Use a different number' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Text me a code' }));
+    expect(await screen.findByText(/^Text sent at/)).toBeInTheDocument();
+    expect(calls.order.filter((o) => o.startsWith('signInWithOtp'))).toEqual([
+      'signInWithOtp:+14155550144',
+    ]);
+  });
+
+  it('is forgotten once signed in, so signing out does not bring it back', async () => {
+    const first = await openSignIn();
+    await askForLink('sam@example.com');
+    act(() => {
+      calls.setStatus('member');
+    });
+    first.unmount();
+    calls.status = 'signed-out';
+
+    renderJoin();
+    expect(screen.queryByText('Check your email')).toBeNull();
+  });
+});

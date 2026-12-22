@@ -39,7 +39,17 @@ it('checks the secret before reading a bounded window', async () => {
   const fetch = vi
     .fn()
     .mockResolvedValueOnce(Response.json(through.toISOString()))
-    .mockResolvedValueOnce(Response.json({ result: [] }));
+    .mockResolvedValueOnce(
+      Response.json({
+        result: [
+          {
+            minute: '2026-12-21 10:20:00',
+            requests: Array.from({ length: 1200 }, (_, i) => [`${i}`, '2026-12-21 10:20:07']),
+          },
+        ],
+      }),
+    )
+    .mockImplementation(() => Promise.resolve(Response.json(600)));
   vi.stubGlobal('fetch', fetch);
   vi.stubGlobal('Deno', {
     env: { get: (key: string) => (key === 'SUPABASE_URL' ? 'https://example.invalid' : 'fixture') },
@@ -58,10 +68,14 @@ it('checks the secret before reading a bounded window', async () => {
     }),
   );
   expect(response.status).toBe(200);
-  expect(fetch).toHaveBeenCalledTimes(2);
   expect(fetch.mock.calls[0]?.[0]).toContain('/rpc/request_logs_copied_through');
-  expect(new URL(String(fetch.mock.calls[1]?.[0])).searchParams.get('iso_timestamp_start')).toBe(
-    from,
-  );
-  expect(await response.json()).toMatchObject({ from, read: 0, added: 0 });
+  const asked = new URL(String(fetch.mock.calls[1]?.[0])).searchParams;
+  expect(asked.get('iso_timestamp_start')).toBe(from);
+  // In the search too, or Supabase scans far past the window (2026-12-21).
+  expect(asked.get('sql')).toContain(`timestamp >= parseDateTime64BestEffort('${from}', 6)`);
+  expect(await response.json()).toMatchObject({ from, read: 1200, added: 1200 });
+  // One search however many requests there are: each would scan the hours again (20261221030000).
+  const asks = fetch.mock.calls.map(([url]) => String(url));
+  expect(asks.filter((url) => url.includes('/endpoints/logs'))).toHaveLength(1);
+  expect(asks.filter((url) => url.includes('/rpc/store_request_logs'))).toHaveLength(2);
 });

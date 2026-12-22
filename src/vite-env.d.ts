@@ -13,6 +13,8 @@ interface ImportMetaEnv {
   readonly VITE_MAP_TILES_BASE?: string;
   /** The day this copy of the app was built (vite.config.ts). */
   readonly VITE_APP_BUILT?: string;
+  /** The speed and error log to send to (src/lib/visit-log.ts) from a dev server; none when unset. */
+  readonly VITE_VISIT_LOG?: string;
   /** "Text me a code" sign-in (src/lib/phone-sign-in.ts); off when unset. */
   readonly VITE_PHONE_SIGN_IN?: string;
   /** Live updates transport: defaults to per-member Broadcast; set "postgres_changes" to fall back. */

@@ -203,9 +203,10 @@ the dashboard's Logs pages. Supabase counts everything a search scans, not
 what it returns, against a monthly limit. Reading our own tables does not
 count.
 
-An hourly job copies the requests into the database, without personal
-details. Look at Admin › Stats › App speed first, then read these tables
-(live's only when the person you are working for says so):
+A job copies the requests into the database every 8 hours (about midnight,
+8 AM and 4 PM Pacific), without personal details. Look at Admin › Stats ›
+App speed first, then read these tables (live's only when the person you are
+working for says so):
 
 | Table | What it has | Kept |
 | --- | --- | --- |
@@ -225,7 +226,7 @@ select endpoint, count(*), round(avg(ms)) as avg_ms, max(ms) as max_ms
  limit 20;
 ```
 
-The newest rows can be an hour old: wait for the next copy rather than
+The newest rows can be 8 hours old: wait for the next copy rather than
 search the logs.
 
 The tables have no error messages, nor what sign-in, the edge functions and

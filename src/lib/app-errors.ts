@@ -1,5 +1,6 @@
 import { appVersion, RELEASE, thisDevice } from '@/lib/installed-app';
 import { screenOf } from '@/lib/page-speed';
+import { logError } from '@/lib/visit-log';
 
 /**
  * The app's crashes, for administrators (the owner, 2026-11-22; Admin site › Errors, from
@@ -93,6 +94,22 @@ export async function sendAppErrorsNow(): Promise<void> {
   await flush();
 }
 
+/** For Admin › Stats' own log and the club's log at Cloudflare (visit-log.ts), the same words. */
+function add(kind: AppError['kind'], message: string, source: string | null): void {
+  const screen = screenOf(window.location.pathname);
+  waiting.push({
+    kind,
+    message,
+    source,
+    screen,
+    release: RELEASE,
+    device: thisDevice(),
+    app_version: installed,
+  });
+  logError(kind, message, source, screen);
+  timer ??= setTimeout(() => void flush(), WAIT_MS);
+}
+
 /** Keep one crash for sending, unless it is noise or already kept this load. */
 export function noteError(kind: AppError['kind'], thrown: unknown, filename?: string): void {
   if (!send || seen.size >= MAX_A_LOAD) return;
@@ -113,20 +130,45 @@ export function noteError(kind: AppError['kind'], thrown: unknown, filename?: st
   const key = `${kind}|${message}|${source ?? ''}`;
   if (!message || seen.has(key)) return;
   seen.add(key);
-  waiting.push({
-    kind,
-    message,
-    source,
-    screen: screenOf(window.location.pathname),
-    release: RELEASE,
-    device: thisDevice(),
-    app_version: installed,
-  });
-  timer ??= setTimeout(() => void flush(), WAIT_MS);
+  add(kind, message, source);
 }
 
 /** A file's name, which can be anybody's words: "IMG_2041.HEIC", "my scan.pdf". */
-const FILE_NAME = /^.+? (?=is (?:not a photograph|over \d+MB))|[^\s/]+\.[a-z0-9]{2,5}\b/gi;
+const FILE_NAME =
+  /^.+? (?=is (?:not a (?:photograph|picture)|over \d+MB)|could not be read\. Take it out)|[^\s/]+\.[a-z0-9]{2,5}\b/gi;
+
+/**
+ * The app's sentences that have somebody's words in them, and what each says without them (the
+ * privacy policy, 2026-12-21). Every red line was looked through for these: a new one that
+ * names a person, a group, an organization or a place needs a line here.
+ */
+const WITHOUT_WORDS: readonly [RegExp, string][] = [
+  // chat/share-post.tsx: members and groups a post did or did not go to.
+  [/^(?:Shared with .+\. )?Not sent to .+?: (?=[A-Z])/, 'Not sent to some: '],
+  // admin/organization-editor.tsx
+  [
+    /^.+ was (saved|approved), but .+ was not made its org admin/,
+    '<name> was $1, but <name> was not made its org admin',
+  ],
+  [/^.+ was (saved|approved), but(?=[: ])/, '<name> was $1, but'],
+  // The database's own, for joining an organization and for starting a room.
+  [/^.+ declined your membership/, '<name> declined your membership'],
+  [
+    /before starting another\. .+ has nothing in it yet/,
+    'before starting another. <name> has nothing in it yet',
+  ],
+  [/There is no room called .+\./, 'There is no room called <name>.'],
+  // peers/create-email-editor.tsx: what an administrator typed between braces.
+  [/^.+ would go out as typed/, '<words> would go out as typed'],
+  // A telephone number as the app writes one: (555) 123-4567.
+  [/\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/g, '<phone>'],
+];
+
+function withoutWords(message: string): string {
+  let said = message.replace(/\s+/g, ' ').trim();
+  for (const [pattern, instead] of WITHOUT_WORDS) said = said.replace(pattern, instead);
+  return said.replace(FILE_NAME, '<file> ');
+}
 
 /**
  * An error the app showed a member rather than a crash: "There are no open photo
@@ -137,22 +179,13 @@ const FILE_NAME = /^.+? (?=is (?:not a photograph|over \d+MB))|[^\s/]+\.[a-z0-9]
  */
 export function noteShown(where: string, message: string): void {
   if (!send || seen.size >= MAX_A_LOAD) return;
-  const said = scrub(message.replace(FILE_NAME, '<file> '));
+  const said = scrub(withoutWords(message));
   // By the words alone: a line counted by its control (useShownError) is
   // not counted again by the watch on every red line (red-lines.ts).
   const key = `shown|${said}`;
   if (!said || seen.has(key)) return;
   seen.add(key);
-  waiting.push({
-    kind: 'shown',
-    message: said,
-    source: where.slice(0, 200),
-    screen: screenOf(window.location.pathname),
-    release: RELEASE,
-    device: thisDevice(),
-    app_version: installed,
-  });
-  timer ??= setTimeout(flush, WAIT_MS);
+  add('shown', said, where.slice(0, 200));
 }
 
 /**
@@ -173,20 +206,13 @@ export function noteDatabase(
     typeof failure.code === 'string' && /^[A-Z0-9]{5,8}$/.test(failure.code)
       ? `${failure.code}: `
       : '';
-  const message = `${code}${scrub(failure.message)}`.slice(0, 300);
+  // Postgres quotes the value it could not read: `invalid input syntax for type uuid: "…"`.
+  const words = failure.message.replace(/(invalid input [^:]*: )".*"/s, '$1<value>');
+  const message = `${code}${scrub(words)}`.slice(0, 300);
   const key = `database|${message}`;
   if (!message || seen.has(key)) return;
   seen.add(key);
-  waiting.push({
-    kind: 'database',
-    message,
-    source: why,
-    screen: screenOf(window.location.pathname),
-    release: RELEASE,
-    device: thisDevice(),
-    app_version: installed,
-  });
-  timer ??= setTimeout(flush, WAIT_MS);
+  add('database', message, why);
 }
 
 /** From main.tsx: listen for crashes and send them with `sender`. */

@@ -64,7 +64,10 @@ function changeLog(): Plugin {
   };
 }
 
-/** Its headers: the page may talk to its own Supabase project and nothing else. */
+/**
+ * Its headers: the page may talk to its own Supabase project and to the club's speed and error
+ * log (log-worker/; the live one, as only the live admin site is deployed), and nothing else.
+ */
 function headersFile(supabaseUrl: string): Plugin {
   return {
     name: 'admin-headers',
@@ -77,7 +80,7 @@ function headersFile(supabaseUrl: string): Plugin {
         "style-src 'self' 'unsafe-inline'",
         `img-src 'self' data: https://${host}`,
         "font-src 'self'",
-        `connect-src 'self' https://${host} wss://${host}`,
+        `connect-src 'self' https://${host} wss://${host} https://sciclub-speed.sciclub.workers.dev`,
         "manifest-src 'self'",
         "object-src 'none'",
         "base-uri 'self'",

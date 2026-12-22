@@ -1,4 +1,4 @@
-import { describeError } from '@/lib/describe-error';
+import { describeError, secondsUntilAnother } from '@/lib/describe-error';
 import { heldInviteToken } from '@/lib/invite-token';
 import { heldQrCode } from '@/lib/qr-codes';
 import { signInAccountExists } from '@/lib/sign-in-account';
@@ -108,9 +108,11 @@ export async function joinWithInviteLink(address: string): Promise<boolean> {
  * auth/confirm.html, which signs in and goes where signing in was for. It
  * still carries the code, small, for an app from before the link.
  */
-export async function sendEmailSignInCode(
-  email: string,
-): Promise<{ ok: true } | { ok: false; error: string; noAccount?: boolean }> {
+export async function sendEmailSignInCode(email: string): Promise<
+  | { ok: true }
+  /** `sentAlready`: seconds until this address may be sent another; the last one is good. */
+  | { ok: false; error: string; noAccount?: boolean; sentAlready?: number }
+> {
   if ((await signInAccountExists({ email: cleanEmail(email) })) === false) {
     return { ok: false, error: NO_ACCOUNT_FOR_EMAIL, noAccount: true };
   }
@@ -126,7 +128,12 @@ export async function sendEmailSignInCode(
     return { ok: false, error: NO_ACCOUNT_FOR_EMAIL, noAccount: true };
   }
   if (error.status === 429 || error.code === 'over_email_send_rate_limit') {
-    return { ok: false, error: 'Too many emails asked for. Wait a minute, then try again.' };
+    const sentAlready = secondsUntilAnother(error.message);
+    return {
+      ok: false,
+      error: 'Too many emails asked for. Wait a minute, then try again.',
+      ...(sentAlready === undefined ? {} : { sentAlready }),
+    };
   }
   return {
     ok: false,

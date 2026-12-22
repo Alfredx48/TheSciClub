@@ -57,6 +57,40 @@ export interface LogRow {
   colo?: string;
 }
 
+/** The fields of a request, in the order the search lists them (index.ts). */
+const LOGGED = [
+  'id',
+  'timestamp',
+  'method',
+  'path',
+  'status',
+  'ms',
+  'bytes',
+  'session',
+  'agent',
+  'colo',
+] as const satisfies readonly (keyof LogRow)[];
+
+/** One row of the search: a minute and its requests, each a list of its fields. */
+export interface MinuteRow {
+  minute: string;
+  requests: string[][];
+}
+
+/** Every minute's requests as one list, oldest first. */
+export function requestsOf(rows: readonly MinuteRow[]): LogRow[] {
+  return rows
+    .flatMap((row) => row.requests)
+    .map((fields) => {
+      const row: LogRow = { id: '', timestamp: '' };
+      LOGGED.forEach((name, i) => {
+        row[name] = fields[i] ?? '';
+      });
+      return row;
+    })
+    .sort((a, b) => (isoOf(a.timestamp) < isoOf(b.timestamp) ? -1 : 1));
+}
+
 export interface Kept {
   id: string;
   at: string;
@@ -98,16 +132,17 @@ export function keep(row: LogRow): Kept {
 }
 
 /**
- * The widest read: an hour between runs and some to spare (20261214000000;
- * every run read 40 minutes every 30 before it knew where the last left off).
+ * The widest read: two turns of 8 hours and some to spare (20261221030000),
+ * so a copy that failed is made up for by the next one. A minute is a row of
+ * the search and it answers 1,000 at most, so never more than that.
  */
-export const WINDOW_MINUTES = 70;
+export const WINDOW_MINUTES = 970;
 /** Read again this much before the newest copied request, for any written to the logs late. */
 export const MARGIN_MINUTES = 5;
 
 /**
  * Where a run's read starts (20261213150000): five minutes before the newest
- * request already copied, never more than 70 minutes back; the 70 when nothing
+ * request already copied, never more than WINDOW_MINUTES back; that much when nothing
  * is copied yet or the verified answer has no usable timestamp.
  */
 export function windowStart(end: Date, copiedThrough: string | null): Date {
@@ -116,10 +151,4 @@ export function windowStart(end: Date, copiedThrough: string | null): Date {
   const from = through - MARGIN_MINUTES * 60_000;
   if (!Number.isFinite(from) || through > end.getTime()) return new Date(widest);
   return new Date(Math.max(widest, from));
-}
-
-/** A log row's moment as a Date, or null when it cannot be read. */
-export function dateOf(timestamp: string | number): Date | null {
-  const at = new Date(Date.parse(isoOf(timestamp)));
-  return Number.isNaN(at.getTime()) ? null : at;
 }

@@ -1,0 +1,54 @@
+# The club's speed and error log (the owner, 2026-12-21; src/index.ts). The app
+# sends each page opening, red message and crash here; Admin › Cloudflare stats
+# reads it back. An address and a Worker of its own, so that a failure here, or
+# a deploy of it, never reaches the app.
+#
+# Deployed by .github/workflows/site.yml (its log job): the live one from main,
+# the test site's (`--env tests`) from tests. The Supabase address and anon key
+# come from there as --var; they only check that a reader is an administrator.
+#
+# Its database is inside the Worker (a Durable Object with SQLite), so there is
+# nothing to create by hand, and the test site's log is apart from live's. The
+# free plan allows 100,000 rows written and 5 million read a day.
+
+# Its address must not have the word log in it: ad blockers stop those.
+name = "sciclub-speed"
+main = "src/index.ts"
+compatibility_date = "2026-10-01"
+workers_dev = true
+# No preview URLs: the one address is the one the app's CSP names.
+preview_urls = false
+
+[[durable_objects.bindings]]
+name = "LOG"
+class_name = "ClubLog"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ClubLog"]
+
+# Per address, per Cloudflare location, approximate. The app sends once each
+# time it is put away; 120 a minute leaves room for many members behind one
+# hospital's address. Over it: 429.
+[[ratelimits]]
+name = "LIMITER"
+namespace_id = "1002"
+
+  [ratelimits.simple]
+  limit = 120
+  period = 60
+
+[env.tests]
+name = "sciclub-speed-tests"
+
+[[env.tests.durable_objects.bindings]]
+name = "LOG"
+class_name = "ClubLog"
+
+[[env.tests.ratelimits]]
+name = "LIMITER"
+namespace_id = "1003"
+
+  [env.tests.ratelimits.simple]
+  limit = 120
+  period = 60
