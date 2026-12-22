@@ -1343,7 +1343,6 @@
       },
       {
         "id": "ORG-051-6",
-        "name": "Muir Beach",
         "programs": [
           {
             "name": "Beach wheelchairs",
@@ -1359,7 +1358,6 @@
       },
       {
         "id": "ORG-051-7",
-        "name": "Stinson Beach",
         "programs": [
           {
             "name": "Beach wheelchairs",
@@ -2058,16 +2056,70 @@
         "country": "USA",
         "latitude": 39.86054,
         "longitude": -105.06401,
-        "sports": [
-          "cycling",
-          "snow",
-          "paddling",
-          "sailing",
-          "surf",
-          "swimming",
-          "climbing",
-          "trails"
-        ]
+        "sports": ["cycling", "paddling", "sailing", "surf", "swimming", "climbing", "trails"]
+      },
+      {
+        "id": "ORG-088-1",
+        "name": "Keystone Resort",
+        "programs": [
+          {
+            "name": "Skiing and snowboarding",
+            "link": "https://adaptiveadventures.org/programs/skiing-and-snowboarding/"
+          }
+        ],
+        "city": "Keystone",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.6046,
+        "longitude": -105.9538
+      },
+      {
+        "id": "ORG-088-2",
+        "name": "Breckenridge Ski Resort",
+        "programs": [
+          {
+            "name": "Skiing and snowboarding",
+            "link": "https://adaptiveadventures.org/programs/skiing-and-snowboarding/"
+          }
+        ],
+        "city": "Breckenridge",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.4773,
+        "longitude": -106.0461
+      },
+      {
+        "id": "ORG-088-3",
+        "name": "Snowmass",
+        "programs": [
+          {
+            "name": "Skiing and snowboarding",
+            "link": "https://adaptiveadventures.org/programs/skiing-and-snowboarding/"
+          }
+        ],
+        "city": "Snowmass Village",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.213,
+        "longitude": -106.9378
+      },
+      {
+        "id": "ORG-088-4",
+        "programs": [
+          {
+            "name": "Skiing and snowboarding",
+            "link": "https://adaptiveadventures.org/programs/skiing-and-snowboarding/"
+          }
+        ],
+        "city": "Vail",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.6391,
+        "longitude": -106.3767
       }
     ]
   },
@@ -2078,13 +2130,68 @@
     "wiki": "https://wiki.ablebodied.org/books/united-states/page/adaptive-sports-association-asa",
     "places": [
       {
-        "id": "ORG-090",
+        "id": "ORG-090-1",
+        "name": "Purgatory Resort",
+        "programs": [
+          {
+            "name": "Winter program",
+            "link": "https://asadurango.com/winter-program/"
+          }
+        ],
         "city": "Durango",
         "region": "CO",
         "country": "USA",
-        "latitude": 37.24247,
-        "longitude": -107.87907,
-        "sports": ["cycling", "paddling", "snow"]
+        "sports": ["snow"],
+        "latitude": 37.6246,
+        "longitude": -107.8377
+      },
+      {
+        "id": "ORG-090-2",
+        "name": "Adaptive Sports Association, Durango",
+        "programs": [
+          {
+            "name": "Summer program",
+            "link": "https://asadurango.com/summer-program/"
+          }
+        ],
+        "city": "Durango",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["cycling", "paddling"],
+        "latitude": 37.2423,
+        "longitude": -107.8788
+      },
+      {
+        "id": "ORG-090-3",
+        "name": "Lake Nighthorse",
+        "programs": [
+          {
+            "name": "Summer program",
+            "link": "https://asadurango.com/summer-program/"
+          }
+        ],
+        "city": "Durango",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 37.2271,
+        "longitude": -107.9256
+      },
+      {
+        "id": "ORG-090-4",
+        "name": "Haviland Lake",
+        "programs": [
+          {
+            "name": "Summer program",
+            "link": "https://asadurango.com/summer-program/"
+          }
+        ],
+        "city": "Durango",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 37.5349,
+        "longitude": -107.8102
       }
     ]
   },
@@ -2101,7 +2208,33 @@
         "country": "USA",
         "latitude": 38.9002,
         "longitude": -106.96642,
-        "sports": ["cycling", "snow", "paddling", "climbing", "trails"]
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-092-1",
+        "name": "Adaptive Sports Center, Kelsey Wright Building",
+        "city": "Mt. Crested Butte",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["climbing", "cycling", "snow", "trails"],
+        "latitude": 38.901,
+        "longitude": -106.9658
+      },
+      {
+        "id": "ORG-092-2",
+        "name": "Crested Butte Nordic Center",
+        "programs": [
+          {
+            "name": "Nordic skiing",
+            "link": "https://www.adaptivesports.org/adventures/winter-adventures/nordic-ski"
+          }
+        ],
+        "city": "Crested Butte",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 38.8699,
+        "longitude": -106.9646
       }
     ]
   },
@@ -2151,7 +2284,134 @@
         "country": "USA",
         "latitude": 39.486,
         "longitude": -106.03538,
-        "sports": ["cycling", "snow", "paddling", "climbing", "trails"]
+        "sports": ["paddling", "climbing"]
+      },
+      {
+        "id": "ORG-095-1",
+        "name": "Breckenridge Ski Resort, Peak 9",
+        "programs": [
+          {
+            "name": "Ski and snowboard school",
+            "link": "https://boec.org/winter/"
+          }
+        ],
+        "city": "Breckenridge",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.4773,
+        "longitude": -106.0461
+      },
+      {
+        "id": "ORG-095-2",
+        "name": "Keystone Resort, Mountain House",
+        "programs": [
+          {
+            "name": "Keystone adaptive center",
+            "link": "https://boec.org/keystone-adaptive-center/"
+          }
+        ],
+        "city": "Keystone",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.6045,
+        "longitude": -105.9549
+      },
+      {
+        "id": "ORG-095-3",
+        "programs": [
+          {
+            "name": "Ski and snowboard school",
+            "link": "https://boec.org/winter/"
+          }
+        ],
+        "city": "Copper Mountain",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.4994,
+        "longitude": -106.1563
+      },
+      {
+        "id": "ORG-095-4",
+        "name": "Arapahoe Basin",
+        "programs": [
+          {
+            "name": "Ski and snowboard school",
+            "link": "https://boec.org/winter/"
+          }
+        ],
+        "city": "Keystone",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.6419,
+        "longitude": -105.8721
+      },
+      {
+        "id": "ORG-095-5",
+        "name": "Breckenridge Nordic Center",
+        "programs": [
+          {
+            "name": "Nordic skiing",
+            "link": "https://boec.org/winter/"
+          }
+        ],
+        "city": "Breckenridge",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.4843,
+        "longitude": -106.0572
+      },
+      {
+        "id": "ORG-095-6",
+        "name": "Frisco Nordic Center",
+        "programs": [
+          {
+            "name": "Nordic skiing",
+            "link": "https://boec.org/winter/"
+          }
+        ],
+        "city": "Frisco",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.5749,
+        "longitude": -106.0778
+      },
+      {
+        "id": "ORG-095-7",
+        "name": "Frisco Peninsula",
+        "programs": [
+          {
+            "name": "Mountain biking",
+            "link": "https://boec.org/2026/07/24/new-adaptive-mountain-bike-program/"
+          }
+        ],
+        "city": "Frisco",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 39.5735,
+        "longitude": -106.0763
+      },
+      {
+        "id": "ORG-095-8",
+        "name": "Griffith Lodge and Wilderness Campus",
+        "programs": [
+          {
+            "name": "Camps and courses",
+            "link": "https://boec.org/facilities-directions/"
+          }
+        ],
+        "city": "Breckenridge",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 39.475,
+        "longitude": -106.0575
       }
     ]
   },
@@ -2161,13 +2421,14 @@
     "website": "https://challengeaspen.org/",
     "places": [
       {
-        "id": "ORG-096",
+        "id": "ORG-096-1",
+        "name": "Challenge Aspen, Snowmass",
         "city": "Snowmass Village",
         "region": "CO",
         "country": "USA",
+        "sports": ["cycling", "shooting", "snow", "trails"],
         "latitude": 39.213,
-        "longitude": -106.9378,
-        "sports": ["cycling", "snow"]
+        "longitude": -106.9378
       }
     ]
   },
@@ -2183,7 +2444,23 @@
         "country": "USA",
         "latitude": 39.7401,
         "longitude": -104.8733,
-        "sports": ["snow", "climbing", "horses", "golf"]
+        "sports": ["climbing", "horses", "golf"]
+      },
+      {
+        "id": "ORG-098-1",
+        "name": "Winter Park Resort",
+        "programs": [
+          {
+            "name": "Arch",
+            "link": "https://www.childrenscolorado.org/doctors-and-departments/departments/pediatric-rehabilitation/adaptive-recreation-for-childhood-health/"
+          }
+        ],
+        "city": "Winter Park",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.8865,
+        "longitude": -105.7623
       }
     ]
   },
@@ -2193,13 +2470,36 @@
     "website": "https://www.auroragov.org",
     "places": [
       {
-        "id": "ORG-099",
+        "id": "ORG-099-1",
+        "name": "Plains Conservation Center",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://www.auroragov.org/trackchairs"
+          }
+        ],
         "city": "Aurora",
         "region": "CO",
         "country": "USA",
-        "latitude": 39.7401,
-        "longitude": -104.8733,
-        "sports": ["trails"]
+        "sports": ["trails"],
+        "latitude": 39.6665,
+        "longitude": -104.7367
+      },
+      {
+        "id": "ORG-099-2",
+        "name": "Star K Ranch, Morrison Nature Center",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://www.auroragov.org/trackchairs"
+          }
+        ],
+        "city": "Aurora",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 39.7538,
+        "longitude": -104.8089
       }
     ]
   },
@@ -2226,13 +2526,20 @@
     "website": "https://bouldercolorado.gov/departments/parks-recreation",
     "places": [
       {
-        "id": "ORG-102",
+        "id": "ORG-102-1",
+        "name": "Boulder Reservoir",
+        "programs": [
+          {
+            "name": "Expand",
+            "link": "https://bouldercolorado.gov/services/expand"
+          }
+        ],
         "city": "Boulder",
         "region": "CO",
         "country": "USA",
-        "latitude": 40.015,
-        "longitude": -105.2705,
-        "sports": ["surf"]
+        "sports": ["surf"],
+        "latitude": 40.074,
+        "longitude": -105.237
       }
     ]
   },
@@ -2242,13 +2549,68 @@
     "website": "https://coloradosprings.gov/parks",
     "places": [
       {
-        "id": "ORG-103",
+        "id": "ORG-103-1",
+        "name": "Ute Valley Park",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://coloradosprings.gov/trackchair"
+          }
+        ],
         "city": "Colorado Springs",
         "region": "CO",
         "country": "USA",
+        "sports": ["trails"],
+        "latitude": 38.918,
+        "longitude": -104.8545
+      },
+      {
+        "id": "ORG-103-2",
+        "name": "Red Rock Canyon Open Space",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://coloradosprings.gov/trackchair"
+          }
+        ],
+        "city": "Colorado Springs",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 38.8429,
+        "longitude": -104.8839
+      },
+      {
+        "id": "ORG-103-3",
+        "name": "Blodgett Open Space",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://coloradosprings.gov/trackchair"
+          }
+        ],
+        "city": "Colorado Springs",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 38.9475,
+        "longitude": -104.8909
+      },
+      {
+        "id": "ORG-103-4",
+        "name": "Bluestem Prairie Open Space",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://coloradosprings.gov/trackchair"
+          }
+        ],
+        "city": "Colorado Springs",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["trails"],
         "latitude": 38.834,
-        "longitude": -104.8253,
-        "sports": ["trails"]
+        "longitude": -104.8253
       }
     ]
   },
@@ -2275,13 +2637,19 @@
     "website": "https://www.fortcollins.gov/",
     "places": [
       {
-        "id": "ORG-105",
+        "id": "ORG-105-1",
+        "programs": [
+          {
+            "name": "Equipment rental",
+            "link": "https://www.fortcollins.gov/Activities/Recreation/Programs/Adaptive-Recreation-Opportunities"
+          }
+        ],
         "city": "Fort Collins",
         "region": "CO",
         "country": "USA",
-        "latitude": 40.5872,
-        "longitude": -105.077,
-        "sports": ["cycling"]
+        "sports": ["cycling", "trails"],
+        "latitude": 40.5918,
+        "longitude": -105.0754
       }
     ]
   },
@@ -2314,16 +2682,33 @@
         "country": "USA",
         "latitude": 39.05546,
         "longitude": -108.56309,
-        "sports": [
-          "cycling",
-          "snow",
-          "paddling",
-          "swimming",
-          "climbing",
-          "trails",
-          "horses",
-          "fishing"
-        ]
+        "sports": ["swimming", "climbing", "trails", "horses", "fishing"]
+      },
+      {
+        "id": "ORG-107-1",
+        "name": "Colorado Discover Ability",
+        "city": "Grand Junction",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["cycling", "paddling"],
+        "latitude": 39.0557,
+        "longitude": -108.5641
+      },
+      {
+        "id": "ORG-107-2",
+        "name": "Powderhorn Mountain Resort",
+        "programs": [
+          {
+            "name": "Skiing",
+            "link": "https://www.cdagj.org"
+          }
+        ],
+        "city": "Mesa",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.0698,
+        "longitude": -108.1508
       }
     ]
   },
@@ -2333,73 +2718,116 @@
     "website": "https://cpw.state.co.us",
     "places": [
       {
-        "id": "ORG-108",
-        "city": "Denver",
-        "region": "CO",
-        "country": "USA",
-        "latitude": 39.7392,
-        "longitude": -104.9849,
-        "sports": ["swimming", "trails", "beach", "fishing"]
-      },
-      {
-        "id": "ORG-109",
+        "id": "ORG-108-1",
         "name": "Barr Lake State Park",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://cpw.state.co.us/state-parks/barr-lake-state-park/barr-lake-state-park-activities-trails"
+          }
+        ],
         "city": "Brighton",
         "region": "CO",
         "country": "USA",
-        "latitude": 39.9837,
-        "longitude": -104.8111,
-        "sports": ["trails"]
+        "sports": ["trails"],
+        "latitude": 39.9461,
+        "longitude": -104.754
       },
       {
-        "id": "ORG-110",
+        "id": "ORG-108-2",
         "name": "Cheyenne Mountain State Park",
+        "programs": [
+          {
+            "name": "Terrain hopper",
+            "link": "https://cpw.state.co.us/state-parks/cheyenne-mountain-state-park/cheyenne-mountain-state-park-park-highlights"
+          }
+        ],
         "city": "Colorado Springs",
         "region": "CO",
         "country": "USA",
-        "latitude": 38.834,
-        "longitude": -104.8253,
-        "sports": ["trails"]
+        "sports": ["trails"],
+        "latitude": 38.7294,
+        "longitude": -104.8426
       },
       {
-        "id": "ORG-111",
+        "id": "ORG-108-3",
         "name": "Lathrop State Park",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://cpw.state.co.us/state-parks/lathrop-state-park/lathrop-state-park-activities-trails"
+          }
+        ],
         "city": "Walsenburg",
         "region": "CO",
         "country": "USA",
-        "latitude": 37.6235,
-        "longitude": -104.781,
-        "sports": ["trails"]
+        "sports": ["trails"],
+        "latitude": 37.6132,
+        "longitude": -104.8373
       },
       {
-        "id": "ORG-112",
+        "id": "ORG-108-4",
         "name": "Ridgway State Park",
+        "programs": [
+          {
+            "name": "Track and water chairs",
+            "link": "https://cpw.state.co.us/state-parks/ridgway-state-park/ridgway-state-park-activities-trails"
+          }
+        ],
         "city": "Ridgway",
         "region": "CO",
         "country": "USA",
-        "latitude": 38.1528,
-        "longitude": -107.7617,
-        "sports": ["paddling", "trails", "beach"]
+        "sports": ["beach", "paddling", "trails"],
+        "latitude": 38.2229,
+        "longitude": -107.7418
       },
       {
-        "id": "ORG-113",
+        "id": "ORG-108-5",
         "name": "Staunton State Park",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://cpw.state.co.us/state-parks/staunton-state-park/staunton-state-park-park-highlights"
+          }
+        ],
         "city": "Pine",
         "region": "CO",
         "country": "USA",
-        "latitude": 39.4446,
-        "longitude": -105.4812,
-        "sports": ["trails"]
+        "sports": ["trails"],
+        "latitude": 39.5084,
+        "longitude": -105.416
       },
       {
-        "id": "ORG-114",
+        "id": "ORG-108-6",
         "name": "Steamboat Lake State Park",
+        "programs": [
+          {
+            "name": "Track chairs",
+            "link": "https://cpw.state.co.us/state-parks/steamboat-lake-state-park/steamboat-lake-state-park-activities-trails"
+          }
+        ],
         "city": "Clark",
         "region": "CO",
         "country": "USA",
-        "latitude": 40.7061,
-        "longitude": -106.9192,
-        "sports": ["trails"]
+        "sports": ["trails"],
+        "latitude": 40.8026,
+        "longitude": -106.9624
+      },
+      {
+        "id": "ORG-108-7",
+        "name": "Vega State Park",
+        "programs": [
+          {
+            "name": "All-terrain wheelchairs",
+            "link": "https://cpw.state.co.us/state-parks/vega-state-park/vega-state-park-park-highlights"
+          }
+        ],
+        "city": "Collbran",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["fishing", "trails"],
+        "latitude": 39.223,
+        "longitude": -107.7959
       }
     ]
   },
@@ -2427,13 +2855,13 @@
     "wiki": "https://wiki.ablebodied.org/books/united-states/page/craig-hospital",
     "places": [
       {
-        "id": "ORG-116",
+        "id": "ORG-116-1",
         "city": "Englewood",
         "region": "CO",
         "country": "USA",
-        "latitude": 39.65428,
-        "longitude": -104.97836,
-        "sports": ["cycling", "snow", "paddling", "climbing", "shooting"]
+        "sports": ["cycling", "snow", "paddling", "climbing", "shooting"],
+        "latitude": 39.6545,
+        "longitude": -104.9783
       }
     ]
   },
@@ -2466,7 +2894,119 @@
         "country": "USA",
         "latitude": 39.7392,
         "longitude": -104.9849,
-        "sports": ["cycling", "surf", "trails"]
+        "sports": ["surf", "trails"]
+      },
+      {
+        "id": "ORG-119-1",
+        "name": "Sloan's Lake Park",
+        "programs": [
+          {
+            "name": "Adaptive cycling",
+            "link": "https://denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Parks-Recreation/Activities-Programs/Adaptive-Recreation"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 39.7474,
+        "longitude": -105.0447
+      },
+      {
+        "id": "ORG-119-2",
+        "name": "City Park Golf Course",
+        "programs": [
+          {
+            "name": "Adaptive golf",
+            "link": "https://www.cityofdenvergolf.com/adaptive_golf/"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 39.7512,
+        "longitude": -104.9469
+      },
+      {
+        "id": "ORG-119-3",
+        "name": "Harvard Gulch Golf Course",
+        "programs": [
+          {
+            "name": "Adaptive golf",
+            "link": "https://www.cityofdenvergolf.com/adaptive_golf/"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 39.6725,
+        "longitude": -104.9788
+      },
+      {
+        "id": "ORG-119-4",
+        "name": "Kennedy Golf Course",
+        "programs": [
+          {
+            "name": "Adaptive golf",
+            "link": "https://www.cityofdenvergolf.com/adaptive_golf/"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 39.653,
+        "longitude": -104.8699
+      },
+      {
+        "id": "ORG-119-5",
+        "name": "Overland Park Golf Course",
+        "programs": [
+          {
+            "name": "Adaptive golf",
+            "link": "https://www.cityofdenvergolf.com/adaptive_golf/"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 39.6821,
+        "longitude": -104.9972
+      },
+      {
+        "id": "ORG-119-6",
+        "name": "Wellshire Golf Course",
+        "programs": [
+          {
+            "name": "Adaptive golf",
+            "link": "https://www.cityofdenvergolf.com/adaptive_golf/"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 39.6567,
+        "longitude": -104.9434
+      },
+      {
+        "id": "ORG-119-7",
+        "name": "Willis Case Golf Course",
+        "programs": [
+          {
+            "name": "Adaptive golf",
+            "link": "https://www.cityofdenvergolf.com/adaptive_golf/"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 39.7874,
+        "longitude": -105.0505
       }
     ]
   },
@@ -2476,13 +3016,14 @@
     "website": "https://www.igniteadaptivesports.org/",
     "places": [
       {
-        "id": "ORG-121",
+        "id": "ORG-121-1",
+        "name": "Eldora Mountain Resort",
         "city": "Nederland",
         "region": "CO",
         "country": "USA",
-        "latitude": 39.9614,
-        "longitude": -105.5108,
-        "sports": ["cycling", "snow"]
+        "sports": ["snow", "cycling"],
+        "latitude": 39.9372,
+        "longitude": -105.584
       }
     ]
   },
@@ -2499,7 +3040,23 @@
         "country": "USA",
         "latitude": 39.75463,
         "longitude": -105.22058,
-        "sports": ["cycling", "trails"]
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-122-1",
+        "name": "South Table Mountain Park",
+        "programs": [
+          {
+            "name": "Rad adaptive bikes",
+            "link": "https://www.jeffco.us/4845/Trails"
+          }
+        ],
+        "city": "Golden",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 39.7518,
+        "longitude": -105.196
       }
     ]
   },
@@ -2565,7 +3122,23 @@
         "country": "USA",
         "latitude": 38.4783,
         "longitude": -107.8762,
-        "sports": ["snow", "paddling", "swimming", "trails"]
+        "sports": ["snow", "paddling", "trails"]
+      },
+      {
+        "id": "ORG-126-1",
+        "name": "Montrose Community Recreation Center",
+        "programs": [
+          {
+            "name": "Adaptive swim lessons",
+            "link": "https://montroserec.specialdistrict.org/adaptive-trips"
+          }
+        ],
+        "city": "Montrose",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["swimming"],
+        "latitude": 38.4504,
+        "longitude": -107.8627
       }
     ]
   },
@@ -2582,16 +3155,96 @@
         "country": "USA",
         "latitude": 39.88812,
         "longitude": -105.76414,
-        "sports": [
-          "cycling",
-          "snow",
-          "paddling",
-          "sailing",
-          "climbing",
-          "trails",
-          "horses",
-          "fishing"
-        ]
+        "sports": ["trails", "fishing"]
+      },
+      {
+        "id": "ORG-127-1",
+        "name": "NSCD Adaptive Program Center",
+        "city": "Golden",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["climbing", "cycling", "paddling", "shooting"],
+        "latitude": 39.7247,
+        "longitude": -105.1695
+      },
+      {
+        "id": "ORG-127-2",
+        "name": "Winter Park Resort",
+        "programs": [
+          {
+            "name": "Ski school",
+            "link": "https://nscd.org/programs/ski-school/"
+          }
+        ],
+        "city": "Winter Park",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["cycling", "shooting", "snow"],
+        "latitude": 39.8865,
+        "longitude": -105.7623
+      },
+      {
+        "id": "ORG-127-3",
+        "name": "NSCD Adaptive Horseback Riding Center",
+        "programs": [
+          {
+            "name": "Horseback riding",
+            "link": "https://nscd.org/programs/horseback-riding/"
+          }
+        ],
+        "city": "Granby",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 40.0007,
+        "longitude": -105.9227
+      },
+      {
+        "id": "ORG-127-4",
+        "name": "Devil's Thumb Ranch",
+        "programs": [
+          {
+            "name": "Nordic skiing and fat biking",
+            "link": "https://nscd.org/programs/fat-tire-snow-biking/"
+          }
+        ],
+        "city": "Tabernash",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["cycling", "snow"],
+        "latitude": 39.9678,
+        "longitude": -105.7831
+      },
+      {
+        "id": "ORG-127-5",
+        "programs": [
+          {
+            "name": "Sailing",
+            "link": "https://nscd.org/programs/water-sports/"
+          }
+        ],
+        "city": "Grand Lake",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["sailing"],
+        "latitude": 40.2522,
+        "longitude": -105.8231
+      },
+      {
+        "id": "ORG-127-6",
+        "name": "Upper Colorado River",
+        "programs": [
+          {
+            "name": "River rafting",
+            "link": "https://nscd.org/programs/whitewater-rafting/"
+          }
+        ],
+        "city": "Kremmling",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 40.0587,
+        "longitude": -106.3886
       }
     ]
   },
@@ -2630,13 +3283,37 @@
     "website": "https://www.nps.gov/romo/",
     "places": [
       {
-        "id": "ORG-131",
+        "id": "ORG-131-1",
+        "name": "Estes Park Mountain Shop",
+        "programs": [
+          {
+            "name": "All-terrain wheelchairs",
+            "link": "https://www.nps.gov/romo/planyourvisit/physical-mobility.htm"
+          }
+        ],
         "city": "Estes Park",
         "region": "CO",
         "country": "USA",
-        "latitude": 40.3364,
-        "longitude": -105.5311,
-        "sports": ["trails"]
+        "sports": ["trails"],
+        "latitude": 40.3775,
+        "longitude": -105.4873
+      },
+      {
+        "id": "ORG-131-2",
+        "name": "Hidden Valley, Junior Ranger Headquarters",
+        "programs": [
+          {
+            "name": "Mobility scooter",
+            "link": "https://www.nps.gov/romo/planyourvisit/physical-mobility.htm",
+            "note": "Summer, first come; only for use at Hidden Valley"
+          }
+        ],
+        "city": "Estes Park",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 40.3936,
+        "longitude": -105.6565
       }
     ]
   },
@@ -2647,13 +3324,19 @@
     "wiki": "https://wiki.ablebodied.org/books/united-states/page/rocky-mountain-regional-va-medical-center-scid-recreational-therapy",
     "places": [
       {
-        "id": "ORG-132",
+        "id": "ORG-132-1",
+        "programs": [
+          {
+            "name": "Sci/d recreational therapy",
+            "link": "https://www.va.gov/files/2024-04/recreation-newsletter-spring-2024.pdf"
+          }
+        ],
         "city": "Aurora",
         "region": "CO",
         "country": "USA",
+        "sports": ["cycling"],
         "latitude": 39.7414,
-        "longitude": -104.83089,
-        "sports": ["cycling"]
+        "longitude": -104.8309
       }
     ]
   },
@@ -2671,19 +3354,47 @@
         "latitude": 40.43669,
         "longitude": -106.81585,
         "sports": [
-          "cycling",
-          "snow",
-          "paddling",
           "surf",
           "swimming",
           "climbing",
-          "trails",
           "court",
           "horses",
           "fishing",
           "shooting",
           "fitness"
         ]
+      },
+      {
+        "id": "ORG-133-1",
+        "name": "STARS Ranch",
+        "programs": [
+          {
+            "name": "Summer programs",
+            "link": "https://www.steamboatstars.com/summer-programs"
+          }
+        ],
+        "city": "Steamboat Springs",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["cycling", "paddling", "trails"],
+        "latitude": 40.4367,
+        "longitude": -106.8158
+      },
+      {
+        "id": "ORG-133-2",
+        "name": "Steamboat Resort",
+        "programs": [
+          {
+            "name": "Winter programs",
+            "link": "https://www.steamboatstars.com/winter-programs"
+          }
+        ],
+        "city": "Steamboat Springs",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 40.4561,
+        "longitude": -106.7663
       }
     ]
   },
@@ -2717,7 +3428,17 @@
         "country": "USA",
         "latitude": 37.93688,
         "longitude": -107.84768,
-        "sports": ["cycling", "snow", "paddling", "climbing", "trails"]
+        "sports": ["paddling", "climbing"]
+      },
+      {
+        "id": "ORG-135-1",
+        "name": "Telluride Ski Resort",
+        "city": "Mountain Village",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["cycling", "snow", "trails"],
+        "latitude": 37.9369,
+        "longitude": -107.8477
       }
     ]
   },
@@ -2759,13 +3480,36 @@
     "website": "https://www.vail.com",
     "places": [
       {
-        "id": "ORG-139",
+        "id": "ORG-139-1",
+        "name": "Vail Mountain",
+        "programs": [
+          {
+            "name": "Adaptive lessons",
+            "link": "https://discovervail.com/things-to-do/adaptive-skiing-vail/"
+          }
+        ],
         "city": "Vail",
         "region": "CO",
         "country": "USA",
-        "latitude": 39.6438,
-        "longitude": -106.3888,
-        "sports": ["snow"]
+        "sports": ["snow"],
+        "latitude": 39.6391,
+        "longitude": -106.3767
+      },
+      {
+        "id": "ORG-139-2",
+        "name": "Beaver Creek Resort",
+        "programs": [
+          {
+            "name": "Adaptive lessons",
+            "link": "https://www.beavercreek.com/plan-your-trip/ski-and-ride-lessons"
+          }
+        ],
+        "city": "Beaver Creek",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.5947,
+        "longitude": -106.5254
       }
     ]
   },
@@ -2775,13 +3519,13 @@
     "website": "https://www.wildernessonwheels.org/",
     "places": [
       {
-        "id": "ORG-140",
+        "id": "ORG-140-1",
         "city": "Grant",
         "region": "CO",
         "country": "USA",
-        "latitude": 39.4598,
-        "longitude": -105.6622,
-        "sports": ["trails", "fishing"]
+        "sports": ["fishing", "trails"],
+        "latitude": 39.4517,
+        "longitude": -105.7297
       }
     ]
   },
@@ -3937,7 +4681,103 @@
         "country": "USA",
         "latitude": 45.51537,
         "longitude": -122.55448,
-        "sports": ["cycling", "paddling", "swimming", "court", "running", "shooting", "fitness"]
+        "sports": ["cycling", "paddling", "running", "fitness"]
+      },
+      {
+        "id": "ORG-205-1",
+        "name": "Washington State School for the Blind gym",
+        "programs": [
+          {
+            "name": "Basketball and goalball",
+            "link": "https://adaptivesportsnw.org/our-events/"
+          }
+        ],
+        "city": "Vancouver",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 45.6303,
+        "longitude": -122.6482
+      },
+      {
+        "id": "ORG-205-2",
+        "name": "Mittleman Jewish Community Center",
+        "programs": [
+          {
+            "name": "Power soccer",
+            "link": "https://adaptivesportsnw.org/our-events/"
+          }
+        ],
+        "city": "Portland",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 45.4769,
+        "longitude": -122.7045
+      },
+      {
+        "id": "ORG-205-3",
+        "name": "East Portland Community Center",
+        "programs": [
+          {
+            "name": "Power soccer and pickleball",
+            "link": "https://adaptivesportsnw.org/our-events/"
+          }
+        ],
+        "city": "Portland",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 45.5162,
+        "longitude": -122.5532
+      },
+      {
+        "id": "ORG-205-4",
+        "name": "Lake Oswego Recreation & Aquatics Center",
+        "programs": [
+          {
+            "name": "Basketball and pickleball drop-in",
+            "link": "https://adaptivesportsnw.org/our-events/"
+          }
+        ],
+        "city": "Lake Oswego",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 45.3985,
+        "longitude": -122.6873
+      },
+      {
+        "id": "ORG-205-5",
+        "name": "Parkrose Pool",
+        "programs": [
+          {
+            "name": "Swimming",
+            "link": "https://adaptivesportsnw.org/our-events/"
+          }
+        ],
+        "city": "Portland",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["swimming"],
+        "latitude": 45.5535,
+        "longitude": -122.5411
+      },
+      {
+        "id": "ORG-205-6",
+        "name": "Archers Afield",
+        "programs": [
+          {
+            "name": "Archery",
+            "link": "https://adaptivesportsnw.org/our-events/"
+          }
+        ],
+        "city": "Tigard",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["shooting"],
+        "latitude": 45.4307,
+        "longitude": -122.7719
       }
     ]
   },
@@ -3954,7 +4794,103 @@
         "country": "USA",
         "latitude": 44.0466,
         "longitude": -121.3254,
-        "sports": ["cycling", "snow", "trails", "golf"]
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-206-1",
+        "name": "Pine Nursery Park",
+        "programs": [
+          {
+            "name": "Adaptive cycling center",
+            "link": "https://oregonadaptivesports.org/sports/"
+          }
+        ],
+        "city": "Bend",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 44.0911,
+        "longitude": -121.2681
+      },
+      {
+        "id": "ORG-206-2",
+        "name": "Awbrey Glen Golf Club",
+        "programs": [
+          {
+            "name": "Golf",
+            "link": "https://oregonadaptivesports.org/sports/"
+          }
+        ],
+        "city": "Bend",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 44.0839,
+        "longitude": -121.353
+      },
+      {
+        "id": "ORG-206-3",
+        "name": "Sunriver Resort, Meadows Course",
+        "programs": [
+          {
+            "name": "Golf",
+            "link": "https://oregonadaptivesports.org/sports/"
+          }
+        ],
+        "city": "Sunriver",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 43.8739,
+        "longitude": -121.4463
+      },
+      {
+        "id": "ORG-206-4",
+        "name": "Mt. Bachelor, Sunrise Lodge",
+        "programs": [
+          {
+            "name": "Ski and snowboard",
+            "link": "https://oregonadaptivesports.org/sports/"
+          }
+        ],
+        "city": "Bend",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 44.0016,
+        "longitude": -121.664
+      },
+      {
+        "id": "ORG-206-5",
+        "name": "Mt. Bachelor Nordic Center",
+        "programs": [
+          {
+            "name": "Nordic skiing and snowshoeing",
+            "link": "https://oregonadaptivesports.org/sports/"
+          }
+        ],
+        "city": "Bend",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 44.0051,
+        "longitude": -121.6781
+      },
+      {
+        "id": "ORG-206-6",
+        "name": "Hoodoo Ski Area",
+        "programs": [
+          {
+            "name": "Ski and snowboard",
+            "link": "https://oregonadaptivesports.org/sports/"
+          }
+        ],
+        "city": "Sisters",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 44.4034,
+        "longitude": -121.8818
       }
     ]
   },
@@ -4517,7 +5453,151 @@
         "country": "USA",
         "latitude": 47.5942,
         "longitude": -122.16326,
-        "sports": ["cycling", "snow", "paddling", "surf", "climbing", "trails", "fitness"]
+        "sports": ["paddling", "surf", "climbing", "fitness"]
+      },
+      {
+        "id": "ORG-235-1",
+        "name": "Outdoors for All office",
+        "programs": [
+          {
+            "name": "Equipment rental",
+            "link": "https://outdoorsforall.org/programs/recreation-programs/"
+          }
+        ],
+        "city": "Bellevue",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 47.5945,
+        "longitude": -122.1657
+      },
+      {
+        "id": "ORG-235-2",
+        "name": "Magnuson Park",
+        "programs": [
+          {
+            "name": "Adaptive cycling center",
+            "link": "https://outdoorsforall.org/programs/recreation-programs/"
+          }
+        ],
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 47.6822,
+        "longitude": -122.2611
+      },
+      {
+        "id": "ORG-235-3",
+        "name": "Lake Sammamish State Park",
+        "programs": [
+          {
+            "name": "Adaptive cycling center",
+            "link": "https://outdoorsforall.org/programs/recreation-programs/"
+          }
+        ],
+        "city": "Issaquah",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["cycling", "trails"],
+        "latitude": 47.5587,
+        "longitude": -122.0593
+      },
+      {
+        "id": "ORG-235-4",
+        "name": "PenMet Recreation Center",
+        "programs": [
+          {
+            "name": "Adaptive cycling center",
+            "link": "https://outdoorsforall.org/programs/recreation-programs/"
+          }
+        ],
+        "city": "Gig Harbor",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 47.2819,
+        "longitude": -122.5591
+      },
+      {
+        "id": "ORG-235-5",
+        "name": "Alki Beach",
+        "programs": [
+          {
+            "name": "Cycling days",
+            "link": "https://outdoorsforall.org/programs/recreation-programs/"
+          }
+        ],
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 47.5817,
+        "longitude": -122.4052
+      },
+      {
+        "id": "ORG-235-6",
+        "name": "Seward Park",
+        "programs": [
+          {
+            "name": "Cycling days",
+            "link": "https://outdoorsforall.org/programs/recreation-programs/"
+          }
+        ],
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 47.5512,
+        "longitude": -122.2658
+      },
+      {
+        "id": "ORG-235-7",
+        "name": "Duthie Hill Mountain Bike Park",
+        "programs": [
+          {
+            "name": "Mountain biking",
+            "link": "https://outdoorsforall.org/programs/recreation-programs/"
+          }
+        ],
+        "city": "Issaquah",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 47.5748,
+        "longitude": -121.9793
+      },
+      {
+        "id": "ORG-235-8",
+        "name": "The Summit at Snoqualmie, Summit West",
+        "programs": [
+          {
+            "name": "Snow sports",
+            "link": "https://outdoorsforall.org/programs/recreation-programs/"
+          }
+        ],
+        "city": "Snoqualmie Pass",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 47.4243,
+        "longitude": -121.4162
+      },
+      {
+        "id": "ORG-235-9",
+        "name": "Stevens Pass",
+        "programs": [
+          {
+            "name": "Snow sports",
+            "link": "https://outdoorsforall.org/programs/recreation-programs/"
+          }
+        ],
+        "city": "Skykomish",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 47.7456,
+        "longitude": -121.0892
       }
     ]
   },
@@ -7216,7 +8296,7 @@
         "city": "San Jose",
         "region": "CA",
         "country": "USA",
-        "sports": [],
+        "sports": ["court"],
         "latitude": 37.2844,
         "longitude": -121.8327
       }
@@ -7648,7 +8728,6 @@
       },
       {
         "id": "ORG-566-2",
-        "name": "Redondo Beach",
         "programs": [
           {
             "name": "Beach wheelchairs",
@@ -7664,7 +8743,6 @@
       },
       {
         "id": "ORG-566-3",
-        "name": "Hermosa Beach",
         "programs": [
           {
             "name": "Beach wheelchairs",
@@ -7680,7 +8758,6 @@
       },
       {
         "id": "ORG-566-4",
-        "name": "Manhattan Beach",
         "programs": [
           {
             "name": "Beach wheelchairs",
@@ -8399,6 +9476,1992 @@
         "sports": ["ice"],
         "latitude": 32.9628,
         "longitude": -117.0359
+      }
+    ]
+  },
+  {
+    "id": "ORG-589",
+    "name": "David's Chair Outdoor Mobility",
+    "website": "https://davidschair.org/",
+    "places": [
+      {
+        "id": "ORG-589-1",
+        "name": "Lithia Park",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Ashland",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 42.1878,
+        "longitude": -122.7174
+      },
+      {
+        "id": "ORG-589-2",
+        "name": "Haystack Surf & Crystals",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Cannon Beach",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 45.8901,
+        "longitude": -123.962
+      },
+      {
+        "id": "ORG-589-3",
+        "name": "Heceta Beach access",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Florence",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 44.0363,
+        "longitude": -124.132
+      },
+      {
+        "id": "ORG-589-4",
+        "name": "Gold Beach Visitors Center",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Gold Beach",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 42.3974,
+        "longitude": -124.423
+      },
+      {
+        "id": "ORG-589-5",
+        "name": "Kuchel Visitor Center, Redwood National and State Parks",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Orick",
+        "region": "CA",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 41.2869,
+        "longitude": -124.0909
+      },
+      {
+        "id": "ORG-589-6",
+        "name": "Manzanita Visitors Center",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Manzanita",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 45.7184,
+        "longitude": -123.9399
+      },
+      {
+        "id": "ORG-589-7",
+        "name": "Netarts",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Tillamook",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 45.4402,
+        "longitude": -123.9545
+      },
+      {
+        "id": "ORG-589-8",
+        "name": "Don and Ann Davis Park",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Newport",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 44.6365,
+        "longitude": -124.0626
+      },
+      {
+        "id": "ORG-589-9",
+        "name": "Cape Kiwanda parking lot",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Pacific City",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 45.2182,
+        "longitude": -123.9699
+      },
+      {
+        "id": "ORG-589-10",
+        "name": "St. Mary by the Sea",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Rockaway Beach",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 45.6103,
+        "longitude": -123.9453
+      },
+      {
+        "id": "ORG-589-11",
+        "name": "Seaside Elks Lodge",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Seaside",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 45.9923,
+        "longitude": -123.927
+      },
+      {
+        "id": "ORG-589-12",
+        "name": "Tualatin River National Wildlife Refuge",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Sherwood",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 45.3837,
+        "longitude": -122.8408
+      },
+      {
+        "id": "ORG-589-13",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Westport",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 46.8869,
+        "longitude": -124.1177
+      },
+      {
+        "id": "ORG-589-14",
+        "name": "Mount Pisgah Arboretum",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Eugene",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 44.0093,
+        "longitude": -122.9815
+      },
+      {
+        "id": "ORG-589-15",
+        "name": "Rosewood Nature Study Area",
+        "programs": [
+          {
+            "name": "Track chairs to use on site",
+            "link": "https://davidschair.org/request-fixed-location-chair/"
+          }
+        ],
+        "city": "Reno",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 39.4938,
+        "longitude": -119.7311
+      },
+      {
+        "id": "ORG-589-16",
+        "programs": [
+          {
+            "name": "Track chairs to tow",
+            "link": "https://davidschair.org/request-tow-n-go-chair/"
+          }
+        ],
+        "city": "Coos Bay",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 43.368,
+        "longitude": -124.2128
+      },
+      {
+        "id": "ORG-589-17",
+        "name": "North Salem",
+        "programs": [
+          {
+            "name": "Track chairs to tow",
+            "link": "https://davidschair.org/request-tow-n-go-chair/"
+          }
+        ],
+        "city": "Salem",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 45.0496,
+        "longitude": -122.9854
+      },
+      {
+        "id": "ORG-589-18",
+        "name": "White City headquarters",
+        "programs": [
+          {
+            "name": "Track chairs to tow",
+            "link": "https://davidschair.org/request-tow-n-go-chair/"
+          }
+        ],
+        "city": "White City",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 42.4345,
+        "longitude": -122.831
+      },
+      {
+        "id": "ORG-589-19",
+        "name": "10 Mile Ranch",
+        "programs": [
+          {
+            "name": "Track chairs to tow",
+            "link": "https://davidschair.org/request-tow-n-go-chair/"
+          }
+        ],
+        "city": "Huntsville",
+        "region": "TX",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 30.7235,
+        "longitude": -95.5508
+      }
+    ]
+  },
+  {
+    "id": "ORG-590",
+    "name": "Portland Parks & Recreation",
+    "website": "https://www.portland.gov/parks",
+    "places": [
+      {
+        "id": "ORG-590-1",
+        "name": "Southwest Community Center",
+        "city": "Portland",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["court", "swimming"],
+        "latitude": 45.4758,
+        "longitude": -122.722
+      },
+      {
+        "id": "ORG-590-2",
+        "name": "East Portland Community Center",
+        "city": "Portland",
+        "region": "OR",
+        "country": "USA",
+        "sports": [],
+        "latitude": 45.5162,
+        "longitude": -122.5532
+      }
+    ]
+  },
+  {
+    "id": "ORG-591",
+    "name": "City of Eugene Adaptive Recreation",
+    "website": "https://www.eugene-or.gov/134/Adaptive",
+    "places": [
+      {
+        "id": "ORG-591-1",
+        "name": "Hilyard Community Center",
+        "city": "Eugene",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach", "cycling", "fitness", "trails", "snow"],
+        "latitude": 44.0313,
+        "longitude": -123.0816
+      }
+    ]
+  },
+  {
+    "id": "ORG-592",
+    "name": "Adventures Without Limits",
+    "website": "https://awloutdoors.org/",
+    "places": [
+      {
+        "id": "ORG-592",
+        "city": "Forest Grove",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["climbing", "paddling", "snow", "trails"],
+        "latitude": 45.519,
+        "longitude": -123.1111
+      }
+    ]
+  },
+  {
+    "id": "ORG-593",
+    "name": "Healing Reins",
+    "website": "https://healingreins.org/",
+    "places": [
+      {
+        "id": "ORG-593-1",
+        "city": "Bend",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 44.1696,
+        "longitude": -121.324
+      }
+    ]
+  },
+  {
+    "id": "ORG-594",
+    "name": "Forward Stride",
+    "website": "https://forwardstride.org/",
+    "places": [
+      {
+        "id": "ORG-594-1",
+        "city": "Beaverton",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 45.4563,
+        "longitude": -122.9255
+      }
+    ]
+  },
+  {
+    "id": "ORG-595",
+    "name": "University of Oregon Physical Education and Recreation",
+    "website": "https://rec.uoregon.edu/",
+    "places": [
+      {
+        "id": "ORG-595-1",
+        "name": "UO Student Recreation Center",
+        "city": "Eugene",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["climbing"],
+        "latitude": 44.0433,
+        "longitude": -123.0701
+      }
+    ]
+  },
+  {
+    "id": "ORG-596",
+    "name": "Willamalane Park and Recreation District",
+    "website": "https://www.willamalane.org/",
+    "places": [
+      {
+        "id": "ORG-596",
+        "city": "Springfield",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["court", "trails"],
+        "latitude": 44.0462,
+        "longitude": -123.022
+      }
+    ]
+  },
+  {
+    "id": "ORG-597",
+    "name": "Tillamook Coast",
+    "website": "https://tillamookcoast.com/",
+    "places": [
+      {
+        "id": "ORG-597-1",
+        "name": "Manzanita Visitors Center",
+        "city": "Manzanita",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 45.7184,
+        "longitude": -123.9399
+      },
+      {
+        "id": "ORG-597-2",
+        "name": "Troxel's Gem and Jewelry Store",
+        "city": "Rockaway Beach",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 45.6136,
+        "longitude": -123.9431
+      },
+      {
+        "id": "ORG-597-3",
+        "name": "Hart's Camp",
+        "city": "Pacific City",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 45.2163,
+        "longitude": -123.9681
+      },
+      {
+        "id": "ORG-597-4",
+        "name": "Nehalem Bay State Park",
+        "city": "Manzanita",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 45.7041,
+        "longitude": -123.9168
+      },
+      {
+        "id": "ORG-597-5",
+        "name": "Cape Lookout State Park",
+        "city": "Tillamook",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 45.3839,
+        "longitude": -123.9656
+      },
+      {
+        "id": "ORG-597-6",
+        "name": "Barview Jetty County Campground",
+        "city": "Rockaway Beach",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 45.5739,
+        "longitude": -123.952
+      }
+    ]
+  },
+  {
+    "id": "ORG-598",
+    "name": "Explore Lincoln City",
+    "website": "https://www.explorelincolncity.com/",
+    "places": [
+      {
+        "id": "ORG-598-1",
+        "name": "SW 51st Street beach access, Taft",
+        "city": "Lincoln City",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 44.9275,
+        "longitude": -124.0201
+      }
+    ]
+  },
+  {
+    "id": "ORG-599",
+    "name": "Sunset Empire Park & Recreation District",
+    "website": "https://www.seasideor.com/",
+    "places": [
+      {
+        "id": "ORG-599-1",
+        "name": "Bob Chisholm Community Center",
+        "city": "Seaside",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 45.9932,
+        "longitude": -123.9202
+      }
+    ]
+  },
+  {
+    "id": "ORG-600",
+    "name": "Haystack Surf & Crystals",
+    "website": "https://www.cannonbeach.org/plan-your-trip/beach-wheelchairs/",
+    "places": [
+      {
+        "id": "ORG-600-1",
+        "city": "Cannon Beach",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 45.8901,
+        "longitude": -123.962
+      }
+    ]
+  },
+  {
+    "id": "ORG-601",
+    "name": "Mt. Hood Meadows",
+    "website": "https://www.skihood.com/",
+    "places": [
+      {
+        "id": "ORG-601-1",
+        "city": "Mt. Hood",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 45.3323,
+        "longitude": -121.665
+      }
+    ]
+  },
+  {
+    "id": "ORG-602",
+    "name": "Team River Runner",
+    "website": "https://www.teamriverrunner.org/",
+    "places": [
+      {
+        "id": "ORG-602-1",
+        "programs": [
+          {
+            "name": "Portland chapter",
+            "link": "http://www.teamriverrunner.org/get-involved/chapters/oregon-portland/"
+          }
+        ],
+        "city": "Portland",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 45.5202,
+        "longitude": -122.6742
+      },
+      {
+        "id": "ORG-602-2",
+        "programs": [
+          {
+            "name": "Bend chapter",
+            "link": "https://www.teamriverrunner.org/oregon-bend/"
+          }
+        ],
+        "city": "Bend",
+        "region": "OR",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 44.0582,
+        "longitude": -121.3153
+      },
+      {
+        "id": "ORG-602-3",
+        "name": "VA Puget Sound pool",
+        "programs": [
+          {
+            "name": "Seattle chapter",
+            "link": "http://www.teamriverrunner.org/get-involved/chapters/washington-seattle/"
+          }
+        ],
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["paddling", "swimming"],
+        "latitude": 47.5622,
+        "longitude": -122.3112
+      },
+      {
+        "id": "ORG-602-4",
+        "programs": [
+          {
+            "name": "Spokane chapter",
+            "link": "http://www.teamriverrunner.org/get-involved/chapters/washington-spokane/"
+          }
+        ],
+        "city": "Spokane",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 47.6572,
+        "longitude": -117.4235
+      },
+      {
+        "id": "ORG-602-5",
+        "name": "Team River Runner Denver, Carmody Recreation Center",
+        "city": "Lakewood",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 39.678,
+        "longitude": -105.1096
+      },
+      {
+        "id": "ORG-602-6",
+        "name": "Team River Runner Fort Collins, South College Field House",
+        "city": "Fort Collins",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 40.5751,
+        "longitude": -105.078
+      },
+      {
+        "id": "ORG-602-7",
+        "name": "Team River Runner Colorado Springs",
+        "city": "Colorado Springs",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 38.834,
+        "longitude": -104.8253
+      },
+      {
+        "id": "ORG-602-8",
+        "name": "Team River Runner Grand Junction",
+        "city": "Grand Junction",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["paddling"],
+        "latitude": 39.0673,
+        "longitude": -108.5645
+      }
+    ]
+  },
+  {
+    "id": "ORG-603",
+    "name": "Washington State Parks",
+    "website": "https://parks.wa.gov/",
+    "places": [
+      {
+        "id": "ORG-603-1",
+        "name": "Lake Sammamish State Park",
+        "city": "Issaquah",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 47.5587,
+        "longitude": -122.0593
+      },
+      {
+        "id": "ORG-603-2",
+        "name": "Riverside State Park office",
+        "city": "Nine Mile Falls",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 47.7768,
+        "longitude": -117.547
+      },
+      {
+        "id": "ORG-603-3",
+        "name": "Lake Wenatchee State Park, South Beach",
+        "city": "Leavenworth",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 47.8104,
+        "longitude": -120.7216
+      },
+      {
+        "id": "ORG-603-4",
+        "name": "Fort Worden State Park",
+        "city": "Port Townsend",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 48.1378,
+        "longitude": -122.771
+      }
+    ]
+  },
+  {
+    "id": "ORG-604",
+    "name": "Seattle Adaptive Sports",
+    "website": "https://www.seattleadaptivesports.org/",
+    "places": [
+      {
+        "id": "ORG-604-1",
+        "name": "Kraken Community Iceplex",
+        "programs": [
+          {
+            "name": "Sled hockey",
+            "link": "https://www.seattleadaptivesports.org/our-programs/sled-hockey/"
+          }
+        ],
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["ice"],
+        "latitude": 47.7056,
+        "longitude": -122.3233
+      },
+      {
+        "id": "ORG-604-2",
+        "name": "Miller Community Center",
+        "programs": [
+          {
+            "name": "Wheelchair basketball",
+            "link": "https://www.seattleadaptivesports.org/our-programs/wheelchair-basketball/"
+          }
+        ],
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 47.621,
+        "longitude": -122.3073
+      },
+      {
+        "id": "ORG-604-3",
+        "name": "Rainier Community Center",
+        "programs": [
+          {
+            "name": "Power soccer",
+            "link": "https://www.seattleadaptivesports.org/our-programs/power-soccer/"
+          }
+        ],
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 47.5617,
+        "longitude": -122.2848
+      },
+      {
+        "id": "ORG-604-4",
+        "name": "Des Moines Elementary School",
+        "programs": [
+          {
+            "name": "Goalball",
+            "link": "https://www.seattleadaptivesports.org/our-programs/goalball/"
+          }
+        ],
+        "city": "Des Moines",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 47.3886,
+        "longitude": -122.3126
+      }
+    ]
+  },
+  {
+    "id": "ORG-605",
+    "name": "Seattle Slam Wheelchair Rugby",
+    "website": "https://seattleslam.org/",
+    "places": [
+      {
+        "id": "ORG-605-1",
+        "name": "Southwest Teen Life Center",
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 47.5282,
+        "longitude": -122.3686
+      }
+    ]
+  },
+  {
+    "id": "ORG-606",
+    "name": "Footloose Sailing Association",
+    "website": "https://footloosesailing.org/",
+    "places": [
+      {
+        "id": "ORG-606-1",
+        "name": "Leschi docks",
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["sailing"],
+        "latitude": 47.6036,
+        "longitude": -122.2831
+      }
+    ]
+  },
+  {
+    "id": "ORG-607",
+    "name": "ParaSport Spokane",
+    "website": "https://www.parasportspokane.org/",
+    "places": [
+      {
+        "id": "ORG-607-1",
+        "name": "ParaSport Spokane training center",
+        "city": "Newman Lake",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court", "fitness", "running"],
+        "latitude": 47.7113,
+        "longitude": -117.053
+      },
+      {
+        "id": "ORG-607-2",
+        "name": "East Valley High School",
+        "programs": [
+          {
+            "name": "Track and field",
+            "link": "https://www.parasportspokane.org/track--field"
+          }
+        ],
+        "city": "Spokane Valley",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["running"],
+        "latitude": 47.7021,
+        "longitude": -117.1943
+      },
+      {
+        "id": "ORG-607-3",
+        "name": "Spokane Falls Community College",
+        "programs": [
+          {
+            "name": "Track and field",
+            "link": "https://www.parasportspokane.org/track--field"
+          }
+        ],
+        "city": "Spokane",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["running"],
+        "latitude": 47.6764,
+        "longitude": -117.464
+      }
+    ]
+  },
+  {
+    "id": "ORG-608",
+    "name": "Rainier Adaptive Sports",
+    "website": "https://www.rainieradaptivesports.org/",
+    "places": [
+      {
+        "id": "ORG-608-1",
+        "name": "South Tacoma Boys and Girls Club",
+        "programs": [
+          {
+            "name": "Wheelchair basketball",
+            "link": "https://www.rainieradaptivesports.org/wheelchair-basketball"
+          },
+          {
+            "name": "Goalball",
+            "link": "https://www.rainieradaptivesports.org/goalball"
+          }
+        ],
+        "city": "Tacoma",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 47.1975,
+        "longitude": -122.4891
+      },
+      {
+        "id": "ORG-608-2",
+        "name": "Boze Elementary School",
+        "programs": [
+          {
+            "name": "Beep baseball",
+            "link": "https://www.parkstacoma.gov/activities-and-sports/category/as/adaptive/rainier-adaptive-sports/"
+          }
+        ],
+        "city": "Tacoma",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 47.1972,
+        "longitude": -122.4143
+      }
+    ]
+  },
+  {
+    "id": "ORG-609",
+    "name": "Northwest Association for Blind Athletes",
+    "website": "https://nwaba.org/",
+    "places": [
+      {
+        "id": "ORG-609",
+        "city": "Vancouver",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court", "cycling", "paddling", "running", "snow", "swimming", "trails"],
+        "latitude": 45.6307,
+        "longitude": -122.6745
+      }
+    ]
+  },
+  {
+    "id": "ORG-610",
+    "name": "University of Washington Recreation",
+    "website": "https://www.washington.edu/ima/",
+    "places": [
+      {
+        "id": "ORG-610-1",
+        "name": "Intramural Activities Building",
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 47.6537,
+        "longitude": -122.3012
+      }
+    ]
+  },
+  {
+    "id": "ORG-611",
+    "name": "Little Bit Therapeutic Riding Center",
+    "website": "https://www.littlebit.org/",
+    "places": [
+      {
+        "id": "ORG-611-1",
+        "city": "Redmond",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 47.6941,
+        "longitude": -122.0898
+      }
+    ]
+  },
+  {
+    "id": "ORG-612",
+    "name": "City of Spokane Parks and Recreation",
+    "website": "https://my.spokanecity.org/recreation/therapeutic/",
+    "places": [
+      {
+        "id": "ORG-612-1",
+        "name": "Mt. Spokane Ski & Snowboard Park",
+        "programs": [
+          {
+            "name": "Adaptive ski and snowboard",
+            "link": "https://my.spokanecity.org/recreation/therapeutic/"
+          }
+        ],
+        "city": "Mead",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 47.8992,
+        "longitude": -117.1315
+      },
+      {
+        "id": "ORG-612-2",
+        "name": "49 Degrees North",
+        "programs": [
+          {
+            "name": "Ski and snowboard trips",
+            "link": "https://my.spokanecity.org/recreation/therapeutic/"
+          }
+        ],
+        "city": "Chewelah",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 48.302,
+        "longitude": -117.562
+      },
+      {
+        "id": "ORG-612-3",
+        "name": "Mission Ridge",
+        "programs": [
+          {
+            "name": "Ski and snowboard trips",
+            "link": "https://my.spokanecity.org/recreation/therapeutic/"
+          }
+        ],
+        "city": "Wenatchee",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 47.293,
+        "longitude": -120.399
+      },
+      {
+        "id": "ORG-612-4",
+        "name": "Silver Mountain Resort",
+        "programs": [
+          {
+            "name": "Ski and snowboard trips",
+            "link": "https://my.spokanecity.org/recreation/therapeutic/"
+          }
+        ],
+        "city": "Kellogg",
+        "region": "ID",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 47.5209,
+        "longitude": -116.1262
+      }
+    ]
+  },
+  {
+    "id": "ORG-613",
+    "name": "Bainbridge Island Metro Park & Recreation District",
+    "website": "https://www.biparks.org/",
+    "places": [
+      {
+        "id": "ORG-613-1",
+        "name": "Gearbank, Strawberry Hill Park",
+        "city": "Bainbridge Island",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["beach", "trails"],
+        "latitude": 47.6381,
+        "longitude": -122.5504
+      }
+    ]
+  },
+  {
+    "id": "ORG-614",
+    "name": "City of Ocean Shores",
+    "website": "https://www.osgov.com/",
+    "places": [
+      {
+        "id": "ORG-614-1",
+        "name": "Electric Beach Bike Rentals",
+        "city": "Ocean Shores",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 47.0085,
+        "longitude": -124.1634
+      }
+    ]
+  },
+  {
+    "id": "ORG-615",
+    "name": "Pacific County Tourism Bureau (Evergreen Coast)",
+    "website": "https://www.evergreencoastwa.com/",
+    "places": [
+      {
+        "id": "ORG-615-1",
+        "name": "Visitor Information Center, downtown Long Beach",
+        "city": "Long Beach",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 46.3523,
+        "longitude": -124.0543
+      }
+    ]
+  },
+  {
+    "id": "ORG-616",
+    "name": "City of Bellingham Parks and Recreation",
+    "website": "https://cob.org/",
+    "places": [
+      {
+        "id": "ORG-616-1",
+        "name": "Bloedel Donovan Park Community Building",
+        "programs": [
+          {
+            "name": "Gangball",
+            "link": "https://cob.org/services/recreation/activities/adaptive-recreation"
+          }
+        ],
+        "city": "Bellingham",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 48.7596,
+        "longitude": -122.4192
+      },
+      {
+        "id": "ORG-616-2",
+        "name": "Bellingham Senior Activity Center",
+        "programs": [
+          {
+            "name": "Spin dance",
+            "link": "https://cob.org/services/recreation/activities/adaptive-recreation"
+          }
+        ],
+        "city": "Bellingham",
+        "region": "WA",
+        "country": "USA",
+        "sports": ["fitness"],
+        "latitude": 48.7559,
+        "longitude": -122.4764
+      }
+    ]
+  },
+  {
+    "id": "ORG-617",
+    "name": "City of Reno Adaptive Recreation",
+    "website": "https://reno.gov/parks-and-recreation/adaptive-recreation/",
+    "places": [
+      {
+        "id": "ORG-617-1",
+        "name": "Rosewood Nature Study Area",
+        "programs": [
+          {
+            "name": "Adaptive cycling center",
+            "link": "https://reno.gov/parks-and-recreation/adaptive-recreation/adaptive-cycling-center.php"
+          }
+        ],
+        "city": "Reno",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 39.4938,
+        "longitude": -119.7311
+      },
+      {
+        "id": "ORG-617-2",
+        "name": "Reno Ice",
+        "programs": [
+          {
+            "name": "Sled hockey",
+            "link": "https://www.renoice.com/sled-hockey"
+          }
+        ],
+        "city": "Reno",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["ice"],
+        "latitude": 39.4058,
+        "longitude": -119.7588
+      }
+    ]
+  },
+  {
+    "id": "ORG-618",
+    "name": "City of Las Vegas Adaptive Recreation",
+    "website": "https://www.lasvegasnevada.gov/",
+    "places": [
+      {
+        "id": "ORG-618-1",
+        "name": "Dula Community Center",
+        "programs": [
+          {
+            "name": "Wheelchair football and pickleball",
+            "link": "https://www.lasvegasnevada.gov/Government/Departments/Parks-Recreation/Adaptive-Recreation"
+          }
+        ],
+        "city": "Las Vegas",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 36.1756,
+        "longitude": -115.1373
+      },
+      {
+        "id": "ORG-618-2",
+        "name": "Wayne Bunker Park",
+        "programs": [
+          {
+            "name": "Adaptive cycling",
+            "link": "https://www.lasvegasnevada.gov/Government/Departments/Parks-Recreation/Adaptive-Recreation"
+          }
+        ],
+        "city": "Las Vegas",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["cycling"],
+        "latitude": 36.2325,
+        "longitude": -115.2556
+      },
+      {
+        "id": "ORG-618-3",
+        "name": "Las Vegas Golf Club",
+        "programs": [
+          {
+            "name": "Disabled veterans golf",
+            "link": "https://www.lasvegasnevada.gov/Government/Departments/Parks-Recreation/Adaptive-Recreation"
+          }
+        ],
+        "city": "Las Vegas",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 36.1811,
+        "longitude": -115.1998
+      },
+      {
+        "id": "ORG-618-4",
+        "name": "Santa Fe hotel bowling center",
+        "programs": [
+          {
+            "name": "Disabled veterans bowling",
+            "link": "https://www.lasvegasnevada.gov/Government/Departments/Parks-Recreation/Adaptive-Recreation"
+          }
+        ],
+        "city": "Las Vegas",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 36.2512,
+        "longitude": -115.2433
+      }
+    ]
+  },
+  {
+    "id": "ORG-619",
+    "name": "City of Henderson Parks and Recreation",
+    "website": "https://www.cityofhenderson.com/",
+    "places": [
+      {
+        "id": "ORG-619-1",
+        "name": "Downtown Recreation Center",
+        "programs": [
+          {
+            "name": "Wheelchair basketball",
+            "link": "https://www.cityofhenderson.com/government/departments/parks-and-recreation/programs-classes/adaptive-recreation-inclusion-services/adaptive-sports"
+          }
+        ],
+        "city": "Henderson",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 36.0288,
+        "longitude": -114.9848
+      },
+      {
+        "id": "ORG-619-2",
+        "name": "Silver Springs Recreation Center",
+        "programs": [
+          {
+            "name": "Veterans pickleball",
+            "link": "https://www.cityofhenderson.com/government/departments/parks-and-recreation/programs-classes/adaptive-recreation-inclusion-services/adaptive-sports"
+          }
+        ],
+        "city": "Henderson",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 36.0452,
+        "longitude": -115.0754
+      }
+    ]
+  },
+  {
+    "id": "ORG-620",
+    "name": "Nevada State Parks",
+    "website": "https://parks.nv.gov/",
+    "places": [
+      {
+        "id": "ORG-620-1",
+        "name": "Sand Harbor State Park",
+        "city": "Incline Village",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 39.1977,
+        "longitude": -119.9311
+      },
+      {
+        "id": "ORG-620-2",
+        "name": "Cathedral Gorge State Park",
+        "city": "Panaca",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 37.8283,
+        "longitude": -114.4171
+      }
+    ]
+  },
+  {
+    "id": "ORG-621",
+    "name": "Kids & Horses",
+    "website": "https://kidsandhorses.org/",
+    "places": [
+      {
+        "id": "ORG-621-1",
+        "city": "Minden",
+        "region": "NV",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 39.0455,
+        "longitude": -119.7099
+      }
+    ]
+  },
+  {
+    "id": "ORG-622",
+    "name": "Colorado Sled Hockey",
+    "website": "https://coloradosledhockey.org/",
+    "places": [
+      {
+        "id": "ORG-622-1",
+        "name": "Colorado Sled Hockey, Front Range rinks",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-623",
+    "name": "Colorado Adaptive Sports Foundation",
+    "website": "http://coloradoadaptivesports.org/",
+    "places": [
+      {
+        "id": "ORG-623-1",
+        "programs": [
+          {
+            "name": "Rolling nuggets wheelchair basketball",
+            "link": "http://coloradoadaptivesports.org/",
+            "note": "Practice gym not listed; ask the club"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 39.7392,
+        "longitude": -104.9849
+      }
+    ]
+  },
+  {
+    "id": "ORG-624",
+    "name": "Denver Barbarians Wheelchair Rugby Club",
+    "website": "https://www.facebook.com/p/Denver-Barbarians-Wheelchair-Rugby-Club-100092573891432/",
+    "places": [
+      {
+        "id": "ORG-624-1",
+        "name": "Charles Whitlock Recreation Center",
+        "city": "Lakewood",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 39.7416,
+        "longitude": -105.0943
+      }
+    ]
+  },
+  {
+    "id": "ORG-625",
+    "name": "Colorado Rolling Rapids (Colorado Rapids)",
+    "website": "https://www.coloradorapids.com/",
+    "places": [
+      {
+        "id": "ORG-625-1",
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 39.7392,
+        "longitude": -104.9849
+      }
+    ]
+  },
+  {
+    "id": "ORG-626",
+    "name": "Colorado Wheelchair Tennis Foundation",
+    "website": "http://www.cwtf.net/",
+    "places": [
+      {
+        "id": "ORG-626",
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 39.7392,
+        "longitude": -104.9849
+      }
+    ]
+  },
+  {
+    "id": "ORG-627",
+    "name": "Denver Fencing Center",
+    "website": "https://denverfencingcenter.com/",
+    "places": [
+      {
+        "id": "ORG-627-1",
+        "programs": [
+          {
+            "name": "Parafencing",
+            "link": "https://denverfencingcenter.com/parafencing"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 39.6816,
+        "longitude": -105.004
+      }
+    ]
+  },
+  {
+    "id": "ORG-628",
+    "name": "Denver Curling Club",
+    "website": "https://denvercurlingclub.com/",
+    "places": [
+      {
+        "id": "ORG-628-1",
+        "name": "Denver Curling Center",
+        "programs": [
+          {
+            "name": "Adaptive curling",
+            "link": "https://denvercurlingclub.com/index.php/curling/adaptive-curling"
+          }
+        ],
+        "city": "Golden",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["ice"],
+        "latitude": 39.7273,
+        "longitude": -105.1573
+      }
+    ]
+  },
+  {
+    "id": "ORG-629",
+    "name": "Community Sailing of Colorado",
+    "website": "https://www.communitysailing.org/",
+    "places": [
+      {
+        "id": "ORG-629-1",
+        "name": "Boulder Reservoir",
+        "programs": [
+          {
+            "name": "Adaptive sailing",
+            "link": "https://www.communitysailing.org/sailing/adaptive-sailing/"
+          }
+        ],
+        "city": "Boulder",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["sailing"],
+        "latitude": 40.074,
+        "longitude": -105.237
+      },
+      {
+        "id": "ORG-629-2",
+        "name": "Cherry Creek Reservoir",
+        "programs": [
+          {
+            "name": "Adaptive sailing",
+            "link": "https://www.communitysailing.org/sailing/adaptive-sailing/"
+          }
+        ],
+        "city": "Greenwood Village",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["sailing"],
+        "latitude": 39.6303,
+        "longitude": -104.8757
+      }
+    ]
+  },
+  {
+    "id": "ORG-630",
+    "name": "Denver Adaptive Divers",
+    "website": "https://denveradaptivedivers.org/",
+    "places": [
+      {
+        "id": "ORG-630-1",
+        "name": "Denver Divers",
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["swimming"],
+        "latitude": 39.725,
+        "longitude": -104.9523
+      }
+    ]
+  },
+  {
+    "id": "ORG-631",
+    "name": "NeuAbility",
+    "website": "https://www.neuability.org/",
+    "places": [
+      {
+        "id": "ORG-631-1",
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["fitness"],
+        "latitude": 39.8381,
+        "longitude": -104.9752
+      }
+    ]
+  },
+  {
+    "id": "ORG-632",
+    "name": "Achilles International",
+    "website": "https://www.achillesinternational.org/",
+    "places": [
+      {
+        "id": "ORG-632-1",
+        "name": "Washington Park Recreation Center",
+        "programs": [
+          {
+            "name": "Achilles denver",
+            "link": "https://www.achillesinternational.org/denver"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["running"],
+        "latitude": 39.7026,
+        "longitude": -104.9706
+      },
+      {
+        "id": "ORG-632-2",
+        "name": "Foothills Community Park",
+        "programs": [
+          {
+            "name": "Achilles boulder",
+            "link": "https://www.achillesinternational.org/boulder"
+          }
+        ],
+        "city": "Boulder",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["running"],
+        "latitude": 40.057,
+        "longitude": -105.2895
+      },
+      {
+        "id": "ORG-632-3",
+        "name": "East Boulder Recreation Center",
+        "programs": [
+          {
+            "name": "Achilles boulder",
+            "link": "https://www.achillesinternational.org/boulder"
+          }
+        ],
+        "city": "Boulder",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["running"],
+        "latitude": 39.9922,
+        "longitude": -105.2199
+      }
+    ]
+  },
+  {
+    "id": "ORG-633",
+    "name": "Colorado Therapeutic Riding Center",
+    "website": "https://ctrcinc.org/",
+    "places": [
+      {
+        "id": "ORG-633-1",
+        "city": "Longmont",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 40.0873,
+        "longitude": -105.0715
+      }
+    ]
+  },
+  {
+    "id": "ORG-634",
+    "name": "Hearts & Horses",
+    "website": "https://heartsandhorses.org/",
+    "places": [
+      {
+        "id": "ORG-634-1",
+        "city": "Loveland",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 40.3933,
+        "longitude": -105.1943
+      }
+    ]
+  },
+  {
+    "id": "ORG-635",
+    "name": "StableStrides",
+    "website": "https://www.stablestrides.org/",
+    "places": [
+      {
+        "id": "ORG-635-1",
+        "city": "Elbert",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 39.0186,
+        "longitude": -104.5795
+      }
+    ]
+  },
+  {
+    "id": "ORG-636",
+    "name": "Affinity Ranch",
+    "website": "https://www.affinityranch.org/",
+    "places": [
+      {
+        "id": "ORG-636-1",
+        "city": "Parker",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 39.4344,
+        "longitude": -104.6661
+      }
+    ]
+  },
+  {
+    "id": "ORG-637",
+    "name": "Colorado Springs Therapeutic Riding Center",
+    "website": "https://www.cstrc.org/",
+    "places": [
+      {
+        "id": "ORG-637-1",
+        "name": "Mark Reyner Stables, Palmer Park",
+        "city": "Colorado Springs",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 38.8775,
+        "longitude": -104.7807
+      }
+    ]
+  },
+  {
+    "id": "ORG-638",
+    "name": "Miracles Therapeutic Riding Center",
+    "website": "https://www.miraclestrc.org/",
+    "places": [
+      {
+        "id": "ORG-638-1",
+        "city": "Lafayette",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 40.0547,
+        "longitude": -105.0942
+      }
+    ]
+  },
+  {
+    "id": "ORG-639",
+    "name": "Harmony Acres Equestrian Center",
+    "website": "https://www.harmonyacresec.org/",
+    "places": [
+      {
+        "id": "ORG-639-1",
+        "city": "Loma",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 39.1958,
+        "longitude": -108.8131
+      }
+    ]
+  },
+  {
+    "id": "ORG-640",
+    "name": "Temple Grandin Equine Center (Colorado State University)",
+    "website": "https://agsci.colostate.edu/",
+    "places": [
+      {
+        "id": "ORG-640-1",
+        "name": "Temple Grandin Equine Center, Fort Collins",
+        "city": "Fort Collins",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 40.5853,
+        "longitude": -105.0844
+      },
+      {
+        "id": "ORG-640-2",
+        "name": "Temple Grandin Equine Center, CSU Spur",
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["horses"],
+        "latitude": 39.7843,
+        "longitude": -104.9728
+      }
+    ]
+  },
+  {
+    "id": "ORG-641",
+    "name": "Easterseals Colorado",
+    "website": "https://co.easterseals.com/",
+    "places": [
+      {
+        "id": "ORG-641-1",
+        "name": "Rocky Mountain Village",
+        "programs": [
+          {
+            "name": "Rocky mountain village camp",
+            "link": "https://co.easterseals.com/get-support/areas-of-support/camp-respite-and-recreation/rocky-mountain-village-camp"
+          }
+        ],
+        "city": "Empire",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["fishing", "swimming", "trails"],
+        "latitude": 39.7611,
+        "longitude": -105.683
+      }
+    ]
+  },
+  {
+    "id": "ORG-642",
+    "name": "Miracle League of Metro Denver",
+    "website": "https://www.miracleleaguedenver.com/",
+    "places": [
+      {
+        "id": "ORG-642-1",
+        "name": "Valverde Park",
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 39.7139,
+        "longitude": -105.0029
+      }
+    ]
+  },
+  {
+    "id": "ORG-643",
+    "name": "Colorado Junior Wheelchair Sports Camp",
+    "website": "https://www.coloradojuniorwheelchairsportscamp.org",
+    "places": [
+      {
+        "id": "ORG-643-1",
+        "name": "Aurora Central High School",
+        "city": "Aurora",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["trails"],
+        "latitude": 39.7321,
+        "longitude": -104.8503
+      }
+    ]
+  },
+  {
+    "id": "ORG-644",
+    "name": "CrossFit Roots",
+    "website": "https://crossfitroots.com/",
+    "places": [
+      {
+        "id": "ORG-644-1",
+        "city": "Boulder",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["fitness"],
+        "latitude": 40.0175,
+        "longitude": -105.2298
+      }
+    ]
+  },
+  {
+    "id": "ORG-645",
+    "name": "Great Sand Dunes National Park and Preserve",
+    "website": "https://www.nps.gov/grsa/",
+    "places": [
+      {
+        "id": "ORG-645-1",
+        "name": "Great Sand Dunes Visitor Center",
+        "city": "Mosca",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["beach"],
+        "latitude": 37.733,
+        "longitude": -105.5123
+      }
+    ]
+  },
+  {
+    "id": "ORG-646",
+    "name": "Sunlight Mountain Resort",
+    "website": "https://sunlightmtn.com/",
+    "places": [
+      {
+        "id": "ORG-646-1",
+        "city": "Glenwood Springs",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 39.3903,
+        "longitude": -107.3382
+      }
+    ]
+  },
+  {
+    "id": "ORG-647",
+    "name": "Monarch Mountain",
+    "website": "https://skimonarch.com/",
+    "places": [
+      {
+        "id": "ORG-647-1",
+        "city": "Monarch",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["snow"],
+        "latitude": 38.5122,
+        "longitude": -106.3323
+      }
+    ]
+  },
+  {
+    "id": "ORG-648",
+    "name": "Vail Veterans Program",
+    "website": "https://www.vailveteransprogram.org/",
+    "places": [
+      {
+        "id": "ORG-648-1",
+        "city": "Vail",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["climbing", "horses", "paddling", "snow", "fishing"],
+        "latitude": 39.6391,
+        "longitude": -106.3767
+      }
+    ]
+  },
+  {
+    "id": "ORG-649",
+    "name": "Evergreen Park & Recreation District",
+    "website": "https://www.evergreenrecreation.com/",
+    "places": [
+      {
+        "id": "ORG-649-1",
+        "programs": [
+          {
+            "name": "Inspire",
+            "link": "https://www.evergreenrecreation.com/inspire-special-needs"
+          }
+        ],
+        "city": "Evergreen",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["climbing", "court", "golf"],
+        "latitude": 39.688,
+        "longitude": -105.3616
+      }
+    ]
+  },
+  {
+    "id": "ORG-650",
+    "name": "City of Longmont Recreation",
+    "website": "https://longmontcolorado.gov/",
+    "places": [
+      {
+        "id": "ORG-650-1",
+        "programs": [
+          {
+            "name": "Scope",
+            "link": "https://longmontcolorado.gov/recreation-services/activities/scope-therapeutic-recreation/"
+          }
+        ],
+        "city": "Longmont",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["court"],
+        "latitude": 40.1672,
+        "longitude": -105.1019
+      }
+    ]
+  },
+  {
+    "id": "ORG-651",
+    "name": "Town of Castle Rock Parks and Recreation",
+    "website": "https://www.crgov.com/",
+    "places": [
+      {
+        "id": "ORG-651-1",
+        "name": "Miller Activity Complex",
+        "programs": [
+          {
+            "name": "Therapeutic recreation",
+            "link": "https://www.crgov.com/2047/Therapeutic-Recreation"
+          }
+        ],
+        "city": "Castle Rock",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["swimming"],
+        "latitude": 39.3699,
+        "longitude": -104.8785
+      }
+    ]
+  },
+  {
+    "id": "ORG-652",
+    "name": "City of Lakewood",
+    "website": "https://www.lakewoodco.gov/",
+    "places": [
+      {
+        "id": "ORG-652-1",
+        "name": "Carmody Recreation Center",
+        "programs": [
+          {
+            "name": "Adaptive swim lessons",
+            "link": "https://www.lakewoodco.gov/City-Hall/Departments/Community-Resources/Programs-and-Activities/Therapeutic-Recreation"
+          }
+        ],
+        "city": "Lakewood",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["swimming"],
+        "latitude": 39.678,
+        "longitude": -105.1096
+      },
+      {
+        "id": "ORG-652-2",
+        "name": "Lakewood Link Recreation Center",
+        "programs": [
+          {
+            "name": "Adaptive swim lessons",
+            "link": "https://www.lakewoodco.gov/City-Hall/Departments/Community-Resources/Programs-and-Activities/Therapeutic-Recreation"
+          }
+        ],
+        "city": "Lakewood",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["swimming"],
+        "latitude": 39.6941,
+        "longitude": -105.0768
+      }
+    ]
+  },
+  {
+    "id": "ORG-653",
+    "name": "First Tee - Colorado Rocky Mountains",
+    "website": "https://firstteecoloradorockymountains.org/",
+    "places": [
+      {
+        "id": "ORG-653-1",
+        "name": "Overland Park Golf Course",
+        "programs": [
+          {
+            "name": "Adaptive athlete class",
+            "link": "https://firstteecoloradorockymountains.org/adaptive-athlete-class"
+          }
+        ],
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "sports": ["golf"],
+        "latitude": 39.6821,
+        "longitude": -104.9972
       }
     ]
   }
