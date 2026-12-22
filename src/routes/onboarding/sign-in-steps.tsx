@@ -780,8 +780,11 @@ export function CheckEmailLinkStep({
   onCode,
   from = CONFIRMATION_FROM,
   anyDevice = false,
+  sentAt = null,
 }: {
   email: string;
+  /** When it was sent, in milliseconds, where the page keeps that. */
+  sentAt?: number | null;
   /**
    * Joining: the link can be opened anywhere, and this screen goes on by
    * itself (useSignInOnceConfirmed). Signing in, it signs in where it opens.
@@ -845,6 +848,12 @@ export function CheckEmailLinkStep({
           : `Tap the button in it on this device to ${what}, or enter its ${CODE_LENGTH}-digit code below to go straight in.`}{' '}
         Look in spam if it does not arrive in a minute.
       </Sub>
+      {sentAt !== null ? (
+        <p className="mt-4 text-[0.875rem] text-ink leading-[1.5]">
+          Email sent at{' '}
+          <b>{new Date(sentAt).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</b>
+        </p>
+      ) : null}
       <label htmlFor="email-code" className="mt-5 block font-bold text-[0.8125rem] text-ink">
         Code from the email
       </label>
