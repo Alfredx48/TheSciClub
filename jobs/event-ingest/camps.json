@@ -1,0 +1,139 @@
+{
+  "checked": "2026-12-22",
+  "camps": [
+    {
+      "id": "caf-idaho-winter",
+      "name": "CAF-Idaho Winter Sports Apex Weekend",
+      "host": "Challenged Athletes Foundation",
+      "by": "challenged-athletes",
+      "where": "Boise, Idaho",
+      "from": "2027-02-25",
+      "to": "2027-02-28",
+      "about": "Skiing, snowboarding, sled hockey, curling, Nordic skiing and biathlon, for all levels.",
+      "apply": "Open now",
+      "open": true,
+      "cost": "Free, with lift tickets, coaching, equipment and meals",
+      "help": "Travel is paid for people from Idaho. There is some travel money for people from other states: ask them.",
+      "who": [
+        "People with a permanent physical disability",
+        "No experience needed",
+        "Family and friends can come along"
+      ],
+      "plan": [
+        "Friday to Sunday: skiing and snowboarding at Bogus Basin, Nordic skiing and biathlon at Frontier Point, sled hockey and curling at Idaho Ice World",
+        "Welcome dinner on Thursday, celebration dinner on Saturday"
+      ],
+      "link": "https://www.challengedathletes.org/events/winter-sports-weekend/",
+      "sports": ["snow", "ice"],
+      "place": "Boise, ID",
+      "timezone": "America/Boise"
+    },
+    {
+      "id": "turns-and-berms",
+      "name": "Turns & Berms",
+      "host": "Kelly Brush Foundation",
+      "by": "kelly-brush",
+      "where": "Bend, Oregon",
+      "from": "2027-04-22",
+      "to": "2027-04-26",
+      "about": "Skiing and adaptive mountain biking, run together with Oregon Adaptive Sports.",
+      "apply": "Not open yet",
+      "help": "They offer financial support, including for travel and lodging.",
+      "who": ["People with a spinal cord injury"],
+      "link": "https://kbf.org/camps/",
+      "sports": ["snow", "cycling"],
+      "place": "Bend, OR",
+      "timezone": "America/Los_Angeles"
+    },
+    {
+      "id": "kelly-brush-mountain-bike",
+      "name": "Kelly Brush Foundation Mountain Bike Camp",
+      "host": "Kelly Brush Foundation",
+      "by": "kelly-brush",
+      "where": "East Burke, Vermont",
+      "from": "2027-10-04",
+      "to": "2027-10-07",
+      "about": "Adaptive mountain biking in northeast Vermont.",
+      "only": "For women and women-identifying people.",
+      "apply": "Not open yet",
+      "help": "They offer financial support, including for travel and lodging.",
+      "who": ["People with a spinal cord injury"],
+      "link": "https://kbf.org/camps/",
+      "sports": ["cycling"],
+      "place": "East Burke, VT",
+      "timezone": "America/New_York"
+    },
+    {
+      "id": "ambc-fall-fest",
+      "name": "AMBC Fall Fest",
+      "host": "Appalachian Mountain Bike Club",
+      "where": "Knoxville, Tennessee",
+      "from": "2027-11-05",
+      "to": "2027-11-06",
+      "about": "A mountain bike festival that had handcycles to ride in 2026.",
+      "apply": "No 2027 schedule yet",
+      "link": "https://fallfest.ambcknox.org/",
+      "sports": ["cycling"],
+      "place": "Knoxville, TN",
+      "timezone": "America/New_York",
+      "notInClub": "A festival, with no word yet on handcycles in 2027."
+    }
+  ],
+  "before": [
+    {
+      "by": "challenged-athletes",
+      "name": "CAF-Idaho Mountain Bike Basecamp",
+      "where": "Boise, Idaho",
+      "when": "April",
+      "link": "https://challengedathletes.org/idaho/"
+    },
+    {
+      "by": "challenged-athletes",
+      "name": "CAF-Idaho Mountain Bike Apex Weekend",
+      "where": "Boise, Idaho",
+      "when": "May",
+      "link": "https://challengedathletes.org/idaho/"
+    },
+    {
+      "name": "Mammoth Adaptive Mountain Bike Camp",
+      "where": "Mammoth Lakes, California",
+      "when": "July",
+      "link": "https://accessmammoth.org/event/adaptive-mountain-bike-camp-july-11-13/"
+    },
+    {
+      "by": "kelly-brush",
+      "name": "Shepherd Center and Adaptive Sports Center camp",
+      "where": "Crested Butte, Colorado",
+      "when": "August",
+      "link": "https://kbf.org/camps/"
+    },
+    {
+      "by": "kelly-brush",
+      "name": "TRAC Camp for teenagers",
+      "where": "Park City, Utah",
+      "when": "August",
+      "link": "https://kbf.org/camps/",
+      "other": true
+    },
+    {
+      "by": "kelly-brush",
+      "name": "Wheelchair Sports Camp",
+      "where": "Phoenix, Arizona",
+      "when": "November",
+      "link": "https://kbf.org/camps/",
+      "other": true
+    },
+    {
+      "name": "Learn to Ride Scholarship",
+      "where": "Durango, Colorado",
+      "when": "September",
+      "link": "https://asadurango.com/specialty-programs/learn-to-ride-scholarship/"
+    },
+    {
+      "name": "Oregon Mountain Biking with Craig Hospital",
+      "where": "Bend, Oregon",
+      "when": "September",
+      "link": "https://craighospital.org/events/oregon-mountain-biking-2"
+    }
+  ]
+}

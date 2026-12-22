@@ -12,6 +12,7 @@ on:
     branches: [claude/project-thread-3wxmu2]
     paths:
       - 'wiki/**'
+      - 'jobs/event-ingest/camps.json'
       - 'cloudflare/wiki/**'
       - 'vite.wiki.config.ts'
       - '.github/workflows/wiki.yml'

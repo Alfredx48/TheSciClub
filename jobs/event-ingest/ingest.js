@@ -39,6 +39,7 @@ import { placeMemberCities, placeMemberZips } from './city-places.js';
 import { classifyFormat, classifyTags, containsContactDetails } from './classify.js';
 import { ActiveNetEventsScraper } from './scrapers/activenet-events.js';
 import { AdaptiveRecHubEventsScraper } from './scrapers/adaptiverechub-events.js';
+import { CampsScraper } from './scrapers/camps.js';
 import { geocodeEvents, geocodeKey } from './scrapers/geocode.js';
 import { didNotLoad, forgetLastPage, lastPageRead, pageSample } from './scrapers/http.js';
 import { IcsEventsScraper } from './scrapers/ics-events.js';
@@ -75,6 +76,7 @@ const SCRAPERS = {
   'unrecables-trips': (feed) => new UnrecablesTripsScraper(feed),
   'mycalendar-events': (feed) => new MyCalendarEventsScraper(feed),
   'paracliffhangers-meetups': (feed) => new ParaCliffHangersMeetupsScraper(feed),
+  camps: () => new CampsScraper(),
 };
 
 /** Columns read back for the diff. Never `*`: the browser roles cannot select the coordinates,
