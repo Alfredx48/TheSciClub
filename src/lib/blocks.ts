@@ -22,7 +22,7 @@ export const CANT_MESSAGE = "You can't message this member.";
 /** What blocking does, said before it is done. Tested: it is a promise. */
 export function blockExplainer(name: string): string[] {
   return [
-    `You won't see ${name}'s posts, replies, messages, likes or reactions anywhere in the club, including rooms and groups you share, and ${name} won't see yours.`,
+    `You won't see ${name}'s posts, replies, messages, likes or reactions anywhere in the club, including rooms and groups you share, and ${name} won't see yours. Anything posted anonymously still shows, without a name.`,
     `Neither of you can message the other, and you drop out of each other's Peers. Nothing either of you does will notify the other.`,
     `${name} is not told. The club's administrators are, so they can look into it, and they still see what you write.`,
     'You can unblock them at any time from Me → Settings.',
