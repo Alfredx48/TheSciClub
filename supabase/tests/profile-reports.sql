@@ -54,6 +54,12 @@ values
  'gus_paused',null,null,null,null,null,'{}','{}'),
 ('7e0f0000-0000-0000-0000-00000000000f','peer','active','Ivy Report','19990220006','1980-01-01','T1–T6','CA',true,true,
  'ivy_report',null,null,null,null,null,'{}','{}');
+-- Each signed in, by a session with their own id (20261222110000).
+insert into auth.users (id, instance_id, aud, role)
+select m.id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+  from public.members m where m.id::text like '7e0f0000-%' on conflict do nothing;
+insert into auth.sessions (id, user_id)
+select u.id, u.id from auth.users u where u.id::text like '7e0f0000-%';
 insert into public.push_subscriptions (endpoint, member_id, p256dh, auth)
 select 'https://web.push.apple.com/7e0f' || right(id::text, 1), id,
        'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM',
@@ -66,7 +72,7 @@ set local role authenticated;
 \echo ''
 \echo '== 0. a signed-in member, not the superuser =='
 \echo '   expect: authenticated | 7e0f...000a | f'
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ada;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000a"}', true) is not null as ada;
 select current_user, auth.uid(), public.is_admin() as admin;
 
 \echo ''
@@ -99,7 +105,7 @@ begin
   raise notice 'PASS 1a';
 end;
 $$;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000e","role":"authenticated"}', true) is not null as gus;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000e","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000e"}', true) is not null as gus;
 do $$
 begin
   begin
@@ -109,7 +115,7 @@ begin
   end;
 end;
 $$;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-0000000000aa","role":"authenticated"}', true) is not null as stranger;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-0000000000aa","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-0000000000aa"}', true) is not null as stranger;
 do $$
 begin
   begin
@@ -132,7 +138,7 @@ $$;
 \echo '== 2. Ada reports Bo: a copy, once, and one column back =='
 \echo '   expect: PASS 2a (the copy is the profile now), PASS 2b (twice is one'
 \echo '   row), PASS 2c (profile_id is readable; the copy, the photo and the note are not)'
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ada;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000a"}', true) is not null as ada;
 select public.report_member('7e0f0000-0000-0000-0000-00000000000b', '  Rude in the bio  ');
 select public.report_member('7e0f0000-0000-0000-0000-00000000000b', 'again');
 do $$
@@ -166,7 +172,7 @@ begin
   raise notice 'PASS 2c: profile_id readable; copy, photograph, note and writes refused';
 end;
 $$;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated"}', true) is not null as ivy;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000f"}', true) is not null as ivy;
 do $$
 declare
   r record;
@@ -191,7 +197,7 @@ $$;
 \echo ''
 \echo '== 3. Bo and Cy cannot see it or learn of it =='
 \echo '   expect: PASS 3 (no rows, no notification, no admin list)'
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000b","role":"authenticated"}', true) is not null as bo;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000b","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000b"}', true) is not null as bo;
 do $$
 begin
   assert (select count(*) from public.chat_reports) = 0, 'Bo read a report';
@@ -204,7 +210,7 @@ begin
   end;
 end;
 $$;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000c","role":"authenticated"}', true) is not null as cy;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000c","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000c"}', true) is not null as cy;
 do $$
 begin
   assert (select count(*) from public.chat_reports) = 0, 'Cy read a report';
@@ -221,7 +227,7 @@ $$;
 \echo ''
 \echo '== 4. Bo edits his profile; the copy does not change =='
 \echo '   expect: PASS 4 (his row says Clean Bo; the report still says Bo Report)'
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000b","role":"authenticated"}', true) is not null as bo;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000b","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000b"}', true) is not null as bo;
 select public.set_my_username('clean_bo');
 update public.members
    set display_name = 'Clean Bo', bio = 'Nothing to see', how_injured = null,
@@ -232,7 +238,7 @@ begin
   assert (select display_name from public.members where id = auth.uid()) = 'Clean Bo', 'the edit did not take';
 end;
 $$;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated"}', true) is not null as ivy;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000f"}', true) is not null as ivy;
 do $$
 declare
   r record;
@@ -253,9 +259,9 @@ $$;
 \echo '   expect: PASS 5a (a second reporter makes two; already_removed false), PASS 5b'
 \echo '   (Ivy has a notification for each report, Ada none; the lock screen goes to'
 \echo '   Ivy only and names nobody; Ada cannot settle), PASS 5c (Ivy settles it once)'
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000c","role":"authenticated"}', true) is not null as cy;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000c","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000c"}', true) is not null as cy;
 select public.report_member('7e0f0000-0000-0000-0000-00000000000b', null);
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated"}', true) is not null as ivy;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000f"}', true) is not null as ivy;
 do $$
 begin
   assert (select count(*) from public.admin_chat_reports() where kind = 'profile') = 2, 'not two profile reports';
@@ -272,7 +278,7 @@ begin
   raise notice 'PASS 5b (Ivy): % report notification(s)', (select count(*) from public.my_notifications(null, 100) where kind = 'report');
 end;
 $$;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ada;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000a"}', true) is not null as ada;
 do $$
 begin
   assert not exists (select 1 from public.my_notifications(null, 100) where kind = 'report'), 'Ada was told of her own report';
@@ -302,7 +308,7 @@ begin
 end;
 $$;
 set local role authenticated;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated"}', true) is not null as ivy;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000f"}', true) is not null as ivy;
 do $$
 declare
   rid uuid;
@@ -330,7 +336,7 @@ begin
   raise notice 'PASS 6a';
 end;
 $$;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000b","role":"authenticated"}', true) is not null as bo;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000b","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000b"}', true) is not null as bo;
 do $$
 begin
   assert (select count(*) from pg_policies
@@ -348,7 +354,7 @@ $$;
 \echo ''
 \echo '== 7. a blocked pair cannot report each other''s profile =='
 \echo '   expect: PASS 7 (both directions P0002)'
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ada;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000a"}', true) is not null as ada;
 select public.block_member('7e0f0000-0000-0000-0000-00000000000c');
 do $$
 begin
@@ -359,7 +365,7 @@ begin
   end;
 end;
 $$;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000c","role":"authenticated"}', true) is not null as cy;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000c","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000c"}', true) is not null as cy;
 do $$
 begin
   begin
@@ -390,12 +396,12 @@ values
  'jo_report','Jo''s bio',null,null,'7e0f0000-0000-0000-0000-000000000011/p1.webp',
  'Jo smiling','{Chess}','{}');
 set local role authenticated;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ada;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000a","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000a"}', true) is not null as ada;
 select public.report_member('7e0f0000-0000-0000-0000-000000000010', 'Hal''s photo');
 select public.report_member('7e0f0000-0000-0000-0000-000000000011', 'Jo''s bio');
 -- What must not change, read before: Bo's reports without the three things
 -- that go, and every report that is not about Bo or Hal.
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated"}', true) is not null as ivy;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000f"}', true) is not null as ivy;
 select set_config('probe.bo_kept', (
   select string_agg(concat_ws('|', r.id, r.note, r.created_at, r.written_at, r.resolved_at,
                               r.resolution, r.resolved_by, r.reporter_id, r.place,
@@ -407,9 +413,9 @@ select set_config('probe.others', (
     from public.admin_chat_reports() r
    where r.reported_author_id is distinct from '7e0f0000-0000-0000-0000-00000000000b'
      and r.reported_author_id is distinct from '7e0f0000-0000-0000-0000-000000000010'), true) is not null as others;
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000b","role":"authenticated"}', true) is not null as bo;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000b","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000b"}', true) is not null as bo;
 select public.delete_my_account();
-select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated"}', true) is not null as ivy;
+select set_config('request.jwt.claims','{"sub":"7e0f0000-0000-0000-0000-00000000000f","role":"authenticated","session_id":"7e0f0000-0000-0000-0000-00000000000f"}', true) is not null as ivy;
 do $$
 declare
   r record;

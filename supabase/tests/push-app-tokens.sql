@@ -36,13 +36,19 @@ values
 ('a99a0000-0000-0000-0000-00000000000a','peer','active','Ada App','19990230001','1980-01-01','T1–T6','CA',true),
 ('a99a0000-0000-0000-0000-00000000000b','peer','active','Bo App','19990230002','1980-01-01','T1–T6','CA',true),
 ('a99a0000-0000-0000-0000-00000000000d','peer','suspended','Pat App','19990230003','1980-01-01','T1–T6','CA',true);
+-- Each signed in, by a session with their own id (20261222110000).
+insert into auth.users (id, instance_id, aud, role)
+select m.id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+  from public.members m where m.id::text like 'a99a0000-%' on conflict do nothing;
+insert into auth.sessions (id, user_id)
+select u.id, u.id from auth.users u where u.id::text like 'a99a0000-%';
 
 set local role authenticated;
 
 \echo ''
 \echo '== 0. a signed-in member, not the superuser =='
 \echo '   expect: authenticated | a99a...000a'
-select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ada;
+select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000a","role":"authenticated","session_id":"a99a0000-0000-0000-0000-00000000000a"}', true) is not null as ada;
 select current_user, auth.uid();
 
 \echo ''
@@ -110,7 +116,7 @@ $$;
 \echo ''
 \echo '== 3. Bo cannot read or delete Ada''s token =='
 \echo '   expect: visible 0, DELETE 0, then ada_still_has 2'
-select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000b","role":"authenticated"}', true) is not null as bo;
+select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000b","role":"authenticated","session_id":"a99a0000-0000-0000-0000-00000000000b"}', true) is not null as bo;
 select count(*) as visible from public.push_subscriptions;
 delete from public.push_subscriptions;
 reset role;
@@ -132,7 +138,7 @@ set local role authenticated;
 \echo ''
 \echo '== 5. a paused member cannot turn it on =='
 \echo '   expect: ERROR  Notifications cannot be turned on while your membership is paused.'
-select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000d","role":"authenticated"}', true) is not null as pat;
+select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000d","role":"authenticated","session_id":"a99a0000-0000-0000-0000-00000000000d"}', true) is not null as pat;
 savepoint paused;
 select public.push_subscribe_app(repeat('ef', 32), 'production');
 rollback to savepoint paused;
@@ -164,7 +170,7 @@ begin
   exception when check_violation then null;
   end;
   begin
-    perform set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000b","role":"authenticated"}', true);
+    perform set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000b","role":"authenticated","session_id":"a99a0000-0000-0000-0000-00000000000b"}', true);
     perform public.push_subscribe('apns:production:' || repeat('cd', 32),
       'BNcRdreALRFXTkOOUHK1EtK2wtaz5Ry4YfYCA_0QTpQtUbVlUls0VJXg7A8u-Ts1XbjhazAkj7I99e8QcYP7DkM',
       'tBHItJI5svbpez7KI4CCXg');
@@ -180,7 +186,7 @@ $$;
 \echo '== 7. push_owed reaches the app, and a block stops it =='
 \echo '   expect: PASS 7 (Bo''s message owed to Ada''s app row; nothing once Ada blocks Bo)'
 set local role authenticated;
-select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000b","role":"authenticated"}', true) is not null as bo;
+select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000b","role":"authenticated","session_id":"a99a0000-0000-0000-0000-00000000000b"}', true) is not null as bo;
 select public.chat_open_direct('a99a0000-0000-0000-0000-00000000000a') as dm \gset
 insert into public.chat_messages (thread_id, author_id, body) values (:'dm', auth.uid(), 'Bo to Ada')
 returning id as message \gset
@@ -227,7 +233,7 @@ $$;
 \echo '== 9. ten app tokens at most, the newest kept =='
 \echo '   expect: PASS 9'
 set local role authenticated;
-select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000b","role":"authenticated"}', true) is not null as bo;
+select set_config('request.jwt.claims','{"sub":"a99a0000-0000-0000-0000-00000000000b","role":"authenticated","session_id":"a99a0000-0000-0000-0000-00000000000b"}', true) is not null as bo;
 do $$
 declare
   i int;
