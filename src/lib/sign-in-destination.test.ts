@@ -20,6 +20,8 @@ describe('shared links through sign-in', () => {
   it.each([
     'https://elsewhere.example',
     '//elsewhere.example',
+    '/.//elsewhere.example/x',
+    '/a/..//elsewhere.example/x',
     '/\\elsewhere.example',
     '/join',
     '/chat/../join',

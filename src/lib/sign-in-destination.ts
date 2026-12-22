@@ -8,7 +8,9 @@ export function signInDestination(search: string): string {
   if (!next?.startsWith('/') || next.startsWith('//') || next.includes('\\') || hasControl)
     return '/home';
   const url = new URL(next, 'https://club.invalid');
-  if (url.origin !== 'https://club.invalid' || /^\/join\/?$/.test(url.pathname)) return '/home';
+  // Again once resolved: `/.//` becomes `//`, which is another site.
+  if (url.origin !== 'https://club.invalid' || url.pathname.startsWith('//')) return '/home';
+  if (/^\/join\/?$/.test(url.pathname)) return '/home';
   return `${url.pathname}${url.search}${url.hash}`;
 }
 
