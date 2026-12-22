@@ -19,8 +19,12 @@ site is: a change here never makes an installed app reload.
   Cycling's also has the styles of handcycles (`handcycles.ts`): what they are
   good for, and how many models today's wiki lists of each.
 - The pictures are Able Bodied's own or already on its website.
-- `camps.ts` and `grants.ts` are written by hand from each organizer's own
-  page, with the day it was checked.
+- Every organization that gives grants has a page (`?grant=`), with each of its
+  grants on it: when to apply, how much, who can, what to prepare. The grant
+  guide (`?grants=`) lists them all by date. They are in `data/grants.json`, which
+  `grants.ts` reads; `campaign` marks a place to raise money, not a grant.
+- Grants and `camps.ts` come from each organizer's own page, with the day it was
+  checked.
 - The map is drawn by MapLibre from OpenFreeMap: the club's own tiles cover
   the United States only, and answer only the club's addresses.
 - It is kept out of search engines (`index.html`, `public/robots.txt`) until

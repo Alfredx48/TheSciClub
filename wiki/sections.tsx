@@ -1,9 +1,10 @@
-import { ArrowRight, CalendarDays } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import clubIcon from '../public/brand/sci-club-app-icon.svg?url';
 import { CAMP_GUIDE, CAMPS, CAMPS_BEFORE, CAMPS_CHECKED } from './camps';
-import { dayOf, dayWords, monthOf, nextWindow, rangeWords } from './dates';
-import { GRANT_GUIDE, GRANTS, GRANTS_ALL_YEAR, GRANTS_CHECKED, type Grant } from './grants';
-import { HEADING, LINK } from './shell';
+import { dayOf, dayWords, monthOf, rangeWords } from './dates';
+import { Get1Help2, GrantCards } from './grant-cards';
+import { comingUp, GIVERS, GRANT_COUNT } from './grants';
+import { HEADING, LINK, PageLink } from './shell';
 import type { SportId } from './sports';
 
 /** The camps still to come, for one sport or for all. */
@@ -73,87 +74,24 @@ export function Camps({ day, sport }: { day: string; sport: SportId | null }) {
   );
 }
 
-/** Open ones first, then by when they open, then those with no day. */
-function inOrder(day: string) {
-  return GRANTS.map((grant) => ({ grant, next: nextWindow(grant.windows, day) })).toSorted((a, b) =>
-    (a.next?.opens ?? '9').localeCompare(b.next?.opens ?? '9'),
-  );
-}
-
-function GrantCard({ grant, next }: { grant: Grant; next: ReturnType<typeof nextWindow> }) {
-  const { name, amount, about, link, otherwise } = grant;
-  return (
-    <li className="flex flex-col rounded-2xl border border-line bg-paper p-4 sm:p-5">
-      <h3 className="font-bold text-[1.1875rem] leading-snug">
-        <a href={link} className={LINK}>
-          {name}
-        </a>
-      </h3>
-      <p className="mt-1.5 text-ink2">{about}</p>
-      <p className="mt-1.5">{amount}</p>
-      <p className="mt-auto flex items-start gap-2 pt-3 font-bold">
-        <CalendarDays aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
-        {next
-          ? next.open
-            ? `Open now, until ${dayWords(next.closes)}`
-            : `Opens ${dayWords(next.opens)}`
-          : otherwise}
-      </p>
-    </li>
-  );
-}
-
+/** The next grants, and the way to all of them. */
 export function Grants({ day }: { day: string }) {
   return (
     <section id="grants" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Grant guide</h2>
       <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
-        These groups help pay for handcycles, sit-skis and other equipment, and for lessons and
-        camps.
+        {GIVERS.length} organizations help pay for handcycles, monoskis and other equipment, and for
+        lessons, camps and therapy. These come up next.
       </p>
-      <div className="mt-5 rounded-2xl border-2 border-gold bg-paper p-5 sm:p-6 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
-        <div>
-          <h3 className="font-bold font-display text-[1.375rem] leading-snug">
-            Get 1:1 help applying for grants
-          </h3>
-          <p className="mt-1.5 max-w-[44rem] text-[1.0625rem]">
-            Get1Help2 is Able Bodied’s program for people who want their own handcycle. We help you
-            choose one that fits you, guide you one on one through your grant applications, and can
-            host a tax-deductible fundraiser. There is an online meeting every month where people
-            share how it is going. All we ask in return is that you bring in at least two more
-            people.
-          </p>
-        </div>
-        <a
-          href="https://ablebodied.org/#Get1Help2"
-          className="mt-4 flex min-h-13 items-center justify-center gap-2 rounded-full bg-gold px-7 font-bold text-[1.0625rem] text-on-gold hover:bg-gold-hi lg:mt-0"
-        >
-          Get help with a grant
-          <ArrowRight aria-hidden="true" className="h-5 w-5" />
-        </a>
-      </div>
-      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {inOrder(day).map(({ grant, next }) => (
-          <GrantCard key={grant.name} grant={grant} next={next} />
-        ))}
-      </ul>
-      <h3 className="mt-7 font-bold text-[1.1875rem]">Open all year</h3>
-      <ul className="mt-2 grid gap-x-8 md:grid-cols-2">
-        {GRANTS_ALL_YEAR.map(({ name, about, link }) => (
-          <li key={name} className="border-line border-b py-3">
-            <a href={link} className={LINK}>
-              {name}
-            </a>
-            <span className="block text-ink2">{about}</span>
-          </li>
-        ))}
-      </ul>
-      <p className="mt-4 text-ink2">
-        Dates checked on each funder’s website, {dayWords(GRANTS_CHECKED)}.{' '}
-        <a href={GRANT_GUIDE} className={LINK}>
-          See the full grant guide
-        </a>
-      </p>
+      <Get1Help2 />
+      <GrantCards grants={comingUp(day, 6)} />
+      <PageLink
+        page="grants="
+        className="mt-5 inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-navy px-7 font-bold text-[1.0625rem] text-white"
+      >
+        See all {GRANT_COUNT} grants
+        <ArrowRight aria-hidden="true" className="h-5 w-5" />
+      </PageLink>
     </section>
   );
 }

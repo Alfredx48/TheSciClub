@@ -1,47 +1,53 @@
 import { createContext, type MouseEvent, type ReactNode, use } from 'react';
-import { hrefOf } from './address';
-import type { SportId } from './sports';
+import { hrefOf, type Page } from './address';
 
 export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
 export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
 export const LINK = 'font-bold text-emphasis underline underline-offset-4 hover:decoration-2';
 /** Until equipment has a page here, today's wiki has it. */
 export const HANDCYCLES = 'https://wiki.ablebodied.org/shelves/handcycle-manufacturers';
-const SUGGEST = 'https://ablebodied.org/update/';
+export const SUGGEST = 'https://ablebodied.org/update/';
 
-/** Opens a sport's page, or the front page for null, at one of its parts. */
-export type Open = (sport: SportId | null, part?: string) => void;
+/** Opens a page, at one of its parts. */
+export type Open = (page: Page, part?: string) => void;
 export const OpenContext = createContext<Open>(() => undefined);
 
 interface PageLinkProps {
-  sport: SportId | null;
+  page: Page;
   /** An id on that page, with its #. */
   part?: string;
+  /** The choice of several that is shown now. */
+  current?: boolean;
   className?: string;
   children: ReactNode;
 }
 
 /** A link to another page of the wiki, which opens without loading everything again. */
-export function PageLink({ sport, part, className, children }: PageLinkProps) {
+export function PageLink({ page, part, current, className, children }: PageLinkProps) {
   const open = use(OpenContext);
   const onClick = (event: MouseEvent) => {
     // Opened in a new tab, it is an ordinary link.
     if (event.metaKey || event.ctrlKey || event.shiftKey) return;
     event.preventDefault();
-    open(sport, part);
+    open(page, part);
   };
   return (
-    <a href={hrefOf(sport, part)} onClick={onClick} className={className}>
+    <a
+      href={hrefOf(page, part)}
+      onClick={onClick}
+      aria-current={current ? 'true' : undefined}
+      className={className}
+    >
       {children}
     </a>
   );
 }
 
-const NAV = [
+const NAV: readonly { page?: Page; part?: string; label: string }[] = [
   { part: '#map', label: 'Map' },
   { part: '#sports', label: 'Sports' },
   { part: '#camps', label: 'Camps' },
-  { part: '#grants', label: 'Grants' },
+  { page: 'grants=', label: 'Grants' },
   { part: '#join', label: 'Join' },
 ];
 
@@ -50,16 +56,16 @@ function Header() {
     <header className="border-line border-b bg-paper">
       <div className={`${WIDTH} flex flex-wrap items-center justify-between gap-x-8`}>
         <PageLink
-          sport={null}
+          page=""
           className="flex min-h-14 items-center font-bold font-display text-[1.375rem] text-emphasis"
         >
           Able Bodied Wiki
         </PageLink>
         <nav aria-label="Main" className="-mx-2.5 flex flex-wrap">
-          {NAV.map(({ part, label }) => (
+          {NAV.map(({ page = '', part = '', label }) => (
             <PageLink
               key={label}
-              sport={null}
+              page={page}
               part={part}
               className="flex min-h-12 items-center px-2.5 font-bold text-ink underline-offset-4 hover:underline"
             >

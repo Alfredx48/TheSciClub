@@ -1,0 +1,1370 @@
+[
+  {
+    "id": "180-medical",
+    "name": "180 Medical",
+    "about": "A supplier of catheters and ostomy supplies that gives college scholarships.",
+    "website": "https://www.180medical.com/scholarships/",
+    "email": "scholarships@180medical.com",
+    "grants": [
+      {
+        "name": "College Scholarship",
+        "amount": "$1,000",
+        "short": "For full-time college students with a spinal cord injury, spina bifida or a few other conditions.",
+        "pays": ["school"],
+        "who": [
+          "Spinal cord injury, spina bifida, transverse myelitis, neurogenic bladder, bladder exstrophy or an ostomy",
+          "Accepted full time to a two-year, four-year or graduate school for the fall",
+          "Legal residents of the United States",
+          "Not for medical school"
+        ],
+        "link": "https://www.180medical.com/scholarships/",
+        "windows": [
+          {
+            "opens": "2027-01-01",
+            "closes": "2027-06-01"
+          }
+        ],
+        "when": "January 1 to June 1 each year",
+        "covers": ["Seven scholarships a year"],
+        "decision": "In August"
+      },
+      {
+        "name": "Ron Howell Caregiver Scholarship",
+        "amount": "$1,000",
+        "short": "For full-time college students who are the unpaid caregiver of a family member or loved one.",
+        "pays": ["school"],
+        "who": [
+          "The main, unpaid caregiver of somebody with a chronic condition who needs care at home",
+          "Full-time students, but not in medical school or nursing"
+        ],
+        "link": "https://www.180medical.com/caregiver-scholarship/",
+        "windows": [
+          {
+            "opens": "2027-01-01",
+            "closes": "2027-06-01"
+          }
+        ],
+        "when": "January 1 to June 1 each year",
+        "covers": ["One scholarship a year"],
+        "decision": "In August"
+      }
+    ]
+  },
+  {
+    "id": "adaptx",
+    "name": "AdaptX",
+    "about": "Pays for sports equipment and programs for adaptive athletes, from beginners under 18 to competitors.",
+    "website": "https://www.adaptx.org/grants",
+    "grants": [
+      {
+        "name": "Adaptive Equipment Grant",
+        "amount": "Not listed",
+        "short": "For competitive athletes of all ages who need better equipment.",
+        "pays": ["sport"],
+        "who": [
+          "Competitive adaptive athletes of all ages",
+          "No medical proof needed: you list your diagnosis"
+        ],
+        "link": "https://www.adaptx.org/grants",
+        "around": "2027-10",
+        "when": "Once a year in fall. In 2026 it was October 5 to November 8",
+        "covers": [
+          "Handcycles, racing wheelchairs, sports chairs, monoskis, sleds and running blades"
+        ],
+        "prepare": [
+          "A personal statement",
+          "A letter of recommendation",
+          "A picture of you training or competing",
+          "A quote for the equipment",
+          "A statement of your finances, or last year’s tax return"
+        ],
+        "spend": "By the end of the next year",
+        "decision": "In late December"
+      },
+      {
+        "name": "Access Grant",
+        "amount": "Not listed",
+        "short": "For athletes under 18 who want to get into adaptive sports.",
+        "pays": ["sport", "camp"],
+        "who": ["Adaptive athletes under 18"],
+        "link": "https://www.adaptx.org/grants",
+        "around": "2027-10",
+        "when": "Once a year in fall. In 2026 it was October 5 to November 8",
+        "covers": ["Basic equipment", "Programs, camps or clinics"],
+        "spend": "By the end of the next year",
+        "decision": "In late December"
+      },
+      {
+        "name": "Ambassador Grant",
+        "amount": "Not listed",
+        "short": "For athletes who want to compete, who then represent AdaptX for a year.",
+        "pays": ["camp"],
+        "who": ["Adaptive athletes who want to compete"],
+        "link": "https://www.adaptx.org/grants",
+        "around": "2027-10",
+        "when": "Once a year in fall. In 2026 it was October 5 to November 8",
+        "covers": ["Competition fees", "Training support", "AdaptX clothing"],
+        "decision": "In late December"
+      },
+      {
+        "name": "Hoyt Running Chair",
+        "amount": "A racing chair",
+        "short": "A running chair for two-person teams who already race together.",
+        "pays": ["sport"],
+        "who": ["Two-person teams with a record of taking part in races"],
+        "link": "https://www.adaptx.org/grants",
+        "allYear": true
+      },
+      {
+        "name": "Running blades",
+        "amount": "A blade and its fitting",
+        "short": "For leg amputees near one of their 5K events.",
+        "pays": ["sport"],
+        "who": ["Leg amputees who live near one of their Unified 5K locations"],
+        "link": "https://www.adaptx.org/grants",
+        "allYear": true
+      }
+    ]
+  },
+  {
+    "id": "athletes-helping-athletes",
+    "name": "Athletes Helping Athletes",
+    "about": "A Road Runner Sports program that gives handcycles to kids.",
+    "website": "https://www.roadrunnersports.com/content/athletes-helping-athletes",
+    "unchecked": "We could not open their website. This comes from an older grant guide, so check with them first.",
+    "grants": [
+      {
+        "name": "Adaptive bikes for kids",
+        "amount": "A bike, not money",
+        "short": "For kids who can ride on their own and have already tried the bike they ask for.",
+        "pays": ["sport"],
+        "who": ["18 or younger", "A permanent physical disability", "Able to ride on their own"],
+        "link": "https://www.roadrunnersports.com/content/apply-for-grant",
+        "when": "No deadline listed",
+        "allYear": true,
+        "covers": ["Adaptive bikes, mostly handcycles"],
+        "not": ["Bikes you have already bought"]
+      }
+    ]
+  },
+  {
+    "id": "be-perfect",
+    "name": "Be Perfect Foundation",
+    "about": "Helps people with paralysis and neurological disorders pay for medical needs.",
+    "website": "https://beperfectfoundation.org/",
+    "place": "California",
+    "grants": [
+      {
+        "name": "Scholarships",
+        "amount": "Not listed",
+        "short": "For people with paralysis or a neurological disorder. They get more requests than they can pay for.",
+        "pays": ["chair", "home", "therapy"],
+        "who": ["Paralysis or a neurological disorder"],
+        "link": "https://beperfectfoundation.org/resources/",
+        "when": "No deadline listed",
+        "allYear": true,
+        "covers": [
+          "Medical supplies and wheelchairs",
+          "Small changes to a home or car",
+          "Activity-based therapy"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "bishstrong",
+    "name": "Bishstrong Foundation",
+    "about": "Gives equipment grants to people with paralysis, New England first.",
+    "website": "https://www.bishstrongfoundation.org/",
+    "email": "info@bishstrongfoundation.org",
+    "place": "New England",
+    "grants": [
+      {
+        "name": "Adaptive equipment grant",
+        "amount": "Up to $5,000",
+        "short": "For people with paralysis. People in New England come first.",
+        "pays": ["sport", "chair"],
+        "who": [
+          "Paralysis from a spinal cord injury or another cause",
+          "People in New England come first"
+        ],
+        "link": "https://www.bishstrongfoundation.org/grants/",
+        "around": "2027-02",
+        "when": "Opens in February 2027, closes March 31, 2027",
+        "covers": ["Adaptive equipment"],
+        "prepare": [
+          "Estimates from two sellers",
+          "What insurance said, if you asked",
+          "Household income, and any settlement or fundraisers"
+        ],
+        "paid": "To the seller",
+        "decision": "In April"
+      }
+    ]
+  },
+  {
+    "id": "bridge-to-mobility",
+    "name": "Bridge to Mobility",
+    "about": "Helps wheelchair users get an accessible vehicle.",
+    "website": "https://bridgetomobility.org/",
+    "grants": [
+      {
+        "name": "Vehicle grant",
+        "amount": "Up to $5,000",
+        "short": "Closes the last gap in paying for a wheelchair accessible vehicle.",
+        "pays": ["home"],
+        "who": ["Wheelchair users buying an accessible vehicle"],
+        "link": "https://bridgetomobility.org/",
+        "allYear": true,
+        "covers": ["Part of the price of a wheelchair accessible vehicle"],
+        "prepare": [
+          "See a dealer of the National Mobility Equipment Dealers Association first. The dealer applies for you"
+        ],
+        "decision": "Every quarter"
+      }
+    ]
+  },
+  {
+    "id": "bryon-riesch",
+    "name": "Bryon Riesch Paralysis Foundation",
+    "about": "Helps people with spinal cord injury and disorders, Wisconsin first.",
+    "website": "https://brpf.org/",
+    "place": "Wisconsin",
+    "grants": [
+      {
+        "name": "Charitable grant",
+        "amount": "Not listed",
+        "short": "For one item you name. Wisconsin comes first.",
+        "pays": ["chair", "home"],
+        "who": [
+          "A spinal cord injury or spinal cord disorder",
+          "Financial need",
+          "Residents of the United States, Wisconsin first"
+        ],
+        "link": "https://brpf.org/charitable-grant-application/",
+        "allYear": true,
+        "covers": [
+          "Wheelchair upgrades and repairs",
+          "Hand controls and lifts",
+          "Ramps and small changes at home",
+          "Other adaptive equipment"
+        ],
+        "not": ["Vehicles", "Part of the cost, unless you already have the rest"],
+        "prepare": [
+          "Estimates from sellers. For a wheelchair, one near you, not from the internet"
+        ],
+        "paid": "To the seller",
+        "decision": "In January, March, June and September. They write only to those who get one"
+      },
+      {
+        "name": "Scholarships",
+        "amount": "Not listed",
+        "short": "For higher education, for people with paralysis and for the children of somebody with paralysis.",
+        "pays": ["school"],
+        "who": ["People with paralysis, and children of somebody with paralysis"],
+        "link": "https://brpf.org/scholarships/",
+        "when": "No dates on their page",
+        "covers": ["Higher education"]
+      }
+    ]
+  },
+  {
+    "id": "challenged-athletes",
+    "name": "Challenged Athletes Foundation",
+    "about": "One of the largest givers of adaptive sports grants. Many of its grants are open all year.",
+    "website": "https://www.challengedathletes.org/grants/",
+    "tips": [
+      "A grant for a Top End Force 3 can cover the whole handcycle, so you may need no other grant with it."
+    ],
+    "grants": [
+      {
+        "name": "Annual equipment grant",
+        "amount": "Equipment, or up to $3,500",
+        "short": "For sports equipment from their partner makers, or up to $3,500 for equipment from others.",
+        "pays": ["sport"],
+        "who": [
+          "A permanent physical disability",
+          "People in the United States",
+          "Not for hearing, intellectual or developmental disabilities alone"
+        ],
+        "link": "https://www.challengedathletes.org/grants/adaptive-sports-equipment-grants/",
+        "around": "2027-09",
+        "when": "Once a year. Opens again in fall 2027",
+        "covers": [
+          "More than 90 pieces of equipment from makers such as Top End, RGK, Per4Max and GRIT",
+          "Up to $3,500 for equipment from other makers"
+        ],
+        "not": ["Everyday wheelchairs and other equipment not for sport"],
+        "prepare": [
+          "Medical proof of your disability",
+          "A year of financial documents",
+          "Two letters of recommendation",
+          "A quote, for equipment from other makers"
+        ],
+        "spend": "Within 12 months",
+        "again": "Every 5 years, or every 3 if you are under 18",
+        "decision": "In late March"
+      },
+      {
+        "name": "Sport expense grant",
+        "amount": "Up to $1,500",
+        "short": "For travel, entry fees, coaching and small parts. Open worldwide.",
+        "pays": ["camp"],
+        "who": [
+          "A permanent physical disability, anywhere in the world",
+          "People who are not asking for the equipment grant in the same year"
+        ],
+        "link": "https://www.challengedathletes.org/grants/participation-grants/",
+        "around": "2027-09",
+        "when": "Once a year. Opens again in fall 2027",
+        "covers": [
+          "Travel to competitions and entry fees",
+          "Coaching and training",
+          "Tires and parts for equipment you have"
+        ],
+        "not": ["Medical care and rehab", "Travel for coaches or family"],
+        "prepare": [
+          "Medical proof of your disability",
+          "A year of financial documents",
+          "A letter of recommendation"
+        ],
+        "decision": "In late March"
+      },
+      {
+        "name": "Military and first responder grant",
+        "amount": "Depends on the request",
+        "short": "For service members, veterans and first responders with a permanent physical injury.",
+        "pays": ["sport", "camp"],
+        "who": [
+          "Active duty, honorably discharged veterans, police, firefighters and paramedics",
+          "A permanent physical injury, such as an amputation or paralysis"
+        ],
+        "link": "https://www.challengedathletes.org/grants/us-military-and-first-responder-grants/",
+        "allYear": true,
+        "covers": ["Sports equipment", "Training and competitions"],
+        "not": ["Medical care and rehab", "Everyday equipment"],
+        "prepare": [
+          "Proof of service",
+          "Medical proof of your disability",
+          "A letter of recommendation",
+          "Two photos of you"
+        ],
+        "decision": "Usually within 90 days"
+      },
+      {
+        "name": "Idaho grant",
+        "amount": "Depends on the request",
+        "short": "For people who live in Idaho.",
+        "pays": ["sport", "camp"],
+        "who": ["Residents of Idaho with a permanent physical disability"],
+        "link": "https://www.challengedathletes.org/grants/caf-idaho-grants/",
+        "allYear": true,
+        "covers": ["Sports equipment", "Training and competitions"],
+        "prepare": [
+          "Proof that you live in Idaho",
+          "Medical proof of your disability",
+          "Financial documents",
+          "A letter of recommendation"
+        ],
+        "again": "Once a year",
+        "decision": "In the first week of the month after you apply"
+      },
+      {
+        "name": "Össur sports prosthesis",
+        "amount": "A foot or knee for sport",
+        "short": "For running blades and sport knees made by Össur.",
+        "pays": ["sport"],
+        "who": ["A leg amputation or limb difference", "People in the United States"],
+        "link": "https://www.challengedathletes.org/grants/lower-limb-sports-prostheses-grants/",
+        "allYear": true,
+        "covers": ["Össur’s athletic feet and knees"],
+        "not": ["Sockets", "Arm prostheses"],
+        "prepare": [
+          "Medical proof and financial documents",
+          "A recommendation from your prosthetist"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "chive-charities",
+    "name": "Chive Charities",
+    "about": "Pays for items that insurance does not cover, for veterans, first responders and people with rare conditions.",
+    "website": "https://chivecharities.org/",
+    "email": "support@chivecharities.org",
+    "grants": [
+      {
+        "name": "Grant",
+        "amount": "Depends on the item",
+        "short": "For veterans, military families, first responders and people with a rare medical condition.",
+        "pays": ["chair", "sport", "home", "therapy"],
+        "who": [
+          "Veterans and military families",
+          "First responders and their families",
+          "People with a rare medical condition"
+        ],
+        "link": "https://chivecharities.org/recipient",
+        "when": "No deadline listed",
+        "allYear": true,
+        "covers": [
+          "Adaptive bikes and tricycles",
+          "All-terrain wheelchairs, scooters and prosthetics",
+          "Hand controls and stair lifts",
+          "Therapy and sports equipment"
+        ],
+        "not": ["Past-due bills, rent and mortgages"]
+      }
+    ]
+  },
+  {
+    "id": "falling-forward",
+    "name": "Falling Forward Foundation",
+    "about": "Pays for more rehab when insurance stops paying.",
+    "website": "https://fallingforward.org/",
+    "email": "fallingforwardfoundation@gmail.com",
+    "phone": "(785) 550-8129",
+    "grants": [
+      {
+        "name": "Rehab funding",
+        "amount": "Depends on the case",
+        "short": "For people in rehab now who are about to run out of insured therapy.",
+        "pays": ["therapy"],
+        "who": [
+          "A stroke, brain injury or spinal cord injury",
+          "In rehab now, and close to the limit of your insurance"
+        ],
+        "link": "https://fallingforward.org/who-we-help/",
+        "allYear": true,
+        "covers": [
+          "Therapy at a partner center, such as Craig Hospital, Shirley Ryan AbilityLab, Spaulding or TIRR Memorial Hermann"
+        ],
+        "prepare": [
+          "Ask your doctor or therapist to contact a partner center",
+          "Your household income"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "friends-of-man",
+    "name": "Friends of Man",
+    "about": "Pays for equipment for people with low income, in Colorado and the rest of the country.",
+    "website": "https://friendsofman.org/",
+    "place": "Colorado",
+    "grants": [
+      {
+        "name": "Assistance",
+        "amount": "Depends on the item",
+        "short": "A professional, such as a social worker or therapist, applies for you.",
+        "pays": ["chair", "home"],
+        "who": [
+          "Household income of 300% of the federal poverty line or less",
+          "Living independently in a stable home for at least 3 months"
+        ],
+        "link": "https://friendsofman.org/how-we-help/",
+        "allYear": true,
+        "covers": [
+          "Mobility equipment and prosthetics",
+          "Ramps, stair lifts and vehicle lifts",
+          "Medical equipment"
+        ],
+        "prepare": [
+          "Ask a caseworker, therapist, doctor, teacher or clergy member to apply. It can’t be a relative"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "getting-back-up",
+    "name": "Getting Back Up",
+    "about": "Helps people with spinal cord injury pay for exercise-based recovery and equipment.",
+    "website": "https://www.gettingbackup.org/",
+    "email": "info@gettingbackup.org",
+    "grants": [
+      {
+        "name": "Assistance",
+        "amount": "Not listed",
+        "short": "For exercise-based recovery programs and adaptive products.",
+        "pays": ["therapy", "chair"],
+        "who": ["People with a spinal cord injury"],
+        "link": "https://www.gettingbackup.org/apply/",
+        "when": "No deadline listed",
+        "allYear": true,
+        "covers": ["Exercise-based recovery programs", "Adaptive products"],
+        "prepare": ["Download their application, fill it in and email it to them"]
+      }
+    ]
+  },
+  {
+    "id": "gohawkeye",
+    "name": "GoHawkeye Foundation",
+    "about": "A small foundation run by volunteers that likes to pay the last part of what you have raised.",
+    "website": "https://gohawkeye.org/",
+    "email": "hawkeye@gohawkeye.com",
+    "grants": [
+      {
+        "name": "Sports equipment grant",
+        "amount": "Rarely over $5,000",
+        "short": "For adaptive sports equipment, in the United States.",
+        "pays": ["sport"],
+        "who": [
+          "Adaptive athletes and organizations in the United States",
+          "People who are also raising or saving money themselves"
+        ],
+        "link": "https://gohawkeye.org/grants/",
+        "deadlines": ["2027-04-30", "2027-10-31"],
+        "when": "Two deadlines a year: April 30 and October 31",
+        "covers": ["Adaptive sports equipment"],
+        "prepare": [
+          "A quote from the seller",
+          "A tax form or SSI letter, with your Social Security number blacked out",
+          "An essay, which they read closely"
+        ],
+        "paid": "To the seller",
+        "spend": "Right away"
+      },
+      {
+        "name": "Sports experience grant",
+        "amount": "Rarely over $5,000",
+        "short": "For a camp or another adaptive sports experience.",
+        "pays": ["camp"],
+        "who": ["Adaptive athletes and organizations in the United States"],
+        "link": "https://gohawkeye.org/grants/",
+        "deadlines": ["2027-04-30", "2027-10-31"],
+        "when": "Two deadlines a year: April 30 and October 31",
+        "covers": ["Camps, first of all, and other sports experiences"],
+        "prepare": ["A quote or detailed estimate"],
+        "spend": "Right away"
+      }
+    ]
+  },
+  {
+    "id": "harry-gregg",
+    "name": "Harry Gregg Foundation",
+    "about": "Helps people with disabilities who live in New Hampshire.",
+    "website": "https://harrygreggfoundation.org/",
+    "place": "New Hampshire",
+    "grants": [
+      {
+        "name": "General grant",
+        "amount": "Up to $1,200",
+        "short": "For people in New Hampshire with a disability and a limited income.",
+        "pays": ["chair", "home", "therapy", "school"],
+        "who": [
+          "Residents of New Hampshire with a physical, intellectual or emotional disability",
+          "Limited household income"
+        ],
+        "link": "https://harrygreggfoundation.org/grantinfo/",
+        "deadlines": ["2027-03-22"],
+        "when": "Three deadlines a year. The next is March 22, 2027",
+        "covers": [
+          "Equipment and supplies",
+          "Therapy not covered by insurance, up to $500",
+          "Computers, up to $500",
+          "Classes"
+        ],
+        "decision": "At meetings in April, August and December"
+      },
+      {
+        "name": "Recreation grant",
+        "amount": "Up to $1,200",
+        "short": "For camps, therapeutic riding and other recreation, first come first served.",
+        "pays": ["camp"],
+        "who": ["Residents of New Hampshire with a disability"],
+        "link": "https://harrygreggfoundation.org/recreation/",
+        "around": "2027-02",
+        "when": "Apply early: they decide from February, and the money goes fast",
+        "covers": ["Camps and recreation", "Therapeutic horse riding"]
+      }
+    ]
+  },
+  {
+    "id": "help-hope-live",
+    "name": "Help Hope Live",
+    "about": "Not a grant: a nonprofit that runs a tax-deductible fundraising campaign with you.",
+    "website": "https://helphopelive.org/",
+    "phone": "800-642-8399",
+    "unchecked": "We could not open their website. This comes from an older grant guide and the Christopher & Dana Reeve Foundation.",
+    "campaign": true,
+    "grants": [
+      {
+        "name": "Fundraising campaign",
+        "amount": "What you raise",
+        "short": "People you know give to your campaign, and the money pays your medical and equipment costs.",
+        "pays": ["sport", "chair", "home", "therapy"],
+        "who": ["People raising money for medical and disability costs"],
+        "link": "https://helphopelive.org/",
+        "allYear": true,
+        "spend": "Any time: it does not expire"
+      }
+    ]
+  },
+  {
+    "id": "high-fives",
+    "name": "High Fives Foundation",
+    "about": "Helps people hurt in outdoor sports get back to them.",
+    "website": "https://highfivesfoundation.org/",
+    "email": "applications@highfivesfoundation.org",
+    "phone": "(530) 587-4453",
+    "place": "Truckee, California",
+    "tips": ["Send it at least 24 hours before the last day."],
+    "grants": [
+      {
+        "name": "Empowerment Fund",
+        "amount": "Often $3,000 to $5,000, at most $25,000",
+        "short": "For people hurt in outdoor sports, falls or car accidents, and for veterans.",
+        "pays": ["sport", "therapy", "chair"],
+        "who": [
+          "A spinal cord injury, brain injury, amputation or other injury that limits how you move",
+          "Hurt in an outdoor sport, in a fall or car accident, or in military service",
+          "People living in North America, with health insurance",
+          "Not for conditions you were born with, medical accidents or violence"
+        ],
+        "link": "https://highfivesfoundation.org/grant-application/",
+        "windows": [
+          {
+            "opens": "2027-01-01",
+            "closes": "2027-01-30"
+          },
+          {
+            "opens": "2027-07-01",
+            "closes": "2027-07-31"
+          }
+        ],
+        "when": "Every January and July",
+        "covers": [
+          "Sports equipment for skiing, surfing, mountain biking, fishing and dirt sports",
+          "If you were hurt in an outdoor sport: also therapy, medical equipment, programs and living costs"
+        ],
+        "prepare": [
+          "How and when you were hurt",
+          "Your goal, and how they can help you reach it",
+          "A budget with every cost",
+          "For veterans, your DD214"
+        ],
+        "paid": "To the seller or service",
+        "spend": "Within 120 days",
+        "again": "A year after they say no. After three times, you can’t apply again",
+        "decision": "By March 1 and September 1"
+      }
+    ]
+  },
+  {
+    "id": "ian-burkhart",
+    "name": "Ian Burkhart Foundation",
+    "about": "Helps people with spinal cord injury live more independently.",
+    "website": "https://www.ianburkhartfoundation.org/",
+    "grants": [
+      {
+        "name": "Grant",
+        "amount": "$3,500 on average, at most $20,000",
+        "short": "For people with spinal cord injury in the United States.",
+        "pays": ["chair", "home", "sport", "tech"],
+        "who": ["A spinal cord injury", "Financial need", "People living in the United States"],
+        "link": "https://www.ianburkhartfoundation.org/request-help",
+        "around": "2027-03",
+        "when": "Twice a year, in spring and fall. 2027 dates not posted yet",
+        "covers": [
+          "Wheelchairs",
+          "Changes to a home or vehicle",
+          "Exercise and adaptive equipment",
+          "Voice control and other assistive technology"
+        ],
+        "not": ["Part of the cost, unless you already have the rest"],
+        "prepare": ["Estimates from sellers"],
+        "paid": "To the seller"
+      }
+    ]
+  },
+  {
+    "id": "im-able",
+    "name": "IM ABLE Foundation",
+    "about": "Gives adaptive sports equipment to people in the Mid-Atlantic states.",
+    "website": "https://imablefoundation.org/",
+    "email": "info@imablefoundation.org",
+    "grants": [
+      {
+        "name": "Adaptive equipment grant",
+        "amount": "Not listed",
+        "short": "For people in the Mid-Atlantic states. New applications are paused.",
+        "pays": ["sport"],
+        "who": [
+          "People with a disability in Pennsylvania, New Jersey, Maryland, Delaware, New York or Washington, DC"
+        ],
+        "link": "https://imablefoundation.org/grants/",
+        "when": "Paused. They will say on their page when it opens again",
+        "paused": true,
+        "covers": ["Adaptive sports equipment"]
+      }
+    ]
+  },
+  {
+    "id": "independence-fund",
+    "name": "The Independence Fund",
+    "about": "Helps wounded, injured and ill veterans get around and stay active.",
+    "website": "https://independencefund.org/",
+    "phone": "(888) 851-7996",
+    "grants": [
+      {
+        "name": "Mobility program",
+        "amount": "Equipment",
+        "short": "For wounded, injured and ill veterans.",
+        "pays": ["sport", "chair"],
+        "who": ["Wounded, injured and ill veterans of all eras"],
+        "link": "https://independencefund.org/",
+        "when": "No dates on their page",
+        "covers": ["All-terrain track chairs", "Adaptive sports equipment"],
+        "prepare": ["Call them: their old application page is gone"]
+      }
+    ]
+  },
+  {
+    "id": "joseph-groh",
+    "name": "Joseph Groh Foundation",
+    "about": "Helps people from the building trades who live with a disability.",
+    "website": "https://www.josephgrohfoundation.org/",
+    "grants": [
+      {
+        "name": "Assistance",
+        "amount": "Depends on the need",
+        "short": "For people connected to the building trades, such as plumbing, heating, electrical and roofing.",
+        "pays": ["chair", "home"],
+        "who": [
+          "People connected to the building trades, with a permanent, life-changing disability"
+        ],
+        "link": "https://www.josephgrohfoundation.org/assistance-application",
+        "when": "No deadline listed. They answer every request",
+        "allYear": true,
+        "covers": ["Medical equipment", "Ramps, wider doors and accessible bathrooms"],
+        "not": ["Cash"]
+      }
+    ]
+  },
+  {
+    "id": "kelly-brush",
+    "name": "Kelly Brush Foundation",
+    "about": "Helps people with spinal cord injury be active. It has helped more than 1,900 people buy sports equipment.",
+    "website": "https://kbf.org/",
+    "email": "grants@kellybrushfoundation.org",
+    "phone": "802-846-5298",
+    "place": "Burlington, Vermont",
+    "tips": [
+      "If you have not tried the equipment, they may give you $500 to try it first. You can then apply again in the next round."
+    ],
+    "grants": [
+      {
+        "name": "The Active Fund",
+        "amount": "About $3,500 on average",
+        "short": "For sports equipment such as handcycles, monoskis and sport chairs.",
+        "pays": ["sport"],
+        "who": [
+          "Paralysis from a spinal cord injury",
+          "Not for spina bifida, cerebral palsy, MS or other conditions",
+          "People living in the United States"
+        ],
+        "link": "https://kbf.org/theactivefund/",
+        "around": "2027-02",
+        "when": "Usually opens in February. 2027 dates not posted yet",
+        "covers": [
+          "Any sports equipment made for people with disabilities",
+          "Power equipment, if you explain well why you need it"
+        ],
+        "not": [
+          "Everyday wheelchairs and motor attachments",
+          "Indoor trainers and gym equipment",
+          "Extras such as better wheels or bike computers",
+          "Equipment you have already bought"
+        ],
+        "prepare": [
+          "A letter from your doctor",
+          "Two quotes made for you",
+          "Proof of your income",
+          "A recommendation from a coach, instructor or friend you will be active with"
+        ],
+        "paid": "To the seller",
+        "spend": "Within a year",
+        "again": "2 years after a grant. If they said no, any time"
+      },
+      {
+        "name": "Scholarships",
+        "amount": "Up to $500",
+        "short": "For trying a sport or testing equipment at a camp, clinic or program.",
+        "pays": ["camp"],
+        "who": [
+          "Paralysis from a spinal cord injury",
+          "Beginners in that sport",
+          "People living in the United States"
+        ],
+        "link": "https://kbf.org/scholarships/",
+        "allYear": true,
+        "covers": ["Camp, clinic and program fees", "Rentals", "Travel and a hotel"],
+        "not": ["Competitions", "Food", "Therapy", "Events already over"],
+        "prepare": ["A letter from your doctor", "A budget", "Two years of tax returns"],
+        "decision": "In about 2 weeks"
+      }
+    ]
+  },
+  {
+    "id": "new-perspective",
+    "name": "New Perspective Foundation",
+    "about": "Helps families visit somebody in the hospital with a new spinal cord injury.",
+    "website": "https://newperspective.org/",
+    "place": "Florida, Georgia and Ohio",
+    "grants": [
+      {
+        "name": "Travel for family and friends",
+        "amount": "Depends on the trip",
+        "short": "For family and friends of somebody in the hospital with a new spinal cord injury, in or from Florida, Georgia or Ohio.",
+        "pays": ["travel"],
+        "who": [
+          "The person is in the hospital now, 6 months or less after a spinal cord injury",
+          "The person or the visitors live in Florida, Georgia or Ohio, or the hospital is there",
+          "Visitors live at least 100 miles from the hospital"
+        ],
+        "link": "https://newperspective.org/assistance-requirements",
+        "allYear": true,
+        "covers": ["Flights, gas and a place to stay, for up to two people"],
+        "prepare": ["Medical records", "Proof of how you are related"]
+      }
+    ]
+  },
+  {
+    "id": "outdoor-ability",
+    "name": "Outdoor Ability Foundation",
+    "about": "Helps kids with disabilities hunt, fish and get outdoors.",
+    "website": "https://www.outdoorabilityfoundation.com/",
+    "grants": [
+      {
+        "name": "Equipment grant for kids",
+        "amount": "Not listed",
+        "short": "For kids from 8 to 19 who love the outdoors.",
+        "pays": ["sport"],
+        "who": ["Kids from 8 to 19 with a disability"],
+        "link": "https://www.outdoorabilityfoundation.com/",
+        "when": "No dates on their page",
+        "covers": ["Adaptive equipment, such as an all-terrain chair"]
+      }
+    ]
+  },
+  {
+    "id": "perseverance-project",
+    "name": "The Perseverance Project",
+    "about": "Pays for goods and services that insurance does not cover.",
+    "website": "https://theperseveranceproject.squarespace.com/our-program",
+    "grants": [
+      {
+        "name": "Grant program",
+        "amount": "Not listed",
+        "short": "For people with a spinal cord injury, amputation or neurological disorder.",
+        "pays": ["therapy", "home", "chair"],
+        "who": [
+          "A spinal cord injury, amputation, or neurological or movement disorder",
+          "Family members and caregivers too",
+          "People living in the United States"
+        ],
+        "link": "https://theperseveranceproject.squarespace.com/our-program",
+        "around": "2027-09",
+        "when": "Once a year. In 2026 it was September 1 to October 14",
+        "covers": [
+          "Activity-based therapy",
+          "Changes to a home or vehicle",
+          "Exercise and home equipment"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "project-34",
+    "name": "Project 34",
+    "about": "Helps people with spinal cord injury pay for equipment and rehab. Started by two baseball teammates after one was injured.",
+    "website": "https://projectthirtyfour.com/",
+    "grants": [
+      {
+        "name": "Grant",
+        "amount": "Not listed",
+        "short": "For people with spinal cord injury.",
+        "pays": ["chair", "therapy"],
+        "who": ["People with a spinal cord injury"],
+        "link": "https://projectthirtyfour.com/grant-application/",
+        "allYear": true,
+        "covers": [
+          "Medical equipment, such as standing frames and folding wheelchairs",
+          "Rehab and physical therapy"
+        ],
+        "prepare": [
+          "Set aside about 20 minutes, because you can’t save the form and finish it later"
+        ],
+        "decision": "Every quarter"
+      }
+    ]
+  },
+  {
+    "id": "score",
+    "name": "SCORE",
+    "about": "Gives modest grants to people paralyzed while playing sports.",
+    "website": "https://scorefund.org/",
+    "email": "questions@scorefund.org",
+    "grants": [
+      {
+        "name": "Grant",
+        "amount": "$1,000 to $2,500",
+        "short": "For people paralyzed while playing a sport. Not for motor sports.",
+        "pays": ["sport", "home", "chair", "therapy"],
+        "who": [
+          "A spinal cord injury from a sport or other recreation, but not a motor sport",
+          "Financial need",
+          "People in the United States and Canada"
+        ],
+        "link": "https://scorefund.org/applying-for-a-grant/",
+        "when": "No deadline listed",
+        "allYear": true,
+        "covers": [
+          "Sport chairs and handcycles",
+          "Ramps and bathrooms",
+          "Fitness equipment and physical therapy",
+          "Hand controls"
+        ],
+        "not": ["Injuries from motocross, ATVs, motorcycles, car accidents or violence"],
+        "prepare": ["Three people who know you, two of them not family"],
+        "paid": "To the seller"
+      }
+    ]
+  },
+  {
+    "id": "scout-bassett",
+    "name": "Scout Bassett Fund",
+    "about": "Helps women with disabilities who want to compete at the Paralympic level, with the Women’s Sports Foundation.",
+    "website": "https://www.womenssportsfoundation.org/wsf_programs/scout-bassett-grant/",
+    "grants": [
+      {
+        "name": "Scout Bassett Grant",
+        "amount": "$8,000",
+        "short": "For women athletes with a disability who aim for the Paralympics.",
+        "pays": ["camp"],
+        "who": [
+          "Women with a disability in a Paralympic sport, 14 or older",
+          "U.S. citizens and legal residents"
+        ],
+        "link": "https://www.womenssportsfoundation.org/wsf_programs/scout-bassett-grant/",
+        "when": "Closed. Next dates not posted yet"
+      }
+    ]
+  },
+  {
+    "id": "americas-fund",
+    "name": "Semper Fi & America’s Fund",
+    "about": "Helps combat-wounded, critically ill and injured members of all branches of the U.S. military, and their families.",
+    "website": "https://thefund.org/",
+    "grants": [
+      {
+        "name": "Service member and family support",
+        "amount": "Depends on the case",
+        "short": "For U.S. service members, veterans and their families.",
+        "pays": ["chair", "sport", "home"],
+        "who": ["Service members and veterans of all branches, and their families"],
+        "link": "https://thefund.org/financial-family-assistance/",
+        "allYear": true,
+        "covers": [
+          "Specialized and adaptive equipment",
+          "Help with housing and transportation",
+          "Costs during a hospital stay"
+        ],
+        "prepare": ["Fill in their form, and a case manager contacts you"]
+      }
+    ]
+  },
+  {
+    "id": "stacy-fuson",
+    "name": "Stacy Fuson Foundation",
+    "about": "Run by volunteers. Helps people with disabilities stay active.",
+    "website": "https://stacyfusonfoundation.org/",
+    "place": "Arizona and California",
+    "grants": [
+      {
+        "name": "Financial assistance",
+        "amount": "$2,500 to $7,500",
+        "short": "For people with disabilities. Arizona and California come first.",
+        "pays": ["sport", "chair", "therapy"],
+        "who": ["People with disabilities, Arizona and California first"],
+        "link": "https://stacyfusonfoundation.org/",
+        "allYear": true,
+        "covers": ["Sports and medical equipment", "Physical therapy", "Living costs"],
+        "spend": "Right away",
+        "decision": "In 30 to 90 days"
+      }
+    ]
+  },
+  {
+    "id": "push-push-pray",
+    "name": "Sterling Thomas Push Push Pray Foundation",
+    "about": "Gives small grants to people with spinal cord injury.",
+    "website": "https://www.pushpushpray.org/",
+    "email": "info@pushpushpray.org",
+    "phone": "918-250-3709",
+    "place": "Tulsa, Oklahoma",
+    "grants": [
+      {
+        "name": "Grant",
+        "amount": "Up to $2,000",
+        "short": "For people paralyzed by an accident or other trauma.",
+        "pays": ["therapy", "tech", "chair"],
+        "who": [
+          "Paraplegia or quadriplegia from a traumatic spinal cord injury",
+          "U.S. citizens living in the United States",
+          "Financial need"
+        ],
+        "link": "https://www.pushpushpray.org/grant-eligibility-and-guidelines",
+        "when": "No deadline listed",
+        "allYear": true,
+        "covers": ["Recovery and exercise programs", "Therapy equipment", "Assistive technology"],
+        "not": ["Changes at home, showers and vehicles"],
+        "prepare": [
+          "A letter from a doctor, therapist or clinic",
+          "Proof of citizenship",
+          "Quotes from sellers"
+        ],
+        "paid": "To the seller",
+        "spend": "By the end of the year you get it",
+        "again": "Not in the year after a grant"
+      }
+    ]
+  },
+  {
+    "id": "surfgimp",
+    "name": "Surfgimp Foundation",
+    "about": "Has given more than $600,000 since 2018 so that people with disabilities can live an active life.",
+    "website": "https://surfgimpfoundation.org/",
+    "grants": [
+      {
+        "name": "Grant",
+        "amount": "Not listed",
+        "short": "For lessons, camps, competitions and equipment, for kids and adults.",
+        "pays": ["sport", "camp"],
+        "who": ["Children, teens and adults with a disability"],
+        "link": "https://surfgimpfoundation.org/grants",
+        "when": "No deadline listed",
+        "allYear": true,
+        "covers": [
+          "Lessons and camps",
+          "Travel and entry fees for competitions",
+          "Handcycles, sport chairs, beach and all-terrain wheelchairs",
+          "Kayaks, wetsuits and other gear"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "swim-with-mike",
+    "name": "Swim With Mike",
+    "about": "College scholarships for athletes who became disabled.",
+    "website": "https://www.swimwithmike.org/",
+    "grants": [
+      {
+        "name": "Scholarship",
+        "amount": "Not listed",
+        "short": "For college students who played organized sports before their injury or illness.",
+        "pays": ["school"],
+        "who": [
+          "Played high school, college or club sports before the illness or injury",
+          "A physical disability since then",
+          "Admitted to a four-year or graduate school, with a 2.5 GPA",
+          "Financial need"
+        ],
+        "link": "https://www.swimwithmike.org/apply",
+        "when": "Next deadline not posted yet. The last was October 16, 2026, for spring 2027",
+        "prepare": [
+          "A personal statement",
+          "One to three letters of recommendation",
+          "Medical proof of your disability",
+          "A transcript, a resume and a photo"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "team-catapult",
+    "name": "Team Catapult",
+    "about": "Helps athletes with physical disabilities train and compete.",
+    "website": "https://teamcatapult.org/",
+    "email": "hello@teamcatapult.org",
+    "place": "Texas",
+    "tips": ["They ask you to represent Team Catapult at competitions and events."],
+    "grants": [
+      {
+        "name": "Athlete grant",
+        "amount": "Depends on the request",
+        "short": "For the costs of competing, from travel to equipment. In 2026, 72 of 193 people who applied got one.",
+        "pays": ["sport", "camp"],
+        "who": ["Athletes with a physical disability"],
+        "link": "https://teamcatapult.org/grants",
+        "around": "2027-03",
+        "when": "Once a year. Opens in spring 2027",
+        "covers": ["Competition fees, travel and a place to stay", "Coaching", "Adaptive equipment"]
+      }
+    ]
+  },
+  {
+    "id": "possabilities",
+    "name": "Team PossAbilities",
+    "about": "A free program of Loma Linda University Health for people with disabilities. Its members can get grants.",
+    "website": "https://teampossabilities.org/",
+    "email": "possabilities@llu.edu",
+    "place": "Loma Linda, California",
+    "tips": [
+      "How involved you are in the program, and for how long, counts. In 2026 people who got a grant had to come to a dinner in December."
+    ],
+    "grants": [
+      {
+        "name": "Grants and scholarships",
+        "amount": "Depends on the need",
+        "short": "For members of PossAbilities. Joining is free.",
+        "pays": ["sport", "camp", "home", "school"],
+        "who": ["Members of PossAbilities"],
+        "link": "https://teampossabilities.org/",
+        "around": "2027-06",
+        "when": "June 1 to August 31 each year",
+        "covers": [
+          "Equipment",
+          "Changes for access, up to $15,000",
+          "School, up to $5,000",
+          "Travel to adaptive sports events"
+        ],
+        "not": ["Medical bills", "Money to live on"],
+        "paid": "To the seller, school or organization",
+        "again": "Every 2 years, or 3 after a grant for access",
+        "decision": "By September 30"
+      }
+    ]
+  },
+  {
+    "id": "thomas-e-smith",
+    "name": "Thomas E. Smith Foundation",
+    "about": "Helps people with paralysis pay for what their care leaves out.",
+    "website": "https://thomasesmithfoundation.org/",
+    "email": "info@thomasesmithfoundation.org",
+    "grants": [
+      {
+        "name": "Stronger Together Grant",
+        "amount": "Not listed",
+        "short": "For equipment, therapy, and changes to a home or vehicle.",
+        "pays": ["chair", "therapy", "home", "tech"],
+        "who": [
+          "Paralysis from a spinal cord injury, at any age",
+          "Financial need",
+          "People in the United States"
+        ],
+        "link": "https://thomasesmithfoundation.org/grant-application/",
+        "around": "2027-01",
+        "when": "Opens again in January 2027. Exact date not posted yet",
+        "covers": [
+          "Wheelchairs and equipment",
+          "Therapy sessions",
+          "Changes to a home or vehicle that you own",
+          "Assistive technology"
+        ],
+        "not": ["Used equipment", "Costs you have already paid"],
+        "prepare": ["At least one estimate or quote", "Proof of financial need"],
+        "paid": "To the seller or therapist",
+        "again": "12 months after a grant"
+      }
+    ]
+  },
+  {
+    "id": "triumph",
+    "name": "Triumph Foundation",
+    "about": "Helps people with spinal cord injury, Southern California first.",
+    "website": "https://triumph-foundation.org/",
+    "email": "info@triumph-foundation.org",
+    "place": "Southern California",
+    "grants": [
+      {
+        "name": "Keep Moving Forward Grant",
+        "amount": "Up to $2,000",
+        "short": "For people with spinal cord injury and little money to spare. Southern California comes first.",
+        "pays": ["chair", "home", "sport", "therapy"],
+        "who": [
+          "A spinal cord injury",
+          "Limited income",
+          "Residents of the United States, Southern California first"
+        ],
+        "link": "https://triumph-foundation.org/outreach/grants-and-equipment/",
+        "allYear": true,
+        "covers": [
+          "Wheelchairs and daily equipment, first of all",
+          "Ramps, bathrooms and doorways",
+          "Returning to work or school",
+          "Recreation equipment and gym memberships"
+        ],
+        "not": [
+          "Part of the cost, unless you already have the rest",
+          "Outside California: hand controls, scooter attachments and large changes at home"
+        ],
+        "paid": "To the seller",
+        "spend": "Right away",
+        "decision": "In 30 to 90 days"
+      },
+      {
+        "name": "Employment Achievement Award",
+        "amount": "Up to $5,000",
+        "short": "For going back to work, doing better at a job, or starting a business.",
+        "pays": ["school"],
+        "who": ["A spinal cord injury"],
+        "link": "https://triumph-foundation.org/outreach/grants-and-equipment/employment-assistance/",
+        "allYear": true,
+        "covers": ["A license, equipment or a product you need for work"],
+        "prepare": ["A budget that shows how the money helps you work"]
+      }
+    ]
+  },
+  {
+    "id": "tyler-schrenk",
+    "name": "Tyler Schrenk Foundation",
+    "about": "Gives assistive technology and teaches people to use it.",
+    "website": "https://www.thetsf.org/",
+    "grants": [
+      {
+        "name": "Assistive Technologies for All",
+        "amount": "Up to $2,500",
+        "short": "For technology such as lights, TV and phones you control by voice. New applications are paused.",
+        "pays": ["tech"],
+        "who": ["People who need assistive technology to live more independently"],
+        "link": "https://www.thetsf.org/apply-for-a-grant",
+        "when": "Paused while they catch up",
+        "paused": true,
+        "covers": ["Devices", "Training and installation"]
+      }
+    ]
+  },
+  {
+    "id": "uhccf",
+    "name": "UnitedHealthcare Children’s Foundation",
+    "about": "Medical grants for children with private insurance.",
+    "website": "https://www.uhccf.org/",
+    "email": "uhccfcustomerservice@uhc.com",
+    "grants": [
+      {
+        "name": "Medical grant",
+        "amount": "Up to $5,000 a year",
+        "short": "For children up to 16, for medical costs that insurance does not pay in full.",
+        "pays": ["chair", "therapy", "home"],
+        "who": [
+          "Children up to 16 with private health insurance",
+          "Family income of $65,000 or less for two people, up to $170,000 for five or more"
+        ],
+        "link": "https://www.uhccf.org/apply-for-a-grant/",
+        "allYear": true,
+        "covers": [
+          "Medical services, equipment and therapy prescribed by a doctor",
+          "Vehicle lifts, in some cases"
+        ],
+        "not": ["Changes at home", "Travel", "Computers and tablets"],
+        "prepare": ["Your tax return", "What your insurance paid"],
+        "paid": "After you have paid, or to the doctor or clinic",
+        "again": "When the last grant is used up. At most $10,000 for one child"
+      }
+    ]
+  },
+  {
+    "id": "victorias-victory",
+    "name": "Victoria’s Victory Foundation",
+    "about": "Scholarships for people with mobility disabilities.",
+    "website": "https://victoriasvictory.org/",
+    "email": "scholarships@victoriasvictory.org",
+    "tips": ["On the last day, it closes at 5 PM Eastern."],
+    "grants": [
+      {
+        "name": "Victory Scholarship",
+        "amount": "$1,500 to $3,000 on average",
+        "short": "For equipment, activity-based training, caregivers, and changes to a home or vehicle.",
+        "pays": ["chair", "therapy", "home"],
+        "who": [
+          "A mobility disability from an injury or diagnosis",
+          "U.S. citizens living in the United States"
+        ],
+        "link": "https://victoriasvictory.org/scholarships",
+        "windows": [
+          {
+            "opens": "2027-01-04",
+            "closes": "2027-01-29"
+          },
+          {
+            "opens": "2027-05-10",
+            "closes": "2027-06-18"
+          },
+          {
+            "opens": "2027-09-20",
+            "closes": "2027-10-15"
+          }
+        ],
+        "when": "Three times a year",
+        "covers": [
+          "Mobility equipment",
+          "Activity-based training",
+          "Caregiver hours",
+          "Changes to a home or vehicle"
+        ],
+        "not": [
+          "Accessible vehicles",
+          "Travel",
+          "Computers and tablets",
+          "Service dogs",
+          "Things you have already bought"
+        ],
+        "prepare": [
+          "Two years of W-2s, or other proof of household income",
+          "A letter from somebody who is not family",
+          "A photo of you",
+          "A letter of need, or a quote made for you"
+        ],
+        "paid": "To the seller",
+        "spend": "Right away",
+        "again": "12 months after your scholarship ends, or after they say no"
+      }
+    ]
+  },
+  {
+    "id": "walking-with-anthony",
+    "name": "Walking With Anthony",
+    "about": "Grants for people with spinal cord injury.",
+    "website": "https://walkingwithanthony.org/",
+    "email": "info@walkingwithanthony.org",
+    "phone": "888-712-4992",
+    "place": "Los Angeles, California",
+    "grants": [
+      {
+        "name": "Grant",
+        "amount": "Not listed",
+        "short": "For rehab, caregiving and equipment after a spinal cord injury.",
+        "pays": ["therapy", "chair"],
+        "who": ["People with a spinal cord injury"],
+        "link": "https://walkingwithanthony.org/apply-for-a-grant/",
+        "when": "No deadline listed",
+        "allYear": true,
+        "covers": ["Rehab", "Caregiving", "Special equipment", "Emergencies"]
+      }
+    ]
+  },
+  {
+    "id": "wheelchairs-4-kids",
+    "name": "Wheelchairs 4 Kids",
+    "about": "Gives equipment to children with physical disabilities, at no cost to the family.",
+    "website": "https://wheelchairs4kids.org/",
+    "grants": [
+      {
+        "name": "Let’s Roll Program",
+        "amount": "Equipment, free",
+        "short": "For children and young people under 21.",
+        "pays": ["chair", "home"],
+        "who": ["Under 21", "A medical professional confirms the need"],
+        "link": "https://wheelchairs4kids.org/",
+        "allYear": true,
+        "covers": [
+          "Wheelchairs, gait trainers and therapy trikes",
+          "Lifts and bath equipment",
+          "Changes to a vehicle, or to a home the family owns"
+        ],
+        "prepare": ["Anybody can refer a child on their website"]
+      }
+    ]
+  }
+]

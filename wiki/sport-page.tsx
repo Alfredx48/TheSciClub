@@ -106,7 +106,7 @@ function Paying() {
       <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
         Grants can pay for part of your equipment, lessons or a camp, and Get1Help2 guides you
         through applying.{' '}
-        <PageLink sport={null} part="#grants" className={LINK}>
+        <PageLink page="grants=" className={LINK}>
           See the grant guide
         </PageLink>
       </p>
@@ -122,7 +122,7 @@ function OtherSports({ sport }: { sport: SportId }) {
         {COUNTED_SPORTS.filter(({ id }) => id !== sport).map(({ id, name, icon: Icon }) => (
           <li key={id}>
             <PageLink
-              sport={id}
+              page={`sport=${id}`}
               className="flex min-h-12 items-center gap-2 rounded-full border border-line bg-paper px-4 font-bold hover:border-emphasis"
             >
               <Icon aria-hidden="true" className="h-5 w-5 text-emphasis" />
@@ -141,7 +141,7 @@ export function SportPage({ sport, day }: { sport: SportId; day: string }) {
   const all = matching(sport, '');
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
-      <PageLink sport={null} part="#sports" className={`${LINK} inline-flex min-h-11 items-center`}>
+      <PageLink page="" part="#sports" className={`${LINK} inline-flex min-h-11 items-center`}>
         All sports
       </PageLink>
       <div className="mt-2 flex items-center gap-4">

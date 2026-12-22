@@ -49,7 +49,7 @@ function Sports() {
         {COUNTED_SPORTS.map(({ id, name, about, icon: Icon, count }) => (
           <li key={id}>
             <PageLink
-              sport={id}
+              page={`sport=${id}`}
               className="flex h-full flex-col rounded-2xl border border-line bg-paper p-4 hover:border-emphasis"
             >
               <Icon aria-hidden="true" className="h-8 w-8 text-emphasis" />
