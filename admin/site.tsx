@@ -471,7 +471,7 @@ type Area = 'stats' | 'cloudflare' | 'health' | 'members' | 'building';
 const AREAS: readonly { value: Area; label: string; views: readonly View[] }[] = [
   { value: 'stats', label: 'Stats', views: ['app-speed', 'stats', 'app-versions'] },
   // The same screens from the club's own log at Cloudflare, to compare with Stats before its
-  // hourly copy of the server's logs stops (the owner, 2026-12-21).
+  // copy of the server's logs stops (the owner, 2026-12-21).
   {
     value: 'cloudflare',
     label: 'Cloudflare stats',

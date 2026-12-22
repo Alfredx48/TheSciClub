@@ -186,7 +186,7 @@ export function AppSpeed({
       <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.5]">
         {atCloudflare
           ? 'From members’ phones and computers, which send what they measured when the app is put away'
-          : 'From the server’s request logs, copied every 30 minutes'}
+          : 'From the server’s request logs, copied every 8 hours'}
         {through ? ` (newest: ${through})` : ''}. Last hour is the hour up to the newest{' '}
         {atCloudflare ? 'entry' : 'copy'}. A page load is any page opening or tap, with the requests
         it sets off. Delay is{' '}

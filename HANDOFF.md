@@ -680,8 +680,8 @@ All live. Migration headers and the files named say how and why.
 - **Speed and error log**: the app sends each page opening, its requests' times
   and any error shown to `log-worker/` (`src/lib/visit-log.ts`), a Worker with
   its own SQLite inside, deployed by site.yml. Kept 30 days, daily totals
-  longer; Admin > Cloudflare stats reads it. It is to replace the hourly copy
-  of Supabase's logs.
+  longer; Admin > Cloudflare stats reads it. It is to replace the copy of
+  Supabase's logs (every 8 hours).
 - **Events**: administrators and an organization's designated members add,
   change and delete them (Pacific time). A series' dates are rows made 92
   days ahead, extended nightly (`event-series-extend`). Administrators change
