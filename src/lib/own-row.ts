@@ -35,6 +35,7 @@ export const OWN_ROW_COLUMNS = [
   'injury_date_precision',
   'show_injury_date',
   'birth_date',
+  'show_age',
   'created_at',
   'show_in_browse',
   'show_on_map',
@@ -62,7 +63,13 @@ export const OWN_ROW_COLUMNS = [
 ] as const;
 
 /** Columns the app may know before the database does (profile-api.ts). */
-const NEWEST_COLUMNS = new Set(['declined', 'sports_equipment', 'grants', 'other_organizations']);
+const NEWEST_COLUMNS = new Set([
+  'declined',
+  'sports_equipment',
+  'grants',
+  'other_organizations',
+  'show_age',
+]);
 
 export type OwnRow = Record<string, unknown>;
 

@@ -39,6 +39,12 @@ export interface MemberDetails {
   injuryDatePrecision: DatePrecision | null;
   /** Members see the date, not only how long ago (20261117030000). Off unless chosen. */
   showInjuryDate: boolean;
+  /**
+   * Members see the age worked out from the birthday (20261222190000). On
+   * unless hidden. Absent where the database has no such column yet: nothing
+   * is offered or written.
+   */
+  showAge?: boolean;
   city: string | null;
   state: string;
   /** Five digits or ''; kept so the map can count them at its middle (20261029040000). */
@@ -100,7 +106,7 @@ export function detailIsFilled(details: MemberDetails, key: DetailKey): boolean 
 }
 
 const COLUMNS =
-  'display_name, birth_date, exact_level, injury_type, condition_name, completeness, injury_date, injury_date_precision, show_injury_date, city, state, zip, photo_path, photo_alt, show_in_browse, show_on_map, declined';
+  'display_name, birth_date, exact_level, injury_type, condition_name, completeness, injury_date, injury_date_precision, show_injury_date, show_age, city, state, zip, photo_path, photo_alt, show_in_browse, show_on_map, declined';
 
 /* The client types individually selected columns as `any`, so each one is
  * narrowed on the way out rather than cast wholesale. A column that comes back
@@ -198,6 +204,7 @@ export function detailsFrom(row: Record<string, unknown>): MemberDetails {
     injuryDate: asNullableText(row.injury_date),
     injuryDatePrecision: asNullableText(row.injury_date_precision) as DatePrecision | null,
     showInjuryDate: row.show_injury_date === true,
+    ...(typeof row.show_age === 'boolean' ? { showAge: row.show_age } : {}),
     city: asNullableText(row.city),
     state: asText(row.state),
     zip: asNullableText(row.zip) ?? '',
@@ -261,6 +268,7 @@ export async function saveDetails(
       injury_date: details.injuryDate,
       injury_date_precision: details.injuryDatePrecision,
       show_injury_date: details.showInjuryDate,
+      ...(details.showAge === undefined ? {} : { show_age: details.showAge }),
       // An emptied city becomes null, not an empty string: "somewhere else" is
       // a real answer and should look the same in the database as never having
       // said. Spelled out rather than leaning on `||`, which reads as a typo.
