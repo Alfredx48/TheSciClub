@@ -1,3 +1,5 @@
+import { hideSecrets } from '../_shared/email-privacy.ts';
+
 /** What a Resend event becomes in delivery_log (20261122090000): never the address itself. */
 export interface DeliveryRow {
   channel: 'email';
@@ -27,8 +29,9 @@ async function hashOf(address: string): Promise<string> {
   return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-function text(value: unknown, max: number): string | null {
-  return typeof value === 'string' && value.trim() !== '' ? value.trim().slice(0, max) : null;
+function text(value: unknown, max: number, redact = true): string | null {
+  if (typeof value !== 'string' || !value.trim()) return null;
+  return (redact ? hideSecrets(value.trim()) : value.trim()).slice(0, max);
 }
 
 /** One row per address the event is about; none for an event not kept. */
@@ -55,7 +58,7 @@ export async function rowsOf(event: unknown): Promise<DeliveryRow[]> {
     kind: text(d.subject, 120),
     outcome,
     reason,
-    message_id: text(d.email_id, 80),
+    message_id: text(d.email_id, 80, false),
   };
   if (addresses.length === 0) return [{ ...base, address_hash: null }];
   return Promise.all(

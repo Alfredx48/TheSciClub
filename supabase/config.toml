@@ -260,7 +260,7 @@ otp_expiry = 3600
 # The club's own emails: plain, high-contrast, one button and the link written out.
 # The hosted project takes the same files pasted into Authentication -> Emails -> Templates.
 [auth.email.template.confirmation]
-subject = "Your SCI Club verification code"
+subject = "Your verification code is {{ .Token }}"
 content_path = "./supabase/templates/confirmation.html"
 
 [auth.email.template.recovery]
@@ -272,13 +272,13 @@ subject = "Approve your new email for The SCI Club"
 content_path = "./supabase/templates/email_change.html"
 
 [auth.email.template.reauthentication]
-subject = "Your SCI Club verification code"
+subject = "Your verification code is {{ .Token }}"
 content_path = "./supabase/templates/reauthentication.html"
 
 # Only the admin site asks for it (admin/site.tsx, the owner, 2026-11-22): a code to type, since a
 # link would open in Safari rather than the Home Screen app. Hosted: set by the Management API.
 [auth.email.template.magic_link]
-subject = "Your SCI Club verification code"
+subject = "Your verification code is {{ .Token }}"
 content_path = "./supabase/templates/magic_link.html"
 
 # Sent whenever a password is changed (the owner, 2026-10-14), so a change
