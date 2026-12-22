@@ -21,16 +21,10 @@
  */
 
 import { sendTrackedEmail } from '../_shared/email-clicks.ts';
+import { SERVICE_KEY, SUPABASE_URL, serviceRpc } from '../_shared/service.ts';
 import { type Deps, handle, type ReceivedEmail, type ReceiveResult } from './handler.ts';
 import type { InviteEvent } from './ics.ts';
 
-declare const Deno: {
-  env: { get(name: string): string | undefined };
-  serve(handler: (request: Request) => Response | Promise<Response>): void;
-};
-
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const SECRET = Deno.env.get('RESEND_INBOUND_SECRET') ?? '';
 const FROM = Deno.env.get('CALENDAR_FROM') ?? Deno.env.get('INVITE_FROM') ?? '';
@@ -41,12 +35,6 @@ const resend = (path: string, init: { method?: string; body?: string } = {}) =>
     ...init,
     headers: { Authorization: `Bearer ${RESEND_API_KEY}`, 'Content-Type': 'application/json' },
   });
-
-const serviceHeaders: Record<string, string> = {
-  apikey: SERVICE_KEY,
-  'Content-Type': 'application/json',
-};
-if (!SERVICE_KEY.startsWith('sb_')) serviceHeaders.Authorization = `Bearer ${SERVICE_KEY}`;
 
 const deps: Deps = {
   secret: SECRET,
@@ -68,11 +56,7 @@ const deps: Deps = {
     return response.ok ? response.text() : null;
   },
   async receive(sender: string, verified: boolean, tag: string | null, invite: InviteEvent) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/calendar_invite_receive`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({ sender, verified, tag, invite }),
-    });
+    const response = await serviceRpc('calendar_invite_receive', { sender, verified, tag, invite });
     if (!response.ok) {
       console.error('calendar_invite_receive', response.status, await response.text());
       return { outcome: 'ignored', reason: 'The club could not take it just now.' };

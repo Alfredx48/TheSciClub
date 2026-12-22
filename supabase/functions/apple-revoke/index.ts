@@ -20,37 +20,10 @@ import {
   appleKeyFrom,
   postToApple,
 } from '../_shared/apple.ts';
+import { reply, serviceRpc } from '../_shared/service.ts';
 import { type Deps, type DueRow, revokeDue } from './handler.ts';
 
-declare const Deno: {
-  env: { get(name: string): string | undefined };
-  serve(handler: (request: Request) => Response | Promise<Response>): void;
-};
-
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const KEY = appleKeyFrom((name) => Deno.env.get(name));
-
-function reply(status: number, body: Record<string, unknown>): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
-}
-
-const serviceHeaders: Record<string, string> = {
-  apikey: SERVICE_KEY,
-  'Content-Type': 'application/json',
-};
-if (!SERVICE_KEY.startsWith('sb_')) serviceHeaders.Authorization = `Bearer ${SERVICE_KEY}`;
-
-function rpc(name: string, body: Record<string, unknown>): Promise<Response> {
-  return fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: serviceHeaders,
-    body: JSON.stringify(body),
-  });
-}
 
 Deno.serve(async (request) => {
   if (request.method !== 'POST') return reply(405, { error: 'POST only' });
@@ -63,7 +36,7 @@ Deno.serve(async (request) => {
   }
   const deps: Deps = {
     async due(given) {
-      const response = await rpc('apple_revocations_due', { p_secret: given });
+      const response = await serviceRpc('apple_revocations_due', { p_secret: given });
       // A wrong secret is 42501, which PostgREST answers with 401 or 403.
       if (response.status === 401 || response.status === 403) return 'refused';
       if (!response.ok) {
@@ -81,7 +54,7 @@ Deno.serve(async (request) => {
       });
     },
     async done(id, error) {
-      const response = await rpc('apple_revocation_done', { p_id: id, p_error: error });
+      const response = await serviceRpc('apple_revocation_done', { p_id: id, p_error: error });
       if (!response.ok)
         console.error('apple-revoke: apple_revocation_done failed', response.status);
     },

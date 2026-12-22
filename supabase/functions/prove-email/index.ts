@@ -11,46 +11,16 @@
  * SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
 
+import { CORS, callerId, corsReply, serviceRpc } from '../_shared/service.ts';
 import { SITE_URL } from './compose.ts';
 import { type Deps, proveEmail } from './handler.ts';
 
-declare const Deno: {
-  env: { get(name: string): string | undefined };
-  serve(handler: (request: Request) => Response | Promise<Response>): void;
-};
-
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const INVITE_FROM = Deno.env.get('INVITE_FROM') ?? '';
 const SITE = (Deno.env.get('SITE_URL') ?? SITE_URL).replace(/\/+$/, '');
 
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
-
-function reply(status: number, body: Record<string, unknown>): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...CORS, 'Content-Type': 'application/json' },
-  });
-}
-
-const serviceHeaders: Record<string, string> = {
-  apikey: SERVICE_KEY,
-  'Content-Type': 'application/json',
-};
-if (!SERVICE_KEY.startsWith('sb_')) serviceHeaders.Authorization = `Bearer ${SERVICE_KEY}`;
-
 async function rpc(name: string, body: Record<string, unknown>): Promise<unknown> {
-  const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/${name}`, {
-    method: 'POST',
-    headers: serviceHeaders,
-    body: JSON.stringify(body),
-  });
+  const response = await serviceRpc(name, body);
   if (!response.ok) {
     console.error(`prove-email: ${name} failed`, response.status);
     return null;
@@ -59,13 +29,7 @@ async function rpc(name: string, body: Record<string, unknown>): Promise<unknown
 }
 
 const deps: Deps = {
-  async callerId(jwt) {
-    const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-      headers: { apikey: ANON_KEY, Authorization: `Bearer ${jwt}` },
-    });
-    if (!response.ok) return null;
-    return ((await response.json()) as { id?: string }).id ?? null;
-  },
+  callerId,
   async start(account, codeHash, link) {
     const address = await rpc('start_email_proof', {
       p_account: account,
@@ -112,12 +76,12 @@ const deps: Deps = {
 
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-  if (request.method !== 'POST') return reply(405, { error: 'POST only' });
+  if (request.method !== 'POST') return corsReply(405, { error: 'POST only' });
   if (!RESEND_API_KEY || !INVITE_FROM) {
     console.error('prove-email: RESEND_API_KEY or INVITE_FROM is not set');
-    return reply(500, { error: 'not configured' });
+    return corsReply(500, { error: 'not configured' });
   }
   const payload: unknown = await request.json().catch(() => null);
   const result = await proveEmail(request.headers.get('Authorization'), payload, deps);
-  return reply(result.status, result.body);
+  return corsReply(result.status, result.body);
 });
