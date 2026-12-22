@@ -1,0 +1,206 @@
+// @vitest-environment node
+/// <reference types="node" />
+import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import {
+  dayOf,
+  dayStart,
+  keep,
+  nextDay,
+  Reader,
+  type Row,
+  type Sql,
+  settle,
+  setUp,
+} from './database';
+import { clean } from './entry';
+import worker, { type Env } from './index';
+
+/** Node's SQLite in the shape of a Durable Object's. */
+function database(): Sql {
+  const db = new DatabaseSync(':memory:');
+  const sql: Sql = {
+    exec(query, ...bindings) {
+      if (bindings.length === 0 && /;\s*\S/.test(query)) {
+        db.exec(query);
+        return { toArray: () => [] };
+      }
+      const rows = db.prepare(query).all(...(bindings as SQLInputValue[])) as Row[];
+      return { toArray: () => rows };
+    },
+  };
+  setUp(sql);
+  return sql;
+}
+
+const HOUR = 3_600_000;
+const NOW = Date.parse('2026-12-21T20:00:00Z'); // noon in Los Angeles
+
+const sent = (over: Record<string, unknown>, pages: Record<string, unknown>[] = []) => ({
+  visit: 'visit-0001',
+  app: 'iphone-store-app',
+  version: '1.9.2 (71)',
+  release: '2026-12-19T06:11',
+  pages: pages.map((p) => ({
+    ago: 0,
+    page: '/home',
+    by: 'app opened',
+    requests: [['rpc:home_feed', 100, 400, 200]],
+    content: [['page', 520, 'server']],
+    ...p,
+  })),
+  ...over,
+});
+
+describe('what the log keeps', () => {
+  it('keeps nothing that could say who or which', () => {
+    const { pages, errors } = clean(
+      {
+        ...sent({}, [
+          { page: '/events/3f2b8a10-1111-4222-8333-444455556666' },
+          { page: '/peers/Somebody' },
+          {
+            member: 'Somebody',
+            requests: [
+              ['rpc:home_feed', 10, 20, 200, 'Somebody'],
+              ['table:members?id=eq.7', 10, 20, 200],
+            ],
+          },
+        ]),
+        errors: [
+          {
+            id: 'error-0001',
+            ago: 5,
+            visit: 'visit-0001',
+            app: 'iphone',
+            page: '/me',
+            kind: 'shown',
+            said: 'Could not write to somebody@example.com.',
+            who: 'Somebody',
+          },
+        ],
+      },
+      NOW,
+    );
+    expect(pages).toHaveLength(1);
+    expect(pages[0]?.requests).toEqual([['rpc:home_feed', 10, 20, 200]]);
+    expect(errors[0]?.said).toBe('Could not write to <email>.');
+    expect(JSON.stringify({ pages, errors })).not.toMatch(/somebody/i);
+  });
+
+  it('deletes entries after 30 days and keeps the daily totals, without visits', () => {
+    const sql = database();
+    const old = NOW - 31 * 24 * HOUR;
+    keep(sql, clean(sent({}, [{}]), old).pages, [], old);
+    keep(sql, clean(sent({}, [{}]), NOW).pages, [], NOW);
+    settle(sql, NOW);
+    expect(sql.exec('select at from pages').toArray()).toEqual([{ at: NOW }]);
+    const totals = sql.exec('select * from totals').toArray();
+    expect(new Set(totals.map((t) => t.day))).toEqual(new Set([dayOf(old)]));
+    expect(JSON.stringify(totals)).not.toContain('visit-0001');
+  });
+});
+
+describe('the numbers', () => {
+  it('are the same from the entries and from the days added up', () => {
+    const sql = database();
+    for (let i = 0; i < 200; i += 1) {
+      const at = NOW - i * HOUR;
+      const slow = i % 10 === 0 ? 5 : 1;
+      const { pages } = clean(
+        sent({ visit: `visit-${1000 + (i >> 1)}`, app: i % 3 ? 'iphone' : 'computer' }, [
+          {
+            by: i % 2 ? 'app opened' : 'from /events',
+            opening: { 'first-paint': 300 * slow },
+            requests: [
+              ['rpc:home_feed', 100, 100 + 300 * slow, i % 7 ? 200 : 500],
+              ['table:chat_messages', 120, 220, 200],
+              // A tap later on the same page.
+              ['table:chat_messages', 9000, 9100, 0],
+            ],
+          },
+        ]),
+        at,
+      );
+      keep(sql, pages, [], at);
+    }
+    const all = () => {
+      const r = new Reader(sql, NOW);
+      return [
+        r.appSpeed('7d'),
+        r.pageSpeed(7),
+        r.trends(7),
+        r.byRelease(7),
+        r.failures(7),
+        r.versions(7),
+        r.pages(7),
+      ].map((part) => (Array.isArray(part) ? part.map((x) => JSON.stringify(x)).sort() : part));
+    };
+    const before = all();
+    settle(sql, NOW);
+    expect(sql.exec('select count(*) as n from totals').toArray()[0]?.n).toBeGreaterThan(50);
+    expect(all()).toEqual(before);
+
+    const feed = new Reader(sql, NOW).pageSpeed(7).find((r) => r.metric === 'rpc:home_feed');
+    expect(feed).toMatchObject({ samples: 168, max_ms: 1500 });
+    expect(Math.abs((feed?.p50_ms ?? 0) - 300)).toBeLessThan(8);
+    // Each opening is two taps: the first requests, then the one 8 seconds later.
+    const whole = new Reader(sql, NOW).appSpeed('7d').sections.all?.at(-1);
+    expect(whole?.slice(0, 2)).toEqual([48, 1.5]);
+  });
+
+  it('cuts days at midnight in Los Angeles, across a clock change', () => {
+    expect(new Date(dayStart('2026-12-21')).toISOString()).toBe('2026-12-21T08:00:00.000Z');
+    expect(dayStart('2026-11-02') - dayStart('2026-11-01')).toBe(25 * HOUR);
+    expect(dayStart('2027-03-15') - dayStart('2027-03-14')).toBe(23 * HOUR);
+    expect(nextDay('2026-12-31')).toBe('2027-01-01');
+  });
+
+  it('gives a red message with the requests before its newest showing', () => {
+    const sql = database();
+    const say = (id: string, ago: number, after: number) => ({
+      ...sent({}),
+      id,
+      ago,
+      after,
+      page: '/chat/t/:id',
+      kind: 'shown',
+      said: 'There are no open photo slots.',
+      where: 'photos',
+      before: [['table:chat_messages', 1, after, 200]],
+    });
+    const first = clean({ errors: [say('error-0001', HOUR, 10), say('error-0002', 0, 20)] }, NOW);
+    keep(sql, [], first.errors, NOW);
+    // Sent twice, as when the phone never heard that the first arrived.
+    keep(sql, [], first.errors, NOW);
+    expect(new Reader(sql, NOW).errors(7, true)).toMatchObject([
+      { times: 2, after_ms: 20, before: [['table:chat_messages', 1, 20, 200]] },
+    ]);
+  });
+});
+
+describe('who may read it', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const env = (): Env => ({
+    LOG: {
+      idFromName: () => 'log',
+      get: () => ({ fetch: () => Promise.resolve(new Response('[]')) }),
+    },
+    SUPABASE_URL: 'https://db.example',
+    SUPABASE_ANON_KEY: 'anon',
+  });
+  const read = (headers: Record<string, string>) =>
+    worker.fetch(new Request('https://log.example/stats/admin_page_speed', { headers }), env());
+  const site = { Origin: 'https://admin.thesciclub.com' };
+
+  it('is only somebody the database lets read the admin site', async () => {
+    const access = vi.fn(() => Promise.resolve(Response.json(null)));
+    vi.stubGlobal('fetch', access);
+    expect((await read(site)).status).toBe(403);
+    expect(access).not.toHaveBeenCalled();
+    expect((await read({ ...site, Authorization: 'Bearer a-member' })).status).toBe(403);
+    access.mockResolvedValueOnce(Response.json('read'));
+    expect((await read({ ...site, Authorization: 'Bearer an-administrator' })).status).toBe(200);
+  });
+});

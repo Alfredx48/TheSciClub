@@ -2,6 +2,15 @@ import { Capacitor } from '@capacitor/core';
 import { matchPath } from 'react-router-dom';
 import { debugCards, debugRequest, debugScreen } from '@/lib/debug-log';
 import { isStandalone } from '@/lib/standalone';
+import {
+  logBack,
+  logContent,
+  logOpening,
+  logPage,
+  logRedirect,
+  logRequest,
+  sendVisitLog,
+} from '@/lib/visit-log';
 
 /**
  * How fast the app is for the people using it (the owner, 2026-11-04;
@@ -262,6 +271,7 @@ export function timedFetch(base: typeof fetch = (...args) => fetch(...args)): ty
     // An administrator's debug mode sees each one too (debug-log.ts), with
     // what a table was asked: that stays on their device.
     const detail = endpoint.startsWith('table:') ? whatWasAsked(url) : '';
+    const answered = logRequest(endpoint, started);
     try {
       const response = await base(input, init);
       const ms = performance.now() - started;
@@ -274,12 +284,16 @@ export function timedFetch(base: typeof fetch = (...args) => fetch(...args)): ty
         response.ok,
         Number.isFinite(length) && length > 0 ? length : null,
       );
+      answered(response.status);
       record(endpoint, ms, response.ok, response.ok ? undefined : String(response.status));
       return response;
     } catch (thrown) {
       const ms = performance.now() - started;
       debugRequest(endpoint, detail, started, ms, false, null);
-      if (!cancelled(thrown, init)) record(endpoint, ms, false, 'no connection');
+      if (!cancelled(thrown, init)) {
+        answered(0);
+        record(endpoint, ms, false, 'no connection');
+      }
       throw thrown;
     }
   };
@@ -353,32 +367,39 @@ export function openingSteps(longTasks: readonly [number, number][] = []): [stri
   return steps;
 }
 
+/** The club's requests sent before `until`, which timedFetch never saw. */
+function requestsBefore(until: number): [string, number, number, number][] {
+  try {
+    const all = performance.getEntriesByType('resource') as PerformanceResourceTiming[];
+    return all.flatMap((entry): [string, number, number, number][] => {
+      const name = entry.startTime < until && entry.responseEnd > 0 ? endpointOf(entry.name) : null;
+      // A browser that does not say the status gives 0 or nothing: the app asks again if it failed.
+      return name ? [[name, entry.startTime, entry.responseEnd, entry.responseStatus || 200]] : [];
+    });
+  } catch {
+    return [];
+  }
+}
+
 /**
  * Starts reporting: the load's own timings once it has settled, and every
  * request from then on. `send` is the club's log call; it is given rather
  * than imported so the club's client can use timedFetch without a cycle.
- * Most visits are not measured (ONE_VISIT_IN), and send nothing.
+ * Most visits are not measured (ONE_VISIT_IN), and send no times.
  */
 export function startPageSpeed(send: Sender, measured = measuredVisit()): void {
   stopFlushListeners?.();
   stopFlushListeners = null;
   sender = send;
+  // Even an unmeasured visit sends its screen-open boundaries on hide, so
+  // admin_app_speed can split fast screen-to-screen moves in request_log; and
+  // the club's own log (visit-log.ts) has every visit's opening.
   if (!measured) {
     skipped = true;
     queue = [];
-    // Even unmeasured visits send their screen-open boundaries on hide, so
-    // admin_app_speed can split fast screen-to-screen moves in request_log.
-    const onVisibility = () => {
-      if (document.visibilityState === 'hidden') flush();
-    };
-    document.addEventListener('visibilitychange', onVisibility);
-    window.addEventListener('pagehide', flush);
-    stopFlushListeners = () => {
-      document.removeEventListener('visibilitychange', onVisibility);
-      window.removeEventListener('pagehide', flush);
-    };
-    return;
   }
+  // The requests index.html made before this script came (early-start.ts).
+  const started = performance.now();
   const screen = screenOf(window.location.pathname);
 
   let largestPaint: number | null = null;
@@ -434,9 +455,19 @@ export function startPageSpeed(send: Sender, measured = measuredVisit()): void {
     if (largestPaint !== null) {
       push({ kind: 'load', screen, metric: 'largest-paint', ms: largestPaint, ok: true });
     }
-    for (const [metric, ms] of openingSteps(longTasks)) {
+    const steps = openingSteps(longTasks);
+    for (const [metric, ms] of steps) {
       push({ kind: 'load', screen, metric, ms, ok: true });
     }
+    if (navigation && navigation.responseStart > 0) {
+      steps.push(['first-byte', navigation.responseStart]);
+    }
+    if (navigation && navigation.domContentLoadedEventEnd > 0) {
+      steps.push(['ready', navigation.domContentLoadedEventEnd]);
+    }
+    if (firstPaint) steps.push(['first-paint', firstPaint.startTime]);
+    if (largestPaint !== null) steps.push(['largest-paint', largestPaint]);
+    logOpening(steps, requestsBefore(started));
   };
 
   // Settled: some seconds after load, so the largest paint has happened.
@@ -449,9 +480,11 @@ export function startPageSpeed(send: Sender, measured = measuredVisit()): void {
   const putAway = () => {
     report();
     flush();
+    sendVisitLog();
   };
   const onVisibility = () => {
     if (document.visibilityState === 'hidden') putAway();
+    else logBack();
   };
   document.addEventListener('visibilitychange', onVisibility);
   window.addEventListener('pagehide', putAway);
@@ -526,6 +559,8 @@ export function noteScreen(pathname: string): void {
       const last = screenOpens[screenOpens.length - 1];
       if (last) last.screen = pattern;
     }
+    if (first) logPage(pattern, 0, true);
+    else logRedirect(pattern);
     current = { path: pathname, at: 0, opened: true, done: false, hidden };
     debugScreen(pathname, 0, true);
     return;
@@ -539,6 +574,7 @@ export function noteScreen(pathname: string): void {
   // A browser that stamps events from 1970 rather than from the page's
   // start gives a time past now; the move then starts here.
   const at = lastInput !== null && lastInput <= now && now - lastInput < 10_000 ? lastInput : now;
+  logPage(pattern, at, false);
   current = { path: pathname, at, opened: false, done: false, hidden };
   debugScreen(pathname, at, false);
 }
@@ -572,6 +608,7 @@ export function cardsShown(): void {
     debugCards(visit.path, performance.now() - visit.at);
     if (visit.opened) openedContentAt = performance.now();
     if (visit.hidden || document.visibilityState === 'hidden') return;
+    if (visit === current) logContent(performance.now());
     push({
       kind: 'load',
       screen: screenOf(visit.path),

@@ -38,6 +38,15 @@ export default function PrivacyPage() {
           </List>
         </Note>
       ) : null}
+      <Note title="What changed on December 21, 2026">
+        <List>
+          <li>
+            <b>Added:</b> when the app shows you an error or something in it breaks, it sends a
+            report without your name or account, so we can fix it. We also keep daily totals of
+            speed and errors, which say nothing about any one visit (see What we collect).
+          </li>
+        </List>
+      </Note>
       <Note title="What changed on December 9, 2026">
         <List>
           <li>
@@ -559,6 +568,15 @@ export default function PrivacyPage() {
           whether you were using the installed app, whether it was a phone, and the kind of
           connection. It is not tied to your account or your internet address, only administrators
           see it, as summaries, and it is deleted after 30 days.
+        </P>
+        {/* src/lib/app-errors.ts and src/lib/visit-log.ts: the owner's wording, 2026-12-21. */}
+        <P>
+          When something goes wrong, the app reports it so we can fix it: the error message you were
+          shown or what broke in the app, the kind of screen, the kind of device and the app’s
+          version. Email addresses, ids and file names are taken out on your device before it is
+          sent. It is not tied to your account, only administrators see it, and it is deleted after
+          30 days. We keep daily totals of speed and errors for longer; they say nothing about any
+          one visit.
         </P>
       </Section>
 

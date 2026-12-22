@@ -18,6 +18,8 @@ describe('the Cloudflare headers', () => {
 
     const tests = cloudflareHeaders(toml, 'scwgwzyuzlrsvwzcavqb');
     expect(tests).not.toContain('erijdvqnxavwezsbbojv');
+    expect(tests).toContain('https://sciclub-speed-tests.');
+    expect(tests).not.toContain('https://sciclub-speed.');
     expect(tests).toContain('wss://scwgwzyuzlrsvwzcavqb.supabase.co');
     expect(() => cloudflareHeaders(toml, 'erijdvqnxavwezsbbojv')).toThrow();
 

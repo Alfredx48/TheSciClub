@@ -13,6 +13,7 @@ import { watchRedLines } from '@/lib/red-lines';
 import { registerWorker } from '@/lib/register-worker';
 import { stayCurrent } from '@/lib/stay-current';
 import { getSupabase } from '@/lib/supabase';
+import { startVisitLog } from '@/lib/visit-log';
 import '@/index.css';
 
 stayCurrent();
@@ -50,6 +51,8 @@ void afterFirstContent(1500).then(() => {
 // Register immediately so the first press of the day still counts.
 startActiveDay();
 registerWorker();
+// Each page's requests and times, and errors, to the club's own log (visit-log.ts): never who.
+startVisitLog();
 // How long this load and each request take, for administrators (page-speed.ts).
 startPageSpeed((samples) => Promise.resolve(getSupabase().rpc('log_page_speed', { samples })));
 // The app's crashes, for administrators (app-errors.ts): never who.

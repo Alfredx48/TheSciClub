@@ -57,44 +57,46 @@ describe('the Privacy Policy', () => {
     const notes = screen
       .getAllByRole('heading', { name: /What changed on/ })
       .map((heading) => heading.parentElement?.textContent ?? '');
+    // 2026-12-21: reports of errors, and daily totals.
+    expect(notes[0]).toMatch(/Added: when the app shows you an error/);
     // 2026-12-09: a shorter list of texts.
-    expect(notes[0]).toMatch(/Changed: the list of texts is shorter/);
+    expect(notes[1]).toMatch(/Changed: the list of texts is shorter/);
     // 2026-12-06: the texts described as updates that help you take part.
-    expect(notes[1]).toMatch(/Changed: the texts are described as updates that help you take part/);
+    expect(notes[2]).toMatch(/Changed: the texts are described as updates that help you take part/);
     // 2026-11-30: texts can be asked for while joining too.
-    expect(notes[2]).toMatch(/Changed: you can also say yes to texts while joining/);
+    expect(notes[3]).toMatch(/Changed: you can also say yes to texts while joining/);
     // 2026-11-29: text messages, only to members who said yes.
-    expect(notes[3]).toMatch(/Added: text messages, only if you say yes/);
+    expect(notes[4]).toMatch(/Added: text messages, only if you say yes/);
     // 2026-11-28: share links say who shared them.
-    expect(notes[4]).toMatch(/Added: a link you copy or share from the club/);
+    expect(notes[5]).toMatch(/Added: a link you copy or share from the club/);
     // 2026-11-16: verified professionals are now staff, of an organization.
-    expect(notes[5]).toMatch(/Changed: verified professionals are now called staff/);
+    expect(notes[6]).toMatch(/Changed: verified professionals are now called staff/);
     // 2026-11-14: organization events open by link, invite lists, and invite emails tracked.
-    expect(notes[6]).toMatch(/Changed: an event for the members of chosen organizations can again/);
-    expect(notes[6]).toMatch(/Added: administrators and event organizers can invite a list/);
-    expect(notes[6]).toMatch(/Added: an invite email carries a tiny picture/);
-    expect(notes[7]).toMatch(
+    expect(notes[7]).toMatch(/Changed: an event for the members of chosen organizations can again/);
+    expect(notes[7]).toMatch(/Added: administrators and event organizers can invite a list/);
+    expect(notes[7]).toMatch(/Added: an invite email carries a tiny picture/);
+    expect(notes[8]).toMatch(
       /Added: a member who joined as a relative or spouse and another member can link/,
     );
-    expect(notes[7]).toMatch(/Changed: Cloudflare now counts visits to every page of the website/);
-    expect(notes[7]).toMatch(/Added: everyone invited to an invite-only event sees who else/);
-    expect(notes[8]).toMatch(
+    expect(notes[8]).toMatch(/Changed: Cloudflare now counts visits to every page of the website/);
+    expect(notes[8]).toMatch(/Added: everyone invited to an invite-only event sees who else/);
+    expect(notes[9]).toMatch(
       /Changed: an org admin or a verified professional can connect two or more/,
     );
-    expect(notes[8]).toMatch(/Added: an event can be private/);
-    expect(notes[8]).toMatch(/Added: Cloudflare counts visits to the website’s public pages/);
-    expect(notes[9]).toMatch(/Changed: a notification of a group message now names the group/);
-    expect(notes[9]).toMatch(/Changed: a busy conversation notifies you at most once every two/);
-    expect(notes[10]).toMatch(/Added: the app measures how long it takes to load/);
-    expect(notes[10]).toMatch(/Added: an event’s organizers can invite somebody who registered/);
-    expect(notes[10]).toMatch(/Changed: trusted partners are now called verified professionals/);
-    expect(notes[11]).toMatch(/Added: you can measure distances in Filters from another city/);
-    expect(notes[12]).toMatch(/Added: once a day, on each way you use the club/);
-    expect(notes[13]).toMatch(/Changed: an org admin or a trusted partner can connect two members/);
-    expect(notes[14]).toMatch(/Changed: Join replaces Follow/);
-    expect(notes[15]).toMatch(/Added: when you agreed/);
-    expect(notes[16]).toMatch(/Added: address suggestions/);
-    expect(notes[17]).toMatch(/Added: the map/);
+    expect(notes[9]).toMatch(/Added: an event can be private/);
+    expect(notes[9]).toMatch(/Added: Cloudflare counts visits to the website’s public pages/);
+    expect(notes[10]).toMatch(/Changed: a notification of a group message now names the group/);
+    expect(notes[10]).toMatch(/Changed: a busy conversation notifies you at most once every two/);
+    expect(notes[11]).toMatch(/Added: the app measures how long it takes to load/);
+    expect(notes[11]).toMatch(/Added: an event’s organizers can invite somebody who registered/);
+    expect(notes[11]).toMatch(/Changed: trusted partners are now called verified professionals/);
+    expect(notes[12]).toMatch(/Added: you can measure distances in Filters from another city/);
+    expect(notes[13]).toMatch(/Added: once a day, on each way you use the club/);
+    expect(notes[14]).toMatch(/Changed: an org admin or a trusted partner can connect two members/);
+    expect(notes[15]).toMatch(/Changed: Join replaces Follow/);
+    expect(notes[16]).toMatch(/Added: when you agreed/);
+    expect(notes[17]).toMatch(/Added: address suggestions/);
+    expect(notes[18]).toMatch(/Added: the map/);
     for (const note of notes) expect(note).not.toMatch(/Able Bodied/);
     expect(notes.join(' ')).toMatch(/Removed: signing in by text message/);
   });
