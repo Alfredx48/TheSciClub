@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Suspense, useMemo, useState } from 'react';
+import makerPhotos from './data/maker-photos.json';
 import { HandcycleCards, Picture, ProsAndCons, StyleCards, Tags } from './handcycle-cards';
 import {
   HANDCYCLES,
@@ -23,6 +24,7 @@ import {
   pageOf,
   townOf,
 } from './organizations';
+import { type Photo, Photos } from './photos';
 import { directions } from './place-facts';
 import { Join, Lessons, Paying } from './sections';
 import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
@@ -32,6 +34,7 @@ const TITLE =
   'font-bold font-display text-[2.125rem] leading-[1.1] [overflow-wrap:anywhere] sm:text-[2.625rem]';
 const nameOf = ({ organization }: Place) => organization.name;
 const nothing = () => undefined;
+const PHOTOS: Readonly<Record<string, readonly Photo[]>> = makerPhotos;
 
 /** Where an organization that has one of these takes people cycling. */
 function having(is: (item: Equipment) => boolean): Place[] {
@@ -313,6 +316,7 @@ export function MakerPage({ maker }: { maker: Organization }) {
     return having(({ cycle, name: item }) => (cycle ? made.has(cycle) : item === name));
   }, [cycles, name]);
   const [place] = places;
+  const photos = PHOTOS[slug];
   const town = place ? townOf(place) : '';
   const address = [place?.street, town].filter(Boolean).join(', ');
   const [first] = cycles.filter(({ picture }) => picture);
@@ -374,6 +378,14 @@ export function MakerPage({ maker }: { maker: Organization }) {
         <section className="mt-14 sm:mt-16">
           <h2 className={HEADING}>Their handcycles</h2>
           <HandcycleCards handcycles={cycles} />
+        </section>
+      )}
+      {photos && (
+        <section className="mt-14 sm:mt-16">
+          <h2 className={HEADING}>Photos</h2>
+          <div className="max-w-[52rem]">
+            <Photos photos={photos} />
+          </div>
         </section>
       )}
       {(cycles.length > 0 || riding.length > 0) && (

@@ -19,6 +19,7 @@ import { WikiMap } from './lazy-map';
 import { onOldWiki } from './old-wiki';
 import { type Details, detailsOf, type Equipment } from './organization-pages';
 import { isPlaced, type Organization, type Place, townOf } from './organizations';
+import { Photos } from './photos';
 import { dial, directions, Note, noteOf, PHONE } from './place-facts';
 import { PlaceSheet } from './place-sheet';
 import { Join } from './sections';
@@ -462,19 +463,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
                   {words}
                 </p>
               ))}
-              {otherPhotos.map(({ src, from }) => (
-                <figure key={src} className="mt-4 max-w-[34rem]">
-                  <img
-                    src={onOldWiki(src)}
-                    alt=""
-                    loading="lazy"
-                    className="max-h-96 w-full rounded-2xl object-cover"
-                  />
-                  <figcaption className="mt-1.5 text-[0.9375rem] text-ink2">
-                    Photo: {from}
-                  </figcaption>
-                </figure>
-              ))}
+              {otherPhotos.length > 0 && <Photos photos={otherPhotos} />}
             </section>
           )}
 

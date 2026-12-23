@@ -217,7 +217,8 @@
       "Brakes": "Tektro drive brake; dual rear hydraulic disc",
       "Wheels": "24 in",
       "Frame": "Magnesium"
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-arc-e-youth.jpg"
   },
   {
     "slug": "maddiline-crosswind",
@@ -373,18 +374,19 @@
     "name": "Sunrise Medical Shark RS",
     "maker": "sunrise-medical",
     "style": "delta-road",
-    "price": "€7,948 + VAT",
-    "checked": "November 2026",
+    "price": "From £10,500",
+    "checked": "December 2026",
     "eAssist": "no",
     "quad": true,
-    "about": "A low, light racing handcycle whose frame wraps around the rider. It may be discontinued, as Sunrise Medical's UK site lists only the Shark RT.",
+    "about": "A low, light racing handcycle whose frame wraps around the rider.",
     "specs": {
       "Weight": "From 12.9 kg (28 lb)",
       "Max rider weight": "125 kg (276 lb)",
       "Gears": "Shimano 3x10",
       "Brakes": "SRAM",
       "Frame": "Aluminum"
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sunrise-medical-shark-rs.jpg"
   },
   {
     "slug": "sunrise-medical-shark-rt",
@@ -421,7 +423,8 @@
       "Brakes": "Shimano or SRAM S900 hydraulic disc front; Ultegra parking",
       "Wheels": "Front 700C, 27.5 or 26; rear 20\"",
       "Frame": "Carbon frame; aluminum adjustable fork"
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-carbide2.jpg"
   },
   {
     "slug": "praschberger-speedbike-comp-s",
@@ -588,32 +591,34 @@
     "name": "Oracing NAT-R",
     "maker": "oracing",
     "style": "delta-road",
-    "price": "€7,194 + VAT",
-    "checked": "November 2026",
+    "price": "Ask for a quote",
+    "checked": "December 2026",
     "eAssist": "option",
-    "about": "An aluminum racing recumbent, with an optional electric drive. It may be discontinued, as Oracing's website is gone.",
+    "about": "An aluminum racing recumbent, with an optional electric drive. Now sold as the RGK Nat R.",
     "specs": {
       "Weight": "12.5-13 kg (28-29 lb)",
       "Gears": "Shimano (Pro XT / Pro+ versions)",
       "Brakes": "Side-pull",
       "Frame": "Rigid aluminum"
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/oracing-nat-r.jpg"
   },
   {
     "slug": "oracing-nat-m",
     "name": "Oracing NAT-M",
     "maker": "oracing",
     "style": "delta-road",
-    "price": "€6,489 + VAT",
-    "checked": "November 2026",
+    "price": "Ask for a quote",
+    "checked": "December 2026",
     "eAssist": "option",
-    "about": "An aluminum recumbent that takes road or all-terrain tires, with optional rear suspension and electric drive. It may be discontinued, as Oracing's website is gone.",
+    "about": "An aluminum recumbent that takes road or all-terrain tires, with optional rear suspension and electric drive. Now sold as the RGK Nat M.",
     "specs": {
       "Gears": "Shimano, 50/34 chainrings",
       "Brakes": "Hydraulic disc",
       "Wheels": "26\" front / 20\" rear",
       "Frame": "Rigid aluminum"
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/oracing-nat-m.jpg"
   },
   {
     "slug": "freedom-concepts-strae-sport",
@@ -622,7 +627,8 @@
     "style": "delta-road",
     "eAssist": "no",
     "about": "A sporty recumbent for teenagers and adults, aimed at competitive riding.",
-    "link": "https://freedomconcepts.com/product/strae-series/strae-sport/"
+    "link": "https://freedomconcepts.com/product/strae-series/strae-sport/",
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-strae-sport.jpg"
   },
   {
     "slug": "varna-liberator",
@@ -896,7 +902,8 @@
       "Top speed": "25 km/h (assist)",
       "Gears": "27-speed",
       "Wheels": "26\" front, 2 x 20\" rear"
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-lupo.jpg"
   },
   {
     "slug": "chc-handcycle",
@@ -908,7 +915,8 @@
     "specs": {
       "Battery": "Rear dual-battery",
       "Range": "Up to 50 km (31 miles)"
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/chc-handcycle.jpg"
   },
   {
     "slug": "decathlon-hb500-adjustable-handbike",
@@ -937,7 +945,8 @@
     "style": "delta-recreational",
     "eAssist": "option",
     "about": "A semi-recumbent handcycle for riders aged 10 and up.",
-    "link": "https://freedomconcepts.com/product/expedition-series/defier/"
+    "link": "https://freedomconcepts.com/product/expedition-series/defier/",
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-defier.jpg"
   },
   {
     "slug": "freedom-concepts-expedition-ehdu",
@@ -946,7 +955,8 @@
     "style": "delta-recreational",
     "eAssist": "no",
     "about": "An upright handcycle in three sizes: EHDU12 for ages 4 to 8, EHDU16 for ages 7 to 14, and EHDU20 for ages 14 and up. Foot pedals can be added.",
-    "link": "https://freedomconcepts.com/product/expedition-series/ehdu12/"
+    "link": "https://freedomconcepts.com/product/expedition-series/ehdu12/",
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-expedition-ehdu.jpg"
   },
   {
     "slug": "hase-kettwiesel-handbike",
@@ -961,7 +971,8 @@
       "Gears": "Shimano Tiagra 9-speed + Schlumpf Mountain Drive",
       "Brakes": "Hydraulic disc",
       "Frame": "Aluminum or steel"
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/hase-kettwiesel-handbike.jpg"
   },
   {
     "slug": "pacific-cycles-e-handy",
@@ -1034,7 +1045,8 @@
       "Brakes": "Reversing drum + parking brake",
       "Wheels": "26\"",
       "Frame": "6061-T6 oval aluminum, 4130 chromoly fork"
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-xlt.jpg"
   },
   {
     "slug": "utah-trikes-hand-and-foot-cycle",
@@ -1684,7 +1696,8 @@
       "Gears": "Shimano Deore/XT 1x11 or Di2 (chin control option); Mountaindrive option",
       "Brakes": "Hydraulic disc + parking; back-pedal option",
       "Wheels": "20\" or 24\""
-    }
+    },
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pro-activ-nj1-e-assistant.jpg"
   },
   {
     "slug": "rio-mobility-dragonfly-20",

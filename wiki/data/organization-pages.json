@@ -75,6 +75,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/challenge-alaska-girdwood-photo-f5318b.jpg",
         "from": "challengealaska.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/challenge-alaska-photo-df6d41.jpg",
+        "from": "challengealaska.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/challenge-alaska-girdwood-photo-ca1787.jpg",
+        "from": "challengealaska.org"
       }
     ],
     "address": "740 Bonanza Avenue, Anchorage, AK",
@@ -148,6 +156,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/ozark-adaptive-sports-association-photo-c2e5a8.jpg",
+        "from": "ozasa.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/ozark-adaptive-sports-association-photo-1b3be2.jpg",
+        "from": "ozasa.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/ozark-adaptive-sports-association-photo-e7d4d4.jpg",
         "from": "ozasa.org"
       }
     ],
@@ -311,6 +327,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kootenay-adaptive-sports-association-photo-8c7213.jpg",
         "from": "kootenayadaptive.wordpress.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kootenay-adaptive-sports-association-photo-580348856.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kootenay-adaptive-sports-association-photo-418348856.jpg",
+        "from": "Facebook"
       }
     ],
     "address": "409 Broadway St W, Nakusp, BC, Canada",
@@ -359,6 +383,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/able-bodied-san-jose-photo-6ec2f2.jpg",
+        "from": "ablebodied.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/able-bodied-san-jose-photo-0e2940.jpg",
+        "from": "ablebodied.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/able-bodied-san-jose-photo-51ffbb.jpg",
         "from": "ablebodied.org"
       }
     ],
@@ -688,7 +720,13 @@
     ],
     "cycling": "https://runcim.org/?p=463",
     "offers": ["Handcycling events"],
-    "cyclingSeason": "Annual, early December"
+    "cyclingSeason": "Annual, early December",
+    "photos": [
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/california-international-marathon-photo-334909.jpg",
+        "from": "Facebook"
+      }
+    ]
   },
   "ORG-031": {
     "about": [
@@ -787,6 +825,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/central-california-adaptive-sports-center-photo-4b0dc1.jpg",
         "from": "centralcaladaptive.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/central-california-adaptive-sports-center-photo-df8a5a.jpg",
+        "from": "centralcaladaptive.org"
       }
     ],
     "address": "40885 Shaver Forest Rd, Shaver Lake, CA",
@@ -827,6 +869,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/challenged-athletes-foundation-caf-norcal-photo-d9af33.jpg",
+        "from": "challengedathletes.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/challenged-athletes-foundation-caf-photo-05384a.jpg",
         "from": "challengedathletes.org"
       }
     ],
@@ -1218,6 +1264,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/ramp-recreation-access-motivating-people-rampitup-org-photo-4eb8af.jpg",
         "from": "rampitup.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/ramp-recreation-access-motivating-people-rampitup-org-photo-590fef.jpg",
+        "from": "rampitup.org"
       }
     ],
     "offers": ["Handcycling lessons", "Handcycling events"],
@@ -1363,6 +1413,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/team-possabilities-photo-d2af0c.jpg",
         "from": "teampossabilities.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/team-possabilities-photo-7bbd0e.jpg",
+        "from": "teampossabilities.org"
       }
     ],
     "address": "25455 Barton Rd., Suite 109A, Loma Linda, CA",
@@ -1440,6 +1494,18 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/triumph-foundation-photo-d60c48.jpg",
         "from": "triumph-foundation.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/triumph-foundation-photo-f8ce35.jpg",
+        "from": "triumph-foundation.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/triumph-foundation-photo-eo6hyu.jpg",
+        "from": "Triumph Foundation on YouTube"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/triumph-foundation-photo-pxej58.jpg",
+        "from": "Triumph Foundation on YouTube"
       }
     ],
     "address": "27811 Avenue Hopkins, Unit 5, Valencia, CA",
@@ -1568,6 +1634,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-adventures-photo-f85b23.jpg",
         "from": "adaptiveadventures.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-adventures-photo-3b1473.jpg",
+        "from": "adaptiveadventures.org"
       }
     ],
     "address": "9053 Harlan Street # 34, Westminster, CO",
@@ -1618,6 +1688,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-association-asa-photo-e93c43.jpg",
         "from": "asadurango.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-association-asa-photo-f65af8.jpg",
+        "from": "asadurango.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-association-asa-photo-4ac172.jpg",
+        "from": "asadurango.com"
       }
     ],
     "address": "463 Turner Dr, Suite 105, Durango, CO",
@@ -1657,6 +1735,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-center-of-crested-butte-photo-bb6ba2.jpg",
+        "from": "adaptivesports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-center-of-crested-butte-photo-59d993.jpg",
         "from": "adaptivesports.org"
       }
     ],
@@ -1706,6 +1788,18 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/breckenridge-outdoor-education-center-photo-9877c6.jpg",
+        "from": "boec.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/breckenridge-outdoor-education-center-photo-ab7872.jpg",
+        "from": "boec.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/breckenridge-outdoor-education-center-photo-e43d1a.jpg",
+        "from": "boec.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/breckenridge-outdoor-education-center-photo-8816c5.jpg",
         "from": "boec.org"
       }
     ],
@@ -2211,6 +2305,18 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kids-mobility-network-photo-97aef9.jpg",
         "from": "kidsmobility.net"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kids-mobility-network-photo-938905.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kids-mobility-network-photo-383860.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kids-mobility-network-photo-050527.jpg",
+        "from": "Facebook"
       }
     ],
     "address": "7390 S Fraser St, Unit A, Centennial, CO",
@@ -2263,6 +2369,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/national-sports-center-for-the-disabled-photo-c8a3ff.jpg",
+        "from": "nscd.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/national-sports-center-for-the-disabled-photo-6938f2.jpg",
+        "from": "nscd.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/national-sports-center-for-the-disabled-photo-fcf190.jpg",
         "from": "nscd.org"
       }
     ],
@@ -2377,6 +2491,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/steamboat-adaptive-recreational-sports-stars-photo-1fc68c.jpg",
         "from": "steamboatstars.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/steamboat-adaptive-recreational-sports-stars-photo-186409.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/steamboat-adaptive-recreational-sports-stars-photo-ccf52e.jpg",
+        "from": "steamboatstars.com"
       }
     ],
     "address": "35465 US Hwy 40, Steamboat Springs, CO",
@@ -2436,6 +2558,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/telluride-adaptive-sports-program-photo-1d5ff1.jpg",
+        "from": "tellurideadaptivesports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/telluride-adaptive-sports-program-photo-dcb878.jpg",
+        "from": "tellurideadaptivesports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/telluride-adaptive-sports-program-photo-f83fd9.jpg",
         "from": "tellurideadaptivesports.org"
       }
     ],
@@ -2549,6 +2679,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/summit-adaptive-sports-photo-b8f213.jpg",
         "from": "summitadaptive.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/summit-adaptive-sports-photo-9804d7.jpg",
+        "from": "summitadaptive.org"
       }
     ],
     "address": "126 Ratlum Road, New Hartford, CT",
@@ -2660,6 +2794,18 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/catalyst-sports-inc-photo-6779cb.jpg",
         "from": "catalystsports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/catalyst-sports-inc-photo-761330.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/catalyst-sports-inc-photo-570041.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/catalyst-sports-inc-tn-photo-295424.jpg",
+        "from": "Facebook"
       }
     ],
     "address": "2020 Howell Mill Rd NW Suite D560, Atlanta, GA",
@@ -2680,19 +2826,14 @@
     ],
     "places": {
       "ORG-147": {
-        "address": "Asheville NC, 30325",
-        "about": "A Catalyst Sports ride, not necessarily at this chapter. Photos: catalystsports.org, catalystsports.org."
+        "address": "Asheville NC, 30325"
       },
       "ORG-148": {
-        "address": "4342 Floyd Rd SW, Mableton, GA 30126 Atlanta GA, 30325",
-        "about": "A Catalyst Sports ride, not necessarily at this chapter. Photos: catalystsports.org, catalystsports.org."
+        "address": "4342 Floyd Rd SW, Mableton, GA 30126 Atlanta GA, 30325"
       },
-      "ORG-149": {
-        "about": "A Catalyst Sports ride, not necessarily at this chapter. Photos: catalystsports.org, catalystsports.org."
-      },
+      "ORG-149": {},
       "ORG-150": {
-        "address": "2918 Sutherland Ave. Knoxville TN, 37901",
-        "about": "A Catalyst Sports ride, not necessarily at this chapter. Photos: catalystsports.org."
+        "address": "2918 Sutherland Ave. Knoxville TN, 37901"
       }
     }
   },
@@ -2725,6 +2866,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-iowa-photo-b4359e.jpg",
         "from": "adaptivesportsiowa.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-iowa-photo-781453.jpg",
+        "from": "Facebook"
       }
     ],
     "address": "1421 S. Bell Ave., Ste. 104, Ames, IA",
@@ -2765,6 +2910,12 @@
         "name": "YouTube",
         "link": "https://www.youtube.com/@HigherGroundUSA"
       }
+    ],
+    "photos": [
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/higher-ground-usa-inc-photo-mlwkoe.jpg",
+        "from": "Higher Ground USA, Inc. on YouTube"
+      }
     ]
   },
   "ORG-156": {
@@ -2781,6 +2932,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/valley-adaptive-sports-photo-a4d0b4.jpg",
         "from": "valleyadaptivesports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/valley-adaptive-sports-photo-555976.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/valley-adaptive-sports-photo-191148.jpg",
+        "from": "Facebook"
       }
     ],
     "address": "PO Box 236, Driggs, ID",
@@ -2811,6 +2970,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/dare2tri-photo-227d26.jpg",
+        "from": "dare2tri.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/dare2tri-photo-09ff81.jpg",
         "from": "dare2tri.org"
       }
     ],
@@ -2876,6 +3039,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/shirley-ryan-abilitylab-adaptive-sports-and-fitness-program-photo-a6140d.jpg",
         "from": "sralab.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/shirley-ryan-abilitylab-adaptive-sports-and-fitness-program-photo-5pffbu.jpg",
+        "from": "Shirley Ryan AbilityLab Adaptive Sports and Fitness Program on YouTube"
       }
     ],
     "address": "541 North Fairbanks Mezzanine, Chicago, IL",
@@ -3095,6 +3262,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-outdoor-education-center-photo-553f67.jpg",
         "from": "adaptiveoutdooreducationcenter.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-outdoor-education-center-photo-475348.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-outdoor-education-center-photo-278055.jpg",
+        "from": "Facebook"
       }
     ],
     "address": "3000 Outdoor Center Rd., Carrabassett Valley, ME",
@@ -3138,6 +3313,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maine-adaptive-sports-recreation-photo-2b8d62.jpg",
+        "from": "maineadaptive.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maine-adaptive-sports-recreation-photo-489762.jpg",
         "from": "maineadaptive.org"
       }
     ],
@@ -3346,6 +3525,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/dream-adaptive-recreation-photo-084d7c.jpg",
         "from": "dreamadaptive.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/dream-adaptive-recreation-photo-8f0ed4.jpg",
+        "from": "dreamadaptive.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/dream-adaptive-recreation-photo-17e9e1.jpg",
+        "from": "dreamadaptive.org"
       }
     ],
     "address": "P.O. Box 4084, Whitefish, MT",
@@ -3481,6 +3668,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/north-carolina-adapted-sports-photo-fbb1d7.jpg",
         "from": "ncadaptedsports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/north-carolina-adapted-sports-photo-8b1b21.jpg",
+        "from": "ncadaptedsports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/north-carolina-adapted-sports-photo-084e47.jpg",
+        "from": "ncadaptedsports.org"
       }
     ],
     "social": [
@@ -3518,6 +3713,10 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/granite-state-adaptive-photo-18dac6.jpg",
+        "from": "gsadaptivesports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/granite-state-adaptive-photo-092a26.jpg",
         "from": "gsadaptivesports.org"
       }
     ],
@@ -3633,6 +3832,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/all-season-adaptive-sports-photo-fa343d.jpg",
         "from": "allseasonadaptivesports.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/all-season-adaptive-sports-photo-ee6ac2.jpg",
+        "from": "allseasonadaptivesports.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/all-season-adaptive-sports-photo-4f2b79.jpg",
+        "from": "allseasonadaptivesports.com"
       }
     ],
     "address": "1286 Ski Run Rd, Alto, NM",
@@ -3728,7 +3935,17 @@
         "link": "https://www.instagram.com/cthfoundationnm"
       }
     ],
-    "offers": ["Handcycling lessons", "Handcycling events"]
+    "offers": ["Handcycling lessons", "Handcycling events"],
+    "photos": [
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/tread-setters-adaptive-cycling-carrie-tingley-hospital-foundation-photo-d95668.jpg",
+        "from": "carrietingleyhospitalfoundation.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/tread-setters-adaptive-cycling-carrie-tingley-hospital-foundation-photo-468d4e.jpg",
+        "from": "carrietingleyhospitalfoundation.org"
+      }
+    ]
   },
   "ORG-196": {
     "about": [
@@ -3836,6 +4053,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/the-bridge-adaptive-sports-and-recreation-photo-a15c54.jpg",
         "from": "thebridgeadaptive.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/the-bridge-adaptive-sports-and-recreation-photo-813dbd.jpg",
+        "from": "thebridgeadaptive.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/the-bridge-adaptive-sports-and-recreation-photo-ae7d49.jpg",
+        "from": "thebridgeadaptive.org"
       }
     ],
     "phone": "(513) 477-2467",
@@ -3860,6 +4085,10 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/youth-challenge-photo-8ea40e.jpg",
+        "from": "youthchallengesports.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/youth-challenge-photo-c2cee3.jpg",
         "from": "youthchallengesports.com"
       }
     ],
@@ -3929,6 +4158,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-northwest-photo-4e8049.jpg",
         "from": "adaptivesportsnw.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-northwest-photo-211e86.jpg",
+        "from": "adaptivesportsnw.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptive-sports-northwest-photo-c594c7.jpg",
+        "from": "adaptivesportsnw.org"
       }
     ],
     "address": "10541 SE Cherry Blossom Dr, Portland, OR",
@@ -3975,6 +4212,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/oregon-adaptive-sports-photo-c765b4.jpg",
+        "from": "oregonadaptivesports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/oregon-adaptive-sports-photo-ad7685.jpg",
+        "from": "oregonadaptivesports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/oregon-adaptive-sports-photo-7657a1.jpg",
         "from": "oregonadaptivesports.org"
       }
     ],
@@ -4039,6 +4284,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pennsylvania-center-for-adapted-sports-photo-cf41ea.jpg",
+        "from": "centeronline.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pennsylvania-center-for-adapted-sports-photo-740404.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pennsylvania-center-for-adapted-sports-photo-8d4d02.jpg",
         "from": "centeronline.com"
       }
     ],
@@ -4136,6 +4389,14 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/empower-spinal-cord-injury-inc-photo-2b083e.jpg",
+        "from": "empowersci.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/empower-spinal-cord-injury-inc-photo-98ce52.jpg",
+        "from": "empowersci.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/empower-spinal-cord-injury-inc-photo-6f735d.jpg",
         "from": "empowersci.org"
       }
     ],
@@ -4261,6 +4522,12 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/kinetickidstx"
       }
+    ],
+    "photos": [
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kinetic-kids-photo-442372.jpg",
+        "from": "Facebook"
+      }
     ]
   },
   "ORG-217": {
@@ -4271,6 +4538,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rise-adaptive-sports-photo-ek-cmg.jpg",
         "from": "RISE Adaptive Sports on YouTube"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rise-adaptive-sports-photo-79df41.jpg",
+        "from": "riseadaptivesports.org"
       }
     ],
     "address": "2140 E. Southlake Blvd. Suite L-663, Southlake, TX",
@@ -4311,6 +4582,12 @@
         "name": "YouTube",
         "link": "https://www.youtube.com/user/movinmavstv2"
       }
+    ],
+    "photos": [
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/university-of-texas-at-arlington-photo-804940.jpg",
+        "from": "Facebook"
+      }
     ]
   },
   "ORG-219": {
@@ -4331,7 +4608,13 @@
         "link": "https://www.instagram.com/commonground_adventures"
       }
     ],
-    "offers": ["Handcycling events"]
+    "offers": ["Handcycling events"],
+    "photos": [
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/common-ground-outdoor-adventures-photo-870773.jpg",
+        "from": "Facebook"
+      }
+    ]
   },
   "ORG-220": {
     "about": [
@@ -4344,6 +4627,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/national-ability-center-photo-f61166.jpg",
+        "from": "nationalabilitycenter.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/national-ability-center-photo-252c62.jpg",
         "from": "nationalabilitycenter.org"
       }
     ],
@@ -4424,6 +4711,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/trails-photo-5bb3b5.jpg",
         "from": "utrails.us"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/trails-photo-e12679.jpg",
+        "from": "utrails.us"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/trails-photo-fc88ee.jpg",
+        "from": "utrails.us"
       }
     ],
     "address": "729 Arapeen Drive, Salt Lake City, UT",
@@ -4455,6 +4750,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/wasatch-adaptive-sports-photo-14804c.jpg",
+        "from": "wasatchadaptivesports.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/wasatch-adaptive-sports-photo-288280.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/wasatch-adaptive-sports-photo-f1e9a4.jpg",
         "from": "wasatchadaptivesports.org"
       }
     ],
@@ -4503,6 +4806,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sportable-photo-8a1cdc.jpg",
+        "from": "sportable.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sportable-photo-f47de6.jpg",
         "from": "sportable.org"
       }
     ],
@@ -4745,6 +5052,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/just-hands-foundation-photo-830c59.jpg",
         "from": "justhands.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/just-hands-foundation-photo-915b16.jpg",
+        "from": "justhands.org"
       }
     ],
     "address": "186 West Cornwall Rd, Sharon, CT",
@@ -4806,6 +5117,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adelante-on-wheels-photo-c45677.jpg",
         "from": "adelanteonwheels.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adelante-on-wheels-photo-257018.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adelante-on-wheels-photo-131183.jpg",
+        "from": "Facebook"
       }
     ],
     "address": "Zandbergsweg 111, Hoensbroek, Netherlands",
@@ -4860,6 +5179,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stichting-bea-photo-ff3501.jpg",
         "from": "stichtingbea.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stichting-bea-photo-127828.jpg",
+        "from": "Facebook"
       }
     ],
     "address": "Dilgtweg 5, Haren, Netherlands",
@@ -4880,6 +5203,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handbikevereniging-bocht-18-photo-b5b546.jpg",
+        "from": "handbikeverenigingbocht18.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handbikevereniging-bocht-18-photo-ee7fae.jpg",
         "from": "handbikeverenigingbocht18.nl"
       }
     ],
@@ -4921,6 +5248,14 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/gsc-emmen-photo-c66e4d.jpg",
+        "from": "gscemmen.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/gsc-emmen-photo-36eb6d.jpg",
+        "from": "gscemmen.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/gsc-emmen-photo-31c046.jpg",
         "from": "gscemmen.nl"
       }
     ],
@@ -4984,6 +5319,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rwc-ahoy-photo-0af0af.jpg",
         "from": "rwcahoy.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rwc-ahoy-photo-ae98ab.jpg",
+        "from": "rwcahoy.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rwc-ahoy-photo-22f9dc.jpg",
+        "from": "rwcahoy.nl"
       }
     ],
     "address": "Landscheiding 101, Rotterdam, Netherlands",
@@ -5004,6 +5347,14 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/wv-het-stadion-photo-058437.jpg",
+        "from": "wvhetstadion.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/wv-het-stadion-photo-4352fc.jpg",
+        "from": "wvhetstadion.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/wv-het-stadion-photo-671a62.jpg",
         "from": "wvhetstadion.nl"
       }
     ],
@@ -5069,6 +5420,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handbikebattle-photo-899cb8.jpg",
         "from": "handbikebattle.nl"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handbikebattle-photo-607803.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handbikebattle-photo-561809.jpg",
+        "from": "Facebook"
       }
     ],
     "social": [
@@ -5092,6 +5451,10 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rsg-hannover-94-photo-f85373.jpg",
+        "from": "rsghannover.de"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rsg-hannover-94-photo-6d8517.jpg",
         "from": "rsghannover.de"
       }
     ],
@@ -5135,6 +5498,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rollstuhlsport-ludwigsburg-photo-259282.jpg",
         "from": "vfr-ludwigsburg.de"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rollstuhlsport-ludwigsburg-photo-f91546.jpg",
+        "from": "vfr-ludwigsburg.de"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rollstuhlsport-ludwigsburg-photo-c5dc73.jpg",
+        "from": "vfr-ludwigsburg.de"
       }
     ],
     "address": "Wichernstraße 2, Ludwigsburg, Germany",
@@ -5171,7 +5542,8 @@
       }
     ],
     "cycling": "https://www.rolli-treff-franken.de/Angebote/Handbike-Gruppe-Roadrunner/",
-    "offers": ["Handcycling events"]
+    "offers": ["Handcycling events"],
+    "photos": []
   },
   "ORG-438": {
     "about": [
@@ -5201,6 +5573,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rollstuhl-sport-club-tirol-unterland-photo-4b1994.jpg",
+        "from": "rsctu.at"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rollstuhl-sport-club-tirol-unterland-photo-343c8c.jpg",
+        "from": "rsctu.at"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rollstuhl-sport-club-tirol-unterland-photo-59e666.jpg",
         "from": "rsctu.at"
       }
     ],
@@ -5267,6 +5647,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/insuperabili-photo-950eee.jpg",
         "from": "insuperabili.ch"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/insuperabili-photo-fe9a8d.jpg",
+        "from": "insuperabili.ch"
       }
     ],
     "social": [
@@ -5293,6 +5677,10 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/comit-d-partemental-handisport-de-l-is-re-photo-260919.jpg",
+        "from": "isere-handisport.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/comit-d-partemental-handisport-de-l-is-re-photo-df9430.jpg",
         "from": "isere-handisport.org"
       }
     ],
@@ -5446,6 +5834,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/ona-bikes-photo-30addc.jpg",
         "from": "ona-bikes.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/ona-bikes-photo-fa022b.jpg",
+        "from": "ona-bikes.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/ona-bikes-photo-490047.jpg",
+        "from": "ona-bikes.com"
       }
     ],
     "address": "215 Route de la Passerelle, Charvonnex, France",
@@ -5526,6 +5922,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/road-runner-handi-sport-photo-4f7968.jpg",
         "from": "roadrunner-handisport.fr"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/road-runner-handi-sport-photo-000001.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/road-runner-handi-sport-photo-000003.jpg",
+        "from": "Facebook"
       }
     ],
     "social": [
@@ -5549,6 +5953,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/as-handivienne-photo-0fe794.jpg",
+        "from": "handivienne.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/as-handivienne-photo-4247fb.jpg",
+        "from": "handivienne.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/as-handivienne-photo-198f72.jpg",
         "from": "handivienne.org"
       }
     ],
@@ -5575,6 +5987,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handiventure-l-man-photo-32df1a.jpg",
         "from": "handiventure-leman.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handiventure-l-man-photo-bc3bbc.jpg",
+        "from": "handiventure-leman.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handiventure-l-man-photo-8fc034.jpg",
+        "from": "handiventure-leman.org"
       }
     ],
     "social": [
@@ -5597,6 +6017,18 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/club-handisport-aixois-photo-dddb79.jpg",
+        "from": "clubhandiaix.fr"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/club-handisport-aixois-photo-3f9fd4.jpg",
+        "from": "clubhandiaix.fr"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/club-handisport-aixois-photo-46f3e2.jpg",
+        "from": "clubhandiaix.fr"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/club-handisport-aixois-photo-5b7250.jpg",
         "from": "clubhandiaix.fr"
       }
     ],
@@ -5648,6 +6080,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/obiettivo-3-photo-8b87a5.jpg",
         "from": "obiettivo3.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/obiettivo-3-photo-03554f.jpg",
+        "from": "obiettivo3.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/obiettivo-3-photo-f6f0d8.jpg",
+        "from": "obiettivo3.com"
       }
     ],
     "social": [
@@ -5674,6 +6114,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sbs-special-bergamo-sport-photo-1c7030.jpg",
         "from": "sbsbergamo.eu"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sbs-special-bergamo-sport-photo-f053af.jpg",
+        "from": "sbsbergamo.eu"
       }
     ],
     "social": [
@@ -5690,6 +6134,10 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/galm-verona-photo-ab5646.jpg",
+        "from": "galm.it"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/galm-verona-photo-dafe39.jpg",
         "from": "galm.it"
       }
     ],
@@ -5709,6 +6157,18 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/fundaci-n-tambi-n-photo-cf9677.jpg",
+        "from": "tambien.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/fundaci-n-tambi-n-photo-53d737.jpg",
+        "from": "tambien.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/fundaci-n-tambi-n-photo-c6da79.jpg",
+        "from": "tambien.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/fundaci-n-tambi-n-photo-a0f001.jpg",
         "from": "tambien.org"
       }
     ],
@@ -5792,6 +6252,18 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/dansk-h-ndcykelklub-photo-cfe3cb.jpg",
         "from": "handbike.dk"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/dansk-h-ndcykelklub-photo-667603.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/dansk-h-ndcykelklub-photo-098056.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/dansk-h-ndcykelklub-photo-334660.jpg",
+        "from": "Facebook"
       }
     ],
     "social": [
@@ -5931,6 +6403,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handcycling-association-uk-photo-2274ba.jpg",
         "from": "handcycling.org.uk"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handcycling-association-uk-photo-7564c4.jpg",
+        "from": "handcycling.org.uk"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handcycling-association-uk-photo-e36d5d.jpg",
+        "from": "handcycling.org.uk"
       }
     ],
     "social": [
@@ -6048,6 +6528,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/wheels-for-wellbeing-photo-06c0d7.jpg",
         "from": "wheelsforwellbeing.org.uk"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/wheels-for-wellbeing-photo-927776.jpg",
+        "from": "wheelsforwellbeing.org.uk"
       }
     ],
     "address": "336 Brixton Road, London, UK",
@@ -6114,6 +6598,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/get-cycling-photo-70b1ee.jpg",
         "from": "getcycling.org.uk"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/get-cycling-photo-611452.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/get-cycling-photo-23a282.jpg",
+        "from": "getcycling.org.uk"
       }
     ],
     "address": "22 Hospital Fields Road, York, UK",
@@ -6144,6 +6636,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/cycles4all-pavilion-on-the-park-photo-90a737.jpg",
+        "from": "paviliononthepark.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/cycles4all-pavilion-on-the-park-photo-41d853.jpg",
         "from": "paviliononthepark.org"
       }
     ],
@@ -6240,6 +6736,10 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/beics-antur-photo-37b92a.jpg",
+        "from": "anturwaunfawr.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/beics-antur-photo-9df404.jpg",
         "from": "anturwaunfawr.org"
       }
     ],
@@ -6359,6 +6859,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handcycling-club-of-canada-photo-7723bf.jpg",
         "from": "handcycling.ca"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handcycling-club-of-canada-photo-257445.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handcycling-club-of-canada-photo-877973.jpg",
+        "from": "Facebook"
       }
     ],
     "social": [
@@ -6384,6 +6892,14 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/spinal-cord-injury-bc-adaptive-cycling-photo-7f6e08.jpg",
+        "from": "sci-bc.ca"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/spinal-cord-injury-bc-adaptive-cycling-photo-cb0484.jpg",
+        "from": "sci-bc.ca"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/spinal-cord-injury-bc-adaptive-cycling-photo-a231c4.jpg",
         "from": "sci-bc.ca"
       }
     ],
@@ -6417,6 +6933,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bc-mobility-opportunities-society-bcmos-photo-f5f5c1.jpg",
+        "from": "bcmos.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bc-mobility-opportunities-society-bcmos-photo-9b3943.jpg",
         "from": "bcmos.org"
       }
     ],
@@ -6508,6 +7028,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/whistler-adaptive-sports-program-photo-f82f12.jpg",
         "from": "whistleradaptive.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/whistler-adaptive-sports-program-photo-c5111f.jpg",
+        "from": "whistleradaptive.com"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/whistler-adaptive-sports-program-photo-8fe35a.jpg",
+        "from": "whistleradaptive.com"
       }
     ],
     "address": "1090 Legacy Way, Whistler, BC, Canada",
@@ -6575,6 +7103,18 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/break-the-boundary-photo-c49951.jpg",
         "from": "breaktheboundary.com.au"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/break-the-boundary-photo-643443.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/break-the-boundary-photo-018494.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/break-the-boundary-photo-cec9cb.jpg",
+        "from": "breaktheboundary.com.au"
       }
     ],
     "address": "361 Paulls Valley Road, Paulls Valley, WA, Australia",
@@ -6594,6 +7134,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sargood-on-collaroy-photo-d89be6.jpg",
         "from": "sargoodoncollaroy.com.au"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sargood-on-collaroy-photo-231141.jpg",
+        "from": "Facebook"
       }
     ],
     "address": "1 Brissenden Avenue, Collaroy, NSW, Australia",
@@ -6637,6 +7181,10 @@
       },
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptmtb-photo-280b58.jpg",
+        "from": "adaptmtb.nz"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/adaptmtb-photo-68a9aa.jpg",
         "from": "adaptmtb.nz"
       }
     ],
@@ -6706,6 +7254,18 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/para-cycling-federation-of-singapore-photo-92063b.jpg",
+        "from": "paracycling.sg"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/para-cycling-federation-of-singapore-photo-3b115b.jpg",
+        "from": "paracycling.sg"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/para-cycling-federation-of-singapore-photo-841daa.jpg",
+        "from": "paracycling.sg"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/para-cycling-federation-of-singapore-photo-c23344.jpg",
         "from": "paracycling.sg"
       }
     ],
@@ -6801,6 +7361,14 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/instituto-athlon-photo-bc6cae.jpg",
         "from": "institutoathlon.org.br"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/instituto-athlon-photo-867f03.jpg",
+        "from": "institutoathlon.org.br"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/instituto-athlon-photo-fea733.jpg",
+        "from": "institutoathlon.org.br"
       }
     ],
     "address": "Rua Bacabal 140, São José dos Campos, Brazil",
@@ -6828,6 +7396,10 @@
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bike-tour-sp-photo-eb2dd5.jpg",
         "from": "biketoursp.com.br"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bike-tour-sp-photo-ff18d5.jpg",
+        "from": "biketoursp.com.br"
       }
     ],
     "social": [
@@ -6854,6 +7426,10 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/cilsa-photo-93322d.jpg",
+        "from": "cilsa.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/cilsa-photo-684c10.jpg",
         "from": "cilsa.org"
       }
     ],
@@ -6912,16 +7488,13 @@
     "offers": ["Events"],
     "places": {
       "ORG-511": {
-        "address": "Harrow Civic Centre, Station Road",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk."
+        "address": "Harrow Civic Centre, Station Road"
       },
       "ORG-513": {
-        "address": "Middleton Grove",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk."
+        "address": "Middleton Grove"
       },
       "ORG-519": {
         "address": "Croxteth Hall & Country Park, Off Muirhead Avenue East",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7469 148247"
       },
       "ORG-520": {
@@ -6931,27 +7504,22 @@
       },
       "ORG-521": {
         "address": "The Dome",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 1302 370777"
       },
       "ORG-522": {
         "address": "Harrier Centre - Athletic Park, King George Fields",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7792 616750"
       },
       "ORG-523": {
         "address": "Wilsons Playing Fields, Woodland Drive",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7801 731311"
       },
       "ORG-524": {
         "address": "UCLAN Sports Arena, Tom Benson Way, Cottam",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7469 148245"
       },
       "ORG-525": {
         "address": "Blantyre Street",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7704 167085"
       },
       "ORG-526": {
@@ -6960,7 +7528,6 @@
       },
       "ORG-527": {
         "address": "The Sportsbox, Egley Road",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7736 974539"
       },
       "ORG-528": {
@@ -6970,7 +7537,6 @@
       },
       "ORG-529": {
         "address": "Colchester Sports Park",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7736 974538"
       },
       "ORG-530": {
@@ -6980,12 +7546,10 @@
       },
       "ORG-531": {
         "address": "Weir Archer Athletics and Fitness Centre, 422a Kingston Road",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7736 974539"
       },
       "ORG-532": {
         "address": "Shorefields School, 114 Holland Road",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7719 073532"
       },
       "ORG-533": {
@@ -6995,17 +7559,14 @@
       },
       "ORG-534": {
         "address": "Acorn Village, Clacton Road",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 1206 918989"
       },
       "ORG-535": {
         "address": "Tennis Courts, Lower Marine Parade",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7450 561599"
       },
       "ORG-536": {
         "address": "Boundary Road",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7730 158496"
       },
       "ORG-537": {
@@ -7015,12 +7576,10 @@
       },
       "ORG-538": {
         "address": "Recreation Ground",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7736 974538"
       },
       "ORG-539": {
         "address": "Braintree Sport & Health Club, Panfield Lane",
-        "about": "A Wheels for All session, not necessarily at this location. Photo: wheelsforall.org.uk.",
         "phone": "+44 7450 561599"
       }
     }
@@ -7081,6 +7640,14 @@
     "photos": [
       {
         "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/poynton-pedals-for-all-photo-008bdd.jpg",
+        "from": "poyntonpedalsforall.co.uk"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/poynton-pedals-for-all-photo-114968.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/poynton-pedals-for-all-photo-a1fe99.jpg",
         "from": "poyntonpedalsforall.co.uk"
       }
     ],
@@ -7196,6 +7763,16 @@
       },
       {
         "name": "TerrainHopper Overlander"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/access-mt-blanc-photo-15f610.jpg",
+        "from": "wheelsinmotion.org"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/access-mt-blanc-photo-827611.jpg",
+        "from": "wheelsinmotion.org"
       }
     ]
   },
