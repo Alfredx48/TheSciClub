@@ -23,7 +23,7 @@ export function CompareToggle({ id, name }: { id: Picked; name: string }) {
       ) : (
         <Plus aria-hidden="true" className="h-4 w-4" />
       )}
-      Compare
+      {on ? 'Picked' : 'Compare'}
     </button>
   );
 }

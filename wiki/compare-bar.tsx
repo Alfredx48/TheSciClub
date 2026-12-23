@@ -14,10 +14,10 @@ export function CompareBar() {
     <>
       {/* Room for it, so it never covers the foot of the page. */}
       <div aria-hidden="true" className="h-20" />
-      <div className="fixed inset-x-0 bottom-0 z-40 border-line border-t bg-paper/95 pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgb(0_0_0/0.08)] backdrop-blur">
+      <div className="fixed inset-x-0 bottom-0 z-40 border-line border-t bg-paper pb-[env(safe-area-inset-bottom)] shadow-[0_-4px_16px_rgb(0_0_0/0.08)]">
         <div className="mx-auto flex max-w-[76rem] items-center justify-between gap-3 px-4 py-3">
           <p aria-live="polite" className="font-bold">
-            {picked.length === 1 ? '1 picked to compare' : `${picked.length} picked to compare`}
+            {picked.length} picked
           </p>
           <div className="flex gap-2">
             <button

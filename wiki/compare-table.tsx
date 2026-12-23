@@ -6,7 +6,7 @@ import { typesOf } from './guides';
 import { Picture } from './handcycle-cards';
 import { handcycleOf, styleOf } from './handcycles';
 import { ITEMS } from './items';
-import { makerOf } from './organizations';
+import { makerOf, pageOf } from './organizations';
 import { LINK, PageLink } from './shell';
 
 const E_ASSIST = { yes: 'Yes', option: 'Optional', no: 'No', motor: 'Motor only, no crank' };
@@ -18,9 +18,16 @@ interface Column {
   picture: ReactNode;
   price: string;
   maker: string | undefined;
+  /** Its maker's page, where it has one. */
+  makerPage?: `maker=${string}` | `org=${string}` | undefined;
   type: string | undefined;
   facts: Readonly<Record<string, string>>;
 }
+
+const pageAt = (slug: string) => {
+  const maker = makerOf(slug);
+  return maker ? pageOf(maker) : undefined;
+};
 
 function columnOf(id: Picked): Column | null {
   const [kind, slug = ''] = id.split('=');
@@ -34,6 +41,7 @@ function columnOf(id: Picked): Column | null {
       picture: <Picture handcycle={cycle} className="h-24 w-full sm:h-32" />,
       price: price ?? 'Ask for a quote',
       maker: makerOf(maker)?.name,
+      makerPage: pageAt(maker),
       type: styleOf(style).name,
       facts: {
         ...specs,
@@ -51,6 +59,7 @@ function columnOf(id: Picked): Column | null {
     picture: <Shown picture={pictures?.[0]} sport={sport} className="h-24 w-full sm:h-32" />,
     price: gone ? 'No longer made' : (price ?? 'Ask for a quote'),
     maker: makerOf(maker)?.name ?? madeBy,
+    makerPage: pageAt(maker),
     type: typesOf(sport).find(({ id: one }) => one === type)?.name,
     facts: { ...specs, ...(quad ? { 'Quad controls or grips': 'Yes' } : {}) },
   };
@@ -76,7 +85,17 @@ export function CompareTable({
   );
   const rows: [string, (column: Column) => ReactNode][] = [
     ['Price', ({ price }) => <span className="font-bold">{price}</span>],
-    ['Made by', ({ maker }) => maker ?? '—'],
+    [
+      'Made by',
+      ({ maker, makerPage }) =>
+        makerPage ? (
+          <PageLink page={makerPage} className={LINK}>
+            {maker}
+          </PageLink>
+        ) : (
+          (maker ?? '—')
+        ),
+    ],
     ['Type', ({ type }) => type ?? '—'],
     // A row nobody's figure is known for says nothing.
     ...[...KEY_FACTS, ...rest]
