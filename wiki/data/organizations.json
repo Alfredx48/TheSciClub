@@ -30,7 +30,16 @@
         "country": "Canada",
         "latitude": 51.07606,
         "longitude": -115.31996,
-        "sports": ["cycling", "paddling", "trails", "snow"]
+        "sports": [
+          "cycling",
+          "paddling",
+          "trails",
+          "snow",
+          "fishing",
+          "climbing",
+          "swimming",
+          "ice"
+        ]
       }
     ]
   },
@@ -3718,7 +3727,7 @@
         "country": "USA",
         "latitude": 26.00216,
         "longitude": -80.17999,
-        "sports": ["cycling", "paddling", "court", "fishing"]
+        "sports": ["cycling", "paddling", "court", "fishing", "swimming"]
       }
     ]
   },
@@ -3780,7 +3789,7 @@
         "country": "USA",
         "latitude": 35.59537,
         "longitude": -82.55083,
-        "sports": ["cycling", "climbing"]
+        "sports": ["cycling", "climbing", "trails", "snow"]
       },
       {
         "id": "ORG-148",
@@ -4167,8 +4176,7 @@
         "longitude": -76.92698,
         "sports": ["cycling", "paddling", "court", "ice", "fitness"]
       }
-    ],
-    "unsure": ["paddling"]
+    ]
   },
   {
     "id": "ORG-168",
@@ -4668,7 +4676,7 @@
         "country": "USA",
         "latitude": 40.66871,
         "longitude": -74.11431,
-        "sports": ["cycling", "swimming", "running", "shooting"]
+        "sports": ["cycling", "swimming", "running", "shooting", "court"]
       }
     ]
   },
@@ -6335,7 +6343,7 @@
         "country": "Switzerland",
         "latitude": 47.13825,
         "longitude": 8.13113,
-        "sports": ["cycling", "court", "ice", "running", "surf"]
+        "sports": ["cycling", "court", "ice", "running", "surf", "snow", "sailing"]
       }
     ]
   },
@@ -6730,7 +6738,18 @@
         "country": "Spain",
         "latitude": 40.46808,
         "longitude": -3.6631,
-        "sports": ["cycling", "fitness", "snow", "surf"]
+        "sports": [
+          "cycling",
+          "fitness",
+          "snow",
+          "surf",
+          "sailing",
+          "paddling",
+          "climbing",
+          "trails",
+          "swimming",
+          "court"
+        ]
       }
     ]
   },
@@ -7189,7 +7208,7 @@
         "country": "Canada",
         "latitude": 50.07844,
         "longitude": -123.04335,
-        "sports": ["cycling", "fitness", "paddling", "snow", "swimming"]
+        "sports": ["cycling", "fitness", "paddling", "snow", "swimming", "trails"]
       }
     ]
   },
@@ -10708,7 +10727,7 @@
         "city": "Newman Lake",
         "region": "WA",
         "country": "USA",
-        "sports": ["court", "fitness", "running"],
+        "sports": ["court", "fitness", "running", "ice", "swimming"],
         "latitude": 47.7113,
         "longitude": -117.053
       },
@@ -11077,7 +11096,7 @@
         "city": "Las Vegas",
         "region": "NV",
         "country": "USA",
-        "sports": ["court"],
+        "sports": ["court", "fitness", "trails"],
         "latitude": 36.1756,
         "longitude": -115.1373
       },
@@ -17935,7 +17954,8 @@
         "longitude": -111.4893,
         "sports": ["paddling"]
       }
-    ]
+    ],
+    "unsure": ["trails"]
   },
   {
     "id": "ORG-662",
