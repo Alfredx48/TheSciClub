@@ -25069,5 +25069,1215 @@
         "sport": "surf"
       }
     ]
+  },
+  "ORG-655": {
+    "about": ["Adaptive snow and water sports in southern Wisconsin and the Chicago area."],
+    "email": "info@adaptivemobilityproviders.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/profile.php?id=61571138547259"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/ampadaptive/"
+      }
+    ],
+    "sports": {
+      "snow": {
+        "note": "Sit-skiing, stand-up skiing and snowboarding with an instructor.",
+        "link": "https://www.adaptivemobilityproviders.org/programs",
+        "about": ["Sit-skiing, stand-up skiing and snowboarding with an instructor."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "January 4, 6, 11, 13 and 20, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Wilmot Mountain, Wisconsin"
+          },
+          {
+            "name": "Cost",
+            "value": "A modest fee covers lift ticket and equipment; scholarships available"
+          },
+          {
+            "name": "Equipment",
+            "value": "Included"
+          }
+        ]
+      },
+      "surf": {
+        "note": "Water skiing and wakeboarding on Water Sports Wednesdays.",
+        "link": "https://www.adaptivemobilityproviders.org/programs",
+        "about": ["Water skiing and wakeboarding on Water Sports Wednesdays."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Every other Wednesday, June to August, 10 am to 3 pm (2026 dates; 2027 not posted yet)"
+          },
+          {
+            "name": "Where",
+            "value": "W5625 West Shore Dr, Elkhorn, Wisconsin"
+          },
+          {
+            "name": "Cost",
+            "value": "$50 with equipment, instruction and lunch"
+          },
+          {
+            "name": "Equipment",
+            "value": "Included"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Kayaking and paddleboarding on Water Sports Wednesdays, and separate kayak days on the Chicago and Fox rivers.",
+        "link": "https://www.adaptivemobilityproviders.org/programs",
+        "about": [
+          "Kayaking and paddleboarding on Water Sports Wednesdays, and separate kayak days on the Chicago and Fox rivers."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "June to August"
+          },
+          {
+            "name": "Cost",
+            "value": "$50 on Water Sports Wednesdays"
+          },
+          {
+            "name": "Equipment",
+            "value": "Included on Water Sports Wednesdays"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "Fishing as part of Water Sports Wednesdays.",
+        "link": "https://www.adaptivemobilityproviders.org/programs",
+        "about": ["Fishing as part of Water Sports Wednesdays."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "June to August"
+          },
+          {
+            "name": "Where",
+            "value": "Lauderdale Lakes, Elkhorn, Wisconsin"
+          },
+          {
+            "name": "Cost",
+            "value": "$50 for the day"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-656": {
+    "about": [
+      "Adaptive ski and snowboard lessons in the Catskills, with summer programs and trips for veterans."
+    ],
+    "phone": "(518) 734-5070",
+    "email": "info@adaptivesportsfoundation.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/asfwindham"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/adaptive_sports_foundation/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/channel/UCGDdNjq2iTU6k1D6a-t1AeQ"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/org-photos/adaptive-sports-foundation-photo-5f7c19.webp",
+        "from": "adaptivesportsfoundation.org",
+        "page": "https://www.adaptivesportsfoundation.org"
+      }
+    ],
+    "sports": {
+      "snow": {
+        "note": "Ski and snowboard lessons, most of them two hours long. Indoor lessons at Big SNOW in New Jersey in summer.",
+        "link": "https://www.adaptivesportsfoundation.org/winter-programs/",
+        "about": [
+          "Ski and snowboard lessons, most of them two hours long. Indoor lessons at Big SNOW in New Jersey in summer."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "December to March; Big SNOW June to September"
+          },
+          {
+            "name": "Where",
+            "value": "Windham and Hunter Mountain, New York; Big SNOW, East Rutherford, New Jersey"
+          },
+          {
+            "name": "Cost",
+            "value": "$105 full day, $85 half day; Big SNOW $185"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Request online, 15 to 45 days ahead",
+            "link": "https://www.adaptivesportsfoundation.org/winter-programs/"
+          }
+        ]
+      },
+      "cycling": {
+        "note": "Road cycling trips for veterans, with bicycles, recumbent trikes and handcycles, some with power assist.",
+        "link": "https://www.adaptivesportsfoundation.org/military-program",
+        "about": [
+          "Road cycling trips for veterans, with bicycles, recumbent trikes and handcycles, some with power assist."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Veterans"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles, trikes and bicycles"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Paddling at the summer recreation weekend, and kayaking for veterans.",
+        "link": "https://www.adaptivesportsfoundation.org/summer-programs/",
+        "about": ["Paddling at the summer recreation weekend, and kayaking for veterans."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "The weekend was August 13 to 16 in 2026"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Hiking at the summer recreation weekend.",
+        "link": "https://www.adaptivesportsfoundation.org/summer-programs/",
+        "about": ["Hiking at the summer recreation weekend."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "August 13 to 16 in 2026"
+          }
+        ]
+      },
+      "golf": {
+        "note": "Golf at the summer recreation weekend.",
+        "link": "https://www.adaptivesportsfoundation.org/summer-programs/",
+        "about": ["Golf at the summer recreation weekend."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "August 13 to 16 in 2026"
+          }
+        ]
+      },
+      "court": {
+        "note": "Basketball at the summer recreation weekend.",
+        "link": "https://www.adaptivesportsfoundation.org/summer-programs/",
+        "about": ["Basketball at the summer recreation weekend."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "August 13 to 16 in 2026"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-657": {
+    "about": [
+      "Year-round adaptive sports in northern New Hampshire and Vermont, for all ages and disabilities."
+    ],
+    "email": "info@adaptivesportspartners.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/aspnc"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/adaptivesportspartners/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/org-photos/adaptive-sports-partners-photo-c475dc.webp",
+        "from": "adaptivesportspartners.org",
+        "page": "https://adaptivesportspartners.org"
+      }
+    ],
+    "sports": {
+      "cycling": {
+        "note": "Rides on rail trails and mountain biking at Kingdom Trails.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": ["Rides on rail trails and mountain biking at Kingdom Trails."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Rail trails in the area; Kingdom Trails, East Burke, Vermont"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles, trikes, recumbents, tandems and adaptive mountain bikes"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://adaptivesportspartners.org/discover/"
+          }
+        ]
+      },
+      "snow": {
+        "note": "Alpine skiing and snowboarding at three mountains, and Nordic skiing in Franconia.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": [
+          "Alpine skiing and snowboarding at three mountains, and Nordic skiing in Franconia."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Cannon Mountain, New Hampshire; Jay Peak and Burke, Vermont; Franconia Inn"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://adaptivesportspartners.org/discover/"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Hikes, also with a one-wheeled trail chair pulled by helpers.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": ["Hikes, also with a one-wheeled trail chair pulled by helpers."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Joëlette and TrailRider trail chairs"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Kayaking on lakes in the area.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": ["Kayaking on lakes in the area."]
+      },
+      "climbing": {
+        "note": "Climbing at the North Country Climbing Center.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": ["Climbing at the North Country Climbing Center."]
+      },
+      "swimming": {
+        "note": "Swimming at two indoor pools.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": ["Swimming at two indoor pools."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "St. Johnsbury Academy, Vermont; Evergreen Sports Center, New Hampshire"
+          }
+        ]
+      },
+      "golf": {
+        "note": "Golf at Sunset Hill in Sugar Hill, New Hampshire.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": ["Golf at Sunset Hill in Sugar Hill, New Hampshire."]
+      },
+      "fishing": {
+        "note": "Fly fishing.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": ["Fly fishing."]
+      },
+      "sailing": {
+        "note": "Sailing on an adaptive boat.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": ["Sailing on an adaptive boat."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "TetraCraft"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-658": {
+    "about": ["Adaptive ski lessons and summer outings around McCall, Idaho."],
+    "phone": "208-315-4275",
+    "email": "info@awesomemccall.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/awesomeadaptive"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/skiwithawesome/"
+      }
+    ],
+    "sports": {
+      "snow": {
+        "note": "Ski and snowboard lessons, also Nordic skiing and snowshoeing.",
+        "link": "https://sites.google.com/awesomemccall.org/home/programs/winter",
+        "about": ["Ski and snowboard lessons, also Nordic skiing and snowshoeing."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Brundage Mountain and Tamarack Resort"
+          },
+          {
+            "name": "Cost",
+            "value": "$75 for a 2-hour lesson with equipment and lift ticket (2026/27)"
+          },
+          {
+            "name": "Equipment",
+            "value": "Included"
+          },
+          {
+            "name": "Sign up",
+            "value": "At least 48 hours ahead",
+            "link": "https://sites.google.com/awesomemccall.org/home/programs/winter"
+          }
+        ]
+      },
+      "cycling": {
+        "note": "Summer rides, and a bike trip on the Weiser River Trail for adults with physical disabilities.",
+        "link": "https://sites.google.com/awesomemccall.org/home/programs/summer",
+        "about": [
+          "Summer rides, and a bike trip on the Weiser River Trail for adults with physical disabilities."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Trail trip in September"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Kayaking and paddleboarding.",
+        "link": "https://sites.google.com/awesomemccall.org/home/programs/summer",
+        "about": ["Kayaking and paddleboarding."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Hiking and camping.",
+        "link": "https://sites.google.com/awesomemccall.org/home/programs/summer",
+        "about": ["Hiking and camping."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "Fishing trips.",
+        "link": "https://sites.google.com/awesomemccall.org/home/programs/summer",
+        "about": ["Fishing trips."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-659": {
+    "about": [
+      "Adaptive ski and snowboard lessons at Liberty Mountain Resort in southern Pennsylvania."
+    ],
+    "email": "info@brasski.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/brassadaptive"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/brassadaptive"
+      }
+    ],
+    "sports": {
+      "snow": {
+        "note": "Sit-skiing, stand-up skiing and snowboarding, also for blind people and people with cognitive disabilities.",
+        "link": "https://brasski.org",
+        "about": [
+          "Sit-skiing, stand-up skiing and snowboarding, also for blind people and people with cognitive disabilities."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Liberty Mountain Resort, Fairfield, Pennsylvania"
+          },
+          {
+            "name": "Sign up",
+            "value": "By reservation only",
+            "link": "https://brasski.org"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-660": {
+    "about": [
+      "Adaptive sports in the parks of Chicago, for people with physical disabilities, blind people and veterans."
+    ],
+    "phone": "(312) 742-1298",
+    "email": "special.recreation@chicagoparkdistrict.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/ChicagoParkDistrict"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/chicagoparks/"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/org-photos/chicago-park-district-special-recreation-department-photo-dd7b30.webp",
+        "from": "chicagoparkdistrict.com",
+        "page": "https://www.chicagoparkdistrict.com/special-recreation-programs"
+      }
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball, with a youth and an adult tournament in November.",
+        "link": "https://www.chicagoparkdistrict.com/about-us/news/november-tip-enjoy-two-back-back-weekend-wheelchair-basketball-tournaments-chicago",
+        "about": ["Wheelchair basketball, with a youth and an adult tournament in November."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Year-round; tournaments were November 7 to 8 and 14 to 15, 2026"
+          },
+          {
+            "name": "Where",
+            "value": "Tournaments at Broadway Armory Park, 5917 N. Broadway"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Adaptive archery.",
+        "link": "https://www.chicagoparkdistrict.com/special-recreation-programs",
+        "about": ["Adaptive archery."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Year-round"
+          }
+        ]
+      },
+      "snow": {
+        "note": "Adaptive winter sports.",
+        "link": "https://www.chicagoparkdistrict.com/special-recreation-programs",
+        "about": ["Adaptive winter sports."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Winter"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-661": {
+    "about": [
+      "Adaptive snow sports, mountain biking, kayaking, climbing and hiking around Flagstaff, Arizona."
+    ],
+    "phone": "(928) 525-4084",
+    "email": "info@highcountryadaptive.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/hcadaptivesports"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/highcountry_adaptive/"
+      },
+      {
+        "name": "LinkedIn",
+        "link": "https://www.linkedin.com/company/high-country-adaptive-sports"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/org-photos/high-country-adaptive-sports-photo-20207d.webp",
+        "from": "highcountryadaptive.org",
+        "page": "https://highcountryadaptive.org"
+      }
+    ],
+    "sports": {
+      "snow": {
+        "note": "Ski and snowboard lessons at Arizona Snowbowl.",
+        "link": "https://highcountryadaptive.org/programs/",
+        "about": ["Ski and snowboard lessons at Arizona Snowbowl."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "In winter; this season opened December 19, 2026"
+          },
+          {
+            "name": "Where",
+            "value": "Arizona Snowbowl, 9300 N Snow Bowl Rd"
+          },
+          {
+            "name": "Cost",
+            "value": "First lesson $100; then $200 half day, $300 full day (under 12: $150 and $250). Veterans get one free half day a month"
+          },
+          {
+            "name": "Equipment",
+            "value": "Equipment and lift ticket included"
+          }
+        ]
+      },
+      "cycling": {
+        "note": "Adaptive mountain biking.",
+        "link": "https://highcountryadaptive.org/programs/",
+        "about": ["Adaptive mountain biking."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "$150 for 3 hours; groups from $375"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Kayaking on Lake Mary.",
+        "link": "https://highcountryadaptive.org/programs/",
+        "about": ["Kayaking on Lake Mary."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "$150 for 3 hours"
+          }
+        ]
+      },
+      "climbing": {
+        "note": "Weekly indoor climbing.",
+        "link": "https://highcountryadaptive.org/programs/",
+        "about": ["Weekly indoor climbing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Wednesdays, 4 to 5 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Flagstaff Climbing, 205 S. San Francisco St"
+          },
+          {
+            "name": "Cost",
+            "value": "$10"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Adaptive hiking.",
+        "link": "https://highcountryadaptive.org/programs/",
+        "about": ["Adaptive hiking."]
+      }
+    }
+  },
+  "ORG-662": {
+    "about": [
+      "Four days of games each May at Michigan State University, run by the Michigan Disability Sports Alliance."
+    ],
+    "offers": ["Handcycling events"],
+    "email": "contact@michiganvictorygames.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/MIVictoryGames"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/org-photos/michigan-disability-sports-alliance-photo-037d49.webp",
+        "from": "michiganvictorygames.org",
+        "page": "https://michiganvictorygames.org"
+      }
+    ],
+    "sports": {
+      "cycling": {
+        "note": "Cycling and hand cycling races at the yearly games.",
+        "link": "https://michiganvictorygames.org/athletes",
+        "about": ["Cycling and hand cycling races at the yearly games."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "May 13 to 16, 2027 (not final)"
+          },
+          {
+            "name": "Where",
+            "value": "Michigan State University, East Lansing"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 7 and up with a physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Join a team, or ask by email",
+            "link": "https://michiganvictorygames.org/athletes"
+          }
+        ]
+      },
+      "running": {
+        "note": "Track and field, cross country and wheelchair slalom at the yearly games.",
+        "link": "https://michiganvictorygames.org/athletes",
+        "about": ["Track and field, cross country and wheelchair slalom at the yearly games."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "May 13 to 16, 2027 (not final)"
+          },
+          {
+            "name": "Where",
+            "value": "Michigan State University, East Lansing"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 7 and up with a physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Join a team, or ask by email",
+            "link": "https://michiganvictorygames.org/athletes"
+          }
+        ]
+      },
+      "swimming": {
+        "note": "Swimming races at the yearly games.",
+        "link": "https://michiganvictorygames.org/athletes",
+        "about": ["Swimming races at the yearly games."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "May 13 to 16, 2027 (not final)"
+          },
+          {
+            "name": "Where",
+            "value": "Michigan State University, East Lansing"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 7 and up with a physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Join a team, or ask by email",
+            "link": "https://michiganvictorygames.org/athletes"
+          }
+        ]
+      },
+      "court": {
+        "note": "Boccia, table tennis and bowling at the yearly games.",
+        "link": "https://michiganvictorygames.org/athletes",
+        "about": ["Boccia, table tennis and bowling at the yearly games."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "May 13 to 16, 2027 (not final)"
+          },
+          {
+            "name": "Where",
+            "value": "Michigan State University, East Lansing"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 7 and up with a physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Join a team, or ask by email",
+            "link": "https://michiganvictorygames.org/athletes"
+          }
+        ]
+      },
+      "fitness": {
+        "note": "Powerlifting at the yearly games.",
+        "link": "https://michiganvictorygames.org/athletes",
+        "about": ["Powerlifting at the yearly games."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "May 13 to 16, 2027 (not final)"
+          },
+          {
+            "name": "Where",
+            "value": "Michigan State University, East Lansing"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 7 and up with a physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Join a team, or ask by email",
+            "link": "https://michiganvictorygames.org/athletes"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-663": {
+    "about": [
+      "Swimming, biking, climbing and fitness for all abilities at recreation centers around Cleveland, Ohio."
+    ],
+    "phone": "(216) 487-1988",
+    "email": "admin@rec2connect.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/Rec2ConnectFoundation"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/rec2connectfoundation/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/@rec2connect942"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/org-photos/rec2connect-photo-ed030d.webp",
+        "from": "rec2connect.org",
+        "page": "https://rec2connect.org"
+      }
+    ],
+    "sports": {
+      "swimming": {
+        "note": "Swim lessons, and the Razorsharks swim team.",
+        "link": "https://rec2connect.org/program-overview/",
+        "about": ["Swim lessons, and the Razorsharks swim team."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Team practice $35"
+          }
+        ]
+      },
+      "cycling": {
+        "note": "Learn-to-ride lessons, and a free biking club.",
+        "link": "https://rec2connect.org/biking/",
+        "about": ["Learn-to-ride lessons, and a free biking club."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Parma, Ohio"
+          },
+          {
+            "name": "Cost",
+            "value": "First assessment $125, then $85 alone or $65 in a pair"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 and up"
+          }
+        ]
+      },
+      "climbing": {
+        "note": "Indoor climbing.",
+        "link": "https://rec2connect.org/program-overview/",
+        "about": ["Indoor climbing."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Cleveland Rocks and Shaker Rocks"
+          }
+        ]
+      },
+      "fitness": {
+        "note": "Group classes such as cardio drumming, Fit Friends and Pedal Power.",
+        "link": "https://rec2connect.org/program-overview/",
+        "about": ["Group classes such as cardio drumming, Fit Friends and Pedal Power."]
+      },
+      "trails": {
+        "note": "A hiking club.",
+        "link": "https://rec2connect.org/program-overview/",
+        "about": ["A hiking club."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Kayaking.",
+        "link": "https://rec2connect.org/program-overview/",
+        "about": ["Kayaking."]
+      }
+    }
+  },
+  "ORG-664": {
+    "about": [
+      "Free scuba training and outdoor trips for injured post-9/11 veterans and first responders."
+    ],
+    "phone": "210-303-2181",
+    "email": "suds@sudsusa.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/SUDSUSA/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/suds_inc/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/channel/UCQvNfVEZf280k7twnmubS4g"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/org-photos/servicemembers-undertaking-disabled-sports-suds-photo-d7d9a8.webp",
+        "from": "sudsusa.org",
+        "page": "https://sudsusa.org"
+      }
+    ],
+    "sports": {
+      "swimming": {
+        "note": "Scuba diving training and dive trips.",
+        "link": "https://sudsusa.org",
+        "about": ["Scuba diving training and dive trips."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Post-9/11 veterans, police, firefighters and EMTs with a permanent physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply online",
+            "link": "https://sudsusa.org"
+          }
+        ]
+      },
+      "snow": {
+        "note": "Ski trips.",
+        "link": "https://sudsusa.org",
+        "about": ["Ski trips."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Post-9/11 veterans, police, firefighters and EMTs with a permanent physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply online",
+            "link": "https://sudsusa.org"
+          }
+        ]
+      },
+      "climbing": {
+        "note": "Climbing and canyoneering trips.",
+        "link": "https://sudsusa.org",
+        "about": ["Climbing and canyoneering trips."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Post-9/11 veterans, police, firefighters and EMTs with a permanent physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply online",
+            "link": "https://sudsusa.org"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "Fly fishing trips.",
+        "link": "https://sudsusa.org",
+        "about": ["Fly fishing trips."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Post-9/11 veterans, police, firefighters and EMTs with a permanent physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply online",
+            "link": "https://sudsusa.org"
+          }
+        ]
+      },
+      "cycling": {
+        "note": "Mountain biking trips.",
+        "link": "https://sudsusa.org",
+        "about": ["Mountain biking trips."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Post-9/11 veterans, police, firefighters and EMTs with a permanent physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply online",
+            "link": "https://sudsusa.org"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Backpacking trips.",
+        "link": "https://sudsusa.org",
+        "about": ["Backpacking trips."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Post-9/11 veterans, police, firefighters and EMTs with a permanent physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply online",
+            "link": "https://sudsusa.org"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Kayaking and paddleboarding trips.",
+        "link": "https://sudsusa.org",
+        "about": ["Kayaking and paddleboarding trips."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Post-9/11 veterans, police, firefighters and EMTs with a permanent physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Apply online",
+            "link": "https://sudsusa.org"
+          }
+        ]
+      }
+    }
+  },
+  "ORG-665": {
+    "about": [
+      "Adaptive sports in Baltimore: Bennett Blazers for ages 2 to 18, and a program for adults."
+    ],
+    "offers": ["Handcycles to borrow or rent"],
+    "phone": "667-205-4242",
+    "email": "AdaptiveSports@KennedyKrieger.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/kennedykrieger"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/kennedykriegerinstitute/"
+      }
+    ],
+    "sports": {
+      "cycling": {
+        "note": "Handcycling for fun or for races, and a summer mountain biking trip to Colorado.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
+        "about": [
+          "Handcycling for fun or for races, and a summer mountain biking trip to Colorado."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "A few handcycles to borrow"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 16 and up"
+          }
+        ]
+      },
+      "court": {
+        "note": "Wheelchair lacrosse with the Maryland Thunder for adults; power soccer, basketball, boccia and other ball sports for children.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
+        "about": [
+          "Wheelchair lacrosse with the Maryland Thunder for adults; power soccer, basketball, boccia and other ball sports for children."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Lacrosse equipment can be provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Lacrosse: 18 and up; children: 2 to 18"
+          }
+        ]
+      },
+      "ice": {
+        "note": "Sled hockey with a junior and an adult team.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/bennett-blazers/our-programs",
+        "about": ["Sled hockey with a junior and an adult team."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "September to April"
+          },
+          {
+            "name": "Where",
+            "value": "Ice World, Harford County, Maryland"
+          },
+          {
+            "name": "Who can come",
+            "value": "Juniors 5 to 18, adults 18 and up"
+          }
+        ]
+      },
+      "swimming": {
+        "note": "Swim lessons for children, from beginners to racers.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/bennett-blazers/our-programs",
+        "about": ["Swim lessons for children, from beginners to racers."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "$100 for one program of eight sessions, $250 for three or more; some scholarships"
+          }
+        ]
+      },
+      "snow": {
+        "note": "A yearly ski trip to Colorado, sitting or standing.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
+        "about": ["A yearly ski trip to Colorado, sitting or standing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Winter"
+          },
+          {
+            "name": "Where",
+            "value": "Adaptive Sports Center, Crested Butte, Colorado"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Kayaking and paddleboarding.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
+        "about": ["Kayaking and paddleboarding."]
+      },
+      "surf": {
+        "note": "Surfing.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
+        "about": ["Surfing."]
+      },
+      "sailing": {
+        "note": "Sailing in the Baltimore Inner Harbor.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
+        "about": ["Sailing in the Baltimore Inner Harbor."]
+      },
+      "fishing": {
+        "note": "Fishing.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
+        "about": ["Fishing."]
+      }
+    }
+  },
+  "ORG-666": {
+    "about": [
+      "Off-road handcycling, barrier-free boating and off-road vehicle rides in southeast Michigan."
+    ],
+    "offers": ["Handcycling events"],
+    "phone": "(810) 215-9799",
+    "email": "info@wheelsinmotion.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/wheelsinmotion2/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/wheelsinmotionnonprofit/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/@WheelsinMotionOrg"
+      }
+    ],
+    "photos": [
+      {
+        "src": "/org-photos/wheels-in-motion-photo-992d47.webp",
+        "from": "wheelsinmotion.org",
+        "page": "https://wheelsinmotion.org"
+      }
+    ],
+    "sports": {
+      "cycling": {
+        "note": "Guided off-road handcycling events for people with physical disabilities.",
+        "link": "https://wheelsinmotion.org/off-road-hand-cycling/",
+        "about": ["Guided off-road handcycling events for people with physical disabilities."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Changes with each event"
+          },
+          {
+            "name": "Sign up",
+            "value": "See its events page",
+            "link": "https://wheelsinmotion.org/off-road-hand-cycling/"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "Fishing and rides on accessible boats.",
+        "link": "https://wheelsinmotion.org/barrier-free-boating/",
+        "about": ["Fishing and rides on accessible boats."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Kensington Metropark, Otter Lake and other lakes in Michigan"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Disability Dirt Days: rides in off-road vehicles, with Oakland County Parks.",
+        "link": "https://wheelsinmotion.org/disability-dirt-days/",
+        "about": ["Disability Dirt Days: rides in off-road vehicles, with Oakland County Parks."]
+      }
+    }
   }
 }

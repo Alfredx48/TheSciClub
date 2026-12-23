@@ -17585,5 +17585,356 @@
         "sports": ["surf", "sailing"]
       }
     ]
+  },
+  {
+    "id": "ORG-655",
+    "slug": "adaptive-mobility-providers",
+    "name": "Adaptive Mobility Providers (AMP)",
+    "website": "https://www.adaptivemobilityproviders.org",
+    "places": [
+      {
+        "id": "ORG-655",
+        "name": "Wilmot Mountain",
+        "city": "Wilmot",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 42.49985,
+        "longitude": -88.19043,
+        "sports": ["snow"]
+      },
+      {
+        "id": "ORG-655-2",
+        "name": "Lauderdale Lakes",
+        "street": "W5625 West Shore Dr",
+        "city": "Elkhorn",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 42.77326,
+        "longitude": -88.57609,
+        "sports": ["surf", "paddling", "fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-656",
+    "slug": "adaptive-sports-foundation",
+    "name": "Adaptive Sports Foundation",
+    "website": "https://www.adaptivesportsfoundation.org",
+    "places": [
+      {
+        "id": "ORG-656",
+        "name": "Windham Mountain",
+        "street": "100 Silverman Way",
+        "city": "Windham",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 42.30016,
+        "longitude": -74.25449,
+        "sports": ["snow", "cycling", "paddling", "trails", "golf", "court"]
+      },
+      {
+        "id": "ORG-656-2",
+        "name": "Hunter Mountain",
+        "city": "Hunter",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 42.17787,
+        "longitude": -74.23042,
+        "sports": ["snow"]
+      },
+      {
+        "id": "ORG-656-3",
+        "name": "Big SNOW American Dream",
+        "city": "East Rutherford",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 40.80851,
+        "longitude": -74.07021,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-657",
+    "slug": "adaptive-sports-partners",
+    "name": "Adaptive Sports Partners",
+    "website": "https://adaptivesportspartners.org",
+    "places": [
+      {
+        "id": "ORG-657",
+        "street": "262 Cottage Street, Suite 301B",
+        "city": "Littleton",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 44.29926,
+        "longitude": -71.76849,
+        "sports": ["trails", "paddling", "climbing", "swimming", "golf", "fishing", "sailing"]
+      },
+      {
+        "id": "ORG-657-2",
+        "name": "Cannon Mountain",
+        "city": "Franconia",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 44.15669,
+        "longitude": -71.69862,
+        "sports": ["snow"]
+      },
+      {
+        "id": "ORG-657-3",
+        "name": "Franconia Inn",
+        "city": "Franconia",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 44.19607,
+        "longitude": -71.75301,
+        "sports": ["snow"]
+      },
+      {
+        "id": "ORG-657-4",
+        "name": "Jay Peak",
+        "city": "Jay",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.93602,
+        "longitude": -72.50792,
+        "sports": ["snow"]
+      },
+      {
+        "id": "ORG-657-5",
+        "name": "Burke Mountain",
+        "city": "East Burke",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.58013,
+        "longitude": -71.89672,
+        "sports": ["snow"]
+      },
+      {
+        "id": "ORG-657-6",
+        "name": "Kingdom Trails",
+        "city": "East Burke",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.58915,
+        "longitude": -71.94056,
+        "sports": ["cycling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-658",
+    "slug": "awesome-mccall",
+    "name": "AWeSOMe! Adaptive Wilderness Sports of McCall",
+    "website": "https://sites.google.com/awesomemccall.org/home",
+    "places": [
+      {
+        "id": "ORG-658",
+        "name": "Brundage Mountain Resort",
+        "city": "McCall",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 45.00479,
+        "longitude": -116.15536,
+        "sports": ["snow", "cycling", "paddling", "trails", "fishing"]
+      },
+      {
+        "id": "ORG-658-2",
+        "name": "Tamarack Resort",
+        "city": "Donnelly",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 44.68459,
+        "longitude": -116.14343,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-659",
+    "slug": "blue-ridge-adaptive-snow-sports",
+    "name": "Blue Ridge Adaptive Snow Sports (BRASS)",
+    "website": "https://brasski.org",
+    "places": [
+      {
+        "id": "ORG-659",
+        "street": "78 Country Club Trail",
+        "city": "Fairfield",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 39.76064,
+        "longitude": -77.36853,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-660",
+    "slug": "chicago-park-district",
+    "name": "Chicago Park District, Special Recreation",
+    "website": "https://www.chicagoparkdistrict.com/special-recreation-programs",
+    "places": [
+      {
+        "id": "ORG-660",
+        "name": "Chicago Park District office",
+        "street": "4830 S. Western Ave",
+        "city": "Chicago",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.80576,
+        "longitude": -87.6855,
+        "sports": ["shooting", "snow"]
+      },
+      {
+        "id": "ORG-660-2",
+        "name": "Broadway Armory Park",
+        "street": "5917 N. Broadway",
+        "city": "Chicago",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.98896,
+        "longitude": -87.65963,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-661",
+    "slug": "high-country-adaptive-sports",
+    "name": "High Country Adaptive Sports",
+    "website": "https://highcountryadaptive.org",
+    "places": [
+      {
+        "id": "ORG-661",
+        "name": "Arizona Snowbowl",
+        "street": "9300 N Snow Bowl Rd",
+        "city": "Flagstaff",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 35.32999,
+        "longitude": -111.70531,
+        "sports": ["snow", "cycling", "trails"]
+      },
+      {
+        "id": "ORG-661-2",
+        "name": "Flagstaff Climbing",
+        "street": "205 S. San Francisco St",
+        "city": "Flagstaff",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 35.19435,
+        "longitude": -111.64949,
+        "sports": ["climbing"]
+      },
+      {
+        "id": "ORG-661-3",
+        "name": "Lake Mary",
+        "city": "Flagstaff",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 35.06153,
+        "longitude": -111.4893,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-662",
+    "slug": "michigan-victory-games",
+    "name": "Michigan Victory Games",
+    "website": "https://michiganvictorygames.org",
+    "places": [
+      {
+        "id": "ORG-662",
+        "city": "East Lansing",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.70238,
+        "longitude": -84.48039,
+        "sports": ["cycling", "running", "swimming", "court", "fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-663",
+    "slug": "rec2connect",
+    "name": "Rec2Connect",
+    "website": "https://rec2connect.org",
+    "places": [
+      {
+        "id": "ORG-663",
+        "street": "6200 Oak Tree Blvd, Suite 302",
+        "city": "Independence",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.39538,
+        "longitude": -81.6603,
+        "sports": ["swimming", "cycling", "climbing", "fitness", "trails", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-664",
+    "slug": "suds",
+    "name": "SUDS (Servicemembers Undertaking Disabled Sports)",
+    "website": "https://sudsusa.org",
+    "places": [
+      {
+        "id": "ORG-664",
+        "street": "PO Box 701693",
+        "city": "San Antonio",
+        "region": "TX",
+        "country": "USA",
+        "sports": ["swimming", "snow", "climbing", "fishing", "cycling", "trails", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-665",
+    "slug": "kennedy-krieger-adaptive-sports",
+    "name": "Kennedy Krieger Institute Adaptive Sports",
+    "website": "https://www.kennedykrieger.org/adaptivesports",
+    "places": [
+      {
+        "id": "ORG-665",
+        "name": "Kennedy Krieger Institute",
+        "street": "707 North Broadway",
+        "city": "Baltimore",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.2987,
+        "longitude": -76.59368,
+        "sports": ["cycling", "ice", "snow", "paddling", "surf", "sailing", "fishing"]
+      },
+      {
+        "id": "ORG-665-2",
+        "name": "Bennett Blazers",
+        "street": "3835 Greenspring Avenue",
+        "city": "Baltimore",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.33495,
+        "longitude": -76.65591,
+        "sports": ["court", "swimming"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-666",
+    "slug": "wheels-in-motion",
+    "name": "Wheels in Motion",
+    "website": "https://wheelsinmotion.org",
+    "places": [
+      {
+        "id": "ORG-666",
+        "street": "17195 Silver Parkway, Suite #173",
+        "city": "Fenton",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.79502,
+        "longitude": -83.73845,
+        "sports": ["cycling", "fishing", "trails"]
+      }
+    ]
   }
 ]

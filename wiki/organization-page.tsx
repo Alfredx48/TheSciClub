@@ -206,9 +206,14 @@ function missingOf(details: Details, photo: boolean, handcycles: boolean): strin
   );
   const called = notes.some((note) => PHONE.test(note));
   const cycles = details.offers?.some((offer) => /^Handcycl.*(lessons|rent)/.test(offer));
+  const everySport = Object.values(details.sports ?? {});
+  const told = (what: string) =>
+    everySport.length > 0 &&
+    everySport.every(({ facts }) => facts?.some(({ name }) => name === what));
   return [
-    !details.cost && 'What it costs',
+    !details.cost && !told('Cost') && 'What it costs',
     !details.season &&
+      !told('When') &&
       !details.cyclingSeason &&
       !details.hours &&
       notes.length === 0 &&
