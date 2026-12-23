@@ -61,7 +61,8 @@
           "running",
           "fishing",
           "shooting",
-          "fitness"
+          "fitness",
+          "golf"
         ]
       },
       {
@@ -74,7 +75,7 @@
         "sports": ["cycling", "snow"]
       }
     ],
-    "unsure": ["fitness", "running", "sailing", "shooting", "swimming"]
+    "unsure": ["fitness", "running", "sailing", "swimming"]
   },
   {
     "id": "ORG-005",
@@ -896,7 +897,21 @@
         "country": "USA",
         "latitude": 32.90348,
         "longitude": -117.18205,
-        "sports": ["cycling", "surf", "running"]
+        "sports": [
+          "cycling",
+          "surf",
+          "running",
+          "snow",
+          "ice",
+          "swimming",
+          "sailing",
+          "paddling",
+          "climbing",
+          "golf",
+          "shooting",
+          "fishing",
+          "trails"
+        ]
       },
       {
         "id": "ORG-035",
@@ -3338,8 +3353,7 @@
         "latitude": 40.0587,
         "longitude": -106.3886
       }
-    ],
-    "unsure": ["shooting"]
+    ]
   },
   {
     "id": "ORG-129",
@@ -3525,7 +3539,7 @@
         "country": "USA",
         "latitude": 37.93688,
         "longitude": -107.84768,
-        "sports": ["paddling", "climbing"]
+        "sports": ["paddling", "climbing", "fishing", "horses"]
       },
       {
         "id": "ORG-135-1",
@@ -3820,11 +3834,12 @@
           "fishing",
           "shooting",
           "golf",
-          "fitness"
+          "fitness",
+          "climbing"
         ]
       }
     ],
-    "unsure": ["fishing", "horses", "shooting"]
+    "unsure": ["fishing", "horses"]
   },
   {
     "id": "ORG-154",
@@ -3881,7 +3896,9 @@
           "fishing",
           "shooting",
           "golf",
-          "fitness"
+          "fitness",
+          "running",
+          "sailing"
         ]
       }
     ],
@@ -4298,7 +4315,8 @@
           "ice",
           "shooting",
           "fitness",
-          "running"
+          "running",
+          "golf"
         ]
       }
     ]
@@ -4388,7 +4406,8 @@
           "shooting",
           "golf",
           "fitness",
-          "fishing"
+          "fishing",
+          "trails"
         ]
       }
     ]

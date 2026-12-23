@@ -160,6 +160,14 @@ export type StyleId = Style['id'];
 export const isStyle = (value: string): value is StyleId => STYLES.some(({ id }) => id === value);
 export const styleOf = (id: StyleId): Style => STYLES.find((style) => style.id === id) ?? STYLES[0];
 
+/** Somebody who sells it, and for how much. */
+export interface Dealer {
+  seller: string;
+  usd?: number;
+  url: string;
+  checked?: string;
+}
+
 /** One model. What is missing is not known, and nothing is said about it. */
 export interface Handcycle {
   slug: string;
@@ -193,6 +201,8 @@ export interface Handcycle {
   sources?: readonly string[];
   /** The maker's spec sheets, manuals and brochures. */
   documents?: readonly { title: string; url: string; kind?: string }[];
+  /** What sellers in the United States ask, the cheapest first. */
+  dealers?: readonly Dealer[];
   videos?: readonly { title: string; by?: string; url: string; about?: string; poster?: string }[];
 }
 
@@ -206,7 +216,7 @@ export const handcycleOf = (slug: string): Handcycle | undefined =>
 export const ofStyle = (style: StyleId): Handcycle[] =>
   HANDCYCLES.filter((one) => one.style === style);
 
-const inDollars = (usd: number) => `$${usd.toLocaleString('en-US')}`;
+export const inDollars = (usd: number) => `$${usd.toLocaleString('en-US')}`;
 
 /** "$1,449 to $5,999": from the cheapest to the dearest whose price in US dollars is known. */
 export function priceRange(cycles: readonly Handcycle[]): string | undefined {

@@ -24,7 +24,7 @@ export function MakersPage() {
       <p className="mt-6">
         Do you make {HANDCYCLING_ONLY ? 'handcycles' : 'adaptive equipment'}?{' '}
         <a href={SUGGEST} className={LINK}>
-          Add or correct your company
+          Add photos or details of your company
         </a>
       </p>
     </main>

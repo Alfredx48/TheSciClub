@@ -17,6 +17,13 @@ export const suggestFor = ({ id, name }: { id: string; name: string }) =>
 export const suggestForHandcycle = (slug: string) =>
   `${SUGGEST}?handcycle=${slug.replace(/^quadrix-/, 'quadrix-quadrix-')}`;
 
+/** The form with a manufacturer filled in. */
+export const suggestForMaker = (name: string) => `${SUGGEST}?maker=${encodeURIComponent(name)}`;
+/** The form with a piece of equipment filled in, whoever has one. */
+export const suggestForItem = (name: string) => `${SUGGEST}?item=${encodeURIComponent(name)}`;
+/** The form at its photos. */
+export const photosIn = (form: string) => `${form}#photos`;
+
 /** Opens a page, at one of its parts. */
 export type Open = (page: Page, part?: string) => void;
 export const OpenContext = createContext<Open>(() => undefined);
@@ -105,9 +112,9 @@ export function Shell({
       {children}
       <footer className="border-line border-t bg-paper">
         <div className={`${WIDTH} flex flex-wrap items-center gap-x-8 gap-y-1 py-5`}>
-          <p>Something wrong or missing?</p>
+          <p>Been there, or have one?</p>
           <a href={suggest} className={`${LINK} flex min-h-11 items-center`}>
-            Suggest an edit
+            Add photos or details
           </a>
           <PageLink page="sport=cycling" className={`${LINK} flex min-h-11 items-center`}>
             Handcycle guide

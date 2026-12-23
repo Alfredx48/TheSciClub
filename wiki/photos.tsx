@@ -1,3 +1,4 @@
+import { Camera } from 'lucide-react';
 import { useState } from 'react';
 import { Caption } from './rich-text';
 import { LINK } from './shell';
@@ -19,10 +20,22 @@ interface PhotosProps {
   photos: readonly Photo[];
   /** More than this many wait behind a button. */
   most?: number;
+  /** The form's address, for more of the same. */
+  add?: string | undefined;
+}
+
+/** The way to send photos, to the form at `href`. */
+export function AddPhotos({ href, className = 'mt-3' }: { href: string; className?: string }) {
+  return (
+    <a href={href} className={`${LINK} flex min-h-11 w-fit items-center gap-2 ${className}`}>
+      <Camera aria-hidden="true" className="h-5 w-5" />
+      Add photos
+    </a>
+  );
 }
 
 /** Photos side by side, each with whose it is. One opens large when it is tapped. */
-export function Photos({ photos, most = Number.POSITIVE_INFINITY }: PhotosProps) {
+export function Photos({ photos, most = Number.POSITIVE_INFINITY, add }: PhotosProps) {
   const [all, setAll] = useState(false);
   const shown = all ? photos : photos.slice(0, most);
   return (
@@ -62,6 +75,7 @@ export function Photos({ photos, most = Number.POSITIVE_INFINITY }: PhotosProps)
             : `${photos.length - shown.length} more photos`}
         </button>
       )}
+      {add && <AddPhotos href={add} />}
     </>
   );
 }

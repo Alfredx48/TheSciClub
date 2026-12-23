@@ -2,7 +2,7 @@ import { ArrowRight, Check } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { Fact } from './facts';
 import type { SportDetails, SportFact, SportProgram } from './organization-pages';
-import { type Photo, Photos } from './photos';
+import { AddPhotos, type Photo, Photos } from './photos';
 import { isWebAddress } from './rich-text';
 import type { Sent } from './sent';
 import { LINK, PageLink } from './shell';
@@ -75,12 +75,22 @@ interface SportPartProps {
   photos: readonly Photo[];
   /** The photo at the top of the page, which is not shown again. */
   besides?: string | undefined;
+  /** The form's address, for photos of this sport there. */
+  add: string;
   /** What only this sport has, such as its handcycles. */
   children?: ReactNode;
 }
 
 /** One sport at one organization: what you do there, with pictures of it. */
-export function SportPart({ sport, details, sent, photos, besides, children }: SportPartProps) {
+export function SportPart({
+  sport,
+  details,
+  sent,
+  photos,
+  besides,
+  add,
+  children,
+}: SportPartProps) {
   const { name, icon: Icon } = SPORTS.find(({ id }) => id === sport) ?? SPORTS[0];
   const { note, link, about = note ? [note] : [], facts = [], programs = [] } = details ?? {};
   return (
@@ -129,6 +139,7 @@ export function SportPart({ sport, details, sent, photos, besides, children }: S
             </a>
           ),
       )}
+      <AddPhotos href={add} />
     </section>
   );
 }

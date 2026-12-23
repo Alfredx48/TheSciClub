@@ -1,4 +1,5 @@
 import { ArrowRight } from 'lucide-react';
+import { Dealers, Sources } from './dealers';
 import { Find } from './find';
 import {
   ItemCards,
@@ -27,7 +28,7 @@ import {
 import { Photos } from './photos';
 import { Credit, RichText } from './rich-text';
 import { Camps, Join, Paying } from './sections';
-import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
+import { HEADING, LINK, PageLink, photosIn, suggestForItem, WIDTH } from './shell';
 import { SportTop } from './sport-top';
 import { type SportId, sportName } from './sports';
 import { FirstSteps } from './steps';
@@ -292,7 +293,7 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
       )}
       {photos.length > 0 && (
         <div className="mt-10 max-w-[56rem]">
-          <Photos photos={photos} />
+          <Photos photos={photos} add={photosIn(suggestForItem(type.name))} />
         </div>
       )}
       {type.videos && (
@@ -374,7 +375,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
   const item = ITEMS.find((one) => one.slug === slug);
   if (!item) return null;
   const { name, about, price, checked, quad, specs = {}, link, pictures = [], sport, type } = item;
-  const { gone, madeBy } = item;
+  const { gone, madeBy, note, videos = [], dealers = [], sources = [] } = item;
   const maker = makerOf(item.maker);
   const others = itemsOf(sport, type ?? null).filter((one) => one !== item);
   const [first, ...rest] = pictures;
@@ -418,6 +419,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
           <div className="mt-3">
             <QuadTag quad={quad} />
           </div>
+          {note && <p className="mt-4 rounded-xl bg-tint px-4 py-3">{note}</p>}
           {about && <p className="mt-4">{about}</p>}
           <div className="mt-5 flex flex-wrap gap-3">
             {link && (
@@ -430,24 +432,22 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
               </a>
             )}
             <a
-              href={SUGGEST}
+              href={suggestForItem(name)}
               className="flex min-h-12 items-center rounded-full border-2 border-emphasis px-5 font-bold text-emphasis hover:bg-tint"
             >
-              Correct or add something
+              Add photos or details
             </a>
           </div>
         </div>
       </div>
       {rest.length > 0 && (
-        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
-          {rest.map((picture) => (
-            <li key={picture.src} className="overflow-hidden rounded-2xl border border-line">
-              <a href={picture.src} aria-label={`${picture.alt ?? name}, larger`}>
-                <Shown picture={picture} sport={sport} className="h-64 w-full" />
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-8 max-w-[56rem]">
+          <Photos
+            photos={rest.map(({ alt, ...one }) => ({ ...one, description: alt }))}
+            most={4}
+            add={photosIn(suggestForItem(name))}
+          />
+        </div>
       )}
       {facts.length > 0 && (
         <section className={SECTION}>
@@ -463,8 +463,16 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
               </div>
             ))}
           </dl>
+          <Sources sources={sources} />
         </section>
       )}
+      {videos.length > 0 && (
+        <section className={SECTION}>
+          <h2 className={HEADING}>See it in use</h2>
+          <Videos videos={videos} />
+        </section>
+      )}
+      {dealers.length > 0 && <Dealers dealers={dealers} />}
       {others.length > 0 && (
         <section className={SECTION}>
           <h2 className={HEADING}>Others like it</h2>

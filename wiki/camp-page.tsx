@@ -75,7 +75,7 @@ export function CampPage({ camp, day }: { camp: Camp; day: string }) {
       <p className="mt-5 text-ink2">
         Checked on their website, {dayWords(CAMPS_CHECKED)}.{' '}
         <a href={SUGGEST} className={LINK}>
-          Correct or add something
+          Add photos or details
         </a>
       </p>
       <p className="mt-8 max-w-[44rem] text-[1.0625rem]">

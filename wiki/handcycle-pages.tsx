@@ -3,6 +3,7 @@ import { Suspense, useMemo, useState } from 'react';
 import { ContactCard, FillIn, hostOf } from './contact-card';
 import makerPhotos from './data/maker-photos.json';
 import products from './data/maker-products.json';
+import { Dealers, Sources } from './dealers';
 import { ItemCards, KEY_FACTS, KeyFacts } from './guide-cards';
 import {
   HandcycleCards,
@@ -40,7 +41,16 @@ import {
 import { type Photo, Photos } from './photos';
 import { directions } from './place-facts';
 import { Join, Paying } from './sections';
-import { HEADING, LINK, PageLink, SUGGEST, suggestFor, suggestForHandcycle, WIDTH } from './shell';
+import {
+  HEADING,
+  LINK,
+  PageLink,
+  photosIn,
+  SUGGEST,
+  suggestForHandcycle,
+  suggestForMaker,
+  WIDTH,
+} from './shell';
 import { Videos } from './video';
 import { useVisit } from './visit';
 
@@ -247,6 +257,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
     sources = [],
     documents = [],
     videos = [],
+    dealers = [],
   } = handcycle;
   const style = styleOf(handcycle.style);
   const maker = makerOf(handcycle.maker);
@@ -308,14 +319,14 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
               href={update}
               className="flex min-h-12 items-center rounded-full border-2 border-emphasis px-5 font-bold text-emphasis hover:bg-tint"
             >
-              Correct or add something
+              Add photos or details
             </a>
           </div>
         </div>
       </div>
       {photos.length > 0 && (
         <div className="mt-8 max-w-[56rem]">
-          <Photos photos={photos.map(({ src, from = '', page }) => ({ src, from, page }))} />
+          <Photos photos={photos} most={4} add={photosIn(update)} />
         </div>
       )}
       {/* One alone is among the tags already. */}
@@ -333,19 +344,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
               </div>
             ))}
           </dl>
-          {sources.length > 0 && (
-            <p className="mt-3 text-ink2">
-              Figures from{' '}
-              {sources.map((url, n) => (
-                <span key={url}>
-                  {n > 0 && ', '}
-                  <a href={url} className="underline underline-offset-2 [overflow-wrap:anywhere]">
-                    {url.replace(/^https?:\/\/(www\.)?|\/$/g, '')}
-                  </a>
-                </span>
-              ))}
-            </p>
-          )}
+          <Sources sources={sources} />
         </section>
       )}
       {documents.length > 0 && (
@@ -372,6 +371,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
           <Videos videos={videos} />
         </section>
       )}
+      {dealers.length > 0 && <Dealers dealers={dealers} />}
       {others.length > 0 && (
         <section className="mt-14 sm:mt-16">
           <h2 className={HEADING}>{othersOf(style)}</h2>
@@ -656,13 +656,13 @@ export function MakerPage({ maker }: { maker: Organization }) {
           {photos && (
             <section>
               <h2 className={HEADING}>Photos</h2>
-              <Photos photos={photos} />
+              <Photos photos={photos} add={photosIn(suggestForMaker(maker.name))} />
             </section>
           )}
         </div>
         <aside className="grid gap-4">
           <ContactCard address={address} website={website} {...contact} />
-          <FillIn href={suggestFor(maker)} />
+          <FillIn href={suggestForMaker(maker.name)} />
         </aside>
       </div>
       {(cycles.length > 0 || riding.length > 0) && (

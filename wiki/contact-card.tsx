@@ -1,4 +1,4 @@
-import { Globe, type LucideIcon, Mail, MapPin, Pencil, Phone } from 'lucide-react';
+import { Camera, Globe, type LucideIcon, Mail, MapPin, Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { dial, directions } from './place-facts';
 import { LINK } from './shell';
@@ -108,12 +108,12 @@ export function ContactCard({
   );
 }
 
-/** The way to correct the page, and what nobody has told us yet. */
+/** The way to add to the page or correct it, and what nobody has told us yet. */
 export function FillIn({ missing = [], href }: { missing?: readonly string[]; href: string }) {
   return (
     <section className="rounded-2xl border-2 border-gold bg-paper p-5 sm:p-6">
       <h2 className="font-bold font-display text-[1.375rem]">
-        {missing.length > 0 ? 'Can you fill these in?' : 'Something wrong?'}
+        {missing.length > 0 ? 'Can you fill these in?' : 'Know more?'}
       </h2>
       {missing.length > 0 && (
         <ul className="mt-2 list-disc space-y-1 pl-5">
@@ -129,8 +129,8 @@ export function FillIn({ missing = [], href }: { missing?: readonly string[]; hr
         href={href}
         className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-emphasis px-5 font-bold text-emphasis hover:bg-tint"
       >
-        <Pencil aria-hidden="true" className="h-4.5 w-4.5" />
-        Correct or add something
+        <Camera aria-hidden="true" className="h-4.5 w-4.5" />
+        Add photos or details
       </a>
     </section>
   );

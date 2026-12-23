@@ -1,4 +1,5 @@
 import index from './data/guide-index.json';
+import type { Dealer } from './handcycles';
 import { HANDCYCLING_ONLY, type SportId } from './sports';
 import type { VideoLink } from './video';
 
@@ -112,6 +113,13 @@ export interface Item {
   specs?: Readonly<Record<string, string>>;
   link?: string;
   pictures?: readonly Picture[];
+  /** What to know before asking for it. */
+  note?: string;
+  videos?: readonly VideoLink[];
+  /** What sellers in the United States ask, the cheapest first. */
+  dealers?: readonly Dealer[];
+  /** Where figures were read that its maker's page does not give. */
+  sources?: readonly string[];
 }
 
 interface Index {

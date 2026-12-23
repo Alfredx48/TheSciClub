@@ -1,4 +1,4 @@
-import { ArrowRight, Mail, MapPin, Phone } from 'lucide-react';
+import { ArrowRight, Camera, Mail, MapPin, Phone } from 'lucide-react';
 import { Suspense, useMemo, useState } from 'react';
 import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
@@ -22,7 +22,8 @@ import { PlaceSheet } from './place-sheet';
 import { Credit, isWebAddress, RichText } from './rich-text';
 import { Join } from './sections';
 import { type Ride, type SentPhoto, sentFor } from './sent';
-import { HEADING, LINK, PageLink, suggestFor, WIDTH } from './shell';
+import { HEADING, LINK, PageLink, photosIn, suggestFor, WIDTH } from './shell';
+import { SportBox } from './sport-box';
 import { Checks, SportPart } from './sport-part';
 import { isOpen, SPORTS, type SportId, sportName } from './sports';
 import { Videos } from './video';
@@ -234,7 +235,7 @@ interface PageProps {
 
 /** One organization: what it offers, where, with what, and how to reach it. */
 export function OrganizationPage({ organization, day }: PageProps) {
-  const { id, name, website, places } = organization;
+  const { id, slug, name, website, places } = organization;
   const details = detailsOf(organization);
   const { cost, gear, season, cyclingSeason, hours, cycling } = details;
   const { address, phone, email, person, social = [], links = [] } = details;
@@ -287,6 +288,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
     offers.filter((offer) => (cyclingShown && /^handcycl/i.test(offer)) === (part === 'cycling'));
   const rentals = cyclingShown ? equipment.filter(isForCycling) : [];
   const otherEquipment = equipment.filter((item) => !rentals.includes(item));
+  const form = suggestFor(organization);
   const photosOf = (sport: SportId) => otherPhotos.filter((one) => one.sport === sport);
   // A sport with something to tell has its own part; the others are only named.
   const parts = SPORTS.map(({ id }) => id).filter(
@@ -347,6 +349,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
           </h1>
           {where.length > 0 && <p className="mt-2 text-white/85">{where.join(' · ')}</p>}
           {lead && <p className="mt-4 max-w-[38rem] text-[1.125rem]">{lead}</p>}
+          <SportBox organization={slug} sports={sports} told={parts.length > 0} />
           <div className="mt-6 flex flex-wrap gap-3">
             {website && (
               <a
@@ -374,6 +377,15 @@ export function OrganizationPage({ organization, day }: PageProps) {
         {photo ? (
           <figure className="relative h-64 sm:h-80 lg:h-full">
             <img src={photo.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
+            {gallery.length === 0 && (
+              <a
+                href={photosIn(form)}
+                className="absolute top-3 right-3 flex min-h-11 items-center gap-2 rounded-full bg-navy/85 px-4 font-bold hover:underline"
+              >
+                <Camera aria-hidden="true" className="h-5 w-5" />
+                Add photos
+              </a>
+            )}
             <figcaption className="absolute right-0 bottom-0 rounded-tl-xl bg-navy/85 px-3 py-1.5 text-[0.875rem]">
               {photo.from ? <Credit from={photo.from} page={photo.page} /> : photo.description}
             </figcaption>
@@ -388,7 +400,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
           {gallery.length > 0 && (
             <section>
               <h2 className={HEADING}>Photos</h2>
-              <Photos photos={gallery} most={4} />
+              <Photos photos={gallery} most={4} add={photosIn(form)} />
             </section>
           )}
 
@@ -399,7 +411,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
             </section>
           )}
 
-          {sports.length > 0 && (
+          {/* With nothing more to tell of any, the box at the top has said it all. */}
+          {parts.length > 0 && (
             <section>
               <h2 className={HEADING}>What you can do there</h2>
               {parts.map((sport) => (
@@ -410,6 +423,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
                   sent={bySport[sport]}
                   photos={photosOf(sport)}
                   besides={photo?.src}
+                  add={photosIn(`${form}&sport=${sport}`)}
                 >
                   {sport === 'cycling' && (
                     <>
@@ -435,10 +449,16 @@ export function OrganizationPage({ organization, day }: PageProps) {
               ))}
               {plain.length > 0 && (
                 <div className={`${CARD} mt-4`}>
-                  {parts.length > 0 && <p className="mb-3 font-bold">Also</p>}
+                  <p className="font-bold">Also offered</p>
+                  <p className="mt-1 mb-3 text-ink2">
+                    We don’t have the details yet.{' '}
+                    <a href={form} className={LINK}>
+                      Add them
+                    </a>
+                  </p>
                   <ul className="flex flex-wrap gap-2">
                     {plain.map((sport) => (
-                      <li key={sport}>
+                      <li key={sport} id={sport}>
                         {isOpen(sport) ? (
                           <PageLink
                             page={`map=${sport}`}
@@ -619,7 +639,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
               </PageLink>
             </section>
           )}
-          <FillIn missing={missing} href={suggestFor(organization)} />
+          <FillIn missing={missing} href={form} />
         </aside>
       </div>
       <Join />

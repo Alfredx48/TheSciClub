@@ -123,17 +123,17 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
       )}
       <section className="mt-8 rounded-2xl border border-line bg-paper p-5 sm:p-6 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
         <div>
-          <h2 className="font-bold text-[1.1875rem]">Do you work at {name}, or see a mistake?</h2>
+          <h2 className="font-bold text-[1.1875rem]">Do you work at {name}, or know more?</h2>
           <p className="mt-1 max-w-[44rem]">
             {unchecked ?? `We checked this on their website, ${dayWords(GRANTS_CHECKED)}.`} The form
-            opens with what we have, so you only change what is wrong or missing.
+            opens with what we have, so you only add or change what you know.
           </p>
         </div>
         <a
           href={`${SUGGEST}?grant=${id}`}
           className="mt-4 flex min-h-13 items-center justify-center rounded-full border-2 border-emphasis px-7 font-bold text-[1.0625rem] text-emphasis hover:bg-tint lg:mt-0"
         >
-          Correct or add something
+          Add or update details
         </a>
       </section>
       <Get1Help2 />
