@@ -13,6 +13,7 @@ import {
   Heading,
   Note,
   PERIODS,
+  releaseTime,
   useRead,
   Waiting,
 } from './watch';
@@ -204,16 +205,6 @@ interface VersionRow {
   request_p90_ms: number | null;
   errors: number;
 }
-
-/** A release's build minute (UTC) in Pacific time. */
-const releaseTime = (release: string) =>
-  new Date(`${release}Z`).toLocaleString('en-US', {
-    month: 'short',
-    day: 'numeric',
-    hour: 'numeric',
-    minute: '2-digit',
-    timeZone: 'America/Los_Angeles',
-  });
 
 /** A store app's version first, then its release: 1.10 after 1.9. */
 const newest = (r: VersionRow) => `${r.version ?? ''} ${r.release ?? ''}`;
