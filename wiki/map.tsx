@@ -16,6 +16,7 @@ const STYLE = 'https://tiles.openfreemap.org/styles/positron';
 const SOURCE = 'places';
 const CIRCLES = 'circles';
 const PINS = 'pins';
+const NAMES = 'names';
 const NAVY = '#102a4c';
 const GOLD = '#d4a83a';
 /** Clear of the map's credits, along its foot. */
@@ -27,6 +28,8 @@ const CLOSEST = 14;
 
 interface Props {
   places: readonly Placed[];
+  /** What is written under its pin. */
+  labelOf: (place: Placed) => string;
   /** Which of them are in the part of the map on screen, told each time it stops moving. */
   onView: (ids: string[], of: readonly Placed[]) => void;
   /** One pin, or several at one address. */
@@ -41,12 +44,12 @@ function around(places: readonly Placed[]): LngLatBounds {
   return bounds;
 }
 
-const featuresOf = (places: readonly Placed[]) => ({
+const featuresOf = ({ places, labelOf }: Pick<Props, 'places' | 'labelOf'>) => ({
   type: 'FeatureCollection' as const,
-  features: places.map(({ id, longitude, latitude }) => ({
+  features: places.map((place) => ({
     type: 'Feature' as const,
-    properties: { id },
-    geometry: { type: 'Point' as const, coordinates: [longitude, latitude] },
+    properties: { id: place.id, label: labelOf(place) },
+    geometry: { type: 'Point' as const, coordinates: [place.longitude, place.latitude] },
   })),
 });
 
@@ -74,7 +77,7 @@ function pinImage(): ImageData | null {
 function addLayers(map: MapLibreMap): void {
   map.addSource(SOURCE, {
     type: 'geojson',
-    data: featuresOf([]),
+    data: { type: 'FeatureCollection', features: [] },
     cluster: true,
     clusterRadius: 58,
     clusterMaxZoom: 17,
@@ -104,6 +107,24 @@ function addLayers(map: MapLibreMap): void {
     },
     paint: { 'text-color': '#fff' },
   });
+  // A pin's name, as on the club's map, where there is room for it. Under the
+  // pins, which take their room first, so that no name covers one.
+  map.addLayer({
+    id: NAMES,
+    type: 'symbol',
+    source: SOURCE,
+    filter: ['!', ['has', 'point_count']],
+    layout: {
+      'text-field': ['get', 'label'],
+      'text-font': ['Noto Sans Bold'],
+      'text-size': 12,
+      'text-anchor': 'top',
+      'text-offset': [0, 0.3],
+      'text-padding': 0,
+      'text-max-width': 9,
+    },
+    paint: { 'text-color': NAVY, 'text-halo-color': '#fff', 'text-halo-width': 1.6 },
+  });
   const pin = pinImage();
   if (pin) map.addImage('pin', pin, { pixelRatio: 2 });
   map.addLayer({
@@ -111,7 +132,12 @@ function addLayers(map: MapLibreMap): void {
     type: 'symbol',
     source: SOURCE,
     filter: ['!', ['has', 'point_count']],
-    layout: { 'icon-image': 'pin', 'icon-anchor': 'bottom', 'icon-allow-overlap': true },
+    layout: {
+      'icon-image': 'pin',
+      'icon-anchor': 'bottom',
+      'icon-allow-overlap': true,
+      'icon-padding': 0,
+    },
   });
 }
 
@@ -120,14 +146,14 @@ function addLayers(map: MapLibreMap): void {
  * also listed beside it (landing-page.tsx), which is what a keyboard or a
  * screen reader uses.
  */
-export function WikiMap({ places, onView, onPick, onFail }: Props) {
+export function WikiMap({ places, labelOf, onView, onPick, onFail }: Props) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const ready = useRef(false);
   // What the map's own listeners read: the newest of each, without making the map again.
-  const latest = useRef({ places, onView, onPick, onFail });
+  const latest = useRef({ places, labelOf, onView, onPick, onFail });
   useEffect(() => {
-    latest.current = { places, onView, onPick, onFail };
+    latest.current = { places, labelOf, onView, onPick, onFail };
   });
 
   useEffect(() => {
@@ -138,9 +164,13 @@ export function WikiMap({ places, onView, onPick, onFail }: Props) {
       made = new MapLibreMap({
         container: box.current,
         style: STYLE,
-        bounds: around(latest.current.places),
-        // One place is shown with its town around it.
-        fitBoundsOptions: { padding: PADDING, maxZoom: 12 },
+        // One place is shown with its town around it; the world, when a search found none.
+        ...(latest.current.places.length > 0
+          ? {
+              bounds: around(latest.current.places),
+              fitBoundsOptions: { padding: PADDING, maxZoom: 12 },
+            }
+          : { center: [0, 30], zoom: 0 }),
         // Under 0, so that the whole world fits on a phone.
         minZoom: -2,
         maxZoom: 17,
@@ -158,6 +188,13 @@ export function WikiMap({ places, onView, onPick, onFail }: Props) {
     }
     map.current = made;
     made.touchZoomRotate.disableRotation();
+
+    // Whose map it is opens over a phone's map; it folds to its "i", as OpenStreetMap allows.
+    const fold = window.setTimeout(() => {
+      const credit = box.current?.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact');
+      credit?.classList.remove('maplibregl-compact-show');
+      credit?.removeAttribute('open');
+    }, 5000);
 
     const tellView = () => {
       const bounds = made.getBounds();
@@ -177,7 +214,7 @@ export function WikiMap({ places, onView, onPick, onFail }: Props) {
     void made.once('style.load', () => {
       addLayers(made);
       ready.current = true;
-      void made.getSource<GeoJSONSource>(SOURCE)?.setData(featuresOf(latest.current.places));
+      void made.getSource<GeoJSONSource>(SOURCE)?.setData(featuresOf(latest.current));
       tellView();
     });
     made.on('moveend', tellView);
@@ -189,7 +226,7 @@ export function WikiMap({ places, onView, onPick, onFail }: Props) {
               [x - REACH, y - REACH],
               [x + REACH, y + REACH],
             ],
-            { layers: [CIRCLES, PINS] },
+            { layers: [PINS, CIRCLES, NAMES] },
           )
         : [];
     made.on('click', (event) => {
@@ -219,6 +256,7 @@ export function WikiMap({ places, onView, onPick, onFail }: Props) {
     });
 
     return () => {
+      window.clearTimeout(fold);
       ready.current = false;
       map.current = null;
       made.remove();
@@ -228,7 +266,9 @@ export function WikiMap({ places, onView, onPick, onFail }: Props) {
   useEffect(() => {
     const made = map.current;
     if (!made || !ready.current) return;
-    void made.getSource<GeoJSONSource>(SOURCE)?.setData(featuresOf(places));
+    void made
+      .getSource<GeoJSONSource>(SOURCE)
+      ?.setData(featuresOf({ places, labelOf: latest.current.labelOf }));
     // Another sport: show everywhere it is offered.
     if (places.length > 0) {
       made.fitBounds(around(places), { padding: PADDING, maxZoom: 9 });

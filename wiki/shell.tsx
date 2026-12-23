@@ -59,18 +59,18 @@ function Header() {
       <div className={`${WIDTH} flex flex-wrap items-center justify-between gap-x-8`}>
         <PageLink
           page=""
-          className="flex min-h-14 items-center gap-3 py-2 font-bold font-display text-[1.5rem] text-emphasis"
+          className="flex min-h-14 items-center gap-2.5 py-1.5 font-bold font-display text-[1.25rem] text-emphasis"
         >
-          <img src={logo} alt="Able Bodied" width={180} height={62} />
+          <img src={logo} alt="Able Bodied" width={180} height={62} className="h-11 w-auto" />
           Wiki
         </PageLink>
-        <nav aria-label="Main" className="-mx-2.5 flex flex-wrap">
+        <nav aria-label="Main" className="-mx-2 flex flex-wrap">
           {NAV.map(({ page = '', part = '', label }) => (
             <PageLink
               key={label}
               page={page}
               part={part}
-              className="flex min-h-12 items-center px-2.5 font-bold text-ink underline-offset-4 hover:underline"
+              className="flex min-h-12 items-center px-2 font-bold sm:px-2.5 text-ink underline-offset-4 hover:underline"
             >
               {label}
             </PageLink>

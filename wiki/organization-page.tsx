@@ -7,7 +7,6 @@ import {
   MapPin,
   Pencil,
   Phone,
-  X,
   Zap,
 } from 'lucide-react';
 import { lazy, type ReactNode, Suspense, useMemo, useState } from 'react';
@@ -19,6 +18,8 @@ import { QuadFriendly } from './icons';
 import { onOldWiki } from './old-wiki';
 import { type Details, detailsOf, type Equipment } from './organization-pages';
 import { isPlaced, type Organization, type Place, townOf } from './organizations';
+import { dial, directions, Note, noteOf, PHONE } from './place-facts';
+import { PlaceSheet } from './place-sheet';
 import { Join } from './sections';
 import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
 import { sportName } from './sports';
@@ -31,12 +32,9 @@ const FEW = 8;
 /** Of a longer first paragraph, only the first sentence leads the page. */
 const LEAD = 220;
 const nothing = () => undefined;
+const placeLabel = (place: Place) => place.name ?? townOf(place);
 
 const hostOf = (link = '') => link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/.*$/, '');
-const dial = (phone: string) => `tel:${phone.replaceAll(/(?!^\+)\D/g, '')}`;
-const directions = (words: string) =>
-  `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(words)}`;
-
 /** The words that lead the page, and the rest, which is read further down. */
 function introOf(about: readonly string[]): { lead?: string | undefined; more: string[] } {
   const [first = '', ...rest] = about;
@@ -45,23 +43,6 @@ function introOf(about: readonly string[]): { lead?: string | undefined; more: s
   if (end < 0 || end > LEAD) return { more: [...about] };
   return { lead: first.slice(0, end), more: [first.slice(end + 1), ...rest] };
 }
-
-const PHONE = /(\d{3}-\d{3}-\d{4})/;
-
-/** A note, whose phone numbers can be called. */
-const Note = ({ children }: { children: string }) => (
-  <p className="text-ink2">
-    {children.split(PHONE).map((part) =>
-      PHONE.test(part) ? (
-        <a key={part} href={dial(part)} className="underline underline-offset-2">
-          {part}
-        </a>
-      ) : (
-        part
-      ),
-    )}
-  </p>
-);
 
 interface Program {
   name: string;
@@ -85,76 +66,6 @@ function programsOf({ places }: Organization): { programs: Program[]; others: Pl
       (place.name ?? !places.some((one) => one.name && townOf(one) === townOf(place))),
   );
   return { programs: [...programs.values()], others };
-}
-
-/** When a program meets at a place, and what else to know. */
-const noteOf = (details: Details, place: Place, program: string): string | undefined =>
-  details.places?.[place.id]?.notes?.[program.toLowerCase()] ??
-  place.programs?.find(({ name }) => name === program)?.note;
-
-/** What is at the pin that was tapped: over the foot of the map, so that it is seen at once. */
-function Picked({
-  places,
-  details,
-  onClose,
-}: {
-  places: readonly Place[];
-  details: Details;
-  onClose: () => void;
-}) {
-  return (
-    <div
-      role="status"
-      className="absolute inset-x-2 bottom-2 z-10 max-h-[calc(100%-1rem)] overflow-y-auto rounded-xl border border-line bg-paper py-3 pr-12 pl-4 text-ink shadow-lg"
-    >
-      <button
-        type="button"
-        aria-label="Close"
-        onClick={onClose}
-        className="absolute top-0.5 right-0.5 grid h-11 w-11 place-items-center rounded-full hover:bg-tint"
-      >
-        <X aria-hidden="true" className="h-5 w-5" />
-      </button>
-      <ul className="grid gap-3">
-        {places.map((place) => {
-          const { address } = details.places?.[place.id] ?? {};
-          const town = townOf(place);
-          const where = [address, place.name || address ? town : ''].filter(Boolean).join(', ');
-          return (
-            <li key={place.id}>
-              <p className="font-bold">{place.name ?? town}</p>
-              {where && (
-                <a
-                  href={directions(address ? where : [place.name, town].filter(Boolean).join(', '))}
-                  className="underline underline-offset-2"
-                >
-                  {where}
-                </a>
-              )}
-              {place.programs ? (
-                <ul className="mt-1">
-                  {place.programs.map(({ name, link }) => (
-                    <li key={name}>
-                      {link ? (
-                        <a href={link} className={LINK}>
-                          {name}
-                        </a>
-                      ) : (
-                        <span className="font-bold">{name}</span>
-                      )}
-                      <Note>{noteOf(details, place, name) ?? ''}</Note>
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p className="text-ink2">{place.sports.map(sportName).join(', ')}</p>
-              )}
-            </li>
-          );
-        })}
-      </ul>
-    </div>
-  );
 }
 
 function PlaceList({
@@ -358,6 +269,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
       <Suspense fallback={<p className="p-4 text-ink2">Loading the map…</p>}>
         <WikiMap
           places={placed}
+          labelOf={placeLabel}
           onView={nothing}
           onPick={setPicked}
           onFail={() => {
@@ -366,9 +278,9 @@ export function OrganizationPage({ organization, day }: PageProps) {
         />
       </Suspense>
       {picked.length > 0 && (
-        <Picked
+        <PlaceSheet
           places={placed.filter((place) => picked.includes(place.id))}
-          details={details}
+          here
           onClose={() => {
             setPicked([]);
           }}

@@ -16,6 +16,10 @@ import { isSport, type SportId, sportName } from './sports';
 
 // The map's code is far bigger than the rest of the page, so the page is there first.
 const WikiMap = lazy(() => import('./map').then(({ WikiMap }) => ({ default: WikiMap })));
+// With what is known of each organization.
+const PlaceSheet = lazy(() =>
+  import('./place-sheet').then(({ PlaceSheet }) => ({ default: PlaceSheet })),
+);
 
 const FEW = 6;
 const MORE = 20;
@@ -119,6 +123,8 @@ function Row({ organization, here, sport, onAll }: RowProps) {
   );
 }
 
+const nameOf = (place: Place) => place.organization.name;
+
 interface View {
   ids: ReadonlySet<string>;
   of: readonly Placed[];
@@ -129,13 +135,12 @@ export function Find({ sport: always }: { /** Null to offer them all. */ sport: 
   const [sport, onSport] = useState(always);
   const [words, setWords] = useState('');
   const [inView, setInView] = useState<View | null>(null);
-  const [picked, setPicked] = useState<ReadonlySet<string> | null>(null);
+  const [picked, setPicked] = useState<readonly string[]>([]);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(FEW);
   /** One organization, with all of its places, in place of what was searched for. */
   const [only, setOnly] = useState<Organization | null>(null);
 
-  const list = useRef<HTMLDivElement>(null);
   const section = useRef<HTMLElement>(null);
 
   const found = useMemo(() => {
@@ -150,34 +155,21 @@ export function Find({ sport: always }: { /** Null to offer them all. */ sport: 
 
   const onView = useCallback((ids: string[], of: readonly Placed[]) => {
     setInView({ ids: new Set(ids), of });
-    setPicked(null);
     setShown(FEW);
-  }, []);
-  const onPick = useCallback((ids: string[]) => {
-    setPicked(new Set(ids));
-    setShown(MORE);
-    // On a phone the list is under the map: bring what was picked onto the screen.
-    requestAnimationFrame(() => {
-      list.current?.scrollIntoView({ block: window.innerWidth < 1024 ? 'center' : 'nearest' });
-    });
   }, []);
   const onFail = useCallback(() => {
     setFailed(true);
   }, []);
 
   // Right after a search the map is still on its way to it: until then, list all of the matches.
-  const wanted = failed ? null : (picked ?? (inView?.of === onMap ? inView.ids : null));
+  const wanted = !failed && inView?.of === onMap ? inView.ids : null;
   // All of the matches are on screen: those with no address belong in the list too.
-  const everything = !wanted || (!picked && onMap.every(({ id }) => wanted.has(id)));
+  const everything = !wanted || onMap.every(({ id }) => wanted.has(id));
   const listed = everything ? found : onMap.filter(({ id }) => wanted.has(id));
 
   const grouped = byOrganization(listed);
   const count = places(listed.filter(isPlaced).length);
-  const heading = picked
-    ? `${count} here`
-    : everything
-      ? count
-      : `${count} in this part of the map`;
+  const heading = everything ? count : `${count} in this part of the map`;
 
   return (
     <section ref={section} id="map" aria-label="Map of places" className="scroll-mt-4">
@@ -194,7 +186,6 @@ export function Find({ sport: always }: { /** Null to offer them all. */ sport: 
               value={words}
               onChange={(event) => {
                 setWords(event.target.value);
-                setPicked(null);
                 setOnly(null);
               }}
               placeholder="For example, Colorado"
@@ -210,7 +201,6 @@ export function Find({ sport: always }: { /** Null to offer them all. */ sport: 
                 value={sport ?? ''}
                 onChange={(event) => {
                   const { value } = event.target;
-                  setPicked(null);
                   setOnly(null);
                   onSport(isSport(value) ? value : null);
                 }}
@@ -236,17 +226,20 @@ export function Find({ sport: always }: { /** Null to offer them all. */ sport: 
         {!failed && (
           <div className="h-[21rem] bg-tint sm:h-[26rem] lg:h-full">
             <Suspense fallback={<p className="p-4 text-ink2">Loading the map…</p>}>
-              <WikiMap places={onMap} onView={onView} onPick={onPick} onFail={onFail} />
+              <WikiMap
+                places={onMap}
+                onView={onView}
+                onPick={setPicked}
+                labelOf={nameOf}
+                onFail={onFail}
+              />
             </Suspense>
           </div>
         )}
         <div
           className={`flex min-h-0 flex-col border-line border-t lg:border-t-0 ${failed ? 'lg:col-span-2' : 'lg:border-l'}`}
         >
-          <div
-            ref={list}
-            className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-x-3 border-line border-b px-4 py-2"
-          >
+          <div className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-x-3 border-line border-b px-4 py-2">
             <h2 aria-live="polite" className="font-bold text-[1.125rem]">
               {heading}
               {listed.length > 0 && !only && (
@@ -255,11 +248,10 @@ export function Find({ sport: always }: { /** Null to offer them all. */ sport: 
                 </span>
               )}
             </h2>
-            {(picked ?? only) && (
+            {only && (
               <button
                 type="button"
                 onClick={() => {
-                  setPicked(null);
                   setOnly(null);
                   setShown(FEW);
                 }}
@@ -291,7 +283,6 @@ export function Find({ sport: always }: { /** Null to offer them all. */ sport: 
                         ? null
                         : () => {
                             setOnly(organization);
-                            setPicked(null);
                             section.current?.scrollIntoView();
                           }
                     }
@@ -315,6 +306,16 @@ export function Find({ sport: always }: { /** Null to offer them all. */ sport: 
           )}
         </div>
       </div>
+      {picked.length > 0 && (
+        <Suspense>
+          <PlaceSheet
+            places={onMap.filter(({ id }) => picked.includes(id))}
+            onClose={() => {
+              setPicked([]);
+            }}
+          />
+        </Suspense>
+      )}
       {elsewhere > 0 && !failed && (
         <p className="mt-2 text-[0.9375rem] text-ink2">
           {elsewhere === 1 ? '1 more has' : `${elsewhere} more have`} no address yet.{' '}
