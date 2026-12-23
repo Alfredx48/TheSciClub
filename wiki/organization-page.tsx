@@ -7,6 +7,7 @@ import {
   MapPin,
   Pencil,
   Phone,
+  X,
   Zap,
 } from 'lucide-react';
 import { lazy, type ReactNode, Suspense, useMemo, useState } from 'react';
@@ -86,6 +87,76 @@ function programsOf({ places }: Organization): { programs: Program[]; others: Pl
   return { programs: [...programs.values()], others };
 }
 
+/** When a program meets at a place, and what else to know. */
+const noteOf = (details: Details, place: Place, program: string): string | undefined =>
+  details.places?.[place.id]?.notes?.[program.toLowerCase()] ??
+  place.programs?.find(({ name }) => name === program)?.note;
+
+/** What is at the pin that was tapped: over the foot of the map, so that it is seen at once. */
+function Picked({
+  places,
+  details,
+  onClose,
+}: {
+  places: readonly Place[];
+  details: Details;
+  onClose: () => void;
+}) {
+  return (
+    <div
+      role="status"
+      className="absolute inset-x-2 bottom-2 z-10 max-h-[calc(100%-1rem)] overflow-y-auto rounded-xl border border-line bg-paper py-3 pr-12 pl-4 text-ink shadow-lg"
+    >
+      <button
+        type="button"
+        aria-label="Close"
+        onClick={onClose}
+        className="absolute top-0.5 right-0.5 grid h-11 w-11 place-items-center rounded-full hover:bg-tint"
+      >
+        <X aria-hidden="true" className="h-5 w-5" />
+      </button>
+      <ul className="grid gap-3">
+        {places.map((place) => {
+          const { address } = details.places?.[place.id] ?? {};
+          const town = townOf(place);
+          const where = [address, place.name || address ? town : ''].filter(Boolean).join(', ');
+          return (
+            <li key={place.id}>
+              <p className="font-bold">{place.name ?? town}</p>
+              {where && (
+                <a
+                  href={directions(address ? where : [place.name, town].filter(Boolean).join(', '))}
+                  className="underline underline-offset-2"
+                >
+                  {where}
+                </a>
+              )}
+              {place.programs ? (
+                <ul className="mt-1">
+                  {place.programs.map(({ name, link }) => (
+                    <li key={name}>
+                      {link ? (
+                        <a href={link} className={LINK}>
+                          {name}
+                        </a>
+                      ) : (
+                        <span className="font-bold">{name}</span>
+                      )}
+                      <Note>{noteOf(details, place, name) ?? ''}</Note>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-ink2">{place.sports.map(sportName).join(', ')}</p>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function PlaceList({
   places,
   program = '',
@@ -101,13 +172,11 @@ function PlaceList({
     <>
       <ul className="mt-3 grid gap-x-8 gap-y-3 sm:grid-cols-2">
         {shown.map((place) => {
-          const { address, phone, about, notes } = details.places?.[place.id] ?? {};
+          const { address, phone, about } = details.places?.[place.id] ?? {};
           const town = townOf(place);
           // The only place an organization has is where its own address is.
           const only = places.length === 1 && !place.programs ? details.address : undefined;
-          const note =
-            notes?.[program.toLowerCase()] ??
-            place.programs?.find(({ name }) => name === program)?.note;
+          const note = noteOf(details, place, program);
           return (
             <li key={place.id} className="flex gap-2.5">
               <MapPin aria-hidden="true" className="mt-1 h-4.5 w-4.5 shrink-0 text-ink2" />
@@ -265,6 +334,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
   const { programs, others } = useMemo(() => programsOf(organization), [organization]);
   const placed = useMemo(() => places.filter(isPlaced), [places]);
   const [noMap, setNoMap] = useState(false);
+  const [picked, setPicked] = useState<readonly string[]>([]);
 
   const { lead, more } = introOf(details.about ?? []);
   const sports = [...new Set(places.flatMap((place) => place.sports))];
@@ -284,16 +354,27 @@ export function OrganizationPage({ organization, day }: PageProps) {
     photo || others.length > 1 || programs.length > 0 ? others : others.filter((p) => p.name);
 
   const map = placed.length > 0 && !noMap && (
-    <Suspense fallback={<p className="p-4 text-ink2">Loading the map…</p>}>
-      <WikiMap
-        places={placed}
-        onView={nothing}
-        onPick={nothing}
-        onFail={() => {
-          setNoMap(true);
-        }}
-      />
-    </Suspense>
+    <div className="relative h-full">
+      <Suspense fallback={<p className="p-4 text-ink2">Loading the map…</p>}>
+        <WikiMap
+          places={placed}
+          onView={nothing}
+          onPick={setPicked}
+          onFail={() => {
+            setNoMap(true);
+          }}
+        />
+      </Suspense>
+      {picked.length > 0 && (
+        <Picked
+          places={placed.filter((place) => picked.includes(place.id))}
+          details={details}
+          onClose={() => {
+            setPicked([]);
+          }}
+        />
+      )}
+    </div>
   );
 
   return (
@@ -465,7 +546,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
               {otherPhotos.map(({ src, from }) => (
                 <figure key={src} className="mt-4 max-w-[34rem]">
                   <img
-                    src={src}
+                    src={onOldWiki(src)}
                     alt=""
                     loading="lazy"
                     className="max-h-96 w-full rounded-2xl object-cover"
