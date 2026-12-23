@@ -1,5 +1,6 @@
 import { Search } from 'lucide-react';
 import { type ComponentType, type ReactNode, useId, useMemo, useState } from 'react';
+import { colorOf } from './families';
 import { type Cost, type Filters, howMany, NO_FILTERS, type Offer } from './filters';
 import type * as Known from './organization-filters';
 import {
@@ -76,11 +77,13 @@ interface ChoiceProps {
   on: boolean;
   count: number;
   icon?: ComponentType<{ className?: string }>;
+  /** Behind the icon: its pins' color. */
+  color?: string;
   onPress: () => void;
   children: ReactNode;
 }
 
-function Choice({ on, count, icon: Icon, onPress, children }: ChoiceProps) {
+function Choice({ on, count, icon: Icon, color, onPress, children }: ChoiceProps) {
   return (
     <button
       type="button"
@@ -89,7 +92,14 @@ function Choice({ on, count, icon: Icon, onPress, children }: ChoiceProps) {
       onClick={onPress}
       className={`flex min-h-11 items-center gap-2 rounded-full border px-3.5 text-left font-bold disabled:opacity-60 ${on ? 'border-navy bg-navy text-white' : 'border-grey bg-paper text-ink enabled:hover:bg-tint'}`}
     >
-      {Icon && <Icon className="h-5 w-5 shrink-0" />}
+      {Icon && (
+        <span
+          className="-ml-2 grid h-7 w-7 shrink-0 place-items-center rounded-full text-white"
+          style={{ backgroundColor: color }}
+        >
+          <Icon className="h-[1.125rem] max-w-5" />
+        </span>
+      )}
       {children}
       <span
         className={`-mr-1.5 grid h-6 min-w-6 place-items-center rounded-full px-1.5 font-normal text-[0.9375rem] ${on ? 'bg-white text-navy' : 'bg-tint text-ink2'}`}
@@ -222,6 +232,7 @@ function Choices(props: Props & { known: typeof Known }) {
                 on={kind === id}
                 count={at.sports.get(id) ?? 0}
                 icon={icon}
+                color={colorOf(id)}
                 onPress={() => {
                   onKind(kind === id ? null : id);
                 }}

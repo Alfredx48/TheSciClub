@@ -1,4 +1,5 @@
 import { californiaToday, type Grant, grantDay, grantStatus } from '@/lib/grants';
+import { ORGANIZATION_HEADING } from '@/routes/events/organization-heading';
 
 /**
  * An organization's grants, under its description: each with its link, what
@@ -22,10 +23,7 @@ export function OrganizationGrants({
 
   return (
     <section aria-labelledby="grants-heading">
-      <h2
-        id="grants-heading"
-        className="mt-5 mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
-      >
+      <h2 id="grants-heading" className={ORGANIZATION_HEADING}>
         Grants
       </h2>
       <ul className="space-y-3">

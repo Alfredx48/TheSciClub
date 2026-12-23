@@ -82,6 +82,7 @@ import { ReportsSection } from '@/routes/admin/reports-section';
 import { RepresentativesSection } from '@/routes/admin/representatives-section';
 import { RoomsSection } from '@/routes/admin/rooms-section';
 import { StrikeThreadsSection } from '@/routes/admin/strike-threads-section';
+import { ReportedEquipment } from '@/routes/events/reported-equipment';
 import { MENTOR_ALLOWANCE } from '@/routes/invites/mentor-invites';
 import { ReportedReviews } from '@/routes/reviews/reported-reviews';
 import {
@@ -731,6 +732,7 @@ export default function AdminPage() {
             {tab === 'reports' ? (
               <>
                 <ReportedReviews />
+                <ReportedEquipment />
                 <ReportsSection
                   reports={reports.reports}
                   loading={reports.loading}

@@ -1,5 +1,6 @@
 import { Search, SlidersHorizontal, Wrench } from 'lucide-react';
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { colorOf, familiesOf } from './families';
 import { FilterSheet, filtersInWords } from './filter-sheet';
 import { type Filters, howMany, NO_FILTERS } from './filters';
 import { SeveralSports } from './icons';
@@ -24,7 +25,7 @@ import {
 } from './organizations';
 import { type Region, remember, remembered } from './remembered';
 import { PageLink } from './shell';
-import { HANDCYCLING_ONLY, isSport, SPORTS, type SportId, sportName } from './sports';
+import { HANDCYCLING_ONLY, isOpen, isSport, SPORTS, type SportId, sportName } from './sports';
 import { useVisit } from './visit';
 
 const FEW = 6;
@@ -368,6 +369,16 @@ export function Find({ kind: always, first = always }: FindProps) {
   // The key under the map: the one sport's icon, or the one for several.
   const one = SPORTS.find(({ id }) => id === (HANDCYCLING_ONLY ? 'cycling' : kind));
   const OneIcon = one?.icon ?? SeveralSports;
+  const families = one
+    ? []
+    : familiesOf(
+        new Set(
+          onMap.flatMap(({ sports }) => {
+            const open = sports.filter(isOpen);
+            return open.length === 1 ? open : [];
+          }),
+        ),
+      );
 
   const pickSport = (sport: SportId | null) => {
     chosen.current = true;
@@ -618,21 +629,36 @@ export function Find({ kind: always, first = always }: FindProps) {
       {summary && <div className="mt-3">{summary}</div>}
       {!failed && (
         <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
-          {makersToo && (
+          {(makersToo || families.length > 0) && (
             <>
               <p className="flex items-center gap-2">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-navy text-white">
+                <span
+                  className="grid h-7 w-7 place-items-center rounded-full text-white"
+                  style={{ backgroundColor: colorOf(one?.id ?? null) }}
+                >
                   <OneIcon className="h-[1.125rem] max-w-5" />
                 </span>
-                {one ? 'Somewhere to go' : 'Several sports in one place'}
+                {one ? 'Somewhere to go' : 'Several sports'}
               </p>
-              <p className="flex items-center gap-2">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-navy">
-                  <Wrench aria-hidden="true" className="h-4 w-4" />
-                </span>
-                Makes {HANDCYCLING_ONLY ? 'handcycles' : 'equipment'}
-              </p>
-              {!always && kind === null && (
+              {families.map(({ name, color }) => (
+                <p key={name} className="flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className="h-7 w-7 rounded-full"
+                    style={{ backgroundColor: color }}
+                  />
+                  {name}
+                </p>
+              ))}
+              {makersToo && (
+                <p className="flex items-center gap-2">
+                  <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-navy">
+                    <Wrench aria-hidden="true" className="h-4 w-4" />
+                  </span>
+                  Makes {HANDCYCLING_ONLY ? 'handcycles' : 'equipment'}
+                </p>
+              )}
+              {makersToo && !always && kind === null && (
                 <button
                   type="button"
                   onClick={() => {

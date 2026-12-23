@@ -1,0 +1,1 @@
+-- Undoes 20261223110000: nothing by itself. supabase/undo/20261223100000.sql drops the tables it fills.

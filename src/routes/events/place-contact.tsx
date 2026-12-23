@@ -10,8 +10,13 @@ export function PlaceContact({ place, heading }: { place: OrganizationPlace; hea
   const href = safeHref(place.url ?? null);
   if (!place.note && !href) return null;
   const name = place.label ?? `${place.city}, ${place.state}`;
+  // Under a heading of the page's own, it needs no box of its own either.
   return (
-    <div className="rounded-[12px] border border-line bg-paper px-3 py-2.5">
+    <div
+      className={
+        heading === false ? undefined : 'rounded-[12px] border border-line bg-paper px-3 py-2.5'
+      }
+    >
       {heading === false ? null : <p className="font-bold text-[0.875rem] text-ink">{name}</p>}
       {place.note
         ? place.note.split(/\n+/).map((line, index) => (

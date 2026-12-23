@@ -11,9 +11,10 @@ import {
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef } from 'react';
+import { colorOf, GOLD, NAVY, PIN_COLORS } from './families';
 import { MAP_STYLE } from './map-style';
-import { GOLD, NAVY, PIN_RATIO, pinImages, pinOf } from './pins';
-import type { SportId } from './sports';
+import { PIN_RATIO, pinImages, pinOf } from './pins';
+import { isSport, type SportId } from './sports';
 
 setWorkerUrl(workerUrl);
 
@@ -27,6 +28,15 @@ const paddingIn = (box: HTMLElement | null) => {
   return { top: 60, right: side, bottom: 72, left: side };
 };
 const ALL_MAKERS: ExpressionSpecification = ['==', ['get', 'makers'], ['get', 'point_count']];
+/** A circle's color: that of the pins in it where they all have one, else navy. */
+const CIRCLE_COLOR: ExpressionSpecification = [
+  'case',
+  ALL_MAKERS,
+  GOLD,
+  ['==', ['get', 'least'], ['get', 'most']],
+  ['to-color', ['at', ['get', 'least'], ['literal', PIN_COLORS]]],
+  NAVY,
+];
 /** Half a 44px target around a tap. */
 const REACH = 22;
 /** Closer than this, places in one circle are at one address: list them instead of zooming. */
@@ -84,15 +94,19 @@ const featuresOf = <T extends Point>({
   sport = null,
 }: Pick<Props<T>, 'places' | 'labelOf' | 'sport'>) => ({
   type: 'FeatureCollection' as const,
-  features: places.map((place) => ({
-    type: 'Feature' as const,
-    properties: {
-      id: place.id,
-      label: labelOf(place),
-      pin: pinOf(place, sport),
-    },
-    geometry: { type: 'Point' as const, coordinates: [place.longitude, place.latitude] },
-  })),
+  features: places.map((place) => {
+    const pin = pinOf(place, sport);
+    return {
+      type: 'Feature' as const,
+      properties: {
+        id: place.id,
+        label: labelOf(place),
+        pin,
+        ...(pin !== 'maker' && { color: PIN_COLORS.indexOf(colorOf(isSport(pin) ? pin : null)) }),
+      },
+      geometry: { type: 'Point' as const, coordinates: [place.longitude, place.latitude] },
+    };
+  }),
 });
 
 function addLayers(map: MapLibreMap, pins: Awaited<ReturnType<typeof pinImages>>): void {
@@ -104,7 +118,12 @@ function addLayers(map: MapLibreMap, pins: Awaited<ReturnType<typeof pinImages>>
     // On a phone's narrow map, smaller circles that tell more apart.
     clusterRadius: map.getContainer().clientWidth < 500 ? 40 : 58,
     clusterMaxZoom: 17,
-    clusterProperties: { makers: ['+', ['case', ['==', ['get', 'pin'], 'maker'], 1, 0]] },
+    clusterProperties: {
+      makers: ['+', ['case', ['==', ['get', 'pin'], 'maker'], 1, 0]],
+      // The first and last of its places' colors. A maker, told by a circle of its own, has none.
+      least: ['min', ['coalesce', ['get', 'color'], PIN_COLORS.length]],
+      most: ['max', ['coalesce', ['get', 'color'], -1]],
+    },
   });
   map.addLayer({
     id: CIRCLES,
@@ -112,8 +131,7 @@ function addLayers(map: MapLibreMap, pins: Awaited<ReturnType<typeof pinImages>>
     source: SOURCE,
     filter: ['has', 'point_count'],
     paint: {
-      // Gold like their pins, where all of them are makers.
-      'circle-color': ['case', ALL_MAKERS, GOLD, NAVY],
+      'circle-color': CIRCLE_COLOR,
       'circle-radius': ['step', ['get', 'point_count'], 16, 10, 20, 50, 25],
       'circle-stroke-color': '#fff',
       'circle-stroke-width': 2,
