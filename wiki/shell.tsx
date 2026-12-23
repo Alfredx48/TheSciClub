@@ -6,9 +6,11 @@ export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
 export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
 export const LINK = 'font-bold text-emphasis underline underline-offset-4 hover:decoration-2';
 export const SUGGEST = 'https://ablebodied.org/update/';
+/** In the form these ids open another organization's name, so only the name is sent. */
+const NAMED_OTHERWISE = ['ORG-083', 'ORG-511'];
 /** The form with an organization filled in, by name too: it does not know every id. */
 export const suggestFor = ({ id, name }: { id: string; name: string }) =>
-  `${SUGGEST}?org=${id}&name=${encodeURIComponent(name)}`;
+  `${SUGGEST}?${NAMED_OTHERWISE.includes(id) ? '' : `org=${id}&`}name=${encodeURIComponent(name)}`;
 /** The form with a handcycle filled in. It has its own names for these, which differ from the addresses here. */
 export const suggestForHandcycle = (slug: string) =>
   `${SUGGEST}?handcycle=${slug.replace(/^quadrix-/, 'quadrix-quadrix-')}`;
