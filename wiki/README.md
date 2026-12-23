@@ -49,3 +49,6 @@ site is: a change here never makes an installed app reload.
   checked.
 - The map is drawn by MapLibre from OpenFreeMap: the club's own tiles cover
   the United States only, and answer only the club's addresses.
+- Its look, like a trail map, is `map-style.ts`. The hills are shaded from Mapzen's
+  terrain tiles on Amazon's open data; without them the map is only flatter. If
+  OpenFreeMap is down, the pins and the list still work, over our own state lines.

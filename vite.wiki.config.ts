@@ -11,7 +11,8 @@ import { defineConfig, type Plugin } from 'vite';
 const root = import.meta.dirname;
 /** Set when it is built for its real address: until then, search engines are kept out. */
 const LIVE = process.env.VITE_WIKI_LIVE === '1';
-const MAP_TILES = 'https://tiles.openfreemap.org';
+/** The map itself, and the heights its hills are shaded from. */
+const MAP_TILES = 'https://tiles.openfreemap.org https://elevation-tiles-prod.s3.amazonaws.com';
 
 /** The app's fonts, which the shared stylesheet names, and the club's drawing. */
 function sharedFiles(): Plugin {

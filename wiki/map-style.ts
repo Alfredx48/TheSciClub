@@ -7,15 +7,18 @@ import type {
 import stateLines from './data/state-lines.json';
 
 /**
- * The map in the club's colors (src/lib/map/style.ts): blue water, green land and state
- * lines. The club's own map covers the United States only, so this one draws
- * OpenFreeMap's, which covers the world.
+ * The map, drawn like a trail map: shaded hills, forests, parks and state lines. The club's
+ * own map covers the United States only, so this one draws OpenFreeMap's, which covers the
+ * world, over the heights of Mapzen's terrain tiles (vite.wiki.config.ts lets both in).
  */
 const FROM = 'https://tiles.openfreemap.org';
-const EARTH = '#e6e3da';
-const WATER = '#80deea';
-const FOREST = '#b5dfbd';
-const PARK = '#a9dcb8';
+const HEIGHTS = 'https://elevation-tiles-prod.s3.amazonaws.com';
+const EARTH = '#ece7d3';
+const WATER = '#5fb4d9';
+const FOREST = '#9ccf95';
+const GRASS = '#d3e6b0';
+const PARK = '#7dbd7c';
+const STATE = '#5f5340';
 const INK = '#4d4d4d';
 const HALO = '#f7f6f2';
 
@@ -40,13 +43,14 @@ const land = (
   layer: string,
   color: string,
   filter?: FilterSpecification,
+  opacity: ExpressionSpecification | number = 1,
 ): LayerSpecification => ({
   id,
   type: 'fill',
   source: 'world',
   'source-layer': layer,
   ...(filter && { filter }),
-  paint: { 'fill-color': color, 'fill-antialias': false },
+  paint: { 'fill-color': color, 'fill-antialias': false, 'fill-opacity': opacity },
 });
 
 const road = (
@@ -106,6 +110,15 @@ export const MAP_STYLE: StyleSpecification = {
       tileSize: 256,
       maxzoom: 6,
     },
+    heights: {
+      type: 'raster-dem',
+      tiles: [`${HEIGHTS}/terrarium/{z}/{x}/{y}.png`],
+      encoding: 'terrarium',
+      tileSize: 256,
+      maxzoom: 13,
+      attribution:
+        '<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md">Terrain: Mapzen</a>',
+    },
     // Natural Earth's (public domain): OpenFreeMap has no state lines this far out.
     'state-lines': {
       type: 'geojson',
@@ -121,13 +134,14 @@ export const MAP_STYLE: StyleSpecification = {
       source: 'relief',
       maxzoom: 9,
       paint: {
-        'raster-opacity': byZoom(5, 0.75, 9, 0),
-        'raster-saturation': 0.35,
-        'raster-brightness-min': 0.2,
+        'raster-opacity': byZoom(5, 0.95, 9, 0),
+        'raster-saturation': 0.2,
+        'raster-brightness-min': 0.05,
+        'raster-contrast': 0.12,
       },
     },
-    land('forest', 'landcover', FOREST, is('class', 'wood')),
-    land('grass', 'landcover', '#cfe8cb', is('class', 'grass', 'farmland', 'wetland')),
+    land('forest', 'landcover', FOREST, is('class', 'wood'), byZoom(4, 0.45, 9, 0.85)),
+    land('grass', 'landcover', GRASS, is('class', 'grass', 'farmland', 'wetland'), 0.7),
     land('sand', 'landcover', '#efe6c6', is('class', 'sand')),
     land('ice', 'landcover', '#fff', is('class', 'ice')),
     {
@@ -135,7 +149,18 @@ export const MAP_STYLE: StyleSpecification = {
       type: 'fill',
       source: 'world',
       'source-layer': 'park',
-      paint: { 'fill-color': PARK, 'fill-opacity': byZoom(4, 0.45, 10, 0.7) },
+      paint: { 'fill-color': PARK, 'fill-opacity': byZoom(4, 0.4, 10, 0.55) },
+    },
+    {
+      id: 'hills',
+      type: 'hillshade',
+      source: 'heights',
+      paint: {
+        'hillshade-exaggeration': byZoom(3, 0.35, 8, 0.55, 14, 0.4),
+        'hillshade-shadow-color': '#4b5a3c',
+        'hillshade-highlight-color': '#fffbe8',
+        'hillshade-accent-color': '#7a7a52',
+      },
     },
     land('water', 'water', WATER, ['!=', ['get', 'brunnel'], 'tunnel']),
     {
@@ -151,15 +176,15 @@ export const MAP_STYLE: StyleSpecification = {
     road('roads', ['secondary', 'tertiary'], 9, [9, 0.6, 17, 12]),
     road('main-edge', ['primary', 'trunk'], 7, [7, 1.4, 17, 18], '#d3cfc4'),
     road('main', ['primary', 'trunk'], 7, [7, 0.7, 17, 16]),
-    road('highways-edge', ['motorway'], 5, [5, 1, 8, 2.6, 17, 22], '#d9b98a'),
-    road('highways', ['motorway'], 5, [5, 0.5, 8, 1.5, 17, 19], '#fdebc8'),
+    road('highways-edge', ['motorway'], 5, [5, 1, 8, 2.6, 17, 22], '#b9762c'),
+    road('highways', ['motorway'], 5, [5, 0.5, 8, 1.5, 17, 19], '#f3b25c'),
     {
       id: 'states-from-afar',
       type: 'line',
       source: 'state-lines',
       minzoom: 1,
       maxzoom: 3,
-      paint: { 'line-color': '#7d7a8c', 'line-width': 0.8 },
+      paint: { 'line-color': STATE, 'line-width': 0.8 },
     },
     {
       id: 'states',
@@ -169,8 +194,8 @@ export const MAP_STYLE: StyleSpecification = {
       minzoom: 3,
       filter: ['all', ['==', ['get', 'admin_level'], 4], ON_LAND],
       paint: {
-        'line-color': '#7d7a8c',
-        'line-width': byZoom(3, 0.9, 5, 1.4, 10, 2),
+        'line-color': STATE,
+        'line-width': byZoom(3, 1.3, 5, 1.8, 10, 2.4),
       },
     },
     {
@@ -179,7 +204,7 @@ export const MAP_STYLE: StyleSpecification = {
       source: 'world',
       'source-layer': 'boundary',
       filter: ['all', ['==', ['get', 'admin_level'], 2], ON_LAND],
-      paint: { 'line-color': '#5d5972', 'line-width': byZoom(1, 0.8, 5, 2.2, 10, 3) },
+      paint: { 'line-color': '#4f4636', 'line-width': byZoom(1, 0.8, 5, 2.2, 10, 3) },
     },
     {
       id: 'water-names',
@@ -193,7 +218,7 @@ export const MAP_STYLE: StyleSpecification = {
         'text-size': byZoom(0, 10, 8, 14),
         'text-max-width': 6,
       },
-      paint: { 'text-color': '#2f6f8f', 'text-halo-color': '#c9f1f6', 'text-halo-width': 1 },
+      paint: { 'text-color': '#1d5c80', 'text-halo-color': '#a9d8ec', 'text-halo-width': 1 },
     },
     {
       id: 'road-names',
@@ -218,7 +243,7 @@ export const MAP_STYLE: StyleSpecification = {
       filter: is('class', 'state'),
       zooms: [3.4, 8],
       sizes: [3.4, 9.5, 7, 14],
-      color: '#69657a',
+      color: '#5a5038',
       capitals: true,
     }),
     label('cities', {
