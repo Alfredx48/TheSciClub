@@ -90,8 +90,8 @@ export function Join() {
         <p className="mt-2 max-w-[40rem] text-[1.0625rem]">
           The SCI Club is a private, invite-only club for people with spinal cord injury, their
           families and friends, and the staff who work with them. Members talk about places and
-          equipment, and go to events together. Anybody can register for its public events, with
-          no invite.
+          equipment, and go to events together. Anybody can register for its public events, with no
+          invite.
         </p>
       </div>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
