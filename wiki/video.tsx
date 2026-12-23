@@ -79,7 +79,11 @@ function Video({ title, by, url, about, poster }: VideoLink) {
           {sign}
         </a>
       )}
-      <p className="mt-2 font-bold leading-snug">{title}</p>
+      <p className="mt-2 font-bold leading-snug">
+        <a href={url} className="hover:underline">
+          {title}
+        </a>
+      </p>
       {by && <p className="text-ink2">{by}</p>}
       {about && <p>{about}</p>}
     </li>

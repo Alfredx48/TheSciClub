@@ -7,6 +7,8 @@ export interface Photo {
   from?: string | undefined;
   /** What it shows. */
   description?: string | undefined;
+  /** Where it was found. */
+  page?: string | undefined;
 }
 
 /** Photos side by side, each with whose it is. One opens large when it is tapped. */
@@ -15,7 +17,7 @@ export function Photos({ photos }: { photos: readonly Photo[] }) {
     <ul
       className={`mt-4 grid gap-x-3 gap-y-4 sm:gap-x-4 ${photos.length > 1 ? 'grid-cols-2' : 'max-w-[34rem]'}`}
     >
-      {photos.map(({ src, from, description }, n) => (
+      {photos.map(({ src, from, description, page }, n) => (
         <li key={src}>
           <a
             href={onOldWiki(src)}
@@ -29,7 +31,7 @@ export function Photos({ photos }: { photos: readonly Photo[] }) {
             />
           </a>
           <p className="mt-1.5 text-[0.8125rem] text-ink2 sm:text-[0.9375rem] [overflow-wrap:anywhere]">
-            <Caption description={description} credit={from} />
+            <Caption description={description} credit={from} page={page} />
           </p>
         </li>
       ))}

@@ -25,7 +25,7 @@ import { isPlaced, type Organization, type Place, townOf } from './organizations
 import { type Photo, Photos } from './photos';
 import { dial, directions, Note, noteOf, PHONE } from './place-facts';
 import { PlaceSheet } from './place-sheet';
-import { Caption, isWebAddress, RichText } from './rich-text';
+import { Caption, Credit, isWebAddress, RichText } from './rich-text';
 import { Join } from './sections';
 import { type Ride, type SentPhoto, sentFor } from './sent';
 import { HEADING, LINK, PageLink, suggestFor, WIDTH } from './shell';
@@ -468,7 +468,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
               className="absolute inset-0 h-full w-full object-cover"
             />
             <figcaption className="absolute right-0 bottom-0 rounded-tl-xl bg-navy/85 px-3 py-1.5 text-[0.875rem]">
-              {photo.from ? `Photo: ${photo.from}` : photo.description}
+              {photo.from ? <Credit from={photo.from} page={photo.page} /> : photo.description}
             </figcaption>
           </figure>
         ) : (

@@ -156,6 +156,14 @@ function Named({ groups }: { groups: readonly [Organization, readonly Place[]][]
 const makersOf = (cycles: readonly Handcycle[]): Organization[] =>
   [...new Set(cycles.map(({ maker }) => maker))].flatMap((slug) => makerOf(slug) ?? []);
 
+/** "Other prone handcycles": the rest of one type, by name. */
+function othersOf({ name }: Style): string {
+  const [kind = name, rest] = name.split(', ');
+  const lower = kind.toLowerCase();
+  if (/trike$|ATV$/.test(kind)) return `Other ${lower.replace('atv', 'ATV')}s`;
+  return `Other ${lower} handcycles${rest ? ` with ${rest}` : ''}`;
+}
+
 /** One type: what is good and bad about it, what it costs, its models and where to find one. */
 export function StylePage({ style }: { style: Style }) {
   const { id, name, about, picture, shows } = style;
@@ -288,7 +296,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
       </div>
       {photos.length > 0 && (
         <div className="mt-8 max-w-[56rem]">
-          <Photos photos={photos.map(({ src, from = '' }) => ({ src, from }))} />
+          <Photos photos={photos.map(({ src, from = '', page }) => ({ src, from, page }))} />
         </div>
       )}
       {/* One alone is among the tags already. */}
@@ -310,7 +318,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
       )}
       {others.length > 0 && (
         <section className="mt-14 sm:mt-16">
-          <h2 className={HEADING}>Others of this type</h2>
+          <h2 className={HEADING}>{othersOf(style)}</h2>
           <HandcycleCards handcycles={others.slice(0, 6)} />
           {others.length > 6 && (
             <PageLink

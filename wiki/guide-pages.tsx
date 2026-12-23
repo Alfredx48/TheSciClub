@@ -8,7 +8,7 @@ import { ITEMS, itemsOf } from './items';
 import { withGuide } from './load-guide';
 import { byOrganization, COUNTED_SPORTS, makerOf, matching } from './organizations';
 import { Photos } from './photos';
-import { RichText } from './rich-text';
+import { Credit, RichText } from './rich-text';
 import { Camps, Join, Paying } from './sections';
 import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
 import { SportTop } from './sport-top';
@@ -229,7 +229,7 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
           <Shown picture={picture} sport={sport} className="h-60 w-full grow lg:h-80" />
           {picture?.from && (
             <figcaption className="p-3 text-[0.9375rem] text-ink2">
-              Photo: {picture.from}
+              <Credit from={picture.from} page={picture.page} />
             </figcaption>
           )}
         </figure>
@@ -352,7 +352,9 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
         <figure className="flex flex-col bg-white">
           <Shown picture={first} sport={sport} className="h-64 w-full grow sm:h-80 lg:min-h-96" />
           {first?.from && (
-            <figcaption className="p-3 text-[0.9375rem] text-ink2">Photo: {first.from}</figcaption>
+            <figcaption className="p-3 text-[0.9375rem] text-ink2">
+              <Credit from={first.from} page={first.page} />
+            </figcaption>
           )}
         </figure>
         <div className="border-line border-t p-5 sm:p-8 lg:border-t-0 lg:border-l">

@@ -180,7 +180,7 @@ export interface Handcycle {
   suspension?: boolean;
   picture?: string;
   /** More of it, our own copies. */
-  photos?: readonly { src: string; from?: string }[];
+  photos?: readonly { src: string; from?: string; page?: string }[];
   /** What to know before asking for it: that it is gone, or could not be confirmed. */
   note?: string;
   /** Its maker's or seller's page. */

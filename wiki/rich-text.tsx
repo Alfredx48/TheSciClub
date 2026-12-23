@@ -35,19 +35,37 @@ const inline = (pieces: readonly Inline[]): ReactNode[] =>
     }
   });
 
+/** Whose a photo is, linked to where it was found when that is known. */
+export function Credit({ from, page }: { from: string; page?: string | undefined }) {
+  return (
+    <>
+      {'Photo: '}
+      {page ? (
+        <a href={page} className="underline underline-offset-2">
+          {from}
+        </a>
+      ) : (
+        from
+      )}
+    </>
+  );
+}
+
 /** What is said under a photo: what it shows, and who took it. */
 export function Caption({
   description,
   credit,
+  page,
 }: {
   description?: string | undefined;
   credit?: string | undefined;
+  page?: string | undefined;
 }) {
   if (!description && !credit) return null;
   return (
     <>
       {description && <span className="block text-ink">{description}</span>}
-      {credit && `Photo: ${credit}`}
+      {credit && <Credit from={credit} page={page} />}
     </>
   );
 }

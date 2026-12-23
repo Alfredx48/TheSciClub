@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react';
 import { inUse } from './guides';
 import { onOldWiki } from './old-wiki';
+import { Credit } from './rich-text';
 import { SPORTS, type SportId } from './sports';
 
 /** What a sport's page begins with: its name, a few words, and somebody at it where there is a photo. */
@@ -31,7 +32,7 @@ export function SportTop({ sport, children }: { sport: SportId; children: ReactN
           />
           {photo.from && (
             <figcaption className="absolute right-0 bottom-0 rounded-tl-xl bg-navy/85 px-3 py-1.5 text-[0.875rem]">
-              Photo: {photo.from}
+              <Credit from={photo.from} page={photo.page} />
             </figcaption>
           )}
         </figure>
