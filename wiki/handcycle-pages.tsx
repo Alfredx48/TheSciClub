@@ -2,7 +2,7 @@ import { ArrowRight, Factory } from 'lucide-react';
 import { Suspense, useMemo, useState } from 'react';
 import makerPhotos from './data/maker-photos.json';
 import products from './data/maker-products.json';
-import { ItemCards } from './guide-cards';
+import { ItemCards, KEY_FACTS, KeyFacts } from './guide-cards';
 import {
   HandcycleCards,
   Lineup,
@@ -241,7 +241,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
     ...(eAssist ? [['E-assist', E_ASSIST[eAssist]] as [string, string]] : []),
     ...(quad ? [['Quad controls or grips', 'Yes'] as [string, string]] : []),
     ...(suspension ? [['Suspension', 'Yes'] as [string, string]] : []),
-    ...Object.entries(specs ?? {}),
+    ...Object.entries(specs ?? {}).filter(([what]) => !KEY_FACTS.some((one) => one === what)),
   ];
   const update = suggestForHandcycle(slug);
   return (
@@ -270,6 +270,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
               {checked && <span className="block text-ink2">Checked in {checked}</span>}
             </p>
           )}
+          <KeyFacts specs={specs} />
           <div className="mt-3">
             <Tags handcycle={handcycle} />
           </div>

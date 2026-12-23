@@ -1,6 +1,16 @@
 import { ArrowRight } from 'lucide-react';
 import { Find } from './find';
-import { ItemCards, More, OtherTypes, QuadTag, References, Shown, Types } from './guide-cards';
+import {
+  ItemCards,
+  KEY_FACTS,
+  KeyFacts,
+  More,
+  OtherTypes,
+  QuadTag,
+  References,
+  Shown,
+  Types,
+} from './guide-cards';
 import { type EquipmentType, type Guide, inUse, priceText, typeSlug } from './guides';
 import { ProsAndCons } from './handcycle-cards';
 import { FromMaker, Where } from './handcycle-pages';
@@ -339,7 +349,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
   const maker = makerOf(item.maker);
   const others = itemsOf(sport, type ?? null).filter((one) => one !== item);
   const [first, ...rest] = pictures;
-  const facts = Object.entries(specs);
+  const facts = Object.entries(specs).filter(([what]) => !KEY_FACTS.some((one) => one === what));
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
       <PageLink
@@ -375,6 +385,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
               {checked && <span className="block text-ink2">Checked in {checked}</span>}
             </p>
           )}
+          <KeyFacts specs={specs} />
           <div className="mt-3">
             <QuadTag quad={quad} />
           </div>
