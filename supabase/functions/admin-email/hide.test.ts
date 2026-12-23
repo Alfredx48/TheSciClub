@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { framedHtml, hideSecrets } from './hide';
+import { framedHtml, hideSecrets } from '../_shared/email-privacy';
 
 describe('hideSecrets', () => {
   it('hides sign-in codes and one-time links but keeps colours and dates', () => {
