@@ -66,13 +66,16 @@ export function PageLink({ page, part, current, className, children }: PageLinkP
 
 const NAV: readonly { page?: Page; part?: string; label: string }[] = [
   { part: '#map', label: 'Map' },
-  HANDCYCLING_ONLY
-    ? { page: 'sport=cycling', label: 'Handcycles' }
-    : { part: '#sports', label: 'Sports' },
+  ...(HANDCYCLING_ONLY
+    ? [{ page: 'sport=cycling' as const, label: 'Handcycles' }]
+    : [
+        { part: '#sports', label: 'Sports' },
+        { page: 'equipment=' as const, label: 'Equipment' },
+      ]),
   { page: 'camps=', label: 'Camps' },
   { page: 'grants=', label: 'Grants' },
-  { part: '#join', label: 'The SCI Club' },
 ];
+const CLUB = 'The SCI Club';
 const ENTRY =
   'flex min-h-12 items-center px-1.5 font-bold sm:px-2.5 text-ink underline-offset-4 hover:underline';
 
@@ -93,7 +96,11 @@ function Header({ page }: { page: Page }) {
           />
           Wiki
         </PageLink>
+        {/* On a phone beside the logo: the others fill the row under it. */}
         <div className="-mr-2 ml-auto flex items-center lg:order-last lg:ml-0">
+          <PageLink page="" part="#join" className={`${ENTRY} max-[24rem]:hidden lg:hidden`}>
+            {CLUB}
+          </PageLink>
           <LanguageMenu page={page} />
         </div>
         <nav aria-label="Main" className="-mx-1.5 flex flex-wrap sm:-mx-2 lg:ml-auto">
@@ -102,6 +109,9 @@ function Header({ page }: { page: Page }) {
               {label}
             </PageLink>
           ))}
+          <PageLink page="" part="#join" className={`${ENTRY} max-lg:hidden`}>
+            {CLUB}
+          </PageLink>
         </nav>
       </div>
     </header>

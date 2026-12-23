@@ -5,7 +5,7 @@ import { handcycleOf, isStyle, type StyleId } from './handcycles';
 import { type LanguageId, languageIn } from './languages/languages';
 import { languageNow } from './languages/words';
 import { makerOf, organizationOf } from './organizations';
-import { isOpen, isSport, type SportId } from './sports';
+import { HANDCYCLING_ONLY, isOpen, isSport, type SportId } from './sports';
 
 /** A page of the wiki, as it is written in the address. `org=able-bodied` is at /org/able-bodied. */
 export type Page =
@@ -20,6 +20,7 @@ export type Page =
   | `org=${string}`
   | `handcycles=${StyleId}`
   | `handcycle=${string}`
+  /** One type of equipment, or, with none named, all of it. */
   | `equipment=${string}`
   | `item=${string}`
   | 'makers='
@@ -79,6 +80,7 @@ export function pageInAddress(
   if (style !== null) return isStyle(style) ? `handcycles=${style}` : 'sport=cycling';
   const type = typeNamed(asked.get('equipment') ?? '');
   if (type && isOpen(type.sport)) return `equipment=${type.slug}`;
+  if (asked.has('equipment')) return HANDCYCLING_ONLY ? 'sport=cycling' : 'equipment=';
   const item = asked.get('item');
   if (item !== null && itemName(item)) return `item=${item}`;
   const maker = asked.get('maker');
