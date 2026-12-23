@@ -538,7 +538,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
                 {links.map(({ name, link }) => (
                   <li key={link}>
                     <a href={link} className={`${LINK} inline-flex min-h-11 items-center`}>
-                      {name}
+                      {name === 'Their page about it' ? `More on ${hostOf(link)}` : name}
                     </a>
                   </li>
                 ))}
