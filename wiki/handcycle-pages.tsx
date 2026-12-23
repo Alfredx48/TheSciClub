@@ -98,6 +98,7 @@ export function Where({ title, riding, makers, own, makersOnly, add = SUGGEST }:
             <Suspense fallback={<p className="p-4 text-ink2">Loading the map…</p>}>
               <WikiMap
                 places={placed}
+                sport="cycling"
                 labelOf={nameOf}
                 onView={nothing}
                 onPick={visit}

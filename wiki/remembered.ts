@@ -13,6 +13,8 @@ export interface Remembered {
   only: string | null;
   shown: number;
   camera: Camera | null;
+  /** The map filled the screen. */
+  full: boolean;
 }
 
 let running = false;

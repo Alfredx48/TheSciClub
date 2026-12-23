@@ -19,8 +19,9 @@ const FOREST = '#9ccf95';
 const GRASS = '#d3e6b0';
 const PARK = '#7dbd7c';
 const STATE = '#5f5340';
-const INK = '#4d4d4d';
-const HALO = '#f7f6f2';
+// The land's own names are quiet, so that the pins and theirs stand out.
+const INK = '#6b675c';
+const HALO = 'rgba(247, 246, 242, 0.75)';
 
 const is = (key: string, ...values: string[]): ExpressionSpecification => [
   'match',
@@ -75,11 +76,10 @@ interface Label {
   zooms: [from: number, to: number];
   sizes: number[];
   color?: string;
-  bold?: boolean;
   capitals?: boolean;
 }
 
-const label = (id: string, { filter, zooms, sizes, color, bold, capitals }: Label) =>
+const label = (id: string, { filter, zooms, sizes, color, capitals }: Label) =>
   ({
     id,
     type: 'symbol',
@@ -90,13 +90,13 @@ const label = (id: string, { filter, zooms, sizes, color, bold, capitals }: Labe
     filter,
     layout: {
       'text-field': NAME,
-      'text-font': [bold ? 'Noto Sans Bold' : 'Noto Sans Regular'],
+      'text-font': ['Noto Sans Regular'],
       'text-size': byZoom(...sizes),
       'text-max-width': 8,
       'symbol-sort-key': ['get', 'rank'],
       ...(capitals && { 'text-transform': 'uppercase', 'text-letter-spacing': 0.1 }),
     },
-    paint: { 'text-color': color ?? INK, 'text-halo-color': HALO, 'text-halo-width': 1.3 },
+    paint: { 'text-color': color ?? INK, 'text-halo-color': HALO, 'text-halo-width': 1.1 },
   }) satisfies LayerSpecification;
 
 export const MAP_STYLE: StyleSpecification = {
@@ -218,7 +218,7 @@ export const MAP_STYLE: StyleSpecification = {
         'text-size': byZoom(0, 10, 8, 14),
         'text-max-width': 6,
       },
-      paint: { 'text-color': '#1d5c80', 'text-halo-color': '#a9d8ec', 'text-halo-width': 1 },
+      paint: { 'text-color': '#2f6c90', 'text-halo-color': '#8fcbe5', 'text-halo-width': 0.8 },
     },
     {
       id: 'road-names',
@@ -232,7 +232,7 @@ export const MAP_STYLE: StyleSpecification = {
         'text-size': 12,
         'symbol-placement': 'line',
       },
-      paint: { 'text-color': '#66625f', 'text-halo-color': '#fff', 'text-halo-width': 1.3 },
+      paint: { 'text-color': '#77726a', 'text-halo-color': '#fff', 'text-halo-width': 1.3 },
     },
     label('towns', {
       filter: is('class', 'town', 'village', 'suburb'),
@@ -243,7 +243,7 @@ export const MAP_STYLE: StyleSpecification = {
       filter: is('class', 'state'),
       zooms: [3.4, 8],
       sizes: [3.4, 9.5, 7, 14],
-      color: '#5a5038',
+      color: '#7a7058',
       capitals: true,
     }),
     label('cities', {
@@ -255,7 +255,6 @@ export const MAP_STYLE: StyleSpecification = {
       filter: is('class', 'country'),
       zooms: [1, 7],
       sizes: [1, 10, 5, 16],
-      bold: true,
     }),
   ],
 };
