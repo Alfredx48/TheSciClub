@@ -12,6 +12,7 @@ on:
     branches: [main, claude/project-thread-3wxmu2]
     paths:
       - 'wiki/**'
+      - 'src/lib/markdown-blocks.ts'
       - 'jobs/event-ingest/camps.json'
       - 'cloudflare/wiki/**'
       - 'vite.wiki.config.ts'

@@ -1,9 +1,12 @@
 import { onOldWiki } from './old-wiki';
+import { Caption } from './rich-text';
 
 export interface Photo {
   src: string;
-  /** Whose it is. */
-  from: string;
+  /** Whose it is, where that is known. */
+  from?: string | undefined;
+  /** What it shows. */
+  description?: string | undefined;
 }
 
 /** Photos side by side, each with whose it is. One opens large when it is tapped. */
@@ -12,9 +15,12 @@ export function Photos({ photos }: { photos: readonly Photo[] }) {
     <ul
       className={`mt-4 grid gap-x-3 gap-y-4 sm:gap-x-4 ${photos.length > 1 ? 'grid-cols-2' : 'max-w-[34rem]'}`}
     >
-      {photos.map(({ src, from }, n) => (
+      {photos.map(({ src, from, description }, n) => (
         <li key={src}>
-          <a href={onOldWiki(src)} aria-label={`Photo ${n + 1} from ${from}, larger`}>
+          <a
+            href={onOldWiki(src)}
+            aria-label={`${description ?? `Photo ${n + 1}${from ? ` from ${from}` : ''}`}, larger`}
+          >
             <img
               src={onOldWiki(src)}
               alt=""
@@ -23,7 +29,7 @@ export function Photos({ photos }: { photos: readonly Photo[] }) {
             />
           </a>
           <p className="mt-1.5 text-[0.8125rem] text-ink2 sm:text-[0.9375rem] [overflow-wrap:anywhere]">
-            Photo: {from}
+            <Caption description={description} credit={from} />
           </p>
         </li>
       ))}

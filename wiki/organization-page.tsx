@@ -16,15 +16,18 @@ import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
 import { Fact } from './facts';
 import { FUNDERS } from './grants';
+import { HANDCYCLES, styleOf } from './handcycles';
 import { QuadFriendly } from './icons';
 import { WikiMap } from './lazy-map';
 import { onOldWiki } from './old-wiki';
 import { type Details, detailsOf, type Equipment } from './organization-pages';
 import { isPlaced, type Organization, type Place, townOf } from './organizations';
-import { Photos } from './photos';
+import { type Photo, Photos } from './photos';
 import { dial, directions, Note, noteOf, PHONE } from './place-facts';
 import { PlaceSheet } from './place-sheet';
+import { Caption, isWebAddress, RichText } from './rich-text';
 import { Join } from './sections';
+import { type Ride, type SentPhoto, sentFor } from './sent';
 import { HEADING, LINK, PageLink, suggestFor, WIDTH } from './shell';
 import { isOpen, SPORTS, sportName } from './sports';
 
@@ -152,7 +155,67 @@ function PlaceList({
 const photoForm = (organization: Organization, item: string) =>
   `${suggestFor(organization)}&item=${encodeURIComponent(item)}`;
 
-function OneEquipment({ item, organization }: { item: Equipment; organization: Organization }) {
+/** What they have, also what only a photo sent of it tells. */
+function withSent(equipment: readonly Equipment[], photos: readonly SentPhoto[]): Equipment[] {
+  const others = [...new Set(photos.flatMap(({ item }) => item ?? []))].filter(
+    (item) => !equipment.some(({ name }) => name === item),
+  );
+  return [
+    ...equipment,
+    ...others.map((name): Equipment => {
+      const known = HANDCYCLES.find((one) => one.name === name);
+      if (!known) return { name };
+      const { slug, style, eAssist, quad } = known;
+      return {
+        name,
+        cycle: slug,
+        style: styleOf(style).name,
+        ...((eAssist === 'yes' || eAssist === 'option') && { eAssist }),
+        ...(quad && { quad }),
+      };
+    }),
+  ];
+}
+
+const hostOfRide = ({ link = '' }: Ride) => hostOf(link);
+
+/** Rides and trails people recommend, most with a map of the way on another site. */
+function Rides({ rides }: { rides: readonly Ride[] }) {
+  return (
+    <section>
+      <h2 className={HEADING}>Recommended trails and rides</h2>
+      <ul className={`${CARD} mt-4 divide-y divide-line py-0 sm:py-0`}>
+        {rides.map((ride) => {
+          const { name, link, note } = ride;
+          return (
+            <li key={`${name} ${link}`} className="py-4">
+              <h3 className="font-bold text-[1.1875rem] [overflow-wrap:anywhere]">
+                {link && isWebAddress(link) ? (
+                  <a href={link} rel="nofollow ugc" className={LINK}>
+                    {name ?? `A route on ${hostOfRide(ride)}`}
+                  </a>
+                ) : (
+                  name
+                )}
+              </h3>
+              {note && <p className="mt-1">{note}</p>}
+              {name && link && <p className="text-ink2">On {hostOfRide(ride)}</p>}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}
+
+interface OneEquipmentProps {
+  item: Equipment;
+  organization: Organization;
+  /** Of the very one they have. */
+  photo?: SentPhoto | undefined;
+}
+
+function OneEquipment({ item, organization, photo }: OneEquipmentProps) {
   const { name, about, style, eAssist, quad, picture, cycle, maker } = item;
   const page: Page | undefined = cycle
     ? `handcycle=${cycle}`
@@ -161,7 +224,16 @@ function OneEquipment({ item, organization }: { item: Equipment; organization: O
       : undefined;
   return (
     <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper">
-      {picture ? (
+      {photo ? (
+        <a href={photo.src} aria-label={`${photo.description ?? name}, larger`}>
+          <img
+            src={photo.src}
+            alt={photo.description ?? ''}
+            loading="lazy"
+            className="h-40 w-full bg-tint object-cover"
+          />
+        </a>
+      ) : picture ? (
         <div className="relative">
           <img
             src={onOldWiki(picture)}
@@ -187,6 +259,11 @@ function OneEquipment({ item, organization }: { item: Equipment; organization: O
           )}
         </h3>
         {(style ?? about) && <p className="mt-0.5 text-ink2">{style ?? about}</p>}
+        {photo && (
+          <p className="mt-2 text-[0.9375rem] text-ink2 [overflow-wrap:anywhere]">
+            <Caption {...photo} />
+          </p>
+        )}
         {(eAssist ?? quad) && (
           <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
             {eAssist && (
@@ -208,7 +285,7 @@ function OneEquipment({ item, organization }: { item: Equipment; organization: O
           className={`${LINK} mt-auto inline-flex min-h-11 items-end gap-2 self-start pt-3`}
         >
           <Camera aria-hidden="true" className="h-5 w-5" />
-          Add a photo of theirs
+          Add a photo
         </a>
       </div>
     </li>
@@ -237,7 +314,7 @@ function ContactLine({
 }
 
 /** What nobody has told us yet, for whoever reads the page and knows. */
-function missingOf(details: Details): string[] {
+function missingOf(details: Details, photo: boolean, handcycles: boolean): string[] {
   const notes = Object.values(details.places ?? {}).flatMap((place) =>
     Object.values(place.notes ?? {}),
   );
@@ -250,8 +327,8 @@ function missingOf(details: Details): string[] {
       !details.hours &&
       notes.length === 0 &&
       'Days and season',
-    cycles && !details.equipment && 'Which handcycles they have',
-    !details.photos && 'A photo',
+    cycles && !handcycles && 'Which handcycles they have',
+    !photo && 'A photo',
     !details.phone && !details.email && !called && 'A phone number or email',
   ].filter((what) => typeof what === 'string');
 }
@@ -268,14 +345,20 @@ interface PageProps {
 export function OrganizationPage({ organization, day }: PageProps) {
   const { id, name, website, places } = organization;
   const details = detailsOf(organization);
-  const { photos = [], equipment = [], cost, season, cyclingSeason, hours, cycling } = details;
+  const { cost, season, cyclingSeason, hours, cycling } = details;
   const { address, phone, email, person, social = [], links = [] } = details;
   const { programs, others } = useMemo(() => programsOf(organization), [organization]);
   const placed = useMemo(() => places.filter(isPlaced), [places]);
   const [noMap, setNoMap] = useState(false);
   const [picked, setPicked] = useState<readonly string[]>([]);
 
+  const sent = sentFor(organization);
+  const { photos: sentPhotos = [], rides = [], bySport = {} } = sent;
+  const equipment = withSent(details.equipment ?? [], sentPhotos);
+  const photoOf = (item: Equipment) => sentPhotos.find((one) => one.item === item.name);
   const { lead, more } = introOf(details.about ?? []);
+  // Written over what was here, so it often begins with the words that lead the page.
+  const about = sent.about?.replace(lead ?? '', '').trim() ?? '';
   // "Lessons" beside "Handcycling lessons" says it twice.
   const offers = (details.offers ?? []).filter(
     (offer, _, all) => !all.includes(SAYS_MORE[offer] ?? ''),
@@ -292,12 +375,23 @@ export function OrganizationPage({ organization, day }: PageProps) {
     towns.length === 1 ? towns[0] : placed.length > 1 && `${placed.length} places`,
     programs.length > 1 && `${programs.length} programs`,
   ].filter(Boolean);
-  const [photo, ...otherPhotos] = photos;
+  const [first, ...rest] = details.photos ?? [];
+  const [photo, ...otherPhotos]: Photo[] = [
+    ...(first ? [first] : []),
+    ...sentPhotos
+      .filter((one) => !one.inAbout && !equipment.some((item) => photoOf(item) === one))
+      .map(({ src, credit, description, item }) => ({
+        src,
+        from: credit,
+        description: description ?? item,
+      })),
+    ...rest,
+  ];
+  const missing = missingOf(details, Boolean(photo), equipment.length > 0);
   const camps = campsFrom(day, null).filter(({ org }) => org === id);
   const funder = FUNDERS.find(
     (one) => one.name === name || hostOf(one.website) === hostOf(website),
   );
-  const missing = missingOf(details);
   // With no photo, the map is at the top: a single place with no name is not listed again.
   const listed =
     photo || others.length > 1 || programs.length > 0 ? others : others.filter((p) => p.name);
@@ -372,7 +466,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
               className="absolute inset-0 h-full w-full object-cover"
             />
             <figcaption className="absolute right-0 bottom-0 rounded-tl-xl bg-navy/85 px-3 py-1.5 text-[0.875rem]">
-              Photo: {photo.from}
+              {photo.from ? `Photo: ${photo.from}` : photo.description}
             </figcaption>
           </figure>
         ) : (
@@ -408,12 +502,34 @@ export function OrganizationPage({ organization, day }: PageProps) {
               )}
               {notes.map(({ sport, note, link }) => (
                 <div key={sport} className="mt-4">
+                  {Object.keys(bySport).length > 0 && (
+                    <h3 className="font-bold">{sportName(sport)}</h3>
+                  )}
                   <p className="text-[1.0625rem]">{note}</p>
                   <a href={link} className={`${LINK} inline-flex min-h-11 items-center`}>
                     More on their website
                   </a>
                 </div>
               ))}
+              {SPORTS.filter(({ id }) => bySport[id]).map(({ id, name }) => {
+                const { equipment, notes, link } = bySport[id] ?? {};
+                return (
+                  <div key={id} className="mt-4">
+                    <h3 className="font-bold">{name}</h3>
+                    {notes && <p className="text-[1.0625rem]">{notes}</p>}
+                    {equipment && <p className="text-[1.0625rem]">Equipment: {equipment}</p>}
+                    {link && isWebAddress(link) && (
+                      <a
+                        href={link}
+                        rel="nofollow ugc"
+                        className={`${LINK} inline-flex min-h-11 items-center`}
+                      >
+                        More on their website
+                      </a>
+                    )}
+                  </div>
+                );
+              })}
               {offers.length > 0 && (
                 <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                   {offers.map((offer) => (
@@ -464,6 +580,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
               </ul>
             </section>
           )}
+
+          {rides.length > 0 && <Rides rides={rides} />}
 
           {links.length > 0 && (
             <section>
@@ -527,24 +645,34 @@ export function OrganizationPage({ organization, day }: PageProps) {
               <h2 className={HEADING}>Equipment you can use there</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {equipment.map((item) => (
-                  <OneEquipment key={item.name} item={item} organization={organization} />
+                  <OneEquipment
+                    key={item.name}
+                    item={item}
+                    organization={organization}
+                    photo={photoOf(item)}
+                  />
                 ))}
               </ul>
               <p className="mt-3 text-ink2">
-                {equipment.some(({ picture }) => picture) && 'Stock photos show the model. '}
+                {equipment.some((item) => item.picture && !photoOf(item)) &&
+                  'Stock photos show the model. '}
                 Been there? Add a photo of the one they have.
               </p>
             </section>
           )}
 
-          {(more.length > 0 || otherPhotos.length > 0) && (
+          {(about !== '' || more.length > 0 || otherPhotos.length > 0) && (
             <section>
-              <h2 className={HEADING}>{more.length > 0 ? 'About' : 'Photos'}</h2>
-              {more.map((words) => (
+              <h2 className={HEADING}>{about !== '' || more.length > 0 ? 'About' : 'Photos'}</h2>
+              {about && <RichText text={about} photos={sentPhotos} />}
+              {(about ? [] : more).map((words) => (
                 <p key={words} className="mt-3 max-w-[44rem] text-[1.0625rem]">
                   {words}
                 </p>
               ))}
+              {about !== '' && otherPhotos.length > 0 && (
+                <h2 className={`${HEADING} mt-10`}>Photos</h2>
+              )}
               {otherPhotos.length > 0 && <Photos photos={otherPhotos} />}
             </section>
           )}
