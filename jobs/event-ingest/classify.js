@@ -263,6 +263,12 @@ const AUDIENCE_PHRASES = [
   ],
 ];
 
+/** A multi-day camp: its title says camp and it runs past a day. */
+function isCamp({ title = '', start_time, end_time }) {
+  const lasts = Date.parse(end_time ?? '') - Date.parse(start_time ?? '');
+  return /\bcamps?\b/i.test(title) && lasts > 24 * 60 * 60 * 1000;
+}
+
 /**
  * The tag slugs an event's copy earns.
  *
@@ -275,9 +281,12 @@ const AUDIENCE_PHRASES = [
  * renders as a card that is mostly chips. The cap keeps the rules that fired
  * in source order, which puts the specific activity above the broad category.
  */
-export function classifyTags({ title = '', description = '' } = {}, limit = 4) {
+export function classifyTags(event = {}, limit = 4) {
+  // A source kept by hand says them itself.
+  if (event.tags) return event.tags;
+  const { title = '', description = '' } = event;
   const copy = `${title}\n${description}`;
-  const slugs = [];
+  const slugs = isCamp(event) ? ['camp'] : [];
 
   for (const [slug, pattern] of TAG_RULES) {
     if (pattern.test(copy)) slugs.push(slug);
