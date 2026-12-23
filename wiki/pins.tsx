@@ -2,11 +2,9 @@ import { Wrench } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
+import { colorOf, GOLD, NAVY } from './families';
 import { SeveralSports } from './icons';
 import { isOpen, SPORTS, type SportId } from './sports';
-
-export const NAVY = '#102a4c';
-export const GOLD = '#d4a83a';
 
 type Icon = ComponentType<{ className?: string }>;
 export type Pin = SportId | 'several' | 'maker' | 'plain';
@@ -85,7 +83,7 @@ async function pinImage(Icon: Icon | null, color: string, ink: string): Promise<
 export const pinImages = (): Promise<(readonly [Pin, ImageData | null])[]> =>
   Promise.all([
     ...SPORTS.filter(({ id }) => isOpen(id)).map(
-      async ({ id, icon }) => [id, await pinImage(icon, NAVY, '#fff')] as const,
+      async ({ id, icon }) => [id, await pinImage(icon, colorOf(id), '#fff')] as const,
     ),
     pinImage(SeveralSports, NAVY, '#fff').then((image) => ['several', image] as const),
     pinImage(Wrench, GOLD, NAVY).then((image) => ['maker', image] as const),
