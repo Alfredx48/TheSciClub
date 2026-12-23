@@ -54,7 +54,7 @@
         "from": 4001,
         "to": 4001,
         "currency": "USD",
-        "note": "one electric model, new, before installation",
+        "note": "one electric model, new, before installation.",
         "sources": ["lift"]
       },
       "examples": [
@@ -68,11 +68,20 @@
       "detail": "Slide your hips to the middle, buckle the belt, and check that your feet clear the edge on the way down. Once in, move your legs away from the lift before you push off. In the United States most public pools need an accessible way in, but the lift may be stored away, so ask before you go.",
       "sources": ["us", "lift", "sc"],
       "picture": {
-        "src": "/guide/c5bb4c7275808441.webp",
+        "src": "/guide/a29810dfcc99bfb1.webp",
         "from": "Sportaid",
         "page": "https://sportaid.com/power-ez-2-pool-lift-aqua-creek.html",
         "alt": "A white pool lift with a blue mesh sling hanging from chains"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/dd61e035a19ee2b0.webp",
+          "from": "Philadelphia Parks & Recreation on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/77365596@N05/52232054129/",
+          "alt": "A pool lift beside the water, ready to use.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "pool-wheelchair",
@@ -92,7 +101,7 @@
         "from": 1318,
         "to": 1537,
         "currency": "USD",
-        "note": "new",
+        "note": "new.",
         "sources": ["pc"]
       },
       "examples": [
@@ -104,7 +113,16 @@
         }
       ],
       "detail": "Many pools with a ramp keep one of these. Your own chair should stay dry. When the water is deep enough, open the belt, lift your legs out in front so they do not catch, and float off. Take someone with you, because most lifeguards are not trained in transfers.",
-      "sources": ["us", "pc"]
+      "sources": ["us", "pc"],
+      "photos": [
+        {
+          "src": "/guide/a47e43cb51b4e0c4.webp",
+          "from": "Rolling in Paradise",
+          "page": "https://www.rollinginparadise.com/product-page/hippocampe-pool-wheelchair",
+          "alt": "A pool wheelchair in the water.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "water-steps",
@@ -132,7 +150,7 @@
       "detail": "Without any gear, you can also get down to the ground, sit on a towel at the edge, put your legs in and lower yourself. Getting out that way is much harder. Hold something solid, such as a ladder, and have someone lift your legs clear of the edge.",
       "sources": ["ca", "us"],
       "picture": {
-        "src": "/guide/14a4f83bd8c7f8f2.webp",
+        "src": "/guide/82d1d6c73c962088.webp",
         "from": "Creating Ability",
         "page": "https://www.creatingability.com/sidestep/",
         "alt": "Gray plastic steps going from a dock into a lake",
@@ -161,7 +179,7 @@
         "from": 2595,
         "to": 3492,
         "currency": "USD",
-        "note": "new. The higher price includes the floats, sold apart on that model",
+        "note": "new. The higher price includes the floats, sold apart on that model.",
         "sources": ["mc", "ez"]
       },
       "examples": [
@@ -179,7 +197,16 @@
         }
       ],
       "detail": "Look for a lender before you buy. A snorkel program in Australia uses a Mobi-Chair: the rider goes out in the harness, then swings an armrest back, opens the harness and floats free.\n\nCheck the weight limit. One seller gives both 250 and 300 pounds for the same chair, so ask the maker.",
-      "sources": ["mc", "ez", "sa"]
+      "sources": ["mc", "ez", "sa"],
+      "photos": [
+        {
+          "src": "/guide/6ee5406e1da56552.webp",
+          "from": "AccessRec",
+          "page": "https://www.accessrec.com/",
+          "alt": "A man floats in a pool in a chair with yellow floats, with a helper.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "float-aids",
@@ -199,7 +226,7 @@
         "from": 179,
         "to": 229,
         "currency": "USD",
-        "note": "a head float, by size. Vests, noodles and belts cost much less",
+        "note": "a head float, by size. Vests, noodles and belts cost much less.",
         "sources": ["hf"]
       },
       "examples": [
@@ -213,7 +240,7 @@
       "detail": "Test each float in shallow water with someone holding you, and see which way it turns you. Your legs may float or sink in a new way after an injury. Ankle floats help with sinking legs. The largest size of the head float we found is made for up to 175 pounds.",
       "sources": ["sc", "uw", "hf", "nms", "mgb"],
       "picture": {
-        "src": "/guide/b551f6fa47c0d5f7.webp",
+        "src": "/guide/fdc3240e6d1bc956.webp",
         "from": "Mass General Brigham",
         "page": "https://www.massgeneralbrigham.org/en/about/newsroom/articles/benefits-adaptive-swimming",
         "alt": "An instructor holds a swimmer who floats on a foam noodle",
@@ -239,12 +266,21 @@
       "detail": "The first lessons are about floating and rolling over from face down to face up. To roll, push down with one arm and throw the other across. One writer with a C6 injury needed about six months of lessons, three a week, to swim one length alone. Another with a C5 injury went to the national championships about three years after hers.\n\nA full face mask with a snorkel can help if you can not lift your head to breathe. Ask your instructor first.",
       "sources": ["nms", "lq", "mgb", "uw"],
       "picture": {
-        "src": "/guide/b340579a2d0fc5b2.webp",
+        "src": "/guide/c5c16dba2dd53c0d.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/taking-back-the-water/",
         "alt": "A woman with quadriplegia treads water with her arms spread wide",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/ee480387ed72fb50.webp",
+          "from": "U.S. Department of Defense Current Photos on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/39955793@N07/25243587179/",
+          "alt": "A swimmer races on his back in a pool.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "snorkeling",
@@ -288,12 +324,28 @@
       "detail": "You start in a pool. Certification has three parts: reading, pool skills, and dives in open water. Diveheart, a nonprofit, says its trial dives are normally free.\n\nInstead of leg fins, divers use webbed gloves or arm fins. A small float on the tank stops it from rolling you to one side. A harness under the vest, with rings on the chest, lets the crew lift you back into the boat.",
       "sources": ["nmd", "dan", "dan2", "sd"],
       "picture": {
-        "src": "/guide/6232a349111b436e.webp",
+        "src": "/guide/ada74c2c3cff38a1.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/adaptive-scuba",
         "alt": "Two scuba divers under water, one steadying the other",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/8b4cb2a523b0a918.webp",
+          "from": "Milwaukee VA Medical Center on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/milwaukeeva/52974337092/",
+          "alt": "Scuba instructors teach a veteran in a pool.",
+          "fills": true
+        },
+        {
+          "src": "/guide/702a5b2af12ec24e.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/adaptive-scuba/",
+          "alt": "A scuba diver waves at the camera.",
+          "fills": true
+        }
+      ]
     }
   ],
   "accessories": [
@@ -389,7 +441,7 @@
       "url": "https://www.youtube.com/watch?v=8Nlz9Hz80pA",
       "about": "First steps, by a man with paraplegia.",
       "checked": true,
-      "poster": "/guide/11846b1cf9dd7ca5.webp"
+      "poster": "/guide/400ad49b533fb0ed.webp"
     },
     {
       "title": "Start Swimming: Using a Chair Lift",
@@ -397,7 +449,7 @@
       "url": "https://www.youtube.com/watch?v=gvhx4pgViwA",
       "about": "How a pool lift works.",
       "checked": true,
-      "poster": "/guide/88441cc3f0f8703c.webp"
+      "poster": "/guide/44b3ec274b3934af.webp"
     },
     {
       "title": "Start Swimming: Using a Pool Chair",
@@ -405,7 +457,7 @@
       "url": "https://www.youtube.com/watch?v=6UdpwJNWBrI",
       "about": "Going down a ramp in a pool wheelchair.",
       "checked": true,
-      "poster": "/guide/7d5ddfcde56396e4.webp"
+      "poster": "/guide/3878e57cb4ba868e.webp"
     },
     {
       "title": "Start Swimming: Getting in the Pool by Yourself",
@@ -413,7 +465,7 @@
       "url": "https://www.youtube.com/watch?v=fUEkZoKY7Vc",
       "about": "From the floor into the water without gear.",
       "checked": true,
-      "poster": "/guide/7cb2ac17fa12022d.webp"
+      "poster": "/guide/aad23421cb050da2.webp"
     },
     {
       "title": "Start Swimming: What to Wear",
@@ -421,7 +473,7 @@
       "url": "https://www.youtube.com/watch?v=NwuXuBStMwE",
       "about": "Shoes and clothes.",
       "checked": true,
-      "poster": "/guide/5fb75747b29dd7bf.webp"
+      "poster": "/guide/36137599089c38f3.webp"
     },
     {
       "title": "Paralyzed Swimming with Ali",
@@ -429,7 +481,7 @@
       "url": "https://www.youtube.com/watch?v=FVkEUfsNCBY",
       "about": "How a woman with a C6 injury swims.",
       "checked": true,
-      "poster": "/guide/b22999e67f44b179.webp"
+      "poster": "/guide/f82ebdd84e1e1fe8.webp"
     }
   ],
   "links": [

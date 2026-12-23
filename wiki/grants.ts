@@ -135,8 +135,11 @@ const FOR_MANY = ['kelly-brush', 'challenged-athletes', 'gohawkeye'];
 
 /** One grant for sports equipment from each of those. */
 export const forEquipment = (day: string): Listed[] => {
-  const all = listed(day, 'sport');
-  return FOR_MANY.flatMap((id) => all.find(({ funder }) => funder.id === id) ?? []);
+  return FOR_MANY.flatMap((id) => {
+    const funder = funderOf(id);
+    const grant = funder?.grants.find(({ pays }) => pays.includes('sport'));
+    return funder && grant ? [{ funder, grant, ...stateOf(grant, day) }] : [];
+  });
 };
 
 const STATES: readonly State[] = ['open', 'next'];

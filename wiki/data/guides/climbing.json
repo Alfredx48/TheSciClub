@@ -1,0 +1,390 @@
+{
+  "id": "climbing",
+  "name": "Climbing",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Indoors or on rock, with your arms, your legs or a team on the rope. There is a way up for almost everybody.",
+    "typesHeading": "Different ways to climb",
+    "typesIntro": "An adaptive program brings all of this, so you don’t need to buy anything.",
+    "start": [
+      "Find a gym or program with an adaptive climbing session.",
+      "Tell them how you move and transfer, and what your hands can do.",
+      "Start on a rope fixed at the top."
+    ],
+    "safety": [
+      "Have trained people rig the harness and check it twice.",
+      "Wear a helmet, also indoors.",
+      "Check for pressure marks where the harness sits, and pad your legs against the rock.",
+      "Tie a prosthesis to your harness with a sling."
+    ]
+  },
+  "types": [
+    {
+      "id": "standard",
+      "name": "Regular harness and rope",
+      "about": "The same harness, rope and wall as everybody, with a different technique.",
+      "good": "Blind climbers, amputees and weak legs or one weak side",
+      "mind": "You need some push from your legs or feet",
+      "pros": [
+        "Any gym has the gear",
+        "Often no special equipment",
+        "A coach can adapt your moves in minutes"
+      ],
+      "cons": ["Little trunk support", "A prosthesis can slip off without a sling"],
+      "suits": "Blind climbers, amputees, and people who can stand or have one weaker side.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "With weak hands, the rope can take much of your weight."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Blind climbers get the next hold called out from the ground, or by radio in competition.\n\nLeg amputees climb with a prosthesis, a small climbing foot, short stubbies, or none. Arm amputees use a hook, a sleeve or plain tape. With one weak side, a friend can climb next to you and place the foot.",
+      "sources": ["cd", "wc", "mu"],
+      "picture": {
+        "src": "/guide/ca7b22b6dbc84e4a.webp",
+        "from": "World Climbing",
+        "page": "https://www.worldclimbing.com/news/get-to-know-para-climbing",
+        "alt": "Climber with a leg prosthesis on an indoor wall",
+        "fills": true
+      }
+    },
+    {
+      "id": "easy-seat",
+      "name": "Padded seat harness",
+      "about": "A firm padded seat with leg loops and straps at the waist and chest.",
+      "good": "Pulling yourself up a rope with strong arms",
+      "mind": "Little support for a weak trunk",
+      "pros": [
+        "Holds your legs and hips",
+        "Leaves your upper body free",
+        "Made for a 4:1 pulley: a quarter of the effort"
+      ],
+      "cons": ["Needs good arm strength", "More rope work for your helper"],
+      "suits": "Paraplegics with good trunk and arms.",
+      "quad": {
+        "ok": "unclear",
+        "how": "It is meant for people with enough upper body strength. Look at the full support harness."
+      },
+      "price": {
+        "from": 417,
+        "to": 480,
+        "currency": "USD",
+        "note": "one seller’s sale price to the maker’s own.",
+        "sources": ["es", "em"]
+      },
+      "examples": [
+        {
+          "name": "Easy Seat",
+          "maker": "Misty Mountain Threadworks",
+          "url": "https://mistymountain.com/products/easy-seat-harness",
+          "price": 479.95
+        }
+      ],
+      "detail": "The pulley trades distance for effort: with 4:1 you pull four feet of rope for each foot you rise.",
+      "sources": ["es", "ca"],
+      "picture": {
+        "src": "/guide/1bc86f41bad6302c.webp",
+        "from": "Misty Mountain Threadworks",
+        "page": "https://mistymountain.com/products/easy-seat-harness",
+        "alt": "Easy Seat harness"
+      }
+    },
+    {
+      "id": "full-support",
+      "name": "Full support harness",
+      "about": "A padded seat with chest support and a head panel, so you hang sitting up.",
+      "good": "A weak trunk, or little arm movement",
+      "mind": "Bulky, and takes a trained team to rig",
+      "pros": ["Supports trunk and head", "A team can raise you with pulleys"],
+      "cons": ["The most expensive harness", "Spreader bar, pull-up bar and carabiners cost extra"],
+      "suits": "Quadriplegics and others who can’t sit up without support.",
+      "quad": {
+        "ok": "yes",
+        "how": "Helpers and pulleys do as much of the lifting as you want."
+      },
+      "price": {
+        "from": 700,
+        "to": 850,
+        "currency": "USD",
+        "note": "by size or version, before the spreader bar and pull-up bar.",
+        "sources": ["ah"]
+      },
+      "examples": [
+        {
+          "name": "Wellman ARC harness",
+          "maker": "Misty Mountain Threadworks",
+          "url": "https://mistymountain.com/products/wellman-arc-harness",
+          "price": 699.95
+        }
+      ],
+      "detail": "Pulleys can be set to 3:1, 4:1 or 5:1, so that you pull a third, a quarter or a fifth of your weight. Friction takes some of that back. Some gyms also have a motorized belay that lifts you.",
+      "sources": ["ca", "ah", "aa"],
+      "picture": {
+        "src": "/guide/373035769ab79a57.webp",
+        "from": "Misty Mountain Threadworks",
+        "page": "https://mistymountain.com/products/wellman-arc-harness",
+        "alt": "Wellman ARC harness"
+      }
+    },
+    {
+      "id": "pull-up-bar",
+      "name": "Pull-up bar on a rope",
+      "about": "A bar with a rope clamp. Push it up, pull yourself after it, and repeat.",
+      "good": "Climbing on your own arms, on a wall or a cliff",
+      "mind": "Hard work: every foot is a pull-up",
+      "pros": [
+        "You do the climbing yourself",
+        "Works on tall cliffs, not only in a gym",
+        "Works with a pulley to save effort"
+      ],
+      "cons": ["Hard on the shoulders", "Needs a second rope for safety"],
+      "suits": "Paraplegics with strong shoulders.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "Gripping gloves hold your hands on the bar, and pulleys cut the load."
+      },
+      "price": {
+        "from": 500,
+        "to": null,
+        "currency": "USD",
+        "note": "the bar only.",
+        "sources": ["pb"]
+      },
+      "examples": [
+        {
+          "name": "Wellman pull-up bar",
+          "maker": "Misty Mountain Threadworks",
+          "url": "https://mistymountain.com/products/wellman-pull-up-bar",
+          "price": 499.95
+        }
+      ],
+      "detail": "Named after Mark Wellman, a paraplegic climber who helped to develop this way of climbing.",
+      "sources": ["ca", "cd", "pb", "aa"],
+      "picture": {
+        "src": "/guide/4e3e26b3bcd5749e.webp",
+        "from": "The Climbing Doctor",
+        "page": "https://theclimbingdoctor.com/adaptive-climbing/",
+        "alt": "Mark Wellman pulling on a bar clamped to a rope",
+        "fills": true
+      }
+    }
+  ],
+  "groups": [],
+  "accessories": [
+    {
+      "id": "grip",
+      "name": "Gripping gloves",
+      "about": "Hold your hand around the bar or rope.",
+      "quad": true,
+      "url": "https://newmobility.com/battle-of-the-gripping-gloves/",
+      "price": 94.95,
+      "sources": ["gg", "cd"]
+    },
+    {
+      "id": "chest",
+      "name": "Chest harness",
+      "about": "Added to a regular harness, it keeps you upright.",
+      "quad": true,
+      "url": "https://www.challengedathletes.org/adaptive-sports-resources/",
+      "price": null,
+      "sources": ["ca", "cd"]
+    },
+    {
+      "id": "foot",
+      "name": "Climbing foot",
+      "about": "A short, stiff foot for a prosthesis that stands on small holds.",
+      "quad": false,
+      "url": "https://theclimbingdoctor.com/adaptive-climbing/",
+      "price": null,
+      "sources": ["cd"]
+    },
+    {
+      "id": "chaps",
+      "name": "Padded chaps",
+      "about": "Protect legs you can’t feel from the rock.",
+      "quad": true,
+      "url": "https://theclimbingdoctor.com/adaptive-climbing/",
+      "price": null,
+      "sources": ["cd"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics",
+      "text": "A seat harness and a pull-up bar on a rope, with or without pulleys.",
+      "sources": ["cd", "ca"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "A full support harness, gripping gloves, and a team on the pulleys.",
+      "sources": ["ca", "aa", "cd"]
+    },
+    {
+      "who": "Amputees",
+      "text": "With a prosthesis, a climbing foot, a hook, tape, or none of these.",
+      "sources": ["cd", "wc"]
+    },
+    {
+      "who": "Blind and low-vision people",
+      "text": "A caller on the ground tells you where the next hold is.",
+      "sources": ["wc"]
+    },
+    {
+      "who": "One weak side",
+      "text": "A friend climbs beside you and helps to place your foot.",
+      "sources": ["cd"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Outdoors",
+      "text": "Getting to the rock is often the hardest part. Ask how long and how steep the path is. The American Alpine Institute describes how to move somebody from a wheelchair into a rappel. Bring crutches for the walk off if you use them.",
+      "sources": ["aa", "cd"]
+    },
+    {
+      "heading": "Competition",
+      "text": "Para climbing is done on a rope fixed at the top. There are classes for blind climbers (B1 to B3), leg amputees (AL), arm amputees (AU) and people with limited range or power (RP). The B1 class climbs blindfolded.",
+      "sources": ["wc"]
+    },
+    {
+      "heading": "Ice climbing",
+      "text": "Some adaptive programs run trips. We found no gear made for it, so go with one of them.",
+      "sources": ["mu"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Mark Wellman’s Adaptive Climbing Equipment",
+      "by": "Ability360",
+      "url": "https://www.youtube.com/watch?v=Y-hl7Tk8hTE",
+      "about": "The pull-up bar and harness, from the climber they are named after.",
+      "checked": true,
+      "poster": "/guide/011350ee8e1cb9ec.webp"
+    },
+    {
+      "title": "Sean O’Neill Demonstrates Adaptive Climbing for Paraplegics",
+      "by": "The Adaptive Climbing Group",
+      "url": "https://www.youtube.com/watch?v=kQTDt-oUHl0",
+      "about": "Climbing a rope without using your legs.",
+      "checked": true,
+      "poster": "/guide/4de8d9cd458a215d.webp"
+    },
+    {
+      "title": "Adaptive Rock Climbing as a Quadriplegic",
+      "by": "Jenny Smith Rolls On",
+      "url": "https://www.youtube.com/watch?v=hZsvZ1qBXl4",
+      "about": "A quadriplegic climber’s day.",
+      "checked": true,
+      "poster": "/guide/d051dde2ee804cf0.webp"
+    },
+    {
+      "title": "I’m a Quadriplegic. How High Can I Climb?",
+      "by": "WHEEL AROUND THE WORLD",
+      "url": "https://www.youtube.com/watch?v=Ydm7E94rlpQ",
+      "about": "A first try on the wall.",
+      "checked": true,
+      "poster": "/guide/56f1e04a640d6a44.webp"
+    },
+    {
+      "title": "Blind Climbing Indoors: Tips for Callers and Climbers",
+      "by": "National Ability Center",
+      "url": "https://www.youtube.com/watch?v=Z-AGzQ34ItI",
+      "about": "How to call out holds.",
+      "checked": true,
+      "poster": "/guide/16a4fe394cc77a75.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Rock climbing",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/rock-climbing/",
+      "about": "Basics, and a finder for local programs."
+    },
+    {
+      "title": "Adaptive climbing",
+      "by": "The Climbing Doctor",
+      "url": "https://theclimbingdoctor.com/adaptive-climbing/",
+      "about": "Technique for each disability, in detail."
+    },
+    {
+      "title": "Para climbing classes",
+      "by": "World Climbing",
+      "url": "https://www.worldclimbing.com/news/get-to-know-para-climbing",
+      "about": "Who competes with whom."
+    }
+  ],
+  "sources": [
+    {
+      "id": "em",
+      "title": "Easy Seat harness",
+      "by": "Misty Mountain Threadworks",
+      "url": "https://mistymountain.com/products/easy-seat-harness",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ca",
+      "title": "Adaptive equipment for rock climbing",
+      "by": "Challenged Athletes Foundation",
+      "url": "https://www.challengedathletes.org/?p=19080",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "cd",
+      "title": "Adaptive climbing",
+      "by": "The Climbing Doctor",
+      "url": "https://theclimbingdoctor.com/adaptive-climbing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "aa",
+      "title": "Adaptive climbing techniques",
+      "by": "American Alpine Institute",
+      "url": "https://www.alpineinstitute.com/adaptive-climbing-techniques/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pb",
+      "title": "Wellman pull-up bar",
+      "by": "Misty Mountain Threadworks",
+      "url": "https://mistymountain.com/products/wellman-pull-up-bar",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ah",
+      "title": "Wellman ARC harness",
+      "by": "Misty Mountain Threadworks",
+      "url": "https://mistymountain.com/products/wellman-arc-harness",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "es",
+      "title": "Easy Seat accessibility harness",
+      "by": "Ropes.Courses",
+      "url": "https://ropes.courses/easy-seat-accessibility-harness.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wc",
+      "title": "Get to know para climbing",
+      "by": "World Climbing",
+      "url": "https://www.worldclimbing.com/news/get-to-know-para-climbing",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mu",
+      "title": "Rock climbing",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/rock-climbing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "gg",
+      "title": "Battle of the gripping gloves",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/battle-of-the-gripping-gloves/",
+      "read": "2026-12-23"
+    }
+  ]
+}

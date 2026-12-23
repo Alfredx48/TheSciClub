@@ -23,7 +23,7 @@ export const SPORTS = [
   {
     id: 'cycling',
     name: 'Cycling',
-    about: 'Handcycles, trikes, tandems, mountain biking',
+    about: 'Handcycles and trikes, on roads and trails',
     icon: Handcycle,
   },
   { id: 'paddling', name: 'Paddling', about: 'Kayaking, canoeing, rafting, rowing', icon: Kayak },
@@ -54,8 +54,8 @@ export const SPORTS = [
   },
   {
     id: 'shooting',
-    name: 'Archery and shooting',
-    about: 'Archery and target shooting',
+    name: 'Archery',
+    about: 'Bows and releases for every kind of hand',
     icon: BowArrow,
   },
   {

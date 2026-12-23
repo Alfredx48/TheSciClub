@@ -1,0 +1,406 @@
+{
+  "id": "horses",
+  "name": "Horse riding",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Ride with helpers beside you, or drive a carriage from your own wheelchair. Start at a center that is certified for it.",
+    "typesHeading": "Different types of riding and gear",
+    "typesIntro": "The center has the horse, the ramp and the saddle.",
+    "start": [
+      "Find a center certified by PATH International.",
+      "Ask your doctor. The center will want a signed form.",
+      "Tell them your injury level, weight and how you transfer.",
+      "Can’t ride? Ask about carriage driving."
+    ],
+    "safety": [
+      "Wear a riding helmet.",
+      "Let trained helpers do the transfer.",
+      "Don’t get tied to the saddle."
+    ]
+  },
+  "types": [
+    {
+      "id": "led",
+      "name": "Led riding",
+      "about": "A calm horse, somebody leading it, and a helper walking on each side.",
+      "good": "A first ride",
+      "mind": "You ride at a walk, at the center’s pace",
+      "pros": ["No experience or gear needed", "Helpers can hold you by a belt with handles"],
+      "cons": ["Some centers have a weight limit", "Some injuries rule out riding"],
+      "suits": "Most people who can sit with some help.",
+      "quad": {
+        "ok": "with help",
+        "how": "Helpers hold your trunk."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "A soft pad instead of a saddle can help tight legs relax.",
+      "sources": ["nc", "rf", "mu", "us"],
+      "group": "ride"
+    },
+    {
+      "id": "support-saddle",
+      "name": "Saddle with back support",
+      "about": "A saddle with a high back, extra padding and often a wide belt.",
+      "good": "Weak trunk muscles",
+      "mind": "Never get strapped fast to the horse",
+      "pros": ["Holds your back and hips", "Leaves your hands free"],
+      "cons": ["Made to order", "Has to fit the horse as well"],
+      "suits": "Paraplegics and others who ride often.",
+      "quad": {
+        "ok": "with help",
+        "how": "A tall handle in front gives your arms something to lean on."
+      },
+      "price": {
+        "from": 1000,
+        "to": 4500,
+        "currency": "USD",
+        "note": "two US saddle makers.",
+        "sources": ["cu", "bi"]
+      },
+      "examples": [
+        {
+          "name": "Therapy saddle",
+          "maker": "Bird Saddles",
+          "url": "https://www.agrability.org/new-toolbox/1632/",
+          "price": 2500
+        },
+        {
+          "name": "Custom saddle",
+          "maker": "Gray’s Custom Saddlery",
+          "url": "https://www.agrability.org/new-toolbox/1272/",
+          "price": 1000
+        }
+      ],
+      "detail": "If a horse bolts or falls, you have to come free. So a belt may support you, but nothing should tie you to the saddle.",
+      "sources": ["bi", "cu", "nc"],
+      "group": "ride"
+    },
+    {
+      "id": "ramp",
+      "name": "Mounting ramp",
+      "about": "A ramp and platform that bring your wheelchair up to the horse’s back.",
+      "good": "Getting on from a wheelchair",
+      "mind": "Two or three helpers and a quiet horse",
+      "pros": ["A transfer down or level, not up", "Works for every rider at a barn"],
+      "cons": ["Heavy: 535 lb for one model", "Takes up a lot of space"],
+      "suits": "Barns and centers, or a family with its own horse.",
+      "quad": {
+        "ok": "with help",
+        "how": "Helpers do the transfer."
+      },
+      "price": {
+        "from": 3960,
+        "to": null,
+        "currency": "USD",
+        "note": "with a metal surcharge.",
+        "sources": ["ra"]
+      },
+      "examples": [
+        {
+          "name": "Portable horse mounting ramp",
+          "maker": "Handi-Ramp",
+          "url": "https://handiramp.com/product/handi-ramp-portable-horse-mounting-ramp",
+          "price": 3959.95
+        }
+      ],
+      "detail": "That one carries 750 lb. The platform is 4 by 6 feet and about 30 inches high.",
+      "sources": ["ra", "nc"],
+      "group": "mount"
+    },
+    {
+      "id": "lift",
+      "name": "Mounting lift",
+      "about": "An electric lift that raises you from your chair and sets you on the horse.",
+      "good": "People who are hard to lift",
+      "mind": "Price only on request",
+      "pros": ["No lifting for your helpers", "Comes fixed, or on a trailer"],
+      "cons": ["Rare", "The horse has to get used to it"],
+      "suits": "Centers and ranches.",
+      "quad": {
+        "ok": "yes",
+        "how": "It holds you under your arms and legs."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Equestrian lift",
+          "maker": "LifeLyfts",
+          "url": "https://www.agrability.org/new-toolbox/263/",
+          "price": null
+        }
+      ],
+      "detail": "",
+      "sources": ["li"],
+      "group": "mount",
+      "picture": {
+        "src": "/guide/f727aaacb35adba6.webp",
+        "from": "LifeLyfts",
+        "page": "https://lifelyfts.com",
+        "alt": "Rider in a sling being lowered onto a horse by an electric lift",
+        "fills": true
+      }
+    },
+    {
+      "id": "carriage",
+      "name": "Wheelchair carriage",
+      "about": "You roll up a ramp, get tied down, and drive the horse from your own chair.",
+      "good": "Horses without riding",
+      "mind": "You need a trained driver beside you",
+      "pros": [
+        "No transfer",
+        "For people who can’t ride for medical reasons",
+        "You hold the reins yourself"
+      ],
+      "cons": ["Few centers have one", "Needs an open field or quiet lane"],
+      "suits": "Wheelchair users, from age 5 at one center.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "Ask how the reins can be fitted to your hands. An instructor rides along."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Easterseals Massachusetts charges $110 for an hour.",
+      "sources": ["ea", "rf"],
+      "group": "drive",
+      "picture": {
+        "src": "/guide/2aa01520212def21.webp",
+        "from": "Easterseals Massachusetts",
+        "page": "https://massachusetts.easterseals.com/get-support/areas-of-support/equine-assisted-services-horseback-riding/adaptive-carriage-driving",
+        "alt": "Horse pulling a blue carriage with three people",
+        "fills": true
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "ride",
+      "name": "Riding",
+      "about": "On the horse’s back."
+    },
+    {
+      "id": "mount",
+      "name": "Getting on",
+      "about": "Mostly found at a center."
+    },
+    {
+      "id": "drive",
+      "name": "Driving",
+      "about": "Behind the horse."
+    }
+  ],
+  "accessories": [
+    {
+      "id": "reins",
+      "name": "Adapted reins",
+      "about": "Colored parts show where to hold.",
+      "quad": true,
+      "url": "https://moveunitedsport.org/sport/equestrian-horseback-riding/",
+      "price": null,
+      "sources": ["mu"]
+    },
+    {
+      "id": "stirrups",
+      "name": "Safety stirrups",
+      "about": "Closed in front or made to break open, so your foot can’t get caught.",
+      "quad": false,
+      "url": "https://www.agrability.org/product-category/livestock-handling-and-housing/horses/adaptive-riding-saddles-and-accessories/",
+      "price": null,
+      "sources": ["sa", "mu"]
+    },
+    {
+      "id": "belt",
+      "name": "Belt with handles",
+      "about": "You wear it, and the helper beside you holds on.",
+      "quad": true,
+      "url": "https://moveunitedsport.org/sport/equestrian-horseback-riding/",
+      "price": null,
+      "sources": ["nc"]
+    },
+    {
+      "id": "pads",
+      "name": "Seat pads",
+      "about": "Sheepskin or foam between you and the saddle.",
+      "quad": false,
+      "url": "https://www.agrability.org/product-category/livestock-handling-and-housing/horses/adaptive-riding-saddles-and-accessories/",
+      "price": null,
+      "sources": ["sa"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics",
+      "text": "Led riding, then a saddle with back support. The center decides by injury level.",
+      "sources": ["pi", "bi"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "Carriage driving, or led riding with helpers where the center allows it.",
+      "sources": ["ea", "pi"]
+    },
+    {
+      "who": "Amputees and one weak side",
+      "text": "Adapted reins and stirrups.",
+      "sources": ["mu"]
+    },
+    {
+      "who": "Cerebral palsy and tight muscles",
+      "text": "Riding on a soft pad, for the warmth and movement.",
+      "sources": ["mu"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Who may not ride",
+      "text": "Centers follow rules about this, and they differ. One handout for instructors rules out a complete spinal cord injury above T6. One Utah center lists injuries above T9, and has a 190 lb limit. Ask before you travel.",
+      "sources": ["pi", "us"]
+    },
+    {
+      "heading": "More than riding",
+      "text": "- **Hippotherapy**: a physical, occupational or speech therapist uses the horse’s movement as treatment.\n- **Ground work**: grooming and leading a horse, without riding.\n- **Vaulting**: exercises on a moving horse.\n- **Para dressage**: the Paralympic sport.",
+      "sources": ["rf"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "The Transformative Power of Adaptive Horseback Riding",
+      "by": "National Ability Center",
+      "url": "https://www.youtube.com/watch?v=1mvuGs1GZGU",
+      "about": "A program in Utah.",
+      "checked": true,
+      "poster": "/guide/9ff438f30d592231.webp"
+    },
+    {
+      "title": "Paraplegic Horseback Riding: First Time",
+      "by": "WheelchairDNA",
+      "url": "https://www.youtube.com/watch?v=nFpTKJSlEnE",
+      "about": "A first ride.",
+      "checked": true,
+      "poster": "/guide/0669ae215a036eaa.webp"
+    },
+    {
+      "title": "Paraplegic Transfer on a Horse",
+      "by": "WheelchairDNA",
+      "url": "https://www.youtube.com/watch?v=d3ONeO4EVU8",
+      "about": "Getting on.",
+      "checked": true,
+      "poster": "/guide/ab466870559e5e90.webp"
+    },
+    {
+      "title": "Quadriplegic Horse Riding!",
+      "by": "Go Health Yourself Co.",
+      "url": "https://www.youtube.com/watch?v=jJGwotUoez4",
+      "about": "With helpers on both sides.",
+      "checked": true,
+      "poster": "/guide/fea3f912c3750d0e.webp"
+    },
+    {
+      "title": "Adaptive Carriage Driving",
+      "by": "Easterseals Massachusetts",
+      "url": "https://www.youtube.com/watch?v=Sc255IfSPAw",
+      "about": "Driving from a wheelchair.",
+      "checked": true,
+      "poster": "/guide/3478f331029213bc.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "PATH International",
+      "by": "PATH Intl.",
+      "url": "https://pathintl.org",
+      "about": "Certifies centers, and helps you to find one."
+    },
+    {
+      "title": "Therapeutic riding and driving",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.christopherreeve.org/wp-content/uploads/2025/09/Therapeutic-Riding-and-Driving-9-25-A.pdf",
+      "about": "What each kind is, and who to call."
+    },
+    {
+      "title": "Saddles and accessories",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/product-category/livestock-handling-and-housing/horses/adaptive-riding-saddles-and-accessories/",
+      "about": "For people who ride at home."
+    }
+  ],
+  "sources": [
+    {
+      "id": "rf",
+      "title": "Therapeutic riding and driving",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.christopherreeve.org/wp-content/uploads/2025/09/Therapeutic-Riding-and-Driving-9-25-A.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "us",
+      "title": "Precautions and contraindications",
+      "by": "Utah State University Extension",
+      "url": "https://extension.usu.edu/ceas/partcipant-information/precautions-and-contraindications.php",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pi",
+      "title": "Supporting adult riders with physical disabilities (2026)",
+      "by": "PATH Intl.",
+      "url": "https://pathintl.org/wp-content/uploads/2026/03/2026-PATH-Intl.-R3-Conf.-D2-Supporting-Adult-Riders-with-Physical-Disabilities-Handout.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ea",
+      "title": "Adaptive carriage driving",
+      "by": "Easterseals Massachusetts",
+      "url": "https://massachusetts.easterseals.com/get-support/areas-of-support/equine-assisted-services-horseback-riding/adaptive-carriage-driving",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mu",
+      "title": "Equestrian and horseback riding",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/equestrian-horseback-riding/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nc",
+      "title": "Horseback riding",
+      "by": "NCHPAD",
+      "url": "https://nchpad.org/21/125/Horseback~Riding",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "bi",
+      "title": "Randy Bird therapy saddle",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/new-toolbox/1632/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "cu",
+      "title": "Custom-made accessible saddle",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/new-toolbox/1272/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sa",
+      "title": "Adaptive riding saddles and accessories",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/product-category/livestock-handling-and-housing/horses/adaptive-riding-saddles-and-accessories/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "li",
+      "title": "Equestrian lift",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/new-toolbox/263/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ra",
+      "title": "Portable horse mounting ramp",
+      "by": "Handi-Ramp",
+      "url": "https://handiramp.com/product/handi-ramp-portable-horse-mounting-ramp",
+      "read": "2026-12-23"
+    }
+  ]
+}

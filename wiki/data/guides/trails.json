@@ -45,7 +45,7 @@
         "from": 599,
         "to": 649,
         "currency": "USD",
-        "note": "sale prices, usually $899. The folding chair adaptor is $139 to $199 more",
+        "note": "sale prices, usually $899. The folding chair adaptor is $139 to $199 more.",
         "sources": ["fw", "fwf"]
       },
       "examples": [
@@ -60,7 +60,7 @@
       "sources": ["fw", "fwf", "wt", "kbf"],
       "group": "attach",
       "picture": {
-        "src": "/guide/57f2ffb78077eea7.webp",
+        "src": "/guide/f79b19b6a467b88e.webp",
         "from": "Permobil",
         "page": "https://www.permobil.com/en-nz/products/accessories/distributed-products/freewheel-wheelchair-attachment/",
         "alt": "FreeWheel on a manual wheelchair outdoors",
@@ -92,7 +92,7 @@
         "from": 7999,
         "to": null,
         "currency": "USD",
-        "note": "new. A bigger battery is $990 more",
+        "note": "new. A bigger battery is $990 more.",
         "sources": ["ft"]
       },
       "examples": [
@@ -107,11 +107,20 @@
       "sources": ["ft", "ftc"],
       "group": "attach",
       "picture": {
-        "src": "/guide/e760a698c2947501.webp",
+        "src": "/guide/50d1c4a1b13e7c0c.webp",
         "from": "Uncrate",
         "page": "https://uncrate.com/freedom-trax-ft1-all-terrain-wheelchair-track",
         "alt": "Freedom Trax under a manual wheelchair"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/660dde7e6d54e54d.webp",
+          "from": "AdaptiveSkiing.net",
+          "page": "https://adaptiveskiing.net/equipment/lift-access/freedom-trax",
+          "alt": "A wheelchair strapped onto a pair of powered tracks.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "lever-chair",
@@ -140,7 +149,7 @@
         "from": 2995,
         "to": null,
         "currency": "USD",
-        "note": "for a GRIT Freedom Chair. Mountain Trikes cost more, about $4,800 according to one guide",
+        "note": "for a GRIT Freedom Chair. Mountain Trikes cost more, about $4,800 according to one guide.",
         "sources": ["grit"]
       },
       "examples": [
@@ -171,7 +180,30 @@
         "from": "GRIT",
         "page": "https://www.gogrit.us/grit-freedom-chair-3-0/",
         "alt": "GRIT Freedom Chair 3.0"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/77e5770743a10825.webp",
+          "from": "Washington Trails Association",
+          "page": "https://www.wta.org/news/magazine/features/wheeling-in-the-wild",
+          "alt": "A woman in a lever-drive chair beside a mountain lake.",
+          "fills": true
+        },
+        {
+          "src": "/guide/1cd33d24ee120abb.webp",
+          "from": "GRIT",
+          "page": "https://www.gogrit.us/grit-freedom-chair-pro/",
+          "alt": "A rider holds the levers of a lever-drive chair in a park.",
+          "fills": true
+        },
+        {
+          "src": "/guide/28859bd7b9f125a1.webp",
+          "from": "Mountain Trike",
+          "page": "https://www.mountaintrike.com/products/etrike",
+          "alt": "A man drives a lever chair over rough ground below a cliff.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "one-wheel",
@@ -214,12 +246,28 @@
       "sources": ["tr", "mda", "fta"],
       "group": "helped",
       "picture": {
-        "src": "/guide/dfd5fe925ff280d6.webp",
+        "src": "/guide/b7fb2e5b6465ac28.webp",
         "from": "BC Mobility Opportunities Society",
         "page": "https://bcmos.org/trailrider/",
         "alt": "TrailRider on a trail with helpers",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/1bb11c735caaf9fe.webp",
+          "from": "BC Mobility Opportunities Society",
+          "page": "https://bcmos.org/trailrider/",
+          "alt": "Three guides take a hiker through the forest in a one-wheel chair.",
+          "fills": true
+        },
+        {
+          "src": "/guide/ae82c34a559e7a45.webp",
+          "from": "Joëlette and Co",
+          "page": "https://www.joeletteandco.com/en/project/joelette-emotion-en/",
+          "alt": "A person in a one-wheel hiking chair on a rock, with two friends behind.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "hiking-cart",
@@ -246,7 +294,7 @@
         "from": 2500,
         "to": null,
         "currency": "USD",
-        "note": "new, before options",
+        "note": "new, before options.",
         "sources": ["cc"]
       },
       "examples": [
@@ -261,7 +309,7 @@
       "sources": ["cc", "tx"],
       "group": "helped",
       "picture": {
-        "src": "/guide/94f06dea2ecbe275.webp",
+        "src": "/guide/f96f4c23138acaad.webp",
         "from": "Texas Parks and Wildlife",
         "page": "https://tpwd.texas.gov/state-parks/parks/things-to-do/adaptive-devices/tandem-hiking-carts",
         "alt": "Tandem hiking cart on a trail",
@@ -286,7 +334,7 @@
         "No brakes: it rolls to a stop when you let go",
         "Can tip if the slope is too steep"
       ],
-      "suits": "Nearly everybody who can sit in a power chair, for hiking, hunting, fishing or yard work.",
+      "suits": "Nearly everybody who can sit in a power chair, for hiking, fishing or yard work.",
       "quad": {
         "ok": "yes",
         "how": "A joystick on either side, or one behind for a companion. Head and trunk supports and straps are sold for it."
@@ -295,7 +343,7 @@
         "from": 13775,
         "to": 27585,
         "currency": "USD",
-        "note": "new, before delivery. The high end stands you up",
+        "note": "new, before delivery. The most expensive ones stand you up.",
         "sources": ["tc"]
       },
       "examples": [
@@ -322,11 +370,20 @@
       "sources": ["tc", "axis", "mass", "mn", "st"],
       "group": "power",
       "picture": {
-        "src": "/guide/9287bed65d6b391b.webp",
+        "src": "/guide/38734be86d592506.webp",
         "from": "Action Manufacturing",
         "page": "https://thetrackchair.com/models/trackchair-axis/",
         "alt": "Trackchair AXIS 40"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/f04ef2a49eb087fe.webp",
+          "from": "Minnesota DNR",
+          "page": "https://www.dnr.state.mn.us/state-parks/track-chairs.html",
+          "alt": "A man in a track chair on a sandy lake shore.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "power-4x4",
@@ -362,12 +419,28 @@
       "sources": ["x8", "wt"],
       "group": "power",
       "picture": {
-        "src": "/guide/1e1e6b96591e68db.webp",
+        "src": "/guide/d6899b478d2fe7d0.webp",
         "from": "Sunrise Medical",
         "page": "https://www.sunrisemedical.com/power-wheelchairs/magic-mobility/4x4-all-terrain/extreme-x8",
         "alt": "Extreme X8 off-road power wheelchair",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/e322742ec4217852.webp",
+          "from": "Magic Mobility",
+          "page": "https://www.magicmobility.com.au/wheelchairs/frontier-v4-off-road-fwd-electric-wheelchair/",
+          "alt": "A person in an off-road power wheelchair on a forest path.",
+          "fills": true
+        },
+        {
+          "src": "/guide/1c135f8e1ba9ceb3.webp",
+          "from": "Magic Mobility",
+          "page": "https://www.magicmobility.com.au/wheelchairs/frontier-v4-off-road-rwd-electric-wheelchair/",
+          "alt": "A man in an off-road power wheelchair on a park path.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "off-road-vehicle",
@@ -385,7 +458,7 @@
         "You climb over a gap to a raised seat",
         "Ask the park first: some trails are closed to it"
       ],
-      "suits": "People who want to keep up with cyclists, or hunt and explore on their own.",
+      "suits": "People who want to keep up with cyclists, or explore on their own.",
       "quad": {
         "ok": "with adaptations",
         "how": "Joystick, chin control or tri-pin grips have been fitted, depending on the maker."
@@ -394,7 +467,7 @@
         "from": 13985,
         "to": 18000,
         "currency": "USD",
-        "note": "starting prices when reviewed. Ask for today’s",
+        "note": "starting prices when reviewed. Ask for today’s.",
         "sources": ["coy", "th"]
       },
       "examples": [
@@ -415,12 +488,21 @@
       "sources": ["th", "coy", "nps"],
       "group": "power",
       "picture": {
-        "src": "/guide/3128fce41c95ef0f.webp",
+        "src": "/guide/3f990f126f00a77c.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/the-coyote-adaptive-off-road-vehicle",
         "alt": "Outrider Coyote beside a stream",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/dbddfda59cd12005.webp",
+          "from": "Bowhead",
+          "page": "https://www.bowheadcorp.com/bowhead-ranger-4wd",
+          "alt": "A rider climbs a forest trail in an electric off-road vehicle.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "trail-walker",
@@ -443,7 +525,7 @@
         "from": 1850,
         "to": null,
         "currency": "USD",
-        "note": "new, before options",
+        "note": "new, before options.",
         "sources": ["velp"]
       },
       "examples": [
@@ -458,12 +540,28 @@
       "sources": ["vel", "velp"],
       "group": "walk",
       "picture": {
-        "src": "/guide/1233e8f1ccc9b57d.webp",
+        "src": "/guide/7bc4418d3e5eaabb.webp",
         "from": "Trionic",
         "page": "https://www.trionic.us/en/veloped-off-road-rollator",
         "alt": "Trionic Veloped walker outdoors",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/7bc4418d3e5eaabb.webp",
+          "from": "Trionic",
+          "page": "https://www.trionic.us/en/veloped-off-road-rollator",
+          "alt": "A man with an off-road walker on a gravel road in the mountains.",
+          "fills": true
+        },
+        {
+          "src": "/guide/ec30de7b67a6317d.webp",
+          "from": "Trionic",
+          "page": "https://www.trionic.us/en/veloped-off-road-rollator",
+          "alt": "A woman with an off-road walker on a path to the sea.",
+          "fills": true
+        }
+      ]
     }
   ],
   "groups": [
@@ -587,7 +685,7 @@
       "url": "https://vimeo.com/488666884",
       "about": "A user shows a lever chair and how it moves.",
       "checked": true,
-      "poster": "/guide/a56b3bec0549d32e.webp"
+      "poster": "/guide/8dc1f8d82cf123c0.webp"
     },
     {
       "title": "Action Track Chair Training Video",
@@ -595,7 +693,7 @@
       "url": "https://www.youtube.com/watch?v=qVlRr4I2Uxc",
       "about": "How to drive a track chair that a park lends.",
       "checked": true,
-      "poster": "/guide/e5652eb48ace7f7f.webp"
+      "poster": "/guide/97b044a1a3f1ccec.webp"
     },
     {
       "title": "Review of the FreeWheel Wheelchair Attachment",
@@ -603,7 +701,7 @@
       "url": "https://www.youtube.com/watch?v=LcNpXT7cvgw",
       "about": "Putting it on, and what it does.",
       "checked": true,
-      "poster": "/guide/2be02b4b63e7aa3b.webp"
+      "poster": "/guide/066d8da6a9a02f1d.webp"
     },
     {
       "title": "TrailRider: backwoods access wheelchair",
@@ -619,7 +717,7 @@
       "url": "https://www.youtube.com/watch?v=wkeAqUVy_-E",
       "about": "Technique with levers, from the maker.",
       "checked": true,
-      "poster": "/guide/2fc52b68e789a304.webp"
+      "poster": "/guide/440aa01af38d0b76.webp"
     },
     {
       "title": "How Can You CAMP In A WHEELCHAIR",
@@ -627,7 +725,7 @@
       "url": "https://www.youtube.com/watch?v=eHC-dlSX000",
       "about": "A paraplegic gets between tent and wheelchair.",
       "checked": true,
-      "poster": "/guide/286033b79efb2142.webp"
+      "poster": "/guide/dd44ddb4b9964e12.webp"
     },
     {
       "title": "How to be a Sighted Guide: Essential Tips for Guiding Hikers who are Blind",
@@ -635,7 +733,7 @@
       "url": "https://www.youtube.com/watch?v=Bl3Th8SRzfE",
       "about": "Guiding on a trail, in four minutes.",
       "checked": true,
-      "poster": "/guide/ef2e5a0b8eb07dd8.webp"
+      "poster": "/guide/94218253d419ddb0.webp"
     }
   ],
   "links": [
@@ -773,7 +871,8 @@
       "title": "Freedom Trax motorized track system",
       "by": "Corada",
       "url": "https://www.corada.com/products/freedom-trax-motorized-track-system",
-      "read": "2026-12-23"
+      "read": "2026-12-23",
+      "gone": true
     },
     {
       "id": "mt",

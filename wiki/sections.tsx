@@ -12,7 +12,8 @@ const NEXT_OF_SPORT = 4;
 
 /** The next camps with room, for one sport or for all, and the way to every one. */
 export function Camps({ day, sport }: { day: string; sport: SportId | null }) {
-  const coming = campsFrom(day, sport);
+  // Hunting is not among the sports here, though it is on the list of camps.
+  const coming = campsFrom(day, sport).filter(({ name }) => !sport || !/hunt/i.test(name));
   if (coming.length === 0) return null;
   const next = coming.filter(({ full }) => !full).slice(0, sport ? NEXT_OF_SPORT : NEXT_CAMPS);
   const more = coming.length > next.length;

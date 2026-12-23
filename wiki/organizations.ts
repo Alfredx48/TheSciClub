@@ -37,6 +37,8 @@ export interface Organization {
   website?: string;
   /** What a maker of equipment makes. Only a maker has it, empty where it is not known. */
   makes?: readonly string[];
+  /** What to know about a maker: that it has closed, or changed its name. */
+  note?: string;
   /** Sports its own website does not bear out: not listed for them until somebody knows. */
   unsure?: readonly SportId[];
   places: Place[];
@@ -68,13 +70,15 @@ interface MakerRow extends Omit<Place, 'organization' | 'sports'> {
   name: string;
   website?: string;
   makes?: string[];
+  note?: string;
 }
 
 /** The companies that make equipment, each at one place: not somewhere to ride or ski. */
 export const EVERY_MAKER: readonly Organization[] = (makerData as MakerRow[])
-  .map(({ slug, name, website, makes = [], ...at }) => {
+  .map(({ slug, name, website, makes = [], note, ...at }) => {
     const maker: Organization = { id: at.id, slug, name, makes, places: [] };
     if (website) maker.website = website;
+    if (note) maker.note = note;
     maker.places = [{ ...at, maker: true, sports: [], organization: maker }];
     return maker;
   })

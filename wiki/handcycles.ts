@@ -7,7 +7,7 @@ import trike from './pictures/reactive-adaptations-stinger.webp';
 import attachable from './pictures/stricker-city-max.webp';
 import recreational from './pictures/top-end-excelerator.webp';
 import gravel from './pictures/top-end-force-3.webp';
-import road from './pictures/top-end-force-g.webp';
+import road from './pictures/top-end-force-rx.webp';
 
 /** The types, the easiest to start on first. What is good and bad about each is from the first wiki. */
 export const STYLES = [
@@ -45,7 +45,8 @@ export const STYLES = [
   {
     id: 'delta-road',
     name: 'Road',
-    about: 'Very low: you lie almost flat. Built to be light.',
+    about:
+      'Very low and built to be light. On most you lie almost flat. On a few you kneel, which takes good trunk control.',
     good: 'Fast, stable in turns',
     mind: 'Hard for drivers to see, almost no clearance',
     pros: [
@@ -55,11 +56,12 @@ export const STYLES = [
     ],
     cons: [
       'Hard for drivers to see',
+      'Getting in and out is hard',
       'Almost no clearance',
       'The front wheel can spin going uphill on gravel',
     ],
     picture: road,
-    shows: 'Top End Force G',
+    shows: 'Top End Force RX',
   },
   {
     id: 'delta-off-road',
@@ -118,7 +120,8 @@ export const STYLES = [
   {
     id: 'a-atv',
     name: 'Adaptive ATV',
-    about: 'Four wheels and no crank, for trails that most handcycles cannot ride.',
+    about:
+      'Three or four wheels and no crank, for trails that most handcycles cannot ride. Most have a motor.',
     good: 'Reaches places you thought were out of reach',
     mind: 'Less of a workout',
     pros: ['Gets you to places you never thought you could go'],
@@ -176,6 +179,10 @@ export interface Handcycle {
   quad?: boolean;
   suspension?: boolean;
   picture?: string;
+  /** More of it, our own copies. */
+  photos?: readonly { src: string; from?: string }[];
+  /** What to know before asking for it: that it is gone, or could not be confirmed. */
+  note?: string;
   /** Its maker's or seller's page. */
   link?: string;
   specs?: Readonly<Record<string, string>>;

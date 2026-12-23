@@ -47,6 +47,8 @@ export interface EquipmentType {
   detail?: string;
   sources?: readonly string[];
   picture?: Picture;
+  /** More of people using it. */
+  photos?: readonly Picture[];
 }
 
 export interface Guide {
@@ -81,7 +83,7 @@ export interface Guide {
   detail?: readonly { heading: string; text: string }[];
   videos?: readonly { title: string; by?: string; url: string; about?: string; poster?: string }[];
   links?: readonly { title: string; by?: string; url: string; about?: string }[];
-  sources?: readonly { id: string; title: string; by?: string; url: string }[];
+  sources?: readonly { id: string; title: string; by?: string; url: string; gone?: boolean }[];
 }
 
 /** One product, which is not a handcycle. What is missing is not known. */
@@ -97,6 +99,10 @@ export interface Item {
   usd?: number;
   checked?: string;
   quad?: boolean;
+  /** Who makes it, where the maker has no page here. */
+  madeBy?: string;
+  /** No longer made. */
+  gone?: boolean;
   specs?: Readonly<Record<string, string>>;
   link?: string;
   pictures?: readonly Picture[];

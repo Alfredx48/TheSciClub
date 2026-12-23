@@ -51,12 +51,28 @@
       "detail": "A town puts it down for the season or all year. LA County keeps mats at several beaches, two of them from April to October only.\n\nYou can bring your own path too: folding panels of 3 by 3 feet, about 5 lb each, for about $95 a panel. A few panels, moved from back to front by a helper, get a chair across.",
       "sources": ["mm", "la", "sd", "sr"],
       "picture": {
-        "src": "/guide/d7c23ebfdb273998.webp",
+        "src": "/guide/41c73cf0fa382211.webp",
         "from": "LA County Beaches and Harbors",
         "page": "https://beaches.lacounty.gov/la-county-beach-ada-access/",
         "alt": "Access mat on the sand at Venice Beach",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/a41d0450d804efe0.webp",
+          "from": "Seattle Parks and Recreation on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/seattleparks/52862985296/",
+          "alt": "Blue mats across the sand at Alki Beach in Seattle.",
+          "fills": true
+        },
+        {
+          "src": "/guide/d497e4f256394e24.webp",
+          "from": "Shirley Ryan AbilityLab",
+          "page": "https://www.sralab.org/articles/blog/fun-sand-wheelchair-beach-days-made-easier-safer",
+          "alt": "A blue beach mat leads through the dunes.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "push",
@@ -83,7 +99,7 @@
         "from": 2794,
         "to": 6225,
         "currency": "USD",
-        "note": "new, before options",
+        "note": "new, before options.",
         "sources": ["db", "wz"]
       },
       "examples": [
@@ -103,12 +119,28 @@
       "detail": "Karen Deming, who is quadriplegic, started the company that makes the DeBug. It comes in stainless steel, with tilt, recline and raised leg rests as options, and a wider version carries up to 600 lb.\n\nSimpler ones made of plastic pipe cost less.",
       "sources": ["cl", "cc", "db", "wz", "nm2"],
       "picture": {
-        "src": "/guide/e3b6991436955ec5.webp",
+        "src": "/guide/2d8a6f8bdc49bcae.webp",
         "from": "Wheeleez",
         "page": "https://wheeleez.com/?p=7656",
         "alt": "Wheeleez Sandcruiser beach wheelchair",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/e626ea21fdba1294.webp",
+          "from": "Every Space",
+          "page": "https://everyspaceic.com.au/products/all-terrain-beach-wheelchair-1",
+          "alt": "A man pushes a woman in a beach wheelchair through shallow water.",
+          "fills": true
+        },
+        {
+          "src": "/guide/3cc85b0eeb1462b1.webp",
+          "from": "Wheeleez",
+          "page": "https://wheeleez.com/sandpiper/",
+          "alt": "A man with a child in a beach wheelchair, and a horse.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "self-push",
@@ -135,7 +167,7 @@
         "from": 4550,
         "to": null,
         "currency": "USD",
-        "note": "for a Hippocampe, before options",
+        "note": "for a Hippocampe, before options.",
         "sources": ["hp"]
       },
       "examples": [
@@ -180,7 +212,7 @@
         "from": 2595,
         "to": 2795,
         "currency": "USD",
-        "note": "new, before options",
+        "note": "new, before options.",
         "sources": ["mc", "ww"]
       },
       "examples": [
@@ -204,7 +236,23 @@
         "from": "Medical Department Store",
         "page": "https://www.medicaldepartmentstore.com/products/mobi-chair-floating-beach-wheelchair",
         "alt": "Mobi-Chair floating beach wheelchair"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/c76d5266ab7cbccd.webp",
+          "from": "Curb Free with Cory Lee",
+          "page": "https://curbfreewithcorylee.com/2024/01/08/beach-wheelchair-for-sand/",
+          "alt": "A person floats in the sea in a beach wheelchair with yellow armrests.",
+          "fills": true
+        },
+        {
+          "src": "/guide/f604a5d5f9772dca.webp",
+          "from": "Joëlette and Co",
+          "page": "https://www.joeletteandco.com/en/project/sofao-an/",
+          "alt": "A woman floats in a beach chair, with two helpers beside her.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "power",
@@ -239,12 +287,28 @@
       "detail": "About 4 mph, and around 8 miles on a charge for one model.\n\nIn California, San Diego County has the most: nine beaches lend powered chairs for free, mostly first come, first served. Imperial Beach takes reservations, for two hours.\n\nA track chair also works on sand. See the hiking guide.",
       "sources": ["cl", "ib", "sd", "sh", "shw"],
       "picture": {
-        "src": "/guide/94b132bcdda8c2e9.webp",
+        "src": "/guide/afc81d884b7b7718.webp",
         "from": "Wheelchair Traveling",
         "page": "https://wheelchairtraveling.com/sand-helper-power-beach-wheelchairs/",
         "alt": "Sand Helper powered beach wheelchair",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/160492a1a964a48c.webp",
+          "from": "Beach Wheels Australia",
+          "page": "https://beachwheelsaustralia.com/wheeleez-electric-sandcruiser-esc/",
+          "alt": "A man drives a powered beach wheelchair with a joystick.",
+          "fills": true
+        },
+        {
+          "src": "/guide/4ae46e7ee0e683df.webp",
+          "from": "Beach Wheels Australia",
+          "page": "https://beachwheelsaustralia.com/wheeleez-electric-sandcruiser-esc/",
+          "alt": "A woman drives a powered beach wheelchair with a joystick.",
+          "fills": true
+        }
+      ]
     }
   ],
   "groups": [],
@@ -323,7 +387,7 @@
       "url": "https://www.youtube.com/watch?v=CuGWVCe2nWA",
       "about": "The kind you push yourself beside the kind beaches lend.",
       "checked": true,
-      "poster": "/guide/b1d9d6f67d8d9f78.webp"
+      "poster": "/guide/41d196dfdd9a5552.webp"
     },
     {
       "title": "WaterWheels Floating Beach Wheelchair",
@@ -331,7 +395,7 @@
       "url": "https://www.youtube.com/watch?v=9899Q2kdPXI",
       "about": "A floating chair in use.",
       "checked": true,
-      "poster": "/guide/a2b8666cfd82e072.webp"
+      "poster": "/guide/0f1ac534b57c0f24.webp"
     },
     {
       "title": "At the beach with the GRIT Freedom Chair",
@@ -339,7 +403,7 @@
       "url": "https://www.youtube.com/watch?v=ndcjOFg27vQ",
       "about": "A lever chair on sand, from its maker.",
       "checked": true,
-      "poster": "/guide/9d05695db3bedf86.webp"
+      "poster": "/guide/76ad030bf339d12e.webp"
     },
     {
       "title": "‘Freedom Trax’ gives wheelchair users independent access to San Diego beaches",

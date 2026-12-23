@@ -1,5 +1,5 @@
 import { ChevronDown } from 'lucide-react';
-import type { ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import {
   type EquipmentType,
   type Guide,
@@ -163,28 +163,58 @@ export function Types({ guide }: { guide: Guide }) {
   );
 }
 
+/** A few more than this are shown at once. */
+const FEW = 6;
+
 /** Products, small. */
 export function ItemCards({ items }: { items: readonly Item[] }) {
+  const [all, setAll] = useState(false);
+  // What has a picture and a price first.
+  const ordered = items.toSorted(
+    (a, b) =>
+      Number(a.gone ?? false) - Number(b.gone ?? false) ||
+      Number(Boolean(b.pictures)) - Number(Boolean(a.pictures)) ||
+      Number(Boolean(b.price)) - Number(Boolean(a.price)),
+  );
   return (
-    <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map(({ slug, name, price, about, quad, pictures, sport }) => (
-        <li key={slug}>
-          <PageLink page={`item=${slug}`} className={CARD}>
-            <Shown picture={pictures?.[0]} sport={sport} className="h-40 w-full" />
-            <span className="flex grow flex-col border-line border-t p-4">
-              <span className="font-bold text-[1.0625rem] text-emphasis leading-snug underline underline-offset-4">
-                {name}
-              </span>
-              {price && <span className="mt-1 font-bold">{price}</span>}
-              {about && <span className="mt-1 text-ink2">{about}</span>}
-              <span className="mt-auto pt-3 empty:hidden">
-                <QuadTag quad={quad} />
-              </span>
-            </span>
-          </PageLink>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {ordered
+          .slice(0, all ? undefined : FEW)
+          .map(({ slug, name, price, about, quad, pictures, sport, gone }) => (
+            <li key={slug}>
+              <PageLink page={`item=${slug}`} className={CARD}>
+                <Shown picture={pictures?.[0]} sport={sport} className="h-40 w-full" />
+                <span className="flex grow flex-col border-line border-t p-4">
+                  <span className="font-bold text-[1.0625rem] text-emphasis leading-snug underline underline-offset-4">
+                    {name}
+                  </span>
+                  {gone ? (
+                    <span className="mt-1 font-bold">No longer made</span>
+                  ) : (
+                    price && <span className="mt-1 font-bold">{price}</span>
+                  )}
+                  {about && <span className="mt-1 text-ink2">{about}</span>}
+                  <span className="mt-auto pt-3 empty:hidden">
+                    <QuadTag quad={quad} />
+                  </span>
+                </span>
+              </PageLink>
+            </li>
+          ))}
+      </ul>
+      {!all && ordered.length > FEW && (
+        <button
+          type="button"
+          onClick={() => {
+            setAll(true);
+          }}
+          className={`${LINK} mt-4 min-h-11`}
+        >
+          See all {ordered.length}
+        </button>
+      )}
+    </>
   );
 }
 
@@ -221,6 +251,8 @@ export function More({
 
 interface Reference {
   title: string;
+  /** It was read, and its page has since closed. */
+  gone?: boolean;
   by?: string;
   url: string;
   about?: string;
@@ -231,11 +263,15 @@ export function References({ links }: { links: readonly Reference[] }) {
     <ul className="grid gap-x-8 gap-y-3 sm:grid-cols-2">
       {links
         .filter(({ url }) => isWebAddress(url))
-        .map(({ title, by, url, about }) => (
+        .map(({ title, by, url, about, gone }) => (
           <li key={url} className="min-w-0 [overflow-wrap:anywhere]">
-            <a href={url} className={LINK}>
-              {title}
-            </a>
+            {gone ? (
+              <span className="font-bold">{title}</span>
+            ) : (
+              <a href={url} className={LINK}>
+                {title}
+              </a>
+            )}
             {by && <span className="block text-ink2">{by}</span>}
             {about && <span className="block">{about}</span>}
           </li>

@@ -56,7 +56,7 @@
       "detail": "Most surf programs put you on a tandem first. There are lying-down tandem boards and tandem waveskis, where both riders sit. One surfer with a C7 injury told New Mobility he started on the front of a tandem board a year after his injury, and later founded a surf program.",
       "sources": ["nm", "inf"],
       "picture": {
-        "src": "/guide/f0cfea409237951e.webp",
+        "src": "/guide/c4eddc5ab164ddc7.webp",
         "from": "WHYY",
         "page": "https://whyy.org/segments/new-surfboard-technology-opens-lineups-to-paraplegic-surfers",
         "alt": "A surfer lying on a long board while volunteers in green shirts steady it",
@@ -93,12 +93,21 @@
       "detail": "These boards are often made to order. The deck is hollowed so your legs stay on, with pads or fins at the sides and straps to pull for turning. A wedge holds up your chest or chin. An upturned nose keeps the board from digging in.\n\nBeginner boards are wide, so they are steady but slow to turn. Contests have two lying-down classes for surfers who sit in wheelchairs: one for those who paddle and get back on alone, one for those who have help.",
       "sources": ["nm", "inf"],
       "picture": {
-        "src": "/guide/f595459827012c3f.webp",
+        "src": "/guide/c77b75b0ba9d969b.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
         "alt": "A man lying on a beginner board gets a push into a wave",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/6ed461843f5ca886.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+          "alt": "A surfer rides a wave lying on a prone board.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "waveski",
@@ -122,7 +131,7 @@
         "from": 2000,
         "to": 2500,
         "currency": "USD",
-        "note": "one Florida maker, 2025",
+        "note": "one Florida maker, 2025.",
         "sources": ["obs"]
       },
       "examples": [
@@ -142,12 +151,28 @@
       "detail": "Learn on a tandem waveski or a wide, steady model in flat water, then in small waves. After a fall you pull yourself back up, swing your legs into place and balance before the next wave comes. Pick a seat belt with a quick release and practice opening it upside down with someone beside you.",
       "sources": ["nm", "inf", "obs"],
       "picture": {
-        "src": "/guide/bbf65c6f64a39b3f.webp",
+        "src": "/guide/cf0cbbde2b608f3c.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
         "alt": "A man seated on a waveski turning at the bottom of a wave, paddle in hand",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/cf0cbbde2b608f3c.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+          "alt": "A surfer sits on a waveski under a large wave.",
+          "fills": true
+        },
+        {
+          "src": "/guide/fc6341ef2b3703e0.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+          "alt": "A surfer turns a waveski with a paddle in a contest.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "electric-board",
@@ -201,7 +226,7 @@
         "from": 3345,
         "to": 3620,
         "currency": "USD",
-        "note": "ski plus seat, new, list prices of one maker added up",
+        "note": "ski plus seat, new, list prices of one maker added up.",
         "sources": ["law", "las"]
       },
       "examples": [
@@ -227,12 +252,35 @@
       "detail": "The seat is sized to your hips and bolts to the ski, so one seat can go on several skis. Wide skis are for learning. Narrow ones are for slalom.\n\nMost people start in a clinic. You get fitted on land, float with helpers, and the rope sits in a notch or block on the ski while the boat pulls you up. Some boats have a boom, a bar at the side, so that you start close to the crew. Northeast Passage in New Hampshire rents a beginner ski with a seat for $40 a day, and asks you to take one of its clinics first.",
       "sources": ["nch", "qw", "hub", "laf", "law", "las", "laq", "lae", "nep"],
       "picture": {
-        "src": "/guide/01d9780b67389bed.webp",
+        "src": "/guide/f2010acbfb14cb0a.webp",
         "from": "Adaptive Rec Hub",
         "page": "https://activeproject.kellybrushfoundation.org/?p=3235",
         "alt": "A seated water skier next to a standing skier on a lake",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/144ccd2775ea3c7c.webp",
+          "from": "Tampa VA on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/jahvh/9296487706/",
+          "alt": "A sit-skier behind a boat with a water skier on each side.",
+          "fills": true
+        },
+        {
+          "src": "/guide/f2010acbfb14cb0a.webp",
+          "from": "Adaptive Rec Hub",
+          "page": "https://adaptiverechub.org/sports/water-skiing-wakeboarding/",
+          "alt": "A sit water skier with an instructor beside him.",
+          "fills": true
+        },
+        {
+          "src": "/guide/ce0125129132e0b5.webp",
+          "from": "NCHPAD",
+          "page": "https://www.nchpad.org/resources/water-skiing/",
+          "alt": "A man on a sit water ski holds the tow rope.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "sit-wakeboard",
@@ -256,7 +304,7 @@
         "from": 1595,
         "to": 1595,
         "currency": "USD",
-        "note": "seat only, without a board",
+        "note": "seat only, without a board.",
         "sources": ["lab"]
       },
       "examples": [
@@ -282,7 +330,7 @@
       "detail": "The frame sets your height, seat angle and balance point. Liquid Access makes a seat with plates that match the bolt holes of nearly all wakeboards. Tessier, in France, sells the Swaik from €3,332 and the Swaik Air, with suspension, from €5,153. Both prices are with French tax and include a seat and a foot binding.",
       "sources": ["lab", "tes", "tea", "hub", "wp"],
       "picture": {
-        "src": "/guide/112077f250b2c240.webp",
+        "src": "/guide/298b597225960fab.webp",
         "from": "Tessier",
         "page": "https://www.tessier.sport/eau/swaik/",
         "alt": "A black seat on a metal frame bolted to a blue wakeboard"
@@ -307,7 +355,7 @@
       "detail": "A writer with a T10 injury described it for New Mobility: he lay on the board with one hand on the rope and one on the board, let go when the wave formed, and was surfing. The propeller must be under the hull, never at the back, so do this only from a wakesurf boat.",
       "sources": ["nm"],
       "picture": {
-        "src": "/guide/de2a697dff581321.webp",
+        "src": "/guide/18b0fe619a225460.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
         "alt": "A man lying on a surfboard holding a tow rope behind a boat",
@@ -337,12 +385,21 @@
       "detail": "The kite clips to the chair and not to you. After a fall the kite pulls the board sideways, so good schools teach you to rescue yourself before you go alone. Choose a school with a motorboat, steady wind, few waves, warm water and accessible toilets and showers. Most boards have a quick release for the kite.",
       "sources": ["pk"],
       "picture": {
-        "src": "/guide/71c66d391cc4511b.webp",
+        "src": "/guide/d594299aa1dcd95f.webp",
         "from": "Swiss Paraplegic Group community",
         "page": "https://community.paraplegie.ch/en/blog/travel-leisure/adaptive-kitesurfing-with-spinal-cord-injury",
         "alt": "A man seated on a kiteboard riding across the water",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/277eee23f4f5b24c.webp",
+          "from": "IKSURFMAG",
+          "page": "https://www.iksurfmag.com/articles/issue83/the-willem-hooft-story/",
+          "alt": "A seated kitesurfer waits on the beach with the kite up.",
+          "fills": true
+        }
+      ]
     }
   ],
   "accessories": [
@@ -457,7 +514,7 @@
       "url": "https://www.youtube.com/watch?v=6JbDiR95jcI",
       "about": "Water skiing and wakeboarding for people with different disabilities.",
       "checked": true,
-      "poster": "/guide/b3d777f87be84e36.webp"
+      "poster": "/guide/1689ff581d2b08e5.webp"
     },
     {
       "title": "Adaptive Electric Surfing with Dariel Meléndez",
@@ -465,7 +522,7 @@
       "url": "https://www.youtube.com/watch?v=vZLTz-DuV6s",
       "about": "An adaptive surfer tries an electric board on flat water.",
       "checked": true,
-      "poster": "/guide/bd88a24c48ae531d.webp"
+      "poster": "/guide/b1013ad75362885a.webp"
     },
     {
       "title": "SWAIK, adaptive wakeboard, Meme Pagnini in action",
@@ -473,7 +530,7 @@
       "url": "https://www.youtube.com/watch?v=aaLyh6oIj34",
       "about": "A world champion on a sit wakeboard.",
       "checked": true,
-      "poster": "/guide/a3f8009c628f4103.webp"
+      "poster": "/guide/c10911d34ad81663.webp"
     },
     {
       "title": "Canadian Adaptive Water Ski Camp 2015",
@@ -481,7 +538,7 @@
       "url": "https://www.youtube.com/watch?v=R22GyYzo7VU",
       "about": "Seated water skiers at a camp in Florida.",
       "checked": true,
-      "poster": "/guide/87e626e151264709.webp"
+      "poster": "/guide/b0d381f55aaf96b8.webp"
     },
     {
       "title": "Jesse Billauer: Life Rolls On",
@@ -489,7 +546,7 @@
       "url": "https://www.youtube.com/watch?v=_DIxo6IHLNQ",
       "about": "The founder of the first adaptive surf program.",
       "checked": true,
-      "poster": "/guide/01d2655c81cd241e.webp"
+      "poster": "/guide/7ab323d7d8a7fcc5.webp"
     },
     {
       "title": "Fernando Fernandes kitesurfing on Maui",
@@ -497,7 +554,7 @@
       "url": "https://www.youtube.com/watch?v=sYRjVDmf_Mk",
       "about": "Expert sit kitesurfing.",
       "checked": true,
-      "poster": "/guide/530a1993e5cb406b.webp"
+      "poster": "/guide/a471fc527aa35875.webp"
     }
   ],
   "links": [

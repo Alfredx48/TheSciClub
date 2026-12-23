@@ -59,7 +59,8 @@
     "id": "ORG-253",
     "slug": "vesco",
     "name": "Vesco",
-    "makes": ["Sport wheelchairs"]
+    "makes": ["Sport wheelchairs"],
+    "website": "https://vescometalcraft.com/"
   },
   {
     "id": "ORG-254",
@@ -105,7 +106,8 @@
     "region": "VIC",
     "country": "Australia",
     "latitude": -37.90148,
-    "longitude": 145.22247
+    "longitude": 145.22247,
+    "note": "Its Frontier V4 is not sold in the United States."
   },
   {
     "id": "ORG-258",
@@ -150,13 +152,14 @@
     "id": "ORG-261",
     "slug": "reset",
     "name": "Reset",
-    "website": "https://resetbike.at",
+    "website": "https://epilog.at",
     "makes": ["Handcycles"],
     "street": "Grillweg 7c",
     "city": "Graz",
     "country": "Austria",
     "latitude": 47.03886,
-    "longitude": 15.41044
+    "longitude": 15.41044,
+    "note": "Now called EPILOG."
   },
   {
     "id": "ORG-262",
@@ -195,7 +198,8 @@
     "country": "Canada",
     "latitude": 45.42088,
     "longitude": -75.69011,
-    "about_where": true
+    "about_where": true,
+    "note": "No website found."
   },
   {
     "id": "ORG-265",
@@ -209,7 +213,8 @@
     "country": "Canada",
     "latitude": 49.88635,
     "longitude": -97.02582,
-    "about_where": true
+    "about_where": true,
+    "note": "Its page for handcycles is gone. Ask if they are still made."
   },
   {
     "id": "ORG-266",
@@ -221,7 +226,8 @@
     "country": "Canada",
     "latitude": 43.77297,
     "longitude": -79.25765,
-    "about_where": true
+    "about_where": true,
+    "note": "No website found."
   },
   {
     "id": "ORG-267",
@@ -350,7 +356,8 @@
     "slug": "cycles-toussaint",
     "name": "Cycles Toussaint",
     "makes": ["Tandems and wheelchair-carrying bikes"],
-    "country": "France"
+    "country": "France",
+    "note": "Now sells a trishaw called Beau, in Canada. The Ami is gone."
   },
   {
     "id": "ORG-279",
@@ -393,7 +400,8 @@
     "slug": "gm-system",
     "name": "GM System",
     "makes": ["Sit-skis"],
-    "country": "France"
+    "country": "France",
+    "note": "The company at gmsystem.it now sells software. Could not confirm the skis are still made."
   },
   {
     "id": "ORG-284",
@@ -406,7 +414,7 @@
     "id": "ORG-285",
     "slug": "joelette-and-co",
     "name": "Joëlette and Co",
-    "website": "https://www.joelette.com/",
+    "website": "https://www.joeletteandco.com/en/",
     "makes": ["Beach wheelchairs", "Hiking chairs"],
     "street": "3 Rue de la Galerie",
     "city": "Roche-la-Molière",
@@ -604,7 +612,8 @@
     "slug": "oracing",
     "name": "Oracing",
     "makes": ["Handcycles"],
-    "country": "Germany"
+    "country": "Germany",
+    "note": "Now part of RGK (Sunrise Medical)."
   },
   {
     "id": "ORG-304",
@@ -623,7 +632,8 @@
     "slug": "paratrek",
     "name": "Paratrek",
     "makes": ["Hiking chairs"],
-    "country": "Israel"
+    "country": "Israel",
+    "note": "Website did not open."
   },
   {
     "id": "ORG-306",
@@ -655,7 +665,7 @@
     "id": "ORG-308",
     "slug": "offcarr",
     "name": "Offcarr",
-    "website": "https://www.offcarr.com/",
+    "website": "https://www.offcarr.com/en",
     "makes": ["Sport wheelchairs"],
     "street": "Via dell'Artigianato II 29",
     "city": "Villa del Conte",
@@ -686,7 +696,8 @@
     "city": "Kista",
     "country": "Sweden",
     "latitude": 59.40102,
-    "longitude": 17.94695
+    "longitude": 17.94695,
+    "note": "Sold under the Etac name."
   },
   {
     "id": "ORG-311",
@@ -763,7 +774,7 @@
     "id": "ORG-318",
     "slug": "huka",
     "name": "Huka",
-    "website": "https://www.huka.nl",
+    "website": "https://www.hukabikes.com",
     "makes": ["Adaptive trikes and bikes", "Tandems and wheelchair-carrying bikes"],
     "street": "Münsterstraat 13",
     "city": "Oldenzaal",
@@ -775,9 +786,9 @@
     "id": "ORG-319",
     "slug": "prodaptive-b-v",
     "name": "Prodaptive B.V.",
-    "website": "https://www.prodaptive.com/",
     "makes": ["Sit-skis"],
-    "country": "Netherlands"
+    "country": "Netherlands",
+    "note": "Website is blank. Could not confirm it is still in business."
   },
   {
     "id": "ORG-320",
@@ -1126,7 +1137,6 @@
     "id": "ORG-354",
     "slug": "vulcan-sports",
     "name": "Vulcan Sports (ex RMA Sport, Roma Medical)",
-    "website": "https://vulcansports.co.uk/",
     "makes": ["Sport wheelchairs"],
     "street": "Hope Silk Mill, Macclesfield Road",
     "city": "Leek",
@@ -1250,9 +1260,9 @@
     "id": "ORG-364",
     "slug": "carbonbike-usa",
     "name": "Carbonbike USA",
-    "website": "https://carbonbike-usa-1576766.mybigcommerce.com/",
     "makes": ["Handcycles", "Racing wheelchairs"],
-    "country": "USA"
+    "country": "USA",
+    "note": "Website did not open. Sold by Top End and Amplife."
   },
   {
     "id": "ORG-365",
@@ -1311,7 +1321,8 @@
     "country": "USA",
     "latitude": 40.61789,
     "longitude": -75.37865,
-    "about_where": true
+    "about_where": true,
+    "website": "https://dynaccessltd.com/"
   },
   {
     "id": "ORG-370",
@@ -1415,7 +1426,8 @@
     "region": "CA",
     "country": "USA",
     "latitude": 32.81106,
-    "longitude": -116.86342
+    "longitude": -116.86342,
+    "note": "Now makes titanium wheelchairs only, no skis."
   },
   {
     "id": "ORG-379",
@@ -1473,14 +1485,14 @@
     "id": "ORG-383",
     "slug": "lasher",
     "name": "Lasher",
-    "website": "https://lashersport.com",
     "makes": ["Handcycles", "Cross-country sit-skis"],
     "city": "Las Vegas",
     "region": "NV",
     "country": "USA",
     "latitude": 36.16743,
     "longitude": -115.14841,
-    "about_where": true
+    "about_where": true,
+    "note": "Website did not open. Its off-road handcycles are now built by RDA Fab."
   },
   {
     "id": "ORG-384",
@@ -1539,7 +1551,8 @@
     "slug": "mountain-man",
     "name": "Mountain Man",
     "makes": ["Sit-skis"],
-    "country": "USA"
+    "country": "USA",
+    "note": "No working website. Could not confirm it is still in business."
   },
   {
     "id": "ORG-390",
@@ -1631,14 +1644,14 @@
     "id": "ORG-398",
     "slug": "rocket-mobility",
     "name": "Rocket Mobility",
-    "website": "https://www.rocketmobility.com/",
     "makes": ["Track chairs"],
     "street": "1520 25th St",
     "city": "Columbus",
     "region": "NE",
     "country": "USA",
     "latitude": 41.44013,
-    "longitude": -97.34527
+    "longitude": -97.34527,
+    "note": "Website is only a placeholder."
   },
   {
     "id": "ORG-399",
@@ -1657,14 +1670,14 @@
     "id": "ORG-400",
     "slug": "sno-go",
     "name": "Sno-Go",
-    "website": "https://sno-go.com/",
     "makes": ["Sit-skis"],
     "city": "Sandy",
     "region": "UT",
     "country": "USA",
     "latitude": 40.57105,
     "longitude": -111.89538,
-    "about_where": true
+    "about_where": true,
+    "note": "Website is a parked page. Could not confirm it is still in business."
   },
   {
     "id": "ORG-401",
@@ -1703,7 +1716,8 @@
     "region": "CA",
     "country": "USA",
     "latitude": 33.10435,
-    "longitude": -117.22176
+    "longitude": -117.22176,
+    "note": "No longer makes its power add-on (ZX-1)."
   },
   {
     "id": "ORG-404",

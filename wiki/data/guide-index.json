@@ -1,5 +1,852 @@
 {
-  "pictures": {},
+  "pictures": {
+    "cycling": {
+      "": {
+        "src": "/guide/cf33ca43434c8b1f.webp",
+        "from": "DoD News on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/dodnewsfeatures/26638125215/",
+        "alt": "A handcyclist rides in a group of road cyclists.",
+        "fills": true
+      },
+      "delta-recreational": {
+        "src": "/guide/d3437cd32fbde41a.webp",
+        "from": "Pacific Cycles",
+        "page": "https://www.pacific-cycles.com/en/handy-foldable",
+        "alt": "A man rides an upright handcycle past a field of flowers.",
+        "fills": true
+      },
+      "delta-gravel": {
+        "src": "/guide/0aa7156ad0a24a96.webp",
+        "from": "Freedom Ryder",
+        "page": "https://freedomryder.com/products/e1-handcycle",
+        "alt": "A man rides a recumbent handcycle, sitting back with his legs out in front.",
+        "fills": true
+      },
+      "delta-road": {
+        "src": "/guide/0f6168513c2ff436.webp",
+        "from": "Elvert Barnes on Flickr, CC BY-SA 2.0",
+        "page": "https://www.flickr.com/photos/perspective/15680373621/",
+        "alt": "A racer lies almost flat in a low handcycle on the road.",
+        "fills": true
+      },
+      "delta-off-road": {
+        "src": "/guide/c6e93343937b35fa.webp",
+        "from": "Wheelchairs in Motion",
+        "page": "https://wheelchairsinmotion.com/products/rda-fab-rda-fse-electric-full-suspension-handcycle",
+        "alt": "Two riders with off-road handcycles.",
+        "fills": true
+      },
+      "tadpole": {
+        "src": "/guide/3e74bf6c439e6a7c.webp",
+        "from": "Flow Mountain Bike",
+        "page": "https://flowmountainbike.com/features/what-is-adaptive-mountain-biking-grant-allen-gives-us-an-insight-into-amtb/",
+        "alt": "A rider on a mountain handcycle with two wheels in front.",
+        "fills": true
+      },
+      "prone": {
+        "src": "/guide/1dbe05cacc8216cd.webp",
+        "from": "XTERRA",
+        "page": "https://www.xterraplanet.com/story/mtb-the-re-active-adaptations-of-jake-oconnor",
+        "alt": "A rider kneels on an off-road handcycle on a dirt trail.",
+        "fills": true
+      },
+      "attachable": {
+        "src": "/guide/f7bdec2a22b34110.webp",
+        "from": "Stricker",
+        "page": "https://www.stricker-handbikes.de/en/products/city-7",
+        "alt": "A man rides his wheelchair with a handcycle attached to the front.",
+        "fills": true
+      },
+      "a-atv": {
+        "src": "/guide/9677aef0867e651c.webp",
+        "from": "EPILOG (RESET)",
+        "page": "https://resetbike.at/ranger/",
+        "alt": "A rider jumps an electric downhill trike on a grassy trail.",
+        "fills": true
+      },
+      "recumbent-trike": {
+        "src": "/guide/04ad6ec5ba9acdc6.webp",
+        "from": "U.S. Department of Defense Current Photos on Flickr, US government work",
+        "page": "https://www.flickr.com/photos/39955793@N07/7136042579/",
+        "alt": "A racer on a recumbent trike, pedaling with his feet.",
+        "fills": true
+      }
+    },
+    "snow": {
+      "": {
+        "src": "/guide/2a93fb74447a97dc.webp",
+        "from": "U.S. Forest Service- Pacific Northwest Region on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/forestservicenw/26364113391/",
+        "alt": "A mono-skier leads a group of standing skiers down a slope.",
+        "fills": true
+      },
+      "bi-ski": {
+        "src": "/guide/cc8fa8c5e0a2b90f.webp",
+        "from": "Ski Utah",
+        "page": "https://www.skiutah.com/blog/authors/don/skiingadaptations",
+        "alt": "An instructor holds the handle of a bi-ski while the skier leans into a turn.",
+        "fills": true
+      },
+      "dual-ski": {
+        "src": "/guide/74d4ec98e8dd627d.webp",
+        "from": "Tessier",
+        "page": "https://www.tessier.sport/neige/tempo-dualski/",
+        "alt": "A skier turns a dual ski with an outrigger in each hand.",
+        "fills": true
+      },
+      "mono-ski": {
+        "src": "/guide/2e956b5c12c02ad4.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/wintertime-fun-sport-options/",
+        "alt": "A mono-skier turns in deep powder snow.",
+        "fills": true
+      },
+      "tetraski": {
+        "src": "/guide/668643ce93b707a0.webp",
+        "from": "Tetradapt",
+        "page": "https://www.tetradapt.us/",
+        "alt": "A skier in a TetraSki, with an instructor on a tether behind.",
+        "fills": true
+      },
+      "outriggers": {
+        "src": "/guide/dfb05ef41e34d04b.webp",
+        "from": "Wintergreen Adaptive Sports",
+        "page": "https://www.wintergreenadaptivesports.org/four-track-skiing",
+        "alt": "Two skiers standing with outriggers instead of poles.",
+        "fills": true
+      },
+      "snow-slider": {
+        "src": "/guide/bec8ddbe5eaa9a22.webp",
+        "from": "Maine Adaptive",
+        "page": "https://maineadaptive.org/alpine-skiing/",
+        "alt": "A skier in a slider with instructors beside.",
+        "fills": true
+      },
+      "ski-bike": {
+        "src": "/guide/012d7ae17c0ce6af.webp",
+        "from": "Richard King on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/zombie/3206285813/",
+        "alt": "A person stands on a snow bike on a ski slope.",
+        "fills": true
+      },
+      "cross-country-sit-ski": {
+        "src": "/guide/757f70008b5a7cda.webp",
+        "from": "Tessier",
+        "page": "https://www.tessier.sport/neige/eskaip/",
+        "alt": "A man pushes a cross-country sit-ski with two poles.",
+        "fills": true
+      },
+      "snowmobile": {
+        "src": "/guide/21233c4a00a3ce15.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/wintertime-fun-sport-options/",
+        "alt": "Snowmobiles cross a snowy valley below a mountain.",
+        "fills": true
+      }
+    },
+    "trails": {
+      "": {
+        "src": "/guide/1643ec95d1391a3d.webp",
+        "from": "GlacierNPS on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/glaciernps/52180827240/",
+        "alt": "Hikers and riders on off-road handcycles on a narrow trail in Glacier National Park.",
+        "fills": true
+      },
+      "lever-chair": {
+        "src": "/guide/9bbbdda88e327df9.webp",
+        "from": "Washington Trails Association",
+        "page": "https://www.wta.org/news/magazine/features/wheeling-in-the-wild",
+        "alt": "A woman in a lever-drive chair on a forest trail.",
+        "fills": true
+      },
+      "front-wheel": {
+        "src": "/guide/bb12a3f9e2e22b17.webp",
+        "from": "Muscular Dystrophy Association",
+        "page": "https://www.mda.org/quest/article/road-trekking-wheelchair-users",
+        "alt": "A man in his wheelchair with a front wheel that lifts the small casters off the ground.",
+        "fills": true
+      },
+      "powered-tracks": {
+        "src": "/guide/9acc9071b200abc0.webp",
+        "from": "Freedom Trax",
+        "page": "https://freedomtrax.com/product/ft-1-pro/",
+        "alt": "A wheelchair on a pair of powered tracks on the beach.",
+        "fills": true
+      },
+      "one-wheel": {
+        "src": "/guide/51ce9c82aa959c28.webp",
+        "from": "Florida Trail Association",
+        "page": "https://floridatrail.org/ftaccess/",
+        "alt": "Two hikers carry a person along a boardwalk in a one-wheel chair.",
+        "fills": true
+      },
+      "hiking-cart": {
+        "src": "/guide/f96f4c23138acaad.webp",
+        "from": "Texas Parks and Wildlife",
+        "page": "https://tpwd.texas.gov/state-parks/parks/things-to-do/adaptive-devices/tandem-hiking-carts",
+        "alt": "A hiker pulls a child in a one-wheeled hiking cart.",
+        "fills": true
+      },
+      "track-chair": {
+        "src": "/guide/fa1804326c095845.webp",
+        "from": "Stateline",
+        "page": "https://stateline.org/2023/11/08/more-states-strive-to-make-parks-trails-accessible-to-people-with-disabilities/",
+        "alt": "A woman drives a track chair through the snow.",
+        "fills": true
+      },
+      "power-4x4": {
+        "src": "/guide/dd440aaca0ada7c5.webp",
+        "from": "Active Mobility",
+        "page": "https://activemob.co.uk/products/quantum-outback-electric-wheelchair-from-9500",
+        "alt": "A man with two dogs in an off-road power wheelchair on a muddy forest road.",
+        "fills": true
+      },
+      "off-road-vehicle": {
+        "src": "/guide/3f990f126f00a77c.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/the-coyote-adaptive-off-road-vehicle/",
+        "alt": "A man fishes from an electric off-road vehicle standing in a stream.",
+        "fills": true
+      },
+      "trail-walker": {
+        "src": "/guide/b2ffd1f2526c7f5c.webp",
+        "from": "Trionic",
+        "page": "https://www.trionic.us/en/veloped-trek-c-10/veloped-trek-14er-m-greenblackorange-p-204",
+        "alt": "A hiker with a three-wheeled trail walker.",
+        "fills": true
+      }
+    },
+    "beach": {
+      "": {
+        "src": "/guide/1f8f73a40dce62ac.webp",
+        "from": "Terry Ross on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/qnr/2427598156/",
+        "alt": "A man pushes a beach wheelchair along the water.",
+        "fills": true
+      },
+      "mat": {
+        "src": "/guide/879103882e8146df.webp",
+        "from": "Shirley Ryan AbilityLab",
+        "page": "https://www.sralab.org/articles/blog/fun-sand-wheelchair-beach-days-made-easier-safer",
+        "alt": "A man pushes a wheelchair down a mat into the sea.",
+        "fills": true
+      },
+      "push": {
+        "src": "/guide/571bc993753595f8.webp",
+        "from": "Wheeleez",
+        "page": "https://wheeleez.com/product/wheeleez-sandcruiser-dune-buster-all-terrain-beach-wheelchair/",
+        "alt": "A man pushes a friend in a beach wheelchair with balloon tires.",
+        "fills": true
+      },
+      "self-push": {
+        "src": "/guide/7f6b2bf5b16de2dd.webp",
+        "from": "Rolling in Paradise",
+        "page": "https://www.rollinginparadise.com/product-page/hippocampe-all-terrain-beach-wheelchair",
+        "alt": "A child in a low beach and trail wheelchair with large rear wheels.",
+        "fills": true
+      },
+      "floating": {
+        "src": "/guide/ac8166ee4ac6e331.webp",
+        "from": "AccessRec",
+        "page": "https://www.accessrec.com/",
+        "alt": "Helpers roll a man over the sand in a floating beach wheelchair.",
+        "fills": true
+      },
+      "power": {
+        "src": "/guide/cc1af2c0d97bf5ff.webp",
+        "from": "Beach Wheels Australia",
+        "page": "https://beachwheelsaustralia.com/wheeleez-electric-sandcruiser-esc/",
+        "alt": "A man drives a powered beach wheelchair beside the water.",
+        "fills": true
+      }
+    },
+    "paddling": {
+      "": {
+        "src": "/guide/d3af98e8570c85f5.webp",
+        "from": "City of Greenville, North Carolina on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/cityofgreenvillenc/54859438899/",
+        "alt": "A kayaker with an adapted seat leaves an accessible launch.",
+        "fills": true
+      },
+      "tandem-kayak": {
+        "src": "/guide/af98a1ea6c2f1be0.webp",
+        "from": "City of Greenville, North Carolina on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/cityofgreenvillenc/54859187896/",
+        "alt": "Two people in a red tandem kayak with another kayak beside them.",
+        "fills": true
+      },
+      "sit-inside": {
+        "src": "/guide/aecdf3ab1918b17e.webp",
+        "from": "City of Greenville, North Carolina on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/cityofgreenvillenc/54859443728/",
+        "alt": "A helper steadies a kayak while the paddler gets ready on an accessible launch.",
+        "fills": true
+      },
+      "canoe": {
+        "src": "/guide/09c9216d70142fa4.webp",
+        "from": "Dillenschneider Designs",
+        "page": "https://dillenschneiderdesigns.com/",
+        "alt": "A canoeist paddles with a one-arm paddle.",
+        "fills": true
+      },
+      "raft": {
+        "src": "/guide/072c625faeba561d.webp",
+        "from": "Raft Masters",
+        "page": "https://raftmasters.com/accessibility-accommodations/",
+        "alt": "A family in a raft with a guide at the oars.",
+        "fills": true
+      },
+      "rowing-shell": {
+        "src": "/guide/97ca931ee77f2119.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/the-joys-of-adaptive-rowing/",
+        "alt": "Two rowers in a double with fixed seats and floats on the sides.",
+        "fills": true
+      },
+      "paddleboard": {
+        "src": "/guide/249728b625d37707.webp",
+        "from": "Cornell Outdoor Education",
+        "page": "https://scl.cornell.edu/coe/accessibility-coe/adaptive-paddling",
+        "alt": "A woman sits on a paddleboard and uses a kayak paddle.",
+        "fills": true
+      },
+      "sit-on-top": {
+        "src": "/guide/589af90bc07077ce.webp",
+        "from": "Fundación También",
+        "page": "https://tambien.org/deportes/parasurfing/",
+        "alt": "Two people cheer with their paddles up on a sit-on-top kayak.",
+        "fills": true
+      }
+    },
+    "surf": {
+      "": {
+        "src": "/guide/ba7b9a0305598bbb.webp",
+        "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/veteransaffairs/54753423855/",
+        "alt": "A surfer lies on a board, with a helper behind.",
+        "fills": true
+      },
+      "prone-board": {
+        "src": "/guide/920848fc74358905.webp",
+        "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/veteransaffairs/54753300028/",
+        "alt": "A veteran rides a wave lying on a surfboard, with a helper close behind.",
+        "fills": true
+      },
+      "tandem-board": {
+        "src": "/guide/a55cc2b465db5b68.webp",
+        "from": "Waveski Surfing United",
+        "page": "https://waveskisurfingunited.org/",
+        "alt": "Two people on one board, with helpers around them in the water.",
+        "fills": true
+      },
+      "wakesurf": {
+        "src": "/guide/18b0fe619a225460.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+        "alt": "A man lies on a surfboard behind a boat, holding the rope.",
+        "fills": true
+      },
+      "waveski": {
+        "src": "/guide/6f6df3e3d023e047.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+        "alt": "A woman paddles a waveski down a wave.",
+        "fills": true
+      },
+      "sit-water-ski": {
+        "src": "/guide/1627d10d8eb3fb39.webp",
+        "from": "Melissa MB Wilkins on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/melissambwilkins/27803572556/",
+        "alt": "A sit-skier between two water skiers.",
+        "fills": true
+      },
+      "sit-wakeboard": {
+        "src": "/guide/c43e6ed9f90c773f.webp",
+        "from": "Tessier",
+        "page": "https://www.tessier-adaptive-sports.com/en/product/swaik/",
+        "alt": "A sit wakeboarder in the air above a ramp at a cable park.",
+        "fills": true
+      },
+      "sit-kite": {
+        "src": "/guide/f44bc9b78d8a7916.webp",
+        "from": "World Sailing",
+        "page": "https://sailing.org/2024/06/18/flying-on-wings-a-promising-new-para-sport-on-the-horizon",
+        "alt": "A seated kitesurfer rides across a lake on a foil board.",
+        "fills": true
+      }
+    },
+    "swimming": {
+      "": {
+        "src": "/guide/d57f65dbe45a0342.webp",
+        "from": "Rega Photography on Flickr, CC BY-SA 2.0",
+        "page": "https://www.flickr.com/photos/frametaker/9400689280/",
+        "alt": "A swimmer in a pool lane.",
+        "fills": true
+      },
+      "pool-lift": {
+        "src": "/guide/d6ec9dc490a75067.webp",
+        "from": "Philadelphia Parks & Recreation on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/77365596@N05/52230782732/",
+        "alt": "A pool lift raised at the edge of a public pool.",
+        "fills": true
+      },
+      "pool-wheelchair": {
+        "src": "/guide/7d4c662fd0fd6b8d.webp",
+        "from": "Rolling in Paradise",
+        "page": "https://www.rollinginparadise.com/product-page/hippocampe-pool-wheelchair",
+        "alt": "A woman sits in a pool wheelchair in shallow water.",
+        "fills": true
+      },
+      "water-steps": {
+        "src": "/guide/82d1d6c73c962088.webp",
+        "from": "Creating Ability",
+        "page": "https://www.creatingability.com/sidestep/",
+        "alt": "Low steps on a dock lead down to the water.",
+        "fills": true
+      },
+      "floating-chair": {
+        "src": "/guide/f604a5d5f9772dca.webp",
+        "from": "Joëlette and Co",
+        "page": "https://www.joeletteandco.com/en/project/sofao-an/",
+        "alt": "A woman floats in a chair with armrest floats, with two helpers.",
+        "fills": true
+      },
+      "float-aids": {
+        "src": "/guide/fdc3240e6d1bc956.webp",
+        "from": "Mass General Brigham",
+        "page": "https://www.massgeneralbrigham.org/en/health-wellness/benefits-adaptive-swimming",
+        "alt": "A helper supports a swimmer who floats on a foam noodle.",
+        "fills": true
+      },
+      "free-swimming": {
+        "src": "/guide/c726604859c1c2ac.webp",
+        "from": "U.S. Department of Defense Current Photos on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/39955793@N07/27061725343/",
+        "alt": "A swimmer does the backstroke.",
+        "fills": true
+      },
+      "scuba": {
+        "src": "/guide/ada74c2c3cff38a1.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-scuba/",
+        "alt": "Two scuba divers side by side under water.",
+        "fills": true
+      }
+    },
+    "ice": {
+      "": {
+        "src": "/guide/04b0a3ea28f5d587.webp",
+        "from": "US Air Force on Flickr, US government work",
+        "page": "https://www.flickr.com/photos/usairforce/15243788807/",
+        "alt": "Sled hockey players in front of the goal.",
+        "fills": true
+      },
+      "hockey-sled": {
+        "src": "/guide/1c9b516045b12d10.webp",
+        "from": "USA Hockey",
+        "page": "https://www.usahockey.com/sledhockey",
+        "alt": "Players push their sleds with two short sticks during a game.",
+        "fills": true
+      },
+      "performance-sled": {
+        "src": "/guide/117471cedd7d8d47.webp",
+        "from": "Connor Mah on Flickr, CC BY-SA 2.0",
+        "page": "https://www.flickr.com/photos/40263796@N05/16523626332/",
+        "alt": "Two players in custom sleds at the face-off spot.",
+        "fills": true
+      },
+      "wheelchair-on-ice": {
+        "src": "/guide/d5a768095403c4cb.webp",
+        "from": "Riedell Skates",
+        "page": "https://ice-blog.riedellskates.com/introduction-to-adaptive-ice-skating/",
+        "alt": "A skater pushes a person in a wheelchair across the ice.",
+        "fills": true
+      },
+      "push-sled": {
+        "src": "/guide/c4c280763a608291.webp",
+        "from": "Metroparks Toledo",
+        "page": "https://metroparkstoledo.com/recreation-equipment-catalog/recreation-equipment-catalog/adaptive-sleds-for-ice-skating-roller-skating/",
+        "alt": "A skating sled with a seat and a push handle.",
+        "fills": true
+      },
+      "wheelchair-curling": {
+        "src": "/guide/64d881c507e485cc.webp",
+        "from": "adrian8_8 on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/26349479@N07/3299918347/",
+        "alt": "A wheelchair curler slides a stone with a stick.",
+        "fills": true
+      }
+    },
+    "court": {
+      "": {
+        "src": "/guide/01d6a757dbdce1e1.webp",
+        "from": "Glasgow Rocks Wheelchair Basketball on Flickr, CC BY-SA 2.0",
+        "page": "https://www.flickr.com/photos/glasgowrockswheelchairbasketball/49539131321/",
+        "alt": "A wheelchair basketball player shoots between two defenders.",
+        "fills": true
+      },
+      "multi-sport": {
+        "src": "/guide/6f14feef204137ab.webp",
+        "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/veteransaffairs/53025024061/",
+        "alt": "A wheelchair softball player hits the ball.",
+        "fills": true
+      },
+      "basketball": {
+        "src": "/guide/95be402d7bb4c21d.webp",
+        "from": "US Air Force on Flickr, US government work",
+        "page": "https://www.flickr.com/photos/usairforce/15243749518/",
+        "alt": "A basketball player passes the ball between two defenders.",
+        "fills": true
+      },
+      "tennis": {
+        "src": "/guide/9ca75a453d60bafc.webp",
+        "from": "Edwin Martinez on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/rhythmstrip/9706630268/",
+        "alt": "A wheelchair tennis player hits a low ball.",
+        "fills": true
+      },
+      "rugby-offense": {
+        "src": "/guide/d7c6217759f0fa2a.webp",
+        "from": "big-ashb on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/big-ashb/21632875404/",
+        "alt": "A rugby player with the ball in a rounded offensive chair, with a defender beside him.",
+        "fills": true
+      },
+      "rugby-defense": {
+        "src": "/guide/81e32e44e8313a95.webp",
+        "from": "big-ashb on Flickr, CC BY 2.0",
+        "page": "https://www.flickr.com/photos/big-ashb/22069159139/",
+        "alt": "Two rugby players, their long front bumpers hooked together.",
+        "fills": true
+      },
+      "power-soccer": {
+        "src": "/guide/af10da8be788a101.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/the-rise-of-power-soccer/",
+        "alt": "Two power soccer players go for the ball with their front guards.",
+        "fills": true
+      },
+      "boccia-ramp": {
+        "src": "/guide/f769858e7e63d5f5.webp",
+        "from": "International Paralympic Committee",
+        "page": "https://www.paralympic.org/paris-2024/feature/paris-2024-introduction-boccia",
+        "alt": "A boccia player pushes the ball down a ramp with a stick held in his mouth.",
+        "fills": true
+      },
+      "game-basketball": {
+        "src": "/guide/846e4cdd2c9bb353.webp",
+        "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/veteransaffairs/52213142869/",
+        "alt": "Two basketball players in chairs with angled wheels.",
+        "fills": true
+      },
+      "game-tennis": {
+        "src": "/guide/124b258638661063.webp",
+        "from": "angelcitysports.org",
+        "page": "https://angelcitysports.org/event/wheelchair-tennis-clinic-9/",
+        "alt": "A tennis player reaches for the ball.",
+        "fills": true
+      },
+      "game-power-soccer": {
+        "src": "/guide/fc9065fc506251b8.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/the-rise-of-power-soccer/",
+        "alt": "Two power soccer players on either side of the ball.",
+        "fills": true
+      },
+      "game-pickleball": {
+        "src": "/guide/5d16732800c83ef8.webp",
+        "from": "alloutadventures.org",
+        "page": "https://www.alloutadventures.org/programs/pickleball",
+        "alt": "Players on a pickleball court, one in a wheelchair.",
+        "fills": true
+      },
+      "game-rugby": {
+        "src": "/guide/f1cf38dbd1dfc2eb.webp",
+        "from": "sportsassociation.gaylord.org",
+        "page": "https://sportsassociation.gaylord.org/wheelchair-rugby-team",
+        "alt": "Wheelchair rugby players in a gym.",
+        "fills": true
+      },
+      "game-boccia": {
+        "src": "/guide/da9f3720618ed57d.webp",
+        "from": "handisporthautegaronne.org",
+        "page": "https://handisporthautegaronne.org/index.php/championnat-departemental-de-boccia/",
+        "alt": "Boccia players and balls on a court.",
+        "fills": true
+      },
+      "game-volleyball": {
+        "src": "/guide/110fda76c2b26a73.webp",
+        "from": "stichtingbea.nl",
+        "page": "https://stichtingbea.nl/paralympisch-centrum-noord/",
+        "alt": "Sitting volleyball in a gym.",
+        "fills": true
+      },
+      "game-goalball": {
+        "src": "/guide/17a6a521a267a6fb.webp",
+        "from": "institutoathlon.org.br",
+        "page": "https://institutoathlon.org.br/",
+        "alt": "A goalball player rolls the ball.",
+        "fills": true
+      },
+      "game-table-tennis": {
+        "src": "/guide/8fd888d98f5e67dc.webp",
+        "from": "vfr-ludwigsburg.de",
+        "page": "https://www.vfr-ludwigsburg.de/galerien/detail/imagegallery/wuerttembergische-meisterschaft-im-tischtennis-in-aichwald",
+        "alt": "A table tennis player in a wheelchair.",
+        "fills": true
+      },
+      "game-softball": {
+        "src": "/guide/77aab85f6228cdc6.webp",
+        "from": "account.allinahealth.org",
+        "page": "https://account.allinahealth.org/services/184",
+        "alt": "A batter in a wheelchair.",
+        "fills": true
+      },
+      "game-lacrosse": {
+        "src": "/guide/f9d36dfee78330c2.webp",
+        "from": "sportable.org",
+        "page": "https://sportable.org/sports/wheelchair-lacrosse/",
+        "alt": "Wheelchair lacrosse players.",
+        "fills": true
+      },
+      "game-football": {
+        "src": "/guide/75623e9ef13e9bc9.webp",
+        "from": "riseadaptivesports.org",
+        "page": "https://www.riseadaptivesports.org/events/2026-usawfl-dallas.html",
+        "alt": "Wheelchair football players.",
+        "fills": true
+      },
+      "game-fencing": {
+        "src": "/guide/1efb3e7146437262.webp",
+        "from": "denverfencingfoundation.org",
+        "page": "https://denverfencingfoundation.org/parafencing-programs",
+        "alt": "Two seated fencers.",
+        "fills": true
+      },
+      "game-bowling": {
+        "src": "/guide/e402795a90eeb6b3.webp",
+        "from": "ozasa.org",
+        "page": "https://www.ozasa.org",
+        "alt": "A bowler in a wheelchair.",
+        "fills": true
+      }
+    },
+    "fishing": {
+      "": {
+        "src": "/guide/62ce9008252253ee.webp",
+        "from": "U.S. Fish and Wildlife Service Headquarters on Flickr, public domain",
+        "page": "https://www.flickr.com/photos/usfwshq/27841825523/",
+        "alt": "A man in a wheelchair fishes from a wooden pier.",
+        "fills": true
+      },
+      "rod-mount": {
+        "src": "/guide/428d9577cb921bda.webp",
+        "from": "Be Adaptive",
+        "page": "https://beadaptive.com/product/fishing-mount/",
+        "alt": "A man in a wheelchair fishes with a rod holder fixed to his chair.",
+        "fills": true
+      },
+      "accessible-pier": {
+        "src": "/guide/acbd4a8e69d48209.webp",
+        "from": "Missouri Department of Conservation",
+        "page": "https://mdc.mo.gov/magazines/conservationist/2017-05/ready-willing-empowered",
+        "alt": "A woman in a power wheelchair fishes from a dock with low rails.",
+        "fills": true
+      }
+    },
+    "sailing": {
+      "": {
+        "src": "/guide/259a0a3bfb14f475.webp",
+        "from": "International Hansa Class Association",
+        "page": "https://hansaclass.org/about/hansa-303/",
+        "alt": "Two sailors in a small keel boat with yellow and white sails.",
+        "fills": true
+      },
+      "small-keel-dinghy": {
+        "src": "/guide/7313274b46164b67.webp",
+        "from": "International Hansa Class Association",
+        "page": "https://hansaclass.org/about/hansa-303/",
+        "alt": "Two sailors in a small stable sailboat.",
+        "fills": true
+      },
+      "martin-16": {
+        "src": "/guide/62b147b7a27bd2a7.webp",
+        "from": "Adaptive Sailing Association of BC",
+        "page": "https://asabc.org/about/sip-n-puff/",
+        "alt": "A solo sailor in a Martin 16.",
+        "fills": true
+      },
+      "two-seat-keelboat": {
+        "src": "/guide/b4a6fbf540a11af2.webp",
+        "from": "RS Sailing",
+        "page": "https://www.rssailing.com/project/rs-venture-connect-scs/",
+        "alt": "Two sailors in a two-seat keelboat.",
+        "fills": true
+      },
+      "breath-joystick": {
+        "src": "/guide/10ae0f113cd61ba8.webp",
+        "from": "KUTV",
+        "page": "https://kutv.com/news/eye-on-utah/tetrasail-offer-thrills-independence-to-utahns-with-complex-disabilities-injuries-sports-uofu-health",
+        "alt": "A sailor in a TetraSail, a boat steered by joystick or breath.",
+        "fills": true
+      },
+      "roll-on-catamaran": {
+        "src": "/guide/95c9264db07e6ff6.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-sailing-impossible-dream/",
+        "alt": "A woman in a wheelchair on the deck of a large catamaran.",
+        "fills": true
+      },
+      "pontoon": {
+        "src": "/guide/e54e6404444e7632.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/accessible-power-boats/",
+        "alt": "A pontoon boat with a sun roof at a dock.",
+        "fills": true
+      },
+      "ramp-boat": {
+        "src": "/guide/26ebcd020069a47d.webp",
+        "from": "The Wheelyboat Trust",
+        "page": "https://www.wheelyboats.org/",
+        "alt": "A wheelchair user is pushed up the ramp of a boat.",
+        "fills": true
+      }
+    },
+    "golf": {
+      "": {
+        "src": "/guide/1888c57b813a24f6.webp",
+        "from": "Roger C Peace Rehabilitation Hospital (Prisma Health)",
+        "page": "https://prismahealth.org/locations/hospitals/roger-c-peace-rehabilitation-hospital/programs-and-support/ucan-events",
+        "alt": "A golfer held up by a standing golf cart.",
+        "fills": true
+      },
+      "standing": {
+        "src": "/guide/4c9eada21a6cbdd1.webp",
+        "from": "Shirley Ryan AbilityLab Adaptive Sports and Fitness Program",
+        "page": "https://www.sralab.org/adaptive-golf",
+        "alt": "A golfer swings from a standing golf cart.",
+        "fills": true
+      },
+      "single-rider": {
+        "src": "/guide/5b6ab53b02f4fccb.webp",
+        "from": "Denver Parks & Recreation",
+        "page": "https://www.cityofdenvergolf.com/adaptive_golf/",
+        "alt": "Golfers seated in single-rider carts.",
+        "fills": true
+      }
+    },
+    "running": {
+      "": {
+        "src": "/guide/60a225c7e512b84a.webp",
+        "from": "Adaptive Sports Iowa",
+        "page": "https://www.adaptivesportsiowa.org/2026/09/29/2026-sean-runyan-athlete-of-the-year-eli-johnson/",
+        "alt": "A racer in a racing wheelchair on a track.",
+        "fills": true
+      },
+      "racing-chair": {
+        "src": "/guide/0be8beb278c37d7f.webp",
+        "from": "blazesports.org",
+        "page": "https://blazesports.org/youth/",
+        "alt": "Racing wheelchairs on a track.",
+        "fills": true
+      },
+      "frame-runner": {
+        "src": "/guide/89243b8b3a14c2d1.webp",
+        "from": "parasportspokane.org",
+        "page": "https://www.parasportspokane.org/home/success-at-us-para-track-and-field-championships",
+        "alt": "A rider on a running frame.",
+        "fills": true
+      },
+      "running-foot": {
+        "src": "/guide/1a0596d40dff9844.webp",
+        "from": "Michigan Sports Unlimited",
+        "page": "https://michigansportsunlimited.com/about/",
+        "alt": "A runner with a running blade.",
+        "fills": true
+      }
+    },
+    "climbing": {
+      "": {
+        "src": "/guide/14104c4fdf97c4d2.webp",
+        "from": "Achieve Tahoe",
+        "page": "https://www.achievetahoe.org/participate/activities/climbing/",
+        "alt": "A climber on a rope at a rock face.",
+        "fills": true
+      },
+      "standard": {
+        "src": "/guide/d48dbc8a3fd2496b.webp",
+        "from": "ParaCliffHangers",
+        "page": "https://www.paracliffhangers.org/news",
+        "alt": "A climber in a harness on an indoor wall.",
+        "fills": true
+      }
+    },
+    "horses": {
+      "": {
+        "src": "/guide/eb65f289de83e8f7.webp",
+        "from": "National Sports Center for the Disabled (NSCD)",
+        "page": "https://nscd.org/national-sports-center-for-the-disabled-program-scholarships/",
+        "alt": "A rider on horseback with a helper on each side.",
+        "fills": true
+      },
+      "led": {
+        "src": "/guide/86f4b3366fe465a2.webp",
+        "from": "oxy.edu",
+        "page": "https://www.oxy.edu/magazine/issues/fall-2019/their-time-ride",
+        "alt": "Helpers walk beside riders on a trail.",
+        "fills": true
+      }
+    },
+    "fitness": {
+      "": {
+        "src": "/guide/94360aa9066ba35f.webp",
+        "from": "Triumph Foundation",
+        "page": "https://triumph-foundation.org/adaptive-recreation",
+        "alt": "A dance class with people in wheelchairs.",
+        "fills": true
+      },
+      "game-yoga": {
+        "src": "/guide/600997ec46b223a1.webp",
+        "from": "teampossabilities.org",
+        "page": "https://teampossabilities.org/fitness-on-demand/",
+        "alt": "Seated yoga, one person in a wheelchair.",
+        "fills": true
+      },
+      "game-dance": {
+        "src": "/guide/b1970c903d26dccb.webp",
+        "from": "chaelisports.co.za",
+        "page": "https://chaelisports.co.za/outreach-and-training-gallery/",
+        "alt": "Dancers, one in a wheelchair.",
+        "fills": true
+      }
+    },
+    "shooting": {
+      "": {
+        "src": "/guide/2ee7d72d8d30bec5.webp",
+        "from": "Northland Adaptive Recreation",
+        "page": "https://www.northlandadaptive.org/",
+        "alt": "Archers sit to shoot at an indoor range.",
+        "fills": true
+      },
+      "light-bow": {
+        "src": "/guide/49f67366b96b4262.webp",
+        "from": "navigatorsadaptivesports.com",
+        "page": "https://www.navigatorsadaptivesports.com/archery",
+        "alt": "An archer draws a bow from a wheelchair.",
+        "fills": true
+      },
+      "compound": {
+        "src": "/guide/f3ba50fce58dab7c.webp",
+        "from": "endeavorgames.org",
+        "page": "https://www.endeavorgames.org/edmond/sports",
+        "alt": "An archer aims a compound bow.",
+        "fills": true
+      }
+    }
+  },
   "types": {
     "beach": [
       {
@@ -26,6 +873,28 @@
         "slug": "beach-power",
         "id": "power",
         "name": "Powered beach wheelchair"
+      }
+    ],
+    "climbing": [
+      {
+        "slug": "climbing-standard",
+        "id": "standard",
+        "name": "Regular harness and rope"
+      },
+      {
+        "slug": "climbing-easy-seat",
+        "id": "easy-seat",
+        "name": "Padded seat harness"
+      },
+      {
+        "slug": "climbing-full-support",
+        "id": "full-support",
+        "name": "Full support harness"
+      },
+      {
+        "slug": "climbing-pull-up-bar",
+        "id": "pull-up-bar",
+        "name": "Pull-up bar on a rope"
       }
     ],
     "court": [
@@ -90,6 +959,92 @@
         "slug": "fishing-accessible-pier",
         "id": "accessible-pier",
         "name": "Accessible pier or boat"
+      }
+    ],
+    "fitness": [
+      {
+        "slug": "fitness-weights",
+        "id": "weights",
+        "name": "Wrist weights and bands"
+      },
+      {
+        "slug": "fitness-cable",
+        "id": "cable",
+        "name": "Portable cable machine"
+      },
+      {
+        "slug": "fitness-skierg",
+        "id": "skierg",
+        "name": "Ski machine"
+      },
+      {
+        "slug": "fitness-glide",
+        "id": "glide",
+        "name": "Seated push and pull machine"
+      },
+      {
+        "slug": "fitness-fes",
+        "id": "fes",
+        "name": "Electric stimulation bike"
+      },
+      {
+        "slug": "fitness-gym-chair",
+        "id": "gym-chair",
+        "name": "Fitness wheelchair"
+      }
+    ],
+    "golf": [
+      {
+        "slug": "golf-single-rider",
+        "id": "single-rider",
+        "name": "Single-rider cart"
+      },
+      {
+        "slug": "golf-standing",
+        "id": "standing",
+        "name": "Stand-up cart"
+      },
+      {
+        "slug": "golf-roll-on",
+        "id": "roll-on",
+        "name": "Cart you roll onto"
+      },
+      {
+        "slug": "golf-clubs",
+        "id": "clubs",
+        "name": "Fitted clubs and grips"
+      },
+      {
+        "slug": "golf-swingless",
+        "id": "swingless",
+        "name": "Swingless club"
+      }
+    ],
+    "horses": [
+      {
+        "slug": "horses-led",
+        "id": "led",
+        "name": "Led riding"
+      },
+      {
+        "slug": "horses-support-saddle",
+        "id": "support-saddle",
+        "name": "Saddle with back support"
+      },
+      {
+        "slug": "horses-ramp",
+        "id": "ramp",
+        "name": "Mounting ramp"
+      },
+      {
+        "slug": "horses-lift",
+        "id": "lift",
+        "name": "Mounting lift"
+      },
+      {
+        "slug": "horses-carriage",
+        "id": "carriage",
+        "name": "Wheelchair carriage"
       }
     ],
     "ice": [
@@ -161,6 +1116,33 @@
         "name": "Rowing boat with a fixed seat"
       }
     ],
+    "running": [
+      {
+        "slug": "running-own-chair",
+        "id": "own-chair",
+        "name": "Your own wheelchair"
+      },
+      {
+        "slug": "running-racing-chair",
+        "id": "racing-chair",
+        "name": "Racing wheelchair"
+      },
+      {
+        "slug": "running-frame-runner",
+        "id": "frame-runner",
+        "name": "Running frame"
+      },
+      {
+        "slug": "running-running-foot",
+        "id": "running-foot",
+        "name": "Running blade"
+      },
+      {
+        "slug": "running-throwing-frame",
+        "id": "throwing-frame",
+        "name": "Throwing frame"
+      }
+    ],
     "sailing": [
       {
         "slug": "sailing-small-keel-dinghy",
@@ -196,6 +1178,23 @@
         "slug": "sailing-ramp-boat",
         "id": "ramp-boat",
         "name": "Motorboat with a ramp"
+      }
+    ],
+    "shooting": [
+      {
+        "slug": "shooting-light-bow",
+        "id": "light-bow",
+        "name": "Light bow from a chair"
+      },
+      {
+        "slug": "shooting-compound",
+        "id": "compound",
+        "name": "Compound bow with a release"
+      },
+      {
+        "slug": "shooting-mouth-tab",
+        "id": "mouth-tab",
+        "name": "Mouth tab"
       }
     ],
     "snow": [
@@ -387,5 +1386,335 @@
       }
     ]
   },
-  "items": {}
+  "items": {
+    "accessrec-waterwheels": "AccessRec WaterWheels",
+    "debug-ez-roller": "DeBug EZ Roller",
+    "deschamps-mat-systems-mobi-chair-floating-beach-wheelchair": "Deschamps Mat Systems Mobi-Chair floating beach wheelchair",
+    "jo-lette-sofao": "Joëlette Sofao",
+    "ksm-beach-mobility-chair": "KSM Beach Mobility Chair",
+    "loh-medical-floating-beach-wheelchair": "Loh Medical Floating Beach Wheelchair",
+    "tiralo-2": "Tiralo 2",
+    "winncare-marina-floating-beach-wheelchair": "Winncare Marina Floating Beach Wheelchair",
+    "outdoor-extreme-mobility-beach-cruiser": "Outdoor Extreme Mobility Beach Cruiser",
+    "wheeleez-electric-sandcruiser": "Wheeleez Electric Sandcruiser (ESC)",
+    "accessrec-terrawheels": "AccessRec TerraWheels",
+    "aquatrek2-aq-1000-beach-trail-wheelchair": "Aquatrek2 AQ-1000 Beach/Trail Wheelchair",
+    "beachwheels-australia-bwa-all-terrain-beach-wheelchair": "Beachwheels Australia BWA All Terrain Beach Wheelchair",
+    "debug-elevating-leg-rest-beach-wheelchair": "DeBug Elevating Leg Rest Beach Wheelchair",
+    "debug-fixed-frame-all-terrain-beach-wheelchair": "DeBug Fixed Frame All-Terrain Beach Wheelchair",
+    "debug-reclining-tilt-in-space-all-terrain-beach-wheelchair": "DeBug Reclining / Tilt-in-Space All-Terrain Beach Wheelchair",
+    "wheeleez-sandcruiser": "Wheeleez Sandcruiser",
+    "wheeleez-sandcruiser-dune-buster": "Wheeleez Sandcruiser Dune Buster",
+    "wheeleez-sandpiper": "Wheeleez Sandpiper",
+    "vipamat-hippocampe-beach-all-terrain": "Vipamat Hippocampe Beach & All-Terrain",
+    "the-box-beach-bomber": "The Box Beach Bomber",
+    "wheeleez-wheelchair-beach-wheel-axle-conversion-kits": "Wheeleez Wheelchair beach-wheel / axle conversion kits",
+    "misty-mountain-threadworks-arc-spreader-bar": "Misty Mountain Threadworks ARC Spreader Bar",
+    "misty-mountain-threadworks-easy-seat-harness": "Misty Mountain Threadworks Easy Seat Harness",
+    "misty-mountain-threadworks-wellman-arc-harness": "Misty Mountain Threadworks Wellman ARC Harness",
+    "misty-mountain-threadworks-wellman-chest-harness": "Misty Mountain Threadworks Wellman Chest Harness",
+    "misty-mountain-threadworks-wellman-pull-up-bar": "Misty Mountain Threadworks Wellman Pull Up Bar",
+    "melrose-wheelchairs-orion": "Melrose Wheelchairs Orion",
+    "mogo-wheelchairs-trojan": "Mogo Wheelchairs Trojan",
+    "offcarr-alley-hoop": "Offcarr Alley Hoop (and Alley Hoop Kid)",
+    "offcarr-decathlon-bw500": "Offcarr Decathlon BW500",
+    "ottobock-invader-basketball-ultralight": "Ottobock Invader Basketball Ultralight",
+    "ottobock-invader-high-performance": "Ottobock Invader High Performance",
+    "ox-engineering-bwa": "OX Engineering BWA",
+    "ox-engineering-bwm-ii": "OX Engineering BWM II",
+    "ox-engineering-bwz": "OX Engineering BWZ",
+    "per4max-thunder-basketball": "PER4MAX Thunder Basketball",
+    "per4max-titanium-thunder-basketball": "PER4MAX Titanium Thunder Basketball",
+    "rgk-allcourt": "RGK AllCourt (formerly Quickie All Court)",
+    "rgk-allstar": "RGK Allstar",
+    "rgk-allstar-a2": "RGK Allstar A2",
+    "rgk-elite": "RGK Elite",
+    "rgk-elite-cx": "RGK Elite CX",
+    "rgk-elite-x": "RGK Elite X",
+    "top-end-goat-aluminum": "Top End GOAT Aluminum",
+    "top-end-sports-goat-basketball-court-chair": "Top End Sports GOAT Basketball Court Chair",
+    "top-end-sports-paul-schulte-7000-series-basketball": "Top End Sports Paul Schulte 7000 Series Basketball (PS7)",
+    "top-end-sports-pro-basketball": "Top End Sports Pro Basketball (ProBB)",
+    "top-end-sports-sport-bb": "Top End Sports Sport BB",
+    "wolturnus-basket": "Wolturnus Basket",
+    "ocpsa-boccia-ramp": "OCPSA Boccia ramp",
+    "box-wheelchairs-nemesis": "Box Wheelchairs Nemesis",
+    "mogo-wheelchairs-crackerjack": "Mogo Wheelchairs Crackerjack",
+    "ottobock-invader-pointer": "Ottobock Invader Pointer",
+    "ottobock-multisport": "Ottobock Multisport",
+    "ox-engineering-weego": "OX Engineering WeeGO",
+    "per4max-thunder-adjustable": "PER4MAX Thunder Adjustable",
+    "per4max-thunder-mini": "PER4MAX Thunder Mini",
+    "rgk-club-sport": "RGK Club Sport",
+    "top-end-athlite": "Top End Athlite",
+    "top-end-sports-pro-2-all-sport": "Top End Sports Pro-2 All Sport",
+    "vulcan-sports-made-to-measure-sports-range": "Vulcan Sports Made-to-measure sports range (rugby, basketball, WCMX, club)",
+    "power-soccer-shop-strike-force": "Power Soccer Shop Strike Force",
+    "melrose-wheelchairs-rhino": "Melrose Wheelchairs Rhino",
+    "mogo-wheelchairs-blindside": "Mogo Wheelchairs Blindside",
+    "ottobock-invader-rugby": "Ottobock Invader Rugby",
+    "rgk-predator": "RGK Predator",
+    "vesco-offensive-chair": "Vesco offensive chair",
+    "vesco-vmc-rugby-chair": "Vesco VMC Rugby Chair",
+    "wolturnus-rugby-offensive-defensive": "Wolturnus Rugby Offensive / Defensive",
+    "melrose-wheelchairs-gazelle": "Melrose Wheelchairs Gazelle",
+    "mogo-wheelchairs-quickshot": "Mogo Wheelchairs Quickshot",
+    "offcarr-ace": "Offcarr Ace",
+    "offcarr-decathlon-tw500": "Offcarr Decathlon TW500",
+    "offcarr-top-spin": "Offcarr Top Spin",
+    "ox-engineering-tra": "OX Engineering TRA",
+    "ox-engineering-trz": "OX Engineering TRZ",
+    "per4max-thunder-pickleball": "PER4MAX Thunder Pickleball",
+    "per4max-thunder-tennis": "PER4MAX Thunder Tennis",
+    "rgk-grandslam": "RGK GrandSlam",
+    "rgk-grandslam-cx": "RGK GrandSlam CX",
+    "rgk-grandslam-x": "RGK GrandSlam X",
+    "rgk-match-point": "RGK Match Point (formerly Quickie Matchpoint)",
+    "top-end-sports-pro-pickleball": "Top End Sports Pro Pickleball (ProPB)",
+    "top-end-sports-pro-tennis": "Top End Sports Pro Tennis",
+    "top-end-sports-sport-pb-pickleball": "Top End Sports Sport PB Pickleball",
+    "top-end-sports-sport-tn": "Top End Sports Sport TN (tennis)",
+    "top-end-sports-t-5-7000-series-tennis": "Top End Sports T-5 7000 Series Tennis",
+    "top-end-sports-ultimate-pickleball": "Top End Sports Ultimate Pickleball (UPB)",
+    "wolturnus-tennis": "Wolturnus Tennis",
+    "box-wheelchairs-wcmx-chair": "Box Wheelchairs WCMX Chair",
+    "matsunaga-manufactory-cfrp-para-badminton-wheelchair": "Matsunaga Manufactory CFRP Para-badminton wheelchair",
+    "melrose-wheelchairs-bowls": "Melrose Wheelchairs Bowls",
+    "melrose-wheelchairs-lynx": "Melrose Wheelchairs Lynx",
+    "melrose-wheelchairs-torpedo": "Melrose Wheelchairs Torpedo",
+    "melrose-wheelchairs-warrior": "Melrose Wheelchairs Warrior",
+    "melrose-wheelchairs-wolverine": "Melrose Wheelchairs Wolverine",
+    "ottobock-invader-badminton": "Ottobock Invader Badminton",
+    "ox-engineering-bdz": "OX Engineering BDZ",
+    "per4max-thunder-softball": "PER4MAX Thunder Softball",
+    "rgk-danza": "RGK Danza",
+    "rgk-elite-rl": "RGK Elite RL",
+    "top-end-sports-goat-xt": "Top End Sports GOAT XT",
+    "wolturnus-e-hockey": "Wolturnus E-Hockey",
+    "strong-arm-fishing-products-strong-arm-strong-arm-2-rod-holder": "Strong-Arm Fishing Products Strong Arm / Strong Arm 2 rod holder",
+    "daiwa-tanacom-300j": "Daiwa Tanacom 300J",
+    "elec-tra-mate-motor-for-a-reel": "Elec-Tra-Mate motor for a reel",
+    "access-to-recreation-strikefighter-rod-holder": "Access to Recreation StrikeFighter Rod Holder",
+    "be-adaptive-equipment-fm200-limited-mobility-fishing-mount": "Be Adaptive Equipment FM200 Limited Mobility Fishing Mount",
+    "big-sky-imagination-shop-wheelchair-fishing-pole-holder": "Big Sky Imagination Shop Wheelchair Fishing Pole Holder",
+    "inclusive-air-shock-fish-fighting-rod-holder": "Inclusive Air Shock fish-fighting rod holder",
+    "per4max-x-fit": "PER4MAX X-Fit",
+    "ottobock-paragolfer": "Ottobock ParaGolfer",
+    "solorider-single-rider-golf-cart": "SoloRider single-rider golf cart",
+    "stand-up-and-play-foundation-paramobile": "Stand Up and Play Foundation Paramobile",
+    "vertacat": "VertaCat",
+    "canwin-sledge-hockey-sledges": "Canwin sledge hockey sledges",
+    "unique-inventions-icey-1-double-amp-specialty-sledges": "Unique Inventions Icey 1 / Double Amp / Specialty sledges",
+    "unique-inventions-rev-2x": "Unique Inventions Rev 2x",
+    "unique-inventions-rev-force-1": "Unique Inventions Rev Force 1",
+    "unique-inventions-ballistic": "Unique Inventions Ballistic (custom)",
+    "unique-inventions-razor": "Unique Inventions Razor",
+    "unique-inventions-goalie-sled": "Unique Inventions Goalie Sled (Cross Leg / Standard)",
+    "access-revolution-trident": "Access Revolution Trident",
+    "empacher-para-rowing-single": "Empacher Para rowing single",
+    "creating-ability-outfitted-kayak": "Creating Ability Outfitted Kayak (Current Designs Solara 120 + seat + outriggers)",
+    "perception-joyride-10": "Perception Joyride 10",
+    "wilderness-systems-pungo-120": "Wilderness Systems Pungo 120",
+    "perception-cove-14-5": "Perception Cove 14.5",
+    "angle-oar-gamut-paddle-holder-system": "Angle Oar Gamut Paddle Holder System",
+    "angle-oar-versa-paddle-system": "Angle Oar Versa Paddle System",
+    "creating-ability-kayak-chariot": "Creating Ability Kayak Chariot",
+    "creating-ability-stabilizing-outriggers": "Creating Ability Stabilizing Outriggers",
+    "creating-ability-transfer-bench": "Creating Ability Transfer Bench",
+    "creating-ability-universal-paddling-seat": "Creating Ability Universal Paddling Seat (Basic Seat)",
+    "dillenschneider-designs-one-arm-freedom-canoe-paddle": "Dillenschneider Designs One-Arm Freedom Canoe Paddle",
+    "wave-armor-canoe-kayak-stabilizer-floats": "Wave Armor Canoe & Kayak Stabilizer Floats (outriggers)",
+    "bromakin-wheelchairs-aero-racer": "Bromakin Wheelchairs Aero Racer",
+    "carbon-gpx-t24": "CARBON GPX-T24 (Toyota x OX)",
+    "carbonbike-usa-r1": "CarbonBike-USA R1",
+    "carbonbike-usa-revox-33": "CarbonBike-USA Revox-33",
+    "honda-r-d-sun-motherson-yachiyo-idomi": "Honda R&D Sun / Motherson Yachiyo IDOMI",
+    "honda-r-d-sun-motherson-yachiyo-kakeru-flagship": "Honda R&D Sun / Motherson Yachiyo KAKERU Flagship",
+    "honda-r-d-sun-motherson-yachiyo-kakeru-standard": "Honda R&D Sun / Motherson Yachiyo KAKERU Standard",
+    "jo-lette-finisher": "Joëlette Finisher",
+    "orthotec-sports-ot-foxx-m3": "Orthotec Sports OT FOXX M3",
+    "ox-engineering-carbon-gpx": "OX Engineering CARBON GPX",
+    "ox-engineering-gp-s": "OX Engineering GP-S",
+    "ox-engineering-gpx-r24": "OX Engineering GPX-R24",
+    "ox-engineering-gpx-sr": "OX Engineering GPX-SR",
+    "rgk-sprint": "RGK Sprint",
+    "rgk-sprint-x": "RGK Sprint X",
+    "top-end-sports-eliminator-nrg": "Top End Sports Eliminator NRG",
+    "top-end-sports-eliminator-osr": "Top End Sports Eliminator OSR (U, Open V or I cage)",
+    "top-end-sports-nrg-full-carbon": "Top End Sports NRG Full Carbon",
+    "top-end-sports-sport-racer": "Top End Sports Sport Racer (SportRC)",
+    "vipamat-hippocampe-marathon-trail": "Vipamat Hippocampe Marathon & Trail",
+    "wolturnus-amasis": "Wolturnus Amasis",
+    "university-of-utah-tetrasail": "University of Utah TetraSail",
+    "kape-boatworks-martin-16": "KAPE Boatworks Martin 16",
+    "the-wheelyboat-trust-wheelyboat": "The Wheelyboat Trust Wheelyboat",
+    "impossible-dream": "Impossible Dream",
+    "hansa-2-3": "Hansa 2.3",
+    "hansa-303": "Hansa 303",
+    "rs-venture-connect-scs": "RS Venture Connect SCS",
+    "enabling-technologies-bi-unique-bi-ski": "Enabling Technologies Bi-Unique Bi Ski",
+    "enabling-technologies-dynamique-bi-ski": "Enabling Technologies Dynamique Bi Ski (7th gen)",
+    "enabling-technologies-kids-bi-unique-bi-ski": "Enabling Technologies Kids Bi-Unique Bi Ski",
+    "ferriol-matrat-fms-piloted-bi-ski": "Ferriol Matrat FMS piloted bi-ski",
+    "gm-system-x-be-free": "GM System X BE FREE",
+    "hands-on-concepts-glide-bi-ski": "Hands On Concepts Glide bi-ski",
+    "enabling-technologies-kneeling-cross-country-ski": "Enabling Technologies Kneeling Cross Country Ski",
+    "exero-technologies-spike-snow": "Exero Technologies Spike Snow (Seated)",
+    "lasher-xc-ski": "Lasher XC-Ski",
+    "orthotec-cross-country-sledge": "Orthotec cross-country sledge",
+    "praschberger-langlaufschlitten": "Praschberger Langlaufschlitten (Cross-country sledge)",
+    "probst-carbon-cross-country-sledge": "Probst carbon cross-country sledge",
+    "spokes-n-motion-kiwi-cross-country-sit-ski": "Spokes 'n Motion Kiwi Cross Country sit-ski",
+    "spokes-n-motion-sprint-xc": "Spokes 'n Motion Sprint XC (Models 1-4, Kneeler, Roller)",
+    "tessier-eskaip": "Tessier Eskaip",
+    "freedom-factory-mogul-master-dual-ski": "Freedom Factory Mogul Master dual ski",
+    "mountain-man-ffs-dual-ski": "Mountain Man FFS Dual Ski (legacy)",
+    "tessier-tandemflex": "Tessier Tandem'Flex",
+    "tessier-tempo-dualski": "Tessier Tempo Dualski",
+    "tessier-tempo-duo": "Tessier Tempo Duo",
+    "tessier-snowkart": "Tessier Snow'Kart",
+    "dynaccess-hydra": "DynAccess Hydra (and Hydra Light)",
+    "dynaccess-tensor": "DynAccess Tensor",
+    "dynaccess-torque-1": "DynAccess Torque 1",
+    "dynaccess-torque-2": "DynAccess Torque 2",
+    "enabling-technologies-monique-mono-ski": "Enabling Technologies Monique Mono Ski",
+    "enabling-technologies-pique-c-mono-ski": "Enabling Technologies Pique-C Mono Ski",
+    "enabling-technologies-pique-r-mono-ski": "Enabling Technologies Pique-R Mono Ski",
+    "kbg-lynx-mono-ski": "KBG Lynx Mono Ski",
+    "praschberger-monoski": "Praschberger Monoski",
+    "praschberger-monoski-bullet": "Praschberger Monoski Bullet",
+    "praschberger-snowball": "Praschberger Snowball",
+    "tessier-scarver": "Tessier Scarver (Uniski / Dualski chassis)",
+    "tessier-tempo-access": "Tessier Tempo Access",
+    "tessier-tempo-uniski": "Tessier Tempo Uniski",
+    "unicent-impulse-impulse-boost-monoskibob": "unicent IMPULSE / IMPULSE BOOST monoskibob",
+    "enabling-technologies-superlite-mono-ski-outriggers": "Enabling Technologies Superlite Mono Ski Outriggers",
+    "enabling-technologies-superlite-stand-up-outriggers": "Enabling Technologies Superlite Stand Up Outriggers",
+    "superlite-outriggers": "Superlite outriggers (Tessier shop)",
+    "tessier-tracer-outriggers": "Tessier Tracer outriggers",
+    "prodaptive-twinrider": "Prodaptive Twinrider",
+    "sno-go-ripple": "Sno-Go Ripple",
+    "enabling-technologies-alpine-slide-unique-ii": "Enabling Technologies Alpine Slide Unique II (snow slider)",
+    "enabling-technologies-nordic-xc-slide-unique-ii": "Enabling Technologies Nordic / XC Slide Unique II",
+    "tetradapt-community-tetraski": "Tetradapt Community TetraSki",
+    "enabling-technologies-nexgen-fixed-outriggers": "Enabling Technologies NEXGen Fixed Outriggers",
+    "enabling-technologies-superlite-bi-ski-outriggers": "Enabling Technologies Superlite Bi Ski Outriggers",
+    "gm-system-gotoski": "GM System Gotoski",
+    "handi-technology-snowheel-gondola-ski-cart": "Handi-Technology Snowheel gondola ski cart",
+    "innovative-adaptive-technologies-sit-ski-trainer": "Innovative Adaptive Technologies Sit Ski Trainer",
+    "living-spinal-slick-skis-caster-skis": "Living Spinal Slick Skis caster skis",
+    "maiden-custom-sit-skis": "Maiden custom sit-skis (skis for mono/bi-skis)",
+    "nicon-tec-wheelblades-s": "NICON-TEC Wheelblades S",
+    "nicon-tec-wheelblades-xl": "NICON-TEC Wheelblades XL",
+    "vipamat-hippocampe-front-ski-kit": "Vipamat Hippocampe Front Ski Kit",
+    "vipamat-hippocampe-rear-ski-v2": "Vipamat Hippocampe Rear Ski V2 (pair)",
+    "wavejet-surfboard-propulsion": "WaveJet surfboard propulsion",
+    "infinity-surfboards-custom-prone-board": "Infinity Surfboards Custom prone board",
+    "f-one-sit-kite-surfboard": "F-ONE Sit-Kite Surfboard",
+    "liquidaccess-wakeboard-seat": "LiquidAccess Wakeboard Seat (cage)",
+    "tessier-seated-wakeboard-frame": "Tessier Seated wakeboard frame",
+    "tessier-swaik": "Tessier Swaik",
+    "tessier-swaik-air": "Tessier Swaik Air",
+    "liquidaccess-airski-xgr": "LiquidAccess AirSki XGR",
+    "liquidaccess-aos-ski": "LiquidAccess AOS Ski",
+    "liquidaccess-freshstart-ski": "LiquidAccess FreshStart Ski",
+    "liquidaccess-phoenix-ski": "LiquidAccess Phoenix Ski",
+    "liquidaccess-quad-back": "LiquidAccess Quad Back",
+    "liquidaccess-ski-seat": "LiquidAccess Ski-Seat (cage)",
+    "northeast-passage-skif-adaptive-water-ski": "Northeast Passage Skif adaptive water ski",
+    "wadewerx-clinic-ski": "WadeWerx Clinic Ski",
+    "infinity-waveski": "Infinity waveski",
+    "island-waveskis-waveski": "Island Waveskis Waveski",
+    "macski": "Macski",
+    "liquidaccess-delgar-sling": "LiquidAccess Delgar Sling",
+    "danmar-aquatic-head-float": "Danmar Aquatic Head Float",
+    "aqua-creek-power-ez-2": "Aqua Creek Power EZ 2",
+    "aqua-creek-pool-access-chair": "Aqua Creek Pool Access Chair",
+    "vipamat-hippocampe-pool": "Vipamat Hippocampe Pool",
+    "creating-ability-swimstep": "Creating Ability SwimStep",
+    "freewheel": "FreeWheel",
+    "rehasense-double-arm-12-outdoor-front-track-wheel": "Rehasense Double Arm 12\" Outdoor Front Track Wheel",
+    "rgk-frontwheel": "RGK Frontwheel",
+    "stricker-handbikes-lomo-360": "Stricker Handbikes Lomo 360",
+    "triride-triwheel": "Triride Triwheel",
+    "huckleberry-hiking-cascade-tandem-hiking-cart": "Huckleberry Hiking Cascade Tandem Hiking Cart",
+    "grit-freedom-chair-3-0": "GRIT Freedom Chair 3.0",
+    "grit-freedom-chair-pro": "GRIT Freedom Chair Pro",
+    "grit-freedom-chair-spartan": "GRIT Freedom Chair Spartan",
+    "grit-junior": "GRIT Junior",
+    "mountain-trike": "Mountain Trike",
+    "mountain-trike-company-etrike": "Mountain Trike Company eTrike",
+    "mountain-trike-company-mt-evo": "Mountain Trike Company MT Evo",
+    "mountain-trike-for-kids": "Mountain Trike for Kids",
+    "bowhead-corp-ranger-2wd": "Bowhead Corp Ranger 2WD",
+    "bowhead-corp-ranger-4wd": "Bowhead Corp Ranger 4WD",
+    "equal-adventure-boma-7-5-handlebar": "Equal Adventure Boma 7.5 Handlebar",
+    "equal-adventure-boma-7-5-joystick": "Equal Adventure Boma 7.5 Joystick",
+    "exotek-exoquad-v2": "Exotek Exoquad V2",
+    "lazelec-mobile-dream": "Lazelec Mobile Dream",
+    "notawheelchair-the-rig-2-0": "NotAWheelchair The Rig 2.0",
+    "outrider-usa-coyote-4wd": "Outrider USA Coyote 4WD",
+    "quadrix-axess-e3": "Quadrix Axess e3",
+    "quadrix-axess-touch-e3": "Quadrix Axess Touch e3",
+    "quadrix-watts-e3": "Quadrix Watt's e3",
+    "terrainhopper-overlander-2zr": "TerrainHopper Overlander 2ZR",
+    "terrainhopper-overlander-4zx": "TerrainHopper Overlander 4ZX",
+    "tessier-trialp": "Tessier Trialp",
+    "zoomability-ab-zoom-2-0": "Zoomability AB ZOOM 2.0",
+    "bc-mobility-opportunities-society-trailrider": "BC Mobility Opportunities Society TrailRider",
+    "e-jo-lette-jo-lette-emotion": "e-Joëlette / Joëlette eMotion",
+    "jo-lette": "Joëlette (single-wheel)",
+    "jo-lette-kid": "Joëlette Kid",
+    "magic-360-off-road": "Magic 360 Off-Road",
+    "magic-mobility-extreme-x8": "Magic Mobility Extreme X8",
+    "magic-mobility-frontier-v4-off-road-fwd": "Magic Mobility Frontier V4 Off-Road FWD",
+    "magic-mobility-frontier-v4-off-road-rwd": "Magic Mobility Frontier V4 Off-Road RWD",
+    "magic-mobility-frontier-v6-all-terrain": "Magic Mobility Frontier V6 All-Terrain",
+    "magic-mobility-xt4": "Magic Mobility XT4",
+    "mountain-trike-company-sdmotion-trike": "Mountain Trike Company SDMotion Trike",
+    "outdoor-extreme-mobility-the-nomad": "Outdoor Extreme Mobility The Nomad",
+    "paravan-pr-4x": "PARAVAN PR 4X",
+    "permobil-x850-corpus": "Permobil X850 Corpus",
+    "quantum-outback-4x4": "Quantum Outback 4x4",
+    "trekinetic-gte-mk3": "Trekinetic GTE MK3",
+    "trekinetic-gte-series-4": "Trekinetic GTE Series 4",
+    "freedom-trax-ftx": "Freedom Trax FTX (Extreme)",
+    "action-trackchair-trackchair-axis-30": "Action Trackchair AXIS 30",
+    "action-trackchair-trackchair-axis-40": "Action Trackchair AXIS 40",
+    "action-trackchair-trackchair-eagle": "Action Trackchair EAGLE",
+    "action-trackchair-trackchair-hawk": "Action Trackchair HAWK",
+    "action-trackchair-trackchair-nt": "Action Trackchair NT",
+    "action-trackchair-trackchair-st": "Action Trackchair ST",
+    "action-trackchair-trackchair-sts": "Action Trackchair STS",
+    "action-trackchair-trackstander-falcon": "Action Trackchair Trackstander FALCON",
+    "action-trackchair-trackstander-nr": "Action Trackchair Trackstander NR",
+    "action-trackchair-trackstander-tr": "Action Trackchair Trackstander TR",
+    "ecorover-all-terrain-tracked-powerchair": "EcoRover All-Terrain Tracked Powerchair",
+    "freedom-trax-ft-1-pro": "Freedom Trax FT 1 Pro",
+    "rocket-mobility-tomahawk": "Rocket Mobility Tomahawk",
+    "tc-mobility-mongo": "TC Mobility Mongo",
+    "tc-mobility-tankchair": "TC Mobility Tankchair (Original)",
+    "tracfab-electric-tracked-wheelchair": "TracFab Electric Tracked Wheelchair",
+    "trionic-veloped-trek": "Trionic Veloped Trek",
+    "ami-autonomie-sirocco-extreme": "AMI Autonomie Sirocco Extreme",
+    "batec-scrambler-2-plus": "Batec Scrambler 2 Plus (and Scrambler 2 S Plus)",
+    "extreme-motus-motus-all-terrain-wheelchair": "Extreme Motus All Terrain Wheelchair",
+    "jinriki-quick-iii": "JINRIKI QUICK III",
+    "jo-lette-twin": "Joëlette TWIN",
+    "klaxon-mobility-klick-monster": "Klaxon Mobility Klick Monster",
+    "klaxon-mobility-klick-scrambler": "Klaxon Mobility Klick Scrambler",
+    "loopwheels": "Loopwheels (Urban / LT / Extreme)",
+    "mountain-trike-company-mt-epush": "Mountain Trike Company MT ePush",
+    "mountain-trike-company-mt-push": "Mountain Trike Company MT Push",
+    "paratrek-trekker": "Paratrek Trekker (6th generation)",
+    "rehasense-paws-tourer": "Rehasense PAWS Tourer",
+    "rolling-in-paradise-20x4-fat-wheels": "Rolling in Paradise 20x4\" Fat Wheels",
+    "spartan-wheel-chariot": "Spartan Wheel Chariot",
+    "stricker-handbikes-crossbike-gx": "Stricker Handbikes Crossbike GX",
+    "top-end-sports-crossfire-all-terrain": "Top End Sports Crossfire All Terrain",
+    "trekinetic-k2-mk3": "Trekinetic K2 MK3",
+    "trekinetic-k2-plus-one": "Trekinetic K2 Plus One",
+    "triride-t-rocks": "Triride T-Rocks",
+    "whirlwind-wheelchair-international-roughrider": "Whirlwind Wheelchair International RoughRider"
+  }
 }

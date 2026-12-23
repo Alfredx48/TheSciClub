@@ -4,13 +4,13 @@
     "name": "Top End E-Force 3",
     "maker": "top-end",
     "style": "delta-gravel",
-    "price": "From $12,199",
-    "usd": 12199,
+    "price": "From $12,699",
+    "usd": 12699,
     "eAssist": "yes",
     "quad": true,
     "about": "The E-Force 3 handcycle was developed to provide an OEM power add-on that is a no nonsense, get in and go, experience.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-e-force-3-photo-de29.jpg",
-    "link": "https://topendsportsllc.com/e-force-3-handcycle/",
+    "link": "https://topendsportsllc.com/handcycles/",
     "specs": {
       "Weight": "27.21 kg (60 lb)",
       "Motor": "Shimano power-assist, 250W continuous",
@@ -18,25 +18,46 @@
       "Top speed": "20 mph",
       "Brakes": "4-piston hydraulic disc",
       "Frame": "Reinforced aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/a18ece84e6c58723.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/top-end-e-force-3"
+      },
+      {
+        "src": "/guide/92e3707c19605e5f.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/top-end-e-force-3"
+      }
+    ]
   },
   {
     "slug": "top-end-force-3",
     "name": "Top End Force 3",
     "maker": "top-end",
     "style": "delta-gravel",
-    "price": "From $5,999",
-    "usd": 5999,
+    "price": "From $6,499",
+    "usd": 6499,
     "eAssist": "no",
     "quad": true,
     "about": "",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg",
-    "link": "https://topendsportsllc.com/force-3-handcycle/",
+    "link": "https://topendsportsllc.com/handcycles/",
     "specs": {
       "Max rider weight": "250 lb",
       "Gears": "1x, 11-42T cassette",
       "Frame": "7000-series aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/d2c891b33cc0739d.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/top-end-force-3"
+      }
+    ]
   },
   {
     "slug": "sport-on-xcr-gravel",
@@ -54,15 +75,30 @@
       "Brakes": "Magura MT5 on 3 wheels",
       "Wheels": "27.5 in DT Swiss (carbon option)",
       "Frame": "6082 aluminum"
-    }
+    },
+    "price": "From $11,405",
+    "usd": 11405,
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/e99b7697570cd2e1.webp",
+        "from": "sport-on.com",
+        "page": "https://sport-on.com/catalog/xcr-gravel/"
+      },
+      {
+        "src": "/guide/e493e78eb2264819.webp",
+        "from": "sport-on.com",
+        "page": "https://sport-on.com/catalog/xcr-gravel/"
+      }
+    ]
   },
   {
     "slug": "sport-on-xcr",
     "name": "Sport-On XCR",
     "maker": "sport-on",
     "style": "delta-gravel",
-    "price": "From $6,399",
-    "usd": 6399,
+    "price": "From $8,342",
+    "usd": 8342,
     "eAssist": "option",
     "quad": true,
     "about": "",
@@ -75,15 +111,28 @@
       "Brakes": "Shimano hydraulic disc on all three wheels + parking brake",
       "Wheels": "26\" (maker); Bike-On spec lists 650C rims / 650x23C tires",
       "Frame": "6082 (7020/6082) aluminum alloy"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/69b7dd5d9424fa82.webp",
+        "from": "sport-on.com",
+        "page": "https://sport-on.com/en/catalog/xcr/"
+      },
+      {
+        "src": "/guide/1373cc73eb2198b3.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-xcr"
+      }
+    ]
   },
   {
     "slug": "sport-on-troublemaker",
     "name": "Sport-On Troublemaker",
     "maker": "sport-on",
     "style": "delta-gravel",
-    "price": "From $4,995",
-    "usd": 4995,
+    "price": "From $5,292",
+    "usd": 5292,
     "eAssist": "option",
     "quad": true,
     "about": "The Troublemaker is a handcycle designed for children aged 8-14, allowing them to ride safely on roads, bike paths, and light off-road terrain.",
@@ -94,7 +143,21 @@
       "Brakes": "Shimano hydraulic disc front; optional wireless parent brake",
       "Wheels": "24 in front, 20 in rear",
       "Frame": "6082 aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/ac5bf379d4eb6d42.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-trouble-maker"
+      },
+      {
+        "src": "/guide/866d5ce9ad3508b4.webp",
+        "from": "sport-on.com",
+        "page": "https://sport-on.com/en/catalog/troublemaker/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "lasher-arc",
@@ -114,7 +177,16 @@
       "Brakes": "Front hydraulic disc std; TRP EVO drive; dual rear disc optional",
       "Wheels": "700c, 29er or fat",
       "Frame": "Magnesium"
-    }
+    },
+    "note": "Not confirmed: Lasher Sport's website did not open in December 2026. Ask before you count on it.",
+    "photos": [
+      {
+        "src": "/guide/3ae026ce624d554e.webp",
+        "from": "newmobility.com",
+        "page": "https://newmobility.com/handcycle-gear-guide/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "lasher-arc-e",
@@ -136,7 +208,8 @@
       "Brakes": "Hydraulic disc; TRP EVO drive; dual rear disc",
       "Wheels": "700c, 29er or fat",
       "Frame": "Magnesium"
-    }
+    },
+    "note": "Not confirmed: Lasher Sport's website did not open in December 2026. Ask before you count on it."
   },
   {
     "slug": "maddiline-sterrato",
@@ -156,7 +229,21 @@
       "Brakes": "Tektro 220 mm front; dual Auriga Twin 180 mm rear",
       "Wheels": "27.5/27.5 or 27.5/20 in (swappable)",
       "Frame": "7020 aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/cc2bcae063fd607a.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/maddiline-sterrato"
+      },
+      {
+        "src": "/guide/a2ca4db8846a2821.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/maddiline-sterrato",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "maddiline-race-xxe",
@@ -175,7 +262,21 @@
       "Brakes": "Tektro hydraulic disc 220 mm front; Tektro Auriga Twin dual hydraulic 180 mm rear w/ integrated parking brake",
       "Wheels": "27.5\" / 27.5\" (tires 1.75-2.6\")",
       "Frame": "7020 aluminum; fork adjustable height/depth"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/ddb48aade264b7ce.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/maddiline-race-xe"
+      },
+      {
+        "src": "/guide/301e090e21dc8231.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/maddiline-race-xe",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "freedom-ryder-e1",
@@ -198,7 +299,21 @@
       "Brakes": "180 mm disc (Teboka MD-M320) + Shimano caliper",
       "Wheels": "26 x 1.5\"",
       "Frame": "7075 aluminum rear / chromoly front"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/fe4a0893f0e090cc.webp",
+        "from": "freedomryder.com",
+        "page": "https://freedomryder.com/products/e1-handcycle"
+      },
+      {
+        "src": "/guide/4ed3adb4721fc440.webp",
+        "from": "freedomryder.com",
+        "page": "https://freedomryder.com/products/e1-handcycle",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "lasher-arc-e-youth",
@@ -218,16 +333,17 @@
       "Wheels": "24 in",
       "Frame": "Magnesium"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-arc-e-youth.jpg"
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-arc-e-youth.jpg",
+    "note": "Not confirmed: Lasher Sport's website did not open in December 2026. Ask before you count on it."
   },
   {
     "slug": "maddiline-crosswind",
     "name": "Maddiline Crosswind",
     "maker": "maddiline",
     "style": "delta-gravel",
-    "price": "$13,500 (sale)",
-    "usd": 13500,
-    "checked": "November 2026",
+    "price": "From $14,750",
+    "usd": 14750,
+    "checked": "December 2026",
     "eAssist": "yes",
     "quad": true,
     "about": "A gravel delta with a 750 W Bafang motor. It is not on Maddiline's current model list, so what is for sale is likely the last of the stock.",
@@ -238,7 +354,20 @@
       "Gears": "SRAM GX1 AXS 1x12",
       "Brakes": "3 Tektro hydraulic disc",
       "Wheels": "27.5 x 2.4 in"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/1fb91bfd8ef9e644.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/tiarrow-gravel-s"
+      },
+      {
+        "src": "/guide/e5f4b43d3f7ab4db.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/maddiline-crosswind",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "tiarrow-gravel-s",
@@ -247,7 +376,7 @@
     "style": "delta-gravel",
     "price": "$11,050",
     "usd": 11050,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A titanium gravel recumbent with electronic shifting, slightly longer than the Kebnekaise.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/tiarrow-gravel-s.jpg",
@@ -258,7 +387,21 @@
       "Brakes": "SRAM Maven hydraulic disc + Avid parking",
       "Wheels": "650B / 27.5\" Boyd GVL",
       "Frame": "Titanium; magnesium footrests"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/e32169507e044160.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/tiarrow-gravel-s",
+        "fills": true
+      },
+      {
+        "src": "/guide/b8be0156c1b6f004.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/tiarrow-gravel-s",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "tiarrow-kebnekaise",
@@ -267,7 +410,7 @@
     "style": "delta-gravel",
     "price": "$11,050",
     "usd": 11050,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A titanium recumbent for touring and recreational rides, with an adjustable back support, in standard and long sizes.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/tiarrow-kebnekaise.jpg",
@@ -278,18 +421,26 @@
       "Brakes": "SRAM Maven hydraulic disc + Avid cable parking brake",
       "Wheels": "650B / 27.5\" Boyd GVL",
       "Frame": "Titanium frame and fork"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/114e51a341546eed.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/tiarrow-keb"
+      }
+    ]
   },
   {
     "slug": "top-end-force-r",
     "name": "Top End Force R",
     "maker": "top-end",
     "style": "delta-road",
-    "price": "From $9,999",
-    "usd": 9999,
+    "price": "Discontinued (buy used)",
     "quad": true,
     "about": "The Force R is the road bike for handcycles that came before the RX. It is no longer sold, but available at some handcycling locations.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png"
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png",
+    "checked": "December 2026",
+    "note": "No longer sold by Top End or its dealers (December 2026)."
   },
   {
     "slug": "top-end-force-rx",
@@ -302,33 +453,55 @@
     "quad": true,
     "about": "The Force RX is the road bike for handcycles.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-rx-photo-dd49.jpg",
-    "link": "https://topendsportsllc.com/force-rx-handcycle/",
+    "link": "https://topendsportsllc.com/handcycles/",
     "specs": {
       "Max rider weight": "250 lb (113 kg)",
       "Gears": "30-speed (configurable)",
       "Wheels": "20\" rear",
       "Frame": "Heat-treated 7005 aluminum per SpinLife; Bike-On says 6061-T6"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/c957ff658314c342.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/top-end-force-rx",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "top-end-force-g",
     "name": "Top End Force G",
     "maker": "top-end",
     "style": "delta-road",
-    "price": "From $7,999",
-    "usd": 7999,
+    "price": "From $8,299",
+    "usd": 8299,
     "eAssist": "no",
     "quad": true,
     "about": "",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-g-photo-0e1a.jpg",
-    "link": "https://topendsportsllc.com/force-g-handcycle/",
+    "link": "https://topendsportsllc.com/handcycles/",
     "specs": {
       "Max rider weight": "250 lb",
       "Gears": "27-speed",
       "Brakes": "Rapid-fire shifter/brake system",
       "Wheels": "26\"",
       "Frame": "6061-T6 aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/865c2483decb31e1.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/top-end-force-g"
+      },
+      {
+        "src": "/guide/ab32bc4dab23fc54.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/top-end-force-g"
+      }
+    ]
   },
   {
     "slug": "maddiline-carbide3",
@@ -348,7 +521,21 @@
       "Brakes": "SRAM S900 front; SRAM TT500 aero parking; tetra elbow-mounted hydraulic disc",
       "Wheels": "Front 700C, 27.5 (584) or 26 (571); rear 20\"",
       "Frame": "Carbon frame and fork (fork adjustable height/reach)"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/e641f518ae71ef92.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/maddiline-carbide"
+      },
+      {
+        "src": "/guide/041e68d2999bad64.webp",
+        "from": "maddiline.com",
+        "page": "https://www.maddiline.com/it/handbike/carbide3-it",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "maddiline-pro-evo",
@@ -367,7 +554,8 @@
       "Brakes": "Shimano hydraulic disc front; Shimano BR-R8000 parking (rim or disc)",
       "Wheels": "Front/rear 27.5/27.5, 27.5/20, 26/26, 26/20",
       "Frame": "7020 aluminum; adjustable fork"
-    }
+    },
+    "checked": "December 2026"
   },
   {
     "slug": "sunrise-medical-shark-rs",
@@ -386,7 +574,20 @@
       "Brakes": "SRAM",
       "Frame": "Aluminum"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sunrise-medical-shark-rs.jpg"
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sunrise-medical-shark-rs.jpg",
+    "photos": [
+      {
+        "src": "/guide/1c0958add68d6868.webp",
+        "from": "accessiblemadrid.com",
+        "page": "https://www.accessiblemadrid.com/en/accesorios/quickie-shark-rs"
+      },
+      {
+        "src": "/guide/c9e6fb93a170eb33.webp",
+        "from": "accessiblemadrid.com",
+        "page": "https://www.accessiblemadrid.com/en/accesorios/quickie-shark-rs",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "sunrise-medical-shark-rt",
@@ -394,7 +595,7 @@
     "maker": "sunrise-medical",
     "style": "delta-road",
     "price": "From £7,995",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "quad": true,
     "about": "A recumbent touring handcycle for people new to handcycling. It is sold under the RGK, Quickie and Sopur names, depending on the country.",
@@ -406,7 +607,14 @@
       "Brakes": "SRAM + parking brake",
       "Wheels": "26\" front and rear",
       "Frame": "Aluminum"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/6c3c477f8333b644.webp",
+        "from": "sunrisemedical.co.uk",
+        "page": "https://www.sunrisemedical.co.uk/sports/rgk/sports-wheelchairs/shark-rt"
+      }
+    ]
   },
   {
     "slug": "maddiline-carbide2",
@@ -424,7 +632,16 @@
       "Wheels": "Front 700C, 27.5 or 26; rear 20\"",
       "Frame": "Carbon frame; aluminum adjustable fork"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-carbide2.jpg"
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-carbide2.jpg",
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/da5a1a4f88874820.webp",
+        "from": "maddiline.com",
+        "page": "https://www.maddiline.com/it/handbike/carbide2-it",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "praschberger-speedbike-comp-s",
@@ -433,7 +650,7 @@
     "style": "delta-road",
     "price": "$9,950",
     "usd": 9950,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "option",
     "quad": true,
     "about": "A light, road-focused handcycle, with a choice of two front frames and optional e-assist.",
@@ -444,7 +661,15 @@
       "Gears": "Shimano XT 30-speed",
       "Brakes": "V-brake + hydraulic disc; optional disc on both rear wheels",
       "Wheels": "26\" front and rear"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/3a8fd2e9cc69e934.webp",
+        "from": "praschberger.com",
+        "page": "https://praschberger.com/en/speedbike-comp-s/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "carbonbike-k1k2-kneeler",
@@ -453,7 +678,7 @@
     "style": "delta-road",
     "price": "$18,475",
     "usd": 18475,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A carbon racing handcycle ridden kneeling, for amputees and riders with an incomplete spinal cord injury.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-k1-k2-kneeler.jpg",
@@ -462,7 +687,14 @@
       "Gears": "SRAM AXS 12-speed, 50T, 10-36",
       "Wheels": "700C front and rear (carbon clinchers)",
       "Frame": "Carbon frame and fork"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/d13e52d50c6e4b28.webp",
+        "from": "AMPLIFE",
+        "page": "https://www.amplife.co/products/carbonbike-k1-k2-kneeler-handcycle"
+      }
+    ]
   },
   {
     "slug": "carbonbike-r-2020",
@@ -471,7 +703,7 @@
     "style": "delta-road",
     "price": "$19,975",
     "usd": 19975,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A recumbent racing handcycle with a carbon frame and a deep aero fork.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-r-2020.jpg",
@@ -480,7 +712,19 @@
       "Gears": "12-speed, 44T, 9-46 (amplife); SRAM eTap 12 10-36, 48/33 (Paraplegie.ch)",
       "Wheels": "650c front, 20\" rear",
       "Frame": "Carbon frame and 75 cm aero fork"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/b86c56896208ced8.webp",
+        "from": "AMPLIFE",
+        "page": "https://www.amplife.co/products/carbonbike-r-2020-handcycle"
+      },
+      {
+        "src": "/guide/50a6ef14e41425a3.webp",
+        "from": "AMPLIFE",
+        "page": "https://www.amplife.co/products/carbonbike-r-2020-handcycle"
+      }
+    ]
   },
   {
     "slug": "carbonbike-vento",
@@ -489,18 +733,30 @@
     "style": "delta-road",
     "price": "$21,250",
     "usd": 21250,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "quad": true,
     "about": "A full-carbon racing recumbent, with adaptations available for quad riders.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-vento.jpg",
-    "link": "https://www.amplife.co/products/carbonbike-vento-handcycle",
+    "link": "https://topendsportsllc.com/handcycles/",
     "specs": {
       "Gears": "SRAM 1x12 or 1x13 AXS; 40-48T; 9-45 or 10-50; SRM power meter option",
       "Brakes": "Hydraulic disc (hand-pedal or tetra elbow mount)",
       "Wheels": "650C or 700C front (tires up to 32 mm); 20\" rear",
       "Frame": "Carbon fiber"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/291ce12bcd43718a.webp",
+        "from": "AMPLIFE",
+        "page": "https://www.amplife.co/products/carbonbike-vento-pro-handcycle"
+      },
+      {
+        "src": "/guide/b09f40cff9c9166d.webp",
+        "from": "AMPLIFE",
+        "page": "https://www.amplife.co/products/carbonbike-vento-handcycle"
+      }
+    ]
   },
   {
     "slug": "carbonbike-vento-pro",
@@ -509,15 +765,27 @@
     "style": "delta-road",
     "price": "From $25,950",
     "usd": 25950,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "quad": true,
     "about": "A Vento built to the rider's own measurements.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-vento-pro.jpg",
-    "link": "https://www.amplife.co/products/carbonbike-vento-pro-handcycle",
+    "link": "https://topendsportsllc.com/handcycles/",
     "specs": {
       "Frame": "Carbon fiber"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/db6b21a1722e8015.webp",
+        "from": "rollinginparadise.com",
+        "page": "https://www.rollinginparadise.com/hand-cycles"
+      },
+      {
+        "src": "/guide/9266669e8dcacba4.webp",
+        "from": "rollinginparadise.com",
+        "page": "https://www.rollinginparadise.com/hand-cycles"
+      }
+    ]
   },
   {
     "slug": "carbonbike-vento-pro-tetra",
@@ -526,15 +794,27 @@
     "style": "delta-road",
     "price": "From $26,950",
     "usd": 26950,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "quad": true,
     "about": "The custom-built Vento Pro set up for quad riders racing in the H1 and H2 classes.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-vento-pro-tetra.jpg",
-    "link": "https://www.amplife.co/products/carbonbike-vento-pro-tetra-h1-h2-handcycle",
+    "link": "https://topendsportsllc.com/handcycles/",
     "specs": {
       "Frame": "Carbon fiber"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/a67053df02cbae7f.webp",
+        "from": "AMPLIFE",
+        "page": "https://www.amplife.co/products/carbonbike-vento-pro-tetra-h1-h2-handcycle"
+      },
+      {
+        "src": "/guide/e802567492096a31.webp",
+        "from": "AMPLIFE",
+        "page": "https://www.amplife.co/products/carbonbike-vento-tetra-h1-h2-handcycle"
+      }
+    ]
   },
   {
     "slug": "carbonbike-vento-tetra",
@@ -543,7 +823,7 @@
     "style": "delta-road",
     "price": "From $22,250",
     "usd": 22250,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "quad": true,
     "about": "The Vento set up for quad riders racing in the H1 and H2 classes.",
@@ -551,14 +831,26 @@
     "link": "https://www.amplife.co/products/carbonbike-vento-tetra-h1-h2-handcycle",
     "specs": {
       "Frame": "Carbon fiber"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/9d3bbfa7b58030ae.webp",
+        "from": "AMPLIFE",
+        "page": "https://www.amplife.co/products/carbonbike-h1-h2-handcycle"
+      },
+      {
+        "src": "/guide/c61cff91a4afc048.webp",
+        "from": "AMPLIFE",
+        "page": "https://www.amplife.co/products/carbonbike-vento-tetra-h1-h2-handcycle"
+      }
+    ]
   },
   {
     "slug": "jetbike-alfa",
     "name": "Jetbike Alfa",
     "maker": "jetbike",
     "style": "delta-road",
-    "price": "Ask for a quote",
+    "price": "$19,970 (Duo)",
     "eAssist": "no",
     "about": "A carbon recumbent, sold in Mono and Duo versions.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/jetbike-alfa.jpg",
@@ -567,15 +859,29 @@
       "Brakes": "Thru-axle disc or caliper",
       "Wheels": "26\" or 28\" (Alfa Mono fork); 26\" (Alfa Duo)",
       "Frame": "Carbon"
-    }
+    },
+    "usd": 19970,
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/78f12bc507e51e23.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/jetbike-alfa-duo"
+      },
+      {
+        "src": "/guide/64bd24da281cc71d.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/jetbike-alfa-duo"
+      }
+    ]
   },
   {
     "slug": "jetbike-gamma",
     "name": "Jetbike Gamma",
     "maker": "jetbike",
     "style": "delta-road",
-    "price": "$15,900 (demo)",
-    "checked": "November 2026",
+    "price": "$19,970",
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A carbon recumbent in a Mono version. The price is for a demo bike sold without a warranty.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/jetbike-gamma.jpg",
@@ -584,7 +890,20 @@
       "Brakes": "Thru-axle or QR disc",
       "Wheels": "26\"",
       "Frame": "Carbon"
-    }
+    },
+    "usd": 19970,
+    "photos": [
+      {
+        "src": "/guide/83e989b07ebb71ea.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/discount-jetbike-gamma-mono"
+      },
+      {
+        "src": "/guide/919f931af67e1d8a.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/discount-jetbike-gamma-mono"
+      }
+    ]
   },
   {
     "slug": "oracing-nat-r",
@@ -627,8 +946,9 @@
     "style": "delta-road",
     "eAssist": "no",
     "about": "A sporty recumbent for teenagers and adults, aimed at competitive riding.",
-    "link": "https://freedomconcepts.com/product/strae-series/strae-sport/",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-strae-sport.jpg"
+    "link": "https://freedomconcepts.com/",
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-strae-sport.jpg",
+    "note": "Not confirmed: the maker's handcycle page is gone (December 2026)."
   },
   {
     "slug": "varna-liberator",
@@ -636,7 +956,7 @@
     "maker": "varna-cycles",
     "style": "delta-road",
     "price": "CA$3,150",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A steel recumbent with an adjustable molded seat and a lifetime frame warranty.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/varna-liberator.jpg",
@@ -647,56 +967,94 @@
       "Brakes": "Disc",
       "Wheels": "20\"",
       "Frame": "Chromoly, TIG-welded (lifetime frame warranty)"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/de791593d2a35f11.webp",
+        "from": "varnacycles.com",
+        "page": "https://www.varnacycles.com/products",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "bowhead-rogue",
     "name": "Bowhead Rogue",
     "maker": "bowhead",
     "style": "delta-off-road",
-    "price": "From $13,999",
-    "usd": 13999,
+    "price": "From $10,999",
+    "usd": 10999,
     "eAssist": "yes",
     "quad": true,
     "suspension": true,
     "about": "Redefining the standard of excellence in adaptive bikes. The Rogue is built to deliver adventure with unmatched stability and performance. Whether you're tackling trails or cruising scenic paths, the Rogue is engineered for riders who want to experience the thrill of cycling with confidence and ease.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg",
-    "link": "https://www.bowheadcorp.com/bowhead-rogue"
+    "link": "https://bike-on.com/shop/p/bowhead-rogue",
+    "checked": "December 2026",
+    "note": "This is the first Rogue (G1). Bowhead now sells the Rogue G2.",
+    "photos": [
+      {
+        "src": "/guide/a97f6b6c6fc954c9.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/bowhead-rogue"
+      },
+      {
+        "src": "/guide/5234c93885953b76.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/bowhead-rogue"
+      }
+    ]
   },
   {
     "slug": "lasher-ath-fs",
     "name": "Lasher ATH-FS",
     "maker": "lasher",
     "style": "delta-off-road",
-    "price": "From $14,995",
-    "usd": 14995,
+    "price": "From $22,105",
+    "usd": 22105,
     "eAssist": "no",
     "quad": true,
     "suspension": true,
     "about": "The Lasher ATH-FS features full suspension and a lightweight magnesium frame, enabling riders to enjoy an authentic off-road handcycle experience across diverse terrains with multiple wheel and tire options.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-ath-fs-photo-10c9.jpg",
-    "link": "https://lashersport.com/ath-fs2/",
+    "link": "https://www.wheelchairsinmotion.com/products/rda-fab-rda-fs-full-suspension-handcycle",
     "specs": {
       "Weight": "29.5 kg (65 lb)",
       "Gears": "Shimano SLX / XT / XTR",
       "Brakes": "3-wheel 4-piston hydraulic disc + parking brake; TRP EVO drive",
       "Wheels": "27.5, 29er or fat",
       "Frame": "Magnesium alloy"
-    }
+    },
+    "checked": "December 2026",
+    "note": "The seller says it is now built by RDA Fab. Lasher Sport's own website did not open in December 2026.",
+    "photos": [
+      {
+        "src": "/guide/23cd654c52062dda.webp",
+        "from": "Wheelchairs in Motion",
+        "page": "https://wheelchairsinmotion.com/products/rda-fab-rda-fs-full-suspension-handcycle",
+        "fills": true
+      },
+      {
+        "src": "/guide/5f26ef53dd6ae867.webp",
+        "from": "Wheelchairs in Motion",
+        "page": "https://wheelchairsinmotion.com/products/rda-fab-rda-fse-electric-full-suspension-handcycle",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "lasher-ath-fse",
     "name": "Lasher ATH-FSe",
     "maker": "lasher",
     "style": "delta-off-road",
-    "price": "From $20,995",
-    "usd": 20995,
+    "price": "From $29,999",
+    "usd": 29999,
     "eAssist": "yes",
     "quad": true,
     "suspension": true,
     "about": "The Lasher ATH-FSe is equipped with full suspension, 1000 watt E-assisted motor with a throttle and is the most universally accessible aMTB on the market.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-ath-fse-photo-7fcc.jpg",
-    "link": "https://lashersport.com/ath-fse/",
+    "link": "https://www.wheelchairsinmotion.com/products/rda-fab-rda-fse-electric-full-suspension-handcycle",
     "specs": {
       "Weight": "39 kg (86 lb)",
       "Motor": "1000W eMotor with throttle",
@@ -705,7 +1063,23 @@
       "Brakes": "3-wheel 4-piston hydraulic disc + parking brake",
       "Wheels": "27.5, 29er or fat",
       "Frame": "Magnesium alloy"
-    }
+    },
+    "checked": "December 2026",
+    "note": "The seller says it is now built by RDA Fab. Lasher Sport's own website did not open in December 2026.",
+    "photos": [
+      {
+        "src": "/guide/120573107df0f2b0.webp",
+        "from": "Wheelchairs in Motion",
+        "page": "https://wheelchairsinmotion.com/products/rda-fab-rda-fse-electric-full-suspension-handcycle",
+        "fills": true
+      },
+      {
+        "src": "/guide/3153df4065120308.webp",
+        "from": "Wheelchairs in Motion",
+        "page": "https://wheelchairsinmotion.com/products/rda-fab-rda-fse-electric-full-suspension-handcycle",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "handbikegarageit-scrambler",
@@ -726,7 +1100,22 @@
       "Gears": "12-speed (digital option)",
       "Brakes": "Hydraulic 203 mm front; dual 180 mm rear",
       "Wheels": "27.5 in Boost"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/bcd4ff234bf36b33.webp",
+        "from": "handbikegarage.it",
+        "page": "https://handbikegarage.it/",
+        "fills": true
+      },
+      {
+        "src": "/guide/8e85872572ad9108.webp",
+        "from": "handbikegarage.it",
+        "page": "https://handbikegarage.it/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "maddiline-cwx",
@@ -747,7 +1136,21 @@
       "Brakes": "Tektro 220 mm front; dual Auriga Twin 180 mm rear",
       "Wheels": "27.5/27.5 in",
       "Frame": "7020 aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/d8b81730f487e195.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-trouble-maker"
+      },
+      {
+        "src": "/guide/74822df7a4f7417a.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-trouble-maker",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "maddiline-xtrail",
@@ -769,7 +1172,21 @@
       "Brakes": "Tektro 220 mm front; dual Tektro Auriga Twin 180 mm rear w/ parking",
       "Wheels": "27.5/27.5 in, 1.75-2.6 in tires",
       "Frame": "7020 aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/a74965ee9eefd099.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/maddiline-xtrail-xtrail-xe"
+      },
+      {
+        "src": "/guide/0666c8654f26dc06.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/maddiline-xtrail-xtrail-xe",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "bowhead-rogue-g2",
@@ -792,7 +1209,22 @@
       "Gears": "SRAM S200 Eagle 10-52 (S500 AXS / XX T-Type AXS upgrades)",
       "Brakes": "MTSport 2-piston or MT5 4-piston, 203 mm rotors",
       "Wheels": "24/24, 27.5/24, 27.5/27.5 in; kids 24/20 in"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/3be5cb41c48a5d13.webp",
+        "from": "bowheadcorp.com",
+        "page": "https://www.bowheadcorp.com/rogue-g2",
+        "fills": true
+      },
+      {
+        "src": "/guide/c1810c6a615f1839.webp",
+        "from": "bowheadcorp.com",
+        "page": "https://www.bowheadcorp.com/rogue-g2",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "praschberger-speedbike-comp-cc",
@@ -808,16 +1240,25 @@
       "Gears": "Shimano XT 30",
       "Brakes": "Hydraulic disc + V-brake (rear discs optional)",
       "Wheels": "26 in"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/5dedd85132d2c6ad.webp",
+        "from": "praschberger.com",
+        "page": "https://praschberger.com/speedbike-comp-cc-2/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "praschberger-speedbike-ibex",
     "name": "Praschberger Speedbike Ibex",
     "maker": "praschberger",
     "style": "delta-off-road",
-    "price": "$10,450 (sale)",
-    "usd": 10450,
-    "checked": "November 2026",
+    "price": "From $13,900",
+    "usd": 13900,
+    "checked": "December 2026",
     "eAssist": "option",
     "quad": true,
     "suspension": true,
@@ -829,7 +1270,19 @@
       "Gears": "Shimano XT 30-speed",
       "Brakes": "Hydraulic disc front and rear + parking",
       "Wheels": "26 in (27.5 option)"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/9b3d691cc1ddd970.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/praschberger-speedbikeibex"
+      },
+      {
+        "src": "/guide/3f1193a7a28ae329.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/praschberger-speedbikeibex"
+      }
+    ]
   },
   {
     "slug": "reset-scout",
@@ -837,29 +1290,43 @@
     "maker": "reset",
     "style": "delta-off-road",
     "price": "From €9,950",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "suspension": true,
     "about": "An e-assist delta with independent suspension, for everyday rides and trails. It has high ground clearance and a tight turning circle, and can carry your wheelchair or crutches.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reset-scout.jpg",
-    "link": "https://resetbike.at/scout/",
+    "link": "https://epilog.at",
     "specs": {
       "Motor": "CYC Photon Gen 2, up to 2000W peak, 135 Nm",
       "Battery": "Up to 990 Wh, 2nd battery option"
-    }
+    },
+    "note": "The maker RESET is now called EPILOG.",
+    "photos": [
+      {
+        "src": "/guide/3053545a1fb1d4ec.webp",
+        "from": "resetbike.at",
+        "page": "https://resetbike.at/scout/"
+      },
+      {
+        "src": "/guide/326dd8dd64f1c9f6.webp",
+        "from": "resetbike.at",
+        "page": "https://resetbike.at/scout/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "top-end-lil-excelerators",
     "name": "Top End Lil' Excelerator",
     "maker": "top-end",
     "style": "delta-recreational",
-    "price": "From $4,999",
-    "usd": 4999,
+    "price": "From $5,399",
+    "usd": 5399,
     "eAssist": "no",
     "quad": true,
     "about": "Unlock boundless adventures with the Top End Lil Excelerator Handcycle for Youth.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-lil-excelerators-photo-865c.jpg",
-    "link": "https://topendsportsllc.com/lil-excelerator-handcycles/",
+    "link": "https://topendsportsllc.com/handcycles/",
     "specs": {
       "Max rider weight": "175 lb (Bike-On); 2016 brochure: 250 lb for 7-speed, 175 lb for 3-speed",
       "Top speed": "15 mph",
@@ -867,27 +1334,48 @@
       "Brakes": "Shimano reversing drum + parking brake",
       "Wheels": "20\" cruiser",
       "Frame": "Oval-tube carbon steel"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/8be2845fc2e95c12.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/top-end-lil-excelerator"
+      }
+    ]
   },
   {
     "slug": "top-end-excelerator",
     "name": "Top End Excelerator",
     "maker": "top-end",
     "style": "delta-recreational",
-    "price": "From $4,999",
-    "usd": 4999,
+    "price": "From $5,399",
+    "usd": 5399,
     "eAssist": "no",
     "quad": true,
     "about": "",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg",
-    "link": "https://topendsportsllc.com/top-end-excelerator-handcycle/",
+    "link": "https://topendsportsllc.com/handcycles/",
     "specs": {
       "Max rider weight": "350 lb (159 kg)",
       "Top speed": "15 mph (suggested max)",
       "Gears": "Shimano 7-speed hub (optional mountain drive adds 7 low gears)",
       "Brakes": "Shimano reversing drum + parking brake",
       "Frame": "Oval-tube carbon steel"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/2bfeed0919a47b7c.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/top-end-excelerator"
+      },
+      {
+        "src": "/guide/652eff0a23ff37a5.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/top-end-lil-excelerator"
+      }
+    ]
   },
   {
     "slug": "stricker-lupo",
@@ -903,7 +1391,8 @@
       "Gears": "27-speed",
       "Wheels": "26\" front, 2 x 20\" rear"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-lupo.jpg"
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-lupo.jpg",
+    "checked": "December 2026"
   },
   {
     "slug": "decathlon-hb500-adjustable-handbike",
@@ -923,7 +1412,21 @@
       "Brakes": "Rim (shoe) brakes",
       "Wheels": "26\" (road tires), 12 deg camber",
       "Frame": "7020 aluminum"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/1ddd055dcf54a86b.webp",
+        "from": "motor.es",
+        "page": "https://www.motor.es/movilidad/decathlon-handbike-hb500-primera-bicicleta-adaptada-202291201.html",
+        "fills": true
+      },
+      {
+        "src": "/guide/888a384e554f9906.webp",
+        "from": "motor.es",
+        "page": "https://www.motor.es/movilidad/decathlon-handbike-hb500-primera-bicicleta-adaptada-202291201.html",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "freedom-concepts-defier",
@@ -932,8 +1435,9 @@
     "style": "delta-recreational",
     "eAssist": "option",
     "about": "A semi-recumbent handcycle for riders aged 10 and up.",
-    "link": "https://freedomconcepts.com/product/expedition-series/defier/",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-defier.jpg"
+    "link": "https://freedomconcepts.com/",
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-defier.jpg",
+    "note": "Not confirmed: the maker's handcycle page is gone (December 2026)."
   },
   {
     "slug": "freedom-concepts-expedition-ehdu",
@@ -942,8 +1446,9 @@
     "style": "delta-recreational",
     "eAssist": "no",
     "about": "An upright handcycle in three sizes: EHDU12 for ages 4 to 8, EHDU16 for ages 7 to 14, and EHDU20 for ages 14 and up. Foot pedals can be added.",
-    "link": "https://freedomconcepts.com/product/expedition-series/ehdu12/",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-expedition-ehdu.jpg"
+    "link": "https://freedomconcepts.com/",
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-expedition-ehdu.jpg",
+    "note": "Not confirmed: the maker's handcycle page is gone (December 2026)."
   },
   {
     "slug": "hase-kettwiesel-handbike",
@@ -968,7 +1473,7 @@
     "style": "delta-recreational",
     "price": "$4,500",
     "usd": 4500,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "about": "A folding upright handcycle with a front hub motor. It folds to half its size.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pacific-cycles-e-handy.jpg",
@@ -980,7 +1485,14 @@
       "Battery": "36V Li-ion 13.4Ah (2025); 11Ah on older datasheet",
       "Gears": "Shimano 8-speed",
       "Wheels": "20 x 1.35\" Kenda"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/9f03fc90f8d3be4f.webp",
+        "from": "northamerica.pacific-cycles.com",
+        "page": "https://northamerica.pacific-cycles.com/post/introducing-2025-e-handy-a-new-era-of-freedom-and-mobility-arriving-june-2025"
+      }
+    ]
   },
   {
     "slug": "pacific-cycles-handy",
@@ -996,16 +1508,30 @@
       "Max rider weight": "110 kg (243 lb) incl. luggage",
       "Gears": "SRAM Dual Drive 3x8 (24 speeds), 32T, 11-34",
       "Wheels": "20 x 1.35\""
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/d85a926c0ac94253.webp",
+        "from": "pacific-cycles.com",
+        "page": "https://www.pacific-cycles.com/en/handy-foldable"
+      },
+      {
+        "src": "/guide/780ef0c0cea01af3.webp",
+        "from": "pacific-cycles.com",
+        "page": "https://www.pacific-cycles.com/en/handy-foldable",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "sun-ht-3-hand-trike",
     "name": "Sun HT-3 Hand Trike",
     "maker": "sun-bicycles",
     "style": "delta-recreational",
-    "price": "From $1,449",
-    "usd": 1449,
-    "checked": "November 2026",
+    "price": "From $1,610",
+    "usd": 1610,
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A simple recumbent hand trike with a 3-speed hub, and the lowest-priced new handcycle we have found in the US.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sun-ht-3-hand-trike.jpg",
@@ -1015,7 +1541,19 @@
       "Max rider weight": "300 lb",
       "Gears": "Shimano 3-speed hub (8-speed optional)",
       "Brakes": "Front parking brake"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/93fc834dbacf1221.webp",
+        "from": "utahtrikes.com",
+        "page": "https://www.utahtrikes.com/PROD-11617622.html"
+      },
+      {
+        "src": "/guide/4d7f6d42bdeee837.webp",
+        "from": "sun.bike",
+        "page": "https://sun.bike/products/hand-trike-5047"
+      }
+    ]
   },
   {
     "slug": "top-end-excelerator-xlt",
@@ -1033,16 +1571,17 @@
       "Wheels": "26\"",
       "Frame": "6061-T6 oval aluminum, 4130 chromoly fork"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-xlt.jpg"
+    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-xlt.jpg",
+    "checked": "December 2026"
   },
   {
     "slug": "utah-trikes-hand-and-foot-cycle",
     "name": "Utah Trikes Hand and Foot Cycle",
     "maker": "utah-trikes",
     "style": "delta-recreational",
-    "price": "$3,299",
-    "usd": 3299,
-    "checked": "November 2026",
+    "price": "$5,299",
+    "usd": 5299,
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A Sun HT-3 converted by Utah Trikes so you can pedal with your hands and your feet, for riders with some leg function or one weaker side.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/utah-trikes-hand-and-foot-cycle.jpg",
@@ -1051,7 +1590,19 @@
       "Weight": "78 lb",
       "Gears": "Two 8-speed hubs (Nexus for hands, Alfine for feet)",
       "Brakes": "Front rim brake w/ lock; back-pedal hand cranks"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/1b19c4d1a1962eb3.webp",
+        "from": "utahtrikes.com",
+        "page": "https://www.utahtrikes.com/PROD-11618318.html"
+      },
+      {
+        "src": "/guide/3ba891024aa07010.webp",
+        "from": "utahtrikes.com",
+        "page": "https://www.utahtrikes.com/PROD-11618318.html"
+      }
+    ]
   },
   {
     "slug": "varna-ii",
@@ -1059,7 +1610,7 @@
     "maker": "varna-cycles",
     "style": "delta-recreational",
     "price": "CA$3,800",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A semi-recumbent steel handcycle for riders from 4'5\" to 6'5\", with a youth version.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/varna-ii.jpg",
@@ -1071,7 +1622,15 @@
       "Brakes": "Disc",
       "Wheels": "20\"",
       "Frame": "Chromoly, TIG-welded"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/47d8d7df9aa09a28.webp",
+        "from": "varnacycles.com",
+        "page": "https://www.varnacycles.com/products",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "bowhead-rx",
@@ -1096,15 +1655,29 @@
       "Brakes": "Performance or Premium hydraulic disc; 203 mm (220 mm upgrade) rotors",
       "Wheels": "24 in / 27 in options (Tannus inserts note)",
       "Frame": "Stainless steel (titanium upgrade saves 3.5 lb)"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/6f18b636a4863ba8.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/bowhead-rx"
+      },
+      {
+        "src": "/guide/02a89ce8f212b123.webp",
+        "from": "bowheadcorp.com",
+        "page": "https://www.bowheadcorp.com/bowhead-rx",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "sport-on-jeetrike",
     "name": "Sport-On Jeetrike",
     "maker": "sport-on",
     "style": "tadpole",
-    "price": "From $15,299",
-    "usd": 15299,
+    "price": "From $19,975",
+    "usd": 19975,
     "eAssist": "yes",
     "quad": true,
     "suspension": true,
@@ -1120,7 +1693,20 @@
       "Brakes": "Shimano ZEE or Magura MT5, 203/180 mm",
       "Wheels": "26 in",
       "Frame": "6082 aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/fd8ad93c5a323662.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-jeetrike"
+      },
+      {
+        "src": "/guide/01855ed86ab409fb.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-jeetrike"
+      }
+    ]
   },
   {
     "slug": "reactive-adaptations-nuke",
@@ -1143,7 +1729,16 @@
       "Brakes": "3-wheel hydraulic disc (Tektro HD-E745/E740); quad brakes +$650",
       "Wheels": "24 in (26 in option; fat quoted)",
       "Frame": "4130 chromoly"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/a077ed9899b24e69.webp",
+        "from": "reactiveadaptations.com",
+        "page": "https://reactiveadaptations.com/nuke-recumbent-offroad-handcycle/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "reactive-adaptations-wildcat-t1",
@@ -1164,7 +1759,22 @@
       "Brakes": "TRP E745 twin front 180 mm, E740 rear",
       "Wheels": "20 in, 2.6 in Kenda tires",
       "Frame": "4130 chromoly"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/201418b112626f60.webp",
+        "from": "reactiveadaptations.com",
+        "page": "https://reactiveadaptations.com/wildcat-t1-kids-handcycle/",
+        "fills": true
+      },
+      {
+        "src": "/guide/21b6f5618d4df537.webp",
+        "from": "reactiveadaptations.com",
+        "page": "https://reactiveadaptations.com/wildcat-t1-kids-handcycle/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "reactive-adaptations-mako",
@@ -1187,7 +1797,22 @@
       "Brakes": "Tektro HD-E745 twin front 203 mm + HD-E740 rear 180 mm; quad brakes +$650",
       "Wheels": "24 x 2.4 front, 27.5 x 2.8 rear; fat option +$1,700",
       "Frame": "4130 chromoly / aluminum hybrid"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/d5689131527c3175.webp",
+        "from": "reactiveadaptations.com",
+        "page": "https://reactiveadaptations.com/mako-recumbent-offroad-handcycle/",
+        "fills": true
+      },
+      {
+        "src": "/guide/bf320a9afaae55f0.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/reactive-adaptions-mako",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "pro-activ-foxx",
@@ -1206,7 +1831,21 @@
       "Battery": "Up to 1400 Wh, removable",
       "Wheels": "24 in front / 27.5 in rear",
       "Frame": "CNC 7075 aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/712d2391178757a3.webp",
+        "from": "foxx.proactiv-gmbh.de",
+        "page": "https://foxx.proactiv-gmbh.de/en/",
+        "fills": true
+      },
+      {
+        "src": "/guide/509ef7339e7b7156.webp",
+        "from": "proactiv-gmbh.de",
+        "page": "https://www.proactiv-gmbh.de/handbikes/kompaktbikes/foxx-offroad-bike/289/foxx-offroad-kompaktbike"
+      }
+    ]
   },
   {
     "slug": "orthotec-ot-foxx-k1",
@@ -1214,7 +1853,7 @@
     "maker": "orthotec",
     "style": "tadpole",
     "price": "CHF 17,824+ excl. VAT",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "quad": true,
     "suspension": true,
@@ -1230,7 +1869,21 @@
       "Brakes": "Hydraulic disc front and rear",
       "Wheels": "2 x 24 in front, 27.5 in rear",
       "Frame": "Aluminum, milled monoblock"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/b9a354910daeb2b5.webp",
+        "from": "paraplegie.ch",
+        "page": "https://www.paraplegie.ch/orthotecsports/en/products/mountain-handbike/",
+        "fills": true
+      },
+      {
+        "src": "/guide/4b111924be62bff9.webp",
+        "from": "paraplegie.ch",
+        "page": "https://www.paraplegie.ch/orthotecsports/en/ot-foxx-story/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "orthotec-ot-foxx-k1t",
@@ -1238,7 +1891,7 @@
     "maker": "orthotec",
     "style": "tadpole",
     "price": "Ask for a quote",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "quad": true,
     "suspension": true,
@@ -1247,7 +1900,21 @@
     "link": "https://www.paraplegie.ch/orthotecsports/en/products/mountain-handbike/",
     "specs": {
       "Motor": "Bafang M560 500W; motor control via backrest"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/4b7310a9acc44d6d.webp",
+        "from": "paraplegie.ch",
+        "page": "https://www.paraplegie.ch/orthotecsports/en/products/mountain-handbike/",
+        "fills": true
+      },
+      {
+        "src": "/guide/12c459263691ffce.webp",
+        "from": "paraplegie.ch",
+        "page": "https://www.paraplegie.ch/orthotecsports/en/products/mountain-handbike/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "sport-on-fat-jeetrike",
@@ -1256,7 +1923,7 @@
     "style": "tadpole",
     "price": "$19,975",
     "usd": 19975,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "quad": true,
     "suspension": true,
@@ -1271,7 +1938,19 @@
       "Brakes": "Shimano ZEE / Magura MT5",
       "Wheels": "26 x 4.0 in",
       "Frame": "6082 aluminum"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/dfe1cf1b2553fb7b.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-fat-jeetrike"
+      },
+      {
+        "src": "/guide/d03e69a4b7977b33.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-fat-jeetrike"
+      }
+    ]
   },
   {
     "slug": "sport-on-quantum",
@@ -1280,7 +1959,7 @@
     "style": "tadpole",
     "price": "$16,795",
     "usd": 16795,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "suspension": true,
     "about": "A full-suspension trike that leans into turns like a bicycle. A lever locks the lean when you want it to stay upright.",
@@ -1292,7 +1971,19 @@
       "Gears": "Rohloff internal hub",
       "Wheels": "27.5 in Sport-On carbon",
       "Frame": "6082 aluminum"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/b77205d9fb1de4ab.webp",
+        "from": "sport-on.com",
+        "page": "https://sport-on.com/en/catalog/quantum/"
+      },
+      {
+        "src": "/guide/64c3b9bc848b6ceb.webp",
+        "from": "sport-on.com",
+        "page": "https://sport-on.com/en/catalog/quantum/"
+      }
+    ]
   },
   {
     "slug": "greenspeed-hand-magnum",
@@ -1300,14 +1991,21 @@
     "maker": "greenspeed",
     "style": "tadpole",
     "price": "About AU$6,000 (out of stock)",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "about": "A folding recumbent tadpole with a high weight limit. Both dealers we found are out of stock, so it may only be available used or to order.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/greenspeed-hand-magnum.jpg",
     "specs": {
       "Max rider weight": "400 lb capacity",
       "Gears": "9-speed derailleur x 3-speed hub x 2-speed crank (946% range)",
       "Frame": "7005 aluminum, folding"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/858ab7f88773025b.webp",
+        "from": "industrialbicycles.com",
+        "page": "https://www.industrialbicycles.com/GreenspeedMagnumHandCycle.htm"
+      }
+    ]
   },
   {
     "slug": "hp-velotechnik-hands-on-cycle",
@@ -1315,14 +2013,21 @@
     "maker": "hp-velotechnik",
     "style": "tadpole",
     "price": "€2,490+ on top of the trike",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "option",
     "about": "A hand-crank option for HP Velotechnik's Scorpion fs 20 and Gekko fx 26 recumbent trikes. The price is for the option, on top of the trike, and dates from 2021.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/hp-velotechnik-hands-on-cycle.jpg",
     "specs": {
       "Motor": "Optional neodrives rear hub motor",
       "Gears": "Tripleshift 24"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/a050bc8ec51f81f3.webp",
+        "from": "hpvelotechnik.com",
+        "page": "https://www.hpvelotechnik.com/en/hands-on-cycle-innovative-hand-pedal-drive-for-trikes/"
+      }
+    ]
   },
   {
     "slug": "ti-trikes-t-450-handcycle",
@@ -1337,15 +2042,29 @@
       "Brakes": "Sturmey Archer X-SD 90 mm drums",
       "Wheels": "20\" front; 20\" or 26\" rear",
       "Frame": "Grade 2 titanium"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/0edff7d5695ea6e2.webp",
+        "from": "ti-trikes.com",
+        "page": "https://www.ti-trikes.com/t-450/",
+        "fills": true
+      },
+      {
+        "src": "/guide/26b521d8a758c238.webp",
+        "from": "industrialbicycles.com",
+        "page": "https://www.industrialbicycles.com/TiTrikesT450Handcycle.htm"
+      }
+    ]
   },
   {
     "slug": "sport-on-explorer",
     "name": "Sport-On Explorer",
     "maker": "sport-on",
     "style": "prone",
-    "price": "From $13,399",
-    "usd": 13399,
+    "price": "From $17,608",
+    "usd": 17608,
     "eAssist": "option",
     "suspension": true,
     "about": "A unique handcycle providing unparalleled opportunities for mountain biking and hiking to people with disabilities, designed for extreme off-road conditions to access mountains, hiking trails, beaches, and Bike Parks.",
@@ -1360,7 +2079,20 @@
       "Brakes": "Shimano Saint / Magura MT7 Pro hydraulic disc, 203/180 mm",
       "Wheels": "26 or 27.5 in",
       "Frame": "6082 aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/02b651b6486aabc6.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-explorer"
+      },
+      {
+        "src": "/guide/33dfad2e8d76fffe.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-explorer"
+      }
+    ]
   },
   {
     "slug": "reactive-adaptations-bomber-rs",
@@ -1382,7 +2114,16 @@
       "Brakes": "Tektro Auriga hydraulic disc",
       "Wheels": "24 in std; 26 in and 26 in fat optional",
       "Frame": "4130 chromoly"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/52ba00480d2685e4.webp",
+        "from": "reactiveadaptations.com",
+        "page": "https://reactiveadaptations.com/bomber-rs-offroad-handcycle/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "reactive-adaptations-hammerhead",
@@ -1404,7 +2145,22 @@
       "Brakes": "Tektro HD-E745 twin 203 mm front, HD-E740 180 mm rear",
       "Wheels": "24 or 26 in front, 26/27.5 in rear; fat option",
       "Frame": "4130 chromoly"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/04a16537e9ef2c02.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/reactive-adaptions-hammerhead",
+        "fills": true
+      },
+      {
+        "src": "/guide/bb7e59333fa70a35.webp",
+        "from": "reactiveadaptations.com",
+        "page": "https://reactiveadaptations.com/hammerhead-offroad-handcycle/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "sport-on-explorer-ultimate",
@@ -1413,7 +2169,7 @@
     "style": "prone",
     "price": "$22,538",
     "usd": 22538,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "suspension": true,
     "about": "The top version of the Explorer, ridden kneeling, with Öhlins suspension front and rear and a motor with both assist and throttle.",
@@ -1427,7 +2183,19 @@
       "Brakes": "Shimano Saint, Galfer 223/180 mm",
       "Wheels": "27.5+ x 3.0 in",
       "Frame": "6082 aluminum"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/08dfefe58a24c330.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-explorer-ultimate"
+      },
+      {
+        "src": "/guide/fb90dac3678209eb.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-explorer-ultimate"
+      }
+    ]
   },
   {
     "slug": "sport-on-fat-explorer",
@@ -1436,7 +2204,7 @@
     "style": "prone",
     "price": "$19,879",
     "usd": 19879,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "suspension": true,
     "about": "An Explorer on 4\" fat tires, ridden kneeling, with full suspension and a 750 W assist motor.",
@@ -1450,15 +2218,27 @@
       "Brakes": "Shimano Saint / Magura MT7 Pro, 203/180 mm",
       "Wheels": "26 x 4.0 in fat",
       "Frame": "6082 aluminum"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/9141b7527d2992a3.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-fat-explorer"
+      },
+      {
+        "src": "/guide/6d02667e53a1d29f.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/sport-on-fat-explorer"
+      }
+    ]
   },
   {
     "slug": "bowhead-reach",
     "name": "Bowhead Reach",
     "maker": "bowhead",
     "style": "a-atv",
-    "price": "From $16,999",
-    "usd": 16999,
+    "price": "From $17,999",
+    "usd": 17999,
     "eAssist": "motor",
     "quad": true,
     "suspension": true,
@@ -1473,7 +2253,20 @@
       "Top speed": "32 km/h / 20 mph",
       "Brakes": "Magura MT5 (MT7 upgrade)",
       "Frame": "Stainless steel (titanium upgrade)"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/5a0f6e63ec2675b7.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/bowhead-reach"
+      },
+      {
+        "src": "/guide/82298e7d9f0996b3.webp",
+        "from": "bowheadcorp.com",
+        "page": "https://www.bowheadcorp.com/bowhead-reach"
+      }
+    ]
   },
   {
     "slug": "bowhead-ranger",
@@ -1487,7 +2280,23 @@
     "suspension": true,
     "about": "",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-ranger-photo-a476.jpg",
-    "link": "https://www.bowheadcorp.com/bowhead-ranger"
+    "link": "https://www.bowheadcorp.com/bowhead-ranger-2wd",
+    "checked": "December 2026",
+    "note": "Also made with four-wheel drive (Ranger 4WD). It has a motor and no hand cranks.",
+    "photos": [
+      {
+        "src": "/guide/abd4c5d96c26cd3a.webp",
+        "from": "bowheadcorp.com",
+        "page": "https://www.bowheadcorp.com/bowhead-ranger-2wd",
+        "fills": true
+      },
+      {
+        "src": "/guide/f7dfbbd3ffb8425e.webp",
+        "from": "bowheadcorp.com",
+        "page": "https://www.bowheadcorp.com/bowhead-ranger-2wd",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "quadrix-axess-e3",
@@ -1499,7 +2308,16 @@
     "suspension": true,
     "about": "The Quadrix Axess e3 is an ideal all-terrain wheelchair equipped with a powerful and silent electric motor and automatic motor brake, making walking, hiking, and discovering new trails accessible for everyone to enjoy the great outdoors.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/quadrix-quadrix-axess-e3-photo-285b.jpg",
-    "link": "https://quadrix-team.com/en/produits/quadrix-axess-e3/"
+    "link": "https://quadrix-team.com/en/produits/quadrix-axess-e3/",
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/a47c6860726056c6.webp",
+        "from": "quadrix-team.com",
+        "page": "https://quadrix-team.com/produits/quadrix-axess-e3/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "quadrix-axess-touch-e3",
@@ -1511,7 +2329,22 @@
     "suspension": true,
     "about": "The Quadrix Axess Touch e3 is an all-terrain wheelchair designed for walking and hiking, featuring a removable joystick and powerful electric motorization.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/quadrix-quadrix-axess-touch-e3-photo-9652.jpg",
-    "link": "https://quadrix-team.com/en/produits/quadrix-axess-touch/"
+    "link": "https://quadrix-team.com/en/produits/quadrix-axess-touch/",
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/714411b404c7ca76.webp",
+        "from": "quadrix-team.com",
+        "page": "https://quadrix-team.com/produits/quadrix-axess-touch/",
+        "fills": true
+      },
+      {
+        "src": "/guide/3984a3064c637479.webp",
+        "from": "quadrix-team.com",
+        "page": "https://quadrix-team.com/produits/quadrix-axess-touch/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "quadrix-watts-e3",
@@ -1523,7 +2356,16 @@
     "suspension": true,
     "about": "The Quadrix Watt's e3 is an exceptional all-terrain electric wheelchair designed for outdoor enthusiasts, offering powerful and silent motorization for diverse terrains, up to 60 km of autonomy, and climbing capabilities up to 1200 meters.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/quadrix-quadrix-watt-s-e3-photo-3b98.jpg",
-    "link": "https://quadrix-team.com/en/produits/quadrix-watts-e3/"
+    "link": "https://quadrix-team.com/en/produits/quadrix-watts-e3/",
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/59d1e9b32702d418.webp",
+        "from": "quadrix-team.com",
+        "page": "https://quadrix-team.com/produits/quadrix-watts-e3/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "quadrix-ibex-e3",
@@ -1541,7 +2383,16 @@
       "Brakes": "Hydraulic disc + parking",
       "Wheels": "24 in rear, 20 in front",
       "Frame": "Aluminum"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/f5f336c0ae748d23.webp",
+        "from": "quadrix-team.com",
+        "page": "https://quadrix-team.com/produits/quadrix-ibex-e3/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "quadrix-hands",
@@ -1558,7 +2409,22 @@
       "Weight": "58 kg (128 lb)",
       "Brakes": "Hydraulic disc + parking",
       "Wheels": "24 in rear, 20 in front"
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/0c0c7b14bc7c8fd6.webp",
+        "from": "quadrix-team.com",
+        "page": "https://quadrix-team.com/produits/quadrix-hands/",
+        "fills": true
+      },
+      {
+        "src": "/guide/bfe0e5266e83369e.webp",
+        "from": "quadrix-team.com",
+        "page": "https://quadrix-team.com/produits/quadrix-hands/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "exotek-exogravity",
@@ -1567,7 +2433,7 @@
     "style": "a-atv",
     "price": "From $16,753",
     "usd": 16753,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "suspension": true,
     "about": "A four-wheel adaptive downhill bike with no motor and no cranks. It has long suspension and big brakes for bike parks, and you need a lift or shuttle to get back up.",
@@ -1578,7 +2444,20 @@
       "Brakes": "Magura or Tektro hydraulic, 220 mm discs",
       "Wheels": "20 x 4.0 in Kenda fat",
       "Frame": "6061 aluminum"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/32982be4f28a27dc.webp",
+        "from": "exotek.no",
+        "page": "https://exotek.no/exogravity",
+        "fills": true
+      },
+      {
+        "src": "/guide/70e1a78f6ccd1a37.webp",
+        "from": "rollinginparadise.com",
+        "page": "https://www.rollinginparadise.com/product-page/exogravity"
+      }
+    ]
   },
   {
     "slug": "orange-phase-ad3-factory",
@@ -1602,7 +2481,20 @@
       "Brakes": "Shimano Saint, 203 mm",
       "Wheels": "27.5 in x 3",
       "Frame": "Aluminum"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/0fb826f91c1d9bf6.webp",
+        "from": "orangebikes.com",
+        "page": "https://orangebikes.com/pages/phase-ad3"
+      },
+      {
+        "src": "/guide/8c8b2e2abadf8588.webp",
+        "from": "orangebikes.com",
+        "page": "https://orangebikes.com/pages/phase-ad3",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "reset-ranger",
@@ -1610,17 +2502,32 @@
     "maker": "reset",
     "style": "a-atv",
     "price": "Ask for a quote",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "motor",
     "suspension": true,
     "about": "An electric downhill trike you sit upright on, with a carbon seat and 195 mm of rear travel. It is driven by the motor rather than by cranks.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reset-ranger.jpg",
-    "link": "https://resetbike.at/ranger/",
+    "link": "https://epilog.at",
     "specs": {
       "Motor": "Up to 5 kW, 250 Nm",
       "Wheels": "24 in enduro",
       "Frame": "Reynolds 631 steel, CNC 6082/7075 aluminum parts"
-    }
+    },
+    "note": "The maker RESET is now called EPILOG.",
+    "photos": [
+      {
+        "src": "/guide/76c986c4c4900b0b.webp",
+        "from": "resetbike.at",
+        "page": "https://resetbike.at/ranger/",
+        "fills": true
+      },
+      {
+        "src": "/guide/04a187612f99678d.webp",
+        "from": "resetbike.at",
+        "page": "https://resetbike.at/ranger/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "batec-hibrid-2",
@@ -1629,7 +2536,7 @@
     "style": "attachable",
     "price": "$10,295",
     "usd": 10295,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "quad": true,
     "about": "A hybrid attachment that clamps onto your own wheelchair: you crank with your arms while a strong motor helps. It suits roads and gentle, compact trails, and comes in versions for both para and quad riders.",
@@ -1645,7 +2552,20 @@
       "Gears": "Batec shift lever: 8 speeds quad / 9 speeds para",
       "Brakes": "Avid BB7 203 mm disc + power cut-off",
       "Wheels": "20\" Maxxis"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/e1473e768dd52526.webp",
+        "from": "batec-mobility.com",
+        "page": "https://batec-mobility.com/en/handbike/batec-hibrid-2/"
+      },
+      {
+        "src": "/guide/1d7921cbcac289bd.webp",
+        "from": "batec-mobility.com",
+        "page": "https://batec-mobility.com/en/handbike/batec-hibrid-2/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "pro-activ-nj1-adaptivbike",
@@ -1661,7 +2581,20 @@
       "Weight": "8.3 kg (18 lb)",
       "Brakes": "Disc, rim or coaster",
       "Wheels": "20\" or 24\""
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/74ef242719b752e6.webp",
+        "from": "proactiv-gmbh.de",
+        "page": "https://www.proactiv-gmbh.de/handbikes/adaptivbikes/nj1-adaptivbike/28/nj1-adaptivbike"
+      },
+      {
+        "src": "/guide/6bde60efa7368bd2.webp",
+        "from": "proactiv-gmbh.de",
+        "page": "https://www.proactiv-gmbh.de/handbikes/adaptivbikes/nj1-adaptivbike/28/nj1-adaptivbike"
+      }
+    ]
   },
   {
     "slug": "pro-activ-nj1-e-assistant",
@@ -1693,7 +2626,7 @@
     "style": "attachable",
     "price": "$2,099",
     "usd": 2099,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "about": "A light, compact manual attachment that turns your wheelchair into a handcycle for the road, with an 8-speed hub and a small 12.5\" wheel.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rio-mobility-dragonfly-2-0.jpg",
@@ -1704,7 +2637,14 @@
       "Gears": "Shimano Nexus 8 hub",
       "Brakes": "Coaster + V-brake parking",
       "Wheels": "12.5 x 1.5"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/ba1a97c24ec883c0.webp",
+        "from": "riomobility.com",
+        "page": "https://riomobility.com/products/dragonfly"
+      }
+    ]
   },
   {
     "slug": "rio-mobility-edragonfly-20",
@@ -1713,7 +2653,7 @@
     "style": "attachable",
     "price": "$2,599",
     "usd": 2599,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "about": "The e-assist version of the Dragonfly attachment, with a 250 W motor and a range of about 12 to 15 miles.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rio-mobility-edragonfly-2-0.jpg",
@@ -1727,7 +2667,14 @@
       "Gears": "7-speed 11-28",
       "Brakes": "140 mm disc + V-brake",
       "Wheels": "12.5 x 1.5"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/1ebe0384963f7b07.webp",
+        "from": "riomobility.com",
+        "page": "https://riomobility.com/products/edragonfly"
+      }
+    ]
   },
   {
     "slug": "stricker-city-11",
@@ -1736,7 +2683,7 @@
     "style": "attachable",
     "price": "$4,236",
     "usd": 4236,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "option",
     "quad": true,
     "about": "A manual wheelchair attachment with an 11-speed hub, for roads and light trails.",
@@ -1748,7 +2695,20 @@
       "Gears": "Shimano 11-speed hub, 38/19 chainring",
       "Brakes": "Disc, V-brake or coaster (model dependent), double mechanical",
       "Wheels": "20\""
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/ce9bb1e14b291e91.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-city-11"
+      },
+      {
+        "src": "/guide/a075d6408ea48421.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/city-7",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "stricker-city-7",
@@ -1757,7 +2717,7 @@
     "style": "attachable",
     "price": "$3,917",
     "usd": 3917,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "option",
     "quad": true,
     "about": "A manual attachment with a 7-speed hub that clamps on and off quickly. It lifts the wheelchair's front casters, which helps on gravel, dirt paths and cobbles.",
@@ -1769,7 +2729,20 @@
       "Gears": "Shimano 7-speed hub (8-speed option), 38/24 chainring",
       "Brakes": "V-brake + coaster brake, lockable parking",
       "Wheels": "20\""
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/b1d40a5621772dd8.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-city-7"
+      },
+      {
+        "src": "/guide/a075d6408ea48421.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/city-7",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "stricker-city-compact",
@@ -1778,7 +2751,7 @@
     "style": "attachable",
     "price": "$2,615",
     "usd": 2615,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "quad": true,
     "about": "Stricker's lowest-priced crank attachment. The handlebar folds in three steps, so it fits in a small car.",
@@ -1790,7 +2763,20 @@
       "Gears": "Shimano 7-speed hub, 69/40 chainring; planetary gear option doubles gears",
       "Brakes": "V-brake + coaster",
       "Wheels": "16\""
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/85d8aedbc9dffa45.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/city-compact"
+      },
+      {
+        "src": "/guide/1d9b56dccd10a218.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-city-compact",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "stricker-city-kid",
@@ -1799,7 +2785,7 @@
     "style": "attachable",
     "price": "$3,544",
     "usd": 3544,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "quad": true,
     "about": "A manual wheelchair attachment for children, with an adjustable axle distance and crank length so it can grow with them.",
@@ -1810,7 +2796,20 @@
       "Max rider weight": "120 kg (265 lb)",
       "Gears": "Shimano 7-speed hub (8 opt.)",
       "Brakes": "V-brake + coaster"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/8e9c2c17a04a3464.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-city-kids"
+      },
+      {
+        "src": "/guide/a96a8566b617930e.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/city-kid",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "stricker-city-max",
@@ -1819,7 +2818,7 @@
     "style": "attachable",
     "price": "$3,977",
     "usd": 3977,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "option",
     "quad": true,
     "about": "A manual attachment geared for hilly and mountainous ground, with a disc brake as well as a V-brake.",
@@ -1831,7 +2830,20 @@
       "Gears": "Shimano Alfine 8-speed hub; Rohloff option",
       "Brakes": "Disc + V-brake",
       "Wheels": "20\""
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/ed115d40c074c6fe.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-city-max"
+      },
+      {
+        "src": "/guide/ca6a8a40840a32c2.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/city-max",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "stricker-city-youth",
@@ -1840,7 +2852,7 @@
     "style": "attachable",
     "price": "$3,442",
     "usd": 3442,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "no",
     "quad": true,
     "about": "A manual wheelchair attachment sized for teenagers, with a 5-speed hub.",
@@ -1852,7 +2864,19 @@
       "Gears": "5-speed internal hub; planetary gear + belt option",
       "Brakes": "Coaster + V-brake parking",
       "Wheels": "20\""
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/5ee70d3a55594e83.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-city-youth"
+      },
+      {
+        "src": "/guide/2484a9ab755c8a6d.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/city-youth"
+      }
+    ]
   },
   {
     "slug": "stricker-lipo",
@@ -1861,7 +2885,7 @@
     "style": "attachable",
     "price": "From $6,300",
     "usd": 6300,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "quad": true,
     "about": "The Lipo Smart is a hybrid attachment: you crank and a hub motor helps, for about 40 km per battery. The Tetra version adds chin controls, a coaster brake and special grips. Dealers still sell it, but it is no longer on Stricker's own product list, and the Smart Dynamic looks like its replacement.",
@@ -1877,7 +2901,20 @@
       "Gears": "8-speed derailleur, 44T",
       "Brakes": "Disc, 2 calipers, lockable",
       "Wheels": "16\", 20\" or 24\""
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/a1338792abff06f5.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-lipo-smart-tetra"
+      },
+      {
+        "src": "/guide/2d788502c7cfdbec.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-lipo-smart-tetra",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "stricker-smart-dynamic",
@@ -1886,7 +2923,7 @@
     "style": "attachable",
     "price": "From $7,186",
     "usd": 7186,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "quad": true,
     "about": "A hybrid attachment whose motor responds to how hard you crank, with traction control for climbing on loose ground. It comes in para and tetra versions.",
@@ -1901,7 +2938,20 @@
       "Gears": "8-speed SRAM grip shift (11-40); Shimano XT Di2 11-speed option",
       "Brakes": "Disc, double mechanical, lockable",
       "Wheels": "16\", 20\" or 24\""
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/54166fe555c51850.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/smart-dynamic"
+      },
+      {
+        "src": "/guide/47af410565c595ca.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/smart-dynamic",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "stricker-smart-free",
@@ -1909,7 +2959,7 @@
     "maker": "stricker-handbikes",
     "style": "attachable",
     "price": "Ask for a quote",
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "about": "A hybrid attachment with no chain: the cranks control the motor electronically, and you choose the effort and cadence digitally. Cranking backwards puts it in reverse.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-smart-free.jpg",
@@ -1923,7 +2973,20 @@
       "Top speed": "25 km/h assist",
       "Brakes": "Motor brake w/ recuperation + Magura MT5 hydraulic + mechanical parking caliper",
       "Wheels": "16\" (Schwalbe Pick-Up 2.15)"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/c81ef677f438b387.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/smart-free",
+        "fills": true
+      },
+      {
+        "src": "/guide/6a841ee39db85e15.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/smart-free"
+      }
+    ]
   },
   {
     "slug": "stricker-smart-wild",
@@ -1932,7 +2995,7 @@
     "style": "attachable",
     "price": "$8,024",
     "usd": 8024,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "yes",
     "quad": true,
     "about": "Stricker's off-road attachment, with a 1500 W motor and wide off-road tires for mountain trails, gravel and mud. It is heavy, and not meant for public roads.",
@@ -1947,7 +3010,20 @@
       "Gears": "10-speed 11-48, 56T chainring (Bike-On lists 16-speed 56/24)",
       "Brakes": "Disc, two calipers, lockable",
       "Wheels": "20\" wide off-road tires"
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/8e6bdd8b72efa933.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-smart-wild"
+      },
+      {
+        "src": "/guide/1c85705f0ecab605.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-smart-wild",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "stricker-ultra",
@@ -1956,7 +3032,7 @@
     "style": "attachable",
     "price": "$3,941",
     "usd": 3941,
-    "checked": "November 2026",
+    "checked": "December 2026",
     "eAssist": "option",
     "quad": true,
     "about": "A sporty manual attachment with 24 speeds, for roads and light trails.",
@@ -1968,7 +3044,20 @@
       "Gears": "24-speed: 8-speed derailleur x 14/28/38 triple",
       "Brakes": "Disc + V-brake",
       "Wheels": "20\""
-    }
+    },
+    "photos": [
+      {
+        "src": "/guide/00694a5a4ccf328a.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/stricker-ultra"
+      },
+      {
+        "src": "/guide/6e2bf1632bef2b99.webp",
+        "from": "stricker-handbikes.de",
+        "page": "https://www.stricker-handbikes.de/en/products/ultra",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "sunrise-medical-attitude-junior",
@@ -1983,7 +3072,21 @@
     "specs": {
       "Weight": "14.5 kg (32 lb)",
       "Wheels": "16\""
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/53fa383df256bc65.webp",
+        "from": "sunrisemedical.eu",
+        "page": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-junior"
+      },
+      {
+        "src": "/guide/3445c8f89df8dc50.webp",
+        "from": "sunrisemedical.eu",
+        "page": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-junior",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "sunrise-medical-attitude-hybrid",
@@ -2006,7 +3109,21 @@
       "Gears": "10-speed",
       "Brakes": "180 mm disc",
       "Wheels": "20\""
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/1cb4fb4b9c79db36.webp",
+        "from": "sunrisemedical.eu",
+        "page": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-hybrid"
+      },
+      {
+        "src": "/guide/986f51eda8cea600.webp",
+        "from": "sunrisemedical.eu",
+        "page": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-hybrid",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "sunrise-medical-attitude-manual",
@@ -2023,7 +3140,21 @@
       "Weight": "14.5 kg (32 lb)",
       "Gears": "30-speed (Orthotec)",
       "Wheels": "20\""
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/4e17acb953f84798.webp",
+        "from": "sunrisemedical.eu",
+        "page": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-manual"
+      },
+      {
+        "src": "/guide/e2aad19a5d2f4e2a.webp",
+        "from": "sunrisemedical.eu",
+        "page": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-manual",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "triride-tribike-e",
@@ -2043,7 +3174,15 @@
       "Gears": "7-speed",
       "Brakes": "Disc + V-brake with cut-off",
       "Wheels": "16\" or 20\""
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/832663d5e3e33c81.webp",
+        "from": "trirideitalia.com",
+        "page": "https://www.trirideitalia.com/en/handbike/tribike-e/"
+      }
+    ]
   },
   {
     "slug": "triride-tribike-e-plus",
@@ -2063,7 +3202,15 @@
       "Gears": "7-speed",
       "Brakes": "Disc + V-brake, regenerative, IBS",
       "Wheels": "16\" or 20\""
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/cfa7e5e281bc726c.webp",
+        "from": "trirideitalia.com",
+        "page": "https://www.trirideitalia.com/en/handbike/tribike-e-plus/"
+      }
+    ]
   },
   {
     "slug": "triride-tribike-manual",
@@ -2081,7 +3228,21 @@
       "Gears": "8 or 11-speed hub",
       "Brakes": "Disc + V-brake",
       "Wheels": "16\" or 20\""
-    }
+    },
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/4c12226fc8b6236b.webp",
+        "from": "trirideitalia.com",
+        "page": "https://www.trirideitalia.com/en/handbike/tribike-manuale/"
+      },
+      {
+        "src": "/guide/a3c0dd9937d13a5e.webp",
+        "from": "trirideitalia.com",
+        "page": "https://www.trirideitalia.com/en/handbike/tribike-manual/",
+        "fills": true
+      }
+    ]
   },
   {
     "slug": "reactive-adaptations-stinger",
@@ -2093,6 +3254,21 @@
     "eAssist": "option",
     "about": "The Reactive Adaptations Stinger is a recumbent off-road trike built for adaptive riders seeking rugged trail performance with a comfortable seated position. It features a high-mounted derailleur to avoid trail debris, 26\" fat tires for superior traction, and an ADI Active Contour seat with a carbon fiber pan (16\" wide, 11\" deep; seatback 15\" wide, 20\" tall). Optional 14-speed Rohloff Speedhub for hill-climbing range. Brakes: Tektro hydraulic disc. Powder-coated frame. Dimensions: ~74\" long, 36\" wide, 30\" tall. Minimum inseam: 27\". Fully customizable for individual rider needs.",
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-stinger-photo-8276.jpg",
-    "link": "https://bike-on.com/shop/p/reactive-adaptions-stinger"
+    "link": "https://bike-on.com/shop/p/reactive-adaptions-stinger",
+    "checked": "December 2026",
+    "photos": [
+      {
+        "src": "/guide/36d0436023fa2383.webp",
+        "from": "Bike-On",
+        "page": "https://bike-on.com/shop/p/reactive-adaptions-stinger",
+        "fills": true
+      },
+      {
+        "src": "/guide/fa8a38a804ab6f6e.webp",
+        "from": "reactiveadaptations.com",
+        "page": "https://reactiveadaptations.com/stinger-offroad-recumbent-bicycle/",
+        "fills": true
+      }
+    ]
   }
 ]

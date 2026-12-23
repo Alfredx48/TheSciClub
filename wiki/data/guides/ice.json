@@ -56,7 +56,7 @@
       "price": {
         "to": 1000,
         "currency": "USD",
-        "note": "a high-quality sled can cost up to about this, says the Canadian Paralympic Committee",
+        "note": "a high-quality sled can cost up to about this, says the Canadian Paralympic Committee.",
         "sources": ["par"]
       },
       "examples": [
@@ -70,12 +70,28 @@
       "detail": "Set the blades wide apart to begin, and bring them closer as your balance improves. A higher back helps if your stomach muscles are weak. How far forward you sit matters too: too far back, and the sled flips backward.\n\nNortheast Passage in New Hampshire rents a sled with sticks for $30 a day or $75 a weekend.",
       "sources": ["kbf", "hub", "usah", "caf", "par", "nep"],
       "picture": {
-        "src": "/guide/9ed938936a79defe.webp",
+        "src": "/guide/57e8133edb9b76e8.webp",
         "from": "Adaptive Rec Hub",
         "page": "https://activeproject.kellybrushfoundation.org/?p=4763",
         "alt": "A sled hockey player gets a push from a standing helper at the rink door",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/ebf47e10e59cfa23.webp",
+          "from": "Tony Webster on Flickr, CC BY-SA 4.0",
+          "page": "https://www.flickr.com/photos/diversey/5607778364/",
+          "alt": "A sled hockey player skates toward the camera.",
+          "fills": true
+        },
+        {
+          "src": "/guide/575ec09f4538d2ff.webp",
+          "from": "Challenged Athletes Foundation",
+          "page": "https://www.challengedathletes.org/adaptive-sports/sled-hockey/",
+          "alt": "A child learns sled hockey with a coach.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "performance-sled",
@@ -94,7 +110,7 @@
       "price": {
         "to": 1000,
         "currency": "USD",
-        "note": "a high-quality sled can cost up to about this, says the Canadian Paralympic Committee",
+        "note": "a high-quality sled can cost up to about this, says the Canadian Paralympic Committee.",
         "sources": ["par"]
       },
       "examples": [
@@ -114,12 +130,28 @@
       "detail": "Unique Inventions, a maker in Canada, sells its lightest models for skilled players who already know their seat height and tilt. Goalies have their own sled and wear gloves with metal picks sewn on the back. A player with both legs needs a different sled than an amputee.",
       "sources": ["hub", "par"],
       "picture": {
-        "src": "/guide/df9cd7cc204806b2.webp",
+        "src": "/guide/bf72d70dbf15dfc2.webp",
         "from": "Canadian Paralympic Committee",
         "page": "https://paralympic.ca/news/focus-para-equipment-trying-out-para-ice-hockey-sled",
         "alt": "A Canadian player leans into a turn in a narrow hockey sled",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/a7cbbbc9618d85e4.webp",
+          "from": "DoD News on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/dodnewsfeatures/41757681075/",
+          "alt": "A sled hockey player reaches for the puck.",
+          "fills": true
+        },
+        {
+          "src": "/guide/bf72d70dbf15dfc2.webp",
+          "from": "Canadian Paralympic Committee",
+          "page": "https://paralympic.ca/news/focus-para-equipment-trying-out-para-ice-hockey-sled/",
+          "alt": "A national team player turns on a custom sled.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "push-sled",
@@ -140,7 +172,7 @@
       "detail": "Call the rink and ask if it has an adaptive sled. Many are made for hockey clubs and can be borrowed for open skating. The one in Toledo, Ohio, also takes wheels for roller skating in summer. You can transfer on the rubber floor beside the rink and get pushed onto the ice.",
       "sources": ["osw", "tol", "nep", "rid"],
       "picture": {
-        "src": "/guide/6533e2886812501e.webp",
+        "src": "/guide/c4c280763a608291.webp",
         "from": "Metroparks Toledo",
         "page": "https://metroparkstoledo.com/recreation-equipment-catalog/recreation-equipment-catalog/adaptive-sleds-for-ice-skating-roller-skating/",
         "alt": "An empty black seat on an ice sled with a tall push handle",
@@ -177,12 +209,28 @@
       "detail": "A stone weighs about 44 pounds and slides about 120 feet. You do not lift it. The stick fits over its handle, and a small turn of the wrist makes it curve. There is no sweeping in wheelchair curling, so your aim has to be right.\n\nLock your brakes. A teammate holds your chair from behind while you push. Before you go on the ice, clean your wheels and let them cool for about five minutes, or they will mark the ice. Clubs often hold open days where you can try it for free.",
       "sources": ["nmc", "cafc", "man", "usac", "wik"],
       "picture": {
-        "src": "/guide/d27f8c17e4e9cf63.webp",
+        "src": "/guide/361be093afabb800.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/wheelchair-curling/",
         "alt": "A man in a wheelchair pushes a curling stone with a long stick",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/bb53350c3f2e3398.webp",
+          "from": "USA Curling",
+          "page": "https://www.usacurling.org/adaptive-curling",
+          "alt": "Two wheelchair curlers at the Paralympics, one steadying the other's chair.",
+          "fills": true
+        },
+        {
+          "src": "/guide/361be093afabb800.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/wheelchair-curling/",
+          "alt": "A wheelchair curler pushes a stone at a club.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "wheelchair-on-ice",
@@ -203,7 +251,7 @@
       "detail": "Buckle your belt, keep the anti-tip wheels on, and have the helper hold the push handles all the time. Dirty tires damage ice, so wipe them. Hands and feet get cold without your noticing.",
       "sources": ["rid", "man"],
       "picture": {
-        "src": "/guide/79aac0c307bdf7e0.webp",
+        "src": "/guide/d5a768095403c4cb.webp",
         "from": "Riedell Skates",
         "page": "https://ice-blog.riedellskates.com/introduction-to-adaptive-ice-skating/",
         "alt": "A skater pushes a young person in a wheelchair on the ice",
@@ -337,7 +385,7 @@
       "url": "https://vimeo.com/329198708",
       "about": "A player with a T4 injury, in one minute.",
       "checked": true,
-      "poster": "/guide/b6cf7193470a5d0a.webp"
+      "poster": "/guide/8b4a74a3bbe6cbbf.webp"
     },
     {
       "title": "Sled Hockey: Equipment",
@@ -345,7 +393,7 @@
       "url": "https://vimeo.com/1069684286",
       "about": "A player shows the sled and the gear.",
       "checked": true,
-      "poster": "/guide/5ebfd099804b0d8d.webp"
+      "poster": "/guide/af4a389a4e6140e0.webp"
     },
     {
       "title": "Sled Hockey: Transferring In",
@@ -353,7 +401,7 @@
       "url": "https://vimeo.com/1069683456",
       "about": "From wheelchair to sled.",
       "checked": true,
-      "poster": "/guide/d1d09a7f108778e0.webp"
+      "poster": "/guide/1a232e584204a24e.webp"
     },
     {
       "title": "Transferring Out of Sled with an electric lift",
@@ -361,7 +409,7 @@
       "url": "https://vimeo.com/1069687320",
       "about": "Getting back up from the floor.",
       "checked": true,
-      "poster": "/guide/6f21f73af7fa15e1.webp"
+      "poster": "/guide/fda54f738578657d.webp"
     },
     {
       "title": "Sled Hockey Rules",
@@ -369,7 +417,7 @@
       "url": "https://vimeo.com/1069679987",
       "about": "The rules in about a minute.",
       "checked": true,
-      "poster": "/guide/6138060665ee23ea.webp"
+      "poster": "/guide/9a0b0c750ff56c21.webp"
     },
     {
       "title": "Para Ice Hockey: Sports of the Paralympic Winter Games",
@@ -385,7 +433,7 @@
       "url": "https://www.youtube.com/watch?v=h8PrXgSDLOg",
       "about": "Inside a sled maker.",
       "checked": true,
-      "poster": "/guide/74ffdf44a5463445.webp"
+      "poster": "/guide/9d4654f882f32135.webp"
     }
   ],
   "links": [

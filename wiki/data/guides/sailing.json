@@ -52,7 +52,7 @@
         "from": 8149,
         "to": 12190,
         "currency": "AUD",
-        "note": "new, without tax or shipping, from Australia",
+        "note": "new, without tax or shipping, from Australia.",
         "sources": ["h2b", "h303"]
       },
       "examples": [
@@ -72,12 +72,28 @@
       "detail": "The Hansa 2.3 is for one person up to 100 kg (220 lb), and a wide version takes two. The 303 has a second sail and takes two adults, up to 160 kg (350 lb). Sailing thinks of these as beginner boats, but they also have world championships.\n\nThe steering stick lifts out while you get in. The 2.3 can be fitted with electric controls.",
       "sources": ["h23", "h2w", "h2b", "h303", "hcl", "swn"],
       "picture": {
-        "src": "/guide/f998bdac76452553.webp",
+        "src": "/guide/d3b241e3ee56cc06.webp",
         "from": "International Hansa Class",
         "page": "https://hansaclass.org/about/hansa-303",
         "alt": "Small sailboats with white, yellow and blue sails in a city harbor",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/d3b241e3ee56cc06.webp",
+          "from": "International Hansa Class Association",
+          "page": "https://hansaclass.org/about/hansa-303/",
+          "alt": "Small keel boats sail past city buildings.",
+          "fills": true
+        },
+        {
+          "src": "/guide/ff59669e9826d957.webp",
+          "from": "International Hansa Class Association",
+          "page": "https://hansaclass.org/about/hansa-303/",
+          "alt": "Two sailors in a small boat with orange sails.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "martin-16",
@@ -109,12 +125,21 @@
       "detail": "The Martin 16 was designed in Canada for sailors with disabilities. It has 330 pounds of lead in the keel and foam in the hull. Two people may weigh 400 pounds together. Your seat adjusts and stays on the center line, so you do not move when the boat turns.",
       "sources": ["m16", "swn"],
       "picture": {
-        "src": "/guide/111ed3b11b99870a.webp",
+        "src": "/guide/77d420e7098dee69.webp",
         "from": "KAPE Boatworks",
         "page": "https://martin16.com/about-us2/the-martin16",
         "alt": "A sailor seated low in a white Martin 16, leaning in the wind",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/51a2729e954d43ad.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/accessible-sailing-the-unlikely-sailor/",
+          "alt": "A sailor steers a Martin 16.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "two-seat-keelboat",
@@ -144,7 +169,23 @@
         }
       ],
       "detail": "The RS Venture Connect has a 130 kg (287 lb) keel and rights itself if it goes over. The seats and controls plug in and out, so a club can use one boat for everyone. The two sailors decide who steers and who handles the sails. It is one of the boats used in para world championships.",
-      "sources": ["rs", "swn", "ws"]
+      "sources": ["rs", "swn", "ws"],
+      "picture": {
+        "src": "/guide/9275e416614e5ee4.webp",
+        "from": "RS Sailing",
+        "page": "https://www.rssailing.com/?p=8489",
+        "alt": "Two white molded seats with a steering lever and a control console",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/17bf416e9bbda9f5.webp",
+          "from": "RS Sailing",
+          "page": "https://www.rssailing.com/project/rs-venture-connect-scs/",
+          "alt": "Two sailors in high-backed seats, side by side.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "breath-joystick",
@@ -176,7 +217,7 @@
       "detail": "The TetraSail comes from the University of Utah, the same team that made the TetraSki. You and an instructor share the controls. One of its sailors, who uses a ventilator, was filmed sailing on a Utah reservoir. The Martin 16 and Hansa boats can carry similar controls.",
       "sources": ["pe", "ku", "va", "usm", "ws"],
       "picture": {
-        "src": "/guide/758181de92559917.webp",
+        "src": "/guide/c76f6a91e3707d41.webp",
         "from": "University of Utah",
         "page": "https://pedel.cs.utah.edu/projects/180",
         "alt": "A man on a dock setting up the breath control on a small sailboat",
@@ -209,12 +250,21 @@
       "detail": "The Impossible Dream is 60 feet long and was built in 2002 for a paraplegic sailor. It has three lifts, and every part can be reached on wheels. A nonprofit based in Miami runs it, winters there, and sails up the East Coast in summer. New Mobility reported that its day trips were free.",
       "sources": ["imp", "nmp"],
       "picture": {
-        "src": "/guide/47b2f9823024110a.webp",
+        "src": "/guide/aec074d03606a5fa.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/adaptive-sailing-impossible-dream/",
         "alt": "The large catamaran Impossible Dream under a painted sail off Miami",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/aec074d03606a5fa.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/adaptive-sailing-impossible-dream/",
+          "alt": "A large accessible catamaran under sail.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "pontoon",
@@ -235,12 +285,21 @@
       "detail": "Gates are often 28 to 32 inches wide, and some makers will widen one to 36 inches when you order. Aluminum rails are easier to change than fiberglass sides. The driver should speed up gently: a man told New Mobility that his wheelchair flipped over when the driver hit the gas. A 24-foot boat or longer works best for him.",
       "sources": ["nmp", "nmf", "pdb"],
       "picture": {
-        "src": "/guide/891c0178208af20d.webp",
+        "src": "/guide/efd641bbed5b35db.webp",
         "from": "Pontoon & Deck Boat",
         "page": "https://pdbmagazine.com/2023/08/easily-accessible-pontoons-let-everyone",
         "alt": "A pontoon boat with seats and an open deck, seen from above",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/0725c83f3bc7e20a.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/accessible-power-boats/",
+          "alt": "A pontoon boat on a mountain lake.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "ramp-boat",
@@ -272,12 +331,28 @@
       "detail": "In Britain and Ireland, Wheelyboats have a bow door and are rented at many lakes. In the United States, New Mobility wrote about a 20-foot catamaran with a front ramp from ADA Boats in Florida that holds two power chairs. We did not check whether it is still made. Other owners had an aluminum boat maker add a ramp and a side console, or put a lift on their dock.",
       "sources": ["wb", "nmf", "nmp"],
       "picture": {
-        "src": "/guide/43fed25e3ffe2a42.webp",
+        "src": "/guide/1ed898a2b54bce1e.webp",
         "from": "The Wheelyboat Trust",
         "page": "https://opossum-frog-d96a.squarespace.com/wheelyboat-models",
         "alt": "A group in life jackets on a white open motorboat",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/6e0b0ce6e6c2abf5.webp",
+          "from": "The Wheelyboat Trust",
+          "page": "https://www.wheelyboats.org/",
+          "alt": "A passenger in a wheelchair on the lowered ramp of a boat.",
+          "fills": true
+        },
+        {
+          "src": "/guide/1ed898a2b54bce1e.webp",
+          "from": "The Wheelyboat Trust",
+          "page": "https://www.wheelyboats.org/",
+          "alt": "A group on the water in a boat with a ramp.",
+          "fills": true
+        }
+      ]
     }
   ],
   "accessories": [
@@ -387,7 +462,7 @@
       "url": "https://www.youtube.com/watch?v=LPE1yctpaEA",
       "about": "The seats and controls of a two-seat adaptive boat.",
       "checked": true,
-      "poster": "/guide/c946d8f9ee1392e0.webp"
+      "poster": "/guide/a928e66214f51430.webp"
     },
     {
       "title": "Update: RS Venture Connect SCS Electro pack explained",
@@ -395,7 +470,7 @@
       "url": "https://www.youtube.com/watch?v=RQlgif5G2T8",
       "about": "How power assist works.",
       "checked": true,
-      "poster": "/guide/3d3ea8d881542432.webp"
+      "poster": "/guide/28ee0d5c26f7e25f.webp"
     },
     {
       "title": "Steering options for dinghy sailors with disabilities",
@@ -403,7 +478,7 @@
       "url": "https://www.youtube.com/watch?v=r-l_D6VsE08",
       "about": "Joysticks and other ways to steer.",
       "checked": true,
-      "poster": "/guide/4a40fc1956e65dc7.webp"
+      "poster": "/guide/4b5c05647dfb58d9.webp"
     },
     {
       "title": "Rigging a Hansa 303",
@@ -419,7 +494,7 @@
       "url": "https://www.youtube.com/watch?v=j7JHHgrmYw0",
       "about": "What racing looks like.",
       "checked": true,
-      "poster": "/guide/251601044c113b7d.webp"
+      "poster": "/guide/c9b0373edc187fa7.webp"
     }
   ],
   "links": [

@@ -42,7 +42,7 @@
         "from": 40,
         "to": 40,
         "currency": "USD",
-        "note": "new, listed price",
+        "note": "new, listed price.",
         "sources": ["sa"]
       },
       "examples": [
@@ -54,7 +54,12 @@
         }
       ],
       "detail": "A writer with a C5-6 injury fly-fishes with a cuff like this. He casts a little from the side, has no working triceps, and has landed trout of more than 5 pounds. He uses a fly reel with a spring inside: he taps a lever with his other hand and it winds the line in. Practice casting on a lawn first.",
-      "sources": ["sa", "ff", "tg"]
+      "sources": ["sa", "ff", "tg"],
+      "picture": {
+        "src": "/guide/b942452578d69c6d.webp",
+        "from": "pisceshealth.com",
+        "page": "https://pisceshealth.com/strong-arm-2-fishing-aid"
+      }
     },
     {
       "id": "rod-mount",
@@ -78,7 +83,7 @@
         "from": 725,
         "to": 885,
         "currency": "USD",
-        "note": "a swiveling mount with handles. Simple holders cost less",
+        "note": "a swiveling mount with handles. Simple holders cost less.",
         "sources": ["fm"]
       },
       "examples": [
@@ -92,7 +97,7 @@
       "detail": "With the Be Adaptive mount, you or a friend cast by hand and drop the rod into the mount. You then pull back on a handle to set the hook. One of the handles can be a roller that you lay your arm on. The plate goes under your cushion and must be fastened to the chair.",
       "sources": ["fm", "tg", "inc"],
       "picture": {
-        "src": "/guide/6e8995d1a78f06e7.webp",
+        "src": "/guide/c1c83434eee8db92.webp",
         "from": "Be Adaptive Equipment",
         "page": "https://beadaptive.com/product/fishing-mount/",
         "alt": "A fishing rod in a swiveling mount with two handles and a seat plate"
@@ -120,7 +125,7 @@
         "from": 900,
         "to": 900,
         "currency": "USD",
-        "note": "one deep-sea model on sale, without rod or battery",
+        "note": "one deep-sea model on sale, without rod or battery.",
         "sources": ["mud"]
       },
       "examples": [
@@ -146,7 +151,7 @@
       "detail": "A man in Australia with a C3-4 injury reels in his own fish with one big button on his rod holder, while his partner baits and casts. Inclusive Inc, whose products come from a company started by a man with quadriplegia, sells a small electric reel with a choice of switches, alone or as a set with rod and holder.",
       "sources": ["etm", "tg", "inc", "mud", "usb"],
       "picture": {
-        "src": "/guide/56c465143d9fae3c.webp",
+        "src": "/guide/440dfa8af8803882.webp",
         "from": "Mud Hole",
         "page": "https://mudhole.com/products/daiwa-tanacom-300j-electric-reel",
         "alt": "A black electric reel with a small screen and a gold handle"
@@ -195,7 +200,23 @@
         "page": "https://mdc.mo.gov/magazines/conservationist/2017-05/ready-willing-empowered",
         "alt": "A woman in a power wheelchair fishes from a dock with a railing",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/5e0883784bff4bce.webp",
+          "from": "U.S. Fish and Wildlife Service Headquarters on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/usfwshq/27841825523/",
+          "alt": "A man in a wheelchair fishes from an accessible pier.",
+          "fills": true
+        },
+        {
+          "src": "/guide/0cf6d541ec7210e0.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/accessible-power-boats-fishing/",
+          "alt": "A man in a wheelchair holds up a fish on an accessible boat.",
+          "fills": true
+        }
+      ]
     }
   ],
   "accessories": [

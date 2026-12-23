@@ -20,7 +20,7 @@ const models = (n: number) => (n === 1 ? '1 model' : `${n} models`);
 export function StyleCards({ except }: { except?: StyleId }) {
   return (
     <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3">
-      {STYLES.filter(({ id }) => id !== except).map(({ id, name, picture }) => {
+      {STYLES.filter(({ id }) => id !== except).map(({ id, name, picture, shows }) => {
         const cycles = ofStyle(id);
         const range = priceRange(cycles);
         return (
@@ -29,13 +29,11 @@ export function StyleCards({ except }: { except?: StyleId }) {
               page={`handcycles=${id}`}
               className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis"
             >
-              <img
-                src={picture}
-                alt=""
-                width={320}
-                height={240}
-                loading="lazy"
-                className="h-28 w-full bg-white object-contain p-2 sm:h-40"
+              <StylePicture
+                id={id}
+                picture={picture}
+                shows={shows}
+                className="h-28 w-full sm:h-40"
               />
               <span className="flex grow flex-col border-line border-t p-3 sm:p-4">
                 <span className="font-bold leading-snug sm:text-[1.125rem]">{name}</span>

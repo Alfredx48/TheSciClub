@@ -1,54 +1,24 @@
 import { ArrowRight } from 'lucide-react';
-import type { ReactNode } from 'react';
-import itemData from './data/items.json';
 import { Find } from './find';
 import { ItemCards, More, OtherTypes, QuadTag, References, Shown, Types } from './guide-cards';
-import { type EquipmentType, type Guide, type Item, inUse, priceText, typeSlug } from './guides';
+import { type EquipmentType, type Guide, inUse, priceText, typeSlug } from './guides';
 import { ProsAndCons } from './handcycle-cards';
 import { Where } from './handcycle-pages';
+import { ITEMS, itemsOf } from './items';
 import { withGuide } from './load-guide';
-import { byOrganization, COUNTED_SPORTS, isPlaced, makerOf, matching } from './organizations';
+import { byOrganization, COUNTED_SPORTS, makerOf, matching } from './organizations';
+import { Photos } from './photos';
 import { RichText } from './rich-text';
 import { Camps, Join, Paying } from './sections';
 import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
 import { SportTop } from './sport-top';
 import { type SportId, sportName } from './sports';
+import { FirstSteps } from './steps';
 import { Videos } from './video';
-
-const ITEMS = itemData as unknown as readonly Item[];
-const itemsOf = (sport: SportId, type?: string) =>
-  ITEMS.filter((item) => item.sport === sport && (type === undefined || item.type === type));
 
 const TITLE = 'font-bold font-display text-[2.125rem] leading-[1.1] sm:text-[2.875rem]';
 const CARD = 'rounded-2xl border border-line bg-paper p-5 sm:p-6';
 const SECTION = 'mt-14 sm:mt-16';
-
-function Steps({
-  heading,
-  steps,
-  numbered,
-  children,
-}: {
-  heading: string;
-  steps: readonly string[];
-  numbered?: true;
-  children?: ReactNode;
-}) {
-  const List = numbered ? 'ol' : 'ul';
-  return (
-    <div className={CARD}>
-      <h2 className="font-bold font-display text-[1.375rem]">{heading}</h2>
-      <List className={`mt-3 grid gap-2 pl-5 ${numbered ? 'list-decimal' : 'list-disc'}`}>
-        {steps.map((step) => (
-          <li key={step} className="pl-1">
-            {step}
-          </li>
-        ))}
-      </List>
-      {children}
-    </div>
-  );
-}
 
 function OtherSports({ sport }: { sport: SportId }) {
   return (
@@ -75,10 +45,10 @@ function OtherSports({ sport }: { sport: SportId }) {
 function Games({ guide: { id: sport, sports = [] } }: { guide: Guide }) {
   return (
     <section id="games" className="mt-9 sm:mt-10">
-      <h2 className={HEADING}>What you can play</h2>
+      <h2 className={HEADING}>{sport === 'court' ? 'What you can play' : 'What you can do'}</h2>
       <ul className="mt-5 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {sports.map(({ id, name, about, who, how, start }) => {
-          const photo = inUse(sport, id);
+          const photo = inUse(sport, `game-${id}`);
           return (
             <li key={id} className="overflow-hidden rounded-2xl border border-line bg-paper">
               {photo && <Shown picture={photo} sport={sport} className="h-48 w-full" />}
@@ -174,6 +144,7 @@ interface SportGuideProps {
 function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
   const { lead, typesHeading, typesIntro, start, safety } = guide.page;
   const all = matching(sport, '').filter(({ maker }) => !maker);
+  const others = itemsOf(sport, null);
   const priced = guide.types.some(({ price }) => price);
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
@@ -181,36 +152,28 @@ function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
         All sports
       </PageLink>
       <SportTop sport={sport}>
-        {lead} {all.filter(isPlaced).length} places, from {byOrganization(all).length}{' '}
-        organizations.
+        {lead} {byOrganization(all).length} organizations offer it.
       </SportTop>
       {guide.sports && <Games guide={guide} />}
       <section id="types" className={guide.sports ? SECTION : 'mt-9 sm:mt-10'}>
         <h2 className={HEADING}>{typesHeading}</h2>
         {typesIntro && <p className="mt-2 max-w-[42rem] text-[1.0625rem]">{typesIntro}</p>}
         <Types guide={guide} />
+        {others.length > 0 && (
+          <>
+            <h3 className="mt-8 font-bold font-display text-[1.375rem] leading-snug">
+              Other equipment
+            </h3>
+            <ItemCards items={others} />
+          </>
+        )}
         {priced && (
           <p className="mt-4 max-w-[46rem] text-ink2">
             Prices are for new ones, before options. Ask before you buy.
           </p>
         )}
       </section>
-      <section id="start" className={`${SECTION} grid gap-3 md:grid-cols-2`}>
-        <Steps heading="Getting started" steps={start} numbered />
-        <Steps heading="Stay safe" steps={safety}>
-          <p className="mt-4 border-line border-t pt-4">
-            Read about{' '}
-            <a href="https://msktc.org/sci/factsheets/skincare" className={LINK}>
-              your skin
-            </a>{' '}
-            and{' '}
-            <a href="https://msktc.org/sci/factsheets/autonomic-dysreflexia" className={LINK}>
-              autonomic dysreflexia
-            </a>
-            , and ask your doctor what to watch for.
-          </p>
-        </Steps>
-      </section>
+      <FirstSteps start={start} safety={safety} />
       {guide.videos && guide.videos.length > 0 && (
         <section id="videos" className={SECTION}>
           <h2 className={HEADING}>See how it is done</h2>
@@ -250,6 +213,7 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
   const makers = [...new Set(items.map(({ maker }) => maker))].flatMap(
     (slug) => makerOf(slug) ?? [],
   );
+  const photos = (type.photos ?? []).map(({ src, from = '' }) => ({ src, from }));
   const from = (guide.sources ?? []).filter((source) => sources.includes(source.id));
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
@@ -303,6 +267,11 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
           <RichText text={detail} photos={[]} />
         </section>
       )}
+      {photos.length > 0 && (
+        <div className="mt-10 max-w-[56rem]">
+          <Photos photos={photos} />
+        </div>
+      )}
       {items.length > 0 ? (
         <section id="models" className={SECTION}>
           <h2 className={HEADING}>{items.length === 1 ? 'The model' : `${items.length} models`}</h2>
@@ -340,7 +309,7 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
           <OtherTypes guide={guide} except={id} />
         </section>
       )}
-      {makers.length > 0 && <Where title="Where to find one" riding={[]} makers={makers} />}
+      {makers.length > 0 && <Where title="Who makes them" riding={[]} makers={makers} makersOnly />}
       <p className="mt-8">
         <PageLink page={`sport=${sport}`} part="#map" className={LINK}>
           See where to try {sportName(sport).toLowerCase()}
@@ -366,8 +335,9 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
   const item = ITEMS.find((one) => one.slug === slug);
   if (!item) return null;
   const { name, about, price, checked, quad, specs = {}, link, pictures = [], sport, type } = item;
+  const { gone, madeBy } = item;
   const maker = makerOf(item.maker);
-  const others = itemsOf(sport, type).filter((one) => one !== item);
+  const others = itemsOf(sport, type ?? null).filter((one) => one !== item);
   const [first, ...rest] = pictures;
   const facts = Object.entries(specs);
   return (
@@ -379,11 +349,12 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
         {type ? 'All of this type' : sportName(sport)}
       </PageLink>
       <div className="mt-1 overflow-hidden rounded-3xl border border-line bg-paper lg:grid lg:grid-cols-2">
-        <Shown
-          picture={first}
-          sport={sport}
-          className="h-64 w-full sm:h-80 lg:h-full lg:min-h-96"
-        />
+        <figure className="flex flex-col bg-white">
+          <Shown picture={first} sport={sport} className="h-64 w-full grow sm:h-80 lg:min-h-96" />
+          {first?.from && (
+            <figcaption className="p-3 text-[0.9375rem] text-ink2">Photo: {first.from}</figcaption>
+          )}
+        </figure>
         <div className="border-line border-t p-5 sm:p-8 lg:border-t-0 lg:border-l">
           <h1 className={`${TITLE} text-emphasis`}>{name}</h1>
           {maker && (
@@ -394,7 +365,9 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
               </PageLink>
             </p>
           )}
-          {price && (
+          {!maker && madeBy && <p className="mt-2">Made by {madeBy}</p>}
+          {gone && <p className="mt-4 font-bold text-[1.25rem]">No longer made</p>}
+          {price && !gone && (
             <p className="mt-4">
               <span className="font-bold text-[1.25rem]">{price}</span>
               {checked && <span className="block text-ink2">Checked in {checked}</span>}
@@ -424,11 +397,11 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
         </div>
       </div>
       {rest.length > 0 && (
-        <ul className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <ul className="mt-3 grid gap-3 sm:grid-cols-2">
           {rest.map((picture) => (
             <li key={picture.src} className="overflow-hidden rounded-2xl border border-line">
               <a href={picture.src} aria-label={`${picture.alt ?? name}, larger`}>
-                <Shown picture={picture} sport={sport} className="h-36 w-full" />
+                <Shown picture={picture} sport={sport} className="h-64 w-full" />
               </a>
             </li>
           ))}

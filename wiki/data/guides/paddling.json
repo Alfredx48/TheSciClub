@@ -59,7 +59,7 @@
         "from": 1249,
         "to": 1249,
         "currency": "USD",
-        "note": "one recreational model, new, without adaptations",
+        "note": "one recreational model, new, without adaptations.",
         "sources": ["ao2"]
       },
       "examples": [
@@ -78,7 +78,16 @@
         "page": "https://bendingbranches.com/blogs/resources/adaptive-kayaking-and-canoeing-get-more-people-on-the-water",
         "alt": "Two people in a tandem kayak, the front one using a supported paddle",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/3e68e9e1f5dca281.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/adaptive-kayaking/",
+          "alt": "Two paddlers in a tandem kayak in white water.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "sit-inside",
@@ -102,7 +111,7 @@
         "from": 599,
         "to": 1099,
         "currency": "USD",
-        "note": "new, without adaptations",
+        "note": "new, without adaptations.",
         "sources": ["ao2"]
       },
       "examples": [
@@ -128,12 +137,28 @@
       "detail": "Look for a recreational model with a large cockpit, not a narrow sea or whitewater kayak. The large opening makes room for a transfer and for your legs. Both of the makers of adaptive parts we read fit them to this type first.\n\nMeasure the seat before you buy. A foam or air cushion raises you, and a higher seat makes the boat less steady.",
       "sources": ["ao1", "ao2", "nch", "ca1"],
       "picture": {
-        "src": "/guide/0f893d9d3037ba4d.webp",
+        "src": "/guide/fe454670a44a1440.webp",
         "from": "Angle Oar",
         "page": "https://www.angleoar.com/adaptive-kayaks",
         "alt": "A man in a red kayak with outriggers and a mounted paddle",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/53ad2609161b46a5.webp",
+          "from": "City of Greenville, North Carolina on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/cityofgreenvillenc/54859189211/",
+          "alt": "A paddler in a sit-inside kayak, seen from behind.",
+          "fills": true
+        },
+        {
+          "src": "/guide/e9d0d6dd35aa2d0d.webp",
+          "from": "City of Greenville, North Carolina on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/cityofgreenvillenc/54859495370/",
+          "alt": "A paddler with a paddle support on the deck of a sit-inside kayak.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "sit-on-top",
@@ -158,12 +183,21 @@
       "detail": "It is the simplest boat to get on from a low dock or a beach. Protect your legs and feet from the hard deck and the sun. If you fall in, you have to pull yourself back up over the side, so practice that with help in shallow water.",
       "sources": ["nch", "ao1", "ao4"],
       "picture": {
-        "src": "/guide/4c0d8efd1bc1e14b.webp",
+        "src": "/guide/4ef9b95b4b316dc2.webp",
         "from": "Angle Oar",
         "page": "https://www.angleoar.com/adaptive-kayak-paddle-versa",
         "alt": "A man paddling a blue kayak with a supported paddle",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/a984c010a7398826.webp",
+          "from": "U.S. Adaptive Recreation Center (USARC)",
+          "page": "https://www.usarc.org/",
+          "alt": "A group floats on yellow sit-on-top kayaks on a lake.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "canoe",
@@ -200,7 +234,16 @@
         "page": "https://aquabound.com/blogs/resources/adaptive-kayaking-offers-freedom-for-people-with-disabilities",
         "alt": "A man in a wheelchair trying a one-arm canoe paddle on a dock",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/175b7a4063299aaf.webp",
+          "from": "Senator Tim Kaine on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/94393826@N02/9670856847/",
+          "alt": "A group in canoes on a wide river.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "paddleboard",
@@ -266,12 +309,28 @@
       "detail": "On a trip the National Ability Center ran near Moab, the only special equipment was a chair with a back mounted near the front of the raft. The rest was guides who knew what to do. Colorado Discover Ability has taken quadriplegics on the river too.\n\nAsk ahead about the boat ramp, how you get in, the class of the rapids, the toilet, and how your wheelchair travels.",
       "sources": ["vu", "wt", "rm"],
       "picture": {
-        "src": "/guide/df330b0ec56a9b0d.webp",
+        "src": "/guide/b3a2b0aff60a0498.webp",
         "from": "Austen Diamond, Visit Utah",
         "page": "https://www.visitutah.com/articles/adaptive-recreation-rafting-utah",
         "alt": "A raft trip on the Colorado River near Moab",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/88247a44f67bb1e1.webp",
+          "from": "Raft Masters",
+          "page": "https://raftmasters.com/accessibility-accommodations/",
+          "alt": "A family in helmets and life jackets in a red raft.",
+          "fills": true
+        },
+        {
+          "src": "/guide/b3a2b0aff60a0498.webp",
+          "from": "Visit Utah",
+          "page": "https://www.visitutah.com/articles/adaptive-recreation-rafting-utah",
+          "alt": "A guide with raised arms on a raft below red rocks.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "rowing-shell",
@@ -303,12 +362,21 @@
       "detail": "Rowing splits people by what they can use. PR1 is arms and shoulders only, with a chest strap, a seat with a back and floats on the boat. PR2 is arms and trunk on a fixed seat. PR3 is for people who can use their legs on a sliding seat.\n\nMost people start on a rowing machine with a fixed seat locked on. Bring your own cushion if it fits. Straps are there for support but must open at once if the boat turns over. Coaches check this before you go out.",
       "sources": ["br", "us", "nm2", "c2", "emp"],
       "picture": {
-        "src": "/guide/4e4ec283b3ff7640.webp",
+        "src": "/guide/97ca931ee77f2119.webp",
         "from": "Chad Petrie, New Mobility",
         "page": "https://newmobility.com/the-joys-of-adaptive-rowing/",
         "alt": "Two women with paraplegia rowing a double scull with floats",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/9264aee0a70a7555.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/the-joys-of-adaptive-rowing/",
+          "alt": "A rower sits on the dock next to a wheelchair.",
+          "fills": true
+        }
+      ]
     }
   ],
   "accessories": [
@@ -461,7 +529,7 @@
       "url": "https://www.youtube.com/watch?v=vVclTT1T03g",
       "about": "An independent living center tries it",
       "checked": true,
-      "poster": "/guide/df5c565f7100ebda.webp"
+      "poster": "/guide/b5342b7884a21212.webp"
     },
     {
       "title": "Cal Poly Adaptive Paddling Weekend March 2018",
@@ -469,7 +537,7 @@
       "url": "https://www.youtube.com/watch?v=B7vAjrzsSs0",
       "about": "People paddling with different equipment",
       "checked": true,
-      "poster": "/guide/07e5d1d087336001.webp"
+      "poster": "/guide/a975b3f74679ba37.webp"
     },
     {
       "title": "What is an Adaptive Kayak Boat Launch",
@@ -477,7 +545,7 @@
       "url": "https://www.youtube.com/watch?v=aUPBXvWV4p4",
       "about": "Transferring at an adaptive dock",
       "checked": true,
-      "poster": "/guide/0dcf6d1aa328fb50.webp"
+      "poster": "/guide/1b6492c3422ec384.webp"
     },
     {
       "title": "Accessible Kayak Launch Leaser Lake for Adaptive Rowing",
@@ -485,7 +553,7 @@
       "url": "https://www.youtube.com/watch?v=PUj4-Jq3uPo",
       "about": "An accessible launch in use",
       "checked": true,
-      "poster": "/guide/7b40fcaa5c13f56c.webp"
+      "poster": "/guide/9401335cf990bae9.webp"
     }
   ],
   "links": [

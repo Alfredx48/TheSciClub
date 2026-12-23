@@ -42,7 +42,7 @@
         "from": 4299,
         "to": 4595,
         "currency": "USD",
-        "note": "new, before options",
+        "note": "new, before options.",
         "sources": ["p4", "te"]
       },
       "examples": [
@@ -63,11 +63,27 @@
       "sources": ["p4", "te", "cb", "kb"],
       "group": "chairs",
       "picture": {
-        "src": "/guide/7d1610b8e82cbcff.webp",
+        "src": "/guide/c49e94b448d74b67.webp",
         "from": "PER4MAX",
         "page": "https://per4max.com/products/thunder-adjustable",
         "alt": "PER4MAX Thunder Adjustable sport wheelchair"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/05c7a7a807206531.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/53025196399/",
+          "alt": "A woman in a sport wheelchair swings at a softball.",
+          "fills": true
+        },
+        {
+          "src": "/guide/bfae70e479f3a16c.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/53025196699/",
+          "alt": "A wheelchair softball player swings the bat.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "basketball",
@@ -94,7 +110,7 @@
         "from": 3895,
         "to": 7745,
         "currency": "USD",
-        "note": "new. The high end is titanium",
+        "note": "new. The high end is titanium.",
         "sources": ["p4"]
       },
       "examples": [
@@ -115,11 +131,27 @@
       "sources": ["p4", "ip", "kb", "cb", "bk"],
       "group": "chairs",
       "picture": {
-        "src": "/guide/6dd0e26d94f2143a.webp",
+        "src": "/guide/300fc74ef9344971.webp",
         "from": "PER4MAX",
         "page": "https://per4max.com/products/thunder-basketball",
         "alt": "PER4MAX Thunder basketball wheelchair"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/846e4cdd2c9bb353.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/52213142869/",
+          "alt": "Two basketball players in chairs with angled wheels.",
+          "fills": true
+        },
+        {
+          "src": "/guide/5e67be02069475be.webp",
+          "from": "Glasgow Rocks Wheelchair Basketball on Flickr, CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/glasgowrockswheelchairbasketball/49539171056/",
+          "alt": "A player pushes a basketball chair across the court.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "tennis",
@@ -142,7 +174,7 @@
         "from": 3895,
         "to": null,
         "currency": "USD",
-        "note": "new. A USTA guide says $2,000 to $3,000, which looks old",
+        "note": "new. A USTA guide says $2,000 to $3,000, which looks old.",
         "sources": ["p4"]
       },
       "examples": [
@@ -163,11 +195,27 @@
       "sources": ["p4", "ug", "uf", "ip", "kt"],
       "group": "chairs",
       "picture": {
-        "src": "/guide/bc7fff2128988de0.webp",
+        "src": "/guide/6b886ac3d99b8294.webp",
         "from": "PER4MAX",
         "page": "https://per4max.com/products/thunder-tennis",
         "alt": "PER4MAX Thunder tennis wheelchair"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/0bd19b3f837f02a2.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/53058429075/",
+          "alt": "A woman plays wheelchair pickleball.",
+          "fills": true
+        },
+        {
+          "src": "/guide/69cd0e114165a574.webp",
+          "from": "Edwin Martinez on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/rhythmstrip/9702165113/",
+          "alt": "A wheelchair tennis player serves.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "rugby-offense",
@@ -190,7 +238,7 @@
         "from": 6600,
         "to": null,
         "currency": "USD",
-        "note": "a 2020 price for one maker. Ask for today’s",
+        "note": "a 2020 price for one maker. Ask for today’s.",
         "sources": ["bk"]
       },
       "examples": [
@@ -211,11 +259,20 @@
       "sources": ["kr", "cr", "ip", "bk", "nr"],
       "group": "chairs",
       "picture": {
-        "src": "/guide/5f0196df442df281.webp",
+        "src": "/guide/7574e36dc24139f2.webp",
         "from": "Sunrise Medical",
         "page": "https://www.sunrisemedical.com/manual-wheelchairs/rgk/sports-wheelchairs/predator",
         "alt": "RGK Predator rugby wheelchair"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/bf56cb8da76b4b7a.webp",
+          "from": "Thelma Vidales on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/thelmavidales/38168443884/",
+          "alt": "A rugby player holds the ball up, seen from behind.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "rugby-defense",
@@ -237,7 +294,7 @@
         "from": 6600,
         "to": null,
         "currency": "USD",
-        "note": "a 2020 price for one maker. Ask for today’s",
+        "note": "a 2020 price for one maker. Ask for today’s.",
         "sources": ["bk"]
       },
       "examples": [
@@ -256,7 +313,16 @@
         "from": "John Preston",
         "page": "https://www.johnpreston.co.uk/blog/post/rugby-wheelchair",
         "alt": "Defensive rugby wheelchair with long front bumper"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/a06f0f1316ebf959.webp",
+          "from": "big-ashb on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/big-ashb/22068550069/",
+          "alt": "Defensive rugby chairs with long bumpers close in on a player with the ball.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "power-soccer",
@@ -291,12 +357,35 @@
       "sources": ["pf", "pi", "pn"],
       "group": "chairs",
       "picture": {
-        "src": "/guide/4807b0f5c7d15b5d.webp",
+        "src": "/guide/af10da8be788a101.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/the-rise-of-power-soccer/",
         "alt": "Power soccer players with guards on their chairs",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/fc9065fc506251b8.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/the-rise-of-power-soccer/",
+          "alt": "Two power soccer players on either side of the ball.",
+          "fills": true
+        },
+        {
+          "src": "/guide/1967b8ea4fe523f6.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/53024447887/",
+          "alt": "Veterans play power soccer in their power wheelchairs.",
+          "fills": true
+        },
+        {
+          "src": "/guide/7a4f03ff1b631ab8.webp",
+          "from": "United States Power Soccer Association",
+          "page": "https://www.powersoccerusa.org/discover/intro-to-power-soccer",
+          "alt": "Two players in low power soccer chairs at a tournament.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "boccia-ramp",
@@ -322,7 +411,7 @@
         "from": 595,
         "to": null,
         "currency": "USD",
-        "note": "for a plain wooden one. Competition ramps cost more",
+        "note": "for a plain wooden one. Competition ramps cost more.",
         "sources": ["br"]
       },
       "examples": [
@@ -337,12 +426,21 @@
       "sources": ["bo", "bc", "br"],
       "group": "other",
       "picture": {
-        "src": "/guide/005619495e1e815b.webp",
+        "src": "/guide/147a4939b0b17a02.webp",
         "from": "Northeast Passage",
         "page": "https://www.nepassage.org/resource/boccia-balls-ramps",
         "alt": "Boccia ramp with balls and carrying case",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/939dfe09947036c3.webp",
+          "from": "International Paralympic Committee",
+          "page": "https://www.paralympic.org/paris-2024/feature/paris-2024-introduction-boccia",
+          "alt": "An assistant sets the ramp for a boccia player.",
+          "fills": true
+        }
+      ]
     }
   ],
   "groups": [
@@ -373,15 +471,15 @@
       "about": "A wrist and hand strap that folds your fingers around a handle. You can put it on alone.",
       "quad": true,
       "url": "https://sci-bc.ca/resource/active-hands/",
-      "price": null,
-      "sources": ["ah"]
+      "price": 94.95,
+      "sources": ["ah", "gg"]
     },
     {
       "id": "rugby-gloves",
       "name": "Rugby gloves",
       "about": "Extra grip on the rims and the ball. Half or full fingers.",
       "quad": true,
-      "url": "https://challengedathletes.org/?p=19117",
+      "url": "https://www.challengedathletes.org/adaptive-sports-resources/",
       "price": null,
       "sources": ["cr"]
     },
@@ -390,7 +488,7 @@
       "name": "Rim covers and straps",
       "about": "Covers give the push rims more grip. Straps hold your waist, thighs and feet.",
       "quad": true,
-      "url": "https://challengedathletes.org/?p=18996",
+      "url": "https://www.challengedathletes.org/adaptive-sports-resources/",
       "price": null,
       "sources": ["cb"]
     },
@@ -484,7 +582,7 @@
       "url": "https://www.youtube.com/watch?v=aib7ttoPuys",
       "about": "Rob Shaw shows his way in two minutes.",
       "checked": true,
-      "poster": "/guide/ef7cbdaea4905da5.webp"
+      "poster": "/guide/e1e1ad87a8f8a33e.webp"
     },
     {
       "title": "Quad Rugby",
@@ -492,7 +590,7 @@
       "url": "https://vimeo.com/494053476",
       "about": "Players explain the game and the chairs.",
       "checked": true,
-      "poster": "/guide/949e8a2a6bbe305c.webp"
+      "poster": "/guide/6ff1d6ea2fbfd9bf.webp"
     },
     {
       "title": "Rugby Chair Transfer: Keenan (C7)",
@@ -500,7 +598,15 @@
       "url": "https://vimeo.com/488547729",
       "about": "Getting into a rugby chair with a C7 injury.",
       "checked": true,
-      "poster": "/guide/a320cceba23fe420.webp"
+      "poster": "/guide/2f14229f99ab378b.webp"
+    },
+    {
+      "title": "The Basics of Wheelchair Football explained",
+      "by": "Detours, presented by Sports N Spokes",
+      "url": "https://www.youtube.com/watch?v=C7-_bzY8oa8",
+      "about": "Six minutes on the game.",
+      "checked": true,
+      "poster": "/guide/faed2781162266d6.webp"
     },
     {
       "title": "Explaining Wheelchair Rugby",
@@ -508,7 +614,7 @@
       "url": "https://www.youtube.com/watch?v=QkLKFiWFm9c",
       "about": "Nine minutes on rules, classes and chairs.",
       "checked": true,
-      "poster": "/guide/66ff7cc26284d55d.webp"
+      "poster": "/guide/3d5df3ccbbf96d1f.webp"
     },
     {
       "title": "What Is Power Soccer?",
@@ -524,7 +630,7 @@
       "url": "https://www.youtube.com/watch?v=WO8RBhKhVf8",
       "about": "Rules, throws and the ramp.",
       "checked": true,
-      "poster": "/guide/fc76a6c2239005f0.webp"
+      "poster": "/guide/7f5250619da6afc6.webp"
     },
     {
       "title": "Introduction to Wheelchair Pickleball",
@@ -532,7 +638,7 @@
       "url": "https://www.youtube.com/watch?v=0htmXh--VHM",
       "about": "Rules and first shots.",
       "checked": true,
-      "poster": "/guide/6f8fa4a011ca79a2.webp"
+      "poster": "/guide/cae257e3e3639dc8.webp"
     },
     {
       "title": "Paralympic Sport A-Z: Sitting volleyball",
@@ -589,6 +695,18 @@
       "about": "Rules and regional programs."
     },
     {
+      "title": "Wheelchair football league",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/football-wheelchair-football/",
+      "about": "Teams, clinics and the player form."
+    },
+    {
+      "title": "Parafencing",
+      "by": "USA Fencing",
+      "url": "https://www.usafencing.org/parafencing",
+      "about": "Clubs and competitions."
+    },
+    {
       "title": "US Association of Blind Athletes",
       "by": "USABA",
       "url": "https://www.usaba.org/?p=63",
@@ -602,6 +720,27 @@
     }
   ],
   "sources": [
+    {
+      "id": "fo",
+      "title": "Wheelchair football",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/football-wheelchair-football/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "fe",
+      "title": "A beginner’s guide to wheelchair fencing",
+      "by": "Quantum Rehab",
+      "url": "https://www.quantumrehab.com/resources/consumer-article-a-beginners-guide-to-wheelchair-fencing.asp",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "gg",
+      "title": "Battle of the gripping gloves",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/battle-of-the-gripping-gloves/",
+      "read": "2026-12-23"
+    },
     {
       "id": "kb",
       "title": "Basketball",
@@ -656,14 +795,16 @@
       "title": "Adaptive equipment for wheelchair rugby",
       "by": "Challenged Athletes Foundation",
       "url": "https://challengedathletes.org/?p=19117",
-      "read": "2026-12-23"
+      "read": "2026-12-23",
+      "gone": true
     },
     {
       "id": "cb",
       "title": "Adaptive equipment for basketball",
       "by": "Challenged Athletes Foundation",
       "url": "https://challengedathletes.org/?p=18996",
-      "read": "2026-12-23"
+      "read": "2026-12-23",
+      "gone": true
     },
     {
       "id": "ug",
@@ -698,7 +839,8 @@
       "title": "Classification in boccia",
       "by": "International Paralympic Committee",
       "url": "https://paralympic.org/boccia/classification",
-      "read": "2026-12-23"
+      "read": "2026-12-23",
+      "gone": true
     },
     {
       "id": "br",
@@ -754,7 +896,8 @@
       "title": "Wheelchair softball",
       "by": "NCHPAD",
       "url": "https://nchpad.org/1173/5760/Wheelchair~Softball",
-      "read": "2026-12-23"
+      "read": "2026-12-23",
+      "gone": true
     },
     {
       "id": "tt",
@@ -926,6 +1069,24 @@
       "how": "Played in the chairs used for basketball or rugby, with a ball that doesn’t bounce.",
       "start": "Contact Wheelchair Lacrosse USA.",
       "sources": ["la"]
+    },
+    {
+      "id": "football",
+      "name": "Wheelchair football",
+      "about": "Football on a hard surface, in sport chairs.",
+      "who": "Adults with a disability, veterans included.",
+      "how": "Move United runs a national league with tournaments.",
+      "start": "Come to a learn-to-play clinic, or fill in the league’s player form.",
+      "sources": ["fo"]
+    },
+    {
+      "id": "fencing",
+      "name": "Wheelchair fencing",
+      "about": "Two chairs are fixed in a frame, so it is all in the arms and the lean.",
+      "who": "People with a leg amputation, cerebral palsy, a spinal cord injury and similar.",
+      "how": "Foil, épée or sabre. The first to 5 hits wins, or to 15 in the knockout rounds. Class A is for full trunk control, class B for less.",
+      "start": "Ask a fencing club whether it has a frame. The club lends mask, jacket and glove.",
+      "sources": ["fe"]
     },
     {
       "id": "bowling",

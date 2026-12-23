@@ -1,10 +1,13 @@
+import more from './data/cycling-more.json';
 import { Find } from './find';
 import { StyleGuide } from './handcycle-cards';
 import { byOrganization, COUNTED_SPORTS, isPlaced, MAKER_COUNT, matching } from './organizations';
 import { Camps, Join, Paying } from './sections';
 import { HEADING, LINK, PageLink, WIDTH } from './shell';
 import { SportTop } from './sport-top';
-import { SPORTS, type SportId } from './sports';
+import { HANDCYCLING_ONLY, SPORTS, type SportId } from './sports';
+import { FirstSteps } from './steps';
+import { Videos } from './video';
 
 function OtherSports({ sport }: { sport: SportId }) {
   return (
@@ -41,7 +44,7 @@ function Handcycles() {
         you pedal. Quad friendly means it can be ordered with controls or grips for quadriplegics.
       </p>
       <PageLink page="makers=" className={`${LINK} mt-2 inline-flex min-h-11 items-center`}>
-        See all {MAKER_COUNT} handcycle makers
+        See {HANDCYCLING_ONLY ? `all ${MAKER_COUNT} handcycle` : 'the equipment'} makers
       </PageLink>
     </section>
   );
@@ -60,7 +63,16 @@ export function SportPage({ sport, day }: { sport: SportId; day: string }) {
         {about}. {all.filter(isPlaced).length} places, from {byOrganization(all).length}{' '}
         organizations.
       </SportTop>
-      {sport === 'cycling' && <Handcycles />}
+      {sport === 'cycling' && (
+        <>
+          <Handcycles />
+          <FirstSteps start={more.start} safety={more.safety} />
+          <section id="videos" className="mt-14 sm:mt-16">
+            <h2 className={HEADING}>See how it is done</h2>
+            <Videos videos={more.videos} />
+          </section>
+        </>
+      )}
       <Camps day={day} sport={sport} />
       <section id="map" className="mt-14 sm:mt-16">
         <h2 className={`${HEADING} mb-4`}>Where to go</h2>

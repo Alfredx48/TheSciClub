@@ -66,7 +66,7 @@
         "from": 2950,
         "to": 6850,
         "currency": "USD",
-        "note": "new, before options",
+        "note": "new, before options.",
         "sources": ["et3", "et4"]
       },
       "examples": [
@@ -86,17 +86,26 @@
       "detail": "The bi-ski is where most people start. The skis sit under a linkage that tips both onto their edges when you lean, so it stays up far more easily than a single ski.\n\nThere are three ways to ski it. An instructor can steer it from behind while you look and lean into the turns. Fixed outriggers, small skis on arms bolted to the frame, catch you if you tip. With hand-held outriggers and enough arm strength you can ski it alone. The maker of the Bi-Unique says most paraplegics and some people with low-level quadriplegia can do that.\n\nBasic models are light and simple. Newer ones like the Dynamique add suspension and help with getting onto the chairlift.",
       "sources": ["nm", "su", "nmob", "et3", "et4", "et7"],
       "picture": {
-        "src": "/guide/7866701061efbd4d.webp",
+        "src": "/guide/54323792a2ac3564.webp",
         "from": "Enabling Technologies",
         "page": "https://enablingtech.com/collections/dynamique-bi-ski",
         "alt": "Dynamique bi-ski, with a bucket seat over two short skis"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/5808a7499969c016.webp",
+          "from": "Greg Hamilton on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/gihamilton/9203355425/",
+          "alt": "A sit-skier with an instructor holding tethers behind.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "dual-ski",
       "group": "sit",
       "name": "Dual ski",
-      "about": "A sit-ski with suspension, like a mono-ski, but standing on two skis.",
+      "about": "A sit-ski with suspension, like a mono-ski, but on two skis.",
       "good": "Skiing alone with less trunk balance",
       "mind": "Fewer models, and you still hold outriggers",
       "pros": [
@@ -117,7 +126,7 @@
         "from": 5970,
         "to": 5970,
         "currency": "EUR",
-        "note": "new, before tax, with seat and footrest, without skis",
+        "note": "new, before tax, with seat and footrest, without skis.",
         "sources": ["ts"]
       },
       "examples": [
@@ -131,11 +140,20 @@
       "detail": "A dual ski sits between the bi-ski and the mono-ski. Two skis make it easier to balance, and the frame has the shock absorber and lift loading of a mono-ski. Some convert to one ski when you are ready.\n\nTessier’s Scarver switches between one ski and two in about two minutes. The HOC2 Glide was an early one in the US. Ask a program what it has, since some call any two-ski sit-ski a bi-ski.",
       "sources": ["nmob", "ts"],
       "picture": {
-        "src": "/guide/c450a9ccdca62499.webp",
+        "src": "/guide/c4737f1a07e7123a.webp",
         "from": "Tessier",
         "page": "https://www.tessier.sport/neige/scarver/",
         "alt": "Scarver sit-ski on two skis"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/d4fceacf9bbc4236.webp",
+          "from": "Tessier",
+          "page": "https://www.tessier.sport/neige/tempo-dualski/",
+          "alt": "A skier carves on a dual ski.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "mono-ski",
@@ -163,7 +181,7 @@
         "from": 5350,
         "to": 7700,
         "currency": "USD",
-        "note": "new, frame only, seat about 900 more",
+        "note": "new, frame only, the seat is about $900 more.",
         "sources": ["et1", "et2", "et9"]
       },
       "examples": [
@@ -207,11 +225,27 @@
       "detail": "You sit in a molded seat above a single alpine ski. You turn by leaning and by using two outriggers, short poles with small skis on the ends. A lift arm raises the seat so you can slide onto a chairlift.\n\nFit matters most. The Kelly Brush Foundation compares the bucket to a ski boot: it should hold you with no play. The more trunk control you have, the lower the back can be. Straps over the chest, hips and legs make up for what is missing.\n\nSome mono-skis, like the Monique, sit low and are made for learning. Others are made for racing or steep, bumpy runs. Outside magazine put the range at about $3,000 to $12,000 with custom work in 2018.",
       "sources": ["nm", "su", "kbf", "et1", "et2", "et9", "out", "dy", "ts"],
       "picture": {
-        "src": "/guide/8a507661a4915f47.webp",
+        "src": "/guide/7abccbf714980ba3.webp",
         "from": "Enabling Technologies",
         "page": "https://enablingtech.com/products/new-mono-ski",
         "alt": "Monique mono-ski, a bucket seat on a red frame over one ski"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/f88675fed0a783ed.webp",
+          "from": "Tessier",
+          "page": "https://www.tessier.sport/neige/tempo-access/",
+          "alt": "A mono-skier faces the camera, an outrigger in each hand.",
+          "fills": true
+        },
+        {
+          "src": "/guide/f4a684fa4dfd9594.webp",
+          "from": "Greg Hamilton on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/gihamilton/9203079405/",
+          "alt": "A mono-skier on a wide slope.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "kart-ski",
@@ -235,7 +269,7 @@
         "from": 5697,
         "to": 5697,
         "currency": "EUR",
-        "note": "new, before tax, with seat, without skis",
+        "note": "new, before tax, with seat, without skis.",
         "sources": ["tk"]
       },
       "examples": [
@@ -249,7 +283,7 @@
       "detail": "Moving the two levers sideways turns the skis or spreads them into a wedge. Pushing and pulling works the brakes. The base is wide and low, so it needs less balance than a bi-ski. Tessier, which makes the Snow’Kart, says it is for green and blue runs with someone along to help at the lift. The TetraSki is built on it.",
       "sources": ["su", "pm", "st", "tk"],
       "picture": {
-        "src": "/guide/e843faadff2a4949.webp",
+        "src": "/guide/caa1b172e554dd0e.webp",
         "from": "Tessier",
         "page": "https://www.tessier.sport/neige/snowkart/",
         "alt": "Snow’Kart, a low seat between two skis with levers"
@@ -288,12 +322,28 @@
       "detail": "The University of Utah developed the TetraSki for people who can not move their arms. Motors do not push it down the hill. They tip the skis and open or close the wedge, so your own turns set the speed as in any other skiing.\n\nThe joystick feels like the one on a power wheelchair. With sip-and-puff you breathe in to go one way and out to go the other. The instructor skis behind with a loose tether and a remote that can take over.\n\nIt is shared with adaptive programs and not sold to people for home use as far as we could find. There is even a yearly race at Powder Mountain, Utah.",
       "sources": ["va", "vu", "fl", "nm", "pm", "tt"],
       "picture": {
-        "src": "/guide/3bbc611860eaa7df.webp",
+        "src": "/guide/3d3de7a766916163.webp",
         "from": "Austen Diamond, Visit Utah",
         "page": "https://www.visitutah.com/articles/tetraski-offers-freedom-and-independence",
         "alt": "A skier in a TetraSki in falling snow at Alta, Utah",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/3d3de7a766916163.webp",
+          "from": "Visit Utah",
+          "page": "https://www.visitutah.com/articles/tetraski-offers-freedom-and-independence",
+          "alt": "A skier in a TetraSki in falling snow.",
+          "fills": true
+        },
+        {
+          "src": "/guide/4c02b2f81bce7dac.webp",
+          "from": "Powder Mountain",
+          "page": "https://powdermountain.com/events/tetraski-express-international-championship",
+          "alt": "A TetraSki on a race course, with an instructor behind.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "sit-snowboard",
@@ -325,7 +375,7 @@
       "detail": "The Twinrider from Prodaptive in the Netherlands bolts to the binding holes of a regular snowboard. You sit sideways to the hill, hold a handlebar on each side, and tip the board onto its toe or heel edge with your upper body.",
       "sources": ["tw", "nm", "pt"],
       "picture": {
-        "src": "/guide/25ddef450ec3f0ea.webp",
+        "src": "/guide/9f25dff495b998da.webp",
         "from": "Prodaptive, on Unofficial Networks",
         "page": "https://unofficialnetworks.com/2025/02/03/this-adaptive-snowboard-rig-is-brilliant",
         "alt": "Twinrider seat frame with two handlebars on a snowboard"
@@ -353,7 +403,7 @@
         "from": 339,
         "to": 598,
         "currency": "USD",
-        "note": "a pair, new, skis not included",
+        "note": "a pair, new, skis not included.",
         "sources": ["et5"]
       },
       "examples": [
@@ -367,11 +417,27 @@
       "detail": "Skiing on two skis with two outriggers is called four-tracking. On one ski it is three-tracking, common after an above-knee amputation. The outriggers add balance and help start turns and slow down.\n\nA clamp or cord that joins the ski tips keeps them from crossing when one leg is weaker.",
       "sources": ["nm", "su", "et5", "mgb", "kbf"],
       "picture": {
-        "src": "/guide/0488396744247884.webp",
+        "src": "/guide/fd96e17a83c27f22.webp",
         "from": "Enabling Technologies",
         "page": "https://enablingtech.com/collections/superlite-outriggers",
         "alt": "A pair of outriggers with short skis on the ends"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/e46300831002d96a.webp",
+          "from": "U.S. Forest Service- Pacific Northwest Region on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/forestservicenw/26366404831/",
+          "alt": "A skier with outriggers turns on one leg.",
+          "fills": true
+        },
+        {
+          "src": "/guide/2e686064216394e1.webp",
+          "from": "Adaptive Sports Foundation",
+          "page": "https://www.adaptivesportsfoundation.org/what-lesson-is-best-for-me/",
+          "alt": "A skier with one leg uses outriggers on flat snow.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "snow-slider",
@@ -391,7 +457,7 @@
         "from": 3250,
         "to": 3250,
         "currency": "USD",
-        "note": "new, without skis and boots",
+        "note": "new, without skis and boots.",
         "sources": ["et6"]
       },
       "examples": [
@@ -405,11 +471,19 @@
       "detail": "You wear normal skis and boots and stand inside the frame, which carries part of your weight. Programs use it for people who will later ski with outriggers, and for some it is the long-term answer. A version for cross-country trails costs the same.",
       "sources": ["nm", "su", "et6"],
       "picture": {
-        "src": "/guide/eeccc78ebbed24e5.webp",
+        "src": "/guide/8355c95a993b3f5a.webp",
         "from": "Enabling Technologies",
         "page": "https://enablingtech.com/collections/snow-sliders",
         "alt": "A snow slider frame with forearm supports on small skis"
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/d6820be0587416d1.webp",
+          "from": "Enabling Technologies",
+          "page": "https://enablingtech.com/products/alpine-slide-unique-ii-snow-slider",
+          "alt": "A skier stands inside a snow slider and holds its handles."
+        }
+      ]
     },
     {
       "id": "ski-bike",
@@ -434,7 +508,7 @@
       "detail": "It fills the gap between standing and sit-skiing. You turn by shifting your hips and slow down by turning across the hill. It has no brakes, so knowing how to turn on skis or a board helps.",
       "sources": ["bk", "ib", "nm", "su"],
       "picture": {
-        "src": "/guide/4a414da28f6af505.webp",
+        "src": "/guide/62e719e14e99cf82.webp",
         "from": "Michigan DNR, Porcupine Mountains",
         "page": "https://michigan.gov/skitheporkies/activities/sno-go",
         "alt": "Two people riding ski bikes down a slope",
@@ -463,7 +537,7 @@
         "from": 2999,
         "to": 2999,
         "currency": "GBP",
-        "note": "new, one model, price at a UK seller",
+        "note": "new, one model, price at a UK seller.",
         "sources": ["dsuk"]
       },
       "examples": [
@@ -483,12 +557,28 @@
       "detail": "You move by planting both poles and pulling past them. On a groomed track it takes less force than wheeling. It works the back of the shoulders, which wheeling leaves out.\n\nFrames differ in how you sit. A lower seat is steadier and easier to right after a fall, and is better with a higher injury. A higher seat gives more power but needs trunk control. Kneeling frames suit people with hip and trunk muscles, such as amputees.\n\nThe instructor manual suggests aluminum poles of about 105 to 125 cm, with the shorter ones for learning and hills, and waxable skis, not the kind with fish scales.",
       "sources": ["nmob", "man", "lq", "dsuk", "et8"],
       "picture": {
-        "src": "/guide/de74a542582330f4.webp",
+        "src": "/guide/2da2b3d5d6e94a6a.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/wintertime-fun-sport-options/",
         "alt": "A woman in red double poling in a cross-country sit-ski",
         "fills": true
-      }
+      },
+      "photos": [
+        {
+          "src": "/guide/37e785fbdb82cdbe.webp",
+          "from": "Tessier",
+          "page": "https://www.tessier.sport/neige/eskaip/",
+          "alt": "A cross-country sit-skier on a trail through the trees.",
+          "fills": true
+        },
+        {
+          "src": "/guide/7d26ec218b3bbdea.webp",
+          "from": "Spokes 'n Motion",
+          "page": "https://spokesnmotion.com/product/sprint-xc/",
+          "alt": "Three cross-country sit-skiers talk before a race.",
+          "fills": true
+        }
+      ]
     },
     {
       "id": "snowmobile",
@@ -516,7 +606,7 @@
       "detail": "Straps keep your feet on the footrests. Guides quoted by New Mobility have a second person ride behind anyone with a higher injury.",
       "sources": ["nmob"],
       "picture": {
-        "src": "/guide/c342fa9ccf2f758a.webp",
+        "src": "/guide/21233c4a00a3ce15.webp",
         "from": "New Mobility",
         "page": "https://newmobility.com/wintertime-fun-sport-options/",
         "alt": "A line of snowmobiles in a snowy valley near Aspen",
@@ -622,7 +712,7 @@
       "url": "https://vimeo.com/331236546",
       "about": "A paraplegic mono-skier, 2 minutes",
       "checked": true,
-      "poster": "/guide/0b76dc60f00e764f.webp"
+      "poster": "/guide/59def08f307d877b.webp"
     },
     {
       "title": "Skiing - Jordan (T4)",
@@ -630,7 +720,7 @@
       "url": "https://vimeo.com/331237146",
       "about": "Skiing with a higher injury, 1.5 minutes",
       "checked": true,
-      "poster": "/guide/ccdbfec54733c23a.webp"
+      "poster": "/guide/83ddcb8af4c61917.webp"
     },
     {
       "title": "Skiing - Greg + Emily",
@@ -638,7 +728,7 @@
       "url": "https://vimeo.com/353392054",
       "about": "Sit-skiing in under a minute",
       "checked": true,
-      "poster": "/guide/2f23d9f15676384a.webp"
+      "poster": "/guide/65b966cfe72a83aa.webp"
     },
     {
       "title": "Best Skiers on the Mountain: SitBird Ride Along with Wasatch Adaptive Sports!",
@@ -646,7 +736,7 @@
       "url": "https://www.youtube.com/watch?v=W_WYTcUle0E",
       "about": "A ride along with sit-skiers at Snowbird",
       "checked": true,
-      "poster": "/guide/0aa36a5469429e63.webp"
+      "poster": "/guide/19aaa2b45bc9457c.webp"
     },
     {
       "title": "Brian McKenna TetraSki Express 2022",
@@ -654,7 +744,7 @@
       "url": "https://www.youtube.com/watch?v=21r9uEwx9nE",
       "about": "TetraSki racing",
       "checked": true,
-      "poster": "/guide/45d6c033d388785e.webp"
+      "poster": "/guide/f279abf9f2184ed4.webp"
     },
     {
       "title": "SNOW'KART by TESSIER - Sitski - Adaptive skiing - Handisport",
@@ -662,7 +752,7 @@
       "url": "https://www.youtube.com/watch?v=fw5bnR9AFRU",
       "about": "The kart ski with hand levers",
       "checked": true,
-      "poster": "/guide/bf03d483ac07cdf8.webp"
+      "poster": "/guide/a7afef3aba4749af.webp"
     },
     {
       "title": "Cross Country Sit Skiing Equipment with Candace Cable",
@@ -670,7 +760,7 @@
       "url": "https://www.youtube.com/watch?v=GnllHn5wGK0",
       "about": "The parts of a cross-country sit-ski",
       "checked": true,
-      "poster": "/guide/1182b611be633ab6.webp"
+      "poster": "/guide/7fc4767946afb183.webp"
     },
     {
       "title": "Cross Country Sit Skiing (Snow) with Candace Cable",
@@ -678,7 +768,7 @@
       "url": "https://www.youtube.com/watch?v=cub4-HuwXI8",
       "about": "On the snow",
       "checked": true,
-      "poster": "/guide/57d66906028f4c64.webp"
+      "poster": "/guide/b117698e8a16f798.webp"
     },
     {
       "title": "Cross Country Sit Skiing Clothing with Candace Cable",
@@ -686,7 +776,7 @@
       "url": "https://www.youtube.com/watch?v=72S5ytweODM",
       "about": "What to wear",
       "checked": true,
-      "poster": "/guide/788096bbaa4cda9e.webp"
+      "poster": "/guide/62d855a9c6dcfc6a.webp"
     },
     {
       "title": "Adaptive snowboarding",
@@ -694,7 +784,7 @@
       "url": "https://www.youtube.com/watch?v=-VakG1S0G4o",
       "about": "The Twinrider sit-snowboard in use",
       "checked": true,
-      "poster": "/guide/7a5d34d046ad260a.webp"
+      "poster": "/guide/d2204df846ddc3fb.webp"
     }
   ],
   "links": [
