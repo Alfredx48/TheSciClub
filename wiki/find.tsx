@@ -39,9 +39,9 @@ const GUIDES = 3;
 const NAMED = 3;
 /** Places named for each organization in the list. */
 const PLACES_NAMED = 4;
-const places = (n: number) => (n === 1 ? '1 place' : `${n.toLocaleString('en-US')} places`);
-const organizations = (n: number) =>
-  n === 1 ? '1 organization' : `${n.toLocaleString('en-US')} organizations`;
+const count = (n: number) => n.toLocaleString('en-US');
+const places = (n: number) => (n === 1 ? '1 place' : `${count(n)} places`);
+const organizations = (n: number) => (n === 1 ? '1 organization' : `${count(n)} organizations`);
 
 interface SportsProps {
   sports: readonly SportId[];
