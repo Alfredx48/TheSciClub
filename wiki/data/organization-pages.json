@@ -31,7 +31,21 @@
     "sports": {
       "sailing": {
         "note": "Wheelchair-accessible boat tours, with a loading ramp and safety locks for chairs.",
-        "link": "https://www.accessiblewatersandadventures.org/about-1"
+        "link": "https://www.accessiblewatersandadventures.org/about-1",
+        "about": [
+          "Boat tours in a boat with a loading ramp, safety locks for wheelchairs and fishing gear. Ask for the dates."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "780-974-0935",
+            "link": "https://www.accessiblewatersandadventures.org/about-1"
+          },
+          {
+            "name": "Where",
+            "value": "Edmonton area, Alberta, Canada"
+          }
+        ]
       }
     }
   },
@@ -890,6 +904,13 @@
         "page": "https://www.ozasa.org/archery",
         "description": "Archers lined up at an indoor range",
         "sport": "shooting"
+      },
+      {
+        "src": "/org-photos/ozark-adaptive-sports-association-b6cad68f.webp",
+        "from": "ozasa.org",
+        "page": "https://www.ozasa.org/fishing",
+        "description": "A person fishing from a wheelchair at the edge of a dock",
+        "sport": "fishing"
       },
       {
         "src": "/org-photos/ozark-adaptive-sports-association-b6cad68f.webp",
@@ -2174,7 +2195,20 @@
     "sports": {
       "cycling": {
         "note": "Off-road handcycle and adaptive mountain bike rentals and events; the latest posts are from 2020, so ask first.",
-        "link": "https://kootenayadaptive.wordpress.com/adaptive-mountain-bike-rentals/"
+        "link": "https://kootenayadaptive.wordpress.com/adaptive-mountain-bike-rentals/",
+        "about": [
+          "Off-road handcycle rides for beginners and up, half a day or a full day. The newest posts found are from 2020, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "British Columbia, Canada"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles included"
+          }
+        ]
       }
     }
   },
@@ -2467,7 +2501,29 @@
     "sports": {
       "cycling": {
         "note": "Free 1:1 lessons on electric assist handcycles, in person or online.",
-        "link": "https://ablebodied.org/"
+        "link": "https://ablebodied.org/",
+        "about": [
+          "One-on-one lessons on electric-assist handcycles. We also help you find a grant for your own."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://ablebodied.org/"
+          },
+          {
+            "name": "Where",
+            "value": "San Jose, California, or online"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles to use"
+          }
+        ]
       }
     }
   },
@@ -2659,7 +2715,20 @@
     "sports": {
       "trails": {
         "note": "Helps California parks offer free off-road wheelchairs and guided hikes.",
-        "link": "https://www.accessibleoffroad.org/"
+        "link": "https://www.accessibleoffroad.org/",
+        "about": [
+          "Helps California parks start free programs with off-road wheelchairs and guided hikes."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "California"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -2997,7 +3066,33 @@
     "sports": {
       "paddling": {
         "note": "Paddle days on a wheelchair-adapted paddle board, with experienced paddlers.",
-        "link": "https://adaptivefreedomfoundation.org/events/newport-beach-paddle-day"
+        "link": "https://adaptivefreedomfoundation.org/events/newport-beach-paddle-day",
+        "about": [
+          "Paddle Days on a board that fits your wheelchair, with experienced paddlers, in 45-minute turns. The next date is not set yet."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://adaptivefreedomfoundation.org/events/newport-beach-paddle-day"
+          },
+          {
+            "name": "When",
+            "value": "The last one was in August 2026"
+          },
+          {
+            "name": "Where",
+            "value": "Marina Park, Newport Beach"
+          },
+          {
+            "name": "Cost",
+            "value": "$25 deposit, returned to you"
+          },
+          {
+            "name": "Equipment",
+            "value": "Equipment and safety gear included"
+          }
+        ]
       }
     }
   },
@@ -3031,7 +3126,27 @@
     "sports": {
       "surf": {
         "note": "Surf clinics, and private two-hour lessons at Pismo Beach from $110 with board and wetsuit.",
-        "link": "https://www.ampsurf.org/shop/adaptive-private-surf-lessons/QYA5VWIU654SYNZCHWWFJAGY"
+        "link": "https://www.ampsurf.org/shop/adaptive-private-surf-lessons/QYA5VWIU654SYNZCHWWFJAGY",
+        "about": ["Surf clinics, and private two-hour lessons."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.ampsurf.org/shop/adaptive-private-surf-lessons/QYA5VWIU654SYNZCHWWFJAGY"
+          },
+          {
+            "name": "Where",
+            "value": "Pismo Beach, California"
+          },
+          {
+            "name": "Cost",
+            "value": "Private lessons from $110"
+          },
+          {
+            "name": "Equipment",
+            "value": "Board and wetsuit included"
+          }
+        ]
       }
     }
   },
@@ -3252,7 +3367,6 @@
     "phone": "415-281-0212",
     "offers": ["Lessons", "Events"],
     "cost": "Membership $60 individual / $120 family; hardship waivers",
-    "season": "Year-round, weekends",
     "places": {
       "ORG-023-1": {
         "address": "Pier 40, The Embarcadero",
@@ -3299,7 +3413,25 @@
     "sports": {
       "sailing": {
         "note": "Sailing on San Francisco Bay every Sunday; reserve ahead.",
-        "link": "https://www.baads.org/sailing/"
+        "link": "https://www.baads.org/sailing/",
+        "about": [
+          "Sailing on San Francisco Bay all year, in small boats and keelboats, and a racing program."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.baads.org/sailing/"
+          },
+          {
+            "name": "When",
+            "value": "Saturdays, 9:30 am to 4 pm (small boats); Sundays, noon to 5 pm (keelboats)"
+          },
+          {
+            "name": "Where",
+            "value": "Pier 40, San Francisco"
+          }
+        ]
       }
     }
   },
@@ -3327,7 +3459,16 @@
     "sports": {
       "trails": {
         "note": "List of trail sections with accessible features around the Bay Area; much of the main route is steep and unpaved.",
-        "link": "https://ridgetrail.org/wheelchair-accessible-ridge-trails"
+        "link": "https://ridgetrail.org/wheelchair-accessible-ridge-trails",
+        "about": [
+          "A list of trail sections with accessible features, with maps and notes. Some have steep parts where you may need help in a manual wheelchair."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "San Francisco Bay Area"
+          }
+        ]
       }
     }
   },
@@ -3338,7 +3479,6 @@
     "phone": "209-753-2301",
     "email": "lessons@bearvalley.com",
     "offers": ["Lessons", "Equipment to borrow or rent"],
-    "season": "Winter",
     "photos": [
       {
         "src": "/org-photos/bear-valley-mountain-resort-fb9682b0.webp",
@@ -3362,7 +3502,27 @@
     "sports": {
       "snow": {
         "note": "Adaptive ski and snowboard packages with a private instructor, lift ticket and rental; book ahead.",
-        "link": "https://www.bearvalley.com/adaptive-lessons"
+        "link": "https://www.bearvalley.com/adaptive-lessons",
+        "about": ["Ski or snowboard lessons of 1 hour 45 minutes with a private instructor."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Book ahead",
+            "link": "https://www.bearvalley.com/adaptive-lessons"
+          },
+          {
+            "name": "When",
+            "value": "Any day of the ski season"
+          },
+          {
+            "name": "Where",
+            "value": "Bear Valley, California"
+          },
+          {
+            "name": "Equipment",
+            "value": "Lift ticket and rental included"
+          }
+        ]
       }
     }
   },
@@ -3855,7 +4015,18 @@
     "sports": {
       "paddling": {
         "note": "Free adapted kayaking program on Morro Bay, with training and equipment.",
-        "link": "https://healthresearch.calpoly.edu/content/programs/activity4all/programs"
+        "link": "https://healthresearch.calpoly.edu/content/programs/activity4all/programs",
+        "about": ["Kayaking with training and adapted equipment. Ask for the dates."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Morro Bay, California"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -4033,7 +4204,19 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchair to borrow; ask at least a week ahead.",
-        "link": "https://www.mendocinolandtrust.org/beaches-and-bucket-lists/"
+        "link": "https://www.mendocinolandtrust.org/beaches-and-bucket-lists/",
+        "about": ["A beach wheelchair to borrow."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Ask a week ahead, 707-962-0470",
+            "link": "https://www.mendocinolandtrust.org/beaches-and-bucket-lists/"
+          },
+          {
+            "name": "Where",
+            "value": "Mendocino coast, California"
+          }
+        ]
       }
     }
   },
@@ -4761,7 +4944,6 @@
     ],
     "offers": ["Lessons"],
     "cost": "Free",
-    "season": "Year-round (Fri & Sat)",
     "places": {
       "ORG-037-1": {
         "address": "955 Harbor Island Dr",
@@ -4812,7 +4994,29 @@
     "sports": {
       "sailing": {
         "note": "Sailing in adapted Martin 16 boats; no experience needed.",
-        "link": "https://www.challengedsailors.org/apply"
+        "link": "https://www.challengedsailors.org/apply",
+        "about": [
+          "Sailing in Martin 16 boats made for people with disabilities. No experience needed."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.challengedsailors.org/apply"
+          },
+          {
+            "name": "When",
+            "value": "Every weekend"
+          },
+          {
+            "name": "Where",
+            "value": "San Diego Harbor"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -4823,7 +5027,6 @@
     "phone": "818-238-5300",
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free",
-    "season": "Year-round (designated days/times)",
     "social": [
       {
         "name": "Instagram",
@@ -4845,7 +5048,23 @@
     "sports": {
       "trails": {
         "note": "Action Trackchair to reserve for the Stough Canyon trail, in 2-hour slots.",
-        "link": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/city-of-burbank-launches-first-of-its-kind-trail-accessibility-program-in-the-san-fernando-valley"
+        "link": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/city-of-burbank-launches-first-of-its-kind-trail-accessibility-program-in-the-san-fernando-valley",
+        "about": ["A powered track chair for the Stough Canyon trails."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online at BurbankParks.com, or 818-238-5300",
+            "link": "https://www.burbankca.gov/newsroom/-/newsdetail/20124/city-of-burbank-launches-first-of-its-kind-trail-accessibility-program-in-the-san-fernando-valley"
+          },
+          {
+            "name": "When",
+            "value": "Set times; choose one online"
+          },
+          {
+            "name": "Where",
+            "value": "Stough Canyon Nature Center, Burbank"
+          }
+        ]
       }
     }
   },
@@ -5203,7 +5422,23 @@
     "sports": {
       "beach": {
         "note": "Two free beach wheelchairs, one manual and one motorized, at Cabrillo Pavilion.",
-        "link": "https://sbparksandrec.santabarbaraca.gov/programs-services/adapted-recreation-program"
+        "link": "https://sbparksandrec.santabarbaraca.gov/programs-services/adapted-recreation-program",
+        "about": ["Two beach wheelchairs to borrow, one manual and one motorized."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Questions: 805-564-5421",
+            "link": "https://sbparksandrec.santabarbaraca.gov/programs-services/adapted-recreation-program"
+          },
+          {
+            "name": "Where",
+            "value": "Cabrillo Pavilion, Santa Barbara"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -5478,7 +5713,25 @@
     "sports": {
       "beach": {
         "note": "All-terrain beach wheelchairs next to the visitor center.",
-        "link": "https://crystalcove.org/crystal-cove-state-park-accessibility-for-all/"
+        "link": "https://crystalcove.org/crystal-cove-state-park-accessibility-for-all/",
+        "about": [
+          "All-terrain beach wheelchairs. An accessible shuttle takes you down to the beach."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served",
+            "link": "https://crystalcove.org/crystal-cove-state-park-accessibility-for-all/"
+          },
+          {
+            "name": "Where",
+            "value": "Next to the Historic District visitor center, Crystal Cove State Park"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -5749,7 +6002,23 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs; reserve five business days ahead if you can.",
-        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/542"
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/542",
+        "about": ["Beach wheelchairs to borrow."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online or 831-429-1840, best five business days ahead",
+            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/542"
+          },
+          {
+            "name": "Where",
+            "value": "State beaches around Santa Cruz"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -5802,7 +6071,23 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs; ask five days ahead.",
-        "link": "https://www.nps.gov/goga/planyourvisit/beach-wheelchairs.htm"
+        "link": "https://www.nps.gov/goga/planyourvisit/beach-wheelchairs.htm",
+        "about": ["Beach wheelchairs at five beaches. For other places in the park, ask by email."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, five days ahead",
+            "link": "https://www.nps.gov/goga/planyourvisit/beach-wheelchairs.htm"
+          },
+          {
+            "name": "Where",
+            "value": "Stinson Beach, Muir Beach, Rodeo Beach, East Beach at Crissy Field, and Baker Beach"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -6168,7 +6453,27 @@
     "sports": {
       "trails": {
         "note": "Free guided outings on TerrainHopper off-road chairs, for adults.",
-        "link": "https://parks.marincounty.gov/discoverlearn/terrainhopper"
+        "link": "https://parks.marincounty.gov/discoverlearn/terrainhopper",
+        "about": ["Guided outings in TerrainHopper off-road chairs."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://parks.marincounty.gov/discoverlearn/terrainhopper"
+          },
+          {
+            "name": "Where",
+            "value": "Marin County, California"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Adults"
+          }
+        ]
       }
     }
   },
@@ -6294,7 +6599,14 @@
     "sports": {
       "trails": {
         "note": "Easy-access trails for wheelchairs and walkers.",
-        "link": "https://www.openspace.org/where-to-go/what-to-do/easy-access-opportunities"
+        "link": "https://www.openspace.org/where-to-go/what-to-do/easy-access-opportunities",
+        "about": ["Easy trails for wheelchairs and walkers, with a list that describes each one."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "San Francisco Peninsula and Santa Cruz Mountains"
+          }
+        ]
       }
     }
   },
@@ -6652,7 +6964,16 @@
     "sports": {
       "climbing": {
         "note": "Para climbing team for beginners and competitors.",
-        "link": "https://www.paracliffhangers.org/competitive"
+        "link": "https://www.paracliffhangers.org/competitive",
+        "about": [
+          "A climbing team for beginners and competitors. It helps members pay for competitions."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Climbers with a disability"
+          }
+        ]
       }
     }
   },
@@ -6752,12 +7073,31 @@
     ],
     "offers": ["Handcycling lessons", "Handcycling events"],
     "cost": "Free",
-    "season": "Monthly (2nd Saturday)",
     "email": "info@rampitup.org",
     "sports": {
       "cycling": {
         "note": "Handcycling clinics on second Saturdays with handcycles to use; the site looks old, so ask first.",
-        "link": "http://rampitup.org/"
+        "link": "http://rampitup.org/",
+        "about": ["Handcycle clinics. The website looks old, so ask first."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Reserve through the website",
+            "link": "http://rampitup.org/"
+          },
+          {
+            "name": "When",
+            "value": "Second Saturdays, about 10 am to 1 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Different places in Southern California"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles and other adaptive cycles to use"
+          }
+        ]
       }
     }
   },
@@ -7242,7 +7582,29 @@
     "sports": {
       "horses": {
         "note": "Adaptive riding for children and adults, $70 a lesson; the waitlists are closed for now.",
-        "link": "https://www.rideon.org/services.php"
+        "link": "https://www.rideon.org/services.php",
+        "about": [
+          "Horse riding lessons: half an hour alone, or an hour in a group. The waitlists are closed for now."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By email, office@rideon.org",
+            "link": "https://www.rideon.org/services.php"
+          },
+          {
+            "name": "Where",
+            "value": "Chatsworth, California"
+          },
+          {
+            "name": "Cost",
+            "value": "$70 a lesson"
+          },
+          {
+            "name": "Who can come",
+            "value": "Children and adults with physical or cognitive disabilities"
+          }
+        ]
       }
     }
   },
@@ -7254,7 +7616,6 @@
     "email": "aquaticcenter@csus.edu",
     "offers": ["Lessons", "Equipment to borrow or rent"],
     "cost": "$40 public ($20-35 students/alumni/affiliates)",
-    "season": "May to October (monthly classes)",
     "photos": [
       {
         "src": "/org-photos/sacramento-state-aquatic-center-a4e51624.webp",
@@ -7292,7 +7653,35 @@
     "sports": {
       "paddling": {
         "note": "Adaptive paddling classes on Lake Natoma, with equipment.",
-        "link": "https://www.sacstateaquaticcenter.com/post/adaptive-classes"
+        "link": "https://www.sacstateaquaticcenter.com/post/adaptive-classes",
+        "about": ["Kayaking classes with an instructor. You need to pass a swim test."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.sacstateaquaticcenter.com/post/adaptive-classes"
+          },
+          {
+            "name": "When",
+            "value": "One weekend day a month, May to October (2026 dates)"
+          },
+          {
+            "name": "Where",
+            "value": "Lake Natoma, near Sacramento"
+          },
+          {
+            "name": "Cost",
+            "value": "$40"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive equipment provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 12 and up"
+          }
+        ]
       }
     }
   },
@@ -7549,7 +7938,31 @@
     "sports": {
       "snow": {
         "note": "Private one-on-one ski and snowboard lessons with adaptive instructors.",
-        "link": "https://sierraattahoe.com/lessons/adaptive-lessons/"
+        "link": "https://sierraattahoe.com/lessons/adaptive-lessons/",
+        "about": ["Private ski and snowboard lessons, also with a sit-ski, or for blind skiers."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online form",
+            "link": "https://sierraattahoe.com/lessons/adaptive-lessons/"
+          },
+          {
+            "name": "When",
+            "value": "In season, 9:30 am to noon or 1 to 3:30 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Twin Bridges, near Lake Tahoe"
+          },
+          {
+            "name": "Cost",
+            "value": "$257, or $289 on busy days (last winter’s price), without the lift ticket"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 7 and up with a physical or intellectual disability"
+          }
+        ]
       }
     }
   },
@@ -8005,7 +8418,23 @@
     "sports": {
       "paddling": {
         "note": "Kayaking for veterans and their families.",
-        "link": "https://www.teamriverrunner.org/"
+        "link": "https://www.teamriverrunner.org/",
+        "about": ["Kayaking for veterans, as part of a national program."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the national website",
+            "link": "https://www.teamriverrunner.org/"
+          },
+          {
+            "name": "Where",
+            "value": "Palo Alto, California"
+          },
+          {
+            "name": "Who can come",
+            "value": "Veterans and their families"
+          }
+        ]
       }
     }
   },
@@ -8044,11 +8473,32 @@
     "cycling": "https://tourdebigbear.com/adaptive-cycling",
     "offers": ["Handcycling events"],
     "cost": "50% off para; adaptive mountain biking free with RSVP code",
-    "season": "Annual (August)",
     "sports": {
       "cycling": {
         "note": "Group ride and race with categories for handcycles and adaptive mountain bikes.",
-        "link": "https://tourdebigbear.com/adaptive-2/"
+        "link": "https://tourdebigbear.com/adaptive-2/",
+        "about": [
+          "A cycling weekend with road, gravel and mountain bike rides, and classes for handcycles, tandems and trikes."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online; ask for the discount code on the page",
+            "link": "https://tourdebigbear.com/adaptive-2/"
+          },
+          {
+            "name": "When",
+            "value": "August 7, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Big Bear Lake, California"
+          },
+          {
+            "name": "Cost",
+            "value": "Adaptive mountain bike ride free, other adaptive classes half price"
+          }
+        ]
       }
     }
   },
@@ -8079,7 +8529,19 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchair with self-checkout; sign up first.",
-        "link": "https://www.khsu.org/show/north-coast-conversations/2026-06-16/north-coast-conversations-trinidad-coastal-land-trusts-beach-wheelchair-program"
+        "link": "https://www.khsu.org/show/north-coast-conversations/2026-06-16/north-coast-conversations-trinidad-coastal-land-trusts-beach-wheelchair-program",
+        "about": ["A beach wheelchair with self-checkout."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Sign up with the land trust first",
+            "link": "https://www.khsu.org/show/north-coast-conversations/2026-06-16/north-coast-conversations-trinidad-coastal-land-trusts-beach-wheelchair-program"
+          },
+          {
+            "name": "Where",
+            "value": "Trinidad, California"
+          }
+        ]
       }
     }
   },
@@ -8814,7 +9276,7 @@
   },
   "ORG-085": {
     "about": [
-      "Adaptive cycling in the Vail Valley: group rides with instructors, and rides in an electric trishaw for people with limited mobility."
+      "Helps people with disabilities get outdoors in the Vail Valley, with scholarships for ski lessons, rafting and fly fishing, and group bike rides."
     ],
     "email": "info@accessunbound.org",
     "offers": ["Events"],
@@ -8852,7 +9314,53 @@
     "sports": {
       "cycling": {
         "note": "Group rides with a trainer for Special Olympics athletes; handcycles are not mentioned.",
-        "link": "https://www.accessunbound.org/programs"
+        "link": "https://www.accessunbound.org/programs",
+        "about": [
+          "Group rides with a trained instructor for people training for Special Olympics. Handcycles are not mentioned."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Eagle County, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "Eagle County residents"
+          }
+        ]
+      },
+      "snow": {
+        "note": "Scholarships for ski and snowboard lessons with an adaptive instructor.",
+        "link": "https://www.accessunbound.org/programs",
+        "about": ["Scholarships for ski and snowboard lessons with an adaptive instructor."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Winter"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Scholarships for rafting trips with partners.",
+        "link": "https://www.accessunbound.org/programs",
+        "about": ["Scholarships for rafting trips with partners."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "Scholarships for fly fishing trips with partners.",
+        "link": "https://www.accessunbound.org/programs",
+        "about": ["Scholarships for fly fishing trips with partners."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer"
+          }
+        ]
       }
     }
   },
@@ -9520,7 +10028,16 @@
     "sports": {
       "cycling": {
         "note": "Colorado Springs shop for trikes and adaptive cycles; handcycles are not mentioned.",
-        "link": "https://www.angletechcycles.com/"
+        "link": "https://www.angletechcycles.com/",
+        "about": [
+          "A shop for trikes and adaptive cycles. Handcycles are not mentioned, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Colorado Springs"
+          }
+        ]
       }
     }
   },
@@ -9562,7 +10079,14 @@
     "sports": {
       "trails": {
         "note": "Accessible trails, with a guide to the ones popular with wheelchair users.",
-        "link": "https://bouldercounty.gov/open-space/parks-and-trails/accessibility/"
+        "link": "https://bouldercounty.gov/open-space/parks-and-trails/accessibility/",
+        "about": ["Accessible trails, with a guide to the ones that wheelchair users like."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Boulder County, Colorado"
+          }
+        ]
       }
     }
   },
@@ -10180,7 +10704,18 @@
     "sports": {
       "trails": {
         "note": "Free Action Trackchairs at Star K Ranch.",
-        "link": "https://www.kunc.org/news/2024-04-14/roll-with-it-aurora-offers-free-use-of-all-terrain-wheelchairs-to-explore-city-trails"
+        "link": "https://www.kunc.org/news/2024-04-14/roll-with-it-aurora-offers-free-use-of-all-terrain-wheelchairs-to-explore-city-trails",
+        "about": ["Two powered track chairs to borrow for the trails."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Star K Ranch, Aurora, Colorado"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -10320,7 +10855,7 @@
   },
   "ORG-102": {
     "about": [
-      "Boulder's therapeutic recreation program runs adaptive waterskiing for people with physical disabilities at Boulder Reservoir, with EXPAND Beyond, Inc. Adaptive equipment is provided and no experience is needed."
+      "The city’s recreation program for people with disabilities, with adaptive water skiing in summer, swimming lessons and youth basketball."
     ],
     "phone": "303-413-7256",
     "offers": ["Lessons"],
@@ -10364,7 +10899,48 @@
     "sports": {
       "surf": {
         "note": "Adaptive water skiing in summer for people with physical disabilities.",
-        "link": "https://bouldercolorado.gov/services/expand"
+        "link": "https://bouldercolorado.gov/services/expand",
+        "about": ["Adaptive water skiing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer"
+          },
+          {
+            "name": "Where",
+            "value": "Boulder, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "People with physical disabilities"
+          }
+        ]
+      },
+      "swimming": {
+        "note": "Therapeutic swimming lessons.",
+        "link": "https://bouldercolorado.gov/services/expand",
+        "about": ["Therapeutic swimming lessons."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Boulder, Colorado"
+          }
+        ]
+      },
+      "court": {
+        "note": "Youth basketball for people with disabilities.",
+        "link": "https://bouldercolorado.gov/services/expand",
+        "about": ["Youth basketball for people with disabilities."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Winter"
+          },
+          {
+            "name": "Where",
+            "value": "Boulder, Colorado"
+          }
+        ]
       }
     }
   },
@@ -10437,7 +11013,24 @@
     "sports": {
       "trails": {
         "note": "Trackchairs to reserve in summer; 2027 dates come in spring.",
-        "link": "https://coloradosprings.gov/trackchair"
+        "link": "https://coloradosprings.gov/trackchair",
+        "about": [
+          "Guided hikes in a powered track chair, on trails a normal wheelchair can’t use. Bring an adult companion."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer; registration opens in spring 2027"
+          },
+          {
+            "name": "Where",
+            "value": "City parks in Colorado Springs"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 and up, up to 250 lb"
+          }
+        ]
       }
     }
   },
@@ -11012,7 +11605,25 @@
     "sports": {
       "cycling": {
         "note": "Pikes Peak hill climb race with a handcycle class for adaptive athletes.",
-        "link": "https://www.coloradospringssports.org/events/cycletothesummit/"
+        "link": "https://www.coloradospringssports.org/events/cycletothesummit/",
+        "about": [
+          "A road race up Pikes Peak with a handcycle class. You can ride at your own speed."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.coloradospringssports.org/events/cycletothesummit/"
+          },
+          {
+            "name": "When",
+            "value": "August 8, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Pikes Peak, Colorado"
+          }
+        ]
       }
     }
   },
@@ -11232,7 +11843,29 @@
     "sports": {
       "cycling": {
         "note": "Handcycles and recumbents can join this road ride; a 6 ft flag is required.",
-        "link": "https://denvercenturyride.com/ride-info/"
+        "link": "https://denvercenturyride.com/ride-info/",
+        "about": [
+          "A supported road ride of 25, 50, 85 or 100 miles. Handcycles and recumbents can join with a 6-foot flag."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://denvercenturyride.com/ride-info/"
+          },
+          {
+            "name": "When",
+            "value": "September 25, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Denver"
+          },
+          {
+            "name": "Cost",
+            "value": "$149; ages 11 to 14 $99"
+          }
+        ]
       }
     }
   },
@@ -11442,7 +12075,6 @@
     "email": "info@igniteadaptivesports.org",
     "offers": ["Lessons", "Events"],
     "cost": "Sliding; lessons offered regardless of ability to pay",
-    "season": "Winter",
     "places": {
       "ORG-121-1": {
         "link": "https://www.igniteadaptivesports.org/"
@@ -11487,7 +12119,29 @@
     "sports": {
       "snow": {
         "note": "Lessons at Eldora: downhill, cross-country, snowboard, sit-ski and ski bike.",
-        "link": "https://igniteadaptivesports.org/"
+        "link": "https://igniteadaptivesports.org/",
+        "about": [
+          "Downhill and cross-country skiing, snowboarding, sit-skiing and ski biking lessons."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://igniteadaptivesports.org/"
+          },
+          {
+            "name": "When",
+            "value": "Ski season"
+          },
+          {
+            "name": "Where",
+            "value": "Eldora Mountain Resort, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and disabilities"
+          }
+        ]
       }
     }
   },
@@ -11633,11 +12287,29 @@
     ],
     "cycling": "https://jewishfamilyservice.org/services-adaptive-bike-program",
     "cost": "Medicaid waivers/private pay; scholarships for eligible Douglas County adults",
-    "season": "Seasonal (2027 dates announced in spring)",
     "sports": {
       "cycling": {
         "note": "Seasonal rides in Parker with handcycles and other adaptive bikes, for adults with intellectual or developmental disabilities.",
-        "link": "https://www.jewishfamilyservice.org/services-adaptive-bike-program"
+        "link": "https://www.jewishfamilyservice.org/services-adaptive-bike-program",
+        "about": ["Rides on handcycles and other adaptive bikes."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "In season; 2027 dates come in spring"
+          },
+          {
+            "name": "Where",
+            "value": "Parker Fieldhouse, 18700 Plaza Drive, Parker, Colorado"
+          },
+          {
+            "name": "Equipment",
+            "value": "Cycles and safety gear provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Adults with an intellectual or developmental disability from Douglas, Arapahoe or Elbert County"
+          }
+        ]
       }
     }
   },
@@ -11683,7 +12355,25 @@
     "sports": {
       "cycling": {
         "note": "Provides handcycles, trikes, tandems and other adaptive bikes to adults and children.",
-        "link": "https://kidsmobility.net/"
+        "link": "https://kidsmobility.net/",
+        "about": [
+          "Boundless Cycles: finds and provides the right handcycle, trike, tandem or other adaptive bike for you."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the contact page",
+            "link": "https://kidsmobility.net/"
+          },
+          {
+            "name": "Where",
+            "value": "Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "Adults and children with disabilities"
+          }
+        ]
       }
     }
   },
@@ -11698,7 +12388,16 @@
     "sports": {
       "trails": {
         "note": "Five paved trails and guided adaptive hikes; motorized mobility devices are allowed.",
-        "link": "https://www.larimer.gov/naturalresources/parks/ada-information"
+        "link": "https://www.larimer.gov/naturalresources/parks/ada-information",
+        "about": [
+          "Five paved trails, and guided adaptive hikes. Motorized mobility devices are allowed."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Larimer County, Colorado"
+          }
+        ]
       }
     }
   },
@@ -12313,7 +13012,21 @@
     "sports": {
       "climbing": {
         "note": "Adaptive climbing trips, meetups and courses for gyms.",
-        "link": "https://www.paradoxsports.org/adaptive-climbing-initiative/"
+        "link": "https://www.paradoxsports.org/adaptive-climbing-initiative/",
+        "about": [
+          "Climbing trips and meetups, and a course that helps climbing gyms welcome people with disabilities."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.paradoxsports.org/adaptive-climbing-initiative/"
+          },
+          {
+            "name": "Where",
+            "value": "Across the United States"
+          }
+        ]
       }
     }
   },
@@ -12324,7 +13037,6 @@
     "phone": "970-586-1206",
     "offers": ["Equipment to borrow or rent"],
     "cost": "All-terrain wheelchair free; park entry (free with Interagency Access Pass)",
-    "season": "Year-round; backcountry accessible site May to October",
     "places": {
       "ORG-131-1": {
         "address": "2050 Big Thompson Ave",
@@ -12351,7 +13063,24 @@
     "sports": {
       "trails": {
         "note": "All-terrain wheelchairs to borrow for free from the Estes Park Mountain Shop, and a paved lake loop.",
-        "link": "https://www.nps.gov/romo/planyourvisit/physical-mobility.htm"
+        "link": "https://www.nps.gov/romo/planyourvisit/physical-mobility.htm",
+        "about": [
+          "All-terrain wheelchairs to borrow, and a paved lake loop. Park shuttles take wheelchairs."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Shuttles late May to mid-October"
+          },
+          {
+            "name": "Where",
+            "value": "Pick up at Estes Park Mountain Shop"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -12385,7 +13114,23 @@
     "sports": {
       "cycling": {
         "note": "Adaptive mountain biking outings in Boulder for its veterans; handcycles are not mentioned.",
-        "link": "https://www.va.gov/eastern-colorado-health-care/programs/spinal-cord-injury-and-disorders/"
+        "link": "https://www.va.gov/eastern-colorado-health-care/programs/spinal-cord-injury-and-disorders/",
+        "about": ["Adaptive mountain biking outings. Handcycles are not mentioned."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through your VA care team",
+            "link": "https://www.va.gov/eastern-colorado-health-care/programs/spinal-cord-injury-and-disorders/"
+          },
+          {
+            "name": "Where",
+            "value": "Boulder, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "Veterans in its spinal cord injury program"
+          }
+        ]
       }
     }
   },
@@ -12774,7 +13519,6 @@
     ],
     "cycling": "https://www.singletracks.com/mtb-trails/steamboat-bike-park-might-be-the-most-accessible-bike-park-in-north-america/",
     "cost": "Bike park lift ticket",
-    "season": "Summer bike park season",
     "photos": [
       {
         "src": "/org-photos/steamboat-resort-steamboat-bike-park-65089a84.webp",
@@ -12804,7 +13548,20 @@
     "sports": {
       "cycling": {
         "note": "Bike park with 15 trails that fit adaptive bikes; it rents none, so ask STARS for bikes and lessons. Handcycles are not mentioned.",
-        "link": "https://www.singletracks.com/mtb-trails/steamboat-bike-park-might-be-the-most-accessible-bike-park-in-north-america/"
+        "link": "https://www.singletracks.com/mtb-trails/steamboat-bike-park-might-be-the-most-accessible-bike-park-in-north-america/",
+        "about": [
+          "A bike park with 15 trails that fit adaptive mountain bikes. It rents none, so ask STARS for bikes and lessons."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer"
+          },
+          {
+            "name": "Where",
+            "value": "Steamboat Springs, Colorado"
+          }
+        ]
       }
     }
   },
@@ -13191,7 +13948,20 @@
     "sports": {
       "trails": {
         "note": "Free group hikes in trail wheelchairs, with trained volunteers.",
-        "link": "https://www.coloradogives.org/organization/Lockwoodfoundation"
+        "link": "https://www.coloradogives.org/organization/Lockwoodfoundation",
+        "about": [
+          "Trails of Hope: hikes, summits, hut trips and winter outings in a trail wheelchair, with a trained volunteer team."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Colorado"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -13201,7 +13971,6 @@
     ],
     "phone": "970-754-3264",
     "offers": ["Lessons"],
-    "season": "Winter",
     "photos": [
       {
         "src": "/org-photos/vail-and-beaver-creek-adaptive-programs-e2855475.webp",
@@ -13225,7 +13994,29 @@
     "sports": {
       "snow": {
         "note": "Adaptive ski and snowboard lessons at Vail and Beaver Creek.",
-        "link": "https://discovervail.com/things-to-do/adaptive-skiing-vail/"
+        "link": "https://discovervail.com/things-to-do/adaptive-skiing-vail/",
+        "about": [
+          "Ski and snowboard lessons for people with physical, visual or cognitive disabilities."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Book ahead",
+            "link": "https://discovervail.com/things-to-do/adaptive-skiing-vail/"
+          },
+          {
+            "name": "When",
+            "value": "November to April"
+          },
+          {
+            "name": "Where",
+            "value": "Vail and Beaver Creek, Colorado"
+          },
+          {
+            "name": "Equipment",
+            "value": "Mono-skis and bi-skis"
+          }
+        ]
       }
     }
   },
@@ -26491,7 +27282,16 @@
     "sports": {
       "cycling": {
         "note": "Shop that sells handcycles and wheelchair attachments, with a showroom to try them.",
-        "link": "https://bike-on.com/handcycles"
+        "link": "https://bike-on.com/handcycles",
+        "about": [
+          "A shop with racing, recreational, off-road and clip-on handcycles, and a showroom where you can try them."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Warwick, Rhode Island"
+          }
+        ]
       }
     }
   },
@@ -30910,7 +31710,29 @@
     "sports": {
       "cycling": {
         "note": "Women's mountain bike race with two adaptive classes; handcycles are not mentioned.",
-        "link": "https://www.sturdydirty.com/sturdy-dirty-enduro-course"
+        "link": "https://www.sturdydirty.com/sturdy-dirty-enduro-course",
+        "about": [
+          "A mountain bike race for women with two adaptive classes, sport and beginner. Handcycles are not mentioned."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.sturdydirty.com/sturdy-dirty-enduro-course"
+          },
+          {
+            "name": "When",
+            "value": "July (July 18 in 2026)"
+          },
+          {
+            "name": "Where",
+            "value": "Tiger Mountain, Issaquah, Washington"
+          },
+          {
+            "name": "Who can come",
+            "value": "Women"
+          }
+        ]
       }
     }
   },
@@ -30961,7 +31783,29 @@
     "sports": {
       "cycling": {
         "note": "Rides on two Bowhead Reach electric off-road handcycles, set up for paraplegic and quadriplegic riders.",
-        "link": "https://www.justhands.org/adaptive-mountain-biking"
+        "link": "https://www.justhands.org/adaptive-mountain-biking",
+        "about": [
+          "Off-road rides for beginners on two electric Bowhead handcycles, first on a track, then on trails."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.justhands.org/adaptive-mountain-biking"
+          },
+          {
+            "name": "When",
+            "value": "Full days, 9 am to 4 pm; dates are on the sign-up page"
+          },
+          {
+            "name": "Where",
+            "value": "Powder Ridge, Middlefield, Connecticut"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles set up for paraplegic and quadriplegic riders"
+          }
+        ]
       }
     }
   },
@@ -30990,7 +31834,25 @@
     "sports": {
       "court": {
         "note": "Youth wheelchair basketball teams, with a beginner group for 13 and under.",
-        "link": "https://www.katieskomets.org/"
+        "link": "https://www.katieskomets.org/",
+        "about": [
+          "Wheelchair basketball teams, with a group for ages 13 and under that plays with a lower basket."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://www.katieskomets.org/"
+          },
+          {
+            "name": "Where",
+            "value": "Philadelphia"
+          },
+          {
+            "name": "Who can come",
+            "value": "Young people with a leg disability, still in school"
+          }
+        ]
       }
     },
     "about": ["Youth wheelchair basketball teams, with a beginner group for ages 13 and under."]
@@ -31075,7 +31937,23 @@
     "sports": {
       "court": {
         "note": "Rollverines youth wheelchair basketball, for fun or competition.",
-        "link": "https://umaise.org/"
+        "link": "https://umaise.org/",
+        "about": ["The Rollverines, a youth wheelchair basketball team for fun or competition."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://umaise.org/"
+          },
+          {
+            "name": "Where",
+            "value": "Ann Arbor, Michigan"
+          },
+          {
+            "name": "Who can come",
+            "value": "Young people"
+          }
+        ]
       }
     },
     "about": [
@@ -31127,7 +32005,19 @@
     "sports": {
       "cycling": {
         "note": "Para-cycling club for handcycles, tandems and trikes (Netherlands).",
-        "link": "https://adelanteonwheels.nl/"
+        "link": "https://adelanteonwheels.nl/",
+        "about": ["A club for handcycles, tandems and trikes."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://adelanteonwheels.nl/"
+          },
+          {
+            "name": "Where",
+            "value": "Zandbergsweg 111, Hoensbroek, Netherlands"
+          }
+        ]
       }
     }
   },
@@ -31171,7 +32061,25 @@
     "sports": {
       "cycling": {
         "note": "Weekly handcycle training on a closed course in Amsterdam, for beginners too.",
-        "link": "https://www.ascolympia.nl/disciplines/handbiken/"
+        "link": "https://www.ascolympia.nl/disciplines/handbiken/",
+        "about": [
+          "Weekly handcycle training on a closed course. Beginners are welcome, and you can try it without your own handcycle."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://www.ascolympia.nl/disciplines/handbiken/"
+          },
+          {
+            "name": "When",
+            "value": "Saturdays, 10 am, April to October"
+          },
+          {
+            "name": "Where",
+            "value": "Sportpark Sloten, Amsterdam"
+          }
+        ]
       }
     }
   },
@@ -31220,7 +32128,27 @@
     "sports": {
       "cycling": {
         "note": "Weekly handcycle group in the province of Groningen, for all levels.",
-        "link": "https://stichtingbea.nl/bea-handbike-groep/"
+        "link": "https://stichtingbea.nl/bea-handbike-groep/",
+        "about": ["A handcycle group for young people and adults at all levels."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Ask for a trial lesson, in Dutch",
+            "link": "https://stichtingbea.nl/bea-handbike-groep/"
+          },
+          {
+            "name": "When",
+            "value": "Fridays, 7 to 8:30 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Beatrixoord, Haren, near Groningen"
+          },
+          {
+            "name": "Cost",
+            "value": "€23.50 a month"
+          }
+        ]
       }
     }
   },
@@ -31251,7 +32179,23 @@
     "sports": {
       "cycling": {
         "note": "Handcycling club near Nijmegen, with training and routes to download.",
-        "link": "https://handbikeverenigingbocht18.nl/"
+        "link": "https://handbikeverenigingbocht18.nl/",
+        "about": ["Handcycle training in a group, and routes to download."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://handbikeverenigingbocht18.nl/"
+          },
+          {
+            "name": "When",
+            "value": "Sundays"
+          },
+          {
+            "name": "Where",
+            "value": "Near Nijmegen, Netherlands"
+          }
+        ]
       }
     }
   },
@@ -31293,12 +32237,32 @@
     "sports": {
       "cycling": {
         "note": "Handcycle training every Saturday on the club's own closed course in Breda.",
-        "link": "https://www.wvbreda.nl/disciplines/handbiken"
+        "link": "https://www.wvbreda.nl/disciplines/handbiken",
+        "about": [
+          "Group training on the club’s own closed course, with a recumbent or clip-on handcycle."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://www.wvbreda.nl/disciplines/handbiken"
+          },
+          {
+            "name": "When",
+            "value": "Saturdays"
+          },
+          {
+            "name": "Where",
+            "value": "Terheijdenseweg, Breda, Netherlands"
+          }
+        ]
       }
     }
   },
   "ORG-425": {
-    "about": ["A sports club for people with disabilities that has handcycling."],
+    "about": [
+      "A sports club for people with disabilities in Emmen, with a handcycle group and wheelchair racing."
+    ],
     "photos": [
       {
         "src": "/org-photos/gsc-emmen-photo-c66e4d.webp",
@@ -31329,7 +32293,41 @@
     "sports": {
       "cycling": {
         "note": "Handcycle group that tours and trains together in Emmen.",
-        "link": "https://gscemmen.nl/sporten/wheelen-handbiken/"
+        "link": "https://gscemmen.nl/sporten/wheelen-handbiken/",
+        "about": [
+          "A handcycle group that mostly rides tours for fun. The club also has wheelchair racing on Saturday mornings."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://gscemmen.nl/sporten/wheelen-handbiken/"
+          },
+          {
+            "name": "Where",
+            "value": "Emmen, Netherlands"
+          }
+        ]
+      },
+      "running": {
+        "note": "Wheelchair racing training.",
+        "link": "https://gscemmen.nl/sporten/wheelen-handbiken/",
+        "about": ["Wheelchair racing training."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Saturdays, 9 to 11 am"
+          },
+          {
+            "name": "Where",
+            "value": "Emmen, Netherlands"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://gscemmen.nl/sporten/wheelen-handbiken/"
+          }
+        ]
       }
     }
   },
@@ -31357,7 +32355,19 @@
     "sports": {
       "cycling": {
         "note": "Small handcycle group in Kampen; at last count two members, new ones welcome.",
-        "link": "https://www.kwc-kampen.nl/wielren/handbikers/"
+        "link": "https://www.kwc-kampen.nl/wielren/handbikers/",
+        "about": ["A small handcycle group; any type of handcycle is welcome."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By email, handbike@kwc-kampen.nl",
+            "link": "https://www.kwc-kampen.nl/wielren/handbikers/"
+          },
+          {
+            "name": "Where",
+            "value": "Schansdijk 3, Kampen, Netherlands"
+          }
+        ]
       }
     }
   },
@@ -31394,7 +32404,23 @@
     "sports": {
       "cycling": {
         "note": "Handcycle group in Oldenzaal, with a handcycle and a clip-on model to try.",
-        "link": "https://www.owc-oldenzaal.nl/afdelingen/wedstrijdafdeling/handbike-afdeling/"
+        "link": "https://www.owc-oldenzaal.nl/afdelingen/wedstrijdafdeling/handbike-afdeling/",
+        "about": ["A handcycle group with members from their twenties to their sixties."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://www.owc-oldenzaal.nl/afdelingen/wedstrijdafdeling/handbike-afdeling/"
+          },
+          {
+            "name": "Where",
+            "value": "Oldenzaal, Netherlands"
+          },
+          {
+            "name": "Equipment",
+            "value": "A recumbent and a clip-on handcycle to try"
+          }
+        ]
       }
     }
   },
@@ -31436,7 +32462,27 @@
     "sports": {
       "cycling": {
         "note": "Handcycle group in Rotterdam, with handcycles to try before you buy.",
-        "link": "https://rwcahoy.nl/handbikers/"
+        "link": "https://rwcahoy.nl/handbikers/",
+        "about": ["Weekly training on a closed course at your own level, and tours."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://rwcahoy.nl/handbikers/"
+          },
+          {
+            "name": "Where",
+            "value": "Landscheiding course, Rotterdam"
+          },
+          {
+            "name": "Cost",
+            "value": "€105 a year"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles to try before you buy"
+          }
+        ]
       }
     }
   },
@@ -31473,7 +32519,25 @@
     "sports": {
       "cycling": {
         "note": "Para-cycling group in Utrecht for handcycles, tandems and trikes, with races.",
-        "link": "https://www.wvhetstadion.nl/paracycling/"
+        "link": "https://www.wvhetstadion.nl/paracycling/",
+        "about": [
+          "Training for handcycles, tandems and trikes, and a yearly national race. In winter there is fitness and rowing."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://www.wvhetstadion.nl/paracycling/"
+          },
+          {
+            "name": "When",
+            "value": "Saturdays, 9:30 am to noon, March to October"
+          },
+          {
+            "name": "Where",
+            "value": "Club course, Utrecht"
+          }
+        ]
       }
     }
   },
@@ -31508,7 +32572,27 @@
     "sports": {
       "cycling": {
         "note": "Handcycle and para-cycling group in Geldrop, with a yearly race.",
-        "link": "https://www.tmldommelstreek.nl/parasport"
+        "link": "https://www.tmldommelstreek.nl/parasport",
+        "about": ["Training for handcycles, trikes and tandems, on the track and on the road."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://www.tmldommelstreek.nl/parasport"
+          },
+          {
+            "name": "When",
+            "value": "Every other Tuesday, 7:15 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Geldrop, Netherlands"
+          },
+          {
+            "name": "Equipment",
+            "value": "A handcycle to try"
+          }
+        ]
       }
     }
   },
@@ -31673,11 +32757,34 @@
     ],
     "offers": ["Handcycling events"],
     "cost": "€100 to enter",
-    "season": "June",
     "sports": {
       "cycling": {
         "note": "Yearly handcycle climb of the Kaunertal glacier road in Austria, alone or with a rehab team.",
-        "link": "https://www.handbikebattle.nl/"
+        "link": "https://www.handbikebattle.nl/",
+        "about": ["A yearly handcycle climb up a glacier road, to push your limits together."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Dutch",
+            "link": "https://www.handbikebattle.nl/"
+          },
+          {
+            "name": "When",
+            "value": "June 24, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Kaunertal, Austria"
+          },
+          {
+            "name": "Cost",
+            "value": "€100 to enter"
+          },
+          {
+            "name": "Who can come",
+            "value": "People with a physical disability"
+          }
+        ]
       }
     }
   },
@@ -32190,7 +33297,23 @@
     "sports": {
       "cycling": {
         "note": "Handcycle rides one Thursday a month, May to September, in Dresden.",
-        "link": "https://www.sportinklusiv-sachsen.de/sportangebote/handbike-ausfahrten"
+        "link": "https://www.sportinklusiv-sachsen.de/sportangebote/handbike-ausfahrten",
+        "about": ["Monthly group rides. Wheelchair attachments and bikes can join too."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By phone, in German; the number is on the page",
+            "link": "https://www.sportinklusiv-sachsen.de/sportangebote/handbike-ausfahrten"
+          },
+          {
+            "name": "When",
+            "value": "One Thursday a month, May to September"
+          },
+          {
+            "name": "Where",
+            "value": "Below the Carola Bridge, Dresden"
+          }
+        ]
       }
     }
   },
@@ -32688,7 +33811,25 @@
     "sports": {
       "cycling": {
         "note": "Lends seven handcycles, one of them for children, and other adaptive cycles.",
-        "link": "https://www.isere-handisport.org/pret-de-materiel/"
+        "link": "https://www.isere-handisport.org/pret-de-materiel/",
+        "about": [
+          "Lends seven handcycles, one of them for children, and trikes, a tandem and helmets."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://www.isere-handisport.org/pret-de-materiel/"
+          },
+          {
+            "name": "Where",
+            "value": "Isère, France"
+          },
+          {
+            "name": "Cost",
+            "value": "Free for member clubs, with a deposit"
+          }
+        ]
       }
     },
     "equipment": [
@@ -32787,7 +33928,19 @@
     "sports": {
       "cycling": {
         "note": "Rents out sports equipment for events, with four racing handcycles.",
-        "link": "https://handiamo.com/location-materiel-2/"
+        "link": "https://handiamo.com/location-materiel-2/",
+        "about": ["Rents out sports equipment for events, with four racing handcycles."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://handiamo.com/location-materiel-2/"
+          },
+          {
+            "name": "Where",
+            "value": "France"
+          }
+        ]
       }
     }
   },
@@ -32811,7 +33964,25 @@
     "sports": {
       "cycling": {
         "note": "Rents adapted bikes, trikes and tandems from €44 a month; handcycles are not mentioned.",
-        "link": "https://www.veligo-location.fr/en-us/actualites/une-nouvelle-gamme-de-velos-adaptes-pour-une-mobilite-plus-inclusive"
+        "link": "https://www.veligo-location.fr/en-us/actualites/une-nouvelle-gamme-de-velos-adaptes-pour-une-mobilite-plus-inclusive",
+        "about": [
+          "Rents adapted bikes, trikes and tandems by the month. Handcycles are not mentioned."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.veligo-location.fr/en-us/actualites/une-nouvelle-gamme-de-velos-adaptes-pour-une-mobilite-plus-inclusive"
+          },
+          {
+            "name": "Where",
+            "value": "Paris region"
+          },
+          {
+            "name": "Cost",
+            "value": "From €44 a month"
+          }
+        ]
       }
     }
   },
@@ -32881,7 +34052,19 @@
     "sports": {
       "cycling": {
         "note": "Shop near Lille with handcycles for sale, and adapted bikes for sale or rent.",
-        "link": "https://vivezmobilite.fr/velos-adaptes/"
+        "link": "https://vivezmobilite.fr/velos-adaptes/",
+        "about": ["A shop with recumbent handcycles, and adapted bikes to buy or rent."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://vivezmobilite.fr/velos-adaptes/"
+          },
+          {
+            "name": "Where",
+            "value": "Near Lille, France"
+          }
+        ]
       }
     }
   },
@@ -32946,7 +34129,21 @@
     "sports": {
       "cycling": {
         "note": "Shop for handcycles, recumbent trikes and tandems for people with disabilities.",
-        "link": "https://www.ona-bikes.com/"
+        "link": "https://www.ona-bikes.com/",
+        "about": [
+          "A shop for off-road and road handcycles, recumbent trikes and tandems. It lets you test and fit the cycle first."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://www.ona-bikes.com/"
+          },
+          {
+            "name": "Where",
+            "value": "215 Route de la Passerelle, Charvonnex, near Annecy"
+          }
+        ]
       }
     }
   },
@@ -32971,7 +34168,21 @@
     "sports": {
       "cycling": {
         "note": "Rents a handcycle and other adapted cycles on the Roger Lapébie path near Bordeaux.",
-        "link": "https://www.station-velo-creon.fr/"
+        "link": "https://www.station-velo-creon.fr/",
+        "about": [
+          "Rents a handcycle, a trike and other adapted cycles, next to the Roger Lapébie bike path."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in French",
+            "link": "https://www.station-velo-creon.fr/"
+          },
+          {
+            "name": "Where",
+            "value": "Créon, near Bordeaux"
+          }
+        ]
       }
     }
   },
@@ -33012,7 +34223,19 @@
     "sports": {
       "cycling": {
         "note": "Shop near Rennes for handcycles, recumbent bikes and trikes.",
-        "link": "https://www.velofasto.fr/"
+        "link": "https://www.velofasto.fr/",
+        "about": ["A shop for handcycles, recumbent bikes and trikes. Test rides are free."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://www.velofasto.fr/"
+          },
+          {
+            "name": "Where",
+            "value": "Near Rennes, France"
+          }
+        ]
       }
     }
   },
@@ -33028,7 +34251,7 @@
     ]
   },
   "ORG-454": {
-    "about": ["A bike shop that rents out handcycles and other adapted cycles."],
+    "about": ["A bike shop with recumbent and adapted trikes."],
     "photos": [
       {
         "src": "/org-photos/carbone-z-ro-photo-075379.webp",
@@ -33055,7 +34278,19 @@
     "sports": {
       "cycling": {
         "note": "Bike shop in Valence with recumbent and adapted trikes; handcycles are not mentioned.",
-        "link": "https://carbone-zero.fr/"
+        "link": "https://carbone-zero.fr/",
+        "about": ["A bike shop with recumbent and adapted trikes. Handcycles are not mentioned."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://carbone-zero.fr/"
+          },
+          {
+            "name": "Where",
+            "value": "Valence, France"
+          }
+        ]
       }
     }
   },
@@ -33099,7 +34334,25 @@
     "sports": {
       "cycling": {
         "note": "Para-cycling club with handcycles and tandems.",
-        "link": "https://roadrunner-handisport.fr/qui-sommes-nous/"
+        "link": "https://roadrunner-handisport.fr/qui-sommes-nous/",
+        "about": [
+          "A para-cycling club with try-out days, courses for fun or racing, and cycles to use."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://roadrunner-handisport.fr/qui-sommes-nous/"
+          },
+          {
+            "name": "Where",
+            "value": "France"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles and tandems"
+          }
+        ]
       }
     }
   },
@@ -33149,7 +34402,19 @@
     "sports": {
       "cycling": {
         "note": "Para-cycling club with handcycles, tandems and trikes in Vienne.",
-        "link": "https://www.handivienne.org/cyclisme-handisport/"
+        "link": "https://www.handivienne.org/cyclisme-handisport/",
+        "about": ["Cycling by handcycle, tandem or trike, for fun or in races."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://www.handivienne.org/cyclisme-handisport/"
+          },
+          {
+            "name": "Where",
+            "value": "Vienne, France"
+          }
+        ]
       }
     }
   },
@@ -33275,7 +34540,25 @@
     "sports": {
       "cycling": {
         "note": "Outings in the Alps with electric assist handcycles, trikes and off-road wheelchairs provided.",
-        "link": "https://www.handiventure-leman.org/nosactivites"
+        "link": "https://www.handiventure-leman.org/nosactivites",
+        "about": [
+          "Outings in the Alps on electric-assist handcycles, trikes and off-road wheelchairs, with volunteers."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://www.handiventure-leman.org/nosactivites"
+          },
+          {
+            "name": "Where",
+            "value": "Haute-Savoie, France"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          }
+        ]
       }
     }
   },
@@ -33331,12 +34614,30 @@
     "sports": {
       "cycling": {
         "note": "Handcycling for members in Aix-en-Provence.",
-        "link": "https://clubhandiaix.fr/le-handbike/"
+        "link": "https://clubhandiaix.fr/le-handbike/",
+        "about": ["Handcycling for fun, for members."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in French",
+            "link": "https://clubhandiaix.fr/le-handbike/"
+          },
+          {
+            "name": "Where",
+            "value": "Aix-en-Provence, France"
+          },
+          {
+            "name": "Who can come",
+            "value": "People with paralysis or an amputation"
+          }
+        ]
       }
     }
   },
   "ORG-460": {
-    "about": ["A disability sports club with a handcycling team of about 30 riders."],
+    "about": [
+      "A disability sports club in Brescia, with a handcycling team of about 30 racers, wheelchair tennis and badminton."
+    ],
     "photos": [
       {
         "src": "/org-photos/active-sport-disabili-photo-cc07f8.webp",
@@ -33377,7 +34678,39 @@
     "sports": {
       "cycling": {
         "note": "Handcycling team in Brescia that races in the Giro d'Italia Handbike.",
-        "link": "http://www.activesportdisabili.it/handbike/"
+        "link": "http://www.activesportdisabili.it/handbike/",
+        "about": [
+          "Active Handbike Team La Leonessa, about 30 racers who ride the Giro d’Italia Handbike."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Italian",
+            "link": "http://www.activesportdisabili.it/handbike/"
+          },
+          {
+            "name": "Where",
+            "value": "Brescia, Italy"
+          }
+        ]
+      },
+      "court": {
+        "note": "Wheelchair tennis and badminton. The club also holds a yearly tournament, the Camozzi Open.",
+        "link": "http://www.activesportdisabili.it/handbike/",
+        "about": [
+          "Wheelchair tennis and badminton. The club also holds a yearly tournament, the Camozzi Open."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Brescia, Italy"
+          },
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Italian",
+            "link": "http://www.activesportdisabili.it/handbike/"
+          }
+        ]
       }
     }
   },
@@ -33413,7 +34746,21 @@
     "sports": {
       "cycling": {
         "note": "Handcycle section for racers and amateurs in Varese.",
-        "link": "http://www.polhavarese.org/"
+        "link": "http://www.polhavarese.org/",
+        "about": [
+          "A handcycle section for racers and amateurs. The news on the website is old, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Italian",
+            "link": "http://www.polhavarese.org/"
+          },
+          {
+            "name": "Where",
+            "value": "Varese, Italy"
+          }
+        ]
       }
     }
   },
@@ -33705,7 +35052,21 @@
     "sports": {
       "cycling": {
         "note": "Handcycling for people with spinal cord injury in Verona.",
-        "link": "https://www.galm.it/parliamo-di-handbike-o-paraciclismo-della-sua-storia-e-dei-pionieri-di-questo-sport/"
+        "link": "https://www.galm.it/parliamo-di-handbike-o-paraciclismo-della-sua-storia-e-dei-pionieri-di-questo-sport/",
+        "about": [
+          "Handcycling for people with a spinal cord injury. No schedule was found, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Italian",
+            "link": "https://www.galm.it/parliamo-di-handbike-o-paraciclismo-della-sua-storia-e-dei-pionieri-di-questo-sport/"
+          },
+          {
+            "name": "Where",
+            "value": "Verona, Italy"
+          }
+        ]
       }
     }
   },
@@ -34064,13 +35425,27 @@
     "sports": {
       "cycling": {
         "note": "Cycle touring club in Valencia for handcycles, bikes and trikes.",
-        "link": "https://aspaymcv.org/el-concejal-de-movilidad-giuseppe-grezzi-participa-en-la-ultima-salida-cicloturista-del-club-3-rodes-por-el-nuevo-anillo-ciclista-de-valencia/"
+        "link": "https://aspaymcv.org/el-concejal-de-movilidad-giuseppe-grezzi-participa-en-la-ultima-salida-cicloturista-del-club-3-rodes-por-el-nuevo-anillo-ciclista-de-valencia/",
+        "about": [
+          "Club 3 Rodes: group tours by handcycle, bike and trike. The newest ride found is from 2017, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Spanish",
+            "link": "https://aspaymcv.org/el-concejal-de-movilidad-giuseppe-grezzi-participa-en-la-ultima-salida-cicloturista-del-club-3-rodes-por-el-nuevo-anillo-ciclista-de-valencia/"
+          },
+          {
+            "name": "Where",
+            "value": "Valencia, Spain"
+          }
+        ]
       }
     }
   },
   "ORG-467": {
     "about": [
-      "A charity for people with motor disabilities. Its sports project has gym training and handcycles to ride outdoors."
+      "A charity for people with motor disabilities, with an adapted gym, handcycles to ride outdoors, dance and sailing."
     ],
     "photos": [
       {
@@ -34115,7 +35490,59 @@
     "sports": {
       "cycling": {
         "note": "Para-cycling team, with handcycling explained for beginners.",
-        "link": "https://associacaosalvador.com/projeto/desporto-adaptado/"
+        "link": "https://associacaosalvador.com/projeto/desporto-adaptado/",
+        "about": [
+          "Handcycling on a running track with a physical therapist to help, and a para-cycling team."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By email, info@associacaosalvador.com",
+            "link": "https://associacaosalvador.com/projeto/desporto-adaptado/"
+          },
+          {
+            "name": "Where",
+            "value": "Portugal"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles to use"
+          }
+        ]
+      },
+      "fitness": {
+        "note": "A gym with adapted machines and a physical therapist, online cross-training, and dance.",
+        "link": "https://associacaosalvador.com/projeto/desporto-adaptado/",
+        "about": [
+          "A gym with adapted machines and a physical therapist, online cross-training, and dance."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Portugal"
+          },
+          {
+            "name": "Sign up",
+            "value": "By email, info@associacaosalvador.com",
+            "link": "https://associacaosalvador.com/projeto/desporto-adaptado/"
+          }
+        ]
+      },
+      "sailing": {
+        "note": "Sailing for people with disabilities. Ask for the dates.",
+        "link": "https://associacaosalvador.com/projeto/desporto-adaptado/",
+        "about": ["Sailing for people with disabilities. Ask for the dates."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Portugal"
+          },
+          {
+            "name": "Sign up",
+            "value": "By email, info@associacaosalvador.com",
+            "link": "https://associacaosalvador.com/projeto/desporto-adaptado/"
+          }
+        ]
       }
     }
   },
@@ -34166,7 +35593,27 @@
     "sports": {
       "cycling": {
         "note": "Denmark's handcycling club: shared training days, beginners welcome.",
-        "link": "https://handbike.dk/klubben/tr%C3%A6ningssamlinger"
+        "link": "https://handbike.dk/klubben/tr%C3%A6ningssamlinger",
+        "about": ["Training days with other handcyclists, a good place for beginners to start."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Danish",
+            "link": "https://handbike.dk/klubben/tr%C3%A6ningssamlinger"
+          },
+          {
+            "name": "When",
+            "value": "Every month"
+          },
+          {
+            "name": "Where",
+            "value": "Denmark; the host changes"
+          },
+          {
+            "name": "Cost",
+            "value": "Up to 50 kroner for food"
+          }
+        ]
       }
     }
   },
@@ -34191,7 +35638,19 @@
     "sports": {
       "cycling": {
         "note": "Handcycling among the club's para sports in Ballerup.",
-        "link": "https://ballerup-ak.dk/parasport--haandcykel"
+        "link": "https://ballerup-ak.dk/parasport--haandcykel",
+        "about": ["Handcycling as one of the club’s para sports. Ask for the days."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Danish",
+            "link": "https://ballerup-ak.dk/parasport--haandcykel"
+          },
+          {
+            "name": "Where",
+            "value": "Ballerup, near Copenhagen"
+          }
+        ]
       }
     }
   },
@@ -34237,7 +35696,21 @@
     "sports": {
       "cycling": {
         "note": "Denmark's national para-cycling team: handcycles, tandems and trikes.",
-        "link": "https://paracykling.dk/"
+        "link": "https://paracykling.dk/",
+        "about": [
+          "The national para-cycling team, for handcycles, tandems and trikes, with news of races."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Danish",
+            "link": "https://paracykling.dk/"
+          },
+          {
+            "name": "Where",
+            "value": "Denmark"
+          }
+        ]
       }
     }
   },
@@ -34266,7 +35739,23 @@
     "sports": {
       "cycling": {
         "note": "Para-cycling sessions every other Tuesday, with handcycles, tandems and trikes to try.",
-        "link": "https://www.smack.se/smack-paracykling"
+        "link": "https://www.smack.se/smack-paracykling",
+        "about": ["Try-out and training evenings with handcycles, tandems and trikes."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Swedish",
+            "link": "https://www.smack.se/smack-paracykling"
+          },
+          {
+            "name": "When",
+            "value": "Every other Tuesday, 6 to 8 pm, May to early September, not in July"
+          },
+          {
+            "name": "Where",
+            "value": "Räddningsskolan, Rosersberg, north of Stockholm"
+          }
+        ]
       }
     }
   },
@@ -34318,7 +35807,21 @@
     "sports": {
       "cycling": {
         "note": "Para-cycling in Skien, with a national team handcyclist as member.",
-        "link": "https://www.grenlandsk.no/page/para"
+        "link": "https://www.grenlandsk.no/page/para",
+        "about": [
+          "A cycling club with para-cyclists, among them a handcyclist on the national team. Ask about training."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Norwegian",
+            "link": "https://www.grenlandsk.no/page/para"
+          },
+          {
+            "name": "Where",
+            "value": "Skien, Norway"
+          }
+        ]
       }
     }
   },
@@ -34351,7 +35854,25 @@
     "sports": {
       "cycling": {
         "note": "Builds handcycles for children and gives them for free.",
-        "link": "https://umsemumtam.cz/neziskovka/3021"
+        "link": "https://umsemumtam.cz/neziskovka/3021",
+        "about": [
+          "Builds handcycles for children and gives them away. Adults can borrow one for free."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website, in Czech",
+            "link": "https://umsemumtam.cz/neziskovka/3021"
+          },
+          {
+            "name": "Where",
+            "value": "Czech Republic"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -34488,7 +36009,35 @@
     "sports": {
       "cycling": {
         "note": "Taster days for beginners with handcycles provided, and a small loan scheme.",
-        "link": "https://www.handcycling.org.uk/taster-days/"
+        "link": "https://www.handcycling.org.uk/taster-days/",
+        "about": ["Taster days for beginners. After a safety talk you ride at your own level."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.handcycling.org.uk/taster-days/"
+          },
+          {
+            "name": "When",
+            "value": "From 9 am, with free sessions 10 am to noon and more riding after lunch; dates are online"
+          },
+          {
+            "name": "Where",
+            "value": "Around the United Kingdom"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Adults and children with a physical disability"
+          }
+        ]
       }
     }
   },
@@ -34581,7 +36130,27 @@
     "sports": {
       "cycling": {
         "note": "Adaptive cycling rides and training for all levels, with handcycles to hire or buy.",
-        "link": "https://experiencecommunity.co.uk/activities/adaptive-cycling/"
+        "link": "https://experiencecommunity.co.uk/activities/adaptive-cycling/",
+        "about": ["Weekly sessions, cycling events and longer trips, for all levels."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://experiencecommunity.co.uk/activities/adaptive-cycling/"
+          },
+          {
+            "name": "When",
+            "value": "Weekly"
+          },
+          {
+            "name": "Where",
+            "value": "Middleton Park, Leeds"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles, recumbents and others; also to hire or buy"
+          }
+        ]
       }
     }
   },
@@ -34636,7 +36205,20 @@
     "sports": {
       "cycling": {
         "note": "Shop for handcycles and adaptive mountain bikes.",
-        "link": "https://adaptivmobility.co.uk/category/adaptive-bikes/handcycles/"
+        "link": "https://adaptivmobility.co.uk/category/adaptive-bikes/handcycles/",
+        "about": [
+          "A shop for road and off-road handcycles, such as Bowhead, Maddiline and Schmicking. It has days where you can try them."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "United Kingdom"
+          },
+          {
+            "name": "Cost",
+            "value": "Handcycles from about £7,000"
+          }
+        ]
       }
     }
   },
@@ -34691,7 +36273,31 @@
     "sports": {
       "cycling": {
         "note": "Weekly sessions in London on handcycles, trikes and other adapted cycles, off the road.",
-        "link": "https://wheelsforwellbeing.org.uk/"
+        "link": "https://wheelsforwellbeing.org.uk/",
+        "about": ["Sessions on handcycles, trikes and other adapted cycles, away from traffic."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://wheelsforwellbeing.org.uk/"
+          },
+          {
+            "name": "When",
+            "value": "Weekly"
+          },
+          {
+            "name": "Where",
+            "value": "South London"
+          },
+          {
+            "name": "Cost",
+            "value": "£7 a session"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          }
+        ]
       }
     }
   },
@@ -34725,7 +36331,31 @@
     "sports": {
       "cycling": {
         "note": "Regular sessions in Bath with handcycles, trikes and tandem trikes on a traffic-free circuit.",
-        "link": "https://www.allcyclebathandwest.com/"
+        "link": "https://www.allcyclebathandwest.com/",
+        "about": ["Sessions with handcycles, trikes and tandem trikes on a closed cycle course."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.allcyclebathandwest.com/"
+          },
+          {
+            "name": "When",
+            "value": "Tuesdays, except mid-November to February, and every other Saturday"
+          },
+          {
+            "name": "Where",
+            "value": "Odd Down Sports Ground, Bath"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          }
+        ]
       }
     }
   },
@@ -34781,7 +36411,25 @@
     "sports": {
       "cycling": {
         "note": "Sessions with handcycles, recumbents, tandems and trikes provided.",
-        "link": "https://www.everybodyscycling.org.uk/bikeboost-programmes/disability-cycling/"
+        "link": "https://www.everybodyscycling.org.uk/bikeboost-programmes/disability-cycling/",
+        "about": [
+          "Guided rides and family days with handcycles, recumbents, tandems and trikes. Groups can book the fleet."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "01904 951900",
+            "link": "https://www.everybodyscycling.org.uk/bikeboost-programmes/disability-cycling/"
+          },
+          {
+            "name": "Where",
+            "value": "York, England"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          }
+        ]
       }
     }
   },
@@ -34837,7 +36485,21 @@
     "sports": {
       "cycling": {
         "note": "Sells, hires and lends handcycles, trikes and tandems, and runs monthly sessions in Scarborough.",
-        "link": "https://www.getcycling.org.uk/"
+        "link": "https://www.getcycling.org.uk/",
+        "about": [
+          "Sells, hires, lends and repairs handcycles, trikes and tandems, and runs monthly social rides. Pathways to Pedals lends cycles for a month for free."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.getcycling.org.uk/"
+          },
+          {
+            "name": "Where",
+            "value": "York and Scarborough, England"
+          }
+        ]
       }
     }
   },
@@ -34886,11 +36548,29 @@
       }
     ],
     "offers": ["Handcycling events"],
-    "season": "April to October",
     "sports": {
       "cycling": {
         "note": "Sessions with a big fleet: handcycles, tandems, trikes and wheelchair bikes.",
-        "link": "https://wheelsforall.org.uk/locations/cycles4all-pavilion-on-the-park"
+        "link": "https://wheelsforall.org.uk/locations/cycles4all-pavilion-on-the-park",
+        "about": ["Sessions with handcycles, tandems, trikes, recumbents and wheelchair bikes."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tuesday to Saturday, about 10:30 am to 2:45 pm; last entry 2 pm"
+          },
+          {
+            "name": "Cost",
+            "value": "£5 for 45 minutes, £6.50 for an hour; a caregiver on the same bike is free"
+          },
+          {
+            "name": "Where",
+            "value": "Pavilion on the Park, Eastleigh, England"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          }
+        ]
       }
     }
   },
@@ -34935,7 +36615,19 @@
     "sports": {
       "cycling": {
         "note": "Inclusive rides in Liverpool with handcycles, trikes and side-by-side cycles.",
-        "link": "https://aigburthcommunitycycleclub.org/inclusive-rides/"
+        "link": "https://aigburthcommunitycycleclub.org/inclusive-rides/",
+        "about": ["Inclusive rides with handcycles, trikes and side-by-side cycles."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://aigburthcommunitycycleclub.org/inclusive-rides/"
+          },
+          {
+            "name": "Where",
+            "value": "Liverpool"
+          }
+        ]
       }
     }
   },
@@ -34982,7 +36674,19 @@
     "sports": {
       "cycling": {
         "note": "Adaptive bikes, trikes and handcycles to hire in Cardiff.",
-        "link": "https://cardiffpedalpower.org/about/cycle-directory"
+        "link": "https://cardiffpedalpower.org/about/cycle-directory",
+        "about": ["Hires out handcycles, adaptive bikes and trikes, and gives lessons."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://cardiffpedalpower.org/about/cycle-directory"
+          },
+          {
+            "name": "Where",
+            "value": "Pontcanna and Cardiff Bay, Cardiff"
+          }
+        ]
       }
     }
   },
@@ -35029,7 +36733,25 @@
     "sports": {
       "cycling": {
         "note": "Sessions near Swansea with handcycles, trikes, tandems and wheelchair bikes.",
-        "link": "https://www.bikeabilitywales.org.uk/what-we-provide"
+        "link": "https://www.bikeabilitywales.org.uk/what-we-provide",
+        "about": [
+          "Try-out sessions, lessons, guided rides and hire, with handcycles, trikes, tandems and wheelchair bikes."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://www.bikeabilitywales.org.uk/what-we-provide"
+          },
+          {
+            "name": "Where",
+            "value": "Near Swansea, Wales"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          }
+        ]
       }
     }
   },
@@ -35074,7 +36796,19 @@
     "sports": {
       "cycling": {
         "note": "Adaptive bikes to hire near Caernarfon, including handcycles.",
-        "link": "https://www.anturwaunfawr.org/en/beics-antur/adaptive-bikes/"
+        "link": "https://www.anturwaunfawr.org/en/beics-antur/adaptive-bikes/",
+        "about": ["Adaptive bikes to hire, a handcycle among them."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://www.anturwaunfawr.org/en/beics-antur/adaptive-bikes/"
+          },
+          {
+            "name": "Where",
+            "value": "Near Caernarfon, Wales"
+          }
+        ]
       }
     }
   },
@@ -35142,7 +36876,25 @@
     "sports": {
       "cycling": {
         "note": "Electric off-road handcycles and adaptive bikes in the Cairngorms, with training.",
-        "link": "https://www.able2adventure.co.uk/access-mhor-cairngorms/copy-of-bowhead-rogue-2"
+        "link": "https://www.able2adventure.co.uk/access-mhor-cairngorms/copy-of-bowhead-rogue-2",
+        "about": [
+          "Off-road handcycles with e-assist, trikes and off-road wheelchairs, to hire or on a guided ride."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.able2adventure.co.uk/access-mhor-cairngorms/copy-of-bowhead-rogue-2"
+          },
+          {
+            "name": "Where",
+            "value": "Cairngorms, Scotland"
+          },
+          {
+            "name": "Cost",
+            "value": "Hire £40 for half a day, £60 a day; guided ride £170 or £300 for up to 8 people"
+          }
+        ]
       }
     }
   },
@@ -35179,7 +36931,19 @@
     "sports": {
       "cycling": {
         "note": "A handcycle to hire in Dún Laoghaire, and trikes and wheelchair bikes in Dublin.",
-        "link": "https://thebikehub.ie/bikes"
+        "link": "https://thebikehub.ie/bikes",
+        "about": ["A handcycle to hire, and trikes and wheelchair bikes."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://thebikehub.ie/bikes"
+          },
+          {
+            "name": "Where",
+            "value": "Handcycle in Dún Laoghaire; the others in Dublin"
+          }
+        ]
       }
     }
   },
@@ -35225,7 +36989,25 @@
     "sports": {
       "cycling": {
         "note": "Two handcycles, a tandem and trikes to rent.",
-        "link": "https://www.feelgoodbikerent.ie/bike/disability-bikes/"
+        "link": "https://www.feelgoodbikerent.ie/bike/disability-bikes/",
+        "about": [
+          "Two handcycles, for an adult and a child, a tandem, trikes and a wheelchair trike to use."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Request online",
+            "link": "https://www.feelgoodbikerent.ie/bike/disability-bikes/"
+          },
+          {
+            "name": "Where",
+            "value": "Wilkinstown, County Meath, Ireland"
+          },
+          {
+            "name": "Cost",
+            "value": "Free for people with special needs"
+          }
+        ]
       }
     }
   },
@@ -35282,7 +37064,29 @@
     "sports": {
       "cycling": {
         "note": "Canada's handcycling club, road and mountain, for beginners and racers.",
-        "link": "https://handcycling.ca/"
+        "link": "https://handcycling.ca/",
+        "about": [
+          "Canada’s club for road and off-road handcycling. It lists riders, places to ride, and used handcycles for sale."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Membership online",
+            "link": "https://handcycling.ca/"
+          },
+          {
+            "name": "Where",
+            "value": "Canada"
+          },
+          {
+            "name": "Who can come",
+            "value": "Beginners and racers"
+          },
+          {
+            "name": "Cost",
+            "value": "$25 a year"
+          }
+        ]
       }
     }
   },
@@ -35346,7 +37150,21 @@
     "sports": {
       "cycling": {
         "note": "90-minute lessons on handcycles and trikes to find what suits you, and loans.",
-        "link": "https://sci-bc.ca/peer-program/adaptive-cycling/"
+        "link": "https://sci-bc.ca/peer-program/adaptive-cycling/",
+        "about": [
+          "Lessons of 90 minutes on handcycles and trikes, to find what suits you. The page says the program was on hold for 2025, so ask first. It also lists where to rent."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://sci-bc.ca/peer-program/adaptive-cycling/"
+          },
+          {
+            "name": "Where",
+            "value": "British Columbia, Canada"
+          }
+        ]
       }
     }
   },
@@ -35963,7 +37781,14 @@
     "sports": {
       "cycling": {
         "note": "Guide to adaptive cycling in Manitoba, with handcycles, trikes and tandems.",
-        "link": "https://ascmanitoba.ca/activities/accessible-cycling/"
+        "link": "https://ascmanitoba.ca/activities/accessible-cycling/",
+        "about": ["A guide to adaptive cycling in Manitoba, with handcycles, trikes and tandems."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Manitoba, Canada"
+          }
+        ]
       }
     }
   },
@@ -36208,7 +38033,19 @@
     "sports": {
       "cycling": {
         "note": "Handcycling as part of the club's rides and races since 2012.",
-        "link": "https://www.parramattacycling.com.au/hand-cycling.aspx"
+        "link": "https://www.parramattacycling.com.au/hand-cycling.aspx",
+        "about": ["Handcyclists ride and race with the club."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://www.parramattacycling.com.au/hand-cycling.aspx"
+          },
+          {
+            "name": "Where",
+            "value": "Parramatta, near Sydney"
+          }
+        ]
       }
     }
   },
@@ -36258,7 +38095,21 @@
     "sports": {
       "cycling": {
         "note": "Off-road handcycle and trike events and trail advice in New Zealand; bring your own bike.",
-        "link": "https://www.adaptmtb.nz/"
+        "link": "https://www.adaptmtb.nz/",
+        "about": [
+          "A community for off-road handcycles and trikes, with events, trail advice and help with adaptations. Bring your own cycle."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://www.adaptmtb.nz/"
+          },
+          {
+            "name": "Where",
+            "value": "New Zealand"
+          }
+        ]
       }
     }
   },
@@ -36529,7 +38380,24 @@
     "sports": {
       "cycling": {
         "note": "Social rides for handcycles with the Cycle Bop group.",
-        "link": "https://www.sporty.co.nz/parafedbayofplentycycling"
+        "link": "https://www.sporty.co.nz/parafedbayofplentycycling",
+        "about": [
+          "Group rides for handcycles, and a relaxed Sunday ride with the Cycle Bop group."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tuesdays and Thursdays, 5:30 pm; Sundays, 7 am. Cycle Bop: Sundays, 9 am"
+          },
+          {
+            "name": "Where",
+            "value": "Meet at the Arataki shops, Bay of Plenty, New Zealand"
+          },
+          {
+            "name": "Who can come",
+            "value": "People who use a wheelchair or can’t use a regular bike"
+          }
+        ]
       }
     }
   },
@@ -36584,7 +38452,21 @@
     "sports": {
       "cycling": {
         "note": "Singapore's para-cycling body: training and group rides with handcycles, tandems and trikes.",
-        "link": "https://www.paracycling.sg/cool_timeline/ocbc-cycle/"
+        "link": "https://www.paracycling.sg/cool_timeline/ocbc-cycle/",
+        "about": [
+          "Training and group rides for handcycles, tandems and trikes, with a development team for new racers."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://www.paracycling.sg/cool_timeline/ocbc-cycle/"
+          },
+          {
+            "name": "Where",
+            "value": "Singapore"
+          }
+        ]
       }
     }
   },
@@ -36595,7 +38477,25 @@
     "sports": {
       "cycling": {
         "note": "Handcycling club registered with the city of Okayama; the city's page gives no program details.",
-        "link": "https://www.city.okayama.jp/dsearch/0000040092.html"
+        "link": "https://www.city.okayama.jp/dsearch/0000040092.html",
+        "about": [
+          "A small club that promotes clip-on handcycles, with try-out days and coaching for racers. No set days."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the city’s page, in Japanese",
+            "link": "https://www.city.okayama.jp/dsearch/0000040092.html"
+          },
+          {
+            "name": "Where",
+            "value": "Okayama, Japan"
+          },
+          {
+            "name": "Cost",
+            "value": "¥3,000 to join and ¥3,000 a year"
+          }
+        ]
       }
     }
   },
@@ -36613,7 +38513,23 @@
     "sports": {
       "cycling": {
         "note": "Practice days for handcycles and frame running, and days to try them.",
-        "link": "https://sites.google.com/view/with-w-usc/"
+        "link": "https://sites.google.com/view/with-w-usc/",
+        "about": ["Group lessons and try-out days for handcycles and running frames."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Japanese",
+            "link": "https://sites.google.com/view/with-w-usc/"
+          },
+          {
+            "name": "When",
+            "value": "Most months; dates are on the website"
+          },
+          {
+            "name": "Where",
+            "value": "Kawagoe, Japan"
+          }
+        ]
       }
     }
   },
@@ -36943,7 +38859,23 @@
     "sports": {
       "cycling": {
         "note": "Guided bike tours of São Paulo, with a handcycle for wheelchair users.",
-        "link": "https://biketoursp.com.br/passeios/hand-bike/"
+        "link": "https://biketoursp.com.br/passeios/hand-bike/",
+        "about": ["Guided bike tours of the city, with a handcycle for wheelchair users."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, in Portuguese",
+            "link": "https://biketoursp.com.br/passeios/hand-bike/"
+          },
+          {
+            "name": "Where",
+            "value": "São Paulo, Brazil"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycle provided"
+          }
+        ]
       }
     }
   },
@@ -37050,7 +38982,19 @@
     "sports": {
       "cycling": {
         "note": "Inclusive cycling sessions in Chester; handcycles are not mentioned.",
-        "link": "https://wheelsforall.org.uk/locations/adapted-cycles"
+        "link": "https://wheelsforall.org.uk/locations/adapted-cycles",
+        "about": ["Inclusive cycling sessions. Handcycles are not mentioned, so ask first."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "01244 320479",
+            "link": "https://wheelsforall.org.uk/locations/adapted-cycles"
+          },
+          {
+            "name": "Where",
+            "value": "New Scene Centre, Limewood Close, Chester, England"
+          }
+        ]
       }
     }
   },
@@ -37200,7 +39144,29 @@
     "sports": {
       "cycling": {
         "note": "Sessions across the UK with handcycles, trikes, side-by-sides and wheelchair bikes.",
-        "link": "https://wheelsforall.org.uk/"
+        "link": "https://wheelsforall.org.uk/",
+        "about": [
+          "More than 100 places to ride handcycles, trikes, side-by-sides and wheelchair bikes, away from traffic. Search for the one near you."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://wheelsforall.org.uk/"
+          },
+          {
+            "name": "Where",
+            "value": "England and Wales"
+          },
+          {
+            "name": "Cost",
+            "value": "About £3.50 to £7.50 a session"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          }
+        ]
       }
     },
     "about": [
@@ -37229,7 +39195,32 @@
     "sports": {
       "cycling": {
         "note": "Track sessions in Southend with handcycles, trikes, side-by-sides and wheelchair bikes.",
-        "link": "https://wheelsforall.org.uk/locations/just-ride-southend"
+        "link": "https://wheelsforall.org.uk/locations/just-ride-southend",
+        "about": [
+          "Drop-in sessions on an athletics track, with more than 150 cycles, handcycles among them."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tuesdays, Wednesdays and Saturdays, 10 am to noon, 48 weeks a year"
+          },
+          {
+            "name": "Where",
+            "value": "Garon’s Leisure Centre, Eastern Avenue, Southend, England"
+          },
+          {
+            "name": "Cost",
+            "value": "£2.50 suggested"
+          },
+          {
+            "name": "Equipment",
+            "value": "Cycles and helmets provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages"
+          }
+        ]
       }
     }
   },
@@ -37277,11 +39268,36 @@
     "cycling": "https://wheelsforall.org.uk/locations/newport-live-wheels-for-all",
     "offers": ["Handcycling events"],
     "cost": "£5.70 to £6.90 a session",
-    "season": "April to October",
     "sports": {
       "cycling": {
         "note": "Sessions in Newport with single and double handcycles, trikes, tandems and a wheelchair bike.",
-        "link": "https://wheelsforall.org.uk/locations/newport-live-wheels-for-all"
+        "link": "https://wheelsforall.org.uk/locations/newport-live-wheels-for-all",
+        "about": [
+          "One-hour sessions with single and double handcycles, trikes, tandems and a wheelchair bike."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "01633 656757",
+            "link": "https://wheelsforall.org.uk/locations/newport-live-wheels-for-all"
+          },
+          {
+            "name": "When",
+            "value": "Wednesdays and Saturdays, 10 am to 3 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Tredegar Park, Newport, Wales"
+          },
+          {
+            "name": "Cost",
+            "value": "£5; free for people who live in Newport"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          }
+        ]
       }
     }
   },
@@ -37321,7 +39337,23 @@
     "sports": {
       "cycling": {
         "note": "Sessions in Poynton with a handcycle, trikes and other adapted cycles.",
-        "link": "https://poyntonpedalsforall.co.uk/"
+        "link": "https://poyntonpedalsforall.co.uk/",
+        "about": ["Sessions with a handcycle, trikes and other adapted cycles."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://poyntonpedalsforall.co.uk/"
+          },
+          {
+            "name": "Where",
+            "value": "Middlewood Way, Poynton, England"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          }
+        ]
       }
     }
   },
@@ -37342,7 +39374,32 @@
     "sports": {
       "cycling": {
         "note": "Sessions in Cornwall with handcycles, trikes, side-by-sides and wheelchair bikes.",
-        "link": "https://wheelsforall.org.uk/locations/the-cornwall-bicycle-project"
+        "link": "https://wheelsforall.org.uk/locations/the-cornwall-bicycle-project",
+        "about": [
+          "Sessions with about 40 cycles, among them handcycles, trikes, side-by-sides and wheelchair bikes."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Wednesdays, 9 am to 2:30 pm, during school terms"
+          },
+          {
+            "name": "Where",
+            "value": "Par Track, Moorland Road, Par, Cornwall"
+          },
+          {
+            "name": "Cost",
+            "value": "£6 suggested; caregivers ride free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Cycles and helmets provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages"
+          }
+        ]
       }
     }
   },
@@ -37387,11 +39444,36 @@
     "offers": ["Handcycles to borrow or rent"],
     "email": "info@trailnet.org.uk",
     "cost": "£30 a session",
-    "season": "Year-round",
     "sports": {
       "cycling": {
         "note": "Woodland rides in Essex on motor-assist handcycles, and other adapted bikes to hire.",
-        "link": "https://www.trailnet.org.uk/inclusive-cycling/"
+        "link": "https://www.trailnet.org.uk/inclusive-cycling/",
+        "about": [
+          "Sessions on a safe track, and off-road rides in the woods on motor-assist handcycles. Groups of up to 12 can book."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Book online",
+            "link": "https://www.trailnet.org.uk/inclusive-cycling/"
+          },
+          {
+            "name": "When",
+            "value": "Tuesdays, 10 am to 3 pm; children and young people Saturdays, 11 am to 1 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Jim Peters Stadium, Mayesbrook Park (Tuesdays), and Thorndon Country Park, Brentwood"
+          },
+          {
+            "name": "Cost",
+            "value": "Caregivers ride free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          }
+        ]
       }
     }
   },
@@ -37423,7 +39505,25 @@
     "sports": {
       "cycling": {
         "note": "Handcycles, trikes and other adapted cycles to hire at a nature reserve in Cumbria.",
-        "link": "https://watchtree.co.uk/wheelers/our-fleet/"
+        "link": "https://watchtree.co.uk/wheelers/our-fleet/",
+        "about": [
+          "Handcycles, trikes and other adapted cycles to hire for the traffic-free paths of a nature reserve."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://watchtree.co.uk/wheelers/our-fleet/"
+          },
+          {
+            "name": "Where",
+            "value": "Watchtree Nature Reserve, Great Orton, Cumbria"
+          },
+          {
+            "name": "Cost",
+            "value": "From £3 a session"
+          }
+        ]
       }
     }
   },
@@ -37491,7 +39591,20 @@
     "sports": {
       "cycling": {
         "note": "Rents the Bowhead RX off-road handcycle in Chamonix, for experienced riders.",
-        "link": "https://www.chamonix.com/sites/default/files/media/brochures/Access%20Mont%20Blanc%20Rental%20_%20Louer.pdf"
+        "link": "https://www.chamonix.com/sites/default/files/media/brochures/Access%20Mont%20Blanc%20Rental%20_%20Louer.pdf",
+        "about": [
+          "Off-road handcycles to rent, such as the Bowhead RX for riders with experience, and yearly workshops."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Chamonix Valley, France"
+          },
+          {
+            "name": "Cost",
+            "value": "From €65 to €75 a day; delivery costs extra"
+          }
+        ]
       }
     }
   },
@@ -37499,7 +39612,6 @@
     "about": ["Lends a beach wheelchair for the marsh trails."],
     "phone": "707-826-2359",
     "offers": ["Equipment to borrow or rent"],
-    "season": "Center hours; shorter in winter",
     "places": {
       "ORG-541-1": {
         "address": "569 S G St",
@@ -37527,7 +39639,23 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchair to borrow for the marsh trails.",
-        "link": "https://www.cityofarcata.org/340/Arcata-Marsh-Wildlife-Sanctuary"
+        "link": "https://www.cityofarcata.org/340/Arcata-Marsh-Wildlife-Sanctuary",
+        "about": ["A beach wheelchair to borrow for the marsh trails."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "707-826-2359",
+            "link": "https://www.cityofarcata.org/340/Arcata-Marsh-Wildlife-Sanctuary"
+          },
+          {
+            "name": "When",
+            "value": "Mondays 1 to 4 pm, other days 10 am to 4 pm (winter hours)"
+          },
+          {
+            "name": "Where",
+            "value": "569 South G Street, Arcata, California"
+          }
+        ]
       }
     }
   },
@@ -37586,7 +39714,25 @@
     "sports": {
       "fitness": {
         "note": "Dance classes for disabled and non-disabled people.",
-        "link": "https://axisdance.org/"
+        "link": "https://axisdance.org/",
+        "about": [
+          "Dance classes and workshops where disabled and non-disabled people dance together."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://axisdance.org/"
+          },
+          {
+            "name": "When",
+            "value": "The schedule is on the website"
+          },
+          {
+            "name": "Where",
+            "value": "Berkeley and online"
+          }
+        ]
       }
     }
   },
@@ -37598,7 +39744,6 @@
     "email": "adaptiverowing@gobair.org",
     "offers": ["Lessons"],
     "cost": "Free membership for adaptive athletes",
-    "season": "No group classes on the water in fall and winter",
     "phone": "650-241-8213",
     "photos": [
       {
@@ -37629,7 +39774,25 @@
     "sports": {
       "paddling": {
         "note": "One-on-one adaptive rowing coaching, and classes for all.",
-        "link": "https://www.gobair.org/Adaptive-Rowing-Sculling"
+        "link": "https://www.gobair.org/Adaptive-Rowing-Sculling",
+        "about": [
+          "Rowing with a coach, one on one, and Everybody Rows classes. Adaptive paddling too."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By email; the address is on the page",
+            "link": "https://www.gobair.org/Adaptive-Rowing-Sculling"
+          },
+          {
+            "name": "When",
+            "value": "Classes Wednesday and Friday mornings"
+          },
+          {
+            "name": "Where",
+            "value": "Redwood City, California"
+          }
+        ]
       }
     }
   },
@@ -37658,7 +39821,23 @@
     "sports": {
       "court": {
         "note": "Wheelchair tennis practice every Saturday at Independence High School.",
-        "link": "https://playtennis.usta.com/bayareawheelchairtennis"
+        "link": "https://playtennis.usta.com/bayareawheelchairtennis",
+        "about": ["Wheelchair tennis practice."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://playtennis.usta.com/bayareawheelchairtennis"
+          },
+          {
+            "name": "When",
+            "value": "Saturdays"
+          },
+          {
+            "name": "Where",
+            "value": "Independence High School, San Jose"
+          }
+        ]
       }
     }
   },
@@ -38332,7 +40511,14 @@
     "sports": {
       "court": {
         "note": "Wheelchair basketball and power soccer at Bascom Community Center, adapted bowling at Camden.",
-        "link": "https://www.sanjoseca.gov/your-government/departments-offices/parks-recreation-neighborhood-services/programs-activities/therapeutic-recreation"
+        "link": "https://www.sanjoseca.gov/your-government/departments-offices/parks-recreation-neighborhood-services/programs-activities/therapeutic-recreation",
+        "about": ["Wheelchair basketball, power soccer and adapted bowling. Ask for the days."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Bascom Community Center (basketball and soccer) and Camden Community Center (bowling), San José"
+          }
+        ]
       }
     }
   },
@@ -38387,7 +40573,19 @@
     "sports": {
       "horses": {
         "note": "Therapeutic horse riding.",
-        "link": "https://www.equi-ed.org/our-horses"
+        "link": "https://www.equi-ed.org/our-horses",
+        "about": ["Horse riding for people with disabilities. Ask for days and prices."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "707-546-7737",
+            "link": "https://www.equi-ed.org/our-horses"
+          },
+          {
+            "name": "Where",
+            "value": "Santa Rosa, California"
+          }
+        ]
       }
     }
   },
@@ -38397,7 +40595,6 @@
     ],
     "phone": "916-808-2531",
     "offers": ["Lessons", "Equipment to borrow or rent"],
-    "season": "Eagle program Tuesdays, April to September; Golf Fore Health in May, June, September and October",
     "photos": [
       {
         "src": "/org-photos/haggin-oaks-golf-complex-75d2f450.webp",
@@ -38421,7 +40618,23 @@
     "sports": {
       "golf": {
         "note": "Adaptive golf programs.",
-        "link": "https://www.hagginoaks.com/adaptive-golf/"
+        "link": "https://www.hagginoaks.com/adaptive-golf/",
+        "about": ["Adaptive golf classes, and carts that hold you up while you swing."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "916-808-2531",
+            "link": "https://www.hagginoaks.com/adaptive-golf/"
+          },
+          {
+            "name": "When",
+            "value": "Tuesdays, 5:30 to 7 pm, April to September, for the Eagle program; ask about the others"
+          },
+          {
+            "name": "Where",
+            "value": "Haggin Oaks, Sacramento"
+          }
+        ]
       }
     }
   },
@@ -38487,7 +40700,19 @@
     "sports": {
       "horses": {
         "note": "Adaptive horse riding.",
-        "link": "https://halleckcreekranch.org/programs/adaptive-riding/"
+        "link": "https://halleckcreekranch.org/programs/adaptive-riding/",
+        "about": ["Horse riding for people with disabilities, on a ranch."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://halleckcreekranch.org/programs/adaptive-riding/"
+          },
+          {
+            "name": "Where",
+            "value": "Nicasio, California"
+          }
+        ]
       }
     }
   },
@@ -38498,7 +40723,6 @@
     "phone": "530-812-0110",
     "offers": ["Equipment to borrow or rent"],
     "cost": "Sliding scale or free",
-    "season": "Winter; the sit-ski is first come, first served",
     "photos": [
       {
         "src": "/org-photos/mt-shasta-nordic-center-and-sora-d41081e9.webp",
@@ -38522,7 +40746,29 @@
     "sports": {
       "snow": {
         "note": "Cross-country ski center.",
-        "link": "https://siskiyououtdooralliance.org/nordicplan"
+        "link": "https://siskiyououtdooralliance.org/nordicplan",
+        "about": [
+          "Cross-country skiing, with a sit-ski at the ski center. It also lends bi-skis, a mono-ski and outriggers."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served; 530-812-0110",
+            "link": "https://siskiyououtdooralliance.org/nordicplan"
+          },
+          {
+            "name": "When",
+            "value": "Winter"
+          },
+          {
+            "name": "Where",
+            "value": "Mount Shasta, California"
+          },
+          {
+            "name": "Cost",
+            "value": "Free or a sliding scale"
+          }
+        ]
       }
     }
   },
@@ -38577,7 +40823,25 @@
     "sports": {
       "beach": {
         "note": "Outdoor field trips, and Freedom Trax to borrow for beaches and trails.",
-        "link": "https://naturetrack.org/naturetrack-k-12-field-trips/"
+        "link": "https://naturetrack.org/naturetrack-k-12-field-trips/",
+        "about": [
+          "Outdoor field trips for school classes, and Freedom Trax to borrow, which turn a manual wheelchair into an off-road one."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://naturetrack.org/naturetrack-k-12-field-trips/"
+          },
+          {
+            "name": "Where",
+            "value": "Santa Barbara County and nearby beaches and trails"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -38587,7 +40851,6 @@
     ],
     "phone": "916-685-7433",
     "offers": ["Lessons"],
-    "season": "10-week sessions",
     "places": {
       "ORG-554-1": {
         "address": "8840 Southside Ave",
@@ -38622,7 +40885,27 @@
     "sports": {
       "horses": {
         "note": "Horse riding lessons since 1979.",
-        "link": "https://projectride.org/"
+        "link": "https://projectride.org/",
+        "about": ["Horse riding for fun and other activities with horses, in a covered arena."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "916-685-7433",
+            "link": "https://projectride.org/"
+          },
+          {
+            "name": "When",
+            "value": "Terms of ten weeks"
+          },
+          {
+            "name": "Where",
+            "value": "8840 Southside Avenue, Elk Grove, California"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 3 and up"
+          }
+        ]
       }
     }
   },
@@ -38830,7 +41113,23 @@
     "sports": {
       "fitness": {
         "note": "Exercise-based recovery for people with paralysis.",
-        "link": "https://www.sci-fit.org/"
+        "link": "https://www.sci-fit.org/",
+        "about": ["Exercise with a trainer, to get stronger after a paralysis."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "925-846-1848",
+            "link": "https://www.sci-fit.org/"
+          },
+          {
+            "name": "Where",
+            "value": "Dublin, Sacramento, Petaluma, Fresno and Salida, California, and Chandler, Arizona"
+          },
+          {
+            "name": "Who can come",
+            "value": "People with a spinal cord injury or other paralysis"
+          }
+        ]
       }
     }
   },
@@ -39078,7 +41377,27 @@
     "sports": {
       "horses": {
         "note": "Weekly therapeutic riding lessons, ages 4 and up.",
-        "link": "https://ucpsacto.org/programs-services/saddle-pals/"
+        "link": "https://ucpsacto.org/programs-services/saddle-pals/",
+        "about": ["Horse riding lessons every week, alone or in a small group."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Waitlist by email, rec@ucpsacto.org",
+            "link": "https://ucpsacto.org/programs-services/saddle-pals/"
+          },
+          {
+            "name": "Where",
+            "value": "Near Sacramento"
+          },
+          {
+            "name": "Cost",
+            "value": "$90 for 30 minutes, $65 each in a small group, after a $250 first assessment"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 4 and up with a disability"
+          }
+        ]
       }
     }
   },
@@ -39132,7 +41451,31 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding.",
-        "link": "https://www.xenophontrc.org/therapeutic-riding"
+        "link": "https://www.xenophontrc.org/therapeutic-riding",
+        "about": ["Horse riding lessons, in blocks of four to five weeks."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://www.xenophontrc.org/therapeutic-riding"
+          },
+          {
+            "name": "When",
+            "value": "Monday to Thursday and Saturday"
+          },
+          {
+            "name": "Where",
+            "value": "Orinda, California"
+          },
+          {
+            "name": "Cost",
+            "value": "$475 a block alone, $330 shared, after a $95 assessment"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 to 18 with a physical or developmental disability"
+          }
+        ]
       }
     }
   },
@@ -39159,7 +41502,25 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs from the lifeguards.",
-        "link": "https://ca-coronado.civicplus.com/246/Beach-Wheelchair-Program"
+        "link": "https://ca-coronado.civicplus.com/246/Beach-Wheelchair-Program",
+        "about": [
+          "A beach wheelchair to borrow. Lifeguards can help you in and out. There is a walkway over the sand to the tower."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "At the tower, with a photo ID",
+            "link": "https://ca-coronado.civicplus.com/246/Beach-Wheelchair-Program"
+          },
+          {
+            "name": "Where",
+            "value": "Main lifeguard tower, 920 Ocean Boulevard, Coronado"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -39211,7 +41572,23 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs; reserve by phone.",
-        "link": "https://www.sanclemente.gov/302/Marine-Safety"
+        "link": "https://www.sanclemente.gov/302/Marine-Safety",
+        "about": ["Beach wheelchairs to borrow. An adult must sign for the chair."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Reserve at 949-361-8219; bring an ID",
+            "link": "https://www.sanclemente.gov/302/Marine-Safety"
+          },
+          {
+            "name": "Where",
+            "value": "Marine Safety, San Clemente"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -39252,12 +41629,31 @@
       }
     ],
     "cost": "Free",
-    "season": "Arroyo Burro from Memorial Day to Labor Day",
     "gear": "Beach wheelchairs",
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs at Arroyo Burro from Memorial Day to Labor Day, and at Jalama.",
-        "link": "https://www.countyofsb.org/cd-parks-arroyo-burro-beach"
+        "link": "https://www.countyofsb.org/cd-parks-arroyo-burro-beach",
+        "about": ["A beach wheelchair to borrow at Arroyo Burro Beach, and one at Jalama Beach."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "805-568-2460, option 3",
+            "link": "https://www.countyofsb.org/cd-parks-arroyo-burro-beach"
+          },
+          {
+            "name": "When",
+            "value": "Arroyo Burro: Memorial Day to Labor Day"
+          },
+          {
+            "name": "Where",
+            "value": "Santa Barbara County"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -39311,7 +41707,23 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchair for Campus Point.",
-        "link": "https://recreation.ucsb.edu/facilities/services/beach-wheelchair"
+        "link": "https://recreation.ucsb.edu/facilities/services/beach-wheelchair",
+        "about": ["A beach wheelchair for everybody, not only students."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Get the key at the Campus Point Rental Center",
+            "link": "https://recreation.ucsb.edu/facilities/services/beach-wheelchair"
+          },
+          {
+            "name": "Where",
+            "value": "Campus Point, UC Santa Barbara"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -39354,7 +41766,27 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchair from the Humboldt Coastal Nature Center.",
-        "link": "https://www.friendsofthedunes.org/humboldtcoastalnaturecenter"
+        "link": "https://www.friendsofthedunes.org/humboldtcoastalnaturecenter",
+        "about": ["A beach wheelchair to borrow for the dunes and the beach."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "707-444-1397",
+            "link": "https://www.friendsofthedunes.org/humboldtcoastalnaturecenter"
+          },
+          {
+            "name": "When",
+            "value": "Wednesday to Saturday, 10 am to 4 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Humboldt Coastal Nature Center, Manila"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -39426,7 +41858,29 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs and access mats at select beaches.",
-        "link": "https://beaches.lacounty.gov/la-county-beach-ada-access/#beach-wheelchairs"
+        "link": "https://beaches.lacounty.gov/la-county-beach-ada-access/#beach-wheelchairs",
+        "about": [
+          "Beach wheelchairs at 11 beaches, and mats over the sand at eight beaches, such as Venice, Zuma and Torrance."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served; reserve only at Dockweiler Youth Center",
+            "link": "https://beaches.lacounty.gov/la-county-beach-ada-access/#beach-wheelchairs"
+          },
+          {
+            "name": "When",
+            "value": "In daylight; the mats at Venice and Zuma April to October"
+          },
+          {
+            "name": "Where",
+            "value": "Los Angeles County"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -39448,7 +41902,23 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs at Moonlight Beach, first come, first served.",
-        "link": "https://www.encinitasca.gov/government/departments/public-safety/marine-safety"
+        "link": "https://www.encinitasca.gov/government/departments/public-safety/marine-safety",
+        "about": ["Beach wheelchairs to borrow."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served",
+            "link": "https://www.encinitasca.gov/government/departments/public-safety/marine-safety"
+          },
+          {
+            "name": "Where",
+            "value": "Moonlight Beach, Encinitas"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -39478,7 +41948,23 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchair at Salt Creek Beach; call the lifeguards a day ahead.",
-        "link": "https://parks.oc.gov/beaches/salt-creek-beach"
+        "link": "https://parks.oc.gov/beaches/salt-creek-beach",
+        "about": ["A beach wheelchair that the lifeguards bring to the beach."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "949-276-5050, between 10 am and 6 pm, a day ahead",
+            "link": "https://parks.oc.gov/beaches/salt-creek-beach"
+          },
+          {
+            "name": "When",
+            "value": "Every day"
+          },
+          {
+            "name": "Where",
+            "value": "Salt Creek Beach, Dana Point"
+          }
+        ]
       }
     }
   },
@@ -39519,7 +42005,25 @@
     "sports": {
       "beach": {
         "note": "Two power beach chairs at the Dempsey Holder Safety Center.",
-        "link": "https://www.imperialbeachca.gov/322/Power-Beach-Chairs"
+        "link": "https://www.imperialbeachca.gov/322/Power-Beach-Chairs",
+        "about": [
+          "Two power beach chairs, one for the left hand and one for the right, for two hours. Bring your own cushions."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "619-685-7972",
+            "link": "https://www.imperialbeachca.gov/322/Power-Beach-Chairs"
+          },
+          {
+            "name": "Where",
+            "value": "Dempsey Holder Safety Center, Imperial Beach"
+          },
+          {
+            "name": "Who can come",
+            "value": "Up to 250 lb; under 18 with a parent"
+          }
+        ]
       }
     }
   },
@@ -39542,12 +42046,27 @@
         }
       }
     },
-    "season": "Daily from 8 am to an hour before sunset",
     "gear": "Beach wheelchairs",
     "sports": {
       "beach": {
         "note": "Beach wheelchairs at two lifeguard stations daily from 8 am, first come, first served.",
-        "link": "https://fire.ci.oceanside.ca.us/department-overview/divisions/lifeguards/beach-wheelchair-information"
+        "link": "https://fire.ci.oceanside.ca.us/department-overview/divisions/lifeguards/beach-wheelchair-information",
+        "about": ["Beach wheelchairs at two lifeguard stations."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served",
+            "link": "https://fire.ci.oceanside.ca.us/department-overview/divisions/lifeguards/beach-wheelchair-information"
+          },
+          {
+            "name": "When",
+            "value": "Daily from 8 am"
+          },
+          {
+            "name": "Where",
+            "value": "Oceanside, California"
+          }
+        ]
       }
     }
   },
@@ -39577,7 +42096,19 @@
     "sports": {
       "beach": {
         "note": "Three beach wheelchairs, at Newport Pier and Corona del Mar, first come, first served.",
-        "link": "https://www.newportbeachca.gov/how-do-i-/find/beach-information"
+        "link": "https://www.newportbeachca.gov/how-do-i-/find/beach-information",
+        "about": ["Three beach wheelchairs to borrow."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served",
+            "link": "https://www.newportbeachca.gov/how-do-i-/find/beach-information"
+          },
+          {
+            "name": "Where",
+            "value": "Newport Pier and Corona del Mar"
+          }
+        ]
       }
     }
   },
@@ -39631,7 +42162,14 @@
     "sports": {
       "beach": {
         "note": "Three sand wheelchairs at lifeguard stations and the Bayshore sailing center.",
-        "link": "https://longbeach.gov/fire/operations/marine-safety/beach-operations/"
+        "link": "https://longbeach.gov/fire/operations/marine-safety/beach-operations/",
+        "about": ["Three sand wheelchairs, ramps to the waterline, and mats over the sand."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Lifeguard Headquarters, Marine Park station and Bayshore Leeway Sailing Center, Long Beach"
+          }
+        ]
       }
     }
   },
@@ -39685,7 +42223,18 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs from Perry's Cafe, and wooden paths toward the water.",
-        "link": "https://www.santamonica.com/experience-santa-monica/accessibility"
+        "link": "https://www.santamonica.com/experience-santa-monica/accessibility",
+        "about": ["Beach wheelchairs to borrow, and wooden paths toward the water."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Three Perry’s Cafe stands on Ocean Front Walk, Santa Monica"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -39731,7 +42280,27 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs from Perry's Cafe, and wooden paths toward the water.",
-        "link": "https://www.santamonica.com/experience-santa-monica/accessibility"
+        "link": "https://www.santamonica.com/experience-santa-monica/accessibility",
+        "about": ["A manual beach wheelchair to borrow for two hours."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served, with a photo ID; 310-393-6149",
+            "link": "https://www.santamonica.com/experience-santa-monica/accessibility"
+          },
+          {
+            "name": "When",
+            "value": "During opening hours"
+          },
+          {
+            "name": "Where",
+            "value": "By the Santa Monica Pier"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -39755,7 +42324,19 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchairs, first come, first served.",
-        "link": "https://www.vpdhp.org/beach-wheelchairs"
+        "link": "https://www.vpdhp.org/beach-wheelchairs",
+        "about": ["Beach wheelchairs to borrow."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Call ahead, 805-642-8618",
+            "link": "https://www.vpdhp.org/beach-wheelchairs"
+          },
+          {
+            "name": "Where",
+            "value": "Harbor Cove Beach, Ventura"
+          }
+        ]
       }
     }
   },
@@ -39783,7 +42364,6 @@
       }
     ],
     "phone": "805-973-5959",
-    "season": "Memorial Day to Labor Day at the lifeguard tower; Harbor Patrol the rest of the year",
     "gear": "Beach wheelchairs",
     "social": [
       {
@@ -39802,7 +42382,18 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchairs at the Silver Strand lifeguard tower in summer, from Harbor Patrol the rest of the year.",
-        "link": "https://www.channelislandsharbor.org/beaches-parks/"
+        "link": "https://www.channelislandsharbor.org/beaches-parks/",
+        "about": ["Beach wheelchairs to borrow."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "All year"
+          },
+          {
+            "name": "Where",
+            "value": "Memorial Day to Labor Day: lifeguard tower at Silver Strand. Other months: Harbor Patrol, 3900 Pelican Way, Oxnard"
+          }
+        ]
       }
     }
   },
@@ -39829,7 +42420,6 @@
       }
     ],
     "phone": "805-684-5405",
-    "season": "Summer weekends from Memorial Day to Labor Day",
     "gear": "Beach wheelchairs",
     "social": [
       {
@@ -39848,7 +42438,18 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchairs at three lifeguard towers on summer weekends.",
-        "link": "https://carpinteriaca.gov/parks-and-recreation/ocean-recreation/"
+        "link": "https://carpinteriaca.gov/parks-and-recreation/ocean-recreation/",
+        "about": ["Beach wheelchairs, and mats over the sand at every city beach entrance."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Weekends, Memorial Day to Labor Day, for the wheelchairs"
+          },
+          {
+            "name": "Where",
+            "value": "Linden, Holly and Ash lifeguard towers, Carpinteria"
+          }
+        ]
       }
     }
   },
@@ -39871,7 +42472,6 @@
         "from": "cityofcapitola.gov"
       }
     ],
-    "season": "Reserve by phone in the off season",
     "gear": "Beach wheelchairs",
     "social": [
       {
@@ -39890,7 +42490,23 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchairs from the lifeguard towers; reserve by phone in the off season.",
-        "link": "https://www.cityofcapitola.gov/426/Capitola-Lifeguard-Service"
+        "link": "https://www.cityofcapitola.gov/426/Capitola-Lifeguard-Service",
+        "about": ["Beach wheelchairs to borrow from the lifeguards."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served; off season 831-854-3180",
+            "link": "https://www.cityofcapitola.gov/426/Capitola-Lifeguard-Service"
+          },
+          {
+            "name": "When",
+            "value": "Daily 10 am to 6 pm in summer; weekends in September and October; by phone the rest of the year"
+          },
+          {
+            "name": "Where",
+            "value": "Capitola Beach"
+          }
+        ]
       }
     }
   },
@@ -39928,7 +42544,33 @@
     "sports": {
       "beach": {
         "note": "Manual and power beach wheelchairs for Avila Beach and Morro Rock.",
-        "link": "https://booking.page/en/company/page/jackshelpinghand"
+        "link": "https://booking.page/en/company/page/jackshelpinghand",
+        "about": [
+          "Two manual beach wheelchairs and one power chair with a joystick at each of two beaches. They have support for people with little trunk control."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Reserve online",
+            "link": "https://booking.page/en/company/page/jackshelpinghand"
+          },
+          {
+            "name": "When",
+            "value": "Daily, 9 am to 6 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Avila Beach and Morro Rock Beach"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Children and adults"
+          }
+        ]
       }
     }
   },
@@ -39947,12 +42589,27 @@
         }
       }
     },
-    "season": "June to August, 11:30 am to 5 pm",
     "gear": "Beach wheelchairs",
     "sports": {
       "beach": {
         "note": "Beach wheelchairs at Cowell's Beach daily from June to August, first come, first served.",
-        "link": "https://www.santacruzca.gov/Government/City-Departments/Fire-Department/Marine-Safety-Division/Beach-Wheelchair-Program"
+        "link": "https://www.santacruzca.gov/Government/City-Departments/Fire-Department/Marine-Safety-Division/Beach-Wheelchair-Program",
+        "about": ["Beach wheelchairs to borrow."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served",
+            "link": "https://www.santacruzca.gov/Government/City-Departments/Fire-Department/Marine-Safety-Division/Beach-Wheelchair-Program"
+          },
+          {
+            "name": "When",
+            "value": "Daily, June to August"
+          },
+          {
+            "name": "Where",
+            "value": "Cowell’s Beach, Santa Cruz"
+          }
+        ]
       }
     }
   },
@@ -40052,7 +42709,23 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding.",
-        "link": "https://www.giantstepsriding.org/programs"
+        "link": "https://www.giantstepsriding.org/programs",
+        "about": ["Horse riding lessons, and time with horses on the ground."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "707-781-9455; scholarships available",
+            "link": "https://www.giantstepsriding.org/programs"
+          },
+          {
+            "name": "Where",
+            "value": "Petaluma, California"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 4 and up with a disability"
+          }
+        ]
       }
     }
   },
@@ -40099,7 +42772,19 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding.",
-        "link": "https://ridetowalk.org/benefits-of-therapeutic-riding"
+        "link": "https://ridetowalk.org/benefits-of-therapeutic-riding",
+        "about": ["Therapeutic horse riding. Ask for days and prices."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "916-791-2747",
+            "link": "https://ridetowalk.org/benefits-of-therapeutic-riding"
+          },
+          {
+            "name": "Where",
+            "value": "2460 Delmar Avenue, Penryn, California"
+          }
+        ]
       }
     }
   },
@@ -40142,7 +42827,21 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding.",
-        "link": "https://www.heartsriding.org/therapeutic-riding"
+        "link": "https://www.heartsriding.org/therapeutic-riding",
+        "about": [
+          "Adapted horse riding lessons. The waitlist is long, with no known start for new riders."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://www.heartsriding.org/therapeutic-riding"
+          },
+          {
+            "name": "Where",
+            "value": "Santa Barbara"
+          }
+        ]
       }
     }
   },
@@ -40203,7 +42902,23 @@
     "sports": {
       "horses": {
         "note": "Adaptive riding and horsemanship.",
-        "link": "https://sheacenter.org/programs/horsemanship-adaptive-riding/"
+        "link": "https://sheacenter.org/programs/horsemanship-adaptive-riding/",
+        "about": ["Horse riding lessons with certified instructors, fitted to each rider."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://sheacenter.org/programs/horsemanship-adaptive-riding/"
+          },
+          {
+            "name": "Where",
+            "value": "26284 Oso Road, San Juan Capistrano, California"
+          },
+          {
+            "name": "Who can come",
+            "value": "People with disabilities"
+          }
+        ]
       }
     }
   },
@@ -40240,7 +42955,31 @@
     "sports": {
       "horses": {
         "note": "Adaptive riding.",
-        "link": "https://reinsprogram.org/adaptive-riding-participant-portal/"
+        "link": "https://reinsprogram.org/adaptive-riding-participant-portal/",
+        "about": ["Weekly horse riding lessons with a set time."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://reinsprogram.org/adaptive-riding-participant-portal/"
+          },
+          {
+            "name": "When",
+            "value": "Three terms a year, 12 to 14 weeks each"
+          },
+          {
+            "name": "Where",
+            "value": "Fallbrook, California"
+          },
+          {
+            "name": "Cost",
+            "value": "$600 a term; scholarships available"
+          },
+          {
+            "name": "Who can come",
+            "value": "People with disabilities, a diagnosis or an injury"
+          }
+        ]
       }
     }
   },
@@ -40283,7 +43022,23 @@
     "sports": {
       "trails": {
         "note": "Camp for ages 5 to 17 with disabilities, with accessible nature trails.",
-        "link": "https://campviawest.org/programs/camp-faq/"
+        "link": "https://campviawest.org/programs/camp-faq/",
+        "about": ["A camp with accessible nature trails. Ask for the dates."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://campviawest.org/programs/camp-faq/"
+          },
+          {
+            "name": "Where",
+            "value": "Santa Cruz Mountains, California"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 to 17 with a disability"
+          }
+        ]
       }
     }
   },
@@ -40308,7 +43063,31 @@
     "sports": {
       "ice": {
         "note": "Sled hockey for youth and adults in Poway, with free summer try-it clinics and equipment.",
-        "link": "https://www.sandiegogulls.com/gulls-hockey-programs/san-diego-gulls-sled-hockey"
+        "link": "https://www.sandiegogulls.com/gulls-hockey-programs/san-diego-gulls-sled-hockey",
+        "about": ["Sled hockey for young people and adults, and free clinics to try it."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.sandiegogulls.com/gulls-hockey-programs/san-diego-gulls-sled-hockey"
+          },
+          {
+            "name": "When",
+            "value": "Clinics in summer"
+          },
+          {
+            "name": "Where",
+            "value": "The Rinks, Poway; clinics in Irvine too"
+          },
+          {
+            "name": "Cost",
+            "value": "Clinics are free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sleds and gear provided at the clinics"
+          }
+        ]
       }
     }
   },
@@ -40523,7 +43302,25 @@
     "sports": {
       "swimming": {
         "note": "Adaptive swim lessons and recreation programs.",
-        "link": "https://www.portland.gov/parks/recreation/adaptive"
+        "link": "https://www.portland.gov/parks/recreation/adaptive",
+        "about": [
+          "Adaptive swimming. All city pools have a lift or a ramp and a pool wheelchair. There are also trips and social activities."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.portland.gov/parks/recreation/adaptive"
+          },
+          {
+            "name": "Where",
+            "value": "Portland, Oregon"
+          },
+          {
+            "name": "Who can come",
+            "value": "Programs for teens and adults with a disability"
+          }
+        ]
       }
     }
   },
@@ -40866,7 +43663,25 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding and horsemanship.",
-        "link": "https://healingreins.org/horsemanship/"
+        "link": "https://healingreins.org/horsemanship/",
+        "about": [
+          "Horse riding and time with horses for people with disabilities. Ask for days and prices."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "541-382-9410",
+            "link": "https://healingreins.org/horsemanship/"
+          },
+          {
+            "name": "Where",
+            "value": "65325 Cline Falls Road, Bend, Oregon"
+          },
+          {
+            "name": "Cost",
+            "value": "Scholarships available"
+          }
+        ]
       }
     }
   },
@@ -40898,7 +43713,6 @@
         "sport": "horses"
       }
     ],
-    "season": "Year-round",
     "social": [
       {
         "name": "Facebook",
@@ -40912,7 +43726,23 @@
     "sports": {
       "horses": {
         "note": "Adaptive riding.",
-        "link": "https://forwardstride.org/riding-program/"
+        "link": "https://forwardstride.org/riding-program/",
+        "about": ["Adaptive horse riding. Ask for days and prices."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "503-217-2259",
+            "link": "https://forwardstride.org/riding-program/"
+          },
+          {
+            "name": "When",
+            "value": "All year"
+          },
+          {
+            "name": "Where",
+            "value": "23839 SW Daniel Road, Beaverton, Oregon"
+          }
+        ]
       }
     }
   },
@@ -40980,7 +43810,6 @@
     ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free",
-    "season": "Reserve ahead",
     "places": {
       "ORG-597-1": {
         "address": "30 Laneda Ave",
@@ -41058,7 +43887,29 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs in several towns, and electric all-terrain chairs.",
-        "link": "https://tillamookcoast.com/plan-your-trip/accessible-travel/mobility/"
+        "link": "https://tillamookcoast.com/plan-your-trip/accessible-travel/mobility/",
+        "about": [
+          "Beach wheelchairs, and electric all-terrain chairs from David’s Chair. The page has the phone number for each town."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Reserve ahead",
+            "link": "https://tillamookcoast.com/plan-your-trip/accessible-travel/mobility/"
+          },
+          {
+            "name": "When",
+            "value": "All-terrain chairs mostly Friday to Sunday"
+          },
+          {
+            "name": "Where",
+            "value": "Manzanita, Rockaway Beach, Netarts, Pacific City, and Nehalem Bay, Cape Lookout and Barview Jetty parks"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -41068,7 +43919,6 @@
     ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free",
-    "season": "Daily, 8 AM to 4 PM",
     "places": {
       "ORG-598-1": {
         "address": "SW 51st St",
@@ -41109,7 +43959,27 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs at SW 51st Street; reserve first.",
-        "link": "https://www.explorelincolncity.com/wheelchair/"
+        "link": "https://www.explorelincolncity.com/wheelchair/",
+        "about": ["Beach wheelchairs in a storage box with a code. They can’t be reserved."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served",
+            "link": "https://www.explorelincolncity.com/wheelchair/"
+          },
+          {
+            "name": "When",
+            "value": "Daily, 8 am to 4 pm, except in extreme weather"
+          },
+          {
+            "name": "Where",
+            "value": "West end of SW 51st Street, Lincoln City, Oregon"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -41154,7 +44024,25 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs for up to four hours, and mats on the sand.",
-        "link": "https://www.seasideor.com/stories/accessible-adventures-in-seaside/"
+        "link": "https://www.seasideor.com/stories/accessible-adventures-in-seaside/",
+        "about": [
+          "A beach wheelchair with balloon tires, for up to four hours. Seaside also has long mats over the sand and electric track chairs."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "503-738-3311",
+            "link": "https://www.seasideor.com/stories/accessible-adventures-in-seaside/"
+          },
+          {
+            "name": "Where",
+            "value": "Seaside, Oregon"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -41199,7 +44087,14 @@
     "sports": {
       "beach": {
         "note": "Two beach wheelchairs to rent in Cannon Beach.",
-        "link": "https://www.cannonbeach.org/plan-your-trip/beach-wheelchairs/"
+        "link": "https://www.cannonbeach.org/plan-your-trip/beach-wheelchairs/",
+        "about": ["Two beach wheelchairs to rent."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Cannon Beach, Oregon"
+          }
+        ]
       }
     }
   },
@@ -41209,7 +44104,6 @@
     ],
     "phone": "503-337-2222",
     "offers": ["Lessons", "Equipment to borrow or rent"],
-    "season": "Ski season",
     "photos": [
       {
         "src": "/org-photos/mt-hood-meadows-b7bfb7dd.webp",
@@ -41223,7 +44117,23 @@
     "sports": {
       "snow": {
         "note": "Adaptive ski and snowboard lessons, by request.",
-        "link": "https://forms.skihood.com/gfembed/?f=128"
+        "link": "https://forms.skihood.com/gfembed/?f=128",
+        "about": ["Ski and snowboard lessons with adaptive equipment."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online request form",
+            "link": "https://forms.skihood.com/gfembed/?f=128"
+          },
+          {
+            "name": "When",
+            "value": "Ski season"
+          },
+          {
+            "name": "Where",
+            "value": "Mt. Hood, Oregon"
+          }
+        ]
       }
     }
   },
@@ -41313,7 +44223,19 @@
     "sports": {
       "paddling": {
         "note": "Kayaking for veterans and people with disabilities, through local chapters.",
-        "link": "https://www.teamriverrunner.org/"
+        "link": "https://www.teamriverrunner.org/",
+        "about": ["Kayaking for veterans, as part of a national program with local chapters."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the national website",
+            "link": "https://www.teamriverrunner.org/"
+          },
+          {
+            "name": "Who can come",
+            "value": "Veterans and their families"
+          }
+        ]
       }
     }
   },
@@ -41562,7 +44484,6 @@
   "ORG-605": {
     "about": ["Wheelchair rugby club that practices at the Southwest Teen Life Center."],
     "address": "2801 SW Thistle St, Seattle, WA",
-    "season": "Practices 5 to 8 PM; season starts in September",
     "places": {
       "ORG-605-1": {
         "address": "2801 SW Thistle St",
@@ -41611,7 +44532,23 @@
     "sports": {
       "court": {
         "note": "Wheelchair rugby practice on Wednesday evenings.",
-        "link": "https://seattleslam.org/"
+        "link": "https://seattleslam.org/",
+        "about": ["Washington’s wheelchair rugby club, with tournaments at home and away."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://seattleslam.org/"
+          },
+          {
+            "name": "When",
+            "value": "Wednesdays, 5 to 8 pm; season September to April"
+          },
+          {
+            "name": "Where",
+            "value": "Southwest Teen Life Center, 2801 SW Thistle Street, Seattle"
+          }
+        ]
       }
     }
   },
@@ -41655,7 +44592,37 @@
     "sports": {
       "sailing": {
         "note": "Sailing days for people with disabilities on Lake Washington.",
-        "link": "https://footloosesailing.org/daysail-events/"
+        "link": "https://footloosesailing.org/daysail-events/",
+        "about": [
+          "About nine sailing days a summer, with a crew to run the boat. A hoist helps you in and out."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://footloosesailing.org/daysail-events/"
+          },
+          {
+            "name": "Cost",
+            "value": "$15 a day"
+          },
+          {
+            "name": "When",
+            "value": "Summer; sails at noon and 2:30 pm, two hours each"
+          },
+          {
+            "name": "Where",
+            "value": "Lake Washington, near Seattle"
+          },
+          {
+            "name": "Equipment",
+            "value": "Life jackets provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Up to 250 lb for the hoist"
+          }
+        ]
       }
     }
   },
@@ -42290,7 +45257,25 @@
     "sports": {
       "court": {
         "note": "Wheelchair basketball league.",
-        "link": "https://www.washington.edu/ima/intramurals/adaptive-sports-recreation/our-program/"
+        "link": "https://www.washington.edu/ima/intramurals/adaptive-sports-recreation/our-program/",
+        "about": [
+          "A wheelchair basketball team for students. Wheelchair tennis and sitting volleyball are planned for this school year."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.washington.edu/ima/intramurals/adaptive-sports-recreation/our-program/"
+          },
+          {
+            "name": "Where",
+            "value": "University of Washington, Seattle"
+          },
+          {
+            "name": "Who can come",
+            "value": "Students with a physical disability"
+          }
+        ]
       }
     }
   },
@@ -42341,7 +45326,23 @@
     "sports": {
       "horses": {
         "note": "Adaptive riding.",
-        "link": "https://www.littlebit.org/"
+        "link": "https://www.littlebit.org/",
+        "about": ["Adaptive horse riding. Ask for days and prices."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "425-882-1554",
+            "link": "https://www.littlebit.org/"
+          },
+          {
+            "name": "Where",
+            "value": "18675 NE 106th Street, Redmond, Washington"
+          },
+          {
+            "name": "Cost",
+            "value": "Tuition help available"
+          }
+        ]
       }
     }
   },
@@ -42352,7 +45353,6 @@
     "address": "808 W Spokane Falls Blvd, Spokane, WA",
     "phone": "509-755-2489",
     "offers": ["Lessons", "Equipment to borrow or rent"],
-    "season": "Ski season; classes year-round",
     "gear": "Mono-skis, bi-skis, outriggers",
     "photos": [
       {
@@ -42364,7 +45364,37 @@
     "sports": {
       "snow": {
         "note": "Adaptive ski and snowboard lessons at Mt. Spokane, sit-skis included, $75 each, ages 6 and up.",
-        "link": "https://static.spokanecity.org/documents/recreation/guides/2025-winter-activity-guide.pdf"
+        "link": "https://static.spokanecity.org/documents/recreation/guides/2025-winter-activity-guide.pdf",
+        "about": [
+          "Ski and snowboard lessons, also with a sit-ski. The newest guide found is from winter 2025."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the city’s recreation office",
+            "link": "https://static.spokanecity.org/documents/recreation/guides/2025-winter-activity-guide.pdf"
+          },
+          {
+            "name": "When",
+            "value": "Winter"
+          },
+          {
+            "name": "Where",
+            "value": "Mt. Spokane, Washington"
+          },
+          {
+            "name": "Equipment",
+            "value": "Mono-skis, bi-skis and outriggers"
+          },
+          {
+            "name": "Cost",
+            "value": "$75 a lesson"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 6 and up"
+          }
+        ]
       }
     }
   },
@@ -42455,7 +45485,6 @@
     "phone": "360-593-7441",
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free",
-    "season": "By appointment",
     "places": {
       "ORG-614-1": {
         "address": "Chance a la Mer NW and Ocean Shores Blvd",
@@ -42486,7 +45515,27 @@
     "sports": {
       "beach": {
         "note": "Free beach wheelchairs.",
-        "link": "https://www.osgov.com/news_detail_T6_R178.php"
+        "link": "https://www.osgov.com/news_detail_T6_R178.php",
+        "about": ["Beach wheelchairs to borrow for two hours."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "360-593-7441",
+            "link": "https://www.osgov.com/news_detail_T6_R178.php"
+          },
+          {
+            "name": "When",
+            "value": "10 am, noon or 2 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Electric Beach Bike Rentals, Chance a La Mer and Ocean Shores Boulevard, Ocean Shores, Washington"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -42535,7 +45584,23 @@
     "sports": {
       "beach": {
         "note": "Four free beach wheelchairs from the Long Beach visitor center.",
-        "link": "https://www.evergreencoastwa.com/accessible-adventures-on-washingtons-evergreen-coast-accessible-travel-guide/"
+        "link": "https://www.evergreencoastwa.com/accessible-adventures-on-washingtons-evergreen-coast-accessible-travel-guide/",
+        "about": ["Four beach wheelchairs, an oceanfront boardwalk, and 17 miles of paved trail."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served; ask ahead for summer weekends",
+            "link": "https://www.evergreencoastwa.com/accessible-adventures-on-washingtons-evergreen-coast-accessible-travel-guide/"
+          },
+          {
+            "name": "Where",
+            "value": "Visitor center, Long Beach, Washington"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, with a deposit"
+          }
+        ]
       }
     }
   },
@@ -42905,7 +45970,6 @@
       "Wheelchair basketball on Mondays; bring your own sports chair if you can. Veterans pickleball on Wednesdays."
     ],
     "phone": "702-267-4065",
-    "season": "Weekly",
     "places": {
       "ORG-619-1": {
         "notes": {
@@ -42922,7 +45986,26 @@
     "sports": {
       "court": {
         "note": "Wheelchair basketball on Monday evenings, ages 18 and up; a few sport chairs to use.",
-        "link": "https://www.cityofhenderson.com/government/departments/parks-and-recreation/programs-classes/adaptive-recreation-inclusion-services/adaptive-sports"
+        "link": "https://www.cityofhenderson.com/government/departments/parks-and-recreation/programs-classes/adaptive-recreation-inclusion-services/adaptive-sports",
+        "about": ["Wheelchair basketball."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Monday evenings"
+          },
+          {
+            "name": "Where",
+            "value": "Henderson, Nevada"
+          },
+          {
+            "name": "Equipment",
+            "value": "A few sports chairs to use"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 18 and up"
+          }
+        ]
       }
     }
   },
@@ -42986,7 +46069,19 @@
     "sports": {
       "trails": {
         "note": "Motorized track chairs at Sand Harbor and Cathedral Gorge.",
-        "link": "https://parks.nv.gov/about/action-trackchair"
+        "link": "https://parks.nv.gov/about/action-trackchair",
+        "about": ["Electric track chairs to borrow for the trails."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "First come, first served; for Cathedral Gorge call that day",
+            "link": "https://parks.nv.gov/about/action-trackchair"
+          },
+          {
+            "name": "Where",
+            "value": "Sand Harbor at Lake Tahoe, and Cathedral Gorge State Park, Nevada"
+          }
+        ]
       }
     }
   },
@@ -43030,7 +46125,23 @@
     "sports": {
       "horses": {
         "note": "Adaptive riding, up to an hour a week.",
-        "link": "https://kidsandhorses.org/adaptive-riding/"
+        "link": "https://kidsandhorses.org/adaptive-riding/",
+        "about": ["Weekly horse riding lessons of up to an hour, alone or in a group."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online form, or 775-267-1775",
+            "link": "https://kidsandhorses.org/adaptive-riding/"
+          },
+          {
+            "name": "Where",
+            "value": "Minden, Nevada"
+          },
+          {
+            "name": "Cost",
+            "value": "$60 a lesson"
+          }
+        ]
       }
     }
   },
@@ -43041,7 +46152,6 @@
     "phone": "303-880-4657",
     "offers": ["Equipment to borrow or rent", "Events"],
     "cost": "$375 a season, includes $75 sled rental",
-    "season": "2026-27 season",
     "places": {
       "ORG-622-1": {
         "notes": {
@@ -43093,7 +46203,31 @@
     "sports": {
       "ice": {
         "note": "Sled hockey teams for youth and adults.",
-        "link": "https://coloradosledhockey.org/"
+        "link": "https://coloradosledhockey.org/",
+        "about": ["Sled hockey teams for young people and adults, and days to try it."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "303-880-4657",
+            "link": "https://coloradosledhockey.org/"
+          },
+          {
+            "name": "When",
+            "value": "Try-out days through the year"
+          },
+          {
+            "name": "Where",
+            "value": "Denver area and the Front Range"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided at try-out days"
+          },
+          {
+            "name": "Cost",
+            "value": "$375 a season, sled rental included"
+          }
+        ]
       }
     }
   },
@@ -43105,7 +46239,20 @@
     "sports": {
       "court": {
         "note": "Wheelchair basketball, lacrosse and power soccer, as listed by the Kelly Brush Foundation; its own website did not open.",
-        "link": "https://activeproject.kellybrushfoundation.org/programs/colorado-adaptive-sports-foundation/"
+        "link": "https://activeproject.kellybrushfoundation.org/programs/colorado-adaptive-sports-foundation/",
+        "about": [
+          "Wheelchair basketball, lacrosse and power soccer, as listed by the Kelly Brush Foundation. Its own website did not open, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Englewood, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages"
+          }
+        ]
       }
     }
   },
@@ -43167,7 +46314,29 @@
     "sports": {
       "court": {
         "note": "Power soccer and amputee soccer teams.",
-        "link": "https://www.coloradorapids.com/community/rolling-rapids"
+        "link": "https://www.coloradorapids.com/community/rolling-rapids",
+        "about": [
+          "Rolling Rapids, a power soccer team in the national Champions League. The club also has an amputee soccer team."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://www.coloradorapids.com/community/rolling-rapids"
+          },
+          {
+            "name": "Where",
+            "value": "Denver area"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Power wheelchair users"
+          }
+        ]
       }
     }
   },
@@ -43210,7 +46379,19 @@
     "sports": {
       "court": {
         "note": "Wheelchair tennis, with tournaments listed for 2027.",
-        "link": "http://www.cwtf.net/"
+        "link": "http://www.cwtf.net/",
+        "about": ["Wheelchair tennis for beginners and up, with a list of 2027 tournaments."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "http://www.cwtf.net/"
+          },
+          {
+            "name": "Where",
+            "value": "Colorado"
+          }
+        ]
       }
     }
   },
@@ -43221,7 +46402,6 @@
     "address": "1930 S Navajo St, Denver, CO",
     "phone": "303-922-7288",
     "offers": ["Lessons"],
-    "season": "Youth class Thursdays, 5 to 6 PM",
     "photos": [
       {
         "src": "/org-photos/denver-fencing-center-3485bf60.webp",
@@ -43269,7 +46449,33 @@
     "sports": {
       "court": {
         "note": "Wheelchair fencing, with a youth program.",
-        "link": "https://denverfencingcenter.com/parafencing"
+        "link": "https://denverfencingcenter.com/parafencing",
+        "about": [
+          "Wheelchair fencing. You don’t need to use a wheelchair in daily life. There is a class for ages 7 to 13 too; ask for its days."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "303-922-7288",
+            "link": "https://denverfencingcenter.com/parafencing"
+          },
+          {
+            "name": "When",
+            "value": "Tuesdays (foil), Wednesdays (epee) and Thursdays (sabre), 6 to 7 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Denver Fencing Center"
+          },
+          {
+            "name": "Cost",
+            "value": "First week free, then membership; scholarships available"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided for beginners"
+          }
+        ]
       }
     }
   },
@@ -43315,7 +46521,25 @@
     "sports": {
       "ice": {
         "note": "Adaptive curling.",
-        "link": "https://denvercurlingclub.com/index.php/curling/adaptive-curling"
+        "link": "https://denvercurlingclub.com/index.php/curling/adaptive-curling",
+        "about": [
+          "Curling from a wheelchair or with a stick, and for people who are blind or deaf."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://denvercurlingclub.com/index.php/curling/adaptive-curling"
+          },
+          {
+            "name": "When",
+            "value": "September to May"
+          },
+          {
+            "name": "Where",
+            "value": "Golden, Colorado"
+          }
+        ]
       }
     }
   },
@@ -43383,7 +46607,25 @@
     "sports": {
       "sailing": {
         "note": "Adaptive sailing.",
-        "link": "https://www.communitysailing.org/sailing/adaptive-sailing/"
+        "link": "https://www.communitysailing.org/sailing/adaptive-sailing/",
+        "about": [
+          "Sailing for groups of people with cognitive, developmental or physical disabilities."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "303-757-7718",
+            "link": "https://www.communitysailing.org/sailing/adaptive-sailing/"
+          },
+          {
+            "name": "Where",
+            "value": "Boulder Reservoir and Cherry Creek Reservoir"
+          },
+          {
+            "name": "Cost",
+            "value": "Scholarships available"
+          }
+        ]
       }
     }
   },
@@ -43447,7 +46689,23 @@
     "sports": {
       "swimming": {
         "note": "Adaptive scuba diving, with free try-out sessions.",
-        "link": "https://denveradaptivedivers.org/try-scuba/"
+        "link": "https://denveradaptivedivers.org/try-scuba/",
+        "about": ["Adaptive scuba diving, with a free session to try it."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://denveradaptivedivers.org/try-scuba/"
+          },
+          {
+            "name": "Where",
+            "value": "Denver Divers, 557 Milwaukee Street, Denver"
+          },
+          {
+            "name": "Cost",
+            "value": "First try is free"
+          }
+        ]
       }
     }
   },
@@ -43507,7 +46765,23 @@
     "sports": {
       "fitness": {
         "note": "Adaptive exercise center for people with paralysis.",
-        "link": "https://www.neuability.org/adaptive-exercise"
+        "link": "https://www.neuability.org/adaptive-exercise",
+        "about": ["One-on-one exercise with a specialist, for people with paralysis."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "303-286-0918",
+            "link": "https://www.neuability.org/adaptive-exercise"
+          },
+          {
+            "name": "Where",
+            "value": "866 E 78th Avenue, Denver"
+          },
+          {
+            "name": "Cost",
+            "value": "$85 an hour, after a $30 evaluation; grants available"
+          }
+        ]
       }
     }
   },
@@ -43736,7 +47010,27 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding.",
-        "link": "https://ctrcinc.org/therapeuticriding/"
+        "link": "https://ctrcinc.org/therapeuticriding/",
+        "about": ["Horse riding and time with horses."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://ctrcinc.org/therapeuticriding/"
+          },
+          {
+            "name": "Where",
+            "value": "Longmont, Colorado"
+          },
+          {
+            "name": "Cost",
+            "value": "$50 to $60 a week, after a $50 evaluation"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 4 and up, up to 200 lb"
+          }
+        ]
       }
     }
   },
@@ -43796,7 +47090,19 @@
     "sports": {
       "horses": {
         "note": "Adaptive riding.",
-        "link": "https://heartsandhorses.org/equine-assisted-services/"
+        "link": "https://heartsandhorses.org/equine-assisted-services/",
+        "about": ["Adaptive horse riding. Ask for days and prices."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://heartsandhorses.org/equine-assisted-services/"
+          },
+          {
+            "name": "Where",
+            "value": "Loveland, Colorado"
+          }
+        ]
       }
     }
   },
@@ -43840,7 +47146,19 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding.",
-        "link": "https://www.stablestrides.org/therapeutic-riding/"
+        "link": "https://www.stablestrides.org/therapeutic-riding/",
+        "about": ["Adaptive horse riding lessons, fitted to each rider."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "719-495-3908",
+            "link": "https://www.stablestrides.org/therapeutic-riding/"
+          },
+          {
+            "name": "Where",
+            "value": "13620 Halleluiah Trail, Elbert, Colorado"
+          }
+        ]
       }
     }
   },
@@ -43890,7 +47208,23 @@
     "sports": {
       "horses": {
         "note": "Adaptive horsemanship and riding.",
-        "link": "https://www.affinityranch.org/adaptivehorsemanship"
+        "link": "https://www.affinityranch.org/adaptivehorsemanship",
+        "about": ["Horse riding and horse care, fitted to each person."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "303-841-4043",
+            "link": "https://www.affinityranch.org/adaptivehorsemanship"
+          },
+          {
+            "name": "Where",
+            "value": "11892 Hilltop Road, Parker, Colorado"
+          },
+          {
+            "name": "Cost",
+            "value": "$65 to $85 a lesson"
+          }
+        ]
       }
     }
   },
@@ -43935,7 +47269,23 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding.",
-        "link": "https://www.cstrc.org/therapeutic-riding"
+        "link": "https://www.cstrc.org/therapeutic-riding",
+        "about": ["Therapeutic horse riding."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "719-634-4173",
+            "link": "https://www.cstrc.org/therapeutic-riding"
+          },
+          {
+            "name": "Cost",
+            "value": "$65 for 30 minutes"
+          },
+          {
+            "name": "Where",
+            "value": "3254 Paseo Road, Colorado Springs"
+          }
+        ]
       }
     }
   },
@@ -43974,7 +47324,6 @@
       }
     ],
     "cost": "$450 for ten half-hour lessons, $700 for ten one-hour lessons",
-    "season": "Year-round",
     "social": [
       {
         "name": "Facebook",
@@ -43988,7 +47337,31 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding.",
-        "link": "https://www.miraclestrc.org/"
+        "link": "https://www.miraclestrc.org/",
+        "about": ["Therapeutic horse riding."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "303-883-4667",
+            "link": "https://www.miraclestrc.org/"
+          },
+          {
+            "name": "When",
+            "value": "All year"
+          },
+          {
+            "name": "Where",
+            "value": "11051 Jasper Road, Lafayette, Colorado"
+          },
+          {
+            "name": "Cost",
+            "value": "$450 for ten half-hour lessons, $700 for ten one-hour lessons"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages"
+          }
+        ]
       }
     }
   },
@@ -44028,7 +47401,27 @@
     "sports": {
       "horses": {
         "note": "Therapeutic riding in Fruita.",
-        "link": "https://www.harmonyacresec.org/therapy-programs"
+        "link": "https://www.harmonyacresec.org/therapy-programs",
+        "about": ["Horse riding and time with horses, by appointment."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "970-261-5899",
+            "link": "https://www.harmonyacresec.org/therapy-programs"
+          },
+          {
+            "name": "Where",
+            "value": "Loma, near Fruita, Colorado"
+          },
+          {
+            "name": "Cost",
+            "value": "Sliding scale; free for veterans"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 4 and up"
+          }
+        ]
       }
     }
   },
@@ -44091,7 +47484,25 @@
     "sports": {
       "horses": {
         "note": "Riding and therapy with horses at Colorado State University.",
-        "link": "https://agsci.colostate.edu/agriculture-csu/temple-grandin-equine-center/"
+        "link": "https://agsci.colostate.edu/agriculture-csu/temple-grandin-equine-center/",
+        "about": [
+          "Horse riding lessons, and physical, occupational and speech therapy with horses."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the website",
+            "link": "https://agsci.colostate.edu/agriculture-csu/temple-grandin-equine-center/"
+          },
+          {
+            "name": "Where",
+            "value": "Colorado State University, Fort Collins"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages with a disability"
+          }
+        ]
       }
     }
   },
@@ -44251,7 +47662,25 @@
     "sports": {
       "court": {
         "note": "Adaptive baseball on an accessible field, for children and adults.",
-        "link": "https://www.miracleleaguedenver.com/rec-league"
+        "link": "https://www.miracleleaguedenver.com/rec-league",
+        "about": [
+          "Baseball on a smooth, accessible field, with a volunteer beside each player. Everybody bats and everybody scores."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.miracleleaguedenver.com/rec-league"
+          },
+          {
+            "name": "Where",
+            "value": "Valverde Park, Denver"
+          },
+          {
+            "name": "Who can come",
+            "value": "Children and adults with disabilities"
+          }
+        ]
       }
     }
   },
@@ -44263,7 +47692,6 @@
     "email": "info@coloradojuniorwheelchairsportscamp.org",
     "offers": ["Events"],
     "cost": "Free",
-    "season": "June 7 to 11, 2027",
     "places": {
       "ORG-643-1": {
         "address": "11700 E 11th Ave",
@@ -44316,7 +47744,33 @@
     "sports": {
       "court": {
         "note": "Free youth sports camp with wheelchair basketball and tennis.",
-        "link": "https://www.coloradogives.org/organization/Colorado-Sports-For-The-Physically-Challenged"
+        "link": "https://www.coloradogives.org/organization/Colorado-Sports-For-The-Physically-Challenged",
+        "about": [
+          "A week-long day camp to try wheelchair sports: basketball, tennis, rugby, softball, handcycling, fencing and more."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Through the camp’s website",
+            "link": "https://www.coloradogives.org/organization/Colorado-Sports-For-The-Physically-Challenged"
+          },
+          {
+            "name": "When",
+            "value": "June 7 to 11, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Aurora Central High School, 11700 E 11th Avenue, Aurora, Colorado"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 6 to 21 with a physical disability; up to 120 people"
+          }
+        ]
       }
     }
   },
@@ -44327,7 +47781,6 @@
     "address": "5311 Western Ave, Suite 101, Boulder, CO",
     "phone": "303-578-8455",
     "offers": ["Lessons"],
-    "season": "Fridays, 2 PM",
     "photos": [
       {
         "src": "/org-photos/crossfit-roots-ec384544.webp",
@@ -44351,7 +47804,25 @@
     "sports": {
       "fitness": {
         "note": "CrossFit class for adaptive athletes; the page is old, so ask first.",
-        "link": "https://crossfitroots.com/adaptive-athlete-class-at-roots/"
+        "link": "https://crossfitroots.com/adaptive-athlete-class-at-roots/",
+        "about": [
+          "A CrossFit class for people with physical disabilities. The page is old, so ask first. There are three steps and no ramp."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "303-578-8455",
+            "link": "https://crossfitroots.com/adaptive-athlete-class-at-roots/"
+          },
+          {
+            "name": "When",
+            "value": "Fridays, 2 pm"
+          },
+          {
+            "name": "Where",
+            "value": "CrossFit Roots, Boulder"
+          }
+        ]
       }
     }
   },
@@ -44387,7 +47858,25 @@
     "sports": {
       "beach": {
         "note": "Free sand wheelchairs for the dunes; reserve first and bring a helper.",
-        "link": "https://www.nps.gov/grsa/planyourvisit/accessibility.htm"
+        "link": "https://www.nps.gov/grsa/planyourvisit/accessibility.htm",
+        "about": [
+          "Sand wheelchairs with balloon tires, with three or four wheels. Bring someone to push."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Reserve with the park",
+            "link": "https://www.nps.gov/grsa/planyourvisit/accessibility.htm"
+          },
+          {
+            "name": "Where",
+            "value": "Great Sand Dunes, Colorado"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
       }
     }
   },
@@ -44395,7 +47884,6 @@
     "about": ["Private adaptive ski and snowboard lessons for all abilities."],
     "email": "lessons@sunlightmtn.com",
     "offers": ["Lessons"],
-    "season": "Winter",
     "photos": [
       {
         "src": "/org-photos/sunlight-mountain-resort-4c703034.webp",
@@ -44429,7 +47917,29 @@
     "sports": {
       "snow": {
         "note": "Adaptive ski lessons.",
-        "link": "https://sunlightmtn.com/ski-lessons/adaptive-lessons/"
+        "link": "https://sunlightmtn.com/ski-lessons/adaptive-lessons/",
+        "about": [
+          "Ski and snowboard lessons, in a group or private, from a first try to advanced."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By email, lessons@sunlightmtn.com",
+            "link": "https://sunlightmtn.com/ski-lessons/adaptive-lessons/"
+          },
+          {
+            "name": "When",
+            "value": "Ski season"
+          },
+          {
+            "name": "Where",
+            "value": "Glenwood Springs, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 3 and up"
+          }
+        ]
       }
     }
   },
@@ -44439,7 +47949,6 @@
     ],
     "phone": "719-530-5196",
     "offers": ["Lessons"],
-    "season": "Winter; call ahead",
     "photos": [
       {
         "src": "/org-photos/monarch-mountain-213db2bd.webp",
@@ -44472,7 +47981,23 @@
     "sports": {
       "snow": {
         "note": "Adaptive ski lessons by phone, 719-530-5196.",
-        "link": "https://skimonarch.com/lessons/"
+        "link": "https://skimonarch.com/lessons/",
+        "about": ["Adaptive ski lessons."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "719-530-5196",
+            "link": "https://skimonarch.com/lessons/"
+          },
+          {
+            "name": "When",
+            "value": "Ski season"
+          },
+          {
+            "name": "Where",
+            "value": "Near Salida, Colorado"
+          }
+        ]
       }
     }
   },
@@ -44830,7 +48355,7 @@
   },
   "ORG-650": {
     "about": [
-      "Recreation for people with disabilities, including track and field with modified equipment and softball."
+      "Recreation for people with disabilities, with basketball, softball, bowling, swimming, and track and field."
     ],
     "address": "350 Kimbark St, Longmont, CO",
     "phone": "303-651-8907",
@@ -44861,7 +48386,67 @@
     "sports": {
       "court": {
         "note": "Softball and other team sports for people with disabilities.",
-        "link": "https://longmontcolorado.gov/recreation-services/activities/scope-therapeutic-recreation/"
+        "link": "https://longmontcolorado.gov/recreation-services/activities/scope-therapeutic-recreation/",
+        "about": ["Basketball and softball, bowling, and Special Olympics competitions."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online, or 303-651-8907",
+            "link": "https://longmontcolorado.gov/recreation-services/activities/scope-therapeutic-recreation/"
+          },
+          {
+            "name": "When",
+            "value": "The dates are in the city’s program"
+          },
+          {
+            "name": "Where",
+            "value": "Longmont, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 and up for basketball, 12 and up for bowling"
+          }
+        ]
+      },
+      "swimming": {
+        "note": "Swimming with a helper in the water, or on your own.",
+        "link": "https://longmontcolorado.gov/recreation-services/activities/scope-therapeutic-recreation/",
+        "about": ["Swimming with a helper in the water, or on your own."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Longmont, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online, or 303-651-8907",
+            "link": "https://longmontcolorado.gov/recreation-services/activities/scope-therapeutic-recreation/"
+          }
+        ]
+      },
+      "running": {
+        "note": "Track and field, with adapted equipment.",
+        "link": "https://longmontcolorado.gov/recreation-services/activities/scope-therapeutic-recreation/",
+        "about": ["Track and field, with adapted equipment."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Longmont, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 12 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online, or 303-651-8907",
+            "link": "https://longmontcolorado.gov/recreation-services/activities/scope-therapeutic-recreation/"
+          }
+        ]
       }
     }
   },
@@ -44879,7 +48464,23 @@
     "sports": {
       "swimming": {
         "note": "Adaptive swim lessons, private or in small groups, from age 3.",
-        "link": "https://www.crgov.com/2047/Therapeutic-Recreation"
+        "link": "https://www.crgov.com/2047/Therapeutic-Recreation",
+        "about": ["Swimming lessons for people with disabilities, private or in small groups."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.crgov.com/2047/Therapeutic-Recreation"
+          },
+          {
+            "name": "Where",
+            "value": "Castle Rock, Colorado"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 3 and up"
+          }
+        ]
       }
     }
   },
@@ -44906,7 +48507,21 @@
     "sports": {
       "swimming": {
         "note": "Private adaptive swim lessons, and Special Olympics swimming.",
-        "link": "https://www.lakewoodco.gov/Local-Government/Departments/Community-Resources/Programs-and-Activities/Therapeutic-Recreation"
+        "link": "https://www.lakewoodco.gov/Local-Government/Departments/Community-Resources/Programs-and-Activities/Therapeutic-Recreation",
+        "about": [
+          "Private swimming lessons for people with disabilities, and Special Olympics swimming."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://www.lakewoodco.gov/Local-Government/Departments/Community-Resources/Programs-and-Activities/Therapeutic-Recreation"
+          },
+          {
+            "name": "Where",
+            "value": "Lakewood, Colorado"
+          }
+        ]
       }
     }
   },
@@ -44973,7 +48588,23 @@
     "sports": {
       "golf": {
         "note": "Golf class for ages 7 to 18 with disabilities.",
-        "link": "https://firstteecoloradorockymountains.org/adaptive-athlete-class"
+        "link": "https://firstteecoloradorockymountains.org/adaptive-athlete-class",
+        "about": ["A golf class for young people with disabilities."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Online",
+            "link": "https://firstteecoloradorockymountains.org/adaptive-athlete-class"
+          },
+          {
+            "name": "Where",
+            "value": "Overland Park Golf Course, 1801 S Huron Street, Denver"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 7 to 18"
+          }
+        ]
       }
     }
   },
