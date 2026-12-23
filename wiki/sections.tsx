@@ -1,5 +1,7 @@
-import { ArrowRight, Smartphone } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import clubIcon from '../public/brand/sci-club-app-icon.svg?url';
+import appStore from './badges/app-store.svg?url';
+import googlePlay from './badges/google-play.png';
 import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
 import { Get1Help2, GrantCards } from './grant-cards';
@@ -74,11 +76,22 @@ export function Paying({ day }: { day?: string }) {
 
 /** The way into the club. */
 const CLUB = 'https://thesciclub.com/';
+/**
+ * The stores' own badges, unchanged. Google's file has its clear space around it, which the
+ * margins take back so that both badges are 48 px high and line up.
+ */
 const APPS = [
-  { name: 'App Store', link: 'https://apps.apple.com/app/id6825594961' },
   {
-    name: 'Google Play',
+    name: 'Download on the App Store',
+    link: 'https://apps.apple.com/app/id6825594961',
+    badge: appStore,
+    size: 'h-12',
+  },
+  {
+    name: 'Get it on Google Play',
     link: 'https://play.google.com/store/apps/details?id=com.thesciclub.app',
+    badge: googlePlay,
+    size: '-m-[11.7px] h-[71.4px]',
   },
 ];
 
@@ -102,22 +115,20 @@ export function Join() {
           <a href={CLUB} className="font-bold underline underline-offset-4">
             The SCI Club
           </a>{' '}
-          is a private, invite-only club for people with spinal cord injury, their families and
-          friends, and the staff who work with them. Members talk about places and equipment, and go
-          to events together. Anybody can register for its public events, with no invite.
+          is an invite-only app for people with spinal cord injury, their families and friends, and
+          the staff who work with them. Members talk about places and equipment, and go to events
+          together.
         </p>
       </div>
-      <p className="flex flex-wrap gap-x-8 lg:flex-col">
-        {APPS.map(({ name, link }) => (
-          <a
-            key={name}
-            href={link}
-            className="inline-flex min-h-11 items-center gap-2 font-bold text-[1.0625rem] text-gold-hi underline underline-offset-4"
-          >
-            <Smartphone aria-hidden="true" className="h-5 w-5" />
-            {name}
+      <div className="flex flex-wrap items-start gap-4 lg:flex-col">
+        {APPS.map(({ name, link, badge, size }) => (
+          <a key={name} href={link} className="block h-12">
+            <img src={badge} alt={name} className={`${size} w-auto max-w-none`} />
           </a>
         ))}
+      </div>
+      <p className="text-[0.8125rem] text-white/80 lg:col-span-2">
+        App Store is a trademark of Apple Inc. Google Play is a trademark of Google LLC.
       </p>
     </section>
   );

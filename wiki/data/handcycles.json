@@ -3700,7 +3700,8 @@
     "sources": [
       "https://www.ti-trikes.com/t-450/",
       "https://www.industrialbicycles.com/TiTrikesT450Handcycle.htm"
-    ]
+    ],
+    "eAssist": "option"
   },
   {
     "slug": "sport-on-explorer",
@@ -4314,7 +4315,7 @@
     "name": "Quadrix Ibex e3",
     "maker": "quadrix",
     "style": "a-atv",
-    "eAssist": "no",
+    "eAssist": "gravity",
     "quad": true,
     "suspension": true,
     "about": "A downhill chair with no motor. A lift, trailer or tow takes you up.",
@@ -4348,7 +4349,7 @@
     "name": "Quadrix Hand's",
     "maker": "quadrix",
     "style": "a-atv",
-    "eAssist": "no",
+    "eAssist": "gravity",
     "quad": true,
     "suspension": true,
     "about": "A downhill chair with no motor. Its rear wheels fold so you can ride a chairlift on your own.",
@@ -4399,9 +4400,9 @@
     "price": "From $16,753",
     "usd": 16753,
     "checked": "December 2026",
-    "eAssist": "no",
+    "eAssist": "gravity",
     "suspension": true,
-    "about": "A four-wheel adaptive downhill bike with no motor and no cranks. It has long suspension and big brakes for bike parks, and you need a lift or shuttle to get back up.",
+    "about": "A four-wheel downhill bike with no motor and no cranks: it only rolls downhill. It has long suspension and big brakes for bike parks, and you need a lift or shuttle to get back up. Exotek’s Exoquad V2 is the one with a motor.",
     "picture": "/org-photos/exotek-exogravity.webp",
     "link": "https://exotek.no/exogravity",
     "specs": {
@@ -4411,9 +4412,10 @@
       "Height": "31.5 in (80 cm), or 59.1 in (150 cm) with the roll bar",
       "Motor": "None",
       "Suspension": "Almost 200 mm",
-      "Brakes": "Magura or Tektro hydraulic, 220 mm discs",
-      "Wheels": "20 x 4.0 in Kenda fat",
-      "Frame": "6061 aluminum"
+      "Brakes": "Hydraulic, 220 mm discs",
+      "Wheels": "20 x 4 in fat tires",
+      "Frame": "Aluminum",
+      "Suspension travel": "6.7 to 7.9 in (170 to 200 mm)"
     },
     "photos": [
       {
@@ -4423,6 +4425,16 @@
       },
       {
         "src": "/photos/exotek-exogravity-2.webp",
+        "from": "rollinginparadise.com",
+        "page": "https://www.rollinginparadise.com/product-page/exogravity"
+      },
+      {
+        "src": "/photos/exotek-exogravity-3.webp",
+        "from": "rollinginparadise.com",
+        "page": "https://www.rollinginparadise.com/product-page/exogravity"
+      },
+      {
+        "src": "/photos/exotek-exogravity-4.webp",
         "from": "rollinginparadise.com",
         "page": "https://www.rollinginparadise.com/product-page/exogravity"
       }
@@ -4450,6 +4462,13 @@
         "url": "https://www.youtube.com/watch?v=nlLD9sZpbCg",
         "about": "Riding downhill.",
         "poster": "/photos/video-nlLD9sZpbCg.webp"
+      },
+      {
+        "title": "Adaptive Downhill MADNESS! Exogravity at Euro Tour 2025 Para Class | Extremsportveko Voss Norway",
+        "by": "Exotek",
+        "url": "https://www.youtube.com/watch?v=4BghQ2_TUhw",
+        "about": "Racing downhill in Norway.",
+        "poster": "/photos/video-4BghQ2_TUhw.webp"
       }
     ]
   },
@@ -6094,7 +6113,8 @@
         "from": "Bowhead",
         "page": "https://www.bowheadcorp.com/bowhead-ranger-4wd"
       }
-    ]
+    ],
+    "eAssist": "motor"
   },
   {
     "slug": "hase-kettwiesel-one-handbike",
@@ -6138,7 +6158,8 @@
         "from": "hasebikes.com",
         "page": "https://www.hasebikes.com/en/handcycle"
       }
-    ]
+    ],
+    "eAssist": "yes"
   },
   {
     "slug": "jetbike-perun-elite",
@@ -6246,7 +6267,8 @@
         "from": "praschberger.com",
         "page": "https://praschberger.com/en/challenger/"
       }
-    ]
+    ],
+    "eAssist": "option"
   },
   {
     "slug": "praschberger-vario-bike",
@@ -6291,7 +6313,8 @@
         "from": "praschberger.com",
         "page": "https://praschberger.com/en/vario-bike/"
       }
-    ]
+    ],
+    "eAssist": "option"
   },
   {
     "slug": "pro-activ-husk-e",
@@ -6346,7 +6369,8 @@
         "from": "proactiv-gmbh.de",
         "page": "https://www.proactiv-gmbh.de/handbikes/adaptivbikes/husk-e-adaptivbike/"
       }
-    ]
+    ],
+    "eAssist": "option"
   },
   {
     "slug": "pro-activ-spike",
@@ -6508,6 +6532,116 @@
         "src": "/photos/top-end-sporthc-1.webp",
         "from": "Amplife",
         "page": "https://www.amplife.co/products/top-end-sporthc-youth-handcycle"
+      }
+    ]
+  },
+  {
+    "slug": "exotek-exoquad-v2",
+    "name": "Exotek Exoquad V2",
+    "maker": "exotek",
+    "style": "a-atv",
+    "about": "A four-wheel electric machine for trails, beaches and snow. It has no cranks and only moves with its motors, which you run with a thumb throttle. Choose two-wheel or four-wheel drive, and hand controls for limited grip.",
+    "price": "From $23,500",
+    "usd": 23500,
+    "link": "https://exotek.no/en-us",
+    "note": "$23,500 with two-wheel drive, $26,500 with four. Shipping, import and options are extra.",
+    "eAssist": "motor",
+    "quad": true,
+    "suspension": true,
+    "checked": "December 2026",
+    "specs": {
+      "Weight": "From 187 lb (85 kg) with two-wheel drive, 216 lb (98 kg) with four",
+      "Motor": "Four-wheel drive: four motors, 6,000 W and 350 Nm in total. Thumb throttle",
+      "Battery": "48 V, 2,400 Wh",
+      "Range": "Up to 37 miles (60 km)",
+      "Top speed": "9.3 mph (15 km/h) as sold in the US, 15.5 mph (25 km/h) with an optional package",
+      "Suspension": "200 mm, all wheels",
+      "Ground clearance": "10 in (25 cm)",
+      "Brakes": "Hydraulic, twin caliper",
+      "Max rider weight": "285 lb (130 kg)",
+      "Frame": "Aluminum",
+      "Quad options": "Yes, brake and throttle for limited grip",
+      "Length": "66.9 in (170 cm)",
+      "Width": "35.4 in (90 cm)",
+      "Height": "33.5 in (85 cm) without the roll bar",
+      "Waiting time": "3 to 4 months, built to order",
+      "Charging": "About 4 hours, 2 with a fast charger",
+      "Speed in four-wheel drive": "4 mph (6 km/h)"
+    },
+    "sources": [
+      "https://exotek.no/en-us",
+      "https://exotek.no/en/",
+      "https://www.rollinginparadise.com/product-page/exoquad-v2",
+      "https://newatlas.com/outdoor-gear/exoquad-v2-wheelchair-users-off-road-vehicle/"
+    ],
+    "documents": [
+      {
+        "title": "Exotek brochure (request form)",
+        "url": "https://exotek.no/en/downloadables/exotek-brochure",
+        "kind": "brochure"
+      },
+      {
+        "title": "Dealer's buyer's guide: price, range, 2WD or 4WD",
+        "url": "https://www.rollinginparadise.com/post/exoquad-v2-buyer-s-guide-price-range-2wd-vs-4wd-controls-what-to-know-before-buying",
+        "kind": "guide"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Exoquad v2: Every Upgrade Explained by One of Our Founders",
+        "by": "Exotek",
+        "url": "https://www.youtube.com/watch?v=vTByEM85h1E",
+        "about": "What changed from the first Exoquad.",
+        "poster": "/photos/video-vTByEM85h1E.webp"
+      },
+      {
+        "title": "Exoquad Off Road Wheelchair -Technical Rundown",
+        "by": "Exotek",
+        "url": "https://www.youtube.com/watch?v=U4c3Z2PmNOc",
+        "about": "The maker goes through the technical details.",
+        "poster": "/photos/video-U4c3Z2PmNOc.webp"
+      },
+      {
+        "title": "EXOTEK EXOQUAD V2 erklärt: Allrad, Reichweite & Technik fürs Gelände",
+        "by": "X.Carstens",
+        "url": "https://www.youtube.com/watch?v=8SAaNJWVVAA",
+        "about": "A German dealer explains it.",
+        "poster": "/photos/video-8SAaNJWVVAA.webp"
+      },
+      {
+        "title": "Behind The Scenes: Conquering Snowdon in the Exotek Exoquad V2 (Stay Till The End For The Price!)",
+        "by": "David Proud",
+        "url": "https://www.youtube.com/watch?v=sPYxaZ025cA",
+        "about": "A rider takes it up Snowdon in Wales.",
+        "poster": "/photos/video-sPYxaZ025cA.webp"
+      }
+    ],
+    "picture": "/photos/exotek-exoquad-v2-1.webp",
+    "photos": [
+      {
+        "src": "/photos/exotek-exoquad-v2-1.webp",
+        "from": "exotek.no",
+        "page": "https://exotek.no/en/buy-exoquad-v2"
+      },
+      {
+        "src": "/photos/exotek-exoquad-v2-2.webp",
+        "from": "exotek.no",
+        "page": "https://exotek.no/en-us"
+      },
+      {
+        "src": "/photos/exotek-exoquad-v2-3.webp",
+        "from": "exotek.no",
+        "page": "https://exotek.no/en-us"
+      },
+      {
+        "src": "/photos/exotek-exoquad-v2-4.webp",
+        "from": "rollinginparadise.com",
+        "page": "https://www.rollinginparadise.com/product-page/exoquad-v2"
+      },
+      {
+        "src": "/photos/exotek-exoquad-v2-5.webp",
+        "from": "rollinginparadise.com",
+        "page": "https://www.rollinginparadise.com/product-page/exoquad-v2"
       }
     ]
   }

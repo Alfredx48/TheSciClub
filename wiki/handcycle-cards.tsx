@@ -1,4 +1,4 @@
-import { Check, Minus, Zap } from 'lucide-react';
+import { Check, Minus, TrendingDown, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { CompareToggle } from './compare-toggle';
 import { inUse } from './guides';
@@ -163,7 +163,13 @@ export function ProsAndCons({
   );
 }
 
-const ASSIST = { yes: 'E-assist', option: 'E-assist option', motor: 'Motor, no crank', no: null };
+const ASSIST = {
+  yes: 'E-assist',
+  option: 'E-assist option',
+  motor: 'Runs on its motor, no crank',
+  gravity: 'No motor, downhill only',
+  no: null,
+};
 
 /** Whether a motor helps, and whether it suits quadriplegics: only where that is known. */
 export function Tags({ handcycle: { eAssist = 'no', quad } }: { handcycle: Handcycle }) {
@@ -173,7 +179,11 @@ export function Tags({ handcycle: { eAssist = 'no', quad } }: { handcycle: Handc
     <ul className="flex flex-wrap gap-x-4 gap-y-1">
       {assist && (
         <li className="flex items-center gap-1.5">
-          <Zap aria-hidden="true" className="h-4.5 w-4.5 text-emphasis" />
+          {eAssist === 'gravity' ? (
+            <TrendingDown aria-hidden="true" className="h-4.5 w-4.5 text-emphasis" />
+          ) : (
+            <Zap aria-hidden="true" className="h-4.5 w-4.5 text-emphasis" />
+          )}
           {assist}
         </li>
       )}

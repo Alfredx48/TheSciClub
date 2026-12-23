@@ -227,7 +227,13 @@ export function StylePage({ style }: { style: Style }) {
   );
 }
 
-const E_ASSIST = { yes: 'Yes', option: 'Optional', no: 'No', motor: 'Motor only, no crank' };
+const E_ASSIST = {
+  yes: 'Yes',
+  option: 'Optional',
+  no: 'No',
+  motor: 'Needs its motor to move, no crank',
+  gravity: 'No motor or crank, rolls downhill',
+};
 
 /** One model: what it is, what it costs, who makes it and where to ride one. */
 export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {

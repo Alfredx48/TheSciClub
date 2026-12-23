@@ -9,7 +9,13 @@ import { ITEMS } from './items';
 import { makerOf, pageOf } from './organizations';
 import { LINK, PageLink } from './shell';
 
-const E_ASSIST = { yes: 'Yes', option: 'Optional', no: 'No', motor: 'Motor only, no crank' };
+const E_ASSIST = {
+  yes: 'Yes',
+  option: 'Optional',
+  no: 'No',
+  motor: 'Needs its motor to move, no crank',
+  gravity: 'No motor or crank, rolls downhill',
+};
 
 /** One column: whatever it is, in the same shape. */
 interface Column {

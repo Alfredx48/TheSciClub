@@ -5677,7 +5677,8 @@
         "from": "exotek.no",
         "page": "https://exotek.no/"
       }
-    ]
+    ],
+    "cycle": "exotek-exoquad-v2"
   },
   {
     "slug": "lazelec-mobile-dream",

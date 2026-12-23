@@ -174,7 +174,8 @@ export interface Handcycle {
   usd?: number;
   /** When the price was looked up. */
   checked?: string;
-  eAssist?: 'yes' | 'option' | 'no' | 'motor';
+  /** `motor` only moves with its motor, `gravity` only rolls downhill: neither has cranks. */
+  eAssist?: 'yes' | 'option' | 'no' | 'motor' | 'gravity';
   /** Can be ordered with controls or grips for quadriplegics. */
   quad?: boolean;
   suspension?: boolean;
