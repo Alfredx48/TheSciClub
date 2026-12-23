@@ -16717,5 +16717,855 @@
         "longitude": 54.34154
       }
     ]
+  },
+  {
+    "id": "ORG-QX1355",
+    "slug": "association-dream",
+    "name": "Association DREAM",
+    "website": "https://association-dream.org/",
+    "places": [
+      {
+        "id": "ORG-QX1355",
+        "city": "Saint Brisson",
+        "country": "France",
+        "latitude": 47.2754,
+        "longitude": 4.09551,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1354",
+    "slug": "esh-53",
+    "name": "ESH 53",
+    "website": "https://handisportmayenne53.com/ecole-de-sport-handisport/",
+    "places": [
+      {
+        "id": "ORG-QX1354",
+        "city": "Laval",
+        "country": "France",
+        "latitude": 48.05487,
+        "longitude": -0.74136,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1345",
+    "slug": "station-montoncel",
+    "name": "Station Montoncel",
+    "website": "https://www.station-montoncel.com/",
+    "places": [
+      {
+        "id": "ORG-QX1345",
+        "city": "Lavoine",
+        "country": "France",
+        "latitude": 45.9616,
+        "longitude": 3.6943,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1340",
+    "slug": "hopicile-dinan",
+    "name": "Hopicile Dinan",
+    "website": "https://www.hopicile.fr/",
+    "places": [
+      {
+        "id": "ORG-QX1340",
+        "city": "Dinan",
+        "country": "France",
+        "latitude": 48.45997,
+        "longitude": -2.06798,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1284",
+    "slug": "comite-handisport-savoie",
+    "name": "Comité Handisport Savoie",
+    "website": "https://handisport-savoie.org/",
+    "places": [
+      {
+        "id": "ORG-QX1284",
+        "city": "Chambéry",
+        "country": "France",
+        "latitude": 45.56555,
+        "longitude": 5.93621,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1283",
+    "slug": "association-jsuis-cap",
+    "name": "Association J’suis CAP",
+    "website": "https://www.helloasso.com/associations/j-suis-cap",
+    "places": [
+      {
+        "id": "ORG-QX1283",
+        "city": "Avensan",
+        "country": "France",
+        "latitude": 45.02241,
+        "longitude": -0.76292,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1282",
+    "slug": "offrez-du-soleil",
+    "name": "Offrez du Soleil",
+    "website": "https://www.helloasso.com/associations/offrez-du-soleil",
+    "places": [
+      {
+        "id": "ORG-QX1282",
+        "city": "Sainte-Marie-sur-Ouche",
+        "country": "France",
+        "latitude": 47.29076,
+        "longitude": 4.79668,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1281",
+    "slug": "blois-handisports",
+    "name": "Blois Handisports",
+    "website": "https://www.facebook.com/p/Handisport-Blois-100064681603353/",
+    "places": [
+      {
+        "id": "ORG-QX1281",
+        "city": "Mont-près-Chambord",
+        "country": "France",
+        "latitude": 47.55125,
+        "longitude": 1.44302,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1280",
+    "slug": "cap-sports-et-nature",
+    "name": "Cap Sports et Nature",
+    "website": "https://www.capsn.org/cap-sports-et-nature/",
+    "places": [
+      {
+        "id": "ORG-QX1280",
+        "city": "Saint-Julien-de-Concelles",
+        "country": "France",
+        "latitude": 47.25408,
+        "longitude": -1.37788,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1279",
+    "slug": "association-omaoma",
+    "name": "Association OMAOMA",
+    "website": "https://omaoma-asso.fr/",
+    "places": [
+      {
+        "id": "ORG-QX1279",
+        "city": "Saint-Jouin-Bruneval",
+        "country": "France",
+        "latitude": 49.62727,
+        "longitude": 0.18509,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1278",
+    "slug": "permiganau",
+    "name": "Permiganau",
+    "website": "https://www.permiganau.be/",
+    "places": [
+      {
+        "id": "ORG-QX1278",
+        "city": "Spy",
+        "country": "Belgium",
+        "latitude": 50.49254,
+        "longitude": 4.72201,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1277",
+    "slug": "amx-handi",
+    "name": "AMX Handi",
+    "website": "https://www.amxhandi.fr/",
+    "places": [
+      {
+        "id": "ORG-QX1277",
+        "city": "Enchastrayes",
+        "country": "France",
+        "latitude": 44.38875,
+        "longitude": 6.69844,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX1235",
+    "slug": "parc-du-morvan",
+    "name": "Parc du Morvan",
+    "website": "https://www.parcdumorvan.org/le-parc-en-actions/tourisme-et-activites-de-pleine-nature/tourisme-et-accessibilite/",
+    "places": [
+      {
+        "id": "ORG-QX1235",
+        "city": "Saint Brisson",
+        "country": "France",
+        "latitude": 47.27577,
+        "longitude": 4.0986,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX868",
+    "slug": "association-egalite-sur-leau",
+    "name": "Association Égalité sur l’Eau",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX868",
+        "city": "Salles-Curan",
+        "country": "France",
+        "latitude": 44.17742,
+        "longitude": 2.73737,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX842",
+    "slug": "comite-handisport-drome",
+    "name": "Comité Handisport Drôme",
+    "website": "http://handisport26.org/",
+    "places": [
+      {
+        "id": "ORG-QX842",
+        "city": "Valence",
+        "country": "France",
+        "latitude": 44.91996,
+        "longitude": 4.92117,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX841",
+    "slug": "associazione-dappertutto",
+    "name": "Associazione Dappertutto",
+    "website": "http://www.dappertutto.org/",
+    "places": [
+      {
+        "id": "ORG-QX841",
+        "city": "Torre di Santa Maria",
+        "country": "Italy",
+        "latitude": 46.23257,
+        "longitude": 9.85222,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX840",
+    "slug": "association-handi-lac-montagnes",
+    "name": "Association Handi Lac & Montagnes",
+    "website": "https://handi-lac-montagnes.org/",
+    "places": [
+      {
+        "id": "ORG-QX840",
+        "city": "Annecy",
+        "country": "France",
+        "latitude": 45.89717,
+        "longitude": 6.12516,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX817",
+    "slug": "univair-sante",
+    "name": "Univair Santé",
+    "website": "https://www.univair-sante.fr/",
+    "places": [
+      {
+        "id": "ORG-QX817",
+        "city": "Ytrac",
+        "country": "France",
+        "latitude": 44.9148,
+        "longitude": 2.36334,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX684",
+    "slug": "titan-run",
+    "name": "Titan Run",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX684",
+        "city": "Saint-Paul",
+        "country": "France",
+        "latitude": -21.08045,
+        "longitude": 55.22417,
+        "sports": ["cycling", "trails"],
+        "region": "Réunion"
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX371",
+    "slug": "apachevasion",
+    "name": "APACH’Evasion",
+    "website": "https://handisport-doubs.fr/index.php/pratique/les-clubs/apach-evasion",
+    "places": [
+      {
+        "id": "ORG-QX371",
+        "city": "Métabief",
+        "country": "France",
+        "latitude": 46.76827,
+        "longitude": 6.3569,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX372",
+    "slug": "association-differences-solidaires",
+    "name": "Association Différences Solidaires",
+    "website": "https://www.differences-solidaires.ch/",
+    "places": [
+      {
+        "id": "ORG-QX372",
+        "city": "Crésuz",
+        "country": "France",
+        "latitude": 46.61857,
+        "longitude": 7.14178,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX373",
+    "slug": "association-titan",
+    "name": "Association Titan",
+    "website": "https://www.helloasso.com/associations/titan-asso",
+    "places": [
+      {
+        "id": "ORG-QX373",
+        "city": "Niort",
+        "country": "France",
+        "latitude": 46.34585,
+        "longitude": -0.49612,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX374",
+    "slug": "comite-handisport-champagne-ardenne",
+    "name": "Comité Handisport Champagne Ardenne",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX374",
+        "city": "Reims",
+        "country": "France",
+        "latitude": 49.2613,
+        "longitude": 4.01032,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX375",
+    "slug": "comite-handisport-hautes-alpes",
+    "name": "Comité Handisport Hautes-Alpes",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX375",
+        "city": "Pelvoux",
+        "country": "France",
+        "latitude": 44.85491,
+        "longitude": 6.49275,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX377",
+    "slug": "comite-handisport-orne",
+    "name": "Comité Handisport Orne",
+    "website": "http://testdi.free.fr/handisport.bn/doc/comdep61.html",
+    "places": [
+      {
+        "id": "ORG-QX377",
+        "city": "Alençon",
+        "country": "France",
+        "latitude": 48.43773,
+        "longitude": 0.09546,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX378",
+    "slug": "des-reves-et-des-sentes",
+    "name": "Des rêves et des sentes",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX378",
+        "city": "Mens",
+        "country": "France",
+        "latitude": 44.81759,
+        "longitude": 5.75156,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX381",
+    "slug": "escapeo",
+    "name": "Escapeo",
+    "website": "https://www.escapeo.fr/",
+    "places": [
+      {
+        "id": "ORG-QX381",
+        "city": "Saint-Jean-de-la-Blaquière",
+        "country": "France",
+        "latitude": 43.71537,
+        "longitude": 3.42328,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX383",
+    "slug": "fundacio-johan-cruyff",
+    "name": "Fundació Johan Cruyff",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX383",
+        "city": "La Molina",
+        "country": "Spain",
+        "latitude": 42.33761,
+        "longitude": 1.93499,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX384",
+    "slug": "giroud-sports",
+    "name": "Giroud Sports",
+    "website": "https://giroudsports.com/",
+    "places": [
+      {
+        "id": "ORG-QX384",
+        "city": "Gex",
+        "country": "France",
+        "latitude": 46.37002,
+        "longitude": 6.01891,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX652",
+    "slug": "handitouterrain",
+    "name": "HandiTou’Terrain",
+    "website": "https://www.handitouterrain.org/",
+    "places": [
+      {
+        "id": "ORG-QX652",
+        "city": "Clermont-Ferrand",
+        "country": "France",
+        "latitude": 45.77659,
+        "longitude": 3.07717,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX385",
+    "slug": "handi-val-dabondance",
+    "name": "Handi Val d’Abondance",
+    "website": "https://handivaldabondance.com/",
+    "places": [
+      {
+        "id": "ORG-QX385",
+        "city": "Abondance",
+        "country": "France",
+        "latitude": 46.2807,
+        "longitude": 6.72036,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX386",
+    "slug": "handiski-club-loisirs",
+    "name": "Handiski Club Loisirs",
+    "website": "http://handiskiclubloisirs.com/",
+    "places": [
+      {
+        "id": "ORG-QX386",
+        "city": "Le Grand-Bornand",
+        "country": "France",
+        "latitude": 45.97449,
+        "longitude": 6.46013,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX387",
+    "slug": "handisport-saint-peray",
+    "name": "Handisport Saint Peray",
+    "website": "https://www.handisportardeche.org/pages/clubs/clubSP.html",
+    "places": [
+      {
+        "id": "ORG-QX387",
+        "city": "Saint-Péray",
+        "country": "France",
+        "latitude": 44.93625,
+        "longitude": 4.83573,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX388",
+    "slug": "handixtreme",
+    "name": "Handixtreme",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX388",
+        "city": "Nueno",
+        "country": "Spain",
+        "latitude": 42.26608,
+        "longitude": -0.43965,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX390",
+    "slug": "lac-blanc",
+    "name": "Lac Blanc",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX390",
+        "city": "Le Bonhomme",
+        "country": "France",
+        "latitude": 48.14638,
+        "longitude": 7.07656,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX391",
+    "slug": "le-clos-des-cimes",
+    "name": "Le Clos des Cîmes",
+    "website": "http://www.gitesamoens.com/",
+    "places": [
+      {
+        "id": "ORG-QX391",
+        "city": "Samoëns",
+        "country": "France",
+        "latitude": 46.06507,
+        "longitude": 6.745,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX389",
+    "slug": "la-pierre-handiski",
+    "name": "La Pierre Handiski",
+    "website": "https://www.lapierrehandiski.com/",
+    "places": [
+      {
+        "id": "ORG-QX389",
+        "city": "La Pierre Saint-Martin",
+        "country": "France",
+        "latitude": 42.978,
+        "longitude": -0.74672,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX653",
+    "slug": "les-7-chemins",
+    "name": "Les 7 Chemins",
+    "website": "https://www.facebook.com/les7chemins90/about/?ref=page_internal",
+    "places": [
+      {
+        "id": "ORG-QX653",
+        "city": "Giromagny",
+        "country": "France",
+        "latitude": 47.74179,
+        "longitude": 6.82533,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX392",
+    "slug": "les-accompagnateurs-en-montagne-du-beaufortain",
+    "name": "Les Accompagnateurs en Montagne du Beaufortain",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX392",
+        "city": "Beaufort",
+        "country": "France",
+        "latitude": 45.6954,
+        "longitude": 6.5851,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX393",
+    "slug": "live",
+    "name": "Live",
+    "website": "https://www.live-loisirs-nature-adaptes.fr/",
+    "places": [
+      {
+        "id": "ORG-QX393",
+        "city": "Les Clefs",
+        "country": "France",
+        "latitude": 45.86209,
+        "longitude": 6.32904,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX394",
+    "slug": "loisirs-assis-evasion",
+    "name": "Loisirs Assis Evasion",
+    "website": "https://www.loisirs-assis-evasion.com/",
+    "places": [
+      {
+        "id": "ORG-QX394",
+        "city": "Passy",
+        "country": "France",
+        "latitude": 45.92032,
+        "longitude": 6.6923,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX651",
+    "slug": "ma-roue-libre",
+    "name": "Ma Roue Libre",
+    "website": "https://ma-roue-libre.assoconnect.com/page/2836503-presentation",
+    "places": [
+      {
+        "id": "ORG-QX651",
+        "city": "Auvernaux",
+        "country": "France",
+        "latitude": 48.5347,
+        "longitude": 2.4875,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX397",
+    "slug": "office-de-tourisme-de-valdrome",
+    "name": "Office de Tourisme de Valdrôme",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX397",
+        "city": "Valdrôme",
+        "country": "France",
+        "latitude": 44.50411,
+        "longitude": 5.57156,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX396",
+    "slug": "office-de-tourisme-de-hauteville-lompnes",
+    "name": "Office de Tourisme de Hauteville-Lompnes",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX396",
+        "city": "Hauteville-Lompnes",
+        "country": "France",
+        "latitude": 45.97699,
+        "longitude": 5.60178,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX398",
+    "slug": "planete-handisport",
+    "name": "Planète Handisport",
+    "website": "https://www.phs.team/",
+    "places": [
+      {
+        "id": "ORG-QX398",
+        "city": "Parignargues",
+        "country": "France",
+        "latitude": 43.85908,
+        "longitude": 4.19176,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX400",
+    "slug": "refuge-du-sotre",
+    "name": "Refuge du Sotre",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX400",
+        "city": "Xonrupt-Longemer",
+        "country": "France",
+        "latitude": 48.04259,
+        "longitude": 7.0021,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX364",
+    "slug": "roll-star",
+    "name": "Roll-Star",
+    "website": "https://www.roll-star.ch/",
+    "places": [
+      {
+        "id": "ORG-QX364",
+        "city": "Sementina",
+        "country": "Switzerland",
+        "latitude": 46.17928,
+        "longitude": 8.99918,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX402",
+    "slug": "saint-paul-handisport",
+    "name": "Saint Paul Handisport",
+    "website": "https://www.handireunion.org/",
+    "places": [
+      {
+        "id": "ORG-QX402",
+        "city": "Saint-Paul",
+        "country": "France",
+        "latitude": -21.03233,
+        "longitude": 55.26442,
+        "sports": ["cycling", "trails"],
+        "region": "Réunion"
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX403",
+    "slug": "servi-nature",
+    "name": "Servi Nature",
+    "website": "https://www.servinature.com/ski-vtt/ftt-quadrix-fauteuil-handicap/",
+    "places": [
+      {
+        "id": "ORG-QX403",
+        "city": "Haut Valromey",
+        "country": "France",
+        "latitude": 46.03527,
+        "longitude": 5.70099,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX404",
+    "slug": "sivu-tardoire",
+    "name": "Sivu Tardoire",
+    "website": "https://www.voieverte-enlimousin.com/",
+    "places": [
+      {
+        "id": "ORG-QX404",
+        "city": "Champsac",
+        "country": "France",
+        "latitude": 45.70114,
+        "longitude": 0.95612,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX406",
+    "slug": "sports-passions",
+    "name": "Sports Passions",
+    "website": "http://sports-passions.fr/",
+    "places": [
+      {
+        "id": "ORG-QX406",
+        "city": "Béziers",
+        "country": "France",
+        "latitude": 43.34869,
+        "longitude": 3.24343,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX405",
+    "slug": "sport-loisir-evasion",
+    "name": "Sport Loisir Evasion",
+    "website": "https://www.sport-loisir-evasion.com/",
+    "places": [
+      {
+        "id": "ORG-QX405",
+        "city": "Besse et Saint Anastaise",
+        "country": "France",
+        "latitude": 45.50704,
+        "longitude": 2.86137,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-QX407",
+    "slug": "traces-montagnes",
+    "name": "Traces Montagnes",
+    "website": "",
+    "places": [
+      {
+        "id": "ORG-QX407",
+        "city": "Gérardmer",
+        "country": "France",
+        "latitude": 48.06244,
+        "longitude": 6.86187,
+        "sports": ["cycling", "trails"]
+      }
+    ]
   }
 ]

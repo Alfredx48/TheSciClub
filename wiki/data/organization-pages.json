@@ -14091,7 +14091,15 @@
         "note": "Lends seven handcycles, one of them for children, and other adaptive cycles.",
         "link": "https://www.isere-handisport.org/pret-de-materiel/"
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
   },
   "ORG-444": {
     "about": [
@@ -23856,6 +23864,695 @@
     "about": [
       "Seatrac is a solar-powered seat on a track that takes a wheelchair user from the beach into the sea and back, without help. It was made in Greece, and most of the beaches that have one are there, with others in Cyprus, the rest of Europe and Abu Dhabi.",
       "Many are taken out of the sea out of season. Each beach's page on the Seatrac site says whether it is working now."
+    ]
+  },
+  "ORG-QX1355": {
+    "about": [
+      "Association DREAM is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1354": {
+    "about": [
+      "ESH 53 is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1345": {
+    "about": [
+      "Station Montoncel is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1340": {
+    "about": [
+      "Hopicile Dinan is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1284": {
+    "about": [
+      "Comité Handisport Savoie is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1283": {
+    "about": [
+      "Association J’suis CAP is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1282": {
+    "about": [
+      "Offrez du Soleil is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1281": {
+    "about": [
+      "Blois Handisports is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1280": {
+    "about": [
+      "Cap Sports et Nature is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1279": {
+    "about": [
+      "Association OMAOMA is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1278": {
+    "about": [
+      "Permiganau is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1277": {
+    "about": [
+      "AMX Handi is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX1235": {
+    "about": [
+      "Parc du Morvan is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX868": {
+    "about": [
+      "Association Égalité sur l’Eau is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX842": {
+    "about": [
+      "Comité Handisport Drôme is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX841": {
+    "about": [
+      "Associazione Dappertutto is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX840": {
+    "about": [
+      "Association Handi Lac & Montagnes is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX817": {
+    "about": [
+      "Univair Santé is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX684": {
+    "about": [
+      "Titan Run is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX371": {
+    "about": [
+      "APACH’Evasion is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX372": {
+    "about": [
+      "Association Différences Solidaires is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX373": {
+    "about": [
+      "Association Titan is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX374": {
+    "about": [
+      "Comité Handisport Champagne Ardenne is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX375": {
+    "about": [
+      "Comité Handisport Hautes-Alpes is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX377": {
+    "about": [
+      "Comité Handisport Orne is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX378": {
+    "about": [
+      "Des rêves et des sentes is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX381": {
+    "about": [
+      "Escapeo is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX383": {
+    "about": [
+      "Fundació Johan Cruyff is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX384": {
+    "about": [
+      "Giroud Sports is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX652": {
+    "about": [
+      "HandiTou’Terrain is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX385": {
+    "about": [
+      "Handi Val d’Abondance is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX386": {
+    "about": [
+      "Handiski Club Loisirs is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX387": {
+    "about": [
+      "Handisport Saint Peray is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX388": {
+    "about": [
+      "Handixtreme is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX390": {
+    "about": [
+      "Lac Blanc is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX391": {
+    "about": [
+      "Le Clos des Cîmes is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX389": {
+    "about": [
+      "La Pierre Handiski is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX653": {
+    "about": [
+      "Les 7 Chemins is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX392": {
+    "about": [
+      "Les Accompagnateurs en Montagne du Beaufortain is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX393": {
+    "about": [
+      "Live is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX394": {
+    "about": [
+      "Loisirs Assis Evasion is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX651": {
+    "about": [
+      "Ma Roue Libre is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX397": {
+    "about": [
+      "Office de Tourisme de Valdrôme is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX396": {
+    "about": [
+      "Office de Tourisme de Hauteville-Lompnes is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX398": {
+    "about": [
+      "Planète Handisport is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX400": {
+    "about": [
+      "Refuge du Sotre is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX364": {
+    "about": [
+      "Roll-Star is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX402": {
+    "about": [
+      "Saint Paul Handisport is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX403": {
+    "about": [
+      "Servi Nature is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX404": {
+    "about": [
+      "Sivu Tardoire is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX406": {
+    "about": [
+      "Sports Passions is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX405": {
+    "about": [
+      "Sport Loisir Evasion is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
+    ]
+  },
+  "ORG-QX407": {
+    "about": [
+      "Traces Montagnes is listed on Quadrix’s map as a place to try a Quadrix all-terrain wheelchair. Ask them which model they have and how to book."
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "style": "Adaptive ATV",
+        "about": "Model not known",
+        "maker": "quadrix"
+      }
     ]
   }
 }
