@@ -15,6 +15,7 @@ import {
   WavesLadder,
 } from 'lucide-react';
 import type { ComponentType } from 'react';
+import guides from './data/guide-index.json';
 import { Handcycle, Horseshoe, Skis } from './icons';
 
 /** The kinds of sport on the landing page. A place can offer several. */
@@ -79,7 +80,7 @@ export const SPORTS = [
   { id: 'golf', name: 'Golf', about: 'Adaptive golf', icon: LandPlot },
   {
     id: 'fishing',
-    name: 'Fishing and hunting',
+    name: 'Fishing',
     about: 'Piers, boats, adapted gear',
     icon: FishingRod,
   },
@@ -106,10 +107,14 @@ export const SPORTS = [
 export type SportId = (typeof SPORTS)[number]['id'];
 
 /**
- * The sports the wiki shows: the others wait for a guide of their own, like the handcycle guide.
- * Add one here, and what makers make for it to MADE_FOR (organizations.ts), to show it.
+ * The sports the wiki shows. The first release is about handcycling only. Built with
+ * VITE_WIKI_SPORTS=all, as at the test address, it shows every sport that has its guide.
  */
-const OPEN: readonly SportId[] = ['cycling'];
+const OPEN: readonly string[] =
+  import.meta.env.VITE_WIKI_SPORTS === 'all'
+    ? ['cycling', ...Object.keys(guides.types)]
+    : ['cycling'];
+export const HANDCYCLING_ONLY = OPEN.length === 1;
 export const isOpen = (sport: SportId): boolean => OPEN.includes(sport);
 
 export const sportName = (id: SportId): string =>

@@ -15,6 +15,7 @@ import { today } from './dates';
 import { FunderPage } from './funder-page';
 import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
+import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, styleOf } from './handcycles';
 import { LandingPage } from './landing-page';
 import { MakersPage } from './makers-page';
@@ -22,7 +23,10 @@ import { makerOf, organizationOf } from './organizations';
 import { startRemembering } from './remembered';
 import { type Open, OpenContext, Shell, suggestFor, suggestForHandcycle, WIDTH } from './shell';
 import { SportPage } from './sport-page';
-import { isSport, sportName } from './sports';
+import { HANDCYCLING_ONLY, isSport, sportName } from './sports';
+
+const WHAT = HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports';
+const MAKERS_TITLE = HANDCYCLING_ONLY ? 'Handcycle makers' : 'Equipment makers';
 
 // What these pages say is most of the wiki's words, so they come when one is opened.
 const OrganizationPage = lazy(() =>
@@ -34,6 +38,15 @@ const StylePage = lazy(() =>
 );
 const HandcyclePage = lazy(() =>
   import('./handcycle-pages').then(({ HandcyclePage }) => ({ default: HandcyclePage })),
+);
+const GuidePage = lazy(() =>
+  import('./guide-pages').then(({ GuidePage }) => ({ default: GuidePage })),
+);
+const TypePage = lazy(() =>
+  import('./guide-pages').then(({ TypePage }) => ({ default: TypePage })),
+);
+const ItemPage = lazy(() =>
+  import('./guide-pages').then(({ ItemPage }) => ({ default: ItemPage })),
 );
 const MakerPage = lazy(() =>
   import('./handcycle-pages').then(({ MakerPage }) => ({ default: MakerPage })),
@@ -61,10 +74,26 @@ function pageFor(
 ): { title: string | null; body: ReactNode; suggest?: string } {
   const [kind, value = ''] = page.split('=');
   if (kind === 'sport' && isSport(value))
-    return { title: sportName(value), body: <SportPage key={value} sport={value} day={day} /> };
+    return {
+      title: sportName(value),
+      body:
+        value === 'cycling' ? (
+          <SportPage key={value} sport={value} day={day} />
+        ) : (
+          later(<GuidePage key={value} sport={value} day={day} />)
+        ),
+    };
+  const type = kind === 'equipment' && typeNamed(value);
+  if (type)
+    return {
+      title: type.name,
+      body: later(<TypePage key={value} sport={type.sport} type={type.id} day={day} />),
+    };
+  const item = kind === 'item' && itemName(value);
+  if (item) return { title: item, body: later(<ItemPage key={value} slug={value} day={day} />) };
   if (kind === 'map' && (isSport(value) || value === 'makers'))
     return {
-      title: `${value === 'makers' ? 'Handcycle makers' : sportName(value)} on the map`,
+      title: `${value === 'makers' ? MAKERS_TITLE : sportName(value)} on the map`,
       body: <LandingPage key={value} day={day} kind={value} />,
     };
   if (kind === 'grants') {
@@ -105,7 +134,7 @@ function pageFor(
         suggest: suggestForHandcycle(value),
       };
   }
-  if (kind === 'makers') return { title: 'Handcycle makers', body: <MakersPage /> };
+  if (kind === 'makers') return { title: MAKERS_TITLE, body: <MakersPage /> };
   if (kind === 'maker') {
     const maker = makerOf(value);
     if (maker) return { title: maker.name, body: later(<MakerPage key={value} maker={maker} />) };
@@ -121,7 +150,7 @@ function pageFor(
 
 export const titleOf = (page: Page, day: string): string => {
   const { title } = pageFor(page, day);
-  return title ? `${title}: Able Bodied Wiki` : 'Able Bodied Wiki: find handcycling near you';
+  return title ? `${title}: Able Bodied Wiki` : `Able Bodied Wiki: find ${WHAT} near you`;
 };
 
 interface AppProps {

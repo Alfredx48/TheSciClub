@@ -21,7 +21,7 @@ import {
 } from './organizations';
 import { type Region, remember, remembered } from './remembered';
 import { PageLink } from './shell';
-import { isSport, type SportId, sportName } from './sports';
+import { HANDCYCLING_ONLY, isSport, type SportId, sportName } from './sports';
 import { useVisit } from './visit';
 
 const FEW = 6;
@@ -115,7 +115,10 @@ function Row({ organization, here, kind, onSport, onAll }: RowProps) {
   const { name, makes = [] } = organization;
   const all = shownPlaces(organization);
   const page = pageOf(organization);
-  const sports = [...new Set(here.flatMap((place) => place.sports))];
+  // On a page about one sport, only the others are news.
+  const sports = [...new Set(here.flatMap((place) => place.sports))].filter(
+    (sport) => onSport !== null || sport !== kind,
+  );
   const line =
     sports.length > 0 && !ONE_SPORT ? (
       <Sports sports={sports} kind={kind} onSport={onSport} />
@@ -317,7 +320,9 @@ export function Find({ kind: always, first = always }: FindProps) {
                 className="h-12 w-full appearance-none rounded-xl border border-grey bg-paper pr-10 pl-3.5 text-[1.0625rem]"
               >
                 <option value="">Everything</option>
-                <option value="makers">Handcycle makers ({MAKER_COUNT})</option>
+                <option value="makers">
+                  {HANDCYCLING_ONLY ? 'Handcycle' : 'Equipment'} makers ({MAKER_COUNT})
+                </option>
                 {(ONE_SPORT ? [] : COUNTED_SPORTS).map(({ id, name, count }) => (
                   <option key={id} value={id}>
                     {name} ({count})
@@ -454,7 +459,7 @@ export function Find({ kind: always, first = always }: FindProps) {
                   aria-hidden="true"
                   className="h-3.5 w-3.5 rounded-full border-[0.25rem] border-gold bg-navy"
                 />
-                Makes handcycles
+                Makes {HANDCYCLING_ONLY ? 'handcycles' : 'equipment'}
               </p>
               {!always && kind === null && (
                 <button

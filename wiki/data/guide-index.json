@@ -1,0 +1,391 @@
+{
+  "pictures": {},
+  "types": {
+    "beach": [
+      {
+        "slug": "beach-mat",
+        "id": "mat",
+        "name": "Beach mat"
+      },
+      {
+        "slug": "beach-push",
+        "id": "push",
+        "name": "Beach wheelchair, pushed"
+      },
+      {
+        "slug": "beach-self-push",
+        "id": "self-push",
+        "name": "Beach wheelchair you push yourself"
+      },
+      {
+        "slug": "beach-floating",
+        "id": "floating",
+        "name": "Floating beach wheelchair"
+      },
+      {
+        "slug": "beach-power",
+        "id": "power",
+        "name": "Powered beach wheelchair"
+      }
+    ],
+    "court": [
+      {
+        "slug": "court-multi-sport",
+        "id": "multi-sport",
+        "name": "Adjustable sport chair"
+      },
+      {
+        "slug": "court-basketball",
+        "id": "basketball",
+        "name": "Basketball chair"
+      },
+      {
+        "slug": "court-tennis",
+        "id": "tennis",
+        "name": "Tennis and pickleball chair"
+      },
+      {
+        "slug": "court-rugby-offense",
+        "id": "rugby-offense",
+        "name": "Rugby chair, offensive"
+      },
+      {
+        "slug": "court-rugby-defense",
+        "id": "rugby-defense",
+        "name": "Rugby chair, defensive"
+      },
+      {
+        "slug": "court-power-soccer",
+        "id": "power-soccer",
+        "name": "Power soccer chair or guard"
+      },
+      {
+        "slug": "court-boccia-ramp",
+        "id": "boccia-ramp",
+        "name": "Boccia ramp"
+      }
+    ],
+    "fishing": [
+      {
+        "slug": "fishing-arm-cuff",
+        "id": "arm-cuff",
+        "name": "Arm cuff for the rod"
+      },
+      {
+        "slug": "fishing-rod-mount",
+        "id": "rod-mount",
+        "name": "Rod holder for the wheelchair"
+      },
+      {
+        "slug": "fishing-electric-reel",
+        "id": "electric-reel",
+        "name": "Electric reel"
+      },
+      {
+        "slug": "fishing-powered-caster",
+        "id": "powered-caster",
+        "name": "Powered rod that casts"
+      },
+      {
+        "slug": "fishing-accessible-pier",
+        "id": "accessible-pier",
+        "name": "Accessible pier or boat"
+      }
+    ],
+    "ice": [
+      {
+        "slug": "ice-hockey-sled",
+        "id": "hockey-sled",
+        "name": "Adjustable hockey sled"
+      },
+      {
+        "slug": "ice-performance-sled",
+        "id": "performance-sled",
+        "name": "Custom hockey sled"
+      },
+      {
+        "slug": "ice-push-sled",
+        "id": "push-sled",
+        "name": "Skating sled with a push handle"
+      },
+      {
+        "slug": "ice-wheelchair-curling",
+        "id": "wheelchair-curling",
+        "name": "Wheelchair curling"
+      },
+      {
+        "slug": "ice-wheelchair-on-ice",
+        "id": "wheelchair-on-ice",
+        "name": "Your own wheelchair on the ice"
+      },
+      {
+        "slug": "ice-standing-support",
+        "id": "standing-support",
+        "name": "Skating frame"
+      }
+    ],
+    "paddling": [
+      {
+        "slug": "paddling-tandem-kayak",
+        "id": "tandem-kayak",
+        "name": "Tandem kayak"
+      },
+      {
+        "slug": "paddling-sit-inside",
+        "id": "sit-inside",
+        "name": "Sit-inside kayak"
+      },
+      {
+        "slug": "paddling-sit-on-top",
+        "id": "sit-on-top",
+        "name": "Sit-on-top kayak"
+      },
+      {
+        "slug": "paddling-canoe",
+        "id": "canoe",
+        "name": "Canoe"
+      },
+      {
+        "slug": "paddling-paddleboard",
+        "id": "paddleboard",
+        "name": "Seated paddleboard"
+      },
+      {
+        "slug": "paddling-raft",
+        "id": "raft",
+        "name": "Raft"
+      },
+      {
+        "slug": "paddling-rowing-shell",
+        "id": "rowing-shell",
+        "name": "Rowing boat with a fixed seat"
+      }
+    ],
+    "sailing": [
+      {
+        "slug": "sailing-small-keel-dinghy",
+        "id": "small-keel-dinghy",
+        "name": "Small stable sailboat"
+      },
+      {
+        "slug": "sailing-martin-16",
+        "id": "martin-16",
+        "name": "Solo keelboat with a helper seat"
+      },
+      {
+        "slug": "sailing-two-seat-keelboat",
+        "id": "two-seat-keelboat",
+        "name": "Two-seat keelboat"
+      },
+      {
+        "slug": "sailing-breath-joystick",
+        "id": "breath-joystick",
+        "name": "Boat with breath or joystick control"
+      },
+      {
+        "slug": "sailing-roll-on-catamaran",
+        "id": "roll-on-catamaran",
+        "name": "Large accessible catamaran"
+      },
+      {
+        "slug": "sailing-pontoon",
+        "id": "pontoon",
+        "name": "Pontoon boat"
+      },
+      {
+        "slug": "sailing-ramp-boat",
+        "id": "ramp-boat",
+        "name": "Motorboat with a ramp"
+      }
+    ],
+    "snow": [
+      {
+        "slug": "snow-bi-ski",
+        "id": "bi-ski",
+        "name": "Bi-ski"
+      },
+      {
+        "slug": "snow-dual-ski",
+        "id": "dual-ski",
+        "name": "Dual ski"
+      },
+      {
+        "slug": "snow-mono-ski",
+        "id": "mono-ski",
+        "name": "Mono-ski"
+      },
+      {
+        "slug": "snow-kart-ski",
+        "id": "kart-ski",
+        "name": "Kart ski"
+      },
+      {
+        "slug": "snow-tetraski",
+        "id": "tetraski",
+        "name": "TetraSki"
+      },
+      {
+        "slug": "snow-sit-snowboard",
+        "id": "sit-snowboard",
+        "name": "Sit-snowboard"
+      },
+      {
+        "slug": "snow-outriggers",
+        "id": "outriggers",
+        "name": "Outriggers"
+      },
+      {
+        "slug": "snow-snow-slider",
+        "id": "snow-slider",
+        "name": "Snow slider"
+      },
+      {
+        "slug": "snow-ski-bike",
+        "id": "ski-bike",
+        "name": "Ski bike"
+      },
+      {
+        "slug": "snow-cross-country-sit-ski",
+        "id": "cross-country-sit-ski",
+        "name": "Cross-country sit-ski"
+      },
+      {
+        "slug": "snow-snowmobile",
+        "id": "snowmobile",
+        "name": "Snowmobile"
+      }
+    ],
+    "surf": [
+      {
+        "slug": "surf-tandem-board",
+        "id": "tandem-board",
+        "name": "Tandem surfboard"
+      },
+      {
+        "slug": "surf-prone-board",
+        "id": "prone-board",
+        "name": "Lying-down (prone) board"
+      },
+      {
+        "slug": "surf-waveski",
+        "id": "waveski",
+        "name": "Waveski"
+      },
+      {
+        "slug": "surf-electric-board",
+        "id": "electric-board",
+        "name": "Powered surfboard"
+      },
+      {
+        "slug": "surf-sit-water-ski",
+        "id": "sit-water-ski",
+        "name": "Sit water ski"
+      },
+      {
+        "slug": "surf-sit-wakeboard",
+        "id": "sit-wakeboard",
+        "name": "Sit wakeboard"
+      },
+      {
+        "slug": "surf-wakesurf",
+        "id": "wakesurf",
+        "name": "Wake surfing"
+      },
+      {
+        "slug": "surf-sit-kite",
+        "id": "sit-kite",
+        "name": "Sit kitesurfing"
+      }
+    ],
+    "swimming": [
+      {
+        "slug": "swimming-pool-lift",
+        "id": "pool-lift",
+        "name": "Pool lift"
+      },
+      {
+        "slug": "swimming-pool-wheelchair",
+        "id": "pool-wheelchair",
+        "name": "Pool wheelchair"
+      },
+      {
+        "slug": "swimming-water-steps",
+        "id": "water-steps",
+        "name": "Steps you scoot down"
+      },
+      {
+        "slug": "swimming-floating-chair",
+        "id": "floating-chair",
+        "name": "Floating beach wheelchair"
+      },
+      {
+        "slug": "swimming-float-aids",
+        "id": "float-aids",
+        "name": "Floats and life jackets"
+      },
+      {
+        "slug": "swimming-free-swimming",
+        "id": "free-swimming",
+        "name": "Swimming without floats"
+      },
+      {
+        "slug": "swimming-snorkeling",
+        "id": "snorkeling",
+        "name": "Snorkeling"
+      },
+      {
+        "slug": "swimming-scuba",
+        "id": "scuba",
+        "name": "Scuba diving"
+      }
+    ],
+    "trails": [
+      {
+        "slug": "trails-front-wheel",
+        "id": "front-wheel",
+        "name": "Front wheel attachment"
+      },
+      {
+        "slug": "trails-powered-tracks",
+        "id": "powered-tracks",
+        "name": "Powered tracks for your chair"
+      },
+      {
+        "slug": "trails-lever-chair",
+        "id": "lever-chair",
+        "name": "Lever-drive chair"
+      },
+      {
+        "slug": "trails-one-wheel",
+        "id": "one-wheel",
+        "name": "One-wheel hiking chair"
+      },
+      {
+        "slug": "trails-hiking-cart",
+        "id": "hiking-cart",
+        "name": "Tandem hiking cart"
+      },
+      {
+        "slug": "trails-track-chair",
+        "id": "track-chair",
+        "name": "Track chair"
+      },
+      {
+        "slug": "trails-power-4x4",
+        "id": "power-4x4",
+        "name": "Off-road power wheelchair"
+      },
+      {
+        "slug": "trails-off-road-vehicle",
+        "id": "off-road-vehicle",
+        "name": "Off-road electric vehicle"
+      },
+      {
+        "slug": "trails-trail-walker",
+        "id": "trail-walker",
+        "name": "Trail walker"
+      }
+    ]
+  },
+  "items": {}
+}

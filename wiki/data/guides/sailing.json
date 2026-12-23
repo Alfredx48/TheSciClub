@@ -1,0 +1,580 @@
+{
+  "id": "sailing",
+  "name": "Sailing and boating",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "On a sailboat, the wind does the work. You can steer with a stick, a chin or a breath, or just roll on and enjoy the ride.",
+    "typesHeading": "Different types of boats",
+    "typesIntro": "Do you want to sail it yourself, or roll on in your chair? That narrows it down quickly.",
+    "start": [
+      "Find a community sailing center with an adaptive program. The first sail is often cheap or free.",
+      "Ask how you get into the boat: a transfer box, a sling lift, or a ramp.",
+      "Bring your own cushion if you can, and ask what padding the seat has.",
+      "Start with an instructor in a boat with a weighted keel."
+    ],
+    "safety": [
+      "Wear a life jacket on the dock too. Try it on, and in the water if you can.",
+      "Never strap over or under an inflatable life jacket. Use a foam one with straps.",
+      "Any belt needs a quick release that you and your crew can reach.",
+      "You may not feel yourself getting cold or hot. Dress in layers and agree on when to go in."
+    ]
+  },
+  "groups": [
+    {
+      "id": "sail",
+      "name": "Sailboats"
+    },
+    {
+      "id": "motor",
+      "name": "Motorboats"
+    }
+  ],
+  "types": [
+    {
+      "id": "small-keel-dinghy",
+      "group": "sail",
+      "name": "Small stable sailboat",
+      "about": "A small boat with a weighted fin, a low seat facing forward, and a joystick to steer.",
+      "good": "A first sail, alone or with a helper",
+      "mind": "You sit low, so getting in and out takes a plan",
+      "pros": [
+        "Very hard to tip over",
+        "You never have to change sides",
+        "One or two ropes to handle"
+      ],
+      "cons": ["Low seat", "Weight limits on the smallest", "You will get splashed"],
+      "suits": "Nearly everyone. The usual learning boat in adaptive programs.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "An electric joystick can steer and move the sails. A helper can sit beside you in the two-seat models."
+      },
+      "price": {
+        "from": 8149,
+        "to": 12190,
+        "currency": "AUD",
+        "note": "new, without tax or shipping, from Australia",
+        "sources": ["h2b", "h303"]
+      },
+      "examples": [
+        {
+          "name": "Hansa 2.3",
+          "maker": "Hansa Sailing",
+          "url": "https://hansasailing.com/?p=2792",
+          "price": null
+        },
+        {
+          "name": "Hansa 303",
+          "maker": "Hansa Sailing",
+          "url": "https://hansasailing.com/?p=3063",
+          "price": null
+        }
+      ],
+      "detail": "The Hansa 2.3 is for one person up to 100 kg (220 lb), and a wide version takes two. The 303 has a second sail and takes two adults, up to 160 kg (350 lb). Sailing thinks of these as beginner boats, but they also have world championships.\n\nThe steering stick lifts out while you get in. The 2.3 can be fitted with electric controls.",
+      "sources": ["h23", "h2w", "h2b", "h303", "hcl", "swn"],
+      "picture": {
+        "src": "/guide/f998bdac76452553.webp",
+        "from": "International Hansa Class",
+        "page": "https://hansaclass.org/about/hansa-303",
+        "alt": "Small sailboats with white, yellow and blue sails in a city harbor",
+        "fills": true
+      }
+    },
+    {
+      "id": "martin-16",
+      "group": "sail",
+      "name": "Solo keelboat with a helper seat",
+      "about": "A 16-foot boat with a molded seat in the middle and a second seat behind for an instructor.",
+      "good": "Sailing yourself, with someone behind you",
+      "mind": "Heavy, so it needs a hoist or a trailer",
+      "pros": [
+        "Does not capsize and does not sink, says the maker",
+        "Everything is within reach",
+        "Takes joystick or breath control"
+      ],
+      "cons": ["Two people at most", "Few places outside programs have one"],
+      "suits": "Paraplegics and quadriplegics, for learning and for racing.",
+      "quad": {
+        "ok": "yes",
+        "how": "Steer with a powered joystick, or with sips and puffs on a straw if you can not move your arms."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Martin 16",
+          "maker": "KAPE Boatworks",
+          "url": "https://martin16.com/about-us2/the-martin16",
+          "price": null
+        }
+      ],
+      "detail": "The Martin 16 was designed in Canada for sailors with disabilities. It has 330 pounds of lead in the keel and foam in the hull. Two people may weigh 400 pounds together. Your seat adjusts and stays on the center line, so you do not move when the boat turns.",
+      "sources": ["m16", "swn"],
+      "picture": {
+        "src": "/guide/111ed3b11b99870a.webp",
+        "from": "KAPE Boatworks",
+        "page": "https://martin16.com/about-us2/the-martin16",
+        "alt": "A sailor seated low in a white Martin 16, leaning in the wind",
+        "fills": true
+      }
+    },
+    {
+      "id": "two-seat-keelboat",
+      "group": "sail",
+      "name": "Two-seat keelboat",
+      "about": "A roomier boat with two high-backed seats side by side and a console between them.",
+      "good": "Sailing as a team, and more wind",
+      "mind": "Bigger, and usually owned by a club",
+      "pros": [
+        "Both of you can steer",
+        "High seats with good support",
+        "Seats come out for other sailors"
+      ],
+      "cons": ["Needs a crane or winch at the dock", "More ropes to learn"],
+      "suits": "Pairs who want to share the work, and people moving up to racing.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "A power pack moves the ropes and the steering with buttons or a stick."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "RS Venture Connect SCS",
+          "maker": "RS Sailing",
+          "url": "https://www.rssailing.com/?p=8489",
+          "price": null
+        }
+      ],
+      "detail": "The RS Venture Connect has a 130 kg (287 lb) keel and rights itself if it goes over. The seats and controls plug in and out, so a club can use one boat for everyone. The two sailors decide who steers and who handles the sails. It is one of the boats used in para world championships.",
+      "sources": ["rs", "swn", "ws"]
+    },
+    {
+      "id": "breath-joystick",
+      "group": "sail",
+      "name": "Boat with breath or joystick control",
+      "about": "A sailboat with motors on the rudder and sails, run by a small stick, your chin or a straw.",
+      "good": "Sailing with no hand function at all",
+      "mind": "Few programs have it, and an instructor comes along",
+      "pros": [
+        "You really sail it yourself",
+        "The instructor can take over by remote",
+        "Works for people who use a ventilator"
+      ],
+      "cons": ["Hard to buy for yourself", "Electronics and batteries on water"],
+      "suits": "Quadriplegics, including high injuries.",
+      "quad": {
+        "ok": "yes",
+        "how": "It was made for this. You sip or puff on two straws, or push a joystick."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "TetraSail",
+          "maker": "University of Utah",
+          "url": "https://pedel.cs.utah.edu/projects/180",
+          "price": null
+        }
+      ],
+      "detail": "The TetraSail comes from the University of Utah, the same team that made the TetraSki. You and an instructor share the controls. One of its sailors, who uses a ventilator, was filmed sailing on a Utah reservoir. The Martin 16 and Hansa boats can carry similar controls.",
+      "sources": ["pe", "ku", "va", "usm", "ws"],
+      "picture": {
+        "src": "/guide/758181de92559917.webp",
+        "from": "University of Utah",
+        "page": "https://pedel.cs.utah.edu/projects/180",
+        "alt": "A man on a dock setting up the breath control on a small sailboat",
+        "fills": true
+      }
+    },
+    {
+      "id": "roll-on-catamaran",
+      "group": "sail",
+      "name": "Large accessible catamaran",
+      "about": "A big two-hulled sailboat you roll onto and stay in your chair.",
+      "good": "A day out with friends or a rehab group",
+      "mind": "Only a few exist",
+      "pros": ["No transfer", "Power chairs fit", "Level and steady"],
+      "cons": ["You go when a trip is planned", "You may only ride along"],
+      "suits": "Anyone, and a good first time on the water after an injury.",
+      "quad": {
+        "ok": "yes",
+        "how": "Stay in your own chair, manual or power."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Impossible Dream",
+          "maker": "Impossible Dream (nonprofit)",
+          "url": "https://newmobility.com/adaptive-sailing-impossible-dream/",
+          "price": null
+        }
+      ],
+      "detail": "The Impossible Dream is 60 feet long and was built in 2002 for a paraplegic sailor. It has three lifts, and every part can be reached on wheels. A nonprofit based in Miami runs it, winters there, and sails up the East Coast in summer. New Mobility reported that its day trips were free.",
+      "sources": ["imp", "nmp"],
+      "picture": {
+        "src": "/guide/47b2f9823024110a.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-sailing-impossible-dream/",
+        "alt": "The large catamaran Impossible Dream under a painted sail off Miami",
+        "fills": true
+      }
+    },
+    {
+      "id": "pontoon",
+      "group": "motor",
+      "name": "Pontoon boat",
+      "about": "A flat deck on two or three floats, with gates at the front and sides.",
+      "good": "Lakes, families, and more than one wheelchair",
+      "mind": "Measure the gate, and tie the chair so it can not tip",
+      "pros": ["Often needs only a small ramp", "Steady", "Room to turn and to fish"],
+      "cons": ["Not for rough water", "Some gates are too narrow"],
+      "suits": "Wheelchair users of all levels, including power chairs.",
+      "quad": {
+        "ok": "yes",
+        "how": "Roll on in a power chair. One quadriplegic owner took out the driver seat and drives from his chair."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Gates are often 28 to 32 inches wide, and some makers will widen one to 36 inches when you order. Aluminum rails are easier to change than fiberglass sides. The driver should speed up gently: a man told New Mobility that his wheelchair flipped over when the driver hit the gas. A 24-foot boat or longer works best for him.",
+      "sources": ["nmp", "nmf", "pdb"],
+      "picture": {
+        "src": "/guide/891c0178208af20d.webp",
+        "from": "Pontoon & Deck Boat",
+        "page": "https://pdbmagazine.com/2023/08/easily-accessible-pontoons-let-everyone",
+        "alt": "A pontoon boat with seats and an open deck, seen from above",
+        "fills": true
+      }
+    },
+    {
+      "id": "ramp-boat",
+      "group": "motor",
+      "name": "Motorboat with a ramp",
+      "about": "An open boat whose front or side drops down as a ramp, so you roll on from a dock or a beach.",
+      "good": "Fishing, wildlife, and shallow water",
+      "mind": "Hard to find, and often made to order",
+      "pros": [
+        "No transfer",
+        "You can drive from your chair",
+        "Some float in a few inches of water"
+      ],
+      "cons": ["Costly", "Open to the weather"],
+      "suits": "Power chair users and groups.",
+      "quad": {
+        "ok": "yes",
+        "how": "Roll on, and use hand controls that work like the ones in a car."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Wheelyboat",
+          "maker": "The Wheelyboat Trust",
+          "url": "https://opossum-frog-d96a.squarespace.com/wheelyboat-models",
+          "price": null
+        }
+      ],
+      "detail": "In Britain and Ireland, Wheelyboats have a bow door and are rented at many lakes. In the United States, New Mobility wrote about a 20-foot catamaran with a front ramp from ADA Boats in Florida that holds two power chairs. We did not check whether it is still made. Other owners had an aluminum boat maker add a ramp and a side console, or put a lift on their dock.",
+      "sources": ["wb", "nmf", "nmp"],
+      "picture": {
+        "src": "/guide/43fed25e3ffe2a42.webp",
+        "from": "The Wheelyboat Trust",
+        "page": "https://opossum-frog-d96a.squarespace.com/wheelyboat-models",
+        "alt": "A group in life jackets on a white open motorboat",
+        "fills": true
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "transfer-box",
+      "name": "Transfer box or board",
+      "about": "A smooth bench at the edge of the dock. You move to it first, then slide into the boat.",
+      "quad": false,
+      "url": null,
+      "price": null,
+      "sources": ["usm"]
+    },
+    {
+      "id": "sling-lift",
+      "name": "Sling lift",
+      "about": "A hand or electric hoist on the dock that lowers you into the seat.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["usm"]
+    },
+    {
+      "id": "support-seat",
+      "name": "High-backed seat",
+      "about": "A molded seat or a cut-down chair, fixed to the boat, with chest and lap straps.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["usm", "swn"]
+    },
+    {
+      "id": "rope-handles",
+      "name": "Rope loops and handles",
+      "about": "A ball, a loop or a big knot at the end of a rope, for weak fingers.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["usm", "ws"]
+    },
+    {
+      "id": "power-assist",
+      "name": "Power assist",
+      "about": "Motors that steer and pull the ropes. You use a hand, foot or chin joystick, or a straw.",
+      "quad": true,
+      "url": "https://martin16.com/about-us2/the-martin16",
+      "price": null,
+      "sources": ["usm", "m16", "rs"]
+    },
+    {
+      "id": "boat-ramp",
+      "name": "Boarding ramp",
+      "about": "A short ramp from the dock to the deck of a pontoon boat.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["nmp", "pdb"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegia",
+      "text": "Any of these boats. Most people need only a good way in and a padded seat.",
+      "sources": ["usm", "m16"]
+    },
+    {
+      "who": "Quadriplegia",
+      "text": "A boat with a high-backed seat and a joystick or breath control. Or roll on to a pontoon or a catamaran.",
+      "sources": ["m16", "ku", "imp"]
+    },
+    {
+      "who": "One arm",
+      "text": "Ropes that lock in place and let go with one hand, and an instructor to set them up.",
+      "sources": ["usm"]
+    },
+    {
+      "who": "Low vision",
+      "text": "You can steer by the feel of the wind, with a sighted crew member giving directions.",
+      "sources": ["usm"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Getting in",
+      "text": "Ask the sailor, not the helper: the US Sailing manual says nobody knows a transfer better than the person who does it every day. Common ways are a box beside the boat, a board from chair to deck, and a sling lift for people who can not help with the move. Move your wheelchair well away from the edge afterward, with the brakes on.",
+      "sources": ["usm"]
+    },
+    {
+      "heading": "Try cheap fixes first",
+      "text": "A camping mat, a smooth plank, short ropes, a cooler and tape can adapt almost any boat for a day. US Sailing suggests trying things that come off again before you change a boat for good.",
+      "sources": ["usm"]
+    },
+    {
+      "heading": "Racing",
+      "text": "Disabled and non-disabled sailors can race as equals. For para events you are classified from 1, the most limited, to 7. Many local races do not ask for it.",
+      "sources": ["ws", "usa"]
+    },
+    {
+      "heading": "Using other people’s boats",
+      "text": "Tour boats, ferries and cruise ships are often accessible. Call ahead. Accessible sailing centers know how to load wheelchairs, so ask there before you rent anywhere else.",
+      "sources": ["nmp"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "RS Venture Connect (SCS): Key Features",
+      "by": "RS Sailing",
+      "url": "https://www.youtube.com/watch?v=LPE1yctpaEA",
+      "about": "The seats and controls of a two-seat adaptive boat.",
+      "checked": true,
+      "poster": "/guide/c946d8f9ee1392e0.webp"
+    },
+    {
+      "title": "Update: RS Venture Connect SCS Electro pack explained",
+      "by": "RS Sailing",
+      "url": "https://www.youtube.com/watch?v=RQlgif5G2T8",
+      "about": "How power assist works.",
+      "checked": true,
+      "poster": "/guide/3d3ea8d881542432.webp"
+    },
+    {
+      "title": "Steering options for dinghy sailors with disabilities",
+      "by": "MagnusKester",
+      "url": "https://www.youtube.com/watch?v=r-l_D6VsE08",
+      "about": "Joysticks and other ways to steer.",
+      "checked": true,
+      "poster": "/guide/4a40fc1956e65dc7.webp"
+    },
+    {
+      "title": "Rigging a Hansa 303",
+      "by": "s4e Foundation",
+      "url": "https://www.youtube.com/watch?v=tqXYYahF3tQ",
+      "about": "Setting up the most common learning boat.",
+      "checked": true,
+      "poster": "/guide/1ea6162bc7668a16.webp"
+    },
+    {
+      "title": "RS Venture: Para World Sailing Championships, Sheboygan",
+      "by": "World Sailing TV",
+      "url": "https://www.youtube.com/watch?v=j7JHHgrmYw0",
+      "about": "What racing looks like.",
+      "checked": true,
+      "poster": "/guide/251601044c113b7d.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Adaptive Sailing",
+      "by": "US Sailing",
+      "url": "https://www.ussailing.org/education/adult/adaptive-sailing",
+      "about": "Programs, instructors and classification in the United States."
+    },
+    {
+      "title": "Adaptive Sailing Resource Manual",
+      "by": "US Sailing",
+      "url": "https://www.ussailing.org/wp-content/uploads/2018/01/Adaptive-Sailing-Resource-Manual.pdf",
+      "about": "Transfers, seating and safety, written for programs. Free."
+    },
+    {
+      "title": "Accessible Power Boats for Cruising",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/accessible-power-boats/",
+      "about": "Owners who use wheelchairs show their boats."
+    }
+  ],
+  "sources": [
+    {
+      "id": "usm",
+      "title": "Adaptive Sailing Resource Manual",
+      "by": "US Sailing",
+      "url": "https://www.ussailing.org/wp-content/uploads/2018/01/Adaptive-Sailing-Resource-Manual.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "usa",
+      "title": "Adaptive Sailing",
+      "by": "US Sailing",
+      "url": "https://www.ussailing.org/education/adult/adaptive-sailing",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ws",
+      "title": "Equipment and Accessibility",
+      "by": "World Sailing",
+      "url": "https://www.sailing.org/our-sport/para/equipment-and-adaptations/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "swn",
+      "title": "Seating and steering options for sailors with a disability",
+      "by": "Sail-World",
+      "url": "https://www.sail-world.com/news/259602/Seating-options-for-sailors-with-a-disability",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "h23",
+      "title": "2.3 Single",
+      "by": "Hansa Sailing",
+      "url": "https://hansasailing.com/?p=2792",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "h2w",
+      "title": "2.3 Wide",
+      "by": "Hansa Sailing",
+      "url": "https://hansasailing.com/?p=2799",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "h2b",
+      "title": "2.3 Breeze",
+      "by": "Hansa Sailing",
+      "url": "https://hansasailing.com/?p=2813",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "h303",
+      "title": "303 Breeze",
+      "by": "Hansa Sailing",
+      "url": "https://hansasailing.com/?p=3063",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "hcl",
+      "title": "Hansa 303",
+      "by": "International Hansa Class",
+      "url": "https://hansaclass.org/about/hansa-303",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "m16",
+      "title": "The Martin 16",
+      "by": "KAPE Boatworks",
+      "url": "https://martin16.com/about-us2/the-martin16",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "rs",
+      "title": "RS Venture Connect SCS",
+      "by": "RS Sailing",
+      "url": "https://www.rssailing.com/?p=8489",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "va",
+      "title": "New Device Allows Quadriplegic Veterans to Ski and Sail",
+      "by": "VA News",
+      "url": "https://news.va.gov/59975/new-device-allows-quadriplegic-veterans-ski-sail/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ku",
+      "title": "TetraSail Offers Thrills, Independence",
+      "by": "KUTV",
+      "url": "https://kutv.com/news/eye-on-utah/tetrasail-offer-thrills-independence-to-utahns-with-complex-disabilities-injuries-sports-uofu-health",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pe",
+      "title": "Tetra-Sport",
+      "by": "University of Utah",
+      "url": "https://pedel.cs.utah.edu/projects/180",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "imp",
+      "title": "Sailing the Impossible Dream",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/adaptive-sailing-impossible-dream/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nmp",
+      "title": "Accessible Power Boats for Cruising",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/accessible-power-boats/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nmf",
+      "title": "Accessible Power Boats for Fishing",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/accessible-power-boats-fishing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pdb",
+      "title": "Easily Accessible Pontoons Let Everyone Enjoy the Water",
+      "by": "Pontoon & Deck Boat",
+      "url": "https://pdbmagazine.com/2023/08/easily-accessible-pontoons-let-everyone",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wb",
+      "title": "Wheelyboat Models",
+      "by": "The Wheelyboat Trust",
+      "url": "https://opossum-frog-d96a.squarespace.com/wheelyboat-models",
+      "read": "2026-12-23"
+    }
+  ]
+}

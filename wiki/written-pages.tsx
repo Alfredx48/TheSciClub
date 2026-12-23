@@ -5,6 +5,7 @@ import { App, titleOf } from './app';
 import { CAMPS } from './camps';
 import { today } from './dates';
 import { FUNDERS, NEEDS } from './grants';
+import { ITEM_NAMES, typesOf } from './guides';
 import { HANDCYCLES, STYLES } from './handcycles';
 import { detailsOf } from './organization-pages';
 import {
@@ -14,7 +15,7 @@ import {
   MAKERS,
   ORGANIZATIONS,
 } from './organizations';
-import { SPORTS } from './sports';
+import { HANDCYCLING_ONLY, SPORTS } from './sports';
 
 /**
  * Every page of the wiki as HTML with its words in it, for search engines and for whoever
@@ -26,8 +27,10 @@ const TITLE = /<title>[^<]*<\/title>/;
 const ABOUT = /<meta\s+name="description"[^>]*>/;
 const ROBOTS = /<meta name="robots"[^>]*>/;
 const ROOT = '<div id="root"></div>';
-const FRONT =
-  'Find handcycling near you: places to ride, handcycles and what they cost, multi-day camps, and grants that help pay for equipment.';
+const FRONT = HANDCYCLING_ONLY
+  ? 'Find handcycling near you: places to ride, handcycles and what they cost, multi-day camps, and grants that help pay for equipment.'
+  : 'Find adaptive sports near you: places to go, equipment and what it costs, multi-day camps, and grants that help pay for it.';
+const MAKERS_ABOUT = `Companies that make ${HANDCYCLING_ONLY ? 'handcycles' : 'adaptive sports equipment'}, what they sell and for how much.`;
 
 interface Written {
   page: Page;
@@ -68,8 +71,22 @@ export const PAGES: readonly Written[] = [
       about: about || `${name}: price, tags and where to find one.`,
     }),
   ),
-  { page: 'map=makers', about: 'Companies that make handcycles, what they sell and for how much.' },
-  { page: 'makers=', about: 'Companies that make handcycles, what they sell and for how much.' },
+  { page: 'map=makers', about: MAKERS_ABOUT },
+  { page: 'makers=', about: MAKERS_ABOUT },
+  ...COUNTED_SPORTS.flatMap(({ id, name }) =>
+    typesOf(id).map(
+      (type): Written => ({
+        page: `equipment=${type.slug}`,
+        about: `${type.name}, for ${name.toLowerCase()}: what it is good for, what it costs, and who makes it.`,
+      }),
+    ),
+  ),
+  ...ITEM_NAMES.map(
+    ([slug, name]): Written => ({
+      page: `item=${slug}`,
+      about: `${name}: price, details and who makes it.`,
+    }),
+  ),
   ...EVERY_MAKER.map(
     (maker): Written => ({
       page: `maker=${maker.slug}`,

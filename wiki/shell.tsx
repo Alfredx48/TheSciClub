@@ -1,6 +1,7 @@
 import { createContext, type MouseEvent, type ReactNode, use } from 'react';
 import { hrefOf, type Page } from './address';
 import logo from './pictures/able-bodied-logo.jpg';
+import { HANDCYCLING_ONLY } from './sports';
 
 export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
 export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
@@ -52,7 +53,9 @@ export function PageLink({ page, part, current, className, children }: PageLinkP
 
 const NAV: readonly { page?: Page; part?: string; label: string }[] = [
   { part: '#map', label: 'Map' },
-  { page: 'sport=cycling', label: 'Handcycles' },
+  HANDCYCLING_ONLY
+    ? { page: 'sport=cycling', label: 'Handcycles' }
+    : { part: '#sports', label: 'Sports' },
   { page: 'camps=', label: 'Camps' },
   { page: 'grants=', label: 'Grants' },
   { part: '#join', label: 'Join' },

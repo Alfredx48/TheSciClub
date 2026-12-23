@@ -1,0 +1,545 @@
+{
+  "id": "ice",
+  "name": "Ice sports",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Sit in a sled and push with two sticks, slide stones from your own wheelchair, or let a friend push you around the rink.",
+    "typesHeading": "Different ways onto the ice",
+    "typesIntro": "A sled for speed, your own chair for curling, and a frame if you can stand.",
+    "start": [
+      "Go to a sled hockey try-it day. Clubs bring the sleds, sticks and helmets.",
+      "Ask the rink if you can roll to the ice, where you transfer, and if there is a warm changing room.",
+      "For curling, call the club first about ramps, sticks and restrooms.",
+      "Dress in warm layers, with gloves and thick socks."
+    ],
+    "safety": [
+      "Wear a helmet with a face cage in a hockey sled.",
+      "Watch the picks at the ends of the sticks. They are sharp.",
+      "Check your feet, legs and hips for cold and red marks. You may not feel them.",
+      "Strap your legs and feet inside the frame before you move.",
+      "Take a break to warm up every 45 minutes or so."
+    ]
+  },
+  "groups": [
+    {
+      "id": "sled",
+      "name": "In a sled"
+    },
+    {
+      "id": "chair",
+      "name": "In a wheelchair"
+    },
+    {
+      "id": "stand",
+      "name": "Standing"
+    }
+  ],
+  "types": [
+    {
+      "id": "hockey-sled",
+      "group": "sled",
+      "name": "Adjustable hockey sled",
+      "about": "A seat on two skate blades with a long frame for your legs. You push with two short sticks.",
+      "good": "Learning, clubs, and sharing between players",
+      "mind": "Falls and bumps are part of it",
+      "pros": [
+        "Blades move apart for balance",
+        "Seat and length change to fit you",
+        "Teams often lend one"
+      ],
+      "cons": ["Heavier than a custom sled", "Hard to stop at first", "Tips back if set up wrong"],
+      "suits": "Paraplegics, amputees, and anyone who can not skate standing up.",
+      "quad": {
+        "ok": "with help",
+        "how": "Possible with a high back and a pusher. Most contact teams need you to grip both sticks."
+      },
+      "price": {
+        "to": 1000,
+        "currency": "USD",
+        "note": "a high-quality sled can cost up to about this, says the Canadian Paralympic Committee",
+        "sources": ["par"]
+      },
+      "examples": [
+        {
+          "name": "Rev 2x",
+          "maker": "Unique Inventions",
+          "url": "https://activeproject.kellybrushfoundation.org/?p=4763",
+          "price": null
+        }
+      ],
+      "detail": "Set the blades wide apart to begin, and bring them closer as your balance improves. A higher back helps if your stomach muscles are weak. How far forward you sit matters too: too far back, and the sled flips backward.\n\nNortheast Passage in New Hampshire rents a sled with sticks for $30 a day or $75 a weekend.",
+      "sources": ["kbf", "hub", "usah", "caf", "par", "nep"],
+      "picture": {
+        "src": "/guide/9ed938936a79defe.webp",
+        "from": "Adaptive Rec Hub",
+        "page": "https://activeproject.kellybrushfoundation.org/?p=4763",
+        "alt": "A sled hockey player gets a push from a standing helper at the rink door",
+        "fills": true
+      }
+    },
+    {
+      "id": "performance-sled",
+      "group": "sled",
+      "name": "Custom hockey sled",
+      "about": "A light sled built to your measurements, with the blades close together.",
+      "good": "Players who know their position",
+      "mind": "Little can be changed later",
+      "pros": ["Fast and quick to turn", "Light", "Made to your measurements"],
+      "cons": ["Unsteady for beginners", "Made to order"],
+      "suits": "Regular players and racers.",
+      "quad": {
+        "ok": "no",
+        "how": "Made for strong arms, a firm grip and a stable trunk."
+      },
+      "price": {
+        "to": 1000,
+        "currency": "USD",
+        "note": "a high-quality sled can cost up to about this, says the Canadian Paralympic Committee",
+        "sources": ["par"]
+      },
+      "examples": [
+        {
+          "name": "Razor",
+          "maker": "Unique Inventions",
+          "url": "https://activeproject.kellybrushfoundation.org/?p=4763",
+          "price": null
+        },
+        {
+          "name": "Ballistic",
+          "maker": "Unique Inventions",
+          "url": "https://activeproject.kellybrushfoundation.org/?p=4763",
+          "price": null
+        }
+      ],
+      "detail": "Unique Inventions, a maker in Canada, sells its lightest models for skilled players who already know their seat height and tilt. Goalies have their own sled and wear gloves with metal picks sewn on the back. A player with both legs needs a different sled than an amputee.",
+      "sources": ["hub", "par"],
+      "picture": {
+        "src": "/guide/df9cd7cc204806b2.webp",
+        "from": "Canadian Paralympic Committee",
+        "page": "https://paralympic.ca/news/focus-para-equipment-trying-out-para-ice-hockey-sled",
+        "alt": "A Canadian player leans into a turn in a narrow hockey sled",
+        "fills": true
+      }
+    },
+    {
+      "id": "push-sled",
+      "group": "sled",
+      "name": "Skating sled with a push handle",
+      "about": "A sled with a handle behind, for skating with family at a public rink.",
+      "good": "Open skating, children, weak arms",
+      "mind": "Your helper must be steady on skates or ice cleats",
+      "pros": ["Skate with little arm function", "High back and padding", "Some rinks lend one"],
+      "cons": ["You depend on your helper", "Not for contact games"],
+      "suits": "Everyone, including quadriplegics.",
+      "quad": {
+        "ok": "yes",
+        "how": "Someone else pushes. Ask for the high back and the straps."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Call the rink and ask if it has an adaptive sled. Many are made for hockey clubs and can be borrowed for open skating. The one in Toledo, Ohio, also takes wheels for roller skating in summer. You can transfer on the rubber floor beside the rink and get pushed onto the ice.",
+      "sources": ["osw", "tol", "nep", "rid"],
+      "picture": {
+        "src": "/guide/6533e2886812501e.webp",
+        "from": "Metroparks Toledo",
+        "page": "https://metroparkstoledo.com/recreation-equipment-catalog/recreation-equipment-catalog/adaptive-sleds-for-ice-skating-roller-skating/",
+        "alt": "An empty black seat on an ice sled with a tall push handle",
+        "fills": true
+      }
+    },
+    {
+      "id": "wheelchair-curling",
+      "group": "chair",
+      "name": "Wheelchair curling",
+      "about": "You sit in your own chair and slide a heavy stone to a target with a long stick.",
+      "good": "Strategy more than strength",
+      "mind": "You sit still in the cold, and wheels must be clean",
+      "pros": [
+        "Use your own wheelchair",
+        "A stick is all the gear you need",
+        "Play with people who stand"
+      ],
+      "cons": ["Many clubs are old, with steps", "Cold"],
+      "suits": "Paraplegics, and quadriplegics with good control of one arm.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "You push with one arm. Tell the club if you have a weak grip, and wear a seat belt."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Delivery stick",
+          "maker": "Curling clubs lend them",
+          "url": "https://www.usacurling.org/adaptive-curling",
+          "price": null
+        }
+      ],
+      "detail": "A stone weighs about 44 pounds and slides about 120 feet. You do not lift it. The stick fits over its handle, and a small turn of the wrist makes it curve. There is no sweeping in wheelchair curling, so your aim has to be right.\n\nLock your brakes. A teammate holds your chair from behind while you push. Before you go on the ice, clean your wheels and let them cool for about five minutes, or they will mark the ice. Clubs often hold open days where you can try it for free.",
+      "sources": ["nmc", "cafc", "man", "usac", "wik"],
+      "picture": {
+        "src": "/guide/d27f8c17e4e9cf63.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/wheelchair-curling/",
+        "alt": "A man in a wheelchair pushes a curling stone with a long stick",
+        "fills": true
+      }
+    },
+    {
+      "id": "wheelchair-on-ice",
+      "group": "chair",
+      "name": "Your own wheelchair on the ice",
+      "about": "Rolling onto the rink in your chair, with someone on skates behind you.",
+      "good": "A short family visit",
+      "mind": "Ask the rink first. Chairs slide, and ramps are slippery",
+      "pros": ["No transfer", "Costs nothing extra"],
+      "cons": ["Hard to turn and stop yourself", "Not allowed at every rink"],
+      "suits": "People who can not transfer to a sled.",
+      "quad": {
+        "ok": "yes",
+        "how": "You stay in your own seat with your own supports."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Buckle your belt, keep the anti-tip wheels on, and have the helper hold the push handles all the time. Dirty tires damage ice, so wipe them. Hands and feet get cold without your noticing.",
+      "sources": ["rid", "man"],
+      "picture": {
+        "src": "/guide/79aac0c307bdf7e0.webp",
+        "from": "Riedell Skates",
+        "page": "https://ice-blog.riedellskates.com/introduction-to-adaptive-ice-skating/",
+        "alt": "A skater pushes a young person in a wheelchair on the ice",
+        "fills": true
+      }
+    },
+    {
+      "id": "standing-support",
+      "group": "stand",
+      "name": "Skating frame",
+      "about": "A walker that slides on the ice and holds you up while you skate.",
+      "good": "People who can stand for short periods",
+      "mind": "A fall on ice is hard. Wear a helmet",
+      "pros": ["Use your legs", "Goes with normal skates"],
+      "cons": ["Needs some leg strength", "Tiring"],
+      "suits": "People with an incomplete injury, a stroke or cerebral palsy who can stand.",
+      "quad": {
+        "ok": "unclear",
+        "how": "You need to hold on. A harness or forearm rests may help."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "U.S. Figure Skating has an adaptive program with two tracks, one of them for people with physical disabilities. Skaters may use a sled, a walker or custom skates in it.",
+      "sources": ["rid"]
+    }
+  ],
+  "accessories": [
+    {
+      "id": "sled-sticks",
+      "name": "Sled hockey sticks",
+      "about": "A pair of short sticks, with a blade at one end and metal picks at the other.",
+      "quad": false,
+      "url": "https://www.inlinewarehouse.com/Warrior_Composite_Sledge/descpage-WSLDSTK.html",
+      "price": 130,
+      "sources": ["iw", "icw", "caf"]
+    },
+    {
+      "id": "protective-gear",
+      "name": "Helmet and pads",
+      "about": "Helmet with cage, shoulder and elbow pads, shin guards and hockey gloves.",
+      "quad": false,
+      "url": null,
+      "price": null,
+      "sources": ["caf"]
+    },
+    {
+      "id": "high-back",
+      "name": "High back and straps",
+      "about": "Holds up a weak trunk. Waist and ankle straps keep you in the sled.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["kbf", "osw"]
+    },
+    {
+      "id": "push-handle",
+      "name": "Push handle",
+      "about": "Fits behind the sled so that someone on skates can push you.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["osw", "tol", "nep"]
+    },
+    {
+      "id": "sled-chariot",
+      "name": "Sled chariot",
+      "about": "A small cart that rolls under the sled, so players are not dragged across the floor.",
+      "quad": true,
+      "url": "https://www.creatingability.com/sled-hockey/",
+      "price": null,
+      "sources": ["ca"]
+    },
+    {
+      "id": "delivery-stick",
+      "name": "Curling delivery stick",
+      "about": "A pole with a head that fits on the stone’s handle.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["cafc", "man"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegia",
+      "text": "Sled hockey and curling. A higher injury needs a higher back.",
+      "sources": ["kbf", "nmc", "qr"]
+    },
+    {
+      "who": "Quadriplegia",
+      "text": "A sled with a push handle, or curling with one good arm.",
+      "sources": ["osw", "man"]
+    },
+    {
+      "who": "Amputation",
+      "text": "Sled hockey, in a sled made to fit you.",
+      "sources": ["par"]
+    },
+    {
+      "who": "Can stand a little",
+      "text": "A skating frame, or curling with a stick from standing.",
+      "sources": ["rid", "usac"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "How sled hockey works",
+      "text": "Six players on each side, full-size rink and nets, and body checks. Ramming another sled head-on at a right angle is a penalty. You can hardly skate backward, so defenders rely on angles and quick turns.",
+      "sources": ["caf", "usah"]
+    },
+    {
+      "heading": "Getting into the sled",
+      "text": "You transfer beside the rink, not on the ice. There is no one right way. Kelly Brush Foundation has videos of players getting in, and out with a lift. The door and the bench are the slow part, so help from two people makes a difference.",
+      "sources": ["kbf", "hub", "ca"]
+    },
+    {
+      "heading": "A little history",
+      "text": "Patients at a rehabilitation center in Stockholm invented the sport in the early 1960s, because they wanted to go on playing hockey. It has been in the Paralympics since 1994. Wheelchair curling joined in 2006.",
+      "sources": ["usah", "cafc"]
+    },
+    {
+      "heading": "Costs",
+      "text": "Sticks are about $130 to $200 each at two shops, and you need two. Teams usually lend sleds to new players, and foundations such as Challenged Athletes Foundation give grants for equipment. In curling, club dues are the main cost.",
+      "sources": ["iw", "icw", "caf", "nmc"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Hockey: Jordan (T4)",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/329198708",
+      "about": "A player with a T4 injury, in one minute.",
+      "checked": true,
+      "poster": "/guide/b6cf7193470a5d0a.webp"
+    },
+    {
+      "title": "Sled Hockey: Equipment",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/1069684286",
+      "about": "A player shows the sled and the gear.",
+      "checked": true,
+      "poster": "/guide/5ebfd099804b0d8d.webp"
+    },
+    {
+      "title": "Sled Hockey: Transferring In",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/1069683456",
+      "about": "From wheelchair to sled.",
+      "checked": true,
+      "poster": "/guide/d1d09a7f108778e0.webp"
+    },
+    {
+      "title": "Transferring Out of Sled with an electric lift",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/1069687320",
+      "about": "Getting back up from the floor.",
+      "checked": true,
+      "poster": "/guide/6f21f73af7fa15e1.webp"
+    },
+    {
+      "title": "Sled Hockey Rules",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/1069679987",
+      "about": "The rules in about a minute.",
+      "checked": true,
+      "poster": "/guide/6138060665ee23ea.webp"
+    },
+    {
+      "title": "Para Ice Hockey: Sports of the Paralympic Winter Games",
+      "by": "Paralympic Games",
+      "url": "https://www.youtube.com/watch?v=RP38GZ6GaNE",
+      "about": "The sport at its top level.",
+      "checked": true,
+      "poster": "/guide/f807a6a1af85e93e.webp"
+    },
+    {
+      "title": "Visit Unique Inventions, the epicentre of sledge hockey",
+      "by": "Paralympic Games",
+      "url": "https://www.youtube.com/watch?v=h8PrXgSDLOg",
+      "about": "Inside a sled maker.",
+      "checked": true,
+      "poster": "/guide/74ffdf44a5463445.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Sled Hockey",
+      "by": "USA Hockey",
+      "url": "https://www.usahockey.com/sledhockey",
+      "about": "Teams, camps and tournaments."
+    },
+    {
+      "title": "Adaptive Curling",
+      "by": "USA Curling",
+      "url": "https://www.usacurling.org/adaptive-curling",
+      "about": "Clubs and championships."
+    },
+    {
+      "title": "Wheelchair Curling Instruction Manual",
+      "by": "Curling Canada",
+      "url": "https://www.curling.ca/wp-content/uploads/2010/03/Instruction-Manual.pdf",
+      "about": "A full guide for players and coaches. Free."
+    },
+    {
+      "title": "Unique Inventions",
+      "by": "Unique Inventions",
+      "url": "https://www.uniqueinventionsinc.com/",
+      "about": "Sled maker in Canada. Orders by phone or email."
+    }
+  ],
+  "sources": [
+    {
+      "id": "kbf",
+      "title": "Hockey",
+      "by": "Kelly Brush Foundation",
+      "url": "https://kbf.org/activeproject/hockey/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "hub",
+      "title": "Sled Hockey",
+      "by": "Kelly Brush Foundation, Adaptive Rec Hub",
+      "url": "https://activeproject.kellybrushfoundation.org/?p=4763",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "usah",
+      "title": "Sled Hockey",
+      "by": "USA Hockey",
+      "url": "https://www.usahockey.com/sledhockey",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "caf",
+      "title": "Sled Hockey 101",
+      "by": "Challenged Athletes Foundation",
+      "url": "https://www.challengedathletes.org/adaptive-sports/sled-hockey/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "par",
+      "title": "Trying Out a Para Ice Hockey Sled",
+      "by": "Canadian Paralympic Committee",
+      "url": "https://paralympic.ca/news/focus-para-equipment-trying-out-para-ice-hockey-sled",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "qr",
+      "title": "An Overview of Sled Hockey for Wheelchair Users",
+      "by": "Quantum Rehab",
+      "url": "https://www.quantumrehab.com/resources/consumer-article-sled-hockey-for-wheelchair-users.asp",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nep",
+      "title": "Ice sled rental",
+      "by": "Northeast Passage",
+      "url": "https://www.nepassage.org/resource/unique-inventions-ice-sled-sticks",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "iw",
+      "title": "Warrior Composite Sled Hockey Stick",
+      "by": "Inline Warehouse",
+      "url": "https://www.inlinewarehouse.com/Warrior_Composite_Sledge/descpage-WSLDSTK.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "icw",
+      "title": "CCM Composite Sled Hockey Stick",
+      "by": "Ice Warehouse",
+      "url": "https://www.icewarehouse.com/CCM_Composite_Sled/descpage-CSLDSTK.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ca",
+      "title": "Sled Hockey Chariot",
+      "by": "Creating Ability",
+      "url": "https://www.creatingability.com/sled-hockey/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "osw",
+      "title": "Adaptive Ice Sport Sled Information",
+      "by": "SUNY Oswego",
+      "url": "https://www.oswego.edu/campus-life/sites/www.oswego.edu.campus-life/files/adaptiveicesportsledinformation.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tol",
+      "title": "Adaptive Sleds for Ice and Roller Skating",
+      "by": "Metroparks Toledo",
+      "url": "https://metroparkstoledo.com/recreation-equipment-catalog/recreation-equipment-catalog/adaptive-sleds-for-ice-skating-roller-skating/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "rid",
+      "title": "Introduction to Adaptive Ice Skating",
+      "by": "Riedell Skates",
+      "url": "https://ice-blog.riedellskates.com/introduction-to-adaptive-ice-skating/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nmc",
+      "title": "Wheelchair Curling",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/wheelchair-curling/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "cafc",
+      "title": "Wheelchair Curling 101",
+      "by": "Challenged Athletes Foundation",
+      "url": "https://www.challengedathletes.org/adaptive-sports/wheelchair-curling/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "man",
+      "title": "Wheelchair Curling Instruction Manual",
+      "by": "Curling Canada",
+      "url": "https://www.curling.ca/wp-content/uploads/2010/03/Instruction-Manual.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "usac",
+      "title": "Adaptive Curling",
+      "by": "USA Curling",
+      "url": "https://www.usacurling.org/adaptive-curling",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wik",
+      "title": "Wheelchair curling",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Wheelchair_curling",
+      "read": "2026-12-23"
+    }
+  ]
+}

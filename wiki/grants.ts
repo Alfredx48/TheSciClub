@@ -130,6 +130,15 @@ export function listed(day: string, need: NeedId | null): Listed[] {
   ).toSorted((a, b) => a.order.localeCompare(b.order));
 }
 
+/** For most people and most equipment, not for one place, age or kind of injury. */
+const FOR_MANY = ['kelly-brush', 'challenged-athletes', 'gohawkeye'];
+
+/** One grant for sports equipment from each of those. */
+export const forEquipment = (day: string): Listed[] => {
+  const all = listed(day, 'sport');
+  return FOR_MANY.flatMap((id) => all.find(({ funder }) => funder.id === id) ?? []);
+};
+
 const STATES: readonly State[] = ['open', 'next'];
 const NOT_FOR_SPORT: readonly NeedId[] = ['school', 'travel'];
 

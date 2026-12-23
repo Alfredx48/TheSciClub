@@ -1,0 +1,583 @@
+{
+  "id": "swimming",
+  "name": "Swimming and diving",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Water carries your weight, so you can move in ways you can not on land. Most of the gear is for getting in and staying up.",
+    "typesHeading": "What you need, step by step",
+    "typesIntro": "First a way in, then something to keep you up, then the swim itself.",
+    "start": [
+      "Call the pool. Ask about the lift or ramp, the water temperature and an accessible changing room.",
+      "Ask for adaptive aquatics or disability swimming when you look for lessons.",
+      "Bring a friend the first times, one who gets in the water with you.",
+      "Learn to float on your back and to roll over before anything else."
+    ],
+    "safety": [
+      "Never swim alone.",
+      "Warm water is better for most people with a spinal cord injury. Get out if you shiver or feel unwell."
+    ]
+  },
+  "groups": [
+    {
+      "id": "in",
+      "name": "Getting in and out"
+    },
+    {
+      "id": "swim",
+      "name": "Floating and swimming"
+    },
+    {
+      "id": "under",
+      "name": "Looking under water"
+    }
+  ],
+  "types": [
+    {
+      "id": "pool-lift",
+      "group": "in",
+      "name": "Pool lift",
+      "about": "A seat or sling on an arm that lowers you into the water and brings you back.",
+      "good": "Any pool without a ramp",
+      "mind": "Bring a cushion or towel. The seat is hard and can scrape",
+      "pros": [
+        "The easiest way out again",
+        "Many public pools have one",
+        "Paraplegics can often run it alone"
+      ],
+      "cons": ["Slow", "Batteries go flat, so call ahead", "Costly at home"],
+      "suits": "Paraplegics, and quadriplegics with someone in the water.",
+      "quad": {
+        "ok": "with help",
+        "how": "A sling holds you better than a flat seat. Have one person on deck and one in the pool."
+      },
+      "price": {
+        "from": 4001,
+        "to": 4001,
+        "currency": "USD",
+        "note": "one electric model, new, before installation",
+        "sources": ["lift"]
+      },
+      "examples": [
+        {
+          "name": "Power EZ 2",
+          "maker": "Aqua Creek",
+          "url": "https://sportaid.com/power-ez-2-pool-lift-aqua-creek.html",
+          "price": 4001
+        }
+      ],
+      "detail": "Slide your hips to the middle, buckle the belt, and check that your feet clear the edge on the way down. Once in, move your legs away from the lift before you push off. In the United States most public pools need an accessible way in, but the lift may be stored away, so ask before you go.",
+      "sources": ["us", "lift", "sc"],
+      "picture": {
+        "src": "/guide/c5bb4c7275808441.webp",
+        "from": "Sportaid",
+        "page": "https://sportaid.com/power-ez-2-pool-lift-aqua-creek.html",
+        "alt": "A white pool lift with a blue mesh sling hanging from chains"
+      }
+    },
+    {
+      "id": "pool-wheelchair",
+      "group": "in",
+      "name": "Pool wheelchair",
+      "about": "A plastic wheelchair that does not rust, for rolling down a ramp or a sloped beach entry.",
+      "good": "Pools with a ramp",
+      "mind": "Someone has to push it and hold it",
+      "pros": ["One easy transfer on dry land", "Works as a shower chair too"],
+      "cons": ["You can not push it yourself on most models", "Hard seat"],
+      "suits": "Anyone at a pool with a ramp, including high injuries.",
+      "quad": {
+        "ok": "with help",
+        "how": "A helper rolls you in. Ask for a high back or a headrest."
+      },
+      "price": {
+        "from": 1318,
+        "to": 1537,
+        "currency": "USD",
+        "note": "new",
+        "sources": ["pc"]
+      },
+      "examples": [
+        {
+          "name": "Pool Access Chair",
+          "maker": "Aqua Creek",
+          "url": "https://www.vitalitymedical.com/pool-access-chairs.html",
+          "price": 1318
+        }
+      ],
+      "detail": "Many pools with a ramp keep one of these. Your own chair should stay dry. When the water is deep enough, open the belt, lift your legs out in front so they do not catch, and float off. Take someone with you, because most lifeguards are not trained in transfers.",
+      "sources": ["us", "pc"]
+    },
+    {
+      "id": "water-steps",
+      "group": "in",
+      "name": "Steps you scoot down",
+      "about": "Low steps with handles, at the edge of a dock or a pool. You go down one at a time on your seat.",
+      "good": "Lakes and docks, on your own",
+      "mind": "Hard work going up",
+      "pros": ["No motor, no waiting", "You can get out again without help"],
+      "cons": ["Hard work going up"],
+      "suits": "Paraplegics with strong arms.",
+      "quad": {
+        "ok": "no",
+        "how": "You lift your full weight on every step. A lift or a ramp suits you better."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "SwimStep",
+          "maker": "Creating Ability",
+          "url": "https://www.creatingability.com/sidestep/",
+          "price": null
+        }
+      ],
+      "detail": "Without any gear, you can also get down to the ground, sit on a towel at the edge, put your legs in and lower yourself. Getting out that way is much harder. Hold something solid, such as a ladder, and have someone lift your legs clear of the edge.",
+      "sources": ["ca", "us"],
+      "picture": {
+        "src": "/guide/14a4f83bd8c7f8f2.webp",
+        "from": "Creating Ability",
+        "page": "https://www.creatingability.com/sidestep/",
+        "alt": "Gray plastic steps going from a dock into a lake",
+        "fills": true
+      }
+    },
+    {
+      "id": "floating-chair",
+      "group": "in",
+      "name": "Floating beach wheelchair",
+      "about": "A beach chair with balloon tires and floating armrests. It rolls over sand and into the water.",
+      "good": "Beaches and lakes",
+      "mind": "It is not a life jacket. Someone must stay with you",
+      "pros": [
+        "No transfer at the water",
+        "Many beaches lend one for free",
+        "You can float out of it to swim"
+      ],
+      "cons": ["Needs a pusher", "Waves can turn it", "Bulky"],
+      "suits": "All injury levels, and a calm first time in the sea.",
+      "quad": {
+        "ok": "with help",
+        "how": "You are held by a harness and the armrests keep it upright in flat water."
+      },
+      "price": {
+        "from": 2595,
+        "to": 3492,
+        "currency": "USD",
+        "note": "new. The higher price includes the floats, sold apart on that model",
+        "sources": ["mc", "ez"]
+      },
+      "examples": [
+        {
+          "name": "Mobi-Chair",
+          "maker": "Deschamps Mats Systems",
+          "url": "https://www.medicaldepartmentstore.com/products/mobi-chair-floating-beach-wheelchair",
+          "price": 2595
+        },
+        {
+          "name": "EZ Roller, floats extra",
+          "maker": "Deming Designs",
+          "url": "https://www.rehabmart.com/product/swim-beach-water-wheelchair-ada-48849.html",
+          "price": 2945
+        }
+      ],
+      "detail": "Look for a lender before you buy. A snorkel program in Australia uses a Mobi-Chair: the rider goes out in the harness, then swings an armrest back, opens the harness and floats free.\n\nCheck the weight limit. One seller gives both 250 and 300 pounds for the same chair, so ask the maker.",
+      "sources": ["mc", "ez", "sa"]
+    },
+    {
+      "id": "float-aids",
+      "group": "swim",
+      "name": "Floats and life jackets",
+      "about": "Belts, vests, collars, noodles and suits that keep parts of you up.",
+      "good": "The first times back in the water",
+      "mind": "They help, but do not replace a person next to you",
+      "pros": ["Cheap to try", "You can use less as you improve", "Frees your arms"],
+      "cons": ["The wrong float can tip you face down", "Collars can feel tight"],
+      "suits": "Everyone at the start, and longer for higher injuries.",
+      "quad": {
+        "ok": "yes",
+        "how": "A collar or a head float holds your face up, and a noodle or belt holds your hips. Always with a helper."
+      },
+      "price": {
+        "from": 179,
+        "to": 229,
+        "currency": "USD",
+        "note": "a head float, by size. Vests, noodles and belts cost much less",
+        "sources": ["hf"]
+      },
+      "examples": [
+        {
+          "name": "Aquatic Head Float",
+          "maker": "Danmar",
+          "url": "https://www.rehabmart.com/product/aquatic-head-float-10194.html",
+          "price": 229
+        }
+      ],
+      "detail": "Test each float in shallow water with someone holding you, and see which way it turns you. Your legs may float or sink in a new way after an injury. Ankle floats help with sinking legs. The largest size of the head float we found is made for up to 175 pounds.",
+      "sources": ["sc", "uw", "hf", "nms", "mgb"],
+      "picture": {
+        "src": "/guide/b551f6fa47c0d5f7.webp",
+        "from": "Mass General Brigham",
+        "page": "https://www.massgeneralbrigham.org/en/about/newsroom/articles/benefits-adaptive-swimming",
+        "alt": "An instructor holds a swimmer who floats on a foam noodle",
+        "fills": true
+      }
+    },
+    {
+      "id": "free-swimming",
+      "group": "swim",
+      "name": "Swimming without floats",
+      "about": "Your own strokes, changed to fit what moves.",
+      "good": "Fitness, freedom, and racing",
+      "mind": "Learn to roll face up first",
+      "pros": ["Almost no gear", "Easy on the joints", "Races for every level"],
+      "cons": ["Takes lessons and time", "Getting in and changing takes longer than the swim"],
+      "suits": "Paraplegics, and many quadriplegics after practice.",
+      "quad": {
+        "ok": "with help",
+        "how": "Backstroke is a common start. Some people with C5 and C6 injuries swim laps, after months of lessons."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "The first lessons are about floating and rolling over from face down to face up. To roll, push down with one arm and throw the other across. One writer with a C6 injury needed about six months of lessons, three a week, to swim one length alone. Another with a C5 injury went to the national championships about three years after hers.\n\nA full face mask with a snorkel can help if you can not lift your head to breathe. Ask your instructor first.",
+      "sources": ["nms", "lq", "mgb", "uw"],
+      "picture": {
+        "src": "/guide/b340579a2d0fc5b2.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/taking-back-the-water/",
+        "alt": "A woman with quadriplegia treads water with her arms spread wide",
+        "fills": true
+      }
+    },
+    {
+      "id": "snorkeling",
+      "group": "under",
+      "name": "Snorkeling",
+      "about": "Floating face down with a mask and a breathing tube to look at fish.",
+      "good": "Seeing the reef without a course",
+      "mind": "You must be able to lift or roll your face out of the water",
+      "pros": ["Cheap gear", "You float the whole time", "Good for families"],
+      "cons": ["Currents"],
+      "suits": "Paraplegics and quadriplegics with a buddy.",
+      "quad": {
+        "ok": "with help",
+        "how": "Go with a buddy who holds you, wear a float vest, and practice in a pool."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Wear a full wetsuit, gloves and boots. A program in South Australia adds extra zippers to its wetsuits to make them easier to put on, and takes people out in a floating chair.",
+      "sources": ["sa", "spi", "nms"]
+    },
+    {
+      "id": "scuba",
+      "group": "under",
+      "name": "Scuba diving",
+      "about": "Breathing from a tank under water, where you weigh nothing.",
+      "good": "Weightless movement, and travel",
+      "mind": "You need a doctor’s approval and trained buddies",
+      "pros": [
+        "Free movement in every direction",
+        "Trial dives can be free",
+        "Trips for adaptive divers"
+      ],
+      "cons": ["Courses and gear cost money", "Heavy gear on land", "Medical limits"],
+      "suits": "Many people with a spinal cord injury, some with one or two trained buddies.",
+      "quad": {
+        "ok": "with help",
+        "how": "You dive with trained buddies who handle your gear and your depth."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "You start in a pool. Certification has three parts: reading, pool skills, and dives in open water. Diveheart, a nonprofit, says its trial dives are normally free.\n\nInstead of leg fins, divers use webbed gloves or arm fins. A small float on the tank stops it from rolling you to one side. A harness under the vest, with rings on the chest, lets the crew lift you back into the boat.",
+      "sources": ["nmd", "dan", "dan2", "sd"],
+      "picture": {
+        "src": "/guide/6232a349111b436e.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-scuba",
+        "alt": "Two scuba divers under water, one steadying the other",
+        "fills": true
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "water-shoes",
+      "name": "Water shoes",
+      "about": "Protect your feet and help them float a little.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["us", "uw"]
+    },
+    {
+      "id": "thin-wetsuit",
+      "name": "Thin wetsuit",
+      "about": "Keeps you warmer and helps you float.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["uw", "sa"]
+    },
+    {
+      "id": "webbed-gloves",
+      "name": "Webbed gloves and arm fins",
+      "about": "More push from your arms when your legs do not kick.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["sd", "dan", "nmd"]
+    },
+    {
+      "id": "ankle-floats",
+      "name": "Ankle floats",
+      "about": "Small rings that keep your feet from sinking.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["uw"]
+    },
+    {
+      "id": "float-hammock",
+      "name": "Floating hammock",
+      "about": "A mesh seat with floating sides, for lying in the pool.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["nms"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegia",
+      "text": "Lift, steps or a floor transfer to get in. Water shoes, and a float at first.",
+      "sources": ["us", "uw"]
+    },
+    {
+      "who": "Quadriplegia",
+      "text": "A ramp or a sling, a helper in the water, and a collar or vest at first.",
+      "sources": ["nms", "sc"]
+    },
+    {
+      "who": "Amputation",
+      "text": "Swim without a prosthesis, or dive with a fin that straps to the limb.",
+      "sources": ["dan"]
+    },
+    {
+      "who": "Low vision",
+      "text": "Lane ropes and marks on the wall tell you where you are.",
+      "sources": ["mgb"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Temperature",
+      "text": "A nurse who coaches disabled swimmers says the warmer the pool, the better, unless you train hard. Racing pools are kept cool. You can still sweat above your injury, so drink water.",
+      "sources": ["uw", "lq"]
+    },
+    {
+      "heading": "Racing",
+      "text": "Para swimming has classes from S1 to S14, so you race people who move about as much as you. Classes 1 to 10 are for physical disabilities.",
+      "sources": ["lq"]
+    },
+    {
+      "heading": "Where to dive",
+      "text": "Look for a resort with ramps to the boats, a low platform at the back and staff who are used to lifting divers. Groups such as Diveheart, the Handicapped Scuba Association and the Adaptive Diving Association can point you to instructors.",
+      "sources": ["dan2", "sd", "nmd"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Start Swimming: Learn to Float",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.youtube.com/watch?v=8Nlz9Hz80pA",
+      "about": "First steps, by a man with paraplegia.",
+      "checked": true,
+      "poster": "/guide/11846b1cf9dd7ca5.webp"
+    },
+    {
+      "title": "Start Swimming: Using a Chair Lift",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.youtube.com/watch?v=gvhx4pgViwA",
+      "about": "How a pool lift works.",
+      "checked": true,
+      "poster": "/guide/88441cc3f0f8703c.webp"
+    },
+    {
+      "title": "Start Swimming: Using a Pool Chair",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.youtube.com/watch?v=6UdpwJNWBrI",
+      "about": "Going down a ramp in a pool wheelchair.",
+      "checked": true,
+      "poster": "/guide/7d5ddfcde56396e4.webp"
+    },
+    {
+      "title": "Start Swimming: Getting in the Pool by Yourself",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.youtube.com/watch?v=fUEkZoKY7Vc",
+      "about": "From the floor into the water without gear.",
+      "checked": true,
+      "poster": "/guide/7cb2ac17fa12022d.webp"
+    },
+    {
+      "title": "Start Swimming: What to Wear",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.youtube.com/watch?v=NwuXuBStMwE",
+      "about": "Shoes and clothes.",
+      "checked": true,
+      "poster": "/guide/5fb75747b29dd7bf.webp"
+    },
+    {
+      "title": "Paralyzed Swimming with Ali",
+      "by": "Quirky Quad with Ali Ingersoll",
+      "url": "https://www.youtube.com/watch?v=FVkEUfsNCBY",
+      "about": "How a woman with a C6 injury swims.",
+      "checked": true,
+      "poster": "/guide/b22999e67f44b179.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Diveheart",
+      "by": "Diveheart",
+      "url": "https://www.diveheart.org",
+      "about": "Trial dives, courses and trips."
+    },
+    {
+      "title": "Find a program",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org",
+      "about": "Adaptive swimming and other sports near you."
+    },
+    {
+      "title": "Taking Back the Water",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/taking-back-the-water/",
+      "about": "Two swimmers with quadriplegia on how they learned."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nms",
+      "title": "Taking Back the Water",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/taking-back-the-water/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "us",
+      "title": "Start Swimming",
+      "by": "United Spinal Association",
+      "url": "https://unitedspinal.org/?p=87613",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "uw",
+      "title": "Swimming and Yoga after SCI",
+      "by": "University of Washington",
+      "url": "https://sci.washington.edu/info/forums/reports/swim_yoga.asp",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mgb",
+      "title": "The Benefits of Adaptive Swimming",
+      "by": "Mass General Brigham",
+      "url": "https://www.massgeneralbrigham.org/en/about/newsroom/articles/benefits-adaptive-swimming",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sc",
+      "title": "Adaptive Devices to Help You Swim Again",
+      "by": "SpinalCord.com",
+      "url": "https://www.spinalcord.com/blog/adaptive-devices-to-help-you-swim-again",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "lq",
+      "title": "My Experience As a Quadriplegic Competitive Swimmer",
+      "by": "Live Quickie",
+      "url": "https://www.sunrisemedical.com/LiveQuickie/Blog/January-2024/My-Experience-As-Quadriplegic-Competitive-Swimmer",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ca",
+      "title": "SideStep and SwimStep",
+      "by": "Creating Ability",
+      "url": "https://www.creatingability.com/sidestep/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "lift",
+      "title": "Power EZ 2 Pool Lift",
+      "by": "Sportaid",
+      "url": "https://sportaid.com/power-ez-2-pool-lift-aqua-creek.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pc",
+      "title": "Pool Access Chairs",
+      "by": "Vitality Medical",
+      "url": "https://www.vitalitymedical.com/pool-access-chairs.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mc",
+      "title": "Mobi-Chair Floating Beach Wheelchair",
+      "by": "Medical Department Store",
+      "url": "https://www.medicaldepartmentstore.com/products/mobi-chair-floating-beach-wheelchair",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ez",
+      "title": "EZ Roller Floating Beach Wheelchair",
+      "by": "Rehabmart",
+      "url": "https://www.rehabmart.com/product/swim-beach-water-wheelchair-ada-48849.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "hf",
+      "title": "Aquatic Head Float",
+      "by": "Rehabmart",
+      "url": "https://www.rehabmart.com/product/aquatic-head-float-10194.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sa",
+      "title": "Wheelchair Snorkelling",
+      "by": "Government of South Australia",
+      "url": "https://www.environment.sa.gov.au/goodliving/posts/2019/05/wheelchair-snorkelling",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "spi",
+      "title": "Wheelchair Accessible Snorkeling",
+      "by": "SPINALpedia",
+      "url": "https://dev.spinalpedia.com/?p=2346",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nmd",
+      "title": "Adaptive Scuba",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/adaptive-scuba",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "dan",
+      "title": "Innovations in Adaptive Diving",
+      "by": "Divers Alert Network",
+      "url": "https://dan.org/alert-diver/article/innovations-in-adaptive-diving/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "dan2",
+      "title": "Empowering Adaptive Divers",
+      "by": "Divers Alert Network",
+      "url": "https://dan.org/?p=40603",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sd",
+      "title": "Helpful Resources for Disabled Divers",
+      "by": "Scuba Diving",
+      "url": "https://www.scubadiving.com/helpful-resources-for-disabled-divers",
+      "read": "2026-12-23"
+    }
+  ]
+}

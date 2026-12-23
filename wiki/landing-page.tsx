@@ -1,5 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Find } from './find';
+import { inUse } from './guides';
+import { onOldWiki } from './old-wiki';
 import {
   COUNTED_SPORTS,
   type Kind,
@@ -10,7 +12,7 @@ import {
 import trail from './pictures/trail.webp';
 import { Camps, Grants, Join } from './sections';
 import { HEADING, PageLink, WIDTH } from './shell';
-import { isOpen, SPORTS } from './sports';
+import { HANDCYCLING_ONLY, isOpen, SPORTS } from './sports';
 
 /** Whose wiki this is, and what it is for. Short, so that the map is on the first screen. */
 function About() {
@@ -28,8 +30,8 @@ function About() {
         </h1>
         <p className="mt-2 max-w-[44rem] sm:text-[1.0625rem]">
           Our goal is the most comprehensive online guide to adaptive sports organizations around
-          the world, with guides that help people with disabilities connect and get out there. We
-          start with handcycling.
+          the world, with guides that help people with disabilities connect and get out there.
+          {HANDCYCLING_ONLY && ' We start with handcycling.'}
         </p>
         <a
           href="https://ablebodied.org/#about"
@@ -49,47 +51,67 @@ function About() {
   );
 }
 
-/** The sports with a guide, large, then those whose guide is still to come. */
+/** The sports with a guide, each with somebody at it, then those whose guide is still to come. */
 function Sports() {
+  const waiting = SPORTS.filter(({ id }) => !isOpen(id));
   return (
     <section id="sports" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Explore different sports</h2>
-      <ul className="mt-5 grid gap-3">
-        {COUNTED_SPORTS.map(({ id, name, icon: Icon, count }) => (
-          <li key={id}>
-            <PageLink
-              page={`sport=${id}`}
-              className="flex items-center gap-4 rounded-2xl border-2 border-navy bg-paper p-4 hover:bg-tint sm:gap-5 sm:p-6"
-            >
-              <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-navy text-white sm:h-16 sm:w-16">
-                <Icon aria-hidden="true" className="h-8 w-8 sm:h-9 sm:w-9" />
-              </span>
-              <span className="grow">
-                <span className="block font-bold font-display text-[1.375rem] text-emphasis leading-tight sm:text-[1.625rem]">
-                  {name}
+      <ul
+        className={`mt-5 grid gap-3 ${HANDCYCLING_ONLY ? '' : 'min-[26rem]:grid-cols-2 lg:grid-cols-3'}`}
+      >
+        {COUNTED_SPORTS.map(({ id, name, icon: Icon, count }) => {
+          const photo = inUse(id);
+          return (
+            <li key={id}>
+              <PageLink
+                page={`sport=${id}`}
+                className={`flex h-full overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis ${HANDCYCLING_ONLY ? 'flex-col sm:flex-row' : 'flex-col'}`}
+              >
+                {photo && (
+                  <img
+                    src={onOldWiki(photo.src)}
+                    alt=""
+                    loading="lazy"
+                    className={`h-40 w-full bg-tint object-cover ${HANDCYCLING_ONLY ? 'sm:h-44 sm:w-80' : 'sm:h-48'}`}
+                  />
+                )}
+                <span className="flex grow items-center gap-3.5 p-4 sm:p-5">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-white">
+                    <Icon aria-hidden="true" className="h-7 w-7" />
+                  </span>
+                  <span className="grow">
+                    <span className="block font-bold font-display text-[1.25rem] text-emphasis leading-tight">
+                      {name}
+                    </span>
+                    <span className="mt-0.5 block">
+                      {HANDCYCLING_ONLY && 'Types of handcycles, pros and cons, prices, camps and '}
+                      {count} places
+                    </span>
+                  </span>
+                  <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-emphasis" />
                 </span>
-                <span className="mt-1 block sm:text-[1.0625rem]">
-                  {id === 'cycling' && 'Types of handcycles, pros and cons, prices, camps and '}
-                  {count} places
-                </span>
-              </span>
-              <ArrowRight aria-hidden="true" className="h-6 w-6 shrink-0 text-emphasis" />
-            </PageLink>
-          </li>
-        ))}
+              </PageLink>
+            </li>
+          );
+        })}
       </ul>
-      <h3 className="mt-6 font-bold text-[1.125rem]">Guides coming soon</h3>
-      <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-        {SPORTS.filter(({ id }) => !isOpen(id)).map(({ id, name, icon: Icon }) => (
-          <li
-            key={id}
-            className="flex min-h-14 items-center gap-2.5 rounded-xl bg-tint px-3 py-2 text-ink2 leading-snug sm:px-4"
-          >
-            <Icon aria-hidden="true" className="h-6 w-6 shrink-0" />
-            {name}
-          </li>
-        ))}
-      </ul>
+      {waiting.length > 0 && (
+        <>
+          <h3 className="mt-6 font-bold text-[1.125rem]">Guides coming soon</h3>
+          <ul className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+            {waiting.map(({ id, name, icon: Icon }) => (
+              <li
+                key={id}
+                className="flex min-h-14 items-center gap-2.5 rounded-xl bg-tint px-3 py-2 text-ink2 leading-snug sm:px-4"
+              >
+                <Icon aria-hidden="true" className="h-6 w-6 shrink-0" />
+                {name}
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </section>
   );
 }
@@ -100,11 +122,11 @@ export function LandingPage({ day, kind }: { day: string; kind: Kind }) {
     <main className={`${WIDTH} pt-4 pb-14 sm:pt-5`}>
       <About />
       <h2 className="mt-7 font-bold font-display text-[1.625rem] text-emphasis leading-[1.1] sm:mt-9 sm:text-[2rem]">
-        Find handcycling near you
+        Find {HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports'} near you
       </h2>
       <p className="mt-1.5 hidden max-w-[42rem] sm:block">
-        {PLACE_COUNT} places to ride, from {ORGANIZATIONS.length} organizations, and {MAKER_COUNT}{' '}
-        handcycle makers.
+        {PLACE_COUNT} places to {HANDCYCLING_ONLY ? 'ride' : 'go'}, from {ORGANIZATIONS.length}{' '}
+        organizations, and {MAKER_COUNT} {HANDCYCLING_ONLY ? 'handcycle' : 'equipment'} makers.
       </p>
       <div className="mt-4">
         <Find kind={null} first={kind} />

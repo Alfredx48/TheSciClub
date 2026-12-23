@@ -2,7 +2,15 @@ import { ArrowRight, Factory } from 'lucide-react';
 import { Suspense, useMemo, useState } from 'react';
 import makerPhotos from './data/maker-photos.json';
 import products from './data/maker-products.json';
-import { HandcycleCards, Lineup, Picture, ProsAndCons, StyleCards, Tags } from './handcycle-cards';
+import {
+  HandcycleCards,
+  Lineup,
+  Picture,
+  ProsAndCons,
+  StyleCards,
+  StylePicture,
+  Tags,
+} from './handcycle-cards';
 import {
   HANDCYCLES,
   type Handcycle,
@@ -57,7 +65,7 @@ interface WhereProps {
 }
 
 /** Who has one and who makes it, on a map and listed, with a way to be added. */
-function Where({ title, riding, makers, own, add = SUGGEST }: WhereProps) {
+export function Where({ title, riding, makers, own, add = SUGGEST }: WhereProps) {
   const [failed, setFailed] = useState(false);
   const placed = useMemo(
     () => [...riding, ...makers.flatMap(({ places }) => places)].filter(isPlaced),
@@ -178,10 +186,11 @@ export function StylePage({ style }: { style: Style }) {
             <ProsAndCons style={style} />
           </div>
         </div>
-        <img
-          src={picture}
-          alt={shows}
-          className="h-60 w-full border-line border-t bg-white object-contain p-4 lg:h-full lg:border-t-0 lg:border-l"
+        <StylePicture
+          id={id}
+          picture={picture}
+          shows={shows}
+          className="h-60 w-full border-line border-t lg:h-full lg:border-t-0 lg:border-l"
         />
       </div>
       <section id="models" className="mt-14 sm:mt-16">

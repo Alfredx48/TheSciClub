@@ -46,6 +46,8 @@ export interface Details {
   /** Good to read before going. */
   links?: readonly { name: string; link: string }[];
   cost?: string;
+  /** Equipment they say they have, in a few words. */
+  gear?: string;
   season?: string;
   /** When the handcycling is, for one that does other things too. */
   cyclingSeason?: string;

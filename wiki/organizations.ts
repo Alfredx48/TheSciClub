@@ -53,7 +53,12 @@ type Row = Omit<Organization, 'places'> & { places: Omit<Place, 'organization'>[
 export const EVERY_ORGANIZATION: readonly Organization[] = (data as Row[])
   .map((row) => {
     const organization: Organization = { ...row, places: [] };
-    organization.places = row.places.map((place) => ({ ...place, organization }));
+    // What is not sure is neither listed nor counted.
+    organization.places = row.places.map((place) => ({
+      ...place,
+      sports: place.sports.filter((sport) => !row.unsure?.includes(sport)),
+      organization,
+    }));
     return organization;
   })
   .toSorted((a, b) => a.name.localeCompare(b.name, 'en', { ignorePunctuation: true }));
@@ -86,14 +91,27 @@ export const organizationOf = (slug: string): Organization | undefined =>
   EVERY_ORGANIZATION.find((organization) => organization.slug === slug);
 
 /** What a maker makes, by the sport it is for. Trikes and tandems wait: the guide is about handcycles. */
-const MADE_FOR: Readonly<Record<string, SportId>> = { Handcycles: 'cycling' };
+const MADE_FOR: Readonly<Record<string, SportId>> = {
+  Handcycles: 'cycling',
+  'Sit-skis': 'snow',
+  'Cross-country sit-skis': 'snow',
+  'Paddling equipment': 'paddling',
+  'Surfing and water equipment': 'surf',
+  'Beach wheelchairs': 'beach',
+  'Off-road wheelchairs': 'trails',
+  'Track chairs': 'trails',
+  'Hiking chairs': 'trails',
+  'Sport wheelchairs': 'court',
+  'Racing wheelchairs': 'running',
+  'Ice sleds': 'ice',
+  'Climbing equipment': 'climbing',
+  'Fishing and hunting equipment': 'fishing',
+};
 const madeFor = ({ makes = [] }: Organization): SportId[] =>
   makes.flatMap((what) => MADE_FOR[what] ?? []);
 
 const isShown = ({ maker, sports, organization }: Place) =>
-  (maker ? madeFor(organization) : sports).some(
-    (sport) => isOpen(sport) && !organization.unsure?.includes(sport),
-  );
+  (maker ? madeFor(organization) : sports).some(isOpen);
 /** Its places on the map: those with a sport that is shown. */
 export const shownPlaces = ({ places }: Organization): Place[] => places.filter(isShown);
 const listed = (one: Organization) => shownPlaces(one).length > 0;

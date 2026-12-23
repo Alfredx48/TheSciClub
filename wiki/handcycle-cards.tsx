@@ -1,5 +1,6 @@
 import { Check, Minus, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { inUse } from './guides';
 import {
   type Handcycle,
   ofStyle,
@@ -51,6 +52,24 @@ export function StyleCards({ except }: { except?: StyleId }) {
 
 const assisted = ({ eAssist }: Handcycle) => eAssist === 'yes' || eAssist === 'option';
 
+/** A type's picture: somebody riding one, or else a model of it. */
+export function StylePicture({
+  id,
+  picture,
+  shows,
+  className,
+}: Pick<Style, 'id' | 'picture' | 'shows'> & { className: string }) {
+  const riding = inUse('cycling', id);
+  return (
+    <img
+      src={riding ? onOldWiki(riding.src) : picture}
+      alt={riding ? (riding.alt ?? '') : shows}
+      loading="lazy"
+      className={`${className} ${riding ? 'bg-tint object-cover' : 'bg-white object-contain p-3'}`}
+    />
+  );
+}
+
 /** The types side by side: what each is good for, what to keep in mind, and what it costs. */
 export function StyleGuide() {
   return (
@@ -65,14 +84,7 @@ export function StyleGuide() {
               page={`handcycles=${id}`}
               className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis"
             >
-              <img
-                src={picture}
-                alt={shows}
-                width={320}
-                height={240}
-                loading="lazy"
-                className="h-44 w-full bg-white object-contain p-2"
-              />
+              <StylePicture id={id} picture={picture} shows={shows} className="h-48 w-full" />
               <span className="flex grow flex-col border-line border-t p-4 sm:p-5">
                 <span className="font-bold text-[1.1875rem] text-emphasis leading-snug underline underline-offset-4">
                   {name}
@@ -132,7 +144,11 @@ function Points({
 }
 
 /** What is good about a type, and what is not. */
-export function ProsAndCons({ style: { pros, cons } }: { style: Style }) {
+export function ProsAndCons({
+  style: { pros, cons },
+}: {
+  style: { pros: readonly string[]; cons: readonly string[] };
+}) {
   return (
     <div className="grid gap-5 sm:grid-cols-2">
       <Points

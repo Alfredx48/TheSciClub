@@ -1,0 +1,543 @@
+{
+  "id": "beach",
+  "name": "Beach access",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Hundreds of beaches lend a wheelchair with balloon tires, usually for free. Some float, so you can go in the water.",
+    "typesHeading": "Different ways onto the sand",
+    "typesIntro": "You will almost always borrow one, so this is what to ask for.",
+    "start": [
+      "Call the beach the day before. Ask which chairs it has, and whether you can reserve.",
+      "Ask about parking, an accessible restroom and a mat over the sand.",
+      "Bring an ID, and somebody to push you.",
+      "Bring your own cushion."
+    ],
+    "safety": [
+      "Go in the water only near lifeguards, with helpers and a life vest.",
+      "Transfer on firm, level ground, not on the sand."
+    ]
+  },
+  "types": [
+    {
+      "id": "mat",
+      "name": "Beach mat",
+      "about": "A firm mat rolled out over the sand, from the path toward the water.",
+      "good": "Rolling out in your own chair, any kind",
+      "mind": "Often stops well short of the water",
+      "pros": [
+        "No transfer, no reservation",
+        "Works for power chairs, walkers and strollers too",
+        "Usually free"
+      ],
+      "cons": [
+        "Only goes where it was laid",
+        "Some beaches have it only in summer",
+        "Sand can still blow over it"
+      ],
+      "suits": "Everybody. The easiest first beach visit.",
+      "quad": {
+        "ok": "yes",
+        "how": "You stay in your own chair."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Mobi-Mat",
+          "maker": "Deschamps",
+          "url": "https://sci-bc.ca/resource/mobi-mat/",
+          "price": null
+        }
+      ],
+      "detail": "A town puts it down for the season or all year. LA County keeps mats at several beaches, two of them from April to October only.\n\nYou can bring your own path too: folding panels of 3 by 3 feet, about 5 lb each, for about $95 a panel. A few panels, moved from back to front by a helper, get a chair across.",
+      "sources": ["mm", "la", "sd", "sr"],
+      "picture": {
+        "src": "/guide/d7c23ebfdb273998.webp",
+        "from": "LA County Beaches and Harbors",
+        "page": "https://beaches.lacounty.gov/la-county-beach-ada-access/",
+        "alt": "Access mat on the sand at Venice Beach",
+        "fills": true
+      }
+    },
+    {
+      "id": "push",
+      "name": "Beach wheelchair, pushed",
+      "about": "A frame with a mesh seat on big balloon tires, pushed by somebody else.",
+      "good": "Soft sand and the water’s edge",
+      "mind": "You need somebody to push you",
+      "pros": [
+        "The kind most beaches lend, usually free",
+        "Handles sand and shallow water",
+        "Simple: comes apart into a few pieces"
+      ],
+      "cons": [
+        "You can’t push it yourself",
+        "Basic ones have little support or adjustment",
+        "Plain mesh seat: bring your cushion"
+      ],
+      "suits": "Anybody with a companion.",
+      "quad": {
+        "ok": "yes",
+        "how": "Somebody else pushes. Ask for a tilting or reclining one, straps and a headrest."
+      },
+      "price": {
+        "from": 2794,
+        "to": 6225,
+        "currency": "USD",
+        "note": "new, before options",
+        "sources": ["db", "wz"]
+      },
+      "examples": [
+        {
+          "name": "DeBug",
+          "maker": "Deming Designs",
+          "url": "https://www.vitalitymedical.com/debug-beach-wheelchair-deming-designs.html",
+          "price": 2794
+        },
+        {
+          "name": "Sandcruiser",
+          "maker": "Wheeleez",
+          "url": "https://www.spinlife.com/FAB-ENT-Wheeleez-Sandcruiser-All-Terrain-Beach-Wheelchair-Pool-and-Beach-Wheelchairs/spec.cfm?productID=179577",
+          "price": 6225
+        }
+      ],
+      "detail": "Karen Deming, who is quadriplegic, started the company that makes the DeBug. It comes in stainless steel, with tilt, recline and raised leg rests as options, and a wider version carries up to 600 lb.\n\nSimpler ones made of plastic pipe cost less.",
+      "sources": ["cl", "cc", "db", "wz", "nm2"],
+      "picture": {
+        "src": "/guide/e3b6991436955ec5.webp",
+        "from": "Wheeleez",
+        "page": "https://wheeleez.com/?p=7656",
+        "alt": "Wheeleez Sandcruiser beach wheelchair",
+        "fills": true
+      }
+    },
+    {
+      "id": "self-push",
+      "name": "Beach wheelchair you push yourself",
+      "about": "A low or wide-wheeled chair with push rims for sand.",
+      "good": "Independence on firm sand",
+      "mind": "Hard work in deep, dry sand",
+      "pros": [
+        "You decide where to go",
+        "The Hippocampe rolls into shallow water, light at 37 lb",
+        "Some have ski or trail wheels for other seasons"
+      ],
+      "cons": [
+        "Soft sand may still need a push",
+        "Low seats are hard to get out of",
+        "Few beaches lend one"
+      ],
+      "suits": "Paraplegics and others with strong arms.",
+      "quad": {
+        "ok": "with help",
+        "how": "Pushing in sand takes strong arms and hands. A helper can push or tow it."
+      },
+      "price": {
+        "from": 4550,
+        "to": null,
+        "currency": "USD",
+        "note": "for a Hippocampe, before options",
+        "sources": ["hp"]
+      },
+      "examples": [
+        {
+          "name": "Hippocampe",
+          "maker": "Vipamat",
+          "url": "https://www.vitalitymedical.com/hippocampe-beach-wheelchair-all-terrain.html",
+          "price": 4550
+        }
+      ],
+      "detail": "Stay near the water, where the sand is packed, and let some air out only if the maker allows it.\n\nLever-drive chairs such as the GRIT Freedom Chair also manage firm sand. See the hiking guide.",
+      "sources": ["hp", "nm", "gb"],
+      "picture": {
+        "src": "/guide/e8e69fbcf3c555f4.webp",
+        "from": "Vitality Medical",
+        "page": "https://www.vitalitymedical.com/hippocampe-beach-wheelchair-all-terrain.html",
+        "alt": "Hippocampe beach wheelchair"
+      }
+    },
+    {
+      "id": "floating",
+      "name": "Floating beach wheelchair",
+      "about": "Fat tires and floating armrests, so it rolls into the sea and floats with you in it.",
+      "good": "Getting into the water",
+      "mind": "Two helpers with you in the water",
+      "pros": [
+        "Goes from sand to sea without another transfer",
+        "Leans back, with chest and leg straps on some",
+        "Folds without tools"
+      ],
+      "cons": [
+        "It is not a boat or a life vest",
+        "You can’t steer it yourself",
+        "Waves can tip it: calm days only"
+      ],
+      "suits": "Anybody who wants to swim or float, with able helpers.",
+      "quad": {
+        "ok": "yes",
+        "how": "Your helpers steer. Fasten the straps and wear a life vest that keeps your face up."
+      },
+      "price": {
+        "from": 2595,
+        "to": 2795,
+        "currency": "USD",
+        "note": "new, before options",
+        "sources": ["mc", "ww"]
+      },
+      "examples": [
+        {
+          "name": "Mobi-Chair",
+          "maker": "Deschamps",
+          "url": "https://www.medicaldepartmentstore.com/products/mobi-chair-floating-beach-wheelchair",
+          "price": 2595
+        },
+        {
+          "name": "WaterWheels",
+          "maker": "AccessRec",
+          "url": "https://skywardmedical.com/products/accessrec-waterwheels-floating-beach-wheelchair",
+          "price": 2795
+        }
+      ],
+      "detail": "One Australian town that lends these asks for somebody to push, two people in the water, and water no deeper than the helpers’ waists. Go in only where lifeguards are on duty, and ask them about the waves and currents.\n\nBoth common models carry about 250 lb. One seller lists 300 lb for the Mobi-Chair in one place and 250 in another, so go by the lower number.\n\nRinse the chair with fresh water afterwards.",
+      "sources": ["mc", "ww", "wa", "bay", "cl"],
+      "picture": {
+        "src": "/guide/7158f3d77bf3ddef.webp",
+        "from": "Medical Department Store",
+        "page": "https://www.medicaldepartmentstore.com/products/mobi-chair-floating-beach-wheelchair",
+        "alt": "Mobi-Chair floating beach wheelchair"
+      }
+    },
+    {
+      "id": "power",
+      "name": "Powered beach wheelchair",
+      "about": "A motorized chair on wide, soft tires that you drive with a joystick.",
+      "good": "Going where you like on your own",
+      "mind": "Never in the water",
+      "pros": [
+        "No helper to push you",
+        "Some beaches lend one for free",
+        "Rental companies bring one to your door"
+      ],
+      "cons": [
+        "Salt water ruins the motor",
+        "Transfer to a high seat, about 27 inches on one model",
+        "Often a 250 lb limit and a time limit"
+      ],
+      "suits": "People who use a power chair or tire easily.",
+      "quad": {
+        "ok": "yes",
+        "how": "Joystick. Imperial Beach has a left-hand and a right-hand chair. Bring your own cushion and straps."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Sand Helper",
+          "maker": "Sand Helper",
+          "url": "https://wheelchairtraveling.com/sand-helper-power-beach-wheelchairs/",
+          "price": null
+        }
+      ],
+      "detail": "About 4 mph, and around 8 miles on a charge for one model.\n\nIn California, San Diego County has the most: nine beaches lend powered chairs for free, mostly first come, first served. Imperial Beach takes reservations, for two hours.\n\nA track chair also works on sand. See the hiking guide.",
+      "sources": ["cl", "ib", "sd", "sh", "shw"],
+      "picture": {
+        "src": "/guide/94b132bcdda8c2e9.webp",
+        "from": "Wheelchair Traveling",
+        "page": "https://wheelchairtraveling.com/sand-helper-power-beach-wheelchairs/",
+        "alt": "Sand Helper powered beach wheelchair",
+        "fills": true
+      }
+    }
+  ],
+  "groups": [],
+  "accessories": [
+    {
+      "id": "trax",
+      "name": "Folding mat panels",
+      "about": "Make your own path over soft sand. 3 by 3 feet, about 5 lb each.",
+      "quad": false,
+      "url": "https://www.gogrit.us/access-trax-1",
+      "price": 95,
+      "sources": ["at", "nm"]
+    },
+    {
+      "id": "skis",
+      "name": "Caster skis",
+      "about": "Small skis under the front casters keep them on top of the sand. A C6-7 quadriplegic designed them.",
+      "quad": true,
+      "url": "https://newmobility.com/gear-up-beach-wheelchairs/",
+      "price": 149,
+      "sources": ["nm"]
+    },
+    {
+      "id": "wheels",
+      "name": "Wide sand wheels",
+      "about": "Fat back wheels for your own chair.",
+      "quad": false,
+      "url": "https://newmobility.com/gear-up-beach-wheelchairs/",
+      "price": 1399,
+      "sources": ["nm"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics",
+      "text": "A mat, a chair you push yourself on firm sand, or a powered one.",
+      "sources": ["hp", "cl"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "A powered chair with a joystick, or a pushed or floating one with straps and a high back.",
+      "sources": ["ib", "ww"]
+    },
+    {
+      "who": "People who walk with difficulty",
+      "text": "A mat, or a beach walker with balloon wheels. Asilomar and Mission Beach in California lend them.",
+      "sources": ["cc"]
+    },
+    {
+      "who": "People on a ventilator",
+      "text": "The Reeve Foundation says not to go in the water on an open ventilator.",
+      "sources": ["rv"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Borrowing a chair",
+      "text": "Most beaches ask for an ID and a signed waiver. Some want a call several days ahead: five days in San Francisco and Sonoma, a week in Mendocino. Others hand them out first come, first served, so go early on a hot day. Chairs often have to be back before sunset.\n\nAsk where you can leave your own wheelchair. LA County has lockers for it.\n\nSeveral national seashores and lakeshores lend beach wheelchairs too.",
+      "sources": ["cc", "la", "nps"]
+    },
+    {
+      "heading": "In the water",
+      "text": "Fasten every strap before you go in. Have two people hold on to the chair the whole time. A life vest with straps between the legs, or with a collar that turns you face up, is safest.\n\nOne wheelchair user wrote after her first time in the waves that she would want a seat belt and a life vest next time.",
+      "sources": ["bay", "rv", "bc"]
+    },
+    {
+      "heading": "Your own chair and the beach",
+      "text": "Sand and salt water damage bearings and motors. Leave your chair on the path if you can, and rinse and dry the casters if you can’t. Stay off the shiny wet sand by the tide line: it looks firm and can swallow wheels.",
+      "sources": ["rv", "sr"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Beach Wheelchairs | Hippocampe vs. Public Beach Wheelchair",
+      "by": "Center for Independent Living, Berkeley",
+      "url": "https://www.youtube.com/watch?v=CuGWVCe2nWA",
+      "about": "The kind you push yourself beside the kind beaches lend.",
+      "checked": true,
+      "poster": "/guide/b1d9d6f67d8d9f78.webp"
+    },
+    {
+      "title": "WaterWheels Floating Beach Wheelchair",
+      "by": "John Preston",
+      "url": "https://www.youtube.com/watch?v=9899Q2kdPXI",
+      "about": "A floating chair in use.",
+      "checked": true,
+      "poster": "/guide/a2b8666cfd82e072.webp"
+    },
+    {
+      "title": "At the beach with the GRIT Freedom Chair",
+      "by": "GRIT",
+      "url": "https://www.youtube.com/watch?v=ndcjOFg27vQ",
+      "about": "A lever chair on sand, from its maker.",
+      "checked": true,
+      "poster": "/guide/9d05695db3bedf86.webp"
+    },
+    {
+      "title": "‘Freedom Trax’ gives wheelchair users independent access to San Diego beaches",
+      "by": "CBS 8 San Diego",
+      "url": "https://www.youtube.com/watch?v=lsE1SMiFR-I",
+      "about": "Powered tracks under a manual chair, on the sand.",
+      "checked": true,
+      "poster": "/guide/751d6edb251d1475.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Beach wheelchairs in California",
+      "by": "California Coastal Commission",
+      "url": "https://coastal.ca.gov/access/beach-wheelchairs.html",
+      "about": "Every beach with a chair, county by county, with phone numbers."
+    },
+    {
+      "title": "Beach accessibility in LA County",
+      "by": "LA County",
+      "url": "https://beaches.lacounty.gov/la-county-beach-ada-access/",
+      "about": "Mats and wheelchairs."
+    },
+    {
+      "title": "Loaner chairs in national parks",
+      "by": "National Park Service",
+      "url": "https://www.nps.gov/subjects/accessibility/mobility-devices.htm",
+      "about": "Seashores and lakes with beach wheelchairs."
+    }
+  ],
+  "sources": [
+    {
+      "id": "cc",
+      "title": "Beach wheelchairs on the California coast",
+      "by": "California Coastal Commission",
+      "url": "https://coastal.ca.gov/access/beach-wheelchairs.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "la",
+      "title": "Beach accessibility",
+      "by": "LA County Beaches and Harbors",
+      "url": "https://beaches.lacounty.gov/la-county-beach-ada-access/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sd",
+      "title": "San Diego beach wheelchairs",
+      "by": "San Diego Tourism Authority",
+      "url": "https://www.sandiego.org/article/san-diego-beach-wheelchairs",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ib",
+      "title": "Power beach chairs",
+      "by": "City of Imperial Beach",
+      "url": "https://imperialbeachca.gov/322/Power-Beach-Chairs",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "cl",
+      "title": "Which beach wheelchair is perfect for your needs?",
+      "by": "Curb Free with Cory Lee",
+      "url": "https://curbfreewithcorylee.com/2024/01/08/beach-wheelchair-for-sand/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "gb",
+      "title": "The good, the bad and the ugly of beach wheelchairs (2020)",
+      "by": "SpinalCord.com",
+      "url": "https://spinalcord.com/blog/the-good-the-bad-and-the-ugly-of-beach-wheelchairs",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nm",
+      "title": "Gear up for the beach",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/gear-up-beach-wheelchairs/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nm2",
+      "title": "Beach wheelchairs: more available than ever",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/beach-wheelchairs/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "db",
+      "title": "DeBug beach wheelchair",
+      "by": "Vitality Medical",
+      "url": "https://www.vitalitymedical.com/debug-beach-wheelchair-deming-designs.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wz",
+      "title": "Wheeleez Sandcruiser",
+      "by": "SpinLife",
+      "url": "https://www.spinlife.com/FAB-ENT-Wheeleez-Sandcruiser-All-Terrain-Beach-Wheelchair-Pool-and-Beach-Wheelchairs/spec.cfm?productID=179577",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ww",
+      "title": "WaterWheels floating beach wheelchair",
+      "by": "Skyward Medical",
+      "url": "https://skywardmedical.com/products/accessrec-waterwheels-floating-beach-wheelchair",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wa",
+      "title": "WaterWheels",
+      "by": "AccessRec",
+      "url": "https://www.accessrec.com/waterwheels",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mc",
+      "title": "Mobi-Chair floating beach wheelchair",
+      "by": "Medical Department Store",
+      "url": "https://www.medicaldepartmentstore.com/products/mobi-chair-floating-beach-wheelchair",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bay",
+      "title": "How to use a floating beach wheelchair",
+      "by": "Bayside City Council",
+      "url": "https://www.bayside.vic.gov.au/how-use-floating-beach-wheelchair",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "hp",
+      "title": "Hippocampe",
+      "by": "Vitality Medical",
+      "url": "https://www.vitalitymedical.com/hippocampe-beach-wheelchair-all-terrain.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sh",
+      "title": "Sand Helper",
+      "by": "Mobility Scooters Direct",
+      "url": "https://www.mobilityscootersdirect.com/sand-helper.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "shw",
+      "title": "Sand Helper power beach wheelchairs",
+      "by": "Wheelchair Traveling",
+      "url": "https://wheelchairtraveling.com/sand-helper-power-beach-wheelchairs/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mm",
+      "title": "Mobi-Mat",
+      "by": "Spinal Cord Injury BC",
+      "url": "https://sci-bc.ca/resource/mobi-mat/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "at",
+      "title": "Access Trax mats",
+      "by": "GRIT",
+      "url": "https://www.gogrit.us/access-trax-1",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sr",
+      "title": "Wheelchair beach days made easier and safer",
+      "by": "Shirley Ryan AbilityLab",
+      "url": "https://www.sralab.org/articles/blog/fun-sand-wheelchair-beach-days-made-easier-safer",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "rv",
+      "title": "Water and outdoor checklist",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://christopherreeve.org/wp-content/uploads/2024/06/37951-Reeve-Foundation-Water-Outdoor-Checklist-FINAL.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ht",
+      "title": "Summer heat safety tips",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://blog.christopherreeve.org/en/life-after-paralysis/summer-heat-safety-tips",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bc",
+      "title": "Hitting the waves in a beach wheelchair",
+      "by": "Spinal Cord Injury BC",
+      "url": "https://sci-bc.ca/adventure-with-sci-hitting-the-waves-in-a-beach-wheelchair/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nps",
+      "title": "Mobility devices",
+      "by": "National Park Service",
+      "url": "https://www.nps.gov/subjects/accessibility/mobility-devices.htm",
+      "read": "2026-12-23"
+    }
+  ]
+}

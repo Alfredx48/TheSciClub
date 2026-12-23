@@ -3,25 +3,28 @@ import clubIcon from '../public/brand/sci-club-app-icon.svg?url';
 import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
 import { Get1Help2, GrantCards } from './grant-cards';
-import { comingUp, GRANT_COUNT } from './grants';
+import { comingUp, forEquipment, GRANT_COUNT } from './grants';
 import { HEADING, LINK, PageLink } from './shell';
 import type { SportId } from './sports';
 
 const NEXT_CAMPS = 6;
+const NEXT_OF_SPORT = 4;
 
 /** The next camps with room, for one sport or for all, and the way to every one. */
 export function Camps({ day, sport }: { day: string; sport: SportId | null }) {
   const coming = campsFrom(day, sport);
   if (coming.length === 0) return null;
+  const next = coming.filter(({ full }) => !full).slice(0, sport ? NEXT_OF_SPORT : NEXT_CAMPS);
+  const more = coming.length > next.length;
   return (
     <section id="camps" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Multi-day camps</h2>
-      <CampLists coming={coming.filter(({ full }) => !full).slice(0, NEXT_CAMPS)} before={[]} />
+      <CampLists coming={next} before={[]} />
       <PageLink
-        page={`camps=${sport ?? ''}`}
+        page={`camps=${more ? (sport ?? '') : ''}`}
         className="mt-5 inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-navy px-7 font-bold text-[1.0625rem] text-white"
       >
-        {coming.length === 1 ? 'More about camps' : `See all ${coming.length} camps`}
+        {more ? `See all ${coming.length} camps` : 'See every camp'}
         <ArrowRight aria-hidden="true" className="h-5 w-5" />
       </PageLink>
     </section>
@@ -49,17 +52,20 @@ export function Grants({ day }: { day: string }) {
   );
 }
 
-/** The way to the grants. */
-export function Paying() {
+/** The way to the grants. With a day, for a sport other than handcycling, which Get1Help2 is for. */
+export function Paying({ day }: { day?: string }) {
   return (
     <section className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Help paying for it</h2>
       <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
         Grants can pay for part of your equipment, lessons or a camp.
       </p>
-      <Get1Help2 />
-      <PageLink page="grants=" className={`${LINK} mt-3 inline-flex min-h-11 items-center`}>
-        See all {GRANT_COUNT} grants
+      {day ? <GrantCards grants={forEquipment(day)} /> : <Get1Help2 />}
+      <PageLink
+        page={day ? 'grants=sport' : 'grants='}
+        className={`${LINK} mt-3 inline-flex min-h-11 items-center`}
+      >
+        {day ? 'See every grant for sports equipment' : `See all ${GRANT_COUNT} grants`}
       </PageLink>
     </section>
   );

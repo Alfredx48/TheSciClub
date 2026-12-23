@@ -1,5 +1,6 @@
 import { campOf } from './camps';
 import { type FunderId, isFunder, isNeed, type NeedId } from './grants';
+import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, type StyleId } from './handcycles';
 import { makerOf, organizationOf } from './organizations';
 import { isOpen, isSport, type SportId } from './sports';
@@ -17,6 +18,8 @@ export type Page =
   | `org=${string}`
   | `handcycles=${StyleId}`
   | `handcycle=${string}`
+  | `equipment=${string}`
+  | `item=${string}`
   | 'makers='
   | `maker=${string}`;
 
@@ -30,6 +33,8 @@ const KEYS = [
   'org',
   'handcycles',
   'handcycle',
+  'equipment',
+  'item',
   'makers',
   'maker',
 ] as const;
@@ -67,6 +72,10 @@ export function pageInAddress(
   if (handcycle !== null && handcycleOf(handcycle)) return `handcycle=${handcycle}`;
   const style = asked.get('handcycles') ?? handcycle;
   if (style !== null) return isStyle(style) ? `handcycles=${style}` : 'sport=cycling';
+  const type = typeNamed(asked.get('equipment') ?? '');
+  if (type && isOpen(type.sport)) return `equipment=${type.slug}`;
+  const item = asked.get('item');
+  if (item !== null && itemName(item)) return `item=${item}`;
   const maker = asked.get('maker');
   if (maker !== null && makerOf(maker)) return `maker=${maker}`;
   if (maker !== null || asked.has('makers')) return 'makers=';

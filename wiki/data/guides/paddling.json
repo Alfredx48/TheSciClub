@@ -1,0 +1,719 @@
+{
+  "id": "paddling",
+  "name": "Paddling",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "On the water you leave the wheelchair behind. With the right seat and a helper, almost anyone can go.",
+    "typesHeading": "Different types of boats",
+    "typesIntro": "Start in a wide kayak on a calm lake, with an adaptive program.",
+    "start": [
+      "Go out with an adaptive program first. They have boats, seats and helpers.",
+      "Try the boat on land, and practice the transfer both ways.",
+      "Add only what you need: a seat, outriggers, a paddle mount or grips.",
+      "Practice tipping over with a helper in warm, shallow water."
+    ],
+    "safety": [
+      "Wear a life jacket that fits, always.",
+      "Never tie or strap yourself into a kayak.",
+      "Never paddle alone.",
+      "Dress for the water’s temperature, not the air’s."
+    ]
+  },
+  "groups": [
+    {
+      "id": "kayak",
+      "name": "Kayaks, canoes and boards",
+      "about": "Boats you paddle yourself or with a partner."
+    },
+    {
+      "id": "river",
+      "name": "Rafting",
+      "about": "River trips with a guide."
+    },
+    {
+      "id": "rowing",
+      "name": "Rowing",
+      "about": "Two oars, facing backward."
+    }
+  ],
+  "types": [
+    {
+      "id": "tandem-kayak",
+      "group": "kayak",
+      "name": "Tandem kayak",
+      "about": "A kayak for two. You paddle as much as you like and the other person does the rest.",
+      "good": "A first time out, or little arm strength",
+      "mind": "Long, heavy, and you depend on a partner",
+      "pros": [
+        "Someone is always with you",
+        "Fine if you tire or can not paddle",
+        "Steadier than most solo kayaks"
+      ],
+      "cons": ["Heavy to carry", "You do not steer alone"],
+      "suits": "Anyone starting out, quadriplegics, and families.",
+      "quad": {
+        "ok": "yes",
+        "how": "You do not have to paddle at all. Add a supportive seat and outriggers, and a strap-on grip if you want to paddle."
+      },
+      "price": {
+        "from": 1249,
+        "to": 1249,
+        "currency": "USD",
+        "note": "one recreational model, new, without adaptations",
+        "sources": ["ao2"]
+      },
+      "examples": [
+        {
+          "name": "Cove 14.5",
+          "maker": "Perception",
+          "url": "https://www.angleoar.com/adaptive-kayaks",
+          "price": 1249
+        }
+      ],
+      "detail": "Programs like tandems for a first outing. The helper usually sits in back, where they can steer and watch you. A writer in New Mobility with a neck injury ran the American River in an inflatable two-person kayak, with his son behind him supporting his back.",
+      "sources": ["nch", "ao1", "ao2", "nm1"],
+      "picture": {
+        "src": "/guide/632e9fd92922109b.webp",
+        "from": "Bending Branches",
+        "page": "https://bendingbranches.com/blogs/resources/adaptive-kayaking-and-canoeing-get-more-people-on-the-water",
+        "alt": "Two people in a tandem kayak, the front one using a supported paddle",
+        "fills": true
+      }
+    },
+    {
+      "id": "sit-inside",
+      "group": "kayak",
+      "name": "Sit-inside kayak",
+      "about": "A wide, short kayak with a big opening. Your legs are inside and out of the sun.",
+      "good": "Lakes and slow rivers, and adding supports",
+      "mind": "You sit low, so transfers take planning",
+      "pros": [
+        "Holds mounts, seats and outriggers best",
+        "Drier and warmer",
+        "Stable when wide and short"
+      ],
+      "cons": ["Getting in and out is harder", "Fills with water if it tips"],
+      "suits": "Paraplegics with fair balance alone, and quadriplegics with a supportive seat, outriggers and a paddle mount.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "A mount holds the paddle’s weight, and a wristband that slides into the paddle takes the place of a grip."
+      },
+      "price": {
+        "from": 599,
+        "to": 1099,
+        "currency": "USD",
+        "note": "new, without adaptations",
+        "sources": ["ao2"]
+      },
+      "examples": [
+        {
+          "name": "Pungo 120",
+          "maker": "Wilderness Systems",
+          "url": "https://www.angleoar.com/adaptive-kayaks",
+          "price": 1099
+        },
+        {
+          "name": "Joyride 10",
+          "maker": "Perception",
+          "url": "https://www.angleoar.com/adaptive-kayaks",
+          "price": 799
+        },
+        {
+          "name": "Solara 120, fully outfitted",
+          "maker": "Current Designs and Creating Ability",
+          "url": "https://www.creatingability.com/seating-systems/",
+          "price": null
+        }
+      ],
+      "detail": "Look for a recreational model with a large cockpit, not a narrow sea or whitewater kayak. The large opening makes room for a transfer and for your legs. Both of the makers of adaptive parts we read fit them to this type first.\n\nMeasure the seat before you buy. A foam or air cushion raises you, and a higher seat makes the boat less steady.",
+      "sources": ["ao1", "ao2", "nch", "ca1"],
+      "picture": {
+        "src": "/guide/0f893d9d3037ba4d.webp",
+        "from": "Angle Oar",
+        "page": "https://www.angleoar.com/adaptive-kayaks",
+        "alt": "A man in a red kayak with outriggers and a mounted paddle",
+        "fills": true
+      }
+    },
+    {
+      "id": "sit-on-top",
+      "group": "kayak",
+      "name": "Sit-on-top kayak",
+      "about": "A flat, open kayak. You sit on the deck, with nothing around your legs.",
+      "good": "Easier transfers, warm water, fishing",
+      "mind": "You get wet, and climbing back on takes strong arms",
+      "pros": ["Nothing to get caught in", "No cockpit to climb into", "Does not fill with water"],
+      "cons": [
+        "Higher seat, so it can feel tippy",
+        "Cold and sun reach your legs",
+        "Fewer mounts fit"
+      ],
+      "suits": "Paraplegics with good arms and balance, and people who fish.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "A paddle mount for sit-on-tops costs less than one for a sit-inside, but is less steady."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "It is the simplest boat to get on from a low dock or a beach. Protect your legs and feet from the hard deck and the sun. If you fall in, you have to pull yourself back up over the side, so practice that with help in shallow water.",
+      "sources": ["nch", "ao1", "ao4"],
+      "picture": {
+        "src": "/guide/4c0d8efd1bc1e14b.webp",
+        "from": "Angle Oar",
+        "page": "https://www.angleoar.com/adaptive-kayak-paddle-versa",
+        "alt": "A man paddling a blue kayak with a supported paddle",
+        "fills": true
+      }
+    },
+    {
+      "id": "canoe",
+      "group": "kayak",
+      "name": "Canoe",
+      "about": "An open boat with bench seats, for two or more people and a lot of gear.",
+      "good": "Going with others, camping trips",
+      "mind": "Bench seats give no support, so bring a seat",
+      "pros": [
+        "Room for a helper, gear and even a wheelchair",
+        "A supportive seat clamps on to the bench",
+        "A one-bladed paddle can suit one arm"
+      ],
+      "cons": ["Tippy with a high seat", "No back support as sold"],
+      "suits": "People who want to share a boat with family or a group.",
+      "quad": {
+        "ok": "with help",
+        "how": "Ride with support in the middle, or paddle with a strap-on grip."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Universal Paddling Seat, canoe mount",
+          "maker": "Creating Ability",
+          "url": "https://www.creatingability.com/seating-systems/",
+          "price": null
+        }
+      ],
+      "detail": "Creating Ability makes a supportive seat that clamps to a flat bench without tools, with side pads you can move. Outriggers made for kayaks also fit many canoes.",
+      "sources": ["ca1", "cor", "aqb", "ao3"],
+      "picture": {
+        "src": "/guide/280a56142ffa7dd9.webp",
+        "from": "Aqua Bound",
+        "page": "https://aquabound.com/blogs/resources/adaptive-kayaking-offers-freedom-for-people-with-disabilities",
+        "alt": "A man in a wheelchair trying a one-arm canoe paddle on a dock",
+        "fills": true
+      }
+    },
+    {
+      "id": "paddleboard",
+      "group": "kayak",
+      "name": "Seated paddleboard",
+      "about": "A wide, stable board. You sit on a seat, kneel, or roll on in a wheelchair.",
+      "good": "Calm, warm water and a wide open deck",
+      "mind": "Wheelchairs must lock on and be able to come free",
+      "pros": [
+        "Some boards take your own wheelchair",
+        "Flat, so transfers are simple",
+        "Room for a second paddler"
+      ],
+      "cons": ["Wind pushes you around", "A wheelchair raises your weight and sinks if it goes in"],
+      "suits": "People with good arms who want something simple, or a group with a wheelchair board.",
+      "quad": {
+        "ok": "with help",
+        "how": "Ride with a helper on a big board, or use a mounted paddle made for boards."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Trident",
+          "maker": "Access Revolution",
+          "url": "https://jordan-kerton.squarespace.com/products-1/the-trident-adaptive-paddle-board",
+          "price": null
+        }
+      ],
+      "detail": "There are three ways. You can put a seat with a back on a normal wide board and use a kayak paddle. You can kneel. Or you can roll onto a board built for wheelchairs, with outriggers to keep it level, such as the Trident from Canada. Large inflatable boards that programs use take a wheelchair and two helpers.\n\nNever belt yourself to a wheelchair on the water.",
+      "sources": ["tri", "onit", "cor", "aqb", "ao2"],
+      "picture": {
+        "src": "/guide/46b94a041c098d89.webp",
+        "from": "Aqua Bound",
+        "page": "https://aquabound.com/blogs/resources/adaptive-kayaking-offers-freedom-for-people-with-disabilities",
+        "alt": "A woman in a wheelchair on a large inflatable paddleboard with two helpers",
+        "fills": true
+      }
+    },
+    {
+      "id": "raft",
+      "group": "river",
+      "name": "Raft",
+      "about": "A large inflatable boat with a guide at the oars. You ride or help paddle.",
+      "good": "River trips with family, with any injury",
+      "mind": "Riverbanks and toilets are the hard part",
+      "pros": [
+        "The guide does the work",
+        "A seat with a back can be mounted",
+        "Overnight trips are possible"
+      ],
+      "cons": [
+        "You may be carried to the boat",
+        "Cold water, sun and long sitting",
+        "Not all companies are set up for it"
+      ],
+      "suits": "Anyone, with a program or company that has experience.",
+      "quad": {
+        "ok": "yes",
+        "how": "You do not need to hold a paddle. Ask for a seat with a back and sides, and for helpers."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "On a trip the National Ability Center ran near Moab, the only special equipment was a chair with a back mounted near the front of the raft. The rest was guides who knew what to do. Colorado Discover Ability has taken quadriplegics on the river too.\n\nAsk ahead about the boat ramp, how you get in, the class of the rapids, the toilet, and how your wheelchair travels.",
+      "sources": ["vu", "wt", "rm"],
+      "picture": {
+        "src": "/guide/df330b0ec56a9b0d.webp",
+        "from": "Austen Diamond, Visit Utah",
+        "page": "https://www.visitutah.com/articles/adaptive-recreation-rafting-utah",
+        "alt": "A raft trip on the Colorado River near Moab",
+        "fills": true
+      }
+    },
+    {
+      "id": "rowing-shell",
+      "group": "rowing",
+      "name": "Rowing boat with a fixed seat",
+      "about": "A long, slim boat with two oars, a seat that does not slide, and floats on the sides.",
+      "good": "Hard exercise, and training with a team",
+      "mind": "Needs a club with the right boat and a coach",
+      "pros": [
+        "Works the upper back, not only the front",
+        "Train indoors all winter on a rowing machine",
+        "A race sport up to the Paralympics"
+      ],
+      "cons": ["You are strapped at the chest or thighs", "Clubs with adaptive boats are few"],
+      "suits": "Paraplegics and amputees with good arms. Those with no trunk control use a seat with a back.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "A strap or cuff that pulls the hand into a fist holds the handle. Easiest to try on a rowing machine first."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Para rowing single",
+          "maker": "Empacher",
+          "url": "https://www.empacher.com/en/products/boats-for-recreational-and-pararowing/para-rowing-single-adaptive-scull",
+          "price": null
+        }
+      ],
+      "detail": "Rowing splits people by what they can use. PR1 is arms and shoulders only, with a chest strap, a seat with a back and floats on the boat. PR2 is arms and trunk on a fixed seat. PR3 is for people who can use their legs on a sliding seat.\n\nMost people start on a rowing machine with a fixed seat locked on. Bring your own cushion if it fits. Straps are there for support but must open at once if the boat turns over. Coaches check this before you go out.",
+      "sources": ["br", "us", "nm2", "c2", "emp"],
+      "picture": {
+        "src": "/guide/4e4ec283b3ff7640.webp",
+        "from": "Chad Petrie, New Mobility",
+        "page": "https://newmobility.com/the-joys-of-adaptive-rowing/",
+        "alt": "Two women with paraplegia rowing a double scull with floats",
+        "fills": true
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "outriggers",
+      "name": "Outriggers",
+      "about": "Floats on arms behind you that make it very hard to tip over.",
+      "quad": true,
+      "url": "https://www.angleoar.com/outriggers",
+      "price": {
+        "from": 350,
+        "to": 350,
+        "currency": "USD",
+        "note": "a pair, new",
+        "sources": ["ao2"]
+      },
+      "sources": ["ao3", "ca1", "cor"]
+    },
+    {
+      "id": "support-seat",
+      "name": "Supportive seat",
+      "about": "A seat with a back and side pads you can move, fixed to the kayak or canoe.",
+      "quad": true,
+      "url": "https://www.creatingability.com/seating-systems/",
+      "price": null,
+      "sources": ["ca1"]
+    },
+    {
+      "id": "paddle-mount",
+      "name": "Paddle mount",
+      "about": "Holds the paddle’s weight so you only push and pull. Works with one arm.",
+      "quad": true,
+      "url": "https://www.angleoar.com/adaptive-kayak-paddle-versa",
+      "price": {
+        "from": 245,
+        "to": 385,
+        "currency": "USD",
+        "note": "with mount, new",
+        "sources": ["ao2"]
+      },
+      "sources": ["ao4", "ao5"]
+    },
+    {
+      "id": "wristband",
+      "name": "Wristband grip",
+      "about": "A band on your wrist slides into a plate on the paddle, and out again if you fall in.",
+      "quad": true,
+      "url": "https://www.creatingability.com/paddle-adaptations/",
+      "price": null,
+      "sources": ["ca2", "cor"]
+    },
+    {
+      "id": "back-of-hand",
+      "name": "Back-of-hand grip",
+      "about": "A pad over the hand for a weak grip, open at the end.",
+      "quad": true,
+      "url": "https://www.creatingability.com/paddle-adaptations/",
+      "price": null,
+      "sources": ["ca2", "cor"]
+    },
+    {
+      "id": "chariot",
+      "name": "Kayak chariot",
+      "about": "A cart that holds the kayak at wheelchair height for the transfer, then rolls it into the water.",
+      "quad": true,
+      "url": "https://www.creatingability.com/seating-systems/",
+      "price": null,
+      "sources": ["ca1", "bb"]
+    },
+    {
+      "id": "transfer-bench",
+      "name": "Transfer bench",
+      "about": "A board across the cockpit to slide onto before you lower yourself in.",
+      "quad": true,
+      "url": "https://www.creatingability.com/seating-systems/",
+      "price": null,
+      "sources": ["ca1"]
+    },
+    {
+      "id": "skin-padding",
+      "name": "Seat and heel padding",
+      "about": "Closed-cell foam or gel under your hips, knees and heels.",
+      "quad": true,
+      "url": "https://www.creatingability.com/seating-systems/",
+      "price": null,
+      "sources": ["ca1", "nch"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics with trunk control",
+      "text": "Can paddle a wide solo kayak, often with only a better backrest.",
+      "sources": ["nch", "bb"]
+    },
+    {
+      "who": "Paraplegics without trunk control",
+      "text": "Add a high back with side pads, and outriggers.",
+      "sources": ["ca1", "ao3"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "Use a paddle mount and a wristband grip, or ride in front in a tandem.",
+      "sources": ["ca2", "ao4", "nch"]
+    },
+    {
+      "who": "People who use one arm",
+      "text": "A mounted, angled paddle reaches both sides with one hand.",
+      "sources": ["ao4", "cor"]
+    },
+    {
+      "who": "Amputees",
+      "text": "A normal kayak often works. Foam padding and a seat with side support keep you in place.",
+      "sources": ["caf"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Getting in and out",
+      "text": "The gap is the hard part: a kayak seat is a foot or more below your wheelchair. Programs lift the kayak on a cart to wheelchair height, let you slide over on a board, then roll the boat into the water. Some parks have an adaptive launch, a dock with a bench at several heights and rails to pull on. Agree on every step first, and have a dry cushion and towel waiting.",
+      "sources": ["ca1", "bb"]
+    },
+    {
+      "heading": "Why nothing should hold you in",
+      "text": "If the kayak turns over you must fall out by yourself. Outdoors for All does not let anyone be strapped to the kayak or its equipment. Paddle grips are made to let go when the hand slides out. Rowing boats do use straps, with quick releases that a coach tests.",
+      "sources": ["ofa", "ca2", "br"]
+    },
+    {
+      "heading": "What it costs",
+      "text": "A new recreational kayak is about $600 to $1,250. Outriggers are about $350 and a paddle mount $245 to $385. A budget tool from Angle Oar adds up what you need. Foam and tape do some of the jobs for a few dollars.",
+      "sources": ["ao2", "ao6"]
+    },
+    {
+      "heading": "Racing",
+      "text": "Paracanoe is raced over 200 meters in single kayaks and in va’a, a narrow canoe with one outrigger. It is for people with trunk and leg impairments. Para rowing has the classes PR1, PR2 and PR3.",
+      "sources": ["pc", "c2"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Adaptive Kayaking: Angle Oar Overview",
+      "by": "Angle Oar",
+      "url": "https://www.youtube.com/watch?v=oKPSgz-gt2c",
+      "about": "How a mounted paddle works",
+      "checked": true,
+      "poster": "/guide/e0979d9ba6410c81.webp"
+    },
+    {
+      "title": "Tech Review - Versa Paddle",
+      "by": "Ability360",
+      "url": "https://www.youtube.com/watch?v=vVclTT1T03g",
+      "about": "An independent living center tries it",
+      "checked": true,
+      "poster": "/guide/df5c565f7100ebda.webp"
+    },
+    {
+      "title": "Cal Poly Adaptive Paddling Weekend March 2018",
+      "by": "Angle Oar",
+      "url": "https://www.youtube.com/watch?v=B7vAjrzsSs0",
+      "about": "People paddling with different equipment",
+      "checked": true,
+      "poster": "/guide/07e5d1d087336001.webp"
+    },
+    {
+      "title": "What is an Adaptive Kayak Boat Launch",
+      "by": "BoardSafe Docks",
+      "url": "https://www.youtube.com/watch?v=aUPBXvWV4p4",
+      "about": "Transferring at an adaptive dock",
+      "checked": true,
+      "poster": "/guide/0dcf6d1aa328fb50.webp"
+    },
+    {
+      "title": "Accessible Kayak Launch Leaser Lake for Adaptive Rowing",
+      "by": "BoardSafe Docks",
+      "url": "https://www.youtube.com/watch?v=PUj4-Jq3uPo",
+      "about": "An accessible launch in use",
+      "checked": true,
+      "poster": "/guide/7b40fcaa5c13f56c.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Adapting a Kayak: free guide",
+      "by": "Angle Oar",
+      "url": "https://www.angleoar.com/adaptive-kayaking-guide",
+      "about": "One family’s eight months of adapting a kayak (asks for your email)"
+    },
+    {
+      "title": "Budget calculator",
+      "by": "Angle Oar",
+      "url": "https://www.angleoar.com/adaptive-kayaking-budget-calculator",
+      "about": "Adds up the cost of the parts you need"
+    },
+    {
+      "title": "Paddle adaptations",
+      "by": "Creating Ability",
+      "url": "https://www.creatingability.com/paddle-adaptations/",
+      "about": "Grips for limited hand function"
+    },
+    {
+      "title": "Kayaking: safety, adaptations and kayak types",
+      "by": "NCHPAD",
+      "url": "https://www.nchpad.org/resources/enhancing-your-kayaking-experience-safety-adaptations-and-kayak-varieties/",
+      "about": "Short overview"
+    },
+    {
+      "title": "Guide to Adaptive Rowing",
+      "by": "USRowing",
+      "url": "https://www.bayada.com/upload/Guide-to-Adaptive-Rowing.pdf",
+      "about": "Long guide for rowers, coaches and clubs"
+    },
+    {
+      "title": "Seize the Oar",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/the-joys-of-adaptive-rowing/",
+      "about": "Paraplegic women on learning to row"
+    },
+    {
+      "title": "Paracanoe",
+      "by": "U.S. Olympic & Paralympic Committee",
+      "url": "https://www.usopc.org/paracanoe",
+      "about": "Racing classes and clubs"
+    }
+  ],
+  "sources": [
+    {
+      "id": "ao1",
+      "title": "Adaptive Kayaks: Recommended Recreational Kayaks",
+      "by": "Angle Oar",
+      "url": "https://www.angleoar.com/adaptive-kayaks",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ao2",
+      "title": "Shop",
+      "by": "Angle Oar",
+      "url": "https://www.angleoar.com/shop",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ao3",
+      "title": "Kayak and Canoe Outriggers",
+      "by": "Angle Oar",
+      "url": "https://www.angleoar.com/outriggers",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ao4",
+      "title": "Versa Paddle System",
+      "by": "Angle Oar",
+      "url": "https://www.angleoar.com/adaptive-kayak-paddle-versa",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ao5",
+      "title": "Gamut Paddle Holder",
+      "by": "Angle Oar",
+      "url": "https://www.angleoar.com/kayak-paddle-holder-gamut",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ao6",
+      "title": "Adaptive Kayaking Budget Calculator",
+      "by": "Angle Oar",
+      "url": "https://www.angleoar.com/adaptive-kayaking-budget-calculator",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ca1",
+      "title": "Seating Systems",
+      "by": "Creating Ability",
+      "url": "https://www.creatingability.com/seating-systems/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ca2",
+      "title": "Paddle Adaptations",
+      "by": "Creating Ability",
+      "url": "https://www.creatingability.com/paddle-adaptations/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nch",
+      "title": "Enhancing Your Kayaking Experience",
+      "by": "NCHPAD",
+      "url": "https://www.nchpad.org/resources/enhancing-your-kayaking-experience-safety-adaptations-and-kayak-varieties/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "cor",
+      "title": "Adaptive Paddling",
+      "by": "Cornell University",
+      "url": "https://scl.cornell.edu/coe/accessibility-coe/adaptive-paddling",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ofa",
+      "title": "Kayaking Volunteer Manual and Policies",
+      "by": "Outdoors for All",
+      "url": "https://outdoorsforall.org/wp-content/uploads/2024/07/Kayaking-Volunteer-Manual-and-Policies-2022.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nm1",
+      "title": "Lessons from the River: Adaptive Kayaking Takes a Village",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/adaptive-kayaking/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nm2",
+      "title": "Seize the Oar: The Joys of Adaptive Rowing",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/the-joys-of-adaptive-rowing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "br",
+      "title": "Adaptive Rowing Equipment",
+      "by": "British Rowing",
+      "url": "https://www.britishrowing.org/wp-content/uploads/2018/02/Adaptive-Rowing-Equipment-SG.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "us",
+      "title": "Guide to Adaptive Rowing",
+      "by": "USRowing, hosted by BAYADA",
+      "url": "https://www.bayada.com/upload/Guide-to-Adaptive-Rowing.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "c2",
+      "title": "Adaptive Classifications",
+      "by": "Concept2",
+      "url": "https://concept2.com/training/adaptive/classifications",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "emp",
+      "title": "Para rowing single",
+      "by": "Empacher",
+      "url": "https://www.empacher.com/en/products/boats-for-recreational-and-pararowing/para-rowing-single-adaptive-scull",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "vu",
+      "title": "Utah Adaptive Recreation: Rafting for All Abilities",
+      "by": "Visit Utah",
+      "url": "https://www.visitutah.com/articles/adaptive-recreation-rafting-utah",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wt",
+      "title": "Rafting the Colorado River with a Wheelchair",
+      "by": "WheelchairTraveling.com",
+      "url": "https://wheelchairtraveling.com/rafting-colorado-river-wheelchair-adventure-travel/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "rm",
+      "title": "Accessible Whitewater Rafting in Colorado",
+      "by": "Raft Masters",
+      "url": "https://raftmasters.com/accessibility-accommodations/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tri",
+      "title": "The Trident Adaptive Paddle Board",
+      "by": "Access Revolution",
+      "url": "https://jordan-kerton.squarespace.com/products-1/the-trident-adaptive-paddle-board",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "onit",
+      "title": "Onit Ability Boards",
+      "by": "Abilities Expo",
+      "url": "https://www.abilities.com/community/buzz/buzz62-onit.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "aqb",
+      "title": "Adaptive Kayaking Gives Freedom to People with Disabilities",
+      "by": "Aqua Bound",
+      "url": "https://aquabound.com/blogs/resources/adaptive-kayaking-offers-freedom-for-people-with-disabilities",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bb",
+      "title": "Adaptive Kayaking and Canoeing Get More People on the Water",
+      "by": "Bending Branches",
+      "url": "https://bendingbranches.com/blogs/resources/adaptive-kayaking-and-canoeing-get-more-people-on-the-water",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pc",
+      "title": "Paracanoe",
+      "by": "U.S. Olympic & Paralympic Committee",
+      "url": "https://www.usopc.org/paracanoe",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "caf",
+      "title": "Adaptive Kayaking",
+      "by": "Challenged Athletes Foundation",
+      "url": "https://www.challengedathletes.org/adaptive-sports/kayaking/",
+      "read": "2026-12-23"
+    }
+  ]
+}
