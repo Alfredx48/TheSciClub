@@ -1,5 +1,6 @@
 import { ChevronDown } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
+import { CompareToggle } from './compare-toggle';
 import {
   type EquipmentType,
   type Guide,
@@ -201,7 +202,8 @@ export function ItemCards({ items }: { items: readonly Item[] }) {
         {ordered
           .slice(0, all ? undefined : FEW)
           .map(({ slug, name, price, about, quad, pictures, sport, gone }) => (
-            <li key={slug}>
+            <li key={slug} className="relative">
+              <CompareToggle id={`item=${slug}`} name={name} />
               <PageLink page={`item=${slug}`} className={CARD}>
                 <Shown picture={pictures?.[0]} sport={sport} className="h-40 w-full" />
                 <span className="flex grow flex-col border-line border-t p-4">

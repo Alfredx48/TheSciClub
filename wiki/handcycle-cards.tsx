@@ -1,5 +1,6 @@
 import { Check, Minus, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { CompareToggle } from './compare-toggle';
 import { inUse } from './guides';
 import {
   type Handcycle,
@@ -225,6 +226,7 @@ export function Lineup({ handcycles }: { handcycles: readonly Handcycle[] }) {
             className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis"
           >
             <Picture handcycle={handcycle} className="h-44 w-full sm:h-64" />
+            <CompareToggle id={`handcycle=${slug}`} name={name} />
             <div className="grid grow content-start gap-2.5 border-line border-t p-4 sm:p-5">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                 <h3 className="font-bold font-display text-[1.375rem] leading-tight">
@@ -267,6 +269,7 @@ export function HandcycleCards({ handcycles }: { handcycles: readonly Handcycle[
           className="relative flex overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis sm:flex-col"
         >
           <Picture handcycle={handcycle} className="w-32 shrink-0 self-stretch sm:h-44 sm:w-full" />
+          <CompareToggle id={`handcycle=${handcycle.slug}`} name={handcycle.name} />
           <div className="grid min-w-0 grow content-start gap-1 border-line border-l p-3.5 sm:border-t sm:border-l-0 sm:p-4">
             <h3 className="font-bold text-[1.0625rem] leading-snug">
               {/* The whole card is the link. */}

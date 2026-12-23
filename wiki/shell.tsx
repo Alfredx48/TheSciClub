@@ -1,5 +1,6 @@
 import { createContext, type MouseEvent, type ReactNode, use } from 'react';
 import { hrefOf, type Page } from './address';
+import { CompareBar } from './compare-bar';
 import logo from './pictures/able-bodied-logo.jpg';
 import { HANDCYCLING_ONLY } from './sports';
 
@@ -116,6 +117,7 @@ export function Shell({
           </a>
         </div>
       </footer>
+      <CompareBar />
     </div>
   );
 }
