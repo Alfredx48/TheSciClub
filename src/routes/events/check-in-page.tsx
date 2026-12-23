@@ -62,7 +62,13 @@ export default function CheckInPage() {
             <p className="mt-1.5 text-[0.875rem] text-ink2">
               {longWhen(event.startTime, event.timezone ?? 'America/Los_Angeles', event.allDay)}
             </p>
-            {phase === 'open' ? (
+            {/* Nobody checks in to an event that is only online (the owner,
+                2026-12-23), so its old printed code says so. */}
+            {event.format === 'online' ? (
+              <p className="mt-5 text-[0.9375rem] text-ink2 leading-[1.45]">
+                This event is online, so there’s no checking in.
+              </p>
+            ) : phase === 'open' ? (
               <CheckInCard
                 eventId={event.id}
                 eventTitle={event.title}

@@ -399,7 +399,7 @@ function AppNudge({
                 Install the app
               </a>
               <p className="mt-1.5 text-[0.75rem] text-grey leading-[1.4]">
-                Once it is installed, open it and sign in through your browser: no password.
+                Once it is installed, open the app and tap Continue with browser.
               </p>
             </>
           )}

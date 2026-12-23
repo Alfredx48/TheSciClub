@@ -43,6 +43,8 @@ insert into auth.users (id, instance_id, aud, role, email, email_confirmed_at, p
   ('aaaaaaaa-1013-0000-0000-000000000005', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', null,                  null,  '14085557200'),
   ('aaaaaaaa-1013-0000-0000-000000000006', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'going@probe.test',    now(), null),
   ('aaaaaaaa-1013-0000-0000-000000000007', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'interested@probe.test', now(), null);
+-- Each signed in, by a session with their own id (20261222110000).
+insert into auth.sessions (id, user_id) select u.id, u.id from auth.users u where u.id::text like 'aaaaaaaa-%';
 
 insert into public.members (id, type, status, display_name, username, phone, birth_date, level_range, state, is_admin) values
   ('aaaaaaaa-1013-0000-0000-000000000001', 'mentor', 'active', 'Admin',      'probe.admin2',   null,              '1980-01-01', 'T1–T6', 'CA', true),
@@ -115,7 +117,7 @@ set local role authenticated;
 -- ======================================================= 2. revoking invites --
 \echo ''
 \echo '== 2. admin_revoke_invite =='
-set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000001","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000001","role":"authenticated","session_id":"aaaaaaaa-1013-0000-0000-000000000001"}';
 \echo '   expect: ERROR ... already been used (the invite Leaver joined on; it has an EMAIL, no number to look up)'
 savepoint used;
 select public.admin_revoke_invite(id) from public.admin_invites where email = 'leaver@probe.test' and status = 'consumed';
@@ -124,7 +126,7 @@ rollback to used;
 select public.admin_revoke_invite(id) from public.admin_invites where email = 'torevoke@probe.test';
 select status from public.admin_invites where email = 'torevoke@probe.test';
 \echo '   expect: ERROR ... Not an administrator'
-set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000004","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000004","role":"authenticated","session_id":"aaaaaaaa-1013-0000-0000-000000000004"}';
 savepoint not_admin;
 select public.admin_revoke_invite(gen_random_uuid());
 rollback to not_admin;
@@ -138,9 +140,9 @@ select (select count(*) from public.invites where email = 'leaver@probe.test' an
        (select count(*) from public.invites where email = 'someone.else@probe.test') as claimers_invite,
        (select count(*) from public.invites where phone = '14085557000') as strangers_phone_invite;
 set local role authenticated;
-set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000002","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000002","role":"authenticated","session_id":"aaaaaaaa-1013-0000-0000-000000000002"}';
 select public.delete_my_account();
-set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000003","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000003","role":"authenticated","session_id":"aaaaaaaa-1013-0000-0000-000000000003"}';
 select public.delete_my_account();
 \echo '   expect after: 0 | 0 | 1  (both of theirs are freed -- Claimer''s through the link, at an address that is not theirs --'
 \echo '   but the number Leaver TYPED freed nothing of anybody else''s)'
@@ -153,7 +155,7 @@ select (select count(*) from auth.users where id in ('aaaaaaaa-1013-0000-0000-00
        (select count(*) from public.members where id in ('aaaaaaaa-1013-0000-0000-000000000002', 'aaaaaaaa-1013-0000-0000-000000000003')) as members;
 set local role authenticated;
 \echo '   expect: ERROR ... administrator''s account cannot be deleted'
-set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000001","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000001","role":"authenticated","session_id":"aaaaaaaa-1013-0000-0000-000000000001"}';
 savepoint admin_leaves;
 select public.delete_my_account();
 rollback to admin_leaves;
@@ -182,7 +184,7 @@ select count(*) filter (where id = 'aaaaaaaa-1013-0000-0000-000000000004') as ty
 \echo '   expect: one row: Going Guest | going@probe.test | (555) 010-4242  (the Interested member is not passed to the host)'
 select display_name, email, phone from public.event_host_contacts('eeeeeeee-1013-0000-0000-00000000000e');
 \echo '   expect: ERROR ... Not an administrator (a member asks)'
-set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000006","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000006","role":"authenticated","session_id":"aaaaaaaa-1013-0000-0000-000000000006"}';
 savepoint a_member_asks;
 select * from public.event_host_contacts('eeeeeeee-1013-0000-0000-00000000000e');
 rollback to a_member_asks;
@@ -199,14 +201,14 @@ set local role authenticated;
 -- ================================================================ 6. views --
 \echo ''
 \echo '== 6. the views =='
-set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000001","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000001","role":"authenticated","session_id":"aaaaaaaa-1013-0000-0000-000000000001"}';
 \echo '   expect: probe.admin2 | admin@probe.test  (an administrator reads a member''s email and username)'
 select username, email from public.admin_members where id = 'aaaaaaaa-1013-0000-0000-000000000001';
 \echo '   expect: coexist.one@probe.test | pending | <null> | <null> | <null> | f'
 \echo '   (the invite list shows the new columns; nobody has an account at that address)'
 select email, status, claimed_by, claimed_at, sent_at, has_account from public.admin_invites where email = 'coexist.one@probe.test';
 \echo '   expect: probe.going  (members see each other''s @username)'
-set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000007","role":"authenticated"}';
+set local request.jwt.claims = '{"sub":"aaaaaaaa-1013-0000-0000-000000000007","role":"authenticated","session_id":"aaaaaaaa-1013-0000-0000-000000000007"}';
 select username from public.browse_members where id = 'aaaaaaaa-1013-0000-0000-000000000006';
 \echo '   expect: 0 | 0 (a member reads no admin rows, and so no email)'
 select (select count(*) from public.admin_members) as admin_members, (select count(*) from public.admin_invites) as admin_invites;

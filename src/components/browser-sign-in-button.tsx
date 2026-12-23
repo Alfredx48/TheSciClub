@@ -2,12 +2,8 @@ import { Globe } from 'lucide-react';
 import type { BrowserSignIn } from '@/lib/browser-sign-in';
 
 /**
- * "Sign in via browser (no password)", first on the iPhone app's Welcome back
- * (src/lib/browser-sign-in.ts; the owner's words, 2026-11-15, renamed and
- * made the gold one 2026-12-09: "We should change the color of this button").
- * No password in the app: the browser signs it in, already signed in itself
- * or once the member signs in there with what it has saved.
- * Waiting, it says what to do in the browser and that the way back is here.
+ * Let the iPhone app use an existing website sign-in. The browser may
+ * ask the member to sign in first.
  */
 export function BrowserSignInButton({
   signIn,
@@ -47,12 +43,16 @@ export function BrowserSignInButton({
       <button
         type="button"
         disabled={disabled}
+        aria-describedby="browser-sign-in-help"
         onClick={signIn.start}
         className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-[13px] bg-gold px-3 text-center font-bold font-head text-[0.9375rem] text-on-gold leading-tight hover:bg-gold-hi disabled:opacity-50"
       >
         <Globe className="h-4 w-4 flex-none" aria-hidden="true" />
-        Sign in via browser (no password)
+        Continue with browser
       </button>
+      <p id="browser-sign-in-help" className="mt-3 text-[0.78125rem] text-grey leading-[1.5]">
+        Already signed in on the website? Use that account to sign in here.
+      </p>
       {signIn.problem ? (
         <p role="alert" className="mt-2 text-[0.8125rem] text-destructive leading-[1.45]">
           {signIn.problem}

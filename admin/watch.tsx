@@ -380,6 +380,16 @@ export const DEVICE_NAMES: Record<string, string> = {
   computer: 'Computer browser',
 };
 
+/** A release's build minute (UTC) in Pacific time. */
+export const releaseTime = (release: string) =>
+  new Date(`${release}Z`).toLocaleString('en-US', {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit',
+    timeZone: 'America/Los_Angeles',
+  });
+
 /** A device's kind, and its versions where known: "iPhone App Store app 1.4 (52), release 11-22 00:40". */
 export function deviceLine(
   device: string | null,

@@ -455,6 +455,26 @@ describe('a long conversation', () => {
     expect(found).toBe(false);
   });
 
+  it('waits for a return’s catch-up before asking for a linked message on its own', async () => {
+    const { result } = await opened();
+    db.rows.push(row(300));
+    db.requests = [];
+    let found = Promise.resolve(false);
+    act(() => {
+      result.current.returned();
+      found = result.current.reveal('m0300');
+    });
+    await waitFor(() => {
+      expect(result.current.messages.at(-1)?.id).toBe('m0300');
+    });
+    await act(async () => {
+      expect(await found).toBe(true);
+    });
+    // The catch-up alone: no read of that one message beside it.
+    expect(db.requests).toHaveLength(1);
+    expect(db.requests).not.toContain('id=m0300');
+  });
+
   it('keeps the conversation when a later read fails, and says so', async () => {
     const { result } = await opened();
     db.fail = true;

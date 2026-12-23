@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { SegmentPills } from '@/components/segment-pills';
 import { SmallButton } from '@/routes/admin/controls';
+import { FIELD, LABEL } from '@/routes/admin/experiments-section';
 import { type ReadStats, readDatabase } from '@/routes/admin/read-stats';
 import { seconds } from '@/routes/admin/speed-charts';
 import { bucketLabel, type ChartUnit, DualAxisChart } from './dual-axis-chart';
+import { DEVICE_NAMES, releaseTime } from './watch';
 
 /**
  * Stats › App speed (the owner, 2026-12-05: "implement the charts that we can get from the
@@ -24,9 +26,15 @@ import { bucketLabel, type ChartUnit, DualAxisChart } from './dual-axis-chart';
  *
  * Both 7 and 30 days are whole days ending with yesterday (the owner, 2026-12-12: "ignore the
  * current day, which is not complete and can skew the stats"; 20261215000000).
+ *
+ * One device, and at Cloudflare one app on it and one version (the owner, 2026-12-22): the
+ * server's logs say only iPhone, Android or computer (20261223020000).
  */
 
 type Span = 'hour' | '48h' | '7d' | '30d';
+type Kind = 'iphone' | 'android' | 'computer';
+/** Every device, all of a kind, or one app (a DEVICE_NAMES key). */
+type Device = 'all' | `kind:${Kind}` | `app:${string}`;
 type Section = 'all' | 'home' | 'peers' | 'chats' | 'events' | 'me' | 'notifications' | 'wheelies';
 
 const SPANS: readonly (readonly [Span, string])[] = [
@@ -46,6 +54,22 @@ const SECTIONS: readonly (readonly [Section, string])[] = [
   ['wheelies', 'Wheelie points'],
 ];
 
+const KINDS: readonly (readonly [Kind, string])[] = [
+  ['iphone', 'iPhone and iPad'],
+  ['android', 'Android'],
+  ['computer', 'Computer'],
+];
+/** An iPad is counted as an iPhone, as the server's logs do. */
+const kindOf = (app: string) => (app.startsWith('ipad') ? 'iphone' : app.replace(/-.*/, ''));
+
+/** An app that sent something in the time shown, with a store app's version or a web release. */
+interface AppVersion {
+  app: string;
+  version: string | null;
+  release: string | null;
+}
+const versionOf = (v: AppVersion) => v.version ?? v.release;
+
 /** [actions, rpcs per action, median ms, average ms, p90 ms, worst ms, sessions], or none. */
 type Point = [number, number, number, number, number, number, number] | null;
 
@@ -58,6 +82,8 @@ interface Speed {
   since?: string | null;
   buckets: number;
   sections: Record<Section, Point[]>;
+  /** From Cloudflare only: what there is to choose from. */
+  versions?: AppVersion[];
 }
 
 const STEP_MS: Record<ChartUnit, number> = { minute: 60_000, hour: 3_600_000, day: 86_400_000 };
@@ -71,8 +97,9 @@ const tenth = (n: number) => (Math.round(n * 10) / 10).toLocaleString('en-US');
 const HEADING = 'font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]';
 const CARD = 'rounded-[14px] border border-line bg-paper p-3';
 
-function useAppSpeed(span: Span, read: ReadStats) {
-  const [speed, setSpeed] = useState<Speed | null>(null);
+function useAppSpeed(span: Span, device: Device, version: string, read: ReadStats) {
+  const [answer, setAnswer] = useState<{ key: string; speed: Speed } | null>(null);
+  const key = [span, device, version].join('|');
   const [error, setError] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
   // Only the newest read lands: a slow read for another span, or an older Refresh, is dropped.
@@ -80,7 +107,12 @@ function useAppSpeed(span: Span, read: ReadStats) {
   const load = useCallback(async () => {
     const ask = ++latest.current;
     setLoading(true);
-    const reply = await read('admin_app_speed', { p_span: span });
+    const [by, which] = device.split(':');
+    const reply = await read('admin_app_speed', {
+      p_span: span,
+      ...(by === 'kind' ? { p_device: which } : by === 'app' ? { p_app: which } : {}),
+      ...(version === 'all' ? {} : { p_version: version }),
+    });
     const failed = reply.error;
     if (ask !== latest.current) return;
     setLoading(false);
@@ -89,12 +121,107 @@ function useAppSpeed(span: Span, read: ReadStats) {
       return;
     }
     setError(null);
-    setSpeed(reply.data as Speed);
-  }, [span, read]);
+    setAnswer({ key, speed: reply.data as Speed });
+  }, [key, span, device, version, read]);
   useEffect(() => {
     void load();
   }, [load]);
-  return { speed: speed?.span === span ? speed : null, error, loading, reload: load };
+  return {
+    speed: answer?.key === key ? answer.speed : null,
+    // Still there to choose from while the next numbers are read.
+    versions: answer?.speed.versions ?? [],
+    error,
+    loading,
+    reload: load,
+  };
+}
+
+const nameOf = (device: Device) => {
+  const [by, which = ''] = device.split(':');
+  if (by === 'app') return DEVICE_NAMES[which] ?? which;
+  return KINDS.find(([kind]) => kind === which)?.[1] ?? 'All devices';
+};
+const isOf = (device: Device, app: string) =>
+  device === 'all' || device === `app:${app}` || device === `kind:${kindOf(app)}`;
+const versionName = (version: string) =>
+  version.includes('T') ? `Release ${releaseTime(version)}` : version;
+
+/** Each kind of device, and the apps on it that sent something in the time shown. */
+function DeviceChoice({
+  device,
+  apps,
+  onChange,
+}: {
+  device: Device;
+  apps: readonly string[];
+  onChange: (next: Device) => void;
+}) {
+  // The one chosen stays in the list when another length of time has nothing from it.
+  const chosen = device.startsWith('app:') ? [device.slice(4)] : [];
+  const seen = new Set([...apps, ...chosen]);
+  const known = Object.keys(DEVICE_NAMES).filter((app) => seen.has(app));
+  return (
+    <label className={LABEL}>
+      Device
+      <select
+        className={FIELD}
+        value={device}
+        onChange={(e) => {
+          onChange(e.target.value as Device);
+        }}
+      >
+        <option value="all">All devices</option>
+        {KINDS.map(([kind, name]) => (
+          <option key={kind} value={`kind:${kind}`}>
+            {name}
+          </option>
+        ))}
+        {known.length > 0 ? (
+          <optgroup label="One app">
+            {known.map((app) => (
+              <option key={app} value={`app:${app}`}>
+                {DEVICE_NAMES[app]}
+              </option>
+            ))}
+          </optgroup>
+        ) : null}
+      </select>
+    </label>
+  );
+}
+
+/** A store app's versions and the website's releases, the newest first. */
+function VersionChoice({
+  version,
+  versions,
+  onChange,
+}: {
+  version: string;
+  versions: readonly AppVersion[];
+  onChange: (next: string) => void;
+}) {
+  const seen = new Set(versions.map(versionOf).filter((v) => v !== null));
+  if (version !== 'all') seen.add(version);
+  const newestFirst = [...seen].sort((a, b) => b.localeCompare(a, 'en', { numeric: true }));
+  return (
+    <label className={LABEL}>
+      App version
+      <select
+        className={FIELD}
+        value={version}
+        onChange={(e) => {
+          onChange(e.target.value);
+        }}
+      >
+        <option value="all">All versions</option>
+        {newestFirst.map((v) => (
+          <option key={v} value={v}>
+            {versionName(v)}
+          </option>
+        ))}
+      </select>
+    </label>
+  );
 }
 
 /**
@@ -110,7 +237,9 @@ export function AppSpeed({
 }) {
   const [span, setSpan] = useState<Span>('hour');
   const [section, setSection] = useState<Section>('all');
-  const { speed, error, loading, reload } = useAppSpeed(span, read);
+  const [device, setDevice] = useState<Device>('all');
+  const [version, setVersion] = useState('all');
+  const { speed, versions, error, loading, reload } = useAppSpeed(span, device, version, read);
 
   const buckets = useMemo(() => {
     if (!speed) return [];
@@ -147,13 +276,15 @@ export function AppSpeed({
     });
   const savedFrom = speed?.since ? new Date(speed.since).getTime() : 0;
   const filling =
-    (span === '30d' || (atCloudflare && span === '7d')) && savedFrom > start + STEP_MS.day / 2
-      ? // Noon of each day, so a clock change cannot move it to the day before.
-        {
-          since: day(savedFrom + STEP_MS.day / 2),
-          full: day(savedFrom + (speed?.buckets ?? 30) * STEP_MS.day + STEP_MS.day / 2),
-        }
-      : null;
+    device !== 'all' && !atCloudflare
+      ? null
+      : (span === '30d' || (atCloudflare && span === '7d')) && savedFrom > start + STEP_MS.day / 2
+        ? // Noon of each day, so a clock change cannot move it to the day before.
+          {
+            since: day(savedFrom + STEP_MS.day / 2),
+            full: day(savedFrom + (speed?.buckets ?? 30) * STEP_MS.day + STEP_MS.day / 2),
+          }
+        : null;
   const unit = speed?.unit ?? 'minute';
   const per = PER[unit];
   const through = speed?.through
@@ -166,7 +297,11 @@ export function AppSpeed({
     : null;
   // A sign-in session under Stats; at Cloudflare, one opening of the app: nothing says who.
   const users = atCloudflare ? 'Visits' : 'Users';
-  const label = SECTIONS.find(([value]) => value === section)?.[1] ?? 'Whole app';
+  const label = [
+    SECTIONS.find(([value]) => value === section)?.[1] ?? 'Whole app',
+    ...(device === 'all' ? [] : [nameOf(device)]),
+    ...(version === 'all' ? [] : [versionName(version)]),
+  ].join(' · ');
 
   return (
     <section aria-labelledby="app-speed-heading" className="pt-3">
@@ -191,7 +326,7 @@ export function AppSpeed({
         {atCloudflare ? 'entry' : 'copy'}. A page load is any page opening or tap, with the requests
         it sets off. Delay is{' '}
         {atCloudflare
-          ? 'what the phone waited, from the first request to the last answer, the member’s connection included, so it is longer than under Stats.'
+          ? 'what the phone or computer waited, from the first request to the last answer, the member’s connection included, so it is longer than under Stats.'
           : 'the server’s part, from the first request to the last answer; members also wait for their connection and for the screen to draw.'}{' '}
         A break in a line is a time with nothing to measure, and the last minute or hour may still
         be filling. 7 days and 30 days are whole days and end with yesterday, so a day still filling
@@ -211,6 +346,24 @@ export function AppSpeed({
           onChange={setSection}
           className="py-[7px]"
         />
+        <div className="mt-1 grid gap-3 sm:grid-cols-2">
+          <DeviceChoice
+            device={device}
+            apps={atCloudflare ? versions.map((v) => v.app) : []}
+            onChange={(next) => {
+              setDevice(next);
+              // Another device may never have had this version.
+              setVersion('all');
+            }}
+          />
+          {atCloudflare ? (
+            <VersionChoice
+              version={version}
+              versions={versions.filter((v) => isOf(device, v.app))}
+              onChange={setVersion}
+            />
+          ) : null}
+        </div>
       </div>
 
       {error ? (
@@ -231,6 +384,19 @@ export function AppSpeed({
           Earlier days were never saved, so these charts start there and reach a full{' '}
           {speed?.buckets ?? 30} days around {filling.full}.
           {span === '30d' ? ' Until then, 7 days shows the same days larger.' : ''}
+        </p>
+      ) : null}
+
+      {speed && !atCloudflare && device !== 'all' && unit === 'day' ? (
+        <p className="mt-3 rounded-[11px] border border-line bg-paper px-3 py-2.5 text-[0.8125rem] text-ink2 leading-[1.45]">
+          <b className="font-bold text-ink">One kind of device can be shown for 7 days at most.</b>{' '}
+          The daily numbers saved before that put all devices together.
+        </p>
+      ) : null}
+
+      {speed?.sections[section].every((p) => p === null) ? (
+        <p className="mt-3 rounded-[11px] border border-line bg-paper px-3 py-2.5 text-[0.8125rem] text-ink2 leading-[1.45]">
+          <b className="font-bold text-ink">{label}:</b> no page loads in this time.
         </p>
       ) : null}
 
@@ -366,9 +532,6 @@ export function AppSpeed({
                   )}
                 </tbody>
               </table>
-              {points.every((p) => p === null) ? (
-                <p className="py-2 text-[0.8125rem] text-grey">No page loads in this time.</p>
-              ) : null}
             </div>
           </details>
         </div>

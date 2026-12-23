@@ -47,6 +47,12 @@ values
    'C5–C8', 'CA', null, true, null),
   ('eeeeeeee-8080-0000-0000-000000000005', 'mentor', 'active', 'Admin', '14085558005', '1984-01-01',
    'T1–T6', 'CA', null, true, null);
+-- Each signed in, by a session with their own id (20261222110000).
+insert into auth.users (id, instance_id, aud, role)
+select m.id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+  from public.members m where m.id::text like '________-8080-%' on conflict do nothing;
+insert into auth.sessions (id, user_id)
+select u.id, u.id from auth.users u where u.id::text like '________-8080-%';
 update public.members set is_admin = true where id = 'eeeeeeee-8080-0000-0000-000000000005';
 
 insert into public.invites (phone_raw, invited_by_member_id)
@@ -67,12 +73,12 @@ select id, 'aaaaaaaa-8080-0000-0000-000000000001', 'going' from public.events li
 -- Leaver writes to Other; Other reports Leaver's post.
 set local role authenticated;
 select set_config('request.jwt.claims',
-  '{"sub":"aaaaaaaa-8080-0000-0000-000000000001","role":"authenticated","phone":"14085558001"}', true) is not null as ok;
+  '{"sub":"aaaaaaaa-8080-0000-0000-000000000001","role":"authenticated","session_id":"aaaaaaaa-8080-0000-0000-000000000001","phone":"14085558001"}', true) is not null as ok;
 select public.chat_open_direct('bbbbbbbb-8080-0000-0000-000000000002') as thread \gset
 insert into public.chat_messages (thread_id, author_id, body)
 values (:'thread', 'aaaaaaaa-8080-0000-0000-000000000001', 'See you at rugby.');
 select set_config('request.jwt.claims',
-  '{"sub":"bbbbbbbb-8080-0000-0000-000000000002","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"bbbbbbbb-8080-0000-0000-000000000002","role":"authenticated","session_id":"bbbbbbbb-8080-0000-0000-000000000002"}', true) is not null as ok;
 select public.chat_report_post('80800000-0000-0000-0000-0000000000a1', 'testing') is not null as reported;
 reset role;
 
@@ -94,7 +100,7 @@ reset role;
 \echo '== 2. an administrator is refused (expect ERROR: An administrator''s account cannot be deleted) =='
 set local role authenticated;
 select set_config('request.jwt.claims',
-  '{"sub":"eeeeeeee-8080-0000-0000-000000000005","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"eeeeeeee-8080-0000-0000-000000000005","role":"authenticated","session_id":"eeeeeeee-8080-0000-0000-000000000005"}', true) is not null as ok;
 savepoint admin_call;
 select public.delete_my_account();
 rollback to savepoint admin_call;
@@ -102,7 +108,7 @@ rollback to savepoint admin_call;
 \echo ''
 \echo '== 3. Leaver deletes their own account (expect authenticated, then no error) =='
 select set_config('request.jwt.claims',
-  '{"sub":"aaaaaaaa-8080-0000-0000-000000000001","role":"authenticated","phone":"14085558001"}', true) is not null as ok;
+  '{"sub":"aaaaaaaa-8080-0000-0000-000000000001","role":"authenticated","session_id":"aaaaaaaa-8080-0000-0000-000000000001","phone":"14085558001"}', true) is not null as ok;
 select current_user;
 select public.delete_my_account();
 reset role;

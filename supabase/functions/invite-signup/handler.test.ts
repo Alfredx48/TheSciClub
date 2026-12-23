@@ -30,6 +30,7 @@ function deps(
     mayJoin: vi.fn(() => Promise.resolve(mayJoin)),
     createConfirmedUser: vi.fn(() => Promise.resolve(made ? 'new-account' : null)),
     noteUnproven: vi.fn(() => Promise.resolve(noted)),
+    noteTextedJoin: vi.fn(() => Promise.resolve(noted)),
     removeUser: vi.fn(() => Promise.resolve()),
   } satisfies Deps;
 }
@@ -79,6 +80,15 @@ describe('with a texted invitation’s link (20261206120000)', () => {
     expect(d.textInviteNumber).toHaveBeenCalledWith('tok');
     expect(d.createConfirmedPhoneUser).toHaveBeenCalledWith('14155550176', 'long enough');
     expect(d.createConfirmedUser).not.toHaveBeenCalled();
+  });
+
+  it('notes how they joined, and takes the account away again when it cannot', async () => {
+    const d = deps();
+    await inviteSignup(byText, d);
+    expect(d.noteTextedJoin).toHaveBeenCalledWith('new-account');
+    const unnoted = deps({ noted: false });
+    expect(await inviteSignup(byText, unnoted)).toEqual({ created: false });
+    expect(unnoted.removeUser).toHaveBeenCalledWith('new-account');
   });
 
   it('refuses any other number, a dead link, and a number Auth already has', async () => {

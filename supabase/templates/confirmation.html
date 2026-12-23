@@ -1,14 +1,21 @@
 <!doctype html>
 <html lang="en">
   <body style="margin:0;padding:24px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
-    <p style="margin:0 0 24px;font-size:22px;font-weight:bold;">The SCI Club</p>
-    <p style="margin:0 0 20px;">Tap to confirm your email and finish joining The SCI Club.</p>
+    <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+      <tr>
+        <td style="padding:0 10px 24px 0;vertical-align:middle;">
+          <img src="https://thesciclub.com/favicon-192x192.png" width="52" height="52" alt="" style="display:block;border:0;border-radius:12px;">
+        </td>
+        <td style="padding:0 0 24px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:bold;color:#112b4c;">The SCI Club</td>
+      </tr>
+    </table>
+    <p style="margin:0 0 8px;">{{ with or .Data.first_name .Data.given_name .Data.display_name .Data.full_name .Data.name }}Hi {{ . }}, your verification code is{{ else }}Your verification code is{{ end }}</p>
+    <p style="margin:0 0 8px;font-size:34px;font-weight:bold;letter-spacing:4px;font-family:'Courier New',Courier,monospace;">{{ .Token }}</p>
+    <p style="margin:0 0 28px;">To copy the code, press and hold the code and tap Copy. Then tap Paste code where you are joining.</p>
+    <p style="margin:0 0 20px;">Or tap the button to confirm your email and finish joining The SCI Club.</p>
     <p style="margin:0 0 32px;">
       <a href="{{ .SiteURL }}/auth/confirm.html?type=email&token_hash={{ .TokenHash }}&next={{ .RedirectTo }}" style="display:inline-block;padding:16px 28px;background:#111111;color:#ffffff;font-size:20px;font-weight:bold;text-decoration:none;border-radius:8px;">Tap to confirm</a>
     </p>
-    <p style="margin:0 0 8px;">Or type this code where you are joining:</p>
-    <p style="margin:0 0 8px;font-size:34px;font-weight:bold;letter-spacing:4px;font-family:'Courier New',Courier,monospace;">{{ .Token }}</p>
-    <p style="margin:0 0 28px;">To copy it, press and hold the code and tap Copy. Then tap Paste code where you are joining.</p>
     <p style="margin:0 0 20px;">If you did not sign up, ignore this email: nothing happens without it.</p>
   </body>
 </html>

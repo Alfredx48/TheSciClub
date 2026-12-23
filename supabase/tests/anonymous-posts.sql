@@ -2,7 +2,7 @@
 -- writer learns who wrote one, administrators included; administrators flag
 -- them, and a flag is a strike that also pauses anonymous posting; the third
 -- strike pauses the membership for 30 days, and three after that close it; the
--- writer still edits it and hears about replies; a block still hides it; the Marketplace stays named.
+-- writer still edits it and hears about replies; a block goes by the name shown, so it does not hide it; the Marketplace stays named.
 -- Run in one transaction that is rolled back.
 
 insert into public.members (id, type, status, display_name, phone, birth_date, level_range, state, city, is_admin)
@@ -117,7 +117,7 @@ insert into public.chat_posts (topic_id, author_id, body, anonymous)
 values ((select id from probe where key = 'sale'), null, 'Anonymous offer', true);
 rollback to savepoint s7c;
 
-\echo '8. a member the asker blocked: expect 0 topics, 0 posts, 0 in the room list'
+\echo '8. a member the asker blocked still sees it, so a block tells nobody who wrote it: expect 1 topic, every anonymous post, 1 in the room list'
 select set_config('request.jwt.claims', '{"sub":"aaaaaaaa-a90a-0000-0000-00000000000d","role":"authenticated"}', true) is not null as ok;
 select count(*) as topics from public.chat_topics where id = (select id from probe where key = 'topic');
 select count(*) as anonymous_posts from public.chat_posts where topic_id = (select id from probe where key = 'topic') and anonymous;

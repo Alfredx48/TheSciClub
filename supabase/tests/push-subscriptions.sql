@@ -30,6 +30,12 @@ values
   ('aaaaaaaa-4444-0000-0000-00000000000a', 'peer', 'active',    'Holder',   '19990000050', '1980-01-01', 'T1–T6', 'CA'),
   ('bbbbbbbb-4444-0000-0000-00000000000b', 'peer', 'active',    'Nosy',     '19990000051', '1981-01-01', 'T1–T6', 'CA'),
   ('dddddddd-4444-0000-0000-00000000000d', 'peer', 'suspended', 'Paused',   '19990000053', '1983-01-01', 'C5–C8', 'CA');
+-- Each signed in, by a session with their own id (20261222110000).
+insert into auth.users (id, instance_id, aud, role)
+select m.id, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated'
+  from public.members m where m.id::text like '________-4444-%' on conflict do nothing;
+insert into auth.sessions (id, user_id)
+select u.id, u.id from auth.users u where u.id::text like '________-4444-%';
 
 -- Realistic shapes: an Apple endpoint, an 87-character p256dh, a 22-character auth.
 \set phone '''https://web.push.apple.com/QGuQyavXutnMH8mWDnUGfzzHmU_kaWCbzkMwHcrk0LXGE7B3/'''
@@ -39,7 +45,7 @@ values
 \set auth '''tBHItJI5svbpez7KI4CCXg'''
 
 select set_config('request.jwt.claims',
-  '{"sub":"aaaaaaaa-4444-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"aaaaaaaa-4444-0000-0000-00000000000a","role":"authenticated","session_id":"aaaaaaaa-4444-0000-0000-00000000000a"}', true) is not null as ok;
 set local role authenticated;
 
 \echo ''
@@ -79,7 +85,7 @@ rollback to savepoint direct_update;
 \echo ''
 \echo '== 5. THE ONE THAT MATTERS: nobody reads anybody else''s (expect 0, not 2) =='
 select set_config('request.jwt.claims',
-  '{"sub":"bbbbbbbb-4444-0000-0000-00000000000b","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"bbbbbbbb-4444-0000-0000-00000000000b","role":"authenticated","session_id":"bbbbbbbb-4444-0000-0000-00000000000b"}', true) is not null as ok;
 select current_user, count(*) as visible_to_another_member from public.push_subscriptions;
 
 \echo ''
@@ -98,7 +104,7 @@ select count(*) as nosy_now_holds from public.push_subscriptions;
 \echo ''
 \echo '== 7b. and Holder has only the tablet left (expect 1, the Google one) =='
 select set_config('request.jwt.claims',
-  '{"sub":"aaaaaaaa-4444-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"aaaaaaaa-4444-0000-0000-00000000000a","role":"authenticated","session_id":"aaaaaaaa-4444-0000-0000-00000000000a"}', true) is not null as ok;
 select endpoint like 'https://jmt17.google.com/%' as is_the_tablet from public.push_subscriptions;
 
 \echo ''
@@ -129,7 +135,7 @@ rollback to savepoint bad_keys;
 \echo ''
 \echo '== 10. a paused member cannot turn notifications on (expect ERROR, a sentence) =='
 select set_config('request.jwt.claims',
-  '{"sub":"dddddddd-4444-0000-0000-00000000000d","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"dddddddd-4444-0000-0000-00000000000d","role":"authenticated","session_id":"dddddddd-4444-0000-0000-00000000000d"}', true) is not null as ok;
 savepoint paused_on;
 select public.push_subscribe('https://web.push.apple.com/paused', :p256dh, :auth);
 rollback to savepoint paused_on;
@@ -159,14 +165,14 @@ set local role postgres;
 insert into public.push_subscriptions (endpoint, member_id, p256dh, auth)
 values ('https://web.push.apple.com/noted', 'aaaaaaaa-4444-0000-0000-00000000000a', :p256dh, :auth);
 select set_config('request.jwt.claims',
-  '{"sub":"bbbbbbbb-4444-0000-0000-00000000000b","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"bbbbbbbb-4444-0000-0000-00000000000b","role":"authenticated","session_id":"bbbbbbbb-4444-0000-0000-00000000000b"}', true) is not null as ok;
 set local role authenticated;
 select public.note_my_push_device('https://web.push.apple.com/noted', 'computer', 'x', 'y');
 set local role postgres;
 select device as after_another_member from public.push_subscriptions
  where endpoint = 'https://web.push.apple.com/noted';
 select set_config('request.jwt.claims',
-  '{"sub":"aaaaaaaa-4444-0000-0000-00000000000a","role":"authenticated"}', true) is not null as ok;
+  '{"sub":"aaaaaaaa-4444-0000-0000-00000000000a","role":"authenticated","session_id":"aaaaaaaa-4444-0000-0000-00000000000a"}', true) is not null as ok;
 set local role authenticated;
 select public.note_my_push_device('https://web.push.apple.com/noted', 'iphone-app', '2026-11-23T02:00', null);
 set local role postgres;

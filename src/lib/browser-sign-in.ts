@@ -8,7 +8,7 @@ import { isNative } from '@/lib/standalone';
  * The iPhone app, signed in by the browser's sign-in (the owner, 2026-11-15:
  * "Could we add an option in the app to open the browser and pass the cookie
  * back?", then "without even having the user tap"; 20261115110000):
- * "Continue sign in using your browser (no password)" on Welcome back.
+ * "Continue with browser" on Welcome back.
  *
  * The app makes a secret, keeps it, and opens /app-sign-in in the member's own
  * browser with only its sha256 (the pairing). That browser, signed in already

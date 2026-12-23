@@ -4,12 +4,12 @@
  * this asks the database for its Resend id as the caller (admin_email_message_id refuses
  * anyone but an administrator, 20261123150000), fetches the email from Resend, and returns
  * its subject, sender, time and words with the sign-in codes and one-time links hidden
- * (hide.ts). Never the address it went to.
+ * (email-privacy.ts). Never the address it went to.
  *
  * Secret: RESEND_API_KEY, which must be a full-access key to read emails; RESEND_READ_KEY,
  * if set, is used instead (a sending-only key cannot read).
  */
-import { framedHtml, hideSecrets } from './hide.ts';
+import { framedHtml, hideSecrets } from '../_shared/email-privacy.ts';
 
 declare const Deno: {
   env: { get(name: string): string | undefined };
@@ -80,7 +80,7 @@ Deno.serve(async (request) => {
     last_event?: string;
   };
   return answer(200, {
-    subject: e.subject ?? null,
+    subject: e.subject ? hideSecrets(e.subject) : null,
     from: e.from ?? null,
     at: e.created_at ?? null,
     last_event: e.last_event ?? null,

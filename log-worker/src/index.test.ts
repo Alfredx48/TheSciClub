@@ -7,6 +7,7 @@ import {
   dayStart,
   keep,
   nextDay,
+  type Only,
   Reader,
   type Row,
   type Sql,
@@ -147,6 +148,34 @@ describe('the numbers', () => {
     // Each opening is two taps: the first requests, then the one 8 seconds later.
     const whole = new Reader(sql, NOW).appSpeed('7d').sections.all?.at(-1);
     expect(whole?.slice(0, 2)).toEqual([48, 1.5]);
+  });
+
+  it('are of the device and the version asked for, before and after a day is added up', () => {
+    const sql = database();
+    const at = NOW - 30 * HOUR;
+    const open = (visit: string, app: string, version: string | null, release: string) => {
+      keep(sql, clean(sent({ visit, app, version, release }, [{}]), at).pages, [], at);
+    };
+    open('visit-0001', 'iphone-store-app', '1.9.2 (71)', '2026-12-19T06:11');
+    open('visit-0002', 'iphone-store-app', '1.9.3 (72)', '2026-12-19T06:11');
+    open('visit-0003', 'ipad', null, '2026-12-20T18:00');
+    open('visit-0004', 'computer', null, '2026-12-20T18:00');
+    // The day the log began is not shown, so it began the day before.
+    keep(sql, clean(sent({}, [{}]), at - 24 * HOUR).pages, [], at - 24 * HOUR);
+    const loads = (only: Only) =>
+      new Reader(sql, NOW).appSpeed('7d', only).sections.all?.at(-1)?.[0] ?? 0;
+    const all = () => [
+      loads({}),
+      loads({ device: 'iphone' }),
+      loads({ app: 'iphone-store-app', version: '1.9.3 (72)' }),
+      loads({ version: '2026-12-20T18:00' }),
+      loads({ device: 'android' }),
+      loads({ app: "x' or '1' = '1" }),
+    ];
+    expect(all()).toEqual([4, 3, 1, 2, 0, 0]);
+    settle(sql, NOW);
+    expect(all()).toEqual([4, 3, 1, 2, 0, 0]);
+    expect(new Reader(sql, NOW).appSpeed('7d', { device: 'android' }).versions).toHaveLength(4);
   });
 
   it('cuts days at midnight in Los Angeles, across a clock change', () => {
