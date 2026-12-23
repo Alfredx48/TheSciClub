@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { inUse } from './guides';
-import { onOldWiki } from './old-wiki';
 import { Credit } from './rich-text';
 import { SPORTS, type SportId } from './sports';
 
@@ -26,7 +25,7 @@ export function SportTop({ sport, children }: { sport: SportId; children: ReactN
       {photo && (
         <figure className="relative h-64 sm:h-80 lg:h-full">
           <img
-            src={onOldWiki(photo.src)}
+            src={photo.src}
             alt={photo.alt ?? ''}
             className="absolute inset-0 h-full w-full object-cover"
           />

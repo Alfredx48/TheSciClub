@@ -1,5 +1,4 @@
-# The old wiki's addresses. Organizations, handcycles and their makers have a page here; the rest is still on the old wiki,
-# at wiki1.ablebodied.org, until it has been moved.
+# The old wiki’s addresses. Its organizations, handcycles, makers and grants have a page here; what has none opens the front page.
 /handcycles /sport/cycling 301
 /books/united-states/page/ability-first-sports /org/ability-first-sports 301
 /books/united-states/page/able-bodied /org/able-bodied-inc 301
@@ -533,15 +532,33 @@
 /shelves/handcycle-manufacturers /makers 301
 /books/grant-guide/* /grants 301
 /books/2026/page/multi-day-handcycling-and-amtb-camps-2026 /camps 301
-/books/* https://wiki1.ablebodied.org/books/:splat 302
-/shelves/* https://wiki1.ablebodied.org/shelves/:splat 302
-/uploads/* https://wiki1.ablebodied.org/uploads/:splat 302
-/attachments/* https://wiki1.ablebodied.org/attachments/:splat 302
-/link/* https://wiki1.ablebodied.org/link/:splat 302
-/user/* https://wiki1.ablebodied.org/user/:splat 302
-/pages/* https://wiki1.ablebodied.org/pages/:splat 302
-/tags/* https://wiki1.ablebodied.org/tags/:splat 302
-/books https://wiki1.ablebodied.org/books 302
-/shelves https://wiki1.ablebodied.org/shelves 302
-/login https://wiki1.ablebodied.org/login 302
-/search https://wiki1.ablebodied.org/search 302
+/books/grant-guide/page/grants-in-united-states /grants 301
+/books/handbikegarageit/page/scrambler /handcycle/handbikegarageit-scrambler 301
+/books/top-end-3HZ/page/top-end-force-3-dual-motor /handcycle/top-end-e-force-3 301
+/books/top-end-3HZ/page/top-end-force-3-original /handcycle/top-end-force-3 301
+/books/wiki-guides/page/welcome-to-the-able-bodied-wiki / 301
+/books/united-states/page/northeast-passage /org/northeast-passage 301
+/books/united-states/page/action-sports /org/adaptive-action-sports 301
+/books/united-states/page/city-of-san-diego-parks-recreation-therapeutic-recreation-services /org/city-of-san-diego-therapeutic-recreation-services 301
+/books/united-states/page/higher-ground-usa-inc /org/higher-ground-sun-valley 301
+/books/reactive-adaptations/page/mako-1tq /handcycle/reactive-adaptations-mako 301
+/books/reactive-adaptations/page/nuke /handcycle/reactive-adaptations-nuke 301
+/books/reactive-adaptations/page/reactive-adaptations-bomber /handcycle/reactive-adaptations-bomber-rs 301
+/books/reactive-adaptations/page/reactive-adaptations-bomber-e2v /handcycle/reactive-adaptations-bomber-rs 301
+/books/reactive-adaptations/page/reactive-adaptations-bomber-rs /handcycle/reactive-adaptations-bomber-rs 301
+/books/reactive-adaptations/page/reactive-adaptations-hammerhead /handcycle/reactive-adaptations-hammerhead 301
+/books/reactive-adaptations/page/reactive-adaptations-mako /handcycle/reactive-adaptations-mako 301
+/books/reactive-adaptations/page/reactive-adaptations-nuke /handcycle/reactive-adaptations-nuke 301
+/books/reactive-adaptations/page/reactive-adaptations-stinger /handcycle/reactive-adaptations-stinger 301
+/books/reactive-adaptations/page/reactive-adaptations-wildcat-t1 /handcycle/reactive-adaptations-wildcat-t1 301
+/books/handcycle-manufacturers/* /makers 302
+/books/* / 302
+/shelves/* / 302
+/link/* / 302
+/pages/* / 302
+/tags/* / 302
+/user/* / 302
+/books / 302
+/shelves / 302
+/login / 302
+/search / 302

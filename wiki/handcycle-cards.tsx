@@ -12,7 +12,6 @@ import {
   styleOf,
 } from './handcycles';
 import { Handcycle as HandcycleIcon, QuadFriendly } from './icons';
-import { onOldWiki } from './old-wiki';
 import { LINK, PageLink } from './shell';
 
 const models = (n: number) => (n === 1 ? '1 model' : `${n} models`);
@@ -61,7 +60,7 @@ export function StylePicture({
   const riding = inUse('cycling', id);
   return (
     <img
-      src={riding ? onOldWiki(riding.src) : picture}
+      src={riding ? riding.src : picture}
       alt={riding ? (riding.alt ?? '') : shows}
       loading="lazy"
       className={`${className} ${riding ? 'bg-tint object-cover' : 'bg-white object-contain p-3'}`}
@@ -192,7 +191,7 @@ export function Tags({ handcycle: { eAssist = 'no', quad } }: { handcycle: Handc
 export function Picture({ handcycle, className }: { handcycle: Handcycle; className: string }) {
   return handcycle.picture ? (
     <img
-      src={onOldWiki(handcycle.picture)}
+      src={handcycle.picture}
       alt=""
       loading="lazy"
       className={`${className} bg-white object-contain p-2`}

@@ -9,7 +9,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "The Force 3 with a Shimano motor, for paved trails and gravel. It suits riders of all levels.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-e-force-3-photo-de29.jpg",
+    "picture": "/org-photos/top-end-e-force-3-photo-de29.webp",
     "link": "https://topendsportsllc.com/e-force-3-handcycles-aaja/",
     "specs": {
       "Weight": "60 lb (27 kg)",
@@ -78,7 +78,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "A first handcycle for roads and paved trails. Two tools make all the adjustments, and it arrives assembled.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg",
+    "picture": "/org-photos/top-end-force-3-photo-5dc8.webp",
     "link": "https://topendsportsllc.com/top-end-force-3-handcycle/",
     "specs": {
       "Gears": "10 speeds, 11-42 cassette with one 34-tooth chainring",
@@ -151,7 +151,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "A light handcycle for gravel and roads, made for riding without a motor.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-xcr-gravel-photo-7701.jpg",
+    "picture": "/org-photos/sport-on-xcr-gravel-photo-7701.webp",
     "link": "https://sport-on.com/en/catalog/xcr-gravel-2/",
     "specs": {
       "Length": "86.6 in (220 cm)",
@@ -213,7 +213,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "A light handcycle for paved paths, dirt roads and easy trails.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-xcr-photo-7a12.jpg",
+    "picture": "/org-photos/sport-on-xcr-photo-7a12.webp",
     "link": "https://sport-on.com/en/catalog/xcr/",
     "specs": {
       "Length": "89.4 in (227 cm)",
@@ -288,7 +288,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "A handcycle for children that adjusts as they grow, for roads, paths and easy dirt.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-troublemaker-photo-3f5d.jpg",
+    "picture": "/org-photos/sport-on-troublemaker-photo-3f5d.webp",
     "link": "https://sport-on.com/en/catalog/troublemaker/",
     "specs": {
       "Ages": "8 to 14",
@@ -332,7 +332,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "A magnesium handcycle for gravel and roads. Lasher Sport has closed.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-arc-photo-5380.jpg",
+    "picture": "/org-photos/lasher-arc-photo-5380.webp",
     "link": "https://lashersport.com/arc/",
     "specs": {
       "Weight": "20.5 kg (45 lb)",
@@ -360,7 +360,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "The ARC with a motor. Lasher Sport has closed.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-arc-e-photo-2e06.jpg",
+    "picture": "/org-photos/lasher-arc-e-photo-2e06.webp",
     "link": "https://medicalexpo.com/prod/lasher-sport/product-4588548-1179313.html",
     "specs": {
       "Weight": "65 lb (29.5 kg)",
@@ -393,7 +393,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "A gravel handcycle. The rear wheels switch between two sizes.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-sterrato-photo-30e8.jpg",
+    "picture": "/org-photos/maddiline-sterrato-photo-30e8.webp",
     "link": "https://www.maddiline.com/en/handbike/sterrato-en",
     "specs": {
       "Length": "200 cm with 20 in rear wheels, 220 cm with 27.5 in",
@@ -444,7 +444,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "An everyday handcycle for paths and dirt roads. The Race-X has no motor and can become a Race-XE, which does.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-race-x-xe-photo-3eef.jpg",
+    "picture": "/org-photos/maddiline-race-x-xe-photo-3eef.webp",
     "link": "https://www.maddiline.com/en/handbike/race-x-en",
     "specs": {
       "Gears": "11 or 12 speeds, mechanical or electronic",
@@ -514,7 +514,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "An electric handcycle for paths, roads and mixed surfaces. The motor adds to your cranking, and a thumb throttle helps you start.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-ryder-e1-photo-7190.jpg",
+    "picture": "/org-photos/freedom-ryder-e1-photo-7190.webp",
     "link": "https://freedomryder.com/products/e1-handcycle",
     "specs": {
       "Weight": "64 lb (29 kg), 55 lb (25 kg) without battery",
@@ -589,7 +589,7 @@
       "Wheels": "24 in",
       "Frame": "Magnesium"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-arc-e-youth.jpg",
+    "picture": "/org-photos/lasher-arc-e-youth.webp",
     "gone": true,
     "photos": [
       {
@@ -610,7 +610,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "An earlier off-road model with a motor. Maddiline no longer lists it, but Bike-On does.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-crosswind.jpg",
+    "picture": "/org-photos/maddiline-crosswind.webp",
     "link": "https://bike-on.com/shop/p/maddiline-crosswind",
     "specs": {
       "Motor": "750 W",
@@ -665,7 +665,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "A titanium gravel handcycle with a slightly longer frame than the Kebnekaise, for stability at speed.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/tiarrow-gravel-s.jpg",
+    "picture": "/org-photos/tiarrow-gravel-s.webp",
     "link": "https://bike-on.com/shop/p/tiarrow-gravel-s",
     "specs": {
       "Frame": "Titanium frame and fork, 41 cm",
@@ -714,7 +714,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "A light titanium handcycle for roads, paths and gravel. It is easy to lift into a car.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/tiarrow-kebnekaise.jpg",
+    "picture": "/org-photos/tiarrow-kebnekaise.webp",
     "link": "https://bike-on.com/shop/p/tiarrow-keb",
     "specs": {
       "Frame": "Titanium frame and fork, 41 cm",
@@ -776,7 +776,7 @@
     "price": "Discontinued (buy used)",
     "quad": true,
     "about": "A reclined race handcycle. The Force RX replaced it.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png",
+    "picture": "/org-photos/screenshot-2025-12-02-at-10-41-24-am.webp",
     "checked": "December 2026",
     "gone": true,
     "photos": [
@@ -797,7 +797,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "A road and race handcycle with a reclined seat. Its parts can be upgraded as you improve.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-rx-photo-dd49.jpg",
+    "picture": "/org-photos/top-end-force-rx-photo-dd49.webp",
     "link": "https://topendsportsllc.com/top-end-force-rx-handcycle/",
     "specs": {
       "Frame": "6061-T6 aluminum, with a reclined carbon backrest",
@@ -858,7 +858,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "A road and race handcycle with an upright seat, for riders with trunk control.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-g-photo-0e1a.jpg",
+    "picture": "/org-photos/top-end-force-g-photo-0e1a.webp",
     "link": "https://topendsportsllc.com/top-end-force-g-handcycle/",
     "specs": {
       "Frame": "6061-T6 aluminum",
@@ -924,7 +924,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "The top race handcycle, all carbon. The fork adjusts in height and reach.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-carbide3-photo-6639.jpg",
+    "picture": "/org-photos/maddiline-carbide3-photo-6639.webp",
     "link": "https://www.maddiline.com/en/handbike/carbide3-en",
     "specs": {
       "Length": "82.7 to 86.6 in (210 to 220 cm)",
@@ -975,7 +975,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "A road handcycle you can set up low for racing or higher for comfort and a better view.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-pro-evo-photo-63b9.jpg",
+    "picture": "/org-photos/maddiline-pro-evo-photo-63b9.webp",
     "link": "https://www.maddiline.com/en/handbike/pro-evo-en",
     "specs": {
       "Gears": "12 to 24 speeds, mechanical or electronic",
@@ -1026,7 +1026,7 @@
       "Gears": "Shimano 3x10",
       "Brakes": "SRAM"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sunrise-medical-shark-rs.jpg",
+    "picture": "/org-photos/sunrise-medical-shark-rs.webp",
     "photos": [
       {
         "src": "/photos/sunrise-medical-shark-rs-1.webp",
@@ -1078,7 +1078,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "A road handcycle with more adjustment than the RS. The leg length and backrest adjust.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sunrise-medical-shark-rt.jpg",
+    "picture": "/org-photos/sunrise-medical-shark-rt.webp",
     "link": "https://www.sunrisemedical.co.uk/sports/rgk/sports-wheelchairs/shark-rt",
     "specs": {
       "Weight": "From 32.8 lb (14.9 kg)",
@@ -1141,7 +1141,7 @@
       "Frame": "Carbon fiber, aluminum fork",
       "Quad options": "Elbow shifting and brakes"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-carbide2.jpg",
+    "picture": "/org-photos/maddiline-carbide2.webp",
     "checked": "December 2026",
     "photos": [
       {
@@ -1175,7 +1175,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "A light road handcycle. It comes with a standard or a reclined front frame.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/praschberger-speedbike-comp-s.jpg",
+    "picture": "/org-photos/praschberger-speedbike-comp-s.webp",
     "link": "https://praschberger.com/en/speedbike-comp-s/",
     "specs": {
       "Weight": "About 35.3 lb (16 kg)",
@@ -1230,7 +1230,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "A carbon race handcycle that you kneel in, for riders with strong trunk control.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-k1-k2-kneeler.jpg",
+    "picture": "/org-photos/carbonbike-k1-k2-kneeler.webp",
     "link": "https://topendsportsllc.com/carbonbike-k1-k2-kneeler/",
     "specs": {
       "Frame": "Carbon fiber",
@@ -1263,7 +1263,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "A proven carbon race handcycle that comes in six sizes.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-r-2020.jpg",
+    "picture": "/org-photos/carbonbike-r-2020.webp",
     "link": "https://topendsportsllc.com/carbonbike-r-2020-handcycle/",
     "specs": {
       "Frame": "Carbon fiber, two lengths",
@@ -1313,7 +1313,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "A carbon race handcycle made to measure, with a short wheelbase for quicker handling.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-vento.jpg",
+    "picture": "/org-photos/carbonbike-vento.webp",
     "link": "https://topendsportsllc.com/vento/",
     "specs": {
       "Sizes": "Built to the rider's measurements",
@@ -1354,7 +1354,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "The Vento with more adjustment and finer finishing, for racing at the top level.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-vento-pro.jpg",
+    "picture": "/org-photos/carbonbike-vento-pro.webp",
     "link": "https://topendsportsllc.com/new-carbonbike-vento-pro/",
     "specs": {
       "Sizes": "Built to the rider's measurements",
@@ -1393,7 +1393,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "The Vento Pro with changes for quadriplegic racers.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-vento-pro-tetra.jpg",
+    "picture": "/org-photos/carbonbike-vento-pro-tetra.webp",
     "link": "https://topendsportsllc.com/new-carbonbike-vento-pro-tetra-h1-h2/",
     "specs": {
       "Sizes": "Built to the rider's measurements",
@@ -1433,7 +1433,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "The Vento for quadriplegic racers in the H1 and H2 classes.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/carbonbike-vento-tetra.jpg",
+    "picture": "/org-photos/carbonbike-vento-tetra.webp",
     "link": "https://topendsportsllc.com/new-carbonbike-vento-tetra-h1-h2/",
     "specs": {
       "Sizes": "Built to the rider's measurements",
@@ -1475,7 +1475,7 @@
     "price": "$19,970 (Duo)",
     "eAssist": "no",
     "about": "An earlier carbon racing handcycle. JetBike now lists the Perun on its own site. Ask Bike-On about the Alfa.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/jetbike-alfa.jpg",
+    "picture": "/org-photos/jetbike-alfa.webp",
     "link": "https://bike-on.com/shop/p/jetbike-alfa-duo",
     "specs": {
       "Wheels": "26 in or 28 in front",
@@ -1523,7 +1523,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "An earlier carbon racing handcycle. In December 2026 Bike-On had one used demo bike for sale.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/jetbike-gamma.jpg",
+    "picture": "/org-photos/jetbike-gamma.webp",
     "link": "https://bike-on.com/shop/p/discount-jetbike-gamma-mono",
     "specs": {
       "Wheels": "26 in front",
@@ -1567,7 +1567,7 @@
       "Brakes": "Side-pull",
       "Frame": "Rigid aluminum"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/oracing-nat-r.jpg",
+    "picture": "/org-photos/oracing-nat-r.webp",
     "link": "https://www.oracing.es/",
     "sources": ["https://www.eastin.eu/en/searches/products/detail/database-rehadat/id-tec_132114"],
     "photos": [
@@ -1596,7 +1596,7 @@
       "Brakes": "Hydraulic disc",
       "Frame": "Rigid aluminum"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/oracing-nat-m.jpg",
+    "picture": "/org-photos/oracing-nat-m.webp",
     "link": "https://www.oracing.es/",
     "sources": ["https://www.eastin.eu/en/searches/products/detail/database-rehadat/id-tec_132084"],
     "videos": [
@@ -1624,7 +1624,7 @@
     "eAssist": "no",
     "about": "A low racing and touring handcycle with leg supports.",
     "link": "https://freedomconcepts.com/product/strae-series/strae-sport/",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-strae-sport.jpg",
+    "picture": "/org-photos/freedom-concepts-strae-sport.webp",
     "checked": "December 2026",
     "specs": {
       "Max rider weight": "250 lb (113 kg)",
@@ -1663,7 +1663,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "A handcycle for children and adults with full use of their arms and upper body. It also suits people who wear leg braces.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/varna-liberator.jpg",
+    "picture": "/org-photos/varna-liberator.webp",
     "link": "https://www.varnacycles.com/products",
     "specs": {
       "Weight": "About 50 lb (23 kg)",
@@ -1701,7 +1701,7 @@
     "quad": true,
     "suspension": true,
     "about": "The first Rogue, with a Bosch motor and no throttle. The Rogue G2 replaced it.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg",
+    "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
     "link": "https://www.bowheadcorp.com/rogue-documents",
     "checked": "December 2026",
     "note": "Replaced by the Rogue G2. Bike-On still lists it.",
@@ -1776,7 +1776,7 @@
     "quad": true,
     "suspension": true,
     "about": "An off-road handcycle with suspension on all three wheels. It is sold now as the RDA-FS.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-ath-fs-photo-10c9.jpg",
+    "picture": "/org-photos/lasher-ath-fs-photo-10c9.webp",
     "link": "https://www.wheelchairsinmotion.com/products/rda-fab-rda-fs-full-suspension-handcycle",
     "specs": {
       "Max rider weight": "250 lb (113 kg)",
@@ -1831,7 +1831,7 @@
     "quad": true,
     "suspension": true,
     "about": "The ATH-FS with a motor. It is sold now as the RDA-FSe.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-ath-fse-photo-7fcc.jpg",
+    "picture": "/org-photos/lasher-ath-fse-photo-7fcc.webp",
     "link": "https://www.wheelchairsinmotion.com/products/rda-fab-rda-fse-electric-full-suspension-handcycle",
     "specs": {
       "Max rider weight": "250 lb (113 kg)",
@@ -1873,7 +1873,7 @@
     "eAssist": "yes",
     "suspension": true,
     "about": "An off-road electric handcycle with rear suspension. It comes in three versions: Sport, Sport x2 with two batteries, and Ultra with the strongest motor.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handbikegarage-it-scrambler-photo-7ee3.jpg",
+    "picture": "/org-photos/handbikegarage-it-scrambler-photo-7ee3.webp",
     "link": "https://handbikegarage.it/scrambler-900-sport/",
     "specs": {
       "Length": "86.6 in (220 cm), 70.9 in (180 cm) without wheels",
@@ -1955,7 +1955,7 @@
     "quad": true,
     "suspension": true,
     "about": "An off-road handcycle with rear suspension and a high, supportive backrest.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-cwx-photo-3943.jpg",
+    "picture": "/org-photos/maddiline-cwx-photo-3943.webp",
     "link": "https://www.maddiline.com/en/handbike/cwx-en",
     "specs": {
       "Motor": "250, 500 or 750 W",
@@ -2005,7 +2005,7 @@
     "quad": true,
     "suspension": true,
     "about": "An off-road handcycle with rear suspension and a low backrest, for riders with good trunk control.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/maddiline-xtrail-photo-d387.jpg",
+    "picture": "/org-photos/maddiline-xtrail-photo-d387.webp",
     "link": "https://www.maddiline.com/en/handbike/xtrail-en",
     "specs": {
       "Length": "90.6 in (230 cm)",
@@ -2057,7 +2057,7 @@
     "quad": true,
     "suspension": true,
     "about": "A stable three-wheeler for light trails and paths, for new riders, kids and adaptive programs. The throttle helps with starts and steep climbs.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-g2.jpg",
+    "picture": "/org-photos/bowhead-rogue-g2.webp",
     "link": "https://www.bowheadcorp.com/rogue-g2",
     "specs": {
       "Motor": "CYC Photon 2, 250 W or 750 W rated, 1,200 W peak, 135 Nm, with a throttle",
@@ -2127,7 +2127,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "An all-terrain handcycle for dirt roads and easy trails.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/praschberger-speedbike-comp-cc.jpg",
+    "picture": "/org-photos/praschberger-speedbike-comp-cc.webp",
     "link": "https://praschberger.com/en/speedbike-comp-cc/",
     "specs": {
       "Gears": "30 speeds",
@@ -2195,7 +2195,7 @@
     "quad": true,
     "suspension": true,
     "about": "A mountain handcycle with rear suspension. A motor for steep climbs is optional.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/praschberger-speedbike-ibex.jpg",
+    "picture": "/org-photos/praschberger-speedbike-ibex.webp",
     "link": "https://praschberger.com/en/speedbike-ibex/",
     "specs": {
       "Gears": "30 speeds",
@@ -2250,7 +2250,7 @@
     "eAssist": "yes",
     "suspension": true,
     "about": "An electric handcycle for daily rides and trails, legal on the road in Germany and Austria. You can carry a wheelchair or crutches on it.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reset-scout.jpg",
+    "picture": "/org-photos/reset-scout.webp",
     "link": "https://epilog.at/en/scout/",
     "specs": {
       "Length": "86.6 in (2200 mm)",
@@ -2318,7 +2318,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "The Excelerator for children. The seat, cranks and footrests adjust as they grow.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-lil-excelerators-photo-865c.jpg",
+    "picture": "/org-photos/top-end-lil-excelerators-photo-865c.webp",
     "link": "https://topendsportsllc.com/lil-excelerator-handcycle-7nwv/",
     "specs": {
       "Rider height": "42 to 62 in (107 to 157 cm)",
@@ -2381,7 +2381,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "An upright handcycle for teens and adults. The high seat makes transfers easier, and you brake by cranking backward.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg",
+    "picture": "/org-photos/top-end-excelerator-photo-405b.webp",
     "link": "https://topendsportsllc.com/top-end-excelerator-handcycle-cz0l/",
     "specs": {
       "Weight": "About 50 lb (23 kg)",
@@ -2469,7 +2469,7 @@
       "Gears": "27-speed",
       "Wheels": "26\" front, 2 x 20\" rear"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-lupo.jpg",
+    "picture": "/org-photos/stricker-lupo.webp",
     "checked": "December 2026",
     "gone": true,
     "price": "No longer sold",
@@ -2490,7 +2490,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "An upright handcycle for the city and for sports halls. The seat, footrest and backrest adjust.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/decathlon-hb500-adjustable-handbike.jpg",
+    "picture": "/org-photos/decathlon-hb500-adjustable-handbike.webp",
     "link": "https://www.decathlon.ie/p/341912-215022-adjustable-handbike-hb500.html",
     "specs": {
       "Weight": "46.5 lb (21.1 kg)",
@@ -2530,7 +2530,7 @@
     "eAssist": "option",
     "about": "A stable handcycle with a low seat for easier transfers. Foot pedals can be added, and the seat takes harnesses and a head support.",
     "link": "https://freedomconcepts.com/product/expedition-series/defier/",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-defier.jpg",
+    "picture": "/org-photos/freedom-concepts-defier.webp",
     "checked": "December 2026",
     "specs": {
       "Max rider weight": "225 lb (102 kg)",
@@ -2559,7 +2559,7 @@
     "eAssist": "no",
     "about": "An upright handcycle in three sizes, from young children to adults. A helper can steer or brake from behind, and foot pedals can be added.",
     "link": "https://freedomconcepts.com/product/expedition-series/ehdu20/",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-concepts-expedition-ehdu.jpg",
+    "picture": "/org-photos/freedom-concepts-expedition-ehdu.webp",
     "checked": "December 2026",
     "specs": {
       "Max rider weight": "EHDU12: 125 lb. EHDU16: 150 lb. EHDU20: 225 lb",
@@ -2626,7 +2626,7 @@
       "Brakes": "Hydraulic disc",
       "Frame": "Aluminum or steel"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/hase-kettwiesel-handbike.jpg",
+    "picture": "/org-photos/hase-kettwiesel-handbike.webp",
     "checked": "December 2026",
     "note": "Replaced by the Kettwiesel ONE Handbike.",
     "gone": true,
@@ -2658,7 +2658,7 @@
     "checked": "December 2026",
     "eAssist": "yes",
     "about": "A folding electric handcycle that fits in a small car. The seat, cranks and footrests adjust to most riders.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pacific-cycles-e-handy.jpg",
+    "picture": "/org-photos/pacific-cycles-e-handy.webp",
     "link": "https://www.pacific-cycles.com/handy-foldable-electric",
     "specs": {
       "Weight": "63.9 lb (29 kg)",
@@ -2711,7 +2711,7 @@
     "style": "delta-recreational",
     "eAssist": "no",
     "about": "The folding Handy without a motor.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pacific-cycles-handy.jpg",
+    "picture": "/org-photos/pacific-cycles-handy.webp",
     "link": "https://www.pacific-cycles.com/en/handy-foldable",
     "specs": {
       "Folds": "Yes, to half its size",
@@ -2756,7 +2756,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "A simple upright handcycle at a low price. The seat, cranks and footrests adjust.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sun-ht-3-hand-trike.jpg",
+    "picture": "/org-photos/sun-ht-3-hand-trike.webp",
     "link": "https://www.utahtrikes.com/PROD-11617622.html",
     "specs": {
       "Weight": "59 lb (27 kg)",
@@ -2818,7 +2818,7 @@
       "Wheels": "26\"",
       "Frame": "6061-T6 oval aluminum, 4130 chromoly fork"
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-xlt.jpg",
+    "picture": "/org-photos/top-end-excelerator-xlt.webp",
     "checked": "December 2026",
     "gone": true,
     "videos": [
@@ -2848,7 +2848,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "A Sun HT-3 changed so you can use your hands, your feet or both.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/utah-trikes-hand-and-foot-cycle.jpg",
+    "picture": "/org-photos/utah-trikes-hand-and-foot-cycle.webp",
     "link": "https://www.utahtrikes.com/PROD-11618318.html",
     "specs": {
       "Weight": "78 lb (35 kg)",
@@ -2896,7 +2896,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "A handcycle you ride leaning back a little. The crank column lifts out of the way for transfers. With a bracket, the front can attach to a wheelchair.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/varna-ii.jpg",
+    "picture": "/org-photos/varna-ii.webp",
     "link": "https://www.varnacycles.com/products",
     "specs": {
       "Weight": "39 lb (17.7 kg)",
@@ -2936,7 +2936,7 @@
     "quad": true,
     "suspension": true,
     "about": "A hand-cranked mountain bike that leans into turns like a two-wheel bike. For fit riders who want a workout, from gravel to singletrack.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rx-photo-09ab.jpg",
+    "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
     "link": "https://www.bowheadcorp.com/bowhead-rx",
     "specs": {
       "Motor": "Bosch Performance Line Speed, Gen 5, 100 Nm",
@@ -3030,7 +3030,7 @@
     "quad": true,
     "suspension": true,
     "about": "You sit upright and the rear wheel drives, for mountain trails.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-jeetrike-photo-4af1.jpg",
+    "picture": "/org-photos/sport-on-jeetrike-photo-4af1.webp",
     "link": "https://sport-on.com/en/catalog/jeetrike/",
     "specs": {
       "Length": "77.6 in (197 cm)",
@@ -3102,7 +3102,7 @@
     "quad": true,
     "suspension": true,
     "about": "You sit back in a seat and steer with the cranks or with bars beside you. It drives the rear wheel.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-nuke-photo-26ff.jpg",
+    "picture": "/org-photos/reactive-adaptations-nuke-photo-26ff.webp",
     "link": "https://reactiveadaptations.com/nuke-recumbent-offroad-handcycle/",
     "specs": {
       "Length": "74 in (188 cm)",
@@ -3162,7 +3162,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "An off-road handcycle for kids. The seat, cranks and foot slings adjust as they grow.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-wildcat-t1-photo-5627.jpg",
+    "picture": "/org-photos/reactive-adaptations-wildcat-t1-photo-5627.webp",
     "link": "https://reactiveadaptations.com/wildcat-t1-kids-handcycle/",
     "specs": {
       "Length": "About 60 in (152 cm)",
@@ -3223,7 +3223,7 @@
     "quad": true,
     "suspension": true,
     "about": "The seated handcycle with suspension on all three wheels, for rough trails.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-mako-photo-c7b1.jpg",
+    "picture": "/org-photos/reactive-adaptations-mako-photo-c7b1.webp",
     "link": "https://reactiveadaptations.com/mako-recumbent-offroad-handcycle/",
     "specs": {
       "Weight": "About 110 lb (50 kg) with motor and battery",
@@ -3286,7 +3286,7 @@
     "quad": true,
     "suspension": true,
     "about": "A mountain handcycle with a motor and full suspension. It packs down for transport.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pro-activ-foxx.jpg",
+    "picture": "/org-photos/pro-activ-foxx.webp",
     "link": "https://www.proactiv-gmbh.de/handbikes/kompaktbikes/foxx-offroad-bike/",
     "specs": {
       "Weight": "From 116.8 lb (53 kg) with battery",
@@ -3353,7 +3353,7 @@
     "quad": true,
     "suspension": true,
     "about": "A mountain handcycle with a motor, made for riders with limited trunk control too.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/orthotec-ot-foxx-k1.jpg",
+    "picture": "/org-photos/orthotec-ot-foxx-k1.webp",
     "link": "https://www.paraplegie.ch/orthotecsports/en/products/mountain-handbike/",
     "specs": {
       "Weight": "116.8 lb (53 kg) with two batteries",
@@ -3411,7 +3411,7 @@
     "quad": true,
     "suspension": true,
     "about": "The OT FOXX K1 for quadriplegic riders. The brakes, gears and motor work without hand function.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/orthotec-ot-foxx-k1t.jpg",
+    "picture": "/org-photos/orthotec-ot-foxx-k1t.webp",
     "link": "https://www.paraplegie.ch/orthotecsports/en/products/mountain-handbike/",
     "specs": {
       "Motor": "500 W, controlled with the backrest",
@@ -3450,7 +3450,7 @@
     "quad": true,
     "suspension": true,
     "about": "A Jeetrike with fat tires for snow, sand and mud.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-fat-jeetrike.jpg",
+    "picture": "/org-photos/sport-on-fat-jeetrike.webp",
     "link": "https://sport-on.com/en/catalog/fat-jeetrike/",
     "specs": {
       "Length": "79.9 in (203 cm)",
@@ -3508,7 +3508,7 @@
     "eAssist": "yes",
     "suspension": true,
     "about": "It leans into turns like a bicycle. A lever locks it upright for transfers, starts and stops.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-quantum.jpg",
+    "picture": "/org-photos/sport-on-quantum.webp",
     "link": "https://sport-on.com/en/catalog/quantum/",
     "specs": {
       "Length": "90.2 in (229 cm)",
@@ -3568,7 +3568,7 @@
     "price": "About AU$6,000 (out of stock)",
     "checked": "December 2026",
     "about": "The hand-cranked version of GreenSpeed's Magnum trike. Two wheels in front make it steady, and the rear wheel drives, which helps on hills.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/greenspeed-hand-magnum.jpg",
+    "picture": "/org-photos/greenspeed-hand-magnum.webp",
     "specs": {
       "Gears": "54 combinations, with very low ones for hills",
       "Drive": "Rear wheel",
@@ -3623,7 +3623,7 @@
     "checked": "December 2026",
     "eAssist": "option",
     "about": "A hand drive built into an HP Velotechnik trike, with two wheels in front. It fits the Gekko fx 26, Scorpion fs 20 and Scorpion plus. The higher seats make transfers easier.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/hp-velotechnik-hands-on-cycle.jpg",
+    "picture": "/org-photos/hp-velotechnik-hands-on-cycle.webp",
     "specs": {
       "Weight": "From 55 lb (25 kg), depending on the trike",
       "Length": "73 to 88 in (186 to 223 cm), depending on the trike",
@@ -3670,7 +3670,7 @@
     "maker": "ti-trikes",
     "style": "tadpole",
     "about": "A titanium handcycle with two wheels in front and the drive at the rear, so cranking does not pull on the steering.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/ti-trikes-t-450-handcycle.jpg",
+    "picture": "/org-photos/ti-trikes-t-450-handcycle.webp",
     "specs": {
       "Gears": "20 speeds",
       "Frame": "Titanium",
@@ -3712,7 +3712,7 @@
     "eAssist": "option",
     "suspension": true,
     "about": "You kneel, lean on a chest support that steers, and crank. For mountain trails, beaches and bike parks.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-explorer-photo-d663.jpg",
+    "picture": "/org-photos/sport-on-explorer-photo-d663.webp",
     "link": "https://sport-on.com/en/catalog/explorer/",
     "specs": {
       "Weight": "57.3 lb (26 kg) without a motor",
@@ -3782,7 +3782,7 @@
     "eAssist": "option",
     "suspension": true,
     "about": "You kneel and lean forward on a chest plate that also steers. It drives the rear wheel, so it climbs well.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-bomber-rs-photo-0ba3.jpg",
+    "picture": "/org-photos/reactive-adaptations-bomber-rs-photo-0ba3.webp",
     "link": "https://reactiveadaptations.com/bomber-rs-offroad-handcycle/",
     "specs": {
       "Weight": "About 50 lb (23 kg) or more",
@@ -3841,7 +3841,7 @@
     "eAssist": "option",
     "suspension": true,
     "about": "The kneeling handcycle with suspension on all three wheels, for rough trails.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-hammerhead-photo-467c.jpg",
+    "picture": "/org-photos/reactive-adaptations-hammerhead-photo-467c.webp",
     "link": "https://reactiveadaptations.com/hammerhead-offroad-handcycle/",
     "specs": {
       "Weight": "About 61 lb (28 kg)",
@@ -3918,7 +3918,7 @@
     "eAssist": "yes",
     "suspension": true,
     "about": "You kneel, lean on a chest support that steers, and crank. The Explorer with the best suspension and brakes.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-explorer-ultimate.jpg",
+    "picture": "/org-photos/sport-on-explorer-ultimate.webp",
     "link": "https://sport-on.com/en/catalog/explorer-ultimate/",
     "specs": {
       "Length": "88.6 in (225 cm)",
@@ -3959,7 +3959,7 @@
     "eAssist": "yes",
     "suspension": true,
     "about": "You kneel, lean on a chest support that steers, and crank. Fat tires help on snow and sand.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-fat-explorer.jpg",
+    "picture": "/org-photos/sport-on-fat-explorer.webp",
     "link": "https://sport-on.com/en/catalog/fat-explorer/",
     "specs": {
       "Length": "88.6 in (225 cm)",
@@ -4028,7 +4028,7 @@
     "quad": true,
     "suspension": true,
     "about": "All electric and as narrow as mountain bike handlebars. It leans into turns, so you steer with your hips and hands.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-reach-photo-a936.jpg",
+    "picture": "/org-photos/bowhead-reach-photo-a936.webp",
     "link": "https://www.bowheadcorp.com/bowhead-reach",
     "specs": {
       "Motor": "3,000 W, throttle only, no cranks",
@@ -4118,7 +4118,7 @@
     "quad": true,
     "suspension": true,
     "about": "Four wheels, all electric. Made for riders with limited hand function or balance who want to go out on trails, sand and mud.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-ranger-photo-a476.jpg",
+    "picture": "/org-photos/bowhead-ranger-photo-a476.webp",
     "link": "https://www.bowheadcorp.com/bowhead-ranger-2wd",
     "checked": "December 2026",
     "note": "Also made with four-wheel drive (Ranger 4WD). It has a motor and no hand cranks.",
@@ -4172,7 +4172,7 @@
     "quad": true,
     "suspension": true,
     "about": "A four-wheel electric chair for hikes. One control handles speed and braking.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/quadrix-quadrix-axess-e3-photo-285b.jpg",
+    "picture": "/org-photos/quadrix-quadrix-axess-e3-photo-285b.webp",
     "link": "https://quadrix-team.com/en/produits/quadrix-axess-e3/",
     "checked": "December 2026",
     "photos": [
@@ -4219,7 +4219,7 @@
     "quad": true,
     "suspension": true,
     "about": "The Axess with a joystick, for people with limited hand function.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/quadrix-quadrix-axess-touch-e3-photo-9652.jpg",
+    "picture": "/org-photos/quadrix-quadrix-axess-touch-e3-photo-9652.webp",
     "link": "https://quadrix-team.com/en/produits/quadrix-axess-touch/",
     "checked": "December 2026",
     "photos": [
@@ -4271,7 +4271,7 @@
     "quad": true,
     "suspension": true,
     "about": "A four-wheel electric chair for trails. It climbs with motors and can coast downhill.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/quadrix-quadrix-watt-s-e3-photo-3b98.jpg",
+    "picture": "/org-photos/quadrix-quadrix-watt-s-e3-photo-3b98.webp",
     "link": "https://quadrix-team.com/en/produits/quadrix-watts-e3/",
     "checked": "December 2026",
     "photos": [
@@ -4318,7 +4318,7 @@
     "quad": true,
     "suspension": true,
     "about": "A downhill chair with no motor. A lift, trailer or tow takes you up.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/quadrix-quadrix-ibex-e3-photo-f1fb.jpg",
+    "picture": "/org-photos/quadrix-quadrix-ibex-e3-photo-f1fb.webp",
     "link": "https://quadrix-team.com/en/produits/quadrix-ibex-e3/",
     "specs": {
       "Weight": "88.2 lb (40 kg) with the composite seat, 112.4 lb (51 kg) with the bucket seat",
@@ -4352,7 +4352,7 @@
     "quad": true,
     "suspension": true,
     "about": "A downhill chair with no motor. Its rear wheels fold so you can ride a chairlift on your own.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/quadrix-quadrix-hand-s-photo-3267.jpg",
+    "picture": "/org-photos/quadrix-quadrix-hand-s-photo-3267.webp",
     "link": "https://quadrix-team.com/en/produits/quadrix-hands/",
     "specs": {
       "Weight": "127.9 lb (58 kg)",
@@ -4402,7 +4402,7 @@
     "eAssist": "no",
     "suspension": true,
     "about": "A four-wheel adaptive downhill bike with no motor and no cranks. It has long suspension and big brakes for bike parks, and you need a lift or shuttle to get back up.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/exotek-exogravity.jpg",
+    "picture": "/org-photos/exotek-exogravity.webp",
     "link": "https://exotek.no/exogravity",
     "specs": {
       "Weight": "108 lb (49 kg)",
@@ -4464,7 +4464,7 @@
     "eAssist": "motor",
     "suspension": true,
     "about": "A three-wheel electric mountain bike with two wheels in front that lean. You sit in a bucket seat. It can be built with a throttle, so no pedaling is needed.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/orange-phase-ad3-factory.jpg",
+    "picture": "/org-photos/orange-phase-ad3-factory.webp",
     "link": "https://orangebikes.com/pages/phase-ad3",
     "specs": {
       "Motor": "CYC X1 Pro, up to 5,000 W and 250 Nm",
@@ -4524,7 +4524,7 @@
     "eAssist": "motor",
     "suspension": true,
     "about": "An electric trike for hard trails and downhill riding, with a carbon seat shell and long suspension.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reset-ranger.jpg",
+    "picture": "/org-photos/reset-ranger.webp",
     "link": "https://epilog.at/en/ranger/",
     "specs": {
       "Length": "68.9 in (1750 mm)",
@@ -4574,7 +4574,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "An attachment with cranks and a motor. You choose how much the motor helps, or let it do all the work.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/batec-hibrid-2.jpg",
+    "picture": "/org-photos/batec-hibrid-2.webp",
     "link": "https://batec-mobility.com/en/handbike/batec-hibrid-2/",
     "specs": {
       "Weight": "45.4 lb (20.6 kg) without battery or added weights",
@@ -4652,7 +4652,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "A light attachment without a motor, for touring or sport. A good first one, and parts can be added later.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pro-activ-nj1-adaptivbike.jpg",
+    "picture": "/org-photos/pro-activ-nj1-adaptivbike.webp",
     "link": "https://www.proactiv-gmbh.de/handbikes/adaptivbikes/nj1-adaptivbike/",
     "specs": {
       "Weight": "From 18.3 lb (8.3 kg) without the adapter",
@@ -4716,7 +4716,7 @@
       "Brakes": "Hydraulic disc + parking; back-pedal option",
       "Wheels": "20\" or 24\""
     },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pro-activ-nj1-e-assistant.jpg",
+    "picture": "/org-photos/pro-activ-nj1-e-assistant.webp",
     "gone": true,
     "photos": [
       {
@@ -4736,7 +4736,7 @@
     "checked": "December 2026",
     "eAssist": "no",
     "about": "A light attachment that clips to a wheelchair and is powered by your arms.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rio-mobility-dragonfly-2-0.jpg",
+    "picture": "/org-photos/rio-mobility-dragonfly-2-0.webp",
     "link": "https://riomobility.com/products/dragonfly",
     "specs": {
       "Weight": "23 lb (10.5 kg)",
@@ -4788,7 +4788,7 @@
     "checked": "December 2026",
     "eAssist": "yes",
     "about": "The Dragonfly with a small motor that helps as you crank. The maker sells it while supplies last.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/rio-mobility-edragonfly-2-0.jpg",
+    "picture": "/org-photos/rio-mobility-edragonfly-2-0.webp",
     "link": "https://riomobility.com/products/edragonfly",
     "specs": {
       "Weight": "31 lb (14 kg) with battery",
@@ -4837,7 +4837,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "The City with a wider range of gears, for longer rides and small hills.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-city-11.jpg",
+    "picture": "/org-photos/stricker-city-11.webp",
     "link": "https://www.stricker-handbikes.de/en/products/city-11",
     "specs": {
       "Weight": "From 26.5 lb (12 kg)",
@@ -4876,7 +4876,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "A simple attachment for daily trips. The hub gears need little care and shift while you stand still.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-city-7.jpg",
+    "picture": "/org-photos/stricker-city-7.webp",
     "link": "https://www.stricker-handbikes.de/en/products/city-7",
     "specs": {
       "Weight": "From 26.5 lb (12 kg)",
@@ -4911,7 +4911,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "An attachment that folds small for cars and public transport.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-city-compact.jpg",
+    "picture": "/org-photos/stricker-city-compact.webp",
     "link": "https://www.stricker-handbikes.de/en/products/city-compact",
     "specs": {
       "Weight": "From 28.7 lb (13 kg)",
@@ -4961,7 +4961,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "A small attachment for children, powered only by the arms.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-city-kid.jpg",
+    "picture": "/org-photos/stricker-city-kid.webp",
     "link": "https://www.stricker-handbikes.de/en/products/city-kid",
     "specs": {
       "Weight": "From 26.5 lb (12 kg)",
@@ -5000,7 +5000,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "The City with the most gears, for hills and long rides.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-city-max.jpg",
+    "picture": "/org-photos/stricker-city-max.webp",
     "link": "https://www.stricker-handbikes.de/en/products/city-max",
     "specs": {
       "Weight": "From 33.1 lb (15 kg)",
@@ -5039,7 +5039,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "An attachment for young riders, with shorter cranks. It comes with lights.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-city-youth.jpg",
+    "picture": "/org-photos/stricker-city-youth.webp",
     "link": "https://www.stricker-handbikes.de/en/products/city-youth",
     "specs": {
       "Weight": "25.4 lb (11.5 kg)",
@@ -5074,7 +5074,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "An attachment with a motor that helps as you crank. The Tetra version has quad grips, chin controls and a coaster brake. Stricker no longer lists it, but some dealers do.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-lipo.jpg",
+    "picture": "/org-photos/stricker-lipo.webp",
     "link": "https://bike-on.com/shop/p/stricker-lipo-smart-tetra",
     "specs": {
       "Weight": "36 lb (16.5 kg) for transport",
@@ -5140,7 +5140,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "You crank and the motor adds power to match, at five levels. A thumb throttle helps on hill starts.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-smart-dynamic.jpg",
+    "picture": "/org-photos/stricker-smart-dynamic.webp",
     "link": "https://www.stricker-handbikes.de/en/products/smart-dynamic",
     "specs": {
       "Weight": "From 59.5 lb (27 kg), 50.7 lb (23 kg) for transport",
@@ -5175,7 +5175,7 @@
     "checked": "December 2026",
     "eAssist": "yes",
     "about": "An attachment with no chain. Your cranking makes electricity that runs the motor. The crank folds in for transport.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-smart-free.jpg",
+    "picture": "/org-photos/stricker-smart-free.webp",
     "link": "https://www.stricker-handbikes.de/en/products/smart-free",
     "specs": {
       "Weight": "From 50.7 lb (23 kg) without battery or added weights",
@@ -5230,7 +5230,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "A powerful attachment with wide tires for steep and loose trails.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-smart-wild.jpg",
+    "picture": "/org-photos/stricker-smart-wild.webp",
     "link": "https://www.stricker-handbikes.de/en/products/lipo-smart-wild",
     "specs": {
       "Weight": "From 66.1 lb (30 kg), 57.3 lb (26 kg) for transport",
@@ -5288,7 +5288,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "A sporty attachment with many gears and no motor, for tours and training.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-ultra.jpg",
+    "picture": "/org-photos/stricker-ultra.webp",
     "link": "https://www.stricker-handbikes.de/en/products/ultra",
     "specs": {
       "Weight": "From 27.6 lb (12.5 kg)",
@@ -5325,7 +5325,7 @@
     "price": "Ask for a quote",
     "eAssist": "no",
     "about": "A small attachment for children. It locks to the wheelchair in seconds.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sunrise-medical-attitude-junior.jpg",
+    "picture": "/org-photos/sunrise-medical-attitude-junior.webp",
     "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-junior",
     "specs": {
       "Weight": "32 lb (14.5 kg)",
@@ -5379,7 +5379,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "An attachment with a motor that helps as you crank.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sunrise-medical-attitude-hybrid.jpg",
+    "picture": "/org-photos/sunrise-medical-attitude-hybrid.webp",
     "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-hybrid",
     "specs": {
       "Weight": "43.4 lb (19.7 kg)",
@@ -5453,7 +5453,7 @@
     "eAssist": "no",
     "quad": true,
     "about": "An attachment powered only by your arms.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sunrise-medical-attitude-manual.jpg",
+    "picture": "/org-photos/sunrise-medical-attitude-manual.webp",
     "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-manual",
     "specs": {
       "Weight": "32 lb (14.5 kg)",
@@ -5516,7 +5516,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "A hybrid attachment: you crank and the motor helps, at five levels.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/triride-tribike-e.jpg",
+    "picture": "/org-photos/triride-tribike-e.webp",
     "link": "https://www.trirideitalia.com/en/handbike/tribike-e/",
     "specs": {
       "Weight": "27.6 lb (12.5 kg) without battery and wheelchair arms",
@@ -5577,7 +5577,7 @@
     "eAssist": "yes",
     "quad": true,
     "about": "The Tribike E with reverse, cruise control and a motor brake.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/triride-tribike-e-plus.jpg",
+    "picture": "/org-photos/triride-tribike-e-plus.webp",
     "link": "https://www.trirideitalia.com/en/handbike/tribike-e-plus/",
     "specs": {
       "Weight": "27.6 lb (12.5 kg) without battery and wheelchair arms",
@@ -5632,7 +5632,7 @@
     "eAssist": "option",
     "quad": true,
     "about": "The Tribike without a motor. You power it with your arms.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/triride-tribike-manual.jpg",
+    "picture": "/org-photos/triride-tribike-manual.webp",
     "link": "https://www.trirideitalia.com/en/handbike/tribike-manual/",
     "specs": {
       "Weight": "20.9 lb (9.5 kg) without wheelchair arms, 16.5 lb (7.5 kg) for transport",
@@ -5679,7 +5679,7 @@
     "usd": 9500,
     "eAssist": "option",
     "about": "An off-road recumbent trike with a low seat.",
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-stinger-photo-8276.jpg",
+    "picture": "/org-photos/reactive-adaptations-stinger-photo-8276.webp",
     "link": "https://reactiveadaptations.com/stinger-offroad-recumbent-bicycle/",
     "checked": "December 2026",
     "photos": [

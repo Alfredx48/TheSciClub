@@ -1,7 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Find } from './find';
 import { inUse } from './guides';
-import { onOldWiki } from './old-wiki';
 import {
   COUNTED_SPORTS,
   type Kind,
@@ -73,7 +72,7 @@ function Sports() {
               >
                 {photo && (
                   <img
-                    src={onOldWiki(photo.src)}
+                    src={photo.src}
                     alt=""
                     loading="lazy"
                     className={`h-40 w-full bg-tint object-cover ${HANDCYCLING_ONLY ? 'sm:h-44 sm:w-80' : 'sm:h-48'}`}

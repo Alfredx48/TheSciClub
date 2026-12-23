@@ -11,10 +11,10 @@ site is: a change here never makes an installed app reload.
 - Every page has an address of its own, such as `/org/able-bodied-inc` (`address.ts`),
   and is written as HTML at build time, with its title and description
   (`written-pages.tsx`, `scripts/prerender-wiki.mjs`). The older `?org=` kind still works.
-- `VITE_WIKI_LIVE=1` builds it for its real address: search engines are let in, there is
-  a sitemap, and what is still on the old wiki is linked at wiki1.ablebodied.org.
+- `VITE_WIKI_LIVE=1` builds it for its real address: search engines are let in, and
+  there is a sitemap.
 - `public/_redirects` sends the old wiki's addresses to their pages here, and those
-  with no page here yet to wiki1.
+  with no page here to the front page.
 - **It never reads members' data.** It has no Supabase client and no sign-in,
   and must not import anything that has one. Everything it shows is in `data/`
   or beside it, and is public already.
@@ -29,8 +29,8 @@ site is: a change here never makes an installed app reload.
   open. What it says beyond the map is in `data/organization-pages.json`: what they
   offer, addresses and days, equipment, contact, photos. It is loaded with the first
   such page. Only an organization's own email is in it, never a person's, and what is
-  not known is left out: the page asks its readers for it. The photos are still on
-  the old wiki (`old-wiki.ts`).
+  not known is left out: the page asks its readers for it. The photos that
+  were on the old wiki are in `public/org-photos/`.
 - A sport's page is at `/sport/`.
   Only the sports that are open (`sports.ts`) have one, and only their places and
   makers are listed: the others stay in the data until their guide is written.

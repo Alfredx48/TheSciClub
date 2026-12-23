@@ -1,7 +1,6 @@
 import { Camera, Zap } from 'lucide-react';
 import type { Page } from './address';
 import { QuadFriendly } from './icons';
-import { onOldWiki } from './old-wiki';
 import type { Equipment } from './organization-pages';
 import type { Organization } from './organizations';
 import { Caption } from './rich-text';
@@ -40,7 +39,7 @@ function OneEquipment({ item, organization, photo }: OneEquipmentProps) {
       ) : picture ? (
         <div className="relative">
           <img
-            src={onOldWiki(picture)}
+            src={picture}
             alt=""
             loading="lazy"
             className="h-40 w-full bg-white object-contain p-2"

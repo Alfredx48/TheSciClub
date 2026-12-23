@@ -8,7 +8,6 @@ import { Fact } from './facts';
 import { FUNDERS } from './grants';
 import { HANDCYCLES, styleOf } from './handcycles';
 import { WikiMap } from './lazy-map';
-import { onOldWiki } from './old-wiki';
 import {
   type Details,
   detailsOf,
@@ -369,11 +368,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
         </div>
         {photo ? (
           <figure className="relative h-64 sm:h-80 lg:h-full">
-            <img
-              src={onOldWiki(photo.src)}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover"
-            />
+            <img src={photo.src} alt="" className="absolute inset-0 h-full w-full object-cover" />
             <figcaption className="absolute right-0 bottom-0 rounded-tl-xl bg-navy/85 px-3 py-1.5 text-[0.875rem]">
               {photo.from ? <Credit from={photo.from} page={photo.page} /> : photo.description}
             </figcaption>

@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { onOldWiki } from './old-wiki';
 import { Caption } from './rich-text';
 import { LINK } from './shell';
 import type { SportId } from './sports';
@@ -34,11 +33,11 @@ export function Photos({ photos, most = Number.POSITIVE_INFINITY }: PhotosProps)
         {shown.map(({ src, from, description, page }, n) => (
           <li key={src}>
             <a
-              href={onOldWiki(src)}
+              href={src}
               aria-label={`${description ?? `Photo ${n + 1}${from ? ` from ${from}` : ''}`}, larger`}
             >
               <img
-                src={onOldWiki(src)}
+                src={src}
                 alt=""
                 loading="lazy"
                 className={`w-full rounded-2xl bg-tint object-cover object-[50%_30%] sm:h-60 ${photos.length > 1 ? 'h-36' : 'h-52'}`}

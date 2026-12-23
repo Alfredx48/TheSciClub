@@ -11,7 +11,6 @@ import {
   typeSlug,
 } from './guides';
 import { QuadFriendly } from './icons';
-import { onOldWiki } from './old-wiki';
 import { isWebAddress } from './rich-text';
 import { LINK, PageLink } from './shell';
 import { SPORTS, type SportId } from './sports';
@@ -70,7 +69,7 @@ export function Shown({
   const Icon = SPORTS.find(({ id }) => id === sport)?.icon ?? SPORTS[0].icon;
   return picture ? (
     <img
-      src={onOldWiki(picture.src)}
+      src={picture.src}
       alt={picture.alt ?? ''}
       loading="lazy"
       className={`${className} ${(cover ?? picture.fills) ? 'bg-tint object-[50%_30%] object-cover' : 'bg-white object-contain p-2'}`}

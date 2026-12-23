@@ -36,8 +36,7 @@ function headersFile(): Plugin {
     "script-src 'self'",
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
-    // The organizations' photos are still on the old wiki, whose address becomes wiki1.
-    `img-src 'self' data: blob: https://wiki.ablebodied.org https://wiki1.ablebodied.org ${MAP_TILES}`,
+    `img-src 'self' data: blob: ${MAP_TILES}`,
     "font-src 'self'",
     // A guide's videos, once one is played.
     'frame-src https://www.youtube-nocookie.com https://player.vimeo.com',

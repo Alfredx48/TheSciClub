@@ -26,7 +26,6 @@ import {
 import { ITEMS } from './items';
 import { WikiMap } from './lazy-map';
 import { makerDetailsOf } from './maker-details';
-import { onOldWiki } from './old-wiki';
 import { detailsOf, type Equipment } from './organization-pages';
 import {
   byOrganization,
@@ -567,7 +566,7 @@ export function MakerPage({ maker }: { maker: Organization }) {
         {first?.picture ? (
           <PageLink page={`handcycle=${first.slug}`} className="block bg-white lg:h-full">
             <img
-              src={onOldWiki(first.picture)}
+              src={first.picture}
               alt={first.name}
               className="h-56 w-full bg-white object-contain p-4 lg:h-full"
             />

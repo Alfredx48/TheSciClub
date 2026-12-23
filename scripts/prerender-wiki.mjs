@@ -34,12 +34,6 @@ for (const written of PAGES) {
   await mkdir(path.dirname(file), { recursive: true });
   await writeFile(file, await write(shell, written, live));
 }
-if (!live) {
-  // Until the old wiki has moved, what is still on it is at its address of today.
-  const redirects = path.join(OUT, '_redirects');
-  const rules = await readFile(redirects, 'utf8');
-  await writeFile(redirects, rules.replaceAll('//wiki1.ablebodied.org', '//wiki.ablebodied.org'));
-}
 if (live) {
   await writeFile(path.join(OUT, 'sitemap.xml'), sitemap());
   await writeFile(path.join(OUT, 'robots.txt'), ROBOTS_TXT);
