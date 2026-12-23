@@ -1,5 +1,6 @@
 import { Camera, Globe, type LucideIcon, Mail, MapPin, Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { timeWords } from './dates';
 import { dial, directions } from './place-facts';
 import { LINK } from './shell';
 
@@ -65,7 +66,9 @@ export function ContactCard({
             {phone}
           </ContactLine>
         )}
-        {phoneNote && <li className="pb-2 pl-7.5 text-[0.9375rem] text-ink2">{phoneNote}</li>}
+        {phoneNote && (
+          <li className="pb-2 pl-7.5 text-[0.9375rem] text-ink2">{timeWords(phoneNote)}</li>
+        )}
         {person && <li className="py-2">Ask for {person}</li>}
         {email && (
           <ContactLine icon={Mail} href={`mailto:${email}`}>

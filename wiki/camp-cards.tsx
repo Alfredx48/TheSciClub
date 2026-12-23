@@ -1,11 +1,13 @@
 import { Check } from 'lucide-react';
-import type { CAMPS_BEFORE, Camp } from './camps';
+import { type CAMPS_BEFORE, type Camp, signUpWords } from './camps';
 import { dayOf, monthOf, rangeWords } from './dates';
 import { LINK, PageLink } from './shell';
 
 /** How to sign up, without whom to call or write: that is on the camp's page. */
-const inShort = (apply: string) =>
-  (apply.charAt(0).toLowerCase() + apply.slice(1)).replace(/:.*$/, '');
+const inShort = (apply: string) => {
+  const words = signUpWords(apply);
+  return (words.charAt(0).toLowerCase() + words.slice(1)).replace(/:.*$/, '');
+};
 
 /** The camps still to come, each of which opens its page, then those with no new dates yet. */
 export function CampLists({
@@ -51,7 +53,7 @@ export function CampLists({
                   {/^open(?!s)/i.test(apply) && (
                     <Check aria-hidden="true" className="h-4.5 w-4.5" />
                   )}
-                  Sign-up: {inShort(apply)}
+                  Sign up: {inShort(apply)}
                 </p>
               </div>
             </li>

@@ -1,5 +1,6 @@
 import { Camera, Zap } from 'lucide-react';
 import type { Page } from './address';
+import { TagNote } from './facts';
 import { QuadFriendly } from './icons';
 import type { Equipment } from './organization-pages';
 import type { Organization } from './organizations';
@@ -124,6 +125,10 @@ export function EquipmentCards({
           'An example is one of that maker’s models, maybe not the one they have. '}
         Been there? Add a photo of the one they have.
       </p>
+      <TagNote
+        quad={equipment.some(({ quad }) => quad)}
+        assist={equipment.some(({ eAssist }) => eAssist)}
+      />
     </>
   );
 }

@@ -1,6 +1,7 @@
 import { ArrowRight, Check } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { hostOf } from './contact-card';
+import { timeWords } from './dates';
 import { Fact } from './facts';
 import type { SportDetails, SportFact, SportProgram } from './organization-pages';
 import { AddPhotos, type Photo, Photos } from './photos';
@@ -34,7 +35,7 @@ function Facts({ facts }: { facts: readonly SportFact[] }) {
               {value}
             </a>
           ) : (
-            value
+            timeWords(value)
           )}
         </Fact>
       ))}
