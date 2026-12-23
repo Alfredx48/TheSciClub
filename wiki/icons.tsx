@@ -28,6 +28,17 @@ export function Horseshoe({ className }: { className?: string }) {
   );
 }
 
+/** A ball, peaks and a wave: somewhere with several sports. */
+export function SeveralSports({ className }: { className?: string }) {
+  return (
+    <Icon className={className}>
+      <circle cx="5.5" cy="8.5" r="3.5" />
+      <path d="m11.5 12.5 4.5-8 2.6 4.4L20 7l2.5 5.5" />
+      <path d="M2 18.5c1.7-1.8 3.3-1.8 5 0s3.3 1.8 5 0 3.3-1.8 5 0 3.3 1.8 5 0" />
+    </Icon>
+  );
+}
+
 /** Crossed skis, turned up at the tips. */
 export function Skis({ className }: { className?: string }) {
   return (

@@ -1,5 +1,6 @@
-import { ChevronDown, Search } from 'lucide-react';
+import { ChevronDown, Search, Wrench } from 'lucide-react';
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { SeveralSports } from './icons';
 import { WikiMap } from './lazy-map';
 import type { Camera } from './map';
 import { apart, aroundSpot, useNear } from './near';
@@ -21,7 +22,7 @@ import {
 } from './organizations';
 import { type Region, remember, remembered } from './remembered';
 import { PageLink } from './shell';
-import { HANDCYCLING_ONLY, isSport, type SportId, sportName } from './sports';
+import { HANDCYCLING_ONLY, isSport, SPORTS, type SportId, sportName } from './sports';
 import { useVisit } from './visit';
 
 const FEW = 6;
@@ -221,7 +222,7 @@ export function Find({ kind: always, first = always }: FindProps) {
 
   const section = useRef<HTMLElement>(null);
   /** The map fills the screen. */
-  const [full, setFull] = useState(false);
+  const [full, setFull] = useState(before?.full ?? false);
   useEffect(() => {
     if (!full) return;
     const away = (event: KeyboardEvent) => {
@@ -264,8 +265,8 @@ export function Find({ kind: always, first = always }: FindProps) {
   }, []);
   const camera = inView?.camera ?? before?.camera ?? null;
   useEffect(() => {
-    remember({ kind, words, region: region.is, only: only?.id ?? null, shown, camera });
-  }, [kind, words, region, only, shown, camera]);
+    remember({ kind, words, region: region.is, only: only?.id ?? null, shown, camera, full });
+  }, [kind, words, region, only, shown, camera, full]);
   const onFail = useCallback(() => {
     setFailed(true);
   }, []);
@@ -291,6 +292,10 @@ export function Find({ kind: always, first = always }: FindProps) {
     makers > 0 && (makers === 1 ? '1 maker' : `${makers} makers`),
   ].filter(Boolean);
   const heading = `${counts.join(' and ')}${everything ? '' : ' in this part of the map'}`;
+
+  // The key under the map: the one sport's icon, or the one for several.
+  const one = SPORTS.find(({ id }) => id === (HANDCYCLING_ONLY ? 'cycling' : kind));
+  const OneIcon = one?.icon ?? SeveralSports;
 
   const pickSport = (sport: SportId | null) => {
     setKind(sport);
@@ -367,6 +372,7 @@ export function Find({ kind: always, first = always }: FindProps) {
             <Suspense fallback={LOADING}>
               <WikiMap
                 places={onMap}
+                sport={isSport(kind) ? kind : null}
                 focus={focus}
                 camera={before?.camera ?? null}
                 onView={onView}
@@ -475,17 +481,15 @@ export function Find({ kind: always, first = always }: FindProps) {
           {makersToo && (
             <>
               <p className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 rounded-full border-[0.25rem] border-navy bg-gold"
-                />
-                Somewhere to go
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-navy text-white">
+                  <OneIcon className="h-[1.125rem] max-w-5" />
+                </span>
+                {one ? 'Somewhere to go' : 'Several sports in one place'}
               </p>
               <p className="flex items-center gap-2">
-                <span
-                  aria-hidden="true"
-                  className="h-3.5 w-3.5 rounded-full border-[0.25rem] border-gold bg-navy"
-                />
+                <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-navy">
+                  <Wrench aria-hidden="true" className="h-4 w-4" />
+                </span>
                 Makes {HANDCYCLING_ONLY ? 'handcycles' : 'equipment'}
               </p>
               {!always && kind === null && (

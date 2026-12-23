@@ -12,6 +12,8 @@ import {
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef } from 'react';
 import { MAP_STYLE } from './map-style';
+import { GOLD, NAVY, PIN_RATIO, pinImages, pinOf } from './pins';
+import type { SportId } from './sports';
 
 setWorkerUrl(workerUrl);
 
@@ -19,8 +21,6 @@ const SOURCE = 'places';
 const CIRCLES = 'circles';
 const PINS = 'pins';
 const NAMES = 'names';
-const NAVY = '#102a4c';
-const GOLD = '#d4a83a';
 /** Clear of the map's credits and buttons, and less at the sides of a phone's narrow map. */
 const paddingIn = (box: HTMLElement | null) => {
   const side = (box?.clientWidth ?? 0) < 500 ? 24 : 48;
@@ -39,6 +39,8 @@ export interface Point {
   longitude: number;
   /** Drawn in the other colors. */
   maker?: true;
+  /** What is there: its icon is in the pin. */
+  sports?: readonly SportId[];
 }
 
 export interface Camera {
@@ -54,6 +56,8 @@ interface Props<T extends Point> {
   focus?: readonly Spot[];
   /** Where to begin instead: as it was left. */
   camera?: Camera | null;
+  /** The one sport the map is about: every place's pin has its icon. */
+  sport?: SportId | null;
   /** What is written under its pin. */
   labelOf: (place: T) => string;
   /** Which of them are in the part of the map on screen, told each time it stops moving. */
@@ -77,41 +81,22 @@ function around(places: readonly Spot[]): LngLatBounds {
 const featuresOf = <T extends Point>({
   places,
   labelOf,
-}: Pick<Props<T>, 'places' | 'labelOf'>) => ({
+  sport = null,
+}: Pick<Props<T>, 'places' | 'labelOf' | 'sport'>) => ({
   type: 'FeatureCollection' as const,
   features: places.map((place) => ({
     type: 'Feature' as const,
     properties: {
       id: place.id,
       label: labelOf(place),
-      pin: place.maker ? 'maker' : 'pin',
+      pin: pinOf(place, sport),
     },
     geometry: { type: 'Point' as const, coordinates: [place.longitude, place.latitude] },
   })),
 });
 
-/** A pin drawn at twice its size, for sharp screens. */
-function pinImage(color: string, dot: string): ImageData | null {
-  const canvas = document.createElement('canvas');
-  canvas.width = 56;
-  canvas.height = 72;
-  const context = canvas.getContext('2d');
-  if (!context) return null;
-  context.scale(2, 2);
-  context.fillStyle = color;
-  context.strokeStyle = '#fff';
-  context.lineWidth = 2;
-  const drop = new Path2D('M14 34C14 34 26 21 26 13A12 12 0 0 0 2 13C2 21 14 34 14 34Z');
-  context.fill(drop);
-  context.stroke(drop);
-  context.fillStyle = dot;
-  context.beginPath();
-  context.arc(14, 13, 4.5, 0, Math.PI * 2);
-  context.fill();
-  return context.getImageData(0, 0, canvas.width, canvas.height);
-}
-
-function addLayers(map: MapLibreMap): void {
+function addLayers(map: MapLibreMap, pins: Awaited<ReturnType<typeof pinImages>>): void {
+  for (const [name, pin] of pins) if (pin) map.addImage(name, pin, { pixelRatio: PIN_RATIO });
   map.addSource(SOURCE, {
     type: 'geojson',
     data: { type: 'FeatureCollection', features: [] },
@@ -214,13 +199,6 @@ function addLayers(map: MapLibreMap): void {
     },
     paint: { 'text-color': NAVY, 'text-halo-color': '#fff', 'text-halo-width': 1.6 },
   });
-  for (const [name, color, dot] of [
-    ['pin', NAVY, GOLD],
-    ['maker', GOLD, NAVY],
-  ] as const) {
-    const pin = pinImage(color, dot);
-    if (pin) map.addImage(name, pin, { pixelRatio: 2 });
-  }
   map.addLayer({
     id: PINS,
     type: 'symbol',
@@ -244,6 +222,7 @@ export function WikiMap<T extends Point>({
   places,
   focus = places,
   camera = null,
+  sport = null,
   labelOf,
   onView,
   onPick,
@@ -255,9 +234,9 @@ export function WikiMap<T extends Point>({
   const map = useRef<MapLibreMap | null>(null);
   const ready = useRef(false);
   // What the map's own listeners read: the newest of each, without making the map again.
-  const latest = useRef({ places, focus, camera, labelOf, onView, onPick, onFail });
+  const latest = useRef({ places, focus, camera, sport, labelOf, onView, onPick, onFail });
   useEffect(() => {
-    latest.current = { places, focus, camera, labelOf, onView, onPick, onFail };
+    latest.current = { places, focus, camera, sport, labelOf, onView, onPick, onFail };
   });
 
   useEffect(() => {
@@ -314,8 +293,9 @@ export function WikiMap<T extends Point>({
         { center: made.getCenter().toArray(), zoom: made.getZoom() },
       );
     };
+    let styled = false;
     made.on('error', (event) => {
-      if (!ready.current) {
+      if (!styled) {
         latest.current.onFail();
         return;
       }
@@ -323,11 +303,19 @@ export function WikiMap<T extends Point>({
       const { sourceId, tile } = event as { sourceId?: string; tile?: unknown };
       if (sourceId === 'world' && !tile) made.setLayerZoomRange('states-from-afar', 0, 24);
     });
-    void made.once('style.load', () => {
-      addLayers(made);
+    const pins = pinImages();
+    const drawPlaces = async () => {
+      const images = await pins;
+      // Left while the pins were drawn.
+      if (map.current !== made) return;
+      addLayers(made, images);
       ready.current = true;
       void made.getSource<GeoJSONSource>(SOURCE)?.setData(featuresOf(latest.current));
       tellView();
+    };
+    void made.once('style.load', () => {
+      styled = true;
+      void drawPlaces();
     });
     made.on('moveend', tellView);
 
@@ -387,12 +375,12 @@ export function WikiMap<T extends Point>({
     if (!made || !ready.current) return;
     void made
       .getSource<GeoJSONSource>(SOURCE)
-      ?.setData(featuresOf({ places, labelOf: latest.current.labelOf }));
+      ?.setData(featuresOf({ places, sport, labelOf: latest.current.labelOf }));
     // Another sport: show everywhere it is offered.
     if (focus.length > 0) {
       made.fitBounds(around(focus), { padding: paddingIn(box.current), maxZoom: 9 });
     }
-  }, [places, focus]);
+  }, [places, focus, sport]);
 
   useEffect(() => {
     const gestures = map.current?.cooperativeGestures;

@@ -52,3 +52,5 @@ site is: a change here never makes an installed app reload.
 - Its look, like a trail map, is `map-style.ts`. The hills are shaded from Mapzen's
   terrain tiles on Amazon's open data; without them the map is only flatter. If
   OpenFreeMap is down, the pins and the list still work, over our own state lines.
+- The pins are `pins.tsx`: the icon of the sport there (`sports.ts`), one for several
+  sports, a wrench for a maker. A map about one sport has that sport's icon in every pin.
