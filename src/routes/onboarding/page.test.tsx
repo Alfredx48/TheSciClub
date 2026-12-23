@@ -2288,7 +2288,7 @@ describe('Google, Apple and passkeys', () => {
       onAnIphone(true);
       renderJoin();
       await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
-      const browser = screen.getByRole('button', { name: 'Sign in via browser (no password)' });
+      const browser = screen.getByRole('button', { name: 'Continue with browser' });
       const email = screen.getByLabelText('Email');
       const link = screen.getByRole('button', { name: 'Email me a link' });
       expect(
