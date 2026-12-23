@@ -29,7 +29,7 @@ function OneGrant({ grant, day }: { grant: Grant; day: string }) {
         </span>
       </p>
       <dl className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 lg:grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]">
-        <Fact name="Amount">{grant.amount}</Fact>
+        <Fact name="You get">{grant.amount}</Fact>
         {grant.decision && <Fact name="You hear back">{grant.decision}</Fact>}
         {grant.paid && <Fact name="The money goes">{grant.paid}</Fact>}
         {grant.spend && <Fact name="Use the money">{grant.spend}</Fact>}

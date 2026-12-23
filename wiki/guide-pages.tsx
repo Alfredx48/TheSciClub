@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Dealers, Sources } from './dealers';
+import { TagNote } from './facts';
 import { Find } from './find';
 import {
   ItemCards,
@@ -195,6 +196,12 @@ function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
             Prices are new, before options. Ask before you buy.
           </p>
         )}
+        <TagNote
+          quad={guide.types.some(
+            ({ quad }) =>
+              quad?.ok === 'yes' || quad?.ok === 'with adaptations' || quad?.ok === 'with help',
+          )}
+        />
       </section>
       <FirstSteps start={start} safety={safety} />
       {guide.videos && guide.videos.length > 0 && (
@@ -283,7 +290,7 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
           )}
           {quad && quad.ok !== 'unclear' && (quad.how ?? quad.ok !== 'no') && (
             <div className="mt-4">
-              <QuadTag quad={quad} />
+              <QuadTag quad={quad} explain={!quad.how} />
               {quad.how && <p className="mt-1">{quad.how}</p>}
             </div>
           )}
@@ -439,7 +446,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
           )}
           <KeyFacts specs={specs} />
           <div className="mt-3">
-            <QuadTag quad={quad} />
+            <QuadTag quad={quad} explain />
           </div>
           {note && <p className="mt-4 rounded-xl bg-tint px-4 py-3">{note}</p>}
           {about && <p className="mt-4">{about}</p>}

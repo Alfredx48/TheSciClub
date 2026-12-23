@@ -47,7 +47,11 @@ export function GrantCards({ grants }: { grants: readonly Listed[] }) {
           </h3>
           <p className="mt-1 font-bold">{grant.name}</p>
           <p className="mt-1.5 text-ink2">{grant.short}</p>
-          {grant.amount !== 'Not listed' && <p className="mt-1.5">{grant.amount}</p>}
+          {grant.amount !== 'Not listed' && (
+            <p className="mt-1.5">
+              You get: {grant.amount.charAt(0).toLowerCase() + grant.amount.slice(1)}
+            </p>
+          )}
           <p className="mt-auto flex items-start gap-2 pt-3 font-bold">
             <CalendarDays aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0" />
             {words}

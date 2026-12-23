@@ -1,6 +1,7 @@
 import { Check, Minus, TrendingDown, Zap } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { CompareToggle } from './compare-toggle';
+import { TagNote } from './facts';
 import { inUse } from './guides';
 import {
   type Handcycle,
@@ -172,28 +173,48 @@ const ASSIST = {
 };
 
 /** Whether a motor helps, and whether it suits quadriplegics: only where that is known. */
-export function Tags({ handcycle: { eAssist = 'no', quad } }: { handcycle: Handcycle }) {
+export function Tags({
+  handcycle: { eAssist = 'no', quad },
+  explain,
+}: {
+  handcycle: Handcycle;
+  /** On a handcycle's own page: what the tags mean, under them. */
+  explain?: boolean;
+}) {
   const assist = ASSIST[eAssist];
   if (!assist && !quad) return null;
   return (
-    <ul className="flex flex-wrap gap-x-4 gap-y-1">
-      {assist && (
-        <li className="flex items-center gap-1.5">
-          {eAssist === 'gravity' ? (
-            <TrendingDown aria-hidden="true" className="h-4.5 w-4.5 text-emphasis" />
-          ) : (
-            <Zap aria-hidden="true" className="h-4.5 w-4.5 text-emphasis" />
-          )}
-          {assist}
-        </li>
-      )}
-      {quad && (
-        <li className="flex items-center gap-1.5">
-          <QuadFriendly className="h-4.5 w-4.5 text-emphasis" />
-          Quad friendly
-        </li>
-      )}
-    </ul>
+    <>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1">
+        {assist && (
+          <li className="flex items-center gap-1.5">
+            {eAssist === 'gravity' ? (
+              <TrendingDown aria-hidden="true" className="h-4.5 w-4.5 text-emphasis" />
+            ) : (
+              <Zap aria-hidden="true" className="h-4.5 w-4.5 text-emphasis" />
+            )}
+            {assist}
+          </li>
+        )}
+        {quad && (
+          <li className="flex items-center gap-1.5">
+            <QuadFriendly className="h-4.5 w-4.5 text-emphasis" />
+            Quad friendly
+          </li>
+        )}
+      </ul>
+      {explain && <TagNote quad={!!quad} assist={eAssist === 'yes' || eAssist === 'option'} />}
+    </>
+  );
+}
+
+/** What the tags on these handcycles mean: only for the tags that some of them have. */
+export function TagNoteFor({ handcycles }: { handcycles: readonly Handcycle[] }) {
+  return (
+    <TagNote
+      quad={handcycles.some(({ quad }) => quad)}
+      assist={handcycles.some(({ eAssist }) => eAssist === 'yes' || eAssist === 'option')}
+    />
   );
 }
 

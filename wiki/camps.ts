@@ -65,3 +65,13 @@ export const campsFrom = (day: string, sport: SportId | null): Camp[] =>
   CAMPS.filter(({ to, sports }) => to >= day && (!sport || sports.includes(sport)));
 
 export const campOf = (id: string): Camp | undefined => CAMPS.find((camp) => camp.id === id);
+
+const SHORTER: readonly (readonly [RegExp, string])[] = [
+  [/^Closed, they are choosing among those who applied/, 'Closed, choosing from applicants'],
+  [/^Open, with a form to say you are interested/, 'Open, by interest form'],
+  [/\bby email or phone\b/, 'by phone or email'],
+];
+
+/** How to sign up, in fewer words and the same ones each time; whom to write or call stays. */
+export const signUpWords = (apply: string): string =>
+  SHORTER.reduce((words, [long, short]) => words.replace(long, short), apply);

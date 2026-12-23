@@ -3,6 +3,7 @@ import { Suspense, useMemo, useState } from 'react';
 import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
 import { ContactCard, FillIn, hostOf } from './contact-card';
+import { timeWords } from './dates';
 import { EquipmentCards } from './equipment-cards';
 import { Fact } from './facts';
 import { FUNDERS } from './grants';
@@ -494,8 +495,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
                     {hours && (
                       <Fact name="Hours">
                         {hours.map((line) => (
-                          <span key={line} className="block">
-                            {line}
+                          <span key={timeWords(line)} className="block">
+                            {timeWords(line)}
                           </span>
                         ))}
                       </Fact>
