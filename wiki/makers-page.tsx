@@ -8,11 +8,11 @@ export function MakersPage() {
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
       <PageLink
-        page={HANDCYCLING_ONLY ? 'sport=cycling' : ''}
-        part={HANDCYCLING_ONLY ? '#types' : '#sports'}
+        page={HANDCYCLING_ONLY ? 'sport=cycling' : 'equipment='}
+        part={HANDCYCLING_ONLY ? '#types' : ''}
         className={`${LINK} inline-flex min-h-11 items-center`}
       >
-        {HANDCYCLING_ONLY ? 'Types of handcycles' : 'All sports'}
+        {HANDCYCLING_ONLY ? 'Types of handcycles' : 'All equipment'}
       </PageLink>
       <h1 className="mt-1 font-bold font-display text-[2.125rem] text-emphasis leading-[1.1] sm:text-[2.875rem]">
         {HANDCYCLING_ONLY ? 'Handcycle makers' : 'Equipment makers'}

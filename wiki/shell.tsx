@@ -61,13 +61,18 @@ export function PageLink({ page, part, current, className, children }: PageLinkP
 
 const NAV: readonly { page?: Page; part?: string; label: string }[] = [
   { part: '#map', label: 'Map' },
-  HANDCYCLING_ONLY
-    ? { page: 'sport=cycling', label: 'Handcycles' }
-    : { part: '#sports', label: 'Sports' },
+  ...(HANDCYCLING_ONLY
+    ? [{ page: 'sport=cycling' as const, label: 'Handcycles' }]
+    : [
+        { part: '#sports', label: 'Sports' },
+        { page: 'equipment=' as const, label: 'Equipment' },
+      ]),
   { page: 'camps=', label: 'Camps' },
   { page: 'grants=', label: 'Grants' },
-  { part: '#join', label: 'The SCI Club' },
 ];
+const CLUB = 'The SCI Club';
+const ENTRY =
+  'flex min-h-12 items-center px-2 font-bold sm:px-2.5 text-ink underline-offset-4 hover:underline';
 
 function Header() {
   return (
@@ -80,17 +85,19 @@ function Header() {
           <img src={logo} alt="Able Bodied" width={180} height={62} className="h-11 w-auto" />
           Wiki
         </PageLink>
+        {/* On a phone beside the logo: the others fill the row under it. */}
+        <PageLink page="" part="#join" className={`${ENTRY} -mr-2 max-[22rem]:hidden lg:hidden`}>
+          {CLUB}
+        </PageLink>
         <nav aria-label="Main" className="-mx-2 flex flex-wrap">
           {NAV.map(({ page = '', part = '', label }) => (
-            <PageLink
-              key={label}
-              page={page}
-              part={part}
-              className="flex min-h-12 items-center px-2 font-bold sm:px-2.5 text-ink underline-offset-4 hover:underline"
-            >
+            <PageLink key={label} page={page} part={part} className={ENTRY}>
               {label}
             </PageLink>
           ))}
+          <PageLink page="" part="#join" className={`${ENTRY} max-lg:hidden`}>
+            {CLUB}
+          </PageLink>
         </nav>
       </div>
     </header>
