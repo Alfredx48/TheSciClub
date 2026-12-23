@@ -5,6 +5,7 @@ import { useAccount } from '@/lib/account';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
 import { OrganizationEditor } from '@/routes/admin/organization-editor';
+import { OrganizationDetailsForm } from '@/routes/events/organization-details-form';
 
 /**
  * Edit on an organization's page (the owner, 2026-12-10: "add one for org and
@@ -62,15 +63,18 @@ export default function OrganizationEditPage() {
             </button>
           </div>
         ) : (
-          <OrganizationEditor
-            organization={organization}
-            administrator={administrator}
-            onCancel={leave}
-            onSaved={(problem) => {
-              if (problem) setWarning(problem);
-              else leave();
-            }}
-          />
+          <>
+            <OrganizationEditor
+              organization={organization}
+              administrator={administrator}
+              onCancel={leave}
+              onSaved={(problem) => {
+                if (problem) setWarning(problem);
+                else leave();
+              }}
+            />
+            <OrganizationDetailsForm organizationId={organization.id} />
+          </>
         )}
       </div>
     </div>

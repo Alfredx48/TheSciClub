@@ -58,6 +58,7 @@ export function ReviewsList({
   stars,
   onStars,
   id,
+  heading = HEADING,
 }: {
   target: ReviewTarget;
   pageName: string;
@@ -65,6 +66,8 @@ export function ReviewsList({
   stars: StarChoice;
   onStars: (stars: StarChoice) => void;
   id?: string;
+  /** The heading's look, for a page whose sections have another. */
+  heading?: string;
 }) {
   const { reviews, options, loading, reload } = state;
   const location = useLocation();
@@ -110,7 +113,7 @@ export function ReviewsList({
       tabIndex={id ? -1 : undefined}
       className="scroll-mt-4 outline-none"
     >
-      <h2 className={HEADING}>Reviews</h2>
+      <h2 className={heading}>Reviews</h2>
       {count > 0 ? (
         <p className="mb-2.5 flex items-center gap-2 text-[0.875rem] text-ink">
           <Stars value={average} />

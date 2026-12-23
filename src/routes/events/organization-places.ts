@@ -23,3 +23,10 @@ export function organizationTown(organization: Organization): string {
   if (!city || !state || new RegExp(`\\b${state}\\b`).test(city)) return city;
   return `${city}, ${state}`;
 }
+
+/** Its main place's street address, or null when that is not known. */
+export function streetOf(organization: Organization): string | null {
+  const main = placesOf(organization)[0];
+  const street = main?.address?.trim();
+  return main && street ? [street, main.city, main.state].filter(Boolean).join(', ') : null;
+}

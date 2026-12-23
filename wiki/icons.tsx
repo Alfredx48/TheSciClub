@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
 
+export { QuadFriendlyIcon as QuadFriendly } from '../src/components/quad-friendly-icon';
+
 /** Drawn like lucide's icons, for the sports it has none for. */
 function Icon({ className, children }: { className?: string | undefined; children: ReactNode }) {
   return (
@@ -62,17 +64,5 @@ export function Handcycle({ className }: { className?: string }) {
       <path d="M10.9 17.1c7 3.6 15 5 27 5.2 2.9 0 2.9 4 0 4.2-10.8.6-21-2.1-28.4-7.4-1.3-1-.1-2.7 1.4-2Z" />
       <path d="M33 16.2c4-1.3 8-1.7 11.6-.9l8.3 2.7c1.2.5.9 1.9-.4 1.8-5.5-.8-11-.6-16.6.9-3.8 1-6.2-3.2-2.9-4.5Z" />
     </svg>
-  );
-}
-
-/** The tri-pin pedal that holds a hand that cannot grip, on its crank. */
-export function QuadFriendly({ className }: { className?: string }) {
-  return (
-    <Icon className={className}>
-      <path d="M3.9 18.2h16.2" strokeWidth={2.6} />
-      <path d="M12 18.2v3.6h6.6" strokeWidth={2.2} />
-      <path d="M4.8 16V6M19.2 16V6M12 16v-5.5" strokeWidth={4.2} />
-      <circle cx="19" cy="21.8" r="1.9" fill="currentColor" stroke="none" />
-    </Icon>
   );
 }

@@ -161,6 +161,7 @@ const GuestListPage = lazy(loadGuestList);
 const SeriesDatesPage = lazy(loadSeriesDates);
 const CheckInPage = lazy(loadCheckIn);
 const ReviewPage = lazy(loadReview);
+const EquipmentFormPage = lazy(() => import('@/routes/events/equipment-form-page'));
 const CheckInsPage = lazy(loadCheckIns);
 const HeldInvitesPage = lazy(loadHeldInvites);
 const IntroductionPage = lazy(loadIntroduction);
@@ -534,6 +535,10 @@ function ShellContent() {
             <Route path="/events/:id/check-ins" element={<CheckInsPage />} />
             <Route path="/events/organizations/:id" element={<OrganizationDetailPage />} />
             <Route path="/events/organizations/:id/edit" element={<OrganizationEditPage />} />
+            <Route
+              path="/events/organizations/:id/equipment/:equipmentId"
+              element={<EquipmentFormPage />}
+            />
             <Route path="/me" element={null} />
             {/* Administrators, org admins and professionals; the page sends
             anybody else to Me. */}

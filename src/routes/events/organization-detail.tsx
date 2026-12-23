@@ -1,4 +1,4 @@
-import { ChevronRight, Pencil } from 'lucide-react';
+import { ChevronRight, MessageCircle, Pencil } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { OwnBack } from '@/components/back-line';
@@ -7,6 +7,7 @@ import { useAccount } from '@/lib/account';
 import { useEvents } from '@/lib/events';
 import { useOrganizationGrants } from '@/lib/grants';
 import { useWithDescriptions } from '@/lib/organization-descriptions';
+import { useOrganizationExtras } from '@/lib/organization-extras';
 import { useOrganizationFollows } from '@/lib/organization-follows';
 import {
   fetchOrganizationMembers,
@@ -24,19 +25,21 @@ import { backLabel, backToEvents } from '@/routes/events/back';
 import { isPastEvent } from '@/routes/events/filters';
 import { FollowButton } from '@/routes/events/follow-button';
 import { dateTileParts } from '@/routes/events/format';
+import { OrganizationAbout, OrganizationContact } from '@/routes/events/organization-about';
 import { OrganizationAddMembers } from '@/routes/events/organization-add-members';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
+import { OrganizationEquipment } from '@/routes/events/organization-equipment';
 import { OrganizationGrants } from '@/routes/events/organization-grants';
+import { ORGANIZATION_HEADING } from '@/routes/events/organization-heading';
 import { OrganizationJoinSetting } from '@/routes/events/organization-join-setting';
+import { OrganizationLocations } from '@/routes/events/organization-locations';
 import { OrganizationMemberRemove } from '@/routes/events/organization-member-remove';
 import { OrganizationPageStatsCard } from '@/routes/events/organization-page-stats';
-import { organizationTown, placesOf } from '@/routes/events/organization-places';
+import { organizationTown, placesOf, streetOf } from '@/routes/events/organization-places';
 import { OrganizationReviewSetting } from '@/routes/events/organization-review-setting';
 import { OrganizationReviews } from '@/routes/events/organization-reviews';
 import { OrganizationRsvpSetting } from '@/routes/events/organization-rsvp-setting';
 import { OrganizationSummarySetting } from '@/routes/events/organization-summary-setting';
-import { PlaceContact } from '@/routes/events/place-contact';
-import { EventDescription } from '@/routes/events/rich-text';
 import { ShareOrganizationButton } from '@/routes/events/share-event';
 import { ReviewsList } from '@/routes/reviews/reviews-section';
 import { Stars } from '@/routes/reviews/stars';
@@ -68,6 +71,7 @@ export default function OrganizationDetailPage() {
   const follows = useOrganizationFollows();
   const { events } = useEvents({ organizationId: id ?? '00000000-0000-0000-0000-000000000000' });
   const { grants } = useOrganizationGrants(id);
+  const extras = useOrganizationExtras(id);
   const account = useAccount();
   const memberId = account.status === 'member' ? account.userId : null;
   const [additions, setAdditions] = useState(0);
@@ -198,7 +202,7 @@ export default function OrganizationDetailPage() {
           <div className="flex items-center gap-[13px]">
             <OrganizationBadge organization={organization} size="lg" />
             <span>
-              <span className="block font-extrabold font-head text-[1.3125rem] leading-[1.2] tracking-[-0.01em]">
+              <span className="block font-bold font-display text-[1.5rem] leading-[1.15]">
                 {organization.name}
               </span>
               <span className="mt-[3px] block text-[#B9CADF] text-[0.8125rem]">
@@ -218,17 +222,28 @@ export default function OrganizationDetailPage() {
               same row as a 21px organization name leaves the name about nine
               characters, and "Christopher & Dana Reeve Foundation" is one of
               six rows here. */}
-          {denial === null ? (
-            <FollowButton
-              onNavy
-              following={follows.following.has(organization.id)}
-              requested={follows.requested.has(organization.id)}
-              onToggle={() => {
-                follows.toggle(organization.id);
-              }}
-              className="mt-3"
-            />
-          ) : null}
+          <div className="mt-3 flex flex-wrap gap-2">
+            {denial === null ? (
+              <FollowButton
+                onNavy
+                following={follows.following.has(organization.id)}
+                requested={follows.requested.has(organization.id)}
+                onToggle={() => {
+                  follows.toggle(organization.id);
+                }}
+                className="min-h-[44px] px-5 text-[0.875rem]"
+              />
+            ) : null}
+            {chat ? (
+              <Link
+                to={`/chat/t/${chat}`}
+                className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-white/50 px-5 font-bold font-head text-[0.875rem] text-white hover:bg-white/10"
+              >
+                <MessageCircle aria-hidden="true" className="h-[18px] w-[18px]" />
+                Group chat
+              </Link>
+            ) : null}
+          </div>
 
           {count !== null ? (
             <p className="mt-2.5 text-[#DDE7F3] text-[0.8125rem]">
@@ -270,42 +285,9 @@ export default function OrganizationDetailPage() {
       </div>
 
       <div className="mx-auto w-full max-w-[var(--events-measure)] px-4 pb-5">
-        {/* The small Markdown events use: paragraphs, bold, lists, links. */}
-        <EventDescription
-          html=""
-          text={described?.description ?? ''}
-          className="mt-2.5 text-[0.8875rem] text-ink leading-[1.52] [&_a]:font-semibold [&_a]:text-emphasis [&_a]:underline [&_a]:[overflow-wrap:anywhere] [&_li]:ml-5 [&_li]:mt-1 [&_ol]:mt-2 [&_ol]:list-decimal [&_p:first-child]:mt-0 [&_p]:mt-2.5 [&_strong]:font-bold [&_ul]:mt-2 [&_ul]:list-disc"
-        />
-
-        {(organization.places ?? []).some((place) => Boolean(place.note ?? place.url)) ? (
-          <section aria-labelledby="org-locations-heading" className="mt-5">
-            <h2
-              id="org-locations-heading"
-              className="mb-2 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
-            >
-              Locations and who to contact
-            </h2>
-            <div className="space-y-2">
-              {(organization.places ?? [])
-                .filter((place) => Boolean(place.note ?? place.url))
-                .map((place) => (
-                  <PlaceContact key={place.id} place={place} />
-                ))}
-            </div>
-          </section>
-        ) : null}
-
-        <OrganizationGrants
-          grants={grants}
-          organizationName={organization.name}
-          following={follows.following.has(organization.id)}
-        />
-
         {upcoming.length > 0 ? (
           <>
-            <h2 className="mt-5 mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]">
-              Upcoming
-            </h2>
+            <h2 className={ORGANIZATION_HEADING}>Coming up</h2>
             {upcoming.slice(0, upcoming.length - hiddenUpcoming).map((event) => (
               <EventRow key={event.id} event={event} onOpen={openEvent} />
             ))}
@@ -323,12 +305,39 @@ export default function OrganizationDetailPage() {
           </>
         ) : null}
 
+        <OrganizationAbout description={described?.description ?? ''} details={extras.details} />
+
+        <OrganizationLocations places={organization.places ?? []} />
+
+        <OrganizationGrants
+          grants={grants}
+          organizationName={organization.name}
+          following={follows.following.has(organization.id)}
+        />
+
+        <OrganizationEquipment
+          organizationId={organization.id}
+          equipment={extras.equipment}
+          canAdd={memberId !== null && extras.known}
+        />
+
+        {memberId ? (
+          <ReviewsList
+            id="org-reviews"
+            target={{ kind: 'organization', id: organization.id }}
+            pageName={organization.name}
+            state={reviews}
+            stars={stars}
+            onStars={setStars}
+            heading={ORGANIZATION_HEADING}
+          />
+        ) : null}
+
+        <OrganizationContact details={extras.details} address={streetOf(organization)} />
+
         {past.length > 0 ? (
           <section aria-labelledby="org-past-heading">
-            <h2
-              id="org-past-heading"
-              className="mt-5 mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
-            >
+            <h2 id="org-past-heading" className={ORGANIZATION_HEADING}>
               Past events
             </h2>
             {past.slice(0, pastShown).map((event) => (
@@ -352,18 +361,6 @@ export default function OrganizationDetailPage() {
           </section>
         ) : null}
 
-        {/* Below the events (the owner, 2026-11-16). */}
-        {memberId ? (
-          <ReviewsList
-            id="org-reviews"
-            target={{ kind: 'organization', id: organization.id }}
-            pageName={organization.name}
-            state={reviews}
-            stars={stars}
-            onStars={setStars}
-          />
-        ) : null}
-
         {denial !== null ? (
           <div role="status" className="mt-4 rounded-[14px] border border-line bg-paper p-3.5">
             <p className="font-bold text-[0.9375rem] text-ink">
@@ -371,15 +368,6 @@ export default function OrganizationDetailPage() {
             </p>
             <p className="mt-1 text-[0.875rem] text-ink2 leading-[1.5]">{denial}</p>
           </div>
-        ) : null}
-
-        {chat ? (
-          <Link
-            to={`/chat/t/${chat}`}
-            className="mt-4 flex min-h-[46px] items-center justify-center rounded-[13px] border-[1.6px] border-emphasis bg-paper font-bold font-head text-[0.875rem] text-emphasis"
-          >
-            Members' group chat
-          </Link>
         ) : null}
 
         {seesMembers ? (
@@ -412,9 +400,7 @@ export default function OrganizationDetailPage() {
 
         {roster && roster.length > 0 ? (
           <>
-            <h2 className="mt-5 mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]">
-              Members
-            </h2>
+            <h2 className={ORGANIZATION_HEADING}>Members</h2>
             <ul className="rounded-[14px] border border-line bg-paper px-3.5">
               {roster.map((member) => (
                 <li key={member.id} className="border-line border-b last:border-b-0">
