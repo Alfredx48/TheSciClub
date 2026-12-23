@@ -331,10 +331,37 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
           )}
         </section>
       )}
+      {maker && <FromMaker maker={maker} except={slug} />}
       <Where title="Where to find one" riding={riding} makers={makers} add={update} />
       <Paying />
       <Join />
     </main>
+  );
+}
+
+/** On a product's page: what else its maker makes, each a card that opens its own page. */
+export function FromMaker({ maker, except }: { maker: Organization; except: string }) {
+  const cycles = HANDCYCLES.filter(
+    (one) => one.maker === (SELLS[maker.slug] ?? maker.slug) && one.slug !== except,
+  );
+  const items = ITEMS.filter((item) => item.maker === maker.slug && item.slug !== except);
+  if (cycles.length === 0 && items.length === 0) return null;
+  return (
+    <section className="mt-14 sm:mt-16">
+      <h2 className={HEADING}>
+        More from{' '}
+        <PageLink page={pageOf(maker)} className="underline underline-offset-4">
+          {maker.name}
+        </PageLink>
+      </h2>
+      {cycles.length > 0 && <HandcycleCards handcycles={cycles.slice(0, 6)} />}
+      {items.length > 0 && <ItemCards items={items} />}
+      {cycles.length > 6 && (
+        <PageLink page={pageOf(maker)} className={`${LINK} mt-4 inline-flex min-h-11 items-center`}>
+          See all {cycles.length + items.length} from {maker.name}
+        </PageLink>
+      )}
+    </section>
   );
 }
 
@@ -454,11 +481,13 @@ export function MakerPage({ maker }: { maker: Organization }) {
           </div>
         </div>
         {first?.picture ? (
-          <img
-            src={onOldWiki(first.picture)}
-            alt={first.name}
-            className="h-56 w-full bg-white object-contain p-4 lg:h-full"
-          />
+          <PageLink page={`handcycle=${first.slug}`} className="block bg-white lg:h-full">
+            <img
+              src={onOldWiki(first.picture)}
+              alt={first.name}
+              className="h-56 w-full bg-white object-contain p-4 lg:h-full"
+            />
+          </PageLink>
         ) : (
           place &&
           isPlaced(place) &&

@@ -3,7 +3,7 @@ import { Find } from './find';
 import { ItemCards, More, OtherTypes, QuadTag, References, Shown, Types } from './guide-cards';
 import { type EquipmentType, type Guide, inUse, priceText, typeSlug } from './guides';
 import { ProsAndCons } from './handcycle-cards';
-import { Where } from './handcycle-pages';
+import { FromMaker, Where } from './handcycle-pages';
 import { ITEMS, itemsOf } from './items';
 import { withGuide } from './load-guide';
 import { byOrganization, COUNTED_SPORTS, makerOf, matching } from './organizations';
@@ -431,6 +431,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
           <ItemCards items={others.slice(0, 6)} />
         </section>
       )}
+      {maker && <FromMaker maker={maker} except={slug} />}
       <Paying day={day} />
       <Join />
     </main>
