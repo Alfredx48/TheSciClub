@@ -26,16 +26,16 @@ const QUAD = {
 
 /** Whether it suits quadriplegics: only where that is known. */
 /** What most people want to know first about a piece of equipment, after its price (2026-12-23). */
-export const KEY_FACTS = ['Weight', 'Length', 'Width', 'Height'] as const;
+export const KEY_FACTS = ['Weight', 'Length', 'Width', 'Height', 'Folds'] as const;
 
-/** Its weight and size, under its price; nothing when neither is known. */
+/** Its weight and size, and whether it folds, under its price; nothing when neither is known. */
 export function KeyFacts({ specs }: { specs: Readonly<Record<string, string>> | undefined }) {
   const known = KEY_FACTS.flatMap((what) => (specs?.[what] ? [[what, specs[what]] as const] : []));
   if (known.length === 0) return null;
   return (
     <dl className={`mt-4 grid gap-2 ${known.length > 1 ? 'grid-cols-2' : 'max-w-60'}`}>
       {known.map(([what, value]) => (
-        <div key={what} className="rounded-xl bg-tint px-3.5 py-2.5">
+        <div key={what} className="rounded-xl bg-tint px-3.5 py-2.5 last:odd:col-span-2">
           <dt className="text-[0.9375rem] text-ink2">{what}</dt>
           <dd className="font-bold [overflow-wrap:anywhere]">{value}</dd>
         </div>

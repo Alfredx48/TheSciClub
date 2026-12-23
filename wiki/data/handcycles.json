@@ -3270,5 +3270,335 @@
         "fills": true
       }
     ]
+  },
+  {
+    "maker": "ice",
+    "style": "tadpole",
+    "price": "From $13,550",
+    "usd": 13550,
+    "checked": "December 2026",
+    "eAssist": "yes",
+    "suspension": true,
+    "link": "https://www.icetrikes.co/products/ice-trikes-handcycle-handtrike",
+    "slug": "ice-adventure-hd-handcycle",
+    "name": "ICE Adventure HD Handcycle",
+    "about": "New for 2026. The higher of ICE’s two handcycles, with more ground clearance. The cranks fold forward so you can move over from a wheelchair. The motor is included in the price.",
+    "specs": {
+      "Weight": "From 78.7 lb (35.7 kg)",
+      "Length": "67 to 86 in (170 to 218 cm)",
+      "Width": "33.4 to 34.4 in (85 to 88 cm)",
+      "Height": "35 to 38 in (89 to 96 cm)",
+      "Folds": "Yes, in under 30 seconds without tools",
+      "Folded size": "36 to 44 in long, 34 in wide, 22 to 30 in high",
+      "Seat height": "15.5 in (39.5 cm)",
+      "Max rider weight": "330 lb (150 kg)",
+      "Motor": "Shimano EP801, 250 W, 85 Nm: included",
+      "Battery": "630 Wh",
+      "Top speed": "Assist up to 20 mph (25 km/h in Europe)",
+      "Gears": "Shimano Nexus 5E, electronic push buttons or automatic",
+      "Brakes": "Sturmey Archer 90 mm drums, levers on one side or both",
+      "Wheels": "26 in rear",
+      "Ground clearance": "6.3 in (16 cm)",
+      "Turning circle": "16 ft 7 in to 18 ft (5.1 to 5.5 m)"
+    },
+    "picture": "/photos/ice-adventure-hd-handcycle-1.webp",
+    "photos": [
+      {
+        "src": "/photos/ice-adventure-hd-handcycle-2.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/ice-trikes-handcycle-handtrike"
+      },
+      {
+        "src": "/photos/ice-adventure-hd-handcycle-3.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/ice-trikes-handcycle-handtrike"
+      }
+    ]
+  },
+  {
+    "maker": "ice",
+    "style": "tadpole",
+    "price": "From $13,550",
+    "usd": 13550,
+    "checked": "December 2026",
+    "eAssist": "yes",
+    "suspension": true,
+    "link": "https://www.icetrikes.co/products/ice-trikes-handcycle-handtrike",
+    "slug": "ice-sprint-x-tour-handcycle",
+    "name": "ICE Sprint X Tour Handcycle",
+    "about": "New for 2026. The lower, sportier of ICE’s two handcycles. The cranks fold forward so you can move over from a wheelchair. The motor is included in the price.",
+    "specs": {
+      "Length": "81 to 90 in (207 to 229 cm)",
+      "Width": "31.5 to 32.5 in (80 to 83 cm)",
+      "Height": "28 to 31 in (71 to 79 cm)",
+      "Folds": "Yes, in under 30 seconds without tools",
+      "Folded size": "39 to 47 in long, 32 in wide, 19 to 26 in high",
+      "Seat height": "10.1 in (25.6 cm)",
+      "Max rider weight": "275 lb (125 kg)",
+      "Motor": "Shimano EP801, 250 W, 85 Nm: included",
+      "Battery": "630 Wh",
+      "Top speed": "Assist up to 20 mph (25 km/h in Europe)",
+      "Gears": "Shimano Nexus 5E, electronic push buttons or automatic",
+      "Brakes": "Sturmey Archer 90 mm drums, levers on one side or both",
+      "Wheels": "26 in rear",
+      "Ground clearance": "3 in (7.5 cm)",
+      "Turning circle": "16 ft 4 in to 17 ft 4 in (5 to 5.3 m)"
+    },
+    "picture": "/photos/ice-sprint-x-tour-handcycle-1.webp",
+    "photos": [
+      {
+        "src": "/photos/ice-sprint-x-tour-handcycle-2.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/ice-trikes-handcycle-handtrike"
+      },
+      {
+        "src": "/photos/ice-sprint-x-tour-handcycle-3.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/ice-trikes-handcycle-handtrike"
+      }
+    ]
+  },
+  {
+    "maker": "ice",
+    "style": "recumbent-trike",
+    "checked": "December 2026",
+    "eAssist": "option",
+    "slug": "ice-adventure",
+    "name": "ICE Adventure",
+    "price": "From $4,400",
+    "usd": 4400,
+    "link": "https://www.icetrikes.co/products/adventure",
+    "about": "A relaxed trike for roads and easy trails, with a high seat that is easier to get on and off.",
+    "specs": {
+      "Weight": "From 36.2 lb (16.5 kg)",
+      "Length": "65 to 84 in (165 to 213 cm)",
+      "Width": "31.5 to 32.5 in (80 to 83 cm)",
+      "Height": "29.5 to 31.5 in (75 to 80 cm)",
+      "Folds": "Yes",
+      "Folded size": "35 to 43 in long, 32 in wide, 22 to 30 in high",
+      "Pedaled with": "Your feet",
+      "Seat height": "13.5 in (34.3 cm)",
+      "Max rider weight": "275 lb (125 kg)",
+      "Motor": "Optional Shimano EP6 or EP8",
+      "Suspension": "Optional, rear or full",
+      "Wheels": "20 or 26 in rear",
+      "Ground clearance": "5.9 in (15 cm)"
+    },
+    "picture": "/photos/ice-adventure-1.webp",
+    "photos": [
+      {
+        "src": "/photos/ice-adventure-2.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/adventure"
+      },
+      {
+        "src": "/photos/ice-adventure-3.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/adventure"
+      }
+    ]
+  },
+  {
+    "maker": "ice",
+    "style": "recumbent-trike",
+    "checked": "December 2026",
+    "eAssist": "option",
+    "slug": "ice-adventure-hd",
+    "name": "ICE Adventure HD",
+    "price": "From $4,500",
+    "usd": 4500,
+    "link": "https://www.icetrikes.co/products/adventure-hd",
+    "about": "The Adventure made stronger and wider, for taller and heavier riders.",
+    "specs": {
+      "Weight": "From 36.7 lb (16.7 kg)",
+      "Length": "67 to 86 in (170 to 218 cm)",
+      "Width": "33.4 to 34.4 in (85 to 88 cm)",
+      "Height": "30 to 32 in (76 to 82 cm)",
+      "Folds": "Yes",
+      "Folded size": "36 to 44 in long, 34 in wide, 22 to 30 in high",
+      "Pedaled with": "Your feet",
+      "Seat height": "13.5 in (34.3 cm)",
+      "Max rider weight": "330 lb (150 kg)",
+      "Motor": "Optional Shimano EP6 or EP8",
+      "Suspension": "Optional, rear or full",
+      "Wheels": "20 or 26 in rear",
+      "Ground clearance": "6.3 in (16 cm)"
+    },
+    "picture": "/photos/ice-adventure-hd-1.webp",
+    "photos": [
+      {
+        "src": "/photos/ice-adventure-hd-2.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/adventure-hd"
+      },
+      {
+        "src": "/photos/ice-adventure-hd-3.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/adventure-hd"
+      }
+    ]
+  },
+  {
+    "maker": "ice",
+    "style": "recumbent-trike",
+    "checked": "December 2026",
+    "eAssist": "option",
+    "slug": "ice-sprint-x-tour",
+    "name": "ICE Sprint X Tour",
+    "price": "From $4,500",
+    "usd": 4500,
+    "link": "https://www.icetrikes.co/products/sprint-x-tour-recumbent-trike",
+    "about": "A sportier trike for touring, with a seat of medium height.",
+    "specs": {
+      "Weight": "From 35.8 lb (16.2 kg)",
+      "Length": "81 to 90 in (207 to 229 cm)",
+      "Width": "31.5 to 32.5 in (80 to 83 cm)",
+      "Height": "23 to 26 in (59 to 67 cm)",
+      "Folds": "Yes",
+      "Folded size": "39 to 47 in long, 32 in wide, 19 to 26 in high",
+      "Pedaled with": "Your feet",
+      "Seat height": "8.1 in (20.5 cm)",
+      "Max rider weight": "275 lb (125 kg)",
+      "Motor": "Optional Shimano",
+      "Suspension": "Optional, rear or full",
+      "Wheels": "20 or 26 in rear",
+      "Ground clearance": "3 in (7.5 cm)"
+    },
+    "picture": "/photos/ice-sprint-x-tour-1.webp",
+    "photos": [
+      {
+        "src": "/photos/ice-sprint-x-tour-2.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/sprint-x-tour-recumbent-trike"
+      }
+    ]
+  },
+  {
+    "maker": "ice",
+    "style": "recumbent-trike",
+    "checked": "December 2026",
+    "slug": "ice-sprint-x-pixel",
+    "name": "ICE Sprint X Pixel",
+    "price": "From $4,500",
+    "usd": 4500,
+    "link": "https://www.icetrikes.co/products/sprint-x-tour-recumbent-trike",
+    "about": "The Sprint X Tour made smaller, for riders from about 4 ft 6 in tall.",
+    "specs": {
+      "Folds": "Yes",
+      "Pedaled with": "Your feet",
+      "Wheels": "20 in rear"
+    },
+    "picture": "/photos/ice-sprint-x-pixel-1.webp",
+    "photos": [
+      {
+        "src": "/photos/ice-sprint-x-pixel-2.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/sprint-x-tour-recumbent-trike"
+      },
+      {
+        "src": "/photos/ice-sprint-x-pixel-3.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/sprint-x-tour-recumbent-trike"
+      }
+    ]
+  },
+  {
+    "maker": "ice",
+    "style": "recumbent-trike",
+    "checked": "December 2026",
+    "eAssist": "option",
+    "slug": "ice-sprint-x",
+    "name": "ICE Sprint X",
+    "price": "From $6,000",
+    "usd": 6000,
+    "link": "https://www.icetrikes.co/products/sprint-x-recumbent-trike",
+    "about": "A fast road trike that still folds, with a low hard shell seat.",
+    "specs": {
+      "Weight": "From 36.9 lb (16.7 kg)",
+      "Length": "81 to 90 in (207 to 229 cm)",
+      "Width": "31.5 in (80 cm)",
+      "Height": "21 to 26 in (54 to 67 cm)",
+      "Folds": "Yes",
+      "Folded size": "41 to 49 in long, 32 in wide, 24 to 26 in high",
+      "Pedaled with": "Your feet",
+      "Seat height": "7 to 8 in (18 to 20 cm)",
+      "Max rider weight": "229 lb (104 kg)",
+      "Motor": "Optional Shimano",
+      "Suspension": "Optional, rear or full",
+      "Wheels": "700c rear",
+      "Ground clearance": "3 in (7.5 cm)"
+    },
+    "picture": "/photos/ice-sprint-x-1.webp",
+    "photos": [
+      {
+        "src": "/photos/ice-sprint-x-2.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/sprint-x-recumbent-trike"
+      }
+    ]
+  },
+  {
+    "maker": "ice",
+    "style": "recumbent-trike",
+    "checked": "December 2026",
+    "slug": "ice-vtx",
+    "name": "ICE VTX",
+    "price": "From $6,850",
+    "usd": 6850,
+    "link": "https://www.icetrikes.co/products/vtx-recumbent-trike",
+    "about": "ICE’s racing trike: the lightest and lowest it makes.",
+    "specs": {
+      "Weight": "From 30.4 lb (13.8 kg)",
+      "Length": "80 to 90 in (203 to 229 cm)",
+      "Width": "29.5 in (75 cm)",
+      "Height": "27.2 in (69 cm)",
+      "Pedaled with": "Your feet",
+      "Seat height": "5.9 in (15 cm)",
+      "Max rider weight": "230 lb (104 kg)",
+      "Wheels": "700c rear",
+      "Ground clearance": "2.6 in (6.5 cm)"
+    },
+    "picture": "/photos/ice-vtx-1.webp",
+    "photos": [
+      {
+        "src": "/photos/ice-vtx-2.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/vtx-recumbent-trike"
+      }
+    ]
+  },
+  {
+    "maker": "ice",
+    "style": "recumbent-trike",
+    "checked": "December 2026",
+    "eAssist": "option",
+    "slug": "ice-full-fat",
+    "name": "ICE Full Fat",
+    "price": "From $6,650",
+    "usd": 6650,
+    "suspension": true,
+    "link": "https://www.icetrikes.co/products/full-fat",
+    "about": "Fat tires for sand, snow and rough trails.",
+    "specs": {
+      "Weight": "From 49.2 lb (22.3 kg)",
+      "Length": "76 to 85 in (193 to 215 cm)",
+      "Width": "38.8 in (98.5 cm)",
+      "Height": "33.5 to 35.4 in (85 to 90 cm)",
+      "Folds": "Yes",
+      "Folded size": "31 to 45 in long, 39 in wide, 28 to 38 in high",
+      "Pedaled with": "Your feet",
+      "Seat height": "16.5 in (42 cm)",
+      "Max rider weight": "275 lb (125 kg)",
+      "Motor": "Optional Shimano",
+      "Ground clearance": "10.4 in (26.5 cm)"
+    },
+    "picture": "/photos/ice-full-fat-1.webp",
+    "photos": [
+      {
+        "src": "/photos/ice-full-fat-2.webp",
+        "from": "icetrikes.co",
+        "page": "https://www.icetrikes.co/products/full-fat"
+      }
+    ]
   }
 ]

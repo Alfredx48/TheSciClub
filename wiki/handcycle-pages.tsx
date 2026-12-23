@@ -431,7 +431,10 @@ export function MakerPage({ maker }: { maker: Organization }) {
   const products = (PRODUCTS[slug] ?? []).filter(
     (product) => !items.some((item) => item.name.endsWith(product.name)),
   );
-  const [first] = cycles.filter(({ picture }) => picture);
+  // A trike pedaled by foot is no handcycle, and is listed apart.
+  const handed = cycles.filter(({ style }) => style !== 'recumbent-trike');
+  const trikes = cycles.filter(({ style }) => style === 'recumbent-trike');
+  const [first] = [...handed, ...trikes].filter(({ picture }) => picture);
   const range = priceRange(cycles);
   const sold = cycles.filter(({ price }) => !price?.startsWith('Discontinued')).length;
   const sells = [
@@ -507,10 +510,16 @@ export function MakerPage({ maker }: { maker: Organization }) {
           )
         )}
       </div>
-      {cycles.length > 0 && (
+      {handed.length > 0 && (
         <section className="mt-14 sm:mt-16">
           <h2 className={HEADING}>Their handcycles</h2>
-          <Lineup handcycles={cycles} />
+          <Lineup handcycles={handed} />
+        </section>
+      )}
+      {trikes.length > 0 && (
+        <section className="mt-14 sm:mt-16">
+          <h2 className={HEADING}>Their trikes, pedaled by foot</h2>
+          <Lineup handcycles={trikes} />
         </section>
       )}
       {items.length > 0 && (

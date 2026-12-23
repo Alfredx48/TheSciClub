@@ -15521,7 +15521,10 @@
       },
       {
         "name": "ICE Adventure HD",
-        "maker": "ice"
+        "style": "Recumbent trike, pedaled by foot",
+        "eAssist": "option",
+        "picture": "/photos/ice-adventure-hd-1.webp",
+        "cycle": "ice-adventure-hd"
       },
       {
         "name": "Sport-On XCR",
@@ -16435,7 +16438,8 @@
     "offers": ["Handcycles to borrow or rent"],
     "equipment": [
       {
-        "name": "JEDD 7-speed"
+        "name": "JEDD 7-speed",
+        "picture": "/photos/rad-society-jedd-7-speed.webp"
       },
       {
         "name": "Top End Force R",
@@ -17569,7 +17573,8 @@
     "equipment": [
       {
         "name": "Tomcat Bullet Rotor",
-        "maker": "tomcat"
+        "maker": "tomcat",
+        "picture": "/photos/tomcat-rotor-bullet.webp"
       }
     ],
     "sports": {
@@ -17727,7 +17732,9 @@
       },
       {
         "name": "TerrainHopper Overlander",
-        "maker": "terrainhopper"
+        "maker": "terrainhopper",
+        "picture": "/guide/43e22fb5a2b0ae2a.webp",
+        "example": "TerrainHopper Overlander 4ZX"
       }
     ],
     "photos": [

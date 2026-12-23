@@ -131,8 +131,8 @@ export const STYLES = [
   },
   {
     id: 'recumbent-trike',
-    name: 'Recumbent trike',
-    about: 'Pedaled with your feet, sitting back between three wheels.',
+    name: 'Recumbent trike, pedaled by foot',
+    about: 'Not a handcycle: pedaled with your feet, sitting back between three wheels.',
     good: 'Easier to balance than a bike',
     mind: 'You need strength in your legs',
     pros: ['Three wheels, so it is easier to balance'],
