@@ -981,6 +981,13 @@
         "page": "https://www.ozasa.org/fishing",
         "description": "A person fishing from a wheelchair at the edge of a dock",
         "sport": "fishing"
+      },
+      {
+        "src": "/org-photos/ozark-adaptive-sports-association-b6cad68f.webp",
+        "from": "ozasa.org",
+        "page": "https://www.ozasa.org/fishing",
+        "description": "A person fishing from a wheelchair at the edge of a dock",
+        "sport": "fishing"
       }
     ],
     "address": "PO Box 1265, Rogers, AR",
@@ -30047,20 +30054,6 @@
             "link": "https://www.utrails.us/watersports"
           }
         ]
-      },
-      "shooting": {
-        "note": "Recoil shooting is on the list of sports. No dates or details are on the website, so ask first.",
-        "link": "https://www.utrails.us/",
-        "about": [
-          "Recoil shooting is on the list of sports. No dates or details are on the website, so ask first."
-        ],
-        "facts": [
-          {
-            "name": "Sign up",
-            "value": "801-581-2526",
-            "link": "https://www.utrails.us/"
-          }
-        ]
       }
     }
   },
@@ -42652,12 +42645,7 @@
         "link": "https://www.linkedin.com/company/california-waterfowl-assn"
       }
     ],
-    "sports": {
-      "shooting": {
-        "note": "Waterfowl hunts from blinds for people with limited mobility and veterans.",
-        "link": "https://calwaterfowl.org/mobility-impaired-veteran-blinds-hunt-program"
-      }
-    }
+    "sports": {}
   },
   "ORG-582": {
     "about": [
