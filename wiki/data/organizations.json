@@ -439,7 +439,7 @@
         "city": "Berkeley",
         "region": "CA",
         "country": "USA",
-        "sports": ["climbing"],
+        "sports": ["climbing", "trails"],
         "latitude": 37.8511,
         "longitude": -122.2931
       },
@@ -660,8 +660,7 @@
         "latitude": 37.8525,
         "longitude": -122.2693
       }
-    ],
-    "unsure": ["ice"]
+    ]
   },
   {
     "id": "ORG-028",
@@ -1883,7 +1882,8 @@
         "longitude": -117.24954,
         "sports": ["cycling", "snow", "swimming", "court", "fitness", "running"]
       }
-    ]
+    ],
+    "unsure": ["running"]
   },
   {
     "id": "ORG-077",
@@ -2780,7 +2780,7 @@
         "country": "USA",
         "latitude": 39.05546,
         "longitude": -108.56309,
-        "sports": ["swimming", "climbing", "trails", "horses", "fishing"]
+        "sports": ["swimming", "climbing", "trails", "horses", "fishing", "ice"]
       },
       {
         "id": "ORG-107-1",
@@ -2960,11 +2960,12 @@
         "city": "Englewood",
         "region": "CO",
         "country": "USA",
-        "sports": ["cycling", "snow", "paddling", "climbing", "shooting", "swimming"],
+        "sports": ["cycling", "snow", "paddling", "climbing", "shooting", "swimming", "trails"],
         "latitude": 39.6545,
         "longitude": -104.9783
       }
-    ]
+    ],
+    "unsure": ["paddling", "shooting"]
   },
   {
     "id": "ORG-118",
@@ -3691,7 +3692,7 @@
         ]
       }
     ],
-    "unsure": ["court", "running"]
+    "unsure": ["court", "fitness", "running"]
   },
   {
     "id": "ORG-143",
@@ -4468,10 +4469,10 @@
         "country": "USA",
         "latitude": 45.7875,
         "longitude": -108.4961,
-        "sports": ["cycling", "snow", "swimming", "climbing", "ice", "horses", "golf"]
+        "sports": ["cycling", "snow", "swimming", "climbing", "ice", "horses", "golf", "fitness"]
       }
     ],
-    "unsure": ["ice"]
+    "unsure": ["ice", "swimming"]
   },
   {
     "id": "ORG-180",
@@ -4737,7 +4738,18 @@
         "country": "USA",
         "latitude": 35.08958,
         "longitude": -106.63751,
-        "sports": ["cycling", "court", "fishing", "fitness", "ice", "paddling"]
+        "sports": [
+          "cycling",
+          "court",
+          "fishing",
+          "fitness",
+          "ice",
+          "paddling",
+          "swimming",
+          "shooting",
+          "running",
+          "trails"
+        ]
       }
     ]
   },
@@ -4774,7 +4786,8 @@
         "longitude": -77.6152,
         "sports": ["cycling", "paddling", "court", "ice", "fishing", "snow"]
       }
-    ]
+    ],
+    "unsure": ["court"]
   },
   {
     "id": "ORG-199",
@@ -5285,8 +5298,7 @@
         "longitude": -82.41414,
         "sports": ["cycling", "snow", "surf", "court", "ice", "golf", "fitness"]
       }
-    ],
-    "unsure": ["snow"]
+    ]
   },
   {
     "id": "ORG-214",
@@ -17696,7 +17708,7 @@
         "country": "USA",
         "latitude": 42.30016,
         "longitude": -74.25449,
-        "sports": ["snow", "cycling", "paddling", "trails", "golf", "court"]
+        "sports": ["snow", "cycling", "paddling", "trails", "golf", "court", "fitness"]
       },
       {
         "id": "ORG-656-2",
