@@ -97,9 +97,18 @@ export function isPastEvent(event: ClubEvent, now: Date = new Date()): boolean {
 function inDateWindow(event: ClubEvent, when: DateWindow, now: Date): boolean {
   const range = dateWindowRange(when, now);
   if (!range) return true;
-  if (range.from && event.startTime < range.from) return false;
+  if (range.from && event.startTime < range.from) return isUnderWay(event, now);
   if (range.to && event.startTime > range.to) return false;
-  return true;
+  return when !== 'past' || !isUnderWay(event, now);
+}
+
+/** Longer than this it is a season or a course, which is not on every day in between. */
+const LONGEST = 14 * 24 * 60 * 60 * 1000;
+
+/** Began on an earlier day and still going, as a camp is on its second day. */
+function isUnderWay(event: ClubEvent, now: Date): boolean {
+  if (!event.endTime || isPastEvent(event, now)) return false;
+  return Date.parse(event.endTime) - Date.parse(event.startTime) <= LONGEST;
 }
 
 /**
@@ -276,6 +285,22 @@ export function activeFilterCount(filters: EventFilters): number {
     (filters.when === 'next30' ? 0 : 1) +
     (filters.withinMiles === DEFAULT_WITHIN_MILES ? 0 : 1)
   );
+}
+
+/** The tag on multi-day camps (jobs/event-ingest/classify.js). */
+export const CAMP_TAG = 'camp';
+
+export const onlyCamps = (filters: EventFilters): boolean =>
+  filters.tags.length === 1 && filters.tags[0] === CAMP_TAG;
+
+/**
+ * Multi-day camps, or no longer. People plan months ahead and travel for one, so it looks past
+ * the next 30 days and the miles from home, where there is hardly ever a camp.
+ */
+export function toggleCamps(filters: EventFilters): EventFilters {
+  return onlyCamps(filters)
+    ? { ...filters, tags: [], when: 'next30', withinMiles: DEFAULT_WITHIN_MILES }
+    : { ...filters, tags: [CAMP_TAG], when: 'any', withinMiles: null };
 }
 
 /** Toggle a value in one of the list-shaped filters. */
