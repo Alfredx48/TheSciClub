@@ -66,6 +66,11 @@ does zero detail fetches.
 Trax Schedule" block on its Freedom Trax page, which gives a place, a date with
 no year and hours with no am/pm. RSVPs go to its Borrow a Freedom Trax form.
 
+**Camps** is a list, not a website: multi-day camps from many organizations, kept by
+hand in [`camps.json`](camps.json) with the day they were checked. Change a camp there
+and the next run changes its event; take it off, and its event goes. `notInClub` keeps
+a camp on the public wiki only, such as one that another feed already brings.
+
 ## What it does to what it scrapes
 
 1. **Drops events with no start time**, loudly. The card is built around a date

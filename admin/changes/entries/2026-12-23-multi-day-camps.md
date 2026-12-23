@@ -1,10 +1,10 @@
 ---
-title: A filter for multi-day camps in Events
+title: Multi-day camps in Events, with a filter of their own
 surface: Events
 type: new
 ux: medium
 ---
-Filter events has a Multi-day camps button that shows camps whenever and wherever they are, and an event that lasts several days stays in the list until its last day.
+The nightly import brings 36 multi-day camps into Events. Filter events has a Multi-day camps button that shows them whenever and wherever they are, and an event that lasts several days stays in the list until its last day.
 Before, the list showed only the next 30 days within 50 miles, where there is hardly ever a camp, and a camp left the list on its second day.
 
 ![Before: Filter events](shots/2026-12-23-camps-filter-before.jpg)
@@ -31,3 +31,7 @@ Claude: all 68 are on the wiki, 36 are for the club, and a database change and a
 > Why is ading the camps going to impact any code? That should be a database change? The new filter can indeed go on staging
 
 > and test
+
+Claude: made the camps a separate database script.
+
+> Actually, we can just batch them in the nightly event import that is fine.
