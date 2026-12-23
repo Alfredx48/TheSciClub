@@ -12,6 +12,7 @@ import { CampPage } from './camp-page';
 import { campOf } from './camps';
 import { CampsPage } from './camps-page';
 import { today } from './dates';
+import { EquipmentPage } from './equipment-page';
 import { FunderPage } from './funder-page';
 import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
@@ -89,6 +90,7 @@ function pageFor(
       title: type.name,
       body: later(<TypePage key={value} sport={type.sport} type={type.id} day={day} />),
     };
+  if (kind === 'equipment') return { title: 'Equipment', body: <EquipmentPage /> };
   const item = kind === 'item' && itemName(value);
   if (item) return { title: item, body: later(<ItemPage key={value} slug={value} day={day} />) };
   if (kind === 'map' && (isSport(value) || value === 'makers'))
@@ -188,9 +190,30 @@ export function App({ page, part = '', written }: AppProps) {
   useLayoutEffect(() => {
     document.title = title;
     if (shown.back) return;
-    const part = shown.part ? document.getElementById(shown.part.slice(1)) : null;
-    if (part) part.scrollIntoView();
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+    const id = shown.part?.slice(1);
+    const goTo = () => {
+      const part = id ? document.getElementById(id) : null;
+      part?.scrollIntoView();
+      return part !== null;
+    };
+    if (goTo()) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!id) return;
+    // A page that is still on its way: its part is gone to when it is there, unless they moved on.
+    const coming = new MutationObserver(() => {
+      if (goTo()) stop();
+    });
+    const stop = () => {
+      coming.disconnect();
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('keydown', stop);
+    };
+    coming.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('wheel', stop);
+    window.addEventListener('touchstart', stop);
+    window.addEventListener('keydown', stop);
+    return stop;
   }, [shown, title]);
 
   return (

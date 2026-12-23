@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import pages from './data/organization-pages.json';
+import { guidesFor } from './guide-search';
 import { HANDCYCLES, handcycleOf, isStyle } from './handcycles';
 import { withExample } from './organization-pages';
 import { EVERY_MAKER, EVERY_ORGANIZATION, makerOf, matching } from './organizations';
@@ -35,6 +36,16 @@ it('finds a maker in its sport and by its models, and shows only sports that hav
   // A sport shows its makers too: Bowhead was missed when the map showed cycling only.
   expect(found('cycling', 'bowhead')).toContain('bowhead');
   expect(found(null, 'rogue')).toContain('bowhead');
+  // "Kayak" found the one place with it in its name, and "monoski" none.
+  expect(new Set(found(null, 'kayaks')).size).toBeGreaterThan(100);
+  expect(found(null, 'Monoski Colorado').length).toBeGreaterThan(5);
+  expect(matching(null, 'monoski colorado').filter(({ region }) => region !== 'CO')).toEqual([]);
+  // A town with a sport in its name is still that town.
+  expect(matching(null, 'long beach').every(({ city }) => city === 'Long Beach')).toBe(true);
+  expect(guidesFor('monoski').map(({ page }) => page)).toEqual(
+    expect.arrayContaining(['sport=snow', 'equipment=snow-mono-ski']),
+  );
+  expect(guidesFor('Denver')).toEqual([]);
   expect(matching(null, '').filter(({ maker, sports }) => !maker && !sports.some(isOpen))).toEqual(
     [],
   );

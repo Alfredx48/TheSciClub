@@ -59,9 +59,7 @@ function Sports() {
   return (
     <section id="sports" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Explore different sports</h2>
-      <ul
-        className={`mt-5 grid gap-3 ${HANDCYCLING_ONLY ? '' : 'min-[26rem]:grid-cols-2 lg:grid-cols-3'}`}
-      >
+      <ul className={`mt-5 grid gap-3 ${HANDCYCLING_ONLY ? '' : 'grid-cols-2 lg:grid-cols-3'}`}>
         {COUNTED_SPORTS.map(({ id, name, icon: Icon, count }) => {
           const photo = inUse(id);
           return (
@@ -75,15 +73,19 @@ function Sports() {
                     src={photo.src}
                     alt=""
                     loading="lazy"
-                    className={`h-40 w-full bg-tint object-cover ${HANDCYCLING_ONLY ? 'sm:h-44 sm:w-80' : 'sm:h-48'}`}
+                    className={`w-full bg-tint object-cover ${HANDCYCLING_ONLY ? 'h-40 sm:h-44 sm:w-80' : 'h-24 sm:h-48'}`}
                   />
                 )}
-                <span className="flex grow items-center gap-3.5 p-4 sm:p-5">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-white">
+                <span
+                  className={`flex grow items-center sm:gap-3.5 sm:p-5 ${HANDCYCLING_ONLY ? 'gap-3.5 p-4' : 'p-3'}`}
+                >
+                  <span
+                    className={`h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-white sm:grid ${HANDCYCLING_ONLY ? 'grid' : 'hidden'}`}
+                  >
                     <Icon aria-hidden="true" className="h-7 w-7" />
                   </span>
                   <span className="grow">
-                    <span className="block font-bold font-display text-[1.25rem] text-emphasis leading-tight">
+                    <span className="block font-bold font-display text-[1.125rem] text-emphasis leading-tight sm:text-[1.25rem]">
                       {name}
                     </span>
                     <span className="mt-0.5 block">
@@ -91,7 +93,10 @@ function Sports() {
                       {count} places
                     </span>
                   </span>
-                  <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-emphasis" />
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 text-emphasis max-sm:hidden"
+                  />
                 </span>
               </PageLink>
             </li>

@@ -2,6 +2,7 @@ import { US_STATES } from '@/types/domain';
 import makerData from './data/makers.json';
 import data from './data/organizations.json';
 import { HANDCYCLES } from './handcycles';
+import { plain, sportIn } from './sport-words';
 import { isOpen, SPORTS, type SportId } from './sports';
 
 /** Somewhere an organization can be found, as the public sees it: public facts only (README.md). */
@@ -184,13 +185,6 @@ export const townOf = (o: Place): string =>
   [o.city, regionOf(o), o.country === 'USA' ? '' : o.country].filter(Boolean).join(', ') ||
   (o.country === 'USA' ? 'United States' : '');
 
-const plain = (words: string) =>
-  words
-    .normalize('NFD')
-    .replaceAll(/\p{M}/gu, '')
-    .replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
-    .toLowerCase();
-
 const COUNTRY_WORDS: Readonly<Record<string, string>> = {
   USA: 'United States America US',
   UK: 'United Kingdom Great Britain England',
@@ -216,12 +210,22 @@ const searched = new Map(
   ]),
 );
 
-/** What is shown and has every one of these words. */
+/** What is shown and has every one of these words, or offers the sport they name where they say. */
 export function matching(kind: Kind, words: string): Place[] {
-  const each = plain(words).split(' ').filter(Boolean);
-  return offering(kind).filter(({ id }) => {
+  // Each word from its beginning, so that "co" finds Colorado and not Moscow.
+  const has = (id: string, each: readonly string[]) => {
     const text = ` ${searched.get(id) ?? ''}`;
-    // Each word from its beginning, so that "co" finds Colorado and not Moscow.
     return each.every((word) => text.includes(` ${word}`));
-  });
+  };
+  const each = plain(words).split(' ').filter(Boolean);
+  // "Kayak Colorado" is not only what has kayak in its name.
+  const meant = kind === 'makers' ? null : sportIn(words);
+  const others = meant?.rest.split(' ').filter(Boolean) ?? [];
+  return offering(kind).filter(
+    ({ id, maker, organization, sports }) =>
+      has(id, each) ||
+      (meant !== null &&
+        (maker ? madeFor(organization) : sports).includes(meant.sport) &&
+        has(id, others)),
+  );
 }

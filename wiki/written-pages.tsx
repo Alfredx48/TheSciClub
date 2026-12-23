@@ -41,6 +41,15 @@ interface Written {
 
 export const PAGES: readonly Written[] = [
   { page: '', about: FRONT },
+  ...(HANDCYCLING_ONLY
+    ? []
+    : [
+        {
+          page: 'equipment=' as const,
+          about:
+            'Handcycles, sit-skis, beach wheelchairs and other adaptive sports equipment: what it is good for and what it costs.',
+        },
+      ]),
   { page: 'camps=', about: 'Multi-day adaptive sports camps, by month and by sport.' },
   { page: 'grants=', about: 'Grants for people with disabilities, by the date to apply.' },
   ...COUNTED_SPORTS.flatMap(({ id, name }): Written[] => [
