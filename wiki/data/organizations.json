@@ -11870,5 +11870,4852 @@
       }
     ],
     "unsure": ["snow"]
+  },
+  {
+    "id": "ORG-SEATRAC",
+    "slug": "seatrac",
+    "name": "Seatrac",
+    "website": "https://seatrac.gr/en/",
+    "places": [
+      {
+        "id": "ORG-SEATRAC-146461",
+        "name": "Bulgaria Burgas Plaz",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/bulgaria-burgas-plaz/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Bulgaria",
+        "sports": ["beach"],
+        "latitude": 42.50932,
+        "longitude": 27.48487
+      },
+      {
+        "id": "ORG-SEATRAC-146460",
+        "name": "Bulgaria Kraymorie beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/bulgaria-kraymorie-beach/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Bulgaria",
+        "sports": ["beach"],
+        "latitude": 42.44499,
+        "longitude": 27.49349
+      },
+      {
+        "id": "ORG-SEATRAC-146094",
+        "name": "Croatia Plaza Flip",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/croatia-plaza-flip/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Croatia",
+        "sports": ["beach"],
+        "latitude": 43.9603,
+        "longitude": 15.42644
+      },
+      {
+        "id": "ORG-SEATRAC-144514",
+        "name": "Croatia Simuni Island Pag",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mover-croatia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Croatia",
+        "sports": ["beach"],
+        "latitude": 44.46105,
+        "longitude": 14.96994
+      },
+      {
+        "id": "ORG-SEATRAC-4881",
+        "name": "Cyprus Agia Napa Vathia Gonia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/cyprus-agia-napa-vathia-gonia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 34.98712,
+        "longitude": 33.97959
+      },
+      {
+        "id": "ORG-SEATRAC-4932",
+        "name": "Cyprus Limasol Dimotikos Kipos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/cyprus-limasol-dimotikos-kipos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 34.68042,
+        "longitude": 33.0539
+      },
+      {
+        "id": "ORG-SEATRAC-104141",
+        "name": "Cyprus Limassol Dasoudi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/cyprus-limassol-dasoudi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 34.69251,
+        "longitude": 33.08453
+      },
+      {
+        "id": "ORG-SEATRAC-106503",
+        "name": "Cyprus Pafos Geroskipou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/cyprus-pafos-geroskipou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 34.73536,
+        "longitude": 32.44656
+      },
+      {
+        "id": "ORG-SEATRAC-106505",
+        "name": "Cyprus Pafos Ttakka Beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/cyprus-pafos-paralia-ttakka/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 35.04875,
+        "longitude": 32.35669
+      },
+      {
+        "id": "ORG-SEATRAC-4939",
+        "name": "Cyprus Poli Chrysochous Latsi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/cyprus-poli-chrysochous-latsi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 35.03958,
+        "longitude": 32.40412
+      },
+      {
+        "id": "ORG-SEATRAC-4891",
+        "name": "Cyprus Protaras Agia Triada",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/cyprus-protaras-agia-triada/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 35.05072,
+        "longitude": 34.02308
+      },
+      {
+        "id": "ORG-SEATRAC-4898",
+        "name": "Cyprus Protaras Cavo Maris",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/cyprus-protaras-cavo-maris/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 35.00111,
+        "longitude": 34.06527
+      },
+      {
+        "id": "ORG-SEATRAC-4854",
+        "name": "Cyprus Protaras Kalamies",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kipros-protaras-kalamies/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 35.03595,
+        "longitude": 34.03909
+      },
+      {
+        "id": "ORG-SEATRAC-4970",
+        "name": "Cyprus Protaras Yianna Marie",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/cyprus-protaras-yianna-marie/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Cyprus",
+        "sports": ["beach"],
+        "latitude": 35.02043,
+        "longitude": 34.05117
+      },
+      {
+        "id": "ORG-SEATRAC-145474",
+        "name": "Nafpaktos Alkyoni Platanitis",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/nafpaktos-alkyoni-platanitis/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.36927,
+        "longitude": 21.78354
+      },
+      {
+        "id": "ORG-SEATRAC-145312",
+        "name": "PDE Aigialeia Alyki",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aigialeia-alyki/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.26242,
+        "longitude": 22.10365
+      },
+      {
+        "id": "ORG-SEATRAC-144642",
+        "name": "PDE Arachovitika",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pde-arachovitika/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.33107,
+        "longitude": 21.84238
+      },
+      {
+        "id": "ORG-SEATRAC-136592",
+        "name": "PDE Kastelokampos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kastelokampos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.29293,
+        "longitude": 21.76727
+      },
+      {
+        "id": "ORG-SEATRAC-144981",
+        "name": "PDE Kato Achaia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pde-kato-achaia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.15515,
+        "longitude": 21.55377
+      },
+      {
+        "id": "ORG-SEATRAC-4857",
+        "name": "PDE Lakkopetra",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/vrachnaiika-lakkopetra/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.18845,
+        "longitude": 21.46945
+      },
+      {
+        "id": "ORG-SEATRAC-145350",
+        "name": "PDE Makyneia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pde-makyneia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.3462,
+        "longitude": 21.71669
+      },
+      {
+        "id": "ORG-SEATRAC-4958",
+        "name": "PDE Patra Ag. Vasileios",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/patra-agios-vasileios/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.31823,
+        "longitude": 21.81686
+      },
+      {
+        "id": "ORG-SEATRAC-144550",
+        "name": "PDE Pounta Aigialeias",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pde-pounta-aigialeias/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.1785,
+        "longitude": 22.23239
+      },
+      {
+        "id": "ORG-SEATRAC-145978",
+        "name": "PDE Temeni",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pde-temeni/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.24488,
+        "longitude": 22.13474
+      },
+      {
+        "id": "ORG-SEATRAC-129406",
+        "name": "Patra Dimorigopoulou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/dimorigopoulou-patra/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.31087,
+        "longitude": 21.79526
+      },
+      {
+        "id": "ORG-SEATRAC-4866",
+        "name": "Patra Plage",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/patra-plage/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.2811,
+        "longitude": 21.75298
+      },
+      {
+        "id": "ORG-SEATRAC-144844",
+        "name": "Patra Rodini",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pde-rodini-achaia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.32468,
+        "longitude": 21.88975
+      },
+      {
+        "id": "ORG-SEATRAC-4865",
+        "name": "Patra Vrachnaiika",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/vrachnaiika-evaggelistria-church/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Achaia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.16639,
+        "longitude": 21.66814
+      },
+      {
+        "id": "ORG-SEATRAC-146086",
+        "name": "Aktio Loutraki",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aktio-loutraki/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.87,
+        "longitude": 21.07423
+      },
+      {
+        "id": "ORG-SEATRAC-146088",
+        "name": "Aktio Lygia Plagias",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aktio-lygia-plagias/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.78636,
+        "longitude": 20.75397
+      },
+      {
+        "id": "ORG-SEATRAC-146087",
+        "name": "Aktio Vathiavali",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aktio-vathiavali/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.76393,
+        "longitude": 20.78912
+      },
+      {
+        "id": "ORG-SEATRAC-7522",
+        "name": "Aktio Vonitsa Ag. Dimitrios",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aktio-vonitsa-agios-dimitrios/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.921,
+        "longitude": 20.89358
+      },
+      {
+        "id": "ORG-SEATRAC-7541",
+        "name": "Aktio Vonitsa Palairos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aktio-vonitsa-palairos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.78044,
+        "longitude": 20.87842
+      },
+      {
+        "id": "ORG-SEATRAC-146502",
+        "name": "Mesologgi Aitoliko",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mesologgi-aitoliko/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.43318,
+        "longitude": 21.35228
+      },
+      {
+        "id": "ORG-SEATRAC-146500",
+        "name": "Mesologgi Tourlida",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mesologgi-tourlida_2/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.32567,
+        "longitude": 21.42113
+      },
+      {
+        "id": "ORG-SEATRAC-4949",
+        "name": "Nafpaktos Psani",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/off-nafpaktos_1-psani/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.39141,
+        "longitude": 21.82692
+      },
+      {
+        "id": "ORG-SEATRAC-8968",
+        "name": "PDE Amfiloxia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/amfiloxia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.87331,
+        "longitude": 21.159
+      },
+      {
+        "id": "ORG-SEATRAC-8658",
+        "name": "PDE Astakos Plage",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/astakos-plage/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.53328,
+        "longitude": 21.08085
+      },
+      {
+        "id": "ORG-SEATRAC-145507",
+        "name": "PDE Kavourotripa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pde-kavourotripa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.33757,
+        "longitude": 21.58216
+      },
+      {
+        "id": "ORG-SEATRAC-72248",
+        "name": "PDE Mesologgi Tourlida",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mesologgi-tourlida/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.32599,
+        "longitude": 21.41889
+      },
+      {
+        "id": "ORG-SEATRAC-146000",
+        "name": "Xiromero Astakos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/xiromero-astakos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.53209,
+        "longitude": 21.07815
+      },
+      {
+        "id": "ORG-SEATRAC-145999",
+        "name": "Xiromero Mytikas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/xiromero-mytikas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.66954,
+        "longitude": 20.94974
+      },
+      {
+        "id": "ORG-SEATRAC-146514",
+        "name": "Xiromero Paliovarka",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/xiromero-paliovarka/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Aitoloakarnania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.67278,
+        "longitude": 20.97936
+      },
+      {
+        "id": "ORG-SEATRAC-146496",
+        "name": "B. Kinouria Herronisi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/b-kinouria-herronisi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Arcadia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.38232,
+        "longitude": 22.77577
+      },
+      {
+        "id": "ORG-SEATRAC-146498",
+        "name": "B. Kinouria Portes",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/b-kinouria-portes/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Arcadia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.40926,
+        "longitude": 22.75924
+      },
+      {
+        "id": "ORG-SEATRAC-146495",
+        "name": "B. Kinouria Xiropigado",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/b-kinouria-xiropigado/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Arcadia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.47845,
+        "longitude": 22.73174
+      },
+      {
+        "id": "ORG-SEATRAC-4820",
+        "name": "N Kinouria Paralio Astros",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/n-kinouria-paralio-astros/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Arcadia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.41457,
+        "longitude": 22.76461
+      },
+      {
+        "id": "ORG-SEATRAC-146048",
+        "name": "Epidavros Gialasi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/epidavros-gialasi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Argolida",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.61894,
+        "longitude": 23.15776
+      },
+      {
+        "id": "ORG-SEATRAC-145646",
+        "name": "Voria Kinouria Atsigganos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/voria-kinouria-atsigganos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Arkadia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.42438,
+        "longitude": 22.76686
+      },
+      {
+        "id": "ORG-SEATRAC-74096",
+        "name": "Aigina Ag.Vasileios",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aigina-agvasileios/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.72639,
+        "longitude": 23.44086
+      },
+      {
+        "id": "ORG-SEATRAC-75920",
+        "name": "Aigina Agia Marina",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aigina-agia-marina/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.74031,
+        "longitude": 23.53561
+      },
+      {
+        "id": "ORG-SEATRAC-136320",
+        "name": "Aigina Avra",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aigina-avra/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.74883,
+        "longitude": 23.42453
+      },
+      {
+        "id": "ORG-SEATRAC-76020",
+        "name": "Aigina Vagia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/aigina-vagia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.77106,
+        "longitude": 23.53606
+      },
+      {
+        "id": "ORG-SEATRAC-4874",
+        "name": "Alimos Kalamaki",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/alimos-kalamaki/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.90922,
+        "longitude": 23.71293
+      },
+      {
+        "id": "ORG-SEATRAC-4806",
+        "name": "Alimos Loutra",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/alimos-loutra/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.90349,
+        "longitude": 23.71903
+      },
+      {
+        "id": "ORG-SEATRAC-5970",
+        "name": "Glyfada Akti B",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/glyfada-akti-b/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.86808,
+        "longitude": 23.73665
+      },
+      {
+        "id": "ORG-SEATRAC-3902",
+        "name": "Glyfada Akti B NEW",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/glyfada/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.86843,
+        "longitude": 23.73665
+      },
+      {
+        "id": "ORG-SEATRAC-4916",
+        "name": "KAAY Agios Andreas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kaay-agios-andreas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.05555,
+        "longitude": 23.99785
+      },
+      {
+        "id": "ORG-SEATRAC-110666",
+        "name": "KEDA Zoumperi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/keda-zoumperi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.06636,
+        "longitude": 23.99993
+      },
+      {
+        "id": "ORG-SEATRAC-4901",
+        "name": "Kythera Kapsali",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kythera_kapsali/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.14353,
+        "longitude": 23.00116
+      },
+      {
+        "id": "ORG-SEATRAC-103615",
+        "name": "Kythira Agia Pelagia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kythira-agia-pelagia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.32618,
+        "longitude": 22.98155
+      },
+      {
+        "id": "ORG-SEATRAC-103614",
+        "name": "Kythira Diakofti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kythira-diakofti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.26386,
+        "longitude": 23.07608
+      },
+      {
+        "id": "ORG-SEATRAC-100282",
+        "name": "Kythira Palaiopoli",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kythira-palaiopoli/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.22656,
+        "longitude": 23.07058
+      },
+      {
+        "id": "ORG-SEATRAC-131943",
+        "name": "Lavreotiki Sounio",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/lavreotiki-sounio/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.65468,
+        "longitude": 24.02452
+      },
+      {
+        "id": "ORG-SEATRAC-104103",
+        "name": "Mandra Porto Germeno",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mandra-porto-germeno/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.15742,
+        "longitude": 23.22098
+      },
+      {
+        "id": "ORG-SEATRAC-3910",
+        "name": "Mandra Psatha",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mandra-psatha/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.08885,
+        "longitude": 23.18719
+      },
+      {
+        "id": "ORG-SEATRAC-4908",
+        "name": "Marathonas Paidikes Kataskinoseis",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/off-marathonas_1-paidikes-kataskinwseis/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.06382,
+        "longitude": 23.99781
+      },
+      {
+        "id": "ORG-SEATRAC-144958",
+        "name": "Megara Kinetta",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/megara-kinetta/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.97516,
+        "longitude": 23.23974
+      },
+      {
+        "id": "ORG-SEATRAC-144922",
+        "name": "Megara Nea Peramos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/megara-nea-peramos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.00272,
+        "longitude": 23.4235
+      },
+      {
+        "id": "ORG-SEATRAC-144957",
+        "name": "Megara Varea",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/megara-varea/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.9777,
+        "longitude": 23.34098
+      },
+      {
+        "id": "ORG-SEATRAC-4869",
+        "name": "Nea Makri Paralia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/nea-makri-paralia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.09311,
+        "longitude": 23.98156
+      },
+      {
+        "id": "ORG-SEATRAC-50059",
+        "name": "Oropos Agioi Apostoloi Kalamou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/oropos-agioi-apostoloi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.29746,
+        "longitude": 23.90164
+      },
+      {
+        "id": "ORG-SEATRAC-105918",
+        "name": "Oropos Agkonas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/oropos-agkonas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.28944,
+        "longitude": 23.93003
+      },
+      {
+        "id": "ORG-SEATRAC-50061",
+        "name": "Oropos Chalkoutsi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/oropos-chalkoutsi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.33742,
+        "longitude": 23.72108
+      },
+      {
+        "id": "ORG-SEATRAC-4875",
+        "name": "Oropos Skala Oropou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/oropos-skala-oropou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.3255,
+        "longitude": 23.80419
+      },
+      {
+        "id": "ORG-SEATRAC-45630",
+        "name": "PIKPA Voulas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pikpa-voulas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.85059,
+        "longitude": 23.74779
+      },
+      {
+        "id": "ORG-SEATRAC-7096",
+        "name": "Palaio Faliro Edem",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/palaio-faliro-edem/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.91831,
+        "longitude": 23.70031
+      },
+      {
+        "id": "ORG-SEATRAC-103369",
+        "name": "Palaio Faliro Mpatis",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/palaio-faliro-mpatis/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.92083,
+        "longitude": 23.69617
+      },
+      {
+        "id": "ORG-SEATRAC-73240",
+        "name": "Piraeus  Freattyda",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/peiraias-freattyda/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.93053,
+        "longitude": 23.64753
+      },
+      {
+        "id": "ORG-SEATRAC-3839",
+        "name": "Piraeus  Votsalakia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pireas-votsalakia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.9358,
+        "longitude": 23.65512
+      },
+      {
+        "id": "ORG-SEATRAC-42532",
+        "name": "Plage Avlaki KDEM",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/plage-avlaki-kdem/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.86701,
+        "longitude": 24.04038
+      },
+      {
+        "id": "ORG-SEATRAC-4951",
+        "name": "Poros Agios Stefanos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/poros-agios-stefanos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.50368,
+        "longitude": 23.45891
+      },
+      {
+        "id": "ORG-SEATRAC-4934",
+        "name": "Poros Rossikos Nafstathmos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/poros-rossikos-nafstathmos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.5184,
+        "longitude": 23.43598
+      },
+      {
+        "id": "ORG-SEATRAC-4954",
+        "name": "Porto Rafti Agios Spiridonas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/porto-rafti-agios-spiridonas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.89169,
+        "longitude": 24.02506
+      },
+      {
+        "id": "ORG-SEATRAC-4956",
+        "name": "Porto Rafti Avlaki",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/off-porto-rafti_2-avlaki/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.87087,
+        "longitude": 24.02327
+      },
+      {
+        "id": "ORG-SEATRAC-4935",
+        "name": "Rafina Rafina Beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/rafina-rafina-beach/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.01994,
+        "longitude": 24.01092
+      },
+      {
+        "id": "ORG-SEATRAC-137526",
+        "name": "Salamina Giala",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/salamina-giala/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.90265,
+        "longitude": 23.50348
+      },
+      {
+        "id": "ORG-SEATRAC-105202",
+        "name": "Salamina Resti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/salamina-resti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.95469,
+        "longitude": 23.46778
+      },
+      {
+        "id": "ORG-SEATRAC-3942",
+        "name": "Saronikos Anavissos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/saronikos-anavyssos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.72502,
+        "longitude": 23.94022
+      },
+      {
+        "id": "ORG-SEATRAC-72621",
+        "name": "Saronikos Galazia Akti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/saronikos-galazia-akti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.80069,
+        "longitude": 23.86814
+      },
+      {
+        "id": "ORG-SEATRAC-4960",
+        "name": "Spata Artemida Ippokampos Beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/spata-artemida-ippokampos-beach/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.9373,
+        "longitude": 24.01314
+      },
+      {
+        "id": "ORG-SEATRAC-51458",
+        "name": "Spetses Agios Mamas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/spetses-agios-mamas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.26531,
+        "longitude": 23.1584
+      },
+      {
+        "id": "ORG-SEATRAC-146503",
+        "name": "Trizinia Galatas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/trizinia-galatas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.49974,
+        "longitude": 23.44105
+      },
+      {
+        "id": "ORG-SEATRAC-4883",
+        "name": "VVV Voula",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/varivoulavouliagmeni-voula/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Attica",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.83642,
+        "longitude": 23.76594
+      },
+      {
+        "id": "ORG-SEATRAC-4887",
+        "name": "Distomo Antikyra",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/distomo-antikyra/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Boeotia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.37772,
+        "longitude": 22.63512
+      },
+      {
+        "id": "ORG-SEATRAC-4892",
+        "name": "Distomo Aspra Spitia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/distomo-aspra-spitia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Boeotia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.38617,
+        "longitude": 22.65572
+      },
+      {
+        "id": "ORG-SEATRAC-4899",
+        "name": "Tanagra Dilesi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/viotia-dilesi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Boeotia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.34683,
+        "longitude": 23.66906
+      },
+      {
+        "id": "ORG-SEATRAC-4962",
+        "name": "Thiva Saranti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/thiva-saranti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Boeotia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.23701,
+        "longitude": 22.89177
+      },
+      {
+        "id": "ORG-SEATRAC-145032",
+        "name": "Kassandra Nea Skioni",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kassandra-nea-skioni/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chalkidiki",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.94552,
+        "longitude": 23.53003
+      },
+      {
+        "id": "ORG-SEATRAC-145031",
+        "name": "Kassandra Pefkohori",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kassandra-pefkohori/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chalkidiki",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.99236,
+        "longitude": 23.60846
+      },
+      {
+        "id": "ORG-SEATRAC-137572",
+        "name": "Kassandra Siviri",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kassandra-siviri/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chalkidiki",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.03676,
+        "longitude": 23.35929
+      },
+      {
+        "id": "ORG-SEATRAC-145648",
+        "name": "Nea Plagia Chalkidiki",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/nea-plagia-chalkidiki/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chalkidiki",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.25762,
+        "longitude": 23.20261
+      },
+      {
+        "id": "ORG-SEATRAC-145647",
+        "name": "Nea Potidea Chalkidiki",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/nea-potidea-chalkidiki/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chalkidiki",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.19427,
+        "longitude": 23.33473
+      },
+      {
+        "id": "ORG-SEATRAC-145772",
+        "name": "Apokoronou Almyrida",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/apokoronou-almyrida/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.44992,
+        "longitude": 24.19881
+      },
+      {
+        "id": "ORG-SEATRAC-145773",
+        "name": "Apokoronou Kalyves",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/apokoronou-kalyves/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.45208,
+        "longitude": 24.17861
+      },
+      {
+        "id": "ORG-SEATRAC-3558",
+        "name": "Chania Agioi Apostoloi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chania-agioi-apostoloi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.5142,
+        "longitude": 23.98383
+      },
+      {
+        "id": "ORG-SEATRAC-104807",
+        "name": "Chania Agioi Apostoloi 2o",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chania-agioi-apostoloi-2/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.51419,
+        "longitude": 23.98379
+      },
+      {
+        "id": "ORG-SEATRAC-4784",
+        "name": "Chania Agios Onoufrios",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chania-agios-onoufrios/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.54862,
+        "longitude": 24.06305
+      },
+      {
+        "id": "ORG-SEATRAC-104022",
+        "name": "Chania Marathi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chania-marathi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.50444,
+        "longitude": 24.17382
+      },
+      {
+        "id": "ORG-SEATRAC-4789",
+        "name": "Chania Nea Chora",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chania-nea-chora/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Chania",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.51465,
+        "longitude": 24.00766
+      },
+      {
+        "id": "ORG-SEATRAC-4884",
+        "name": "Corfu Benitses",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/corfu-benitses/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Corfu",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.5465,
+        "longitude": 19.91378
+      },
+      {
+        "id": "ORG-SEATRAC-74614",
+        "name": "Corfu Dassia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/corfu-dassia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Corfu",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.68089,
+        "longitude": 19.84089
+      },
+      {
+        "id": "ORG-SEATRAC-137131",
+        "name": "Corfu Gouvia 2",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/corfu-gouvia-1/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Corfu",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.65439,
+        "longitude": 19.84398
+      },
+      {
+        "id": "ORG-SEATRAC-74613",
+        "name": "Corfu Ipsos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/corfu-ipsos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Corfu",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.70389,
+        "longitude": 19.84219
+      },
+      {
+        "id": "ORG-SEATRAC-106523",
+        "name": "Corfu NAOK",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/corfu-naok/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Corfu",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.62079,
+        "longitude": 19.92466
+      },
+      {
+        "id": "ORG-SEATRAC-74612",
+        "name": "Corfu Palaiokastritsa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/corfu-palaiokastritsa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Corfu",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.67217,
+        "longitude": 19.70275
+      },
+      {
+        "id": "ORG-SEATRAC-109017",
+        "name": "PIN Corfu Roda",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pin-corfu-roda/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Corfu",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.79119,
+        "longitude": 19.7905
+      },
+      {
+        "id": "ORG-SEATRAC-145831",
+        "name": "Hersonissos Agkisaras",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/hersonissos-agkisaras/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Crete",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.33686,
+        "longitude": 25.35428
+      },
+      {
+        "id": "ORG-SEATRAC-145803",
+        "name": "Hersonissos Arina",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/hersonissos-arina/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Crete",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.33059,
+        "longitude": 25.23797
+      },
+      {
+        "id": "ORG-SEATRAC-145774",
+        "name": "Hersonissos Potamos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/hersonissos-potamos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Crete",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.29641,
+        "longitude": 25.48611
+      },
+      {
+        "id": "ORG-SEATRAC-136583",
+        "name": "Kissamos Crete",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kissamos-crete/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Crete",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.50066,
+        "longitude": 23.64571
+      },
+      {
+        "id": "ORG-SEATRAC-131538",
+        "name": "Ligaria Maleviziou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/ligaria-maleviziou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Crete",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.39891,
+        "longitude": 25.02853
+      },
+      {
+        "id": "ORG-SEATRAC-4825",
+        "name": "Amorgos Aegiali",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/amorgos-aegiali/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.90194,
+        "longitude": 25.97758
+      },
+      {
+        "id": "ORG-SEATRAC-4800",
+        "name": "Ano Koufonisi Ammos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/ano-koufonisi-ammos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.9316,
+        "longitude": 25.60322
+      },
+      {
+        "id": "ORG-SEATRAC-36742",
+        "name": "Ios Yialos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/ios-yialos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.72625,
+        "longitude": 25.27261
+      },
+      {
+        "id": "ORG-SEATRAC-145974",
+        "name": "Kythnos Apokrousi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kythnos-apokrousi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.41209,
+        "longitude": 24.39748
+      },
+      {
+        "id": "ORG-SEATRAC-145977",
+        "name": "Kythnos Episkopi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kythnos-episkopi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.3993,
+        "longitude": 24.39927
+      },
+      {
+        "id": "ORG-SEATRAC-4855",
+        "name": "Mykonos Kalafatis",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mykonos_2-kalafatis/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.44023,
+        "longitude": 25.42056
+      },
+      {
+        "id": "ORG-SEATRAC-51173",
+        "name": "Mykonos Kalo Livadi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mykonos-kalo-livadi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.43356,
+        "longitude": 25.406
+      },
+      {
+        "id": "ORG-SEATRAC-4930",
+        "name": "Mykonos Kaminaki",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mykonos_3-kaminaki/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.44847,
+        "longitude": 25.32981
+      },
+      {
+        "id": "ORG-SEATRAC-10306",
+        "name": "Santorini Kamari",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/santorini-kamari/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.3784,
+        "longitude": 25.48578
+      },
+      {
+        "id": "ORG-SEATRAC-4868",
+        "name": "Santorini Perissa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/santorini-perissa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.35726,
+        "longitude": 25.47631
+      },
+      {
+        "id": "ORG-SEATRAC-146419",
+        "name": "Serifos Koutalas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/serifos-koutalas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.13726,
+        "longitude": 24.45299
+      },
+      {
+        "id": "ORG-SEATRAC-146416",
+        "name": "Serifos Livadakia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/serifos-livadakia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.13973,
+        "longitude": 24.5154
+      },
+      {
+        "id": "ORG-SEATRAC-8051",
+        "name": "Serifos Livadi Avlomonas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/serifos-livadi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.14622,
+        "longitude": 24.51667
+      },
+      {
+        "id": "ORG-SEATRAC-5919",
+        "name": "Syros Agathopes",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/syros-agathopes/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.38599,
+        "longitude": 24.88068
+      },
+      {
+        "id": "ORG-SEATRAC-5759",
+        "name": "Syros Galissas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/syros-galissas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.4213,
+        "longitude": 24.87778
+      },
+      {
+        "id": "ORG-SEATRAC-105785",
+        "name": "Syros Kini",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/syros-kini/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.44592,
+        "longitude": 24.90028
+      },
+      {
+        "id": "ORG-SEATRAC-4894",
+        "name": "Syros Vari",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/syros-vari/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.39051,
+        "longitude": 24.94525
+      },
+      {
+        "id": "ORG-SEATRAC-4907",
+        "name": "Syros Voulgari",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/syros-voulgari/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.39284,
+        "longitude": 24.88444
+      },
+      {
+        "id": "ORG-SEATRAC-107442",
+        "name": "Tinos Agios Romanos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/tinos-agios-romanos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Cyclades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.57239,
+        "longitude": 25.10993
+      },
+      {
+        "id": "ORG-SEATRAC-6812",
+        "name": "Leipsoi Liendou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/leipsoi-liendou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Dodecanese",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.29727,
+        "longitude": 26.76402
+      },
+      {
+        "id": "ORG-SEATRAC-6104",
+        "name": "Leros Alinda",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/leros-alinda/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Dodecanese",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.16574,
+        "longitude": 26.83642
+      },
+      {
+        "id": "ORG-SEATRAC-6080",
+        "name": "Leros Xirokampos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/leros-xylokampos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Dodecanese",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.10897,
+        "longitude": 26.86953
+      },
+      {
+        "id": "ORG-SEATRAC-40762",
+        "name": "Patmos Kampos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/patmos-kampos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Dodecanese",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.35114,
+        "longitude": 26.56758
+      },
+      {
+        "id": "ORG-SEATRAC-145743",
+        "name": "Symi Pedi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/symi-pedi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Dodecanese",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.61243,
+        "longitude": 27.85752
+      },
+      {
+        "id": "ORG-SEATRAC-46398",
+        "name": "Tilos Livadia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/tilos-livadia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Dodecanese",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.41196,
+        "longitude": 27.38987
+      },
+      {
+        "id": "ORG-SEATRAC-4914",
+        "name": "Ilida Agia Marina",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/ilida_2-agia-marina/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Elis",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.74471,
+        "longitude": 21.30638
+      },
+      {
+        "id": "ORG-SEATRAC-4944",
+        "name": "Ilida Kourouta",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/ilida_1-kourouta/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Elis",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.76973,
+        "longitude": 21.29397
+      },
+      {
+        "id": "ORG-SEATRAC-4902",
+        "name": "Pineios Glyfa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pineios-glyfa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Elis",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.8313,
+        "longitude": 21.15015
+      },
+      {
+        "id": "ORG-SEATRAC-4955",
+        "name": "Pineios Thines",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pineios-thines/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Elis",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.82008,
+        "longitude": 21.19942
+      },
+      {
+        "id": "ORG-SEATRAC-4832",
+        "name": "Pyrgos Katakolon",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pyrgos-katakolon/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Elis",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.64372,
+        "longitude": 21.31988
+      },
+      {
+        "id": "ORG-SEATRAC-145045",
+        "name": "Parga Valtos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/parga-valtos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Epirus",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.28536,
+        "longitude": 20.39234
+      },
+      {
+        "id": "ORG-SEATRAC-4923",
+        "name": "Chalkida Plage Kourenti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chalkida-plage-kourenti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.47122,
+        "longitude": 23.60162
+      },
+      {
+        "id": "ORG-SEATRAC-73863",
+        "name": "Dirfys Hiliadou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/dirfys_hiliadou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.67119,
+        "longitude": 23.92008
+      },
+      {
+        "id": "ORG-SEATRAC-73438",
+        "name": "Dirfys Limnionas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/dirfys-limnionas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.7129,
+        "longitude": 23.75388
+      },
+      {
+        "id": "ORG-SEATRAC-43299",
+        "name": "Dirfys Messapion Politika",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/dirfys-politika/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.57933,
+        "longitude": 23.53411
+      },
+      {
+        "id": "ORG-SEATRAC-73954",
+        "name": "Eretria Agios Andreas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/eretria-agios-andreas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.40039,
+        "longitude": 23.73589
+      },
+      {
+        "id": "ORG-SEATRAC-48487",
+        "name": "Eretria Amarynthos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/eretria-amarynthos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.38584,
+        "longitude": 23.89177
+      },
+      {
+        "id": "ORG-SEATRAC-50101",
+        "name": "Eretria Gerani",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/eretria-gerani/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.38538,
+        "longitude": 23.90479
+      },
+      {
+        "id": "ORG-SEATRAC-49268",
+        "name": "Eretria Xeimerinoi Kolymvites",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/eretria-xeimerinoi-kolymvites/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.38817,
+        "longitude": 23.80087
+      },
+      {
+        "id": "ORG-SEATRAC-4781",
+        "name": "Euboea Karystos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/euboea-karystos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.01266,
+        "longitude": 24.41609
+      },
+      {
+        "id": "ORG-SEATRAC-4847",
+        "name": "Kymi Aliveri",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/euboea-aliveri/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.39451,
+        "longitude": 24.01265
+      },
+      {
+        "id": "ORG-SEATRAC-146282",
+        "name": "Mantoudi Ag Anna",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mantoudi-ag-anna/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.87974,
+        "longitude": 23.43732
+      },
+      {
+        "id": "ORG-SEATRAC-146281",
+        "name": "Mantoudi Koxyli",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mantoudi-koxyli/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.77065,
+        "longitude": 23.29809
+      },
+      {
+        "id": "ORG-SEATRAC-4906",
+        "name": "Mantoudi Rovies",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/euboea-rovies/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Euboea",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.81149,
+        "longitude": 23.22659
+      },
+      {
+        "id": "ORG-SEATRAC-4928",
+        "name": "Alexandroupoli Agia Paraskevi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/alexandroupoli-agia-paraskevi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Evros",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.84764,
+        "longitude": 25.72429
+      },
+      {
+        "id": "ORG-SEATRAC-4896",
+        "name": "Alexandroupoli Camping",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/alexandroupoli-camping/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Evros",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.84573,
+        "longitude": 25.85452
+      },
+      {
+        "id": "ORG-SEATRAC-4938",
+        "name": "Alexandroupoli Delfini",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/alexandroupoli-delfini/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Evros",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.84753,
+        "longitude": 25.84495
+      },
+      {
+        "id": "ORG-SEATRAC-4963",
+        "name": "Alexandroupoli Thea Thalassa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/alexandroupoli-thea-thalassa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Evros",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.84943,
+        "longitude": 25.82659
+      },
+      {
+        "id": "ORG-SEATRAC-146508",
+        "name": "Stylida Agia Pelasgia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/stylida-agia-pelasgia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Fthiotida",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.9239,
+        "longitude": 22.88271
+      },
+      {
+        "id": "ORG-SEATRAC-146509",
+        "name": "Stylida Glyfa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/stylida-glyfa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Fthiotida",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.95168,
+        "longitude": 22.96356
+      },
+      {
+        "id": "ORG-SEATRAC-146510",
+        "name": "Stylida Karavomylos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/stylida-karavomylos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Fthiotida",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.8854,
+        "longitude": 22.70081
+      },
+      {
+        "id": "ORG-SEATRAC-128865",
+        "name": "N Propontida Flogita",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/flogita-xalkidikhs/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Halkidiki",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.25641,
+        "longitude": 23.21807
+      },
+      {
+        "id": "ORG-SEATRAC-4965",
+        "name": "Kavala Kalamitsa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kavala-kalamitsa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kavala",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.92198,
+        "longitude": 24.38511
+      },
+      {
+        "id": "ORG-SEATRAC-4890",
+        "name": "Kavala Karvali",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kavala-perigiali/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kavala",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.95854,
+        "longitude": 24.514
+      },
+      {
+        "id": "ORG-SEATRAC-4839",
+        "name": "Nestos Keramoti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/nestos-keramoti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kavala",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.85699,
+        "longitude": 24.69662
+      },
+      {
+        "id": "ORG-SEATRAC-80256",
+        "name": "Thassos Limanaki Limena",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/thassos-limanaki-limena/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kavala",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.78239,
+        "longitude": 24.71386
+      },
+      {
+        "id": "ORG-SEATRAC-80258",
+        "name": "Thassos Skala Prinou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/thassos-skala-prinou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kavala",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.75903,
+        "longitude": 24.57539
+      },
+      {
+        "id": "ORG-SEATRAC-80257",
+        "name": "Thassos Trypiti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/thassos-trypiti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kavala",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.62275,
+        "longitude": 24.54106
+      },
+      {
+        "id": "ORG-SEATRAC-145555",
+        "name": "Argostoli Platis Gialos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/argostoli-platis-gialos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kefalonia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.1522,
+        "longitude": 20.48419
+      },
+      {
+        "id": "ORG-SEATRAC-73719",
+        "name": "Lixouri Lepeda",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/lixouri-lepeda/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kefalonia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.17843,
+        "longitude": 20.44002
+      },
+      {
+        "id": "ORG-SEATRAC-146038",
+        "name": "Korinthos Almyri",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/korinthos-almyri/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.8492,
+        "longitude": 23.00403
+      },
+      {
+        "id": "ORG-SEATRAC-146040",
+        "name": "Korinthos Kalamia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/korinthos-kalamia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.93891,
+        "longitude": 22.91888
+      },
+      {
+        "id": "ORG-SEATRAC-146039",
+        "name": "Korinthos Korfou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/korinthos-korfou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.76343,
+        "longitude": 23.12379
+      },
+      {
+        "id": "ORG-SEATRAC-146037",
+        "name": "Korinthos Lechaiou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/korinthos-lechaiou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.94633,
+        "longitude": 22.8435
+      },
+      {
+        "id": "ORG-SEATRAC-144857",
+        "name": "Loutraki Ag. Theodoroi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/loutraki-ag-theodoroi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.92243,
+        "longitude": 23.13972
+      },
+      {
+        "id": "ORG-SEATRAC-145701",
+        "name": "Loutraki Isthmia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/loutraki-isthmia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.9142,
+        "longitude": 23.00846
+      },
+      {
+        "id": "ORG-SEATRAC-144651",
+        "name": "Loutraki Limni Iraiou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/loutraki-limni-iraiou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.03241,
+        "longitude": 22.89356
+      },
+      {
+        "id": "ORG-SEATRAC-4823",
+        "name": "Loutraki Neraida",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/loutraki-neraida/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.98499,
+        "longitude": 22.96085
+      },
+      {
+        "id": "ORG-SEATRAC-144659",
+        "name": "Loutraki Shinos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/loutraki-shinos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.05449,
+        "longitude": 23.045
+      },
+      {
+        "id": "ORG-SEATRAC-4948",
+        "name": "Sikyona Kato Diminio",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/sikyona-kato-diminio/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.02453,
+        "longitude": 22.73473
+      },
+      {
+        "id": "ORG-SEATRAC-4945",
+        "name": "Sikyona Kiato",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/sikyona-kiato/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.01648,
+        "longitude": 22.74564
+      },
+      {
+        "id": "ORG-SEATRAC-146309",
+        "name": "Xylokastro Marina Argonayton",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/xylokastro-marina-argonayton/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.08188,
+        "longitude": 22.62251
+      },
+      {
+        "id": "ORG-SEATRAC-146310",
+        "name": "Xylokastro Pefkias",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/xylokastro-pefkias/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.07258,
+        "longitude": 22.64782
+      },
+      {
+        "id": "ORG-SEATRAC-7525",
+        "name": "Xylokastro Sykia Beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/xylokastro-paralia-sykia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Korinthia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.06049,
+        "longitude": 22.66361
+      },
+      {
+        "id": "ORG-SEATRAC-139499",
+        "name": "Amorgos Kalotaritissa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/amorgos-kalotaritissa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kyklades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.79363,
+        "longitude": 25.74353
+      },
+      {
+        "id": "ORG-SEATRAC-135145",
+        "name": "Anafi Kyklades",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/anafi-kyklades/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kyklades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.34462,
+        "longitude": 25.77117
+      },
+      {
+        "id": "ORG-SEATRAC-139500",
+        "name": "Naxos  Ag. Prokopios",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/naxos-ag-prokopios/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Kyklades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.0735,
+        "longitude": 25.34925
+      },
+      {
+        "id": "ORG-SEATRAC-137482",
+        "name": "Monemvasia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/monemvasia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lakonia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.6881,
+        "longitude": 23.03741
+      },
+      {
+        "id": "ORG-SEATRAC-144796",
+        "name": "Monemvasia Plytra",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/monemvasia-plytra/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lakonia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.68861,
+        "longitude": 22.83659
+      },
+      {
+        "id": "ORG-SEATRAC-51305",
+        "name": "Neapoli Palios Limenas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/neapoli-palios-limenas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lakonia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.51255,
+        "longitude": 23.05475
+      },
+      {
+        "id": "ORG-SEATRAC-4879",
+        "name": "Ierapetra Gorgona",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/ierapetra_1-gorgona/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lasithi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.00639,
+        "longitude": 25.73948
+      },
+      {
+        "id": "ORG-SEATRAC-146505",
+        "name": "Ierapetra Makrys Gyalos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/ierapetra-makrys-gyalos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lasithi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.0357,
+        "longitude": 25.97027
+      },
+      {
+        "id": "ORG-SEATRAC-146507",
+        "name": "Ierapetra Megali Paralia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/ierapetra-megali-paralia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lasithi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.00604,
+        "longitude": 25.82286
+      },
+      {
+        "id": "ORG-SEATRAC-146506",
+        "name": "Ierapetra Myrtos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/ierapetra-myrtos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lasithi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.00336,
+        "longitude": 25.58232
+      },
+      {
+        "id": "ORG-SEATRAC-136220",
+        "name": "Lefkada Ammoglossa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/lefkada-ammoglossa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lefkada",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.84993,
+        "longitude": 20.69702
+      },
+      {
+        "id": "ORG-SEATRAC-4826",
+        "name": "Lefkada Ligia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/lefkada-ligia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lefkada",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.78562,
+        "longitude": 20.7217
+      },
+      {
+        "id": "ORG-SEATRAC-136221",
+        "name": "Lefkada Meganisi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/lefkada-meganisi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lefkada",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.66644,
+        "longitude": 20.80606
+      },
+      {
+        "id": "ORG-SEATRAC-103813",
+        "name": "Lefkada Mikros Gialos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/lefkada-mikros-gialos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lefkada",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.63936,
+        "longitude": 20.69497
+      },
+      {
+        "id": "ORG-SEATRAC-145949",
+        "name": "Meganisi Ammoglossa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/meganisi-ammoglossa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lefkada",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.65913,
+        "longitude": 20.73809
+      },
+      {
+        "id": "ORG-SEATRAC-145953",
+        "name": "Meganisi Roka",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/meganisi-roka/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lefkada",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.65908,
+        "longitude": 20.76268
+      },
+      {
+        "id": "ORG-SEATRAC-4833",
+        "name": "Lemnos Evgatis",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/lemnos-evgatis/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lesvos",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.85177,
+        "longitude": 25.11903
+      },
+      {
+        "id": "ORG-SEATRAC-4790",
+        "name": "Lemnos Myrina",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/lemnos-myrina/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lesvos",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.88084,
+        "longitude": 25.06203
+      },
+      {
+        "id": "ORG-SEATRAC-4801",
+        "name": "Lesvos Tsamakia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/lesvos-tsamakia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lesvos",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.10775,
+        "longitude": 26.56413
+      },
+      {
+        "id": "ORG-SEATRAC-48484",
+        "name": "Almiros Paralia Almirou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/almiros-paralia-almirou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Magnesia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.20764,
+        "longitude": 22.82228
+      },
+      {
+        "id": "ORG-SEATRAC-4967",
+        "name": "Dytiki Mani Akrogiali",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/dytiki_mani_akrogiali/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.95367,
+        "longitude": 22.14456
+      },
+      {
+        "id": "ORG-SEATRAC-4910",
+        "name": "Dytiki Mani Kardamili",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mani_2-kardamili/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.89387,
+        "longitude": 22.22625
+      },
+      {
+        "id": "ORG-SEATRAC-4895",
+        "name": "Dytiki Mani Pantazi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mani_3-pantazi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.81734,
+        "longitude": 22.2935
+      },
+      {
+        "id": "ORG-SEATRAC-4911",
+        "name": "Dytiki Mani Stoupa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mani_1-stoupa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.84572,
+        "longitude": 22.25924
+      },
+      {
+        "id": "ORG-SEATRAC-4793",
+        "name": "Kalamata Anastasi Church",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kalamata-anastasi-church/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.02426,
+        "longitude": 22.12507
+      },
+      {
+        "id": "ORG-SEATRAC-4779",
+        "name": "Kalamata Filoxenia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kalamata-filoxenia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.01933,
+        "longitude": 22.1458
+      },
+      {
+        "id": "ORG-SEATRAC-105092",
+        "name": "Kalamata Kordia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kalamata-kordia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.02734,
+        "longitude": 22.08902
+      },
+      {
+        "id": "ORG-SEATRAC-135180",
+        "name": "Kalamata Mantinia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/kalamata-mantinia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.98016,
+        "longitude": 22.15
+      },
+      {
+        "id": "ORG-SEATRAC-134443",
+        "name": "Messini Agios Andreas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/messini-agios-andreas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.8628,
+        "longitude": 21.92272
+      },
+      {
+        "id": "ORG-SEATRAC-134444",
+        "name": "Messini Analipsi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/messini-analipsi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.00464,
+        "longitude": 21.97184
+      },
+      {
+        "id": "ORG-SEATRAC-104787",
+        "name": "Messini Mpouka",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/messini-mpouka/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.01314,
+        "longitude": 21.99542
+      },
+      {
+        "id": "ORG-SEATRAC-133902",
+        "name": "Messini Petalidi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/messini-petalidi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Messinia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.95892,
+        "longitude": 21.93492
+      },
+      {
+        "id": "ORG-SEATRAC-134446",
+        "name": "Chios Agia Fotia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chios-agia-fotia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.28589,
+        "longitude": 26.12094
+      },
+      {
+        "id": "ORG-SEATRAC-4770",
+        "name": "Chios Daskalopetra",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chios-daskalopetra/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.41729,
+        "longitude": 26.13354
+      },
+      {
+        "id": "ORG-SEATRAC-109792",
+        "name": "Chios Kastelo Tagma Despoti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chios-kastelo-tagma-despoti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.39134,
+        "longitude": 26.13824
+      },
+      {
+        "id": "ORG-SEATRAC-133766",
+        "name": "Chios Komi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chios-komi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.20128,
+        "longitude": 26.04319
+      },
+      {
+        "id": "ORG-SEATRAC-133150",
+        "name": "Chios Limnos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/chios-paralia-limnos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.47346,
+        "longitude": 25.90906
+      },
+      {
+        "id": "ORG-SEATRAC-146420",
+        "name": "Mytilene Charamida",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mytilene-charamida/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.01755,
+        "longitude": 26.55683
+      },
+      {
+        "id": "ORG-SEATRAC-146417",
+        "name": "Mytilene Skala Mistegnon",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mytilene-skala-mistegnon/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.21321,
+        "longitude": 26.47532
+      },
+      {
+        "id": "ORG-SEATRAC-146418",
+        "name": "Mytilene Tarti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/mytilene-tarti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.97647,
+        "longitude": 26.48909
+      },
+      {
+        "id": "ORG-SEATRAC-133153",
+        "name": "Oinouses Agios Ioannis",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/oinouses-agios-ioannis/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.51548,
+        "longitude": 26.22994
+      },
+      {
+        "id": "ORG-SEATRAC-134003",
+        "name": "Oinouses Chatzali",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/oinouses-chatzalis/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "North Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.5294,
+        "longitude": 26.19943
+      },
+      {
+        "id": "ORG-SEATRAC-107362",
+        "name": "Paxoi Lakka",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/paxoi-lakka/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Paxoi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.23722,
+        "longitude": 20.13469
+      },
+      {
+        "id": "ORG-SEATRAC-7829",
+        "name": "Dorida Erateini",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/dorida-erateini/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Phocis",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.35891,
+        "longitude": 22.22788
+      },
+      {
+        "id": "ORG-SEATRAC-138570",
+        "name": "Dorida Hiliadou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/dorida-hiliadou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Phocis",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.39194,
+        "longitude": 21.91947
+      },
+      {
+        "id": "ORG-SEATRAC-106964",
+        "name": "Dorida Parathalasso",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/dorida-parathalasso/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Phocis",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.40662,
+        "longitude": 21.9341
+      },
+      {
+        "id": "ORG-SEATRAC-52464",
+        "name": "Dorida Sergoula",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/sergoula-doridos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Phocis",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.38828,
+        "longitude": 22.06353
+      },
+      {
+        "id": "ORG-SEATRAC-50074",
+        "name": "Katerini Kallithea",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/katerini-kallithea/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Pieria",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.27797,
+        "longitude": 22.60275
+      },
+      {
+        "id": "ORG-SEATRAC-4788",
+        "name": "Katerini Karting",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/katerini-karting/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Pieria",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.25668,
+        "longitude": 22.59457
+      },
+      {
+        "id": "ORG-SEATRAC-4802",
+        "name": "Katerini Korinos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/katerini-korinos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Pieria",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.3055,
+        "longitude": 22.61837
+      },
+      {
+        "id": "ORG-SEATRAC-4966",
+        "name": "Katerini Olympiaki Akti Afroditis",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/katerini_4-telos-olimpiaki-akti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Pieria",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.23739,
+        "longitude": 22.58752
+      },
+      {
+        "id": "ORG-SEATRAC-4867",
+        "name": "Katerini Olympiaki Akti Edem",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/katerini-olympiaki-akti-edem/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Pieria",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.24337,
+        "longitude": 22.58943
+      },
+      {
+        "id": "ORG-SEATRAC-4903",
+        "name": "Pieria Leptokarya",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/pieria-leptokarya/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Pieria",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.06817,
+        "longitude": 22.56764
+      },
+      {
+        "id": "ORG-SEATRAC-3932",
+        "name": "Preveza Ammoudia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/preveza-ammoudia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Preveza",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.24109,
+        "longitude": 20.47858
+      },
+      {
+        "id": "ORG-SEATRAC-4840",
+        "name": "Preveza Kastrosykia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/preveza-kastrosykia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Preveza",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.09529,
+        "longitude": 20.64773
+      },
+      {
+        "id": "ORG-SEATRAC-145242",
+        "name": "Preveza Kiani Akti",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/preveza-kiani-akti/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Preveza",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 38.94772,
+        "longitude": 20.75117
+      },
+      {
+        "id": "ORG-SEATRAC-137575",
+        "name": "Rethimno Paralia Rethimnis",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/rethimno-paralia-rethimnis/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Rethimno",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.36795,
+        "longitude": 24.50076
+      },
+      {
+        "id": "ORG-SEATRAC-4917",
+        "name": "Agios Vasileios Agia Galini",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/agios-vasileios-agia-galini/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Rethymno",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.09804,
+        "longitude": 24.69265
+      },
+      {
+        "id": "ORG-SEATRAC-4882",
+        "name": "Agios Vasileios Plakias",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/agios-vasileios-plakias/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Rethymno",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.18816,
+        "longitude": 24.39747
+      },
+      {
+        "id": "ORG-SEATRAC-24478",
+        "name": "Rethymno Gerani",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/rethimno-gerani/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Rethymno",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.36044,
+        "longitude": 24.40685
+      },
+      {
+        "id": "ORG-SEATRAC-4921",
+        "name": "Komotini Fanari",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/komotini-fanari/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Rodopi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.96119,
+        "longitude": 25.12754
+      },
+      {
+        "id": "ORG-SEATRAC-103393",
+        "name": "Komotini Fanari Arogi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/komotini-fanari-new/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Rodopi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.94915,
+        "longitude": 25.16585
+      },
+      {
+        "id": "ORG-SEATRAC-72246",
+        "name": "Komotini Maroneia Krioneri",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/komotini-maroneia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Rodopi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.90341,
+        "longitude": 25.42468
+      },
+      {
+        "id": "ORG-SEATRAC-103395",
+        "name": "Komotini Mesi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/komotini-mesi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Rodopi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.94181,
+        "longitude": 25.19786
+      },
+      {
+        "id": "ORG-SEATRAC-8748",
+        "name": "Samos Karlovasi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/samos-karlovasi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Samos",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.79515,
+        "longitude": 26.68551
+      },
+      {
+        "id": "ORG-SEATRAC-8942",
+        "name": "Samos Kokkari",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/samos-kokkari/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Samos",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.78023,
+        "longitude": 26.89321
+      },
+      {
+        "id": "ORG-SEATRAC-8852",
+        "name": "Samos Marathokampos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/samos-marathokampos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Samos",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.70797,
+        "longitude": 26.67297
+      },
+      {
+        "id": "ORG-SEATRAC-8664",
+        "name": "Samos Potokaki",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/samos-potokaki/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Samos",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.6882,
+        "longitude": 26.9264
+      },
+      {
+        "id": "ORG-SEATRAC-8647",
+        "name": "Samos Vathy Maounes",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/samos-vatheos-maounes/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Samos",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.75539,
+        "longitude": 26.95782
+      },
+      {
+        "id": "ORG-SEATRAC-144519",
+        "name": "Mover - Agiou nikolaou -Kitroplateia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/agiou-nikolaou-kitroplateia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Sitia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 35.18905,
+        "longitude": 25.72094
+      },
+      {
+        "id": "ORG-SEATRAC-144729",
+        "name": "Astypalaia Analipsi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/astypalaia-analipsi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Southern Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.57632,
+        "longitude": 26.38507
+      },
+      {
+        "id": "ORG-SEATRAC-144728",
+        "name": "Astypalaia Livadi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/astypalaia-livadi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Southern Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.54244,
+        "longitude": 26.34262
+      },
+      {
+        "id": "ORG-SEATRAC-144730",
+        "name": "Astypalaia Sxinontas",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/astypalaia-sxinontas/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Southern Aegean",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 36.57657,
+        "longitude": 26.39131
+      },
+      {
+        "id": "ORG-SEATRAC-72922",
+        "name": "Alonissos Glyfa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/alonissos-glyfa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Sporades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.19389,
+        "longitude": 23.92685
+      },
+      {
+        "id": "ORG-SEATRAC-72920",
+        "name": "Alonissos Milia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/alonissos-milia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Sporades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.16204,
+        "longitude": 23.88567
+      },
+      {
+        "id": "ORG-SEATRAC-51138",
+        "name": "Skiathos Agia Eleni",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/skiathos-agia-eleni/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Sporades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.15372,
+        "longitude": 23.39158
+      },
+      {
+        "id": "ORG-SEATRAC-50977",
+        "name": "Skiathos Agia Paraskevi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/skiathos-agia-paraskevi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Sporades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.14219,
+        "longitude": 23.43803
+      },
+      {
+        "id": "ORG-SEATRAC-10081",
+        "name": "Skiathos Koukounaries",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/skiathos-koukounaries/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Sporades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.14793,
+        "longitude": 23.40017
+      },
+      {
+        "id": "ORG-SEATRAC-51182",
+        "name": "Skiathos Vromolimnos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/skiathos-vromolimnos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Sporades",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.13696,
+        "longitude": 23.44573
+      },
+      {
+        "id": "ORG-SEATRAC-4777",
+        "name": "Igoumenitsa Drepano",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/igoumenitsa-drepano/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Thesprotia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.50992,
+        "longitude": 20.22054
+      },
+      {
+        "id": "ORG-SEATRAC-4811",
+        "name": "Igoumenitsa Syvota",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/igoumenitsa-syvota/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Thesprotia",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 39.41076,
+        "longitude": 20.23666
+      },
+      {
+        "id": "ORG-SEATRAC-4888",
+        "name": "Thermaikos Neoi Epibates",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/thermaikos-neoi-epibates/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Thessaloniki",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.50319,
+        "longitude": 22.89713
+      },
+      {
+        "id": "ORG-SEATRAC-4918",
+        "name": "Lefkippos Avdera",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/avdera-lefkippos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Xanthi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.93965,
+        "longitude": 24.99099
+      },
+      {
+        "id": "ORG-SEATRAC-137955",
+        "name": "Topirou Paralia Erasmiou",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/topirou-paralia-erasmiou/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Xanthi",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 40.89539,
+        "longitude": 24.86186
+      },
+      {
+        "id": "ORG-SEATRAC-146501",
+        "name": "Zante Alykes",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/zante-alykes/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Zante",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.8442,
+        "longitude": 20.76515
+      },
+      {
+        "id": "ORG-SEATRAC-146497",
+        "name": "Zante Tsilivi",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/zante-tsilivi/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Zante",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.81658,
+        "longitude": 20.87268
+      },
+      {
+        "id": "ORG-SEATRAC-146499",
+        "name": "Zante Vasilikos",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/zante-vasilikos/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Zante",
+        "country": "Greece",
+        "sports": ["beach"],
+        "latitude": 37.73285,
+        "longitude": 20.97874
+      },
+      {
+        "id": "ORG-SEATRAC-134709",
+        "name": "Italy Agropoli",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy_agropoli/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 40.36701,
+        "longitude": 15.0001
+      },
+      {
+        "id": "ORG-SEATRAC-4834",
+        "name": "Italy Bari",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy_1-bari/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 41.11238,
+        "longitude": 16.91663
+      },
+      {
+        "id": "ORG-SEATRAC-146119",
+        "name": "Italy Castiglione",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy-castiglione/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 42.76459,
+        "longitude": 10.86864
+      },
+      {
+        "id": "ORG-SEATRAC-81302",
+        "name": "Italy Catanzarro",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy-catanzarro/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 38.82672,
+        "longitude": 16.63
+      },
+      {
+        "id": "ORG-SEATRAC-145355",
+        "name": "Italy Cecina",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy-cecina/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 43.30957,
+        "longitude": 10.47833
+      },
+      {
+        "id": "ORG-SEATRAC-102050",
+        "name": "Italy La Maddalena",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy-la-maddalena/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 41.2115,
+        "longitude": 9.38492
+      },
+      {
+        "id": "ORG-SEATRAC-145351",
+        "name": "Italy Muggia",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy-muggia/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 45.60695,
+        "longitude": 13.76037
+      },
+      {
+        "id": "ORG-SEATRAC-102049",
+        "name": "Italy Palau",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy-palau/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 41.17878,
+        "longitude": 9.38811
+      },
+      {
+        "id": "ORG-SEATRAC-134568",
+        "name": "Italy Siderno",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/siderno/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 38.26962,
+        "longitude": 16.30254
+      },
+      {
+        "id": "ORG-SEATRAC-144687",
+        "name": "Italy Massa",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy-massa/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Massa",
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 44.00947,
+        "longitude": 10.0957
+      },
+      {
+        "id": "ORG-SEATRAC-144688",
+        "name": "Italy Verbania",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/italy-verbania/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Verbania",
+        "country": "Italy",
+        "sports": ["beach"],
+        "latitude": 45.93605,
+        "longitude": 8.52297
+      },
+      {
+        "id": "ORG-SEATRAC-117975",
+        "name": "Latvia Daugavpils",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/latvia-daugavpils/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Daugavpils",
+        "country": "Latvia",
+        "sports": ["beach"],
+        "latitude": 55.90321,
+        "longitude": 26.58924
+      },
+      {
+        "id": "ORG-SEATRAC-146092",
+        "name": "Slovenia Piran",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/slovenia-piran/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Slovenia",
+        "sports": ["beach"],
+        "latitude": 45.52238,
+        "longitude": 13.56664
+      },
+      {
+        "id": "ORG-SEATRAC-146095",
+        "name": "Slovenia Portoroz",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/slovenia-portoroz/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "country": "Slovenia",
+        "sports": ["beach"],
+        "latitude": 45.5107,
+        "longitude": 13.59422
+      },
+      {
+        "id": "ORG-SEATRAC-145219",
+        "name": "Switzerland Lausanne Vidy",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/switzerland_lausanne_vidy/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Lausanne",
+        "country": "Switzerland",
+        "sports": ["beach"],
+        "latitude": 46.51726,
+        "longitude": 6.59413
+      },
+      {
+        "id": "ORG-SEATRAC-144702",
+        "name": "Abu Dhabi Al Bahar Public Beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/abu-dhabi-al-bahar-public-beach/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Abu Dhabi",
+        "country": "United Arab Emirates",
+        "sports": ["beach"],
+        "latitude": 24.46947,
+        "longitude": 54.33306
+      },
+      {
+        "id": "ORG-SEATRAC-144732",
+        "name": "Abu Dhabi Al Bateen Ladies Club (Private)",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/abu-dhabi-al-bateen-ladies-club-private/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Abu Dhabi",
+        "country": "United Arab Emirates",
+        "sports": ["beach"],
+        "latitude": 24.42625,
+        "longitude": 54.38049
+      },
+      {
+        "id": "ORG-SEATRAC-144726",
+        "name": "Abu Dhabi Al Bateen Public Beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/abu-dhabi-al-bateen-public-beach/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Abu Dhabi",
+        "country": "United Arab Emirates",
+        "sports": ["beach"],
+        "latitude": 24.42751,
+        "longitude": 54.37744
+      },
+      {
+        "id": "ORG-SEATRAC-144703",
+        "name": "Abu Dhabi Corniche Private Family Beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/abu-dhabi-corniche-private-family-beach/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Abu Dhabi",
+        "country": "United Arab Emirates",
+        "sports": ["beach"],
+        "latitude": 24.47001,
+        "longitude": 54.33352
+      },
+      {
+        "id": "ORG-SEATRAC-144705",
+        "name": "Abu Dhabi Corniche Private Sahil Beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/abu-dhabi-corniche-private-sahil-beach/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Abu Dhabi",
+        "country": "United Arab Emirates",
+        "sports": ["beach"],
+        "latitude": 24.47581,
+        "longitude": 54.34215
+      },
+      {
+        "id": "ORG-SEATRAC-144704",
+        "name": "Abu Dhabi Corniche Public Beach",
+        "programs": [
+          {
+            "name": "Seatrac",
+            "link": "https://seatrac.gr/en/beach-directory/abu-dhabi-corniche-public-beach/",
+            "note": "Many are taken out of the sea out of season. Its page says whether it is working."
+          }
+        ],
+        "region": "Abu Dhabi",
+        "country": "United Arab Emirates",
+        "sports": ["beach"],
+        "latitude": 24.47524,
+        "longitude": 54.34154
+      }
+    ]
   }
 ]
