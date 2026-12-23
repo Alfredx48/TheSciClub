@@ -4930,12 +4930,16 @@
       {
         "name": "Extreme Motus",
         "about": "All-terrain wheelchair",
-        "maker": "extreme-motus"
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
       },
       {
         "name": "GRIT chair",
         "about": "All-terrain wheelchair",
-        "maker": "grit"
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
       }
     ],
     "sports": {
@@ -8425,7 +8429,9 @@
     "equipment": [
       {
         "name": "Quickie Shark",
-        "style": "Road"
+        "style": "Road",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sunrise-medical-shark-rs.jpg",
+        "example": "Sunrise Medical Shark RS"
       },
       {
         "name": "Intrepid Tourer"

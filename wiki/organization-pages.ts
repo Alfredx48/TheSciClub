@@ -1,4 +1,5 @@
 import data from './data/organization-pages.json';
+import { HANDCYCLES, styleOf } from './handcycles';
 import type { Organization } from './organizations';
 import type { SportId } from './sports';
 
@@ -10,6 +11,8 @@ export interface Equipment {
   /** Only where it is known: nothing is said about the others. */
   quad?: boolean;
   picture?: string;
+  /** What `picture` shows, where the model they have is not known. */
+  example?: string;
   /** Its page here, where it is a handcycle that has one. */
   cycle?: string;
   /** Its maker's page here, where the model is not known or has none. */
@@ -60,3 +63,11 @@ const PAGES = data as unknown as Readonly<Record<string, Details>>;
 
 /** The only reader of data/organization-pages.json, which is loaded with the first page that needs it. */
 export const detailsOf = ({ id }: Organization): Details => PAGES[id] ?? {};
+
+/** Where only its maker is known, one that the maker sells stands for it, of the same style if there is one. */
+export function withExample(item: Equipment): Equipment {
+  if (item.picture || !item.maker) return item;
+  const theirs = HANDCYCLES.filter(({ maker, picture }) => maker === item.maker && picture);
+  const like = theirs.find(({ style }) => styleOf(style).name === item.style) ?? theirs[0];
+  return like?.picture ? { ...item, picture: like.picture, example: like.name } : item;
+}

@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import pages from './data/organization-pages.json';
 import { HANDCYCLES, handcycleOf, isStyle } from './handcycles';
+import { withExample } from './organization-pages';
 import {
   EVERY_MAKER,
   EVERY_ORGANIZATION,
@@ -28,6 +29,10 @@ it('ties every handcycle to its type and maker, and what an organization has to 
   const cycles = had.flatMap((item) => ('cycle' in item ? String(item.cycle) : []));
   expect(cycles.length).toBeGreaterThan(0);
   expect(cycles.filter((slug) => !handcycleOf(slug))).toEqual([]);
+  // "Quadrix", its model not known, said it had no picture, though its maker's page showed one.
+  const quadrix = withExample({ name: 'Quadrix', style: 'Adaptive ATV', maker: 'quadrix' });
+  expect(quadrix.picture).toBeTruthy();
+  expect(quadrix.example).toMatch(/^Quadrix ./);
 });
 
 it('shows handcycling and who makes handcycles, and keeps the other sports back', () => {

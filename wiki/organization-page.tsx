@@ -20,7 +20,7 @@ import { HANDCYCLES, styleOf } from './handcycles';
 import { QuadFriendly } from './icons';
 import { WikiMap } from './lazy-map';
 import { onOldWiki } from './old-wiki';
-import { type Details, detailsOf, type Equipment } from './organization-pages';
+import { type Details, detailsOf, type Equipment, withExample } from './organization-pages';
 import { isPlaced, type Organization, type Place, townOf } from './organizations';
 import { type Photo, Photos } from './photos';
 import { dial, directions, Note, noteOf, PHONE } from './place-facts';
@@ -216,7 +216,7 @@ interface OneEquipmentProps {
 }
 
 function OneEquipment({ item, organization, photo }: OneEquipmentProps) {
-  const { name, about, style, eAssist, quad, picture, cycle, maker } = item;
+  const { name, about, style, eAssist, quad, picture, example, cycle, maker } = item;
   const page: Page | undefined = cycle
     ? `handcycle=${cycle}`
     : maker
@@ -242,7 +242,7 @@ function OneEquipment({ item, organization, photo }: OneEquipmentProps) {
             className="h-40 w-full bg-white object-contain p-2"
           />
           <span className="absolute bottom-0 left-0 rounded-tr-lg bg-tint px-2.5 py-1 text-[0.875rem] text-ink2">
-            Stock photo
+            {example ? `Example: ${example}` : 'Stock photo'}
           </span>
         </div>
       ) : (
@@ -354,7 +354,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
 
   const sent = sentFor(organization);
   const { photos: sentPhotos = [], rides = [], bySport = {} } = sent;
-  const equipment = withSent(details.equipment ?? [], sentPhotos);
+  const equipment = withSent(details.equipment ?? [], sentPhotos).map(withExample);
   const photoOf = (item: Equipment) => sentPhotos.find((one) => one.item === item.name);
   const { lead, more } = introOf(details.about ?? []);
   // Written over what was here, so it often begins with the words that lead the page.
@@ -671,8 +671,10 @@ export function OrganizationPage({ organization, day }: PageProps) {
                 ))}
               </ul>
               <p className="mt-3 text-ink2">
-                {equipment.some((item) => item.picture && !photoOf(item)) &&
+                {equipment.some((item) => item.picture && !item.example && !photoOf(item)) &&
                   'Stock photos show the model. '}
+                {equipment.some((item) => item.example && !photoOf(item)) &&
+                  'An example is one of that maker’s models, maybe not the one they have. '}
                 Been there? Add a photo of the one they have.
               </p>
             </section>
