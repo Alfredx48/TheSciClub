@@ -2,14 +2,8 @@ import { expect, it } from 'vitest';
 import pages from './data/organization-pages.json';
 import { HANDCYCLES, handcycleOf, isStyle } from './handcycles';
 import { withExample } from './organization-pages';
-import {
-  EVERY_MAKER,
-  EVERY_ORGANIZATION,
-  MAKERS,
-  makerOf,
-  matching,
-  ORGANIZATIONS,
-} from './organizations';
+import { EVERY_MAKER, EVERY_ORGANIZATION, makerOf, matching } from './organizations';
+import { isOpen } from './sports';
 
 it('gives every organization a page of its own, about places it really has', () => {
   expect(new Set(EVERY_ORGANIZATION.map(({ slug }) => slug)).size).toBe(EVERY_ORGANIZATION.length);
@@ -35,15 +29,13 @@ it('ties every handcycle to its type and maker, and what an organization has to 
   expect(quadrix.example).toMatch(/^Quadrix ./);
 });
 
-it('shows handcycling and who makes handcycles, and keeps the other sports back', () => {
+it('finds a maker in its sport and by its models, and shows only sports that have a guide', () => {
   const found = (kind: 'cycling' | null, words: string) =>
     matching(kind, words).map(({ organization }) => organization.slug);
   // A sport shows its makers too: Bowhead was missed when the map showed cycling only.
   expect(found('cycling', 'bowhead')).toContain('bowhead');
-  expect(found(null, 'rogue')).toEqual(['bowhead']);
-  expect(
-    matching(null, '').filter(({ maker, sports }) => !maker && !sports.includes('cycling')),
-  ).toEqual([]);
-  expect(ORGANIZATIONS.length).toBeLessThan(EVERY_ORGANIZATION.length);
-  expect(MAKERS.length).toBeLessThan(EVERY_MAKER.length);
+  expect(found(null, 'rogue')).toContain('bowhead');
+  expect(matching(null, '').filter(({ maker, sports }) => !maker && !sports.some(isOpen))).toEqual(
+    [],
+  );
 });

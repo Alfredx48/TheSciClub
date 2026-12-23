@@ -51,8 +51,6 @@ jobs:
       - name: Build
         env:
           VITE_WIKI_LIVE: ${{ github.ref == 'refs/heads/main' && '1' || '' }}
-          # The first release is about handcycling only: the other sports are shown at the preview.
-          VITE_WIKI_SPORTS: ${{ github.ref != 'refs/heads/main' && 'all' || '' }}
         run: pnpm build:wiki
 
       - name: Deploy

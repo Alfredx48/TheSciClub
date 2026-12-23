@@ -107,13 +107,13 @@ export const SPORTS = [
 export type SportId = (typeof SPORTS)[number]['id'];
 
 /**
- * The sports the wiki shows. The first release is about handcycling only. Built with
- * VITE_WIKI_SPORTS=all, as at the test address, it shows every sport that has its guide.
+ * The sports the wiki shows: every one that has its guide. Built with VITE_WIKI_SPORTS=cycling
+ * it is about handcycling only.
  */
 const OPEN: readonly string[] =
-  import.meta.env.VITE_WIKI_SPORTS === 'all'
-    ? ['cycling', ...Object.keys(guides.types)]
-    : ['cycling'];
+  import.meta.env.VITE_WIKI_SPORTS === 'cycling'
+    ? ['cycling']
+    : ['cycling', ...Object.keys(guides.types)];
 export const HANDCYCLING_ONLY = OPEN.length === 1;
 export const isOpen = (sport: SportId): boolean => OPEN.includes(sport);
 
