@@ -16,7 +16,7 @@ import {
 } from 'lucide-react';
 import type { ComponentType } from 'react';
 import guides from './data/guide-index.json';
-import { Handcycle, Horseshoe, Skis } from './icons';
+import { Handcycle, Horseshoe, SitSkier } from './icons';
 
 /** The kinds of sport on the landing page. A place can offer several. */
 export const SPORTS = [
@@ -31,7 +31,7 @@ export const SPORTS = [
     id: 'snow',
     name: 'Skiing and snowboarding',
     about: 'Sit-skis, cross-country, snowshoes',
-    icon: Skis,
+    icon: SitSkier,
   },
   {
     id: 'trails',
