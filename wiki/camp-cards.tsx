@@ -22,7 +22,10 @@ export function CampLists({
       {coming.length > 0 && (
         <ul className="mt-5 grid gap-3 md:grid-cols-2">
           {coming.map(({ id, name, where, from, to, about, only, apply, full }) => (
-            <li key={id} className="flex gap-4 rounded-2xl border border-line bg-paper p-4 sm:p-5">
+            <li
+              key={id}
+              className="relative flex gap-4 rounded-2xl border border-line bg-paper p-4 hover:border-grey sm:p-5"
+            >
               <div
                 aria-hidden="true"
                 className="grid h-16 w-16 shrink-0 content-center rounded-xl bg-navy text-center text-white"
@@ -34,7 +37,7 @@ export function CampLists({
               </div>
               <div>
                 <h3 className="font-bold text-[1.1875rem] leading-snug">
-                  <PageLink page={`camp=${id}`} className={LINK}>
+                  <PageLink page={`camp=${id}`} className={`${LINK} after:absolute after:inset-0`}>
                     {name}
                   </PageLink>
                 </h3>
