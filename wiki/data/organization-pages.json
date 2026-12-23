@@ -24554,5 +24554,76 @@
         "maker": "quadrix"
       }
     ]
+  },
+  "ORG-654": {
+    "about": [
+      "Volunteer-run club for adaptive surfing and sailing in San Diego County, open to all abilities and experience levels."
+    ],
+    "offers": ["Lessons", "Events"],
+    "cost": "Free",
+    "season": "Surf session on the last Sunday of each month; sailing by arrangement",
+    "phone": "858-531-0442",
+    "email": "stoked@waves4all.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/waves4all"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/waves4allsurf"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/waves4all"
+      }
+    ],
+    "sports": {
+      "surf": {
+        "note": "Free surf session on the last Sunday of each month at Oceanside Harbor Beach, with volunteers in the water.",
+        "link": "https://waves4all.org/surfing"
+      },
+      "sailing": {
+        "note": "Free sails on an adaptive catamaran around San Diego; sign up and they arrange a day.",
+        "link": "https://waves4all.org/sailing"
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/waves4all-surfers-waiting.webp",
+        "from": "waves4all.org",
+        "page": "https://waves4all.org/",
+        "description": "Four surfers smiling in the water, one sitting on a board",
+        "sport": "surf"
+      },
+      {
+        "src": "/photos/waves4all-carried-to-the-water.webp",
+        "from": "waves4all.org",
+        "page": "https://waves4all.org/",
+        "description": "Volunteers in wetsuits carrying a surfer on a board to the water",
+        "sport": "surf"
+      },
+      {
+        "src": "/photos/waves4all-catamaran-at-the-beach.webp",
+        "from": "waves4all.org",
+        "page": "https://waves4all.org/",
+        "description": "Wheelchairs on the sand beside a catamaran getting ready to sail",
+        "sport": "sailing"
+      },
+      {
+        "src": "/photos/waves4all-catamaran-sailing.webp",
+        "from": "waves4all.org",
+        "page": "https://waves4all.org/",
+        "description": "The catamaran under sail",
+        "sport": "sailing"
+      },
+      {
+        "src": "/photos/waves4all-in-the-shallows.webp",
+        "from": "waves4all.org",
+        "page": "https://waves4all.org/",
+        "description": "Surfers and volunteers sitting in shallow water beside a floating beach chair",
+        "sport": "surf"
+      }
+    ]
   }
 }

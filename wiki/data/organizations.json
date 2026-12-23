@@ -17567,5 +17567,23 @@
         "sports": ["cycling", "trails"]
       }
     ]
+  },
+  {
+    "id": "ORG-654",
+    "slug": "waves4all",
+    "name": "Waves4All Adaptive Surf Club",
+    "website": "https://waves4all.org/",
+    "places": [
+      {
+        "id": "ORG-654",
+        "name": "Oceanside Harbor Beach",
+        "city": "Oceanside",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.20506,
+        "longitude": -117.39447,
+        "sports": ["surf", "sailing"]
+      }
+    ]
   }
 ]
