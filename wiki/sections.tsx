@@ -40,7 +40,7 @@ export function Grants({ day }: { day: string }) {
     <section id="grants" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Grant guide</h2>
       <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
-        Help paying for equipment, lessons, camps and therapy. These come up next.
+        Help paying for equipment, lessons, camps and therapy. Soonest deadlines first.
       </p>
       <Get1Help2 />
       <GrantCards grants={comingUp(day, 6)} />
@@ -59,7 +59,7 @@ export function Grants({ day }: { day: string }) {
 export function Paying({ day }: { day?: string }) {
   return (
     <section className="mt-14 sm:mt-16">
-      <h2 className={HEADING}>Help paying for it</h2>
+      <h2 className={HEADING}>Grants to help pay</h2>
       <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
         Grants can pay for part of your equipment, lessons or a camp.
       </p>

@@ -14,7 +14,7 @@ import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
 
 const GROUPS: readonly { state: State; name: string }[] = [
   { state: 'open', name: 'Open now' },
-  { state: 'next', name: 'Coming up' },
+  { state: 'next', name: 'Apply by a date' },
   { state: 'always', name: 'Apply any time' },
   { state: 'closed', name: 'Paused, or no dates yet' },
 ];

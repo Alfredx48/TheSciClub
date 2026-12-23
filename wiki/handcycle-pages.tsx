@@ -113,7 +113,7 @@ export function Where({ title, riding, makers, own, makersOnly, add = SUGGEST }:
         <div className="border-line border-t p-5 lg:max-h-[35rem] lg:overflow-y-auto lg:border-t-0 lg:border-l">
           {!makersOnly && (
             <>
-              <h3 className="font-bold text-[1.125rem]">Known to have one</h3>
+              <h3 className="font-bold text-[1.125rem]">Programs that have one</h3>
               {riding.length === 0 ? (
                 <p className="mt-1">We don’t know of anybody yet.</p>
               ) : (
@@ -132,7 +132,11 @@ export function Where({ title, riding, makers, own, makersOnly, add = SUGGEST }:
         </div>
       </div>
       <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
-        {makersOnly ? 'Do you make one?' : 'Have one that people can ride, or do you make one?'}
+        {makersOnly
+          ? 'Do you make one?'
+          : own
+            ? 'Have one that people can try?'
+            : 'Have one that people can ride, or do you make one?'}
         <a
           href={add}
           className="inline-flex min-h-12 items-center gap-2 rounded-full border-2 border-emphasis px-5 font-bold text-emphasis hover:bg-tint"
@@ -228,9 +232,9 @@ export function StylePage({ style }: { style: Style }) {
         <h2 className={HEADING}>{cycles.length === 1 ? 'The model' : `${cycles.length} models`}</h2>
         <HandcycleCards handcycles={cycles} />
       </section>
-      <Where title="Where to find one" riding={riding} makers={makers} />
+      <Where title="Where to try one" riding={riding} makers={makers} />
       <section className="mt-14 sm:mt-16">
-        <h2 className={HEADING}>Other types</h2>
+        <h2 className={HEADING}>Other types of handcycles</h2>
         <StyleCards except={id} />
       </section>
       <Paying />
@@ -299,7 +303,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
           {price && (
             <p className="mt-4">
               <span className="font-bold text-[1.25rem]">{price}</span>
-              {checked && <span className="block text-ink2">Checked in {checked}</span>}
+              {checked && <span className="block text-ink2">Price checked in {checked}</span>}
             </p>
           )}
           <KeyFacts specs={specs} />
@@ -370,7 +374,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
       )}
       {videos.length > 0 && (
         <section className="mt-14 sm:mt-16">
-          <h2 className={HEADING}>See it in use</h2>
+          <h2 className={HEADING}>Videos</h2>
           <Videos videos={videos} />
         </section>
       )}
@@ -385,13 +389,13 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
               part="#models"
               className={`${LINK} mt-4 inline-flex min-h-11 items-center`}
             >
-              See all {others.length + 1}
+              See all {others.length + 1} models
             </PageLink>
           )}
         </section>
       )}
       {maker && <FromMaker maker={maker} except={slug} />}
-      <Where title="Where to find one" riding={riding} makers={makers} add={update} />
+      <Where title="Where to try one" riding={riding} makers={makers} add={update} />
       <Paying />
       <Join />
     </main>
@@ -669,7 +673,12 @@ export function MakerPage({ maker }: { maker: Organization }) {
         </aside>
       </div>
       {(cycles.length > 0 || riding.length > 0) && (
-        <Where title="Where to ride one" riding={riding} makers={[maker]} own />
+        <Where
+          title={`Where to try ${maker.name} equipment`}
+          riding={riding}
+          makers={[maker]}
+          own
+        />
       )}
       <Join />
     </main>

@@ -32,7 +32,7 @@ function OneGrant({ grant, day }: { grant: Grant; day: string }) {
         <Fact name="Amount">{grant.amount}</Fact>
         {grant.decision && <Fact name="You hear back">{grant.decision}</Fact>}
         {grant.paid && <Fact name="The money goes">{grant.paid}</Fact>}
-        {grant.spend && <Fact name="Spend it">{grant.spend}</Fact>}
+        {grant.spend && <Fact name="Use the money">{grant.spend}</Fact>}
         {grant.again && <Fact name="Apply again">{grant.again}</Fact>}
       </dl>
       <div className="mt-6 gap-x-8 border-line border-t pt-5 md:columns-2">
@@ -47,7 +47,7 @@ function OneGrant({ grant, day }: { grant: Grant; day: string }) {
       >
         {state === 'open' || state === 'always'
           ? 'Apply on their website'
-          : 'See it on their website'}
+          : 'Grant details on their website'}
         <ArrowRight aria-hidden="true" className="h-5 w-5" />
       </a>
     </section>

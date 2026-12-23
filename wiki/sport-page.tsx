@@ -72,7 +72,7 @@ export function SportPage({ sport, day }: { sport: SportId; day: string }) {
           <Handcycles />
           <FirstSteps start={more.start} safety={more.safety} />
           <section id="videos" className="mt-14 sm:mt-16">
-            <h2 className={HEADING}>See how it is done</h2>
+            <h2 className={HEADING}>Cycling videos</h2>
             <Videos videos={more.videos} />
           </section>
         </>

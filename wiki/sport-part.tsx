@@ -1,5 +1,6 @@
 import { ArrowRight, Check } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { hostOf } from './contact-card';
 import { Fact } from './facts';
 import type { SportDetails, SportFact, SportProgram } from './organization-pages';
 import { AddPhotos, type Photo, Photos } from './photos';
@@ -59,7 +60,7 @@ function Program({ program, besides }: { program: SportProgram; besides: string 
       {shown.length > 0 && <Photos photos={shown} most={2} />}
       {link && (
         <a href={link} aria-label={`${name}, on their website`} className={MORE}>
-          More on their website
+          {name} on {hostOf(link)}
           <ArrowRight aria-hidden="true" className="h-4.5 w-4.5" />
         </a>
       )}
@@ -134,7 +135,7 @@ export function SportPart({
           to &&
           isWebAddress(to) && (
             <a key={to} href={to} aria-label={`${name}, on their website`} className={MORE}>
-              More on their website
+              {name} on {hostOf(to)}
               <ArrowRight aria-hidden="true" className="h-4.5 w-4.5" />
             </a>
           ),

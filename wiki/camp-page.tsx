@@ -60,7 +60,7 @@ export function CampPage({ camp, day }: { camp: Camp; day: string }) {
           href={over ? (page ?? link) : link}
           className="mt-3 inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-navy px-7 font-bold text-[1.0625rem] text-white"
         >
-          {open && !over ? 'Sign up on their website' : 'See it on their website'}
+          {open && !over ? 'Sign up on their website' : 'Camp details on their website'}
           <ArrowRight aria-hidden="true" className="h-5 w-5" />
         </a>
         {page && !over && (
