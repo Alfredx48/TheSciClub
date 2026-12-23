@@ -314,8 +314,14 @@ export function WikiMap<T extends Point>({
         { center: made.getCenter().toArray(), zoom: made.getZoom() },
       );
     };
-    made.on('error', () => {
-      if (!ready.current) latest.current.onFail();
+    made.on('error', (event) => {
+      if (!ready.current) {
+        latest.current.onFail();
+        return;
+      }
+      // OpenFreeMap is down: our own state lines, at every distance, say where the pins are.
+      const { sourceId, tile } = event as { sourceId?: string; tile?: unknown };
+      if (sourceId === 'world' && !tile) made.setLayerZoomRange('states-from-afar', 0, 24);
     });
     void made.once('style.load', () => {
       addLayers(made);
