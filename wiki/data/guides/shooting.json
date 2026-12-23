@@ -1,0 +1,229 @@
+{
+  "id": "shooting",
+  "name": "Archery and shooting",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Seated or standing, side by side with everybody else. With the right release or stand, weak hands are no obstacle.",
+    "typesHeading": "Different types of gear",
+    "typesIntro": "Clubs have beginner’s gear. Get your own when you know what fits.",
+    "start": [
+      "Find an archery club or range with an adaptive program.",
+      "Ask for an instructor and tell them what your hands can do.",
+      "Start close to the target with a light bow."
+    ],
+    "safety": [
+      "Take the range’s safety course first.",
+      "Lock your brakes, and sit across a firm surface.",
+      "Stop if your shoulder hurts."
+    ]
+  },
+  "types": [
+    {
+      "id": "light-bow",
+      "name": "Light bow from a chair",
+      "about": "A beginner’s bow, shot from your wheelchair or a stool, turned sideways to the target.",
+      "good": "Trying archery with two working hands",
+      "mind": "Too strong a bow hurts your shoulder",
+      "pros": [
+        "Clubs have bows to lend",
+        "Side by side with everybody else",
+        "Hardly any extra gear"
+      ],
+      "cons": [
+        "The lower bow tip can hit your wheel or leg",
+        "You need balance without a high backrest"
+      ],
+      "suits": "Paraplegics, amputees and people who can’t stand for long.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "A strap or glove holds the bow, and a release aid draws the string."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Practice the movement with a stretch band first. Start with a low draw weight and move up slowly.\n\nCompetition has a rule for how high your chair’s back may be.",
+      "sources": ["ua", "wa"],
+      "group": "archery",
+      "picture": {
+        "src": "/guide/ac4192ec7cb82b5c.webp",
+        "from": "USA Archery",
+        "page": "https://www.usarchery.org/participate/adaptive-archery",
+        "alt": "Archer drawing a bow from a wheelchair",
+        "fills": true
+      }
+    },
+    {
+      "id": "compound",
+      "name": "Compound bow with a release",
+      "about": "A bow with pulleys, and a trigger at your wrist, elbow or shoulder.",
+      "good": "Weak hands or one arm",
+      "mind": "More to set up and adjust",
+      "pros": ["Light to hold once it is drawn", "No fingers on the string", "Can rest on a stand"],
+      "cons": ["The release has to be fitted to you", "Costs more than a beginner’s bow"],
+      "suits": "Quadriplegics, arm amputees and people with a weak grip.",
+      "quad": {
+        "ok": "yes",
+        "how": "Strap the bow to your hand. Fire with a wrist strap and your cheek, or a brace on the shoulder."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Paralympic archers use release braces made for them. USA Archery’s manual describes three to start with: a wrist strap with a trigger you push with your cheek, a shoulder release, and one that fires as you pull back.",
+      "sources": ["ua", "wa", "wt"],
+      "group": "archery",
+      "picture": {
+        "src": "/guide/d74a0d13bc528d92.webp",
+        "from": "World Archery",
+        "page": "https://www.worldarchery.sport/news/144239/6-assistive-devices-paralympic-archery-field",
+        "alt": "Archer firing a compound bow with a release braced on the shoulder",
+        "fills": true
+      }
+    },
+    {
+      "id": "mouth-tab",
+      "name": "Mouth tab",
+      "about": "A strap on the string that you hold in your teeth while your arm pushes the bow.",
+      "good": "Shooting with one arm",
+      "mind": "Ask your dentist first",
+      "pros": ["Cheap and simple: some make their own", "Needs only one arm"],
+      "cons": ["Pulls on your teeth and neck", "Takes practice to let go cleanly"],
+      "suits": "Arm amputees, and people with one working arm.",
+      "quad": {
+        "ok": "unclear",
+        "how": "One hand still has to hold up the bow, or have it strapped on."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "USA Archery has videos on making one and shooting with it.",
+      "sources": ["wa", "wt"],
+      "group": "archery"
+    }
+  ],
+  "groups": [
+    {
+      "id": "archery",
+      "name": "Archery",
+      "about": "Outdoors or in a hall, at any age."
+    }
+  ],
+  "accessories": [
+    {
+      "id": "strap",
+      "name": "Bow strap or glove",
+      "about": "Holds the bow in a hand that can’t grip.",
+      "quad": true,
+      "url": "https://www.usarchery.org/resources/adaptive-archery-manual-220319172814.pdf",
+      "price": null,
+      "sources": ["ua"]
+    },
+    {
+      "id": "stand",
+      "name": "Bow stand or chair mount",
+      "about": "Carries the weight of the bow.",
+      "quad": true,
+      "url": "https://wheelchairtraveling.com/adaptive-archery-equipment-tools-for-wheelchair-users/",
+      "price": null,
+      "sources": ["ua", "wt"]
+    },
+    {
+      "id": "chest",
+      "name": "Chest strap",
+      "about": "Keeps you upright while you draw.",
+      "quad": true,
+      "url": "https://wheelchairtraveling.com/adaptive-archery-equipment-tools-for-wheelchair-users/",
+      "price": null,
+      "sources": ["wt"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Amputees",
+      "text": "A stool, a prosthesis or a mouth tab, depending on the limb.",
+      "sources": ["wa"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Which release",
+      "text": "Tell the instructor what you can still do: bend your wrist, press with your cheek, pull back your shoulder. There is a release for each. Try them on a light bow before you buy.",
+      "sources": ["ua", "wa"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Adaptive Archery 101",
+      "by": "Sports ’N Spokes",
+      "url": "https://www.youtube.com/watch?v=APKwkV7HDlc",
+      "about": "The basics from a wheelchair.",
+      "checked": true,
+      "poster": "/guide/721729e987709ab8.webp"
+    },
+    {
+      "title": "Para archers use assistive devices to level the playing field",
+      "by": "World Archery",
+      "url": "https://www.youtube.com/watch?v=xawVGodhvWA",
+      "about": "Releases, mouth tabs and more.",
+      "checked": true,
+      "poster": "/guide/165e06b569472b3e.webp"
+    },
+    {
+      "title": "Shooting Bows & Arrows (C5, C6, C7)",
+      "by": "Mason Ellis",
+      "url": "https://www.youtube.com/watch?v=XFVJOUPTMlI",
+      "about": "Archery with weak hands.",
+      "checked": true,
+      "poster": "/guide/8957d8a0295fd209.webp"
+    },
+    {
+      "title": "Jeff Making a Mouth Tab",
+      "by": "USA Archery",
+      "url": "https://www.youtube.com/watch?v=7meH_dZQa5s",
+      "about": "How to make your own.",
+      "checked": true,
+      "poster": "/guide/9f3c1fca565706c8.webp"
+    },
+    {
+      "title": "Jeff Shooting a Compound Bow with a Mouthtab",
+      "by": "USA Archery",
+      "url": "https://www.youtube.com/watch?v=HGzOrYYmd1M",
+      "about": "And how to use it.",
+      "checked": true,
+      "poster": "/guide/d9a265ed8869f9be.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Adaptive archery",
+      "by": "USA Archery",
+      "url": "https://www.usarchery.org/participate/adaptive-archery",
+      "about": "Clubs, classes and resources."
+    },
+    {
+      "title": "Adaptive archery manual",
+      "by": "USA Archery",
+      "url": "https://www.usarchery.org/resources/adaptive-archery-manual-220319172814.pdf",
+      "about": "Every kind of strap and release, for coaches."
+    }
+  ],
+  "sources": [
+    {
+      "id": "wa",
+      "title": "Six assistive devices on the Paralympic archery field",
+      "by": "World Archery",
+      "url": "https://www.worldarchery.sport/news/144239/6-assistive-devices-paralympic-archery-field",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wt",
+      "title": "Adaptive archery equipment for wheelchair users",
+      "by": "Wheelchair Traveling",
+      "url": "https://wheelchairtraveling.com/adaptive-archery-equipment-tools-for-wheelchair-users/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ua",
+      "title": "Adaptive archery manual",
+      "by": "USA Archery",
+      "url": "https://www.usarchery.org/resources/adaptive-archery-manual-220319172814.pdf",
+      "read": "2026-12-23"
+    }
+  ]
+}

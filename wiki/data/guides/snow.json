@@ -1,0 +1,1075 @@
+{
+  "id": "snow",
+  "name": "Skiing and snowboarding",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Almost anyone can ski, sitting or standing, even with no arm movement. Adaptive programs lend the equipment and teach you.",
+    "typesHeading": "Different types of sit-skis and snow equipment",
+    "typesIntro": "Two questions decide it: can you stand, and how well can you balance your upper body?",
+    "start": [
+      "Book a lesson with an adaptive program. Lessons usually come with the equipment.",
+      "Tell them your injury level, weight and height, and how you transfer.",
+      "Start on a bi-ski or a low mono-ski, and try several.",
+      "Buy only once you know what fits. Grants can help."
+    ],
+    "safety": [
+      "Check your feet and hands often. You may not feel frostbite.",
+      "Wear a helmet, and ski with a partner."
+    ]
+  },
+  "groups": [
+    {
+      "id": "sit",
+      "name": "Sitting down",
+      "about": "You sit in a bucket seat over one or two skis or a board."
+    },
+    {
+      "id": "stand",
+      "name": "Standing up",
+      "about": "You ski on your feet, or half sitting, with something to steady you."
+    },
+    {
+      "id": "nordic",
+      "name": "Cross-country",
+      "about": "You push yourself along groomed trails with poles."
+    },
+    {
+      "id": "other",
+      "name": "Other ways to be on snow",
+      "about": "No slope needed."
+    }
+  ],
+  "types": [
+    {
+      "id": "bi-ski",
+      "group": "sit",
+      "name": "Bi-ski",
+      "about": "A bucket seat on two short, wide skis that tip onto their edges together.",
+      "good": "A first time on snow, less balance or arm strength",
+      "mind": "Most need a helper on the hill and at the lift",
+      "pros": [
+        "Much steadier than a mono-ski",
+        "Can be skied alone, with fixed outriggers, or with an instructor holding tethers",
+        "Some people can turn it by moving their head and shoulders"
+      ],
+      "cons": [
+        "Many models need helpers to load the chairlift",
+        "Simple models have no suspension",
+        "Usually skied with a trained partner"
+      ],
+      "suits": "Quadriplegics, higher paraplegics, and anyone trying sit-skiing for the first time.",
+      "quad": {
+        "ok": "with help",
+        "how": "An instructor skis behind with tethers. Fixed outriggers on the frame do away with holding anything."
+      },
+      "price": {
+        "from": 2950,
+        "to": 6850,
+        "currency": "USD",
+        "note": "new, before options.",
+        "sources": ["et3", "et4"]
+      },
+      "examples": [
+        {
+          "name": "Bi-Unique",
+          "maker": "Enabling Technologies",
+          "url": "https://enablingtech.com/collections/bi-unique-bi-ski",
+          "price": 2950
+        },
+        {
+          "name": "Dynamique",
+          "maker": "Enabling Technologies",
+          "url": "https://enablingtech.com/collections/dynamique-bi-ski",
+          "price": 6850
+        }
+      ],
+      "detail": "The bi-ski is where most people start. The skis sit under a linkage that tips both onto their edges when you lean, so it stays up far more easily than a single ski.\n\nThere are three ways to ski it. An instructor can steer it from behind while you look and lean into the turns. Fixed outriggers, small skis on arms bolted to the frame, catch you if you tip. With hand-held outriggers and enough arm strength you can ski it alone. The maker of the Bi-Unique says most paraplegics and some people with low-level quadriplegia can do that.\n\nBasic models are light and simple. Newer ones like the Dynamique add suspension and help with getting onto the chairlift.",
+      "sources": ["nm", "su", "nmob", "et3", "et4", "et7"],
+      "picture": {
+        "src": "/guide/54323792a2ac3564.webp",
+        "from": "Enabling Technologies",
+        "page": "https://enablingtech.com/collections/dynamique-bi-ski",
+        "alt": "Dynamique bi-ski, with a bucket seat over two short skis"
+      },
+      "photos": [
+        {
+          "src": "/guide/5808a7499969c016.webp",
+          "from": "Greg Hamilton on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/gihamilton/9203355425/",
+          "alt": "A sit-skier with an instructor holding tethers behind.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "dual-ski",
+      "group": "sit",
+      "name": "Dual ski",
+      "about": "A sit-ski with suspension, like a mono-ski, but on two skis.",
+      "good": "Skiing alone with less trunk balance",
+      "mind": "Fewer models, and you still hold outriggers",
+      "pros": [
+        "Easier to balance than a mono-ski",
+        "Has suspension and loads the lift like a mono-ski",
+        "Some can be changed to a mono-ski later"
+      ],
+      "cons": [
+        "Less common in program fleets",
+        "You still need to hold outriggers to ski it alone"
+      ],
+      "suits": "Low-level quadriplegics, high-level paraplegics, and people between a bi-ski and a mono-ski.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "An instructor who teaches it names low quadriplegics as a good match. Outriggers can be strapped to the hands."
+      },
+      "price": {
+        "from": 5970,
+        "to": 5970,
+        "currency": "EUR",
+        "note": "new, before tax, with seat and footrest, without skis.",
+        "sources": ["ts"]
+      },
+      "examples": [
+        {
+          "name": "Scarver Dualski",
+          "maker": "Tessier",
+          "url": "https://www.tessier.sport/neige/scarver/",
+          "price": null
+        }
+      ],
+      "detail": "A dual ski sits between the bi-ski and the mono-ski. Two skis make it easier to balance, and the frame has the shock absorber and lift loading of a mono-ski. Some convert to one ski when you are ready.\n\nTessier’s Scarver switches between one ski and two in about two minutes. The HOC2 Glide was an early one in the US. Ask a program what it has, since some call any two-ski sit-ski a bi-ski.",
+      "sources": ["nmob", "ts"],
+      "picture": {
+        "src": "/guide/c4737f1a07e7123a.webp",
+        "from": "Tessier",
+        "page": "https://www.tessier.sport/neige/scarver/",
+        "alt": "Scarver sit-ski on two skis"
+      },
+      "photos": [
+        {
+          "src": "/guide/d4fceacf9bbc4236.webp",
+          "from": "Tessier",
+          "page": "https://www.tessier.sport/neige/tempo-dualski/",
+          "alt": "A skier carves on a dual ski.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "mono-ski",
+      "group": "sit",
+      "name": "Mono-ski",
+      "about": "A snug bucket seat on a shock absorber over one regular ski, with an outrigger in each hand.",
+      "good": "Skiing the whole mountain on your own",
+      "mind": "Takes balance, strong arms and many falls to learn",
+      "pros": [
+        "Turns and carves like a normal ski",
+        "Most let you load the chairlift yourself",
+        "Suspension for bumps and speed"
+      ],
+      "cons": [
+        "Does not stay up by itself",
+        "Costly, and the seat must fit like a ski boot",
+        "Slow to learn"
+      ],
+      "suits": "Paraplegics and amputees with good sitting balance and strong arms.",
+      "quad": {
+        "ok": "with help",
+        "how": "Without grip and triceps you can not hold outriggers. One skier with a C5 to C6 injury rides a custom one with a partner holding handlebars behind."
+      },
+      "price": {
+        "from": 5350,
+        "to": 7700,
+        "currency": "USD",
+        "note": "new, frame only, the seat is about $900 more.",
+        "sources": ["et1", "et2", "et9"]
+      },
+      "examples": [
+        {
+          "name": "Monique",
+          "maker": "Enabling Technologies",
+          "url": "https://enablingtech.com/collections/monique-mono-ski",
+          "price": 5350
+        },
+        {
+          "name": "Pique-R",
+          "maker": "Enabling Technologies",
+          "url": "https://enablingtech.com/collections/pique-mono-ski",
+          "price": 6950
+        },
+        {
+          "name": "Pique-C",
+          "maker": "Enabling Technologies",
+          "url": "https://enablingtech.com/collections/pique-mono-ski",
+          "price": 7700
+        },
+        {
+          "name": "Monoski",
+          "maker": "Praschberger",
+          "url": "https://praschberger.com/en/monoski/",
+          "price": null
+        },
+        {
+          "name": "Hydra",
+          "maker": "DynAccess",
+          "url": "https://dynaccessltd.com/products/monoski/",
+          "price": null
+        },
+        {
+          "name": "Scarver Uniski",
+          "maker": "Tessier",
+          "url": "https://www.tessier.sport/neige/scarver/",
+          "price": null
+        }
+      ],
+      "detail": "You sit in a molded seat above a single alpine ski. You turn by leaning and by using two outriggers, short poles with small skis on the ends. A lift arm raises the seat so you can slide onto a chairlift.\n\nFit matters most. The Kelly Brush Foundation compares the bucket to a ski boot: it should hold you with no play. The more trunk control you have, the lower the back can be. Straps over the chest, hips and legs make up for what is missing.\n\nSome mono-skis, like the Monique, sit low and are made for learning. Others are made for racing or steep, bumpy runs. Outside magazine put the range at about $3,000 to $12,000 with custom work in 2018.",
+      "sources": ["nm", "su", "kbf", "et1", "et2", "et9", "out", "dy", "ts"],
+      "picture": {
+        "src": "/guide/7abccbf714980ba3.webp",
+        "from": "Enabling Technologies",
+        "page": "https://enablingtech.com/products/new-mono-ski",
+        "alt": "Monique mono-ski, a bucket seat on a red frame over one ski"
+      },
+      "photos": [
+        {
+          "src": "/guide/f88675fed0a783ed.webp",
+          "from": "Tessier",
+          "page": "https://www.tessier.sport/neige/tempo-access/",
+          "alt": "A mono-skier faces the camera, an outrigger in each hand.",
+          "fills": true
+        },
+        {
+          "src": "/guide/f4a684fa4dfd9594.webp",
+          "from": "Greg Hamilton on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/gihamilton/9203079405/",
+          "alt": "A mono-skier on a wide slope.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "kart-ski",
+      "group": "sit",
+      "name": "Kart ski",
+      "about": "A low, wide seat between two skis, steered with one or two hand levers.",
+      "good": "Steering yourself without outriggers",
+      "mind": "Easy and medium runs only, with a partner along",
+      "pros": [
+        "Low and wide, so it is very stable",
+        "You steer and brake yourself",
+        "Can be set up for one hand or a weak grip"
+      ],
+      "cons": ["Meant to be used with a partner", "Few programs have one"],
+      "suits": "People with weak hands or triceps, or poor balance, who still have some arm strength.",
+      "quad": {
+        "ok": "yes",
+        "how": "Made for people with some arm movement but weak triceps. You push levers, and a kit lets you drive with one hand or two weak ones."
+      },
+      "price": {
+        "from": 5697,
+        "to": 5697,
+        "currency": "EUR",
+        "note": "new, before tax, with seat, without skis.",
+        "sources": ["tk"]
+      },
+      "examples": [
+        {
+          "name": "Snow’Kart",
+          "maker": "Tessier",
+          "url": "https://www.tessier.sport/neige/snowkart/",
+          "price": null
+        }
+      ],
+      "detail": "Moving the two levers sideways turns the skis or spreads them into a wedge. Pushing and pulling works the brakes. The base is wide and low, so it needs less balance than a bi-ski. Tessier, which makes the Snow’Kart, says it is for green and blue runs with someone along to help at the lift. The TetraSki is built on it.",
+      "sources": ["su", "pm", "st", "tk"],
+      "picture": {
+        "src": "/guide/caa1b172e554dd0e.webp",
+        "from": "Tessier",
+        "page": "https://www.tessier.sport/neige/snowkart/",
+        "alt": "Snow’Kart, a low seat between two skis with levers"
+      }
+    },
+    {
+      "id": "tetraski",
+      "group": "sit",
+      "name": "TetraSki",
+      "about": "A sit-ski whose two skis are moved by electric motors, with a joystick or by breath.",
+      "good": "Skiing your own turns with no arm movement",
+      "mind": "Only at partner programs, with a tethered instructor",
+      "pros": [
+        "Joystick, or sip-and-puff through a tube",
+        "You choose the turns and the speed",
+        "Full head and body support"
+      ],
+      "cons": [
+        "Only through programs that have one",
+        "An instructor stays behind with a tether and a remote"
+      ],
+      "suits": "High-level quadriplegics and people with ALS, muscular dystrophy or other severe weakness.",
+      "quad": {
+        "ok": "yes",
+        "how": "Made for it. Works with a chin or hand joystick, or by breathing in and out of a tube."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "TetraSki",
+          "maker": "Tetradapt",
+          "url": "https://www.tessier.sport/tetraski-le-ski-assis-pilote-par-joystick-ou-par-respiration/",
+          "price": null
+        }
+      ],
+      "detail": "The University of Utah developed the TetraSki for people who can not move their arms. Motors do not push it down the hill. They tip the skis and open or close the wedge, so your own turns set the speed as in any other skiing.\n\nThe joystick feels like the one on a power wheelchair. With sip-and-puff you breathe in to go one way and out to go the other. The instructor skis behind with a loose tether and a remote that can take over.\n\nIt is shared with adaptive programs and not sold to people for home use as far as we could find. There is even a yearly race at Powder Mountain, Utah.",
+      "sources": ["va", "vu", "fl", "nm", "pm", "tt"],
+      "picture": {
+        "src": "/guide/3d3de7a766916163.webp",
+        "from": "Austen Diamond, Visit Utah",
+        "page": "https://www.visitutah.com/articles/tetraski-offers-freedom-and-independence",
+        "alt": "A skier in a TetraSki in falling snow at Alta, Utah",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/3d3de7a766916163.webp",
+          "from": "Visit Utah",
+          "page": "https://www.visitutah.com/articles/tetraski-offers-freedom-and-independence",
+          "alt": "A skier in a TetraSki in falling snow.",
+          "fills": true
+        },
+        {
+          "src": "/guide/4c02b2f81bce7dac.webp",
+          "from": "Powder Mountain",
+          "page": "https://powdermountain.com/events/tetraski-express-international-championship",
+          "alt": "A TetraSki on a race course, with an instructor behind.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "sit-snowboard",
+      "group": "sit",
+      "name": "Sit-snowboard",
+      "about": "A seat frame on a normal snowboard, steered by leaning and with two handlebars.",
+      "good": "The feel of riding a board, sitting down",
+      "mind": "New and rare, ask a program first",
+      "pros": [
+        "Goes on a standard snowboard",
+        "No outriggers to hold",
+        "Works for left and right foot forward"
+      ],
+      "cons": ["Few programs have one", "Takes upper body strength to tip onto the edges"],
+      "suits": "Wheelchair users with good arms who want to snowboard and not ski.",
+      "quad": {
+        "ok": "unclear",
+        "how": "We found nothing on riding it with limited hand function."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Twinrider",
+          "maker": "Prodaptive",
+          "url": "https://prodaptive.nl/about-the-twinrider/",
+          "price": null
+        }
+      ],
+      "detail": "The Twinrider from Prodaptive in the Netherlands bolts to the binding holes of a regular snowboard. You sit sideways to the hill, hold a handlebar on each side, and tip the board onto its toe or heel edge with your upper body.",
+      "sources": ["tw", "nm", "pt"],
+      "picture": {
+        "src": "/guide/9f25dff495b998da.webp",
+        "from": "Prodaptive, on Unofficial Networks",
+        "page": "https://unofficialnetworks.com/2025/02/03/this-adaptive-snowboard-rig-is-brilliant",
+        "alt": "Twinrider seat frame with two handlebars on a snowboard"
+      }
+    },
+    {
+      "id": "outriggers",
+      "group": "stand",
+      "name": "Outriggers",
+      "about": "Forearm crutches with a small ski on each end. You ski standing, on one or two skis.",
+      "good": "People who can stand but need help balancing",
+      "mind": "Hard on the arms, and falls are part of it",
+      "pros": [
+        "Works with normal skis and boots",
+        "Many flip up to use as crutches at the lodge",
+        "Far cheaper than a sit-ski"
+      ],
+      "cons": ["Needs standing strength for a whole run", "Needs a working grip or straps"],
+      "suits": "Incomplete paraplegics, amputees, and people with MS, polio or cerebral palsy.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "For quadriplegics who walk. The cuff takes some load, and a strap or glove can hold the hand."
+      },
+      "price": {
+        "from": 339,
+        "to": 598,
+        "currency": "USD",
+        "note": "a pair, new, skis not included.",
+        "sources": ["et5"]
+      },
+      "examples": [
+        {
+          "name": "Stand Up Outriggers",
+          "maker": "Enabling Technologies",
+          "url": "https://enablingtech.com/collections/superlite-outriggers",
+          "price": 479
+        }
+      ],
+      "detail": "Skiing on two skis with two outriggers is called four-tracking. On one ski it is three-tracking, common after an above-knee amputation. The outriggers add balance and help start turns and slow down.\n\nA clamp or cord that joins the ski tips keeps them from crossing when one leg is weaker.",
+      "sources": ["nm", "su", "et5", "mgb", "kbf"],
+      "picture": {
+        "src": "/guide/fd96e17a83c27f22.webp",
+        "from": "Enabling Technologies",
+        "page": "https://enablingtech.com/collections/superlite-outriggers",
+        "alt": "A pair of outriggers with short skis on the ends"
+      },
+      "photos": [
+        {
+          "src": "/guide/e46300831002d96a.webp",
+          "from": "U.S. Forest Service- Pacific Northwest Region on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/forestservicenw/26366404831/",
+          "alt": "A skier with outriggers turns on one leg.",
+          "fills": true
+        },
+        {
+          "src": "/guide/2e686064216394e1.webp",
+          "from": "Adaptive Sports Foundation",
+          "page": "https://www.adaptivesportsfoundation.org/what-lesson-is-best-for-me/",
+          "alt": "A skier with one leg uses outriggers on flat snow.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "snow-slider",
+      "group": "stand",
+      "name": "Snow slider",
+      "about": "A walker-like frame on its own small skis that you stand inside.",
+      "good": "Learning to ski standing with poor balance",
+      "mind": "You need an instructor holding a tether",
+      "pros": ["Wide and steady", "Adjusts to your height", "A step toward outriggers"],
+      "cons": ["Hard to stop on your own", "Needs one or two helpers"],
+      "suits": "People who can stand but tire or lose balance, such as after a stroke or with an incomplete injury.",
+      "quad": {
+        "ok": "with help",
+        "how": "For quadriplegics who can stand. Your forearms rest on supports."
+      },
+      "price": {
+        "from": 3250,
+        "to": 3250,
+        "currency": "USD",
+        "note": "new, without skis and boots.",
+        "sources": ["et6"]
+      },
+      "examples": [
+        {
+          "name": "Slide Unique II",
+          "maker": "Enabling Technologies",
+          "url": "https://enablingtech.com/collections/snow-sliders",
+          "price": 3250
+        }
+      ],
+      "detail": "You wear normal skis and boots and stand inside the frame, which carries part of your weight. Programs use it for people who will later ski with outriggers, and for some it is the long-term answer. A version for cross-country trails costs the same.",
+      "sources": ["nm", "su", "et6"],
+      "picture": {
+        "src": "/guide/8355c95a993b3f5a.webp",
+        "from": "Enabling Technologies",
+        "page": "https://enablingtech.com/collections/snow-sliders",
+        "alt": "A snow slider frame with forearm supports on small skis"
+      },
+      "photos": [
+        {
+          "src": "/guide/d6820be0587416d1.webp",
+          "from": "Enabling Technologies",
+          "page": "https://enablingtech.com/products/alpine-slide-unique-ii-snow-slider",
+          "alt": "A skier stands inside a snow slider and holds its handles."
+        }
+      ]
+    },
+    {
+      "id": "ski-bike",
+      "group": "stand",
+      "name": "Ski bike",
+      "about": "A bike frame with skis for wheels. You sit, with a short ski on each foot.",
+      "good": "Weak or tired legs, partial paralysis",
+      "mind": "Not every resort allows it, so call first",
+      "pros": [
+        "Quick to learn",
+        "Your legs steer but do not carry you",
+        "Some have a seat that folds for the lift"
+      ],
+      "cons": ["Needs some leg and arm control", "Some resorts only allow it for adaptive use"],
+      "suits": "Incomplete injuries, MS, stroke, and people who can not stand for a whole run.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "You hold handlebars, so some grip or a grip aid is needed."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "It fills the gap between standing and sit-skiing. You turn by shifting your hips and slow down by turning across the hill. It has no brakes, so knowing how to turn on skis or a board helps.",
+      "sources": ["bk", "ib", "nm", "su"],
+      "picture": {
+        "src": "/guide/62e719e14e99cf82.webp",
+        "from": "Michigan DNR, Porcupine Mountains",
+        "page": "https://michigan.gov/skitheporkies/activities/sno-go",
+        "alt": "Two people riding ski bikes down a slope",
+        "fills": true
+      }
+    },
+    {
+      "id": "cross-country-sit-ski",
+      "group": "nordic",
+      "name": "Cross-country sit-ski",
+      "about": "A light seat on a narrow frame, clipped to two cross-country skis. You push with poles.",
+      "good": "Exercise and quiet trails under your own power",
+      "mind": "Hills are hard work, needs groomed trails",
+      "pros": [
+        "No lift or lift ticket",
+        "Glides more easily than a wheelchair rolls",
+        "Light, and fits a normal groomed track"
+      ],
+      "cons": ["Wears you out on climbs", "Hard to stop on steep, icy downhills"],
+      "suits": "Paraplegics, amputees and lower-level quadriplegics with arm strength.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "A person with a C7 injury in our source skis often. Poles strap to the hands. Sit low and add a chest strap."
+      },
+      "price": {
+        "from": 2999,
+        "to": 2999,
+        "currency": "GBP",
+        "note": "new, one model, price at a UK seller.",
+        "sources": ["dsuk"]
+      },
+      "examples": [
+        {
+          "name": "Spike Snow",
+          "maker": "Exero",
+          "url": "https://www.disabilitysnowsport.org.uk/product/spike-snow",
+          "price": null
+        },
+        {
+          "name": "Kiwi",
+          "maker": "Enabling Technologies",
+          "url": "https://enablingtech.com/collections/cross-country-sit-ski",
+          "price": null
+        }
+      ],
+      "detail": "You move by planting both poles and pulling past them. On a groomed track it takes less force than wheeling. It works the back of the shoulders, which wheeling leaves out.\n\nFrames differ in how you sit. A lower seat is steadier and easier to right after a fall, and is better with a higher injury. A higher seat gives more power but needs trunk control. Kneeling frames suit people with hip and trunk muscles, such as amputees.\n\nThe instructor manual suggests aluminum poles of about 105 to 125 cm, with the shorter ones for learning and hills, and waxable skis, not the kind with fish scales.",
+      "sources": ["nmob", "man", "lq", "dsuk", "et8"],
+      "picture": {
+        "src": "/guide/2da2b3d5d6e94a6a.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/wintertime-fun-sport-options/",
+        "alt": "A woman in red double poling in a cross-country sit-ski",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/37e785fbdb82cdbe.webp",
+          "from": "Tessier",
+          "page": "https://www.tessier.sport/neige/eskaip/",
+          "alt": "A cross-country sit-skier on a trail through the trees.",
+          "fills": true
+        },
+        {
+          "src": "/guide/7d26ec218b3bbdea.webp",
+          "from": "Spokes 'n Motion",
+          "page": "https://spokesnmotion.com/product/sprint-xc/",
+          "alt": "Three cross-country sit-skiers talk before a race.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "snowmobile",
+      "group": "other",
+      "name": "Snowmobile",
+      "about": "A normal snowmobile. Throttle, brake and steering are all on the handlebar.",
+      "good": "Going far into the snow with little effort",
+      "mind": "Never go alone, and strap your feet in",
+      "pros": [
+        "Works with hand controls as it is",
+        "Easy to rent, many guides take wheelchair users",
+        "A guide can ride behind you"
+      ],
+      "cons": [
+        "Little to hold your trunk on a stock seat",
+        "Getting stuck far from help is a real danger"
+      ],
+      "suits": "Paraplegics with fair balance. Others can ride with a guide.",
+      "quad": {
+        "ok": "with help",
+        "how": "Many can press the thumb throttle. A guide can sit behind for balance or drive."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Straps keep your feet on the footrests. Guides quoted by New Mobility have a second person ride behind anyone with a higher injury.",
+      "sources": ["nmob"],
+      "picture": {
+        "src": "/guide/21233c4a00a3ce15.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/wintertime-fun-sport-options/",
+        "alt": "A line of snowmobiles in a snowy valley near Aspen",
+        "fills": true
+      }
+    }
+  ],
+  "accessories": [
+    {
+      "id": "fixed-outriggers",
+      "name": "Fixed outriggers",
+      "about": "Small skis on arms bolted to a bi-ski, so you hold nothing.",
+      "quad": true,
+      "url": "https://enablingtech.com/collections/dynamique-bi-ski",
+      "price": null,
+      "sources": ["nm", "et3"]
+    },
+    {
+      "id": "tip-connector",
+      "name": "Tip connector",
+      "about": "A clamp or cord that keeps two ski tips from crossing.",
+      "quad": false,
+      "url": "https://www.massgeneralbrigham.org/en/health-wellness/adaptive-skiing",
+      "price": null,
+      "sources": ["nm", "mgb"]
+    },
+    {
+      "id": "rider-bar",
+      "name": "Rider bar",
+      "about": "A bar on a snowboard to hold on to while you learn standing.",
+      "quad": false,
+      "url": "https://www.nordicmountain.com/node/326",
+      "price": null,
+      "sources": ["nm"]
+    },
+    {
+      "id": "snow-prosthetics",
+      "name": "Snow prosthetics",
+      "about": "Knees and feet with springs, made for skiing and riding.",
+      "quad": false,
+      "url": "https://www.burton.com/blogs/the-burton-blog/adaptive-snowboarding",
+      "price": null,
+      "sources": ["nm", "bur"]
+    },
+    {
+      "id": "wheelblades",
+      "name": "Wheelblades",
+      "about": "Small skis that click under your wheelchair’s front wheels, for getting through snow.",
+      "quad": false,
+      "url": "https://sci-bc.ca/resource/wheelblades/",
+      "price": null,
+      "sources": ["wb"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics with trunk control",
+      "text": "Often start on a mono-ski, or move to one soon.",
+      "sources": ["nm", "reeve"]
+    },
+    {
+      "who": "Paraplegics without much trunk control",
+      "text": "Start on a bi-ski or dual ski. A higher seat back and chest strap help on a mono-ski.",
+      "sources": ["nm", "kbf"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "Ski a bi-ski with an instructor on tethers, a kart ski with levers and a partner, or a TetraSki with a joystick or by breath.",
+      "sources": ["nm", "su", "va"]
+    },
+    {
+      "who": "People who can stand",
+      "text": "Use outriggers, a snow slider or a ski bike.",
+      "sources": ["nm", "bk"]
+    },
+    {
+      "who": "Amputees",
+      "text": "Ski on one ski with outriggers, on a prosthesis made for snow, or on a mono-ski.",
+      "sources": ["nm", "bur"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Dressing for it",
+      "text": "You move less than a standing skier, so wear more layers on your legs and feet. One instructor in our source does not take people out below 10°F because of frostbite. For cross-country, dress lighter, as for a cold run, because you will sweat.",
+      "sources": ["reeve", "tr", "lq"]
+    },
+    {
+      "heading": "What it costs",
+      "text": "New sit-skis run from about $3,000 to $7,700 before the seat, skis and options, and more with custom work. Lesson prices differ a lot. Many programs have scholarships and include the lift ticket and the equipment, so ask.",
+      "sources": ["et1", "et2", "et4", "out", "nmob"]
+    },
+    {
+      "heading": "Your rights at the resort",
+      "text": "An instructor quoted by New Mobility says ski areas with a ski school must also offer adaptive lessons, their own or through a partner. Areas on Forest Service land fall under Section 504, and private ones under the ADA. Call well ahead, since adaptive lessons fill up.",
+      "sources": ["nmob"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Skiing - Naomi (T7)",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/331236546",
+      "about": "A paraplegic mono-skier, 2 minutes",
+      "checked": true,
+      "poster": "/guide/59def08f307d877b.webp"
+    },
+    {
+      "title": "Skiing - Jordan (T4)",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/331237146",
+      "about": "Skiing with a higher injury, 1.5 minutes",
+      "checked": true,
+      "poster": "/guide/83ddcb8af4c61917.webp"
+    },
+    {
+      "title": "Skiing - Greg + Emily",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/353392054",
+      "about": "Sit-skiing in under a minute",
+      "checked": true,
+      "poster": "/guide/65b966cfe72a83aa.webp"
+    },
+    {
+      "title": "Best Skiers on the Mountain: SitBird Ride Along with Wasatch Adaptive Sports!",
+      "by": "Wasatch Adaptive Sports",
+      "url": "https://www.youtube.com/watch?v=W_WYTcUle0E",
+      "about": "A ride along with sit-skiers at Snowbird",
+      "checked": true,
+      "poster": "/guide/19aaa2b45bc9457c.webp"
+    },
+    {
+      "title": "Brian McKenna TetraSki Express 2022",
+      "by": "Tetradapt",
+      "url": "https://www.youtube.com/watch?v=21r9uEwx9nE",
+      "about": "TetraSki racing",
+      "checked": true,
+      "poster": "/guide/f279abf9f2184ed4.webp"
+    },
+    {
+      "title": "SNOW'KART by TESSIER - Sitski - Adaptive skiing - Handisport",
+      "by": "TESSIER SPORT",
+      "url": "https://www.youtube.com/watch?v=fw5bnR9AFRU",
+      "about": "The kart ski with hand levers",
+      "checked": true,
+      "poster": "/guide/a7afef3aba4749af.webp"
+    },
+    {
+      "title": "Cross Country Sit Skiing Equipment with Candace Cable",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.youtube.com/watch?v=GnllHn5wGK0",
+      "about": "The parts of a cross-country sit-ski",
+      "checked": true,
+      "poster": "/guide/7fc4767946afb183.webp"
+    },
+    {
+      "title": "Cross Country Sit Skiing (Snow) with Candace Cable",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.youtube.com/watch?v=cub4-HuwXI8",
+      "about": "On the snow",
+      "checked": true,
+      "poster": "/guide/b117698e8a16f798.webp"
+    },
+    {
+      "title": "Cross Country Sit Skiing Clothing with Candace Cable",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.youtube.com/watch?v=72S5ytweODM",
+      "about": "What to wear",
+      "checked": true,
+      "poster": "/guide/62d855a9c6dcfc6a.webp"
+    },
+    {
+      "title": "Adaptive snowboarding",
+      "by": "Adaptive snowboarding Twinrider",
+      "url": "https://www.youtube.com/watch?v=-VakG1S0G4o",
+      "about": "The Twinrider sit-snowboard in use",
+      "checked": true,
+      "poster": "/guide/d2204df846ddc3fb.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Monoskiing",
+      "by": "Kelly Brush Foundation",
+      "url": "https://kbf.org/activeproject/skiing/",
+      "about": "Short guide with videos on transfers and technique"
+    },
+    {
+      "title": "Adaptive snowsports guide",
+      "by": "Nordic Mountain",
+      "url": "https://www.nordicmountain.com/node/326",
+      "about": "Equipment and teaching aids by disability"
+    },
+    {
+      "title": "A Guide to Adaptive Skiing, Ski Biking, Snowboarding",
+      "by": "Ski Utah",
+      "url": "https://www.skiutah.com/blog/authors/don/skiingadaptations",
+      "about": "Every type of equipment explained"
+    },
+    {
+      "title": "Sit Ski Instructor Manual",
+      "by": "Nordic sit-ski instructors",
+      "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt8cfef5b6c57fb40b/654a901c67092b040a94ef03/88182_Sit_Ski_Instructor_Manual2_FINAL-ua_(2).pdf",
+      "about": "Detailed manual on fitting and teaching cross-country sit-skiing"
+    },
+    {
+      "title": "Wintertime Fun Sport Options",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/wintertime-fun-sport-options/",
+      "about": "Skiers with paralysis on downhill, cross-country and snowmobiling"
+    },
+    {
+      "title": "What Lesson Is Best for Me?",
+      "by": "Adaptive Sports Foundation",
+      "url": "https://www.adaptivesportsfoundation.org/what-lesson-is-best-for-me/",
+      "about": "Helps you choose a first lesson"
+    }
+  ],
+  "sources": [
+    {
+      "id": "nm",
+      "title": "Adaptive snowsports: teaching aids, equipment and conditions",
+      "by": "Nordic Mountain",
+      "url": "https://www.nordicmountain.com/node/326",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "su",
+      "title": "A Guide to Adaptive Skiing, Ski Biking, Snowboarding and Everything In Between",
+      "by": "Ski Utah",
+      "url": "https://www.skiutah.com/blog/authors/don/skiingadaptations",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "kbf",
+      "title": "Monoskiing",
+      "by": "Kelly Brush Foundation, Active Project",
+      "url": "https://kbf.org/activeproject/skiing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nmob",
+      "title": "Wintertime Fun Sport Options",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/wintertime-fun-sport-options/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "reeve",
+      "title": "Winter Sports",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.christopherreeve.org/todays-care/living-with-paralysis/health/staying-active/winter-sports-for-people-with-paralysis/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "et1",
+      "title": "Monique Mono Ski",
+      "by": "Enabling Technologies",
+      "url": "https://enablingtech.com/collections/monique-mono-ski",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "et2",
+      "title": "Pique Mono Ski",
+      "by": "Enabling Technologies",
+      "url": "https://enablingtech.com/collections/pique-mono-ski",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "et3",
+      "title": "Dynamique Bi Ski",
+      "by": "Enabling Technologies",
+      "url": "https://enablingtech.com/collections/dynamique-bi-ski",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "et4",
+      "title": "Bi-Unique Bi Ski",
+      "by": "Enabling Technologies",
+      "url": "https://enablingtech.com/collections/bi-unique-bi-ski",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "et5",
+      "title": "Superlite Outriggers",
+      "by": "Enabling Technologies",
+      "url": "https://enablingtech.com/collections/superlite-outriggers",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "et6",
+      "title": "Snow Sliders",
+      "by": "Enabling Technologies",
+      "url": "https://enablingtech.com/collections/snow-sliders",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "et7",
+      "title": "Bi-Ski Manual",
+      "by": "Enabling Technologies",
+      "url": "https://cdn.shopify.com/s/files/1/0248/6303/files/Bi-Ski_Manual.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "et8",
+      "title": "Cross Country Sit Ski",
+      "by": "Enabling Technologies",
+      "url": "https://enablingtech.com/collections/cross-country-sit-ski",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "et9",
+      "title": "Monique Mono Ski, product page",
+      "by": "Enabling Technologies",
+      "url": "https://enablingtech.com/products/new-mono-ski",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "dsuk",
+      "title": "Spike Snow",
+      "by": "Disability Snowsport UK",
+      "url": "https://www.disabilitysnowsport.org.uk/product/spike-snow",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ts",
+      "title": "Scarver",
+      "by": "Tessier",
+      "url": "https://www.tessier.sport/neige/scarver/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tk",
+      "title": "Snow’Kart",
+      "by": "Tessier",
+      "url": "https://www.tessier.sport/neige/snowkart/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tt",
+      "title": "TetraSki: sit-skiing with a joystick or by breath",
+      "by": "Tessier",
+      "url": "https://www.tessier.sport/tetraski-le-ski-assis-pilote-par-joystick-ou-par-respiration/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pt",
+      "title": "About the Twinrider",
+      "by": "Prodaptive",
+      "url": "https://prodaptive.nl/about-the-twinrider/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "dy",
+      "title": "Monoski",
+      "by": "DynAccess",
+      "url": "https://dynaccessltd.com/products/monoski/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "man",
+      "title": "Sit Ski Instructor Manual (Nordic)",
+      "by": "Nordic sit-ski instructors, hosted by contentstack.io",
+      "url": "https://assets.contentstack.io/v3/assets/blteb7d012fc7ebef7f/blt8cfef5b6c57fb40b/654a901c67092b040a94ef03/88182_Sit_Ski_Instructor_Manual2_FINAL-ua_(2).pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "lq",
+      "title": "Adaptive Cross-Country Skiing",
+      "by": "Live Quickie, Sunrise Medical",
+      "url": "https://www.sunrisemedical.com/livequickie/blog/february-2017/adaptive-cross-country-skiing",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "va",
+      "title": "New device allows quadriplegic Veterans to ski and sail",
+      "by": "VA News",
+      "url": "https://news.va.gov/59975/new-device-allows-quadriplegic-veterans-ski-sail/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "vu",
+      "title": "TetraSki Offers Freedom and Independence",
+      "by": "Visit Utah",
+      "url": "https://www.visitutah.com/articles/tetraski-offers-freedom-and-independence",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "fl",
+      "title": "Skiing Freely",
+      "by": "Flagship Publishing",
+      "url": "https://www.flagshippublishing.com/blog/post/tetraski-adaptive-skiing-trails-alta-university-of-utah",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pm",
+      "title": "TetraSki Express International Championship",
+      "by": "Powder Mountain",
+      "url": "https://powdermountain.com/events/tetraski-express-international-championship",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "st",
+      "title": "Stowe TetraSki and Snow’Kart",
+      "by": "Kelly Brush Foundation, Active Project",
+      "url": "https://activeproject.kellybrushfoundation.org/events/stowe-tetraski-and-snowkart/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tr",
+      "title": "Alpine Skiing",
+      "by": "TRAILS, University of Utah",
+      "url": "https://trails-demo-site.squarespace.com/alpine-skiing",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tw",
+      "title": "This Adaptive Snowboard Rig Is Brilliant (Twinrider)",
+      "by": "Unofficial Networks",
+      "url": "https://unofficialnetworks.com/2025/02/03/this-adaptive-snowboard-rig-is-brilliant",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bk",
+      "title": "Adaptive Ski Bike Information Guide",
+      "by": "PSIA-AASI Rocky Mountain",
+      "url": "https://psia-rm.org/download/resources/adaptive-documents/adaptive_documents/Adaptive-Ski-Bike-Information-Guide-091424.docx.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ib",
+      "title": "A New Way to Slide Down the Mountain",
+      "by": "Utah Commission on Aging",
+      "url": "https://ucoa.utah.edu/blog/posts/2020/all/skibike.php",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "out",
+      "title": "Backcountry Adaptive Skiing Is Getting Better",
+      "by": "Outside",
+      "url": "https://www.outsideonline.com/outdoor-adventure/snow-sports/backcountry-adaptive-skiing-getting-better/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mgb",
+      "title": "Adaptive Skiing",
+      "by": "Mass General Brigham",
+      "url": "https://www.massgeneralbrigham.org/en/health-wellness/adaptive-skiing",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bur",
+      "title": "What is Adaptive Snowboarding?",
+      "by": "Burton",
+      "url": "https://www.burton.com/blogs/the-burton-blog/adaptive-snowboarding",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wb",
+      "title": "Wheelblades",
+      "by": "Spinal Cord Injury BC",
+      "url": "https://sci-bc.ca/resource/wheelblades/",
+      "read": "2026-12-23"
+    }
+  ]
+}

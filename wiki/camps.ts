@@ -1,0 +1,67 @@
+import list from '../jobs/event-ingest/camps.json';
+import type { FunderId } from './grants';
+import type { SportId } from './sports';
+
+export interface Camp {
+  /** Its page's name in the address. */
+  id: string;
+  name: string;
+  /** The organization that runs it, its id here where it has a page, and its page where it gives grants. */
+  host: string;
+  org?: string;
+  /** Who runs it with them. */
+  with?: string;
+  nameInClub?: string;
+  by?: FunderId;
+  where: string;
+  /** The resort, park or building. */
+  at?: string;
+  from: string;
+  to: string;
+  about: string;
+  /** Said on its card too, because it leaves people out. */
+  only?: string;
+  /** How to sign up, as far as the organizer says. */
+  apply: string;
+  /** `link` is where people sign up now, not only where to read about it. */
+  open?: boolean;
+  full?: boolean;
+  cost?: string;
+  help?: string;
+  who?: readonly string[];
+  plan?: readonly string[];
+  link: string;
+  /** Where to read about it, where `link` is only the form. */
+  page?: string;
+  /** For the club's calendar: the town with its state's two letters, and its time zone. */
+  place: string;
+  timezone: string;
+  /** Why the club's calendar leaves it out, where it does. */
+  notInClub?: string;
+  sports: readonly SportId[];
+}
+
+interface CampBefore {
+  name: string;
+  by?: FunderId;
+  where: string;
+  when: string;
+  link: string;
+  /** Not for cycling. */
+  other?: boolean;
+}
+
+/**
+ * Multi-day camps, from each organizer's own page, checked on CAMPS_CHECKED. The list is
+ * jobs/event-ingest/camps.json, which the club's calendar is filled from too.
+ */
+export const CAMPS_CHECKED = list.checked;
+export const CAMPS = list.camps as readonly Camp[];
+/** Held in 2026, with no 2027 dates on the organizer's page yet. */
+export const CAMPS_BEFORE: readonly CampBefore[] = list.before;
+
+/** Still to come, for one sport or for all, the soonest first. */
+export const campsFrom = (day: string, sport: SportId | null): Camp[] =>
+  CAMPS.filter(({ to, sports }) => to >= day && (!sport || sports.includes(sport)));
+
+export const campOf = (id: string): Camp | undefined => CAMPS.find((camp) => camp.id === id);

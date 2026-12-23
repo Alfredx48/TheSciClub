@@ -852,7 +852,8 @@
       "link": "https://kbf.org/camps/",
       "sports": ["snow", "cycling"],
       "place": "Bend, OR",
-      "timezone": "America/Los_Angeles"
+      "timezone": "America/Los_Angeles",
+      "org": "kelly-brush"
     },
     {
       "id": "camp-ascca-rookie-weekend",
@@ -1356,7 +1357,8 @@
       "link": "https://kbf.org/camps/",
       "sports": ["cycling"],
       "place": "East Burke, VT",
-      "timezone": "America/New_York"
+      "timezone": "America/New_York",
+      "org": "kelly-brush"
     },
     {
       "id": "possability-sci-retreat-indiana",

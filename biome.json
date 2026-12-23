@@ -6,12 +6,14 @@
     "useIgnoreFile": false
   },
   "files": {
+    "maxSize": 4194304,
     "ignoreUnknown": false,
     "includes": [
       "**",
       "!**/dist",
       "!**/dist-native",
       "!**/dist-admin",
+      "!**/dist-wiki",
       "!**/.wrangler",
       "!ios",
       "!android",

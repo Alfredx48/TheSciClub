@@ -1,0 +1,1101 @@
+{
+  "id": "court",
+  "name": "Team and court sports",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Basketball, tennis, rugby, boccia and more. Teams lend you a chair, so you can start with nothing.",
+    "typesHeading": "Different types of sport chairs and gear",
+    "typesIntro": "You don’t need any of these on your first day.",
+    "start": [
+      "Pick a sport by what your hands can do: rugby, quad tennis, power soccer and boccia are made for weak hands.",
+      "Visit a practice. Nearly every team takes beginners and lends chairs.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": [
+      "Strap in: waist, thighs and feet.",
+      "Tape or gloves protect fingers you can’t feel."
+    ]
+  },
+  "types": [
+    {
+      "id": "multi-sport",
+      "name": "Adjustable sport chair",
+      "about": "A rigid chair with angled wheels. Seat, back and footrest move to fit different people.",
+      "good": "A first chair, or one that a program shares",
+      "mind": "Heavier and less exact than a fitted chair",
+      "pros": [
+        "Fits many people and more than one sport",
+        "You can change the settings as you learn what you like",
+        "The kind of chair most programs lend"
+      ],
+      "cons": [
+        "More parts to loosen and check",
+        "Not every model is strong enough for contact sports"
+      ],
+      "suits": "Beginners, kids who are growing, and programs.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "Straps for the waist, chest and legs, a higher back, and rim covers for grip."
+      },
+      "price": {
+        "from": 4299,
+        "to": 4595,
+        "currency": "USD",
+        "note": "new, before options.",
+        "sources": ["p4", "te"]
+      },
+      "examples": [
+        {
+          "name": "Thunder Adjustable",
+          "maker": "PER4MAX",
+          "url": "https://per4max.com/products/thunder-adjustable",
+          "price": 4595
+        },
+        {
+          "name": "Top End Pro BB",
+          "maker": "Top End",
+          "url": "https://medmartonline.com/invacare-top-end-pro-bb",
+          "price": 4299
+        }
+      ],
+      "detail": "Try the chairs a team lends for a season before you order your own. You will know your seat height, how much back support you need and which sport you like best.\n\nAsk whether the chair is made for contact. Generic sport chairs are often built for tennis and may not last in basketball.",
+      "sources": ["p4", "te", "cb", "kb"],
+      "group": "chairs",
+      "picture": {
+        "src": "/guide/c49e94b448d74b67.webp",
+        "from": "PER4MAX",
+        "page": "https://per4max.com/products/thunder-adjustable",
+        "alt": "PER4MAX Thunder Adjustable sport wheelchair"
+      },
+      "photos": [
+        {
+          "src": "/guide/05c7a7a807206531.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/53025196399/",
+          "alt": "A woman in a sport wheelchair swings at a softball.",
+          "fills": true
+        },
+        {
+          "src": "/guide/bfae70e479f3a16c.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/53025196699/",
+          "alt": "A wheelchair softball player swings the bat.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "basketball",
+      "name": "Basketball chair",
+      "about": "Wheels angled about 15 to 20 degrees, a bumper in front and small wheels behind.",
+      "good": "Quick turns, contact, also softball, lacrosse",
+      "mind": "Wide, and made to your measurements",
+      "pros": [
+        "Hard to tip, thanks to the angled wheels and the rear casters",
+        "The bumper keeps chairs from locking together",
+        "Weighs around 20 lb"
+      ],
+      "cons": [
+        "A fitted chair can’t be changed much later",
+        "Too wide for many doors",
+        "Not for rugby: it isn’t built for those hits"
+      ],
+      "suits": "Players with leg impairments and good arms. The height and back depend on your balance.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "Players with less trunk control sit in a “bucket”, with knees higher than hips. Hands need to push, pass and shoot."
+      },
+      "price": {
+        "from": 3895,
+        "to": 7745,
+        "currency": "USD",
+        "note": "new. The high end is titanium.",
+        "sources": ["p4"]
+      },
+      "examples": [
+        {
+          "name": "Thunder Basketball",
+          "maker": "PER4MAX",
+          "url": "https://per4max.com/products/thunder-basketball",
+          "price": 3895
+        },
+        {
+          "name": "Titanium Thunder Basketball",
+          "maker": "PER4MAX",
+          "url": "https://per4max.com/collections/sport",
+          "price": 7745
+        }
+      ],
+      "detail": "Seat height is a trade: higher helps you shoot and rebound, lower is quicker and steadier. Straps over the thighs and around the waist make you one with the chair.\n\nLacrosse and softball players often use the same kind of chair.",
+      "sources": ["p4", "ip", "kb", "cb", "bk"],
+      "group": "chairs",
+      "picture": {
+        "src": "/guide/300fc74ef9344971.webp",
+        "from": "PER4MAX",
+        "page": "https://per4max.com/products/thunder-basketball",
+        "alt": "PER4MAX Thunder basketball wheelchair"
+      },
+      "photos": [
+        {
+          "src": "/guide/846e4cdd2c9bb353.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/52213142869/",
+          "alt": "Two basketball players in chairs with angled wheels.",
+          "fills": true
+        },
+        {
+          "src": "/guide/5e67be02069475be.webp",
+          "from": "Glasgow Rocks Wheelchair Basketball on Flickr, CC BY-SA 2.0",
+          "page": "https://www.flickr.com/photos/glasgowrockswheelchairbasketball/49539171056/",
+          "alt": "A player pushes a basketball chair across the court.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "tennis",
+      "name": "Tennis and pickleball chair",
+      "about": "Light, with angled wheels and small wheels stretched out front and back.",
+      "good": "Fast starts and turns, reaching for a ball",
+      "mind": "Not made for chairs hitting each other",
+      "pros": [
+        "Turns quicker than an everyday chair",
+        "Lighter: about 20 lb instead of 35",
+        "Straps let you lean out for a shot"
+      ],
+      "cons": ["Wide: some court gates are too narrow", "No bumper"],
+      "suits": "Tennis, pickleball and badminton players.",
+      "quad": {
+        "ok": "yes",
+        "how": "Quad tennis is a class of its own. You may tape the racket to your hand, and use a power wheelchair."
+      },
+      "price": {
+        "from": 3895,
+        "to": null,
+        "currency": "USD",
+        "note": "new. A USTA guide says $2,000 to $3,000, which looks old.",
+        "sources": ["p4"]
+      },
+      "examples": [
+        {
+          "name": "Thunder Tennis",
+          "maker": "PER4MAX",
+          "url": "https://per4max.com/products/thunder-tennis",
+          "price": 3895
+        },
+        {
+          "name": "Thunder Pickleball",
+          "maker": "PER4MAX",
+          "url": "https://per4max.com/products/thunder-pickleball",
+          "price": 3895
+        }
+      ],
+      "detail": "You learn to push with the racket in your hand, so keep the chair moving instead of stopping to wait for the ball.",
+      "sources": ["p4", "ug", "uf", "ip", "kt"],
+      "group": "chairs",
+      "picture": {
+        "src": "/guide/6b886ac3d99b8294.webp",
+        "from": "PER4MAX",
+        "page": "https://per4max.com/products/thunder-tennis",
+        "alt": "PER4MAX Thunder tennis wheelchair"
+      },
+      "photos": [
+        {
+          "src": "/guide/0bd19b3f837f02a2.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/53058429075/",
+          "alt": "A woman plays wheelchair pickleball.",
+          "fills": true
+        },
+        {
+          "src": "/guide/69cd0e114165a574.webp",
+          "from": "Edwin Martinez on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/rhythmstrip/9702165113/",
+          "alt": "A wheelchair tennis player serves.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "rugby-offense",
+      "name": "Rugby chair, offensive",
+      "about": "Armored, short and rounded, with wings so that nobody can hook it.",
+      "good": "Ball carriers: speed and slipping past",
+      "mind": "Costly, and only good for rugby",
+      "pros": [
+        "Smooth guards give opponents nothing to catch",
+        "Covered spokes protect hands you can’t feel",
+        "Turns in small gaps"
+      ],
+      "cons": ["You need the team’s advice before ordering", "Heavy to load into a car"],
+      "suits": "Players with more arm and hand function, usually classes 2.0 to 3.5.",
+      "quad": {
+        "ok": "yes",
+        "how": "The sport was made for quadriplegics. Gloves with sticky palms and rubber-coated rims do what fingers can’t."
+      },
+      "price": {
+        "from": 6600,
+        "to": null,
+        "currency": "USD",
+        "note": "a 2020 price for one maker. Ask for today’s.",
+        "sources": ["bk"]
+      },
+      "examples": [
+        {
+          "name": "Vesco offensive chair",
+          "maker": "Vesco Metal Craft",
+          "url": "https://vmcrugbychairs.com/",
+          "price": null
+        },
+        {
+          "name": "RGK Predator",
+          "maker": "RGK",
+          "url": "https://www.sunrisemedical.com/manual-wheelchairs/rgk/sports-wheelchairs/predator",
+          "price": null
+        }
+      ],
+      "detail": "Chairs are built for one player: seat depth, dump and back height decide whether you stay in it after a hit. Teams have old ones to learn in.",
+      "sources": ["kr", "cr", "ip", "bk", "nr"],
+      "group": "chairs",
+      "picture": {
+        "src": "/guide/7574e36dc24139f2.webp",
+        "from": "Sunrise Medical",
+        "page": "https://www.sunrisemedical.com/manual-wheelchairs/rgk/sports-wheelchairs/predator",
+        "alt": "RGK Predator rugby wheelchair"
+      },
+      "photos": [
+        {
+          "src": "/guide/bf56cb8da76b4b7a.webp",
+          "from": "Thelma Vidales on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/thelmavidales/38168443884/",
+          "alt": "A rugby player holds the ball up, seen from behind.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "rugby-defense",
+      "name": "Rugby chair, defensive",
+      "about": "The same armor, with a long bumper in front that hooks and holds other chairs.",
+      "good": "Blocking and trapping opponents",
+      "mind": "Longer, so it turns less easily",
+      "pros": [
+        "Lets a player with little arm strength stop a faster one",
+        "Covered spokes protect your hands"
+      ],
+      "cons": ["Costly, and only good for rugby", "Two chairs can stay locked together"],
+      "suits": "Players with less arm function, usually classes 0.5 to 1.5.",
+      "quad": {
+        "ok": "yes",
+        "how": "Many players in this chair have no finger movement and little triceps."
+      },
+      "price": {
+        "from": 6600,
+        "to": null,
+        "currency": "USD",
+        "note": "a 2020 price for one maker. Ask for today’s.",
+        "sources": ["bk"]
+      },
+      "examples": [
+        {
+          "name": "Vesco defensive chair",
+          "maker": "Vesco Metal Craft",
+          "url": "https://vmcrugbychairs.com/",
+          "price": null
+        }
+      ],
+      "detail": "A chair may be 116 cm long at most, bumper included.",
+      "sources": ["kr", "cr", "ip", "bk", "nr"],
+      "group": "chairs",
+      "picture": {
+        "src": "/guide/a53a81959c5f9e58.webp",
+        "from": "John Preston",
+        "page": "https://www.johnpreston.co.uk/blog/post/rugby-wheelchair",
+        "alt": "Defensive rugby wheelchair with long front bumper"
+      },
+      "photos": [
+        {
+          "src": "/guide/a06f0f1316ebf959.webp",
+          "from": "big-ashb on Flickr, CC BY 2.0",
+          "page": "https://www.flickr.com/photos/big-ashb/22068550069/",
+          "alt": "Defensive rugby chairs with long bumpers close in on a player with the ball.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "power-soccer",
+      "name": "Power soccer chair or guard",
+      "about": "A guard bolted to the front of a power chair, or a low, fast chair made for the game.",
+      "good": "A team sport driven with a joystick",
+      "mind": "A dedicated chair is expensive",
+      "pros": [
+        "Start with your own power chair and a guard",
+        "No strength needed",
+        "All ages and disabilities on one team"
+      ],
+      "cons": [
+        "The guard has to be made or fitted for your chair",
+        "Chairs made for it are for the court only"
+      ],
+      "suits": "Power wheelchair users from age 5 who can drive safely on their own.",
+      "quad": {
+        "ok": "yes",
+        "how": "If you can drive your chair, with a hand, chin or otherwise, you can play."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Strike Force",
+          "maker": "Power Soccer Shop",
+          "url": "https://www.powersoccerusa.org/discover/intro-to-power-soccer",
+          "price": null
+        }
+      ],
+      "detail": "Guards are usually clear plastic on a frame that clips to the footrests. New players have started with milk crates. Some teams lend guards and chairs.\n\nChairs may go 6.1 mph at most. You kick by spinning the chair, so a fast turn matters more than speed.",
+      "sources": ["pf", "pi", "pn"],
+      "group": "chairs",
+      "picture": {
+        "src": "/guide/af10da8be788a101.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/the-rise-of-power-soccer/",
+        "alt": "Power soccer players with guards on their chairs",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/fc9065fc506251b8.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/the-rise-of-power-soccer/",
+          "alt": "Two power soccer players on either side of the ball.",
+          "fills": true
+        },
+        {
+          "src": "/guide/1967b8ea4fe523f6.webp",
+          "from": "U.S. Department of Veterans Affairs on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/veteransaffairs/53024447887/",
+          "alt": "Veterans play power soccer in their power wheelchairs.",
+          "fills": true
+        },
+        {
+          "src": "/guide/7a4f03ff1b631ab8.webp",
+          "from": "United States Power Soccer Association",
+          "page": "https://www.powersoccerusa.org/discover/intro-to-power-soccer",
+          "alt": "Two players in low power soccer chairs at a tournament.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "boccia-ramp",
+      "name": "Boccia ramp",
+      "about": "A tilted channel beside your chair. You aim it, and let the ball roll.",
+      "good": "Playing boccia without gripping or throwing",
+      "mind": "You need an assistant to move it",
+      "pros": [
+        "A pointer on the head or in the mouth can release the ball",
+        "Aiming and tactics matter, strength does not",
+        "A set of balls and a ramp serve a whole group"
+      ],
+      "cons": [
+        "In competition only players in class BC3 may use one",
+        "The assistant must face away from the court"
+      ],
+      "suits": "People who can’t throw a ball, including those with very little arm movement.",
+      "quad": {
+        "ok": "yes",
+        "how": "Made for it. Release the ball with a finger, a head pointer or a mouth stick."
+      },
+      "price": {
+        "from": 595,
+        "to": null,
+        "currency": "USD",
+        "note": "for a plain wooden one. Competition ramps cost more.",
+        "sources": ["br"]
+      },
+      "examples": [
+        {
+          "name": "Boccia ramp",
+          "maker": "OCPSA",
+          "url": "https://ocpsa.com/product/boccia-ramp/",
+          "price": 595
+        }
+      ],
+      "detail": "If you can throw or roll a ball, even with your foot, you need only the balls: six red, six blue and a white one to aim at.",
+      "sources": ["bo", "bc", "br"],
+      "group": "other",
+      "picture": {
+        "src": "/guide/147a4939b0b17a02.webp",
+        "from": "Northeast Passage",
+        "page": "https://www.nepassage.org/resource/boccia-balls-ramps",
+        "alt": "Boccia ramp with balls and carrying case",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/939dfe09947036c3.webp",
+          "from": "International Paralympic Committee",
+          "page": "https://www.paralympic.org/paris-2024/feature/paris-2024-introduction-boccia",
+          "alt": "An assistant sets the ramp for a boccia player.",
+          "fills": true
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "chairs",
+      "name": "Sport chairs",
+      "about": "Rigid chairs with angled wheels, each shaped for its game."
+    },
+    {
+      "id": "other",
+      "name": "Other gear",
+      "about": "For sports that don’t need a special chair."
+    }
+  ],
+  "accessories": [
+    {
+      "id": "tape",
+      "name": "Racket tape or glove",
+      "about": "Holds a racket, paddle or bat in a hand that can’t grip. Tape is allowed in quad tennis and in table tennis for the classes that need it.",
+      "quad": true,
+      "url": "https://www.ustaflorida.com/wheelchair-hub/",
+      "price": null,
+      "sources": ["uf", "tt"]
+    },
+    {
+      "id": "active-hands",
+      "name": "Gripping aid",
+      "about": "A wrist and hand strap that folds your fingers around a handle. You can put it on alone.",
+      "quad": true,
+      "url": "https://sci-bc.ca/resource/active-hands/",
+      "price": 94.95,
+      "sources": ["ah", "gg"]
+    },
+    {
+      "id": "rugby-gloves",
+      "name": "Rugby gloves",
+      "about": "Extra grip on the rims and the ball. Half or full fingers.",
+      "quad": true,
+      "url": "https://www.challengedathletes.org/adaptive-sports-resources/",
+      "price": null,
+      "sources": ["cr"]
+    },
+    {
+      "id": "rims",
+      "name": "Rim covers and straps",
+      "about": "Covers give the push rims more grip. Straps hold your waist, thighs and feet.",
+      "quad": true,
+      "url": "https://www.challengedathletes.org/adaptive-sports-resources/",
+      "price": null,
+      "sources": ["cb"]
+    },
+    {
+      "id": "pads",
+      "name": "Goalball kit",
+      "about": "Eyeshades and a ball with bells inside. It weighs 1.25 kg, so most players also pad up.",
+      "quad": false,
+      "url": "https://www.paralympic.org/news/sport-week-introduction-goalball",
+      "price": null,
+      "sources": ["gb"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics",
+      "text": "Basketball, tennis, pickleball, softball, lacrosse and table tennis, all in a sport chair.",
+      "sources": ["nc", "uf", "la", "so"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "Rugby and quad tennis with a manual chair. Power soccer and boccia with a power chair.",
+      "sources": ["wr", "uf", "pf", "bc"]
+    },
+    {
+      "who": "Amputees and people who walk",
+      "text": "Sitting volleyball needs no chair. In basketball you play seated even if you walk.",
+      "sources": ["sv", "ne"]
+    },
+    {
+      "who": "Blind and low-vision people",
+      "text": "Goalball.",
+      "sources": ["gb"]
+    },
+    {
+      "who": "Little or no arm movement",
+      "text": "Boccia with a ramp, and power soccer.",
+      "sources": ["bc", "pn"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "What makes a sport chair different",
+      "text": "The wheels lean in at the top, about 20 degrees for basketball and tennis. That makes the chair wide at the floor, so it turns fast without tipping. The frame doesn’t fold. One or two small wheels behind keep you from going over backward.\n\n- **Basketball**: a rounded bumper, and a higher seat for tall players.\n- **Tennis**: longer front end, no bumper.\n- **Rugby**: armor all around. Offensive chairs slip away, defensive ones hook.",
+      "sources": ["ip", "wp"]
+    },
+    {
+      "heading": "Classes, in short",
+      "text": "Many of these sports give each player points for how much movement they have, and limit the total on court. So a team needs players with less function as much as those with more. You are classed at your first tournament, not at practice.",
+      "sources": ["nc", "ne", "wr"]
+    },
+    {
+      "heading": "Buying a chair",
+      "text": "Prices start at about $3,900 for a fitted aluminum chair and nearly double for titanium. Rugby chairs cost more. Fit matters more than the brand, so have a coach or an experienced player measure you. Teams often know of a used chair. Foundations such as Kelly Brush and Challenged Athletes give grants for them.",
+      "sources": ["p4", "bk", "kb", "kt"]
+    },
+    {
+      "heading": "Heat",
+      "text": "After a high spinal cord injury you can’t sweat enough to cool down. In tests, the core temperature of quadriplegic athletes kept climbing during play. Paraplegics’ leveled off. An ice vest before and water spray in the breaks worked best. Try it at practice first.",
+      "sources": ["lo"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Paralympic Sports A-Z: Wheelchair basketball",
+      "by": "Paralympic Games",
+      "url": "https://www.youtube.com/watch?v=0RWvXzYKoHM",
+      "about": "The game in two minutes.",
+      "checked": true,
+      "poster": "/guide/7601bf43e300a867.webp"
+    },
+    {
+      "title": "Paralympic Sports A-Z: Wheelchair Tennis",
+      "by": "Paralympic Games",
+      "url": "https://www.youtube.com/watch?v=uKTdxygcat4",
+      "about": "The game in short.",
+      "checked": true,
+      "poster": "/guide/34a1dab69d325939.webp"
+    },
+    {
+      "title": "Introduction to USTA Wheelchair Tennis: Quad Tennis",
+      "by": "USTA",
+      "url": "https://www.youtube.com/watch?v=Eq4jNpK3078",
+      "about": "How players with weak hands grip, push and serve.",
+      "checked": true,
+      "poster": "/guide/f116a653c7e4633c.webp"
+    },
+    {
+      "title": "How to Tape Your Hand to Your Racquet",
+      "by": "Tennis Canada",
+      "url": "https://www.youtube.com/watch?v=aib7ttoPuys",
+      "about": "Rob Shaw shows his way in two minutes.",
+      "checked": true,
+      "poster": "/guide/e1e1ad87a8f8a33e.webp"
+    },
+    {
+      "title": "Quad Rugby",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/494053476",
+      "about": "Players explain the game and the chairs.",
+      "checked": true,
+      "poster": "/guide/6ff1d6ea2fbfd9bf.webp"
+    },
+    {
+      "title": "Rugby Chair Transfer: Keenan (C7)",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/488547729",
+      "about": "Getting into a rugby chair with a C7 injury.",
+      "checked": true,
+      "poster": "/guide/2f14229f99ab378b.webp"
+    },
+    {
+      "title": "The Basics of Wheelchair Football explained",
+      "by": "Detours, presented by Sports N Spokes",
+      "url": "https://www.youtube.com/watch?v=C7-_bzY8oa8",
+      "about": "Six minutes on the game.",
+      "checked": true,
+      "poster": "/guide/faed2781162266d6.webp"
+    },
+    {
+      "title": "Explaining Wheelchair Rugby",
+      "by": "Detours, presented by Sports N Spokes",
+      "url": "https://www.youtube.com/watch?v=QkLKFiWFm9c",
+      "about": "Nine minutes on rules, classes and chairs.",
+      "checked": true,
+      "poster": "/guide/3d5df3ccbbf96d1f.webp"
+    },
+    {
+      "title": "What Is Power Soccer?",
+      "by": "U.S. Soccer",
+      "url": "https://www.youtube.com/watch?v=BwaGheMO7Co",
+      "about": "One minute.",
+      "checked": true,
+      "poster": "/guide/e8e93fb4107fefdb.webp"
+    },
+    {
+      "title": "Boccia: how do you play the Paralympic sport?",
+      "by": "Active Sussex",
+      "url": "https://www.youtube.com/watch?v=WO8RBhKhVf8",
+      "about": "Rules, throws and the ramp.",
+      "checked": true,
+      "poster": "/guide/7f5250619da6afc6.webp"
+    },
+    {
+      "title": "Introduction to Wheelchair Pickleball",
+      "by": "Detours, presented by Sports N Spokes",
+      "url": "https://www.youtube.com/watch?v=0htmXh--VHM",
+      "about": "Rules and first shots.",
+      "checked": true,
+      "poster": "/guide/cae257e3e3639dc8.webp"
+    },
+    {
+      "title": "Paralympic Sport A-Z: Sitting volleyball",
+      "by": "Paralympic Games",
+      "url": "https://www.youtube.com/watch?v=uXLSzwJoT4M",
+      "about": "The game in short.",
+      "checked": true,
+      "poster": "/guide/e7c5955c91c8f17c.webp"
+    },
+    {
+      "title": "Paralympic Sport A-Z: Goalball",
+      "by": "Paralympic Games",
+      "url": "https://www.youtube.com/watch?v=0bZ51jzmbAQ",
+      "about": "The game in short.",
+      "checked": true,
+      "poster": "/guide/4230807930055c20.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "National Wheelchair Basketball Association",
+      "by": "NWBA",
+      "url": "https://www.nwba.org/",
+      "about": "Teams, rules and classes."
+    },
+    {
+      "title": "Wheelchair tennis",
+      "by": "USTA",
+      "url": "https://www.usta.com/en/home/play/adult-tennis/programs/national/about-wheelchair-tennis.html",
+      "about": "Programs and tournaments."
+    },
+    {
+      "title": "Adaptive pickleball",
+      "by": "USA Pickleball",
+      "url": "https://usapickleball.org/adaptive/",
+      "about": "Rules, and a list of programs."
+    },
+    {
+      "title": "Learn wheelchair rugby",
+      "by": "USA Wheelchair Rugby",
+      "url": "https://usawr.org/learn-wheelchair-rugby/",
+      "about": "The basics."
+    },
+    {
+      "title": "US Power Soccer Association",
+      "by": "USPSA",
+      "url": "https://www.powersoccerusa.org",
+      "about": "Teams near you, guards and chairs."
+    },
+    {
+      "title": "Sitting volleyball",
+      "by": "USA Volleyball",
+      "url": "https://usavolleyball.org/play/about-sitting-volleyball/",
+      "about": "Rules and regional programs."
+    },
+    {
+      "title": "Wheelchair football league",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/football-wheelchair-football/",
+      "about": "Teams, clinics and the player form."
+    },
+    {
+      "title": "Parafencing",
+      "by": "USA Fencing",
+      "url": "https://www.usafencing.org/parafencing",
+      "about": "Clubs and competitions."
+    },
+    {
+      "title": "US Association of Blind Athletes",
+      "by": "USABA",
+      "url": "https://www.usaba.org/?p=63",
+      "about": "Goalball and blind soccer."
+    },
+    {
+      "title": "Adaptive sports",
+      "by": "Move United",
+      "url": "https://www.moveunitedsport.org/sports/adaptive-sports/",
+      "about": "75 sports, with a finder for local programs."
+    }
+  ],
+  "sources": [
+    {
+      "id": "fo",
+      "title": "Wheelchair football",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/football-wheelchair-football/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "fe",
+      "title": "A beginner’s guide to wheelchair fencing",
+      "by": "Quantum Rehab",
+      "url": "https://www.quantumrehab.com/resources/consumer-article-a-beginners-guide-to-wheelchair-fencing.asp",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "gg",
+      "title": "Battle of the gripping gloves",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/battle-of-the-gripping-gloves/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "kb",
+      "title": "Basketball",
+      "by": "Kelly Brush Foundation",
+      "url": "https://kbf.org/activeproject/basketball/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "kt",
+      "title": "Tennis",
+      "by": "Kelly Brush Foundation",
+      "url": "https://kbf.org/activeproject/tennis/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "kr",
+      "title": "Quad rugby",
+      "by": "Kelly Brush Foundation",
+      "url": "https://kbf.org/activeproject/rugby/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nc",
+      "title": "Classification",
+      "by": "National Wheelchair Basketball Association",
+      "url": "https://www.nwba.org/classification",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ne",
+      "title": "Player eligibility",
+      "by": "National Wheelchair Basketball Association",
+      "url": "https://www.nwba.org/playereligibility",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nr",
+      "title": "Wheelchair rugby",
+      "by": "NCHPAD",
+      "url": "https://www.nchpad.org/resources/wheelchair-rugby/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wr",
+      "title": "Classification",
+      "by": "World Wheelchair Rugby",
+      "url": "https://worldwheelchair.rugby/the-game-classifications/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "cr",
+      "title": "Adaptive equipment for wheelchair rugby",
+      "by": "Challenged Athletes Foundation",
+      "url": "https://challengedathletes.org/?p=19117",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "cb",
+      "title": "Adaptive equipment for basketball",
+      "by": "Challenged Athletes Foundation",
+      "url": "https://challengedathletes.org/?p=18996",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "ug",
+      "title": "Wheelchair engagement guide",
+      "by": "USTA",
+      "url": "https://www.usta.com/content/dam/usta/pdfs/wheelchair_engagement_guide.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "uf",
+      "title": "Wheelchair hub",
+      "by": "USTA Florida",
+      "url": "https://www.ustaflorida.com/wheelchair-hub/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "up",
+      "title": "Adaptive and wheelchair pickleball",
+      "by": "USA Pickleball",
+      "url": "https://usapickleball.org/adaptive/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bo",
+      "title": "10 things to know about boccia",
+      "by": "International Paralympic Committee",
+      "url": "https://www.paralympic.org/news/sport-week-10-things-know-about-boccia",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bc",
+      "title": "Classification in boccia",
+      "by": "International Paralympic Committee",
+      "url": "https://paralympic.org/boccia/classification",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "br",
+      "title": "Boccia ramp",
+      "by": "OCPSA",
+      "url": "https://ocpsa.com/product/boccia-ramp/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pf",
+      "title": "Your questions answered",
+      "by": "US Power Soccer Association",
+      "url": "https://powersoccerusa.org/resources/faq",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pi",
+      "title": "Intro to power soccer",
+      "by": "US Power Soccer Association",
+      "url": "https://www.powersoccerusa.org/discover/intro-to-power-soccer",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pn",
+      "title": "The rise of power soccer",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/the-rise-of-power-soccer/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sv",
+      "title": "About sitting volleyball",
+      "by": "USA Volleyball",
+      "url": "https://usavolleyball.org/play/about-sitting-volleyball/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "gb",
+      "title": "Introduction to goalball",
+      "by": "International Paralympic Committee",
+      "url": "https://www.paralympic.org/news/sport-week-introduction-goalball",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ub",
+      "title": "US Association of Blind Athletes",
+      "by": "USABA",
+      "url": "https://www.usaba.org/?p=63",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "so",
+      "title": "Wheelchair softball",
+      "by": "NCHPAD",
+      "url": "https://nchpad.org/1173/5760/Wheelchair~Softball",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "tt",
+      "title": "Classification in table tennis",
+      "by": "International Paralympic Committee",
+      "url": "https://www.paralympic.org/news/sport-week-classification-table-tennis",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "la",
+      "title": "8 commonly asked questions about wheelchair lacrosse",
+      "by": "USA Lacrosse",
+      "url": "https://usalacrosse.com/news-media-blog/8-commonly-asked-questions-about-wheelchair-lacrosse",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bw",
+      "title": "Adaptive bowling",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/bowling/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "p4",
+      "title": "Sport wheelchairs",
+      "by": "PER4MAX",
+      "url": "https://per4max.com/collections/sport",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "te",
+      "title": "Top End Pro BB",
+      "by": "Med Mart",
+      "url": "https://medmartonline.com/invacare-top-end-pro-bb",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bk",
+      "title": "Specialized sports chairs and the people who use them (2020)",
+      "by": "Braceworks",
+      "url": "https://braceworks.ca/2020/08/03/health-tech/specialized-sports-chairs-and-the-people-who-use-them/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ip",
+      "title": "Wheelchairs in wheelchair sports",
+      "by": "International Paralympic Committee",
+      "url": "https://www.paralympic.org/news/para-sport-explained-wheelchairs-wheelchair-sports",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wp",
+      "title": "What is a sports wheelchair?",
+      "by": "WheelPower",
+      "url": "https://www.wheelpower.org.uk/?p=436",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "lo",
+      "title": "Athletes with spinal cord injuries tend to overheat",
+      "by": "Loughborough University",
+      "url": "https://blog.lboro.ac.uk/research/enabling-technologies/rio-paralympics-athletes-spinal-cord-injuries-tend-overheat/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ah",
+      "title": "Active Hands",
+      "by": "Spinal Cord Injury BC",
+      "url": "https://sci-bc.ca/resource/active-hands/",
+      "read": "2026-12-23"
+    }
+  ],
+  "sports": [
+    {
+      "id": "basketball",
+      "name": "Wheelchair basketball",
+      "about": "The same court, ball and hoop height as standing basketball.",
+      "who": "Anybody with a lasting leg disability. Some divisions also take players without one.",
+      "how": "Push at most twice, then dribble, pass or shoot. Players are classed from 1.0 to 4.5 points by function, and the five on court may add up to 15.",
+      "start": "Join a practice: teams lend chairs.",
+      "sources": ["kb", "nc", "ne"]
+    },
+    {
+      "id": "tennis",
+      "name": "Wheelchair tennis",
+      "about": "Same court, racket and balls. You may let the ball bounce twice.",
+      "who": "Anybody with a lasting leg disability. The quad division is for people with weak arms as well.",
+      "how": "The second bounce may land outside the court. Your partner can play standing, with one bounce.",
+      "start": "Find a clinic with loaner chairs, or hit with a friend on a hard court.",
+      "sources": ["uf", "ug", "kt"]
+    },
+    {
+      "id": "pickleball",
+      "name": "Wheelchair pickleball",
+      "about": "A smaller court and a light plastic ball, so it is easy to pick up.",
+      "who": "Everybody, seated or standing, often on the same court.",
+      "how": "You get two bounces. Your front wheels may be in the no-volley zone when you volley, your back wheels may not.",
+      "start": "Most public courts will do. USA Pickleball lists adaptive programs.",
+      "sources": ["up"]
+    },
+    {
+      "id": "rugby",
+      "name": "Wheelchair rugby",
+      "about": "Four against four, with a ball and full chair contact. Also called quad rugby.",
+      "who": "People with a disability in both arms and legs, mostly quadriplegics.",
+      "how": "Carry the ball over the goal line with two wheels. Pass or bounce it every 10 seconds. Classes run from 0.5 to 3.5, and four players may add up to 8.",
+      "start": "Visit a team. They have old chairs, gloves and tape to try.",
+      "sources": ["kr", "nr", "wr"]
+    },
+    {
+      "id": "power-soccer",
+      "name": "Power soccer",
+      "about": "Indoor soccer in power chairs, with a 13 inch ball.",
+      "who": "Power wheelchair users of any age from 5 up.",
+      "how": "Four against four, two halves of 20 minutes. Guards may touch, ramming is a foul.",
+      "start": "Email the nearest team. Playing for fun is free to join.",
+      "sources": ["pf", "pi", "pn"]
+    },
+    {
+      "id": "boccia",
+      "name": "Boccia",
+      "about": "Roll or throw your balls closest to a white ball. Like bocce, but indoors.",
+      "who": "People with cerebral palsy, a high spinal cord injury, muscular dystrophy and similar. All play seated.",
+      "how": "Throw by hand, kick, or use a ramp. Four classes, BC1 to BC4.",
+      "start": "Try it on any gym floor with a set of soft balls.",
+      "sources": ["bo", "bc"]
+    },
+    {
+      "id": "volleyball",
+      "name": "Sitting volleyball",
+      "about": "Volleyball on the floor, on a small court with a net about 3 feet high.",
+      "who": "Everybody can play for fun. National teams are for people with a leg or arm disability.",
+      "how": "You must keep some part of your seat on the floor when you touch the ball. No wheelchair needed.",
+      "start": "Ask the regional volleyball association.",
+      "sources": ["sv"]
+    },
+    {
+      "id": "goalball",
+      "name": "Goalball",
+      "about": "Three against three, throwing a ball with bells at a goal as wide as the court.",
+      "who": "Blind and low-vision people. Everybody wears eyeshades, so all are equal.",
+      "how": "Listen, dive, block. The lines have string under the tape so you can feel them. The crowd stays silent.",
+      "start": "The US Association of Blind Athletes can point you to a club.",
+      "sources": ["gb", "ub"]
+    },
+    {
+      "id": "table-tennis",
+      "name": "Table tennis",
+      "about": "Standard table and ball, seated or standing.",
+      "who": "Nearly everybody. Five seated and five standing classes, and one for intellectual disability.",
+      "how": "Players with a weak grip strap or tape the paddle to the hand.",
+      "start": "Any table that a wheelchair fits under.",
+      "sources": ["tt"]
+    },
+    {
+      "id": "softball",
+      "name": "Wheelchair softball",
+      "about": "Softball with a big soft ball, on pavement instead of grass.",
+      "who": "Manual wheelchair users for competition, including quadriplegics.",
+      "how": "Bases are 50 feet apart. Quadriplegics may use a bat adapted for grip.",
+      "start": "Any smooth, level parking lot.",
+      "sources": ["so"]
+    },
+    {
+      "id": "lacrosse",
+      "name": "Wheelchair lacrosse",
+      "about": "Eight against eight with regular sticks, pads and helmets.",
+      "who": "Adults with a physical disability, and up to three players without one.",
+      "how": "Played in the chairs used for basketball or rugby, with a ball that doesn’t bounce.",
+      "start": "Contact Wheelchair Lacrosse USA.",
+      "sources": ["la"]
+    },
+    {
+      "id": "football",
+      "name": "Wheelchair football",
+      "about": "Football on a hard surface, in sport chairs.",
+      "who": "Adults with a disability, veterans included.",
+      "how": "Move United runs a national league with tournaments.",
+      "start": "Come to a learn-to-play clinic, or fill in the league’s player form.",
+      "sources": ["fo"]
+    },
+    {
+      "id": "fencing",
+      "name": "Wheelchair fencing",
+      "about": "Two chairs are fixed in a frame, so it is all in the arms and the lean.",
+      "who": "People with a leg amputation, cerebral palsy, a spinal cord injury and similar.",
+      "how": "Foil, épée or sabre. The first to 5 hits wins, or to 15 in the knockout rounds. Class A is for full trunk control, class B for less.",
+      "start": "Ask a fencing club whether it has a frame. The club lends mask, jacket and glove.",
+      "sources": ["fe"]
+    },
+    {
+      "id": "bowling",
+      "name": "Bowling",
+      "about": "A ramp, a ball with a handle, or a friend’s help.",
+      "who": "Everybody.",
+      "how": "Most centers have something for it: ask when you book.",
+      "start": "Any bowling center.",
+      "sources": ["bw"]
+    }
+  ]
+}

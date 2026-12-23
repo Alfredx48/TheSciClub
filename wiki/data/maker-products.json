@@ -1,0 +1,3112 @@
+{
+  "access-to-recreation": [
+    {
+      "name": "StrikeFighter Rod Holder",
+      "kind": "For fishing and hunting",
+      "about": "Belt/leg rod holder (wheelchair version)",
+      "price": "$90 to $108",
+      "link": "http://www.accesstr.com/"
+    }
+  ],
+  "accessrec": [
+    {
+      "name": "WaterWheels",
+      "kind": "Beach wheelchair",
+      "about": "Floating beach chair",
+      "price": "$2,612 (sale)",
+      "link": "https://es.accessrec.com/waterwheels-water-wheelchairs"
+    },
+    {
+      "name": "TerraWheels",
+      "kind": "Beach wheelchair",
+      "about": "All-terrain beach chair",
+      "price": "$2,650 (sale)",
+      "link": "https://www.accessrec.com/terrawheels-beach-wheelchairs"
+    },
+    {
+      "name": "WaterWheels floating beach wheelchair",
+      "kind": "Beach wheelchair",
+      "about": "Floating, attendant-pushed",
+      "price": "$2,795",
+      "link": "https://reach.dog/shop/skywardmedical/products/accessrec-waterwheels-floating-beach-wheelchair"
+    }
+  ],
+  "action-trackchair": [
+    {
+      "name": "Trackchair ST",
+      "kind": "Track chair",
+      "about": "Tracked, adult full size (ST18-ST24)",
+      "price": "$13,775",
+      "link": "https://thetrackchair.com/models/trackchair-st/"
+    },
+    {
+      "name": "Trackchair NT",
+      "kind": "Track chair",
+      "about": "Tracked, narrow width",
+      "price": "$13,885",
+      "link": "https://thetrackchair.com/models/trackchair-nt/"
+    },
+    {
+      "name": "Trackchair STS",
+      "kind": "Track chair",
+      "about": "Tracked, built-in suspension",
+      "price": "$15,975",
+      "link": "https://thetrackchair.com/models/trackchair-sts/"
+    },
+    {
+      "name": "Trackchair EAGLE",
+      "kind": "Track chair",
+      "about": "Tracked w/ rear stability wheels",
+      "price": "$18,825",
+      "link": "https://thetrackchair.com/models/trackchair-eagle/"
+    },
+    {
+      "name": "Trackchair HAWK",
+      "kind": "Track chair",
+      "about": "Tracked, compact",
+      "price": "$18,825",
+      "link": "https://thetrackchair.com/models/trackchair-hawk/"
+    },
+    {
+      "name": "Trackchair AXIS 30",
+      "kind": "Track chair",
+      "about": "Tracked, premium narrow",
+      "price": "$19,400",
+      "link": "https://thetrackchair.com/models/trackchair-axis-30/"
+    },
+    {
+      "name": "Trackchair AXIS 40",
+      "kind": "Track chair",
+      "about": "Tracked, premium",
+      "price": "$19,400",
+      "link": "https://thetrackchair.com/models/trackchair-axis/"
+    },
+    {
+      "name": "Trackstander NR",
+      "kind": "Track chair",
+      "about": "Tracked standing chair, youth/small stature",
+      "price": "$19,925",
+      "link": "https://thetrackchair.com/models/trackstander-nr/"
+    },
+    {
+      "name": "Trackstander TR",
+      "kind": "Track chair",
+      "about": "Tracked standing chair",
+      "price": "$19,985",
+      "link": "https://thetrackchair.com/models/trackstander-tr/"
+    },
+    {
+      "name": "Trackstander FALCON",
+      "kind": "Track chair",
+      "about": "Tracked standing chair",
+      "price": "$27,585",
+      "link": "https://thetrackchair.com/models/trackstander-falcon/"
+    }
+  ],
+  "alber": [
+    {
+      "name": "smoov one (O10)",
+      "kind": "Power add-on",
+      "about": "Rear-mounted drive unit",
+      "price": "From $5,600",
+      "link": "https://www.alber.de/en-int/products/electric-drives-for-wheelchairs/smoov/product"
+    },
+    {
+      "name": "e-fix E35 / E36",
+      "kind": "Power add-on",
+      "about": "Joystick-driven rear wheel drive",
+      "price": "From $6,565"
+    },
+    {
+      "name": "e-motion M25",
+      "kind": "Power add-on",
+      "about": "Push-rim activated power-assist rear wheels",
+      "price": "From $6,996",
+      "link": "https://alber.de/en/products/active-drives/e-motion"
+    },
+    {
+      "name": "e-pilot",
+      "kind": "Power add-on",
+      "about": "Front add-on scooter",
+      "price": "CHF 14,039",
+      "link": "https://www.alber.de/en/products/add-on-scooter/e-pilot"
+    },
+    {
+      "name": "twion T24",
+      "kind": "Power add-on",
+      "about": "Push-rim activated power-assist rear wheels (lightweight)"
+    },
+    {
+      "name": "viamobil V25",
+      "kind": "Power add-on",
+      "about": "Attendant push/brake assist"
+    }
+  ],
+  "ami-autonomie": [
+    {
+      "name": "Sirocco Extreme",
+      "kind": "Power add-on",
+      "about": "Off-road front e-drive, twin motor",
+      "link": "https://www.rollinginparadise.com/sirocco"
+    },
+    {
+      "name": "Sirocco Voyageur",
+      "kind": "Power add-on",
+      "about": "Front e-drive, twin motor",
+      "link": "https://www.rollinginparadise.com/sirocco"
+    }
+  ],
+  "amtryke": [
+    {
+      "name": "Pro Series 1410",
+      "kind": "Trike or bike",
+      "about": "Upright foot trike",
+      "price": "$1,051",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "Paceline 16",
+      "kind": "Trike or bike",
+      "about": "Upright foot trike",
+      "price": "$1,274",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "Paceline 20",
+      "kind": "Trike or bike",
+      "about": "Upright foot trike",
+      "price": "$1,291",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "AM10 (hand & foot)",
+      "kind": "Trike or bike",
+      "about": "Hand-and-foot trike",
+      "price": "$1,295",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "Pro Series 1416",
+      "kind": "Trike or bike",
+      "about": "Upright foot trike",
+      "price": "$1,328",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "AM12S (hand & foot)",
+      "kind": "Trike or bike",
+      "about": "Hand-and-foot trike",
+      "price": "$1,345",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "AM12 (hand & foot)",
+      "kind": "Trike or bike",
+      "about": "Hand-and-foot trike",
+      "price": "$1,378",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "AM16 (hand & foot)",
+      "kind": "Trike or bike",
+      "about": "Hand-and-foot trike",
+      "price": "$1,415",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "Pro Series 1420",
+      "kind": "Trike or bike",
+      "about": "Upright foot trike",
+      "price": "$1,456",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "Pro Series 1412",
+      "kind": "Trike or bike",
+      "about": "Upright foot trike",
+      "price": "$1,477",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "Pro Series 1420XL",
+      "kind": "Trike or bike",
+      "about": "Upright foot trike",
+      "price": "$1,611",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "1020 Junior Hand Cycle",
+      "kind": "Trike or bike",
+      "about": "Hand trike",
+      "price": "$1,647",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "1024 Hand Cycle",
+      "kind": "Trike or bike",
+      "about": "Hand trike",
+      "price": "$1,647",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "TP3000 Tadpole",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole foot trike",
+      "price": "$1,831",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "JT2000",
+      "kind": "Trike or bike",
+      "about": "Recumbent foot trike",
+      "price": "$1,929",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "JT2300",
+      "kind": "Trike or bike",
+      "about": "Recumbent foot trike",
+      "price": "$2,056",
+      "link": "https://www.amtryke.org/"
+    },
+    {
+      "name": "AM10/AM12S/AM12/AM16 with Platform (hand trike)",
+      "kind": "Trike or bike",
+      "about": "Hand trike (feet on platform)",
+      "price": "$1,470 to $1,596",
+      "link": "https://www.amtryke.org/"
+    }
+  ],
+  "angle-oar": [
+    {
+      "name": "Gamut Paddle Holder System",
+      "kind": "For paddling",
+      "about": "Paddle support (use own paddle)",
+      "price": "From $245",
+      "link": "https://www.angleoar.com/kayak-paddle-holder-gamut"
+    },
+    {
+      "name": "Versa Paddle System",
+      "kind": "For paddling",
+      "about": "Mount-supported paddle",
+      "price": "From $285",
+      "link": "https://www.angleoar.com/adaptive-kayak-paddle-versa"
+    },
+    {
+      "name": "Canoe & Kayak Stabilizer Floats (outriggers)",
+      "kind": "For paddling",
+      "about": "Outriggers",
+      "price": "$350",
+      "link": "https://www.angleoar.com/outriggers"
+    }
+  ],
+  "aquatrek2": [
+    {
+      "name": "AQ-1000 Beach/Trail Wheelchair",
+      "kind": "Beach wheelchair",
+      "about": "Bearing-free beach/pool/trail chair",
+      "price": "$3,510",
+      "link": "https://reach.dog/shop/skywardmedical/products/aquatrek2-aq-1000-beach-trail-wheelchair"
+    }
+  ],
+  "azub": [
+    {
+      "name": "T-Trisek",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike",
+      "price": "From $4,700",
+      "link": "https://azub.eu/support/disabled-riders"
+    },
+    {
+      "name": "TRIcon 26",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike",
+      "price": "From $5,900",
+      "link": "https://azub.eu/support/disabled-riders"
+    },
+    {
+      "name": "Ti-FLY 26",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike",
+      "price": "From $8,500",
+      "link": "https://azub.eu/support/disabled-riders"
+    },
+    {
+      "name": "Ti-FLY X",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike",
+      "price": "From $9,400",
+      "link": "https://azub.eu/support/disabled-riders"
+    },
+    {
+      "name": "Ti-FLY 20",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike",
+      "link": "https://azub.eu/support/disabled-riders"
+    }
+  ],
+  "batec-mobility": [
+    {
+      "name": "Batec Mini 2 Plus",
+      "kind": "Power add-on",
+      "about": "Compact front e-drive",
+      "price": "$6,675",
+      "link": "https://batec-mobility.com/en/handbike/batec-mini-2/"
+    },
+    {
+      "name": "Batec Electric 2 Plus",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "price": "$7,975",
+      "link": "https://batec-mobility.com/en/handbike/batec-electric-2/"
+    },
+    {
+      "name": "Batec Rapid 2 Plus (and Rapid 2 S Plus)",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "price": "$10,195",
+      "link": "https://batec-mobility.com/en/handbike/batec-rapid-2/"
+    },
+    {
+      "name": "Batec Scrambler 2 Plus (and Scrambler 2 S Plus)",
+      "kind": "Power add-on",
+      "about": "All-terrain front e-drive",
+      "price": "$10,995",
+      "link": "https://batec-mobility.com/en/handbike/batec-scrambler-2/"
+    },
+    {
+      "name": "Batec Air (Plus)",
+      "kind": "Power add-on",
+      "about": "Folding front e-drive",
+      "link": "https://batec-mobility.com/en/handbike/batec-air/"
+    }
+  ],
+  "bc-mobility-opportunities-society-kawak-access-equipment": [
+    {
+      "name": "TrailRider",
+      "kind": "Hiking chair",
+      "about": "Single-wheel hiking chair",
+      "link": "https://bcmos.org/trailrider/"
+    }
+  ],
+  "be-adaptive-equipment": [
+    {
+      "name": "AE100 AimEasy Shooting Stick",
+      "kind": "For fishing and hunting",
+      "about": "One-arm gun rest",
+      "price": "$195 to $223",
+      "link": "https://beadaptive.com/product/aimeasy/"
+    },
+    {
+      "name": "BT100 Mechanical Bite Trigger",
+      "kind": "For fishing and hunting",
+      "about": "Bite trigger",
+      "price": "$400",
+      "link": "https://beadaptive.com/product/bite-trigger/"
+    },
+    {
+      "name": "Scopemate II",
+      "kind": "For fishing and hunting",
+      "about": "Scope aid",
+      "price": "$420",
+      "link": "https://beadaptive.com/product/scopemate-ii/"
+    },
+    {
+      "name": "TM100 Trigger Mechanism",
+      "kind": "For fishing and hunting",
+      "about": "Sip/puff trigger",
+      "price": "$425 to $517",
+      "link": "https://beadaptive.com/product/tm100-trigger-mechanism/"
+    },
+    {
+      "name": "FM200 Limited Mobility Fishing Mount",
+      "kind": "For fishing and hunting",
+      "about": "Wheelchair rod mount",
+      "price": "$725 to $885",
+      "link": "https://beadaptive.com/product/fishing-mount/"
+    },
+    {
+      "name": "CB100 Compound Bow Mount",
+      "kind": "For fishing and hunting",
+      "about": "Bow mount",
+      "price": "$740 to $1,150",
+      "link": "https://beadaptive.com/product/compound-bow-mount/"
+    },
+    {
+      "name": "LM100 Limited Mobility Shooting Mount",
+      "kind": "For fishing and hunting",
+      "about": "Gun mount",
+      "price": "$840 to $1,000",
+      "link": "https://beadaptive.com/product/limited-mobility-shooting-mount/"
+    },
+    {
+      "name": "HQ100 High Quad Shooting Mount",
+      "kind": "For fishing and hunting",
+      "about": "Powered gun mount",
+      "price": "$2,590 to $2,842",
+      "link": "https://beadaptive.com/product/high-quad-shooting-mount/"
+    }
+  ],
+  "beachwheels-australia": [
+    {
+      "name": "BWA All Terrain Beach Wheelchair",
+      "kind": "Beach wheelchair",
+      "about": "4-wheel balloon-tire beach chair",
+      "price": "AU$3,600",
+      "link": "https://disabilityequiponline.com.au/products/all-terrain-beach-wheelchair-1bwc-bwa"
+    }
+  ],
+  "benoit-systemes": [
+    {
+      "name": "Light Assist 2.1",
+      "kind": "Power add-on",
+      "about": "Attendant push/brake assist",
+      "link": "https://benoitsystemes.com/en/pousseur2-1.php"
+    },
+    {
+      "name": "Light Drive 2.1",
+      "kind": "Power add-on",
+      "about": "Rear power conversion (clip-on motor wheels)",
+      "link": "https://benoitsystemes.com/en/minotor2-1.php"
+    },
+    {
+      "name": "Light Drive Mini 2.1",
+      "kind": "Power add-on",
+      "about": "Children's rear power conversion",
+      "link": "https://benoitsystemes.com/en/mini-minotor2-1.php"
+    },
+    {
+      "name": "Light Drive Plus / Maxi 2.1",
+      "kind": "Power add-on",
+      "about": "Bariatric rear power conversion",
+      "link": "https://benoitsystemes.com/en/maxi-minotor2.php"
+    }
+  ],
+  "berkelbike": [
+    {
+      "name": "BerkelBike Pro (and Pro Electric)",
+      "kind": "Trike or bike",
+      "about": "Hand + leg (FES-capable) recumbent",
+      "price": "From $6,050",
+      "link": "https://www.rad-innovations.com/berkelbike-pro.html"
+    },
+    {
+      "name": "BerkelBike Connect",
+      "kind": "Trike or bike",
+      "about": "Hand-and-foot trike, FES-capable",
+      "link": "https://berkelbike.com/producten/berkelbike/berkelbike-connect/"
+    },
+    {
+      "name": "BerkelBike Pro",
+      "kind": "Trike or bike",
+      "about": "Recumbent hand-and-foot trike, FES-capable",
+      "link": "https://berkelbike.com/producten/berkelbike/berkelbike-pro/"
+    }
+  ],
+  "big-sky-imagination-shop": [
+    {
+      "name": "Wheelchair Fishing Pole Holder",
+      "kind": "For fishing and hunting",
+      "about": "Wheelchair rod holder",
+      "price": "$200",
+      "link": "https://bigskyimagination.com"
+    }
+  ],
+  "box-wheelchairs": [
+    {
+      "name": "Nemesis",
+      "kind": "Sport wheelchair",
+      "about": "Multi-sport (tennis, basketball, rugby)",
+      "link": "https://boxwheelchairs.com/our-wheelchairs/"
+    },
+    {
+      "name": "WCMX Chair",
+      "kind": "Sport wheelchair",
+      "about": "WCMX (wheelchair motocross)",
+      "link": "https://boxwheelchairs.com/our-wheelchairs/"
+    }
+  ],
+  "bromakin-wheelchairs": [
+    {
+      "name": "Aero Racer",
+      "kind": "Racing wheelchair",
+      "about": "Racing (seated or kneeling)",
+      "price": "From £3,795 excl. VAT",
+      "link": "https://bromakin.co.uk/product/bromakin-aero-racer/"
+    }
+  ],
+  "buddy-bike": [
+    {
+      "name": "Buddy Bike Family",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Adaptive inline tandem (child/stoker in front, captain behind steers)",
+      "link": "https://www.buddybike.com/buddybikemodelcomparison"
+    },
+    {
+      "name": "Buddy Bike Sport",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Adaptive inline tandem (front stoker)",
+      "link": "https://www.buddybike.com/buddybikemodelcomparison"
+    }
+  ],
+  "canwin-sports": [
+    {
+      "name": "Canwin sledge hockey sledges",
+      "kind": "Ice sled",
+      "about": "Sled hockey sledge"
+    }
+  ],
+  "carbonbike-usa": [
+    {
+      "name": "R1",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "price": "From $4,150",
+      "link": "https://sportaid.com/carbonbike-usa-r1.html"
+    },
+    {
+      "name": "Revox-33",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://carbonbike-usa-1576766.mybigcommerce.com/"
+    }
+  ],
+  "catrike": [
+    {
+      "name": "Villager / Villager eCAT",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike (high seat)",
+      "price": "$3,250",
+      "link": "https://www.catrike.com/villager"
+    },
+    {
+      "name": "MAX / MAX eCAT",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike (heavy-duty, wide seat)",
+      "price": "$3,650",
+      "link": "https://www.catrike.com/max"
+    },
+    {
+      "name": "Dumont / 5.5.9 / Trail / Expedition / Pocket / All Road / 700",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trikes (general range)",
+      "link": "https://www.catrike.com/catrike-models"
+    }
+  ],
+  "christiania-bikes": [
+    {
+      "name": "Model S (wheelchair transporter)",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Front-box wheelchair trike with ramp door",
+      "price": "$5,000",
+      "link": "https://reach.dog/shop/christiania-bikes-america/products/3103"
+    },
+    {
+      "name": "Model T (taxi)",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Rickshaw / trishaw",
+      "link": "https://www.christianiabikes.com/en/model-t/"
+    }
+  ],
+  "creating-ability": [
+    {
+      "name": "Kayak Chariot",
+      "kind": "For paddling",
+      "about": "Transfer / launch aid",
+      "link": "https://www.creatingability.com/seating-systems/"
+    },
+    {
+      "name": "Outfitted Kayak (Current Designs Solara 120 + seat + outriggers)",
+      "kind": "For paddling",
+      "about": "Outfitted kayak",
+      "link": "https://www.creatingability.com/seating-systems/"
+    },
+    {
+      "name": "Stabilizing Outriggers",
+      "kind": "For paddling",
+      "about": "Outriggers",
+      "link": "https://www.creatingability.com/seating-systems/"
+    },
+    {
+      "name": "Transfer Bench",
+      "kind": "For paddling",
+      "about": "Transfer aid",
+      "link": "https://www.creatingability.com/seating-systems/"
+    },
+    {
+      "name": "Universal Paddling Seat (Basic Seat)",
+      "kind": "For paddling",
+      "about": "Adaptive kayak/canoe seat",
+      "link": "https://www.creatingability.com/seating-systems/"
+    }
+  ],
+  "cycles-toussaint": [
+    {
+      "name": "Ami (trishaw)",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Rickshaw / trishaw"
+    }
+  ],
+  "debug-mobility-products": [
+    {
+      "name": "DeBug EZ Roller",
+      "kind": "Beach wheelchair",
+      "about": "Surf / floating chair (with pontoons)",
+      "price": "$2,389",
+      "link": "https://www.gogrit.us/ez-roller-by-debug"
+    },
+    {
+      "name": "DeBug Fixed Frame All-Terrain Beach Wheelchair",
+      "kind": "Beach wheelchair",
+      "about": "4-wheel fixed frame",
+      "price": "From $2,475",
+      "link": "https://www.rollinginparadise.com/product-page/debug-mobility-products-fixed-frame-all-terrain-beach-wheelchair"
+    },
+    {
+      "name": "DeBug Elevating Leg Rest Beach Wheelchair",
+      "kind": "Beach wheelchair",
+      "about": "4-wheel with elevating leg rest",
+      "link": "https://www.gogrit.us/elevating-leg-rest-beach-wheelchair-by-debug"
+    },
+    {
+      "name": "DeBug Reclining / Tilt-in-Space All-Terrain Beach Wheelchair",
+      "kind": "Beach wheelchair",
+      "about": "4-wheel tilt-in-space / reclining",
+      "link": "https://www.rollinginparadise.com/product-page/debug-mobility-products-reclining-all-terrain-beach-wheelchair"
+    }
+  ],
+  "decathlon": [
+    {
+      "name": "Decathlon BW500",
+      "kind": "Sport wheelchair",
+      "about": "Basketball (entry)"
+    },
+    {
+      "name": "Decathlon TW500",
+      "kind": "Sport wheelchair",
+      "about": "Tennis (entry)"
+    }
+  ],
+  "deschamps": [
+    {
+      "name": "Mobi-Chair floating beach wheelchair",
+      "kind": "Beach wheelchair",
+      "about": "Floating, attendant-pushed",
+      "price": "$2,595",
+      "link": "https://www.medicaldepartmentstore.com/products/mobi-chair-floating-beach-wheelchair"
+    },
+    {
+      "name": "Mobi-Chair",
+      "kind": "Beach wheelchair",
+      "about": "Floating 3-wheel beach chair",
+      "price": "$2,595",
+      "link": "https://www.medicaldepartmentstore.com/products/mobi-chair-floating-beach-wheelchair"
+    }
+  ],
+  "dillenschneider-designs": [
+    {
+      "name": "One-Arm Freedom Canoe Paddle",
+      "kind": "For paddling",
+      "about": "One-arm canoe paddle",
+      "link": "https://dillenschneiderdesigns.com/product-information/"
+    }
+  ],
+  "dynaccess-ltd": [
+    {
+      "name": "Hydra (and Hydra Light)",
+      "kind": "Sit-ski",
+      "about": "Mono-ski (racing)"
+    },
+    {
+      "name": "Tensor",
+      "kind": "Sit-ski",
+      "about": "Mono-ski (performance)"
+    },
+    {
+      "name": "Torque 1",
+      "kind": "Sit-ski",
+      "about": "Mono-ski (racing)"
+    }
+  ],
+  "ecorover-chairs": [
+    {
+      "name": "EcoRover All-Terrain Tracked Powerchair",
+      "kind": "Track chair",
+      "about": "Tracked, Kevlar-belted tracks, power tilt",
+      "link": "https://www.ecoroverchairs.com/"
+    }
+  ],
+  "enabling-technologies": [
+    {
+      "name": "Superlite Bi Ski Outriggers",
+      "kind": "Sit-ski",
+      "about": "Outriggers (bi-ski)",
+      "price": "$479",
+      "link": "https://enablingtech.com/products/superlite-outriggers-bi-ski"
+    },
+    {
+      "name": "Superlite Mono Ski Outriggers",
+      "kind": "Sit-ski",
+      "about": "Outriggers",
+      "price": "$479",
+      "link": "https://enablingtech.com/products/superlite-outriggers-mono-ski"
+    },
+    {
+      "name": "Superlite Stand Up Outriggers",
+      "kind": "Sit-ski",
+      "about": "Outriggers (3-/4-track standing)",
+      "price": "$479",
+      "link": "https://enablingtech.com/products/superlite-outriggers-stand-up"
+    },
+    {
+      "name": "NEXGen Fixed Outriggers",
+      "kind": "Sit-ski",
+      "about": "Fixed outriggers (bi-ski)",
+      "price": "From $550",
+      "link": "https://enablingtech.com/products/nexgen-ii-fixed-outriggers"
+    },
+    {
+      "name": "Kids Bi-Unique Bi Ski",
+      "kind": "Sit-ski",
+      "about": "Bi-ski (child)",
+      "price": "From $2,750",
+      "link": "https://enablingtech.com/products/kids-bi-unique-bi-ski"
+    },
+    {
+      "name": "Bi-Unique Bi Ski",
+      "kind": "Sit-ski",
+      "about": "Bi-ski (entry / program)",
+      "price": "$2,950",
+      "link": "https://enablingtech.com/products/bi-unique-bi-ski"
+    },
+    {
+      "name": "Nordic / XC Slide Unique II",
+      "kind": "Cross-country sit-ski",
+      "about": "Stand-up nordic snow slider",
+      "price": "$3,250",
+      "link": "https://enablingtech.com/products/nordic-slide-unique-ii-snow-slider"
+    },
+    {
+      "name": "Alpine Slide Unique II (snow slider)",
+      "kind": "Sit-ski",
+      "about": "Stand-up snow slider (ski walker)",
+      "price": "$3,250",
+      "link": "https://enablingtech.com/products/alpine-slide-unique-ii-snow-slider"
+    },
+    {
+      "name": "Dynamique Bi Ski (7th gen)",
+      "kind": "Sit-ski",
+      "about": "Bi-ski",
+      "price": "$6,850",
+      "link": "https://enablingtech.com/products/dynamique-bi-ski"
+    },
+    {
+      "name": "Monique Mono Ski",
+      "kind": "Sit-ski",
+      "about": "Mono-ski",
+      "price": "$6,850",
+      "link": "https://enablingtech.com/products/monique-mono-ski"
+    },
+    {
+      "name": "Pique-R Mono Ski",
+      "kind": "Sit-ski",
+      "about": "Mono-ski (performance)",
+      "price": "$6,950",
+      "link": "https://enablingtech.com/products/pique-r-mono-ski"
+    },
+    {
+      "name": "Pique-C Mono Ski",
+      "kind": "Sit-ski",
+      "about": "Mono-ski",
+      "price": "$7,700",
+      "link": "https://enablingtech.com/products/pique-c-mono-ski"
+    },
+    {
+      "name": "Kneeling Cross Country Ski",
+      "kind": "Cross-country sit-ski",
+      "about": "Kneeling XC ski",
+      "link": "https://enablingtech.com/collections/cross-country-sit-ski"
+    }
+  ],
+  "enlitec": [
+    {
+      "name": "RollE-Bike",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Wheelchair bike"
+    }
+  ],
+  "equal-adventure": [
+    {
+      "name": "Boma 7.5 Handlebar",
+      "kind": "Off-road wheelchair",
+      "about": "4WD electric, handlebar + twist throttle, independent suspension, safety cage",
+      "price": "From £12,703",
+      "link": "https://allterrain.equaladventure.org"
+    },
+    {
+      "name": "Boma 7.5 Joystick",
+      "kind": "Off-road wheelchair",
+      "about": "4WD electric, joystick, 4-pt harness",
+      "link": "https://allterrain.equaladventure.org"
+    }
+  ],
+  "exero-technologies": [
+    {
+      "name": "Spike Snow (Seated)",
+      "kind": "Cross-country sit-ski",
+      "about": "Para nordic sit-ski",
+      "price": "$2,999",
+      "link": "https://gogrit.us/spike-snow-by-exero"
+    }
+  ],
+  "extreme-motus": [
+    {
+      "name": "Motus All Terrain Wheelchair",
+      "kind": "Hiking chair",
+      "about": "3-wheel fat-tire push chair (floats)",
+      "price": "From $4,500",
+      "link": "https://extrememotus.com/"
+    }
+  ],
+  "f-one": [
+    {
+      "name": "Sit-Kite Surfboard",
+      "kind": "For surfing and water",
+      "about": "Seated kitesurf board",
+      "link": "https://www.f-one.world/product/sit-kite-surfboard/"
+    }
+  ],
+  "freedom-concepts": [
+    {
+      "name": "DCP12",
+      "kind": "Trike or bike",
+      "about": "Upright trike (Discovery)",
+      "price": "From $4,075",
+      "link": "https://www.rollinginparadise.com/product-page/dcp12"
+    },
+    {
+      "name": "DCP16",
+      "kind": "Trike or bike",
+      "about": "Upright trike (Discovery)",
+      "price": "From $4,210",
+      "link": "https://www.rollinginparadise.com/product-page/dcp16"
+    },
+    {
+      "name": "AS2000",
+      "kind": "Trike or bike",
+      "about": "Upright trike (Adventurer)",
+      "price": "From $4,870",
+      "link": "https://www.rollinginparadise.com/product-page/as2000"
+    },
+    {
+      "name": "ASR16",
+      "kind": "Trike or bike",
+      "about": "Recumbent trike (Odyssey)",
+      "price": "From $4,930",
+      "link": "https://www.rollinginparadise.com/product-page/asr16"
+    },
+    {
+      "name": "ASR2011",
+      "kind": "Trike or bike",
+      "about": "Semi-recumbent trike (Odyssey)",
+      "price": "From $5,230",
+      "link": "https://www.rollinginparadise.com/product-page/asr2011"
+    },
+    {
+      "name": "AS2600",
+      "kind": "Trike or bike",
+      "about": "Upright trike (Adventurer)",
+      "price": "From $5,530",
+      "link": "https://www.rollinginparadise.com/product-page/as2600"
+    },
+    {
+      "name": "ET2611 (Excursion)",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Adaptive tandem trike (rear captain steers)",
+      "price": "From $7,480",
+      "link": "https://www.rollinginparadise.com/product-page/copy-of-asr2011"
+    },
+    {
+      "name": "DCP Mini",
+      "kind": "Trike or bike",
+      "about": "Upright trike (Discovery)",
+      "link": "https://freedomconcepts.com/product/product-line/adaptive-bikes/"
+    },
+    {
+      "name": "EHDU12",
+      "kind": "Trike or bike",
+      "about": "Upright hand trike (Expedition)",
+      "link": "https://freedomconcepts.com/product/product-line/adaptive-bikes/"
+    },
+    {
+      "name": "EHDU16",
+      "kind": "Trike or bike",
+      "about": "Upright hand trike (Expedition)",
+      "link": "https://freedomconcepts.com/product/product-line/adaptive-bikes/"
+    },
+    {
+      "name": "EHDU20",
+      "kind": "Trike or bike",
+      "about": "Upright hand trike (Expedition)",
+      "link": "https://freedomconcepts.com/product/product-line/adaptive-bikes/"
+    }
+  ],
+  "freedom-trax": [
+    {
+      "name": "FTX (Extreme)",
+      "kind": "Power add-on",
+      "about": "Powered track attachment",
+      "price": "$7,799",
+      "link": "https://www.rollinginparadise.com/freedom-trax"
+    },
+    {
+      "name": "FTX",
+      "kind": "Track chair",
+      "about": "Tracked power base, tracks outboard of rear wheels",
+      "price": "From $7,799",
+      "link": "https://www.rollinginparadise.com/product-page/freedom-trax-ftx"
+    },
+    {
+      "name": "FT 1 Pro",
+      "kind": "Track chair",
+      "about": "Tracked power base that a manual wheelchair docks onto",
+      "price": "From $7,999",
+      "link": "https://www.rollinginparadise.com/product-page/freedom-trax-ft-1-pro"
+    }
+  ],
+  "freewheel-llc": [
+    {
+      "name": "FreeWheel Wheelchair Attachment",
+      "about": "Passive front-wheel attachment",
+      "price": "$649",
+      "link": "https://www.gofreewheel.com/product-page/freewheel-standard-black"
+    }
+  ],
+  "gm-system": [
+    {
+      "name": "Gotoski",
+      "kind": "Sit-ski",
+      "about": "Piloted sit-ski"
+    },
+    {
+      "name": "X BE FREE",
+      "kind": "Sit-ski",
+      "about": "Bi-ski"
+    }
+  ],
+  "grit": [
+    {
+      "name": "Freedom Chair 3.0",
+      "kind": "Off-road wheelchair",
+      "about": "Lever-drive 3-wheel",
+      "price": "$2,995",
+      "link": "https://www.gogrit.us/grit-freedom-chair-3-0/"
+    },
+    {
+      "name": "Freedom Chair Spartan",
+      "kind": "Off-road wheelchair",
+      "about": "Lever-drive 3-wheel",
+      "price": "$3,895",
+      "link": "https://www.gogrit.us/grit-freedom-chair-spartan/"
+    },
+    {
+      "name": "Freedom Chair Pro",
+      "kind": "Off-road wheelchair",
+      "about": "Lever-drive 3-wheel",
+      "price": "$4,395",
+      "link": "https://www.gogrit.us/grit-freedom-chair-pro/"
+    },
+    {
+      "name": "GRIT Junior",
+      "kind": "Off-road wheelchair",
+      "about": "Lever-drive 3-wheel",
+      "price": "$4,995",
+      "link": "https://www.gogrit.us/grit-junior/"
+    }
+  ],
+  "handi-technology": [
+    {
+      "name": "Snowheel gondola ski cart",
+      "about": "Wheeled cart for sit-skis"
+    }
+  ],
+  "hase-bikes": [
+    {
+      "name": "Kettwiesel ONE / ONE PLUS",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike, under-seat steering",
+      "price": "From €8,600",
+      "link": "https://www.hasebikes.com/en/kettwiesel-one"
+    },
+    {
+      "name": "Kettwiesel ONE Handbike",
+      "kind": "Trike or bike",
+      "about": "Recumbent hand trike on Kettwiesel platform",
+      "price": "From €11,299",
+      "link": "https://www.hasebikes.com/en/handcycle"
+    },
+    {
+      "name": "Kettwiesel ONE UP / ONE UP PLUS",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike, above-seat (hop-off) steering",
+      "price": "From €8,600",
+      "link": "https://www.hasebikes.com/en/kettwiesel-one"
+    },
+    {
+      "name": "Trets",
+      "kind": "Trike or bike",
+      "about": "Therapy recumbent trike (kids)",
+      "price": "From €4,954",
+      "link": "https://www.hasebikes.com/en/trets"
+    },
+    {
+      "name": "Trigo (UP) E",
+      "kind": "Trike or bike",
+      "about": "Recumbent tadpole trike (upright-ish, compact)",
+      "price": "From €5,690",
+      "link": "https://www.hasebikes.com/en/trigo"
+    },
+    {
+      "name": "Trix",
+      "kind": "Trike or bike",
+      "about": "Therapy recumbent trike (kids/teens)",
+      "price": "From €4,955",
+      "link": "https://www.hasebikes.com/en/trix"
+    },
+    {
+      "name": "Pino (non-electric)",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Semi-recumbent tandem",
+      "price": "From €6,450",
+      "link": "https://www.hasebikes.com/en/pino"
+    },
+    {
+      "name": "Pino E",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Semi-recumbent tandem (recumbent front seat)",
+      "price": "From €9,990",
+      "link": "https://www.hasebikes.com/en/pino-e"
+    },
+    {
+      "name": "Kettwiesel TWO",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Side-by-side tandem trike",
+      "link": "https://www.hasebikes.com/en/kettwiesel-two"
+    }
+  ],
+  "hcp-swiss": [
+    {
+      "name": "eTribike Noemi",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Wheelchair bike"
+    }
+  ],
+  "honda-sun": [
+    {
+      "name": "IDOMI",
+      "kind": "Racing wheelchair",
+      "about": "Racing (entry)",
+      "link": "https://www.yachiyo.motherson.com/products/cfrpproducts/wcr"
+    },
+    {
+      "name": "KAKERU Flagship",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://global.honda/en/tech/wheelchair_racing/kakeru/"
+    },
+    {
+      "name": "KAKERU Standard",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://www.yachiyo.motherson.com/products/cfrpproducts/wcr"
+    }
+  ],
+  "huckleberry-hiking": [
+    {
+      "name": "Cascade Tandem Hiking Cart",
+      "kind": "Hiking chair",
+      "about": "Single fat-wheel rickshaw with hip harness (1 Sherpa)",
+      "price": "$2,499",
+      "link": "https://huckleberryhiking.com/"
+    }
+  ],
+  "huka": [
+    {
+      "name": "Cortes / adult tricycles",
+      "kind": "Trike or bike",
+      "about": "Upright delta trikes",
+      "link": "https://www.huka.nl/en/product/cortes/"
+    },
+    {
+      "name": "Diaz",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Wheelchair in front, detachable, suspended",
+      "link": "https://www.huka.nl/en/product-categories/wheelchair-bike/"
+    },
+    {
+      "name": "Duet (Rollfiets)",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Wheelchair in front, detachable",
+      "link": "https://www.huka.nl/en/product/duet/"
+    },
+    {
+      "name": "Pendel (wheelchair scooter)",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Powered wheelchair pusher",
+      "link": "https://www.huka.nl/wp-content/uploads/2020/07/Wheelchair-scooter-Pendel-leaflet.pdf"
+    }
+  ],
+  "inclusive-inc": [
+    {
+      "name": "Air Shock fish-fighting rod holder",
+      "kind": "For fishing and hunting",
+      "about": "Wheelchair rod holder",
+      "price": "AED 2,970",
+      "link": "https://inclusiveinc.org/products/air-shock-wheelchair-fishing-rod-holder"
+    },
+    {
+      "name": "Compound bow / crossbow wheelchair mount",
+      "kind": "For fishing and hunting",
+      "about": "Bow mount",
+      "price": "AED 4,020",
+      "link": "https://inclusiveinc.org/products/compound-bow-mount"
+    },
+    {
+      "name": "Powershooter powered gun mount",
+      "kind": "For fishing and hunting",
+      "about": "Powered gun mount",
+      "price": "AED 9,512",
+      "link": "https://inclusiveinc.org/products/gun"
+    },
+    {
+      "name": "Sharpshooter limited-arm gun mount",
+      "kind": "For fishing and hunting",
+      "about": "Gun mount",
+      "price": "AED 3,339",
+      "link": "https://inclusiveinc.org/products/sharpshooter"
+    }
+  ],
+  "innovative-adaptive-technologies": [
+    {
+      "name": "Sit Ski Trainer",
+      "kind": "Sit-ski",
+      "about": "Dry-land sit-ski trainer",
+      "price": "$4,000",
+      "link": "http://innovativeadaptivetechnologies.com/"
+    }
+  ],
+  "joelette-and-co": [
+    {
+      "name": "Joëlette Sofao",
+      "kind": "Beach wheelchair",
+      "about": "Floating beach chair",
+      "price": "From €3,159 excl. VAT"
+    },
+    {
+      "name": "e-Joëlette / Joëlette eMotion",
+      "kind": "Hiking chair",
+      "about": "Single-wheel hiking chair, electric assist",
+      "price": "€8,032 excl. VAT",
+      "link": "https://www.johnpreston.ie/joelette-adventure-single-wheel-mountain-wheelchair"
+    },
+    {
+      "name": "Joëlette (single-wheel)",
+      "kind": "Hiking chair",
+      "about": "Single-wheel hiking chair (2+ guides)",
+      "price": "€5,085 excl. VAT",
+      "link": "https://www.johnpreston.ie/joelette-adventure-single-wheel-mountain-wheelchair"
+    },
+    {
+      "name": "Joëlette Finisher",
+      "kind": "Hiking chair",
+      "about": "Racing / running push chair",
+      "price": "€3,981 excl. VAT"
+    },
+    {
+      "name": "Joëlette Kid",
+      "kind": "Hiking chair",
+      "about": "Child all-terrain chair",
+      "price": "€3,094 excl. VAT",
+      "link": "https://www.johnpreston.ie/joelette-kid-all-terrain-wheelchair"
+    },
+    {
+      "name": "Joëlette TWIN",
+      "kind": "Hiking chair",
+      "about": "Double-wheel hiking chair (also as kit)"
+    },
+    {
+      "name": "FMS piloted bi-ski",
+      "kind": "Sit-ski",
+      "about": "Piloted bi-ski"
+    }
+  ],
+  "kbg": [
+    {
+      "name": "KBG Lynx Mono Ski",
+      "kind": "Sit-ski",
+      "about": "Mono-ski",
+      "price": "From $5,200"
+    }
+  ],
+  "klaxon-mobility": [
+    {
+      "name": "Klick Light",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "link": "https://www.etac.com/products/power-assist/front-mounted/klick-light/"
+    },
+    {
+      "name": "Klick Monster",
+      "kind": "Power add-on",
+      "about": "Off-road front e-drive",
+      "link": "https://www.etac.com/products/power-assist/front-mounted/klick-monster/"
+    },
+    {
+      "name": "Klick Power",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "link": "https://www.etac.com/products/power-assist/front-mounted/klick-power/"
+    },
+    {
+      "name": "Klick Power Plus",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "link": "https://www.etac.com/products/power-assist/front-mounted/klick-power-plus/"
+    },
+    {
+      "name": "Klick Race",
+      "kind": "Power add-on",
+      "about": "High-power front e-drive",
+      "link": "https://www.etac.com/products/power-assist/front-mounted/klaxon-klick-race/"
+    },
+    {
+      "name": "Klick Scrambler",
+      "kind": "Power add-on",
+      "about": "All-terrain front e-drive",
+      "link": "https://www.etac.com/products/power-assist/front-mounted/klaxon-klick-scrambler/"
+    },
+    {
+      "name": "Twist",
+      "kind": "Power add-on",
+      "about": "Multi-position (front or rear) drive wheel",
+      "link": "https://www.etac.com/products/power-assist/rear-mounted-power-assists/twist/"
+    },
+    {
+      "name": "Twist R",
+      "kind": "Power add-on",
+      "about": "Rear-mounted drive wheel",
+      "link": "https://www.etac.com/products/power-assist/rear-mounted-power-assists/twist-r/"
+    }
+  ],
+  "ksm-beach-mobility-chairs": [
+    {
+      "name": "KSM Beach Mobility Chair",
+      "kind": "Beach wheelchair",
+      "about": "Amphibious floating 4-wheel chair",
+      "link": "https://www.ksmbeachmobilitychairs.com.au/about.html"
+    }
+  ],
+  "lasher": [
+    {
+      "name": "Lasher XC-Ski",
+      "kind": "Cross-country sit-ski",
+      "about": "Cross-country sit-ski",
+      "price": "From $1,995",
+      "link": "https://www.lashersport.com/xc-ski"
+    }
+  ],
+  "lazelec": [
+    {
+      "name": "Mobile Dream",
+      "about": "4WD electric all-terrain quadricycle",
+      "link": "https://medicalexpo.com/prod/lazelec/product-4589427-1194618.html"
+    }
+  ],
+  "liquidaccess": [
+    {
+      "name": "Delgar Sling",
+      "kind": "For surfing and water",
+      "about": "Tow-rope sling (grip aid)",
+      "price": "$450",
+      "link": "https://liquidaccess.org/shop/"
+    },
+    {
+      "name": "Quad Back",
+      "kind": "For surfing and water",
+      "about": "High back for sit-ski",
+      "price": "$525",
+      "link": "https://liquidaccess.org/shop/"
+    },
+    {
+      "name": "Ski-Seat (cage)",
+      "kind": "For surfing and water",
+      "about": "Sit-ski seat/cage",
+      "price": "$1,350",
+      "link": "https://liquidaccess.org/shop/"
+    },
+    {
+      "name": "Wakeboard Seat (cage)",
+      "kind": "For surfing and water",
+      "about": "Sit wakeboard seat",
+      "price": "$1,595",
+      "link": "https://liquidaccess.org/shop/"
+    },
+    {
+      "name": "AOS Ski",
+      "kind": "For surfing and water",
+      "about": "Intermediate sit-ski",
+      "price": "$1,995",
+      "link": "https://liquidaccess.org/shop/"
+    },
+    {
+      "name": "FreshStart Ski",
+      "kind": "For surfing and water",
+      "about": "Beginner sit-ski",
+      "price": "$1,995",
+      "link": "https://liquidaccess.org/shop/"
+    },
+    {
+      "name": "Phoenix Ski",
+      "kind": "For surfing and water",
+      "about": "Competition slalom sit-ski",
+      "price": "$2,270",
+      "link": "https://liquidaccess.org/shop/"
+    },
+    {
+      "name": "AirSki XGR",
+      "kind": "For surfing and water",
+      "about": "Jump sit-ski",
+      "price": "$2,395",
+      "link": "https://liquidaccess.org/shop/"
+    }
+  ],
+  "living-spinal": [
+    {
+      "name": "Slick Skis caster skis",
+      "about": "Wheelchair caster skis (front)",
+      "price": "$149",
+      "link": "https://www.amplife.co/products/slick-skis-snow-sand-wheelchair-caster-skis"
+    }
+  ],
+  "loh-medical": [
+    {
+      "name": "Floating Beach Wheelchair",
+      "kind": "Beach wheelchair",
+      "about": "Floating balloon-tire beach chair",
+      "link": "https://lohmedical.com/en/products/accessibility/floating-beach-wheelchair"
+    }
+  ],
+  "loopwheels": [
+    {
+      "name": "Loopwheels (Urban / LT / Extreme)",
+      "about": "Suspension rear wheels",
+      "price": "From $4,499"
+    }
+  ],
+  "magic-mobility": [
+    {
+      "name": "Extreme X8",
+      "kind": "Off-road wheelchair",
+      "about": "4x4 articulating frame",
+      "price": "From £14,750",
+      "link": "https://www.sunrisemedical.com/power-wheelchairs/magic-mobility/4x4-all-terrain/extreme-x8"
+    },
+    {
+      "name": "Frontier V4 Off-Road FWD",
+      "kind": "Off-road wheelchair",
+      "about": "Front-wheel drive off-road",
+      "link": "https://www.magicmobility.com.au/wheelchairs/frontier-v4-off-road-fwd-electric-wheelchair/"
+    },
+    {
+      "name": "Frontier V4 Off-Road RWD",
+      "kind": "Off-road wheelchair",
+      "about": "Rear-wheel drive off-road",
+      "link": "https://www.magicmobility.com.au/wheelchairs/frontier-v4-off-road-rwd-electric-wheelchair/"
+    },
+    {
+      "name": "Frontier V6 All-Terrain",
+      "kind": "Off-road wheelchair",
+      "about": "6-wheel mid-wheel drive",
+      "link": "https://www.magicmobility.com.au/wheelchairs/frontier-v6-all-terrain-electric-wheelchair/"
+    },
+    {
+      "name": "Magic 360 Off-Road",
+      "kind": "Off-road wheelchair",
+      "about": "Mid-wheel drive off-road",
+      "link": "https://www.magicmobility.com.au/wheelchairs/magic360-offroad-electric-wheelchair/"
+    },
+    {
+      "name": "XT4",
+      "kind": "Off-road wheelchair",
+      "about": "4x4 independent pivoting arms",
+      "link": "https://www.sunrisemedical.com/power-wheelchairs/magic-mobility/4x4-all-terrain/xt4"
+    }
+  ],
+  "maiden-skis": [
+    {
+      "name": "Maiden custom sit-skis (skis for mono/bi-skis)",
+      "kind": "Sit-ski",
+      "about": "Custom skis for sit-skis"
+    }
+  ],
+  "matsunaga-manufactory": [
+    {
+      "name": "CFRP Para-badminton wheelchair",
+      "kind": "Sport wheelchair",
+      "about": "Badminton",
+      "link": "https://carbonmagic.com/en/products/62_detail.html"
+    }
+  ],
+  "melrose-wheelchairs": [
+    {
+      "name": "Bowls",
+      "kind": "Sport wheelchair",
+      "about": "Lawn bowls",
+      "link": "https://melrosechairs.co.nz/wheelchairs/bowls.html"
+    },
+    {
+      "name": "Gazelle",
+      "kind": "Sport wheelchair",
+      "about": "Tennis (also Adjustable)",
+      "link": "https://melrosechairs.co.nz/wheelchairs/gazelle.html"
+    },
+    {
+      "name": "Lynx",
+      "kind": "Sport wheelchair",
+      "about": "Badminton",
+      "link": "https://melrosechairs.co.nz/"
+    },
+    {
+      "name": "Orion",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://melrosechairs.co.nz/wheelchairs/orion.html"
+    },
+    {
+      "name": "Rhino",
+      "kind": "Sport wheelchair",
+      "about": "Wheelchair rugby (lo/hi point)",
+      "link": "https://melrosechairs.co.nz/wheelchairs/rhino.html"
+    },
+    {
+      "name": "Torpedo",
+      "kind": "Sport wheelchair",
+      "about": "AFL (Australian football)",
+      "link": "https://melrosechairs.co.nz/wheelchairs/torpedo.html"
+    },
+    {
+      "name": "Warrior",
+      "kind": "Sport wheelchair",
+      "about": "Rugby league",
+      "link": "https://melrosechairs.co.nz/wheelchairs/warrior.html"
+    },
+    {
+      "name": "Wolverine",
+      "kind": "Sport wheelchair",
+      "about": "Lacrosse",
+      "link": "https://melrosechairs.co.nz/wheelchairs/lacrosse.html"
+    }
+  ],
+  "misty-mountain-threadworks": [
+    {
+      "name": "ARC Spreader Bar",
+      "kind": "For climbing",
+      "about": "Harness spreader",
+      "price": "$129.95",
+      "link": "https://reach.dog/shop/abee-inc/products/adaptive-ropes-course-spreader-bar"
+    },
+    {
+      "name": "Wellman Pull Up Bar",
+      "kind": "For climbing",
+      "about": "Self-ascent bar",
+      "price": "$499.95",
+      "link": "https://reach.dog/shop/misty-mountain-threadworks/products/wellman-pull-up-bar"
+    },
+    {
+      "name": "Wellman ARC Harness",
+      "kind": "For climbing",
+      "about": "Adaptive seat harness",
+      "price": "$699.95",
+      "link": "https://reach.dog/shop/misty-mountain-threadworks/products/wellman-arc-harness"
+    },
+    {
+      "name": "Easy Seat Harness",
+      "kind": "For climbing",
+      "about": "Padded seat harness"
+    },
+    {
+      "name": "Wellman Chest Harness",
+      "kind": "For climbing",
+      "about": "Chest harness"
+    }
+  ],
+  "mogo-wheelchairs": [
+    {
+      "name": "Blindside",
+      "kind": "Sport wheelchair",
+      "about": "Sport (unspecified, likely rugby)",
+      "link": "https://www.mogowheelchairs.com.au/our-chairs/wheelchair-sports/mogo-wheelchair/blindside"
+    },
+    {
+      "name": "Crackerjack",
+      "kind": "Sport wheelchair",
+      "about": "Sport (unspecified)",
+      "link": "https://www.mogowheelchairs.com.au/our-chairs/wheelchair-sports/mogo-wheelchair/crackerjack"
+    },
+    {
+      "name": "Quickshot",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "link": "https://www.mogowheelchairs.com.au/our-chairs/wheelchair-sports/mogo-wheelchair/quickshot"
+    },
+    {
+      "name": "Trojan",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://www.mogowheelchairs.com.au/our-chairs/wheelchair-sports/mogo-wheelchair/trojan"
+    }
+  ],
+  "mountain-trike-company": [
+    {
+      "name": "eTrike",
+      "kind": "Off-road wheelchair",
+      "about": "Lever-drive 3-wheel with hub motor",
+      "link": "https://www.mountaintrike.com/products/etrike"
+    },
+    {
+      "name": "Mountain Trike",
+      "kind": "Off-road wheelchair",
+      "about": "Lever-drive 3-wheel",
+      "link": "https://www.mountaintrike.com/products/mountain-trike"
+    },
+    {
+      "name": "Mountain Trike for Kids",
+      "kind": "Off-road wheelchair",
+      "about": "Lever-drive 3-wheel, child size",
+      "link": "https://www.mountaintrike.com/products/mountain-trike-for-kids"
+    },
+    {
+      "name": "MT ePush",
+      "kind": "Off-road wheelchair",
+      "about": "Attendant-pushed 3-wheel with electric assist",
+      "link": "https://www.mountaintrike.com/products/mt-e-push"
+    },
+    {
+      "name": "MT Evo",
+      "kind": "Off-road wheelchair",
+      "about": "Lever-drive 3-wheel adapted for limited hand function",
+      "link": "https://www.mountaintrike.com/products/mt-evo"
+    },
+    {
+      "name": "MT Push",
+      "kind": "Off-road wheelchair",
+      "about": "Attendant-pushed 3-wheel",
+      "link": "https://www.mountaintrike.com/products/mt-push"
+    },
+    {
+      "name": "SDMotion Trike",
+      "kind": "Off-road wheelchair",
+      "about": "Joystick power 3-wheel",
+      "link": "https://www.mountaintrike.com/products/sd-motion-trike"
+    },
+    {
+      "name": "eKit",
+      "kind": "Power add-on",
+      "about": "Retrofit kit",
+      "link": "https://www.mountaintrike.com/products/ekit"
+    }
+  ],
+  "nihola": [
+    {
+      "name": "COMBO / TAXI",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Taxi / wheelchair trike",
+      "link": "https://nihola.com/nihola-combo/"
+    },
+    {
+      "name": "FLEX2",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Wheelchair cargo trike (front-loading box)",
+      "link": "https://nihola.com/nihola-flex2/"
+    },
+    {
+      "name": "REHAB",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Cargo trike with special seat (e.g. R82 Panda)",
+      "link": "https://nihola.com/nihola-rehab/"
+    }
+  ],
+  "notawheelchair": [
+    {
+      "name": "The Rig 2.0",
+      "about": "4-wheel adaptive electric ATV, fat tire",
+      "price": "$6,999",
+      "link": "https://notawheelchair.com/products/the-rig-2-0"
+    }
+  ],
+  "offcarr": [
+    {
+      "name": "Ace",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "link": "https://medicalexpo.com/prod/off-carr/product-113230-1110390.html"
+    },
+    {
+      "name": "Alley Hoop (and Alley Hoop Kid)",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://medicalexpo.com/prod/off-carr/product-113230-759969.html"
+    },
+    {
+      "name": "Top Spin",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "link": "https://www.medicalexpo.com/prod/off-carr/product-113230-1110391.html"
+    }
+  ],
+  "orthotec": [
+    {
+      "name": "OT FOXX M3",
+      "kind": "Racing wheelchair",
+      "about": "Racing (kneeling, T52-54)",
+      "price": "CHF 29,300 excl. VAT",
+      "link": "https://www.paraplegie.ch/orthotecsports/en/products/racing-wheelchair"
+    },
+    {
+      "name": "Orthotec cross-country sledge",
+      "kind": "Cross-country sit-ski",
+      "about": "Cross-country sledge (made to measure)"
+    }
+  ],
+  "ottobock": [
+    {
+      "name": "ParaGolfer",
+      "about": "Powered standing golf chair",
+      "link": "https://aidacare.com.au/products/wheelchairs/custom-power-wheelchairs/front-wheel-drive/paragolfer"
+    },
+    {
+      "name": "Invader Badminton",
+      "kind": "Sport wheelchair",
+      "about": "Badminton",
+      "link": "https://ottobock.com/en-lk/wheelchairs/sports-wheelchairs"
+    },
+    {
+      "name": "Invader Basketball Ultralight",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://www.ottobock.com/en-lk/product/480S26--20000---K-61012"
+    },
+    {
+      "name": "Invader High Performance",
+      "kind": "Sport wheelchair",
+      "about": "Tennis / basketball",
+      "link": "https://ottobock.com/en-lk/wheelchairs/sports-wheelchairs"
+    },
+    {
+      "name": "Invader Pointer",
+      "kind": "Sport wheelchair",
+      "about": "Basketball / tennis / badminton (recreational)",
+      "link": "https://www.ottobock.com/en-lk/product/480S26--00000---K-60924"
+    },
+    {
+      "name": "Invader Rugby",
+      "kind": "Sport wheelchair",
+      "about": "Wheelchair rugby",
+      "link": "https://ottobock.com/en-lk/wheelchairs/sports-wheelchairs"
+    },
+    {
+      "name": "Multisport",
+      "kind": "Sport wheelchair",
+      "about": "Basketball / tennis / dance (entry)",
+      "link": "https://www.ottobock.com/en-lk/product/480S143-132841"
+    }
+  ],
+  "outrider-usa": [
+    {
+      "name": "Coyote 4WD",
+      "kind": "Off-road wheelchair",
+      "about": "4WD electric off-road chair, lever controls",
+      "price": "From $13,985",
+      "link": "https://www.outriderusa.com/"
+    }
+  ],
+  "ox-engineering": [
+    {
+      "name": "CARBON GPX",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://www.oxgroup.co.jp/products_sports/carbon-gpx"
+    },
+    {
+      "name": "CARBON GPX-T24 (Toyota x OX)",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://www.oxgroup.co.jp/products_sports/carbon-gpx-2"
+    },
+    {
+      "name": "GP-S",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://www.oxgroup.co.jp/products_sports/gp-s"
+    },
+    {
+      "name": "GPX-R24",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://www.oxgroup.co.jp/products_sports/gpx-r24"
+    },
+    {
+      "name": "GPX-SR",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://www.oxgroup.co.jp/products_sports/gpx-sr"
+    },
+    {
+      "name": "BDZ",
+      "kind": "Sport wheelchair",
+      "about": "Badminton",
+      "link": "https://www.oxgroup.co.jp/products_sports/%e3%83%90%e3%83%89%e3%83%9f%e3%83%b3%e3%83%88%e3%83%b3%e7%94%a8"
+    },
+    {
+      "name": "BWA",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://www.oxgroup.co.jp/products_sports/bwa"
+    },
+    {
+      "name": "BWM II",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://www.oxgroup.co.jp/products_sports/bwm%e2%85%a1"
+    },
+    {
+      "name": "BWZ",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://www.oxgroup.co.jp/products_sports/bwz"
+    },
+    {
+      "name": "TRA",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "link": "https://www.oxgroup.co.jp/products_sports/tra"
+    },
+    {
+      "name": "TRZ",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "link": "https://www.oxgroup.co.jp/products_sports/trz"
+    },
+    {
+      "name": "WeeGO",
+      "kind": "Sport wheelchair",
+      "about": "Children's multi-sport",
+      "link": "https://www.oxgroup.co.jp/products_sports/weego"
+    }
+  ],
+  "paratrek": [
+    {
+      "name": "Trekker (6th generation)",
+      "kind": "Hiking chair",
+      "about": "Multi-helper hiking chair, MTB wheels"
+    }
+  ],
+  "paravan-gmbh": [
+    {
+      "name": "PR 4X",
+      "kind": "Off-road wheelchair",
+      "about": "4WD powerchair, 4 independent suspensions, seat lift"
+    }
+  ],
+  "per4max": [
+    {
+      "name": "Thunder Mini",
+      "kind": "Sport wheelchair",
+      "about": "Youth multi-sport",
+      "price": "From $3,445",
+      "link": "https://per4max.com/collections/sport/products/thunder-mini"
+    },
+    {
+      "name": "Thunder Basketball",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "price": "From $3,895",
+      "link": "https://per4max.com/collections/sport/products/thunder-basketball"
+    },
+    {
+      "name": "Thunder Tennis",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "price": "From $3,895",
+      "link": "https://per4max.com/collections/sport/products/thunder-tennis"
+    },
+    {
+      "name": "Thunder Softball",
+      "kind": "Sport wheelchair",
+      "about": "Softball (NWSA)",
+      "price": "From $3,995",
+      "link": "https://per4max.com/collections/sport/products/thunder-softball"
+    },
+    {
+      "name": "X-Fit",
+      "kind": "Sport wheelchair",
+      "about": "Adaptive CrossFit / fitness",
+      "price": "From $4,345",
+      "link": "https://per4max.com/collections/sport/products/x-fit"
+    },
+    {
+      "name": "Thunder Adjustable",
+      "kind": "Sport wheelchair",
+      "about": "Adjustable multi-sport / program chair",
+      "price": "From $4,595",
+      "link": "https://per4max.com/collections/sport/products/thunder-adjustable"
+    },
+    {
+      "name": "Titanium Thunder Basketball",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "price": "From $7,745",
+      "link": "https://per4max.com/collections/sport/products/titanium-thunder-basketball"
+    }
+  ],
+  "permobil": [
+    {
+      "name": "SmartDrive MX2+ with PushTracker E2",
+      "kind": "Power add-on",
+      "about": "Rear push-assist wheel",
+      "price": "$7,529",
+      "link": "https://www.permobil.com/"
+    }
+  ],
+  "pfautec": [
+    {
+      "name": "Scoobo+",
+      "kind": "Trike or bike",
+      "about": "Semi-recumbent delta trike",
+      "price": "From €6,199",
+      "link": "https://www.pfautec.de/en/products/tricycles/scoobo"
+    },
+    {
+      "name": "Tibo+ / Movi CX / Eno AP / Lano / Scoobo Smart / Smoo",
+      "kind": "Trike or bike",
+      "about": "Adult special trikes (Tibo = recumbent 4-wheeler)",
+      "link": "https://www.pfautec.de/en/"
+    }
+  ],
+  "praschberger": [
+    {
+      "name": "Langlaufschlitten (Cross-country sledge)",
+      "kind": "Cross-country sit-ski",
+      "about": "Cross-country sledge",
+      "link": "https://praschberger.com/langlaufschlitten/"
+    },
+    {
+      "name": "Monoski",
+      "kind": "Sit-ski",
+      "about": "Mono-ski",
+      "link": "https://praschberger.com/monoski/"
+    },
+    {
+      "name": "Monoski Bullet",
+      "kind": "Sit-ski",
+      "about": "Mono-ski (racing / performance)",
+      "link": "https://praschberger.com/monoski-bullet/"
+    },
+    {
+      "name": "Snowball",
+      "kind": "Sit-ski",
+      "about": "Mono-ski (child)",
+      "link": "https://praschberger.com/snowball/"
+    }
+  ],
+  "pro-activ-reha-technik": [
+    {
+      "name": "WHEEL-E",
+      "kind": "Power add-on",
+      "about": "Front e-drive (towing device)"
+    }
+  ],
+  "probst-ag": [
+    {
+      "name": "Probst carbon cross-country sledge",
+      "kind": "Cross-country sit-ski",
+      "about": "Cross-country racing sledge"
+    }
+  ],
+  "prodaptive-b-v": [
+    {
+      "name": "Twinrider",
+      "kind": "Sit-ski",
+      "about": "Seated snowboard frame"
+    }
+  ],
+  "quantum-rehab": [
+    {
+      "name": "Quantum Outback 4x4",
+      "kind": "Off-road wheelchair",
+      "about": "4x4, four independent motors",
+      "price": "£13,800",
+      "link": "https://activemob.co.uk/products/quantum-outback-electric-wheelchair-from-9500"
+    }
+  ],
+  "reactive-adaptations": [
+    {
+      "name": "Stinger",
+      "kind": "Trike or bike",
+      "about": "Recumbent foot-pedal off-road trike, rear suspension",
+      "price": "$9,500",
+      "link": "https://reactiveadaptations.com/stinger-offroad-recumbent-bicycle/"
+    }
+  ],
+  "rehasense": [
+    {
+      "name": "Double Arm 12\" Outdoor Front Track Wheel",
+      "about": "Passive outdoor front caster wheels",
+      "price": "$975"
+    },
+    {
+      "name": "Eco Travel LX",
+      "kind": "Power add-on",
+      "about": "Travel front e-drive",
+      "price": "$4,692"
+    },
+    {
+      "name": "Eco Assist",
+      "kind": "Power add-on",
+      "about": "Lightweight front e-drive",
+      "price": "$4,950"
+    },
+    {
+      "name": "PAWS City 12\"",
+      "kind": "Power add-on",
+      "about": "Front e-drive (clamp & lift)",
+      "price": "$7,850",
+      "link": "https://bike-on.com/shop/p/rehasense-paws-city"
+    },
+    {
+      "name": "PAWS City 14\"",
+      "kind": "Power add-on",
+      "about": "Front e-drive (clamp & lift)",
+      "price": "$8,350",
+      "link": "https://bike-on.com/shop/p/rehasense-paws-city-2569p"
+    },
+    {
+      "name": "PAWS Cruiser",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "price": "$9,510",
+      "link": "https://bike-on.com/shop/p/rehasense-paws-cruiser"
+    },
+    {
+      "name": "PAWS Tourer",
+      "kind": "Power add-on",
+      "about": "All-terrain front e-drive",
+      "price": "$10,190",
+      "link": "https://bike-on.com/shop/p/rehasense-paws-tourer"
+    }
+  ],
+  "rgk-wheelchairs": [
+    {
+      "name": "Match Point (formerly Quickie Matchpoint)",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "price": "From $2,695",
+      "link": "https://www.rollinginparadise.com/sport-wheelchairs"
+    },
+    {
+      "name": "AllCourt (formerly Quickie All Court)",
+      "kind": "Sport wheelchair",
+      "about": "Basketball / all-court",
+      "price": "From $3,656",
+      "link": "https://www.rollinginparadise.com/sport-wheelchairs"
+    },
+    {
+      "name": "Elite",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "price": "From $4,873",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/elite"
+    },
+    {
+      "name": "GrandSlam",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "price": "From $4,873",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/grandslam"
+    },
+    {
+      "name": "Predator",
+      "kind": "Sport wheelchair",
+      "about": "Wheelchair rugby",
+      "price": "From $7,835",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/predator"
+    },
+    {
+      "name": "Frontwheel",
+      "about": "Passive large front-wheel attachment",
+      "link": "https://www.sunrisemedical.com.au/wheelchairs/rgk/customised-wheelchairs/frontwheel"
+    },
+    {
+      "name": "Sprint",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sprint"
+    },
+    {
+      "name": "Sprint X",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sprintx"
+    },
+    {
+      "name": "Allstar",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/allstar"
+    },
+    {
+      "name": "Allstar A2",
+      "kind": "Sport wheelchair",
+      "about": "Basketball (adjustable)",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/allstar-a2"
+    },
+    {
+      "name": "Club Sport",
+      "kind": "Sport wheelchair",
+      "about": "Multi-sport (club/school)",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/club-sport"
+    },
+    {
+      "name": "Danza",
+      "kind": "Sport wheelchair",
+      "about": "Dance",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/dance-chairs"
+    },
+    {
+      "name": "Elite CX",
+      "kind": "Sport wheelchair",
+      "about": "Basketball (carbon seat)",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/elite-cx"
+    },
+    {
+      "name": "Elite RL",
+      "kind": "Sport wheelchair",
+      "about": "Rugby league",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/elite-rl"
+    },
+    {
+      "name": "Elite X",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/elite-x"
+    },
+    {
+      "name": "GrandSlam CX",
+      "kind": "Sport wheelchair",
+      "about": "Tennis (carbon fibre seat)",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/grandslam-cx-tennis-wheelchair-carbon-fibre-seat-rgk-wheelchairs"
+    },
+    {
+      "name": "GrandSlam X",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "link": "https://rgkwheelchairs.com/wheelchairs/sport-wheelchairs/grandslamx"
+    }
+  ],
+  "rifton-equipment": [
+    {
+      "name": "Adaptive Tricycle X320 Small",
+      "kind": "Trike or bike",
+      "about": "Upright delta therapy trike",
+      "link": "https://www.rifton.com/products/adaptive-tricycles"
+    },
+    {
+      "name": "Adaptive Tricycle X330 Medium",
+      "kind": "Trike or bike",
+      "about": "Upright delta therapy trike",
+      "link": "https://www.rifton.com/products/adaptive-tricycles"
+    },
+    {
+      "name": "Adaptive Tricycle X340 Large",
+      "kind": "Trike or bike",
+      "about": "Upright delta therapy trike",
+      "link": "https://www.rifton.com/products/adaptive-tricycles"
+    }
+  ],
+  "rio-mobility": [
+    {
+      "name": "Firefly 2.5",
+      "kind": "Power add-on",
+      "about": "Front e-scooter attachment",
+      "price": "$2,649",
+      "link": "https://riomobility.com/products/firefly-2-5-electric-attachment"
+    }
+  ],
+  "rocket-mobility": [
+    {
+      "name": "Tomahawk",
+      "kind": "Track chair",
+      "about": "Tracked, steel frame",
+      "price": "$8,995",
+      "link": "https://www.rocketmobility.com/"
+    }
+  ],
+  "rolling-in-paradise": [
+    {
+      "name": "20x4\" Fat Wheels",
+      "about": "Fat rear wheels for manual chair",
+      "price": "$1,350"
+    },
+    {
+      "name": "Custom E-Assist (for Stricker / Top End attachables)",
+      "kind": "Power add-on",
+      "about": "Custom e-assist build / DIY kit",
+      "link": "https://www.rollinginparadise.com/custom-e-assist"
+    }
+  ],
+  "sno-go": [
+    {
+      "name": "Sno-Go Ripple",
+      "kind": "Sit-ski",
+      "about": "Tri-ski bike (seated)",
+      "price": "$1,599"
+    }
+  ],
+  "solorider": [
+    {
+      "name": "SoloRider single-rider golf cart",
+      "about": "Adaptive golf cart (stand-up seat)",
+      "link": "https://www.solorider.com/"
+    }
+  ],
+  "spartan-wheel-chariots": [
+    {
+      "name": "Spartan Wheel Chariot",
+      "kind": "Off-road wheelchair",
+      "about": "Rugged manual off-road chair (push-rim), custom",
+      "price": "$2,051",
+      "link": "https://reach.dog/shop/wheelchairs-in-motion/products/spartan-wheel-chariots"
+    }
+  ],
+  "spokes-n-motion": [
+    {
+      "name": "Kiwi Cross Country sit-ski",
+      "kind": "Cross-country sit-ski",
+      "about": "Cross-country sit-ski",
+      "link": "https://spokesnmotion.com/product/kiwi-cc/"
+    },
+    {
+      "name": "Sprint XC (Models 1-4, Kneeler, Roller)",
+      "kind": "Cross-country sit-ski",
+      "about": "Cross-country racing sit-ski",
+      "link": "https://spokesnmotion.com/product/sprint-xc/"
+    }
+  ],
+  "stricker-handbikes": [
+    {
+      "name": "Lomo 360",
+      "about": "Passive front-wheel attachment",
+      "price": "$1,350",
+      "link": "https://www.stricker-handbikes.de/en/products/lomo360"
+    },
+    {
+      "name": "Micro GX",
+      "kind": "Power add-on",
+      "about": "Front e-drive (handlebar)",
+      "price": "From $5,782",
+      "link": "https://www.stricker-handbikes.de/en/products/micro-gx"
+    },
+    {
+      "name": "Lomo GX",
+      "kind": "Power add-on",
+      "about": "Front e-drive (handlebar)",
+      "price": "From $5,790",
+      "link": "https://www.stricker-handbikes.de/en/products/lomo-gx"
+    },
+    {
+      "name": "Crossbike GX",
+      "kind": "Power add-on",
+      "about": "Off-road front e-drive",
+      "price": "$6,903",
+      "link": "https://www.stricker-handbikes.de/en/products/lipo-crossbike"
+    }
+  ],
+  "strong-arm-fishing-products": [
+    {
+      "name": "Strong Arm / Strong Arm 2 rod holder",
+      "kind": "For fishing and hunting",
+      "about": "Forearm rod cuff",
+      "link": "https://pisceshealth.com/strong-arm-2-fishing-aid"
+    }
+  ],
+  "sunrise-medical": [
+    {
+      "name": "Empulse F35",
+      "kind": "Power add-on",
+      "about": "Compact front e-drive",
+      "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/empulse-f35"
+    },
+    {
+      "name": "Empulse F55 14\"",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/f55-14"
+    },
+    {
+      "name": "Empulse M90",
+      "kind": "Power add-on",
+      "about": "Power rear wheels",
+      "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/m90"
+    },
+    {
+      "name": "Empulse R20",
+      "kind": "Power add-on",
+      "about": "Attendant push assist",
+      "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/r20"
+    },
+    {
+      "name": "Empulse R90",
+      "kind": "Power add-on",
+      "about": "Rear push device",
+      "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/empulse-r90"
+    },
+    {
+      "name": "Empulse StreetJet",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/streetjet"
+    },
+    {
+      "name": "Empulse WheelDrive",
+      "kind": "Power add-on",
+      "about": "Power-assist rear wheels",
+      "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/wheeldrive"
+    },
+    {
+      "name": "Quickie / Empulse Attitude Power",
+      "kind": "Power add-on",
+      "about": "Front e-drive clip-on",
+      "link": "https://www.sunrisemedical.eu/power-assist/empulse/power-assist-wheelchairs/attitude-power"
+    }
+  ],
+  "swiss-trac": [
+    {
+      "name": "Swiss-Trac (SWT-1 / 1S)",
+      "kind": "Power add-on",
+      "about": "Heavy tractor unit (drawbar)",
+      "price": "CHF 8,820",
+      "link": "https://www.swisstrac.ch/en/"
+    }
+  ],
+  "tc-mobility": [
+    {
+      "name": "Tankchair (Original)",
+      "kind": "Track chair",
+      "about": "Tracked, 12 in wide rubber tracks, suspension",
+      "price": "$19,000",
+      "link": "https://www.tankchair.com/"
+    },
+    {
+      "name": "Mongo",
+      "kind": "Track chair",
+      "about": "Heavy tracked, tows trailer",
+      "link": "https://www.tankchair.com/"
+    },
+    {
+      "name": "Speedster",
+      "kind": "Track chair",
+      "about": "Urban/indoor tracked",
+      "link": "https://www.tankchair.com/"
+    }
+  ],
+  "terrainhopper": [
+    {
+      "name": "Overlander 2ZR",
+      "kind": "Off-road wheelchair",
+      "about": "2WD all-terrain mobility scooter",
+      "price": "From £11,500",
+      "link": "https://terrainhopper.com/all-terrain-mobility-scooter/all-terrain-mobility-scooter-uk/"
+    },
+    {
+      "name": "Overlander 4ZX",
+      "about": "4WD off-road mobility vehicle",
+      "link": "https://www.accessiblemadrid.com/en/terrainhopper-overlander-4zx"
+    }
+  ],
+  "tess-co": [
+    {
+      "name": "COGY pedal wheelchair",
+      "kind": "Trike or bike",
+      "about": "Pedal-driven wheelchair",
+      "price": "About ¥500,000"
+    }
+  ],
+  "tessier": [
+    {
+      "name": "Eskaip",
+      "kind": "Cross-country sit-ski",
+      "about": "Cross-country sledge",
+      "price": "€3,443",
+      "link": "https://www.tessier.sport/neige/eskaip/"
+    },
+    {
+      "name": "Scarver (Uniski / Dualski chassis)",
+      "kind": "Sit-ski",
+      "about": "Mono-ski (convertible to dual-ski)",
+      "price": "€6,298",
+      "link": "https://www.tessier.sport/neige/scarver/"
+    },
+    {
+      "name": "Snow'Kart",
+      "kind": "Sit-ski",
+      "about": "Kart-ski (lever-steered dual-ski)",
+      "price": "€6,010",
+      "link": "https://www.tessier.sport/neige/snowkart/"
+    },
+    {
+      "name": "Superlite outriggers (Tessier shop)",
+      "kind": "Sit-ski",
+      "about": "Outriggers",
+      "price": "€293.01",
+      "link": "https://www.tessier.sport/produit/stabilisateurs-superlite/"
+    },
+    {
+      "name": "Tandem'Flex",
+      "kind": "Sit-ski",
+      "about": "Piloted tandem dual-ski",
+      "price": "€9,500",
+      "link": "https://www.tessier.sport/neige/tandem-flex/"
+    },
+    {
+      "name": "Tempo Access",
+      "kind": "Sit-ski",
+      "about": "Mono-ski (low, entry-level)",
+      "price": "€4,313",
+      "link": "https://www.tessier.sport/neige/tempo-access/"
+    },
+    {
+      "name": "Tempo Dualski",
+      "kind": "Sit-ski",
+      "about": "Dual-ski / bi-ski",
+      "price": "€5,573",
+      "link": "https://www.tessier.sport/neige/tempo-dualski/"
+    },
+    {
+      "name": "Tempo Duo",
+      "kind": "Sit-ski",
+      "about": "Piloted dual-ski (convertible to solo)",
+      "price": "€6,604",
+      "link": "https://www.tessier.sport/neige/tempo-duo/"
+    },
+    {
+      "name": "Tempo Uniski",
+      "kind": "Sit-ski",
+      "about": "Mono-ski",
+      "price": "€4,666",
+      "link": "https://www.tessier.sport/neige/tempo-uniski/"
+    },
+    {
+      "name": "Tracer outriggers",
+      "kind": "Sit-ski",
+      "about": "Outriggers",
+      "price": "€283",
+      "link": "https://www.tessier.sport/produit/stabilisateurs-tracer/"
+    },
+    {
+      "name": "Seated wakeboard frame",
+      "kind": "For surfing and water",
+      "about": "Sit wakeboard"
+    },
+    {
+      "name": "Trialp",
+      "kind": "Off-road wheelchair",
+      "about": "Electric off-road chair, folding front wheels"
+    }
+  ],
+  "tetradapt-community": [
+    {
+      "name": "TetraSki",
+      "kind": "Sit-ski",
+      "about": "Actuated bi-ski for high-level injuries",
+      "link": "https://tetradapt.us/"
+    }
+  ],
+  "tiralo": [
+    {
+      "name": "Tiralo 2",
+      "kind": "Beach wheelchair",
+      "about": "Floating beach chair with tow bar",
+      "price": "OMR 1,710",
+      "link": "https://sehaaonline.com/oman/mobility-aids/tiralo-2-floating-beach-wheelchair"
+    }
+  ],
+  "tomcat": [
+    {
+      "name": "Skool Cat / Tiger / Tamara / Apprentice",
+      "kind": "Trike or bike",
+      "about": "Special needs upright trikes (children/adults)",
+      "link": "https://www.johnpreston.ie/tomcat-skool-cat-trike"
+    },
+    {
+      "name": "Thunderbolt",
+      "kind": "Trike or bike",
+      "about": "Hand trike (teens/adults)",
+      "link": "https://www.johnpreston.ie/tomcat-thunderbolt-trike"
+    }
+  ],
+  "top-end": [
+    {
+      "name": "Pro-2 All Sport",
+      "kind": "Sport wheelchair",
+      "about": "All-sport / multi",
+      "price": "$3,499",
+      "link": "https://www.rollinginparadise.com/product-page/top-end-pro-2-all-sport"
+    },
+    {
+      "name": "Sport PB Pickleball",
+      "kind": "Sport wheelchair",
+      "about": "Pickleball (entry)",
+      "price": "$3,499",
+      "link": "https://topendsportsllc.com/top-end-sportpb-pickleball-chair-dczv/"
+    },
+    {
+      "name": "Sport TN (tennis)",
+      "kind": "Sport wheelchair",
+      "about": "Tennis (entry)",
+      "price": "$3,499",
+      "link": "https://topendsportsllc.com/top-end-sporttn-tennis-chairs-tmwz/"
+    },
+    {
+      "name": "Sport Racer (SportRC)",
+      "kind": "Racing wheelchair",
+      "about": "Youth racing",
+      "price": "$3,999",
+      "link": "https://topendsportsllc.com/sport-racer-sportrc/"
+    },
+    {
+      "name": "Sport BB",
+      "kind": "Sport wheelchair",
+      "about": "Basketball (entry)",
+      "price": "$3,999",
+      "link": "https://topendsportsllc.com/top-end-sport-bb-wheelchair-2qga/"
+    },
+    {
+      "name": "Crossfire All Terrain",
+      "kind": "Off-road wheelchair",
+      "about": "All-terrain",
+      "price": "$4,999",
+      "link": "https://www.rollinginparadise.com/product-page/top-end-crossfire-all-terrain-wheelchair"
+    },
+    {
+      "name": "Pro Pickleball (ProPB)",
+      "kind": "Sport wheelchair",
+      "about": "Pickleball",
+      "price": "$4,999",
+      "link": "https://topendsportsllc.com/top-end-pro-pickleball-wheelchairs-propb-cfj3/"
+    },
+    {
+      "name": "Pro Tennis",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "price": "$4,999",
+      "link": "https://topendsportsllc.com/top-end-pro-tennis-court-chair/"
+    },
+    {
+      "name": "T-5 7000 Series Tennis",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "price": "$5,199",
+      "link": "https://topendsportsllc.com/top-end-t-5-7000-series-tennis-wheelchairs-jmki/"
+    },
+    {
+      "name": "Ultimate Pickleball (UPB)",
+      "kind": "Sport wheelchair",
+      "about": "Pickleball",
+      "price": "$5,199",
+      "link": "https://topendsportsllc.com/top-end-ultimate-pickleball-wheelchairs-upb-1jgt/"
+    },
+    {
+      "name": "Pro Basketball (ProBB)",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "price": "$5,899",
+      "link": "https://topendsportsllc.com/top-end-pro-basketball-wheelchairs-probb-tjad/"
+    },
+    {
+      "name": "Paul Schulte 7000 Series Basketball (PS7)",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "price": "$5,999",
+      "link": "https://topendsportsllc.com/top-end-paul-schulte-7000-series-basketball-wheelchairs-ps7-uxei/"
+    },
+    {
+      "name": "Eliminator OSR (U, Open V or I cage)",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "price": "$6,299",
+      "link": "https://topendsportsllc.com/eliminator-osr-racing-wheelchair-u-cage-7dlw/"
+    },
+    {
+      "name": "Eliminator NRG",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "price": "$10,499",
+      "link": "https://topendsportsllc.com/eliminator-nrg-racing-wheelchair-grry/"
+    },
+    {
+      "name": "GOAT Basketball Court Chair",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "price": "$11,499",
+      "link": "https://topendsportsllc.com/top-end-goat-basketball-court-chair-83tj/"
+    },
+    {
+      "name": "NRG Full Carbon",
+      "kind": "Racing wheelchair",
+      "about": "Racing (elite)",
+      "price": "$25,000",
+      "link": "https://topendsportsllc.com/nrg-full-carbon-racing-chair/"
+    },
+    {
+      "name": "GOAT XT",
+      "kind": "Sport wheelchair",
+      "about": "Football / lacrosse",
+      "link": "https://topendsportsllc.com/top-end-goat-xtra-tough-football-and-lacrosse-chair-goatxt/"
+    }
+  ],
+  "trac-fabrication": [
+    {
+      "name": "TracFab Electric Tracked Wheelchair",
+      "kind": "Track chair",
+      "about": "Tracked, 30 or 36 in width",
+      "price": "$12,000 to $15,000",
+      "link": "https://www.tracfab.com/"
+    }
+  ],
+  "trekinetic-all-terrain-ltd": [
+    {
+      "name": "GTE Series 4",
+      "kind": "Off-road wheelchair",
+      "about": "Lightweight all-terrain powerchair",
+      "price": "£13,990",
+      "link": "https://www.johnpreston.co.uk/trekinetic-gte-all-terrain-powerchair"
+    },
+    {
+      "name": "K2 MK3",
+      "kind": "Off-road wheelchair",
+      "about": "Manual all-terrain, front-wheel drive layout, user brakes",
+      "price": "£6,540",
+      "link": "https://www.johnpreston.co.uk/trekinetic-k2-all-terrain-manual-wheelchair"
+    },
+    {
+      "name": "K2 Plus One",
+      "kind": "Off-road wheelchair",
+      "about": "Manual all-terrain with attendant control",
+      "price": "£5,750",
+      "link": "https://www.johnpreston.ie/trekinetic-k2-plus-one-all-terrain-wheelchair"
+    },
+    {
+      "name": "GTE MK3",
+      "kind": "Off-road wheelchair",
+      "about": "Lightweight all-terrain powerchair",
+      "link": "https://www.johnpreston.co.uk/trekinetic-gte-all-terrain-powerchair"
+    }
+  ],
+  "triaid": [
+    {
+      "name": "Hand Cycles (children)",
+      "kind": "Trike or bike",
+      "about": "Hand trike",
+      "link": "https://www.triaid.com/hand-cycles/c-24/c-71"
+    },
+    {
+      "name": "IMP",
+      "kind": "Trike or bike",
+      "about": "Upright trike",
+      "link": "https://www.triaid.com/tricycles/c-24/c-69"
+    },
+    {
+      "name": "Terrier / Terrier Hitch",
+      "kind": "Trike or bike",
+      "about": "Upright trike (Hitch = towable by adult bike)",
+      "link": "https://www.triaid.com/tricycles/c-24/c-69"
+    },
+    {
+      "name": "TMX / TMX Hitch",
+      "kind": "Trike or bike",
+      "about": "Upright trike, frame folding option",
+      "link": "https://www.triaid.com/tricycles/c-24/c-69"
+    },
+    {
+      "name": "Tracer",
+      "kind": "Trike or bike",
+      "about": "Semi-recumbent trike",
+      "link": "https://www.triaid.com/tricycles/c-24/c-69"
+    },
+    {
+      "name": "Tracer Junior",
+      "kind": "Trike or bike",
+      "about": "Semi-recumbent trike",
+      "link": "https://www.triaid.com/tricycles/c-24/c-69"
+    },
+    {
+      "name": "Tracker 20\"",
+      "kind": "Trike or bike",
+      "about": "Upright trike, frame folding option",
+      "link": "https://www.triaid.com/tricycles/c-24/c-69"
+    },
+    {
+      "name": "Tracker 24\"",
+      "kind": "Trike or bike",
+      "about": "Upright trike, frame folding option",
+      "link": "https://www.triaid.com/tricycles/c-24/c-69"
+    }
+  ],
+  "tribe-bikes": [
+    {
+      "name": "Ricky Rickshaw",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Rickshaw / trishaw (1-2 passengers)",
+      "link": "https://www.tribebikes.com.au/product/ricky-rickshaw"
+    }
+  ],
+  "triobike": [
+    {
+      "name": "Taxi CL",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Rickshaw / trishaw (2 passengers)",
+      "price": "NZ$26,990",
+      "link": "https://www.ebiketeam.co.nz/products/triobike-taxi-cl-bosch-powered"
+    }
+  ],
+  "triride": [
+    {
+      "name": "Triwheel",
+      "about": "Passive/manual front wheel",
+      "link": "https://www.trirideitalia.com/en/power-device/triwheel/"
+    },
+    {
+      "name": "Dolomite Kit",
+      "kind": "Power add-on",
+      "about": "E-assist conversion kit for handbikes",
+      "link": "https://www.trirideitalia.com/en/dolomite-kit/"
+    },
+    {
+      "name": "Kids",
+      "kind": "Power add-on",
+      "about": "Children's front e-drive",
+      "link": "https://www.trirideitalia.com/en/power-device/kids/"
+    },
+    {
+      "name": "Light",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "link": "https://www.trirideitalia.com/en/power-device/light/"
+    },
+    {
+      "name": "Light 10\"",
+      "kind": "Power add-on",
+      "about": "Compact front e-drive",
+      "link": "https://www.trirideitalia.com/en/power-device/light-10/"
+    },
+    {
+      "name": "Mad Max",
+      "kind": "Power add-on",
+      "about": "High-power front e-drive",
+      "link": "https://www.trirideitalia.com/en/power-device/mad-max/"
+    },
+    {
+      "name": "MTW Trekking Power",
+      "kind": "Power add-on",
+      "about": "Rear motorised wheels (replaces rear wheels)",
+      "link": "https://www.trirideitalia.com/en/mtw-multi-traction-wheelchair/mtw-trekking-power/"
+    },
+    {
+      "name": "Special Compact HT / HT AllRoad",
+      "kind": "Power add-on",
+      "about": "Front e-drive, high torque",
+      "link": "https://www.trirideitalia.com/en/power-device/special-compact-ht/"
+    },
+    {
+      "name": "Special HP16",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "link": "https://www.trirideitalia.com/en/power-device/special-HP16/"
+    },
+    {
+      "name": "Special L14",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "link": "https://www.trirideitalia.com/en/power-device/special-L14/"
+    },
+    {
+      "name": "Special Light (and AllRoad)",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "link": "https://www.trirideitalia.com/en/power-device/special-light/"
+    },
+    {
+      "name": "T-Rocks",
+      "kind": "Power add-on",
+      "about": "Off-road front e-drive",
+      "link": "https://www.trirideitalia.com/en/power-device/t-rocks/"
+    }
+  ],
+  "trivel": [
+    {
+      "name": "Combi CT",
+      "kind": "Trike or bike",
+      "about": "Adult e-trike",
+      "price": "$2,999",
+      "link": "https://bike-on.com/shop/adaptive-cycles"
+    },
+    {
+      "name": "E-Azteca",
+      "kind": "Trike or bike",
+      "about": "Semi-recumbent delta e-trike",
+      "price": "$4,599",
+      "link": "https://bike-on.com/shop/p/trivel-e-azteca"
+    },
+    {
+      "name": "Move City",
+      "kind": "Trike or bike",
+      "about": "Adult e-trike",
+      "price": "$4,799",
+      "link": "https://bike-on.com/shop/adaptive-cycles"
+    },
+    {
+      "name": "Move Fat",
+      "kind": "Trike or bike",
+      "about": "Adult e-trike",
+      "price": "$4,899",
+      "link": "https://bike-on.com/shop/adaptive-cycles"
+    }
+  ],
+  "unacare": [
+    {
+      "name": "UNAwheel Maxi",
+      "kind": "Power add-on",
+      "about": "Front e-drive",
+      "price": "€2,970",
+      "link": "https://maxi.unawheel.eu/"
+    },
+    {
+      "name": "UNAwheel Mini",
+      "kind": "Power add-on",
+      "about": "Ultralight front e-drive",
+      "price": "€2,970",
+      "link": "https://mini.unawheel.eu/"
+    }
+  ],
+  "unicent-gmbh": [
+    {
+      "name": "IMPULSE / IMPULSE BOOST monoskibob",
+      "kind": "Sit-ski",
+      "about": "Mono-ski",
+      "link": "https://unicent.ch/portfolio/impulse/"
+    }
+  ],
+  "unique-inventions-inc": [
+    {
+      "name": "Goalie Sled (Cross Leg / Standard)",
+      "kind": "Ice sled",
+      "about": "Sled hockey goalie sledge",
+      "price": "From CA$840",
+      "link": "https://www.uniqueinventionsinc.com/goalie"
+    },
+    {
+      "name": "Razor",
+      "kind": "Ice sled",
+      "about": "Sled hockey sledge (narrow frame)",
+      "price": "CA$875",
+      "link": "https://www.uniqueinventionsinc.com/razor"
+    },
+    {
+      "name": "Rev Force 1",
+      "kind": "Ice sled",
+      "about": "Sled hockey sledge (adjustable)",
+      "price": "CA$760",
+      "link": "https://www.uniqueinventionsinc.com/rev-force-1"
+    },
+    {
+      "name": "Ballistic (custom)",
+      "kind": "Ice sled",
+      "about": "Sled hockey sledge (custom)",
+      "link": "https://www.uniqueinventionsinc.com/ballistic"
+    },
+    {
+      "name": "Icey 1 / Double Amp / Specialty sledges",
+      "kind": "Ice sled",
+      "about": "Sled hockey sledges (entry / amputee / special)"
+    }
+  ],
+  "van-raam": [
+    {
+      "name": "Balance",
+      "kind": "Trike or bike",
+      "about": "Low step-through bike (feet reach ground)",
+      "price": "$2,209",
+      "link": "https://www.vanraam.com/en-us/our-bikes/low-step-through-bikes/balance"
+    },
+    {
+      "name": "Twinny",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Inline tandem (2-wheel, low step)",
+      "price": "$2,599",
+      "link": "https://www.vanraam.com/en-us/our-bikes/tandem-bikes/twinny"
+    },
+    {
+      "name": "Easy Rider Compact",
+      "kind": "Trike or bike",
+      "about": "Semi-recumbent delta trike (compact)",
+      "price": "$3,234",
+      "link": "https://www.vanraam.com/en-us/our-bikes/tricycles/tricycles-for-adults/easy-rider-compact"
+    },
+    {
+      "name": "Easy Rider",
+      "kind": "Trike or bike",
+      "about": "Semi-recumbent delta trike (low step)",
+      "price": "$4,243",
+      "link": "https://www.vanraam.com/en-us/our-bikes/tricycles/tricycles-for-adults/easy-rider"
+    },
+    {
+      "name": "Twinny Plus",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Inline tandem trike (2 rear wheels)",
+      "price": "$4,813",
+      "link": "https://www.vanraam.com/en-us/our-bikes/tandem-bikes/twinny-plus"
+    },
+    {
+      "name": "Kivo",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Tandem trike, child in front",
+      "price": "$5,328",
+      "link": "https://www.vanraam.com/en-us/our-bikes/tandem-bikes/kivo"
+    },
+    {
+      "name": "OPair",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Wheelchair seat in front (split frame option)",
+      "price": "$6,043",
+      "link": "https://www.vanraam.com/en-us/our-bikes/wheelchair-bikes/opair"
+    },
+    {
+      "name": "Kivo Plus",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Tandem trike, child/passenger in front",
+      "price": "$7,077",
+      "link": "https://www.vanraam.com/en-us/our-bikes/tandem-bikes/kivo-plus"
+    },
+    {
+      "name": "VeloPlus",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Wheelchair platform in front (wheelchair rolls on)",
+      "price": "$7,424",
+      "link": "https://www.vanraam.com/en-us/our-bikes/wheelchair-bikes/veloplus"
+    },
+    {
+      "name": "Fun2Go",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Side-by-side tandem trike (3-wheel)",
+      "price": "$7,460",
+      "link": "https://www.vanraam.com/en-us/our-bikes/side-by-side-tandem-bikes/fun2go"
+    },
+    {
+      "name": "Chat (rickshaw bike)",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Rickshaw / trishaw, 2 passengers side by side in front",
+      "price": "$11,173",
+      "link": "https://www.vanraam.com/en-us/our-bikes/transport-bikes/chat"
+    },
+    {
+      "name": "Easy Go",
+      "kind": "Trike or bike",
+      "about": "Electric mobility-scooter bike (no pedalling)",
+      "link": "https://www.vanraam.com/en-us/our-bikes/mobility-scooter-bike/easy-go"
+    },
+    {
+      "name": "Easy Sport",
+      "kind": "Trike or bike",
+      "about": "Recumbent delta trike",
+      "link": "https://www.vanraam.com/en-us/our-bikes/tricycles/tricycles-for-adults/easy-sport"
+    },
+    {
+      "name": "Maxi / Midi",
+      "kind": "Trike or bike",
+      "about": "Upright delta trike (Maxi adults, Midi children)",
+      "link": "https://www.vanraam.com/en-us/our-bikes/tricycles/tricycles-for-adults/maxi"
+    }
+  ],
+  "vesco": [
+    {
+      "name": "VMC Rugby Chair",
+      "kind": "Sport wheelchair",
+      "about": "Wheelchair rugby",
+      "link": "https://www.draftwheelchairs.com/shop/products/wheelchair-rugby/rugby-chairs/vesco-vmc-rugby-chairs.html"
+    }
+  ],
+  "vipamat": [
+    {
+      "name": "Hippocampe Pool",
+      "kind": "Beach wheelchair",
+      "about": "Submersible pool/beach chair",
+      "price": "From $3,865",
+      "link": "https://www.rollinginparadise.com/product-page/hippocampe-pool-wheelchair"
+    },
+    {
+      "name": "Hippocampe Beach & All-Terrain",
+      "kind": "Beach wheelchair",
+      "about": "3-wheel beach/all-terrain, sizes S-XL",
+      "price": "From $4,550",
+      "link": "https://www.rollinginparadise.com/product-page/hippocampe-all-terrain-beach-wheelchair"
+    },
+    {
+      "name": "Hippocampe Marathon & Trail",
+      "kind": "Hiking chair",
+      "about": "Duo running / trail push chair",
+      "price": "$7,453",
+      "link": "https://medmartonline.com/vipamat-hippocampe-marathon-wheelchair"
+    }
+  ],
+  "vulcan-sports": [
+    {
+      "name": "Made-to-measure sports range (rugby, basketball, WCMX, club)",
+      "kind": "Sport wheelchair",
+      "about": "Rugby / basketball / multi"
+    }
+  ],
+  "wadewerx": [
+    {
+      "name": "Clinic Ski",
+      "kind": "For surfing and water",
+      "about": "Beginner sit-ski",
+      "link": "https://www.wadewerx.com/index.php/adaptive-products/skis"
+    }
+  ],
+  "wheelblades": [
+    {
+      "name": "Wheelblades XL",
+      "about": "Front caster skis (snow/sand)",
+      "price": "$189"
+    },
+    {
+      "name": "Wheelblades XL",
+      "about": "Wheelchair rear-wheel / stroller skis",
+      "price": "$189",
+      "link": "https://www.amplife.co/products/wheel-blades-xl-snow-sand-wheelchair-skis"
+    },
+    {
+      "name": "Wheelblades S",
+      "about": "Wheelchair caster skis (front)",
+      "price": "$239",
+      "link": "https://www.amplife.co/products/wheel-blades-s-snow-sand-wheelchair-skis"
+    }
+  ],
+  "wheeleez-inc": [
+    {
+      "name": "Sandcruiser",
+      "kind": "Beach wheelchair",
+      "about": "4-wheel balloon-tire beach chair",
+      "price": "$5,700",
+      "link": "https://www.medicaldepartmentstore.com/products/wheeleez-sandcruiser-all-terrain-beach-wheelchair"
+    },
+    {
+      "name": "Sandpiper",
+      "kind": "Beach wheelchair",
+      "about": "Compact beach chair, pin-assembled",
+      "price": "$5,799",
+      "link": "https://www.medicaldepartmentstore.com/products/wheeleez-sandpiper-all-terrain-beach-wheelchair"
+    },
+    {
+      "name": "Electric Sandcruiser (ESC)",
+      "kind": "Beach wheelchair",
+      "about": "Powered balloon-tire beach chair",
+      "link": "https://beachwheelsaustralia.com/wheeleez-electric-sandcruiser-esc/"
+    },
+    {
+      "name": "Sandcruiser Dune Buster",
+      "kind": "Beach wheelchair",
+      "about": "Beach chair, larger wheels variant",
+      "link": "https://wheeleez.com/"
+    },
+    {
+      "name": "Wheelchair beach-wheel / axle conversion kits",
+      "kind": "Beach wheelchair",
+      "about": "Balloon-wheel conversion kit for existing chairs (incl. Hippocampe axle kit)",
+      "link": "https://www.wheeleez.com/"
+    }
+  ],
+  "whirlwind-wheelchair-international": [
+    {
+      "name": "RoughRider",
+      "kind": "Off-road wheelchair",
+      "about": "Rugged folding manual chair for rough terrain / low-resource settings",
+      "link": "https://whirlwindwheelchair.org/"
+    }
+  ],
+  "winncare": [
+    {
+      "name": "Marina Floating Beach Wheelchair",
+      "kind": "Beach wheelchair",
+      "about": "Floating beach chair",
+      "price": "€2,500 excl. VAT",
+      "link": "https://www.johnpreston.ie/marina-floating-beach-wheelchair"
+    }
+  ],
+  "wolturnus-a-s": [
+    {
+      "name": "Amasis",
+      "kind": "Racing wheelchair",
+      "about": "Racing",
+      "link": "https://wolturnus.dk/produkte/sportrollstuehle-und-handbikes/amasis/"
+    },
+    {
+      "name": "Basket",
+      "kind": "Sport wheelchair",
+      "about": "Basketball",
+      "link": "https://wolturnus.dk/produkte/sportrollstuehle-und-handbikes/basket-2/"
+    },
+    {
+      "name": "E-Hockey",
+      "kind": "Sport wheelchair",
+      "about": "Powerchair hockey",
+      "link": "https://wolturnus.dk/produkte/sportrollstuehle-und-handbikes/e-hockey/"
+    },
+    {
+      "name": "Rugby Offensive / Defensive",
+      "kind": "Sport wheelchair",
+      "about": "Wheelchair rugby",
+      "link": "https://www.draftwheelchairs.com/shop/products/wheelchair-rugby/rugby-chairs/wolturnus-rugby-offensive.html"
+    },
+    {
+      "name": "Tennis",
+      "kind": "Sport wheelchair",
+      "about": "Tennis",
+      "link": "https://wolturnus.dk/produkte/sportrollstuehle-und-handbikes/tennis/"
+    }
+  ],
+  "wulfhorst": [
+    {
+      "name": "FORUS",
+      "kind": "Tandem or wheelchair bike",
+      "about": "Special bike (listed by REHADAT as wheelchair bike)",
+      "link": "https://www.bosch-ebike.com/en/ebikes/special-bikes/wulfhorst/forus_5894"
+    }
+  ],
+  "yamaha-motor": [
+    {
+      "name": "JWX-2",
+      "kind": "Power add-on",
+      "about": "Push-rim activated power-assist rear wheels",
+      "link": "https://global.yamaha-motor.com/business/wheelchair/jwx2/"
+    }
+  ],
+  "zoomability-ab": [
+    {
+      "name": "ZOOM 2.0",
+      "kind": "Off-road wheelchair",
+      "about": "4WD electric, handlebar steering, rotating seat",
+      "link": "https://www.zoomability.com/zoom-2-0/"
+    }
+  ]
+}

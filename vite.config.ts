@@ -282,6 +282,7 @@ export default defineConfig(({ mode }) => ({
       '.claude/**',
       'dist-native/**',
       'dist-admin/**',
+      'dist-wiki/**',
       'ios/**',
       'android/**',
     ],

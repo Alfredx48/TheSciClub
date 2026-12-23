@@ -1,0 +1,384 @@
+{
+  "id": "golf",
+  "name": "Golf",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Seated, standing in a special cart, or with one arm. Most golfers start with a lesson and a cart from the course.",
+    "typesHeading": "Different types of golf gear",
+    "typesIntro": "Rent or borrow a cart before you think about buying one.",
+    "start": [
+      "Take a lesson with an adaptive golf program.",
+      "Practice on the range from your own wheelchair.",
+      "Call the course: ask for a single-rider cart and book it.",
+      "Play from the front tees."
+    ],
+    "safety": [
+      "Fasten the belts before you drive or swing.",
+      "Keep away from bunker edges and wet slopes.",
+      "Lock the brakes before every shot.",
+      "Take shade and water: a round lasts for hours."
+    ]
+  },
+  "types": [
+    {
+      "id": "single-rider",
+      "name": "Single-rider cart",
+      "about": "A one-person cart with hand controls. The seat swivels so you can swing sitting.",
+      "good": "Playing seated, on your own",
+      "mind": "You transfer from your wheelchair",
+      "pros": [
+        "Many courses have one to rent",
+        "Seat swivels, and on some lifts you up",
+        "Wide tires, so often allowed on greens"
+      ],
+      "cons": ["Not on every course: call first", "Bunkers and steep banks stay out of reach"],
+      "suits": "Paraplegics, amputees and people who can’t walk far.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "Hand controls, chest and waist belts, and a glove that holds the club."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "SoloRider",
+          "maker": "SoloRider",
+          "url": "https://solorider.com",
+          "price": null
+        }
+      ],
+      "detail": "Some have belts for waist and chest, and bars to hold during the transfer. One model raises the seat up to 12 inches and drives at 13 mph.",
+      "sources": ["nm", "ma", "ca", "us"],
+      "group": "carts",
+      "picture": {
+        "src": "/guide/e84eda483aebab53.webp",
+        "from": "SoloRider",
+        "page": "https://solorider.com",
+        "alt": "Golfer swinging from the swiveled seat of a SoloRider cart",
+        "fills": true
+      }
+    },
+    {
+      "id": "standing",
+      "name": "Stand-up cart",
+      "about": "A three-wheeled power chair that lifts you up and holds you while you swing.",
+      "good": "Swinging on your feet again",
+      "mind": "Very expensive, and needs training first",
+      "pros": ["Straps hold you at chest and knees", "Handles slopes", "Standing time as a bonus"],
+      "cons": ["Few places have one", "Ask your doctor before standing after years of sitting"],
+      "suits": "Paraplegics and others who can’t stand alone.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "A joystick drives it and it holds your trunk. You still need a way to hold the club."
+      },
+      "price": {
+        "from": 28000,
+        "to": 29700,
+        "currency": "USD",
+        "note": "from older listings, 2020 for the lower one.",
+        "sources": ["pg", "vc"]
+      },
+      "examples": [
+        {
+          "name": "ParaGolfer",
+          "maker": "Ottobock",
+          "url": "https://www.agrability.org/new-toolbox/1212/",
+          "price": 28000
+        },
+        {
+          "name": "VertaCat",
+          "maker": "VertaCat",
+          "url": "https://www.abilities.com/product/vertacat",
+          "price": 29700
+        }
+      ],
+      "detail": "The ParaGolfer drives at about 6 mph, climbs slopes up to 17 degrees and rolls over 4 inch bumps. It warns you and turns back when it gets too steep.\n\nIn Massachusetts, first-time users have to be trained before they take one out.",
+      "sources": ["nm", "ma", "pg", "vc"],
+      "group": "carts",
+      "picture": {
+        "src": "/guide/d67d2173c074ee8f.webp",
+        "from": "Abilities.com",
+        "page": "https://www.abilities.com/product/vertacat",
+        "alt": "Golfer putting while held upright by a VertaCat",
+        "fills": true
+      }
+    },
+    {
+      "id": "roll-on",
+      "name": "Cart you roll onto",
+      "about": "A golf cart with a ramp and a low floor. You drive or ride from your own chair.",
+      "good": "Power chair users and no transfer",
+      "mind": "Not a cart to swing from",
+      "pros": ["No transfer", "Some steer with a joystick"],
+      "cons": ["Getting on and off for every shot takes time", "Rare at courses"],
+      "suits": "Power chair users, and people who come along for the ride.",
+      "quad": {
+        "ok": "yes",
+        "how": "You stay in your chair. Some have joystick control."
+      },
+      "price": {
+        "from": 5500,
+        "to": null,
+        "currency": "USD",
+        "note": "one maker, listed in 2024.",
+        "sources": ["ph"]
+      },
+      "examples": [
+        {
+          "name": "Runabout",
+          "maker": "PHED Mobility",
+          "url": "https://www.agrability.org/new-toolbox/1014/",
+          "price": 5500
+        }
+      ],
+      "detail": "The maker can also change a cart that you own.",
+      "sources": ["ph", "nm"],
+      "group": "carts",
+      "picture": {
+        "src": "/guide/801b666cba63298f.webp",
+        "from": "PHED Mobility",
+        "page": "https://www.wheelchairgolfcarts.com",
+        "alt": "Blue golf cart with a low floor and open side for a wheelchair"
+      }
+    },
+    {
+      "id": "clubs",
+      "name": "Fitted clubs and grips",
+      "about": "Clubs cut and angled for sitting, with grips that stay in a weak hand.",
+      "good": "Anybody, from the first lesson",
+      "mind": "Get fitted before you buy",
+      "pros": ["Makes the biggest difference for the money", "Works with any cart"],
+      "cons": ["Few club fitters know seated golf"],
+      "suits": "Seated golfers, one-armed golfers and weak hands.",
+      "quad": {
+        "ok": "yes",
+        "how": "A grip that bonds to its glove, or a clip over the thumb and finger, holds the club."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Arm amputees can use an attachment that joins the prosthesis to the club, or swing with one arm. Leg amputees can add a part that lets the prosthesis turn with the swing.",
+      "sources": ["ca", "mu", "us"],
+      "group": "clubs"
+    },
+    {
+      "id": "swingless",
+      "name": "Swingless club",
+      "about": "A club that fires the ball at the push of a trigger, set for 50 to 200 yards.",
+      "good": "People who can’t swing at all",
+      "mind": "Ask first: not every event allows it",
+      "pros": ["Hits a real ball without a swing", "You set the distance"],
+      "cons": ["Uses a power charge for each shot", "It is a different game"],
+      "suits": "People with very little arm movement.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "You have to hold it and pull a trigger, or have somebody help."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "",
+      "sources": ["ca"],
+      "group": "clubs"
+    }
+  ],
+  "groups": [
+    {
+      "id": "carts",
+      "name": "Carts",
+      "about": "To get around, and to swing from."
+    },
+    {
+      "id": "clubs",
+      "name": "Clubs",
+      "about": "To hit the ball your way."
+    }
+  ],
+  "accessories": [
+    {
+      "id": "tee",
+      "name": "Tee setter",
+      "about": "Sets the ball on the tee without bending down.",
+      "quad": false,
+      "url": "https://www.challengedathletes.org/adaptive-sports-resources/",
+      "price": null,
+      "sources": ["ca"]
+    },
+    {
+      "id": "grip",
+      "name": "Gripping glove",
+      "about": "Holds your hand around the club.",
+      "quad": true,
+      "url": "https://newmobility.com/battle-of-the-gripping-gloves/",
+      "price": 94.95,
+      "sources": ["gg"]
+    },
+    {
+      "id": "eagle",
+      "name": "Grip clip",
+      "about": "Fits over the thumb and pointer finger to hold the grip.",
+      "quad": true,
+      "url": "https://www.challengedathletes.org/adaptive-sports-resources/",
+      "price": null,
+      "sources": ["ca"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics",
+      "text": "Seated from a single-rider cart, or standing in a stand-up cart.",
+      "sources": ["nm", "us"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "Seated with belts, and a glove or grip that holds the club.",
+      "sources": ["ca"]
+    },
+    {
+      "who": "Amputees",
+      "text": "With an attachment for the club, or a prosthesis that turns with the swing. One-armed swings work too.",
+      "sources": ["mu", "br"]
+    },
+    {
+      "who": "Weak grip or a bad back",
+      "text": "Tee setters and thicker or bonding grips.",
+      "sources": ["ca"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "The rules help you",
+      "text": "The Rules of Golf have a section for disabled players, Rule 25. A helper may place your ball and carry your clubs, but not hit for you. An event can also let seated players move the ball 6 inches, or skip bunkers they can’t get into.",
+      "sources": ["us", "br"]
+    },
+    {
+      "heading": "What to ask the course",
+      "text": "Is there a single-rider cart, and is it charged? May it go on greens and tees? Is there a curb along the cart path? Which restroom can you get into? A flat course with open bunkers is the easiest.",
+      "sources": ["us", "nm"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "How to Golf From a Wheelchair or a Sitting Position",
+      "by": "Senior Golf Source",
+      "url": "https://www.youtube.com/watch?v=aq9PRqbqIFM",
+      "about": "A lesson on the seated swing.",
+      "checked": true,
+      "poster": "/guide/f62cd3e6d82ba2ff.webp"
+    },
+    {
+      "title": "Using adaptive tools to play golf with a disability",
+      "by": "Ability360",
+      "url": "https://www.youtube.com/watch?v=1WMJPsKFbnI",
+      "about": "Carts and grips in use.",
+      "checked": true,
+      "poster": "/guide/ef85541c87101811.webp"
+    },
+    {
+      "title": "First Impressions of the ParaGolfer",
+      "by": "Empower Golf Australia",
+      "url": "https://www.youtube.com/watch?v=rktf3gZm4Yw",
+      "about": "A coach tries a stand-up cart.",
+      "checked": true,
+      "poster": "/guide/1424eaf6ad01e3ae.webp"
+    },
+    {
+      "title": "VertaCat: Product Overview",
+      "by": "VertaCat",
+      "url": "https://www.youtube.com/watch?v=75gfCALi674",
+      "about": "From the maker.",
+      "checked": true,
+      "poster": "/guide/fe589b1bf756a104.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Adaptive golf handbook",
+      "by": "USGA",
+      "url": "https://www.usga.org/content/dam/usga/pdf/Adaptive-Golf/Adaptive-Golf-Handbook_v9.pdf",
+      "about": "For people who run events, with the rules that can be changed."
+    },
+    {
+      "title": "Golf",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/golf/",
+      "about": "Basics, and a finder for programs."
+    },
+    {
+      "title": "Adaptive golf carts",
+      "by": "Massachusetts",
+      "url": "https://www.mass.gov/info-details/adaptive-golf-carts",
+      "about": "State courses with carts."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nm",
+      "title": "Motorvation: accessible golf carts",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/accessible-golf-carts",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ma",
+      "title": "Adaptive golf carts",
+      "by": "Commonwealth of Massachusetts",
+      "url": "https://www.mass.gov/info-details/adaptive-golf-carts",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "vc",
+      "title": "A St. Paul manufacturer helps disabled golfers",
+      "by": "Star Tribune",
+      "url": "https://www.startribune.com/meet-the-st-paul-manufacturer-who-helps-disabled-golfers-get-on-their-feet-and-hit-the-links/600355678",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pg",
+      "title": "ParaGolfer",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/new-toolbox/1212/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ph",
+      "title": "Wheelchair-accessible golf carts",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/new-toolbox/1014/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ca",
+      "title": "Adaptive equipment for golf",
+      "by": "Challenged Athletes Foundation",
+      "url": "https://www.challengedathletes.org/?p=19060",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "us",
+      "title": "Adaptive golf handbook",
+      "by": "USGA",
+      "url": "https://www.usga.org/content/dam/usga/pdf/Adaptive-Golf/Adaptive-Golf-Handbook_v9.pdf",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "br",
+      "title": "Wheelchair golf",
+      "by": "BraunAbility",
+      "url": "https://www.braunability.com/us/en/blog/accessible-living/adaptive-sports-wheelchair-golf.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mu",
+      "title": "Golf",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/golf/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "gg",
+      "title": "Battle of the gripping gloves",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/battle-of-the-gripping-gloves/",
+      "read": "2026-12-23"
+    }
+  ]
+}

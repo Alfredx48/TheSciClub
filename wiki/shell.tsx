@@ -1,0 +1,130 @@
+import { createContext, type MouseEvent, type ReactNode, use } from 'react';
+import { hrefOf, type Page } from './address';
+import { CompareBar } from './compare-bar';
+import logo from './pictures/able-bodied-logo.jpg';
+import { HANDCYCLING_ONLY } from './sports';
+
+export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
+export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
+export const LINK = 'font-bold text-emphasis underline underline-offset-4 hover:decoration-2';
+export const SUGGEST = 'https://ablebodied.org/update/';
+/** In the form these ids open another organization's name, so only the name is sent. */
+const NAMED_OTHERWISE = ['ORG-083', 'ORG-511'];
+/** The form with an organization filled in, by name too: it does not know every id. */
+export const suggestFor = ({ id, name }: { id: string; name: string }) =>
+  `${SUGGEST}?${NAMED_OTHERWISE.includes(id) ? '' : `org=${id}&`}name=${encodeURIComponent(name)}`;
+/** The form with a handcycle filled in. It has its own names for these, which differ from the addresses here. */
+export const suggestForHandcycle = ({ slug, name }: { slug: string; name: string }) =>
+  `${SUGGEST}?handcycle=${slug.replace(/^quadrix-/, 'quadrix-quadrix-')}&name=${encodeURIComponent(name)}`;
+
+/** The form with a manufacturer filled in. */
+export const suggestForMaker = (name: string) => `${SUGGEST}?maker=${encodeURIComponent(name)}`;
+/** The form with a piece of equipment filled in, whoever has one. */
+export const suggestForItem = (name: string) => `${SUGGEST}?item=${encodeURIComponent(name)}`;
+/** The form at its photos. */
+export const photosIn = (form: string) => `${form}#photos`;
+
+/** Opens a page, at one of its parts. */
+export type Open = (page: Page, part?: string) => void;
+export const OpenContext = createContext<Open>(() => undefined);
+
+interface PageLinkProps {
+  page: Page;
+  /** An id on that page, with its #. */
+  part?: string;
+  /** The choice of several that is shown now. */
+  current?: boolean;
+  className?: string;
+  children: ReactNode;
+}
+
+/** A link to another page of the wiki, which opens without loading everything again. */
+export function PageLink({ page, part, current, className, children }: PageLinkProps) {
+  const open = use(OpenContext);
+  const onClick = (event: MouseEvent) => {
+    // Opened in a new tab, it is an ordinary link.
+    if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+    event.preventDefault();
+    open(page, part);
+  };
+  return (
+    <a
+      href={hrefOf(page, part)}
+      onClick={onClick}
+      aria-current={current ? 'true' : undefined}
+      className={className}
+    >
+      {children}
+    </a>
+  );
+}
+
+const NAV: readonly { page?: Page; part?: string; label: string }[] = [
+  { part: '#map', label: 'Map' },
+  HANDCYCLING_ONLY
+    ? { page: 'sport=cycling', label: 'Handcycles' }
+    : { part: '#sports', label: 'Sports' },
+  { page: 'camps=', label: 'Camps' },
+  { page: 'grants=', label: 'Grants' },
+  { part: '#join', label: 'Join' },
+];
+
+function Header() {
+  return (
+    <header className="border-line border-b bg-paper">
+      <div className={`${WIDTH} flex flex-wrap items-center justify-between gap-x-8`}>
+        <PageLink
+          page=""
+          className="flex min-h-14 items-center gap-2.5 py-1.5 font-bold font-display text-[1.25rem] text-emphasis"
+        >
+          <img src={logo} alt="Able Bodied" width={180} height={62} className="h-11 w-auto" />
+          Wiki
+        </PageLink>
+        <nav aria-label="Main" className="-mx-2 flex flex-wrap">
+          {NAV.map(({ page = '', part = '', label }) => (
+            <PageLink
+              key={label}
+              page={page}
+              part={part}
+              className="flex min-h-12 items-center px-2 font-bold sm:px-2.5 text-ink underline-offset-4 hover:underline"
+            >
+              {label}
+            </PageLink>
+          ))}
+        </nav>
+      </div>
+    </header>
+  );
+}
+
+/** What every page has around it. */
+export function Shell({
+  suggest = SUGGEST,
+  children,
+}: {
+  /** The form's address, for what the page is about. */
+  suggest?: string | undefined;
+  children: ReactNode;
+}) {
+  return (
+    <div className="min-h-dvh bg-canvas text-ink">
+      <Header />
+      {children}
+      <footer className="border-line border-t bg-paper">
+        <div className={`${WIDTH} flex flex-wrap items-center gap-x-8 gap-y-1 py-5`}>
+          <p>Been there, or have one?</p>
+          <a href={suggest} className={`${LINK} flex min-h-11 items-center`}>
+            Add photos or details
+          </a>
+          <PageLink page="sport=cycling" className={`${LINK} flex min-h-11 items-center`}>
+            Handcycle guide
+          </PageLink>
+          <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
+            About Able Bodied
+          </a>
+        </div>
+      </footer>
+      <CompareBar />
+    </div>
+  );
+}

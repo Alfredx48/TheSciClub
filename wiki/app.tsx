@@ -1,0 +1,201 @@
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from 'react';
+import { type Page, pageInAddress, putInAddress } from './address';
+import { CampPage } from './camp-page';
+import { campOf } from './camps';
+import { CampsPage } from './camps-page';
+import { today } from './dates';
+import { FunderPage } from './funder-page';
+import { funderOf, isNeed } from './grants';
+import { GrantsPage } from './grants-page';
+import { itemName, typeNamed } from './guides';
+import { handcycleOf, isStyle, styleOf } from './handcycles';
+import { LandingPage } from './landing-page';
+import { MakersPage } from './makers-page';
+import { makerOf, organizationOf } from './organizations';
+import { startRemembering } from './remembered';
+import { type Open, OpenContext, Shell, suggestFor, suggestForHandcycle, WIDTH } from './shell';
+import { SportPage } from './sport-page';
+import { HANDCYCLING_ONLY, isSport, sportName } from './sports';
+
+const WHAT = HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports';
+const MAKERS_TITLE = HANDCYCLING_ONLY ? 'Handcycle makers' : 'Equipment makers';
+
+// What these pages say is most of the wiki's words, so they come when one is opened.
+const OrganizationPage = lazy(() =>
+  import('./organization-page').then(({ OrganizationPage }) => ({ default: OrganizationPage })),
+);
+
+const StylePage = lazy(() =>
+  import('./handcycle-pages').then(({ StylePage }) => ({ default: StylePage })),
+);
+const HandcyclePage = lazy(() =>
+  import('./handcycle-pages').then(({ HandcyclePage }) => ({ default: HandcyclePage })),
+);
+const GuidePage = lazy(() =>
+  import('./guide-pages').then(({ GuidePage }) => ({ default: GuidePage })),
+);
+const TypePage = lazy(() =>
+  import('./guide-pages').then(({ TypePage }) => ({ default: TypePage })),
+);
+const ItemPage = lazy(() =>
+  import('./guide-pages').then(({ ItemPage }) => ({ default: ItemPage })),
+);
+const MakerPage = lazy(() =>
+  import('./handcycle-pages').then(({ MakerPage }) => ({ default: MakerPage })),
+);
+
+/** A page that comes when it is opened. */
+const later = (page: ReactNode) => (
+  <Suspense fallback={<main className={`${WIDTH} min-h-dvh py-8 text-ink2`}>Loading…</main>}>
+    {page}
+  </Suspense>
+);
+
+/** A page, and the part of it to begin at. A new one each time, so that each is gone to. */
+interface Shown {
+  page: Page;
+  part?: string | undefined;
+  /** Come back to with the browser's own button, which knows how far down it was. */
+  back?: boolean;
+}
+
+/** What a page's address asks for, and what it is called. */
+function pageFor(
+  page: Page,
+  day: string,
+): { title: string | null; body: ReactNode; suggest?: string } {
+  const [kind, value = ''] = page.split('=');
+  if (kind === 'sport' && isSport(value))
+    return {
+      title: sportName(value),
+      body:
+        value === 'cycling' ? (
+          <SportPage key={value} sport={value} day={day} />
+        ) : (
+          later(<GuidePage key={value} sport={value} day={day} />)
+        ),
+    };
+  const type = kind === 'equipment' && typeNamed(value);
+  if (type)
+    return {
+      title: type.name,
+      body: later(<TypePage key={value} sport={type.sport} type={type.id} day={day} />),
+    };
+  const item = kind === 'item' && itemName(value);
+  if (item) return { title: item, body: later(<ItemPage key={value} slug={value} day={day} />) };
+  if (kind === 'map' && (isSport(value) || value === 'makers'))
+    return {
+      title: `${value === 'makers' ? MAKERS_TITLE : sportName(value)} on the map`,
+      body: <LandingPage key={value} day={day} kind={value} />,
+    };
+  if (kind === 'grants') {
+    const need = isNeed(value) ? value : null;
+    return { title: 'Grant guide', body: <GrantsPage day={day} need={need} /> };
+  }
+  if (kind === 'camps')
+    return {
+      title: 'Multi-day camps',
+      body: <CampsPage day={day} sport={isSport(value) ? value : null} />,
+    };
+  if (kind === 'camp') {
+    const camp = campOf(value);
+    if (camp) return { title: camp.name, body: <CampPage key={value} camp={camp} day={day} /> };
+  }
+  if (kind === 'org') {
+    const organization = organizationOf(value);
+    if (organization)
+      return {
+        title: organization.name,
+        body: later(<OrganizationPage key={value} organization={organization} day={day} />),
+        suggest: suggestFor(organization),
+      };
+  }
+  if (kind === 'handcycles' && isStyle(value)) {
+    const style = styleOf(value);
+    return {
+      title: `${style.name} handcycles`,
+      body: later(<StylePage key={value} style={style} />),
+    };
+  }
+  if (kind === 'handcycle') {
+    const handcycle = handcycleOf(value);
+    if (handcycle)
+      return {
+        title: handcycle.name,
+        body: later(<HandcyclePage key={value} handcycle={handcycle} />),
+        suggest: suggestForHandcycle(handcycle),
+      };
+  }
+  if (kind === 'makers') return { title: MAKERS_TITLE, body: <MakersPage /> };
+  if (kind === 'maker') {
+    const maker = makerOf(value);
+    if (maker) return { title: maker.name, body: later(<MakerPage key={value} maker={maker} />) };
+  }
+  const funder = funderOf(value);
+  if (funder)
+    return {
+      title: `${funder.name} grants`,
+      body: <FunderPage key={value} funder={funder} day={day} />,
+    };
+  return { title: null, body: <LandingPage day={day} kind={null} /> };
+}
+
+export const titleOf = (page: Page, day: string): string => {
+  const { title } = pageFor(page, day);
+  return title ? `${title}: Able Bodied Wiki` : `Able Bodied Wiki: find ${WHAT} near you`;
+};
+
+interface AppProps {
+  page: Page;
+  part?: string;
+  /** The day the page was written, so that it starts out as it was written. */
+  written: string;
+}
+
+export function App({ page, part = '', written }: AppProps) {
+  const [shown, setShown] = useState<Shown>({ page, part, back: !part });
+  const [day, setDay] = useState(written);
+  useEffect(() => {
+    setDay(today());
+    startRemembering();
+  }, []);
+  const { body, suggest } = pageFor(shown.page, day);
+  const title = titleOf(shown.page, day);
+
+  const open = useCallback<Open>((page, part) => {
+    putInAddress(page, part);
+    setShown({ page, part });
+  }, []);
+
+  useEffect(() => {
+    const onBack = () => {
+      setShown({ page: pageInAddress(), back: true });
+    };
+    window.addEventListener('popstate', onBack);
+    return () => {
+      window.removeEventListener('popstate', onBack);
+    };
+  }, []);
+
+  useLayoutEffect(() => {
+    document.title = title;
+    if (shown.back) return;
+    const part = shown.part ? document.getElementById(shown.part.slice(1)) : null;
+    if (part) part.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [shown, title]);
+
+  return (
+    <OpenContext value={open}>
+      <Shell suggest={suggest}>{body}</Shell>
+    </OpenContext>
+  );
+}

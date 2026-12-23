@@ -1,0 +1,445 @@
+{
+  "id": "fishing",
+  "name": "Fishing and hunting",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Much of it is sitting still outside, which suits a wheelchair well. The right mount or reel does what your hands can not.",
+    "typesHeading": "Different types of gear",
+    "typesIntro": "Start with what your hands and arms can do. Then add only what you need.",
+    "start": [
+      "Try an event first. Groups bring rods, reels, boats and helpers.",
+      "Pick a pier or a dock with a rail, near parking and a restroom.",
+      "Ask your state wildlife agency about licenses and permits for people with disabilities."
+    ],
+    "safety": [
+      "Go with a partner and carry a charged phone.",
+      "Wear a life jacket on boats and docks.",
+      "Lock your brakes, and use anti-tippers on any slope."
+    ]
+  },
+  "groups": [
+    {
+      "id": "fish",
+      "name": "Fishing"
+    }
+  ],
+  "types": [
+    {
+      "id": "arm-cuff",
+      "group": "fish",
+      "name": "Arm cuff for the rod",
+      "about": "A leather cuff that straps the fishing rod to your forearm.",
+      "good": "Weak or no grip, but good arm strength",
+      "mind": "Needs a strong arm",
+      "pros": ["Cheap", "Light and simple", "Works for casting too"],
+      "cons": ["Needs a strong arm", "You still have to turn the reel"],
+      "suits": "Quadriplegics at C5 to C6 and below, and people with one weak hand.",
+      "quad": {
+        "ok": "yes",
+        "how": "Made for hands that can not grip. A friend may need to strap it on."
+      },
+      "price": {
+        "from": 40,
+        "to": 40,
+        "currency": "USD",
+        "note": "new, listed price.",
+        "sources": ["sa"]
+      },
+      "examples": [
+        {
+          "name": "Strong Arm Rod Holder",
+          "maker": "Access to Recreation",
+          "url": "https://www.agrability.org/new-toolbox/334/",
+          "price": 40
+        }
+      ],
+      "detail": "A writer with a C5-6 injury fly-fishes with a cuff like this. He casts a little from the side, has no working triceps, and has landed trout of more than 5 pounds. He uses a fly reel with a spring inside: he taps a lever with his other hand and it winds the line in. Practice casting on a lawn first.",
+      "sources": ["sa", "ff", "tg"],
+      "picture": {
+        "src": "/guide/b942452578d69c6d.webp",
+        "from": "pisceshealth.com",
+        "page": "https://pisceshealth.com/strong-arm-2-fishing-aid"
+      }
+    },
+    {
+      "id": "rod-mount",
+      "group": "fish",
+      "name": "Rod holder for the wheelchair",
+      "about": "A clamp or a post on your chair that carries the rod for you.",
+      "good": "Letting the chair do the holding",
+      "mind": "A big fish pulls on the chair. Lock it, and use anti-tippers",
+      "pros": [
+        "Hands free while you wait",
+        "Swivels, with handles to pull",
+        "Fits power and manual chairs"
+      ],
+      "cons": ["Someone may need to cast for you", "Another part to bolt on"],
+      "suits": "Paraplegics who want free hands, and quadriplegics with some arm movement.",
+      "quad": {
+        "ok": "yes",
+        "how": "Pick one with handles or a forearm roller, so you can set the hook without gripping."
+      },
+      "price": {
+        "from": 725,
+        "to": 885,
+        "currency": "USD",
+        "note": "a swiveling mount with handles. Simple holders cost less.",
+        "sources": ["fm"]
+      },
+      "examples": [
+        {
+          "name": "FM200",
+          "maker": "Be Adaptive Equipment",
+          "url": "https://beadaptive.com/product/fishing-mount/",
+          "price": 725
+        }
+      ],
+      "detail": "With the Be Adaptive mount, you or a friend cast by hand and drop the rod into the mount. You then pull back on a handle to set the hook. One of the handles can be a roller that you lay your arm on. The plate goes under your cushion and must be fastened to the chair.",
+      "sources": ["fm", "tg", "inc"],
+      "picture": {
+        "src": "/guide/c1c83434eee8db92.webp",
+        "from": "Be Adaptive Equipment",
+        "page": "https://beadaptive.com/product/fishing-mount/",
+        "alt": "A fishing rod in a swiveling mount with two handles and a seat plate"
+      }
+    },
+    {
+      "id": "electric-reel",
+      "group": "fish",
+      "name": "Electric reel",
+      "about": "A reel with a motor. You push a button and it winds in the line.",
+      "good": "One hand, weak arms, big fish",
+      "mind": "Needs a battery, and is heavier than a normal reel",
+      "pros": [
+        "No cranking",
+        "Some run on any 12-volt battery",
+        "Works with a chin, foot or breath switch"
+      ],
+      "cons": ["Costly", "Most are built for deep sea fishing"],
+      "suits": "Quadriplegics and people who fish with one hand.",
+      "quad": {
+        "ok": "yes",
+        "how": "Add a big button, or a switch you bite, squeeze or puff."
+      },
+      "price": {
+        "from": 900,
+        "to": 900,
+        "currency": "USD",
+        "note": "one deep-sea model on sale, without rod or battery.",
+        "sources": ["mud"]
+      },
+      "examples": [
+        {
+          "name": "Elec-Tra-Mate motor for a reel",
+          "maker": "Elec-Tra-Mate",
+          "url": "https://www.tackledirect.com/shop-elec-tra-mate.html",
+          "price": null
+        },
+        {
+          "name": "Tanacom 300J",
+          "maker": "Daiwa",
+          "url": "https://mudhole.com/products/daiwa-tanacom-300j-electric-reel",
+          "price": 900
+        },
+        {
+          "name": "One-handed fishing set",
+          "maker": "Inclusive Inc",
+          "url": "https://inclusiveinc.org/collections/fishing",
+          "price": null
+        }
+      ],
+      "detail": "A man in Australia with a C3-4 injury reels in his own fish with one big button on his rod holder, while his partner baits and casts. Inclusive Inc, whose products come from a company started by a man with quadriplegia, sells a small electric reel with a choice of switches, alone or as a set with rod and holder.",
+      "sources": ["etm", "tg", "inc", "mud", "usb"],
+      "picture": {
+        "src": "/guide/440dfa8af8803882.webp",
+        "from": "Mud Hole",
+        "page": "https://mudhole.com/products/daiwa-tanacom-300j-electric-reel",
+        "alt": "A black electric reel with a small screen and a gold handle"
+      }
+    },
+    {
+      "id": "powered-caster",
+      "group": "fish",
+      "name": "Powered rod that casts",
+      "about": "A motor aims, casts and reels in. You use buttons or your breath.",
+      "good": "Doing it all with almost no movement",
+      "mind": "Few are made, and we could not find one for sale",
+      "pros": ["You cast by yourself", "Works from a boat, a dock or a chair"],
+      "cons": ["Heavy to carry and set up", "Hard to buy or repair"],
+      "suits": "High quadriplegics.",
+      "quad": {
+        "ok": "yes",
+        "how": "Three buttons, or a tube you sip and puff on."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Machine Design wrote about one called Ken’s Power Caster: buttons turn the rod, pull it back and let it go, and it casts up to 100 feet. Ask an adaptive fishing group whether it has such a rod to lend. Engineering schools also build them as student projects.",
+      "sources": ["mach"]
+    },
+    {
+      "id": "accessible-pier",
+      "group": "fish",
+      "name": "Accessible pier or boat",
+      "about": "A level dock with low rails, or a boat you can roll onto.",
+      "good": "The first time out",
+      "mind": "Call ahead. Piers close, and paths wash out",
+      "pros": ["Free or cheap", "No special gear to start", "Restrooms and parking near"],
+      "cons": ["Can be crowded", "Not every accessible pier has low rails"],
+      "suits": "Everyone, and the best place to begin.",
+      "quad": {
+        "ok": "yes",
+        "how": "Stay in your own chair, with a helper or a rod holder."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "State wildlife agencies list accessible fishing spots. A fence or a rail keeps you from rolling in when a fish pulls hard. River banks are pretty, but steep and soft: go there with someone, and with anti-tippers and wide tires, or a tracked chair. Groups such as Fishing Has No Boundaries take people out on accessible pontoon boats.",
+      "sources": ["tp", "wt", "us", "nmb", "mdc"],
+      "picture": {
+        "src": "/guide/acbd4a8e69d48209.webp",
+        "from": "Missouri Department of Conservation",
+        "page": "https://mdc.mo.gov/magazines/conservationist/2017-05/ready-willing-empowered",
+        "alt": "A woman in a power wheelchair fishes from a dock with a railing",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/5e0883784bff4bce.webp",
+          "from": "U.S. Fish and Wildlife Service Headquarters on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/usfwshq/27841825523/",
+          "alt": "A man in a wheelchair fishes from an accessible pier.",
+          "fills": true
+        },
+        {
+          "src": "/guide/0cf6d541ec7210e0.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/accessible-power-boats-fishing/",
+          "alt": "A man in a wheelchair holds up a fish on an accessible boat.",
+          "fills": true
+        }
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "id": "ability-switch",
+      "name": "Big button or breath switch",
+      "about": "Works an electric reel with your chin, fist, foot or breath.",
+      "quad": true,
+      "url": "https://inclusiveinc.org/collections/fishing",
+      "price": null,
+      "sources": ["inc"]
+    },
+    {
+      "id": "fighting-belt",
+      "name": "Rod belt",
+      "about": "A cup at your waist or thighs that takes the end of the rod.",
+      "quad": false,
+      "url": null,
+      "price": null,
+      "sources": ["tg"]
+    },
+    {
+      "id": "knot-tyer",
+      "name": "Knot tyer",
+      "about": "Threads the hook and ties the knot with one hand.",
+      "quad": false,
+      "url": null,
+      "price": null,
+      "sources": ["tg", "tp"]
+    },
+    {
+      "id": "reel-handle",
+      "name": "Large reel handle",
+      "about": "A bigger knob or lever for weak fingers.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["tg"]
+    },
+    {
+      "id": "tracked-chair",
+      "name": "Tracked wheelchair",
+      "about": "Gets you over mud, sand and rough ground. See the trails guide.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["tg", "bu", "ah"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegia",
+      "text": "Normal rods, plus a holder.",
+      "sources": ["tg", "lm"]
+    },
+    {
+      "who": "Quadriplegia",
+      "text": "An arm cuff if you have arm strength. An electric reel or a powered mount if you do not.",
+      "sources": ["ff", "inc", "hq"]
+    },
+    {
+      "who": "One arm",
+      "text": "An electric reel, a rod belt or a fly reel that winds itself.",
+      "sources": ["tg", "phw"]
+    },
+    {
+      "who": "Low vision",
+      "text": "A rod with a sound signal.",
+      "sources": ["tp", "mdc"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Permits",
+      "text": "Rules differ by state. Colorado gives accommodation permits, which you must request at least 30 days before the season, and does not accept those of other states. You still need a normal license.",
+      "sources": ["co", "nc", "de", "bu"]
+    },
+    {
+      "heading": "Getting onto a boat",
+      "text": "Pontoon boats need only a ramp. For other boats, some owners use a small crane or a sling lift. See the sailing and boating guide for boats you can roll onto.",
+      "sources": ["nmb", "usb"]
+    },
+    {
+      "heading": "Who can help you begin",
+      "text": "Fishing Has No Boundaries has chapters in several states. Project Healing Waters teaches fly-fishing to veterans.",
+      "sources": ["us", "phw", "nra"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Quadriplegic getting on a fishing boat",
+      "by": "AbleThrive",
+      "url": "https://www.youtube.com/watch?v=11jOu2yGFvA",
+      "about": "A man with a C3-4 injury is lifted into his boat by a small crane.",
+      "checked": true,
+      "poster": "/guide/60a8804045df2011.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Fishing Has No Boundaries",
+      "by": "Fishing Has No Boundaries",
+      "url": "https://www.fhnbinc.org",
+      "about": "Fishing events for people with any disability."
+    },
+    {
+      "title": "Project Healing Waters",
+      "by": "Project Healing Waters",
+      "url": "https://projecthealingwaters.org",
+      "about": "Fly-fishing for veterans."
+    },
+    {
+      "title": "Adaptive Fishing",
+      "by": "Texas Parks & Wildlife",
+      "url": "https://tpwd.texas.gov/fishboat/fish/recreational/adaptive-fishing/",
+      "about": "Gear and techniques for different disabilities."
+    }
+  ],
+  "sources": [
+    {
+      "id": "tg",
+      "title": "Adaptive Fishing Gear",
+      "by": "Texas Parks & Wildlife",
+      "url": "https://tpwd.texas.gov/fishboat/fish/recreational/adaptive-fishing/adaptive-fishing-gear.phtml",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tp",
+      "title": "Adaptive Fishing",
+      "by": "Texas Parks & Wildlife",
+      "url": "https://tpwd.texas.gov/fishboat/fish/recreational/adaptive-fishing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "etm",
+      "title": "Elec-Tra-Mate",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/new-toolbox/329/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sa",
+      "title": "Strong Arm Rod Holder",
+      "by": "AgrAbility",
+      "url": "https://www.agrability.org/new-toolbox/334/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ff",
+      "title": "Fly-Fishing Fun",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/outdoor-tracks-fly-fishing-fun/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "us",
+      "title": "Adaptive Fishing",
+      "by": "United Spinal Association",
+      "url": "https://unitedspinal.org/?p=212019",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "usb",
+      "title": "Fishing on a Boat with a Power Wheelchair",
+      "by": "United Spinal Association",
+      "url": "https://unitedspinal.org/?p=86243",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wt",
+      "title": "Fishing from Your Wheelchair 101",
+      "by": "WheelchairTraveling.com",
+      "url": "https://wheelchairtraveling.com/fishing-from-your-wheelchair-101/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "fm",
+      "title": "Limited Mobility Fishing Mount",
+      "by": "Be Adaptive Equipment",
+      "url": "https://beadaptive.com/product/fishing-mount/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "inc",
+      "title": "Fishing: One-Handed, Handsfree and from a Wheelchair",
+      "by": "Inclusive Inc",
+      "url": "https://inclusiveinc.org/collections/fishing",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mud",
+      "title": "Daiwa Tanacom 300J Electric Reel",
+      "by": "Mud Hole",
+      "url": "https://mudhole.com/products/daiwa-tanacom-300j-electric-reel",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mach",
+      "title": "Sip-n-puff Rod and Reel",
+      "by": "Machine Design",
+      "url": "https://www.machinedesign.com/markets/recreation/article/21833907/sip-n-puff-rod-and-reel-lets-the-disabled-go-fishing",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "phw",
+      "title": "Adaptive Reels and Dry Fly Fishing",
+      "by": "Project Healing Waters",
+      "url": "https://projecthealingwaters.org/adaptive-reels-and-dry-fly-fishing-with-cpl-ret-mike-oreskovic-u-s-army",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mdc",
+      "title": "Ready, Willing, and Empowered",
+      "by": "Missouri Department of Conservation",
+      "url": "https://mdc.mo.gov/magazines/conservationist/2017-05/ready-willing-empowered",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nmb",
+      "title": "Accessible Power Boats for Fishing",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/accessible-power-boats-fishing/",
+      "read": "2026-12-23"
+    }
+  ]
+}

@@ -1,0 +1,435 @@
+{
+  "id": "running",
+  "name": "Track and racing",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Push, run or throw: road races, the track, seated throws and triathlon.",
+    "typesHeading": "Different types of racing gear",
+    "typesIntro": "Your own chair or shoes are enough for the first month.",
+    "start": [
+      "Sign up for a local 5K and ask about a wheelchair start.",
+      "Go in your own chair, or walk and run by turns.",
+      "Look for a club that lends racing chairs.",
+      "Get measured by a coach before you buy one."
+    ],
+    "safety": [
+      "Wear a helmet in a racing chair.",
+      "Learn to brake early: a racing chair takes a long way to stop.",
+      "On the road, use a flag and lights.",
+      "Check your hands, knees and seat for rubbing."
+    ]
+  },
+  "types": [
+    {
+      "id": "own-chair",
+      "name": "Your own wheelchair",
+      "about": "An everyday or sport chair, on a path, a track or in a local 5K.",
+      "good": "Starting today, with nothing to buy",
+      "mind": "Slower and harder work than a racing chair",
+      "pros": ["No cost and no transfer", "Many local races welcome it", "Easy to stop and turn"],
+      "cons": ["Front casters catch on cracks", "Hard on hands and shoulders over distance"],
+      "suits": "Everybody who pushes a chair, as a first step.",
+      "quad": {
+        "ok": "yes",
+        "how": "Push gloves add grip on the rims."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Move United suggests building up to a 5K over 8 to 12 weeks, with easy and harder stretches by turns.",
+      "sources": ["mu"]
+    },
+    {
+      "id": "racing-chair",
+      "name": "Racing wheelchair",
+      "about": "Three wheels, no gears. You kneel or sit low and punch the rims with gloves.",
+      "good": "Speed, on the track or road",
+      "mind": "Hard to stop and to steer tightly",
+      "pros": [
+        "Fast, and light from about 14 lb",
+        "Rolls smoothly over distance",
+        "Hard-shell gloves need no grip"
+      ],
+      "cons": [
+        "Built to your measurements",
+        "Tight to get in and out of",
+        "Needs a lot of room to turn"
+      ],
+      "suits": "Paraplegics, quadriplegics and leg amputees.",
+      "quad": {
+        "ok": "yes",
+        "how": "Quadriplegics race in classes of their own, with gloves made for hands that can’t grip."
+      },
+      "price": {
+        "from": 6299,
+        "to": null,
+        "currency": "USD",
+        "note": "for a custom Top End, before options.",
+        "sources": ["te"]
+      },
+      "examples": [
+        {
+          "name": "Eliminator OSR",
+          "maker": "Top End",
+          "url": "https://www.spinlife.com/Top-End-Top-End-Eliminator-OSR-Racer-Racer/spec.cfm?productID=1962",
+          "price": 6299
+        }
+      ],
+      "detail": "The seat is called a cage, and it sets how you sit. Top End describes three:\n\n- **I cage**: seated. Easiest to get in and out of, for beginners and less function.\n- **V cage**: seated or kneeling, for beginners with an injury at T10 or above.\n- **U cage**: kneeling only, for experienced racers and amputees.\n\nThe push rims are small, 35 to 39 cm across. A lever called a compensator holds the front wheel in the curve of the track.",
+      "sources": ["kb", "ip", "te"],
+      "picture": {
+        "src": "/guide/f7cbb337f0cdaf83.webp",
+        "from": "SpinLife",
+        "page": "https://www.spinlife.com/Top-End-Top-End-Eliminator-OSR-Racer-Racer/spec.cfm?productID=1962",
+        "alt": "Red Top End Eliminator racing wheelchair"
+      }
+    },
+    {
+      "id": "frame-runner",
+      "name": "Running frame",
+      "about": "Three wheels, a saddle and a chest plate. You run, and the frame holds you up.",
+      "good": "Running without falling",
+      "mind": "You need some push from your legs",
+      "pros": [
+        "Takes weight off your legs",
+        "Works from toddlers to adults",
+        "A real workout for people who can’t run alone"
+      ],
+      "cons": ["Long, so hard to fit in a small car", "Few places to try one"],
+      "suits": "People with cerebral palsy, stroke, Parkinson’s or weak balance.",
+      "quad": {
+        "ok": "unclear",
+        "how": "You steer with handlebars. Ask for grips that hold your hands."
+      },
+      "price": {
+        "from": 4500,
+        "to": null,
+        "currency": "USD",
+        "note": "small sizes, up to 175 lb.",
+        "sources": ["ma"]
+      },
+      "examples": [
+        {
+          "name": "Mantis",
+          "maker": "Freedom Concepts",
+          "url": "https://www.spinlife.com/spinkids/Freedom-Concepts-Mantis-Frame-Runner-Trikes/spec.cfm?productID=184369",
+          "price": 4500
+        }
+      ],
+      "detail": "Also called a RaceRunner. Utah’s assistive technology program lends them for up to four weeks. Ask whether your state’s program does too.",
+      "sources": ["fu", "fr", "ma"],
+      "picture": {
+        "src": "/guide/424eef6184a4b89f.webp",
+        "from": "SpinLife",
+        "page": "https://www.spinlife.com/spinkids/Freedom-Concepts-Mantis-Frame-Runner-Trikes/spec.cfm?productID=184369",
+        "alt": "Mantis running frame"
+      }
+    },
+    {
+      "id": "running-foot",
+      "name": "Running blade",
+      "about": "A curved carbon foot that stores your weight and springs back.",
+      "good": "Leg amputees who want to run regularly",
+      "mind": "Insurance usually doesn’t pay",
+      "pros": ["Springs back with each step", "Shapes for sprinting or for distance"],
+      "cons": [
+        "Made for running, not for walking around",
+        "Often needs a new socket too",
+        "Needs fitting by a prosthetist"
+      ],
+      "suits": "Leg amputees. Your everyday leg is fine for trying it out.",
+      "quad": {
+        "ok": "unclear",
+        "how": "It depends on putting the leg on and off."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Stiff blades are for sprints. C-shaped ones are for 5 km and more. The running leg is set an inch or two taller, because the blade gives under your weight.\n\nIt is fitted to your weight and activity, so don’t buy one used. Some states have a law that makes insurers pay, and the Challenged Athletes Foundation gives grants together with Össur.",
+      "sources": ["os", "am"],
+      "picture": {
+        "src": "/guide/657dc074fe9caf76.webp",
+        "from": "Move United",
+        "page": "https://moveunitedsport.org/sport/triathlon-paratriathlon/",
+        "alt": "Runner with a blade on a park path",
+        "fills": true
+      }
+    },
+    {
+      "id": "throwing-frame",
+      "name": "Throwing frame",
+      "about": "A stool strapped to the ground, for seated shot put, discus, javelin and club.",
+      "good": "Track and field without racing",
+      "mind": "Heavy, and has to be tied down",
+      "pros": ["Solid base to throw from", "A bar to pull on with your free hand"],
+      "cons": ["Bought by clubs more than by people", "Little choice on sale in the US"],
+      "suits": "Wheelchair users and people who can’t stand to throw.",
+      "quad": {
+        "ok": "yes",
+        "how": "The club event is for people with weak hands."
+      },
+      "price": {
+        "from": 835.5,
+        "to": null,
+        "currency": "GBP",
+        "note": "one UK seller.",
+        "sources": ["nf"]
+      },
+      "examples": [
+        {
+          "name": "Throwing frame",
+          "maker": "Neuff",
+          "url": "https://www.neuff.co.uk/products/throwing-frame",
+          "price": 835.5
+        }
+      ],
+      "detail": "Ask a track club first: it may have a frame, and light implements to learn with.",
+      "sources": ["nf", "wp"]
+    }
+  ],
+  "groups": [],
+  "accessories": [
+    {
+      "id": "gloves",
+      "name": "Racing gloves",
+      "about": "Hard or soft. The hard ones are shaped to your fist, so you don’t need to grip.",
+      "quad": true,
+      "url": "https://kbf.org/activeproject/racing/",
+      "price": null,
+      "sources": ["kb"]
+    },
+    {
+      "id": "tether",
+      "name": "Guide tether",
+      "about": "A short band that a blind runner and a guide both hold.",
+      "quad": false,
+      "url": "https://moveunitedsport.org/sport/running-wheelchair-racing/",
+      "price": null,
+      "sources": ["mu"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics",
+      "text": "A racing chair, seated or kneeling, or your own chair.",
+      "sources": ["kb", "te"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "A racing chair with a seated cage and hard gloves. Club throw in the field.",
+      "sources": ["te", "wp"]
+    },
+    {
+      "who": "Amputees",
+      "text": "Running with an everyday leg first, then a blade. Leg amputees can also race kneeling.",
+      "sources": ["am", "te"]
+    },
+    {
+      "who": "Blind and low-vision people",
+      "text": "With a guide beside you. Running groups such as Achilles International find you one.",
+      "sources": ["mu"]
+    },
+    {
+      "who": "Weak balance",
+      "text": "A running frame.",
+      "sources": ["fu", "fr"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Triathlon",
+      "text": "Swim, bike, run. Wheelchair users ride a handcycle and finish in a racing chair. Helpers may lift you out of the water. Many races have an open category that needs no classification, and the shortest are about a quarter mile, 6 miles and 1.6 miles.",
+      "sources": ["tr"]
+    },
+    {
+      "heading": "Seated throws",
+      "text": "Shot put, discus, javelin and club. Numbers F31 to F38 are for cerebral palsy and similar conditions, F51 to F57 for wheelchair users.",
+      "sources": ["wp"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "The Basics of Wheelchair Racing Equipment",
+      "by": "Move United",
+      "url": "https://www.youtube.com/watch?v=HyV3u0Dk1bw",
+      "about": "The chair, gloves and helmet.",
+      "checked": true,
+      "poster": "/guide/6a2d2c589565ef2d.webp"
+    },
+    {
+      "title": "Wheelchair Racing: Push Stroke Basics",
+      "by": "Challenged Athletes Foundation",
+      "url": "https://www.youtube.com/watch?v=s-biBA1u4nw",
+      "about": "How to hit the rims.",
+      "checked": true,
+      "poster": "/guide/2b25f9ffcfc6c5cb.webp"
+    },
+    {
+      "title": "Racing Chair Transfer: Greg (T4)",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/342811326",
+      "about": "Getting in with a T4 injury.",
+      "checked": true,
+      "poster": "/guide/8a56d782b351c169.webp"
+    },
+    {
+      "title": "Wheelchair Racing Glove Types Explained",
+      "by": "Wheels Of Fire",
+      "url": "https://www.youtube.com/watch?v=F6tdrMv2bzA",
+      "about": "Soft and hard gloves.",
+      "checked": true,
+      "poster": "/guide/45e4c93db3a5b38e.webp"
+    },
+    {
+      "title": "Quad Wheelchair Racing Gloves",
+      "by": "activehandscompany",
+      "url": "https://www.youtube.com/watch?v=zE9-kwQ0HxQ",
+      "about": "Gloves for hands that can’t grip.",
+      "checked": true,
+      "poster": "/guide/d2a4ad6edd156158.webp"
+    },
+    {
+      "title": "What is Frame Running?",
+      "by": "Freedom Solutions Australia",
+      "url": "https://www.youtube.com/watch?v=xPu5iAWw5vM",
+      "about": "Who can do it, and how.",
+      "checked": true,
+      "poster": "/guide/5bcd8f3964d0a2de.webp"
+    },
+    {
+      "title": "Seated Throws: Shot Put Basics",
+      "by": "Challenged Athletes Foundation",
+      "url": "https://www.youtube.com/watch?v=DhXIp7SqM6k",
+      "about": "First throws from a frame.",
+      "checked": true,
+      "poster": "/guide/f126039605eb8436.webp"
+    },
+    {
+      "title": "How to Guide a Blind or Visually-Impaired Runner",
+      "by": "SIKANA English",
+      "url": "https://www.youtube.com/watch?v=TBPV5yRaxX4",
+      "about": "For guides.",
+      "checked": true,
+      "poster": "/guide/0de1ae0b51d17c2e.webp"
+    },
+    {
+      "title": "What is Paratriathlon",
+      "by": "World Triathlon",
+      "url": "https://www.youtube.com/watch?v=Wjy2RTXD1Zg",
+      "about": "The sport in short.",
+      "checked": true,
+      "poster": "/guide/f12bffe3cf1af644.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Wheelchair racing",
+      "by": "Kelly Brush Foundation",
+      "url": "https://kbf.org/activeproject/racing/",
+      "about": "Chairs and videos."
+    },
+    {
+      "title": "Running and wheelchair racing",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/running-wheelchair-racing/",
+      "about": "How to start."
+    },
+    {
+      "title": "Paratriathlon",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/triathlon-paratriathlon/",
+      "about": "Classes and distances."
+    },
+    {
+      "title": "How to get a running foot",
+      "by": "Össur",
+      "url": "https://ossur.com/en-us/prismic/generic/how-to-get-a-prosthetic-running-foot",
+      "about": "The steps, from a maker."
+    }
+  ],
+  "sources": [
+    {
+      "id": "kb",
+      "title": "Wheelchair racing",
+      "by": "Kelly Brush Foundation",
+      "url": "https://kbf.org/activeproject/racing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mu",
+      "title": "Running and wheelchair racing",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/running-wheelchair-racing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ip",
+      "title": "Para sport explained: wheelchairs",
+      "by": "International Paralympic Committee",
+      "url": "https://www.paralympic.org/news/para-sport-explained-wheelchairs-wheelchair-sports",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "te",
+      "title": "Top End Eliminator OSR",
+      "by": "SpinLife",
+      "url": "https://www.spinlife.com/Top-End-Top-End-Eliminator-OSR-Racer-Racer/spec.cfm?productID=1962",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "fu",
+      "title": "Frame running",
+      "by": "Utah Assistive Technology Program",
+      "url": "https://idrpp.usu.edu/uatp/frame-running",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "fr",
+      "title": "RaceRunner",
+      "by": "RAD Innovations",
+      "url": "https://rad-innovations.com/racerunning.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ma",
+      "title": "Mantis frame runner",
+      "by": "SpinLife",
+      "url": "https://www.spinlife.com/spinkids/Freedom-Concepts-Mantis-Frame-Runner-Trikes/spec.cfm?productID=184369",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "os",
+      "title": "How to get a prosthetic running foot",
+      "by": "Össur",
+      "url": "https://ossur.com/en-us/prismic/generic/how-to-get-a-prosthetic-running-foot",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "am",
+      "title": "Amputee running feet: a beginner’s guide",
+      "by": "Amputee Store",
+      "url": "https://amputeestore.com/blogs/amputee-life/amputee-running-feet-a-beginners-guide",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nf",
+      "title": "Throwing frame",
+      "by": "Neuff Athletic",
+      "url": "https://www.neuff.co.uk/products/throwing-frame",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wp",
+      "title": "Athletics: field",
+      "by": "WheelPower",
+      "url": "https://www.wheelpower.org.uk/sports/athletics-field/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tr",
+      "title": "Paratriathlon",
+      "by": "Move United",
+      "url": "https://moveunitedsport.org/sport/triathlon-paratriathlon/",
+      "read": "2026-12-23"
+    }
+  ]
+}

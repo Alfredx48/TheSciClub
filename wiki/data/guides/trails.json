@@ -1,0 +1,1039 @@
+{
+  "id": "trails",
+  "name": "Hiking and camping",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "Get out on a trail in a chair you push, one you drive or one that friends pull along. Many parks lend a track chair for free.",
+    "typesHeading": "Different ways to hike on wheels",
+    "typesIntro": "Start with your own chair on a firm trail, then borrow before you buy.",
+    "start": [
+      "Pick a short trail with a firm surface. AllTrails has a wheelchair-friendly filter.",
+      "Read the grade, the side slope and the width, not only the word “accessible”.",
+      "Ask the park if it lends a track chair, and reserve it.",
+      "For a first camping trip, stay two nights close to home."
+    ],
+    "safety": [
+      "Bring somebody who can help you transfer. Park staff can’t lift you.",
+      "Wear the lap belt, and turn a powered chair off before you get in or out.",
+      "Watch for heat and cold: many people with a spinal cord injury don’t sweat or warm up normally."
+    ]
+  },
+  "types": [
+    {
+      "id": "front-wheel",
+      "name": "Front wheel attachment",
+      "about": "A big wheel clamps to your footrest and lifts the small casters off the ground.",
+      "good": "Your own chair, on grass and gravel",
+      "mind": "You still push yourself, 250 lb limit",
+      "pros": [
+        "Cheapest way to start",
+        "No transfer",
+        "Clips on and off in seconds once it is set up",
+        "Easier for a helper to push you too"
+      ],
+      "cons": [
+        "Not for soft sand or rough trails",
+        "Made for rigid chairs with a solid footrest. A folding chair needs an adaptor",
+        "Makes your chair longer"
+      ],
+      "suits": "Manual wheelchair users who can push themselves, or have somebody to push.",
+      "quad": {
+        "ok": "unclear",
+        "how": "We found nothing about using the clamp with weak hands. A helper can put it on."
+      },
+      "price": {
+        "from": 599,
+        "to": 649,
+        "currency": "USD",
+        "note": "sale prices, usually $899. The folding chair adaptor is $139 to $199 more.",
+        "sources": ["fw", "fwf"]
+      },
+      "examples": [
+        {
+          "name": "FreeWheel",
+          "maker": "FreeWheel",
+          "url": "https://www.gofreewheel.com/product-page/adaptor-for-folding-chair",
+          "price": 649
+        }
+      ],
+      "detail": "The small front casters are what stops a wheelchair on rough ground. A front wheel lifts them clear and rolls over what they would catch on.\n\nThe first setup takes about 15 minutes. The footrest has to be within a certain height, so measure yours first.",
+      "sources": ["fw", "fwf", "wt", "kbf"],
+      "group": "attach",
+      "picture": {
+        "src": "/guide/f79b19b6a467b88e.webp",
+        "from": "Permobil",
+        "page": "https://www.permobil.com/en-nz/products/accessories/distributed-products/freewheel-wheelchair-attachment/",
+        "alt": "FreeWheel on a manual wheelchair outdoors",
+        "fills": true
+      }
+    },
+    {
+      "id": "powered-tracks",
+      "name": "Powered tracks for your chair",
+      "about": "Your manual wheelchair sits on a pair of motorized tracks, driven with a joystick.",
+      "good": "Track chair grip that fits in a car",
+      "mind": "Heavy to lift, 250 to 285 lb limit",
+      "pros": [
+        "You stay in your own chair, on your own cushion",
+        "Goes over sand, snow, mud and gravel",
+        "Much easier to transport than a full track chair"
+      ],
+      "cons": [
+        "You or a helper must get your chair onto it",
+        "Around 5 to 10 miles on a charge",
+        "Water damage is not covered by the warranty"
+      ],
+      "suits": "Manual wheelchair users who want power on rough ground without a trailer.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "You drive with a joystick, so little grip is needed. Expect help to mount it."
+      },
+      "price": {
+        "from": 7999,
+        "to": null,
+        "currency": "USD",
+        "note": "new. A bigger battery is $990 more.",
+        "sources": ["ft"]
+      },
+      "examples": [
+        {
+          "name": "Freedom Trax FT1",
+          "maker": "Freedom Trax",
+          "url": "https://livingspinal.com/power-assists/freedom-trax-ft1",
+          "price": 7999
+        }
+      ],
+      "detail": "It slides under a manual wheelchair between the back wheels and carries it. Sellers give different numbers for speed (2.6 to 5 mph), range (5 to 10 miles) and weight (55 lb without batteries to over 80 lb), so ask for those of the version you are buying.",
+      "sources": ["ft", "ftc"],
+      "group": "attach",
+      "picture": {
+        "src": "/guide/50d1c4a1b13e7c0c.webp",
+        "from": "Uncrate",
+        "page": "https://uncrate.com/freedom-trax-ft1-all-terrain-wheelchair-track",
+        "alt": "Freedom Trax under a manual wheelchair"
+      },
+      "photos": [
+        {
+          "src": "/guide/660dde7e6d54e54d.webp",
+          "from": "AdaptiveSkiing.net",
+          "page": "https://adaptiveskiing.net/equipment/lift-access/freedom-trax",
+          "alt": "A wheelchair strapped onto a pair of powered tracks.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "lever-chair",
+      "name": "Lever-drive chair",
+      "about": "A long three-wheeled chair with bicycle tires. You push levers instead of the rims.",
+      "good": "Trails under your own power, a workout",
+      "mind": "Needs arm strength, hard in deep sand",
+      "pros": [
+        "Levers give more power than push rims, and gears come from bicycles",
+        "No battery",
+        "Comes apart to fit in a car",
+        "Bike shops can fix much of it"
+      ],
+      "cons": [
+        "You transfer to a second chair",
+        "Takes an outing or two to learn",
+        "Steep or wet descents need a spotter",
+        "Slow and heavy going in soft sand"
+      ],
+      "suits": "Paraplegics and others with good arms who want to hike actively.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "The MT Evo was developed with quadriplegics: you brake by moving your arm, and gripping aids go with it. Most others need a good grip."
+      },
+      "price": {
+        "from": 2995,
+        "to": null,
+        "currency": "USD",
+        "note": "for a GRIT Freedom Chair. Mountain Trikes cost more, about $4,800 according to one guide.",
+        "sources": ["grit"]
+      },
+      "examples": [
+        {
+          "name": "GRIT Freedom Chair 3.0",
+          "maker": "GRIT",
+          "url": "https://www.gogrit.us/grit-freedom-chair-3-0/",
+          "price": 2995
+        },
+        {
+          "name": "MT Evo",
+          "maker": "Mountain Trike",
+          "url": "https://us.mountaintrike.com/products/mt-evo",
+          "price": null
+        },
+        {
+          "name": "Mountain Trike",
+          "maker": "Mountain Trike",
+          "url": "https://us.mountaintrike.com/products",
+          "price": null
+        }
+      ],
+      "detail": "Hold the levers high for more force, low for more speed. The GRIT chair weighs 46 lb and takes riders up to 300 lb. The Mountain Trikes weigh about 44 lb and take riders up to 220 lb.\n\nBoth can carry handles for a friend to push, and GRIT sells a mount for a rope to pull with. An electric assist version, the eTrike, helps with the pushing.",
+      "sources": ["grit", "grith", "mt", "evo", "wt", "kbf"],
+      "group": "manual",
+      "picture": {
+        "src": "/guide/c41505f7a77b7a24.webp",
+        "from": "GRIT",
+        "page": "https://www.gogrit.us/grit-freedom-chair-3-0/",
+        "alt": "GRIT Freedom Chair 3.0"
+      },
+      "photos": [
+        {
+          "src": "/guide/77e5770743a10825.webp",
+          "from": "Washington Trails Association",
+          "page": "https://www.wta.org/news/magazine/features/wheeling-in-the-wild",
+          "alt": "A woman in a lever-drive chair beside a mountain lake.",
+          "fills": true
+        },
+        {
+          "src": "/guide/1cd33d24ee120abb.webp",
+          "from": "GRIT",
+          "page": "https://www.gogrit.us/grit-freedom-chair-pro/",
+          "alt": "A rider holds the levers of a lever-drive chair in a park.",
+          "fills": true
+        },
+        {
+          "src": "/guide/28859bd7b9f125a1.webp",
+          "from": "Mountain Trike",
+          "page": "https://www.mountaintrike.com/products/etrike",
+          "alt": "A man drives a lever chair over rough ground below a cliff.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "one-wheel",
+      "name": "One-wheel hiking chair",
+      "about": "A seat on a single wheel, carried along by two or more people with handles.",
+      "good": "Narrow, rocky trails no other chair can do",
+      "mind": "You need a team, and you don’t steer",
+      "pros": [
+        "Fits a footpath",
+        "Goes over rocks, roots and steps",
+        "No strength needed from the rider",
+        "Often lent for free, or rented cheaply, by programs"
+      ],
+      "cons": [
+        "At least 2 helpers, 4 on hilly trails",
+        "You are a passenger",
+        "Helpers need a short practice first"
+      ],
+      "suits": "Anybody, including people who can’t use their arms. The rider needs to be able to sit strapped in.",
+      "quad": {
+        "ok": "yes",
+        "how": "The helpers do the work. Ask about head and trunk support."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "TrailRider",
+          "maker": "Kawak Access Equipment",
+          "url": "https://bcmos.org/trailrider/",
+          "price": null
+        },
+        {
+          "name": "Joëlette",
+          "maker": "Joëlette & Co",
+          "url": "https://floridatrail.org/ftaccess/",
+          "price": null
+        }
+      ],
+      "detail": "One helper in front pulls and picks the line. One behind keeps the balance. On hills, two more take a rope or a handle.\n\nThe TrailRider weighs about 50 lb. Before thinking of buying one, ask an adaptive program: many have one and the volunteers to go with it. In Vancouver it rents for 10 Canadian dollars a day. The Florida Trail Association runs free hikes with a Joëlette.",
+      "sources": ["tr", "mda", "fta"],
+      "group": "helped",
+      "picture": {
+        "src": "/guide/b7fb2e5b6465ac28.webp",
+        "from": "BC Mobility Opportunities Society",
+        "page": "https://bcmos.org/trailrider/",
+        "alt": "TrailRider on a trail with helpers",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/1bb11c735caaf9fe.webp",
+          "from": "BC Mobility Opportunities Society",
+          "page": "https://bcmos.org/trailrider/",
+          "alt": "Three guides take a hiker through the forest in a one-wheel chair.",
+          "fills": true
+        },
+        {
+          "src": "/guide/ae82c34a559e7a45.webp",
+          "from": "Joëlette and Co",
+          "page": "https://www.joeletteandco.com/en/project/joelette-emotion-en/",
+          "alt": "A person in a one-wheel hiking chair on a rock, with two friends behind.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "hiking-cart",
+      "name": "Tandem hiking cart",
+      "about": "A one-wheeled seat that one hiker pulls with a backpack harness.",
+      "good": "Kids and small adults, with one strong hiker",
+      "mind": "Rider up to 150 lb, helper must be fit",
+      "pros": [
+        "One helper instead of a team",
+        "Most of the weight is on the wheel, not on the helper’s back",
+        "Has a brake for going down"
+      ],
+      "cons": [
+        "Rider and gear should be under half the helper’s weight",
+        "For riders about 3 to 5½ feet tall",
+        "Take another person along anyway"
+      ],
+      "suits": "Children and light adults hiking with family.",
+      "quad": {
+        "ok": "with help",
+        "how": "The helper does all of the work. Head and trunk supports are optional."
+      },
+      "price": {
+        "from": 2500,
+        "to": null,
+        "currency": "USD",
+        "note": "new, before options.",
+        "sources": ["cc"]
+      },
+      "examples": [
+        {
+          "name": "Cascade Cart",
+          "maker": "Huckleberry Hiking",
+          "url": "https://gearjunkie.com/outdoor/cascade-cart-tandem-wheelchair-disabled-hikers",
+          "price": 2500
+        }
+      ],
+      "detail": "The cart weighs 35 lb. Texas state parks advise new users to carry no more than 100 lb, a helmet for the rider, and to watch the safety video first.",
+      "sources": ["cc", "tx"],
+      "group": "helped",
+      "picture": {
+        "src": "/guide/f96f4c23138acaad.webp",
+        "from": "Texas Parks and Wildlife",
+        "page": "https://tpwd.texas.gov/state-parks/parks/things-to-do/adaptive-devices/tandem-hiking-carts",
+        "alt": "Tandem hiking cart on a trail",
+        "fills": true
+      }
+    },
+    {
+      "id": "track-chair",
+      "name": "Track chair",
+      "about": "A power chair on two rubber tracks, like a small tank. You drive it with a joystick.",
+      "good": "Mud, snow, sand and steep hills, no effort",
+      "mind": "About 500 lb: needs a trailer or a lift",
+      "pros": [
+        "Climbs steep hills: one model is rated for 25 degrees",
+        "The seat tilts to keep you level",
+        "Turns on the spot",
+        "Many state parks lend one for free"
+      ],
+      "cons": [
+        "Range about 7 miles, less on hills",
+        "Too wide for some trails, about 40 inches",
+        "No brakes: it rolls to a stop when you let go",
+        "Can tip if the slope is too steep"
+      ],
+      "suits": "Nearly everybody who can sit in a power chair, for hiking, fishing or yard work.",
+      "quad": {
+        "ok": "yes",
+        "how": "A joystick on either side, or one behind for a companion. Head and trunk supports and straps are sold for it."
+      },
+      "price": {
+        "from": 13775,
+        "to": 27585,
+        "currency": "USD",
+        "note": "new, before delivery. The most expensive ones stand you up.",
+        "sources": ["tc"]
+      },
+      "examples": [
+        {
+          "name": "Trackchair ST",
+          "maker": "Action Manufacturing",
+          "url": "https://thetrackchair.com/models/trackchair-st/",
+          "price": 13775
+        },
+        {
+          "name": "Trackchair AXIS 40",
+          "maker": "Action Manufacturing",
+          "url": "https://thetrackchair.com/models/trackchair-axis/",
+          "price": 19400
+        },
+        {
+          "name": "Trackstander TR",
+          "maker": "Action Manufacturing",
+          "url": "https://thetrackchair.com/models/trackstander-tr/",
+          "price": 19985
+        }
+      ],
+      "detail": "Lean the seat forward going up and back going down, and zigzag up what is steep. The tracks can go through about 10 inches of water, but the joystick must stay dry.\n\nTurn it off before you transfer. Staff at the parks can’t lift you, so bring somebody, and ask for the transfer board and the straps.\n\nSome models have a narrow version, and the Trackstander lifts you to a standing position.",
+      "sources": ["tc", "axis", "mass", "mn", "st"],
+      "group": "power",
+      "picture": {
+        "src": "/guide/38734be86d592506.webp",
+        "from": "Action Manufacturing",
+        "page": "https://thetrackchair.com/models/trackchair-axis/",
+        "alt": "Trackchair AXIS 40"
+      },
+      "photos": [
+        {
+          "src": "/guide/f04ef2a49eb087fe.webp",
+          "from": "Minnesota DNR",
+          "page": "https://www.dnr.state.mn.us/state-parks/track-chairs.html",
+          "alt": "A man in a track chair on a sandy lake shore.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "power-4x4",
+      "name": "Off-road power wheelchair",
+      "about": "A power wheelchair with four driven wheels and fat, soft tires.",
+      "good": "One chair, indoors and on easy trails",
+      "mind": "Keep it out of water and puddles",
+      "pros": [
+        "You may not need a second chair",
+        "Climbs curbs and small steps",
+        "Fits your usual seat and power tilt"
+      ],
+      "cons": [
+        "Less able on rough ground than a track chair",
+        "About 12 miles on a charge",
+        "Must not go through puddles or streams"
+      ],
+      "suits": "Power wheelchair users who go outdoors every day.",
+      "quad": {
+        "ok": "yes",
+        "how": "It is a power wheelchair, with a joystick. Ask the dealer about head controls."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Extreme X8",
+          "maker": "Magic Mobility",
+          "url": "https://www.sunrisemedical.com/power-wheelchairs/magic-mobility/4x4-all-terrain/extreme-x8",
+          "price": null
+        }
+      ],
+      "detail": "Top speed is 6 mph. It carries up to 400 lb, or 350 lb with power tilt.",
+      "sources": ["x8", "wt"],
+      "group": "power",
+      "picture": {
+        "src": "/guide/d6899b478d2fe7d0.webp",
+        "from": "Sunrise Medical",
+        "page": "https://www.sunrisemedical.com/power-wheelchairs/magic-mobility/4x4-all-terrain/extreme-x8",
+        "alt": "Extreme X8 off-road power wheelchair",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/e322742ec4217852.webp",
+          "from": "Magic Mobility",
+          "page": "https://www.magicmobility.com.au/wheelchairs/frontier-v4-off-road-fwd-electric-wheelchair/",
+          "alt": "A person in an off-road power wheelchair on a forest path.",
+          "fills": true
+        },
+        {
+          "src": "/guide/1c135f8e1ba9ceb3.webp",
+          "from": "Magic Mobility",
+          "page": "https://www.magicmobility.com.au/wheelchairs/frontier-v4-off-road-rwd-electric-wheelchair/",
+          "alt": "A man in an off-road power wheelchair on a park path.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "off-road-vehicle",
+      "name": "Off-road electric vehicle",
+      "about": "A light four-wheeler with hand controls, big wheels and suspension.",
+      "good": "Long distances and rough ground, fast",
+      "mind": "May not be allowed where only hikers go",
+      "pros": [
+        "Up to 12 mph",
+        "Suspension on every wheel",
+        "Up to 35 miles on a charge, or more with extra batteries"
+      ],
+      "cons": [
+        "Costs as much as a car",
+        "You climb over a gap to a raised seat",
+        "Ask the park first: some trails are closed to it"
+      ],
+      "suits": "People who want to keep up with cyclists, or explore on their own.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "Joystick, chin control or tri-pin grips have been fitted, depending on the maker."
+      },
+      "price": {
+        "from": 13985,
+        "to": 18000,
+        "currency": "USD",
+        "note": "starting prices when reviewed. Ask for today’s.",
+        "sources": ["coy", "th"]
+      },
+      "examples": [
+        {
+          "name": "Coyote",
+          "maker": "Outrider",
+          "url": "https://newmobility.com/the-coyote-adaptive-off-road-vehicle",
+          "price": 13985
+        },
+        {
+          "name": "TerrainHopper Overlander",
+          "maker": "TerrainHopper",
+          "url": "https://newmobility.com/the-terrain-hopper",
+          "price": 18000
+        }
+      ],
+      "detail": "National parks allow wheelchairs, manual or power, wherever people may walk, also in wilderness. A vehicle that was not mainly designed for disabled people falls under other rules, which each park sets.\n\nThe cycling guide has close relatives under adaptive ATV.",
+      "sources": ["th", "coy", "nps"],
+      "group": "power",
+      "picture": {
+        "src": "/guide/3f990f126f00a77c.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/the-coyote-adaptive-off-road-vehicle",
+        "alt": "Outrider Coyote beside a stream",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/dbddfda59cd12005.webp",
+          "from": "Bowhead",
+          "page": "https://www.bowheadcorp.com/bowhead-ranger-4wd",
+          "alt": "A rider climbs a forest trail in an electric off-road vehicle.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "trail-walker",
+      "name": "Trail walker",
+      "about": "A walker with big air-filled wheels that climb over roots and curbs.",
+      "good": "Hiking on foot with support and a seat",
+      "mind": "You need to be able to stand and walk",
+      "pros": [
+        "A front wheel that climbs over 5 to 6 inch obstacles",
+        "Has a seat to rest on",
+        "Folds, and the wheels come off"
+      ],
+      "cons": ["Heavier than a house walker, about 29 lb", "Costs far more than one"],
+      "suits": "People who walk but tire or lose their balance, for example with MS.",
+      "quad": {
+        "ok": "unclear",
+        "how": "You steer and brake with your hands."
+      },
+      "price": {
+        "from": 1850,
+        "to": null,
+        "currency": "USD",
+        "note": "new, before options.",
+        "sources": ["velp"]
+      },
+      "examples": [
+        {
+          "name": "Veloped Trek",
+          "maker": "Trionic",
+          "url": "https://www.trionic.us/en/veloped-off-road-rollator",
+          "price": 1850
+        }
+      ],
+      "detail": "It carries up to 330 lb. Trekking poles are the lighter choice if you only need a little help with balance.",
+      "sources": ["vel", "velp"],
+      "group": "walk",
+      "picture": {
+        "src": "/guide/7bc4418d3e5eaabb.webp",
+        "from": "Trionic",
+        "page": "https://www.trionic.us/en/veloped-off-road-rollator",
+        "alt": "Trionic Veloped walker outdoors",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/7bc4418d3e5eaabb.webp",
+          "from": "Trionic",
+          "page": "https://www.trionic.us/en/veloped-off-road-rollator",
+          "alt": "A man with an off-road walker on a gravel road in the mountains.",
+          "fills": true
+        },
+        {
+          "src": "/guide/ec30de7b67a6317d.webp",
+          "from": "Trionic",
+          "page": "https://www.trionic.us/en/veloped-off-road-rollator",
+          "alt": "A woman with an off-road walker on a path to the sea.",
+          "fills": true
+        }
+      ]
+    }
+  ],
+  "groups": [
+    {
+      "id": "attach",
+      "name": "For your own wheelchair",
+      "about": "Add-ons, so you don’t need a second chair."
+    },
+    {
+      "id": "manual",
+      "name": "You push",
+      "about": "Chairs powered by your arms."
+    },
+    {
+      "id": "helped",
+      "name": "Friends pull or push",
+      "about": "For trails too narrow or rough for anything else."
+    },
+    {
+      "id": "power",
+      "name": "Powered",
+      "about": "You drive."
+    },
+    {
+      "id": "walk",
+      "name": "On foot",
+      "about": "If you walk with support."
+    }
+  ],
+  "accessories": [
+    {
+      "id": "mats",
+      "name": "Roll-out panels",
+      "about": "Folding 3 by 3 foot mats that make a path over grass, dirt or sand at a campsite. About 5 lb each.",
+      "quad": false,
+      "url": "https://www.gogrit.us/access-trax-1",
+      "price": 95,
+      "sources": ["trax"]
+    },
+    {
+      "id": "cot",
+      "name": "High camp cot",
+      "about": "Sleeping about as high as your wheelchair seat makes the transfer much easier than from the ground.",
+      "quad": true,
+      "url": "https://newmobility.com/from-roughing-it-to-glamping-adaptive-camping-for-wheelchair-users/",
+      "price": null,
+      "sources": ["rei", "nmg"]
+    },
+    {
+      "id": "quilt",
+      "name": "Camping quilt",
+      "about": "No zipper, which helps with weak hands, and easy to open when you get hot.",
+      "quad": true,
+      "url": "https://newmobility.com/wheelchair-camping-tips",
+      "price": null,
+      "sources": ["nmc"]
+    },
+    {
+      "id": "toilet",
+      "name": "Camp toilet and privacy tent",
+      "about": "A padded commode over a bucket, in a small tent or the second room of a big one.",
+      "quad": true,
+      "url": "https://newmobility.com/wheelchair-camping-tips",
+      "price": null,
+      "sources": ["nmc", "rei"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics",
+      "text": "A front wheel on your own chair or a lever chair on easier trails, a track chair on the rest.",
+      "sources": ["kbf"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "A track chair with a joystick, or a one-wheel chair with friends. Ask for trunk support and straps.",
+      "sources": ["mn", "mass", "tr"]
+    },
+    {
+      "who": "People who walk with difficulty",
+      "text": "Trekking poles or a trail walker with a seat. A track chair for the days you want to go further.",
+      "sources": ["vel"]
+    },
+    {
+      "who": "Blind and low-vision hikers",
+      "text": "Many hold a guide’s elbow or backpack, or a short tether, and use poles to feel the ground. The guide calls out steps, branches and loose stones.",
+      "sources": ["ram", "pol"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "Will the trail work for you?",
+      "text": "“Accessible” can mean many things. Look for these facts:\n\n- **Grade**: how steep it is along the way. Up to 5% (1:20) can go on for any length on a trail built to the Forest Service’s standard, and nothing on it is steeper than 12%. AllTrails suggests all-terrain or powered equipment where 5% or more goes on for long.\n- **Side slope**: too much of it can tip a chair. The standard allows 5%, or 2% on a paved surface.\n- **Width**: at least 36 inches. A wide track chair needs more.\n- **Surface**: firm and stable, such as packed dirt or fine gravel.\n- **Getting to it**: a gate against cars can also stop a wheelchair.\n\nTrails wear and trees fall, so read recent trip reports or call the park.",
+      "sources": ["fs", "at", "wta", "axis"]
+    },
+    {
+      "heading": "Borrowing a track chair",
+      "text": "Minnesota, Michigan, Georgia, Colorado and other states lend track chairs in some of their parks, and several national parks have an all-terrain or track chair. It is usually free, with the park’s normal entrance fee.\n\nExpect to reserve, sign a waiver, and stay on certain trails. In Massachusetts and Minnesota you handle the transfer yourself, with a transfer board from the park.",
+      "sources": ["mn", "st", "nps", "mass"]
+    },
+    {
+      "heading": "Where wheelchairs may go",
+      "text": "In national parks, a wheelchair, manual or power, may go anywhere people may walk, including wilderness. Other powered machines have separate rules, so ask the park.",
+      "sources": ["nps"]
+    },
+    {
+      "heading": "Camping",
+      "text": "**The site.** Smooth, hard-packed and level, with room between the logs and posts. Reserve early: Recreation.gov has a filter for accessible sites. A site with electricity charges your chair.\n\n**Sleeping.** A tent with a low doorstep and a covered porch for your chair, or simply a tarp you can roll under. A cot at wheelchair height, with a foam pad and your own cushion under your hips.\n\n**Bathroom.** Look at the restroom before you need it. Many people bring a camp toilet and a privacy tent.\n\n**Cost.** The Access Pass for national parks is free for US citizens and permanent residents with a permanent disability, and gives half off many campsites.",
+      "sources": ["rei", "nmc", "nmg", "bc"]
+    },
+    {
+      "heading": "Heat and cold",
+      "text": "A spinal cord injury can stop your body from cooling or warming itself below the injury. Drink before and during the hike, stay out of the midday sun, and cover metal parts so they don’t burn you.\n\nQuadriplegic campers say that cold is the harder part, because it is so hard to warm up again. Bring a warmer sleeping bag than the forecast calls for.",
+      "sources": ["heat", "nmg"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Ty’s GRIT Freedom Chair",
+      "by": "Kelly Brush Foundation",
+      "url": "https://vimeo.com/488666884",
+      "about": "A user shows a lever chair and how it moves.",
+      "checked": true,
+      "poster": "/guide/8dc1f8d82cf123c0.webp"
+    },
+    {
+      "title": "Action Track Chair Training Video",
+      "by": "Dubuque County Conservation",
+      "url": "https://www.youtube.com/watch?v=qVlRr4I2Uxc",
+      "about": "How to drive a track chair that a park lends.",
+      "checked": true,
+      "poster": "/guide/97b044a1a3f1ccec.webp"
+    },
+    {
+      "title": "Review of the FreeWheel Wheelchair Attachment",
+      "by": "Living Spinal",
+      "url": "https://www.youtube.com/watch?v=LcNpXT7cvgw",
+      "about": "Putting it on, and what it does.",
+      "checked": true,
+      "poster": "/guide/066d8da6a9a02f1d.webp"
+    },
+    {
+      "title": "TrailRider: backwoods access wheelchair",
+      "by": "BCMOS | Disability Foundation",
+      "url": "https://www.youtube.com/watch?v=b7ZQWswTFu8",
+      "about": "The one-wheel chair with its team on a trail.",
+      "checked": true,
+      "poster": "/guide/8955ad4d787dd1dc.webp"
+    },
+    {
+      "title": "Tips for riding the Freedom Chair",
+      "by": "GRIT",
+      "url": "https://www.youtube.com/watch?v=wkeAqUVy_-E",
+      "about": "Technique with levers, from the maker.",
+      "checked": true,
+      "poster": "/guide/440aa01af38d0b76.webp"
+    },
+    {
+      "title": "How Can You CAMP In A WHEELCHAIR",
+      "by": "Adaptive Travel",
+      "url": "https://www.youtube.com/watch?v=eHC-dlSX000",
+      "about": "A paraplegic gets between tent and wheelchair.",
+      "checked": true,
+      "poster": "/guide/dd44ddb4b9964e12.webp"
+    },
+    {
+      "title": "How to be a Sighted Guide: Essential Tips for Guiding Hikers who are Blind",
+      "by": "Aftersight",
+      "url": "https://www.youtube.com/watch?v=Bl3Th8SRzfE",
+      "about": "Guiding on a trail, in four minutes.",
+      "checked": true,
+      "poster": "/guide/94218253d419ddb0.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Hiking",
+      "by": "Kelly Brush Foundation",
+      "url": "https://kbf.org/activeproject/hiking/",
+      "about": "Equipment overview with a user’s video."
+    },
+    {
+      "title": "Loaner chairs in national parks",
+      "by": "National Park Service",
+      "url": "https://www.nps.gov/subjects/accessibility/mobility-devices.htm",
+      "about": "Which parks lend beach, trail and track chairs."
+    },
+    {
+      "title": "Track chairs in Minnesota state parks",
+      "by": "Minnesota DNR",
+      "url": "https://www.dnr.state.mn.us/state-parks/track-chairs.html",
+      "about": "Parks, trails and reservations."
+    },
+    {
+      "title": "Wheelchair-friendly filter",
+      "by": "AllTrails",
+      "url": "https://support.alltrails.com/hc/en-us/articles/360056963411-Disability-Accessible-Trails-and-Parks-Guide",
+      "about": "How to find trails, and what the label does not promise."
+    },
+    {
+      "title": "Guide to adaptive camping",
+      "by": "REI",
+      "url": "https://www.rei.com/learn/expert-advice/guide-to-adaptive-camping.html",
+      "about": "Choosing a site, a tent and gear."
+    },
+    {
+      "title": "From roughing it to glamping",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/from-roughing-it-to-glamping-adaptive-camping-for-wheelchair-users/",
+      "about": "Four wheelchair users on how they camp."
+    }
+  ],
+  "sources": [
+    {
+      "id": "kbf",
+      "title": "All-Terrain / Hiking",
+      "by": "Kelly Brush Foundation",
+      "url": "https://kbf.org/activeproject/hiking/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wt",
+      "title": "Remote and off-grid travel: all-terrain wheelchairs",
+      "by": "Wheelchair Traveling",
+      "url": "https://wheelchairtraveling.com/remote-off-grid-travel-all-terrain-wheelchairs/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tc",
+      "title": "Trackchair models",
+      "by": "Action Manufacturing",
+      "url": "https://thetrackchair.com/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "axis",
+      "title": "Trackchair AXIS 40",
+      "by": "Action Manufacturing",
+      "url": "https://thetrackchair.com/models/trackchair-axis/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mass",
+      "title": "Action Trackchair operating and safety instructions",
+      "by": "Commonwealth of Massachusetts",
+      "url": "https://www.mass.gov/info-details/action-trackchair-operating-and-safety-instructions",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mn",
+      "title": "All-terrain track chairs",
+      "by": "Minnesota DNR",
+      "url": "https://www.dnr.state.mn.us/state-parks/track-chairs.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "st",
+      "title": "More states strive to make parks, trails accessible",
+      "by": "Stateline",
+      "url": "https://stateline.org/2023/11/08/more-states-strive-to-make-parks-trails-accessible-to-people-with-disabilities/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nps",
+      "title": "Mobility devices",
+      "by": "National Park Service",
+      "url": "https://www.nps.gov/subjects/accessibility/mobility-devices.htm",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "grit",
+      "title": "GRIT Freedom Chair 3.0",
+      "by": "GRIT",
+      "url": "https://www.gogrit.us/grit-freedom-chair-3-0/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "grith",
+      "title": "Hiking wheelchair",
+      "by": "GRIT",
+      "url": "https://www.gogrit.us/hiking",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "fw",
+      "title": "FreeWheel wheelchair attachment",
+      "by": "Living Spinal",
+      "url": "https://livingspinal.com/active-mobility/freewheel-wheelchair-attachment",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "fwf",
+      "title": "Adaptor for folding chair",
+      "by": "FreeWheel",
+      "url": "https://www.gofreewheel.com/product-page/adaptor-for-folding-chair",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ft",
+      "title": "Freedom Trax FT1",
+      "by": "Living Spinal",
+      "url": "https://livingspinal.com/power-assists/freedom-trax-ft1",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ftc",
+      "title": "Freedom Trax motorized track system",
+      "by": "Corada",
+      "url": "https://www.corada.com/products/freedom-trax-motorized-track-system",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "mt",
+      "title": "Frequently asked questions",
+      "by": "Mountain Trike",
+      "url": "https://us.mountaintrike.com/faqs",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "evo",
+      "title": "MT Evo",
+      "by": "Mountain Trike",
+      "url": "https://us.mountaintrike.com/products/mt-evo",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "th",
+      "title": "The TerrainHopper",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/the-terrain-hopper",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "coy",
+      "title": "The Coyote adaptive off-road vehicle",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/the-coyote-adaptive-off-road-vehicle",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "x8",
+      "title": "Extreme X8",
+      "by": "Sunrise Medical",
+      "url": "https://www.sunrisemedical.com/power-wheelchairs/magic-mobility/4x4-all-terrain/extreme-x8",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tr",
+      "title": "TrailRider",
+      "by": "BC Mobility Opportunities Society",
+      "url": "https://bcmos.org/trailrider/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mda",
+      "title": "Off-road trekking for wheelchair users (2010)",
+      "by": "MDA Quest",
+      "url": "https://www.mda.org/node/20421",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "fta",
+      "title": "FTAccess adaptive hiking",
+      "by": "Florida Trail Association",
+      "url": "https://floridatrail.org/ftaccess/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "cc",
+      "title": "Cascade Cart",
+      "by": "GearJunkie",
+      "url": "https://gearjunkie.com/outdoor/cascade-cart-tandem-wheelchair-disabled-hikers",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tx",
+      "title": "Tandem hiking carts",
+      "by": "Texas Parks and Wildlife",
+      "url": "https://tpwd.texas.gov/state-parks/parks/things-to-do/adaptive-devices/tandem-hiking-carts",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "vel",
+      "title": "Veloped off-road rollator",
+      "by": "Trionic",
+      "url": "https://www.trionic.us/en/veloped-off-road-rollator",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "velp",
+      "title": "Veloped Trek 14er M",
+      "by": "Trionic",
+      "url": "https://www.trionic.us/en/veloped-trek-c-10/veloped-trek-14er-m-greenblackorange-p-204",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "rei",
+      "title": "Guide to adaptive camping",
+      "by": "REI",
+      "url": "https://www.rei.com/learn/expert-advice/guide-to-adaptive-camping.html",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nmc",
+      "title": "7 simple tips for successful wheelchair camping",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/wheelchair-camping-tips",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nmg",
+      "title": "From roughing it to glamping",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/from-roughing-it-to-glamping-adaptive-camping-for-wheelchair-users/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "bc",
+      "title": "Overnight camping tips",
+      "by": "Spinal Cord Injury BC",
+      "url": "https://sci-bc.ca/adventure-with-sci-overnight-camping-tips",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "fs",
+      "title": "Accessibility guidebook: trails",
+      "by": "US Forest Service",
+      "url": "https://www.fs.usda.gov/t-d/pubs/htmlpubs/htm12232806/page21.htm",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "at",
+      "title": "Disability accessible trails and parks guide",
+      "by": "AllTrails",
+      "url": "https://support.alltrails.com/hc/en-us/articles/360056963411-Disability-Accessible-Trails-and-Parks-Guide",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wta",
+      "title": "A tool to help wheelchair hikers find trails",
+      "by": "Washington Trails Association",
+      "url": "https://www.wta.org/news/magazine/features/a-tool-to-help-wheelchair-hikers-find-trails",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "heat",
+      "title": "Summer heat safety tips",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://blog.christopherreeve.org/en/life-after-paralysis/summer-heat-safety-tips",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ram",
+      "title": "10 tips on guiding a blind or partially sighted person",
+      "by": "Ramblers",
+      "url": "https://www.ramblers.org.uk/go-walking-hub/10-tips-guiding-blind-or-partially-sighted-person",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pol",
+      "title": "How trekking poles changed my life after vision loss",
+      "by": "REI",
+      "url": "https://www.rei.com/blog/hike/trekking-poles-and-vision-loss",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "trax",
+      "title": "Access Trax mats",
+      "by": "GRIT",
+      "url": "https://www.gogrit.us/access-trax-1",
+      "read": "2026-12-23"
+    }
+  ]
+}
