@@ -12,7 +12,7 @@ import {
   Shown,
   Types,
 } from './guide-cards';
-import { type EquipmentType, type Guide, inUse, priceText, typeSlug } from './guides';
+import { type EquipmentType, type Guide, inUse, priceText, typeNamed, typeSlug } from './guides';
 import { ProsAndCons } from './handcycle-cards';
 import { FromMaker, Where } from './handcycle-pages';
 import { ITEMS, itemsOf } from './items';
@@ -380,6 +380,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
   if (!item) return null;
   const { name, about, price, checked, quad, specs = {}, link, pictures = [], sport, type } = item;
   const { gone, madeBy, note, videos = [], dealers = [], sources = [] } = item;
+  const kind = typeNamed(typeSlug(sport, type ?? ''));
   const maker = makerOf(item.maker);
   const others = itemsOf(sport, type ?? null).filter((one) => one !== item);
   const [first, ...rest] = pictures;
@@ -390,12 +391,19 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
   const facts = Object.entries(specs).filter(([what]) => !KEY_FACTS.some((one) => one === what));
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
-      <PageLink
-        page={type ? `equipment=${typeSlug(sport, type)}` : `sport=${sport}`}
-        className={`${LINK} inline-flex min-h-11 items-center`}
-      >
-        {type ? 'All of this type' : sportName(sport)}
-      </PageLink>
+      <nav aria-label="Back" className="flex flex-wrap gap-x-5">
+        <PageLink page={`sport=${sport}`} className={`${LINK} inline-flex min-h-11 items-center`}>
+          All {sportName(sport).toLowerCase()}
+        </PageLink>
+        {kind && (
+          <PageLink
+            page={`equipment=${kind.slug}`}
+            className={`${LINK} inline-flex min-h-11 items-center`}
+          >
+            {kind.name}
+          </PageLink>
+        )}
+      </nav>
       <div className="mt-1 overflow-hidden rounded-3xl border border-line bg-paper lg:grid lg:grid-cols-2">
         <figure className="flex flex-col bg-white">
           <Shown picture={first} sport={sport} className="h-64 w-full grow sm:h-80 lg:min-h-96" />
