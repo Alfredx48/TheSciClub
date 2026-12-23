@@ -33,7 +33,7 @@ import { useVisit } from './visit';
 const FEW = 6;
 const MORE = 20;
 /** Guides and equipment shown for a search. */
-const GUIDES = 4;
+const GUIDES = 3;
 /** Sports named for each place in the list. */
 const NAMED = 3;
 /** Places named for each organization in the list. */
