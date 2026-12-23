@@ -19,6 +19,9 @@ it("sends each of the old wiki's addresses once, to a page there is", () => {
     .filter((line) => line.startsWith('/'))
     .map((line) => line.split(' '));
   expect(new Set(rules.map(([from]) => from)).size).toBe(rules.length);
+  // Old addresses opened the front page while a rule with a * stood before theirs.
+  const wide = rules.map(([from = '']) => from.includes('*'));
+  expect(wide.lastIndexOf(false)).toBeLessThan(wide.indexOf(true));
   const here = rules.map(([, to = '']) => to).filter((to) => to.startsWith('/'));
   expect(here.length).toBeGreaterThan(200);
   expect(here.filter((to) => hrefOf(at(to)) !== to)).toEqual([]);

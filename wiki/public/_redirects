@@ -1,4 +1,5 @@
 # The old wiki’s addresses. Its organizations, handcycles, makers and grants have a page here; what has none opens the front page.
+# Those with a * come last: Cloudflare no longer looks at the exact ones after the first of them.
 /handcycles /sport/cycling 301
 /books/united-states/page/ability-first-sports /org/ability-first-sports 301
 /books/united-states/page/able-bodied /org/able-bodied-inc 301
@@ -530,7 +531,6 @@
 /books/varna-cycles/page/varna-ii /handcycle/varna-ii 301
 /books/varna-cycles/page/varna-liberator /handcycle/varna-liberator 301
 /shelves/handcycle-manufacturers /makers 301
-/books/grant-guide/* /grants 301
 /books/2026/page/multi-day-handcycling-and-amtb-camps-2026 /camps 301
 /books/grant-guide/page/grants-in-united-states /grants 301
 /books/handbikegarageit/page/scrambler /handcycle/handbikegarageit-scrambler 301
@@ -551,6 +551,11 @@
 /books/reactive-adaptations/page/reactive-adaptations-nuke /handcycle/reactive-adaptations-nuke 301
 /books/reactive-adaptations/page/reactive-adaptations-stinger /handcycle/reactive-adaptations-stinger 301
 /books/reactive-adaptations/page/reactive-adaptations-wildcat-t1 /handcycle/reactive-adaptations-wildcat-t1 301
+/books / 302
+/shelves / 302
+/login / 302
+/search / 302
+/books/grant-guide/* /grants 301
 /books/handcycle-manufacturers/* /makers 302
 /books/* / 302
 /shelves/* / 302
@@ -558,7 +563,3 @@
 /pages/* / 302
 /tags/* / 302
 /user/* / 302
-/books / 302
-/shelves / 302
-/login / 302
-/search / 302
