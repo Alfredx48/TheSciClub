@@ -4103,6 +4103,75 @@
           "why": "member_wheelie_points ran 197 times at 105 on Dec 2, about 23 MB a call; tonight not at 105 at all, and 1 to 3 times at 50 to 90. The job that keeps the stored total took 4.8 to 28 s a stage, as on Dec 2 (2.6 to 15 s)."
         }
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "label": "Dec 23",
+      "release": "release-2026-12-23T0820",
+      "plans": {
+        "free": {
+          "carried": 5,
+          "most": 15,
+          "direction": "About the same",
+          "headline": "The newest code handled 5 robots cleanly. 10 and 15 both failed when the database ran short of memory. This ran on the second, slower free test project, so it is not a like-for-like comparison with Dec 3.",
+          "clubSize": [75, 300],
+          "stages": [
+            {
+              "members": 5,
+              "again": false,
+              "tour": false,
+              "minutes": 15,
+              "passed": true,
+              "actions": 114,
+              "failed": 1,
+              "serverErrors": 0,
+              "typical": 0.96,
+              "slow": 5.47,
+              "how": "ran 15 min, no server errors, but one robot could not sign in (a test mistake), so 4 worked"
+            },
+            {
+              "members": 5,
+              "again": true,
+              "tour": false,
+              "minutes": 15.2,
+              "passed": true,
+              "actions": 124,
+              "failed": 0,
+              "serverErrors": 0,
+              "typical": 1.07,
+              "slow": 4.68,
+              "how": "ran 15 min, clean, with all 5 working"
+            },
+            {
+              "members": 10,
+              "again": false,
+              "tour": false,
+              "minutes": 14.3,
+              "passed": false,
+              "actions": 225,
+              "failed": 5,
+              "serverErrors": 3,
+              "typical": 1.36,
+              "slow": 19.7,
+              "how": "stopped by the safety check 14.3 min in, 5 failed, 3 server errors (one of the 5: the robot that could not sign in)"
+            },
+            {
+              "members": 15,
+              "again": false,
+              "tour": false,
+              "minutes": 4.9,
+              "passed": false,
+              "actions": 141,
+              "failed": 10,
+              "serverErrors": 7,
+              "typical": 1.46,
+              "slow": 20.33,
+              "how": "stopped by the safety check 4.9 min in, 10 failed, 7 server errors"
+            }
+          ]
+        }
+      },
+      "changes": []
     }
   ]
 }
