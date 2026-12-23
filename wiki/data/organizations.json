@@ -870,7 +870,7 @@
         "country": "USA",
         "latitude": 37.09688,
         "longitude": -119.32022,
-        "sports": ["cycling", "paddling", "climbing", "trails", "fishing"]
+        "sports": ["cycling", "paddling", "climbing", "trails", "fishing", "fitness"]
       },
       {
         "id": "ORG-033-1",
@@ -3860,7 +3860,7 @@
         ]
       }
     ],
-    "unsure": ["shooting", "surf"]
+    "unsure": ["shooting", "snow", "surf"]
   },
   {
     "id": "ORG-155",
@@ -4338,7 +4338,8 @@
           "shooting",
           "golf",
           "fitness",
-          "climbing"
+          "climbing",
+          "ice"
         ]
       }
     ],
@@ -4372,7 +4373,7 @@
         ]
       }
     ],
-    "unsure": ["horses", "shooting"]
+    "unsure": ["fitness", "horses", "shooting"]
   },
   {
     "id": "ORG-176",
@@ -4605,7 +4606,7 @@
         "country": "USA",
         "latitude": 44.26,
         "longitude": -71.443,
-        "sports": ["cycling", "snow", "paddling", "golf"]
+        "sports": ["cycling", "snow", "paddling", "golf", "court", "surf"]
       },
       {
         "id": "ORG-189",
@@ -4617,7 +4618,8 @@
         "longitude": -71.6684,
         "sports": ["cycling", "snow", "paddling", "golf"]
       }
-    ]
+    ],
+    "unsure": ["climbing", "shooting"]
   },
   {
     "id": "ORG-190",
@@ -4842,11 +4844,12 @@
           "running",
           "shooting",
           "golf",
-          "fitness"
+          "fitness",
+          "fishing"
         ]
       }
     ],
-    "unsure": ["golf", "running", "sailing"]
+    "unsure": ["sailing"]
   },
   {
     "id": "ORG-203",
@@ -5135,7 +5138,7 @@
         ]
       }
     ],
-    "unsure": ["trails"]
+    "unsure": ["running", "trails"]
   },
   {
     "id": "ORG-208",
@@ -5554,7 +5557,8 @@
           "fitness"
         ]
       }
-    ]
+    ],
+    "unsure": ["fitness"]
   },
   {
     "id": "ORG-228",
@@ -5697,7 +5701,7 @@
         ]
       }
     ],
-    "unsure": ["court", "golf", "shooting"]
+    "unsure": ["golf", "horses", "shooting"]
   },
   {
     "id": "ORG-235",
@@ -11878,11 +11882,11 @@
           "ice",
           "shooting",
           "golf",
-          "beach"
+          "beach",
+          "trails"
         ]
       }
-    ],
-    "unsure": ["snow"]
+    ]
   },
   {
     "id": "ORG-SEATRAC",
@@ -17681,7 +17685,16 @@
         "country": "USA",
         "latitude": 44.29926,
         "longitude": -71.76849,
-        "sports": ["trails", "paddling", "climbing", "swimming", "golf", "fishing", "sailing"]
+        "sports": [
+          "trails",
+          "paddling",
+          "climbing",
+          "swimming",
+          "golf",
+          "fishing",
+          "sailing",
+          "court"
+        ]
       },
       {
         "id": "ORG-657-2",
@@ -17917,7 +17930,17 @@
         "country": "USA",
         "latitude": 39.2987,
         "longitude": -76.59368,
-        "sports": ["cycling", "ice", "snow", "paddling", "surf", "sailing", "fishing"]
+        "sports": [
+          "cycling",
+          "ice",
+          "snow",
+          "paddling",
+          "surf",
+          "sailing",
+          "fishing",
+          "running",
+          "fitness"
+        ]
       },
       {
         "id": "ORG-665-2",

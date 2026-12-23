@@ -746,6 +746,20 @@
         "page": "https://www.ozasa.org/fishing",
         "description": "A person fishing from a wheelchair at the edge of a dock",
         "sport": "fishing"
+      },
+      {
+        "src": "/org-photos/ozark-adaptive-sports-association-b6cad68f.webp",
+        "from": "ozasa.org",
+        "page": "https://www.ozasa.org/fishing",
+        "description": "A person fishing from a wheelchair at the edge of a dock",
+        "sport": "fishing"
+      },
+      {
+        "src": "/org-photos/ozark-adaptive-sports-association-b6cad68f.webp",
+        "from": "ozasa.org",
+        "page": "https://www.ozasa.org/fishing",
+        "description": "A person fishing from a wheelchair at the edge of a dock",
+        "sport": "fishing"
       }
     ],
     "address": "PO Box 1265, Rogers, AR",
@@ -3174,31 +3188,209 @@
     "sports": {
       "climbing": {
         "note": "Rock climbing in summer.",
-        "link": "https://www.centralcaladaptive.org/summer"
+        "link": "https://www.centralcaladaptive.org/summer",
+        "about": ["Rock climbing and mountaineering."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer: day programs, 9:30 am to 3:30 pm, or camping weekends, Friday evening to Sunday; 2027 reservations open at the end of April"
+          },
+          {
+            "name": "Where",
+            "value": "Shaver Lake"
+          },
+          {
+            "name": "Cost",
+            "value": "Free for disabled veterans and people with a spinal cord injury; ask for other prices"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Registration form, then they call you",
+            "link": "https://www.centralcaladaptive.org/summer"
+          }
+        ]
       },
       "cycling": {
         "note": "Mountain biking in summer; handcycles are not mentioned.",
-        "link": "https://www.centralcaladaptive.org/summer"
+        "link": "https://www.centralcaladaptive.org/summer",
+        "about": [
+          "Mountain biking in the Central Sierra. The page does not mention handcycles, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer: day programs, 9:30 am to 3:30 pm, or camping weekends, Friday evening to Sunday; 2027 reservations open at the end of April"
+          },
+          {
+            "name": "Where",
+            "value": "Shaver Lake"
+          },
+          {
+            "name": "Cost",
+            "value": "Free for disabled veterans and people with a spinal cord injury; ask for other prices"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Registration form, then they call you",
+            "link": "https://www.centralcaladaptive.org/summer"
+          }
+        ]
       },
       "fishing": {
         "note": "Fly fishing and spin casting in summer.",
-        "link": "https://www.centralcaladaptive.org/summer"
+        "link": "https://www.centralcaladaptive.org/frequently-asked-questions",
+        "about": ["Fly fishing and spin casting."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer: day programs, 9:30 am to 3:30 pm, or camping weekends, Friday evening to Sunday; 2027 reservations open at the end of April"
+          },
+          {
+            "name": "Where",
+            "value": "Shaver Lake"
+          },
+          {
+            "name": "Cost",
+            "value": "Free for disabled veterans and people with a spinal cord injury; ask for other prices"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Registration form, then they call you",
+            "link": "https://www.centralcaladaptive.org/frequently-asked-questions"
+          }
+        ]
       },
       "fitness": {
         "note": "Adaptive yoga.",
-        "link": "https://www.centralcaladaptive.org/yoga"
+        "link": "https://www.centralcaladaptive.org/yoga",
+        "about": ["Adaptive yoga classes. No dates are on the page, so ask first."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Register as a participant first",
+            "link": "https://www.centralcaladaptive.org/yoga"
+          }
+        ]
       },
       "paddling": {
         "note": "Kayaking and paddle boarding in summer.",
-        "link": "https://www.centralcaladaptive.org/summer"
+        "link": "https://www.centralcaladaptive.org/summer",
+        "about": ["Kayaking and paddle boarding."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer: day programs, 9:30 am to 3:30 pm, or camping weekends, Friday evening to Sunday; 2027 reservations open at the end of April"
+          },
+          {
+            "name": "Where",
+            "value": "Shaver Lake"
+          },
+          {
+            "name": "Cost",
+            "value": "Free for disabled veterans and people with a spinal cord injury; ask for other prices"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Registration form, then they call you",
+            "link": "https://www.centralcaladaptive.org/summer"
+          }
+        ]
       },
       "snow": {
         "note": "Sit-skiing, stand-up skiing, cross-country and snowshoeing.",
-        "link": "https://www.centralcaladaptive.org/winter"
+        "link": "https://www.centralcaladaptive.org/winter",
+        "about": [
+          "Skiing seated or standing, cross-country skiing and snowshoeing, for a half or full day."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Friday to Monday in winter, Thursday by reservation; half days 9:30 am to noon or 1 to 3:30 pm"
+          },
+          {
+            "name": "Where",
+            "value": "China Peak Mountain Resort, and Shaver Lake"
+          },
+          {
+            "name": "Cost",
+            "value": "Ask for prices; financial aid available"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Registration form, or 559-593-2504",
+            "link": "https://www.centralcaladaptive.org/winter"
+          }
+        ]
       },
       "trails": {
         "note": "Hiking and weekend campouts with equipment and meals.",
-        "link": "https://www.centralcaladaptive.org/summer"
+        "link": "https://www.centralcaladaptive.org/summer",
+        "about": [
+          "Hiking and camping weekends by the lake, with meals and camping equipment included."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer: day programs, 9:30 am to 3:30 pm, or camping weekends, Friday evening to Sunday; 2027 reservations open at the end of April"
+          },
+          {
+            "name": "Where",
+            "value": "Shaver Lake"
+          },
+          {
+            "name": "Cost",
+            "value": "Free for disabled veterans and people with a spinal cord injury; ask for other prices"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 5 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Registration form, then they call you",
+            "link": "https://www.centralcaladaptive.org/summer"
+          }
+        ]
       }
     }
   },
@@ -10015,39 +10207,212 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchairs to use.",
-        "link": "https://www.adaptivesportsiowa.org/outdoor-recreation/"
+        "link": "https://www.adaptivesportsiowa.org/outdoor-recreation/",
+        "about": ["Beach wheelchairs to try at the yearly outdoor recreation day."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "August 8, 2026, 9 am to noon; ask about 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Easter Lake, 2816 Shoreline Road, Des Moines"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register before the day",
+            "link": "https://www.adaptivesportsiowa.org/outdoor-recreation/"
+          }
+        ]
       },
       "court": {
         "note": "Wheelchair basketball and other teams.",
-        "link": "https://www.adaptivesportsiowa.org/events-programs/wheelchair-basketball-2/"
+        "link": "https://www.adaptivesportsiowa.org/events-programs/wheelchair-basketball-2/",
+        "about": ["Wheelchair basketball and wheelchair tennis, with sports chairs to use."],
+        "programs": [
+          {
+            "name": "Wheelchair basketball",
+            "about": ["Open gym for all ages in Des Moines. There is no youth team at the moment."],
+            "facts": [
+              {
+                "name": "Cost",
+                "value": "Free"
+              },
+              {
+                "name": "Equipment",
+                "value": "Provided"
+              }
+            ],
+            "link": "https://www.adaptivesportsiowa.org/events-programs/wheelchair-basketball-2/"
+          },
+          {
+            "name": "Wheelchair tennis",
+            "about": ["Lessons in spring."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Spring 2027, dates not set yet"
+              },
+              {
+                "name": "Where",
+                "value": "Crossroads Park, 5205 Ashworth Road, West Des Moines"
+              },
+              {
+                "name": "Equipment",
+                "value": "Rackets, balls and sports chairs"
+              },
+              {
+                "name": "Sign up",
+                "value": "Not needed, but it helps to tell them",
+                "link": "https://www.adaptivesportsiowa.org/events-programs/wheelchair-tennis/"
+              }
+            ],
+            "link": "https://www.adaptivesportsiowa.org/events-programs/wheelchair-tennis/"
+          }
+        ]
       },
       "cycling": {
         "note": "Cycling team that rides RAGBRAI with support, and adaptive bikes to use; handcycles are not mentioned.",
-        "link": "https://www.adaptivesportsiowa.org/events-programs/cycling-team/"
+        "link": "https://www.adaptivesportsiowa.org/events-programs/cycling-team/",
+        "about": [
+          "A team that rides RAGBRAI, the week-long ride across Iowa. The outdoor recreation day has adaptive bikes to try."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Riders who can move their own bike"
+          },
+          {
+            "name": "Sign up",
+            "value": "The 2027 team is full; ask to be on the waiting list",
+            "link": "https://www.adaptivesportsiowa.org/events-programs/cycling-team/"
+          }
+        ]
       },
       "fishing": {
         "note": "Fishing equipment to use.",
-        "link": "https://www.adaptivesportsiowa.org/outdoor-recreation/"
+        "link": "https://www.adaptivesportsiowa.org/outdoor-recreation/",
+        "about": ["Fishing at the yearly outdoor recreation day, with a pontoon boat on the lake."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "August 8, 2026, 9 am to noon; ask about 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Easter Lake, 2816 Shoreline Road, Des Moines"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register before the day",
+            "link": "https://www.adaptivesportsiowa.org/outdoor-recreation/"
+          }
+        ]
       },
       "fitness": {
         "note": "Monthly adaptive fitness seminars.",
-        "link": "https://www.adaptivesportsiowa.org/8035-adaptive-fitness/"
+        "link": "https://www.adaptivesportsiowa.org/8035-adaptive-fitness/",
+        "about": ["Monthly seminars on training with a disability."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Monthly; the newest date found is December 5, 2026"
+          },
+          {
+            "name": "Where",
+            "value": "8035 Fitness, 3301 SE Destination Drive, Grimes"
+          },
+          {
+            "name": "Cost",
+            "value": "$25"
+          }
+        ]
       },
       "ice": {
         "note": "Sled hockey team.",
-        "link": "https://www.adaptivesportsiowa.org/events-programs/sled-hockey/"
+        "link": "https://www.adaptivesportsiowa.org/events-programs/sled-hockey/",
+        "about": ["Sled hockey for young players, new or experienced."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Sundays, March 14 to April 18, 2027; 10 to 11:45 am in March, 9 to 10:30 am in April"
+          },
+          {
+            "name": "Where",
+            "value": "Ames/ISU Ice Arena, 1507 Gateway Hills Park Drive, Ames"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 7 and up"
+          }
+        ]
       },
       "paddling": {
         "note": "Kayaks, canoes and paddle boards to use.",
-        "link": "https://www.adaptivesportsiowa.org/outdoor-recreation/"
+        "link": "https://www.adaptivesportsiowa.org/outdoor-recreation/",
+        "about": ["Kayaks, canoes and paddle boards to try at the yearly outdoor recreation day."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "August 8, 2026, 9 am to noon; ask about 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Easter Lake, 2816 Shoreline Road, Des Moines"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register before the day",
+            "link": "https://www.adaptivesportsiowa.org/outdoor-recreation/"
+          }
+        ]
       },
       "running": {
         "note": "Helps students compete in school track and field.",
-        "link": "https://www.adaptivesportsiowa.org/events-programs/track-field/"
-      },
-      "snow": {
-        "note": "Three-day learn-to-ski course at Seven Oaks.",
-        "link": "https://www.adaptivesportsiowa.org/events-programs/winter-ski-experience/"
+        "link": "https://www.adaptivesportsiowa.org/events-programs/track-field/",
+        "about": ["Lends equipment so students can compete in track and field at school."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Racing wheelchair, throwing chair and gloves"
+          },
+          {
+            "name": "Who can come",
+            "value": "Middle and high school students"
+          }
+        ]
       }
     }
   },
@@ -11043,43 +11408,269 @@
     ],
     "offers": ["Handcycling lessons", "Handcycles to borrow or rent", "Handcycling events"],
     "cost": "Classes $100; scholarships",
-    "season": "Year-round",
     "sports": {
       "climbing": {
         "note": "Climbing instruction with adaptive gear.",
-        "link": "https://www.sralab.org/adaptive-rock-climbing"
+        "link": "https://www.sralab.org/adaptive-rock-climbing",
+        "about": ["Weekly indoor climbing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Mondays, 6 to 8:30 pm, except in May and September"
+          },
+          {
+            "name": "Where",
+            "value": "First Ascent Avondale, 3516 N. Spaulding Ave., Chicago"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register first, and fill out the intake form; 312-238-5010",
+            "link": "https://www.sralab.org/adaptive-rock-climbing"
+          }
+        ]
       },
       "court": {
         "note": "Wheelchair basketball and other teams.",
-        "link": "https://www.sralab.org/wheelchair-basketball"
+        "link": "https://www.sralab.org/wheelchair-basketball",
+        "about": [
+          "Wheelchair basketball teams for juniors, women and adults, from new players to national competition."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "September to April: juniors Saturdays, 9 am to noon; Hornets Tuesdays, 6 to 9 pm; Skyhawks Mondays and Wednesdays, 6:30 to 8:30 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Rainbow Beach Park, S.J. Gregory Auditorium and Jesse White Community Center, Chicago"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register first, and fill out the intake form; 312-238-5010",
+            "link": "https://www.sralab.org/wheelchair-basketball"
+          }
+        ]
       },
       "cycling": {
         "note": "Rides on Chicago's lakefront in summer, indoor training in winter, and off-road handcycles for mountain biking.",
-        "link": "https://www.sralab.org/adaptive-cycling-program"
+        "link": "https://www.sralab.org/adaptive-cycling-program",
+        "about": [
+          "Road cycling and mountain biking, all year, for beginners and experienced riders."
+        ],
+        "programs": [
+          {
+            "name": "Road cycling",
+            "about": [
+              "Rides on the Lakefront Path in summer and indoor training in winter. New riders start with a short skills check."
+            ],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Tuesdays and Thursdays; indoors November to April, 9:45 am to 12:30 pm; outdoors May to October, 10:30 am to 2 pm"
+              },
+              {
+                "name": "Where",
+                "value": "Indoors at 541 N. Fairbanks Court; outdoors at the Wilson parking lot, Lincoln Park, Chicago"
+              },
+              {
+                "name": "Cost",
+                "value": "Free"
+              },
+              {
+                "name": "Equipment",
+                "value": "Handcycles, trikes, upright bikes and helmets, with help to transfer"
+              },
+              {
+                "name": "Sign up",
+                "value": "Register first, and fill out the intake form; 312-238-5010",
+                "link": "https://www.sralab.org/adaptive-cycling-program"
+              }
+            ],
+            "link": "https://www.sralab.org/adaptive-cycling-program"
+          },
+          {
+            "name": "Mountain biking",
+            "about": ["Weekly rides on gravel and narrow trails, in rain, snow or sun."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Fridays, 9 to 11:30 am, all year"
+              },
+              {
+                "name": "Where",
+                "value": "Willow Springs, Waterfall Glen in Darien, or Big Marsh Park in Chicago"
+              },
+              {
+                "name": "Equipment",
+                "value": "Off-road handcycles, foot-pedaled cycles and helmets"
+              },
+              {
+                "name": "Sign up",
+                "value": "Register first, and fill out the intake form; 312-238-5010",
+                "link": "https://www.sralab.org/adaptive-mountain-biking"
+              }
+            ],
+            "link": "https://www.sralab.org/adaptive-mountain-biking"
+          }
+        ]
       },
       "fitness": {
         "note": "Adaptive fitness center.",
-        "link": "https://www.sralab.org/services/adaptive-sports-fitness-program"
+        "link": "https://www.sralab.org/services/adaptive-sports-fitness-program",
+        "about": ["A fitness center with accessible equipment."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Monday to Friday, 6:30 am to 5 pm"
+          },
+          {
+            "name": "Where",
+            "value": "541 N. Fairbanks Court, Chicago"
+          },
+          {
+            "name": "Sign up",
+            "value": "Fill out the intake form; 312-238-5001",
+            "link": "https://www.sralab.org/services/adaptive-sports-fitness-program"
+          }
+        ]
       },
       "golf": {
         "note": "Golf lessons for all levels, with equipment.",
-        "link": "https://www.sralab.org/adaptive-golf"
+        "link": "https://www.sralab.org/adaptive-golf",
+        "about": ["Golf practice at a driving range, then on the course."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "May to October (2026 dates)"
+          },
+          {
+            "name": "Where",
+            "value": "Diversey Driving Range, then South Shore and Jackson Park, Chicago"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register first, and fill out the intake form; 312-238-5010",
+            "link": "https://www.sralab.org/adaptive-golf"
+          }
+        ]
       },
       "ice": {
         "note": "Sled hockey.",
-        "link": "https://www.sralab.org/sled-hockey"
+        "link": "https://www.sralab.org/sled-hockey",
+        "about": ["The Chicago Freeze, with a competitive team and one for newer players."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "August to May, Wednesdays 9:30 to 10:45 pm and Sundays 9 to 10:30 pm"
+          },
+          {
+            "name": "Where",
+            "value": "McFetridge Sports Complex, Chicago"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register first, and fill out the intake form; 312-238-5010",
+            "link": "https://www.sralab.org/sled-hockey"
+          }
+        ]
       },
       "sailing": {
         "note": "Adaptive sailing for beginners.",
-        "link": "https://www.sralab.org/judd-goldman-adaptive-sailing-program"
+        "link": "https://www.sralab.org/judd-goldman-adaptive-sailing-program",
+        "about": [
+          "Classes for beginners and intermediate sailors, races and leisure cruises. There is a transfer bench at the dock, and seats that swing across the boat."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer; the 2027 schedule is not out yet"
+          },
+          {
+            "name": "Where",
+            "value": "Judd Goldman Sailing Center, Burnham Park Harbor, 1362 S. Linn White Drive, Chicago"
+          },
+          {
+            "name": "Cost",
+            "value": "$100 for classes; scholarships available"
+          },
+          {
+            "name": "Who can come",
+            "value": "Adults with a physical disability; you can bring one helper"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 312-747-7684",
+            "link": "https://www.sralab.org/judd-goldman-adaptive-sailing-program"
+          }
+        ]
       },
       "shooting": {
         "note": "Archery for fun or competition.",
-        "link": "https://www.sralab.org/adaptive-sports/archery"
+        "link": "https://www.sralab.org/adaptive-sports/archery",
+        "about": [
+          "Archery for fun or competition, seated or standing, and for people with low vision."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Thursdays, 3 to 4:30 pm; indoors January to April, outdoors June to September"
+          },
+          {
+            "name": "Where",
+            "value": "North Side Archery Club: 2818 N. Halsted St. indoors, 2 W. Belmont Harbor Drive outdoors"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided, or bring your own"
+          },
+          {
+            "name": "Who can come",
+            "value": "Adults and juniors"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register first, and fill out the intake form; 312-238-5010",
+            "link": "https://www.sralab.org/adaptive-sports/archery"
+          }
+        ]
       },
       "swimming": {
         "note": "Swim programs, including one-on-one for children.",
-        "link": "https://www.sralab.org/adaptive-swimming-kids"
+        "link": "https://www.sralab.org/adaptive-swimming-kids",
+        "about": [
+          "Swimming for children, one-to-one with a volunteer, from first time in the water to swim meets."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Sundays, 10 to 11:30 am, April to July"
+          },
+          {
+            "name": "Where",
+            "value": "University of Illinois Chicago Natatorium"
+          },
+          {
+            "name": "Who can come",
+            "value": "Children, mostly beginners"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register first; 312-238-1207",
+            "link": "https://www.sralab.org/adaptive-swimming-kids"
+          }
+        ]
       }
     }
   },
@@ -13056,39 +13647,135 @@
     "sports": {
       "climbing": {
         "note": "Rock climbing.",
-        "link": "https://michigansportsunlimited.com/services/"
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": ["Rock climbing clinics. No dates are on the website, so ask first."],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
       },
       "court": {
         "note": "Wheelchair basketball and tennis.",
-        "link": "https://michigansportsunlimited.com/services/"
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": [
+          "Clinics in wheelchair basketball and wheelchair rugby. No dates are on the website, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Basketball and tennis wheelchairs for members to use"
+          },
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
       },
       "cycling": {
         "note": "Handcycles for members to use.",
-        "link": "https://michigansportsunlimited.com/services/"
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": [
+          "Handcycles for members to use, and handcycling clinics. No dates are on the website, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
       },
       "fitness": {
         "note": "Exercise machines for members.",
-        "link": "https://michigansportsunlimited.com/services/"
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": [
+          "Exercise machines for members to use. No dates are on the website, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
       },
       "golf": {
         "note": "One-person golf carts for members.",
-        "link": "https://michigansportsunlimited.com/services/"
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": [
+          "One-person golf carts for members to use. No dates are on the website, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
       },
       "paddling": {
         "note": "Kayaking, with stable kayaks for members.",
-        "link": "https://michigansportsunlimited.com/services/"
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": ["Kayaking clinics. No dates are on the website, so ask first."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Kayaks that are hard to tip, for members to use"
+          },
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
       },
       "running": {
         "note": "Track and field.",
-        "link": "https://michigansportsunlimited.com/services/"
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": ["Track and field clinics. No dates are on the website, so ask first."],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
       },
       "snow": {
         "note": "Snow skis for members.",
-        "link": "https://michigansportsunlimited.com/services/"
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": [
+          "Adaptive snow skis for members to use. No dates are on the website, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
       },
       "surf": {
         "note": "Water skiing.",
-        "link": "https://michigansportsunlimited.com/services/"
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": ["Water skiing clinics. No dates are on the website, so ask first."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Adaptive water skis for members to use"
+          },
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
+      },
+      "ice": {
+        "note": "Curling clinics. No dates are on the website, so ask first.",
+        "link": "https://michigansportsunlimited.com/services/",
+        "about": ["Curling clinics. No dates are on the website, so ask first."],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Children, adults and veterans, beginners included"
+          }
+        ]
       }
     }
   },
@@ -13140,39 +13827,200 @@
     "sports": {
       "climbing": {
         "note": "Climbing sessions.",
-        "link": "https://www.allinahealth.org/events/rock-climbing-adaptive"
+        "link": "https://www.allinahealth.org/events/rock-climbing-adaptive",
+        "about": ["Indoor climbing with trained helpers."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Vertical Endeavors, 9601 James Ave. S., Bloomington"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 6 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 612-775-2277",
+            "link": "https://www.allinahealth.org/events/rock-climbing-adaptive"
+          }
+        ]
       },
       "court": {
         "note": "Bowling and other team sports.",
-        "link": "https://www.allinahealth.org/events/bowling-adaptive"
+        "link": "https://www.allinahealth.org/events/bowling-adaptive",
+        "about": [
+          "Wheelchair basketball, rugby, tennis, softball and lacrosse, power soccer, and bowling. The page has no dates for most of them, so call first."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Bowling: Park Tavern, 3401 Louisiana Ave. S., St. Louis Park"
+          },
+          {
+            "name": "Equipment",
+            "value": "Ramps for bowling"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 612-775-2277",
+            "link": "https://www.allinahealth.org/events/bowling-adaptive"
+          }
+        ]
       },
       "cycling": {
         "note": "Weekly guided rides in the Twin Cities and summer-long handcycle rentals.",
-        "link": "https://www.allinahealth.org/events/cycling-adaptive"
-      },
-      "fitness": {
-        "note": "Year-round wellness programs.",
-        "link": "https://www.allinahealth.org/services/rehabilitation/adaptive-sports-recreation"
+        "link": "https://www.allinahealth.org/events/cycling-adaptive",
+        "about": ["Guided group rides, and handcycles to rent for the whole summer."],
+        "programs": [
+          {
+            "name": "Guided rides",
+            "about": [
+              "Weekly rides on paved trails around the Twin Cities. Staff bring the bike to you."
+            ],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Summer"
+              },
+              {
+                "name": "Sign up",
+                "value": "A fitting first; 612-775-2277",
+                "link": "https://www.allinahealth.org/events/cycling-adaptive"
+              }
+            ],
+            "link": "https://www.allinahealth.org/events/cycling-adaptive"
+          },
+          {
+            "name": "Summer rental",
+            "about": ["A handcycle to keep and ride all summer."],
+            "facts": [
+              {
+                "name": "Who can come",
+                "value": "Most bikes fit people 5 feet 5 inches or taller"
+              },
+              {
+                "name": "Sign up",
+                "value": "A fitting first; 612-775-2277",
+                "link": "https://www.allinahealth.org/events/cycling-adaptive"
+              }
+            ],
+            "link": "https://www.allinahealth.org/events/cycling-adaptive"
+          }
+        ]
       },
       "golf": {
         "note": "Golf lessons and leagues.",
-        "link": "https://www.allinahealth.org/events/golf-adaptive"
+        "link": "https://www.allinahealth.org/events/golf-adaptive",
+        "about": ["Lessons and leagues for youth and adults."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Eagle Lake, Braemar, Island Lake, Oak Glen and The Loop at Chaska"
+          },
+          {
+            "name": "Sign up",
+            "value": "An assessment first; 612-775-2277",
+            "link": "https://www.allinahealth.org/events/golf-adaptive"
+          }
+        ]
       },
       "running": {
         "note": "Track and field team.",
-        "link": "https://www.allinahealth.org/events/track-and-field-adaptive"
+        "link": "https://www.allinahealth.org/events/track-and-field-adaptive",
+        "about": ["Training for all track and field events."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 612-775-2277",
+            "link": "https://www.allinahealth.org/events/track-and-field-adaptive"
+          }
+        ]
       },
       "snow": {
         "note": "One-to-one ski and snowboard lessons from January to March.",
-        "link": "https://www.allinahealth.org/events/alpine-ski-snowboard-adaptive"
+        "link": "https://www.allinahealth.org/events/alpine-ski-snowboard-adaptive",
+        "about": ["Weekly one-to-one ski or snowboard lessons, for 3 or 7 weeks."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "January to March"
+          },
+          {
+            "name": "Where",
+            "value": "Afton Alps, Hyland Hills and Trollhaugen"
+          },
+          {
+            "name": "Cost",
+            "value": "One fee covers lift ticket and equipment; scholarships available"
+          },
+          {
+            "name": "Equipment",
+            "value": "Included"
+          },
+          {
+            "name": "Sign up",
+            "value": "Enter the lottery, October 15 to 31",
+            "link": "https://www.allinahealth.org/events/alpine-ski-snowboard-adaptive"
+          }
+        ]
       },
       "surf": {
         "note": "Water skiing on lakes around the Twin Cities.",
-        "link": "https://www.allinahealth.org/events/water-skiing-adaptive"
+        "link": "https://www.allinahealth.org/events/water-skiing-adaptive",
+        "about": ["Water skiing on two lakes, seated or standing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Fridays in June at Medicine Lake; Wednesday evenings, mid-July to mid-August, at Lake Owasso"
+          },
+          {
+            "name": "Cost",
+            "value": "$20 a session"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 12 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Send the interest form",
+            "link": "https://www.allinahealth.org/events/water-skiing-adaptive"
+          }
+        ]
       },
       "swimming": {
         "note": "Competitive adaptive swim team.",
-        "link": "https://www.allinahealth.org/events/swim-team-adaptive"
+        "link": "https://www.allinahealth.org/events/swim-team-adaptive",
+        "about": [
+          "The Blizzards, a swim team for training and meets. Scuba diving is also on the list of sports."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Sunday evenings, winter and spring"
+          },
+          {
+            "name": "Where",
+            "value": "V3 Sports, 701 Plymouth Ave. N., Minneapolis"
+          },
+          {
+            "name": "Who can come",
+            "value": "You need to swim 25 yards on your front and back, and 75 yards without stopping"
+          },
+          {
+            "name": "Sign up",
+            "value": "A tryout first; 612-775-2277",
+            "link": "https://www.allinahealth.org/events/swim-team-adaptive"
+          }
+        ]
       }
     }
   },
@@ -13585,35 +14433,288 @@
     "sports": {
       "climbing": {
         "note": "Rock climbing for all ages.",
-        "link": "https://www.dasasports.org/recreation-programs"
+        "link": "https://www.dasasports.org/recreation-programs",
+        "about": ["Rock climbing with experienced climbers, for all ages."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "In some of the six-week sessions"
+          },
+          {
+            "name": "Sign up",
+            "value": "New athletes fill out a form first",
+            "link": "https://www.dasasports.org/recreation-programs"
+          }
+        ]
       },
       "court": {
         "note": "Power soccer and other teams.",
-        "link": "https://www.dasasports.org/events/jerry-frick-memorial-power-soccer-tournament"
+        "link": "https://www.dasasports.org/competition-programs",
+        "about": [
+          "Wheelchair basketball, wheelchair rugby, power soccer, boccia and tennis, from first try to travel teams."
+        ],
+        "programs": [
+          {
+            "name": "Wheelchair basketball",
+            "about": ["You do not need experience or a wheelchair."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "September to April"
+              },
+              {
+                "name": "Cost",
+                "value": "$150 a season to learn, $300 on the travel team"
+              },
+              {
+                "name": "Equipment",
+                "value": "Sports wheelchairs provided"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 8 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "New athletes fill out a form first",
+                "link": "https://www.dasasports.org/competition-programs"
+              }
+            ],
+            "link": "https://www.dasasports.org/competition-programs"
+          },
+          {
+            "name": "Wheelchair rugby",
+            "about": ["You do not need experience or a wheelchair."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "September to April"
+              },
+              {
+                "name": "Cost",
+                "value": "$100 a season to learn, $300 on the travel team"
+              },
+              {
+                "name": "Equipment",
+                "value": "Sports wheelchairs provided"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 12 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "New athletes fill out a form first",
+                "link": "https://www.dasasports.org/competition-programs"
+              }
+            ],
+            "link": "https://www.dasasports.org/competition-programs"
+          },
+          {
+            "name": "Power soccer",
+            "about": ["Indoor soccer in power wheelchairs, four on a team."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "September to June"
+              },
+              {
+                "name": "Cost",
+                "value": "$100 a season to learn, $300 on the travel team"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 8 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "New athletes fill out a form first",
+                "link": "https://www.dasasports.org/competition-programs"
+              }
+            ],
+            "link": "https://www.dasasports.org/competition-programs"
+          },
+          {
+            "name": "Boccia",
+            "about": ["A game of aim, for people with limited movement."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Teams January to July; beginner sessions of about six weeks through the year"
+              },
+              {
+                "name": "Cost",
+                "value": "$300 a season on the team"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 8 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "New athletes fill out a form first",
+                "link": "https://www.dasasports.org/competition-programs"
+              }
+            ],
+            "link": "https://www.dasasports.org/competition-programs"
+          },
+          {
+            "name": "Tennis",
+            "about": ["Seated or standing."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Sessions of about six weeks through the year; sports change each session"
+              },
+              {
+                "name": "Sign up",
+                "value": "New athletes fill out a form first",
+                "link": "https://www.dasasports.org/recreation-programs"
+              }
+            ],
+            "link": "https://www.dasasports.org/recreation-programs"
+          }
+        ]
       },
       "fitness": {
         "note": "One-on-one training in its Ability Gym.",
-        "link": "https://www.dasasports.org/ability-gym"
+        "link": "https://www.dasasports.org/ability-gym",
+        "about": [
+          "One-to-one training with an adaptive trainer in the Ability Gym. There is also a powerlifting team from age 14."
+        ],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "St. Louis"
+          },
+          {
+            "name": "Cost",
+            "value": "$50 a session, after a first visit for $50; $40 for veterans"
+          },
+          {
+            "name": "Sign up",
+            "value": "New athletes fill out a form first",
+            "link": "https://www.dasasports.org/ability-gym"
+          }
+        ]
       },
       "golf": {
         "note": "Adapted golf lessons.",
-        "link": "https://www.dasasports.org/recreation-programs"
+        "link": "https://www.dasasports.org/recreation-programs",
+        "about": ["Golf lessons with adapted swings and equipment."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "In some of the six-week sessions"
+          },
+          {
+            "name": "Sign up",
+            "value": "New athletes fill out a form first",
+            "link": "https://www.dasasports.org/recreation-programs"
+          }
+        ]
       },
       "ice": {
         "note": "Sled hockey teams and a yearly tournament.",
-        "link": "https://www.dasasports.org/events/carshield-cup-sled-hockey-tournament"
+        "link": "https://www.dasasports.org/competition-programs",
+        "about": [
+          "Sled hockey, for beginners and a travel team. The CarShield Cup tournament is on February 13 and 14, 2027."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "September to April"
+          },
+          {
+            "name": "Cost",
+            "value": "$100 a season to learn, $300 on the travel team"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "New athletes fill out a form first",
+            "link": "https://www.dasasports.org/competition-programs"
+          }
+        ]
       },
       "running": {
         "note": "Track and field.",
-        "link": "https://www.dasasports.org/recreation-programs"
+        "link": "https://www.dasasports.org/competition-programs",
+        "about": ["Running, wheelchair racing, throwing and long jump."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Teams January to July; beginner sessions of about six weeks through the year"
+          },
+          {
+            "name": "Cost",
+            "value": "Team: $150 a season, $300 with travel"
+          },
+          {
+            "name": "Equipment",
+            "value": "Racing and throwing chairs"
+          },
+          {
+            "name": "Who can come",
+            "value": "Team: ages 8 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "New athletes fill out a form first",
+            "link": "https://www.dasasports.org/competition-programs"
+          }
+        ]
       },
       "shooting": {
         "note": "Archery and air rifle.",
-        "link": "https://www.dasasports.org/recreation-programs"
+        "link": "https://www.dasasports.org/competition-programs",
+        "about": ["Archery, seated or standing, with supports if you need them."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Teams January to July; beginner sessions of about six weeks through the year"
+          },
+          {
+            "name": "Cost",
+            "value": "$300 a season on the team"
+          },
+          {
+            "name": "Who can come",
+            "value": "8 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "New athletes fill out a form first",
+            "link": "https://www.dasasports.org/competition-programs"
+          }
+        ]
       },
       "swimming": {
         "note": "Swim lessons.",
-        "link": "https://www.dasasports.org/recreation-programs"
+        "link": "https://www.dasasports.org/competition-programs",
+        "about": ["Lessons in water safety and strokes, and a swim team."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Teams January to July; beginner sessions of about six weeks through the year"
+          },
+          {
+            "name": "Cost",
+            "value": "Team: $150 a season, $300 with travel"
+          },
+          {
+            "name": "Who can come",
+            "value": "Team: ages 8 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "New athletes fill out a form first",
+            "link": "https://www.dasasports.org/competition-programs"
+          }
+        ]
       }
     }
   },
@@ -14273,40 +15374,222 @@
       }
     ],
     "cost": "Free for military with disabilities",
-    "season": "Year-round",
     "gear": "Surfboards and wetsuits for surf days",
     "sports": {
-      "climbing": {
-        "note": "Climbing wall at Loon.",
-        "link": "https://nedisabledsports.org/event/rock-climbing-volunteer-training/"
-      },
       "court": {
         "note": "Pickleball.",
-        "link": "https://nedisabledsports.org/programs/summer-programs/"
+        "link": "https://nedisabledsports.org/programs/summer-programs/",
+        "about": ["Pickleball, standing or in a wheelchair."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Wednesdays, 11 am, May 27 to September 23 (2026 dates)"
+          },
+          {
+            "name": "Where",
+            "value": "Owl's Nest Golf Resort, Thornton"
+          },
+          {
+            "name": "Cost",
+            "value": "Scholarships available on a sliding scale"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 4 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-745-9333; reservations open in spring",
+            "link": "https://nedisabledsports.org/programs/summer-programs/"
+          }
+        ]
       },
       "cycling": {
         "note": "Summer cycling and mountain biking at Loon Mountain; its yearly report mentions handcycles.",
-        "link": "https://nedisabledsports.org/programs/summer-programs/"
+        "link": "https://nedisabledsports.org/programs/summer-programs/",
+        "about": ["Rides on local paths, and mountain biking."],
+        "programs": [
+          {
+            "name": "Path rides",
+            "about": ["Staff pick a cycle that fits you, from a large collection."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Thursdays, 10 am and 1 pm, May 21 to September 24 (2026 dates)"
+              },
+              {
+                "name": "Where",
+                "value": "Harney Sports Center, Lincoln"
+              },
+              {
+                "name": "Equipment",
+                "value": "Adaptive cycles for children and adults"
+              },
+              {
+                "name": "Cost",
+                "value": "Scholarships available on a sliding scale"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 4 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "By phone, 603-745-9333; reservations open in spring",
+                "link": "https://nedisabledsports.org/programs/summer-programs/"
+              }
+            ],
+            "link": "https://nedisabledsports.org/programs/summer-programs/"
+          },
+          {
+            "name": "Mountain biking",
+            "about": ["Cross-country rides, or downhill from the lift at Loon, planned with you."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "By appointment in summer; Friday nights at Loon"
+              },
+              {
+                "name": "Equipment",
+                "value": "Adaptive mountain bikes"
+              },
+              {
+                "name": "Cost",
+                "value": "Scholarships available on a sliding scale"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 4 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "By phone, 603-745-9333; reservations open in spring",
+                "link": "https://nedisabledsports.org/programs/summer-programs/"
+              }
+            ],
+            "link": "https://nedisabledsports.org/programs/summer-programs/"
+          }
+        ]
       },
       "golf": {
         "note": "Golf mornings, no experience needed.",
-        "link": "https://nedisabledsports.org/event/adaptive-golf/"
+        "link": "https://nedisabledsports.org/programs/summer-programs/",
+        "about": ["Weekly outings of about 3 hours: the driving range, then the course."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Wednesdays, 10 am, May 27 to September 23 (2026 dates)"
+          },
+          {
+            "name": "Where",
+            "value": "Owl's Nest Golf Resort, Thornton"
+          },
+          {
+            "name": "Equipment",
+            "value": "Single-rider golf carts you can play from"
+          },
+          {
+            "name": "Cost",
+            "value": "Scholarships available on a sliding scale"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 4 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-745-9333; reservations open in spring",
+            "link": "https://nedisabledsports.org/programs/summer-programs/"
+          }
+        ]
       },
       "paddling": {
         "note": "Kayaking and canoeing in summer.",
-        "link": "https://nedisabledsports.org/programs/summer-programs/"
-      },
-      "shooting": {
-        "note": "Archery mornings.",
-        "link": "https://nedisabledsports.org/event/adaptive-archery/"
+        "link": "https://nedisabledsports.org/programs/summer-programs/",
+        "about": ["Kayaking, canoeing and paddle boarding on a lake, about 2 hours."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tuesdays, 10 am and 1 pm, June 9 to August 25 (2026 dates)"
+          },
+          {
+            "name": "Where",
+            "value": "Mirror Lake, Thornton"
+          },
+          {
+            "name": "Cost",
+            "value": "Scholarships available on a sliding scale"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 4 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-745-9333; reservations open in spring",
+            "link": "https://nedisabledsports.org/programs/summer-programs/"
+          }
+        ]
       },
       "snow": {
         "note": "Sit-down and stand-up ski lessons.",
-        "link": "https://nedisabledsports.org/programs/winter-programs/"
+        "link": "https://nedisabledsports.org/programs/winter-programs/",
+        "about": ["Ski and snowboard lessons, cross-country skiing and snowshoeing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "December 12, 2026 to March 27, 2027; lessons start at 9 and 9:30 am, 12:30 and 1 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Loon Mountain, Lincoln, and Bretton Woods"
+          },
+          {
+            "name": "Cost",
+            "value": "Scholarships available on a sliding scale"
+          },
+          {
+            "name": "Equipment",
+            "value": "Mono-skis, bi-skis, sliders and outriggers"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 4 and up; mono-ski up to about 200 lb"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online; new athletes call 603-745-9333 first",
+            "link": "https://nedisabledsports.org/programs/winter-programs/"
+          }
+        ]
       },
       "surf": {
         "note": "Adaptive surf day at Hampton Beach.",
-        "link": "https://nedisabledsports.org/event/hit-the-beach-surfing-event/"
+        "link": "https://nedisabledsports.org/event/hit-the-beach-surfing-event/",
+        "about": ["Hit the Beach, a day of surfing for veterans and anyone with a disability."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "One day in late August; the newest date found is from 2025"
+          },
+          {
+            "name": "Where",
+            "value": "18th Street, Hampton Beach"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Boards and wetsuits provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-745-9333",
+            "link": "https://nedisabledsports.org/event/hit-the-beach-surfing-event/"
+          }
+        ]
       }
     }
   },
@@ -15230,43 +16513,274 @@
     "sports": {
       "climbing": {
         "note": "Rock climbing for ages 8 to 18, with a ride there and back.",
-        "link": "https://www.youthchallengesports.com/programs/registration/participant-registration/summer/"
+        "link": "https://youthchallengesports.com/wp-content/uploads/2026/12/Winter-Spring-2027-Calendar-12-10.pdf",
+        "about": ["After-school indoor climbing at two gyms."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "4 to 5:30 pm on some weekdays, February and March 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Shaker Rocks, Shaker Heights; On the Rocks Climbing, Elyria"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
       },
       "court": {
         "note": "Basketball, football, volleyball and boccia for young people.",
-        "link": "https://youthchallengesports.com/participants/programs/"
+        "link": "https://youthchallengesports.com/wp-content/uploads/2026/12/Winter-Spring-2027-Calendar-12-10.pdf",
+        "about": [
+          "Basketball, pickleball, handball, goalball, boccia, baseball, flag football and bowling, a few weeks of each. Every child is paired with a teen volunteer."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Mostly 4 to 5:30 pm on weekdays, January to May 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Westlake, Cleveland, Avon Lake, Shaker Heights and other places in Northeast Ohio"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
       },
       "cycling": {
         "note": "Handcycling for young people, among the outdoor programs.",
-        "link": "https://youthchallengesports.com/participants/programs/"
+        "link": "https://youthchallengesports.com/wp-content/uploads/2026/08/F-2026-Calendar.pdf",
+        "about": ["Handcycling and other cycling. In fall, an after-school ride with yoga."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Fall, 4 to 5:30 pm (2026 dates)"
+          },
+          {
+            "name": "Where",
+            "value": "South Central Park, North Ridgeville"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
       },
       "fitness": {
         "note": "Fitness for adults.",
-        "link": "https://youthchallengesports.com/participants/adults/"
+        "link": "https://youthchallengesports.com/participants/adults/",
+        "about": [
+          "Fitness mornings for adults, with lunch after. Weightlifting for youth was on the fall 2026 calendar."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Some days from January to March 2027, 11 am to 12:30 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Youth Challenge, 800 Sharon Drive, Westlake"
+          },
+          {
+            "name": "Cost",
+            "value": "Suggested donation of $25 a season"
+          },
+          {
+            "name": "Who can come",
+            "value": "Adults, 19 and up; bring your own care assistant if you need one"
+          }
+        ]
       },
       "ice": {
         "note": "Sled hockey for ages 8 to 18, with a ride there and back.",
-        "link": "https://www.youthchallengesports.com/programs/registration/participant-registration/summer/"
+        "link": "https://youthchallengesports.com/wp-content/uploads/2026/12/Winter-Spring-2027-Calendar-12-10.pdf",
+        "about": ["A short season of sled hockey."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Three sessions in April 2027, 4:30 to 6 pm"
+          },
+          {
+            "name": "Where",
+            "value": "North Olmsted Recreation Center"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
       },
       "paddling": {
         "note": "Kayaking.",
-        "link": "https://youthchallengesports.com/participants/adults/"
+        "link": "https://youthchallengesports.com/participants/programs/",
+        "about": [
+          "Kayaking for children and teens. It is on the list of programs, but has no dates in the calendar to May 2027."
+        ],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
       },
       "shooting": {
         "note": "Archery.",
-        "link": "https://youthchallengesports.com/participants/programs/"
+        "link": "https://youthchallengesports.com/participants/programs/",
+        "about": [
+          "Archery for children and teens. It is on the list of programs, but has no dates in the calendar to May 2027."
+        ],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
       },
       "snow": {
         "note": "Skiing.",
-        "link": "https://youthchallengesports.com/participants/programs/"
+        "link": "https://youthchallengesports.com/participants/programs/",
+        "about": [
+          "Skiing for children and teens. It is on the list of programs, but has no dates in the calendar to May 2027."
+        ],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
       },
       "swimming": {
         "note": "Swimming.",
-        "link": "https://youthchallengesports.com/participants/programs/"
+        "link": "https://youthchallengesports.com/participants/programs/",
+        "about": [
+          "Swimming for children and teens. It is on the list of programs, but has no dates in the calendar to May 2027."
+        ],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
       },
       "trails": {
         "note": "Hiking.",
-        "link": "https://youthchallengesports.com/participants/programs/"
+        "link": "https://youthchallengesports.com/participants/programs/",
+        "about": [
+          "Hikes for children and teens. It is on the list of programs, but has no dates in the calendar to May 2027."
+        ],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
+      },
+      "running": {
+        "note": "Race training in spring, ending with the Sweaty Yeti 5K in Berea. Adults have their own training.",
+        "link": "https://youthchallengesports.com/wp-content/uploads/2026/12/Winter-Spring-2027-Calendar-12-10.pdf",
+        "about": [
+          "Race training in spring, ending with the Sweaty Yeti 5K in Berea. Adults have their own training."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "April and May 2027; 4 to 5:30 pm for youth, 11 am to 12:30 pm for adults"
+          },
+          {
+            "name": "Where",
+            "value": "Clague Park, Westlake"
+          },
+          {
+            "name": "Cost",
+            "value": "Free for youth"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "After-school fishing, with yoga.",
+        "link": "https://youthchallengesports.com/wp-content/uploads/2026/08/F-2026-Calendar.pdf",
+        "about": ["After-school fishing, with yoga."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "September, 4 to 5:30 pm (2026 dates)"
+          },
+          {
+            "name": "Where",
+            "value": "South Central Park, North Ridgeville"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
+      },
+      "golf": {
+        "note": "After-school golf.",
+        "link": "https://youthchallengesports.com/wp-content/uploads/2026/08/F-2026-Calendar.pdf",
+        "about": ["After-school golf."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "September and October, 4 to 5:30 pm (2026 dates)"
+          },
+          {
+            "name": "Where",
+            "value": "The Turn, North Olmsted Golf Club"
+          },
+          {
+            "name": "Cost",
+            "value": "Free, with a ride there and back"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 18 with a physical disability"
+          }
+        ]
       }
     }
   },
@@ -15794,39 +17308,186 @@
     ],
     "offers": ["Handcycling lessons", "Handcycling events"],
     "cost": "Skiing $65 for 3 hours with lift ticket; other sessions $20 for six weeks; first session free",
-    "season": "Skiing January to mid-March; water May to September",
     "sports": {
       "climbing": {
         "note": "Climbing with special gear, indoors and on real rock.",
-        "link": "https://centeronline.com/adapted-climbing"
+        "link": "https://centeronline.com/adapted-climbing",
+        "about": ["Climbing with trained instructors, indoors, and on real rock when it is warm."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "4th Tuesday of the month, 6:30 to 8:30 pm, in Philadelphia; 2nd Wednesday, 6 to 8 pm, in Radnor"
+          },
+          {
+            "name": "Where",
+            "value": "Movement Callowhill, 1010 Callowhill St., Philadelphia; Gravity Vault, 175 King of Prussia Road, Radnor"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "Contact form on the page",
+            "link": "https://centeronline.com/adapted-climbing"
+          }
+        ]
       },
       "court": {
         "note": "Pickleball for all ages.",
-        "link": "https://centeronline.com/pickleball"
+        "link": "https://centeronline.com/pickleball",
+        "about": ["Pickleball in small groups, no experience needed."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Thursdays, 5 to 6:30 pm, April to September; usually Saturdays, 6 to 8 pm, October to March"
+          },
+          {
+            "name": "Where",
+            "value": "Lloyd Hall, 1 Boathouse Row, in summer; Bounce Pickleball Club, 913 Wallace St., in winter; Philadelphia"
+          },
+          {
+            "name": "Cost",
+            "value": "Free in summer, $10 a session in winter"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "Contact form on the page",
+            "link": "https://centeronline.com/pickleball"
+          }
+        ]
       },
       "cycling": {
         "note": "Rides with handcycles, recumbents and tandems provided, in Philadelphia and Exton.",
-        "link": "https://centeronline.com/adapted-cycling"
+        "link": "https://centeronline.com/adapted-cycling",
+        "about": [
+          "Rides in Philadelphia and Chester County with volunteers to help. Family can come along."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "April to October: Saturdays, 9 am to noon, in Philadelphia; Sundays, 1 to 3 pm, in Exton"
+          },
+          {
+            "name": "Where",
+            "value": "1233 Martin Luther King Jr. Drive, Philadelphia; Exton Park, 140 Church Farm Lane, Exton"
+          },
+          {
+            "name": "Equipment",
+            "value": "Handcycles, recumbents and tandems provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "Contact form on the page",
+            "link": "https://centeronline.com/adapted-cycling"
+          }
+        ]
       },
       "fitness": {
         "note": "Adaptive yoga.",
-        "link": "https://centeronline.com/adapted-yoga"
+        "link": "https://centeronline.com/adapted-yoga",
+        "about": ["Online yoga, in a chair or standing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Mondays, 5:30 to 6:30 pm, in summer"
+          },
+          {
+            "name": "Where",
+            "value": "Online"
+          },
+          {
+            "name": "Sign up",
+            "value": "Contact form on the page",
+            "link": "https://centeronline.com/adapted-yoga"
+          }
+        ]
       },
       "paddling": {
         "note": "Rowing, from beginners to the yearly BAYADA Regatta.",
-        "link": "https://centeronline.com/adapted-rowing"
-      },
-      "running": {
-        "note": "Paratriathlon training.",
-        "link": "https://centeronline.com/adapted-triathlon"
+        "link": "https://centeronline.com/adapted-rowing",
+        "about": [
+          "Rowing on the Schuylkill River, for beginners and racers. Its BAYADA Regatta is a yearly race for rowers with disabilities."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "May to September"
+          },
+          {
+            "name": "Where",
+            "value": "Schuylkill River, Philadelphia"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 14 and up with a physical disability"
+          },
+          {
+            "name": "Sign up",
+            "value": "Contact form on the page",
+            "link": "https://centeronline.com/adapted-rowing"
+          }
+        ]
       },
       "snow": {
         "note": "Weekend ski and snowboard lessons at Camelback.",
-        "link": "https://centeronline.com/adapted-skiing"
+        "link": "https://centeronline.com/adapted-skiing",
+        "about": ["Private ski and snowboard lessons in the Poconos, seated or standing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Saturdays and Sundays, late December to mid-March (2025-26 dates)"
+          },
+          {
+            "name": "Where",
+            "value": "Camelback Mountain"
+          },
+          {
+            "name": "Equipment",
+            "value": "Fitted for you before the lesson"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 6 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "In advance; 215-765-5118",
+            "link": "https://centeronline.com/adapted-skiing"
+          }
+        ]
       },
       "swimming": {
         "note": "Swim team and a learn-to-train group.",
-        "link": "https://centeronline.com/swimming"
+        "link": "https://centeronline.com/swimming",
+        "about": ["A youth swim team, with one group that races and one that is learning."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Sunday afternoons, November to April"
+          },
+          {
+            "name": "Where",
+            "value": "West Chester"
+          },
+          {
+            "name": "Who can come",
+            "value": "Ages 8 to 23 who can swim 25 yards without help"
+          },
+          {
+            "name": "Sign up",
+            "value": "Contact form on the page",
+            "link": "https://centeronline.com/swimming"
+          }
+        ]
       }
     }
   },
@@ -16552,35 +18213,163 @@
     "sports": {
       "climbing": {
         "note": "Indoor climbing, and outdoors at Beaver Mountain in good weather.",
-        "link": "https://cgadventures.org/programs/summer/"
+        "link": "https://cgadventures.org/programs/summer/",
+        "about": ["Climbing at a gym, and outdoors when it is warm and dry."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Elevation Rock Gym; Beaver Mountain Adaptive Center"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided, with training"
+          },
+          {
+            "name": "Sign up",
+            "value": "On the online calendar; 435-713-0288",
+            "link": "https://cgadventures.org/programs/summer/"
+          }
+        ]
       },
       "cycling": {
         "note": "Social and road rides with recumbent and upright handcycles, trikes and tandems.",
-        "link": "https://cgadventures.org/programs/summer/"
+        "link": "https://cgadventures.org/programs/summer/",
+        "about": ["Rides with many kinds of bikes to choose from."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Handcycles, recumbent trikes, tandems and therapy bikes"
+          },
+          {
+            "name": "Sign up",
+            "value": "On the online calendar; 435-713-0288",
+            "link": "https://cgadventures.org/programs/summer/"
+          }
+        ]
       },
       "fitness": {
         "note": "Adaptive yoga classes.",
-        "link": "https://cgadventures.org/programs/summer/"
+        "link": "https://cgadventures.org/programs/summer/",
+        "about": ["Adaptive yoga classes."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "On the online calendar; 435-713-0288",
+            "link": "https://cgadventures.org/programs/summer/"
+          }
+        ]
       },
       "ice": {
         "note": "Ice skating and sled hockey all year at Eccles Ice Arena.",
-        "link": "https://cgadventures.org/programs/winter/"
+        "link": "https://cgadventures.org/programs/winter/",
+        "about": ["Ice skating and sled hockey."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "All year"
+          },
+          {
+            "name": "Where",
+            "value": "Eccles Ice Arena"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sleds for those who sit"
+          },
+          {
+            "name": "Sign up",
+            "value": "On the online calendar; 435-713-0288",
+            "link": "https://cgadventures.org/programs/winter/"
+          }
+        ]
       },
       "paddling": {
         "note": "Rafting and canoeing with adaptive equipment.",
-        "link": "https://cgadventures.org/programs/summer/"
+        "link": "https://cgadventures.org/programs/summer/",
+        "about": [
+          "Canoeing on lakes and marshes near Logan, and rafting on the Snake River and in southern Utah."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Spring to fall; canoeing moves indoors when it is cold"
+          },
+          {
+            "name": "Where",
+            "value": "Cutler Marsh, First Dam, Tony Grove and Bear Lake, among others"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive equipment provided"
+          },
+          {
+            "name": "Sign up",
+            "value": "On the online calendar; 435-713-0288",
+            "link": "https://cgadventures.org/programs/summer/"
+          }
+        ]
       },
       "shooting": {
         "note": "Archery with local ranges.",
-        "link": "https://cgadventures.org/programs/summer/"
+        "link": "https://cgadventures.org/programs/summer/",
+        "about": ["Archery at local ranges."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Cache Valley Shooting Range and Weber Archery Park"
+          },
+          {
+            "name": "Equipment",
+            "value": "Some equipment to use"
+          },
+          {
+            "name": "Sign up",
+            "value": "On the online calendar; 435-713-0288",
+            "link": "https://cgadventures.org/programs/summer/"
+          }
+        ]
       },
       "snow": {
         "note": "Adaptive ski lessons at Beaver Mountain from late December to late March, and Nordic skiing.",
-        "link": "https://cgadventures.org/programs/winter/"
+        "link": "https://cgadventures.org/programs/winter/",
+        "about": [
+          "Adaptive ski lessons, cross-country skiing seated or standing, and snowshoeing."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Ski lessons January to late March"
+          },
+          {
+            "name": "Where",
+            "value": "Beaver Mountain Adaptive Center"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sit-skis, sleds, walkers and poles"
+          },
+          {
+            "name": "Sign up",
+            "value": "435-946-3205",
+            "link": "https://cgadventures.org/programs/winter/"
+          }
+        ]
       },
       "trails": {
         "note": "Weekly hikes, some on wheelchair accessible trails.",
-        "link": "https://cgadventures.org/programs/summer/"
+        "link": "https://cgadventures.org/programs/summer/",
+        "about": ["A different hike each week, from wheelchair accessible paths to harder trails."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Around Logan, such as the Bonneville Shoreline and Riverwalk trails"
+          },
+          {
+            "name": "Sign up",
+            "value": "On the online calendar; 435-713-0288",
+            "link": "https://cgadventures.org/programs/summer/"
+          }
+        ]
       }
     }
   },
@@ -17467,35 +19256,351 @@
     "sports": {
       "climbing": {
         "note": "Introductory climbing sessions.",
-        "link": "https://sportable.org/sports/rock-climbing/"
+        "link": "https://sportable.org/sports/current-program-opportunities/",
+        "about": ["Introductory indoor climbing, in two groups."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tuesdays in January and February 2027, 6 or 7:15 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Peak Experiences, 1375 Overbrook Road, Richmond"
+          },
+          {
+            "name": "Who can come",
+            "value": "Members, 5 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Become a member first, with the online form",
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          }
+        ]
       },
       "court": {
         "note": "Wheelchair rugby, basketball and other teams.",
-        "link": "https://sportable.org/lowpointrugby/"
+        "link": "https://sportable.org/sports/current-program-opportunities/",
+        "about": ["Teams and beginner sessions in many court sports."],
+        "programs": [
+          {
+            "name": "Wheelchair basketball",
+            "about": ["Youth, beginner, adult and women's groups."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Youth Tuesdays, 6 to 8 pm, January 5 to April 6, 2027; adults Thursdays, 7 to 9 pm"
+              },
+              {
+                "name": "Where",
+                "value": "Manchester Middle School, Richmond"
+              },
+              {
+                "name": "Who can come",
+                "value": "Members who can push a sports wheelchair"
+              },
+              {
+                "name": "Sign up",
+                "value": "Become a member first, with the online form",
+                "link": "https://sportable.org/sports/current-program-opportunities/"
+              }
+            ],
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          },
+          {
+            "name": "Wheelchair rugby",
+            "about": ["The Sportable Possums; no experience needed."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Mondays, 5:30 to 8 pm, January 4 to March 29, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Humphrey Calder Community Center, Richmond"
+              },
+              {
+                "name": "Who can come",
+                "value": "Members, 14 and up, with a disability in 3 or 4 limbs"
+              },
+              {
+                "name": "Sign up",
+                "value": "Become a member first, with the online form",
+                "link": "https://sportable.org/sports/current-program-opportunities/"
+              }
+            ],
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          },
+          {
+            "name": "Pickleball",
+            "about": [
+              "Lessons and games, standing or in a sports chair, with a group for people with low vision."
+            ],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Wednesdays, 6 to 8 pm, January 13 to February 17, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Bon Air United Methodist Church, Richmond"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 8 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "Online",
+                "link": "https://sportable.org/sports/current-program-opportunities/"
+              }
+            ],
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          },
+          {
+            "name": "Power soccer",
+            "about": ["A team sport for people who use a power wheelchair."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Fridays, 6:30 to 8:30 pm, January 8 to March 12, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Beulah Rec Center, North Chesterfield"
+              },
+              {
+                "name": "Who can come",
+                "value": "Members, 5 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "Ask first",
+                "link": "https://sportable.org/sports/current-program-opportunities/"
+              }
+            ],
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          },
+          {
+            "name": "Boccia",
+            "about": ["Throw or roll the ball, or use a ramp."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Fridays, 5:30 to 6:30 pm, January 8 to March 12, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Beulah Rec Center, North Chesterfield"
+              },
+              {
+                "name": "Who can come",
+                "value": "Members, 5 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "Become a member first, with the online form",
+                "link": "https://sportable.org/sports/current-program-opportunities/"
+              }
+            ],
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          }
+        ]
       },
       "cycling": {
         "note": "The region's largest adaptive cycling program, with handcycles, recumbent trikes and tandems provided.",
-        "link": "https://sportable.org/sports/cycling/"
+        "link": "https://sportable.org/sports/cycling/",
+        "about": [
+          "The largest adaptive cycling program in the region, for people with a physical disability or low vision."
+        ],
+        "programs": [
+          {
+            "name": "For beginners and youth",
+            "about": ["Rides on the Capital Trail with coaches and volunteers."],
+            "facts": [
+              {
+                "name": "Equipment",
+                "value": "Handcycles, recumbent trikes and tandems"
+              },
+              {
+                "name": "Who can come",
+                "value": "Members, ages 5 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "Become a member first, with the online form",
+                "link": "https://sportable.org/sports/cycling/"
+              }
+            ],
+            "link": "https://sportable.org/sports/cycling/"
+          },
+          {
+            "name": "Advanced",
+            "about": ["Weekly training for racing, online in winter."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Mondays, 6 to 7:45 pm, January 4 to March 10, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Online, on Zwift"
+              },
+              {
+                "name": "Equipment",
+                "value": "Your own or a leased cycle; a few trainers to borrow"
+              },
+              {
+                "name": "Who can come",
+                "value": "Members, ages 14 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "Ask the coach first",
+                "link": "https://sportable.org/sports/current-program-opportunities/"
+              }
+            ],
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          }
+        ]
       },
       "fitness": {
         "note": "Adaptive fitness classes for strength, balance and endurance.",
-        "link": "https://sportable.org/sports/fitness/"
+        "link": "https://sportable.org/sports/fitness/",
+        "about": ["Classes for strength, balance and endurance."],
+        "facts": [
+          {
+            "name": "Who can come",
+            "value": "Ages 18 and up with a physical disability or low vision; no membership needed"
+          }
+        ]
       },
       "paddling": {
         "note": "Kayaking lessons.",
-        "link": "https://sportable.org/sports/kayaking/"
+        "link": "https://sportable.org/sports/current-program-opportunities/",
+        "about": ["Kayaking in the warm months, and rowing practice on machines in winter."],
+        "programs": [
+          {
+            "name": "Kayaking",
+            "about": [
+              "Flat-water kayaking on the James River, with seats and paddles adapted to you."
+            ],
+            "facts": [
+              {
+                "name": "Who can come",
+                "value": "Members, 14 and up, up to 230 lb"
+              },
+              {
+                "name": "Sign up",
+                "value": "Become a member first, with the online form",
+                "link": "https://sportable.org/sports/kayaking/"
+              }
+            ],
+            "link": "https://sportable.org/sports/kayaking/"
+          },
+          {
+            "name": "Rowing",
+            "about": ["Indoor training with rowing coaches, with a chance to race."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Mondays, 6:30 to 8:30 pm, January 4 to March 8, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Virginia Boat Club, 4708 Old Main St., Richmond"
+              },
+              {
+                "name": "Who can come",
+                "value": "Members, 14 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "Become a member first, with the online form",
+                "link": "https://sportable.org/sports/current-program-opportunities/"
+              }
+            ],
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          }
+        ]
       },
       "running": {
         "note": "Road racing and running program.",
-        "link": "https://sportable.org/sports/road-racing-running/"
+        "link": "https://sportable.org/sports/current-program-opportunities/",
+        "about": ["Training for wheelchair racers, runners and walkers."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Saturdays, 9 to 11 am, February 13 to April 10, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Carter Park, Ashland"
+          },
+          {
+            "name": "Who can come",
+            "value": "Members, 14 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Become a member first, with the online form",
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          }
+        ]
       },
       "shooting": {
         "note": "Archery with adaptive equipment.",
-        "link": "https://sportable.org/sports/archery/"
+        "link": "https://sportable.org/sports/archery/",
+        "about": ["Archery for beginners and experts."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Rockwood Nature Center"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive equipment"
+          },
+          {
+            "name": "Who can come",
+            "value": "Members, 12 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "Become a member first, with the online form",
+            "link": "https://sportable.org/sports/archery/"
+          }
+        ]
       },
       "snow": {
         "note": "Ski and snowboard lessons at Massanutten.",
-        "link": "https://sportable.org/sports/current-program-opportunities/"
+        "link": "https://sportable.org/sports/current-program-opportunities/",
+        "about": [
+          "Ski and snowboard lessons, seated or standing. There are only a few places each day."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "January 11 and 29, February 20 and 21, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Massanutten Resort and Wintergreen"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided; seated skiers up to 185 lb"
+          },
+          {
+            "name": "Who can come",
+            "value": "Members"
+          },
+          {
+            "name": "Sign up",
+            "value": "Registration closes January 11 for Wintergreen, February 12 for the February days",
+            "link": "https://sportable.org/sports/current-program-opportunities/"
+          }
+        ]
       }
     }
   },
@@ -17727,39 +19832,125 @@
     "sports": {
       "court": {
         "note": "Vermont Chargers power soccer team.",
-        "link": "https://disabledathletics.org/programs/"
+        "link": "https://disabledathletics.org/programs/",
+        "about": [
+          "Power soccer with the Vermont Chargers, wheelchair basketball, wheelchair tennis and bocce. No dates are on the page, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Sports wheelchairs to try or borrow"
+          }
+        ]
       },
       "cycling": {
         "note": "Handcycling, with handcycles to try and borrow.",
-        "link": "https://disabledathletics.org/office/"
-      },
-      "fitness": {
-        "note": "Seated yoga.",
-        "link": "https://disabledathletics.org/seatedyoga/"
+        "link": "https://disabledathletics.org/office/",
+        "about": ["Handcycles to try or borrow. No group rides are on the website, so ask first."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "82 Killarney Drive, Burlington"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 802-862-6322",
+            "link": "https://disabledathletics.org/office/"
+          }
+        ]
       },
       "ice": {
         "note": "Weekly sled hockey with the Vermont Sled Cats.",
-        "link": "https://disabledathletics.org/sledcats/"
+        "link": "https://disabledathletics.org/sledcats/",
+        "about": ["The Vermont Sled Cats, a sled hockey team."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Weekly in season"
+          },
+          {
+            "name": "Where",
+            "value": "Cairns Arena, South Burlington"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sleds to try"
+          }
+        ]
       },
       "paddling": {
         "note": "Kayaking, for more than ten years.",
-        "link": "https://disabledathletics.org/celebrating-a-decade-of-adaptive-kayaking/"
+        "link": "https://disabledathletics.org/celebrating-a-decade-of-adaptive-kayaking/",
+        "about": ["Kayak outings on lakes in northern Vermont and New York."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive kayaks to try or borrow"
+          },
+          {
+            "name": "Sign up",
+            "value": "Ask by phone, 802-862-6322",
+            "link": "https://disabledathletics.org/celebrating-a-decade-of-adaptive-kayaking/"
+          }
+        ]
       },
       "sailing": {
         "note": "Sailing in adapted Martin 16 boats.",
-        "link": "https://disabledathletics.org/sailing/"
+        "link": "https://disabledathletics.org/sailing/",
+        "about": [
+          "Sailing on Lake Champlain in two Martin 16 boats, steered from a seat with ropes or with a sip-and-puff switch."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Late May to late September"
+          },
+          {
+            "name": "Where",
+            "value": "The Moorings Marina, Colchester"
+          },
+          {
+            "name": "Sign up",
+            "value": "Ask by email or phone, 802-862-6322",
+            "link": "https://disabledathletics.org/sailing/"
+          }
+        ]
       },
       "shooting": {
         "note": "Archery.",
-        "link": "https://disabledathletics.org/programs/"
+        "link": "https://disabledathletics.org/programs/",
+        "about": ["Archery and biathlon. No dates are on the page, so ask first."]
       },
       "snow": {
         "note": "TetraSki, a ski steered with a joystick or by breath, at Stowe.",
-        "link": "https://disabledathletics.org/ndaa-and-gmas-bring-tetraski-to-stowe/"
+        "link": "https://disabledathletics.org/ndaa-and-gmas-bring-tetraski-to-stowe/",
+        "about": [
+          "Cross-country skiing, biathlon, and days with the TetraSki, a ski steered with a joystick or by breath."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "The newest dates found are a TetraSki race at Cannon Mountain in February 2026"
+          },
+          {
+            "name": "Where",
+            "value": "Stowe Mountain Resort for the TetraSki"
+          },
+          {
+            "name": "Sign up",
+            "value": "Ask by phone, 802-862-6322",
+            "link": "https://disabledathletics.org/ndaa-and-gmas-bring-tetraski-to-stowe/"
+          }
+        ]
       },
       "surf": {
         "note": "Water skiing.",
-        "link": "https://disabledathletics.org/programs/"
+        "link": "https://disabledathletics.org/programs/",
+        "about": ["Adaptive water skiing. No dates are on the page, so ask first."]
       }
     }
   },
@@ -17831,35 +20022,201 @@
     "sports": {
       "climbing": {
         "note": "Rock climbing.",
-        "link": "https://www.vermontadaptive.org/volunteer-liz-mead-named-2023-myra-kraft-community-mvp-award-winner/"
+        "link": "https://www.vermontadaptive.org/spring-summer-fall-programs/",
+        "about": ["Indoor rock climbing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "June to October"
+          },
+          {
+            "name": "Cost",
+            "value": "Sliding scale; scholarships available"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online, 14 days ahead",
+            "link": "https://www.vermontadaptive.org/spring-summer-fall-programs/"
+          }
+        ]
       },
       "cycling": {
         "note": "Mountain bike lessons, rides and camps, with off-road handcycles among its 40 bikes, and road biking.",
-        "link": "https://www.vermontadaptive.org/mountain-biking/"
+        "link": "https://www.vermontadaptive.org/mountain-biking/",
+        "about": ["Mountain biking and bike path rides across Vermont."],
+        "programs": [
+          {
+            "name": "Mountain biking",
+            "about": ["Trail rides and lift rides, with more than 50 bikes."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Tuesday to Thursday, 4:30 to 6:30 pm, June to September (2026 dates)"
+              },
+              {
+                "name": "Where",
+                "value": "Bolton Valley, Stratton, Cady Hill Forest, North Branch River Park, Saxon Hill and other places"
+              },
+              {
+                "name": "Equipment",
+                "value": "15 three-wheeled mountain bikes, Bowhead included"
+              },
+              {
+                "name": "Cost",
+                "value": "Sliding scale; scholarships available"
+              },
+              {
+                "name": "Sign up",
+                "value": "Online, 14 days ahead",
+                "link": "https://www.vermontadaptive.org/mountain-biking/"
+              }
+            ],
+            "link": "https://www.vermontadaptive.org/mountain-biking/"
+          },
+          {
+            "name": "Path rides",
+            "about": ["Rides on the Burlington bike path."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "June to October"
+              },
+              {
+                "name": "Where",
+                "value": "Lake Champlain Community Sailing Center, Burlington"
+              },
+              {
+                "name": "Cost",
+                "value": "Sliding scale; scholarships available"
+              },
+              {
+                "name": "Sign up",
+                "value": "Online, 14 days ahead",
+                "link": "https://www.vermontadaptive.org/locations-burlington/"
+              }
+            ],
+            "link": "https://www.vermontadaptive.org/locations-burlington/"
+          }
+        ]
       },
       "fitness": {
         "note": "Yoga and adaptive fitness classes.",
-        "link": "https://www.vermontadaptive.org/c-o-r-e-connections-wellness-week-august/"
-      },
-      "horses": {
-        "note": "Horse riding.",
-        "link": "https://www.vermontadaptive.org/volunteer-liz-mead-named-2023-myra-kraft-community-mvp-award-winner/"
+        "link": "https://www.vermontadaptive.org/core-connections/",
+        "about": ["CORE Connections wellness retreats. Ask for the next dates."]
       },
       "paddling": {
         "note": "Kayaking, canoeing and paddle boarding.",
-        "link": "https://www.vermontadaptive.org/volunteer-liz-mead-named-2023-myra-kraft-community-mvp-award-winner/"
+        "link": "https://www.vermontadaptive.org/spring-summer-fall-programs/",
+        "about": ["Canoeing, kayaking and paddle boarding on lakes and ponds."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "June to October"
+          },
+          {
+            "name": "Where",
+            "value": "Burlington and other places in Vermont"
+          },
+          {
+            "name": "Cost",
+            "value": "Sliding scale; scholarships available"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online, 14 days ahead",
+            "link": "https://www.vermontadaptive.org/spring-summer-fall-programs/"
+          }
+        ]
       },
       "sailing": {
         "note": "Sailing lessons on Lake Champlain.",
-        "link": "https://www.vermontadaptive.org/locations-burlington/"
+        "link": "https://www.vermontadaptive.org/locations-burlington/",
+        "about": ["Lessons and outings on Lake Champlain, for fun or for racing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "June to October"
+          },
+          {
+            "name": "Where",
+            "value": "Lake Champlain Community Sailing Center, Burlington"
+          },
+          {
+            "name": "Cost",
+            "value": "Sliding scale; scholarships available"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online, 14 days ahead",
+            "link": "https://www.vermontadaptive.org/locations-burlington/"
+          }
+        ]
       },
       "snow": {
         "note": "Ski and snowboard lessons across Vermont.",
-        "link": "https://www.vermontadaptive.org/"
+        "link": "https://www.vermontadaptive.org/reservation-information/",
+        "about": [
+          "Ski and snowboard lessons at five resorts, cross-country skiing and snowshoeing."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "December 26, 2026 to mid-April 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Pico, Sugarbush, Bolton Valley, Bromley and Stratton"
+          },
+          {
+            "name": "Cost",
+            "value": "Sliding scale; scholarships available"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online, 14 days ahead",
+            "link": "https://www.vermontadaptive.org/reservation-information/"
+          }
+        ]
       },
       "trails": {
         "note": "Works to make trails wide enough for adaptive bikes.",
-        "link": "https://www.vermontadaptive.org/in-its-fourth-season-mountain-bike-trail-advocacy-and-accessibility-program-continues-at-vermont-adaptive/"
+        "link": "https://www.vermontadaptive.org/spring-summer-fall-programs/",
+        "about": ["Hikes adapted to you."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "June to October"
+          },
+          {
+            "name": "Cost",
+            "value": "Sliding scale; scholarships available"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online, 14 days ahead",
+            "link": "https://www.vermontadaptive.org/spring-summer-fall-programs/"
+          }
+        ]
+      },
+      "court": {
+        "note": "Tennis, and beep baseball for people with low vision.",
+        "link": "https://www.vermontadaptive.org/spring-summer-fall-programs/",
+        "about": ["Tennis, and beep baseball for people with low vision."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "June to October"
+          },
+          {
+            "name": "Cost",
+            "value": "Sliding scale; scholarships available"
+          },
+          {
+            "name": "Sign up",
+            "value": "Online, 14 days ahead",
+            "link": "https://www.vermontadaptive.org/spring-summer-fall-programs/"
+          }
+        ]
       }
     },
     "about": [
@@ -29060,35 +31417,283 @@
     "sports": {
       "beach": {
         "note": "Beach wheelchair to rent.",
-        "link": "https://www.nepassage.org/equipment-rentals"
+        "link": "https://www.nepassage.org/equipment-rentals",
+        "about": ["Beach wheelchairs to rent."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "De-Bug beach wheelchair and Extreme Motus, which also floats"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-862-0070, or by email",
+            "link": "https://www.nepassage.org/equipment-rentals"
+          }
+        ]
       },
       "court": {
         "note": "Wheelchair lacrosse.",
-        "link": "https://www.nepassage.org/wheelchair-lacrosse"
+        "link": "https://www.nepassage.org/calendar",
+        "about": ["Pickleball, power soccer and wheelchair lacrosse."],
+        "programs": [
+          {
+            "name": "Pickleball",
+            "about": ["One group for beginners and one for players."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Tuesdays, January 5 to February 9, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Exeter"
+              },
+              {
+                "name": "Sign up",
+                "value": "By phone, 603-862-0070, or by email",
+                "link": "https://www.nepassage.org/calendar"
+              }
+            ],
+            "link": "https://www.nepassage.org/calendar"
+          },
+          {
+            "name": "Power soccer",
+            "about": ["Soccer in power wheelchairs."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Saturdays, January 9 to February 6, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Durham"
+              },
+              {
+                "name": "Sign up",
+                "value": "By phone, 603-862-0070, or by email",
+                "link": "https://www.nepassage.org/calendar"
+              }
+            ],
+            "link": "https://www.nepassage.org/calendar"
+          },
+          {
+            "name": "Wheelchair lacrosse",
+            "about": ["The Wildcats, open to new players."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Summer"
+              },
+              {
+                "name": "Where",
+                "value": "Rochester Arena, Rochester"
+              },
+              {
+                "name": "Equipment",
+                "value": "Provided for new players"
+              },
+              {
+                "name": "Sign up",
+                "value": "By phone, 603-862-0070, or by email",
+                "link": "https://www.nepassage.org/wheelchair-lacrosse"
+              }
+            ],
+            "link": "https://www.nepassage.org/wheelchair-lacrosse"
+          }
+        ]
       },
       "cycling": {
         "note": "Clinics, group rides and lessons, with handcycles and other adaptive cycles to rent.",
-        "link": "https://www.nepassage.org/cycling"
+        "link": "https://www.nepassage.org/cycling",
+        "about": [
+          "Beginner clinics, group rides and one-to-one help to find the right cycle, more than 15 times a year."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Handcycles, recumbents and tandems to use or rent"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-862-0070, or by email",
+            "link": "https://www.nepassage.org/cycling"
+          }
+        ]
       },
       "golf": {
         "note": "Golf on Wednesday evenings in summer.",
-        "link": "https://www.nepassage.org/golf"
+        "link": "https://www.nepassage.org/golf",
+        "about": ["Evenings on the driving range for beginners, or on the course."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Wednesday evenings in summer"
+          },
+          {
+            "name": "Where",
+            "value": "Windham Country Club, Windham"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive golf carts and clubs"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-862-0070, or by email",
+            "link": "https://www.nepassage.org/golf"
+          }
+        ]
       },
       "ice": {
         "note": "Sled hockey.",
-        "link": "https://www.nepassage.org/sled-hockey"
+        "link": "https://www.nepassage.org/sled-hockey",
+        "about": ["Sled hockey teams for adults and youth, and adaptive ice skating."],
+        "programs": [
+          {
+            "name": "Sled hockey",
+            "about": [
+              "An adult team in the Northeast league, and a youth team. Beginners are welcome."
+            ],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Weekly in winter"
+              },
+              {
+                "name": "Who can come",
+                "value": "Youth team: ages 5 to 18"
+              },
+              {
+                "name": "Sign up",
+                "value": "By phone, 603-862-0070, or by email",
+                "link": "https://www.nepassage.org/sled-hockey"
+              }
+            ],
+            "link": "https://www.nepassage.org/sled-hockey"
+          },
+          {
+            "name": "Ice skating",
+            "about": ["Skating in Portsmouth."],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Wednesdays, January 6 to February 10, 2027"
+              },
+              {
+                "name": "Where",
+                "value": "Portsmouth"
+              },
+              {
+                "name": "Sign up",
+                "value": "By phone, 603-862-0070, or by email",
+                "link": "https://www.nepassage.org/calendar"
+              }
+            ],
+            "link": "https://www.nepassage.org/calendar"
+          }
+        ]
       },
       "paddling": {
         "note": "Accessible group paddles in several places.",
-        "link": "https://www.nepassage.org/paddlesports"
+        "link": "https://www.nepassage.org/paddlesports",
+        "about": [
+          "Group kayak trips on lakes and the coast, paddle boarding, and lessons that start in a pool."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Mostly summer"
+          },
+          {
+            "name": "Equipment",
+            "value": "Kayaks, paddles and accessories"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-862-0070, or by email",
+            "link": "https://www.nepassage.org/paddlesports"
+          }
+        ]
       },
       "shooting": {
         "note": "Archery with certified instructors.",
-        "link": "https://www.nepassage.org/archery"
+        "link": "https://www.nepassage.org/archery",
+        "about": ["Archery with certified instructors, indoors and outdoors."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Fridays, January 8 and 22 and February 5, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Rochester"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-862-0070, or by email",
+            "link": "https://www.nepassage.org/archery"
+          }
+        ]
       },
       "surf": {
         "note": "Adaptive water skiing, seated or standing.",
-        "link": "https://www.nepassage.org/water-skiing"
+        "link": "https://www.nepassage.org/water-skiing",
+        "about": ["Water skiing seated or standing, and tubing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tuesday evenings in summer"
+          },
+          {
+            "name": "Where",
+            "value": "One place in New Hampshire and one in Massachusetts"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive water skis"
+          },
+          {
+            "name": "Who can come",
+            "value": "A water test comes first"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-862-0070, or by email",
+            "link": "https://www.nepassage.org/water-skiing"
+          }
+        ]
+      },
+      "snow": {
+        "note": "Cross-country skis and snowshoes to rent. No lessons were found.",
+        "link": "https://www.nepassage.org/equipment-rentals",
+        "about": ["Cross-country skis and snowshoes to rent. No lessons were found."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-862-0070, or by email",
+            "link": "https://www.nepassage.org/equipment-rentals"
+          }
+        ]
+      },
+      "trails": {
+        "note": "All-terrain wheelchairs and hiking equipment to rent.",
+        "link": "https://www.nepassage.org/equipment-rentals",
+        "about": ["All-terrain wheelchairs and hiking equipment to rent."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Renegade, Extreme Motus and FreeWheel, among others"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 603-862-0070, or by email",
+            "link": "https://www.nepassage.org/equipment-rentals"
+          }
+        ]
       }
     }
   },
@@ -30141,19 +32746,23 @@
       "cycling": {
         "note": "Rides on rail trails and mountain biking at Kingdom Trails.",
         "link": "https://adaptivesportspartners.org/discover/",
-        "about": ["Rides on rail trails and mountain biking at Kingdom Trails."],
+        "about": ["Rides on flat rail trails, learning to ride, and mountain biking."],
         "facts": [
           {
             "name": "Where",
-            "value": "Rail trails in the area; Kingdom Trails, East Burke, Vermont"
+            "value": "Lamoille Valley, Ammonoosuc and Newport rail trails; Kingdom Trails, East Burke; mountain bike trails in Franconia"
           },
           {
             "name": "Equipment",
-            "value": "Handcycles, trikes, recumbents, tandems and adaptive mountain bikes"
+            "value": "Handcycles, trikes, recumbents, tandems and off-road handcycles"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
           },
           {
             "name": "Sign up",
-            "value": "Online",
+            "value": "Create an account online, then ask for a day and time",
             "link": "https://adaptivesportspartners.org/discover/"
           }
         ]
@@ -30162,16 +32771,28 @@
         "note": "Alpine skiing and snowboarding at three mountains, and Nordic skiing in Franconia.",
         "link": "https://adaptivesportspartners.org/discover/",
         "about": [
-          "Alpine skiing and snowboarding at three mountains, and Nordic skiing in Franconia."
+          "Ski and snowboard lessons at three mountains, and cross-country skiing in Franconia."
         ],
         "facts": [
           {
+            "name": "When",
+            "value": "Winter"
+          },
+          {
             "name": "Where",
-            "value": "Cannon Mountain, New Hampshire; Jay Peak and Burke, Vermont; Franconia Inn"
+            "value": "Cannon Mountain, New Hampshire; Jay Peak and Burke Mountain, Vermont; Franconia Inn for cross-country"
+          },
+          {
+            "name": "Equipment",
+            "value": "Bi-skis, mono-skis, sliders, snow karts, and a TetraSki steered with a joystick or by breath"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
           },
           {
             "name": "Sign up",
-            "value": "Online",
+            "value": "Create an account online, then ask for a day and time",
             "link": "https://adaptivesportspartners.org/discover/"
           }
         ]
@@ -30179,53 +32800,174 @@
       "trails": {
         "note": "Hikes, also with a one-wheeled trail chair pulled by helpers.",
         "link": "https://adaptivesportspartners.org/discover/",
-        "about": ["Hikes, also with a one-wheeled trail chair pulled by helpers."],
+        "about": ["Hikes on many trails, with volunteers to help on the climbs."],
         "facts": [
           {
+            "name": "Where",
+            "value": "Northern New Hampshire and the Northeast Kingdom of Vermont"
+          },
+          {
             "name": "Equipment",
-            "value": "Joëlette and TrailRider trail chairs"
+            "value": "Joëlette and TrailRider, one-wheeled chairs that helpers push and pull"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          },
+          {
+            "name": "Sign up",
+            "value": "Create an account online, then ask for a day and time",
+            "link": "https://adaptivesportspartners.org/discover/"
           }
         ]
       },
       "paddling": {
         "note": "Kayaking on lakes in the area.",
         "link": "https://adaptivesportspartners.org/discover/",
-        "about": ["Kayaking on lakes in the area."]
+        "about": ["Kayaking on lakes, ponds and rivers."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Northern New Hampshire and the Northeast Kingdom of Vermont"
+          },
+          {
+            "name": "Equipment",
+            "value": "Outriggers, special seats and paddles"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          },
+          {
+            "name": "Sign up",
+            "value": "Create an account online, then ask for a day and time",
+            "link": "https://adaptivesportspartners.org/discover/"
+          }
+        ]
       },
       "climbing": {
         "note": "Climbing at the North Country Climbing Center.",
         "link": "https://adaptivesportspartners.org/discover/",
-        "about": ["Climbing at the North Country Climbing Center."]
+        "about": ["Climbing indoors, and outdoors on local rock."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "North Country Climbing Center, and crags in the area"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          },
+          {
+            "name": "Sign up",
+            "value": "Create an account online, then ask for a day and time",
+            "link": "https://adaptivesportspartners.org/discover/"
+          }
+        ]
       },
       "swimming": {
         "note": "Swimming at two indoor pools.",
         "link": "https://adaptivesportspartners.org/discover/",
-        "about": ["Swimming at two indoor pools."],
+        "about": ["Swimming in indoor pools and at a park."],
         "facts": [
           {
             "name": "Where",
-            "value": "St. Johnsbury Academy, Vermont; Evergreen Sports Center, New Hampshire"
+            "value": "St. Johnsbury Academy, Evergreen Sports Center and Power's Park"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          },
+          {
+            "name": "Sign up",
+            "value": "Create an account online, then ask for a day and time",
+            "link": "https://adaptivesportspartners.org/discover/"
           }
         ]
       },
       "golf": {
         "note": "Golf at Sunset Hill in Sugar Hill, New Hampshire.",
         "link": "https://adaptivesportspartners.org/discover/",
-        "about": ["Golf at Sunset Hill in Sugar Hill, New Hampshire."]
+        "about": ["Golf with instructors."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Sunset Hill, Sugar Hill, New Hampshire"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          },
+          {
+            "name": "Sign up",
+            "value": "Create an account online, then ask for a day and time",
+            "link": "https://adaptivesportspartners.org/discover/"
+          }
+        ]
       },
       "fishing": {
         "note": "Fly fishing.",
         "link": "https://adaptivesportspartners.org/discover/",
-        "about": ["Fly fishing."]
+        "about": ["Fly fishing with instructors."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Franconia"
+          },
+          {
+            "name": "Equipment",
+            "value": "Provided"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          },
+          {
+            "name": "Sign up",
+            "value": "Create an account online, then ask for a day and time",
+            "link": "https://adaptivesportspartners.org/discover/"
+          }
+        ]
       },
       "sailing": {
         "note": "Sailing on an adaptive boat.",
         "link": "https://adaptivesportspartners.org/discover/",
-        "about": ["Sailing on an adaptive boat."],
+        "about": [
+          "Sailing in a TetraCraft, a boat made for people with complex physical disabilities."
+        ],
         "facts": [
           {
-            "name": "Equipment",
-            "value": "TetraCraft"
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          },
+          {
+            "name": "Sign up",
+            "value": "Create an account online, then ask for a day and time",
+            "link": "https://adaptivesportspartners.org/discover/"
+          }
+        ]
+      },
+      "court": {
+        "note": "Bocce, boccia and bowling. There is also disc golf in Dow Park, Franconia.",
+        "link": "https://adaptivesportspartners.org/discover/",
+        "about": ["Bocce, boccia and bowling. There is also disc golf in Dow Park, Franconia."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Dow Park and Franconia Town Hall; Gold Crown Lanes, St. Johnsbury"
+          },
+          {
+            "name": "Who can come",
+            "value": "All ages and abilities"
+          },
+          {
+            "name": "Sign up",
+            "value": "Create an account online, then ask for a day and time",
+            "link": "https://adaptivesportspartners.org/discover/"
           }
         ]
       }
@@ -30949,28 +33691,75 @@
         "facts": [
           {
             "name": "Equipment",
-            "value": "A few handcycles to borrow"
+            "value": "A few handcycles to borrow for racing"
           },
           {
             "name": "Who can come",
             "value": "Ages 16 and up"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 667-205-4242",
+            "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults"
           }
         ]
       },
       "court": {
         "note": "Wheelchair lacrosse with the Maryland Thunder for adults; power soccer, basketball, boccia and other ball sports for children.",
-        "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
+        "link": "https://www.kennedykrieger.org/community/initiatives/bennett-blazers/our-programs",
         "about": [
-          "Wheelchair lacrosse with the Maryland Thunder for adults; power soccer, basketball, boccia and other ball sports for children."
+          "Bennett Blazers teams and classes for children, and wheelchair lacrosse for adults."
         ],
-        "facts": [
+        "programs": [
           {
-            "name": "Equipment",
-            "value": "Lacrosse equipment can be provided"
+            "name": "Children: wheelchair and ball sports",
+            "about": [
+              "Wheelchair basketball at three levels, tennis, power soccer and boccia. Children who walk can play soccer, football, lacrosse, baseball and basketball."
+            ],
+            "facts": [
+              {
+                "name": "When",
+                "value": "Mostly once a week, 60 to 90 minutes, September to June; tennis all year"
+              },
+              {
+                "name": "Where",
+                "value": "3835 Greenspring Avenue, Baltimore"
+              },
+              {
+                "name": "Cost",
+                "value": "Children: $100 for 8 meetings of one program, $250 for three or more; some scholarships"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 5 to 18 with a physical disability"
+              },
+              {
+                "name": "Sign up",
+                "value": "Ask through the Bennett Blazers page",
+                "link": "https://www.kennedykrieger.org/community/initiatives/bennett-blazers/our-programs"
+              }
+            ],
+            "link": "https://www.kennedykrieger.org/community/initiatives/bennett-blazers/our-programs"
           },
           {
-            "name": "Who can come",
-            "value": "Lacrosse: 18 and up; children: 2 to 18"
+            "name": "Adults: wheelchair lacrosse",
+            "about": ["The Maryland Thunder, open to all levels."],
+            "facts": [
+              {
+                "name": "Equipment",
+                "value": "Can be provided"
+              },
+              {
+                "name": "Who can come",
+                "value": "Ages 18 and up"
+              },
+              {
+                "name": "Sign up",
+                "value": "By phone, 667-205-4242",
+                "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults"
+              }
+            ],
+            "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults"
           }
         ]
       },
@@ -30985,61 +33774,164 @@
           },
           {
             "name": "Where",
-            "value": "Ice World, Harford County, Maryland"
+            "value": "Ice World, Harford County"
+          },
+          {
+            "name": "Cost",
+            "value": "Children: $100 for 8 meetings of one program, $250 for three or more; some scholarships"
           },
           {
             "name": "Who can come",
-            "value": "Juniors 5 to 18, adults 18 and up"
+            "value": "Juniors 5 to 18; adults 18 and up"
           }
         ]
       },
       "swimming": {
         "note": "Swim lessons for children, from beginners to racers.",
         "link": "https://www.kennedykrieger.org/community/initiatives/bennett-blazers/our-programs",
-        "about": ["Swim lessons for children, from beginners to racers."],
+        "about": ["Lessons in a warm therapy pool, and training for meets in a 25-yard pool."],
         "facts": [
           {
+            "name": "When",
+            "value": "September to June"
+          },
+          {
+            "name": "Where",
+            "value": "3835 Greenspring Avenue, Baltimore"
+          },
+          {
             "name": "Cost",
-            "value": "$100 for one program of eight sessions, $250 for three or more; some scholarships"
+            "value": "Children: $100 for 8 meetings of one program, $250 for three or more; some scholarships"
+          },
+          {
+            "name": "Who can come",
+            "value": "Children from 2, and adults"
           }
         ]
       },
       "snow": {
         "note": "A yearly ski trip to Colorado, sitting or standing.",
         "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
-        "about": ["A yearly ski trip to Colorado, sitting or standing."],
+        "about": [
+          "A yearly ski trip to the Adaptive Sports Center in Colorado with trained staff, seated or standing."
+        ],
         "facts": [
           {
             "name": "When",
             "value": "Winter"
           },
           {
-            "name": "Where",
-            "value": "Adaptive Sports Center, Crested Butte, Colorado"
+            "name": "Sign up",
+            "value": "By phone, 667-205-4242",
+            "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults"
           }
         ]
       },
       "paddling": {
         "note": "Kayaking and paddleboarding.",
         "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
-        "about": ["Kayaking and paddleboarding."]
+        "about": [
+          "Kayaking and paddle boarding for adults. No dates are on the page, so ask first."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By phone, 667-205-4242",
+            "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults"
+          }
+        ]
       },
       "surf": {
         "note": "Surfing.",
         "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
-        "about": ["Surfing."]
+        "about": ["Surfing for adults. No dates are on the page, so ask first."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By phone, 667-205-4242",
+            "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults"
+          }
+        ]
       },
       "sailing": {
         "note": "Sailing in the Baltimore Inner Harbor.",
         "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
-        "about": ["Sailing in the Baltimore Inner Harbor."]
+        "about": [
+          "Sailing around the Inner Harbor for adults, and summer sailing for children with Chesapeake Region Accessible Boating."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Summer"
+          },
+          {
+            "name": "Where",
+            "value": "Baltimore Inner Harbor"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 667-205-4242",
+            "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults"
+          }
+        ]
       },
       "fishing": {
         "note": "Fishing.",
         "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
-        "about": ["Fishing."]
+        "about": ["Fishing trips for adults. No dates are on the page, so ask first."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "By phone, 667-205-4242",
+            "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults"
+          }
+        ]
+      },
+      "running": {
+        "note": "Track and field for wheelchair racers and for runners, from first practice to national meets. Throwing and long jump too.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/bennett-blazers/our-programs",
+        "about": [
+          "Track and field for wheelchair racers and for runners, from first practice to national meets. Throwing and long jump too."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "March to June"
+          },
+          {
+            "name": "Cost",
+            "value": "Children: $100 for 8 meetings of one program, $250 for three or more; some scholarships"
+          },
+          {
+            "name": "Equipment",
+            "value": "Racing wheelchairs to use"
+          },
+          {
+            "name": "Who can come",
+            "value": "Juniors 5 to 18; adults 18 and up"
+          }
+        ]
+      },
+      "fitness": {
+        "note": "A wellness center with accessible machines, muscle stimulation, group classes and personal training, in person or online.",
+        "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults",
+        "about": [
+          "A wellness center with accessible machines, muscle stimulation, group classes and personal training, in person or online."
+        ],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Scholarships available"
+          },
+          {
+            "name": "Sign up",
+            "value": "By phone, 667-205-4242",
+            "link": "https://www.kennedykrieger.org/community/initiatives/physically-challenged-sports/for-adults"
+          }
+        ]
       }
-    }
+    },
+    "photos": []
   },
   "ORG-666": {
     "about": [
