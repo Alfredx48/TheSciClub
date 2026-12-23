@@ -21750,7 +21750,7 @@
         "country": "USA",
         "latitude": 30.224,
         "longitude": -92.02,
-        "sports": ["trails", "fitness"]
+        "sports": ["trails", "fitness", "running"]
       }
     ]
   },
@@ -21852,7 +21852,7 @@
         "country": "USA",
         "latitude": 42.36,
         "longitude": -71.06,
-        "sports": ["swimming", "paddling", "running", "sailing", "snow"]
+        "sports": ["swimming", "paddling", "running", "sailing", "snow", "court"]
       }
     ]
   },
@@ -23310,7 +23310,7 @@
         "country": "USA",
         "latitude": 44.011,
         "longitude": -92.397,
-        "sports": ["cycling", "swimming", "court", "fitness", "beach"]
+        "sports": ["cycling", "swimming", "court", "fitness", "beach", "trails"]
       }
     ]
   },
@@ -24034,7 +24034,7 @@
         "country": "USA",
         "latitude": 30.41,
         "longitude": -88.83,
-        "sports": ["court", "swimming", "horses"]
+        "sports": ["court", "swimming", "horses", "fitness"]
       }
     ]
   },
@@ -24168,7 +24168,7 @@
         "city": "Bryson City",
         "region": "NC",
         "country": "USA",
-        "sports": ["swimming", "paddling"]
+        "sports": ["swimming", "paddling", "snow", "trails"]
       }
     ]
   },
@@ -25826,7 +25826,7 @@
         "country": "USA",
         "latitude": 42.36,
         "longitude": -73.59,
-        "sports": ["snow", "ice", "cycling", "paddling", "sailing"]
+        "sports": ["snow", "ice", "cycling", "paddling", "sailing", "court"]
       }
     ]
   },
@@ -27418,7 +27418,7 @@
         "country": "USA",
         "latitude": 35.05,
         "longitude": -85.31,
-        "sports": ["swimming", "fitness"]
+        "sports": ["swimming", "fitness", "court"]
       }
     ]
   },
@@ -27520,7 +27520,7 @@
         "country": "USA",
         "latitude": 27.557,
         "longitude": -99.491,
-        "sports": ["swimming"]
+        "sports": ["swimming", "trails"]
       }
     ]
   },
@@ -27650,7 +27650,7 @@
         "country": "USA",
         "latitude": 30.27,
         "longitude": -97.74,
-        "sports": ["court", "paddling", "swimming", "shooting", "running"]
+        "sports": ["court", "paddling", "swimming", "shooting", "running", "fitness"]
       }
     ]
   },
@@ -29404,7 +29404,7 @@
         "country": "USA",
         "latitude": 43.48,
         "longitude": -110.762,
-        "sports": ["ice", "climbing", "cycling", "snow", "paddling"]
+        "sports": ["ice", "climbing", "cycling", "snow", "paddling", "swimming"]
       }
     ]
   },
