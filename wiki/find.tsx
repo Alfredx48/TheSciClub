@@ -23,7 +23,7 @@ import {
   townOf,
 } from './organizations';
 import { type Region, remember, remembered } from './remembered';
-import { PageLink } from './shell';
+import { PageLink, SkipTo } from './shell';
 import { HANDCYCLING_ONLY, isSport, SPORTS, type SportId, sportName } from './sports';
 import { useVisit } from './visit';
 
@@ -231,6 +231,7 @@ export function Find({ kind: always, first = always }: FindProps) {
 
   const [filters, setFilters] = useState<Filters>(before?.filters ?? NO_FILTERS);
   const filtering = howMany(filters);
+  const on = filtering + (!always && kind !== null ? 1 : 0);
   const [choosing, setChoosing] = useState(false);
   const [known, setKnown] = useState(knownNow);
   const needed = choosing || filtering > 0;
@@ -366,6 +367,22 @@ export function Find({ kind: always, first = always }: FindProps) {
     (count > 0 || makers === 0) && places(count),
     makers > 0 && (makers === 1 ? '1 maker' : `${makers} makers`),
   ].filter(Boolean);
+  const allFound = byOrganization(found);
+  const makersFound = allFound.filter(([{ makes }]) => makes).length;
+  const othersFound = allFound.length - makersFound;
+  const foundWords = [
+    othersFound > 0 && organizations(othersFound),
+    makersFound > 0 && (makersFound === 1 ? '1 maker' : `${makersFound} makers`),
+  ]
+    .filter(Boolean)
+    .join(' and ');
+  const nothing = `Nothing found. ${
+    on > 0
+      ? 'Try another word, or clear the filters.'
+      : always === 'makers'
+        ? 'Try a town, a country, a maker or a model.'
+        : `Try a town, a state, a country or an organization’s name${always ? '' : ', or pick a sport under Filters'}.`
+  }`;
   const heading = `${counts.join(' and ')}${everything ? '' : ' in this part of the map'}`;
 
   // The key under the map: the one sport's icon, or the one for several.
@@ -407,7 +424,6 @@ export function Find({ kind: always, first = always }: FindProps) {
       ))}
     </>
   );
-  const on = filtering + (!always && kind !== null ? 1 : 0);
   const filterButton = always !== 'makers' && (
     <div className="flex gap-2">
       <button
@@ -463,7 +479,14 @@ export function Find({ kind: always, first = always }: FindProps) {
           />
         </span>
       </label>
+      {/* With no list under the map on a phone, this says there what the search found. */}
+      {!failed && !only && (words.trim() !== '' || filtering > 0) && (
+        <p aria-live="polite" className="mt-3 font-bold sm:hidden">
+          {found.length === 0 ? nothing : `Found: ${foundWords}`}
+        </p>
+      )}
 
+      <SkipTo id="after-map">Skip the map</SkipTo>
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-paper lg:grid lg:h-[35rem] lg:grid-cols-[1fr_23rem]">
         {!failed && (
           // On a phone the map is the whole of it, tall, with no list under it (2026-12-23).
@@ -555,7 +578,7 @@ export function Find({ kind: always, first = always }: FindProps) {
           {listed.length === 0 ? (
             <p className="px-4 py-5">
               {found.length === 0
-                ? 'Nothing found. Try another word, or clear the filters.'
+                ? nothing
                 : 'Nothing in this part of the map. Zoom out or move it to see more.'}
             </p>
           ) : (
@@ -597,6 +620,7 @@ export function Find({ kind: always, first = always }: FindProps) {
           )}
         </div>
       </div>
+      <div id="after-map" tabIndex={-1} className="outline-none" />
       {choices}
       {choosing && (
         <FilterSheet
@@ -661,7 +685,9 @@ export function Find({ kind: always, first = always }: FindProps) {
       {elsewhere > 0 && everything && !failed && (
         <p className="mt-2 text-[0.9375rem] text-ink2">
           {elsewhere === 1 ? '1 more has' : `${elsewhere} more have`} no address yet.{' '}
-          {elsewhere === 1 ? 'It is' : 'They are'} in the list, not on the map or in the count.
+          <span className="max-sm:hidden">
+            {elsewhere === 1 ? 'It is' : 'They are'} in the list, not on the map or in the count.
+          </span>
         </p>
       )}
     </section>

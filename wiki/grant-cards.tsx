@@ -35,10 +35,13 @@ export function GrantCards({ grants }: { grants: readonly Listed[] }) {
       {grants.map(({ funder, grant, words }) => (
         <li
           key={`${funder.id} ${grant.name}`}
-          className="flex flex-col rounded-2xl border border-line bg-paper p-4 sm:p-5"
+          className="relative flex flex-col rounded-2xl border border-line bg-paper p-4 hover:border-grey sm:p-5"
         >
           <h3 className="font-bold text-[1.1875rem] leading-snug">
-            <PageLink page={`grant=${funder.id}`} className={LINK}>
+            <PageLink
+              page={`grant=${funder.id}`}
+              className={`${LINK} after:absolute after:inset-0`}
+            >
               {funder.name}
             </PageLink>
           </h3>

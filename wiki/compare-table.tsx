@@ -96,7 +96,7 @@ export function CompareTable({
       ({ maker, makerPage }) =>
         makerPage ? (
           <PageLink page={makerPage} className={LINK}>
-            {maker}
+            {maker?.replace(/\.(?=\w)/g, '\u200b.')}
           </PageLink>
         ) : (
           (maker ?? '—')
@@ -143,16 +143,16 @@ export function CompareTable({
               <th
                 key={column.id}
                 scope="col"
-                className="w-36 min-w-36 max-w-36 border-line border-l p-2 align-top font-normal sm:w-52 sm:min-w-52 sm:max-w-52 sm:p-3"
+                className="w-36 min-w-36 max-w-36 border-line border-l p-2 align-top font-normal [overflow-wrap:anywhere] sm:w-52 sm:min-w-52 sm:max-w-52 sm:p-3"
               >
                 <div className="overflow-hidden rounded-xl border border-line">
                   {column.picture}
                 </div>
                 <PageLink
                   page={column.id}
-                  className={`${LINK} mt-2 block font-bold text-[1.0625rem] leading-snug`}
+                  className={`${LINK} mt-2 block font-bold leading-snug`}
                 >
-                  {column.name}
+                  {column.name.replace(/\.(?=\w)/g, '\u200b.')}
                 </PageLink>
                 <button
                   type="button"

@@ -34,6 +34,13 @@ export function Dealers({ dealers }: { dealers: readonly Dealer[] }) {
   );
 }
 
+/** A page's address as people would say it: the site, and whether it is a document there. */
+const inShort = (url: string) => {
+  const { hostname, pathname } = new URL(url);
+  const site = hostname.replace(/^www\./, '');
+  return pathname.toLowerCase().endsWith('.pdf') ? `a PDF on ${site}` : site;
+};
+
 /** The pages figures were read on. */
 export function Sources({ sources }: { sources: readonly string[] }) {
   if (sources.length === 0) return null;
@@ -44,7 +51,7 @@ export function Sources({ sources }: { sources: readonly string[] }) {
         <span key={url}>
           {n > 0 && ', '}
           <a href={url} className="underline underline-offset-2 [overflow-wrap:anywhere]">
-            {url.replace(/^https?:\/\/(www\.)?|\/$/g, '')}
+            {inShort(url)}
           </a>
         </span>
       ))}

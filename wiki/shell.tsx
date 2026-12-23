@@ -97,6 +97,24 @@ function Header() {
   );
 }
 
+/** Seen only when reached with the keyboard: past what comes before the part with this id. */
+export function SkipTo({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <a
+      href={`#${id}`}
+      onClick={(event) => {
+        event.preventDefault();
+        const part = document.getElementById(id);
+        part?.focus({ preventScroll: true });
+        part?.scrollIntoView();
+      }}
+      className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:font-bold focus:text-white"
+    >
+      {children}
+    </a>
+  );
+}
+
 /** What every page has around it. */
 export function Shell({
   suggest = SUGGEST,
@@ -108,8 +126,11 @@ export function Shell({
 }) {
   return (
     <div className="min-h-dvh bg-canvas text-ink">
+      <SkipTo id="content">Skip the menu</SkipTo>
       <Header />
-      {children}
+      <div id="content" tabIndex={-1} className="outline-none">
+        {children}
+      </div>
       <footer className="border-line border-t bg-paper">
         <div className={`${WIDTH} flex flex-wrap items-center gap-x-8 gap-y-1 py-5`}>
           <p>Know a place or a product?</p>
