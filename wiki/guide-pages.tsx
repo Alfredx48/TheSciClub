@@ -28,6 +28,7 @@ import {
 import { Photos } from './photos';
 import { Credit, RichText } from './rich-text';
 import { Camps, Join, Paying } from './sections';
+import { photosSentOf } from './sent';
 import { HEADING, LINK, PageLink, photosIn, suggestForItem, WIDTH } from './shell';
 import { SportTop } from './sport-top';
 import { type SportId, sportName } from './sports';
@@ -232,12 +233,15 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
     (slug) => makerOf(slug) ?? [],
   );
   const all = ORGANIZATIONS.find((one) => one.id === type.at);
-  const photos = (type.photos ?? []).map(({ src, from, page, alt }) => ({
-    src,
-    from,
-    page,
-    description: alt,
-  }));
+  const photos = [
+    ...photosSentOf(`item-${typeSlug(sport, id)}`),
+    ...(type.photos ?? []).map(({ src, from, page, alt }) => ({
+      src,
+      from,
+      page,
+      description: alt,
+    })),
+  ];
   const from = (guide.sources ?? []).filter((source) => sources.includes(source.id));
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
@@ -379,6 +383,10 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
   const maker = makerOf(item.maker);
   const others = itemsOf(sport, type ?? null).filter((one) => one !== item);
   const [first, ...rest] = pictures;
+  const photos = [
+    ...photosSentOf(`item-${slug}`),
+    ...rest.map(({ alt, ...one }) => ({ ...one, description: alt })),
+  ];
   const facts = Object.entries(specs).filter(([what]) => !KEY_FACTS.some((one) => one === what));
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
@@ -440,13 +448,9 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
           </div>
         </div>
       </div>
-      {rest.length > 0 && (
+      {photos.length > 0 && (
         <div className="mt-8 max-w-[56rem]">
-          <Photos
-            photos={rest.map(({ alt, ...one }) => ({ ...one, description: alt }))}
-            most={4}
-            add={photosIn(suggestForItem(name))}
-          />
+          <Photos photos={photos} most={4} add={photosIn(suggestForItem(name))} />
         </div>
       )}
       {facts.length > 0 && (

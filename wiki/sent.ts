@@ -1,5 +1,6 @@
 import data from './data/sent.json';
 import type { Organization } from './organizations';
+import type { Photo } from './photos';
 import type { SportId } from './sports';
 
 /** A photo somebody sent through the form, after it was approved. */
@@ -39,3 +40,11 @@ const SENT = data as unknown as Readonly<Record<string, Sent>>;
 
 /** The only reader of data/sent.json, which the wiki's sent.py writes. */
 export const sentFor = ({ id }: Organization): Sent => SENT[id] ?? {};
+
+/** The photos sent of a maker, a handcycle or a piece of equipment, by its id or what it is and its name in the address. */
+export const photosSentOf = (key: string): Photo[] =>
+  (SENT[key]?.photos ?? []).map(({ src, credit, description }) => ({
+    src,
+    from: credit,
+    description,
+  }));

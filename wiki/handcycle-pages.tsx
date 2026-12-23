@@ -41,6 +41,7 @@ import {
 import { type Photo, Photos } from './photos';
 import { directions } from './place-facts';
 import { Join, Paying } from './sections';
+import { photosSentOf } from './sent';
 import {
   HEADING,
   LINK,
@@ -248,7 +249,8 @@ const E_ASSIST = {
 
 /** One model: what it is, what it costs, who makes it and where to ride one. */
 export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
-  const { slug, name, about, price, checked, note, photos = [] } = handcycle;
+  const { slug, name, about, price, checked, note } = handcycle;
+  const photos = [...photosSentOf(`handcycle-${slug}`), ...(handcycle.photos ?? [])];
   const {
     eAssist,
     quad,
@@ -507,7 +509,7 @@ export function MakerPage({ maker }: { maker: Organization }) {
     return having(({ cycle, name: item }) => (cycle ? made.has(cycle) : item === name));
   }, [cycles, name]);
   const [place] = places;
-  const photos = PHOTOS[slug];
+  const photos = [...photosSentOf(maker.id), ...(PHOTOS[slug] ?? [])];
   const town = place ? townOf(place) : '';
   const address = [place?.street, town].filter(Boolean).join(', ');
   const items = ITEMS.filter((item) => item.maker === slug && !item.cycle);
@@ -654,7 +656,7 @@ export function MakerPage({ maker }: { maker: Organization }) {
               <Videos videos={videos} />
             </section>
           )}
-          {photos && (
+          {photos.length > 0 && (
             <section>
               <h2 className={HEADING}>Photos</h2>
               <Photos photos={photos} add={photosIn(suggestForMaker(maker.name))} />

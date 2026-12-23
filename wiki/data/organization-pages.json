@@ -5847,10 +5847,6 @@
         "from": "Facebook"
       },
       {
-        "src": "/org-photos/adaptive-action-sports-79b15faf.webp",
-        "from": "Facebook"
-      },
-      {
         "src": "/org-photos/adaptive-action-sports-99129d5f.webp",
         "from": "adacs.org"
       }
@@ -7936,11 +7932,6 @@
         "src": "/org-photos/outdoor-buddies-9e3043c3.webp",
         "from": "outdoorbuddies.org",
         "sport": "fishing"
-      },
-      {
-        "src": "/org-photos/outdoor-buddies-a57065ca.webp",
-        "from": "outdoorbuddies.org",
-        "sport": "shooting"
       },
       {
         "src": "/org-photos/outdoor-buddies-0ee2a243.webp",
@@ -13125,8 +13116,7 @@
           "Water skiing and wakeboarding. The yearly water ski clinic is held with Mary Free Bed. No dates are on the page, so ask first or look in the city's online sign-up."
         ]
       }
-    },
-    "photos": []
+    }
   },
   "ORG-173": {
     "about": [
@@ -14889,10 +14879,6 @@
       "Recreation in Bozeman for people with disabilities: skiing, horse riding, swimming in its own warm pool, climbing, cycling, rafting, kayaking, fishing and camping."
     ],
     "photos": [
-      {
-        "src": "/org-photos/eagle-mount-bozeman-photo-cafa8a.webp",
-        "from": "eaglemount.org"
-      },
       {
         "src": "/org-photos/eagle-mount-bozeman-8ce6521e.webp",
         "from": "eaglemount.org",
@@ -25237,11 +25223,6 @@
       {
         "src": "/org-photos/watchtree-wheelers-photo-fa819d.webp",
         "from": "watchtree.co.uk"
-      },
-      {
-        "src": "/org-photos/watchtree-wheelers-f9085458.webp",
-        "from": "watchtree.co.uk",
-        "sport": "cycling"
       }
     ],
     "address": "Watchtree Nature Reserve, Great Orton, UK",
@@ -27426,11 +27407,6 @@
       },
       {
         "src": "/org-photos/california-waterfowl-794868c1.webp",
-        "from": "calwaterfowl.org",
-        "sport": "shooting"
-      },
-      {
-        "src": "/org-photos/california-waterfowl-5dbdcfd2.webp",
         "from": "calwaterfowl.org",
         "sport": "shooting"
       }
@@ -33930,8 +33906,7 @@
           }
         ]
       }
-    },
-    "photos": []
+    }
   },
   "ORG-666": {
     "about": [

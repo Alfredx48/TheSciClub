@@ -275,10 +275,11 @@ export function OrganizationPage({ organization, day }: PageProps) {
     ...(first ? [first] : []),
     ...sentPhotos
       .filter((one) => !one.inAbout && !equipment.some((item) => photoOf(item) === one))
-      .map(({ src, credit, description, item }) => ({
+      .map(({ src, credit, description, item, sport }) => ({
         src,
         from: credit,
         description: description ?? item,
+        sport,
       })),
     ...rest,
   ];
