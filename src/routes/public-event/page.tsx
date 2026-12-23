@@ -12,7 +12,7 @@ import {
   fetchEventTextInvite,
   inviteAnswerFrom,
 } from '@/lib/event-invite';
-import { isEventOver } from '@/lib/event-over';
+import { isEventOver, meetingOpenUntil } from '@/lib/event-over';
 import { recordRsvpClick, useRecordEventView } from '@/lib/event-views';
 import { HAND_ADDED_TIMEZONE } from '@/lib/events';
 import { signInDoor } from '@/lib/sign-in-destination';
@@ -153,6 +153,8 @@ export default function PublicEventPage() {
   const registerHref = safeHref(event?.registrationUrl ?? null);
   const pageHref = safeHref(event?.url ?? null);
   const meeting = event ? eventMeetingLink(event) : null;
+  // Still offered once an event with no end has started (meetingOpenUntil).
+  const joinable = event ? !cancelled && Date.now() < meetingOpenUntil(event) : false;
   const moreHref = meeting?.inUrl ? null : pageHref;
 
   return (
@@ -353,7 +355,7 @@ export default function PublicEventPage() {
             </div>
           )}
 
-          {meeting && !over ? (
+          {meeting && joinable ? (
             <MeetingLinkButton
               href={meeting.href}
               service={meeting.service}
