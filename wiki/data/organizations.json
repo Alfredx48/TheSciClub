@@ -2131,7 +2131,7 @@
         "country": "USA",
         "latitude": 39.6438,
         "longitude": -106.3888,
-        "sports": ["cycling"]
+        "sports": ["cycling", "snow", "paddling", "fishing"]
       }
     ]
   },
@@ -2654,7 +2654,7 @@
         "city": "Boulder",
         "region": "CO",
         "country": "USA",
-        "sports": ["surf"],
+        "sports": ["surf", "swimming", "court"],
         "latitude": 40.074,
         "longitude": -105.237
       }
@@ -6105,7 +6105,7 @@
         "country": "Netherlands",
         "latitude": 52.77665,
         "longitude": 6.94416,
-        "sports": ["cycling"]
+        "sports": ["cycling", "running"]
       }
     ]
   },
@@ -6664,7 +6664,7 @@
         "country": "Italy",
         "latitude": 45.77958,
         "longitude": 10.42587,
-        "sports": ["cycling"]
+        "sports": ["cycling", "court"]
       }
     ]
   },
@@ -6784,7 +6784,7 @@
         "country": "Portugal",
         "latitude": 38.72788,
         "longitude": -9.14824,
-        "sports": ["cycling"]
+        "sports": ["cycling", "fitness", "sailing"]
       }
     ]
   },
@@ -11843,7 +11843,7 @@
         "city": "Longmont",
         "region": "CO",
         "country": "USA",
-        "sports": ["court"],
+        "sports": ["court", "swimming", "running"],
         "latitude": 40.1672,
         "longitude": -105.1019
       }
