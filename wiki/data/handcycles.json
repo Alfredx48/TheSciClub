@@ -92,12 +92,14 @@
     "dealers": [
       {
         "seller": "Bike-On",
+        "product": "Top End E-Force3",
         "usd": 10450,
         "url": "https://bike-on.com/shop/p/discount-top-end-e-force3",
         "checked": "December 2026"
       },
       {
         "seller": "Bike-On",
+        "product": "Top End E-Force-3",
         "usd": 12699,
         "url": "https://bike-on.com/shop/p/top-end-e-force-3",
         "checked": "December 2026"
@@ -1317,12 +1319,14 @@
     "dealers": [
       {
         "seller": "Rolling in Paradise",
+        "product": "Top End Force RX Handcycle",
         "usd": 9499,
         "url": "https://www.rollinginparadise.com/product-page/top-end-force-rx-handcycle",
         "checked": "December 2026"
       },
       {
         "seller": "Rolling in Paradise",
+        "product": "Top End Force RX",
         "usd": 9999,
         "url": "https://www.rollinginparadise.com/product-page/top-end-force-rx",
         "checked": "December 2026"
@@ -7647,12 +7651,14 @@
       },
       {
         "seller": "Rolling in Paradise",
+        "product": "Stricker Handbikes Smart Dynamic Para",
         "usd": 7940,
         "url": "https://www.rollinginparadise.com/product-page/stricker-smart-dynamic-para",
         "checked": "December 2026"
       },
       {
         "seller": "Rolling in Paradise",
+        "product": "Stricker Handbikes Smart Dynamic Tetra",
         "usd": 8945,
         "url": "https://www.rollinginparadise.com/product-page/new-48v-model-lipo-smart-tetra",
         "checked": "December 2026"
@@ -7875,12 +7881,14 @@
       },
       {
         "seller": "Rolling in Paradise",
+        "product": "Stricker Handbikes Smart Wild",
         "usd": 8850,
         "url": "https://www.rollinginparadise.com/product-page/stricker-smart-wild",
         "checked": "December 2026"
       },
       {
         "seller": "Rolling in Paradise",
+        "product": "Stricker Handbikes Smart Wild TETRA",
         "usd": 9545,
         "url": "https://www.rollinginparadise.com/product-page/stricker-handbikes-smart-wild-tetra",
         "checked": "December 2026"

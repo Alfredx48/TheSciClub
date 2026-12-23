@@ -273,7 +273,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
     ...(suspension && !specs?.Suspension ? [['Suspension', 'Yes'] as [string, string]] : []),
     ...Object.entries(specs ?? {}).filter(([what]) => !KEY_FACTS.some((one) => one === what)),
   ];
-  const update = suggestForHandcycle(slug);
+  const update = suggestForHandcycle(handcycle);
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
       <PageLink

@@ -131,7 +131,7 @@ function pageFor(
       return {
         title: handcycle.name,
         body: later(<HandcyclePage key={value} handcycle={handcycle} />),
-        suggest: suggestForHandcycle(value),
+        suggest: suggestForHandcycle(handcycle),
       };
   }
   if (kind === 'makers') return { title: MAKERS_TITLE, body: <MakersPage /> };

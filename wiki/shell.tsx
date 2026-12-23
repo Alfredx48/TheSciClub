@@ -14,8 +14,8 @@ const NAMED_OTHERWISE = ['ORG-083', 'ORG-511'];
 export const suggestFor = ({ id, name }: { id: string; name: string }) =>
   `${SUGGEST}?${NAMED_OTHERWISE.includes(id) ? '' : `org=${id}&`}name=${encodeURIComponent(name)}`;
 /** The form with a handcycle filled in. It has its own names for these, which differ from the addresses here. */
-export const suggestForHandcycle = (slug: string) =>
-  `${SUGGEST}?handcycle=${slug.replace(/^quadrix-/, 'quadrix-quadrix-')}`;
+export const suggestForHandcycle = ({ slug, name }: { slug: string; name: string }) =>
+  `${SUGGEST}?handcycle=${slug.replace(/^quadrix-/, 'quadrix-quadrix-')}&name=${encodeURIComponent(name)}`;
 
 /** The form with a manufacturer filled in. */
 export const suggestForMaker = (name: string) => `${SUGGEST}?maker=${encodeURIComponent(name)}`;

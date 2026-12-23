@@ -8,14 +8,17 @@ export function Dealers({ dealers }: { dealers: readonly Dealer[] }) {
     <section className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Where to buy</h2>
       <ul className="mt-5 max-w-[44rem] rounded-2xl border border-line bg-paper px-4 sm:px-6">
-        {dealers.map(({ seller, usd, url }) => (
+        {dealers.map(({ seller, product, usd, url }) => (
           <li
             key={url}
             className="flex items-center justify-between gap-5 border-line border-b py-2 last:border-b-0"
           >
-            <a href={url} className={`${LINK} inline-flex min-h-11 items-center`}>
-              {seller}
-            </a>
+            <div>
+              <a href={url} className={`${LINK} inline-flex min-h-11 items-center`}>
+                {seller}
+              </a>
+              {product && <p className="pb-2 text-ink2">{product}</p>}
+            </div>
             <span className={usd ? 'font-bold text-[1.125rem]' : 'text-ink2'}>
               {usd ? inDollars(usd) : 'Ask for a price'}
             </span>

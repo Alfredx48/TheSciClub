@@ -163,6 +163,8 @@ export const styleOf = (id: StyleId): Style => STYLES.find((style) => style.id =
 /** Somebody who sells it, and for how much. */
 export interface Dealer {
   seller: string;
+  /** Which one, where the same shop sells several. */
+  product?: string;
   usd?: number;
   url: string;
   checked?: string;
