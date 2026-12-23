@@ -43,3 +43,15 @@ export function nextWindow(
     .toSorted((a, b) => a.opens.localeCompare(b.opens));
   return next ? { ...next, open: next.opens <= day } : null;
 }
+
+/** Times of day written one way, "10 am to 2 pm", however they were typed: "10AM", "6-9 PM". */
+export const timeWords = (text: string): string =>
+  text
+    .replace(
+      /(\d)\s?([AaPp])(?:\.[Mm]\.|[Mm]\b)/g,
+      (_, digit: string, half: string) => `${digit} ${half.toLowerCase()}m`,
+    )
+    .replace(
+      /\b(\d{1,2}(?::\d\d)?)(\s[ap]m)?\s?[-–]\s?((?!00)\d{1,2}(?::\d\d)?\s[ap]m)\b/g,
+      '$1$2 to $3',
+    );

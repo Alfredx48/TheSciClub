@@ -12,6 +12,7 @@ import {
   ProsAndCons,
   StyleCards,
   StylePicture,
+  TagNoteFor,
   Tags,
 } from './handcycle-cards';
 import {
@@ -231,6 +232,7 @@ export function StylePage({ style }: { style: Style }) {
       <section id="models" className="mt-14 sm:mt-16">
         <h2 className={HEADING}>{cycles.length === 1 ? 'The model' : `${cycles.length} models`}</h2>
         <HandcycleCards handcycles={cycles} />
+        <TagNoteFor handcycles={cycles} />
       </section>
       <Where title="Where to try one" riding={riding} makers={makers} />
       <section className="mt-14 sm:mt-16">
@@ -308,7 +310,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
           )}
           <KeyFacts specs={specs} />
           <div className="mt-3">
-            <Tags handcycle={handcycle} />
+            <Tags handcycle={handcycle} explain />
           </div>
           {note && <p className="mt-4 rounded-xl bg-tint px-4 py-3">{note}</p>}
           {about && <p className="mt-4">{about}</p>}
@@ -499,6 +501,7 @@ function ByType({ title, cycles }: { title: string; cycles: readonly Handcycle[]
           <Lineup handcycles={models} />
         </section>
       ))}
+      <TagNoteFor handcycles={cycles} />
     </section>
   );
 }
