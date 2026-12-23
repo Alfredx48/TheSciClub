@@ -339,7 +339,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
       <PageLink page="" part="#map" className={`${LINK} inline-flex min-h-11 items-center`}>
-        All places
+        All organizations
       </PageLink>
       <div
         className={`mt-1 overflow-hidden rounded-3xl bg-navy text-white ${photo || map ? 'lg:grid lg:min-h-96 lg:grid-cols-2' : ''}`}
@@ -407,7 +407,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
 
           {details.videos && (
             <section>
-              <h2 className={HEADING}>See it in use</h2>
+              <h2 className={HEADING}>Videos</h2>
               <Videos videos={details.videos} />
             </section>
           )}

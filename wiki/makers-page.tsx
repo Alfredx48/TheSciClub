@@ -18,7 +18,7 @@ export function MakersPage() {
         {HANDCYCLING_ONLY ? 'Handcycle makers' : 'Equipment makers'}
       </h1>
       <p className="mt-3 mb-6 max-w-[42rem] text-[1.125rem]">
-        {MAKER_COUNT} companies, what they sell and for how much.
+        {MAKER_COUNT} makers, what they sell and for how much.
       </p>
       <Find kind="makers" />
       <p className="mt-6">

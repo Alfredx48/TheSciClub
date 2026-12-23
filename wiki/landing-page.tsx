@@ -127,8 +127,9 @@ export function LandingPage({ day, kind }: { day: string; kind: Kind }) {
         Find {HANDCYCLING_ONLY ? 'handcycling' : 'adaptive sports'} near you
       </h2>
       <p className="mt-1.5 hidden max-w-[42rem] sm:block">
-        {PLACE_COUNT} places to {HANDCYCLING_ONLY ? 'ride' : 'go'}, from {ORGANIZATIONS.length}{' '}
-        organizations, and {MAKER_COUNT} {HANDCYCLING_ONLY ? 'handcycle' : 'equipment'} makers.
+        {PLACE_COUNT.toLocaleString('en-US')} places to {HANDCYCLING_ONLY ? 'ride' : 'go'}, from{' '}
+        {ORGANIZATIONS.length} organizations, and {MAKER_COUNT}{' '}
+        {HANDCYCLING_ONLY ? 'handcycle' : 'equipment'} makers.
       </p>
       <div className="mt-4">
         <Find kind={null} first={kind} />

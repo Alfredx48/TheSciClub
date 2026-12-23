@@ -171,7 +171,7 @@ function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
         All sports
       </PageLink>
       <SportTop sport={sport}>
-        {lead} {byOrganization(all).length} organizations offer it.
+        {lead} Offered by {byOrganization(all).length} organizations.
       </SportTop>
       <section id="map" className="mt-9 sm:mt-10">
         <h2 className={`${HEADING} mb-4`}>Where to go</h2>
@@ -185,21 +185,21 @@ function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
         {others.length > 0 && (
           <>
             <h3 className="mt-8 font-bold font-display text-[1.375rem] leading-snug">
-              Other equipment
+              Other {sportName(sport).toLowerCase()} equipment
             </h3>
             <ItemCards items={others} />
           </>
         )}
         {priced && (
           <p className="mt-4 max-w-[46rem] text-ink2">
-            Prices are for new ones, before options. Ask before you buy.
+            Prices are new, before options. Ask before you buy.
           </p>
         )}
       </section>
       <FirstSteps start={start} safety={safety} />
       {guide.videos && guide.videos.length > 0 && (
         <section id="videos" className={SECTION}>
-          <h2 className={HEADING}>See how it is done</h2>
+          <h2 className={HEADING}>{sportName(sport)} videos</h2>
           <Videos videos={guide.videos} />
         </section>
       )}
@@ -302,13 +302,13 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
       )}
       {type.videos && (
         <section className={SECTION}>
-          <h2 className={HEADING}>See it in use</h2>
+          <h2 className={HEADING}>Videos</h2>
           <Videos videos={type.videos} />
         </section>
       )}
       {all && (
         <section className={SECTION}>
-          <h2 className={HEADING}>Where to find one</h2>
+          <h2 className={HEADING}>Where to try one</h2>
           <p className="mt-3">
             <PageLink page={pageOf(all)} className={LINK}>
               {all.name}: a map of {all.places.length} places that have one
@@ -349,11 +349,17 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
       )}
       {guide.types.length > 1 && (
         <section className={SECTION}>
-          <h2 className={HEADING}>Other types</h2>
+          <h2 className={HEADING}>
+            {guide.page.typesHeading.startsWith('Different ')
+              ? guide.page.typesHeading.replace('Different ', 'Other ')
+              : 'Other equipment'}
+          </h2>
           <OtherTypes guide={guide} except={id} />
         </section>
       )}
-      {makers.length > 0 && <Where title="Who makes them" riding={[]} makers={makers} makersOnly />}
+      {makers.length > 0 && (
+        <Where title={`${type.name}: makers`} riding={[]} makers={makers} makersOnly />
+      )}
       <p className="mt-8">
         <PageLink page={`sport=${sport}`} part="#map" className={LINK}>
           See where to try {sportName(sport).toLowerCase()}
@@ -428,7 +434,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
           {price && !gone && (
             <p className="mt-4">
               <span className="font-bold text-[1.25rem]">{price}</span>
-              {checked && <span className="block text-ink2">Checked in {checked}</span>}
+              {checked && <span className="block text-ink2">Price checked in {checked}</span>}
             </p>
           )}
           <KeyFacts specs={specs} />
@@ -480,14 +486,18 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
       )}
       {videos.length > 0 && (
         <section className={SECTION}>
-          <h2 className={HEADING}>See it in use</h2>
+          <h2 className={HEADING}>Videos</h2>
           <Videos videos={videos} />
         </section>
       )}
       {dealers.length > 0 && <Dealers dealers={dealers} />}
       {others.length > 0 && (
         <section className={SECTION}>
-          <h2 className={HEADING}>Others like it</h2>
+          <h2 className={HEADING}>
+            {kind
+              ? `${kind.name}: other models`
+              : `Other ${sportName(sport).toLowerCase()} equipment`}
+          </h2>
           <ItemCards items={others.slice(0, 6)} />
         </section>
       )}

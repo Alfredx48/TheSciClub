@@ -231,7 +231,7 @@ export function ItemCards({ items }: { items: readonly Item[] }) {
           }}
           className={`${LINK} mt-4 min-h-11`}
         >
-          See all {ordered.length}
+          Show all {ordered.length} models
         </button>
       )}
     </>
