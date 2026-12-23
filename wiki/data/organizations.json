@@ -1087,7 +1087,7 @@
         "country": "USA",
         "latitude": 34.4221,
         "longitude": -119.7027,
-        "sports": ["cycling", "paddling", "court", "golf", "fitness"]
+        "sports": ["cycling", "paddling", "court", "golf", "fitness", "swimming", "climbing"]
       }
     ]
   },
@@ -1645,7 +1645,18 @@
         "country": "USA",
         "latitude": 33.92652,
         "longitude": -118.15658,
-        "sports": ["cycling", "paddling", "climbing", "trails", "court"]
+        "sports": [
+          "cycling",
+          "paddling",
+          "climbing",
+          "trails",
+          "court",
+          "snow",
+          "golf",
+          "fishing",
+          "sailing",
+          "horses"
+        ]
       }
     ]
   },
@@ -3230,7 +3241,7 @@
         "country": "USA",
         "latitude": 38.4783,
         "longitude": -107.8762,
-        "sports": ["snow", "paddling", "trails"]
+        "sports": ["snow", "paddling", "trails", "fitness"]
       },
       {
         "id": "ORG-126-1",
@@ -4533,7 +4544,8 @@
         "longitude": -70.22507,
         "sports": ["cycling", "snow", "paddling", "ice", "running"]
       }
-    ]
+    ],
+    "unsure": ["cycling", "ice", "paddling", "running"]
   },
   {
     "id": "ORG-183",
@@ -5056,7 +5068,7 @@
         "country": "USA",
         "latitude": 44.0466,
         "longitude": -121.3254,
-        "sports": ["trails"]
+        "sports": ["trails", "paddling"]
       },
       {
         "id": "ORG-206-1",
