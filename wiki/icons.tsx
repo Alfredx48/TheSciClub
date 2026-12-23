@@ -39,13 +39,16 @@ export function SeveralSports({ className }: { className?: string }) {
   );
 }
 
-/** Crossed skis, turned up at the tips. */
-export function Skis({ className }: { className?: string }) {
+/** Somebody on a sit-ski, going downhill with an outrigger. */
+export function SitSkier({ className }: { className?: string }) {
   return (
     <Icon className={className}>
-      <path d="M3 5c1.5-2 3-2 4.5 0L20 21" />
-      <path d="M21 5c-1.5-2-3-2-4.5 0L4 21" />
-      <path d="m7 14 3.5 2.5M17 14l-3.5 2.5" />
+      <g transform="rotate(16 12 12)">
+        <circle cx="9" cy="4.5" r="2.3" fill="currentColor" />
+        <path d="m8.5 10 1 5.2h7" strokeWidth={3} />
+        <path d="M9 10.5 3.8 15.5M12.5 15.5v4.5" />
+        <path d="M3.5 20.3h14.7c1.5 0 2.5-.8 2.5-2.2" />
+      </g>
     </Icon>
   );
 }
