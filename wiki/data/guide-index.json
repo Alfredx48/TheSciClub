@@ -2,10 +2,10 @@
   "pictures": {
     "cycling": {
       "": {
-        "src": "/guide/cf33ca43434c8b1f.webp",
-        "from": "DoD News on Flickr, CC BY 2.0",
-        "page": "https://www.flickr.com/photos/dodnewsfeatures/26638125215/",
-        "alt": "A handcyclist rides in a group of road cyclists.",
+        "src": "/photos/cycling.webp",
+        "from": "Able Bodied",
+        "page": "https://ablebodied.org/",
+        "alt": "A rider lies back on a handcycle on a trail above misty hills.",
         "fills": true
       },
       "delta-recreational": {
