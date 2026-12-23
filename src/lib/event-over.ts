@@ -22,3 +22,16 @@ export function eventOverAt(event: EventWhen): number {
 export function isEventOver(event: EventWhen, now: number = Date.now()): boolean {
   return eventOverAt(event) < now;
 }
+
+const HOUR = 60 * 60 * 1000;
+
+/**
+ * Until when an event's call can be joined (the owner, 2026-12-23: the Zoom
+ * button was gone during an online event). An event with no end is over at
+ * its start, so its call would vanish as it began: it stays open four hours
+ * from the start, as check-in reads such an event (src/lib/check-ins.ts).
+ */
+export function meetingOpenUntil(event: EventWhen): number {
+  if (event.endTime) return Date.parse(event.endTime);
+  return Date.parse(event.startTime) + (event.allDay ? DAY : 4 * HOUR);
+}
