@@ -1,5 +1,6 @@
 # The old wiki's addresses. Organizations, handcycles and their makers have a page here; the rest is still on the old wiki,
 # at wiki1.ablebodied.org, until it has been moved.
+/handcycles /sport/cycling 301
 /books/united-states/page/ability-first-sports /org/ability-first-sports 301
 /books/united-states/page/able-bodied /org/able-bodied-inc 301
 /books/united-states/page/able-bodied-san-jose /org/able-bodied-inc 301
@@ -386,8 +387,8 @@
 /books/carbonbike/page/carbonbike-vento-pro /handcycle/carbonbike-vento-pro 301
 /books/carbonbike/page/carbonbike-vento-pro-tetra /handcycle/carbonbike-vento-pro-tetra 301
 /books/carbonbike/page/carbonbike-vento-tetra /handcycle/carbonbike-vento-tetra 301
-/books/chc /handcycles 301
-/books/chc/page/chc-handcycle /handcycles 301
+/books/chc /sport/cycling 301
+/books/chc/page/chc-handcycle /sport/cycling 301
 /books/decathlon /maker/decathlon 301
 /books/decathlon/page/decathlon-hb500-adjustable-handbike /handcycle/decathlon-hb500-adjustable-handbike 301
 /books/exotek /maker/exotek 301
@@ -402,14 +403,14 @@
 /books/greenspeed/page/greenspeed-hand-magnum /handcycle/greenspeed-hand-magnum 301
 /books/handbikegarageit /maker/handbikegarage-it 301
 /books/handbikegarageit/page/handbikegarageit-scrambler /handcycle/handbikegarageit-scrambler 301
-/books/handcycle-styles /handcycles 301
+/books/handcycle-styles /sport/cycling 301
 /books/handcycle-styles/page/a-atv /handcycles/a-atv 301
 /books/handcycle-styles/page/attachable /handcycles/attachable 301
 /books/handcycle-styles/page/delta-gravel /handcycles/delta-gravel 301
 /books/handcycle-styles/page/delta-off-road /handcycles/delta-off-road 301
 /books/handcycle-styles/page/delta-recreational /handcycles/delta-recreational 301
 /books/handcycle-styles/page/delta-road /handcycles/delta-road 301
-/books/handcycle-styles/page/handcycle-guide /handcycles 301
+/books/handcycle-styles/page/handcycle-guide /sport/cycling 301
 /books/handcycle-styles/page/prone /handcycles/prone 301
 /books/handcycle-styles/page/recumbent-trike /handcycles/recumbent-trike 301
 /books/handcycle-styles/page/recumbent-trike-ezN /handcycles/recumbent-trike 301

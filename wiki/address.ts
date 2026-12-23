@@ -2,7 +2,7 @@ import { campOf } from './camps';
 import { type FunderId, isFunder, isNeed, type NeedId } from './grants';
 import { handcycleOf, isStyle, type StyleId } from './handcycles';
 import { makerOf, organizationOf } from './organizations';
-import { isSport, type SportId } from './sports';
+import { isOpen, isSport, type SportId } from './sports';
 
 /** A page of the wiki, as it is written in the address. `org=able-bodied` is at /org/able-bodied. */
 export type Page =
@@ -15,7 +15,7 @@ export type Page =
   | `camp=${string}`
   | `camps=${SportId | ''}`
   | `org=${string}`
-  | `handcycles=${StyleId | ''}`
+  | `handcycles=${StyleId}`
   | `handcycle=${string}`
   | 'makers='
   | `maker=${string}`;
@@ -52,9 +52,9 @@ export function pageInAddress(
 ): Page {
   const asked = askedFor(address);
   const onMap = asked.get('map');
-  if (isSport(onMap) || onMap === 'makers') return `map=${onMap}`;
+  if ((isSport(onMap) && isOpen(onMap)) || onMap === 'makers') return `map=${onMap}`;
   const sport = asked.get('sport');
-  if (isSport(sport)) return `sport=${sport}`;
+  if (isSport(sport) && isOpen(sport)) return `sport=${sport}`;
   const funder = asked.get('grant');
   if (isFunder(funder)) return `grant=${funder}`;
   const camp = asked.get('camp');
@@ -66,7 +66,7 @@ export function pageInAddress(
   const handcycle = asked.get('handcycle');
   if (handcycle !== null && handcycleOf(handcycle)) return `handcycle=${handcycle}`;
   const style = asked.get('handcycles') ?? handcycle;
-  if (style !== null) return `handcycles=${isStyle(style) ? style : ''}`;
+  if (style !== null) return isStyle(style) ? `handcycles=${style}` : 'sport=cycling';
   const maker = asked.get('maker');
   if (maker !== null && makerOf(maker)) return `maker=${maker}`;
   if (maker !== null || asked.has('makers')) return 'makers=';

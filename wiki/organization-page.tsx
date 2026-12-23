@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  Camera,
   Check,
   Globe,
   type LucideIcon,
@@ -10,6 +11,7 @@ import {
   Zap,
 } from 'lucide-react';
 import { type ReactNode, Suspense, useMemo, useState } from 'react';
+import type { Page } from './address';
 import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
 import { Fact } from './facts';
@@ -23,14 +25,20 @@ import { Photos } from './photos';
 import { dial, directions, Note, noteOf, PHONE } from './place-facts';
 import { PlaceSheet } from './place-sheet';
 import { Join } from './sections';
-import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
-import { sportName } from './sports';
+import { HEADING, LINK, PageLink, suggestFor, WIDTH } from './shell';
+import { isOpen, SPORTS, sportName } from './sports';
 
 const CARD = 'rounded-2xl border border-line bg-paper p-5 sm:p-6';
 /** Places shown under one program before the rest are asked for. */
 const FEW = 8;
 /** Of a longer first paragraph, only the first sentence leads the page. */
 const LEAD = 220;
+/** What says the same as another offer, and more. */
+const SAYS_MORE: Readonly<Record<string, string>> = {
+  Lessons: 'Handcycling lessons',
+  Events: 'Handcycling events',
+  'Equipment to borrow or rent': 'Handcycles to borrow or rent',
+};
 const nothing = () => undefined;
 const placeLabel = (place: Place) => place.name ?? townOf(place);
 
@@ -140,24 +148,38 @@ function PlaceList({
   );
 }
 
-function OneEquipment({ item }: { item: Equipment }) {
-  const { name, about, style, eAssist, quad, picture, cycle } = item;
+/** The form for photos of the very one they have. `id` is the spreadsheet's. */
+const photoForm = (organization: Organization, item: string) =>
+  `${suggestFor(organization)}&item=${encodeURIComponent(item)}`;
+
+function OneEquipment({ item, organization }: { item: Equipment; organization: Organization }) {
+  const { name, about, style, eAssist, quad, picture, cycle, maker } = item;
+  const page: Page | undefined = cycle
+    ? `handcycle=${cycle}`
+    : maker
+      ? `maker=${maker}`
+      : undefined;
   return (
     <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper">
       {picture ? (
-        <img
-          src={onOldWiki(picture)}
-          alt=""
-          loading="lazy"
-          className="h-40 w-full bg-white object-contain p-2"
-        />
+        <div className="relative">
+          <img
+            src={onOldWiki(picture)}
+            alt=""
+            loading="lazy"
+            className="h-40 w-full bg-white object-contain p-2"
+          />
+          <span className="absolute bottom-0 left-0 rounded-tr-lg bg-tint px-2.5 py-1 text-[0.875rem] text-ink2">
+            Stock photo
+          </span>
+        </div>
       ) : (
         <p className="grid h-40 place-items-center bg-tint text-ink2">No picture yet</p>
       )}
       <div className="flex grow flex-col border-line border-t p-4">
         <h3 className="font-bold text-[1.0625rem] leading-snug">
-          {cycle ? (
-            <PageLink page={`handcycle=${cycle}`} className={LINK}>
+          {page ? (
+            <PageLink page={page} className={LINK}>
               {name}
             </PageLink>
           ) : (
@@ -166,11 +188,11 @@ function OneEquipment({ item }: { item: Equipment }) {
         </h3>
         {(style ?? about) && <p className="mt-0.5 text-ink2">{style ?? about}</p>}
         {(eAssist ?? quad) && (
-          <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3">
+          <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-1">
             {eAssist && (
               <li className="flex items-center gap-1.5">
                 <Zap aria-hidden="true" className="h-4.5 w-4.5" />
-                {eAssist === 'yes' ? 'E-assist' : 'E-assist as an option'}
+                {eAssist === 'yes' ? 'E-assist' : 'E-assist option'}
               </li>
             )}
             {quad && (
@@ -181,6 +203,13 @@ function OneEquipment({ item }: { item: Equipment }) {
             )}
           </ul>
         )}
+        <a
+          href={photoForm(organization, name)}
+          className={`${LINK} mt-auto inline-flex min-h-11 items-end gap-2 self-start pt-3`}
+        >
+          <Camera aria-hidden="true" className="h-5 w-5" />
+          Add a photo of theirs
+        </a>
       </div>
     </li>
   );
@@ -239,24 +268,25 @@ interface PageProps {
 export function OrganizationPage({ organization, day }: PageProps) {
   const { id, name, website, places } = organization;
   const details = detailsOf(organization);
-  const {
-    photos = [],
-    offers = [],
-    equipment = [],
-    cost,
-    season,
-    cyclingSeason,
-    hours,
-    cycling,
-  } = details;
-  const { address, phone, email, social = [] } = details;
+  const { photos = [], equipment = [], cost, season, cyclingSeason, hours, cycling } = details;
+  const { address, phone, email, person, social = [], links = [] } = details;
   const { programs, others } = useMemo(() => programsOf(organization), [organization]);
   const placed = useMemo(() => places.filter(isPlaced), [places]);
   const [noMap, setNoMap] = useState(false);
   const [picked, setPicked] = useState<readonly string[]>([]);
 
   const { lead, more } = introOf(details.about ?? []);
-  const sports = [...new Set(places.flatMap((place) => place.sports))];
+  // "Lessons" beside "Handcycling lessons" says it twice.
+  const offers = (details.offers ?? []).filter(
+    (offer, _, all) => !all.includes(SAYS_MORE[offer] ?? ''),
+  );
+  const sports = [...new Set(places.flatMap((place) => place.sports))].filter(
+    (sport) => !organization.unsure?.includes(sport),
+  );
+  const notes = SPORTS.flatMap(({ id }) => {
+    const known = details.sports?.[id];
+    return known && sports.includes(id) ? [{ sport: id, ...known }] : [];
+  });
   const towns = [...new Set(places.map(townOf).filter(Boolean))];
   const where = [
     towns.length === 1 ? towns[0] : placed.length > 1 && `${placed.length} places`,
@@ -359,17 +389,31 @@ export function OrganizationPage({ organization, day }: PageProps) {
                 <ul className="flex flex-wrap gap-2">
                   {sports.map((sport) => (
                     <li key={sport}>
-                      <PageLink
-                        page={`map=${sport}`}
-                        part="#map"
-                        className="flex min-h-11 items-center rounded-full bg-tint px-4 font-bold text-emphasis hover:underline"
-                      >
-                        {sportName(sport)}
-                      </PageLink>
+                      {isOpen(sport) ? (
+                        <PageLink
+                          page={`map=${sport}`}
+                          part="#map"
+                          className="flex min-h-11 items-center rounded-full bg-tint px-4 font-bold text-emphasis hover:underline"
+                        >
+                          {sportName(sport)}
+                        </PageLink>
+                      ) : (
+                        <span className="flex min-h-11 items-center rounded-full bg-tint px-4">
+                          {sportName(sport)}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
               )}
+              {notes.map(({ sport, note, link }) => (
+                <div key={sport} className="mt-4">
+                  <p className="text-[1.0625rem]">{note}</p>
+                  <a href={link} className={`${LINK} inline-flex min-h-11 items-center`}>
+                    More on their website
+                  </a>
+                </div>
+              ))}
               {offers.length > 0 && (
                 <ul className="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2">
                   {offers.map((offer) => (
@@ -398,6 +442,43 @@ export function OrganizationPage({ organization, day }: PageProps) {
               )}
             </div>
           </section>
+
+          {details.programs && (
+            <section>
+              <h2 className={HEADING}>Programs</h2>
+              <ul className={`${CARD} mt-4 divide-y divide-line py-0 sm:py-0`}>
+                {details.programs.map(({ name, about, link }) => (
+                  <li key={name} className="py-4">
+                    <h3 className="font-bold text-[1.1875rem]">
+                      {link ? (
+                        <a href={link} className={LINK}>
+                          {name}
+                        </a>
+                      ) : (
+                        name
+                      )}
+                    </h3>
+                    <p className="mt-1">{about}</p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+
+          {links.length > 0 && (
+            <section>
+              <h2 className={HEADING}>Before you go</h2>
+              <ul className="mt-2">
+                {links.map(({ name, link }) => (
+                  <li key={link}>
+                    <a href={link} className={`${LINK} inline-flex min-h-11 items-center`}>
+                      {name}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
 
           {(programs.length > 0 || listed.length > 0) && (
             <section id="places">
@@ -446,11 +527,12 @@ export function OrganizationPage({ organization, day }: PageProps) {
               <h2 className={HEADING}>Equipment you can use there</h2>
               <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
                 {equipment.map((item) => (
-                  <OneEquipment key={item.name} item={item} />
+                  <OneEquipment key={item.name} item={item} organization={organization} />
                 ))}
               </ul>
               <p className="mt-3 text-ink2">
-                The pictures show each model. Theirs may look different.
+                {equipment.some(({ picture }) => picture) && 'Stock photos show the model. '}
+                Been there? Add a photo of the one they have.
               </p>
             </section>
           )}
@@ -484,6 +566,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
                   {phone}
                 </ContactLine>
               )}
+              {person && <li className="py-2">Ask for {person}</li>}
               {email && (
                 <ContactLine icon={Mail} href={`mailto:${email}`}>
                   {email}
@@ -544,7 +627,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
               Anyone can change this page, without an account. We check it first.
             </p>
             <a
-              href={`${SUGGEST}?${id.startsWith('ORG-') ? `org=${id}` : `name=${encodeURIComponent(name)}`}`}
+              href={suggestFor(organization)}
               className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-emphasis px-5 font-bold text-emphasis hover:bg-tint"
             >
               <Pencil aria-hidden="true" className="h-4.5 w-4.5" />

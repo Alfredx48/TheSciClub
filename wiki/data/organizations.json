@@ -12,7 +12,7 @@
         "country": "Canada",
         "latitude": 53.5462,
         "longitude": -113.4912,
-        "sports": ["cycling", "sailing"]
+        "sports": ["sailing"]
       }
     ]
   },
@@ -843,7 +843,8 @@
         "longitude": -117.74697,
         "sports": ["cycling", "paddling", "sailing", "court", "fishing"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-033",
@@ -2314,7 +2315,8 @@
         "longitude": -105.1019,
         "sports": ["cycling", "trails"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-095",
@@ -3080,7 +3082,8 @@
         "latitude": 39.9372,
         "longitude": -105.584
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-122",
@@ -3517,7 +3520,8 @@
         "longitude": -104.8253,
         "sports": ["cycling"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-138",
@@ -4314,7 +4318,8 @@
           "fitness"
         ]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-178",
@@ -4538,7 +4543,8 @@
           "fitness"
         ]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-192",
@@ -4606,7 +4612,8 @@
         "longitude": -73.75096,
         "sports": ["cycling", "court", "golf"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-197",
@@ -5152,7 +5159,7 @@
         "country": "USA",
         "latitude": 29.4246,
         "longitude": -98.49514,
-        "sports": ["cycling", "swimming", "court", "running", "shooting", "golf", "fitness"]
+        "sports": ["swimming", "court", "running", "shooting", "golf", "fitness"]
       }
     ]
   },
@@ -5188,7 +5195,8 @@
         "longitude": -97.11648,
         "sports": ["cycling", "swimming", "court", "ice", "running", "fitness"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-219",
@@ -5712,7 +5720,7 @@
       {
         "id": "ORG-239",
         "country": "USA",
-        "sports": ["cycling", "snow", "court"]
+        "sports": ["snow", "court"]
       }
     ]
   },
@@ -5727,7 +5735,8 @@
         "country": "USA",
         "sports": ["cycling", "snow", "paddling", "surf"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-244",
@@ -5740,7 +5749,8 @@
         "country": "USA",
         "sports": ["cycling", "trails", "court", "fishing", "shooting", "golf", "fitness"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-420",
@@ -6140,7 +6150,8 @@
         "longitude": 1.48819,
         "sports": ["cycling"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-445",
@@ -6188,7 +6199,8 @@
         "longitude": -0.57378,
         "sports": ["cycling"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-448",
@@ -6220,7 +6232,8 @@
         "longitude": 0.38077,
         "sports": ["cycling"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-450",
@@ -6284,7 +6297,8 @@
         "longitude": -1.24793,
         "sports": ["cycling"]
       }
-    ]
+    ],
+    "unsure": ["cycling"]
   },
   {
     "id": "ORG-454",
@@ -8563,14 +8577,14 @@
     "id": "ORG-557",
     "slug": "society-for-disabilities",
     "name": "Society for disABILITIES",
-    "website": "https://dodgeridge.com/adaptive-ski/",
+    "website": "https://societyfordisabilities.org/",
     "places": [
       {
         "id": "ORG-557",
         "city": "Modesto",
         "region": "CA",
         "country": "USA",
-        "sports": ["court", "cycling", "snow", "surf", "trails"],
+        "sports": ["court", "snow", "surf"],
         "latitude": 37.6393,
         "longitude": -120.9969
       }

@@ -32,8 +32,9 @@ site is: a change here never makes an installed app reload.
   not known is left out: the page asks its readers for it. The photos are still on
   the old wiki (`old-wiki.ts`).
 - A sport's page is at `/sport/`.
-  Cycling's also has the styles of handcycles (`handcycles.ts`): what they are
-  good for, and how many models today's wiki lists of each.
+  Only the sports that are open (`sports.ts`) have one, and only their places and
+  makers are listed: the others stay in the data until their guide is written.
+  Cycling's begins with the types of handcycles (`handcycles.ts`).
 - The pictures are Able Bodied's own or already on its website.
 - Every organization that gives grants has a page (`/grant/`), with each of its
   grants on it: when to apply, how much, who can, what to prepare. The grant

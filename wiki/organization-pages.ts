@@ -1,5 +1,6 @@
 import data from './data/organization-pages.json';
 import type { Organization } from './organizations';
+import type { SportId } from './sports';
 
 export interface Equipment {
   name: string;
@@ -11,6 +12,8 @@ export interface Equipment {
   picture?: string;
   /** Its page here, where it is a handcycle that has one. */
   cycle?: string;
+  /** Its maker's page here, where the model is not known or has none. */
+  maker?: string;
 }
 
 /** What is known about one of its places, besides what the map needs. */
@@ -30,10 +33,18 @@ export interface Details {
   address?: string;
   phone?: string;
   email?: string;
+  /** Whom to ask for, where their own website names somebody. */
+  person?: string;
   social?: readonly { name: string; link: string }[];
+  /** What it has for a sport, in a sentence, and its own page about it. */
+  sports?: Readonly<Partial<Record<SportId, { note: string; link: string }>>>;
   /** Their own page about handcycling. */
   cycling?: string;
   offers?: readonly string[];
+  /** What they run that has no place of its own on the map. */
+  programs?: readonly { name: string; about: string; link?: string }[];
+  /** Good to read before going. */
+  links?: readonly { name: string; link: string }[];
   cost?: string;
   season?: string;
   /** When the handcycling is, for one that does other things too. */

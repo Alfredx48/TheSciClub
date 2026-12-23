@@ -14,8 +14,9 @@ export const STYLES = [
   {
     id: 'delta-recreational',
     name: 'Recreational',
-    about:
-      'Two wheels in the back and one in front, with a seat as high as a wheelchair’s, so you slide across.',
+    about: 'Two wheels in the back and one in front, with a seat as high as a wheelchair’s.',
+    good: 'Easy to get on and off, simpler, costs less',
+    mind: 'Can tip in turns, not meant for long rides',
     pros: ['Easy to get on and off', 'Usually simpler', 'Costs less'],
     cons: ['Not made for long, hard rides', 'Can tip if you turn too fast'],
     picture: recreational,
@@ -24,8 +25,9 @@ export const STYLES = [
   {
     id: 'delta-gravel',
     name: 'Gravel',
-    about:
-      'Two wheels in the back and one in front, low, on mountain bike tires with no suspension. A great first handcycle, and very comfortable with e-assist.',
+    about: 'Low and stable, with mountain bike tires and no suspension.',
+    good: 'Comfortable, for roads and gravel',
+    mind: 'Wide turns, front wheel can spin on steep gravel',
     pros: [
       'Low, so it is stable in turns',
       'More room to swing a leg over the crank',
@@ -43,7 +45,9 @@ export const STYLES = [
   {
     id: 'delta-road',
     name: 'Road',
-    about: 'Very low to the ground: you lie almost flat. Built to be light and fast.',
+    about: 'Very low: you lie almost flat. Built to be light.',
+    good: 'Fast, stable in turns',
+    mind: 'Hard for drivers to see, almost no clearance',
     pros: [
       'Low, so it is stable in turns',
       'Little wind resistance, so you go faster',
@@ -61,6 +65,8 @@ export const STYLES = [
     id: 'delta-off-road',
     name: 'Off-road, one wheel in front',
     about: 'Like the gravel type, with suspension for rougher ground.',
+    good: 'Smooth ride, even over potholes',
+    mind: 'Wide turns, front wheel can spin on climbs',
     pros: ['Goes off-road', 'Suspension smooths the ride, also over potholes'],
     cons: [
       'The front wheel drives it, so it can lose grip on climbs',
@@ -72,7 +78,9 @@ export const STYLES = [
   {
     id: 'tadpole',
     name: 'Off-road, two wheels in front',
-    about: 'Also called a tadpole. The single back wheel drives it.',
+    about: 'Also called a tadpole. The back wheel drives it.',
+    good: 'Tight turns, grips well on climbs',
+    mind: 'Sits high, so it can tip',
     pros: [
       'Turns tightly',
       'The back wheel drives it, for better grip going uphill',
@@ -85,7 +93,9 @@ export const STYLES = [
   {
     id: 'prone',
     name: 'Prone',
-    about: 'You kneel, facing forward and down. The most capable on steep descents and rocks.',
+    about: 'You kneel, facing forward and down, and hold a handlebar.',
+    good: 'Steep descents and rocks',
+    mind: 'Harder to get into, to crank and to steer',
     pros: [
       'Good for going downhill, with a handlebar like a regular bike',
       'You can balance off rocks with your arms',
@@ -97,7 +107,9 @@ export const STYLES = [
   {
     id: 'attachable',
     name: 'Attachable',
-    about: 'A third wheel with a hand crank that clamps onto your own wheelchair.',
+    about: 'A third wheel with a hand crank that clamps onto your wheelchair.',
+    good: 'No transfer, and your wheelchair comes along',
+    mind: 'Poor grip uphill, tips more easily',
     pros: ['No transfer', 'Easier to store', 'Your wheelchair comes with you'],
     cons: ['Usually poor grip going uphill', 'Your wheelchair tips more easily'],
     picture: attachable,
@@ -106,7 +118,9 @@ export const STYLES = [
   {
     id: 'a-atv',
     name: 'Adaptive ATV',
-    about: 'No crank, but it goes off-road, often where most handcycles cannot.',
+    about: 'Four wheels and no crank, for trails that most handcycles cannot ride.',
+    good: 'Reaches places you thought were out of reach',
+    mind: 'Less of a workout',
     pros: ['Gets you to places you never thought you could go'],
     cons: ['Less of a workout', 'Less of a challenge'],
     picture: atv,
@@ -116,6 +130,8 @@ export const STYLES = [
     id: 'recumbent-trike',
     name: 'Recumbent trike',
     about: 'Pedaled with your feet, sitting back between three wheels.',
+    good: 'Easier to balance than a bike',
+    mind: 'You need strength in your legs',
     pros: ['Three wheels, so it is easier to balance'],
     cons: ['Heavier than a two-wheel bike', 'You need strength in your legs'],
     picture: trike,
@@ -125,6 +141,9 @@ export const STYLES = [
   id: string;
   name: string;
   about: string;
+  /** The pros and the cons, in a few words. */
+  good: string;
+  mind: string;
   pros: readonly string[];
   cons: readonly string[];
   picture: string;

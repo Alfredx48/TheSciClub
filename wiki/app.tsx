@@ -16,12 +16,11 @@ import { FunderPage } from './funder-page';
 import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
 import { handcycleOf, isStyle, styleOf } from './handcycles';
-import { HandcyclesPage } from './handcycles-page';
 import { LandingPage } from './landing-page';
 import { MakersPage } from './makers-page';
 import { makerOf, organizationOf } from './organizations';
 import { startRemembering } from './remembered';
-import { type Open, OpenContext, Shell, WIDTH } from './shell';
+import { type Open, OpenContext, Shell, suggestFor, suggestForHandcycle, WIDTH } from './shell';
 import { SportPage } from './sport-page';
 import { isSport, sportName } from './sports';
 
@@ -56,13 +55,16 @@ interface Shown {
 }
 
 /** What a page's address asks for, and what it is called. */
-function pageFor(page: Page, day: string) {
+function pageFor(
+  page: Page,
+  day: string,
+): { title: string | null; body: ReactNode; suggest?: string } {
   const [kind, value = ''] = page.split('=');
   if (kind === 'sport' && isSport(value))
     return { title: sportName(value), body: <SportPage key={value} sport={value} day={day} /> };
   if (kind === 'map' && (isSport(value) || value === 'makers'))
     return {
-      title: `${value === 'makers' ? 'Equipment makers' : sportName(value)} on the map`,
+      title: `${value === 'makers' ? 'Handcycle makers' : sportName(value)} on the map`,
       body: <LandingPage key={value} day={day} kind={value} />,
     };
   if (kind === 'grants') {
@@ -84,10 +86,10 @@ function pageFor(page: Page, day: string) {
       return {
         title: organization.name,
         body: later(<OrganizationPage key={value} organization={organization} day={day} />),
+        suggest: suggestFor(organization),
       };
   }
-  if (kind === 'handcycles') {
-    if (!isStyle(value)) return { title: 'Handcycle guide', body: <HandcyclesPage /> };
+  if (kind === 'handcycles' && isStyle(value)) {
     const style = styleOf(value);
     return {
       title: `${style.name} handcycles`,
@@ -100,9 +102,10 @@ function pageFor(page: Page, day: string) {
       return {
         title: handcycle.name,
         body: later(<HandcyclePage key={value} handcycle={handcycle} />),
+        suggest: suggestForHandcycle(value),
       };
   }
-  if (kind === 'makers') return { title: 'Equipment makers', body: <MakersPage /> };
+  if (kind === 'makers') return { title: 'Handcycle makers', body: <MakersPage /> };
   if (kind === 'maker') {
     const maker = makerOf(value);
     if (maker) return { title: maker.name, body: later(<MakerPage key={value} maker={maker} />) };
@@ -118,7 +121,7 @@ function pageFor(page: Page, day: string) {
 
 export const titleOf = (page: Page, day: string): string => {
   const { title } = pageFor(page, day);
-  return title ? `${title}: Able Bodied Wiki` : 'Able Bodied Wiki: find adaptive sports near you';
+  return title ? `${title}: Able Bodied Wiki` : 'Able Bodied Wiki: find handcycling near you';
 };
 
 interface AppProps {
@@ -135,7 +138,7 @@ export function App({ page, part = '', written }: AppProps) {
     setDay(today());
     startRemembering();
   }, []);
-  const { body } = pageFor(shown.page, day);
+  const { body, suggest } = pageFor(shown.page, day);
   const title = titleOf(shown.page, day);
 
   const open = useCallback<Open>((page, part) => {
@@ -163,7 +166,7 @@ export function App({ page, part = '', written }: AppProps) {
 
   return (
     <OpenContext value={open}>
-      <Shell>{body}</Shell>
+      <Shell suggest={suggest}>{body}</Shell>
     </OpenContext>
   );
 }

@@ -1,12 +1,14 @@
 import type { Camera } from './map';
 import type { Kind } from './organizations';
 
+/** The part of the world the map shows, where nothing is searched for. */
+export type Region = 'near' | 'usa' | 'world';
+
 /** What the map was showing, so that the browser's Back returns to it from an organization's page. */
 export interface Remembered {
   kind: Kind;
   words: string;
-  /** The whole world rather than the part around the visitor. */
-  wide: boolean;
+  region: Region;
   /** The organization shown alone. */
   only: string | null;
   shown: number;

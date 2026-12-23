@@ -105,6 +105,13 @@ export const SPORTS = [
 
 export type SportId = (typeof SPORTS)[number]['id'];
 
+/**
+ * The sports the wiki shows: the others wait for a guide of their own, like the handcycle guide.
+ * Add one here, and what makers make for it to MADE_FOR (organizations.ts), to show it.
+ */
+const OPEN: readonly SportId[] = ['cycling'];
+export const isOpen = (sport: SportId): boolean => OPEN.includes(sport);
+
 export const sportName = (id: SportId): string =>
   SPORTS.find((sport) => sport.id === id)?.name ?? '';
 

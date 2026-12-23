@@ -1,6 +1,7 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   type ExpressionSpecification,
+  type FilterSpecification,
   type GeoJSONSource,
   LngLatBounds,
   Map as MapLibreMap,
@@ -9,18 +10,21 @@ import {
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef } from 'react';
+import { MAP_STYLE } from './map-style';
 
 setWorkerUrl(workerUrl);
 
-const STYLE = 'https://tiles.openfreemap.org/styles/positron';
 const SOURCE = 'places';
 const CIRCLES = 'circles';
 const PINS = 'pins';
 const NAMES = 'names';
 const NAVY = '#102a4c';
 const GOLD = '#d4a83a';
-/** Clear of the map's credits, along its foot. */
-const PADDING = { top: 76, right: 48, bottom: 72, left: 48 };
+/** Clear of the map's credits and buttons, and less at the sides of a phone's narrow map. */
+const paddingIn = (box: HTMLElement | null) => {
+  const side = (box?.clientWidth ?? 0) < 500 ? 24 : 48;
+  return { top: 60, right: side, bottom: 72, left: side };
+};
 const ALL_MAKERS: ExpressionSpecification = ['==', ['get', 'makers'], ['get', 'point_count']];
 /** Half a 44px target around a tap. */
 const REACH = 22;
@@ -107,7 +111,8 @@ function addLayers(map: MapLibreMap): void {
     type: 'geojson',
     data: { type: 'FeatureCollection', features: [] },
     cluster: true,
-    clusterRadius: 58,
+    // On a phone's narrow map, smaller circles that tell more apart.
+    clusterRadius: map.getContainer().clientWidth < 500 ? 40 : 58,
     clusterMaxZoom: 17,
     clusterProperties: { makers: ['+', ['case', ['==', ['get', 'pin'], 'maker'], 1, 0]] },
   });
@@ -130,13 +135,62 @@ function addLayers(map: MapLibreMap): void {
     source: SOURCE,
     filter: ['has', 'point_count'],
     layout: {
-      'text-field': ['get', 'point_count_abbreviated'],
+      // The makers in it are counted on their own, in gold (below).
+      'text-field': [
+        'to-string',
+        ['case', ALL_MAKERS, ['get', 'makers'], ['-', ['get', 'point_count'], ['get', 'makers']]],
+      ],
       'text-font': ['Noto Sans Bold'],
       'text-size': 14,
       'text-allow-overlap': true,
     },
     paint: { 'text-color': ['case', ALL_MAKERS, NAVY, '#fff'] },
   });
+  const some: FilterSpecification = [
+    'all',
+    ['has', 'point_count'],
+    ['>', ['get', 'makers'], 0],
+    ['<', ['get', 'makers'], ['get', 'point_count']],
+  ];
+  // On the circle's upper right edge: farther out on a larger circle.
+  for (const [size, least, most, away] of [
+    ['small', 0, 10, 14],
+    ['medium', 10, 50, 17],
+    ['large', 50, Number.MAX_SAFE_INTEGER, 21],
+  ] as const) {
+    const filter: FilterSpecification = [
+      'all',
+      some,
+      ['>=', ['get', 'point_count'], least],
+      ['<', ['get', 'point_count'], most],
+    ];
+    map.addLayer({
+      id: `makers-${size}`,
+      type: 'circle',
+      source: SOURCE,
+      filter,
+      paint: {
+        'circle-color': GOLD,
+        'circle-radius': 11,
+        'circle-translate': [away, -away],
+        'circle-stroke-color': '#fff',
+        'circle-stroke-width': 1.5,
+      },
+    });
+    map.addLayer({
+      id: `makers-${size}-count`,
+      type: 'symbol',
+      source: SOURCE,
+      filter,
+      layout: {
+        'text-field': ['to-string', ['get', 'makers']],
+        'text-font': ['Noto Sans Bold'],
+        'text-size': 12,
+        'text-allow-overlap': true,
+      },
+      paint: { 'text-color': NAVY, 'text-translate': [away, -away] },
+    });
+  }
   // A pin's name, as on the club's map, where there is room for it. Under the
   // pins, which take their room first, so that no name covers one.
   map.addLayer({
@@ -206,13 +260,13 @@ export function WikiMap<T extends Point>({
     try {
       made = new MapLibreMap({
         container: box.current,
-        style: STYLE,
+        style: MAP_STYLE,
         // One place is shown with its town around it; the world, when a search found none.
         ...(latest.current.camera ??
           (latest.current.focus.length > 0
             ? {
                 bounds: around(latest.current.focus),
-                fitBoundsOptions: { padding: PADDING, maxZoom: 9 },
+                fitBoundsOptions: { padding: paddingIn(box.current), maxZoom: 9 },
               }
             : { center: [0, 30], zoom: 0 })),
         // Under 0, so that the whole world fits on a phone.
@@ -316,7 +370,7 @@ export function WikiMap<T extends Point>({
       ?.setData(featuresOf({ places, labelOf: latest.current.labelOf }));
     // Another sport: show everywhere it is offered.
     if (focus.length > 0) {
-      made.fitBounds(around(focus), { padding: PADDING, maxZoom: 9 });
+      made.fitBounds(around(focus), { padding: paddingIn(box.current), maxZoom: 9 });
     }
   }, [places, focus]);
 

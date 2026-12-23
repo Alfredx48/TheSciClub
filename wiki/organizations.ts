@@ -1,7 +1,8 @@
 import { US_STATES } from '@/types/domain';
 import makerData from './data/makers.json';
 import data from './data/organizations.json';
-import { SPORTS, type SportId } from './sports';
+import { HANDCYCLES } from './handcycles';
+import { isOpen, SPORTS, type SportId } from './sports';
 
 /** Somewhere an organization can be found, as the public sees it: public facts only (README.md). */
 export interface Place {
@@ -36,6 +37,8 @@ export interface Organization {
   website?: string;
   /** What a maker of equipment makes. Only a maker has it, empty where it is not known. */
   makes?: readonly string[];
+  /** Sports its own website does not bear out: not listed for them until somebody knows. */
+  unsure?: readonly SportId[];
   places: Place[];
 }
 
@@ -46,7 +49,8 @@ export const isPlaced = (place: Place): place is Placed =>
 
 type Row = Omit<Organization, 'places'> & { places: Omit<Place, 'organization'>[] };
 
-export const ORGANIZATIONS: readonly Organization[] = (data as Row[])
+/** All we know of, also those with only sports that are not shown yet: they have a page, and are not listed. */
+export const EVERY_ORGANIZATION: readonly Organization[] = (data as Row[])
   .map((row) => {
     const organization: Organization = { ...row, places: [] };
     organization.places = row.places.map((place) => ({ ...place, organization }));
@@ -62,7 +66,7 @@ interface MakerRow extends Omit<Place, 'organization' | 'sports'> {
 }
 
 /** The companies that make equipment, each at one place: not somewhere to ride or ski. */
-export const MAKERS: readonly Organization[] = (makerData as MakerRow[])
+export const EVERY_MAKER: readonly Organization[] = (makerData as MakerRow[])
   .map(({ slug, name, website, makes = [], ...at }) => {
     const maker: Organization = { id: at.id, slug, name, makes, places: [] };
     if (website) maker.website = website;
@@ -72,16 +76,33 @@ export const MAKERS: readonly Organization[] = (makerData as MakerRow[])
   .toSorted((a, b) => a.name.localeCompare(b.name, 'en', { ignorePunctuation: true }));
 
 export const makerOf = (slug: string): Organization | undefined =>
-  MAKERS.find((maker) => maker.slug === slug);
+  EVERY_MAKER.find((maker) => maker.slug === slug);
 
 /** Its page here. */
 export const pageOf = ({ slug, makes }: Organization): `maker=${string}` | `org=${string}` =>
   makes ? `maker=${slug}` : `org=${slug}`;
 
 export const organizationOf = (slug: string): Organization | undefined =>
-  ORGANIZATIONS.find((organization) => organization.slug === slug);
+  EVERY_ORGANIZATION.find((organization) => organization.slug === slug);
 
-const PLACES: readonly Place[] = ORGANIZATIONS.flatMap(({ places }) => places);
+/** What a maker makes, by the sport it is for. Trikes and tandems wait: the guide is about handcycles. */
+const MADE_FOR: Readonly<Record<string, SportId>> = { Handcycles: 'cycling' };
+const madeFor = ({ makes = [] }: Organization): SportId[] =>
+  makes.flatMap((what) => MADE_FOR[what] ?? []);
+
+const isShown = ({ maker, sports, organization }: Place) =>
+  (maker ? madeFor(organization) : sports).some(
+    (sport) => isOpen(sport) && !organization.unsure?.includes(sport),
+  );
+/** Its places on the map: those with a sport that is shown. */
+export const shownPlaces = ({ places }: Organization): Place[] => places.filter(isShown);
+const listed = (one: Organization) => shownPlaces(one).length > 0;
+
+/** Those the wiki lists. */
+export const ORGANIZATIONS = EVERY_ORGANIZATION.filter(listed);
+export const MAKERS = EVERY_MAKER.filter(listed);
+
+const PLACES: readonly Place[] = ORGANIZATIONS.flatMap(shownPlaces);
 
 /** Those with an address: an organization without one is listed, and is not counted as a place. */
 export const PLACE_COUNT = PLACES.filter(isPlaced).length;
@@ -95,14 +116,20 @@ export type Kind = SportId | 'makers' | null;
 
 const offering = (kind: Kind): readonly Place[] => {
   if (kind === null) return EVERYWHERE;
-  return kind === 'makers' ? MAKER_PLACES : PLACES.filter(({ sports }) => sports.includes(kind));
+  if (kind === 'makers') return MAKER_PLACES;
+  // With those who make what the sport needs: a maker of handcycles belongs to cycling.
+  return [
+    ...PLACES.filter(({ sports }) => sports.includes(kind)),
+    ...MAKER_PLACES.filter(({ organization }) => madeFor(organization).includes(kind)),
+  ];
 };
 
-/** The sports with at least one place, most places first: one with none is not offered. */
-export const COUNTED_SPORTS = SPORTS.map((sport) => ({
-  ...sport,
-  count: offering(sport.id).filter(isPlaced).length,
-}))
+/** The sports with at least one place to go, most places first: one with none is not offered. */
+export const COUNTED_SPORTS = SPORTS.filter(({ id }) => isOpen(id))
+  .map((sport) => ({
+    ...sport,
+    count: PLACES.filter((place) => isPlaced(place) && place.sports.includes(sport.id)).length,
+  }))
   .filter(({ count }) => count > 0)
   .toSorted((a, b) => b.count - a.count);
 
@@ -154,6 +181,7 @@ const searched = new Map(
       [
         o.organization.name,
         ...(o.organization.makes ?? []),
+        ...HANDCYCLES.filter(({ maker }) => maker === o.organization.slug).map(({ name }) => name),
         o.name,
         ...(o.programs ?? []).map(({ name }) => name),
         o.city,

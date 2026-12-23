@@ -7,6 +7,7 @@ import {
   STYLES,
   type Style,
   type StyleId,
+  styleOf,
 } from './handcycles';
 import { Handcycle as HandcycleIcon, QuadFriendly } from './icons';
 import { onOldWiki } from './old-wiki';
@@ -39,6 +40,64 @@ export function StyleCards({ except }: { except?: StyleId }) {
                 <span className="font-bold leading-snug sm:text-[1.125rem]">{name}</span>
                 <span className="mt-auto pt-1.5">{range}</span>
                 <span className="text-ink2">{models(cycles.length)}</span>
+              </span>
+            </PageLink>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+const assisted = ({ eAssist }: Handcycle) => eAssist === 'yes' || eAssist === 'option';
+
+/** The types side by side: what each is good for, what to keep in mind, and what it costs. */
+export function StyleGuide() {
+  return (
+    <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {STYLES.map(({ id, name, about, good, mind, picture, shows }) => {
+        const cycles = ofStyle(id);
+        const withAssist = cycles.filter(assisted).length;
+        const quad = cycles.filter((one) => one.quad).length;
+        return (
+          <li key={id}>
+            <PageLink
+              page={`handcycles=${id}`}
+              className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis"
+            >
+              <img
+                src={picture}
+                alt={shows}
+                width={320}
+                height={240}
+                loading="lazy"
+                className="h-44 w-full bg-white object-contain p-2"
+              />
+              <span className="flex grow flex-col border-line border-t p-4 sm:p-5">
+                <span className="font-bold text-[1.1875rem] text-emphasis leading-snug underline underline-offset-4">
+                  {name}
+                </span>
+                <span className="mt-1 font-bold text-[1.125rem]">{priceRange(cycles)}</span>
+                <span className="mt-1.5">{about}</span>
+                <span className="mt-3 font-bold">Good for</span>
+                <span className="text-ink2">{good}</span>
+                <span className="mt-1.5 font-bold">Keep in mind</span>
+                <span className="text-ink2">{mind}</span>
+                <span className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-4">
+                  <span>{models(cycles.length)}</span>
+                  {withAssist > 0 && (
+                    <span className="flex items-center gap-1.5">
+                      <Zap aria-hidden="true" className="h-4.5 w-4.5" />
+                      {withAssist} with e-assist
+                    </span>
+                  )}
+                  {quad > 0 && (
+                    <span className="flex items-center gap-1.5">
+                      <QuadFriendly className="h-4.5 w-4.5" />
+                      {quad} quad friendly
+                    </span>
+                  )}
+                </span>
               </span>
             </PageLink>
           </li>
@@ -82,7 +141,7 @@ export function ProsAndCons({ style: { pros, cons } }: { style: Style }) {
         sign={<Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emphasis" />}
       />
       <Points
-        title="Cons"
+        title="Keep in mind"
         points={cons}
         sign={<Minus aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-ink2" />}
       />
@@ -130,14 +189,65 @@ export function Picture({ handcycle, className }: { handcycle: Handcycle; classN
   );
 }
 
-/** Models, the cheapest first and those without a price in dollars last. */
-export function HandcycleCards({ handcycles }: { handcycles: readonly Handcycle[] }) {
-  const sorted = handcycles.toSorted(
+/** The cheapest first and those without a price in dollars last. */
+const byPrice = (handcycles: readonly Handcycle[]) =>
+  handcycles.toSorted(
     (a, b) => (a.usd ?? Number.POSITIVE_INFINITY) - (b.usd ?? Number.POSITIVE_INFINITY) || 0,
   );
+
+/** Named for each model on its maker's page, where they are known. */
+const FACTS = ['Weight', 'Range', 'Top speed'];
+
+/** A maker's own models, larger: what each costs, what it is for and how far it goes. */
+export function Lineup({ handcycles }: { handcycles: readonly Handcycle[] }) {
+  return (
+    <ul className="mt-5 grid gap-4 lg:grid-cols-2">
+      {byPrice(handcycles).map((handcycle) => {
+        const { slug, name, price, style, specs = {} } = handcycle;
+        const facts = FACTS.filter((fact) => specs[fact]);
+        return (
+          <li
+            key={slug}
+            className="relative flex flex-col overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis"
+          >
+            <Picture handcycle={handcycle} className="h-44 w-full sm:h-64" />
+            <div className="grid grow content-start gap-2.5 border-line border-t p-4 sm:p-5">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+                <h3 className="font-bold font-display text-[1.375rem] leading-tight">
+                  <PageLink
+                    page={`handcycle=${slug}`}
+                    className="text-emphasis underline underline-offset-4 after:absolute after:inset-0 hover:decoration-2"
+                  >
+                    {name}
+                  </PageLink>
+                </h3>
+                <p className="font-bold text-[1.25rem]">{price ?? 'Ask for a quote'}</p>
+              </div>
+              <p className="text-ink2">{styleOf(style).name}</p>
+              <Tags handcycle={handcycle} />
+              {facts.length > 0 && (
+                <dl className="grid gap-1 border-line border-t pt-2.5">
+                  {facts.map((fact) => (
+                    <div key={fact} className="grid grid-cols-[6rem_1fr] gap-3">
+                      <dt className="text-ink2">{fact}</dt>
+                      <dd>{specs[fact]}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Models, small. */
+export function HandcycleCards({ handcycles }: { handcycles: readonly Handcycle[] }) {
   return (
     <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {sorted.map((handcycle) => (
+      {byPrice(handcycles).map((handcycle) => (
         <li
           key={handcycle.slug}
           className="relative flex overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis sm:flex-col"

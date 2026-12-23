@@ -28,10 +28,11 @@ const { fileOf, PAGES, ROBOTS_TXT, sitemap, write } = await import(
 const shell = await readFile(path.join(OUT, 'index.html'), 'utf8');
 // An address that names no page: the front page, for the browser to fill in.
 await writeFile(path.join(OUT, '404.html'), shell);
-for (const { page, about } of PAGES) {
+for (const written of PAGES) {
+  const { page } = written;
   const file = path.join(OUT, fileOf(page));
   await mkdir(path.dirname(file), { recursive: true });
-  await writeFile(file, await write(shell, page, about, live));
+  await writeFile(file, await write(shell, written, live));
 }
 if (!live) {
   // Until the old wiki has moved, what is still on it is at its address of today.

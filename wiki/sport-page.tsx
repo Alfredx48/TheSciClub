@@ -1,7 +1,7 @@
 import { Find } from './find';
-import { StyleCards } from './handcycle-cards';
-import { byOrganization, COUNTED_SPORTS, isPlaced, matching } from './organizations';
-import { Camps, Join, Lessons, Paying } from './sections';
+import { StyleGuide } from './handcycle-cards';
+import { byOrganization, COUNTED_SPORTS, isPlaced, MAKER_COUNT, matching } from './organizations';
+import { Camps, Join, Paying } from './sections';
 import { HEADING, LINK, PageLink, WIDTH } from './shell';
 import { SPORTS, type SportId } from './sports';
 
@@ -26,13 +26,33 @@ function OtherSports({ sport }: { sport: SportId }) {
   );
 }
 
-/** One sport: where to do it, and for cycling the kinds of cycles, then its camps. */
+/** The handcycle guide: every type side by side, with the way to its models. */
+function Handcycles() {
+  return (
+    <section id="types" className="mt-9 sm:mt-10">
+      <h2 className={HEADING}>Different types of handcycles</h2>
+      <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
+        You pedal a handcycle with your arms. The last two run on a motor or your legs instead.
+      </p>
+      <StyleGuide />
+      <p className="mt-4 max-w-[46rem] text-ink2">
+        Prices are for new ones in US dollars, before options. E-assist is a motor that helps while
+        you pedal. Quad friendly means it can be ordered with controls or grips for quadriplegics.
+      </p>
+      <PageLink page="makers=" className={`${LINK} mt-2 inline-flex min-h-11 items-center`}>
+        See all {MAKER_COUNT} handcycle makers
+      </PageLink>
+    </section>
+  );
+}
+
+/** One sport: for cycling the types of handcycles, then its camps, and where to do it. */
 export function SportPage({ sport, day }: { sport: SportId; day: string }) {
   const { name, about, icon: Icon } = SPORTS.find(({ id }) => id === sport) ?? SPORTS[0];
-  const all = matching(sport, '');
+  const all = matching(sport, '').filter(({ maker }) => !maker);
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
-      <PageLink page="" part="#map" className={`${LINK} inline-flex min-h-11 items-center`}>
+      <PageLink page="" part="#sports" className={`${LINK} inline-flex min-h-11 items-center`}>
         All sports
       </PageLink>
       <div className="mt-2 flex items-center gap-4">
@@ -43,29 +63,18 @@ export function SportPage({ sport, day }: { sport: SportId; day: string }) {
           {name}
         </h1>
       </div>
-      <p className="mt-3 mb-6 max-w-[42rem] text-[1.125rem]">
+      <p className="mt-3 max-w-[42rem] text-[1.125rem]">
         {about}. {all.filter(isPlaced).length} places, from {byOrganization(all).length}{' '}
         organizations.
       </p>
-      <Find kind={sport} />
-      {sport === 'cycling' && (
-        <>
-          <section id="styles" className="mt-14 sm:mt-16">
-            <h2 className={HEADING}>Which handcycle fits you?</h2>
-            <StyleCards />
-            <PageLink
-              page="handcycles="
-              className={`${LINK} mt-4 inline-flex min-h-11 items-center`}
-            >
-              Compare them in the handcycle guide
-            </PageLink>
-          </section>
-          <Lessons />
-        </>
-      )}
+      {sport === 'cycling' && <Handcycles />}
       <Camps day={day} sport={sport} />
+      <section id="map" className="mt-14 sm:mt-16">
+        <h2 className={`${HEADING} mb-4`}>Where to go</h2>
+        <Find kind={sport} />
+      </section>
       <Paying />
-      <OtherSports sport={sport} />
+      {COUNTED_SPORTS.length > 1 && <OtherSports sport={sport} />}
       <Join />
     </main>
   );

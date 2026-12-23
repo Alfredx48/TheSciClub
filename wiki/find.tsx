@@ -1,4 +1,4 @@
-import { ChevronDown, Globe, LocateFixed, Search } from 'lucide-react';
+import { ChevronDown, Search } from 'lucide-react';
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { WikiMap } from './lazy-map';
 import type { Camera } from './map';
@@ -16,9 +16,10 @@ import {
   type Place,
   type Placed,
   pageOf,
+  shownPlaces,
   townOf,
 } from './organizations';
-import { remember, remembered } from './remembered';
+import { type Region, remember, remembered } from './remembered';
 import { PageLink } from './shell';
 import { isSport, type SportId, sportName } from './sports';
 import { useVisit } from './visit';
@@ -111,11 +112,12 @@ interface RowProps {
 }
 
 function Row({ organization, here, kind, onSport, onAll }: RowProps) {
-  const { name, makes = [], places: all } = organization;
+  const { name, makes = [] } = organization;
+  const all = shownPlaces(organization);
   const page = pageOf(organization);
   const sports = [...new Set(here.flatMap((place) => place.sports))];
   const line =
-    sports.length > 0 ? (
+    sports.length > 0 && !ONE_SPORT ? (
       <Sports sports={sports} kind={kind} onSport={onSport} />
     ) : (
       makes.length > 0 && <p className="text-[0.9375rem] text-ink2">{makes.join(', ')}</p>
@@ -164,8 +166,20 @@ function Row({ organization, here, kind, onSport, onAll }: RowProps) {
   );
 }
 
+/** While there is a guide for one sport only, there is no sport to choose. */
+const ONE_SPORT = COUNTED_SPORTS.length === 1;
 const EVERY = [...ORGANIZATIONS, ...MAKERS];
 const LOADING = <p className="p-4 text-ink2">Loading the map…</p>;
+/** The corners of the United States without Alaska and Hawaii, and up to Calgary: where the map opens. */
+const LOWER_48 = [
+  { latitude: 24.5, longitude: -125 },
+  { latitude: 51.5, longitude: -66.9 },
+];
+const REGIONS: readonly { is: Region; name: string }[] = [
+  { is: 'near', name: 'Near me' },
+  { is: 'usa', name: 'US' },
+  { is: 'world', name: 'World' },
+];
 const nameOf = (place: Place) => place.organization.name;
 
 interface View {
@@ -184,11 +198,16 @@ interface FindProps {
 /** The map of every place, what narrows it, and the same places as a list. */
 export function Find({ kind: always, first = always }: FindProps) {
   const [before] = useState(remembered);
-  const [kind, setKind] = useState(before ? before.kind : first);
+  // With one sport shown, that sport is everything there is.
+  const [kind, setKind] = useState(
+    before ? before.kind : !always && ONE_SPORT && isSport(first) ? null : first,
+  );
   const [words, setWords] = useState(before?.words ?? '');
   const near = useNear();
-  /** The whole world, not the part around the visitor. The makers are few and far apart. */
-  const [wide, setWide] = useState(before?.wide ?? always === 'makers');
+  /** The makers are few and far apart. A new object each time, to go back to where the map was moved from. */
+  const [region, setRegion] = useState<{ is: Region }>({
+    is: before?.region ?? (always === 'makers' ? 'world' : 'usa'),
+  });
   const [inView, setInView] = useState<View | null>(null);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(before?.shown ?? FEW);
@@ -203,15 +222,19 @@ export function Find({ kind: always, first = always }: FindProps) {
     const matches = matching(kind, words);
     // One organization's places, those that were searched for before the others.
     return only
-      ? [...new Set([...matches, ...only.places])].filter((o) => o.organization === only)
+      ? [...new Set([...matches, ...shownPlaces(only)])].filter((o) => o.organization === only)
       : matches;
   }, [only, kind, words]);
   const onMap = useMemo(() => found.filter(isPlaced), [found]);
   // What was searched for is shown wherever it is.
-  const from = wide || only || words.trim() ? null : near;
-  const focus = useMemo(() => (from ? aroundSpot(from, onMap) : onMap), [from, onMap]);
+  const searched = only !== null || words.trim() !== '';
+  const focus = useMemo(() => {
+    if (searched || region.is === 'world') return [...onMap];
+    return region.is === 'near' && near ? aroundSpot(near, onMap) : LOWER_48;
+  }, [searched, region, near, onMap]);
   const [visit, choices] = useVisit(onMap);
   const elsewhere = found.length - onMap.length;
+  const makersToo = kind !== 'makers' && found.some(({ maker }) => maker);
 
   // Come back to, the list is as long as it was.
   const returning = useRef(before !== null);
@@ -222,8 +245,8 @@ export function Find({ kind: always, first = always }: FindProps) {
   }, []);
   const camera = inView?.camera ?? before?.camera ?? null;
   useEffect(() => {
-    remember({ kind, words, wide, only: only?.id ?? null, shown, camera });
-  }, [kind, words, wide, only, shown, camera]);
+    remember({ kind, words, region: region.is, only: only?.id ?? null, shown, camera });
+  }, [kind, words, region, only, shown, camera]);
   const onFail = useCallback(() => {
     setFailed(true);
   }, []);
@@ -233,15 +256,17 @@ export function Find({ kind: always, first = always }: FindProps) {
   // All of the matches are on screen: those with no address belong in the list too.
   const everything = !wanted || onMap.every(({ id }) => wanted.has(id));
   const listed = everything ? found : onMap.filter(({ id }) => wanted.has(id));
-  // Around the visitor, the nearest come first.
+  // Those nearest to the visitor come first.
   const inOrder =
-    from && !everything
-      ? onMap.filter(({ id }) => wanted.has(id)).toSorted((a, b) => apart(from, a) - apart(from, b))
+    near && !searched && !everything
+      ? onMap.filter(({ id }) => wanted.has(id)).toSorted((a, b) => apart(near, a) - apart(near, b))
       : listed;
 
   const grouped = byOrganization(inOrder);
-  const makers = grouped.filter(([{ makes }]) => makes).length;
-  const count = listed.filter((place) => isPlaced(place) && !place.organization.makes).length;
+  const onIt = listed.filter(isPlaced);
+  const makers = onIt.filter(({ maker }) => maker).length;
+  const count = onIt.length - makers;
+  const others = grouped.filter(([{ makes }]) => !makes).length;
   const counts = [
     (count > 0 || makers === 0) && places(count),
     makers > 0 && (makers === 1 ? '1 maker' : `${makers} makers`),
@@ -259,9 +284,7 @@ export function Find({ kind: always, first = always }: FindProps) {
       <div className={`grid gap-3 ${always ? '' : 'sm:grid-cols-[1fr_20rem]'}`}>
         <label className="block">
           <span className="mb-1 block font-bold">
-            {always === 'makers'
-              ? 'Country, name or what they make'
-              : 'Town, state, country or name'}
+            {always === 'makers' ? 'Town, country, name or model' : 'Town, state, country or name'}
           </span>
           <span className="relative block">
             <Search
@@ -275,7 +298,7 @@ export function Find({ kind: always, first = always }: FindProps) {
                 setWords(event.target.value);
                 setOnly(null);
               }}
-              placeholder={`For example, ${always === 'makers' ? 'sit-skis' : 'Colorado'}`}
+              placeholder={`For example, ${always === 'makers' ? 'Bowhead' : 'Colorado'}`}
               className="h-12 w-full rounded-xl border border-grey bg-paper pr-3 pl-11 text-[1.0625rem] placeholder:text-ink2"
             />
           </span>
@@ -294,8 +317,8 @@ export function Find({ kind: always, first = always }: FindProps) {
                 className="h-12 w-full appearance-none rounded-xl border border-grey bg-paper pr-10 pl-3.5 text-[1.0625rem]"
               >
                 <option value="">Everything</option>
-                <option value="makers">Equipment makers ({MAKER_COUNT})</option>
-                {COUNTED_SPORTS.map(({ id, name, count }) => (
+                <option value="makers">Handcycle makers ({MAKER_COUNT})</option>
+                {(ONE_SPORT ? [] : COUNTED_SPORTS).map(({ id, name, count }) => (
                   <option key={id} value={id}>
                     {name} ({count})
                   </option>
@@ -313,37 +336,34 @@ export function Find({ kind: always, first = always }: FindProps) {
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-paper lg:grid lg:h-[35rem] lg:grid-cols-[1fr_23rem]">
         {!failed && (
           <div className="relative h-[21rem] bg-tint sm:h-[26rem] lg:h-full">
-            {near === undefined && !before ? (
-              LOADING
-            ) : (
-              <Suspense fallback={LOADING}>
-                <WikiMap
-                  places={onMap}
-                  focus={focus}
-                  camera={before?.camera ?? null}
-                  onView={onView}
-                  onPick={visit}
-                  labelOf={nameOf}
-                  onFail={onFail}
-                />
-                {near && !only && !words.trim() && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setWide(!wide);
-                    }}
-                    className="absolute top-3 left-3 flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 font-bold text-emphasis shadow hover:bg-tint"
-                  >
-                    {wide ? (
-                      <LocateFixed aria-hidden="true" className="h-4.5 w-4.5" />
-                    ) : (
-                      <Globe aria-hidden="true" className="h-4.5 w-4.5" />
-                    )}
-                    {wide ? 'Near me' : 'Whole world'}
-                  </button>
-                )}
-              </Suspense>
-            )}
+            <Suspense fallback={LOADING}>
+              <WikiMap
+                places={onMap}
+                focus={focus}
+                camera={before?.camera ?? null}
+                onView={onView}
+                onPick={visit}
+                labelOf={nameOf}
+                onFail={onFail}
+              />
+              {!searched && (
+                <div className="absolute bottom-3 left-3 flex rounded-full border border-line bg-paper p-0.5 shadow">
+                  {REGIONS.filter((one) => one.is !== 'near' || near).map((one) => (
+                    <button
+                      key={one.is}
+                      type="button"
+                      aria-pressed={one.is === region.is}
+                      onClick={() => {
+                        setRegion({ is: one.is });
+                      }}
+                      className={`min-h-11 min-w-11 rounded-full px-3.5 font-bold ${one.is === region.is ? 'bg-navy text-white' : 'text-emphasis hover:bg-tint'}`}
+                    >
+                      {one.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </Suspense>
           </div>
         )}
         <div
@@ -352,9 +372,9 @@ export function Find({ kind: always, first = always }: FindProps) {
           <div className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-x-3 border-line border-b px-4 py-2">
             <h2 aria-live="polite" className="font-bold text-[1.125rem]">
               {heading}
-              {grouped.length > makers && !only && (
+              {others > 0 && !only && (
                 <span className="block font-normal text-[0.9375rem] text-ink2">
-                  {organizations(grouped.length - makers)}
+                  {organizations(others)}
                 </span>
               )}
             </h2>
@@ -418,9 +438,9 @@ export function Find({ kind: always, first = always }: FindProps) {
         </div>
       </div>
       {choices}
-      {!always && !failed && (
+      {!failed && (
         <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
-          {kind === null && (
+          {makersToo && (
             <>
               <p className="flex items-center gap-2">
                 <span
@@ -434,11 +454,23 @@ export function Find({ kind: always, first = always }: FindProps) {
                   aria-hidden="true"
                   className="h-3.5 w-3.5 rounded-full border-[0.25rem] border-gold bg-navy"
                 />
-                Makes equipment
+                Makes handcycles
               </p>
+              {!always && kind === null && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setKind('makers');
+                    setOnly(null);
+                  }}
+                  className={`${LINK} min-h-11`}
+                >
+                  See only the makers
+                </button>
+              )}
             </>
           )}
-          {isSport(kind) && (
+          {!always && isSport(kind) && (
             <PageLink page={`sport=${kind}`} className={`${LINK} flex min-h-11 items-center`}>
               {sportName(kind)}: camps, grants and more
             </PageLink>

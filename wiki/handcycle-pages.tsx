@@ -1,7 +1,8 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Factory } from 'lucide-react';
 import { Suspense, useMemo, useState } from 'react';
 import makerPhotos from './data/maker-photos.json';
-import { HandcycleCards, Picture, ProsAndCons, StyleCards, Tags } from './handcycle-cards';
+import products from './data/maker-products.json';
+import { HandcycleCards, Lineup, Picture, ProsAndCons, StyleCards, Tags } from './handcycle-cards';
 import {
   HANDCYCLES,
   type Handcycle,
@@ -26,8 +27,8 @@ import {
 } from './organizations';
 import { type Photo, Photos } from './photos';
 import { directions } from './place-facts';
-import { Join, Lessons, Paying } from './sections';
-import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
+import { Join, Paying } from './sections';
+import { HEADING, LINK, PageLink, SUGGEST, suggestForHandcycle, WIDTH } from './shell';
 import { useVisit } from './visit';
 
 const TITLE =
@@ -49,12 +50,14 @@ interface WhereProps {
   /** Who has one to ride. */
   riding: readonly Place[];
   makers: readonly Organization[];
+  /** Not listed on the maker's own page. */
+  own?: boolean;
   /** The form's address, for one model. */
   add?: string;
 }
 
 /** Who has one and who makes it, on a map and listed, with a way to be added. */
-function Where({ title, riding, makers, add = SUGGEST }: WhereProps) {
+function Where({ title, riding, makers, own, add = SUGGEST }: WhereProps) {
   const [failed, setFailed] = useState(false);
   const placed = useMemo(
     () => [...riding, ...makers.flatMap(({ places }) => places)].filter(isPlaced),
@@ -87,7 +90,7 @@ function Where({ title, riding, makers, add = SUGGEST }: WhereProps) {
           ) : (
             <Named groups={byOrganization(riding)} />
           )}
-          {makers.length > 0 && (
+          {makers.length > 0 && !own && (
             <>
               <h3 className="mt-5 font-bold text-[1.125rem]">
                 {makers.length === 1 ? 'Made by' : 'Makers'}
@@ -154,7 +157,11 @@ export function StylePage({ style }: { style: Style }) {
   );
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
-      <PageLink page="handcycles=" className={`${LINK} inline-flex min-h-11 items-center`}>
+      <PageLink
+        page="sport=cycling"
+        part="#types"
+        className={`${LINK} inline-flex min-h-11 items-center`}
+      >
         All types
       </PageLink>
       <div className="mt-1 overflow-hidden rounded-3xl border border-line bg-paper lg:grid lg:grid-cols-[1fr_27rem]">
@@ -177,7 +184,6 @@ export function StylePage({ style }: { style: Style }) {
           className="h-60 w-full border-line border-t bg-white object-contain p-4 lg:h-full lg:border-t-0 lg:border-l"
         />
       </div>
-      <Where title="Where to find one" riding={riding} makers={makers} />
       <section id="models" className="mt-14 sm:mt-16">
         <h2 className={HEADING}>{cycles.length === 1 ? 'The model' : `${cycles.length} models`}</h2>
         <HandcycleCards handcycles={cycles} />
@@ -186,15 +192,12 @@ export function StylePage({ style }: { style: Style }) {
         <h2 className={HEADING}>Other types</h2>
         <StyleCards except={id} />
       </section>
-      <Lessons />
+      <Where title="Where to find one" riding={riding} makers={makers} />
       <Paying />
       <Join />
     </main>
   );
 }
-
-/** The form's own names for these, which differ from the addresses here. */
-const formName = (slug: string) => slug.replace(/^quadrix-/, 'quadrix-quadrix-');
 
 const E_ASSIST = { yes: 'Yes', option: 'Optional', no: 'No', motor: 'Motor only, no crank' };
 
@@ -214,7 +217,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
     ...(suspension ? [['Suspension', 'Yes'] as [string, string]] : []),
     ...Object.entries(specs ?? {}),
   ];
-  const update = `${SUGGEST}?handcycle=${formName(slug)}`;
+  const update = suggestForHandcycle(slug);
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
       <PageLink
@@ -281,7 +284,6 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
           </dl>
         </section>
       )}
-      <Where title="Where to find one" riding={riding} makers={makers} add={update} />
       {others.length > 0 && (
         <section className="mt-14 sm:mt-16">
           <h2 className={HEADING}>Others of this type</h2>
@@ -297,7 +299,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
           )}
         </section>
       )}
-      <Lessons />
+      <Where title="Where to find one" riding={riding} makers={makers} add={update} />
       <Paying />
       <Join />
     </main>
@@ -307,7 +309,53 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
 /** Sold in the United States under its own name, and made by the other. */
 const SELLS: Readonly<Record<string, string>> = { 'carbonbike-usa': 'carbonbike' };
 
-/** Who makes something: where they are, and their handcycles. */
+interface Product {
+  name: string;
+  /** What it is, in a word or two. */
+  kind?: string;
+  about?: string;
+  price?: string;
+  link?: string;
+}
+const PRODUCTS: Readonly<Record<string, readonly Product[]>> = products;
+
+/** A price list. Each name leads to where it is sold. */
+function Products({ title, products }: { title: string; products: readonly Product[] }) {
+  return (
+    <section className="mt-14 sm:mt-16">
+      <h2 className={HEADING}>{title}</h2>
+      <ul className="mt-5 grid rounded-2xl border border-line bg-paper px-4 sm:px-6">
+        {products.map(({ name, kind, about, price, link }) => (
+          <li
+            key={`${name} ${about}`}
+            className="grid grid-cols-[1fr_auto] items-baseline gap-x-5 border-line border-b py-3 last:border-b-0"
+          >
+            <div className="min-w-0 max-w-[44rem]">
+              <h3 className="font-bold text-[1.0625rem] [overflow-wrap:anywhere]">
+                {link ? (
+                  <a href={link} className={`${LINK} inline-block py-1`}>
+                    {name}
+                  </a>
+                ) : (
+                  name
+                )}
+              </h3>
+              <p className="text-ink2">{[kind, about].filter(Boolean).join(': ')}</p>
+            </div>
+            <p
+              className={`max-w-[8.5rem] text-right sm:max-w-none ${price ? 'font-bold text-[1.125rem]' : 'text-ink2'}`}
+            >
+              {price ?? 'Ask for a quote'}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-3 text-ink2">Prices from November 2026. Ask before you buy.</p>
+    </section>
+  );
+}
+
+/** Who makes something: what they sell and for how much, and where they are. */
 export function MakerPage({ maker }: { maker: Organization }) {
   const { name, slug, website, makes = [], places } = maker;
   const cycles = HANDCYCLES.filter((one) => one.maker === (SELLS[slug] ?? slug));
@@ -319,17 +367,36 @@ export function MakerPage({ maker }: { maker: Organization }) {
   const photos = PHOTOS[slug];
   const town = place ? townOf(place) : '';
   const address = [place?.street, town].filter(Boolean).join(', ');
+  const products = PRODUCTS[slug] ?? [];
   const [first] = cycles.filter(({ picture }) => picture);
+  const range = priceRange(cycles);
+  const sold = cycles.filter(({ price }) => !price?.startsWith('Discontinued')).length;
+  const sells = [
+    sold > 0 && `${sold} ${sold === 1 ? 'model' : 'models'}`,
+    products.length > 0 &&
+      `${products.length}${sold > 0 ? ' other' : ''} ${products.length === 1 ? 'product' : 'products'}`,
+  ].filter(Boolean);
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
       <PageLink page="makers=" className={`${LINK} inline-flex min-h-11 items-center`}>
         All makers
       </PageLink>
       <div className="mt-1 overflow-hidden rounded-3xl bg-navy text-white lg:grid lg:grid-cols-[1fr_27rem]">
-        <div className="p-6 sm:p-9">
-          <h1 className={TITLE}>{name}</h1>
+        <div className="border-gold border-t-8 p-6 sm:p-9">
+          <p className="flex items-center gap-2 font-bold text-gold-hi">
+            <Factory aria-hidden="true" className="h-5 w-5" />
+            Equipment maker
+          </p>
+          <h1 className={`${TITLE} mt-2`}>{name}</h1>
           <p className="mt-2 text-white/85">{address || 'We don’t have their address yet.'}</p>
-          {makes.length > 0 && <p className="mt-4 text-[1.125rem]">Makes: {makes.join(', ')}</p>}
+          {sells.length > 0 ? (
+            <p className="mt-4 text-[1.125rem]">
+              <span className="font-bold">{sells.join(' and ')}</span>
+              {range && <span className="block">{range}</span>}
+            </p>
+          ) : (
+            makes.length > 0 && <p className="mt-4 text-[1.125rem]">Makes: {makes.join(', ')}</p>
+          )}
           <div className="mt-6 flex flex-wrap gap-3">
             {website && (
               <a
@@ -377,8 +444,14 @@ export function MakerPage({ maker }: { maker: Organization }) {
       {cycles.length > 0 && (
         <section className="mt-14 sm:mt-16">
           <h2 className={HEADING}>Their handcycles</h2>
-          <HandcycleCards handcycles={cycles} />
+          <Lineup handcycles={cycles} />
         </section>
+      )}
+      {products.length > 0 && (
+        <Products
+          title={cycles.length > 0 ? 'What else they sell' : 'What they sell'}
+          products={products}
+        />
       )}
       {photos && (
         <section className="mt-14 sm:mt-16">
@@ -389,7 +462,7 @@ export function MakerPage({ maker }: { maker: Organization }) {
         </section>
       )}
       {(cycles.length > 0 || riding.length > 0) && (
-        <Where title="Where to find one" riding={riding} makers={[maker]} />
+        <Where title="Where to ride one" riding={riding} makers={[maker]} own />
       )}
       <Join />
     </main>

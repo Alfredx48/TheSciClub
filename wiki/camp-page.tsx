@@ -2,7 +2,7 @@ import { ArrowRight, CalendarDays } from 'lucide-react';
 import { CAMPS_CHECKED, type Camp } from './camps';
 import { dayWords, rangeWords } from './dates';
 import { Fact, List } from './facts';
-import { ORGANIZATIONS } from './organizations';
+import { EVERY_ORGANIZATION } from './organizations';
 import { LINK, PageLink, SUGGEST, WIDTH } from './shell';
 import { sportName } from './sports';
 
@@ -10,7 +10,7 @@ import { sportName } from './sports';
 export function CampPage({ camp, day }: { camp: Camp; day: string }) {
   const { name, host, org, by, where, at, from, to, about, only, apply, open } = camp;
   const { cost, help, who, plan, link, page } = camp;
-  const organization = ORGANIZATIONS.find(({ id }) => id === org);
+  const organization = EVERY_ORGANIZATION.find(({ id }) => id === org);
   const over = to < day;
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>

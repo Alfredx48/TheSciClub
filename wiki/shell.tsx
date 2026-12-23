@@ -6,6 +6,12 @@ export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
 export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
 export const LINK = 'font-bold text-emphasis underline underline-offset-4 hover:decoration-2';
 export const SUGGEST = 'https://ablebodied.org/update/';
+/** The form with an organization filled in, by name too: it does not know every id. */
+export const suggestFor = ({ id, name }: { id: string; name: string }) =>
+  `${SUGGEST}?org=${id}&name=${encodeURIComponent(name)}`;
+/** The form with a handcycle filled in. It has its own names for these, which differ from the addresses here. */
+export const suggestForHandcycle = (slug: string) =>
+  `${SUGGEST}?handcycle=${slug.replace(/^quadrix-/, 'quadrix-quadrix-')}`;
 
 /** Opens a page, at one of its parts. */
 export type Open = (page: Page, part?: string) => void;
@@ -44,7 +50,7 @@ export function PageLink({ page, part, current, className, children }: PageLinkP
 
 const NAV: readonly { page?: Page; part?: string; label: string }[] = [
   { part: '#map', label: 'Map' },
-  { part: '#equipment', label: 'Equipment' },
+  { page: 'sport=cycling', label: 'Handcycles' },
   { page: 'camps=', label: 'Camps' },
   { page: 'grants=', label: 'Grants' },
   { part: '#join', label: 'Join' },
@@ -79,7 +85,14 @@ function Header() {
 }
 
 /** What every page has around it. */
-export function Shell({ children }: { children: ReactNode }) {
+export function Shell({
+  suggest = SUGGEST,
+  children,
+}: {
+  /** The form's address, for what the page is about. */
+  suggest?: string | undefined;
+  children: ReactNode;
+}) {
   return (
     <div className="min-h-dvh bg-canvas text-ink">
       <Header />
@@ -87,10 +100,10 @@ export function Shell({ children }: { children: ReactNode }) {
       <footer className="border-line border-t bg-paper">
         <div className={`${WIDTH} flex flex-wrap items-center gap-x-8 gap-y-1 py-5`}>
           <p>Something wrong or missing?</p>
-          <a href={SUGGEST} className={`${LINK} flex min-h-11 items-center`}>
+          <a href={suggest} className={`${LINK} flex min-h-11 items-center`}>
             Suggest an edit
           </a>
-          <PageLink page="handcycles=" className={`${LINK} flex min-h-11 items-center`}>
+          <PageLink page="sport=cycling" className={`${LINK} flex min-h-11 items-center`}>
             Handcycle guide
           </PageLink>
           <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
