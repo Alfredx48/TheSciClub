@@ -61,10 +61,12 @@ jobs:
         id: scope
         run: |
           set -euo pipefail
+          # grep reads the whole list (no -q): stopping early fails git on a long one, and pipefail
+          # then reads that as nothing for the app.
           last=$(git describe --tags --abbrev=0 --match 'release-*' HEAD 2>/dev/null || true)
           if [ "$GITHUB_EVENT_NAME" = push ] && [ "$GITHUB_REF" = refs/heads/main ] && [ -n "$last" ] && \
              ! git diff --name-only "$last" HEAD \
-               | grep -qvE '^(admin/|cloudflare/admin/|log-worker/|wiki/|cloudflare/wiki/|vite\.wiki\.config\.ts$|scripts/prerender-wiki\.mjs$|vite\.admin\.config\.ts$|supabase/templates/magic_link\.html$|CLAUDE\.md$|\.claude/)'; then
+               | grep -vE '^(admin/|cloudflare/admin/|log-worker/|wiki/|cloudflare/wiki/|vite\.wiki\.config\.ts$|scripts/prerender-wiki\.mjs$|vite\.admin\.config\.ts$|supabase/templates/magic_link\.html$|CLAUDE\.md$|\.claude/)' > /dev/null; then
             echo "Only the admin site, the wiki, the log Worker, CLAUDE.md or .claude/ changed since $last: the app is not redeployed."
             echo "app=no" >> "$GITHUB_OUTPUT"
           else
