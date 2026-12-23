@@ -101,12 +101,12 @@ const PHRASES = SPORTS.filter(({ id }) => isOpen(id))
 const FILLER = new Set(['a', 'adaptive', 'and', 'around', 'for', 'in', 'lessons', 'me', 'near']);
 
 /** The sport somebody asks for by its name or by what is used for it, and what else they say. */
-export function sportIn(words: string): { sport: SportId; rest: string } | null {
+export function sportIn(words: string): { sport: SportId; called: string; rest: string } | null {
   // "Kayaks" is "kayak": each word is taken in the singular too.
   const asked = plain(words);
   const single = asked.replaceAll(/(?<=\p{L}{3})s(?= |$)/gu, '');
   const alone = ALONE[single] ?? ALONE[asked];
-  if (alone && isOpen(alone)) return { sport: alone, rest: '' };
+  if (alone && isOpen(alone)) return { sport: alone, called: single, rest: '' };
   for (const text of [asked, single]) {
     for (const { phrase, sport } of PHRASES) {
       if (!` ${text} `.includes(` ${phrase} `)) continue;
@@ -114,7 +114,7 @@ export function sportIn(words: string): { sport: SportId; rest: string } | null 
         .replace(` ${phrase} `, ' ')
         .split(' ')
         .filter((word) => word && !FILLER.has(word));
-      return { sport, rest: rest.join(' ') };
+      return { sport, called: phrase, rest: rest.join(' ') };
     }
   }
   return null;

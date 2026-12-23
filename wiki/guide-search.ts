@@ -52,8 +52,13 @@ export function guidesFor(words: string): Found[] {
   const asked = plain(words);
   if (asked.length < ENOUGH) return [];
   const meant = sportIn(words);
-  const each = asked.split(' ').map((word) => (word.length > 3 ? word.replace(/s$/, '') : word));
-  const named = ENTRIES.filter(({ text }) => each.every((word) => text.includes(` ${word}`)));
+  const called = (name: string) => {
+    const each = name.split(' ').map((word) => (word.length > 3 ? word.replace(/s$/, '') : word));
+    return ENTRIES.filter(({ text }) => each.every((word) => text.includes(` ${word}`)));
+  };
+  const all = called(asked);
+  // "Monoski Colorado": the equipment by its own name, without where.
+  const named = all.length === 0 && meant ? called(meant.called) : all;
   const sport: Found[] = meant
     ? [
         {
