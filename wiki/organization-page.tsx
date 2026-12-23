@@ -544,7 +544,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
               Anyone can change this page, without an account. We check it first.
             </p>
             <a
-              href={`${SUGGEST}?org=${id}`}
+              href={`${SUGGEST}?${id.startsWith('ORG-') ? `org=${id}` : `name=${encodeURIComponent(name)}`}`}
               className="mt-4 flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-emphasis px-5 font-bold text-emphasis hover:bg-tint"
             >
               <Pencil aria-hidden="true" className="h-4.5 w-4.5" />

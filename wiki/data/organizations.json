@@ -11627,5 +11627,49 @@
         "longitude": -104.9972
       }
     ]
+  },
+  {
+    "id": "kelly-brush",
+    "slug": "kelly-brush-foundation",
+    "name": "Kelly Brush Foundation",
+    "website": "https://kbf.org",
+    "places": [
+      {
+        "id": "kelly-brush",
+        "city": "Burlington",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.4757,
+        "longitude": -73.2199,
+        "sports": ["cycling", "snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-389",
+    "slug": "northeast-passage",
+    "name": "Northeast Passage",
+    "website": "https://nepassage.org",
+    "places": [
+      {
+        "id": "ORG-389",
+        "city": "Durham",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 43.1494,
+        "longitude": -70.9584,
+        "sports": [
+          "cycling",
+          "snow",
+          "paddling",
+          "surf",
+          "court",
+          "ice",
+          "shooting",
+          "golf",
+          "beach"
+        ]
+      }
+    ]
   }
 ]

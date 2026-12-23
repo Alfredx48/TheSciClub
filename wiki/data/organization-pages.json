@@ -431,18 +431,21 @@
         "name": "Scrambler",
         "style": "Gravel",
         "eAssist": "yes",
-        "cycle": "handbikegarageit-scrambler"
+        "cycle": "handbikegarageit-scrambler",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/handbikegarage-it-scrambler-photo-7ee3.jpg"
       },
       {
         "name": "Stricker Tetra Lipo Smart",
         "style": "Attachable",
         "eAssist": "yes",
         "quad": true,
-        "cycle": "stricker-lipo"
+        "cycle": "stricker-lipo",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-lipo.jpg"
       },
       {
         "name": "Top End XLT",
-        "cycle": "top-end-excelerator-xlt"
+        "cycle": "top-end-excelerator-xlt",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-xlt.jpg"
       }
     ]
   },
@@ -4969,11 +4972,13 @@
       },
       {
         "name": "Reactive Adaptations Bomber",
-        "cycle": "reactive-adaptations-bomber-rs"
+        "cycle": "reactive-adaptations-bomber-rs",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-bomber-rs-photo-0ba3.jpg"
       },
       {
         "name": "ReActive Adaptations Stinger",
-        "cycle": "reactive-adaptations-stinger"
+        "cycle": "reactive-adaptations-stinger",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-stinger-photo-8276.jpg"
       }
     ],
     "places": {
@@ -9579,5 +9584,122 @@
         }
       }
     }
+  },
+  "kelly-brush": {
+    "about": [
+      "Kelly Brush Foundation helps people with spinal cord injury be active. It gives grants for sports equipment, runs adaptive camps, and holds the Kelly Brush Ride in Middlebury, Vermont."
+    ],
+    "address": "3 Main Street, Suite 105, Burlington, VT 05401",
+    "phone": "802-846-5298",
+    "email": "info@kellybrushfoundation.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/kellybrushfoundation/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/kellybrushfdn/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/channel/UCVhcE9fl8iNyr3d76uvxmsQ"
+      }
+    ],
+    "offers": ["Handcycling events"],
+    "photos": [
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kelly-brush-foundation-photo-767053762.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kelly-brush-foundation-photo-716053762.jpg",
+        "from": "Facebook"
+      },
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/kelly-brush-foundation-photo-680053762.jpg",
+        "from": "Facebook"
+      }
+    ]
+  },
+  "ORG-389": {
+    "about": [
+      "Northeast Passage is a program of the University of New Hampshire for adaptive sports and recreational therapy. It runs introductory clinics and group rides, and rents equipment you can take where you want: cycles, all-terrain and beach wheelchairs, Nordic skis and ice sleds.",
+      "Its teams play sled hockey, wheelchair rugby, power soccer and wheelchair lacrosse."
+    ],
+    "address": "121 Technology Drive, Suite 161, Durham, NH 03824",
+    "phone": "603-862-0070",
+    "email": "northeast.passage@unh.edu",
+    "cycling": "https://www.nepassage.org/cycling",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/nepassage"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/nepassage/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/user/nepassage"
+      }
+    ],
+    "offers": [
+      "Handcycling lessons",
+      "Handcycles to borrow or rent",
+      "Handcycling events",
+      "Lessons",
+      "Equipment to borrow or rent",
+      "Events"
+    ],
+    "equipment": [
+      {
+        "style": "Recreational",
+        "name": "Hase Kettwiesel Handbike",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/hase-kettwiesel-handbike.jpg",
+        "cycle": "hase-kettwiesel-handbike"
+      },
+      {
+        "style": "Gravel",
+        "name": "Top End Force 3",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg",
+        "cycle": "top-end-force-3",
+        "quad": true
+      },
+      {
+        "style": "Road",
+        "name": "Top End Force R",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png",
+        "cycle": "top-end-force-r",
+        "quad": true
+      },
+      {
+        "style": "Recreational",
+        "name": "Top End Excelerator",
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg",
+        "cycle": "top-end-excelerator",
+        "quad": true
+      },
+      {
+        "style": "Recreational",
+        "name": "Top End Lil' Excelerator",
+        "quad": true,
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-lil-excelerators-photo-865c.jpg",
+        "cycle": "top-end-lil-excelerators"
+      },
+      {
+        "name": "Nuke Off Road Recumbent"
+      },
+      {
+        "name": "Top End XLT and XLT Pro"
+      }
+    ],
+    "photos": [
+      {
+        "src": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/northeast-passage-photo-83b797.jpg",
+        "from": "nepassage.org"
+      }
+    ]
   }
 }
