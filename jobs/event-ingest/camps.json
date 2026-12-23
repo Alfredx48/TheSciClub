@@ -931,7 +931,7 @@
         "People with spinal cord injury or disease, brain injury, MS, spina bifida and similar"
       ],
       "link": "https://shepherd.org/programs/services/sports-recreation/adventure-skills-workshop",
-      "sports": ["paddling", "snow", "surf", "swimming"],
+      "sports": ["paddling", "surf", "swimming"],
       "place": "Jacksons' Gap, AL",
       "timezone": "America/Chicago",
       "source": "CAMP-044"
