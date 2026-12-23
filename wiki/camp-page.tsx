@@ -1,5 +1,5 @@
 import { ArrowRight, CalendarDays } from 'lucide-react';
-import { CAMPS_CHECKED, type Camp } from './camps';
+import { CAMPS_CHECKED, type Camp, signUpWords } from './camps';
 import { dayWords, rangeWords } from './dates';
 import { Fact, List } from './facts';
 import { EVERY_ORGANIZATION } from './organizations';
@@ -43,7 +43,7 @@ export function CampPage({ camp, day }: { camp: Camp; day: string }) {
             )}
             {camp.with && `, with ${camp.with}`}
           </Fact>
-          <Fact name="Signing up">{over ? 'This camp is over' : apply}</Fact>
+          <Fact name="Sign up">{over ? 'This camp is over' : signUpWords(apply)}</Fact>
           {camp.sports.length > 0 && (
             <Fact name="Sports">{camp.sports.map(sportName).join(', ')}</Fact>
           )}
@@ -52,7 +52,7 @@ export function CampPage({ camp, day }: { camp: Camp; day: string }) {
         </dl>
         {(who ?? plan) && (
           <div className="mt-6 gap-x-8 border-line border-t pt-5 md:columns-2">
-            <List name="Who it is for" items={who} />
+            <List name="Who can come" items={who} />
             <List name="The plan" items={plan} />
           </div>
         )}

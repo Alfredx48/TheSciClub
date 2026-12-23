@@ -66,7 +66,7 @@ const NAV: readonly { page?: Page; part?: string; label: string }[] = [
     : { part: '#sports', label: 'Sports' },
   { page: 'camps=', label: 'Camps' },
   { page: 'grants=', label: 'Grants' },
-  { part: '#join', label: 'Join' },
+  { part: '#join', label: 'The SCI Club' },
 ];
 
 function Header() {

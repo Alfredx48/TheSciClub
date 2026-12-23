@@ -1,6 +1,7 @@
 import { ChevronDown } from 'lucide-react';
 import { type ReactNode, useState } from 'react';
 import { CompareToggle } from './compare-toggle';
+import { TagNote } from './facts';
 import {
   type EquipmentType,
   type Guide,
@@ -18,7 +19,7 @@ import { SPORTS, type SportId } from './sports';
 const QUAD = {
   yes: 'Quad friendly',
   'with adaptations': 'Quad friendly with adaptations',
-  'with help': 'For quads, with help',
+  'with help': 'Quad friendly with help',
   no: null,
   unclear: null,
 } as const;
@@ -43,13 +44,23 @@ export function KeyFacts({ specs }: { specs: Readonly<Record<string, string>> | 
   );
 }
 
-export function QuadTag({ quad }: { quad: EquipmentType['quad'] | boolean | undefined }) {
+export function QuadTag({
+  quad,
+  explain,
+}: {
+  quad: EquipmentType['quad'] | boolean | undefined;
+  /** On a page about one thing: what the tag means, under it. */
+  explain?: boolean;
+}) {
   const words = quad === true ? QUAD.yes : quad ? QUAD[quad.ok] : null;
   return words ? (
-    <span className="flex items-center gap-1.5">
-      <QuadFriendly className="h-4.5 w-4.5 text-emphasis" />
-      {words}
-    </span>
+    <>
+      <span className="flex items-center gap-1.5">
+        <QuadFriendly className="h-4.5 w-4.5 text-emphasis" />
+        {words}
+      </span>
+      {explain && <TagNote quad />}
+    </>
   ) : null;
 }
 
