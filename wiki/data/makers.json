@@ -955,17 +955,6 @@
     "longitude": 7.87536
   },
   {
-    "id": "ORG-339",
-    "slug": "chc",
-    "name": "CHC",
-    "makes": ["Handcycles"],
-    "city": "Taipei",
-    "country": "Taiwan",
-    "latitude": 25.03752,
-    "longitude": 121.56368,
-    "about_where": true
-  },
-  {
     "id": "ORG-340",
     "slug": "pacific-cycles",
     "name": "Pacific Cycles",

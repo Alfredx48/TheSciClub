@@ -906,19 +906,6 @@
     "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/stricker-lupo.jpg"
   },
   {
-    "slug": "chc-handcycle",
-    "name": "CHC Handcycle",
-    "maker": "chc",
-    "style": "delta-recreational",
-    "eAssist": "yes",
-    "about": "An e-assist handcycle that is easy to step into, shown at Taipei Cycle in 2024 with crash-warning and tracking features. We have not confirmed where it is sold.",
-    "specs": {
-      "Battery": "Rear dual-battery",
-      "Range": "Up to 50 km (31 miles)"
-    },
-    "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/chc-handcycle.jpg"
-  },
-  {
     "slug": "decathlon-hb500-adjustable-handbike",
     "name": "Decathlon HB500 Adjustable Handbike",
     "maker": "decathlon",

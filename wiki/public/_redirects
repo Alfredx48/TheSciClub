@@ -386,8 +386,8 @@
 /books/carbonbike/page/carbonbike-vento-pro /handcycle/carbonbike-vento-pro 301
 /books/carbonbike/page/carbonbike-vento-pro-tetra /handcycle/carbonbike-vento-pro-tetra 301
 /books/carbonbike/page/carbonbike-vento-tetra /handcycle/carbonbike-vento-tetra 301
-/books/chc /maker/chc 301
-/books/chc/page/chc-handcycle /handcycle/chc-handcycle 301
+/books/chc /handcycles 301
+/books/chc/page/chc-handcycle /handcycles 301
 /books/decathlon /maker/decathlon 301
 /books/decathlon/page/decathlon-hb500-adjustable-handbike /handcycle/decathlon-hb500-adjustable-handbike 301
 /books/exotek /maker/exotek 301
