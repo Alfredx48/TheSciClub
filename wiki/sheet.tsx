@@ -26,7 +26,7 @@ export function Sheet({ title, onClose, children }: Props) {
       }}
       className="mx-auto mt-auto mb-0 max-h-[85dvh] w-full max-w-none overflow-y-auto rounded-t-3xl bg-paper p-0 text-ink shadow-xl backdrop:bg-black/40 sm:my-auto sm:max-w-[30rem] sm:rounded-3xl"
     >
-      <div className="sticky top-0 flex items-start justify-between gap-3 border-line border-b bg-paper py-2 pr-2 pl-5">
+      <div className="sticky top-0 z-10 flex items-start justify-between gap-3 border-line border-b bg-paper py-2 pr-2 pl-5">
         <h2 id="sheet" className="py-2 font-bold text-[1.1875rem] leading-snug">
           {title}
         </h2>

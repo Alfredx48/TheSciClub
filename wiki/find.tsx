@@ -1,15 +1,17 @@
-import { ChevronDown, Search, Wrench } from 'lucide-react';
+import { Search, SlidersHorizontal, Wrench } from 'lucide-react';
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { FilterSheet, filtersInWords } from './filter-sheet';
+import { type Filters, howMany, NO_FILTERS } from './filters';
 import { SeveralSports } from './icons';
 import { WikiMap } from './lazy-map';
 import type { Camera } from './map';
 import { apart, aroundSpot, useNear } from './near';
+import type * as Known from './organization-filters';
 import {
   byOrganization,
   COUNTED_SPORTS,
   isPlaced,
   type Kind,
-  MAKER_COUNT,
   MAKERS,
   matching,
   ORGANIZATIONS,
@@ -184,7 +186,11 @@ const REGIONS: readonly { is: Region; name: string }[] = [
   { is: 'usa', name: 'USA' },
   { is: 'world', name: 'World' },
 ];
+const goTo = (is: Region) => ({ is, usa: [...LOWER_48] });
 const nameOf = (place: Place) => place.organization.name;
+
+/** What the filters need to know, kept once it has come, so that Back has it from the start. */
+let knownNow: typeof Known | null = null;
 
 interface View {
   ids: ReadonlySet<string>;
@@ -208,10 +214,10 @@ export function Find({ kind: always, first = always }: FindProps) {
   );
   const [words, setWords] = useState(before?.words ?? '');
   const near = useNear();
-  /** The makers are few and far apart. A new object each time, to go back to where the map was moved from. */
-  const [region, setRegion] = useState<{ is: Region }>({
-    is: before?.region ?? (always === 'makers' ? 'world' : 'usa'),
-  });
+  /** The makers are few and far apart. New corners each time, to go back to where the map was moved from. */
+  const [region, setRegion] = useState(() =>
+    goTo(before?.region ?? (always === 'makers' ? 'world' : 'usa')),
+  );
   const [inView, setInView] = useState<View | null>(null);
   const [failed, setFailed] = useState(false);
   const [shown, setShown] = useState(before?.shown ?? FEW);
@@ -220,13 +226,39 @@ export function Find({ kind: always, first = always }: FindProps) {
     () => EVERY.find(({ id }) => id === before?.only) ?? null,
   );
 
+  const [filters, setFilters] = useState<Filters>(before?.filters ?? NO_FILTERS);
+  const filtering = howMany(filters);
+  const [choosing, setChoosing] = useState(false);
+  const [known, setKnown] = useState(knownNow);
+  const needed = choosing || filtering > 0;
+  useEffect(() => {
+    if (!needed || known) return;
+    let gone = false;
+    import('./organization-filters').then(
+      (come) => {
+        knownNow = come;
+        if (!gone) setKnown(come);
+      },
+      () => {
+        // Without it nothing can be filtered: everything is shown again.
+        if (gone) return;
+        setChoosing(false);
+        setFilters(NO_FILTERS);
+      },
+    );
+    return () => {
+      gone = true;
+    };
+  }, [needed, known]);
+
   const section = useRef<HTMLElement>(null);
   /** The map fills the screen. */
   const [full, setFull] = useState(before?.full ?? false);
   useEffect(() => {
     if (!full) return;
     const away = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setFull(false);
+      // Escape closes what is open over the map first.
+      if (event.key === 'Escape' && !document.querySelector('dialog[open]')) setFull(false);
     };
     window.addEventListener('keydown', away);
     // The page under it stays where it was.
@@ -238,20 +270,42 @@ export function Find({ kind: always, first = always }: FindProps) {
     };
   }, [full]);
 
+  const all = useMemo(() => matching(kind, words), [kind, words]);
   const found = useMemo(() => {
-    const matches = matching(kind, words);
+    const matches =
+      filtering > 0 && known
+        ? all.filter(
+            ({ maker, organization }) => !maker && known.passes(organization, kind, filters),
+          )
+        : all;
     // One organization's places, those that were searched for before the others.
     return only
       ? [...new Set([...matches, ...shownPlaces(only)])].filter((o) => o.organization === only)
       : matches;
-  }, [only, kind, words]);
+  }, [only, all, kind, filtering, filters, known]);
   const onMap = useMemo(() => found.filter(isPlaced), [found]);
   // What was searched for is shown wherever it is.
   const searched = only !== null || words.trim() !== '';
+  const spot = region.is === 'near' ? near : null;
+  // Where the map stays the same for whatever is on it, a filter does not move it.
+  const spots = searched || region.is === 'world' || spot ? onMap : null;
+  const { usa } = region;
   const focus = useMemo(() => {
-    if (searched || region.is === 'world') return [...onMap];
-    return region.is === 'near' && near ? aroundSpot(near, onMap) : LOWER_48;
-  }, [searched, region, near, onMap]);
+    if (!spots) return usa;
+    return spot && !searched ? aroundSpot(spot, spots) : [...spots];
+  }, [searched, usa, spot, spots]);
+  const inWords = useMemo(
+    () =>
+      filtering > 0 && known
+        ? filtersInWords(
+            filters,
+            known,
+            byOrganization(all.filter(({ maker }) => !maker)).map(([one]) => one),
+            kind,
+          )
+        : null,
+    [filtering, filters, known, all, kind],
+  );
   const [visit, choices] = useVisit(onMap);
   const elsewhere = found.length - onMap.length;
   const makersToo = kind !== 'makers' && found.some(({ maker }) => maker);
@@ -265,14 +319,32 @@ export function Find({ kind: always, first = always }: FindProps) {
   }, []);
   const camera = inView?.camera ?? before?.camera ?? null;
   useEffect(() => {
-    remember({ kind, words, region: region.is, only: only?.id ?? null, shown, camera, full });
-  }, [kind, words, region, only, shown, camera, full]);
+    remember({
+      kind,
+      filters,
+      words,
+      region: region.is,
+      only: only?.id ?? null,
+      shown,
+      camera,
+      full,
+    });
+  }, [kind, filters, words, region, only, shown, camera, full]);
   const onFail = useCallback(() => {
     setFailed(true);
   }, []);
 
   // Right after a search the map is still on its way to it: until then, list all of the matches.
   const wanted = !failed && inView?.of === onMap ? inView.ids : null;
+  // What was just chosen may be far from where the map is: then it goes to all of it.
+  const chosen = useRef(false);
+  const noneHere = wanted?.size === 0 && onMap.length > 0;
+  useEffect(() => {
+    if (!wanted || choosing || !chosen.current) return;
+    chosen.current = false;
+    if (noneHere) setRegion(goTo('world'));
+  }, [wanted, choosing, noneHere]);
+
   // All of the matches are on screen: those with no address belong in the list too.
   const everything = !wanted || onMap.every(({ id }) => wanted.has(id));
   const listed = everything ? found : onMap.filter(({ id }) => wanted.has(id));
@@ -298,66 +370,94 @@ export function Find({ kind: always, first = always }: FindProps) {
   const OneIcon = one?.icon ?? SeveralSports;
 
   const pickSport = (sport: SportId | null) => {
+    chosen.current = true;
     setKind(sport);
     setOnly(null);
     section.current?.scrollIntoView();
   };
 
+  const clear = () => {
+    chosen.current = true;
+    setOnly(null);
+    setFilters(NO_FILTERS);
+    if (!always) setKind(null);
+  };
+  const summary = inWords && (
+    <>
+      <p>
+        <span className="font-bold">Filters:</span>{' '}
+        {[!always && isSport(kind) && sportName(kind), ...inWords.on].filter(Boolean).join(', ')}
+      </p>
+      {inWords.leftOut.map(({ list, what, count }) => (
+        <p key={list} className="text-[0.9375rem] text-ink2">
+          At {organizations(count)} we do not know {what}.{' '}
+          <button
+            type="button"
+            onClick={() => {
+              setFilters({ ...filters, [list]: [...filters[list], 'unknown'] });
+            }}
+            className={`${LINK} min-h-8`}
+          >
+            {count === 1 ? 'Show it too' : 'Show them too'}
+          </button>
+        </p>
+      ))}
+    </>
+  );
+  const on = filtering + (!always && kind !== null ? 1 : 0);
+  const filterButton = always !== 'makers' && (
+    <div className="flex gap-2">
+      <button
+        type="button"
+        aria-haspopup="dialog"
+        onClick={() => {
+          setChoosing(true);
+        }}
+        className="flex h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 font-bold text-emphasis shadow hover:bg-tint"
+      >
+        <SlidersHorizontal aria-hidden="true" className="h-5 w-5" />
+        Filters
+        {on > 0 && (
+          <span className="grid h-6 min-w-6 place-items-center rounded-full bg-navy px-1.5 text-[0.9375rem] text-white">
+            {on}
+          </span>
+        )}
+      </button>
+      {on > 0 && (
+        <button
+          type="button"
+          onClick={clear}
+          className="h-11 rounded-full border border-line bg-paper px-4 font-bold text-emphasis shadow hover:bg-tint"
+        >
+          Clear
+        </button>
+      )}
+    </div>
+  );
+
   return (
     <section ref={section} id="map" aria-label="Map of places" className="scroll-mt-4">
-      <div className={`grid gap-3 ${always ? '' : 'sm:grid-cols-[1fr_20rem]'}`}>
-        <label className="block">
-          <span className="mb-1 block font-bold">
-            {always === 'makers' ? 'Town, country, name or model' : 'Town, state, country or name'}
-          </span>
-          <span className="relative block">
-            <Search
-              aria-hidden="true"
-              className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-ink2"
-            />
-            <input
-              type="search"
-              value={words}
-              onChange={(event) => {
-                setWords(event.target.value);
-                setOnly(null);
-              }}
-              placeholder={`For example, ${always === 'makers' ? 'Bowhead' : 'Colorado'}`}
-              className="h-12 w-full rounded-xl border border-grey bg-paper pr-3 pl-11 text-[1.0625rem] placeholder:text-ink2"
-            />
-          </span>
-        </label>
-        {!always && (
-          <label className="block">
-            <span className="mb-1 block font-bold">Show</span>
-            <span className="relative block">
-              <select
-                value={kind ?? ''}
-                onChange={(event) => {
-                  const { value } = event.target;
-                  setOnly(null);
-                  setKind(isSport(value) || value === 'makers' ? value : null);
-                }}
-                className="h-12 w-full appearance-none rounded-xl border border-grey bg-paper pr-10 pl-3.5 text-[1.0625rem]"
-              >
-                <option value="">Everything</option>
-                <option value="makers">
-                  {HANDCYCLING_ONLY ? 'Handcycle' : 'Equipment'} makers ({MAKER_COUNT})
-                </option>
-                {(ONE_SPORT ? [] : COUNTED_SPORTS).map(({ id, name, count }) => (
-                  <option key={id} value={id}>
-                    {name} ({count})
-                  </option>
-                ))}
-              </select>
-              <ChevronDown
-                aria-hidden="true"
-                className="pointer-events-none absolute top-1/2 right-3 h-5 w-5 -translate-y-1/2 text-ink2"
-              />
-            </span>
-          </label>
-        )}
-      </div>
+      <label className="block">
+        <span className="mb-1 block font-bold">
+          {always === 'makers' ? 'Town, country, name or model' : 'Town, state, country or name'}
+        </span>
+        <span className="relative block">
+          <Search
+            aria-hidden="true"
+            className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-ink2"
+          />
+          <input
+            type="search"
+            value={words}
+            onChange={(event) => {
+              setWords(event.target.value);
+              setOnly(null);
+            }}
+            placeholder={`For example, ${always === 'makers' ? 'Bowhead' : 'Colorado'}`}
+            className="h-12 w-full rounded-xl border border-grey bg-paper pr-3 pl-11 text-[1.0625rem] placeholder:text-ink2"
+          />
+        </span>
+      </label>
 
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-paper lg:grid lg:h-[35rem] lg:grid-cols-[1fr_23rem]">
         {!failed && (
@@ -382,6 +482,16 @@ export function Find({ kind: always, first = always }: FindProps) {
                 full={full}
                 onFull={setFull}
               />
+              <div
+                className={`absolute left-3 ${full ? 'top-[calc(0.75rem+env(safe-area-inset-top))]' : 'top-3'}`}
+              >
+                {filterButton}
+                {full && summary && (
+                  <div className="mt-2 mr-20 max-w-sm rounded-xl border border-line bg-paper px-3.5 py-2 shadow">
+                    {summary}
+                  </div>
+                )}
+              </div>
               {!searched && (
                 <div
                   className={`absolute left-3 flex rounded-full ${full ? 'bottom-[calc(0.75rem+env(safe-area-inset-bottom))]' : 'bottom-3'} border border-line bg-paper p-0.5 shadow`}
@@ -392,7 +502,7 @@ export function Find({ kind: always, first = always }: FindProps) {
                       type="button"
                       aria-pressed={one.is === region.is}
                       onClick={() => {
-                        setRegion({ is: one.is });
+                        setRegion(goTo(one.is));
                       }}
                       className={`min-h-11 min-w-11 rounded-full px-3.5 font-bold ${one.is === region.is ? 'bg-navy text-white' : 'text-emphasis hover:bg-tint'}`}
                     >
@@ -425,15 +535,22 @@ export function Find({ kind: always, first = always }: FindProps) {
                 }}
                 className="min-h-11 font-bold text-emphasis underline underline-offset-2"
               >
-                {words.trim() || kind !== always ? 'Back to your search' : 'Back to all places'}
+                {words.trim() || filtering > 0 || kind !== always
+                  ? 'Back to your search'
+                  : 'Back to all places'}
               </button>
             )}
           </div>
-          {failed && <p className="px-4 pt-3">The map did not load. Here is everything on it.</p>}
+          {failed && (
+            <div className="grid gap-3 px-4 pt-3">
+              <p>The map did not load. Here is everything on it.</p>
+              {filterButton}
+            </div>
+          )}
           {listed.length === 0 ? (
             <p className="px-4 py-5">
               {found.length === 0
-                ? 'Nothing found. Try another word, or show everything.'
+                ? 'Nothing found. Try another word, or clear the filters.'
                 : 'Nothing in this part of the map. Zoom out or move it to see more.'}
             </p>
           ) : (
@@ -476,6 +593,29 @@ export function Find({ kind: always, first = always }: FindProps) {
         </div>
       </div>
       {choices}
+      {choosing && (
+        <FilterSheet
+          known={known}
+          fixed={always !== null}
+          kind={kind}
+          words={words}
+          filters={filters}
+          onKind={(sport) => {
+            chosen.current = true;
+            setOnly(null);
+            setKind(sport);
+          }}
+          onFilters={(next) => {
+            chosen.current = true;
+            setOnly(null);
+            setFilters(next);
+          }}
+          onClose={() => {
+            setChoosing(false);
+          }}
+        />
+      )}
+      {summary && <div className="mt-3">{summary}</div>}
       {!failed && (
         <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
           {makersToo && (

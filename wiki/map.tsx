@@ -233,6 +233,9 @@ export function WikiMap<T extends Point>({
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const ready = useRef(false);
+  const tell = useRef<() => void>(() => undefined);
+  /** Where it was last sent. */
+  const fitted = useRef(focus);
   // What the map's own listeners read: the newest of each, without making the map again.
   const latest = useRef({ places, focus, camera, sport, labelOf, onView, onPick, onFail });
   useEffect(() => {
@@ -293,6 +296,7 @@ export function WikiMap<T extends Point>({
         { center: made.getCenter().toArray(), zoom: made.getZoom() },
       );
     };
+    tell.current = tellView;
     let styled = false;
     made.on('error', (event) => {
       if (!styled) {
@@ -376,7 +380,12 @@ export function WikiMap<T extends Point>({
     void made
       .getSource<GeoJSONSource>(SOURCE)
       ?.setData(featuresOf({ places, sport, labelOf: latest.current.labelOf }));
-    // Another sport: show everywhere it is offered.
+    // Fewer places in the same part of the world: the map stays where the visitor moved it.
+    if (focus === fitted.current) {
+      tell.current();
+      return;
+    }
+    fitted.current = focus;
     if (focus.length > 0) {
       made.fitBounds(around(focus), { padding: paddingIn(box.current), maxZoom: 9 });
     }
