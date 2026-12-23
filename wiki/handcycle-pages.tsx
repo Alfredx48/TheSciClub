@@ -205,11 +205,11 @@ export function StylePage({ style }: { style: Style }) {
         <h2 className={HEADING}>{cycles.length === 1 ? 'The model' : `${cycles.length} models`}</h2>
         <HandcycleCards handcycles={cycles} />
       </section>
+      <Where title="Where to find one" riding={riding} makers={makers} />
       <section className="mt-14 sm:mt-16">
         <h2 className={HEADING}>Other types</h2>
         <StyleCards except={id} />
       </section>
-      <Where title="Where to find one" riding={riding} makers={makers} />
       <Paying />
       <Join />
     </main>

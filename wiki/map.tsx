@@ -1,3 +1,4 @@
+import { Maximize2, Minimize2 } from 'lucide-react';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
   type ExpressionSpecification,
@@ -61,6 +62,10 @@ interface Props<T extends Point> {
   onPick: (ids: string[]) => void;
   /** The map could not be shown. */
   onFail: () => void;
+  /** Filling the screen: one finger moves it, as there is no page to scroll. */
+  full?: boolean;
+  /** Offers to fill the screen, and to come back from it. */
+  onFull?: (full: boolean) => void;
 }
 
 function around(places: readonly Spot[]): LngLatBounds {
@@ -243,6 +248,8 @@ export function WikiMap<T extends Point>({
   onView,
   onPick,
   onFail,
+  full = false,
+  onFull,
 }: Props<T>) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
@@ -354,7 +361,14 @@ export function WikiMap<T extends Point>({
       made.getCanvas().style.cursor = near(event).length > 0 ? 'pointer' : '';
     });
 
+    // Its box changes size when it fills the screen, and when the window turns.
+    const resized = new ResizeObserver(() => {
+      made.resize();
+    });
+    resized.observe(box.current);
+
     return () => {
+      resized.disconnect();
       window.clearTimeout(fold);
       ready.current = false;
       map.current = null;
@@ -373,6 +387,12 @@ export function WikiMap<T extends Point>({
       made.fitBounds(around(focus), { padding: paddingIn(box.current), maxZoom: 9 });
     }
   }, [places, focus]);
+
+  useEffect(() => {
+    const gestures = map.current?.cooperativeGestures;
+    if (full) gestures?.disable();
+    else gestures?.enable();
+  }, [full]);
 
   const zoom = (by: number) => map.current?.easeTo({ zoom: map.current.getZoom() + by });
   return (
@@ -393,6 +413,23 @@ export function WikiMap<T extends Point>({
             {sign}
           </button>
         ))}
+        {onFull && (
+          <button
+            type="button"
+            aria-label={full ? 'Close full screen' : 'Full screen'}
+            aria-pressed={full}
+            onClick={() => {
+              onFull(!full);
+            }}
+            className="grid h-11 w-11 place-items-center rounded-full border border-line bg-paper text-ink shadow hover:bg-tint"
+          >
+            {full ? (
+              <Minimize2 aria-hidden="true" className="h-5 w-5" />
+            ) : (
+              <Maximize2 aria-hidden="true" className="h-5 w-5" />
+            )}
+          </button>
+        )}
       </div>
     </div>
   );

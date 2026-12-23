@@ -180,7 +180,7 @@ const LOWER_48 = [
 ];
 const REGIONS: readonly { is: Region; name: string }[] = [
   { is: 'near', name: 'Near me' },
-  { is: 'usa', name: 'US' },
+  { is: 'usa', name: 'USA' },
   { is: 'world', name: 'World' },
 ];
 const nameOf = (place: Place) => place.organization.name;
@@ -220,6 +220,22 @@ export function Find({ kind: always, first = always }: FindProps) {
   );
 
   const section = useRef<HTMLElement>(null);
+  /** The map fills the screen. */
+  const [full, setFull] = useState(false);
+  useEffect(() => {
+    if (!full) return;
+    const away = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setFull(false);
+    };
+    window.addEventListener('keydown', away);
+    // The page under it stays where it was.
+    const { overflow } = document.body.style;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      window.removeEventListener('keydown', away);
+      document.body.style.overflow = overflow;
+    };
+  }, [full]);
 
   const found = useMemo(() => {
     const matches = matching(kind, words);
@@ -340,7 +356,14 @@ export function Find({ kind: always, first = always }: FindProps) {
 
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-paper lg:grid lg:h-[35rem] lg:grid-cols-[1fr_23rem]">
         {!failed && (
-          <div className="relative h-[21rem] bg-tint sm:h-[26rem] lg:h-full">
+          // On a phone the map is the whole of it, tall, with no list under it (2026-12-23).
+          <div
+            className={
+              full
+                ? 'fixed inset-0 z-50 bg-tint pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]'
+                : 'relative h-[min(70svh,36rem)] bg-tint sm:h-[26rem] lg:h-full'
+            }
+          >
             <Suspense fallback={LOADING}>
               <WikiMap
                 places={onMap}
@@ -350,9 +373,13 @@ export function Find({ kind: always, first = always }: FindProps) {
                 onPick={visit}
                 labelOf={nameOf}
                 onFail={onFail}
+                full={full}
+                onFull={setFull}
               />
               {!searched && (
-                <div className="absolute bottom-3 left-3 flex rounded-full border border-line bg-paper p-0.5 shadow">
+                <div
+                  className={`absolute left-3 flex rounded-full ${full ? 'bottom-[calc(0.75rem+env(safe-area-inset-bottom))]' : 'bottom-3'} border border-line bg-paper p-0.5 shadow`}
+                >
                   {REGIONS.filter((one) => one.is !== 'near' || near).map((one) => (
                     <button
                       key={one.is}
@@ -372,7 +399,7 @@ export function Find({ kind: always, first = always }: FindProps) {
           </div>
         )}
         <div
-          className={`flex min-h-0 flex-col border-line border-t lg:border-t-0 ${failed ? 'lg:col-span-2' : 'lg:border-l'}`}
+          className={`flex min-h-0 flex-col border-line border-t lg:border-t-0 ${failed ? 'lg:col-span-2' : `${only ? '' : 'max-sm:hidden'} lg:border-l`}`}
         >
           <div className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-x-3 border-line border-b px-4 py-2">
             <h2 aria-live="polite" className="font-bold text-[1.125rem]">
