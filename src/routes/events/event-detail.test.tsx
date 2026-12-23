@@ -795,6 +795,27 @@ describe('an event\u2019s link', () => {
     );
   });
 
+  // The owner, 2026-12-23: during an online event the page showed only a
+  // check-in button. With no end, the event read as over once it started.
+  it('keeps Join online while an online event with no end is on, with no check-in', () => {
+    const hours = (n: number) => new Date(Date.now() + n * 3_600_000).toISOString();
+    state.events = [
+      makeEvent({
+        id: 'call',
+        startTime: hours(-0.5),
+        endTime: null,
+        format: 'online',
+        url: 'https://zoom.us/j/1',
+      }),
+    ];
+    renderDetail('call');
+    expect(screen.getByRole('link', { name: /Join online/ })).toHaveAttribute(
+      'href',
+      'https://zoom.us/j/1',
+    );
+    expect(screen.queryByText(/check in/i)).toBeNull();
+  });
+
   it('does not offer a meeting once the event is over', () => {
     state.events = [makeEvent({ id: 'old', url: 'https://zoom.us/j/1' })];
     renderDetail('old');

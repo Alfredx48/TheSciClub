@@ -9,6 +9,7 @@ import { useAnnounce } from '@/lib/announce';
 import { missedCheckInHelpOpen, useCheckInPhase } from '@/lib/check-ins';
 import { isPrivateAudience, linkIsClosed } from '@/lib/event-audience';
 import { fetchMyEventDeclined, setEventDeclined } from '@/lib/event-declines';
+import { meetingOpenUntil } from '@/lib/event-over';
 import { useRecordEventView } from '@/lib/event-views';
 import {
   cancelEvent,
@@ -230,6 +231,11 @@ export default function EventDetailPage() {
   // is not offered once the event is over. The event's link, or failing that
   // one in its description.
   const meeting = eventMeetingLink(event);
+  // Still offered once an event with no end has started (meetingOpenUntil).
+  const joinable = meeting !== null && !event.cancelled && Date.now() < meetingOpenUntil(event);
+  // Nobody checks in to an event that is only online: whoever is there is
+  // seen in the call (the owner, 2026-12-23). Hybrid keeps it for the room.
+  const checksIn = event.format !== 'online';
   const moreHref = meeting?.inUrl ? null : pageHref;
   const hasDetails =
     event.descriptionHtml.trim() !== '' ||
@@ -424,7 +430,10 @@ export default function EventDetailPage() {
             past events became lines rather than cards; this screen kept
             offering it, so the same finished evening answered two different
             ways depending on how you arrived at it. */}
-          {checkInPhase === 'open' && account.status === 'member' && !event.cancelled ? (
+          {checksIn &&
+          checkInPhase === 'open' &&
+          account.status === 'member' &&
+          !event.cancelled ? (
             <CheckInCard
               eventId={event.id}
               eventTitle={event.title}
@@ -433,12 +442,16 @@ export default function EventDetailPage() {
               hostName={organization?.name ?? null}
             />
           ) : null}
-          {checkInPhase === 'soon' && account.status === 'member' && !event.cancelled ? (
+          {checksIn &&
+          checkInPhase === 'soon' &&
+          account.status === 'member' &&
+          !event.cancelled ? (
             <CheckInNotYet />
           ) : null}
           {/* Here only in the week after it closed, when a message can still be
             sent; the printed code's page says it has closed for ever after. */}
-          {checkInPhase === 'over' &&
+          {checksIn &&
+          checkInPhase === 'over' &&
           account.status === 'member' &&
           missedCheckInHelpOpen(event) ? (
             <CheckInClosed
@@ -455,6 +468,13 @@ export default function EventDetailPage() {
             >
               This date was cancelled by its organizer.
             </p>
+          ) : isPastEvent(event) && meeting && joinable ? (
+            <MeetingLinkButton
+              href={meeting.href}
+              service={meeting.service}
+              tone="page"
+              className="mt-5 text-[0.875rem]"
+            />
           ) : isPastEvent(event) ? (
             <p className="mt-5 text-[0.8125rem] text-ink2 leading-[1.45]">
               {going
