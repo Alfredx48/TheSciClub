@@ -1,6 +1,7 @@
 import { createContext, type MouseEvent, type ReactNode, use } from 'react';
 import { hrefOf, type Page } from './address';
 import { OLD_WIKI } from './old-wiki';
+import logo from './pictures/able-bodied-logo.jpg';
 
 export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
 export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
@@ -58,9 +59,10 @@ function Header() {
       <div className={`${WIDTH} flex flex-wrap items-center justify-between gap-x-8`}>
         <PageLink
           page=""
-          className="flex min-h-14 items-center font-bold font-display text-[1.375rem] text-emphasis"
+          className="flex min-h-14 items-center gap-3 py-2 font-bold font-display text-[1.5rem] text-emphasis"
         >
-          Able Bodied Wiki
+          <img src={logo} alt="Able Bodied" width={180} height={62} />
+          Wiki
         </PageLink>
         <nav aria-label="Main" className="-mx-2.5 flex flex-wrap">
           {NAV.map(({ page = '', part = '', label }) => (
