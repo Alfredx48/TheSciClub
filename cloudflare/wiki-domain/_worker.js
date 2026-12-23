@@ -10,6 +10,16 @@ const WORKER = 'ablebodied-wiki.sciclub.workers.dev';
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    // Answered here, as worker.ts there does: behind this, that one would see Cloudflare, not the
+    // visitor.
+    if (url.pathname === '/near') {
+      const rounded = (degrees) => (degrees ? Math.round(Number(degrees) * 10) / 10 : null);
+      const { latitude, longitude } = request.cf ?? {};
+      return Response.json(
+        { latitude: rounded(latitude), longitude: rounded(longitude) },
+        { headers: { 'Cache-Control': 'private, no-store' } },
+      );
+    }
     const shown = url.host;
     url.host = WORKER;
     const upstream = await fetch(new Request(url, request), { redirect: 'manual' });

@@ -44,19 +44,22 @@
         "name": "Bowhead RX",
         "style": "Off-road, two wheels in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rx-photo-09ab.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rx-photo-09ab.jpg",
+        "cycle": "bowhead-rx"
       },
       {
         "name": "Bowhead Reach",
         "style": "Adaptive ATV",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-reach-photo-a936.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-reach-photo-a936.jpg",
+        "cycle": "bowhead-reach"
       },
       {
         "name": "Bowhead Rogue",
         "style": "Off-road, one wheel in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg",
+        "cycle": "bowhead-rogue"
       }
     ]
   },
@@ -128,7 +131,8 @@
       {
         "name": "Top End Excelerator",
         "style": "Recreational",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg",
+        "cycle": "top-end-excelerator"
       }
     ]
   },
@@ -170,13 +174,15 @@
         "name": "Bowhead Rogue",
         "style": "Off-road, one wheel in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg",
+        "cycle": "bowhead-rogue"
       },
       {
         "name": "Sport-On Explorer",
         "style": "Prone",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-explorer-photo-d663.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-explorer-photo-d663.jpg",
+        "cycle": "sport-on-explorer"
       }
     ]
   },
@@ -235,28 +241,33 @@
       {
         "name": "Top End Excelerator",
         "style": "Recreational",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg",
+        "cycle": "top-end-excelerator"
       },
       {
         "name": "Top End Force 3",
         "style": "Gravel",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg",
+        "cycle": "top-end-force-3"
       },
       {
         "name": "Top End E-Force 3",
         "style": "Gravel",
         "eAssist": "option",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-e-force-3-photo-de29.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-e-force-3-photo-de29.jpg",
+        "cycle": "top-end-e-force-3"
       },
       {
         "name": "Top End Force G",
         "style": "Road",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-g-photo-0e1a.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-g-photo-0e1a.jpg",
+        "cycle": "top-end-force-g"
       },
       {
         "name": "Top End Force RX",
         "style": "Road",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-rx-photo-dd49.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-rx-photo-dd49.jpg",
+        "cycle": "top-end-force-rx"
       }
     ]
   },
@@ -375,26 +386,31 @@
         "name": "Top End Force 3 with dual rear motors",
         "style": "Gravel",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg",
+        "cycle": "top-end-force-3"
       },
       {
         "name": "Top End Force G",
         "style": "Road",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-g-photo-0e1a.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-g-photo-0e1a.jpg",
+        "cycle": "top-end-force-g"
       },
       {
         "name": "Scrambler",
         "style": "Gravel",
-        "eAssist": "yes"
+        "eAssist": "yes",
+        "cycle": "handbikegarageit-scrambler"
       },
       {
         "name": "Stricker Tetra Lipo Smart",
         "style": "Attachable",
         "eAssist": "yes",
-        "quad": true
+        "quad": true,
+        "cycle": "stricker-lipo"
       },
       {
-        "name": "Top End XLT"
+        "name": "Top End XLT",
+        "cycle": "top-end-excelerator-xlt"
       }
     ]
   },
@@ -547,12 +563,14 @@
       {
         "name": "Top End Force R",
         "style": "Road",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png",
+        "cycle": "top-end-force-r"
       },
       {
         "name": "Top End Force 3",
         "style": "Gravel",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg",
+        "cycle": "top-end-force-3"
       }
     ],
     "places": {
@@ -2144,7 +2162,8 @@
         "name": "ReActive Adaptations Nuke",
         "style": "Off-road, two wheels in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-nuke-photo-26ff.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-nuke-photo-26ff.jpg",
+        "cycle": "reactive-adaptations-nuke"
       }
     ],
     "places": {
@@ -2444,25 +2463,30 @@
     "equipment": [
       {
         "name": "Top End Force 3",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg",
+        "cycle": "top-end-force-3"
       },
       {
         "name": "Reactive Adaptations Nuke",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-nuke-photo-26ff.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-nuke-photo-26ff.jpg",
+        "cycle": "reactive-adaptations-nuke"
       },
       {
         "name": "Reactive Adaptations Mako",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-mako-photo-c7b1.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-mako-photo-c7b1.jpg",
+        "cycle": "reactive-adaptations-mako"
       },
       {
         "name": "Reactive Adaptations Bomber RS",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-bomber-rs-photo-0ba3.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-bomber-rs-photo-0ba3.jpg",
+        "cycle": "reactive-adaptations-bomber-rs"
       },
       {
         "name": "Freedom Ryder E1",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-ryder-e1-photo-7190.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/freedom-ryder-e1-photo-7190.jpg",
+        "cycle": "freedom-ryder-e1"
       }
     ],
     "places": {
@@ -3098,7 +3122,8 @@
       {
         "name": "Top End Excelerator",
         "style": "Recreational",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg",
+        "cycle": "top-end-excelerator"
       }
     ]
   },
@@ -3347,7 +3372,8 @@
       {
         "name": "Lasher ATH-FS",
         "style": "Off-road, one wheel in front",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-ath-fs-photo-10c9.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/lasher-ath-fs-photo-10c9.jpg",
+        "cycle": "lasher-ath-fs"
       }
     ]
   },
@@ -3479,7 +3505,8 @@
         "name": "Bowhead Rogue",
         "style": "Off-road, one wheel in front",
         "eAssist": "option",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg",
+        "cycle": "bowhead-rogue"
       }
     ]
   },
@@ -3682,7 +3709,8 @@
       {
         "name": "Varna II",
         "style": "Recreational",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/varna-ii.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/varna-ii.jpg",
+        "cycle": "varna-ii"
       }
     ]
   },
@@ -4452,12 +4480,14 @@
     "equipment": [
       {
         "name": "Top End Force R",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png",
+        "cycle": "top-end-force-r"
       },
       {
         "name": "Top End Force 3",
         "style": "Gravel",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-force-3-photo-5dc8.jpg",
+        "cycle": "top-end-force-3"
       }
     ]
   },
@@ -4627,13 +4657,16 @@
     "equipment": [
       {
         "name": "Reactive Adaptations Nuke",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-nuke-photo-26ff.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/reactive-adaptations-nuke-photo-26ff.jpg",
+        "cycle": "reactive-adaptations-nuke"
       },
       {
-        "name": "Reactive Adaptations Bomber"
+        "name": "Reactive Adaptations Bomber",
+        "cycle": "reactive-adaptations-bomber-rs"
       },
       {
-        "name": "ReActive Adaptations Stinger"
+        "name": "ReActive Adaptations Stinger",
+        "cycle": "reactive-adaptations-stinger"
       }
     ],
     "places": {
@@ -4736,7 +4769,8 @@
         "name": "Bowhead Reach",
         "style": "Adaptive ATV",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-reach-photo-a936.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-reach-photo-a936.jpg",
+        "cycle": "bowhead-reach"
       }
     ]
   },
@@ -5944,13 +5978,15 @@
         "name": "Bowhead RX",
         "style": "Off-road, two wheels in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rx-photo-09ab.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rx-photo-09ab.jpg",
+        "cycle": "bowhead-rx"
       },
       {
         "name": "Bowhead Rogue",
         "style": "Off-road, one wheel in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg",
+        "cycle": "bowhead-rogue"
       },
       {
         "name": "ICE Adventure HD"
@@ -5959,13 +5995,15 @@
         "name": "Sport-On XCR",
         "style": "Gravel",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-xcr-photo-7a12.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-xcr-photo-7a12.jpg",
+        "cycle": "sport-on-xcr"
       },
       {
         "name": "Sport-On Jeetrike",
         "style": "Off-road, two wheels in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-jeetrike-photo-4af1.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-jeetrike-photo-4af1.jpg",
+        "cycle": "sport-on-jeetrike"
       }
     ]
   },
@@ -6239,13 +6277,15 @@
         "name": "Bowhead Rogue",
         "style": "Off-road, one wheel in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rogue-photo-ac57.jpg",
+        "cycle": "bowhead-rogue"
       },
       {
         "name": "Sport-On XCR",
         "style": "Gravel",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-xcr-photo-7a12.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-xcr-photo-7a12.jpg",
+        "cycle": "sport-on-xcr"
       }
     ]
   },
@@ -6402,7 +6442,8 @@
       {
         "name": "Top End Excelerator",
         "style": "Recreational",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/top-end-excelerator-photo-405b.jpg",
+        "cycle": "top-end-excelerator"
       }
     ]
   },
@@ -6444,12 +6485,14 @@
       {
         "name": "Top End Force R",
         "style": "Road",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2025-12/scaled-1680-/screenshot-2025-12-02-at-10-41-24-am.png",
+        "cycle": "top-end-force-r"
       },
       {
         "name": "Pacific Handy",
         "style": "Recreational",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pacific-cycles-handy.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/pacific-cycles-handy.jpg",
+        "cycle": "pacific-cycles-handy"
       }
     ]
   },
@@ -6489,7 +6532,8 @@
         "name": "Sport-On Explorer",
         "style": "Prone",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-explorer-photo-d663.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-explorer-photo-d663.jpg",
+        "cycle": "sport-on-explorer"
       }
     ]
   },
@@ -7135,13 +7179,15 @@
         "name": "Bowhead RX",
         "style": "Off-road, two wheels in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rx-photo-09ab.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/bowhead-rx-photo-09ab.jpg",
+        "cycle": "bowhead-rx"
       },
       {
         "name": "Sport-On Jeetrike",
         "style": "Off-road, two wheels in front",
         "eAssist": "yes",
-        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-jeetrike-photo-4af1.jpg"
+        "picture": "https://wiki.ablebodied.org/uploads/images/gallery/2026-12/sport-on-jeetrike-photo-4af1.jpg",
+        "cycle": "sport-on-jeetrike"
       },
       {
         "name": "Quadrix",

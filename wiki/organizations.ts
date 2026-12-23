@@ -1,4 +1,5 @@
 import { US_STATES } from '@/types/domain';
+import makerData from './data/makers.json';
 import data from './data/organizations.json';
 import { SPORTS, type SportId } from './sports';
 
@@ -15,11 +16,14 @@ export interface Place {
     /** What to know before going, such as that the chair is kept somewhere else. */
     note?: string;
   }[];
+  street?: string;
   city?: string;
   region?: string;
   country?: string;
   latitude?: number;
   longitude?: number;
+  /** Where equipment is made, not somewhere to go. */
+  maker?: true;
   organization: Organization;
 }
 
@@ -30,6 +34,8 @@ export interface Organization {
   slug: string;
   name: string;
   website?: string;
+  /** What a maker of equipment makes. Only a maker has it, empty where it is not known. */
+  makes?: readonly string[];
   places: Place[];
 }
 
@@ -48,6 +54,30 @@ export const ORGANIZATIONS: readonly Organization[] = (data as Row[])
   })
   .toSorted((a, b) => a.name.localeCompare(b.name, 'en', { ignorePunctuation: true }));
 
+interface MakerRow extends Omit<Place, 'organization' | 'sports'> {
+  slug: string;
+  name: string;
+  website?: string;
+  makes?: string[];
+}
+
+/** The companies that make equipment, each at one place: not somewhere to ride or ski. */
+export const MAKERS: readonly Organization[] = (makerData as MakerRow[])
+  .map(({ slug, name, website, makes = [], ...at }) => {
+    const maker: Organization = { id: at.id, slug, name, makes, places: [] };
+    if (website) maker.website = website;
+    maker.places = [{ ...at, maker: true, sports: [], organization: maker }];
+    return maker;
+  })
+  .toSorted((a, b) => a.name.localeCompare(b.name, 'en', { ignorePunctuation: true }));
+
+export const makerOf = (slug: string): Organization | undefined =>
+  MAKERS.find((maker) => maker.slug === slug);
+
+/** Its page here. */
+export const pageOf = ({ slug, makes }: Organization): `maker=${string}` | `org=${string}` =>
+  makes ? `maker=${slug}` : `org=${slug}`;
+
 export const organizationOf = (slug: string): Organization | undefined =>
   ORGANIZATIONS.find((organization) => organization.slug === slug);
 
@@ -55,9 +85,18 @@ const PLACES: readonly Place[] = ORGANIZATIONS.flatMap(({ places }) => places);
 
 /** Those with an address: an organization without one is listed, and is not counted as a place. */
 export const PLACE_COUNT = PLACES.filter(isPlaced).length;
+export const MAKER_COUNT = MAKERS.length;
 
-const offering = (sport: SportId | null): readonly Place[] =>
-  sport ? PLACES.filter(({ sports }) => sports.includes(sport)) : PLACES;
+const MAKER_PLACES: readonly Place[] = MAKERS.flatMap(({ places }) => places);
+const EVERYWHERE: readonly Place[] = [...PLACES, ...MAKER_PLACES];
+
+/** What the map shows: one sport's places, the makers of equipment, or, with null, everything. */
+export type Kind = SportId | 'makers' | null;
+
+const offering = (kind: Kind): readonly Place[] => {
+  if (kind === null) return EVERYWHERE;
+  return kind === 'makers' ? MAKER_PLACES : PLACES.filter(({ sports }) => sports.includes(kind));
+};
 
 /** The sports with at least one place, most places first: one with none is not offered. */
 export const COUNTED_SPORTS = SPORTS.map((sport) => ({
@@ -81,8 +120,13 @@ export function byOrganization(places: readonly Place[]): [Organization, Place[]
 /** Regions are kept as codes: "CO" is read, and searched for, as "Colorado". */
 const regionNames: Readonly<Record<string, Readonly<Record<string, string>>>> = {
   USA: Object.fromEntries(US_STATES),
-  Canada: { AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba' },
-  Australia: { NSW: 'New South Wales', WA: 'Western Australia' },
+  Canada: { AB: 'Alberta', BC: 'British Columbia', MB: 'Manitoba', ON: 'Ontario', QC: 'Quebec' },
+  Australia: {
+    NSW: 'New South Wales',
+    QLD: 'Queensland',
+    VIC: 'Victoria',
+    WA: 'Western Australia',
+  },
 };
 const regionOf = ({ country = '', region = '' }: Place) => regionNames[country]?.[region] ?? region;
 
@@ -104,11 +148,12 @@ const COUNTRY_WORDS: Readonly<Record<string, string>> = {
 };
 
 const searched = new Map(
-  PLACES.map((o) => [
+  EVERYWHERE.map((o) => [
     o.id,
     plain(
       [
         o.organization.name,
+        ...(o.organization.makes ?? []),
         o.name,
         ...(o.programs ?? []).map(({ name }) => name),
         o.city,
@@ -121,10 +166,10 @@ const searched = new Map(
   ]),
 );
 
-/** The places that offer this sport and have every one of these words. */
-export function matching(sport: SportId | null, words: string): Place[] {
+/** What is shown and has every one of these words. */
+export function matching(kind: Kind, words: string): Place[] {
   const each = plain(words).split(' ').filter(Boolean);
-  return offering(sport).filter(({ id }) => {
+  return offering(kind).filter(({ id }) => {
     const text = ` ${searched.get(id) ?? ''}`;
     // Each word from its beginning, so that "co" finds Colorado and not Moscow.
     return each.every((word) => text.includes(` ${word}`));

@@ -1,4 +1,12 @@
-import { lazy, Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import {
+  lazy,
+  type ReactNode,
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useState,
+} from 'react';
 import { type Page, pageInAddress, putInAddress } from './address';
 import { CampPage } from './camp-page';
 import { campOf } from './camps';
@@ -7,8 +15,12 @@ import { today } from './dates';
 import { FunderPage } from './funder-page';
 import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
+import { handcycleOf, isStyle, styleOf } from './handcycles';
+import { HandcyclesPage } from './handcycles-page';
 import { LandingPage } from './landing-page';
-import { organizationOf } from './organizations';
+import { MakersPage } from './makers-page';
+import { makerOf, organizationOf } from './organizations';
+import { startRemembering } from './remembered';
 import { type Open, OpenContext, Shell, WIDTH } from './shell';
 import { SportPage } from './sport-page';
 import { isSport, sportName } from './sports';
@@ -16,6 +28,23 @@ import { isSport, sportName } from './sports';
 // What these pages say is most of the wiki's words, so they come when one is opened.
 const OrganizationPage = lazy(() =>
   import('./organization-page').then(({ OrganizationPage }) => ({ default: OrganizationPage })),
+);
+
+const StylePage = lazy(() =>
+  import('./handcycle-pages').then(({ StylePage }) => ({ default: StylePage })),
+);
+const HandcyclePage = lazy(() =>
+  import('./handcycle-pages').then(({ HandcyclePage }) => ({ default: HandcyclePage })),
+);
+const MakerPage = lazy(() =>
+  import('./handcycle-pages').then(({ MakerPage }) => ({ default: MakerPage })),
+);
+
+/** A page that comes when it is opened. */
+const later = (page: ReactNode) => (
+  <Suspense fallback={<main className={`${WIDTH} min-h-dvh py-8 text-ink2`}>Loading…</main>}>
+    {page}
+  </Suspense>
 );
 
 /** A page, and the part of it to begin at. A new one each time, so that each is gone to. */
@@ -31,6 +60,11 @@ function pageFor(page: Page, day: string) {
   const [kind, value = ''] = page.split('=');
   if (kind === 'sport' && isSport(value))
     return { title: sportName(value), body: <SportPage key={value} sport={value} day={day} /> };
+  if (kind === 'map' && (isSport(value) || value === 'makers'))
+    return {
+      title: `${value === 'makers' ? 'Equipment makers' : sportName(value)} on the map`,
+      body: <LandingPage key={value} day={day} kind={value} />,
+    };
   if (kind === 'grants') {
     const need = isNeed(value) ? value : null;
     return { title: 'Grant guide', body: <GrantsPage day={day} need={need} /> };
@@ -49,14 +83,29 @@ function pageFor(page: Page, day: string) {
     if (organization)
       return {
         title: organization.name,
-        body: (
-          <Suspense
-            fallback={<main className={`${WIDTH} min-h-dvh py-8 text-ink2`}>Loading…</main>}
-          >
-            <OrganizationPage key={value} organization={organization} day={day} />
-          </Suspense>
-        ),
+        body: later(<OrganizationPage key={value} organization={organization} day={day} />),
       };
+  }
+  if (kind === 'handcycles') {
+    if (!isStyle(value)) return { title: 'Handcycle guide', body: <HandcyclesPage /> };
+    const style = styleOf(value);
+    return {
+      title: `${style.name} handcycles`,
+      body: later(<StylePage key={value} style={style} />),
+    };
+  }
+  if (kind === 'handcycle') {
+    const handcycle = handcycleOf(value);
+    if (handcycle)
+      return {
+        title: handcycle.name,
+        body: later(<HandcyclePage key={value} handcycle={handcycle} />),
+      };
+  }
+  if (kind === 'makers') return { title: 'Equipment makers', body: <MakersPage /> };
+  if (kind === 'maker') {
+    const maker = makerOf(value);
+    if (maker) return { title: maker.name, body: later(<MakerPage key={value} maker={maker} />) };
   }
   const funder = funderOf(value);
   if (funder)
@@ -64,7 +113,7 @@ function pageFor(page: Page, day: string) {
       title: `${funder.name} grants`,
       body: <FunderPage key={value} funder={funder} day={day} />,
     };
-  return { title: null, body: <LandingPage day={day} /> };
+  return { title: null, body: <LandingPage day={day} kind={null} /> };
 }
 
 export const titleOf = (page: Page, day: string): string => {
@@ -84,6 +133,7 @@ export function App({ page, part = '', written }: AppProps) {
   const [day, setDay] = useState(written);
   useEffect(() => {
     setDay(today());
+    startRemembering();
   }, []);
   const { body } = pageFor(shown.page, day);
   const title = titleOf(shown.page, day);

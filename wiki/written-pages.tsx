@@ -5,8 +5,9 @@ import { App, titleOf } from './app';
 import { CAMPS } from './camps';
 import { today } from './dates';
 import { FUNDERS, NEEDS } from './grants';
+import { HANDCYCLES, STYLES } from './handcycles';
 import { detailsOf } from './organization-pages';
-import { COUNTED_SPORTS, ORGANIZATIONS } from './organizations';
+import { COUNTED_SPORTS, MAKERS, ORGANIZATIONS } from './organizations';
 
 /**
  * Every page of the wiki as HTML with its words in it, for search engines and for whoever
@@ -32,6 +33,7 @@ export const PAGES: readonly Written[] = [
   { page: 'grants=', about: 'Grants for people with disabilities, by the date to apply.' },
   ...COUNTED_SPORTS.flatMap(({ id, name }): Written[] => [
     { page: `sport=${id}`, about: `${name}: adaptive programs near you, camps and grants.` },
+    { page: `map=${id}`, about: `${name}: adaptive programs on a map.` },
     { page: `camps=${id}`, about: `Multi-day adaptive camps: ${name}.` },
   ]),
   ...NEEDS.map(
@@ -39,6 +41,25 @@ export const PAGES: readonly Written[] = [
   ),
   ...FUNDERS.map(({ id, about }): Written => ({ page: `grant=${id}`, about })),
   ...CAMPS.map(({ id, about }): Written => ({ page: `camp=${id}`, about })),
+  {
+    page: 'handcycles=',
+    about: 'Every type of handcycle: pros, cons, prices and where to try one.',
+  },
+  ...STYLES.map(({ id, about }): Written => ({ page: `handcycles=${id}`, about })),
+  ...HANDCYCLES.map(
+    ({ slug, name, about }): Written => ({
+      page: `handcycle=${slug}`,
+      about: about || `${name}: price, tags and where to find one.`,
+    }),
+  ),
+  { page: 'map=makers', about: 'Companies that make adaptive sports equipment, on a map.' },
+  { page: 'makers=', about: 'Companies that make adaptive sports equipment, on a map.' },
+  ...MAKERS.map(
+    ({ slug, name, makes = [] }): Written => ({
+      page: `maker=${slug}`,
+      about: `${name}: ${makes.join(', ') || 'adaptive equipment'}.`,
+    }),
+  ),
   ...ORGANIZATIONS.map(
     (organization): Written => ({
       page: `org=${organization.slug}`,

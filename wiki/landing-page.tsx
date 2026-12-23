@@ -1,8 +1,10 @@
+import { ArrowRight } from 'lucide-react';
 import { Find } from './find';
-import { COUNTED_SPORTS, ORGANIZATIONS, PLACE_COUNT } from './organizations';
+import { StyleCards } from './handcycle-cards';
+import { type Kind, MAKER_COUNT, ORGANIZATIONS, PLACE_COUNT } from './organizations';
 import trail from './pictures/trail.webp';
 import { Camps, Grants, Join } from './sections';
-import { HEADING, PageLink, WIDTH } from './shell';
+import { HEADING, LINK, PageLink, WIDTH } from './shell';
 
 /** Whose wiki this is, and what it is for. Short, so that the map is on the first screen. */
 function About() {
@@ -40,31 +42,32 @@ function About() {
   );
 }
 
-function Sports() {
+function EquipmentGuide() {
   return (
-    <section id="sports" className="mt-14 sm:mt-16">
-      <h2 className={HEADING}>Browse by sport</h2>
-      <ul className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
-        {COUNTED_SPORTS.map(({ id, name, about, icon: Icon, count }) => (
-          <li key={id}>
-            <PageLink
-              page={`sport=${id}`}
-              className="flex h-full flex-col rounded-2xl border border-line bg-paper p-4 hover:border-emphasis"
-            >
-              <Icon aria-hidden="true" className="h-8 w-8 self-start text-emphasis" />
-              <span className="mt-3 font-bold text-[1.125rem] leading-snug">{name}</span>
-              <span className="mt-1 hidden text-ink2 sm:block">{about}</span>
-              <span className="mt-auto pt-2">{count} places</span>
-            </PageLink>
-          </li>
-        ))}
-      </ul>
+    <section id="equipment" className="mt-14 sm:mt-16">
+      <h2 className={HEADING}>Equipment guide</h2>
+      <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
+        Handcycles first: what each type is good for, what it costs, and where to find one.
+      </p>
+      <StyleCards />
+      <div className="mt-5 flex flex-wrap items-center gap-x-7 gap-y-3">
+        <PageLink
+          page="handcycles="
+          className="inline-flex min-h-13 items-center justify-center gap-2 rounded-full bg-navy px-7 font-bold text-[1.0625rem] text-white"
+        >
+          Compare the types
+          <ArrowRight aria-hidden="true" className="h-5 w-5" />
+        </PageLink>
+        <PageLink page="makers=" className={`${LINK} inline-flex min-h-11 items-center`}>
+          See all {MAKER_COUNT} equipment makers
+        </PageLink>
+      </div>
     </section>
   );
 }
 
-/** The wiki's front page: whose it is, the map, the sports, camps, grants, and the club. */
-export function LandingPage({ day }: { day: string }) {
+/** The wiki's front page: whose it is, the map, equipment, camps, grants, and the club. */
+export function LandingPage({ day, kind }: { day: string; kind: Kind }) {
   return (
     <main className={`${WIDTH} pt-4 pb-14 sm:pt-5`}>
       <About />
@@ -76,9 +79,9 @@ export function LandingPage({ day }: { day: string }) {
         organizations.
       </p>
       <div className="mt-4">
-        <Find sport={null} />
+        <Find kind={null} first={kind} />
       </div>
-      <Sports />
+      <EquipmentGuide />
       <Camps day={day} sport={null} />
       <Grants day={day} />
       <Join />

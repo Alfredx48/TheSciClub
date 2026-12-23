@@ -1,13 +1,10 @@
 import { createContext, type MouseEvent, type ReactNode, use } from 'react';
 import { hrefOf, type Page } from './address';
-import { OLD_WIKI } from './old-wiki';
 import logo from './pictures/able-bodied-logo.jpg';
 
 export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
 export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
 export const LINK = 'font-bold text-emphasis underline underline-offset-4 hover:decoration-2';
-/** Until equipment has a page here, today's wiki has it. */
-export const HANDCYCLES = `${OLD_WIKI}/shelves/handcycle-manufacturers`;
 export const SUGGEST = 'https://ablebodied.org/update/';
 
 /** Opens a page, at one of its parts. */
@@ -47,7 +44,7 @@ export function PageLink({ page, part, current, className, children }: PageLinkP
 
 const NAV: readonly { page?: Page; part?: string; label: string }[] = [
   { part: '#map', label: 'Map' },
-  { part: '#sports', label: 'Sports' },
+  { part: '#equipment', label: 'Equipment' },
   { page: 'camps=', label: 'Camps' },
   { page: 'grants=', label: 'Grants' },
   { part: '#join', label: 'Join' },
@@ -93,9 +90,9 @@ export function Shell({ children }: { children: ReactNode }) {
           <a href={SUGGEST} className={`${LINK} flex min-h-11 items-center`}>
             Suggest an edit
           </a>
-          <a href={HANDCYCLES} className={`${LINK} flex min-h-11 items-center`}>
-            Handcycles
-          </a>
+          <PageLink page="handcycles=" className={`${LINK} flex min-h-11 items-center`}>
+            Handcycle guide
+          </PageLink>
           <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
             About Able Bodied
           </a>

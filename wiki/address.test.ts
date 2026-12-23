@@ -8,6 +8,8 @@ it('opens a page by its address, also one of the first kind, and the front page 
   expect(at(hrefOf('org=borp-adaptive-sports'))).toBe('org=borp-adaptive-sports');
   expect(at('/?org=borp-adaptive-sports')).toBe('org=borp-adaptive-sports');
   expect(at(hrefOf('camps='))).toBe('camps=');
+  expect(at('/handcycle/bowhead-rx')).toBe('handcycle=bowhead-rx');
+  expect(at('/maker/nobody')).toBe('makers=');
   expect(at('/org/nobody')).toBe('');
 });
 

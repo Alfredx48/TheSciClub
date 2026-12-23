@@ -1,19 +1,38 @@
 import { campOf } from './camps';
 import { type FunderId, isFunder, isNeed, type NeedId } from './grants';
-import { organizationOf } from './organizations';
+import { handcycleOf, isStyle, type StyleId } from './handcycles';
+import { makerOf, organizationOf } from './organizations';
 import { isSport, type SportId } from './sports';
 
 /** A page of the wiki, as it is written in the address. `org=able-bodied` is at /org/able-bodied. */
 export type Page =
   | ''
+  /** The front page, its map showing one sport or the makers. */
+  | `map=${SportId | 'makers'}`
   | `sport=${SportId}`
   | `grants=${NeedId | ''}`
   | `grant=${FunderId}`
   | `camp=${string}`
   | `camps=${SportId | ''}`
-  | `org=${string}`;
+  | `org=${string}`
+  | `handcycles=${StyleId | ''}`
+  | `handcycle=${string}`
+  | 'makers='
+  | `maker=${string}`;
 
-const KEYS = ['sport', 'grants', 'grant', 'camp', 'camps', 'org'] as const;
+const KEYS = [
+  'map',
+  'sport',
+  'grants',
+  'grant',
+  'camp',
+  'camps',
+  'org',
+  'handcycles',
+  'handcycle',
+  'makers',
+  'maker',
+] as const;
 
 const pathOf = (page: Page): string => `/${page.replace('=', '/').replace(/\/$/, '')}`;
 
@@ -32,6 +51,8 @@ export function pageInAddress(
   address: Pick<Location, 'pathname' | 'search'> = window.location,
 ): Page {
   const asked = askedFor(address);
+  const onMap = asked.get('map');
+  if (isSport(onMap) || onMap === 'makers') return `map=${onMap}`;
   const sport = asked.get('sport');
   if (isSport(sport)) return `sport=${sport}`;
   const funder = asked.get('grant');
@@ -42,6 +63,13 @@ export function pageInAddress(
   if (campsFor !== null) return `camps=${isSport(campsFor) ? campsFor : ''}`;
   const organization = asked.get('org');
   if (organization !== null && organizationOf(organization)) return `org=${organization}`;
+  const handcycle = asked.get('handcycle');
+  if (handcycle !== null && handcycleOf(handcycle)) return `handcycle=${handcycle}`;
+  const style = asked.get('handcycles') ?? handcycle;
+  if (style !== null) return `handcycles=${isStyle(style) ? style : ''}`;
+  const maker = asked.get('maker');
+  if (maker !== null && makerOf(maker)) return `maker=${maker}`;
+  if (maker !== null || asked.has('makers')) return 'makers=';
   const need = asked.get('grants');
   if (isNeed(need)) return `grants=${need}`;
   return asked.has('grants') || asked.has('grant') ? 'grants=' : '';

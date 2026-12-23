@@ -4,7 +4,7 @@ import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
 import { Get1Help2, GrantCards } from './grant-cards';
 import { comingUp, GRANT_COUNT } from './grants';
-import { HEADING, PageLink } from './shell';
+import { HEADING, LINK, PageLink } from './shell';
 import type { SportId } from './sports';
 
 const NEXT_CAMPS = 6;
@@ -45,6 +45,46 @@ export function Grants({ day }: { day: string }) {
         See all {GRANT_COUNT} grants
         <ArrowRight aria-hidden="true" className="h-5 w-5" />
       </PageLink>
+    </section>
+  );
+}
+
+/** The way to a first ride. */
+export function Lessons() {
+  return (
+    <section className="mt-14 rounded-2xl border border-line bg-paper p-5 sm:mt-16 sm:p-6 lg:grid lg:grid-cols-[1fr_auto] lg:items-center lg:gap-10">
+      <div>
+        <h2 className="font-bold font-display text-[1.375rem] leading-snug">
+          Never tried a handcycle?
+        </h2>
+        <p className="mt-1.5 max-w-[44rem] text-[1.0625rem]">
+          Able Bodied gives free 1:1 lessons on electric assist handcycles in San Jose and
+          Sebastopol, California, and answers questions by video call from anywhere.
+        </p>
+      </div>
+      <a
+        href="https://ablebodied.org/#lessons"
+        className="mt-4 flex min-h-13 items-center justify-center gap-2 rounded-full bg-navy px-7 font-bold text-[1.0625rem] text-white lg:mt-0"
+      >
+        Book a free lesson
+        <ArrowRight aria-hidden="true" className="h-5 w-5" />
+      </a>
+    </section>
+  );
+}
+
+/** The way to the grants. */
+export function Paying() {
+  return (
+    <section className="mt-14 sm:mt-16">
+      <h2 className={HEADING}>Help paying for it</h2>
+      <p className="mt-2 max-w-[42rem] text-[1.0625rem]">
+        Grants can pay for part of your equipment, lessons or a camp, and Get1Help2 guides you
+        through applying.{' '}
+        <PageLink page="grants=" className={LINK}>
+          See the grant guide
+        </PageLink>
+      </p>
     </section>
   );
 }

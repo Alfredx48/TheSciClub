@@ -9,6 +9,8 @@ export interface Equipment {
   /** Only where it is known: nothing is said about the others. */
   quad?: boolean;
   picture?: string;
+  /** Its page here, where it is a handcycle that has one. */
+  cycle?: string;
 }
 
 /** What is known about one of its places, besides what the map needs. */

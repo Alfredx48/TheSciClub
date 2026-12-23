@@ -1,4 +1,4 @@
-import { OLD_WIKI } from './old-wiki';
+import data from './data/handcycles.json';
 import atv from './pictures/bowhead-reach.webp';
 import offRoad from './pictures/bowhead-rogue.webp';
 import tadpole from './pictures/bowhead-rx.webp';
@@ -9,133 +9,175 @@ import recreational from './pictures/top-end-excelerator.webp';
 import gravel from './pictures/top-end-force-3.webp';
 import road from './pictures/top-end-force-g.webp';
 
-/** Until each has a page here, today's wiki lists the models of a style, with prices. */
-const STYLES_BOOK = `${OLD_WIKI}/books/handcycle-styles/page/`;
-
-export interface CycleStyle {
-  name: string;
-  about: string;
-  /** From the wiki's own lists of pros and cons. */
-  good: string;
-  mind: string;
-  picture: string;
-  /** What the picture shows. */
-  model: string;
-  link: string;
-  models: number;
-  /** Those with a motor that helps, fitted or as an option. Not said for what has no crank. */
-  eAssist?: number;
-  /** Those that can be ordered with controls or grips for quadriplegics. */
-  quad: number;
-}
-
-/** The styles on the wiki, the easiest to start on first. Counted on December 22, 2026. */
-export const CYCLE_STYLES: readonly CycleStyle[] = [
+/** The types, the easiest to start on first. What is good and bad about each is from the first wiki. */
+export const STYLES = [
   {
+    id: 'delta-recreational',
     name: 'Recreational',
-    about: 'Two wheels in the back and one in front, with a seat as high as a wheelchair’s.',
-    good: 'Easy to get on and off, simpler, costs less',
-    mind: 'Can tip in turns, not meant for long rides',
+    about:
+      'Two wheels in the back and one in front, with a seat as high as a wheelchair’s, so you slide across.',
+    pros: ['Easy to get on and off', 'Usually simpler', 'Costs less'],
+    cons: ['Not made for long, hard rides', 'Can tip if you turn too fast'],
     picture: recreational,
-    model: 'Top End Excelerator',
-    link: `${STYLES_BOOK}delta-recreational`,
-    models: 14,
-    eAssist: 4,
-    quad: 3,
+    shows: 'Top End Excelerator',
   },
   {
+    id: 'delta-gravel',
     name: 'Gravel',
-    about: 'Low and stable, with mountain bike tires and no suspension.',
-    good: 'Comfortable, for roads and gravel',
-    mind: 'Wide turns, front wheel can spin on steep gravel',
+    about:
+      'Two wheels in the back and one in front, low, on mountain bike tires with no suspension. A great first handcycle, and very comfortable with e-assist.',
+    pros: [
+      'Low, so it is stable in turns',
+      'More room to swing a leg over the crank',
+      'A simpler drivetrain, with less to go wrong',
+      'More comfortable than two wheels in front',
+    ],
+    cons: [
+      'Needs a lot of room to turn',
+      'Less clearance than an off-road handcycle',
+      'The front wheel can spin going uphill on gravel',
+    ],
     picture: gravel,
-    model: 'Top End Force 3',
-    link: `${STYLES_BOOK}delta-gravel`,
-    models: 16,
-    eAssist: 11,
-    quad: 12,
+    shows: 'Top End Force 3',
   },
   {
+    id: 'delta-road',
     name: 'Road',
-    about: 'Very low: you lie almost flat. Built to be light.',
-    good: 'Fast, stable in turns',
-    mind: 'Hard for drivers to see, almost no clearance',
+    about: 'Very low to the ground: you lie almost flat. Built to be light and fast.',
+    pros: [
+      'Low, so it is stable in turns',
+      'Little wind resistance, so you go faster',
+      'Usually lighter, which helps getting it into a car',
+    ],
+    cons: [
+      'Hard for drivers to see',
+      'Almost no clearance',
+      'The front wheel can spin going uphill on gravel',
+    ],
     picture: road,
-    model: 'Top End Force G',
-    link: `${STYLES_BOOK}delta-road`,
-    models: 21,
-    eAssist: 3,
-    quad: 13,
+    shows: 'Top End Force G',
   },
   {
+    id: 'delta-off-road',
     name: 'Off-road, one wheel in front',
-    about: 'Like the gravel style, with suspension for rougher ground.',
-    good: 'Smooth ride, even over potholes',
-    mind: 'Wide turns, front wheel can spin on climbs',
+    about: 'Like the gravel type, with suspension for rougher ground.',
+    pros: ['Goes off-road', 'Suspension smooths the ride, also over potholes'],
+    cons: [
+      'The front wheel drives it, so it can lose grip on climbs',
+      'Needs too much room to turn for many trails',
+    ],
     picture: offRoad,
-    model: 'Bowhead Rogue',
-    link: `${STYLES_BOOK}delta-off-road`,
-    models: 10,
-    eAssist: 9,
-    quad: 8,
+    shows: 'Bowhead Rogue',
   },
   {
+    id: 'tadpole',
     name: 'Off-road, two wheels in front',
-    about: 'Also called a tadpole. The back wheel drives it.',
-    good: 'Tight turns, grips well on climbs',
-    mind: 'Sits high, so it can tip',
+    about: 'Also called a tadpole. The single back wheel drives it.',
+    pros: [
+      'Turns tightly',
+      'The back wheel drives it, for better grip going uphill',
+      'A high seat is easier to transfer to, though lifting a leg over the crank can be hard',
+    ],
+    cons: ['Sits high, so it can tip', 'A fairly complicated drivetrain'],
     picture: tadpole,
-    model: 'Bowhead RX',
-    link: `${STYLES_BOOK}tadpole`,
-    models: 13,
-    eAssist: 11,
-    quad: 9,
+    shows: 'Bowhead RX',
   },
   {
+    id: 'prone',
     name: 'Prone',
-    about: 'You kneel, facing forward and down, and hold a handlebar.',
-    good: 'Steep descents and rocks',
-    mind: 'Harder to get into, to crank and to steer',
+    about: 'You kneel, facing forward and down. The most capable on steep descents and rocks.',
+    pros: [
+      'Good for going downhill, with a handlebar like a regular bike',
+      'You can balance off rocks with your arms',
+    ],
+    cons: ['Harder to transfer to', 'Harder to crank and steer', 'Less comfortable'],
     picture: prone,
-    model: 'Reactive Adaptations Hammerhead',
-    link: `${STYLES_BOOK}prone`,
-    models: 6,
-    eAssist: 6,
-    quad: 0,
+    shows: 'Reactive Adaptations Hammerhead',
   },
   {
+    id: 'attachable',
     name: 'Attachable',
-    about: 'A third wheel with a hand crank that clamps onto your wheelchair.',
-    good: 'No transfer, and your wheelchair comes along',
-    mind: 'Poor grip uphill, tips more easily',
+    about: 'A third wheel with a hand crank that clamps onto your own wheelchair.',
+    pros: ['No transfer', 'Easier to store', 'Your wheelchair comes with you'],
+    cons: ['Usually poor grip going uphill', 'Your wheelchair tips more easily'],
     picture: attachable,
-    model: 'Stricker City Max',
-    link: `${STYLES_BOOK}attachable`,
-    models: 22,
-    eAssist: 16,
-    quad: 18,
+    shows: 'Stricker City Max',
   },
   {
+    id: 'a-atv',
     name: 'Adaptive ATV',
-    about: 'Four wheels and no crank, for trails that most handcycles cannot ride.',
-    good: 'Reaches places you thought were out of reach',
-    mind: 'Less of a workout',
+    about: 'No crank, but it goes off-road, often where most handcycles cannot.',
+    pros: ['Gets you to places you never thought you could go'],
+    cons: ['Less of a workout', 'Less of a challenge'],
     picture: atv,
-    model: 'Bowhead Reach',
-    link: `${STYLES_BOOK}a-atv`,
-    models: 10,
-    quad: 7,
+    shows: 'Bowhead Reach',
   },
   {
+    id: 'recumbent-trike',
     name: 'Recumbent trike',
     about: 'Pedaled with your feet, sitting back between three wheels.',
-    good: 'Easier to balance than a bike',
-    mind: 'You need strength in your legs',
+    pros: ['Three wheels, so it is easier to balance'],
+    cons: ['Heavier than a two-wheel bike', 'You need strength in your legs'],
     picture: trike,
-    model: 'Reactive Adaptations Stinger',
-    link: `${STYLES_BOOK}recumbent-trike-ezN`,
-    models: 1,
-    eAssist: 1,
-    quad: 0,
+    shows: 'Reactive Adaptations Stinger',
   },
-];
+] as const satisfies readonly {
+  id: string;
+  name: string;
+  about: string;
+  pros: readonly string[];
+  cons: readonly string[];
+  picture: string;
+  /** What the picture shows. */
+  shows: string;
+}[];
+
+export type Style = (typeof STYLES)[number];
+export type StyleId = Style['id'];
+
+export const isStyle = (value: string): value is StyleId => STYLES.some(({ id }) => id === value);
+export const styleOf = (id: StyleId): Style => STYLES.find((style) => style.id === id) ?? STYLES[0];
+
+/** One model. What is missing is not known, and nothing is said about it. */
+export interface Handcycle {
+  slug: string;
+  name: string;
+  /** Its maker's page. */
+  maker: string;
+  style: StyleId;
+  about: string;
+  /** As it is asked, in the currency it is asked in. */
+  price?: string;
+  /** In US dollars, where that is how it is sold new. */
+  usd?: number;
+  /** When the price was looked up. */
+  checked?: string;
+  eAssist?: 'yes' | 'option' | 'no' | 'motor';
+  /** Can be ordered with controls or grips for quadriplegics. */
+  quad?: boolean;
+  suspension?: boolean;
+  picture?: string;
+  /** Its maker's or seller's page. */
+  link?: string;
+  specs?: Readonly<Record<string, string>>;
+}
+
+export const HANDCYCLES: readonly Handcycle[] = (data as unknown as Handcycle[]).toSorted((a, b) =>
+  a.name.localeCompare(b.name, 'en'),
+);
+
+export const handcycleOf = (slug: string): Handcycle | undefined =>
+  HANDCYCLES.find((one) => one.slug === slug);
+
+export const ofStyle = (style: StyleId): Handcycle[] =>
+  HANDCYCLES.filter((one) => one.style === style);
+
+const inDollars = (usd: number) => `$${usd.toLocaleString('en-US')}`;
+
+/** "$1,449 to $5,999": from the cheapest to the dearest whose price in US dollars is known. */
+export function priceRange(cycles: readonly Handcycle[]): string | undefined {
+  const known = cycles.flatMap(({ usd }) => usd ?? []);
+  if (known.length === 0) return undefined;
+  const [least, most] = [Math.min(...known), Math.max(...known)];
+  return least === most ? inDollars(least) : `${inDollars(least)} to ${inDollars(most)}`;
+}

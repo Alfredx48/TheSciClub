@@ -1,12 +1,14 @@
+import { useMemo } from 'react';
 import { CampLists } from './camp-cards';
 import { CAMPS_BEFORE, CAMPS_CHECKED, campsFrom } from './camps';
+import { CampsMap } from './camps-map';
 import { dayWords, monthAndYear } from './dates';
 import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
 import { SPORTS, type SportId, sportName } from './sports';
 
 /** Every camp we know of, month by month, for one sport or for all. */
 export function CampsPage({ day, sport }: { day: string; sport: SportId | null }) {
-  const camps = campsFrom(day, sport);
+  const camps = useMemo(() => campsFrom(day, sport), [day, sport]);
   const before = CAMPS_BEFORE.filter(({ other }) => !sport || (sport === 'cycling' && !other));
   const offered = SPORTS.filter(({ id }) => id === sport || campsFrom(day, id).length > 0);
   const months = [...new Set(camps.map(({ from }) => monthAndYear(from)))];
@@ -40,7 +42,8 @@ export function CampsPage({ day, sport }: { day: string; sport: SportId | null }
           </li>
         ))}
       </ul>
-      <p className="mt-4">{camps.length === 1 ? '1 camp' : `${camps.length} camps`}</p>
+      <p className="mt-5 font-bold">{camps.length === 1 ? '1 camp' : `${camps.length} camps`}</p>
+      <CampsMap key={sport} camps={camps} />
       {months.map((month) => (
         <section key={month} className="mt-9">
           <h2 className={HEADING}>{month}</h2>

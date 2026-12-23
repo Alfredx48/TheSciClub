@@ -9,12 +9,13 @@ import {
   Phone,
   Zap,
 } from 'lucide-react';
-import { lazy, type ReactNode, Suspense, useMemo, useState } from 'react';
+import { type ReactNode, Suspense, useMemo, useState } from 'react';
 import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
 import { Fact } from './facts';
 import { FUNDERS } from './grants';
 import { QuadFriendly } from './icons';
+import { WikiMap } from './lazy-map';
 import { onOldWiki } from './old-wiki';
 import { type Details, detailsOf, type Equipment } from './organization-pages';
 import { isPlaced, type Organization, type Place, townOf } from './organizations';
@@ -23,8 +24,6 @@ import { PlaceSheet } from './place-sheet';
 import { Join } from './sections';
 import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
 import { sportName } from './sports';
-
-const WikiMap = lazy(() => import('./map').then(({ WikiMap }) => ({ default: WikiMap })));
 
 const CARD = 'rounded-2xl border border-line bg-paper p-5 sm:p-6';
 /** Places shown under one program before the rest are asked for. */
@@ -141,7 +140,7 @@ function PlaceList({
 }
 
 function OneEquipment({ item }: { item: Equipment }) {
-  const { name, about, style, eAssist, quad, picture } = item;
+  const { name, about, style, eAssist, quad, picture, cycle } = item;
   return (
     <li className="flex flex-col overflow-hidden rounded-2xl border border-line bg-paper">
       {picture ? (
@@ -155,7 +154,15 @@ function OneEquipment({ item }: { item: Equipment }) {
         <p className="grid h-40 place-items-center bg-tint text-ink2">No picture yet</p>
       )}
       <div className="flex grow flex-col border-line border-t p-4">
-        <h3 className="font-bold text-[1.0625rem] leading-snug">{name}</h3>
+        <h3 className="font-bold text-[1.0625rem] leading-snug">
+          {cycle ? (
+            <PageLink page={`handcycle=${cycle}`} className={LINK}>
+              {name}
+            </PageLink>
+          ) : (
+            name
+          )}
+        </h3>
         {(style ?? about) && <p className="mt-0.5 text-ink2">{style ?? about}</p>}
         {(eAssist ?? quad) && (
           <ul className="mt-auto flex flex-wrap gap-x-4 gap-y-1 pt-3">
@@ -280,7 +287,6 @@ export function OrganizationPage({ organization, day }: PageProps) {
       {picked.length > 0 && (
         <PlaceSheet
           places={placed.filter((place) => picked.includes(place.id))}
-          here
           onClose={() => {
             setPicked([]);
           }}
@@ -353,7 +359,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
                   {sports.map((sport) => (
                     <li key={sport}>
                       <PageLink
-                        page={`sport=${sport}`}
+                        page={`map=${sport}`}
+                        part="#map"
                         className="flex min-h-11 items-center rounded-full bg-tint px-4 font-bold text-emphasis hover:underline"
                       >
                         {sportName(sport)}

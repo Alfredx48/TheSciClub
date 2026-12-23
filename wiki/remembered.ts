@@ -1,0 +1,29 @@
+import type { Camera } from './map';
+import type { Kind } from './organizations';
+
+/** What the map was showing, so that the browser's Back returns to it from an organization's page. */
+export interface Remembered {
+  kind: Kind;
+  words: string;
+  /** The whole world rather than the part around the visitor. */
+  wide: boolean;
+  /** The organization shown alone. */
+  only: string | null;
+  shown: number;
+  camera: Camera | null;
+}
+
+let running = false;
+/** The page as it was written out is taken over first: until then nothing may differ from it. */
+export const startRemembering = () => {
+  running = true;
+};
+
+export function remembered(): Remembered | null {
+  if (!running) return null;
+  return (window.history.state as { find?: Remembered } | null)?.find ?? null;
+}
+
+export function remember(find: Remembered) {
+  window.history.replaceState({ find }, '');
+}

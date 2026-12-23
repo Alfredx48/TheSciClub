@@ -1,5 +1,6 @@
 import 'maplibre-gl/dist/maplibre-gl.css';
 import {
+  type ExpressionSpecification,
   type GeoJSONSource,
   LngLatBounds,
   Map as MapLibreMap,
@@ -8,7 +9,6 @@ import {
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef } from 'react';
-import type { Placed } from './organizations';
 
 setWorkerUrl(workerUrl);
 
@@ -20,54 +20,82 @@ const NAMES = 'names';
 const NAVY = '#102a4c';
 const GOLD = '#d4a83a';
 /** Clear of the map's credits, along its foot. */
-const PADDING = { top: 48, right: 48, bottom: 72, left: 48 };
+const PADDING = { top: 76, right: 48, bottom: 72, left: 48 };
+const ALL_MAKERS: ExpressionSpecification = ['==', ['get', 'makers'], ['get', 'point_count']];
 /** Half a 44px target around a tap. */
 const REACH = 22;
 /** Closer than this, places in one circle are at one address: list them instead of zooming. */
 const CLOSEST = 14;
 
-interface Props {
-  places: readonly Placed[];
+/** Anything with a spot on the map. */
+export interface Point {
+  id: string;
+  latitude: number;
+  longitude: number;
+  /** Drawn in the other colors. */
+  maker?: true;
+}
+
+export interface Camera {
+  center: [longitude: number, latitude: number];
+  zoom: number;
+}
+
+type Spot = Pick<Point, 'latitude' | 'longitude'>;
+
+interface Props<T extends Point> {
+  places: readonly T[];
+  /** The part of the map to show. All of the places, if it is not given. */
+  focus?: readonly Spot[];
+  /** Where to begin instead: as it was left. */
+  camera?: Camera | null;
   /** What is written under its pin. */
-  labelOf: (place: Placed) => string;
+  labelOf: (place: T) => string;
   /** Which of them are in the part of the map on screen, told each time it stops moving. */
-  onView: (ids: string[], of: readonly Placed[]) => void;
+  onView: (ids: string[], of: readonly T[], camera: Camera) => void;
   /** One pin, or several at one address. */
   onPick: (ids: string[]) => void;
   /** The map could not be shown. */
   onFail: () => void;
 }
 
-function around(places: readonly Placed[]): LngLatBounds {
+function around(places: readonly Spot[]): LngLatBounds {
   const bounds = new LngLatBounds();
   for (const { longitude, latitude } of places) bounds.extend([longitude, latitude]);
   return bounds;
 }
 
-const featuresOf = ({ places, labelOf }: Pick<Props, 'places' | 'labelOf'>) => ({
+const featuresOf = <T extends Point>({
+  places,
+  labelOf,
+}: Pick<Props<T>, 'places' | 'labelOf'>) => ({
   type: 'FeatureCollection' as const,
   features: places.map((place) => ({
     type: 'Feature' as const,
-    properties: { id: place.id, label: labelOf(place) },
+    properties: {
+      id: place.id,
+      label: labelOf(place),
+      pin: place.maker ? 'maker' : 'pin',
+    },
     geometry: { type: 'Point' as const, coordinates: [place.longitude, place.latitude] },
   })),
 });
 
 /** A pin drawn at twice its size, for sharp screens. */
-function pinImage(): ImageData | null {
+function pinImage(color: string, dot: string): ImageData | null {
   const canvas = document.createElement('canvas');
   canvas.width = 56;
   canvas.height = 72;
   const context = canvas.getContext('2d');
   if (!context) return null;
   context.scale(2, 2);
-  context.fillStyle = NAVY;
+  context.fillStyle = color;
   context.strokeStyle = '#fff';
   context.lineWidth = 2;
   const drop = new Path2D('M14 34C14 34 26 21 26 13A12 12 0 0 0 2 13C2 21 14 34 14 34Z');
   context.fill(drop);
   context.stroke(drop);
-  context.fillStyle = GOLD;
+  context.fillStyle = dot;
   context.beginPath();
   context.arc(14, 13, 4.5, 0, Math.PI * 2);
   context.fill();
@@ -81,6 +109,7 @@ function addLayers(map: MapLibreMap): void {
     cluster: true,
     clusterRadius: 58,
     clusterMaxZoom: 17,
+    clusterProperties: { makers: ['+', ['case', ['==', ['get', 'pin'], 'maker'], 1, 0]] },
   });
   map.addLayer({
     id: CIRCLES,
@@ -88,7 +117,8 @@ function addLayers(map: MapLibreMap): void {
     source: SOURCE,
     filter: ['has', 'point_count'],
     paint: {
-      'circle-color': NAVY,
+      // Gold like their pins, where all of them are makers.
+      'circle-color': ['case', ALL_MAKERS, GOLD, NAVY],
       'circle-radius': ['step', ['get', 'point_count'], 16, 10, 20, 50, 25],
       'circle-stroke-color': '#fff',
       'circle-stroke-width': 2,
@@ -105,7 +135,7 @@ function addLayers(map: MapLibreMap): void {
       'text-size': 14,
       'text-allow-overlap': true,
     },
-    paint: { 'text-color': '#fff' },
+    paint: { 'text-color': ['case', ALL_MAKERS, NAVY, '#fff'] },
   });
   // A pin's name, as on the club's map, where there is room for it. Under the
   // pins, which take their room first, so that no name covers one.
@@ -125,15 +155,20 @@ function addLayers(map: MapLibreMap): void {
     },
     paint: { 'text-color': NAVY, 'text-halo-color': '#fff', 'text-halo-width': 1.6 },
   });
-  const pin = pinImage();
-  if (pin) map.addImage('pin', pin, { pixelRatio: 2 });
+  for (const [name, color, dot] of [
+    ['pin', NAVY, GOLD],
+    ['maker', GOLD, NAVY],
+  ] as const) {
+    const pin = pinImage(color, dot);
+    if (pin) map.addImage(name, pin, { pixelRatio: 2 });
+  }
   map.addLayer({
     id: PINS,
     type: 'symbol',
     source: SOURCE,
     filter: ['!', ['has', 'point_count']],
     layout: {
-      'icon-image': 'pin',
+      'icon-image': ['get', 'pin'],
       'icon-anchor': 'bottom',
       'icon-allow-overlap': true,
       'icon-padding': 0,
@@ -146,14 +181,22 @@ function addLayers(map: MapLibreMap): void {
  * also listed beside it (landing-page.tsx), which is what a keyboard or a
  * screen reader uses.
  */
-export function WikiMap({ places, labelOf, onView, onPick, onFail }: Props) {
+export function WikiMap<T extends Point>({
+  places,
+  focus = places,
+  camera = null,
+  labelOf,
+  onView,
+  onPick,
+  onFail,
+}: Props<T>) {
   const box = useRef<HTMLDivElement>(null);
   const map = useRef<MapLibreMap | null>(null);
   const ready = useRef(false);
   // What the map's own listeners read: the newest of each, without making the map again.
-  const latest = useRef({ places, labelOf, onView, onPick, onFail });
+  const latest = useRef({ places, focus, camera, labelOf, onView, onPick, onFail });
   useEffect(() => {
-    latest.current = { places, labelOf, onView, onPick, onFail };
+    latest.current = { places, focus, camera, labelOf, onView, onPick, onFail };
   });
 
   useEffect(() => {
@@ -165,12 +208,13 @@ export function WikiMap({ places, labelOf, onView, onPick, onFail }: Props) {
         container: box.current,
         style: STYLE,
         // One place is shown with its town around it; the world, when a search found none.
-        ...(latest.current.places.length > 0
-          ? {
-              bounds: around(latest.current.places),
-              fitBoundsOptions: { padding: PADDING, maxZoom: 12 },
-            }
-          : { center: [0, 30], zoom: 0 }),
+        ...(latest.current.camera ??
+          (latest.current.focus.length > 0
+            ? {
+                bounds: around(latest.current.focus),
+                fitBoundsOptions: { padding: PADDING, maxZoom: 9 },
+              }
+            : { center: [0, 30], zoom: 0 })),
         // Under 0, so that the whole world fits on a phone.
         minZoom: -2,
         maxZoom: 17,
@@ -206,6 +250,7 @@ export function WikiMap({ places, labelOf, onView, onPick, onFail }: Props) {
           )
           .map(({ id }) => id),
         latest.current.places,
+        { center: made.getCenter().toArray(), zoom: made.getZoom() },
       );
     };
     made.on('error', () => {
@@ -270,10 +315,10 @@ export function WikiMap({ places, labelOf, onView, onPick, onFail }: Props) {
       .getSource<GeoJSONSource>(SOURCE)
       ?.setData(featuresOf({ places, labelOf: latest.current.labelOf }));
     // Another sport: show everywhere it is offered.
-    if (places.length > 0) {
-      made.fitBounds(around(places), { padding: PADDING, maxZoom: 9 });
+    if (focus.length > 0) {
+      made.fitBounds(around(focus), { padding: PADDING, maxZoom: 9 });
     }
-  }, [places]);
+  }, [places, focus]);
 
   const zoom = (by: number) => map.current?.easeTo({ zoom: map.current.getZoom() + by });
   return (
