@@ -75,7 +75,9 @@ function Sports({ sports, kind, onSport }: SportsProps) {
         );
       })}
       {named.length < sorted.length && (
-        <li className="text-[0.9375rem] text-ink2">and {sorted.length - named.length} more</li>
+        <li className="text-[0.9375rem] text-ink2">
+          and {sorted.length - named.length} more sports
+        </li>
       )}
     </ul>
   );
@@ -160,7 +162,7 @@ function Row({ organization, here, kind, onSport, onAll }: RowProps) {
             <PlaceLine place={place} />
           </li>
         ))}
-        {named.length < here.length && <li>and {here.length - named.length} more</li>}
+        {named.length < here.length && <li>and {here.length - named.length} more places</li>}
       </ul>
       {line}
       {onAll && (
@@ -439,7 +441,9 @@ export function Find({ kind: always, first = always }: FindProps) {
     <section ref={section} id="map" aria-label="Map of places" className="scroll-mt-4">
       <label className="block">
         <span className="mb-1 block font-bold">
-          {always === 'makers' ? 'Town, country, name or model' : 'Town, state, country or name'}
+          {always === 'makers'
+            ? 'Town, country, maker or model'
+            : 'Town, state, country or organization'}
         </span>
         <span className="relative block">
           <Search
@@ -624,7 +628,7 @@ export function Find({ kind: always, first = always }: FindProps) {
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-navy text-white">
                   <OneIcon className="h-[1.125rem] max-w-5" />
                 </span>
-                {one ? 'Somewhere to go' : 'Several sports in one place'}
+                {one ? 'A place to go' : 'Several sports in one place'}
               </p>
               <p className="flex items-center gap-2">
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-navy">
@@ -641,14 +645,14 @@ export function Find({ kind: always, first = always }: FindProps) {
                   }}
                   className={`${LINK} min-h-11`}
                 >
-                  See only the makers
+                  Show only makers
                 </button>
               )}
             </>
           )}
           {!always && isSport(kind) && (
             <PageLink page={`sport=${kind}`} className={`${LINK} flex min-h-11 items-center`}>
-              {sportName(kind)}: camps, grants and more
+              {sportName(kind)} guide
             </PageLink>
           )}
         </div>

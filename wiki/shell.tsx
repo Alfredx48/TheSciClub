@@ -112,12 +112,12 @@ export function Shell({
       {children}
       <footer className="border-line border-t bg-paper">
         <div className={`${WIDTH} flex flex-wrap items-center gap-x-8 gap-y-1 py-5`}>
-          <p>Been there, or have one?</p>
+          <p>Know a place or a product?</p>
           <a href={suggest} className={`${LINK} flex min-h-11 items-center`}>
             Add photos or details
           </a>
           <PageLink page="sport=cycling" className={`${LINK} flex min-h-11 items-center`}>
-            Handcycle guide
+            Cycling guide
           </PageLink>
           <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
             About Able Bodied
