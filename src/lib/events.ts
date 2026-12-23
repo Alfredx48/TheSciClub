@@ -591,7 +591,8 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
               .select(`${columns}, ${EMBEDDED}`)
               .order('start_time')
               .order('id');
-            if (from) query = query.gte('start_time', from);
+            // One that began before and still runs too: a camp on its second day.
+            if (from) query = query.or(`start_time.gte.${from},end_time.gte.${from}`);
             if (to) query = query.lte('start_time', to);
             if (id) query = query.eq('id', id);
             if (organizationId) {

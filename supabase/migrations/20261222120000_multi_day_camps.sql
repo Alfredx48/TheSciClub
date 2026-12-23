@@ -6,7 +6,7 @@
 -- import turns into events. Each is attributed to its organization where the
 -- club has it by that name; the feed itself belongs to none.
 --
--- The tag "Camps" goes on those, and on any imported event whose title says
+-- The tag "Multi-day camps" goes on those, and on any imported event whose title says
 -- camp and that runs past a day (jobs/event-ingest/classify.js). The filter
 -- sheet lists it by itself, as it does every tag an event carries.
 --
@@ -27,7 +27,7 @@ values ('Multi-day camps', 'jobs/event-ingest/camps.json', 'camps', null, true)
 on conflict (feed_url) do nothing;
 
 insert into public.tags (slug, name, parent_id, display_order)
-select 'camp', 'Camps', parent.id, 0
+select 'camp', 'Multi-day camps', parent.id, 0
   from public.tags parent
  where parent.slug = 'sport'
 on conflict (slug) do nothing;

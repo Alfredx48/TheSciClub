@@ -1,11 +1,18 @@
-import { Blend, MapPin, Video } from 'lucide-react';
+import { Blend, MapPin, Tent, Video } from 'lucide-react';
 import { FilterChip, FilterGroup, FilterSheetShell } from '@/components/filter-sheet-shell';
 import { OrganizationCombobox } from '@/components/organization-combobox';
 import { TypeBadge } from '@/components/type-badge';
 import type { NearHomeStatus } from '@/lib/near-home';
 import { ORGANIZATION_CATEGORIES } from '@/lib/organization-categories';
 import { DistanceFilter } from '@/routes/events/distance-filter';
-import { followedHostIds, selectsExactly, toggleFilter } from '@/routes/events/filters';
+import {
+  CAMP_TAG,
+  followedHostIds,
+  onlyCamps,
+  selectsExactly,
+  toggleCamps,
+  toggleFilter,
+} from '@/routes/events/filters';
 import {
   DATE_WINDOW_LABELS,
   DATE_WINDOWS,
@@ -108,6 +115,8 @@ export function EventFilterSheet({
 
   const byCategory = new Map<string, { name: string; tags: EventTag[] }>();
   for (const tag of tags) {
+    // At the top instead.
+    if (tag.slug === CAMP_TAG) continue;
     const bucket = byCategory.get(tag.categorySlug);
     if (bucket) bucket.tags.push(tag);
     else byCategory.set(tag.categorySlug, { name: tag.categoryName, tags: [tag] });
@@ -125,7 +134,7 @@ export function EventFilterSheet({
       {/* Top of the sheet, unheaded: how an event is reached reads from the
           icons (the owner, 2026-11-03). */}
       <fieldset className="mb-4 flex flex-wrap gap-2">
-        <legend className="sr-only">In-person or online</legend>
+        <legend className="sr-only">Kind of event</legend>
         {formats.map((format) => (
           <FilterChip
             key={format}
@@ -137,6 +146,18 @@ export function EventFilterSheet({
             }}
           />
         ))}
+        {/* Always here, unlike the other tags: camps are rarely within the list's first 30 days
+            and 50 miles, so the list alone would never offer them. */}
+        {rsvp ? null : (
+          <FilterChip
+            label="Multi-day camps"
+            icon={Tent}
+            on={onlyCamps(filters)}
+            onClick={() => {
+              onChange(toggleCamps(filters));
+            }}
+          />
+        )}
       </fieldset>
 
       {/* Then whose events, before which ones. One choice. These were pills on

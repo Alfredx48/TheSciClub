@@ -135,6 +135,22 @@ describe('filterEvents', () => {
     ).toHaveLength(0);
   });
 
+  it('keeps a camp in the list until its last day, and a months-long season out of it', () => {
+    const camp = makeEvent({ id: 'camp', startTime: daysFromNow(-1), endTime: daysFromNow(3) });
+    const season = makeEvent({
+      id: 'season',
+      startTime: daysFromNow(-9),
+      endTime: daysFromNow(60),
+    });
+    const over = makeEvent({ id: 'over', startTime: daysFromNow(-4), endTime: daysFromNow(-1) });
+    const shown = (when: 'next30' | 'past') =>
+      filterEvents([camp, season, over], withFilters({ when }), 'upcoming', viewer(), NOW).map(
+        ({ id }) => id,
+      );
+    expect(shown('next30')).toEqual(['camp']);
+    expect(shown('past')).toEqual(['over', 'season']);
+  });
+
   it('sorts soonest first', () => {
     const later = makeEvent({ id: 'later', startTime: daysFromNow(5) });
     const sooner = makeEvent({ id: 'sooner', startTime: daysFromNow(1) });
