@@ -3,6 +3,8 @@ import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState }
 import { colorOf, familiesOf } from './families';
 import { FilterSheet, filtersInWords } from './filter-sheet';
 import { type Filters, howMany, NO_FILTERS } from './filters';
+import { GuideLinks } from './guide-links';
+import { guidesFor } from './guide-search';
 import { SeveralSports } from './icons';
 import { WikiMap } from './lazy-map';
 import type { Camera } from './map';
@@ -25,11 +27,14 @@ import {
 } from './organizations';
 import { type Region, remember, remembered } from './remembered';
 import { PageLink, SkipTo } from './shell';
+import { sportIn } from './sport-words';
 import { HANDCYCLING_ONLY, isOpen, isSport, SPORTS, type SportId, sportName } from './sports';
 import { useVisit } from './visit';
 
 const FEW = 6;
 const MORE = 20;
+/** Guides and equipment shown for a search. */
+const GUIDES = 4;
 /** Sports named for each place in the list. */
 const NAMED = 3;
 /** Places named for each organization in the list. */
@@ -290,7 +295,11 @@ export function Find({ kind: always, first = always }: FindProps) {
   }, [only, all, kind, filtering, filters, known]);
   const onMap = useMemo(() => found.filter(isPlaced), [found]);
   // What was searched for is shown wherever it is.
-  const searched = only !== null || words.trim() !== '';
+  const meant = useMemo(() => (kind === 'makers' ? null : sportIn(words)), [kind, words]);
+  // A sport by itself is all over: the map stays where it is.
+  const everywhere = meant !== null && meant.rest === '' && !only;
+  const searched = only !== null || (words.trim() !== '' && !everywhere);
+  const guides = useMemo(() => (kind === 'makers' ? [] : guidesFor(words)), [kind, words]);
   const spot = region.is === 'near' ? near : null;
   // Where the map stays the same for whatever is on it, a filter does not move it.
   const spots = searched || region.is === 'world' || spot ? onMap : null;
@@ -377,17 +386,18 @@ export function Find({ kind: always, first = always }: FindProps) {
   ]
     .filter(Boolean)
     .join(' and ');
-  const nothing = `Nothing found. ${
+  const nothing = `${guides.length > 0 ? 'No place found with that name.' : 'Nothing found.'} ${
     on > 0
       ? 'Try another word, or clear the filters.'
       : always === 'makers'
         ? 'Try a town, a country, a maker or a model.'
-        : `Try a town, a state, a country or an organization’s name${always ? '' : ', or pick a sport under Filters'}.`
+        : `Try a town, a state, a country, an organization’s name or a sport.`
   }`;
   const heading = `${counts.join(' and ')}${everything ? '' : ' in this part of the map'}`;
 
   // The key under the map: the one sport's icon, or the one for several.
-  const one = SPORTS.find(({ id }) => id === (HANDCYCLING_ONLY ? 'cycling' : kind));
+  const shownSport = isSport(kind) ? kind : meant && !only ? meant.sport : null;
+  const one = SPORTS.find(({ id }) => id === (HANDCYCLING_ONLY ? 'cycling' : shownSport));
   const OneIcon = one?.icon ?? SeveralSports;
   const families = one
     ? []
@@ -471,7 +481,7 @@ export function Find({ kind: always, first = always }: FindProps) {
         <span className="mb-1 block font-bold">
           {always === 'makers'
             ? 'Town, country, maker or model'
-            : 'Town, state, country or organization'}
+            : 'Place, organization, sport or equipment'}
         </span>
         <span className="relative block">
           <Search
@@ -485,7 +495,7 @@ export function Find({ kind: always, first = always }: FindProps) {
               setWords(event.target.value);
               setOnly(null);
             }}
-            placeholder={`For example, ${always === 'makers' ? 'Bowhead' : 'Colorado'}`}
+            placeholder={`For example, ${always === 'makers' ? 'Bowhead' : always ? 'Colorado' : 'Colorado or kayak'}`}
             className="h-12 w-full rounded-xl border border-grey bg-paper pr-3 pl-11 text-[1.0625rem] placeholder:text-ink2"
           />
         </span>
@@ -493,8 +503,15 @@ export function Find({ kind: always, first = always }: FindProps) {
       {/* With no list under the map on a phone, this says there what the search found. */}
       {!failed && !only && (words.trim() !== '' || filtering > 0) && (
         <p aria-live="polite" className="mt-3 font-bold sm:hidden">
-          {found.length === 0 ? nothing : `Found: ${foundWords}`}
+          {found.length === 0
+            ? nothing
+            : `Found: ${foundWords}${meant ? ` for ${sportName(meant.sport).toLowerCase()}` : ''}`}
         </p>
+      )}
+      {guides.length > 0 && (
+        <nav aria-label="Guides and equipment for this search" className="mt-3">
+          <GuideLinks key={words} found={guides} few={GUIDES} />
+        </nav>
       )}
 
       <SkipTo id="after-map">Skip the map</SkipTo>
@@ -511,7 +528,7 @@ export function Find({ kind: always, first = always }: FindProps) {
             <Suspense fallback={LOADING}>
               <WikiMap
                 places={onMap}
-                sport={isSport(kind) ? kind : null}
+                sport={shownSport}
                 focus={focus}
                 camera={before?.camera ?? null}
                 onView={onView}

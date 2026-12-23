@@ -148,10 +148,7 @@ export function CompareTable({
                 <div className="overflow-hidden rounded-xl border border-line">
                   {column.picture}
                 </div>
-                <PageLink
-                  page={column.id}
-                  className={`${LINK} mt-2 block font-bold leading-snug`}
-                >
+                <PageLink page={column.id} className={`${LINK} mt-2 block font-bold leading-snug`}>
                   {column.name.replace(/\.(?=\w)/g, '\u200b.')}
                 </PageLink>
                 <button
