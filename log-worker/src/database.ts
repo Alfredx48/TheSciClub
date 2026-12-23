@@ -282,6 +282,28 @@ function fromTotals(kind: Kind, days: readonly string[]): string {
      where t.kind = '${kind}' and t.day in (${days.map((day) => `'${day}'`).join(', ')})`;
 }
 
+/** Which apps to count: a kind of device, one app on it, one version (a store app's, else a release). */
+export interface Only {
+  device?: string | null;
+  app?: string | null;
+  version?: string | null;
+}
+
+function whose({ device, app, version }: Only): [where: string, bindings: string[]] {
+  const where = ['1 = 1'];
+  const bindings: string[] = [];
+  const and = (condition: string, ...values: string[]) => {
+    where.push(condition);
+    bindings.push(...values);
+  };
+  // As the server's logs count them, an iPad is an iPhone (deviceOf, copy-request-logs).
+  if (device === 'iphone') and("(app like 'iphone%' or app like 'ipad%')");
+  else if (device) and("app like ? || '%'", device);
+  if (app) and('app = ?', app);
+  if (version) and('coalesce(version, release) = ?', version);
+  return [where.join(' and '), bindings];
+}
+
 const time = (band: Value | undefined) => (band == null ? null : Math.round(1.05 ** Number(band)));
 
 export class Reader {
@@ -329,9 +351,16 @@ export class Reader {
   }
 
   /** The facts added up by `keys`, with the median and the 90th percentile of their times. */
-  private sums(kind: Kind, buckets: readonly Bucket[], keys: string, where = '1 = 1'): Row[] {
+  private sums(
+    kind: Kind,
+    buckets: readonly Bucket[],
+    keys: string,
+    where = '1 = 1',
+    ...bindings: string[]
+  ): Row[] {
     return this.sql
-      .exec(`
+      .exec(
+        `
         with f as (${this.facts(kind, buckets)}),
         g as (select ${keys}, band, sum(n) as n, sum(failed) as failed, sum(ms_sum) as ms_sum,
                      max(ms_max) as ms_max, sum(extra) as extra, min(first_at) as first_at,
@@ -344,12 +373,17 @@ export class Reader {
                max(last_at) as last_at,
                min(case when so_far >= whole * 0.5 then band end) as p50,
                min(case when so_far >= whole * 0.9 then band end) as p90
-          from c group by ${keys}`)
+          from c group by ${keys}`,
+        ...bindings,
+      )
       .toArray();
   }
 
-  /** Admin › App speed's shape (public.admin_app_speed), from these entries. */
-  appSpeed(span: 'hour' | '48h' | '7d' | '30d') {
+  /**
+   * Admin › App speed's shape (public.admin_app_speed), from these entries: of every app, or of
+   * those `only` names. `versions` is what there is to choose from in this time, whatever `only`.
+   */
+  appSpeed(span: 'hour' | '48h' | '7d' | '30d', only: Only = {}) {
     const [ends] = this.sql.exec('select min(at) as first, max(at) as last from pages').toArray();
     const last = ends?.last == null ? null : Number(ends.last);
     let unit: 'minute' | 'hour' | 'day' = 'day';
@@ -384,13 +418,17 @@ export class Reader {
       names.map((name) => [name, buckets.map((): (number | null)[] | null => null)]),
     );
     const place = new Map(buckets.map((b, i) => [b.key, i]));
+    const [which, bindings] = whose(only);
     const visits = new Map(
-      this.sums('visit', buckets, 'bucket, name', "name like 'action:%'").map((row) => [
-        `${String(row.bucket)}|${String(row.name).slice(7)}`,
-        Number(row.n),
-      ]),
+      this.sums(
+        'visit',
+        buckets,
+        'bucket, name',
+        `name like 'action:%' and ${which}`,
+        ...bindings,
+      ).map((row) => [`${String(row.bucket)}|${String(row.name).slice(7)}`, Number(row.n)]),
     );
-    for (const row of this.sums('action', buckets, 'bucket, name')) {
+    for (const row of this.sums('action', buckets, 'bucket, name', which, ...bindings)) {
       const i = place.get(row.bucket ?? '');
       const points = sections[String(row.name)];
       if (i === undefined || !points || (since !== undefined && (buckets[i]?.from ?? 0) < since)) {
@@ -414,6 +452,12 @@ export class Reader {
       through: last === null ? null : new Date(last).toISOString(),
       buckets: buckets.length,
       sections,
+      versions: this.sums('visit', buckets, 'app, version, release', "name = ''").map((row) => ({
+        app: row.app,
+        version: row.version,
+        release: row.release,
+        visits: row.n,
+      })),
       ...(since === undefined ? {} : { since: new Date(since).toISOString() }),
     };
   }

@@ -212,7 +212,11 @@ export function stats(reader: Reader, url: URL): unknown {
   const span = SPANS.find((s) => s === url.searchParams.get('span')) ?? 'hour';
   switch (url.pathname.slice('/stats/'.length)) {
     case 'admin_app_speed':
-      return reader.appSpeed(span);
+      return reader.appSpeed(span, {
+        device: url.searchParams.get('device'),
+        app: url.searchParams.get('app'),
+        version: url.searchParams.get('version'),
+      });
     case 'admin_page_speed':
       return reader.pageSpeed(days);
     case 'admin_page_speed_trends':

@@ -1,5 +1,5 @@
 -- ============================================================================
--- App speed (20261205210000, 20261207180000, 20261210210000)
+-- App speed (20261205210000, 20261207180000, 20261210210000, 20261223020000)
 -- ============================================================================
 -- Only whoever reads the admin site reads it, and a session's requests are
 -- grouped into actions: one while each arrives within a second of the last
@@ -182,5 +182,23 @@ set local role authenticated;
 select set_config('request.jwt.claims',
   json_build_object('sub', :'admin', 'role', 'authenticated')::text, true) is not null;
 select public.admin_app_speed('30d') -> 'sections' -> 'all' -> 9 = 'null'::jsonb as not_kept_is_empty;
+
+
+\echo ''
+\echo '== 10. one kind of device, and only a kind the logs have (expect: 1, 0, then: The device is) =='
+reset role;
+insert into public.request_log (id, at, method, endpoint, status, ms, visit, device) values
+  ('device-1', now() - interval '3 minutes', 'POST', 'rpc:home_feed', 200, 100, 'device-visit', 'android');
+delete from public.request_log where device in ('android', 'computer') and id <> 'device-1';
+set local role authenticated;
+select set_config('request.jwt.claims',
+  json_build_object('sub', :'admin', 'role', 'authenticated')::text, true) is not null;
+select (select sum((p ->> 0)::int) from jsonb_array_elements(a -> 'sections' -> 'all') p
+         where p <> 'null'::jsonb) as android,
+       (select coalesce(sum((p ->> 0)::int), 0) from jsonb_array_elements(c -> 'sections' -> 'all') p
+         where p <> 'null'::jsonb) as computer
+  from (select public.admin_app_speed('hour', 'android') as a,
+               public.admin_app_speed('hour', 'computer') as c) q;
+select public.admin_app_speed('hour', 'server');
 
 rollback;
