@@ -445,6 +445,8 @@ export function Find({ kind: always, first = always }: FindProps) {
       ))}
     </>
   );
+  /** On a phone the map stands alone, except about the makers: they are too far apart to browse there. */
+  const listOnPhone = always === 'makers' || only !== null;
   const filterButton = always !== 'makers' && (
     <div className="flex gap-2">
       <button
@@ -501,7 +503,7 @@ export function Find({ kind: always, first = always }: FindProps) {
         </span>
       </label>
       {/* With no list under the map on a phone, this says there what the search found. */}
-      {!failed && !only && (words.trim() !== '' || filtering > 0) && (
+      {!failed && !listOnPhone && (words.trim() !== '' || filtering > 0) && (
         <p aria-live="polite" className="mt-3 font-bold sm:hidden">
           {found.length === 0
             ? nothing
@@ -522,7 +524,7 @@ export function Find({ kind: always, first = always }: FindProps) {
             className={
               full
                 ? 'fixed inset-0 z-50 bg-tint pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)]'
-                : 'relative h-[min(70svh,36rem)] bg-tint sm:h-[26rem] lg:h-full'
+                : `relative ${always === 'makers' ? 'h-72' : 'h-[min(70svh,36rem)]'} bg-tint sm:h-[26rem] lg:h-full`
             }
           >
             <Suspense fallback={LOADING}>
@@ -571,7 +573,7 @@ export function Find({ kind: always, first = always }: FindProps) {
           </div>
         )}
         <div
-          className={`flex min-h-0 flex-col border-line border-t lg:border-t-0 ${failed ? 'lg:col-span-2' : `${only ? '' : 'max-sm:hidden'} lg:border-l`}`}
+          className={`flex min-h-0 flex-col border-line border-t lg:border-t-0 ${failed ? 'lg:col-span-2' : `${listOnPhone ? '' : 'max-sm:hidden'} lg:border-l`}`}
         >
           <div className="flex min-h-14 shrink-0 flex-wrap items-center justify-between gap-x-3 border-line border-b px-4 py-2">
             <h2 aria-live="polite" className="font-bold text-[1.125rem]">
@@ -728,7 +730,7 @@ export function Find({ kind: always, first = always }: FindProps) {
       {elsewhere > 0 && everything && !failed && (
         <p className="mt-2 text-[0.9375rem] text-ink2">
           {elsewhere === 1 ? '1 more has' : `${elsewhere} more have`} no address yet.{' '}
-          <span className="max-sm:hidden">
+          <span className={listOnPhone ? '' : 'max-sm:hidden'}>
             {elsewhere === 1 ? 'It is' : 'They are'} in the list, not on the map or in the count.
           </span>
         </p>
