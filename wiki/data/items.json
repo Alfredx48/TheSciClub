@@ -5567,7 +5567,8 @@
         "page": "https://www.bowheadcorp.com/bowhead-ranger-2wd",
         "fills": true
       }
-    ]
+    ],
+    "cycle": "bowhead-ranger"
   },
   {
     "slug": "bowhead-corp-ranger-4wd",
@@ -5602,7 +5603,8 @@
         "page": "https://www.bowheadcorp.com/bowhead-ranger-4wd",
         "fills": true
       }
-    ]
+    ],
+    "cycle": "bowhead-ranger-4wd"
   },
   {
     "slug": "equal-adventure-boma-7-5-handlebar",
@@ -5805,7 +5807,8 @@
         "page": "https://quadrix-team.com/produits/quadrix-axess-e3/",
         "fills": true
       }
-    ]
+    ],
+    "cycle": "quadrix-axess-e3"
   },
   {
     "slug": "quadrix-axess-touch-e3",
@@ -5842,7 +5845,8 @@
         "page": "https://quadrix-team.com/produits/quadrix-axess-touch/",
         "fills": true
       }
-    ]
+    ],
+    "cycle": "quadrix-axess-touch-e3"
   },
   {
     "slug": "quadrix-watts-e3",
@@ -5874,7 +5878,8 @@
         "page": "https://quadrix-team.com/produits/quadrix-watts-e3/",
         "fills": true
       }
-    ]
+    ],
+    "cycle": "quadrix-watts-e3"
   },
   {
     "slug": "terrainhopper-overlander-2zr",

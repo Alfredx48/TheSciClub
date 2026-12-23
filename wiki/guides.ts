@@ -1,5 +1,6 @@
 import index from './data/guide-index.json';
 import { HANDCYCLING_ONLY, type SportId } from './sports';
+import type { VideoLink } from './video';
 
 /** The guides to the sports besides cycling: types of equipment, how to begin, videos, and where it is from. */
 
@@ -49,6 +50,9 @@ export interface EquipmentType {
   picture?: Picture;
   /** More of people using it. */
   photos?: readonly Picture[];
+  videos?: readonly VideoLink[];
+  /** The organization whose places all have one, by its id. */
+  at?: string;
 }
 
 export interface Guide {
@@ -102,6 +106,8 @@ export interface Item {
   /** Who makes it, where the maker has no page here. */
   madeBy?: string;
   /** No longer made. */
+  /** The same model in the handcycle guide, by its address there. */
+  cycle?: string;
   gone?: boolean;
   specs?: Readonly<Record<string, string>>;
   link?: string;

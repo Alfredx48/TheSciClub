@@ -1,4 +1,4 @@
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Smartphone } from 'lucide-react';
 import clubIcon from '../public/brand/sci-club-app-icon.svg?url';
 import { CampLists } from './camp-cards';
 import { campsFrom } from './camps';
@@ -73,6 +73,15 @@ export function Paying({ day }: { day?: string }) {
 }
 
 /** The way into the club. */
+const CLUB = 'https://thesciclub.com/';
+const APPS = [
+  { name: 'App Store', link: 'https://apps.apple.com/app/id6825594961' },
+  {
+    name: 'Google Play',
+    link: 'https://play.google.com/store/apps/details?id=com.thesciclub.app',
+  },
+];
+
 export function Join() {
   return (
     <section
@@ -82,33 +91,34 @@ export function Join() {
       <div>
         <p className="flex items-center gap-2.5 font-bold text-gold-hi">
           <img src={clubIcon} alt="" className="h-9 w-9 rounded-[0.5625rem]" />
-          The SCI Club
+          <a href={CLUB} className="underline underline-offset-4">
+            The SCI Club
+          </a>
         </p>
         <h2 id="join" className={`${HEADING} mt-3`}>
           Talk to people who have been there
         </h2>
         <p className="mt-2 max-w-[40rem] text-[1.0625rem]">
-          The SCI Club is a private, invite-only club for people with spinal cord injury, their
-          families and friends, and the staff who work with them. Members talk about places and
-          equipment, and go to events together. Anybody can register for its public events, with no
-          invite.
+          <a href={CLUB} className="font-bold underline underline-offset-4">
+            The SCI Club
+          </a>{' '}
+          is a private, invite-only club for people with spinal cord injury, their families and
+          friends, and the staff who work with them. Members talk about places and equipment, and go
+          to events together. Anybody can register for its public events, with no invite.
         </p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">
-        <a
-          href="https://thesciclub.com/request-invite"
-          className="flex min-h-13 items-center justify-center gap-2 rounded-full bg-gold px-7 font-bold text-[1.0625rem] text-on-gold hover:bg-gold-hi"
-        >
-          Ask for an invite
-          <ArrowRight aria-hidden="true" className="h-5 w-5" />
-        </a>
-        <a
-          href="https://thesciclub.com/events"
-          className="flex min-h-13 items-center justify-center rounded-full border-2 border-white px-7 font-bold text-[1.0625rem] hover:bg-white/10"
-        >
-          See public events
-        </a>
-      </div>
+      <p className="flex flex-wrap gap-x-8 lg:flex-col">
+        {APPS.map(({ name, link }) => (
+          <a
+            key={name}
+            href={link}
+            className="inline-flex min-h-11 items-center gap-2 font-bold text-[1.0625rem] text-gold-hi underline underline-offset-4"
+          >
+            <Smartphone aria-hidden="true" className="h-5 w-5" />
+            {name}
+          </a>
+        ))}
+      </p>
     </section>
   );
 }

@@ -1,7 +1,8 @@
 import data from './data/organization-pages.json';
 import { HANDCYCLES, styleOf } from './handcycles';
-import type { Organization } from './organizations';
+import { makerOf, type Organization } from './organizations';
 import type { SportId } from './sports';
+import type { VideoLink } from './video';
 
 export interface Equipment {
   name: string;
@@ -29,10 +30,47 @@ interface PlaceDetails {
   notes?: Readonly<Record<string, string>>;
 }
 
+interface PagePhoto {
+  src: string;
+  from: string;
+  /** What it shows. */
+  description?: string;
+  /** The page it was found on. */
+  page?: string;
+  /** The sport in it, where it shows one. */
+  sport?: SportId;
+}
+
+export interface SportFact {
+  name: string;
+  value: string;
+  link?: string;
+}
+
+export interface SportProgram {
+  name: string;
+  about?: readonly string[];
+  facts?: readonly SportFact[];
+  link?: string;
+  photos?: readonly PagePhoto[];
+}
+
+/** What it has for one sport. */
+export interface SportDetails {
+  note: string;
+  link: string;
+  /** More than the note says, which it then takes the place of. */
+  about?: readonly string[];
+  facts?: readonly SportFact[];
+  /** Where a sport is several things, each with its own days and places. */
+  programs?: readonly SportProgram[];
+}
+
 /** What an organization's page says. What is missing is not known. */
 export interface Details {
   about?: readonly string[];
-  photos?: readonly { src: string; from: string }[];
+  photos?: readonly PagePhoto[];
+  videos?: readonly VideoLink[];
   address?: string;
   phone?: string;
   email?: string;
@@ -40,7 +78,7 @@ export interface Details {
   person?: string;
   social?: readonly { name: string; link: string }[];
   /** What it has for a sport, in a sentence, and its own page about it. */
-  sports?: Readonly<Partial<Record<SportId, { note: string; link: string }>>>;
+  sports?: Readonly<Partial<Record<SportId, SportDetails>>>;
   /** Their own page about handcycling. */
   cycling?: string;
   offers?: readonly string[];
@@ -71,3 +109,7 @@ export function withExample(item: Equipment): Equipment {
   const like = theirs.find(({ style }) => styleOf(style).name === item.style) ?? theirs[0];
   return like?.picture ? { ...item, picture: like.picture, example: like.name } : item;
 }
+
+/** A handcycle, or a trike, and no wheelchair for trails. What has only a name comes from a list of handcycles. */
+export const isForCycling = ({ cycle, style, maker }: Equipment): boolean =>
+  Boolean(cycle ?? style) || !maker || (makerOf(maker)?.makes ?? []).includes('Handcycles');

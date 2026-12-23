@@ -63,6 +63,10 @@ export function SportPage({ sport, day }: { sport: SportId; day: string }) {
         {about}. {all.filter(isPlaced).length} places, from {byOrganization(all).length}{' '}
         organizations.
       </SportTop>
+      <section id="map" className="mt-9 sm:mt-10">
+        <h2 className={`${HEADING} mb-4`}>Where to go</h2>
+        <Find kind={sport} />
+      </section>
       {sport === 'cycling' && (
         <>
           <Handcycles />
@@ -74,10 +78,6 @@ export function SportPage({ sport, day }: { sport: SportId; day: string }) {
         </>
       )}
       <Camps day={day} sport={sport} />
-      <section id="map" className="mt-14 sm:mt-16">
-        <h2 className={`${HEADING} mb-4`}>Where to go</h2>
-        <Find kind={sport} />
-      </section>
       <Paying />
       {COUNTED_SPORTS.length > 1 && <OtherSports sport={sport} />}
       <Join />

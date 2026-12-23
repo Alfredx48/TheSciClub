@@ -16,7 +16,14 @@ import { ProsAndCons } from './handcycle-cards';
 import { FromMaker, Where } from './handcycle-pages';
 import { ITEMS, itemsOf } from './items';
 import { withGuide } from './load-guide';
-import { byOrganization, COUNTED_SPORTS, makerOf, matching } from './organizations';
+import {
+  byOrganization,
+  COUNTED_SPORTS,
+  makerOf,
+  matching,
+  ORGANIZATIONS,
+  pageOf,
+} from './organizations';
 import { Photos } from './photos';
 import { Credit, RichText } from './rich-text';
 import { Camps, Join, Paying } from './sections';
@@ -164,8 +171,12 @@ function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
       <SportTop sport={sport}>
         {lead} {byOrganization(all).length} organizations offer it.
       </SportTop>
+      <section id="map" className="mt-9 sm:mt-10">
+        <h2 className={`${HEADING} mb-4`}>Where to go</h2>
+        <Find kind={sport} />
+      </section>
       {guide.sports && <Games guide={guide} />}
-      <section id="types" className={guide.sports ? SECTION : 'mt-9 sm:mt-10'}>
+      <section id="types" className={SECTION}>
         <h2 className={HEADING}>{typesHeading}</h2>
         {typesIntro && <p className="mt-2 max-w-[42rem] text-[1.0625rem]">{typesIntro}</p>}
         <Types guide={guide} />
@@ -192,10 +203,6 @@ function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
       )}
       <LearnMore guide={guide} />
       <Camps day={day} sport={sport} />
-      <section id="map" className={SECTION}>
-        <h2 className={`${HEADING} mb-4`}>Where to go</h2>
-        <Find kind={sport} />
-      </section>
       <Paying day={day} />
       <OtherSports sport={sport} />
       <Join />
@@ -223,7 +230,13 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
   const makers = [...new Set(items.map(({ maker }) => maker))].flatMap(
     (slug) => makerOf(slug) ?? [],
   );
-  const photos = (type.photos ?? []).map(({ src, from = '' }) => ({ src, from }));
+  const all = ORGANIZATIONS.find((one) => one.id === type.at);
+  const photos = (type.photos ?? []).map(({ src, from, page, alt }) => ({
+    src,
+    from,
+    page,
+    description: alt,
+  }));
   const from = (guide.sources ?? []).filter((source) => sources.includes(source.id));
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
@@ -281,6 +294,22 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
         <div className="mt-10 max-w-[56rem]">
           <Photos photos={photos} />
         </div>
+      )}
+      {type.videos && (
+        <section className={SECTION}>
+          <h2 className={HEADING}>See it in use</h2>
+          <Videos videos={type.videos} />
+        </section>
+      )}
+      {all && (
+        <section className={SECTION}>
+          <h2 className={HEADING}>Where to find one</h2>
+          <p className="mt-3">
+            <PageLink page={pageOf(all)} className={LINK}>
+              {all.name}: a map of {all.places.length} places that have one
+            </PageLink>
+          </p>
+        </section>
       )}
       {items.length > 0 ? (
         <section id="models" className={SECTION}>

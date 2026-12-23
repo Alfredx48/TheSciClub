@@ -11,7 +11,7 @@ import {
 } from './organizations';
 import trail from './pictures/trail.webp';
 import { Camps, Grants, Join } from './sections';
-import { HEADING, PageLink, WIDTH } from './shell';
+import { HEADING, PageLink, SUGGEST, WIDTH } from './shell';
 import { HANDCYCLING_ONLY, isOpen, SPORTS } from './sports';
 
 /** Whose wiki this is, and what it is for. Short, so that the map is on the first screen. */
@@ -26,12 +26,15 @@ function About() {
           id="about"
           className="font-bold font-display text-[1.625rem] leading-[1.15] sm:text-[2rem]"
         >
-          Find your own Able Bodied adventure
+          Find your own “Able Bodied” adventure
         </h1>
         <p className="mt-2 max-w-[44rem] sm:text-[1.0625rem]">
-          Our goal is the most comprehensive online guide to adaptive sports organizations around
-          the world, with guides that help people with disabilities connect and get out there.
-          {HANDCYCLING_ONLY && ' We start with handcycling.'}
+          The goal of this wiki is to create the most comprehensive worldwide guide to adaptive
+          sports and activities. Help others find hidden gems by{' '}
+          <a href={SUGGEST} className="underline underline-offset-4">
+            adding locations, pictures, or new equipment
+          </a>
+          .
         </p>
         <a
           href="https://ablebodied.org/#about"

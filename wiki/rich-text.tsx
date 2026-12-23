@@ -35,8 +35,14 @@ const inline = (pieces: readonly Inline[]): ReactNode[] =>
     }
   });
 
-/** Whose a photo is, linked to where it was found when that is known. */
-export function Credit({ from, page }: { from: string; page?: string | undefined }) {
+/** Whose a photo is, linked to the page it was found on, or else to the site it names. */
+export function Credit({
+  from,
+  page = /^[\w-]+(\.[\w-]+)*\.[a-z]{2,}(\/\S*)?$/i.test(from) ? `https://${from}` : undefined,
+}: {
+  from: string;
+  page?: string | undefined;
+}) {
   return (
     <>
       {'Photo: '}

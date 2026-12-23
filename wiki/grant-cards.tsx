@@ -18,7 +18,7 @@ export function Get1Help2() {
         </p>
       </div>
       <a
-        href="https://ablebodied.org/#Get1Help2"
+        href="https://docs.google.com/forms/d/e/1FAIpQLScvId37xTRWqdMilIS33CzxnLYJwuZy2kjVGP7tYAfu5IZlRQ/viewform"
         className="mt-4 flex min-h-13 items-center justify-center gap-2 rounded-full bg-gold px-7 font-bold text-[1.0625rem] text-on-gold hover:bg-gold-hi lg:mt-0"
       >
         Get started

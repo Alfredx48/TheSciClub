@@ -255,6 +255,71 @@
       ]
     },
     {
+      "id": "rails",
+      "name": "Self-service chair on rails",
+      "about": "A seat on a track that carries you from the beach into the sea and back. You work it with a remote control.",
+      "good": "Going for a swim without helpers",
+      "mind": "You transfer onto the seat, and off it in the water",
+      "pros": [
+        "In and out of the sea on your own",
+        "Free to use",
+        "The seat moves up or down to match your wheelchair"
+      ],
+      "cons": [
+        "Not for days with high waves",
+        "You need its remote control: ask before you go",
+        "Many are taken in when the season ends"
+      ],
+      "suits": "Swimmers who can transfer, alone or with somebody to help.",
+      "quad": {
+        "ok": "with help",
+        "how": "Two buttons work it. Bring somebody if you need help with the transfers."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Seatrac",
+          "maker": "TOBEA",
+          "url": "https://seatrac.gr/en/about-seatrac/"
+        }
+      ],
+      "at": "ORG-SEATRAC",
+      "detail": "Move the seat to the height of your wheelchair, transfer onto it, and keep your feet on the footrest, clear of the track. Hold the left button for 2 seconds to go into the sea and the right one to come back. Either one stops it.\n\nAt the end of the track there are handrails for getting off and on in the water. There is a shower at the top.\n\nNot every beach keeps a remote. If yours doesn’t, Seatrac sends one free in Greece, in 1 to 3 days. Run the seat to the sea and back once, empty, before you use it.",
+      "sources": ["seatrac", "seatrac-faq"],
+      "picture": {
+        "src": "/photos/seatrac-arriving.webp",
+        "from": "seatrac.gr",
+        "page": "https://seatrac.gr/en/",
+        "alt": "A man rolls up to the seat along a boardwalk",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/photos/seatrac-from-above.webp",
+          "from": "seatrac.gr",
+          "page": "https://seatrac.gr/en/about-seatrac/",
+          "alt": "Riding the seat into the sea, from above",
+          "fills": true
+        },
+        {
+          "src": "/photos/seatrac-messini.webp",
+          "from": "seatrac.gr",
+          "page": "https://seatrac.gr/en/news/",
+          "alt": "The seat, its solar panel and shower on the beach in Messini",
+          "fills": true
+        }
+      ],
+      "videos": [
+        {
+          "title": "How to use a Seatrac",
+          "by": "SEATRAC by TOBEA",
+          "url": "https://www.youtube.com/watch?v=bJf0OZ61o8c",
+          "poster": "/photos/video-bJf0OZ61o8c.webp",
+          "page": "https://seatrac.gr/en/about-seatrac/"
+        }
+      ]
+    },
+    {
       "id": "power",
       "name": "Powered beach wheelchair",
       "about": "A motorized chair on wide, soft tires that you drive with a joystick.",
@@ -601,6 +666,20 @@
       "title": "Mobility devices",
       "by": "National Park Service",
       "url": "https://www.nps.gov/subjects/accessibility/mobility-devices.htm",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "seatrac",
+      "title": "About Seatrac",
+      "by": "Seatrac",
+      "url": "https://seatrac.gr/en/about-seatrac/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "seatrac-faq",
+      "title": "Questions about Seatrac",
+      "by": "Seatrac",
+      "url": "https://seatrac.gr/en/faqs/",
       "read": "2026-12-23"
     }
   ]

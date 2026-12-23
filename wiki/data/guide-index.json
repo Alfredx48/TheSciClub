@@ -258,6 +258,13 @@
         "page": "https://beachwheelsaustralia.com/wheeleez-electric-sandcruiser-esc/",
         "alt": "A man drives a powered beach wheelchair beside the water.",
         "fills": true
+      },
+      "rails": {
+        "src": "/photos/seatrac-arriving.webp",
+        "from": "seatrac.gr",
+        "page": "https://seatrac.gr/en/",
+        "alt": "A man rolls up to the seat along a boardwalk",
+        "fills": true
       }
     },
     "paddling": {
@@ -868,6 +875,11 @@
         "slug": "beach-floating",
         "id": "floating",
         "name": "Floating beach wheelchair"
+      },
+      {
+        "slug": "beach-rails",
+        "id": "rails",
+        "name": "Self-service chair on rails"
       },
       {
         "slug": "beach-power",

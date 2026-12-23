@@ -186,6 +186,13 @@ export interface Handcycle {
   /** Its maker's or seller's page. */
   link?: string;
   specs?: Readonly<Record<string, string>>;
+  /** Its maker has stopped making it. */
+  gone?: boolean;
+  /** The pages the figures were read on. */
+  sources?: readonly string[];
+  /** The maker's spec sheets, manuals and brochures. */
+  documents?: readonly { title: string; url: string; kind?: string }[];
+  videos?: readonly { title: string; by?: string; url: string; about?: string; poster?: string }[];
 }
 
 export const HANDCYCLES: readonly Handcycle[] = (data as unknown as Handcycle[]).toSorted((a, b) =>

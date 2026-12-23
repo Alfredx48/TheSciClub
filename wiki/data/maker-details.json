@@ -1,0 +1,574 @@
+{
+  "batec-mobility": {
+    "about": [
+      "Batec Mobility makes electric and hybrid attachments for wheelchairs near Barcelona, Spain. It says people with disabilities hold 40% of its key jobs."
+    ],
+    "aboutFrom": "https://batec-mobility.com/en/about-us/",
+    "phone": "+34 93 544 2003",
+    "email": "info@batec-mobility.com",
+    "address": "Illa de Buda 2, 08192 Sant Quirze del Vallès, Barcelona, Spain",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/batecmobility"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/batecmobility/"
+      }
+    ]
+  },
+  "bowhead": {
+    "about": [
+      "Bowhead builds adaptive mountain bikes and wheelchairs in Calgary, Canada. Christian Bagg, a machinist, was paralyzed in a snowboarding accident in 1996 and began designing his own equipment to get back outdoors.",
+      "He founded the company with Dean Miller in 2018. Its bikes are known for a front end that leans, so they turn like a two-wheel bike."
+    ],
+    "aboutFrom": "https://www.bowheadcorp.com/origin-story",
+    "founded": 2018,
+    "phone": "+1 368-886-1836",
+    "phoneNote": "Service only, Monday to Friday, 8 AM to 4 PM Mountain Time",
+    "email": "info@bowheadcorp.com",
+    "address": "103B-6919 32 Avenue NW, Calgary, AB T3B 0K6, Canada",
+    "resellers": "https://www.bowheadcorp.com/resellers",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/bowheadcorp"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/bowheadcorp/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/@Bowhead"
+      }
+    ],
+    "videos": [
+      {
+        "title": "AMAZING ADAPTIVE MTB RIDING ON THE BOWHEAD ROGUE, RX & REACH E-BIKE",
+        "by": "Bowhead Corp",
+        "url": "https://www.youtube.com/watch?v=uLlwJIX9eo4",
+        "about": "Three models on the trail.",
+        "poster": "/photos/video-uLlwJIX9eo4.webp"
+      }
+    ]
+  },
+  "carbonbike": {
+    "about": [
+      "Carbonbike builds carbon fiber race handcycles and racing wheelchairs. The handcycles are made to the rider's measurements. Top End sells them in the United States."
+    ],
+    "aboutFrom": "https://topendsportsllc.com/vento/",
+    "phone": "800-532-8677",
+    "email": "TopEndOrders@topendsportsllc.com",
+    "videos": [
+      {
+        "title": "A visit to Draft Wheelchairs - Carbonbike fitting",
+        "by": "Roll&Stroll",
+        "url": "https://www.youtube.com/watch?v=Y_TGoWFAAvc",
+        "about": "A rider is measured for a Carbonbike.",
+        "poster": "/photos/video-Y_TGoWFAAvc.webp"
+      }
+    ]
+  },
+  "decathlon": {
+    "about": [
+      "Decathlon is a French chain of sports shops that also makes its own equipment. The HB500 is its first adaptive bike."
+    ],
+    "aboutFrom": "https://www.motor.es/movilidad/decathlon-handbike-hb500-primera-bicicleta-adaptada-202291201.html"
+  },
+  "exotek": {
+    "about": [
+      "Exotek is a small Norwegian maker in Ålesund, in business since 2020. It builds the Exogravity downhill bike and the Exoquad, an electric four-wheeler."
+    ],
+    "aboutFrom": "https://exotek.no/en/",
+    "founded": 2020,
+    "phone": "+47 702 39 650",
+    "email": "sales@exotek.no",
+    "address": "Postvegen 12, 6018 Ålesund, Norway",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/ExotekAS"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/exotek_norway/"
+      }
+    ]
+  },
+  "freedom-concepts": {
+    "about": [
+      "Freedom Concepts makes adaptive tricycles and handcycles in Manitoba, Canada, for children and adults. Each one is fitted to the rider."
+    ],
+    "aboutFrom": "https://freedomconcepts.com/about-2/",
+    "phone": "1-800-661-9915",
+    "address": "2087 Plessis Road, Sunnyside, Manitoba, R5R 0C8, Canada"
+  },
+  "freedom-ryder": {
+    "about": [
+      "Freedom Ryder builds handcycles in Oregon that steer by leaning. It sells directly to riders and helps with the fit by video call."
+    ],
+    "aboutFrom": "https://freedomryder.com/pages/contact",
+    "phone": "+1 503-692-1029",
+    "email": "info@freedomryder.com"
+  },
+  "greenspeed": {
+    "about": [
+      "GreenSpeed makes recumbent trikes with two wheels in front. It has built handcycles since 1992, and is now based in Grand Rapids, Michigan."
+    ],
+    "aboutFrom": "https://www.industrialbicycles.com/GreenspeedMagnumHandCycle.htm",
+    "phone": "616-455-5988 or 800-945-9910",
+    "email": "customerservice@greenspeed-trikes.com",
+    "address": "4460 40th Street SE, Grand Rapids, MI 49512"
+  },
+  "handbikegarage-it": {
+    "about": [
+      "HandBike Garage is a small workshop in Tradate, Italy. It builds off-road handcycles with Italian frames and motors, and uses standard bicycle parts so any bike shop can repair them."
+    ],
+    "aboutFrom": "https://handbikegarage.it/chi-siamo/",
+    "phone": "+39 0331 1495616",
+    "email": "info@handbikegarage.it",
+    "address": "Via del Pracallo 10, 21049 Tradate (VA), Italy",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/handbikegarage"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/scrambler_handbike/"
+      }
+    ]
+  },
+  "hase-bikes": {
+    "about": [
+      "Hase Bikes makes trikes, tandems and cargo bikes in Waltrop, Germany. Marec Hase founded it in 1994, and almost 100 people work there."
+    ],
+    "aboutFrom": "https://www.hasebikes.com/en/about/history"
+  },
+  "hp-velotechnik": {
+    "about": [
+      "HP Velotechnik builds recumbent bikes and trikes in Kriftel, Germany. Its Hands-On-Cycle turns several of its trikes into handcycles."
+    ],
+    "aboutFrom": "https://www.hpvelotechnik.com/en/recumbent-trikes-bikes/accessories/hands-on-cycle-the-hand-powered-bicycle-drive-for-trikes/",
+    "phone": "+49 6192 97992-0",
+    "address": "Kapellenstr. 49, 65830 Kriftel, Germany"
+  },
+  "jetbike": {
+    "about": [
+      "JetBike is a small maker in Sanok, Poland. It builds carbon racing handcycles to order, and also sells carbon forks, frames and parts."
+    ],
+    "aboutFrom": "https://jetbike.eu/",
+    "phone": "+48 730 855 222",
+    "email": "contact@jetbike.eu",
+    "address": "Przemyska 102, Sanok, Poland"
+  },
+  "lasher": {
+    "about": [
+      "Lasher Sport made off-road handcycles with magnesium frames in Las Vegas, Nevada. It has closed. Ryan Arnone, who built its handcycles for 13 years, now makes the full-suspension models as RDA Fab."
+    ],
+    "aboutFrom": "https://www.wheelchairsinmotion.com/products/rda-fab-rda-fs-full-suspension-handcycle",
+    "phone": "810-215-0337",
+    "phoneNote": "Wheelchairs in Motion, the dealer that sells them",
+    "email": "sales@wheelchairsinmotion.com",
+    "videos": [
+      {
+        "title": "Lasher Sport Off-Road Handcycle Overview",
+        "by": "Bike-On",
+        "url": "https://www.youtube.com/watch?v=pv9z8Qwmo1Y",
+        "about": "A dealer explains the Lasher models.",
+        "poster": "/photos/video-pv9z8Qwmo1Y.webp"
+      }
+    ]
+  },
+  "maddiline": {
+    "about": [
+      "Maddiline makes handcycles for racing, gravel and trails near Verona, Italy. All of them have an adjustable fork. In the United States, Bike-On sells them."
+    ],
+    "aboutFrom": "https://www.maddiline.com/en/contact-us",
+    "phone": "+39 045 7731210",
+    "email": "info@maddilinecycle.com",
+    "address": "Via Austria 247/A, 37015 Sant'Ambrogio di Valpolicella (VR), Italy",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/maddilinehandbikes/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/maddilinehandbikes/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/@maddilinehandbikes4292"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Adaptive Innovations with Maddiline Handcycles| Bike-On.com",
+        "by": "Bike-On",
+        "url": "https://www.youtube.com/watch?v=KTIyfWOQtlM",
+        "about": "A dealer goes through the models.",
+        "poster": "/photos/video-KTIyfWOQtlM.webp"
+      },
+      {
+        "title": "Transferring into a Maddiline Handcycle",
+        "by": "Bike-On",
+        "url": "https://www.youtube.com/watch?v=S7qE1JtFne8",
+        "about": "Getting in.",
+        "poster": "/photos/video-S7qE1JtFne8.webp"
+      }
+    ]
+  },
+  "oracing": {
+    "about": [
+      "Oracing, from Spain, is now part of RGK Wheelchairs. RGK has made custom wheelchairs in England since 1988 and belongs to Sunrise Medical."
+    ],
+    "aboutFrom": "https://www.oracing.es/",
+    "phone": "01543 670077 (United Kingdom)",
+    "email": "aftercare@rgkwheelchairs.com",
+    "address": "Units 8a/b/c Ring Road, Zone 2, Burntwood Business Park, Burntwood, Staffordshire, WS7 3JQ, United Kingdom",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/RGKWheelchairs"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/rgkwheelchairs"
+      }
+    ]
+  },
+  "orange-bikes": {
+    "about": [
+      "Orange Bikes builds mountain bikes by hand in Halifax, England. Designer Alex Desmond developed the Phase AD3 for riders with disabilities."
+    ],
+    "aboutFrom": "https://orangebikes.com/pages/phase-ad3"
+  },
+  "orthotec": {
+    "about": [
+      "Orthotec makes racing wheelchairs and a mountain handcycle in Nottwil, Switzerland. It belongs to the Swiss Paraplegic Group. Pro Activ in Germany builds the handcycles."
+    ],
+    "aboutFrom": "https://www.paraplegie.ch/orthotecsports/en/products/mountain-handbike/",
+    "phone": "+41 41 939 56 10",
+    "email": "beratung-rehatechnik@orthotec.ch",
+    "address": "Nottwil, Switzerland"
+  },
+  "pacific-cycles": {
+    "about": [
+      "Pacific Cycles is a bicycle maker in Taiwan, known for folding bikes. It has made the Handy handcycle since 2004."
+    ],
+    "aboutFrom": "https://northamerica.pacific-cycles.com/post/introducing-2025-e-handy-a-new-era-of-freedom-and-mobility-arriving-june-2025",
+    "email": "northamerica@pacific-cycles.com (North America)",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/pacificcycles.inc"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/pacificcycles/"
+      }
+    ]
+  },
+  "praschberger": {
+    "about": [
+      "Praschberger makes handcycles, monoskis and other sports equipment for wheelchair users in Niederndorf, in Tyrol, Austria. It also rents equipment."
+    ],
+    "aboutFrom": "https://praschberger.com/en/",
+    "phone": "+43 5373 42570",
+    "email": "rolltechnik@praschberger.com",
+    "address": "Sebi 9, 6342 Niederndorf, Austria",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/280754898512"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/praschbergerbikes/"
+      }
+    ]
+  },
+  "pro-activ-reha-technik": {
+    "about": [
+      "Pro Activ makes wheelchairs, handcycles and electric bikes in Dotternhausen, in southern Germany. It also builds the OT FOXX mountain handcycle for Orthotec in Switzerland."
+    ],
+    "aboutFrom": "https://www.proactiv-gmbh.de/handbikes/",
+    "phone": "+49 7427 9480-0",
+    "email": "info@proactiv-gmbh.de",
+    "address": "Im Hofstätt 11, 72359 Dotternhausen, Germany",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://facebook.com/proactivreha/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://instagram.com/proactiv_gmbh/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://youtube.com/channel/UC0OUraghcjlxD8wsE5GkNqA"
+      }
+    ]
+  },
+  "quadrix": {
+    "about": [
+      "Quadrix makes four-wheel all-terrain chairs in Annecy, in the French Alps. Its company, Mont Blanc Mobility, started in 2008 after a group from a local disabled sports club wished they could take a chairlift."
+    ],
+    "aboutFrom": "https://quadrix-team.com/en/a-propos/",
+    "founded": 2008,
+    "phone": "+33 4 50 45 61 45",
+    "email": "info@quadrix-team.com",
+    "address": "30 rue Gustave Eiffel, 74600 Annecy, France",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/Quadrix-310908453072/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/user/QuadrixTeam"
+      }
+    ]
+  },
+  "reactive-adaptations": {
+    "about": [
+      "ReActive Adaptations builds off-road handcycles in Crested Butte, Colorado. Each one is made to order, which takes 9 to 12 weeks. Its handcycles drive the rear wheel, for better grip on hills."
+    ],
+    "aboutFrom": "https://reactiveadaptations.com/",
+    "email": "reactiveadaptations@gmail.com",
+    "address": "Crested Butte, Colorado, USA",
+    "videos": [
+      {
+        "title": "Jake O'Connor, founder of ReActive Adaptations, explains his mountain bikes",
+        "by": "Move United",
+        "url": "https://www.youtube.com/watch?v=j18rE1YejsI",
+        "about": "The founder explains the models.",
+        "poster": "/photos/video-j18rE1YejsI.webp"
+      }
+    ]
+  },
+  "reset": {
+    "about": [
+      "EPILOG, called RESET until recently, builds electric off-road handcycles in Graz, Austria. It has dealers in several European countries."
+    ],
+    "aboutFrom": "https://epilog.at/contact/",
+    "phone": "+43 664 1737663",
+    "email": "office@resetbike.at",
+    "address": "Grillweg 7C, 8052 Graz, Austria",
+    "social": [
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/@reset-ams"
+      }
+    ]
+  },
+  "rio-mobility": {
+    "about": [
+      "Rio Mobility makes light attachments for wheelchairs in Berkeley, California. Bart Kylstra founded it in 2006, and its first product was the Dragonfly handcycle."
+    ],
+    "aboutFrom": "https://riomobility.com/pages/about",
+    "founded": 2006,
+    "phone": "415-552-6277",
+    "email": "sales@riomobility.com",
+    "address": "731 Dwight Way, Berkeley, CA 94710, USA",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/riomobility/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/rio_mobility/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/channel/UCPsz-ogTLwUKJxBsy6-7tKA"
+      }
+    ]
+  },
+  "sport-on": {
+    "about": [
+      "Sport-On builds handcycles for roads, gravel and mountain trails in Karpacz, in the mountains of southwest Poland. Each one is made to order. Outside Poland, it sells through dealers."
+    ],
+    "aboutFrom": "https://sport-on.com/en/faq/",
+    "email": "info@sport-on.com",
+    "address": "Ul. Ścięgny 177B, 58-540 Karpacz, Poland",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/SportOn.Handcycles/"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/sport_on_handcycles/"
+      }
+    ]
+  },
+  "stricker-handbikes": {
+    "about": [
+      "Stricker makes handcycles and motors that attach to a wheelchair, in Bühl, in the Black Forest of Germany. It says it is the oldest handbike maker in Europe, with more than 30 years of work. Outside Germany, it sells through dealers."
+    ],
+    "aboutFrom": "https://www.stricker-handbikes.de/en/about-us",
+    "phone": "+49 7223 72510",
+    "email": "info@stricker-handbikes.de",
+    "address": "Klotzbergstraße 64, 77815 Bühl, Germany",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/strickerhandbikes"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/stricker.handbikes"
+      }
+    ],
+    "videos": [
+      {
+        "title": "Stricker Handbikes Company",
+        "by": "R & E Stricker Reha-Entwicklungen GmbH",
+        "url": "https://www.youtube.com/watch?v=z_VH78wU1wI",
+        "about": "About the company.",
+        "poster": "/photos/video-z_VH78wU1wI.webp"
+      },
+      {
+        "title": "[EN] Installation Video Stricker Handbikes: Mount handbikes & power assist devices to a wheelchair",
+        "by": "R & E Stricker Reha-Entwicklungen GmbH",
+        "url": "https://www.youtube.com/watch?v=ybdj9-9Gg64",
+        "about": "How to attach one to a wheelchair.",
+        "poster": "/photos/video-ybdj9-9Gg64.webp"
+      },
+      {
+        "title": "How to adjust a Stricker Handbike",
+        "by": "R & E Stricker Reha-Entwicklungen GmbH",
+        "url": "https://www.youtube.com/watch?v=zsDofGQiV1w",
+        "about": "How to adjust it.",
+        "poster": "/photos/video-zsDofGQiV1w.webp"
+      },
+      {
+        "title": "@StrickerHandbikes: Full Walk-Through by RollingInParadise",
+        "by": "Rolling In Paradise",
+        "url": "https://www.youtube.com/watch?v=WYTH9WmUuYc",
+        "about": "A rider shows several Stricker models.",
+        "poster": "/photos/video-WYTH9WmUuYc.webp"
+      }
+    ]
+  },
+  "sun-bicycles": {
+    "about": [
+      "Sun Bicycles is a family company from Miami, Florida, founded in 1971. It makes cruisers, adult trikes and unicycles."
+    ],
+    "aboutFrom": "https://sun.bike/pages/about-us",
+    "founded": 1971,
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/SunBicycles"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/sunbicycles/"
+      }
+    ]
+  },
+  "sunrise-medical": {
+    "about": [
+      "Sunrise Medical makes wheelchairs and handcycles, sold as Quickie, Sopur, RGK or Empulse depending on the country. Its handcycles are sold in Europe and the United Kingdom. The American site says the Attitude is no longer available there."
+    ],
+    "aboutFrom": "https://www.sunrisemedical.eu/contact-us",
+    "phone": "+49 7253 980 0",
+    "email": "international@sunrisemedical.de",
+    "address": "Kahlbachring 2-4, 69254 Malsch, Germany",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/SunriseMedical"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/sunrisemedical/"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/c/SunriseMedical"
+      }
+    ]
+  },
+  "ti-trikes": {
+    "about": ["Ti-Trikes makes titanium recumbent trikes in Connecticut."],
+    "aboutFrom": "https://www.ti-trikes.com/t-450/",
+    "phone": "860-909-1515",
+    "email": "TiTrikes@aol.com",
+    "address": "40 River Rd, Barkhamsted, CT 06063"
+  },
+  "tiarrow": {
+    "about": [
+      "TiArrow makes light titanium handcycles for road and gravel. In the United States they are sold through Bike-On."
+    ],
+    "aboutFrom": "https://newmobility.com/handcycle-gear-guide/",
+    "phoneNote": "Bike-On, the dealer that sells them",
+    "email": "info@bike-on.com"
+  },
+  "top-end": {
+    "about": [
+      "Top End makes handcycles, racing wheelchairs and court sport chairs in Pinellas Park, Florida. It was part of Invacare for many years and is now its own company, Top End Sports LLC. It also sells Carbonbike handcycles in the United States."
+    ],
+    "aboutFrom": "https://topendsportsllc.com/faq/topendsportsllc/",
+    "phone": "800-532-8677",
+    "email": "TopEndOrders@topendsportsllc.com",
+    "address": "4501 63rd Circle N, Pinellas Park, FL 33781, USA",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/topendwheelchair"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/top_end_sports/"
+      }
+    ]
+  },
+  "triride": {
+    "about": [
+      "Triride makes motors and handcycles that attach to a wheelchair. It is based in Montegranaro, in central Italy, and has an office in the United Kingdom."
+    ],
+    "aboutFrom": "https://www.trirideitalia.com/en/contacts/contact-us/",
+    "phone": "+39 0733 801405",
+    "email": "info@trirideitalia.it",
+    "address": "Via Massimo D'Antona 8, 63812 Montegranaro (FM), Italy",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/trirideitalia"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/trirideitalia"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/channel/UCjyE8QP6Fj79doWLKH6V3Sg"
+      }
+    ]
+  },
+  "utah-trikes": {
+    "about": [
+      "Utah Trikes is a trike shop in Springville, Utah. It sells and customizes trikes, and builds its own versions such as this one."
+    ],
+    "aboutFrom": "https://www.utahtrikes.com/",
+    "phone": "866-446-2065",
+    "email": "trikes@utahtrikes.com",
+    "address": "1625 Mountain Springs Pkwy, Springville, Utah"
+  },
+  "varna-cycles": {
+    "about": [
+      "Varna Cycles is the workshop of Georgi Georgiev in British Columbia, Canada. He began making handcycles after a friend was paralyzed in an accident, and is also known for record-setting human-powered vehicles."
+    ],
+    "aboutFrom": "https://www.varnacycles.com/about",
+    "phone": "250-247-8379",
+    "email": "varnacycles@gmail.com"
+  }
+}

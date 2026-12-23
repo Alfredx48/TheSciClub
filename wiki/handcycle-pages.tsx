@@ -1,5 +1,6 @@
-import { ArrowRight, Factory } from 'lucide-react';
+import { ArrowRight, Factory, FileText } from 'lucide-react';
 import { Suspense, useMemo, useState } from 'react';
+import { ContactCard, FillIn, hostOf } from './contact-card';
 import makerPhotos from './data/maker-photos.json';
 import products from './data/maker-products.json';
 import { ItemCards, KEY_FACTS, KeyFacts } from './guide-cards';
@@ -18,11 +19,13 @@ import {
   handcycleOf,
   ofStyle,
   priceRange,
+  STYLES,
   type Style,
   styleOf,
 } from './handcycles';
 import { ITEMS } from './items';
 import { WikiMap } from './lazy-map';
+import { makerDetailsOf } from './maker-details';
 import { onOldWiki } from './old-wiki';
 import { detailsOf, type Equipment } from './organization-pages';
 import {
@@ -38,7 +41,8 @@ import {
 import { type Photo, Photos } from './photos';
 import { directions } from './place-facts';
 import { Join, Paying } from './sections';
-import { HEADING, LINK, PageLink, SUGGEST, suggestForHandcycle, WIDTH } from './shell';
+import { HEADING, LINK, PageLink, SUGGEST, suggestFor, suggestForHandcycle, WIDTH } from './shell';
+import { Videos } from './video';
 import { useVisit } from './visit';
 
 const TITLE =
@@ -229,7 +233,16 @@ const E_ASSIST = { yes: 'Yes', option: 'Optional', no: 'No', motor: 'Motor only,
 /** One model: what it is, what it costs, who makes it and where to ride one. */
 export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
   const { slug, name, about, price, checked, note, photos = [] } = handcycle;
-  const { eAssist, quad, suspension, link, specs } = handcycle;
+  const {
+    eAssist,
+    quad,
+    suspension,
+    link,
+    specs,
+    sources = [],
+    documents = [],
+    videos = [],
+  } = handcycle;
   const style = styleOf(handcycle.style);
   const maker = makerOf(handcycle.maker);
   const { riding, makers } = useMemo(
@@ -240,7 +253,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
   const facts: [string, string][] = [
     ...(eAssist ? [['E-assist', E_ASSIST[eAssist]] as [string, string]] : []),
     ...(quad ? [['Quad controls or grips', 'Yes'] as [string, string]] : []),
-    ...(suspension ? [['Suspension', 'Yes'] as [string, string]] : []),
+    ...(suspension && !specs?.Suspension ? [['Suspension', 'Yes'] as [string, string]] : []),
     ...Object.entries(specs ?? {}).filter(([what]) => !KEY_FACTS.some((one) => one === what)),
   ];
   const update = suggestForHandcycle(slug);
@@ -315,6 +328,43 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
               </div>
             ))}
           </dl>
+          {sources.length > 0 && (
+            <p className="mt-3 text-ink2">
+              Figures from{' '}
+              {sources.map((url, n) => (
+                <span key={url}>
+                  {n > 0 && ', '}
+                  <a href={url} className="underline underline-offset-2 [overflow-wrap:anywhere]">
+                    {url.replace(/^https?:\/\/(www\.)?|\/$/g, '')}
+                  </a>
+                </span>
+              ))}
+            </p>
+          )}
+        </section>
+      )}
+      {documents.length > 0 && (
+        <section className="mt-14 sm:mt-16">
+          <h2 className={HEADING}>Manuals and spec sheets</h2>
+          <ul className="mt-3">
+            {documents.map(({ title, url, kind }) => (
+              <li key={url}>
+                <a href={url} className={`${LINK} inline-flex min-h-11 items-center gap-2`}>
+                  <FileText aria-hidden="true" className="h-5 w-5 shrink-0" />
+                  {title}
+                </a>
+                {kind && !title.toLowerCase().includes(kind) && (
+                  <span className="text-ink2"> ({kind})</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+      {videos.length > 0 && (
+        <section className="mt-14 sm:mt-16">
+          <h2 className={HEADING}>See it in use</h2>
+          <Videos videos={videos} />
         </section>
       )}
       {others.length > 0 && (
@@ -345,7 +395,9 @@ export function FromMaker({ maker, except }: { maker: Organization; except: stri
   const cycles = HANDCYCLES.filter(
     (one) => one.maker === (SELLS[maker.slug] ?? maker.slug) && one.slug !== except,
   );
-  const items = ITEMS.filter((item) => item.maker === maker.slug && item.slug !== except);
+  const items = ITEMS.filter(
+    (item) => item.maker === maker.slug && !item.cycle && item.slug !== except,
+  );
   if (cycles.length === 0 && items.length === 0) return null;
   return (
     <section className="mt-14 sm:mt-16">
@@ -382,7 +434,7 @@ const PRODUCTS: Readonly<Record<string, readonly Product[]>> = products;
 /** A price list. Each name leads to where it is sold. */
 function Products({ title, products }: { title: string; products: readonly Product[] }) {
   return (
-    <section className="mt-14 sm:mt-16">
+    <section>
       <h2 className={HEADING}>{title}</h2>
       <ul className="mt-5 grid rounded-2xl border border-line bg-paper px-4 sm:px-6">
         {products.map(({ name, kind, about, price, link }) => (
@@ -415,9 +467,34 @@ function Products({ title, products }: { title: string; products: readonly Produ
   );
 }
 
+/** A maker's handcycles, those of one type together, in the guide's order. */
+function ByType({ title, cycles }: { title: string; cycles: readonly Handcycle[] }) {
+  const types = STYLES.map((style) => ({
+    style,
+    models: cycles.filter((one) => one.style === style.id),
+  })).filter(({ models }) => models.length > 0);
+  return (
+    <section>
+      <h2 className={HEADING}>{title}</h2>
+      {types.map(({ style: { id, name, about }, models }) => (
+        <section key={id} className="mt-6 first-of-type:mt-4">
+          <h3 className="font-bold font-display text-[1.375rem]">
+            <PageLink page={`handcycles=${id}`} className={LINK}>
+              {name}
+            </PageLink>
+          </h3>
+          <p className="mt-1 text-ink2">{about}</p>
+          <Lineup handcycles={models} />
+        </section>
+      ))}
+    </section>
+  );
+}
+
 /** Who makes something: what they sell and for how much, and where they are. */
 export function MakerPage({ maker }: { maker: Organization }) {
   const { name, slug, website, makes = [], note, places } = maker;
+  const { about = [], aboutFrom, founded, videos = [], ...contact } = makerDetailsOf(slug);
   const cycles = HANDCYCLES.filter((one) => one.maker === (SELLS[slug] ?? slug));
   const riding = useMemo(() => {
     const made = new Set(cycles.map((one) => one.slug));
@@ -427,9 +504,9 @@ export function MakerPage({ maker }: { maker: Organization }) {
   const photos = PHOTOS[slug];
   const town = place ? townOf(place) : '';
   const address = [place?.street, town].filter(Boolean).join(', ');
-  const items = ITEMS.filter((item) => item.maker === slug);
+  const items = ITEMS.filter((item) => item.maker === slug && !item.cycle);
   const products = (PRODUCTS[slug] ?? []).filter(
-    (product) => !items.some((item) => item.name.endsWith(product.name)),
+    (product) => ![...items, ...cycles].some((item) => item.name.endsWith(product.name)),
   );
   // A trike pedaled by foot is no handcycle, and is listed apart.
   const handed = cycles.filter(({ style }) => style !== 'recumbent-trike');
@@ -454,7 +531,10 @@ export function MakerPage({ maker }: { maker: Organization }) {
             Equipment maker
           </p>
           <h1 className={`${TITLE} mt-2`}>{name}</h1>
-          <p className="mt-2 text-white/85">{address || 'We don’t have their address yet.'}</p>
+          <p className="mt-2 text-white/85">
+            {address || 'We don’t have their address yet.'}
+            {founded && ` · Since ${founded}`}
+          </p>
           {note && <p className="mt-3 rounded-xl bg-white/10 px-4 py-3">{note}</p>}
           {sells.length > 0 ? (
             <p className="mt-4 text-[1.125rem]">
@@ -510,40 +590,76 @@ export function MakerPage({ maker }: { maker: Organization }) {
           )
         )}
       </div>
-      {handed.length > 0 && (
-        <section className="mt-14 sm:mt-16">
-          <h2 className={HEADING}>Their handcycles</h2>
-          <Lineup handcycles={handed} />
-        </section>
-      )}
-      {trikes.length > 0 && (
-        <section className="mt-14 sm:mt-16">
-          <h2 className={HEADING}>Their trikes, pedaled by foot</h2>
-          <Lineup handcycles={trikes} />
-        </section>
-      )}
-      {items.length > 0 && (
-        <section className="mt-14 sm:mt-16">
-          <h2 className={HEADING}>
-            {cycles.length > 0 ? 'Their other equipment' : 'What they make'}
-          </h2>
-          <ItemCards items={items} />
-        </section>
-      )}
-      {products.length > 0 && (
-        <Products
-          title={cycles.length > 0 || items.length > 0 ? 'What else they sell' : 'What they sell'}
-          products={products}
-        />
-      )}
-      {photos && (
-        <section className="mt-14 sm:mt-16">
-          <h2 className={HEADING}>Photos</h2>
-          <div className="max-w-[52rem]">
-            <Photos photos={photos} />
-          </div>
-        </section>
-      )}
+      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-start">
+        <div className="grid min-w-0 gap-12">
+          {about.length > 0 && (
+            <section>
+              <h2 className={HEADING}>About</h2>
+              {about.map((words) => (
+                <p key={words} className="mt-3 max-w-[44rem] text-[1.0625rem]">
+                  {words}
+                </p>
+              ))}
+              {aboutFrom && (
+                <p className="mt-2 text-[0.9375rem] text-ink2">
+                  From{' '}
+                  <a href={aboutFrom} className="underline underline-offset-2">
+                    {hostOf(aboutFrom)}
+                  </a>
+                </p>
+              )}
+            </section>
+          )}
+          {handed.length > 0 && (
+            <ByType
+              title={
+                handed.every(({ style }) => style === 'a-atv')
+                  ? 'Their off-road machines'
+                  : 'Their handcycles'
+              }
+              cycles={handed}
+            />
+          )}
+          {trikes.length > 0 && (
+            <section>
+              <h2 className={HEADING}>Their trikes, pedaled by foot</h2>
+              <Lineup handcycles={trikes} />
+            </section>
+          )}
+          {items.length > 0 && (
+            <section>
+              <h2 className={HEADING}>
+                {cycles.length > 0 ? 'Their other equipment' : 'What they make'}
+              </h2>
+              <ItemCards items={items} />
+            </section>
+          )}
+          {products.length > 0 && (
+            <Products
+              title={
+                cycles.length > 0 || items.length > 0 ? 'What else they sell' : 'What they sell'
+              }
+              products={products}
+            />
+          )}
+          {videos.length > 0 && (
+            <section>
+              <h2 className={HEADING}>Videos</h2>
+              <Videos videos={videos} />
+            </section>
+          )}
+          {photos && (
+            <section>
+              <h2 className={HEADING}>Photos</h2>
+              <Photos photos={photos} />
+            </section>
+          )}
+        </div>
+        <aside className="grid gap-4">
+          <ContactCard address={address} website={website} {...contact} />
+          <FillIn href={suggestFor(maker)} />
+        </aside>
+      </div>
       {(cycles.length > 0 || riding.length > 0) && (
         <Where title="Where to ride one" riding={riding} makers={[maker]} own />
       )}

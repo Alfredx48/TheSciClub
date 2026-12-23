@@ -23,17 +23,26 @@ export function playerOf(url: string): string | null {
   return vimeo ? `https://player.vimeo.com/video/${vimeo}?autoplay=1&dnt=1` : null;
 }
 
+const siteOf = (url: string) =>
+  /youtu\.?be/.test(url)
+    ? 'YouTube'
+    : url.includes('vimeo.com')
+      ? 'Vimeo'
+      : url.replace(/^https?:\/\/(www\.)?|\/.*$/g, '');
+
 export interface VideoLink {
   title: string;
   by?: string;
   url: string;
   about?: string;
+  /** The page it was found on, where that is another one. */
+  page?: string;
   /** Its still picture, our own copy. */
   poster?: string;
 }
 
 /** Nothing is asked of the video's site until it is played. */
-function Video({ title, by, url, about, poster }: VideoLink) {
+function Video({ title, by, url, about, page, poster }: VideoLink) {
   const [on, setOn] = useState(false);
   const player = playerOf(url);
   const frame =
@@ -84,7 +93,20 @@ function Video({ title, by, url, about, poster }: VideoLink) {
           {title}
         </a>
       </p>
-      {by && <p className="text-ink2">{by}</p>}
+      <p className="text-[0.9375rem] text-ink2">
+        Video:{' '}
+        <a href={url} className="underline underline-offset-2">
+          {[by, siteOf(url)].filter(Boolean).join(' on ')}
+        </a>
+        {page && (
+          <>
+            , found on{' '}
+            <a href={page} className="underline underline-offset-2">
+              {siteOf(page)}
+            </a>
+          </>
+        )}
+      </p>
       {about && <p>{about}</p>}
     </li>
   );

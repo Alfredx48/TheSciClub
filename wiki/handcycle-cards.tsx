@@ -217,8 +217,11 @@ const FACTS = ['Weight', 'Range', 'Top speed'];
 export function Lineup({ handcycles }: { handcycles: readonly Handcycle[] }) {
   return (
     <ul className="mt-5 grid gap-4 lg:grid-cols-2">
-      {byPrice(handcycles).map((handcycle) => {
-        const { slug, name, price, style, specs = {} } = handcycle;
+      {[
+        ...byPrice(handcycles.filter(({ gone }) => !gone)),
+        ...handcycles.filter(({ gone }) => gone),
+      ].map((handcycle) => {
+        const { slug, name, price, style, gone, note, specs = {} } = handcycle;
         const facts = FACTS.filter((fact) => specs[fact]);
         return (
           <li
@@ -240,6 +243,7 @@ export function Lineup({ handcycles }: { handcycles: readonly Handcycle[] }) {
                 <p className="font-bold text-[1.25rem]">{price ?? 'Ask for a quote'}</p>
               </div>
               <p className="text-ink2">{styleOf(style).name}</p>
+              {gone && note && <p>{note}</p>}
               <Tags handcycle={handcycle} />
               {facts.length > 0 && (
                 <dl className="grid gap-1 border-line border-t pt-2.5">
@@ -269,7 +273,7 @@ export function HandcycleCards({ handcycles }: { handcycles: readonly Handcycle[
           className="relative flex overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis sm:flex-col"
         >
           <Picture handcycle={handcycle} className="w-32 shrink-0 self-stretch sm:h-44 sm:w-full" />
-          <CompareToggle id={`handcycle=${handcycle.slug}`} name={handcycle.name} />
+          <CompareToggle id={`handcycle=${handcycle.slug}`} name={handcycle.name} small />
           <div className="grid min-w-0 grow content-start gap-1 border-line border-l p-3.5 sm:border-t sm:border-l-0 sm:p-4">
             <h3 className="font-bold text-[1.0625rem] leading-snug">
               {/* The whole card is the link. */}
