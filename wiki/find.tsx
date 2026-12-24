@@ -709,7 +709,7 @@ export function Find({ kind: always, first = always }: FindProps) {
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-navy text-white">
                   <OneIcon className="h-[1.125rem] max-w-5" />
                 </span>
-                {one ? 'A place to go' : 'Several sports in one place'}
+                {one ? 'A place to go' : 'Several sports'}
               </p>
               <p className="flex items-center gap-2">
                 <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-navy">

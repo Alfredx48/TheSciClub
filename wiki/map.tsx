@@ -11,6 +11,7 @@ import {
 } from 'maplibre-gl';
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef } from 'react';
+import { translate } from './languages/words';
 import { MAP_STYLE } from './map-style';
 import { GOLD, NAVY, PIN_RATIO, pinImages, pinOf } from './pins';
 import type { SportId } from './sports';
@@ -89,7 +90,8 @@ const featuresOf = <T extends Point>({
     type: 'Feature' as const,
     properties: {
       id: place.id,
-      label: labelOf(place),
+      // Drawn on the map, so not put in the page's language as other words are.
+      label: translate(labelOf(place)),
       pin: pinOf(place, sport),
     },
     geometry: { type: 'Point' as const, coordinates: [place.longitude, place.latitude] },

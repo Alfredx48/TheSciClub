@@ -1,6 +1,7 @@
 import type { Page } from './address';
 import { ITEM_NAMES, typesOf } from './guides';
 import { HANDCYCLES, STYLES } from './handcycles';
+import { inEnglish } from './languages/words';
 import { COUNTED_SPORTS } from './organizations';
 import { plain, sportIn } from './sport-words';
 import { HANDCYCLING_ONLY, type SportId, sportName } from './sports';
@@ -49,7 +50,7 @@ const ENOUGH = 3;
 
 /** The pages of the guides that a search asks for: its sport first, then equipment by name. */
 export function guidesFor(words: string): Found[] {
-  const asked = plain(words);
+  const asked = plain(inEnglish(words));
   if (asked.length < ENOUGH) return [];
   const meant = sportIn(words);
   const called = (name: string) => {
