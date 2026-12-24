@@ -1,3 +1,5 @@
+import { emailPreview } from '../_shared/email-preview.ts';
+
 /** What the confirming email says, kept apart from sending so it can be tested. */
 
 export const SITE_URL = 'https://thesciclub.com';
@@ -23,6 +25,7 @@ export function confirmEmail(code: string): ProofEmail {
   const html = `<!doctype html>
 <html lang="en">
   <body style="margin:0;padding:24px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
+    ${emailPreview(`Your verification code is ${code}. Use it to confirm your email.`)}
     <p style="margin:0 0 20px;">${about}</p>
     <p style="margin:0 0 20px;">${after}</p>
     <p style="margin:0 0 28px;font-size:32px;font-weight:bold;letter-spacing:6px;">${code}</p>
@@ -73,6 +76,7 @@ export function confirmLinkEmail(links: ProveLinks): ProofEmail {
   const html = `<!doctype html>
 <html lang="en">
   <body style="margin:0;padding:24px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
+    ${emailPreview('Confirm your email address to finish setting up your account.')}
     <p style="margin:0 0 24px;font-size:22px;font-weight:bold;">The SCI Club</p>
     <p style="margin:0 0 20px;">${about}</p>
     <p style="margin:0 0 20px;">${ask}</p>

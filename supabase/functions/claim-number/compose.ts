@@ -1,3 +1,5 @@
+import { emailPreview } from '../_shared/email-preview.ts';
+
 /** What the notice says, kept apart from sending so it can be tested. */
 
 export interface NoticeEmail {
@@ -28,6 +30,7 @@ export function numberClaimedEmail(phone: string): NoticeEmail {
   const html = `<!doctype html>
 <html lang="en">
   <body style="margin:0;padding:24px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
+    ${emailPreview('Your phone number was just used to sign in to your account.')}
     <p style="margin:0 0 20px;">${what}</p>
     <p style="margin:0;">${undo}</p>
   </body>

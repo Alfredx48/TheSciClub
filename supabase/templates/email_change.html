@@ -1,6 +1,10 @@
 <!doctype html>
 <html lang="en">
   <body style="margin:0;padding:24px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
+    <div aria-hidden="true" style="display:none;visibility:hidden;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:0;line-height:0;">{{ with or .Data.first_name .Data.given_name .Data.display_name .Data.full_name .Data.name }}Hi {{ . }}, please{{ else }}Please{{ end }} confirm {{ if .Email }}the change to your email address{{ else }}your new email address{{ end }}.
+      <!-- Keep the logo heading out of longer inbox previews. -->
+      &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
+    </div>
     <p style="margin:0 0 24px;font-size:22px;font-weight:bold;">The SCI Club</p>
     {{ if .Email }}<p style="margin:0 0 20px;">Someone asked to change the email address on a SCI Club account from <strong>{{ .Email }}</strong> to <strong>{{ .NewEmail }}</strong>.</p>
     <p style="margin:0 0 20px;">If it was you, tap to confirm. You may get one of these at each address, and both need to be confirmed.</p>{{ else }}<p style="margin:0 0 20px;">Someone asked to add <strong>{{ .NewEmail }}</strong> to a SCI Club account.</p>

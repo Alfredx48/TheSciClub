@@ -40,6 +40,8 @@ export async function deliver(req, env) {
       firstName: recipient.firstName,
       redirect: destination,
     });
+    const first = recipient.firstName?.trim();
+    const greeting = first ? `Hi ${first}, your` : 'Your';
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
       redirect: 'manual',
@@ -54,11 +56,11 @@ export async function deliver(req, env) {
         ...(join
           ? {
               ...message,
-              text: `Your staging verification code is ${data.token}. It expires in one hour. Enter it only at https://staging.thesciclub.com. If you didn't request it, ignore this email.`,
+              text: `${greeting} staging verification code is ${data.token}. It expires in one hour. Enter it only at https://staging.thesciclub.com. If you didn't request it, ignore this email.`,
             }
           : {
               subject: 'Your SCI Club staging sign-in code',
-              text: `Your staging sign-in code is ${data.token}. It expires in one hour. Enter it only at https://staging.thesciclub.com. If you didn't request it, ignore this email.`,
+              text: `${greeting} staging sign-in code is ${data.token}. It expires in one hour. Enter it only at https://staging.thesciclub.com. If you didn't request it, ignore this email.`,
             }),
       }),
     });
