@@ -187,13 +187,15 @@
           "name": "Mobi-Chair",
           "maker": "Deschamps Mats Systems",
           "url": "https://www.medicaldepartmentstore.com/products/mobi-chair-floating-beach-wheelchair",
-          "price": 2595
+          "price": 2595,
+          "item": "deschamps-mat-systems-mobi-chair-floating-beach-wheelchair"
         },
         {
           "name": "EZ Roller, floats extra",
           "maker": "Deming Designs",
           "url": "https://www.rehabmart.com/product/swim-beach-water-wheelchair-ada-48849.html",
-          "price": 2945
+          "price": 2945,
+          "item": "debug-ez-roller"
         }
       ],
       "detail": "Look for a lender before you buy. A snorkel program in Australia uses a Mobi-Chair: the rider goes out in the harness, then swings an armrest back, opens the harness and floats free.\n\nCheck the weight limit. One seller gives both 250 and 300 pounds for the same chair, so ask the maker.",

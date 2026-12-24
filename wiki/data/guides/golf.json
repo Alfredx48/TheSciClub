@@ -127,7 +127,13 @@
           "name": "Runabout",
           "maker": "PHED Mobility",
           "url": "https://www.agrability.org/new-toolbox/1014/",
-          "price": 5500
+          "price": 5500,
+          "picture": {
+            "src": "/guide/801b666cba63298f.webp",
+            "from": "PHED Mobility",
+            "page": "https://www.wheelchairgolfcarts.com",
+            "alt": "Blue golf cart with a low floor and open side for a wheelchair"
+          }
         }
       ],
       "detail": "The maker can also change a cart that you own.",
