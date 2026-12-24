@@ -878,8 +878,9 @@ All live. Migration headers and the files named say how and why.
   secret key; it's off in Able-Bodied, which holds no secrets (2026-10-22).
   Dry run: `gh workflow run "Event ingest" --repo Alfredx48/TheSciClub -f
   dry_run=true`.
-- **Logs**: read `public.request_log`, not Supabase's own logs, whose
-  searches count against a monthly limit (CLAUDE.md has the rule).
+- **Logs**: read Admin › Cloudflare stats, not Supabase's own logs, whose
+  searches count against a monthly limit. Their copy, `public.request_log`,
+  is paused since 2026-12-22 (CLAUDE.md has the rule).
 
 ## Traps
 

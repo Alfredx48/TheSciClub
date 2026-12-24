@@ -3,6 +3,7 @@
 import { DatabaseSync, type SQLInputValue } from 'node:sqlite';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import {
+  badHour,
   dayOf,
   dayStart,
   keep,
@@ -205,6 +206,30 @@ describe('the numbers', () => {
     expect(new Reader(sql, NOW).errors(7, true)).toMatchObject([
       { times: 2, after_ms: 20, before: [['table:chat_messages', 1, 20, 200]] },
     ]);
+  });
+});
+
+describe('the server error alert', () => {
+  it('is for an hour with 10 server errors that were over 5% of its requests', () => {
+    const sql = database();
+    const add = (ago: number, status: number, times: number) => {
+      const requests = Array.from({ length: times }, () => ['rpc:home_feed', 0, 9, status]);
+      const { pages } = clean(sent({}, [{ ago, requests }]), NOW);
+      keep(sql, pages, [], NOW);
+    };
+    const hour = NOW - HOUR;
+    add(HOUR, 500, 9);
+    // No connection and a refusal are not the server's errors, and an old hour is over.
+    add(HOUR, 0, 20);
+    add(HOUR, 403, 20);
+    add(8 * HOUR, 500, 50);
+    expect(badHour(sql, NOW)).toBeNull();
+    add(HOUR, 503, 1);
+    expect(badHour(sql, NOW)).toEqual({ hour, failed: 10, total: 50 });
+    // 10 of 200 is not over 5%.
+    add(HOUR, 200, 100);
+    add(HOUR, 200, 50);
+    expect(badHour(sql, NOW)).toBeNull();
   });
 });
 
