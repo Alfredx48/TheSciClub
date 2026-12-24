@@ -7,6 +7,7 @@ import { guidesFor } from './guide-search';
 import { SeveralSports } from './icons';
 import { WikiMap } from './lazy-map';
 import type { Camera } from './map';
+import { MapCredit } from './map-credit';
 import { apart, aroundSpot, useNear } from './near';
 import type * as Known from './organization-filters';
 import {
@@ -640,6 +641,7 @@ export function Find({ kind: always, first = always }: FindProps) {
         </div>
       </div>
       <div id="after-map" tabIndex={-1} className="outline-none" />
+      {!failed && <MapCredit />}
       {choices}
       {choosing && (
         <FilterSheet
