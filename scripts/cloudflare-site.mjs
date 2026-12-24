@@ -13,7 +13,7 @@
  * not_found_handling = "single-page-application" does that job.
  */
 
-import { cpSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { cloudflareHeaders, cloudflareRedirects } from './cloudflare-site-rules.mjs';
 
 const toml = readFileSync('netlify.toml', 'utf8');
@@ -25,14 +25,7 @@ writeFileSync(
   'dist/_headers',
   testSite ? `${headers}\n/*\n  X-Robots-Tag: noindex, nofollow\n` : headers,
 );
-if (testSite) {
-  writeFileSync('dist/robots.txt', 'User-agent: *\nDisallow: /\n');
-  cpSync('cloudflare/test-icons', 'dist', { recursive: true });
-  cpSync('dist/apple-touch-icon.png', 'dist/apple-touch-icon-precomposed.png');
-  cpSync('dist/apple-touch-icon.png', 'dist/test-pink-180.png');
-  const html = readFileSync('dist/index.html', 'utf8');
-  writeFileSync('dist/index.html', html.replace('/apple-touch-icon.png', '/test-pink-180.png'));
-}
+if (testSite) writeFileSync('dist/robots.txt', 'User-agent: *\nDisallow: /\n');
 writeFileSync('dist/_redirects', cloudflareRedirects(toml));
 console.log(
   process.env.TEST_SUPABASE_REF
