@@ -18,4 +18,8 @@ it('calls nothing free that is not, and keeps what is not known apart', () => {
   expect(none.length).toBeGreaterThan(0);
   const other = { ...NO_FILTERS, costs: ['free', 'partly', 'paid', 'veterans', 'help'] as const };
   expect(none.filter((one) => passes(one, null, other))).toEqual([]);
+  // Without the clubs, nobody else is left out.
+  const rest = ORGANIZATIONS.filter((one) => passes(one, null, { ...NO_FILTERS, noClubs: true }));
+  expect(rest).toEqual(ORGANIZATIONS.filter(({ club }) => !club));
+  expect(rest.length).toBeGreaterThan(0);
 });

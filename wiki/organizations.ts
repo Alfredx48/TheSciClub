@@ -40,6 +40,8 @@ export interface Organization {
   makes?: readonly string[];
   /** What to know about a maker: that it has closed, or changed its name. */
   note?: string;
+  /** A local sports club or team, of which there are so many that the map can leave them out. */
+  club?: true;
   /** Sports its own website does not bear out: not listed for them until somebody knows. */
   unsure?: readonly SportId[];
   places: Place[];
