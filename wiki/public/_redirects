@@ -1,6 +1,7 @@
 # The old wiki’s addresses. Its organizations, handcycles, makers and grants have a page here; what has none opens the front page.
 # Those with a * come last: Cloudflare no longer looks at the exact ones after the first of them.
 /handcycles /sport/cycling 301
+/map /#map 302
 /books/united-states/page/ability-first-sports /org/ability-first-sports 301
 /books/united-states/page/able-bodied /org/able-bodied-inc 301
 /books/united-states/page/able-bodied-san-jose /org/able-bodied-inc 301
