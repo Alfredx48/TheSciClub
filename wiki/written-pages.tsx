@@ -111,7 +111,7 @@ export const PAGES: readonly Written[] = [
   ...EVERY_MAKER.map(
     (maker): Written => ({
       page: `maker=${maker.slug}`,
-      about: `Equipment from ${maker.name}: ${maker.makes?.join(', ') || 'for adaptive sports'}.`,
+      about: `Equipment from ${maker.name}: ${maker.makes?.length ? maker.makes.join(', ') : 'for adaptive sports'}.`,
       hidden: !MAKERS.includes(maker),
     }),
   ),
