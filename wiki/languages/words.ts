@@ -1,5 +1,6 @@
 import { createElement, Fragment, isValidElement, type ReactNode } from 'react';
 import { LANGUAGES, type LanguageId } from './languages';
+import { whenIn } from './when';
 
 /**
  * The wiki in other languages (README.md). Its pages and data are written in English, and every
@@ -220,7 +221,12 @@ function lookUp(text: string): string | null {
     const named = exactly(lowered(text));
     found = named === null ? null : raised(named);
   }
-  found ??= byPattern(text) ?? byPlace(text) ?? byPieces(text);
+  const { locale, and } = LANGUAGES[language];
+  found ??=
+    byPattern(text) ??
+    byPlace(text) ??
+    whenIn(text, { locale, and, wordsOf: (part) => exactly(`(when) ${part}`) ?? lookUp(part) }) ??
+    byPieces(text);
   const { held } = LANGUAGES[language];
   if (held) found = found?.replace(held, '$1\u00a0') ?? null;
   known.set(text, found);

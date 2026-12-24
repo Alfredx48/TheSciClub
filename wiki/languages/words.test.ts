@@ -16,6 +16,7 @@ beforeEach(() => {
       Boccia: 'Boccia',
       'Track and field': 'Lekkoatletyka',
       swimming: 'pływanie',
+      '(when) from': 'od',
     },
     { Poland: 'Polska' },
     { 'narty wodne': 'water ski', narty: 'ski' },
@@ -58,6 +59,17 @@ it('translates a sentence with links in it as one, with each link where it belon
     '<p>O\u00a0<a href="b">b</a> i\u00a0<a href="a">a</a>.</p>',
   );
   expect(shown('More on ', link('a'), ' there')).toBe('<p>More on <a href="a">a</a> there</p>');
+});
+
+it('writes days and hours itself, on a 24-hour clock', () => {
+  expect(translate('Mondays and Fridays, 5 to 7:30 pm')).toBe(
+    'Poniedziałek i\u00a0piątek, 17:00–19:30',
+  );
+  expect(translate('Boccia: Tuesdays, 10 to noon. Swimming: Sundays from 9 am, 11 to 1 pm')).toBe(
+    'Boccia: wtorek, 10:00–12:00. Pływanie: niedziela od 9:00, 11:00–13:00',
+  );
+  // A sentence with a day in it is left as it is.
+  expect(translate('Open to all on Mondays.')).toBe('Open to all on Mondays.');
 });
 
 it('finds sports and countries by their names in the language', () => {
