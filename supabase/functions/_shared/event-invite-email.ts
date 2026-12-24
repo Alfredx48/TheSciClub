@@ -1,3 +1,4 @@
+import { emailPreview } from './email-preview.ts';
 /**
  * The email for an invite to an event (20261114070000; the owner, 2026-11-14:
  * "a nice e-mail that looks like you are on the invite page for the event").
@@ -318,7 +319,7 @@ export function eventInviteEmail(input: EventInviteInput): EventInviteEmail {
     <title>${escapeHtml(subject)}</title>
   </head>
   <body style="margin:0;padding:0;background:#f4f6f9;color:${INK};font-family:${FONT};font-size:20px;line-height:1.5;">
-    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml([day, whenWhere].filter(Boolean).join(', ') || title)}</div>
+    ${emailPreview(subject, name)}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#f4f6f9;">
       <tr>
         <td align="center" style="padding:24px 12px;">

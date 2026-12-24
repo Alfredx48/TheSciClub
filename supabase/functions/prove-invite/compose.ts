@@ -1,3 +1,5 @@
+import { emailPreview } from '../_shared/email-preview.ts';
+
 /** What the code email says, kept apart from sending so it can be tested. */
 
 export interface ProofEmail {
@@ -22,6 +24,7 @@ export function proofEmail(code: string): ProofEmail {
   const html = `<!doctype html>
 <html lang="en">
   <body style="margin:0;padding:24px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
+    ${emailPreview(`Your verification code is ${code}. Use it to claim your invitation.`)}
     <p style="margin:0 0 20px;">${about}</p>
     <p style="margin:0 0 20px;">${after}</p>
     <p style="margin:0 0 28px;font-size:32px;font-weight:bold;letter-spacing:6px;">${code}</p>

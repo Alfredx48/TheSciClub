@@ -21,6 +21,9 @@ export function render({ action, code, hash, firstName = '', redirect }) {
   const next = new URL(redirect || '/', origin);
   if (next.origin !== origin || next.username || next.password || next.pathname.startsWith('//'))
     throw Error('Invalid staging destination');
+  const reason = action === 'signup' ? 'confirm your email' : 'sign in';
+  const greeting = firstName.trim() ? `Hi ${escapeHtml(firstName.trim())}, your` : 'Your';
+  const preview = `${greeting} verification code is ${code}. Use it to ${reason}.`;
   const html = template.html
     .replace(
       /{{ with [^}]+}}Hi {{ . }}, your verification code is{{ else }}Your verification code is{{ end }}/,
@@ -35,5 +38,10 @@ export function render({ action, code, hash, firstName = '', redirect }) {
     .replace('{{ .RedirectTo }}', encodeURIComponent(next.href))
     .replace('https://thesciclub.com/favicon-192x192.png', `${origin}/favicon-192x192.png`);
   if (html.includes('{{')) throw Error('Unresolved template field');
-  return { subject: template.subject.replace('{{ .Token }}', code), html };
+  // Insert only after rendering so a name cannot be interpreted as a template field.
+  const hidden = `<div aria-hidden="true" style="display:none;visibility:hidden;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:0;line-height:0;">${preview}${'&zwnj;&nbsp;'.repeat(65)}</div>`;
+  return {
+    subject: template.subject.replace('{{ .Token }}', code),
+    html: html.replace(/<body[^>]*>/, (body) => body + hidden),
+  };
 }

@@ -6,6 +6,7 @@ import { deliver, emailLogin } from './email.js';
 
 const tester = {
   id: 'tester',
+  firstName: 'A & B',
   alias: 'alias@example.invalid',
   address: 'approved@example.invalid',
 };
@@ -50,7 +51,7 @@ test('only a signed sign-in event for the approved ID and alias can send to the 
   assert.equal(sent.length, 1);
   assert.deepEqual(sent[0].to, [tester.address]);
   assert.equal(sent[0].html, undefined);
-  assert.match(sent[0].text, /sign-in code is 012345/);
+  assert.match(sent[0].text, /^Hi A & B, your staging sign-in code is 012345/);
   const extra = {
     id: 'new',
     owner: tester.id,
@@ -71,7 +72,12 @@ test('only a signed sign-in event for the approved ID and alias can send to the 
     const { html } = sent[1];
     const text = html.replace(/<[^>]+>/g, '');
     assert.match(text, /verification code is 012345/);
-    assert.equal(html.match(/012345/g)?.length, 1);
+    assert.match(
+      html,
+      /Hi A &amp; B, your verification code is 012345\. Use it to confirm your email\./,
+    );
+    const visible = html.replace(/<div aria-hidden="true".*?<\/div>/s, '');
+    assert.equal(visible.match(/012345/g)?.length, 1);
   }
   assert.equal(await send(extra.id, tester.alias, 'magiclink', true, config), 403);
 });

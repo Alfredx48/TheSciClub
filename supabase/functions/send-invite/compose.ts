@@ -1,3 +1,5 @@
+import { emailPreview } from '../_shared/email-preview.ts';
+import { greetingName } from '../_shared/event-invite-email.ts';
 /** What the invite email says, kept apart from sending so it can be tested. */
 
 import { unsubscribeHeaders } from '../_shared/unsubscribe.ts';
@@ -144,9 +146,6 @@ export function inviteEmail(
   // padding (the Fable review, 2026-11-14). Nothing under 18px.
   const href = escapeHtml(link);
   const p = 'margin:0 0 20px;font-size:20px;line-height:1.5;color:#111111;';
-  const preheader = event
-    ? `${event.title.trim()}${event.when ? `, ${event.when}` : ''}`
-    : `Join ${joining}.`;
   const invitedHtml = event
     ? `<strong>${escapeHtml(who)}</strong> invited you to <strong>${escapeHtml(event.title.trim())}</strong>${event.when ? `, ${escapeHtml(event.when)}` : ''}. To come, accept the invite and join The SCI Club${organization ? ` as part of <strong>${escapeHtml(organization)}</strong>` : ''}.`
     : `<strong>${escapeHtml(who)}</strong> invited you to join The SCI Club${organization ? ` as part of <strong>${escapeHtml(organization)}</strong>` : ''}.`;
@@ -158,7 +157,7 @@ export function inviteEmail(
     <title>${escapeHtml(subject)}</title>
   </head>
   <body style="margin:0;padding:0;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
-    <div style="display:none;max-height:0;overflow:hidden;opacity:0;">${escapeHtml(preheader)}</div>
+    ${emailPreview(invitedLine, greetingName(name))}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ffffff;">
       <tr>
         <td align="left" style="padding:24px 20px;">
