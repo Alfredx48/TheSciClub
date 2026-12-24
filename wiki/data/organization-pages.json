@@ -89588,17 +89588,26 @@
   },
   "ORG-1254": {
     "about": [
-      "Sled hockey for people who cannot play standing hockey, in the Phoenix area. Ask before you go."
+      "A sled hockey club in the Phoenix area for people who cannot play standing hockey, veterans included. New players can start at a clinic."
     ],
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/coyotessledhockey"
       }
-    ]
+    ],
+    "sports": {
+      "ice": {
+        "note": "Sled hockey, with clinics for beginners. Ask for this season's times.",
+        "link": "https://cronkitenews.azpbs.org/2024/05/22/arizona-coyotes-sled-hockey-empowers-disabled-athletes/",
+        "about": ["Sled hockey, with clinics for beginners. Ask for this season's times."]
+      }
+    }
   },
   "ORG-1255": {
-    "about": ["Rowing club on Tempe Town Lake with an adaptive rowing program."],
+    "about": [
+      "A rowing club on Tempe Town Lake for all levels, with an adaptive program since 2010."
+    ],
     "contact": "https://rowrio.org/row/adaptive-rowing/",
     "social": [
       {
@@ -89609,7 +89618,24 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/row_rio"
       }
-    ]
+    ],
+    "sports": {
+      "paddling": {
+        "note": "Can Do Crew, the adaptive rowing program, with coaches and training.",
+        "link": "https://rowrio.org/row/adaptive-rowing/",
+        "about": ["Can Do Crew, the adaptive rowing program, with coaches and training."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Tempe Town Lake"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive rowing equipment provided"
+          }
+        ]
+      }
+    }
   },
   "ORG-1256": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -89643,7 +89669,9 @@
     ]
   },
   "ORG-1258": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "A nonprofit fencing club in Berkeley for all ages and levels, with an accessible floor."
+    ],
     "address": "1111 Addison St., Berkeley, CA",
     "phone": "510-883-1111",
     "email": "westberkeleyfencing@gmail.com",
@@ -89656,10 +89684,29 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/westberkeleyfencing"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing on its own strip. Ask about classes.",
+        "link": "https://westberkeleyfencing.com/instruction/open-fencing",
+        "about": ["Para fencing on its own strip. Ask about classes."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Open fencing Tuesdays and Thursdays from 8:30 pm, Saturdays from 1 pm"
+          },
+          {
+            "name": "Equipment",
+            "value": "Two para fencing chairs"
+          }
+        ]
+      }
+    }
   },
   "ORG-1259": {
-    "about": ["Fencing club only for para fencers."],
+    "about": [
+      "A fencing club in Burbank only for para fencing, the one club of its kind in the country by its own account."
+    ],
     "address": "1515 N Glenoaks Blvd, Burbank, CA",
     "email": "burbankparafencingcenter@gmail.com",
     "social": [
@@ -89667,7 +89714,24 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/burbankparafencingcenter"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing.",
+        "link": "https://burbankparafencingcenter.com/",
+        "about": ["Para fencing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "By appointment"
+          },
+          {
+            "name": "Where",
+            "value": "1515 N Glenoaks Blvd, Burbank"
+          }
+        ]
+      }
+    }
   },
   "ORG-1260": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -89702,7 +89766,7 @@
   },
   "ORG-1265": {
     "about": [
-      "Wheelchair basketball club, going since 1976, with adult teams and a junior team in San Jose."
+      "A wheelchair basketball club in Hayward, going since 1976 and linked with the Golden State Warriors, with adult teams and a junior team."
     ],
     "address": "25555 Hesperian Blvd, Hayward, CA",
     "email": "pkjack22@aol.com",
@@ -89711,16 +89775,56 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/pages/The-Golden-State-Road-Warriors-Wheelchair-Basketball-Team/110347128983672"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball. Ask for practice times.",
+        "link": "http://www.goldenstateroadwarriors.com/about",
+        "about": ["Wheelchair basketball. Ask for practice times."]
+      }
+    }
   },
   "ORG-1266": {
     "about": [
-      "Sports for people with physical disabilities in Riverside County and the Coachella Valley."
+      "A nonprofit in Riverside County and the Coachella Valley with sports for people with physical disabilities, from wheelchair football and softball to adaptive skating."
     ],
-    "email": "info@socaladaptivesports.org"
+    "email": "info@socaladaptivesports.org",
+    "sports": {
+      "ice": {
+        "note": "Adaptive hockey and adaptive skating.",
+        "link": "https://socaladaptivesports.org/events/https/appsdaysmartrecreationcom/dash/x/online/acrisure/programs/level/698facilityids1-8ge54-k3aw9-ddj6r-trgbd",
+        "about": ["Adaptive hockey and adaptive skating."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Hockey Wednesdays in February 2027, from 5:10 pm"
+          }
+        ]
+      },
+      "court": {
+        "note": "Wheelchair football, wheelchair softball, bowling and boccia, on dates through the season.",
+        "link": "https://socaladaptivesports.org/events/https/socaladaptivesportsappneoncrmcom/eventregjspevent1158-hxgx9-7ksyb-sa9x8-95byt-8tnbj-8p9b9-lzljl-sd26n-xr4f4",
+        "about": [
+          "Wheelchair football, wheelchair softball, bowling and boccia, on dates through the season."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Softball some Saturdays from 9:30 am, football some Saturdays from 11 am"
+          }
+        ]
+      },
+      "sailing": {
+        "note": "Ask about sailing days.",
+        "link": "https://socaladaptivesports.org/",
+        "about": ["Ask about sailing days."]
+      }
+    }
   },
   "ORG-1267": {
-    "about": ["Adaptive ski and snowboard trips for people from Orange County."],
+    "about": [
+      "A volunteer group from Orange County with weekend ski and snowboard trips to Mammoth Mountain for people with disabilities."
+    ],
     "phone": "949-460-6969",
     "email": "info@theachievers.org",
     "social": [
@@ -89728,13 +89832,57 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/ocachievers"
       }
-    ]
+    ],
+    "sports": {
+      "snow": {
+        "note": "Weekend lessons with an instructor.",
+        "link": "https://www.theachievers.org/how-to-join",
+        "about": ["Weekend lessons with an instructor."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Lessons 9 am to noon and 1 to 3:30 pm"
+          },
+          {
+            "name": "Where",
+            "value": "Mammoth Mountain"
+          },
+          {
+            "name": "Cost",
+            "value": "Free lift ticket, instruction and adaptive equipment"
+          }
+        ]
+      }
+    }
   },
   "ORG-1268": {
     "about": [
-      "Outrigger canoe paddling for people with disabilities. Listed on adaptiverechub.org. Ask before you go."
+      "Outrigger canoe paddling in Irvine and Newport Beach for people with disabilities, for fun or to race."
     ],
-    "phone": "714-868-6252"
+    "phone": "714-868-6252",
+    "sports": {
+      "paddling": {
+        "note": "Recreational outrigger paddling for new paddlers, and a para race team open to family and friends.",
+        "link": "https://www.makapo.org/nacmakapopara",
+        "about": [
+          "Recreational outrigger paddling for new paddlers, and a para race team open to family and friends."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "The race team lists Mondays and Thursdays, 5:30 to 7:30 pm, and Saturdays, 9 to 11:30 am"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive paddling equipment"
+          },
+          {
+            "name": "Who",
+            "value": "Ages 18 and up for the recreational program"
+          }
+        ]
+      }
+    }
   },
   "ORG-1269": {
     "about": [
@@ -89768,7 +89916,7 @@
   },
   "ORG-1274": {
     "about": [
-      "Adaptive sports and recreation for students, staff and people from the Los Angeles area."
+      "UCLA's program of adaptive sports and recreation, for people with and without disabilities, on campus and with partners around Los Angeles."
     ],
     "phone": "310-825-3701",
     "email": "info@recreation.ucla.edu",
@@ -89781,7 +89929,24 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/uclarec"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball for students of any ability and experience.",
+        "link": "https://recreation.ucla.edu/rec-programs/adaptive-recreation",
+        "about": ["Wheelchair basketball for students of any ability and experience."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sport wheelchairs provided"
+          }
+        ]
+      }
+    }
   },
   "ORG-1275": {
     "about": [
@@ -89790,9 +89955,28 @@
     "email": "grayson.holden@gmail.com"
   },
   "ORG-1276": {
-    "about": ["Wheelchair tennis and other racquet sports in south Orange County."],
+    "about": [
+      "Wheelchair tennis and other racquet sports in south Orange County, all year, for all ages and levels."
+    ],
     "phone": "949-900-0038",
-    "email": "info@t3adaptive.org"
+    "email": "info@t3adaptive.org",
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis, para-standing tennis, para badminton and pickleball.",
+        "link": "https://t3adaptive.org/wheelchair-tennis/",
+        "about": ["Wheelchair tennis, para-standing tennis, para badminton and pickleball."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tennis Thursdays and Saturdays, 2 to 4 days a week in all"
+          },
+          {
+            "name": "Cost",
+            "value": "Free classes"
+          }
+        ]
+      }
+    }
   },
   "ORG-1277": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -89841,10 +90025,21 @@
     "email": "rolltosuccess@yahoo.com"
   },
   "ORG-1281": {
-    "about": ["Adapted sports program for student athletes with disabilities. Ask before you go."]
+    "about": [
+      "San Diego State University's program for athletes with disabilities, with wheelchair basketball and a yearly clinic with the Challenged Athletes Foundation."
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball for student athletes, and a summer clinic open to others.",
+        "link": "https://www.challengedathletes.org/blogs/2026-sdsu-wheelchair-basketball-clinic/",
+        "about": ["Wheelchair basketball for student athletes, and a summer clinic open to others."]
+      }
+    }
   },
   "ORG-1282": {
-    "about": ["Wheelchair basketball for active duty service members and veterans."],
+    "about": [
+      "A wheelchair basketball team in San Diego for active duty service members and veterans, with national titles."
+    ],
     "phone": "619-927-7467",
     "email": "produsn@yahoo.com",
     "social": [
@@ -89852,7 +90047,20 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/wolfpackwheelchairbasketball"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball in the national league.",
+        "link": "https://warriorfoundation.org/wolfpack/",
+        "about": ["Wheelchair basketball in the national league."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Injured service members and veterans"
+          }
+        ]
+      }
+    }
   },
   "ORG-1283": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -89889,7 +90097,9 @@
     "email": "dan.hendrix1@gmail.com"
   },
   "ORG-1288": {
-    "about": ["Judo club led by a three-time Paralympic medalist."],
+    "about": [
+      "A judo club in Denver led by a three-time Paralympic medalist. Its website says little about adaptive classes, so ask first."
+    ],
     "address": "719 Mariposa St, Denver, CO",
     "phone": "303-621-6976",
     "email": "info@denverjudo.com",
@@ -89901,7 +90111,9 @@
     ]
   },
   "ORG-1289": {
-    "about": ["Accessible gym with group classes, boccia and pickleball."],
+    "about": [
+      "Adaptive sports in Hartford for youth, adults and veterans with physical disabilities. Its public gym closed in 2021, so call before you go."
+    ],
     "address": "33 Coventry St, Hartford, CT",
     "phone": "860-243-2869",
     "social": [
@@ -89913,18 +90125,25 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/oakhilladaptivesportsfitness"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Pickleball, boccia and shuffleboard are listed. Ask what runs now.",
+        "link": "https://sportsandfitness.oakhillct.org/sports-programs-2/",
+        "about": ["Pickleball, boccia and shuffleboard are listed. Ask what runs now."]
+      }
+    }
   },
   "ORG-1290": {
     "about": [
-      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+      "An adult wheelchair basketball team in New Britain, Connecticut. It has a newer website, ctspokebenders.org."
     ],
     "address": "370 Osgood Ave, New Britain, CT",
     "email": "quiles.carlosm@gmail.com"
   },
   "ORG-1291": {
     "about": [
-      "Rehabilitation hospital with adaptive sports, sponsor of the Cruisers youth wheelchair track and field team."
+      "A rehabilitation hospital in New Britain with free adaptive sports for children and adults, a summer camp and home games."
     ],
     "phone": "860-223-2761",
     "social": [
@@ -89936,7 +90155,55 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/hospitalforspecialcare"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Adaptive tennis for all levels.",
+        "link": "https://hfsc.org/sports-and-fitness/adaptive-sports-program/7029-2/",
+        "about": ["Adaptive tennis for all levels."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Every other Wednesday, 6:30 to 8 pm, in winter"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sports wheelchairs to borrow, fitted by staff"
+          },
+          {
+            "name": "Sign up",
+            "value": "Register ahead, space is limited",
+            "link": "https://hfsc.org/sports-and-fitness/adaptive-sports-program/7029-2/"
+          }
+        ]
+      },
+      "golf": {
+        "note": "Indoor golf lessons in winter, then outdoors in spring.",
+        "link": "https://hfsc.org/sports-and-fitness/adaptive-sports-program/7029-2/",
+        "about": ["Indoor golf lessons in winter, then outdoors in spring."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Every other Wednesday evening, January to March"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
+      },
+      "running": {
+        "note": "Wheelchair track and field with the Cruisers youth team. Ask for practice times.",
+        "link": "https://hfsc.org/sports-and-fitness/adaptive-sports-program/",
+        "about": [
+          "Wheelchair track and field with the Cruisers youth team. Ask for practice times."
+        ]
+      }
+    }
   },
   "ORG-1292": {
     "about": [
@@ -89949,12 +90216,27 @@
     "address": "14 Selden Street, Woodbridge, CT"
   },
   "ORG-1294": {
-    "about": ["Fencing club that teaches para fencing."],
-    "email": "fence.nffdc@gmail.com"
+    "about": [
+      "A fencing foundation in Washington, DC, with wheelchair fencing for veterans and first responders."
+    ],
+    "email": "fence.nffdc@gmail.com",
+    "sports": {
+      "court": {
+        "note": "Wheelchair fencing lessons.",
+        "link": "https://nffdc.org/",
+        "about": ["Wheelchair fencing lessons."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Free for veterans and first responders when the program began in 2019; ask what applies now"
+          }
+        ]
+      }
+    }
   },
   "ORG-1295": {
     "about": [
-      "Adapted sports and fitness for children and adults, with the Delaware Destroyers wheelchair basketball team."
+      "Free exercise and adapted sports in Newark for children and adults with a disability, from Delaware, Pennsylvania and Maryland."
     ],
     "phone": "302-690-3481",
     "email": "info@yesucanusa.org",
@@ -89967,10 +90249,74 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/yesucanusa"
       }
-    ]
+    ],
+    "sports": {
+      "fitness": {
+        "note": "One-to-one exercise with a helper, one hour twice a week.",
+        "link": "https://yesucanusa.org/",
+        "about": ["One-to-one exercise with a helper, one hour twice a week."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "By appointment, September to May"
+          },
+          {
+            "name": "Where",
+            "value": "Bob Carpenter Sports Center, 26 N. College Ave., Newark"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
+      },
+      "court": {
+        "note": "The Delaware Destroyers wheelchair basketball team. Its page is from 2014, so ask first.",
+        "link": "https://yesucanusa.org/delaware-destroyers-wheelchair-team/",
+        "about": [
+          "The Delaware Destroyers wheelchair basketball team. Its page is from 2014, so ask first."
+        ]
+      },
+      "cycling": {
+        "note": "Ask about adapted biking.",
+        "link": "https://yesucanusa.org/",
+        "about": ["Ask about adapted biking."]
+      },
+      "climbing": {
+        "note": "Ask about adapted climbing.",
+        "link": "https://yesucanusa.org/",
+        "about": ["Ask about adapted climbing."]
+      },
+      "paddling": {
+        "note": "Ask about adapted rowing.",
+        "link": "https://yesucanusa.org/",
+        "about": ["Ask about adapted rowing."]
+      },
+      "fishing": {
+        "note": "Adapted fishing.",
+        "link": "https://yesucanusa.org/",
+        "about": ["Adapted fishing."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Lums Pond State Park"
+          }
+        ]
+      },
+      "horses": {
+        "note": "Ask about therapeutic riding.",
+        "link": "https://yesucanusa.org/",
+        "about": ["Ask about therapeutic riding."]
+      },
+      "snow": {
+        "note": "Adapted skiing with the Pennsylvania Center for Adapted Sports.",
+        "link": "https://yesucanusa.org/",
+        "about": ["Adapted skiing with the Pennsylvania Center for Adapted Sports."]
+      }
+    }
   },
   "ORG-1296": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Fort Myers whose para fencers also travel to events."],
     "address": "4210 Fowler St, Fort Myers, FL",
     "email": "engarde@swfloridafencing.academy",
     "social": [
@@ -89978,10 +90324,19 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/swfloridafencingofficial"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing. Ask for class times.",
+        "link": "https://www.swfloridafencing.academy/club/",
+        "about": ["Para fencing. Ask for class times."]
+      }
+    }
   },
   "ORG-1297": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "A fencing club in Gainesville with para fencing, for beginners and up. No experience or equipment needed."
+    ],
     "address": "6419 W.Newberry Rd, Gainesville, FL",
     "email": "invictusfencinginfo@gmail.com",
     "social": [
@@ -89989,7 +90344,16 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/InvictusFencingClub"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Fencing and para fencing. Beginner classes run 8 weeks, one hour once or twice a week.",
+        "link": "https://www.invictusfencingclub.com/",
+        "about": [
+          "Fencing and para fencing. Beginner classes run 8 weeks, one hour once or twice a week."
+        ]
+      }
+    }
   },
   "ORG-1298": {
     "about": [
@@ -90033,14 +90397,25 @@
     ]
   },
   "ORG-1303": {
-    "about": ["Sled hockey team in Brevard County."],
+    "about": [
+      "A sled hockey team in Brevard County, Florida, that has raised seven Team USA players."
+    ],
     "phone": "321-720-7515",
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/spacecoastsledhockey"
       }
-    ]
+    ],
+    "sports": {
+      "ice": {
+        "note": "Sled hockey for anyone who cannot play standing hockey: people with amputations, paraplegia, spina bifida, MS and more.",
+        "link": "https://spacecoastsledhockey.com/",
+        "about": [
+          "Sled hockey for anyone who cannot play standing hockey: people with amputations, paraplegia, spina bifida, MS and more."
+        ]
+      }
+    }
   },
   "ORG-1304": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90049,22 +90424,43 @@
   },
   "ORG-1305": {
     "about": [
-      "Adaptive sports program of a hospital, with wheelchair rugby, wheelchair basketball and sled hockey."
+      "A Tampa hospital that helps people with disabilities find a sport, with guides to golf, tennis and more, and teams of its own."
     ],
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/tampageneralhospital"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Ask about wheelchair rugby and wheelchair basketball.",
+        "link": "https://www.tgh.org/institutes-and-services/rehabilitation/patient-and-family-resources/adaptive-sports",
+        "about": ["Ask about wheelchair rugby and wheelchair basketball."]
+      },
+      "ice": {
+        "note": "Ask about sled hockey.",
+        "link": "https://www.tgh.org/institutes-and-services/rehabilitation/patient-and-family-resources/adaptive-sports",
+        "about": ["Ask about sled hockey."]
+      }
+    }
   },
   "ORG-1306": {
     "about": [
-      "Holds the Dixie Games, a regional competition for wheelchair athletes. Listed by the US Olympic & Paralympic Committee. Call before you go."
-    ]
+      "The organization behind the Dixie Games, a yearly track and field competition for people with disabilities."
+    ],
+    "sports": {
+      "running": {
+        "note": "Discus, javelin, shot put, jumps and club throw. Ask for the next date and place.",
+        "link": "https://dixiegames.com/",
+        "about": [
+          "Discus, javelin, shot put, jumps and club throw. Ask for the next date and place."
+        ]
+      }
+    }
   },
   "ORG-1307": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Augusta that teaches wheelchair fencing."],
     "address": "464 Greene Street, Augusta, GA",
     "phone": "706-722-8878",
     "email": "augustafencersclub@gmail.com",
@@ -90077,7 +90473,14 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/augusta_fencers_club"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair fencing in all three weapons: foil, sabre and epee.",
+        "link": "https://www.augustafencersclub.com/",
+        "about": ["Wheelchair fencing in all three weapons: foil, sabre and epee."]
+      }
+    }
   },
   "ORG-1308": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90117,10 +90520,23 @@
     ]
   },
   "ORG-1310": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Iowa City with its own para fencing wheelchairs."],
     "address": "415 Highland Ave, Iowa City, IA",
     "phone": "319-338-7171",
-    "email": "icfencingcenter@gmail.com"
+    "email": "icfencingcenter@gmail.com",
+    "sports": {
+      "court": {
+        "note": "Para fencing.",
+        "link": "https://www.iowacityfencingcenter.com/",
+        "about": ["Para fencing."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Para fencing wheelchairs and the frame that holds them"
+          }
+        ]
+      }
+    }
   },
   "ORG-1311": {
     "about": [
@@ -90130,7 +90546,16 @@
     "phone": "806-268-0415"
   },
   "ORG-1312": {
-    "about": ["Cross-country ski club with para athletes. Ask before you go."]
+    "about": [
+      "A cross-country ski club for young people in Boise that became a Paralympic sport club, so para athletes train with everyone else."
+    ],
+    "sports": {
+      "snow": {
+        "note": "Cross-country skiing and biathlon. Ask about sit-skis.",
+        "link": "https://fasterskier.com/2019/12/paralympic-trailblazing-with-the-bogus-basin-nordic-team",
+        "about": ["Cross-country skiing and biathlon. Ask about sit-skis."]
+      }
+    }
   },
   "ORG-1313": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90139,20 +90564,36 @@
     "email": "info@fencingboise.com"
   },
   "ORG-1314": {
-    "about": ["Sled hockey for adults and youth at Idaho IceWorld."],
+    "about": ["A sled hockey club in Boise for adults and youth."],
     "address": "7072 S Eisenman Rd, Boise, ID",
-    "email": "admin@idahosledhockeyassociation.org"
+    "email": "admin@idahosledhockeyassociation.org",
+    "sports": {
+      "ice": {
+        "note": "Sled hockey, with introduction days and tournaments. Ask for this season's times.",
+        "link": "https://www.idahosledhockeyassociation.org/event-details-registration/introduction-to-sled-hockey",
+        "about": [
+          "Sled hockey, with introduction days and tournaments. Ask for this season's times."
+        ]
+      }
+    }
   },
   "ORG-1315": {
-    "about": [
-      "Wheelchair tennis in the Boise area. Listed by the US Tennis Association. Ask before you go."
-    ]
+    "about": ["A nonprofit for wheelchair tennis in the Boise area, for all ages."],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis. You do not have to use a wheelchair day to day to play.",
+        "link": "https://www.idahowta.org/",
+        "about": ["Wheelchair tennis. You do not have to use a wheelchair day to day to play."]
+      }
+    }
   },
   "ORG-1316": {
     "about": ["Sled hockey for children and adults. Ask before you go."]
   },
   "ORG-1317": {
-    "about": ["Adapted sports from sled hockey to boccia in the southwest suburbs of Chicago."],
+    "about": [
+      "Recreation for people with disabilities in the southwest suburbs of Chicago, with adapted sports that change by season."
+    ],
     "address": "4500 Belmont Rd, Downers Grove, IL",
     "phone": "630-960-7600",
     "email": "info@seaspar.org",
@@ -90165,11 +90606,30 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/weareseaspar"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Power soccer, wheelchair softball, wheelchair table tennis, boccia and goalball.",
+        "link": "https://seaspar.org/adapted-sports/",
+        "about": [
+          "Power soccer, wheelchair softball, wheelchair table tennis, boccia and goalball."
+        ]
+      },
+      "ice": {
+        "note": "Sled hockey.",
+        "link": "https://seaspar.org/adapted-sports/",
+        "about": ["Sled hockey."]
+      },
+      "golf": {
+        "note": "Revelation Golf.",
+        "link": "https://seaspar.org/adapted-sports/",
+        "about": ["Revelation Golf."]
+      }
+    }
   },
   "ORG-1318": {
     "about": [
-      "Sports for people of all ages with a physical disability, including competitive wheelchair basketball."
+      "Sports in the Chicago suburbs for people of all ages with a physical disability, with junior wheelchair basketball teams, boccia and archery."
     ],
     "email": "information@synergyaa.com",
     "social": [
@@ -90181,7 +90641,51 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/synergy_aa"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball with the Jr Bulls, and boccia with ramps and helpers.",
+        "link": "https://synergyaa.org/index.php/programs-and-services/wheelchair-basketball/",
+        "about": ["Wheelchair basketball with the Jr Bulls, and boccia with ramps and helpers."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Basketball Saturdays, from October; boccia Saturdays"
+          },
+          {
+            "name": "Where",
+            "value": "Basketball at Ackerman Sports & Fitness Center, 800 St. Charles Rd, Glen Ellyn"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Archery, outdoors in summer and indoors in winter.",
+        "link": "https://synergyaa.org/index.php/programs-and-services/archery/",
+        "about": ["Archery, outdoors in summer and indoors in winter."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Usually Monday evenings"
+          },
+          {
+            "name": "Where",
+            "value": "Blackwell Archery Range, Warrenville"
+          },
+          {
+            "name": "Cost",
+            "value": "Free one-day trial"
+          },
+          {
+            "name": "Equipment",
+            "value": "Bows, arrows and adaptive equipment"
+          },
+          {
+            "name": "Who",
+            "value": "Ages 12 and up"
+          }
+        ]
+      }
+    }
   },
   "ORG-1319": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."]
@@ -90204,10 +90708,17 @@
     ]
   },
   "ORG-1321": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Indianapolis with a para fencing program."],
     "address": "10454 e 79 st, Indianapolis, IN",
     "phone": "317-826-1477",
-    "email": "info@indysabre.us"
+    "email": "info@indysabre.us",
+    "sports": {
+      "court": {
+        "note": "Para fencing for athletes with physical impairments, with beginner classes.",
+        "link": "https://indysabre.us/parafencing/",
+        "about": ["Para fencing for athletes with physical impairments, with beginner classes."]
+      }
+    }
   },
   "ORG-1322": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90222,7 +90733,9 @@
     ]
   },
   "ORG-1323": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "A fencing club in Overland Park that also runs sessions for groups, wheelchair groups included."
+    ],
     "address": "6600 College Blvd, Overland Park, KS",
     "phone": "913-636-3769",
     "email": "hfafencing@gmail.com",
@@ -90231,13 +90744,42 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/heartlandfencingacademy"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Fencing for beginners and up. Ask about para fencing.",
+        "link": "https://www.heartlandfencing.org/about",
+        "about": ["Fencing for beginners and up. Ask about para fencing."]
+      }
+    }
   },
   "ORG-1324": {
     "about": [
-      "Adaptive sports for south-central Kansas, with the Wichita Wildfire wheelchair basketball team."
+      "Adaptive sports for youth, adults and veterans in south-central Kansas, with the Wichita Wildfire wheelchair basketball team."
     ],
-    "address": "3033 W 2nd St N, Wichita, KS"
+    "address": "3033 W 2nd St N, Wichita, KS",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball and tennis. Ask for practice times.",
+        "link": "https://wichitaadaptivesports.org/",
+        "about": ["Wheelchair basketball and tennis. Ask for practice times."]
+      },
+      "running": {
+        "note": "Track.",
+        "link": "https://wichitaadaptivesports.org/",
+        "about": ["Track."]
+      },
+      "cycling": {
+        "note": "Adaptive cycling.",
+        "link": "https://wichitaadaptivesports.org/",
+        "about": ["Adaptive cycling."]
+      },
+      "swimming": {
+        "note": "Swimming.",
+        "link": "https://wichitaadaptivesports.org/",
+        "about": ["Swimming."]
+      }
+    }
   },
   "ORG-1325": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90268,10 +90810,33 @@
     "email": "1stephencarrier@gmail.com"
   },
   "ORG-1330": {
-    "about": ["Track and field games for children and adults with physical or visual disabilities."]
+    "about": [
+      "Track and field games in Louisiana for children and adults with a physical, visual or other disability, at regional and state level."
+    ],
+    "sports": {
+      "running": {
+        "note": "Races and throws in a wheelchair, with braces or prosthetics, or with a guide for blind athletes.",
+        "link": "https://sites.google.com/site/louisianagumboinc/faqs",
+        "about": [
+          "Races and throws in a wheelchair, with braces or prosthetics, or with a guide for blind athletes."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Regional and state meets on Fridays or Saturdays"
+          },
+          {
+            "name": "Cost",
+            "value": "No entry fees"
+          }
+        ]
+      }
+    }
   },
   "ORG-1331": {
-    "about": ["Wheelchair tennis clinics and a junior program."],
+    "about": [
+      "Wheelchair tennis clinics around Attleboro for all ages and levels, and a program for juniors across New England."
+    ],
     "email": "info@southcoastwheelchairtennis.org",
     "social": [
       {
@@ -90282,10 +90847,19 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/SouthCoastWheelchairTennis"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis for beginners to competitive players.",
+        "link": "https://southcoastwheelchairtennis.org/juniors-wheelchair-tennis-initiative",
+        "about": ["Wheelchair tennis for beginners to competitive players."]
+      }
+    }
   },
   "ORG-1332": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "One of the oldest fencing clubs in the country, founded in Boston in 1858, with para fencing classes."
+    ],
     "address": "100 Holton, Boston, MA",
     "phone": "857-204-5191",
     "email": "info@bostonfencingclub.org",
@@ -90298,10 +90872,29 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/bostonfencingclub"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing classes.",
+        "link": "https://www.bostonfencingclub.org/para-fencing",
+        "about": ["Para fencing classes."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Mondays, 6 to 7 pm, and Saturdays, noon to 1 pm"
+          },
+          {
+            "name": "Who",
+            "value": "Ages 14 and up"
+          }
+        ]
+      }
+    }
   },
   "ORG-1333": {
-    "about": ["Rowing center in Brighton with para and adaptive programs for all levels."],
+    "about": [
+      "A big community rowing center in Boston for all ages, with one of the first para rowing programs in the country."
+    ],
     "address": "20 Nonantum Rd, Boston, MA",
     "phone": "617-779-8267",
     "email": "info@communityrowing.org",
@@ -90314,7 +90907,22 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/criboston"
       }
-    ]
+    ],
+    "sports": {
+      "paddling": {
+        "note": "Para and adaptive rowing for youth and adults with physical, sensory or intellectual disabilities.",
+        "link": "https://communityrowing.org/para/",
+        "about": [
+          "Para and adaptive rowing for youth and adults with physical, sensory or intellectual disabilities."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Custom equipment and dedicated coaches"
+          }
+        ]
+      }
+    }
   },
   "ORG-1334": {
     "about": [
@@ -90324,8 +90932,17 @@
     "email": "seleonard914@gmail.com"
   },
   "ORG-1335": {
-    "about": ["Curling club that has held an international wheelchair bonspiel since 2010."],
-    "phone": "508-540-2414"
+    "about": [
+      "A curling club in Falmouth on Cape Cod with wheelchair curling since 2007 and a yearly wheelchair tournament each November."
+    ],
+    "phone": "508-540-2414",
+    "sports": {
+      "ice": {
+        "note": "Wheelchair curling. Ask about practice and learning days.",
+        "link": "https://capecodcurling.org/index.php/wheelchaircurling",
+        "about": ["Wheelchair curling. Ask about practice and learning days."]
+      }
+    }
   },
   "ORG-1336": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90352,7 +90969,7 @@
   },
   "ORG-1338": {
     "about": [
-      "Tennis club with sport wheelchairs to use and free lessons for wheelchair players on request."
+      "A tennis club in Marshfield with a wheelchair program for all ages, veterans included."
     ],
     "email": "info@marshfieldtennis.com",
     "social": [
@@ -90360,7 +90977,24 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/MarshfieldTennis"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair tennis with trained instructors.",
+        "link": "https://marshfieldtennis.com/wheelchair-tennis",
+        "about": ["Wheelchair tennis with trained instructors."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Peter Igo Park, Marshfield, in spring and summer; the YMCA in Hanover in winter"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sport wheelchairs to borrow"
+          }
+        ]
+      }
+    }
   },
   "ORG-1339": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90369,8 +91003,64 @@
   },
   "ORG-1340": {
     "about": [
-      "Volunteer-run sports and recreation for people with physical and developmental disabilities since 1991."
-    ]
+      "Volunteer-run sports and outings around Baltimore since 1991, open to anyone with a disability, with family and friends."
+    ],
+    "sports": {
+      "snow": {
+        "note": "Adapted ski lessons, sitting or standing.",
+        "link": "https://barsinfo.org/snow-skiing.html",
+        "about": ["Adapted ski lessons, sitting or standing."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "After New Year to the end of the season"
+          },
+          {
+            "name": "Where",
+            "value": "Ski Roundtop, Lewisberry, Pennsylvania"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adapted ski equipment, free with a lesson"
+          }
+        ]
+      },
+      "paddling": {
+        "note": "Kayaking with instruction, and a volunteer in your boat if you like. No experience needed.",
+        "link": "https://barsinfo.org/water-skiing.html",
+        "about": [
+          "Kayaking with instruction, and a volunteer in your boat if you like. No experience needed."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Single and tandem kayaks"
+          }
+        ]
+      },
+      "surf": {
+        "note": "Water skiing.",
+        "link": "https://barsinfo.org/water-skiing.html",
+        "about": ["Water skiing."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Register ahead, it is popular",
+            "link": "https://barsinfo.org/water-skiing.html"
+          }
+        ]
+      },
+      "cycling": {
+        "note": "Ask about bike rides.",
+        "link": "https://barsinfo.org/",
+        "about": ["Ask about bike rides."]
+      },
+      "court": {
+        "note": "Ask about sitting volleyball and boccia.",
+        "link": "https://barsinfo.org/",
+        "about": ["Ask about sitting volleyball and boccia."]
+      }
+    }
   },
   "ORG-1341": {
     "about": ["City recreation programs for people with disabilities."],
@@ -90379,10 +91069,52 @@
   },
   "ORG-1342": {
     "about": [
-      "Adapted sports of a rehabilitation hospital, home of the Maryland Mayhem wheelchair rugby team."
+      "Adapted sports of a rehabilitation hospital in Baltimore, home of the Maryland Mayhem wheelchair rugby team, with basketball, tennis and golf."
     ],
     "address": "2200 Kernan Dr, Baltimore, MD",
-    "phone": "410-448-6275"
+    "phone": "410-448-6275",
+    "sports": {
+      "court": {
+        "note": "Open gym wheelchair basketball, wheelchair tennis clinics and wheelchair rugby. Family and friends can join basketball.",
+        "link": "https://www.umms.org/rehab/health-services/adapted-sports",
+        "about": [
+          "Open gym wheelchair basketball, wheelchair tennis clinics and wheelchair rugby. Family and friends can join basketball."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Basketball weekly from May through the summer"
+          },
+          {
+            "name": "Cost",
+            "value": "Basketball is free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sports wheelchairs to borrow"
+          },
+          {
+            "name": "Who",
+            "value": "Basketball ages 15 and up"
+          }
+        ]
+      },
+      "golf": {
+        "note": "Adapted golf outings, with a mixed tournament in the fall.",
+        "link": "https://www.umms.org/rehab/health-services/adapted-sports",
+        "about": ["Adapted golf outings, with a mixed tournament in the fall."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Tuesday evenings in summer"
+          },
+          {
+            "name": "Equipment",
+            "value": "Golf carts with a swivel seat"
+          }
+        ]
+      }
+    }
   },
   "ORG-1343": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90394,10 +91126,21 @@
     "address": "16021 Industrial Drive, Gaithersburg, MD"
   },
   "ORG-1345": {
-    "about": [
-      "Adaptive ski lessons at Cannonsburg Ski Area. Listed on adaptiverechub.org. Ask before you go."
-    ],
-    "phone": "616-226-3970"
+    "about": ["Volunteers who give adaptive ski lessons at Cannonsburg Ski Area in West Michigan."],
+    "phone": "616-226-3970",
+    "sports": {
+      "snow": {
+        "note": "Downhill lessons for people with disabilities.",
+        "link": "https://skiccsa.org/",
+        "about": ["Downhill lessons for people with disabilities."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Adaptive ski equipment"
+          }
+        ]
+      }
+    }
   },
   "ORG-1346": {
     "about": [
@@ -90407,14 +91150,66 @@
   },
   "ORG-1347": {
     "about": [
-      "Adapted sports program of a rehabilitation hospital, with clinics through the year."
+      "Adapted sports of a rehabilitation hospital in Detroit, for children and adults with a disability or long-term condition, with teams and clinics all year."
     ],
-    "phone": "313-745-1055"
+    "phone": "313-745-1055",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball, wheelchair tennis clinics, pickleball and bowling.",
+        "link": "https://www.dmc.org/rim-rehab/services/adapted-sports-program",
+        "about": ["Wheelchair basketball, wheelchair tennis clinics, pickleball and bowling."]
+      },
+      "cycling": {
+        "note": "Handcycling clinics.",
+        "link": "https://www.dmc.org/rim-rehab/services/adapted-sports-program",
+        "about": ["Handcycling clinics."]
+      },
+      "swimming": {
+        "note": "Swimming.",
+        "link": "https://www.dmc.org/rim-rehab/services/adapted-sports-program",
+        "about": ["Swimming."]
+      },
+      "surf": {
+        "note": "Water skiing.",
+        "link": "https://www.dmc.org/rim-rehab/services/adapted-sports-program",
+        "about": ["Water skiing."]
+      },
+      "paddling": {
+        "note": "Kayaking.",
+        "link": "https://www.dmc.org/rim-rehab/services/adapted-sports-program",
+        "about": ["Kayaking."]
+      },
+      "snow": {
+        "note": "Snow skiing.",
+        "link": "https://www.dmc.org/rim-rehab/services/adapted-sports-program",
+        "about": ["Snow skiing."]
+      },
+      "fitness": {
+        "note": "Fitness training, dance and weightlifting clinics.",
+        "link": "https://www.dmc.org/rim-rehab/services/adapted-sports-program",
+        "about": ["Fitness training, dance and weightlifting clinics."]
+      }
+    }
   },
   "ORG-1348": {
     "about": [
-      "University club with adaptive sports for people with many kinds of disabilities. Ask before you go."
-    ]
+      "A student-founded club at Michigan State University for people with many kinds of disabilities, with wheelchair rugby, tennis and more."
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair rugby and tennis. This comes from a 2017 article, so ask what runs now.",
+        "link": "https://education.msu.edu/news/2017/08/adapted-sports-msu-adds-wheelchair-rugby-to-award-winning-club",
+        "about": [
+          "Wheelchair rugby and tennis. This comes from a 2017 article, so ask what runs now."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Rugby wheelchairs"
+          }
+        ]
+      }
+    }
   },
   "ORG-1349": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90436,39 +91231,106 @@
     "email": "demmer@msu.edu"
   },
   "ORG-1351": {
-    "about": ["Junior wheelchair basketball for ages 5 to 21 in metro Detroit."],
+    "about": [
+      "Junior wheelchair basketball in southeast Michigan, for young people with a disability affecting the legs."
+    ],
     "address": "8900 15 Mile Rd, Sterling Heights, MI",
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/motorcitywheelz"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball in the national junior league.",
+        "link": "https://www.motorcitywheelz.org/join-the-team",
+        "about": ["Wheelchair basketball in the national junior league."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Ages 5 to 21"
+          }
+        ]
+      }
+    }
   },
   "ORG-1352": {
-    "about": ["Rowing on the Mississippi for adults and teens with physical disabilities."],
+    "about": [
+      "Community rowing on the Mississippi in Minneapolis for people with physical disabilities, veterans included. No experience needed."
+    ],
     "email": "info@nscrmn.org",
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/NorthStarCommunityRowing"
       }
-    ]
+    ],
+    "sports": {
+      "paddling": {
+        "note": "Rowing on the river in season, and on rowing machines in winter, in boats fitted to each person.",
+        "link": "https://www.nscrmn.org/adaptive",
+        "about": [
+          "Rowing on the river in season, and on rowing machines in winter, in boats fitted to each person."
+        ],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Indoor season Tuesdays and Thursdays, 6:30 to 7:30 pm, January to mid-March"
+          },
+          {
+            "name": "Cost",
+            "value": "Free for veterans"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adapted boats and rowing machines"
+          }
+        ]
+      }
+    }
   },
   "ORG-1353": {
-    "about": ["Sled hockey team with weekly practices."],
+    "about": [
+      "A sled hockey team in Rochester, Minnesota, with volunteers who help with transfers to the sled."
+    ],
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/RochesterMustangs"
       }
-    ]
+    ],
+    "sports": {
+      "ice": {
+        "note": "Sled hockey for people with a wide range of physical disabilities. Ask for this season's practice time.",
+        "link": "https://www.rochestersledhockey.org/about-us/",
+        "about": [
+          "Sled hockey for people with a wide range of physical disabilities. Ask for this season's practice time."
+        ]
+      }
+    }
   },
   "ORG-1354": {
-    "about": ["College wheelchair basketball team."],
+    "about": [
+      "The wheelchair basketball team of the University of Missouri, in the national college league. Home games are open to the public."
+    ],
     "address": "1000 E Rollins St, Columbia, MO",
     "phone": "573-882-0369",
-    "email": "mizzourecinfo@missouri.edu"
+    "email": "mizzourecinfo@missouri.edu",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball for students.",
+        "link": "https://mizzourec.missouri.edu/mizzou-wheelchair-basketball/",
+        "about": ["Wheelchair basketball for students."],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Fill in the athlete interest form",
+            "link": "https://mizzourec.missouri.edu/mizzou-wheelchair-basketball/"
+          }
+        ]
+      }
+    }
   },
   "ORG-1355": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90493,17 +91355,33 @@
     "email": "wheelcatsrep@gmail.com"
   },
   "ORG-1357": {
-    "about": ["Wheelchair sports for people with spinal cord injuries and other disabilities."],
+    "about": [
+      "Wheelchair sports and personal training near Jackson for people with spinal cord injuries and other disabilities."
+    ],
     "phone": "601-918-5830",
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/macemississippi"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball, tennis and softball.",
+        "link": "https://mace-mississippi.org/about-mace/",
+        "about": ["Wheelchair basketball, tennis and softball."]
+      },
+      "fitness": {
+        "note": "A personal trainer helps with your own goals.",
+        "link": "https://mace-mississippi.org/about-mace/",
+        "about": ["A personal trainer helps with your own goals."]
+      }
+    }
   },
   "ORG-1358": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "A fencing club in Bozeman that now offers para fencing, with instruction and equipment to start safely."
+    ],
     "address": "15 Tai Lane, Bozeman, MT",
     "phone": "406-570-9887",
     "social": [
@@ -90515,10 +91393,25 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/bozemanfencingassociation"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing.",
+        "link": "http://www.bozemanfencingassociation.com/bozeman-fencing-parafencing-chairfencing-disabilities",
+        "about": ["Para fencing."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Fencing chairs and everything else to get started"
+          }
+        ]
+      }
+    }
   },
   "ORG-1359": {
-    "about": ["Curling club that welcomes wheelchair curlers."],
+    "about": [
+      "A curling club in Charlotte with a weekly wheelchair session. Wheelchair curlers can play in all the other leagues too."
+    ],
     "address": "6525 Old Statesville Rd, Charlotte, NC",
     "social": [
       {
@@ -90529,13 +91422,45 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/cltcurling"
       }
-    ]
+    ],
+    "sports": {
+      "ice": {
+        "note": "Wheelchair curling, for beginners too.",
+        "link": "https://charlottecurling.com/our-club/",
+        "about": ["Wheelchair curling, for beginners too."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Thursday mornings"
+          },
+          {
+            "name": "Equipment",
+            "value": "Delivery sticks and aids"
+          }
+        ]
+      }
+    }
   },
   "ORG-1360": {
-    "about": ["Wheelchair basketball club with adult, veteran and junior teams."],
+    "about": [
+      "Wheelchair basketball in Charlotte, with two junior teams, three adult teams and a women's team."
+    ],
     "address": "10140 Providence Church Ln, Charlotte, NC",
     "phone": "704-651-9900",
-    "email": "miketeamship@gmail.com"
+    "email": "miketeamship@gmail.com",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball in the national league.",
+        "link": "https://rollinhornets.org/",
+        "about": ["Wheelchair basketball in the national league."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Season from August to April"
+          }
+        ]
+      }
+    }
   },
   "ORG-1361": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90608,14 +91533,25 @@
     "email": "mootdog35@aol.com"
   },
   "ORG-1369": {
-    "about": [
-      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
-    ],
+    "about": ["A wheelchair basketball team in Winston-Salem that is open to new players."],
     "address": "501 Reynolds Blvd, Winston-Salem, NC",
-    "email": "carweels@gmail.com"
+    "email": "carweels@gmail.com",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball.",
+        "link": "https://wschronicle.com/top-stories/teams-skill-determination-wins-over-fans/",
+        "about": ["Wheelchair basketball."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "The team can supply sports wheelchairs"
+          }
+        ]
+      }
+    }
   },
   "ORG-1370": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Lincoln that teaches wheelchair fencing."],
     "address": "6800 P St, Lincoln, NE",
     "phone": "402-730-9029",
     "email": "info@lincolnfencing.com",
@@ -90628,10 +91564,25 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/lincolnfencingclub"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair fencing with trained coaches.",
+        "link": "https://lincolnfencing.com/what-we-do/wheelchair-fencing.html",
+        "about": ["Wheelchair fencing with trained coaches."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Club equipment to use"
+          }
+        ]
+      }
+    }
   },
   "ORG-1371": {
-    "about": ["Sports and support for paralyzed veterans and others in Nebraska and western Iowa."],
+    "about": [
+      "Paralyzed Veterans of America in Nebraska and western Iowa, with sports and an adapted gym in Omaha for veterans and other people with physical disabilities."
+    ],
     "address": "7612 Maple St, Omaha, NE",
     "phone": "402-398-1422",
     "social": [
@@ -90639,7 +91590,51 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/greatplainspva"
       }
-    ]
+    ],
+    "sports": {
+      "fitness": {
+        "note": "Adapted fitness with a trainer, in the style of CrossFit.",
+        "link": "https://www.greatplainspva.org/sports-rec",
+        "about": ["Adapted fitness with a trainer, in the style of CrossFit."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Monday to Friday, by appointment"
+          },
+          {
+            "name": "Sign up",
+            "value": "Call 402-398-1422",
+            "link": "https://www.greatplainspva.org/sports-rec"
+          }
+        ]
+      },
+      "court": {
+        "note": "Wheelchair bowling leagues for all levels, plus table tennis and billiards.",
+        "link": "https://www.greatplainspva.org/sports-rec",
+        "about": ["Wheelchair bowling leagues for all levels, plus table tennis and billiards."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Bowling at Mockingbird Lanes, Omaha"
+          },
+          {
+            "name": "Equipment",
+            "value": "Bowling ramps at each lane"
+          }
+        ]
+      },
+      "shooting": {
+        "note": "Archery practice indoors. Bring your own bow.",
+        "link": "https://www.greatplainspva.org/sports-rec",
+        "about": ["Archery practice indoors. Bring your own bow."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Targets provided"
+          }
+        ]
+      }
+    }
   },
   "ORG-1372": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90655,7 +91650,9 @@
     "email": "ronidw80@gmail.com"
   },
   "ORG-1374": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "A fencing academy in Moorestown led by a coach of the US para fencing team, with medals up to World Cups."
+    ],
     "address": "400NJ-38, Moorestown, NJ",
     "phone": "856-905-8364",
     "email": "zfencingacademy@gmail.com",
@@ -90668,7 +91665,14 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/zeljkovicfencingacademy"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing, with online classes too.",
+        "link": "https://www.zeljkovicfencing.com/parafencing",
+        "about": ["Para fencing, with online classes too."]
+      }
+    }
   },
   "ORG-1375": {
     "about": [
@@ -90676,7 +91680,9 @@
     ]
   },
   "ORG-1376": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "A fencing club in Robbinsville that plans to add para fencing. Ask whether it has started."
+    ],
     "address": "1274 Rte 130, Robbinsville, NJ",
     "phone": "609-696-5613",
     "email": "fcmercercounty@gmail.com",
@@ -90688,10 +91694,38 @@
     ]
   },
   "ORG-1377": {
-    "about": ["Wheelchair basketball team in Albuquerque."]
+    "about": ["A wheelchair basketball team in Albuquerque."],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball, several practices a week.",
+        "link": "https://abqkings.org/",
+        "about": ["Wheelchair basketball, several practices a week."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Grace Gym, 7 to 9 pm, and Mountain View Community Center, 11 am to 2 pm; ask for the days"
+          }
+        ]
+      }
+    }
   },
   "ORG-1379": {
-    "about": ["Sled hockey for youth and adults, with the Vegas Golden Knights. Ask before you go."]
+    "about": [
+      "A youth sled hockey team in Las Vegas, with the Vegas Golden Knights, for children with and without disabilities."
+    ],
+    "sports": {
+      "ice": {
+        "note": "Sled hockey.",
+        "link": "https://www.nhl.com/goldenknights/news/vegas-golden-chariots-a-community-of-sled-hockey-in-the-las-vegas-valley",
+        "about": ["Sled hockey."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Children and young people up to about age 20"
+          }
+        ]
+      }
+    }
   },
   "ORG-1380": {
     "about": [
@@ -90733,9 +91767,16 @@
   },
   "ORG-1386": {
     "about": [
-      "College wheelchair basketball for students of the City University of New York. Listed by the National Wheelchair Basketball Association. Ask before you go."
+      "The wheelchair basketball program of the City University of New York, with men's and women's teams."
     ],
-    "email": "alyssa.gunther@cuny.edu"
+    "email": "alyssa.gunther@cuny.edu",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball for students.",
+        "link": "https://cunyathletics.com/",
+        "about": ["Wheelchair basketball for students."]
+      }
+    }
   },
   "ORG-1387": {
     "about": [
@@ -90782,13 +91823,28 @@
     ]
   },
   "ORG-1392": {
-    "about": ["Sled hockey for young people aged 5 to 21."],
+    "about": [
+      "Sled hockey for young people with a physical disability from New York City, Long Island, Westchester, Rockland and southern Connecticut."
+    ],
     "social": [
       {
         "name": "Instagram",
         "link": "https://www.instagram.com/wsfsledrangers"
       }
-    ]
+    ],
+    "sports": {
+      "ice": {
+        "note": "Sled hockey. Ask for the schedule and new member information.",
+        "link": "https://wsfsledrangers.org/",
+        "about": ["Sled hockey. Ask for the schedule and new member information."],
+        "facts": [
+          {
+            "name": "Who",
+            "value": "Ages 5 to 21"
+          }
+        ]
+      }
+    }
   },
   "ORG-1393": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90819,7 +91875,7 @@
     ]
   },
   "ORG-1395": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Rochester with Olympic and Paralympic fencing."],
     "phone": "570-793-1522",
     "email": "ludusfencing@gmail.com",
     "social": [
@@ -90827,10 +91883,17 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/ludusfencing"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Ask about para fencing.",
+        "link": "https://www.ludusfencing.com/",
+        "about": ["Ask about para fencing."]
+      }
+    }
   },
   "ORG-1396": {
-    "about": ["Wheelchair rugby team."],
+    "about": ["A wheelchair rugby team in Rochester."],
     "address": "1025 Commons Way, Rochester, NY",
     "email": "wnywreckers@gmail.com",
     "social": [
@@ -90838,7 +91901,16 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/wnywreckers"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair rugby, a full contact sport for people with limited use of arms and legs. Ask for practice times.",
+        "link": "https://www.wnywreckers.org/the-sport",
+        "about": [
+          "Wheelchair rugby, a full contact sport for people with limited use of arms and legs. Ask for practice times."
+        ]
+      }
+    }
   },
   "ORG-1397": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -90926,7 +91998,7 @@
   },
   "ORG-1407": {
     "about": [
-      "Independent living center with adaptive sports and recreation. Listed on adaptiverechub.org. Ask before you go."
+      "A center for people with disabilities in the Toledo area, with advice, training and adaptive sports and recreation."
     ],
     "address": "5605 Monroe St, Sylvania, OH",
     "phone": "419-885-5733",
@@ -90939,7 +92011,29 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/abilitycenter"
       }
-    ]
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Ask about archery.",
+        "link": "https://abilitycenter.org/",
+        "about": ["Ask about archery."]
+      },
+      "court": {
+        "note": "Ask about bowling.",
+        "link": "https://abilitycenter.org/",
+        "about": ["Ask about bowling."]
+      },
+      "golf": {
+        "note": "Ask about golf.",
+        "link": "https://abilitycenter.org/",
+        "about": ["Ask about golf."]
+      },
+      "fitness": {
+        "note": "Ask about adaptive fitness.",
+        "link": "https://abilitycenter.org/",
+        "about": ["Ask about adaptive fitness."]
+      }
+    }
   },
   "ORG-1408": {
     "about": [
@@ -90961,7 +92055,7 @@
     ]
   },
   "ORG-1410": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Portland with a growing para fencing group, beginners welcome."],
     "address": "11117 SW Greenburg Road, Portland, OR",
     "phone": "503-277-2237",
     "email": "alex@nwfencing.org",
@@ -90974,24 +92068,59 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/nwfencing"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing for all ages.",
+        "link": "https://www.nwfencing.org/classes/",
+        "about": ["Para fencing for all ages."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Fridays, 3:30 to 5 pm, and Saturdays, 1 to 2:30 pm"
+          }
+        ]
+      }
+    }
   },
   "ORG-1411": {
-    "about": ["Wheelchair rugby team."],
-    "email": "mlenderman17@gmail.com"
+    "about": ["Portland's wheelchair rugby team, with social support among players."],
+    "email": "mlenderman17@gmail.com",
+    "sports": {
+      "court": {
+        "note": "Wheelchair rugby, for people with a disability in at least three limbs.",
+        "link": "https://www.portlandpounders.org/",
+        "about": ["Wheelchair rugby, for people with a disability in at least three limbs."]
+      }
+    }
   },
   "ORG-1412": {
-    "about": ["Sled hockey team at Klick Lewis Arena. Ask before you go."],
+    "about": ["A sled hockey team in Annville, part of a league for the Delaware Valley."],
     "address": "101 Landings Dr, Annville, PA",
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/PBKSled"
       }
-    ]
+    ],
+    "sports": {
+      "ice": {
+        "note": "Sled hockey.",
+        "link": "https://dvhl.org/dvhl-organizations/sled-hockey/",
+        "about": ["Sled hockey."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Klick Lewis Arena, 101 Landings Dr, Annville"
+          }
+        ]
+      }
+    }
   },
   "ORG-1413": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "A fencing club for the Lehigh Valley and Poconos with para fencing and fencing for blind people."
+    ],
     "address": "155 North 9th Street, Coplay, PA",
     "phone": "610-440-0351",
     "email": "info@fatesfencingacademy.com",
@@ -91000,7 +92129,20 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/fatesfencing"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing and blind fencing, in a group or one to one.",
+        "link": "https://www.fatesfencingacademy.com/",
+        "about": ["Para fencing and blind fencing, in a group or one to one."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Ask about a free first class"
+          }
+        ]
+      }
+    }
   },
   "ORG-1414": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -91084,9 +92226,33 @@
     "email": "lindustrez@yahoo.com"
   },
   "ORG-1424": {
-    "about": ["City recreation programs for youth and adults with disabilities."],
+    "about": [
+      "The city's recreation programs in Chattanooga for youth and adults with physical, cognitive or emotional disabilities."
+    ],
     "address": "1102 S Watkins St, Chattanooga, TN",
-    "phone": "423-643-6081"
+    "phone": "423-643-6081",
+    "sports": {
+      "court": {
+        "note": "Ask about wheelchair basketball.",
+        "link": "https://chattanooga.gov/things-to-do/sports",
+        "about": ["Ask about wheelchair basketball."]
+      },
+      "paddling": {
+        "note": "Ask about kayaking.",
+        "link": "https://chattanooga.gov/things-to-do/sports",
+        "about": ["Ask about kayaking."]
+      },
+      "cycling": {
+        "note": "Ask about cycling.",
+        "link": "https://chattanooga.gov/things-to-do/sports",
+        "about": ["Ask about cycling."]
+      },
+      "climbing": {
+        "note": "Ask about climbing.",
+        "link": "https://chattanooga.gov/things-to-do/sports",
+        "about": ["Ask about climbing."]
+      }
+    }
   },
   "ORG-1425": {
     "about": [
@@ -91096,11 +92262,86 @@
     "email": "joshualoop@gmail.com"
   },
   "ORG-1426": {
-    "about": ["Adaptive sports for disabled veterans and people with visual impairments."]
+    "about": [
+      "Adaptive sports in Memphis for disabled veterans, people with low vision and people with other disabilities."
+    ],
+    "sports": {
+      "shooting": {
+        "note": "Archery with tactile sights and spoken directions.",
+        "link": "https://tasaweb.org/adaptive-sports",
+        "about": ["Archery with tactile sights and spoken directions."]
+      },
+      "court": {
+        "note": "Goalball, beep baseball, pickleball and bowling with rails or ramps.",
+        "link": "https://tasaweb.org/adaptive-sports",
+        "about": ["Goalball, beep baseball, pickleball and bowling with rails or ramps."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Sound and touch aids"
+          }
+        ]
+      },
+      "cycling": {
+        "note": "Tandem rides with a sighted pilot in front.",
+        "link": "https://tasaweb.org/adaptive-sports",
+        "about": ["Tandem rides with a sighted pilot in front."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Tandem bikes"
+          }
+        ]
+      }
+    }
   },
   "ORG-1427": {
-    "about": ["Wheelchair sports in middle Tennessee and southern Kentucky."],
-    "email": "skeltonweise@hotmail.com"
+    "about": [
+      "Wheelchair sports in middle Tennessee and southern Kentucky, with many teams for juniors and adults."
+    ],
+    "email": "skeltonweise@hotmail.com",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball, tennis, softball and quad rugby.",
+        "link": "https://nationalwheelcats.org/",
+        "about": ["Wheelchair basketball, tennis, softball and quad rugby."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Basketball Wednesdays, 6 pm; tennis Mondays, 6 to 9 pm, from May"
+          },
+          {
+            "name": "Where",
+            "value": "Tennis at Adams Tennis Center, Murfreesboro"
+          },
+          {
+            "name": "Equipment",
+            "value": "Tennis wheelchairs to borrow"
+          }
+        ]
+      },
+      "ice": {
+        "note": "Sled hockey with the Sled Preds, two adult teams and a junior team.",
+        "link": "https://nationalwheelcats.org/",
+        "about": ["Sled hockey with the Sled Preds, two adult teams and a junior team."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "Ford Ice Center and Centennial Sportsplex, Nashville"
+          }
+        ]
+      },
+      "surf": {
+        "note": "Adaptive water skiing for all ages and abilities. Ask for the 2027 dates.",
+        "link": "https://nationalwheelcats.org/",
+        "about": ["Adaptive water skiing for all ages and abilities. Ask for the 2027 dates."]
+      },
+      "fishing": {
+        "note": "Bass fishing events.",
+        "link": "https://nationalwheelcats.org/",
+        "about": ["Bass fishing events."]
+      }
+    }
   },
   "ORG-1428": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -91128,22 +92369,53 @@
     "email": "morgan.wood@uta.edu"
   },
   "ORG-1431": {
-    "about": ["Adult wheelchair basketball team."],
+    "about": ["A wheelchair basketball team in Austin since 1989 that is looking for new players."],
     "address": "2300 Rosewood Ave, Austin, TX",
-    "email": "austinadaptedsport@gmail.com"
+    "email": "austinadaptedsport@gmail.com",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball for anyone in the area with a physical disability.",
+        "link": "https://www.austinrecers.org/",
+        "about": ["Wheelchair basketball for anyone in the area with a physical disability."]
+      }
+    }
   },
   "ORG-1432": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."]
   },
   "ORG-1433": {
-    "about": ["Adaptive rowing and paddling on Lady Bird Lake."],
+    "about": [
+      "Rowing and paddling on Lady Bird Lake in Austin for people with physical, sensory or intellectual disabilities, veterans included."
+    ],
     "address": "1541 W Cesar Chavez St, Austin, TX",
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/texasrowingforall"
       }
-    ]
+    ],
+    "sports": {
+      "paddling": {
+        "note": "Lessons of about 90 minutes, private or in a group.",
+        "link": "https://www.texasrowingforall.org/physical-disabilities",
+        "about": ["Lessons of about 90 minutes, private or in a group."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Monday to Friday, 9 am to 4 pm; Saturdays and Sundays, 10 am to 3 pm; veterans' lessons run in the fall"
+          },
+          {
+            "name": "Equipment",
+            "value": "Adaptive rowing and paddling equipment"
+          },
+          {
+            "name": "Sign up",
+            "value": "Book ahead",
+            "link": "https://www.texasrowingforall.org/physical-disabilities"
+          }
+        ]
+      }
+    }
   },
   "ORG-1434": {
     "about": [
@@ -91182,7 +92454,7 @@
   },
   "ORG-1439": {
     "about": [
-      "Sports and fitness for athletes with disabilities and veterans, with the Bayou City wheelchair basketball team."
+      "A nonprofit in Deer Park, near Houston, with fitness and sports for people with disabilities and veterans."
     ],
     "email": "info@beeabled.org",
     "social": [
@@ -91190,10 +92462,26 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/beeabled.htx"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball with a competitive team and a beginners' team, and wheelchair softball.",
+        "link": "https://www.beeabled.org/",
+        "about": [
+          "Wheelchair basketball with a competitive team and a beginners' team, and wheelchair softball."
+        ]
+      },
+      "fitness": {
+        "note": "Inclusive fitness classes.",
+        "link": "https://www.beeabled.org/",
+        "about": ["Inclusive fitness classes."]
+      }
+    }
   },
   "ORG-1440": {
-    "about": ["Sailing and water programs with adaptive events."],
+    "about": [
+      "A water sports center in Galveston with 39 boats, a pool and a fully accessible building."
+    ],
     "address": "7509 Broadway St, Galveston, TX",
     "phone": "409-572-2560",
     "email": "info@ssbgalveston.org",
@@ -91202,7 +92490,14 @@
         "name": "Facebook",
         "link": "https://www.facebook.com/SSBGalveston"
       }
-    ]
+    ],
+    "sports": {
+      "sailing": {
+        "note": "Sailing and powerboats, with adaptive events. Ask for dates.",
+        "link": "https://ssbgalveston.org/boating-and-sailing-2/",
+        "about": ["Sailing and powerboats, with adaptive events. Ask for dates."]
+      }
+    }
   },
   "ORG-1441": {
     "about": ["City adaptive sports programs. Listed on adaptiverechub.org. Ask before you go."],
@@ -91211,9 +92506,24 @@
   },
   "ORG-1442": {
     "about": [
-      "Adaptive sports for students and other athletes, with wheelchair rugby and tournaments."
+      "Adaptive athletics at the University of Houston, open to people outside the university too, with wheelchair rugby, wheelchair tennis and tournaments."
     ],
-    "email": "uhadaptiveathletics@gmail.com"
+    "email": "uhadaptiveathletics@gmail.com",
+    "sports": {
+      "court": {
+        "note": "Wheelchair rugby practice for anyone who wants to play, and free community wheelchair tennis.",
+        "link": "https://www.uh.edu/class/hhp/hhp_adaptive_athletics/about/faq/",
+        "about": [
+          "Wheelchair rugby practice for anyone who wants to play, and free community wheelchair tennis."
+        ],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Tennis practice is free"
+          }
+        ]
+      }
+    }
   },
   "ORG-1443": {
     "about": [
@@ -91231,14 +92541,21 @@
   },
   "ORG-1445": {
     "about": [
-      "Skating and sled hockey for people with disabilities, with the Houston Hellhounds sled hockey team. Ask before you go."
+      "Skating and sled hockey around Houston for people with disabilities, with the Houston Hellhounds sled hockey team."
     ],
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/starskaters"
       }
-    ]
+    ],
+    "sports": {
+      "ice": {
+        "note": "Sled hockey, no experience needed, and adaptive skating.",
+        "link": "https://www.click2houston.com/houston-life/2024/03/26/the-houston-hellhounds-want-you-to-join-their-unique-and-adaptive-sport/",
+        "about": ["Sled hockey, no experience needed, and adaptive skating."]
+      }
+    }
   },
   "ORG-1446": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -91284,9 +92601,23 @@
     ]
   },
   "ORG-1450": {
-    "about": ["Wheelchair basketball club with adult teams and support for young players."],
+    "about": [
+      "Wheelchair basketball near Salt Lake City, from new players to a competitive team, led by a Paralympian."
+    ],
     "address": "8446 Harrison St, Midvale, UT",
-    "email": "mrdanmoore@comcast.net"
+    "email": "mrdanmoore@comcast.net",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball. No experience required.",
+        "link": "https://www.utahwheelinjazz.com/",
+        "about": ["Wheelchair basketball. No experience required."]
+      },
+      "fitness": {
+        "note": "Ask about adaptive training.",
+        "link": "https://www.utahwheelinjazz.com/",
+        "about": ["Ask about adaptive training."]
+      }
+    }
   },
   "ORG-1451": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -91297,7 +92628,7 @@
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."]
   },
   "ORG-1453": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Pleasant Grove that schedules para fencers one by one."],
     "address": "560 W State St, Pleasant Grove, UT",
     "phone": "801-896-8178",
     "email": "valkyriefencing@gmail.com",
@@ -91310,7 +92641,24 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/valkyriefencing"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing for wheelchair users, people with amputations and others.",
+        "link": "https://www.valkyriefencingclub.com/parafencing",
+        "about": ["Para fencing for wheelchair users, people with amputations and others."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "By appointment, twice a week"
+          },
+          {
+            "name": "Cost",
+            "value": "$60 a month, equipment included"
+          }
+        ]
+      }
+    }
   },
   "ORG-1454": {
     "about": ["Sled hockey team that won a national title in 2022. Ask before you go."]
@@ -91332,17 +92680,40 @@
     ]
   },
   "ORG-1456": {
-    "about": ["Community tennis with a wheelchair program."],
+    "about": [
+      "A community tennis group in Charlottesville with wheelchair tennis for juniors and adults, a camp and a tournament."
+    ],
     "email": "piedmontareatennis@gmail.com",
     "social": [
       {
         "name": "Facebook",
         "link": "https://www.facebook.com/piedmonttennis"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Free wheelchair tennis clinics.",
+        "link": "https://www.patatennis.org/wheelchair-tennis",
+        "about": ["Free wheelchair tennis clinics."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "January 30 to March 26, 2027"
+          },
+          {
+            "name": "Where",
+            "value": "Boar's Head Sports Club"
+          },
+          {
+            "name": "Cost",
+            "value": "Free"
+          }
+        ]
+      }
+    }
   },
   "ORG-1457": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Falls Church with a new para fencing program, beginners welcome."],
     "address": "3505 Carlin Springs Road, Falls Church, VA",
     "phone": "703-999-8077",
     "email": "info@novafencingclub.com",
@@ -91355,17 +92726,59 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/novafencing"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing in saber and epee, from a chair fixed to a frame.",
+        "link": "https://www.novafencingclub.com/fencing.html",
+        "about": ["Para fencing in saber and epee, from a chair fixed to a frame."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Club membership is $260 a year; ask for the class price"
+          },
+          {
+            "name": "Equipment",
+            "value": "Everything provided"
+          },
+          {
+            "name": "Who",
+            "value": "Ages 7 and up"
+          }
+        ]
+      }
+    }
   },
   "ORG-1458": {
-    "about": [
-      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
-    ],
+    "about": ["A wheelchair basketball team in Harrisonburg, in the national league."],
     "address": "325 Cornerstone Ln, Harrisonburg, VA",
-    "email": "gayl@govail.org"
+    "email": "gayl@govail.org",
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball. The times come from a 2019 article, so ask first.",
+        "link": "https://hburgcitizen.com/2019/06/04/hoop-dreams/",
+        "about": ["Wheelchair basketball. The times come from a 2019 article, so ask first."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Thursdays"
+          },
+          {
+            "name": "Where",
+            "value": "Lucy F. Simms Center"
+          },
+          {
+            "name": "Equipment",
+            "value": "The coach has lent sports wheelchairs to new players"
+          }
+        ]
+      }
+    }
   },
   "ORG-1459": {
-    "about": ["Community tennis with wheelchair and adaptive programs."],
+    "about": [
+      "A tennis association in Richmond that supports wheelchair tennis, run with the adaptive sports club Sportable."
+    ],
     "phone": "804-357-3793",
     "email": "info@richmondtennis.org",
     "social": [
@@ -91377,7 +92790,14 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/rta.in.rva"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair and adaptive tennis for juniors and adults, through Sportable.",
+        "link": "https://richmondtennis.org/adult-tennis/",
+        "about": ["Wheelchair and adaptive tennis for juniors and adults, through Sportable."]
+      }
+    }
   },
   "ORG-1460": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -91397,8 +92817,20 @@
   },
   "ORG-1461": {
     "about": [
-      "Free adaptive sports in northern Vermont. Listed on adaptiverechub.org. Ask before you go."
-    ]
+      "Adaptive sports for people with any disability in Vermont and central New York, for fun or competition."
+    ],
+    "sports": {
+      "court": {
+        "note": "Ask about power soccer, wheelchair basketball and pickleball.",
+        "link": "https://eddfund.org/who-we-are.html",
+        "about": ["Ask about power soccer, wheelchair basketball and pickleball."]
+      },
+      "paddling": {
+        "note": "Ask about kayaking and paddle boarding.",
+        "link": "https://eddfund.org/who-we-are.html",
+        "about": ["Ask about kayaking and paddle boarding."]
+      }
+    }
   },
   "ORG-1462": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -91429,10 +92861,26 @@
     ]
   },
   "ORG-1464": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Seattle where you can try para fencing."],
     "address": "1461 Elliott Avenue W, Seattle, WA",
     "phone": "206-623-8357",
-    "email": "info@salleauriol.com"
+    "email": "info@salleauriol.com",
+    "sports": {
+      "court": {
+        "note": "Para fencing for people with a permanent physical disability, wheelchair users or not.",
+        "link": "https://www.salleauriol.com/parafencing",
+        "about": [
+          "Para fencing for people with a permanent physical disability, wheelchair users or not."
+        ],
+        "facts": [
+          {
+            "name": "Sign up",
+            "value": "Contact the club to try it",
+            "link": "https://www.salleauriol.com/parafencing"
+          }
+        ]
+      }
+    }
   },
   "ORG-1465": {
     "about": [
@@ -91449,7 +92897,9 @@
     "phone": "253-404-3955"
   },
   "ORG-1467": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": [
+      "A fencing club in Vancouver, Washington, with one of the largest wheelchair fencing setups in the country, by its own account."
+    ],
     "address": "1321 NE 76th St, Vancouver, WA",
     "phone": "360-254-5999",
     "email": "info@orionfencing.org",
@@ -91462,7 +92912,22 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/orionfencing"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing, fencing for blind people, and national and international para camps.",
+        "link": "https://www.orionfencing.org/",
+        "about": [
+          "Para fencing, fencing for blind people, and national and international para camps."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Wheelchair fencing frames"
+          }
+        ]
+      }
+    }
   },
   "ORG-1468": {
     "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
@@ -91491,7 +92956,7 @@
     "about": ["Sled hockey team in western Wisconsin. Ask before you go."]
   },
   "ORG-1471": {
-    "about": ["Fencing club that teaches para fencing."],
+    "about": ["A fencing club in Madison with para fencing as part of its program."],
     "address": "7333 Mineral Point Rd, Madison, WI",
     "phone": "608-817-5153",
     "email": "info@badgerfencingclub.com",
@@ -91504,11 +92969,24 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/badgerfencing"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Para fencing, starting in a beginner class.",
+        "link": "https://badgerfencingclub.com/parafencing/",
+        "about": ["Para fencing, starting in a beginner class."],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Wheelchair frame and all gear provided"
+          }
+        ]
+      }
+    }
   },
   "ORG-1472": {
     "about": [
-      "Adaptive sports and competition, with the Mad City Badgers junior wheelchair basketball team."
+      "Free adaptive sports and competitions around Madison, with the Mad City Badgers junior wheelchair basketball team."
     ],
     "email": "info@dairylandsports.org",
     "social": [
@@ -91520,10 +92998,34 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/teamdairylandwi"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Wheelchair basketball, and wheelchair and adaptive tennis.",
+        "link": "https://www.dairylandsports.org/events/wheelchair-adaptive-tennis-program/wheelchair-adaptive-tennis-registration/",
+        "about": ["Wheelchair basketball, and wheelchair and adaptive tennis."],
+        "facts": [
+          {
+            "name": "Cost",
+            "value": "Tennis is free"
+          },
+          {
+            "name": "Equipment",
+            "value": "Sport wheelchairs provided"
+          }
+        ]
+      },
+      "fitness": {
+        "note": "Adaptive fitness and competitions.",
+        "link": "https://www.dairylandsports.org/",
+        "about": ["Adaptive fitness and competitions."]
+      }
+    }
   },
   "ORG-1473": {
-    "about": ["Curling club that has hosted the national wheelchair curling team."],
+    "about": [
+      "A curling club in Wausau that hosts the national wheelchair team championship on February 5 to 7, 2027."
+    ],
     "phone": "715-842-3614",
     "social": [
       {
@@ -91534,10 +93036,19 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/wausaucurling"
       }
-    ]
+    ],
+    "sports": {
+      "ice": {
+        "note": "Wheelchair curling events. Ask about regular play.",
+        "link": "https://wausaucurling.org/index.php/events/event-listings/bonspiels/24-2027-usa-curling-wheelchair-team-nationals",
+        "about": ["Wheelchair curling events. Ask about regular play."]
+      }
+    }
   },
   "ORG-1474": {
-    "about": ["Sled hockey for youth and adults, home of the Charleston Thunder."],
+    "about": [
+      "A sled hockey club near Charleston for youth and adults, home of the Charleston Thunder."
+    ],
     "address": "20 RHL Blvd, South Charleston, WV",
     "phone": "304-340-3527",
     "email": "charlestonwvsledhockey@gmail.com",
@@ -91546,10 +93057,25 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/charlestonwvsledhockey"
       }
-    ]
+    ],
+    "sports": {
+      "ice": {
+        "note": "Sled hockey.",
+        "link": "https://charlestonwvsledhockey.com/about/",
+        "about": ["Sled hockey."],
+        "facts": [
+          {
+            "name": "When",
+            "value": "Mondays, 5:45 to 6:45 pm, late September to the end of March; come by 5:15 to get ready"
+          }
+        ]
+      }
+    }
   },
   "ORG-1475": {
-    "about": ["Biathlon and cross-country skiing with an adaptive program."],
+    "about": [
+      "A biathlon and cross-country ski club in Casper where every program is open to people with disabilities."
+    ],
     "phone": "307-277-0318",
     "email": "info@caspermountainbiathlonclub.org",
     "social": [
@@ -91561,6 +93087,21 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/casper_mountain_biathlon"
       }
-    ]
+    ],
+    "sports": {
+      "snow": {
+        "note": "Cross-country skiing and biathlon, for wheelchair users, people with amputations and blind people, with summer and winter para camps.",
+        "link": "https://caspermountainbiathlonclub.org/paralympic/",
+        "about": [
+          "Cross-country skiing and biathlon, for wheelchair users, people with amputations and blind people, with summer and winter para camps."
+        ],
+        "facts": [
+          {
+            "name": "Equipment",
+            "value": "Sit-skis to rent"
+          }
+        ]
+      }
+    }
   }
 }

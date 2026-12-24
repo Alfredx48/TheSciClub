@@ -72253,7 +72253,7 @@
         "country": "USA",
         "latitude": 41.6612,
         "longitude": -72.7796,
-        "sports": ["running"]
+        "sports": ["running", "court", "golf"]
       }
     ]
   },
@@ -72323,7 +72323,16 @@
         "country": "USA",
         "latitude": 39.6828,
         "longitude": -75.7516,
-        "sports": ["court"]
+        "sports": [
+          "court",
+          "fitness",
+          "cycling",
+          "climbing",
+          "paddling",
+          "fishing",
+          "horses",
+          "snow"
+        ]
       }
     ]
   },
@@ -72739,7 +72748,7 @@
         "country": "USA",
         "latitude": 41.51,
         "longitude": -87.97,
-        "sports": ["court"]
+        "sports": ["court", "shooting"]
       }
     ]
   },
@@ -73123,7 +73132,7 @@
         "country": "USA",
         "latitude": 39.29,
         "longitude": -76.61,
-        "sports": ["court", "snow", "cycling", "shooting"]
+        "sports": ["court", "snow", "cycling", "shooting", "paddling", "surf"]
       }
     ]
   },
@@ -73244,7 +73253,7 @@
         "country": "USA",
         "latitude": 42.33,
         "longitude": -83.05,
-        "sports": ["court", "swimming", "cycling", "surf", "paddling", "snow"]
+        "sports": ["court", "swimming", "cycling", "surf", "paddling", "snow", "fitness"]
       }
     ]
   },
@@ -73418,7 +73427,7 @@
         "country": "USA",
         "latitude": 32.3976,
         "longitude": -90.159,
-        "sports": ["court"]
+        "sports": ["court", "fitness"]
       }
     ]
   },
@@ -73664,7 +73673,7 @@
         "country": "USA",
         "latitude": 41.285,
         "longitude": -96.0313,
-        "sports": ["shooting", "court", "golf"]
+        "sports": ["shooting", "court", "golf", "fitness"]
       }
     ]
   },
@@ -75019,7 +75028,7 @@
         "country": "USA",
         "latitude": 40.598,
         "longitude": -111.9011,
-        "sports": ["court"]
+        "sports": ["court", "fitness"]
       }
     ]
   },
