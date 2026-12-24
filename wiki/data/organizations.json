@@ -22038,7 +22038,7 @@
         "country": "USA",
         "latitude": 38.25,
         "longitude": -85.76,
-        "sports": ["paddling", "climbing", "swimming", "shooting", "fitness"]
+        "sports": ["paddling", "climbing", "swimming", "shooting", "fitness", "court"]
       }
     ]
   },
@@ -58130,7 +58130,7 @@
         "id": "ORG-3623",
         "city": "Kraków",
         "country": "Poland",
-        "sports": ["snow"],
+        "sports": ["snow", "fitness"],
         "latitude": 50.0614,
         "longitude": 19.9366
       }
@@ -58347,7 +58347,7 @@
         "id": "ORG-3639",
         "city": "Komen",
         "country": "Belgium",
-        "sports": ["snow"],
+        "sports": ["snow", "cycling"],
         "latitude": 50.7842,
         "longitude": 3.0035
       }
@@ -59066,7 +59066,7 @@
         "id": "ORG-3684",
         "city": "Geel",
         "country": "Belgium",
-        "sports": ["paddling"],
+        "sports": ["paddling", "fitness"],
         "latitude": 51.2052,
         "longitude": 5.0018
       }
@@ -60737,7 +60737,6 @@
     "id": "ORG-3787",
     "slug": "zwemvereniging-in-molenheide-zwim",
     "name": "Zwemvereniging in Molenheide (ZWIM)",
-    "website": "http://www.zwim.be",
     "club": true,
     "places": [
       {
@@ -61075,7 +61074,7 @@
         "id": "ORG-3809",
         "city": "Tours",
         "country": "France",
-        "sports": ["snow"],
+        "sports": ["snow", "fitness"],
         "latitude": 47.3948,
         "longitude": 0.704
       }
@@ -61109,7 +61108,7 @@
         "id": "ORG-3811",
         "city": "Royan",
         "country": "France",
-        "sports": ["cycling", "fitness", "trails", "sailing"],
+        "sports": ["cycling", "fitness", "trails", "sailing", "horses"],
         "latitude": 45.6281,
         "longitude": -1.0315
       }
@@ -62194,7 +62193,7 @@
         "id": "ORG-3876",
         "city": "Sciez",
         "country": "France",
-        "sports": ["sailing"],
+        "sports": ["sailing", "paddling"],
         "latitude": 46.35,
         "longitude": 6.4
       }
@@ -62211,7 +62210,7 @@
         "id": "ORG-3877",
         "city": "Argentan",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "shooting"],
         "latitude": 48.7531,
         "longitude": 0.0179
       }
@@ -62327,7 +62326,7 @@
         "id": "ORG-3884",
         "city": "Sainte-Foy-lès-Lyon",
         "country": "France",
-        "sports": ["ice"],
+        "sports": ["ice", "court"],
         "latitude": 45.7337,
         "longitude": 4.8026
       }
@@ -62463,7 +62462,7 @@
         "id": "ORG-3892",
         "city": "Castellane",
         "country": "France",
-        "sports": ["cycling", "snow"],
+        "sports": ["cycling", "snow", "fitness"],
         "latitude": 43.85,
         "longitude": 6.5
       }
@@ -64034,7 +64033,7 @@
         "id": "ORG-3988",
         "city": "Cergy",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 49.0167,
         "longitude": 2.0667
       }
@@ -65378,7 +65377,6 @@
     "id": "ORG-4073",
     "slug": "les-relais-kangourous",
     "name": "Les Relais Kangourous",
-    "website": "https://www.comitehandisport69.fr/jeunes/",
     "club": true,
     "places": [
       {
@@ -65453,7 +65451,7 @@
         "id": "ORG-4077",
         "city": "Lunel",
         "country": "France",
-        "sports": ["running"],
+        "sports": ["running", "fitness"],
         "latitude": 43.67,
         "longitude": 4.13
       }
@@ -66351,7 +66349,7 @@
         "id": "ORG-4132",
         "city": "Les Sables d Olonne",
         "country": "France",
-        "sports": ["running"],
+        "sports": ["running", "fitness"],
         "latitude": 46.4969,
         "longitude": -1.7847
       }
@@ -66368,7 +66366,7 @@
         "id": "ORG-4133",
         "city": "Saint Avertin",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "shooting"],
         "latitude": 47.3636,
         "longitude": 0.7399
       }
@@ -68192,7 +68190,7 @@
         "id": "ORG-4245",
         "city": "Malakoff",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 48.82,
         "longitude": 2.3
       }
@@ -68243,7 +68241,7 @@
         "id": "ORG-4248",
         "city": "Nevers",
         "country": "France",
-        "sports": ["running"],
+        "sports": ["running", "trails"],
         "latitude": 46.99,
         "longitude": 3.16
       }
@@ -68816,7 +68814,7 @@
         "id": "ORG-4286",
         "city": "Beek",
         "country": "Netherlands",
-        "sports": ["swimming"],
+        "sports": ["swimming", "fitness"],
         "latitude": 50.945,
         "longitude": 5.8082
       }
@@ -69053,7 +69051,7 @@
         "id": "ORG-4300",
         "city": "Almere",
         "country": "Netherlands",
-        "sports": ["court", "climbing"],
+        "sports": ["court", "climbing", "golf", "fitness"],
         "latitude": 52.3436,
         "longitude": 5.2088
       }
@@ -69900,7 +69898,7 @@
         "id": "ORG-4353",
         "city": "Doetinchem",
         "country": "Netherlands",
-        "sports": ["running"],
+        "sports": ["running", "court"],
         "latitude": 51.9586,
         "longitude": 6.301
       }
@@ -70810,7 +70808,6 @@
     "id": "ORG-4412",
     "slug": "watersportvereniging-de-schelde",
     "name": "WatersportVereniging de Schelde",
-    "website": "http://sailability.nl",
     "club": true,
     "places": [
       {
@@ -70969,7 +70966,7 @@
         "id": "ORG-4421",
         "city": "Norwich",
         "country": "UK",
-        "sports": ["fitness"],
+        "sports": ["fitness", "swimming"],
         "latitude": 52.6278,
         "longitude": 1.2983
       }
@@ -71302,7 +71299,7 @@
         "id": "ORG-4446",
         "city": "Stockport",
         "country": "UK",
-        "sports": ["fitness", "swimming"],
+        "sports": ["fitness", "swimming", "court"],
         "latitude": 53.3758,
         "longitude": -2.0392
       }
@@ -71506,7 +71503,7 @@
         "id": "ORG-4459",
         "city": "Falmouth",
         "country": "UK",
-        "sports": ["fishing"],
+        "sports": ["fishing", "sailing"],
         "latitude": 50.1544,
         "longitude": -5.0711
       }
@@ -71559,6 +71556,3908 @@
         "sports": ["cycling"],
         "latitude": 51.7941,
         "longitude": -1.4721
+      }
+    ]
+  },
+  {
+    "id": "ORG-1252",
+    "slug": "cast-iron-skillets",
+    "name": "Cast Iron Skillets",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1252",
+        "city": "Montgomery",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 32.304,
+        "longitude": -86.1509,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1253",
+    "slug": "arkansas-rollin-razorbacks",
+    "name": "Arkansas Rollin' Razorbacks",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1253",
+        "city": "Sherwood",
+        "region": "AR",
+        "country": "USA",
+        "latitude": 34.835,
+        "longitude": -92.207,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1254",
+    "slug": "coyotes-sled-hockey-association",
+    "name": "Coyotes Sled Hockey Association",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1254",
+        "city": "Phoenix",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 33.45,
+        "longitude": -112.07,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1255",
+    "slug": "rio-salado-rowing-club",
+    "name": "Rio Salado Rowing Club",
+    "website": "https://rowrio.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1255",
+        "city": "Tempe",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 33.3863,
+        "longitude": -111.9264,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1256",
+    "slug": "german-fencing-academy",
+    "name": "German Fencing Academy",
+    "website": "https://www.germanfencingacademy.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1256",
+        "city": "Tucson",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 32.2895,
+        "longitude": -110.9757,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1257",
+    "slug": "kern-athletic-fencing-foundation",
+    "name": "Kern Athletic Fencing Foundation",
+    "website": "https://www.kernaff.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1257",
+        "city": "Bakersfield",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 35.3739,
+        "longitude": -119.0195,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1258",
+    "slug": "west-berkeley-fencing-club",
+    "name": "West Berkeley Fencing Club",
+    "website": "https://westberkeleyfencing.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1258",
+        "city": "Berkeley",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.8685,
+        "longitude": -122.2913,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1259",
+    "slug": "burbank-parafencing-center",
+    "name": "Burbank Parafencing Center",
+    "website": "https://burbankparafencingcenter.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1259",
+        "city": "Burbank",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.1933,
+        "longitude": -118.3207,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1260",
+    "slug": "swordplay-la",
+    "name": "Swordplay LA",
+    "website": "https://www.splafencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1260",
+        "city": "Burbank",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.1812,
+        "longitude": -118.3072,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1261",
+    "slug": "davis-fencing-academy",
+    "name": "Davis Fencing Academy",
+    "website": "http://www.davisfencingacademy.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1261",
+        "city": "Davis",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.5469,
+        "longitude": -121.7249,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1262",
+    "slug": "one-for-all-fencing-academy",
+    "name": "One For All Fencing Academy",
+    "website": "http://www.oneforallfencingacademy.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1262",
+        "city": "El Cerrito",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.9014,
+        "longitude": -122.3026,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1263",
+    "slug": "sacramento-royals",
+    "name": "Sacramento Royals",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1263",
+        "city": "Folsom",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.6546,
+        "longitude": -121.13,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1264",
+    "slug": "central-valley-ballers",
+    "name": "Central Valley Ballers",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1264",
+        "city": "Fresno",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.8256,
+        "longitude": -119.7722,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1265",
+    "slug": "golden-state-road-warriors",
+    "name": "Golden State Road Warriors",
+    "website": "https://www.goldenstateroadwarriors.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1265",
+        "city": "Hayward",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.6422,
+        "longitude": -122.1038,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1266",
+    "slug": "socal-adaptive-sports",
+    "name": "SoCal Adaptive Sports",
+    "website": "https://socaladaptivesports.org/",
+    "places": [
+      {
+        "id": "ORG-1266",
+        "city": "Indio",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.7193,
+        "longitude": -116.2188,
+        "sports": ["court", "ice", "sailing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1267",
+    "slug": "disabled-sports-usa-orange-county-the-achievers",
+    "name": "Disabled Sports USA Orange County (The Achievers)",
+    "website": "https://www.theachievers.org/",
+    "places": [
+      {
+        "id": "ORG-1267",
+        "city": "Irvine",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.6857,
+        "longitude": -117.826,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1268",
+    "slug": "makapo-aquatics",
+    "name": "Makapo Aquatics",
+    "website": "https://makapo.org/",
+    "places": [
+      {
+        "id": "ORG-1268",
+        "city": "Irvine",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.6857,
+        "longitude": -117.826,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1269",
+    "slug": "csulb-flying-wheels",
+    "name": "CSULB Flying Wheels",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1269",
+        "city": "Long Beach",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.7729,
+        "longitude": -118.1196,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1270",
+    "slug": "avant-garde-fencers-club",
+    "name": "Avant Garde Fencers Club",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1270",
+        "city": "Los Angeles",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.0537,
+        "longitude": -118.2428,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1271",
+    "slug": "la-hotwheels",
+    "name": "LA Hotwheels",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1271",
+        "city": "Los Angeles",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.0513,
+        "longitude": -118.1788,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1272",
+    "slug": "los-angeles-clippers-chairmen",
+    "name": "Los Angeles Clippers Chairmen",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1272",
+        "city": "Los Angeles",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.0497,
+        "longitude": -118.3845,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1273",
+    "slug": "northridge-knights",
+    "name": "Northridge Knights",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1273",
+        "city": "Los Angeles",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.0537,
+        "longitude": -118.2428,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1274",
+    "slug": "ucla-adaptive-recreation",
+    "name": "UCLA Adaptive Recreation",
+    "website": "https://www.recreation.ucla.edu/rec-programs/adaptive-recreation",
+    "places": [
+      {
+        "id": "ORG-1274",
+        "city": "Los Angeles",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.0537,
+        "longitude": -118.2428,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1275",
+    "slug": "norcal-quakes",
+    "name": "NorCal Quakes",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1275",
+        "city": "Menlo Park",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.452,
+        "longitude": -122.178,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1276",
+    "slug": "t3-adaptive-racquet-sports",
+    "name": "T3 Adaptive Racquet Sports",
+    "website": "https://t3adaptive.org/",
+    "places": [
+      {
+        "id": "ORG-1276",
+        "city": "San Clemente",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.427,
+        "longitude": -117.6124,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1277",
+    "slug": "elite-international-fencers-club",
+    "name": "Elite International Fencers Club",
+    "website": "http://www.eifencer.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1277",
+        "city": "San Diego",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.0192,
+        "longitude": -117.0751,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1278",
+    "slug": "forte-fencing-club",
+    "name": "Forte Fencing Club",
+    "website": "https://fortefencingclub.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1278",
+        "city": "San Diego",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 32.739,
+        "longitude": -117.2147,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1279",
+    "slug": "san-diego-rowing-club",
+    "name": "San Diego Rowing Club",
+    "website": "https://www.sandiegorowing.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1279",
+        "city": "San Diego",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 32.7797,
+        "longitude": -117.2482,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1280",
+    "slug": "san-diego-silverbacks",
+    "name": "San Diego Silverbacks",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1280",
+        "city": "San Diego",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 32.7459,
+        "longitude": -117.1107,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1281",
+    "slug": "san-diego-state-university-adapted-athletics",
+    "name": "San Diego State University Adapted Athletics",
+    "website": "https://arc.sdsu.edu/adaptedathletics",
+    "places": [
+      {
+        "id": "ORG-1281",
+        "city": "San Diego",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 32.7157,
+        "longitude": -117.1638,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1282",
+    "slug": "wolfpack-wheelchair-basketball",
+    "name": "Wolfpack Wheelchair Basketball",
+    "website": "https://www.warriorfoundation.org/wolfpack/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1282",
+        "city": "San Diego",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 32.7157,
+        "longitude": -117.1638,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1283",
+    "slug": "san-francisco-fencing-academy",
+    "name": "San Francisco Fencing Academy",
+    "website": "https://www.sffencingacademy.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1283",
+        "city": "San Francisco",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.8044,
+        "longitude": -122.4119,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1284",
+    "slug": "almaden-valley-fencing-center",
+    "name": "Almaden Valley Fencing Center",
+    "website": "https://www.almadenfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1284",
+        "city": "San Jose",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.2105,
+        "longitude": -121.8456,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1285",
+    "slug": "far-west-wheelchair-sports",
+    "name": "Far West Wheelchair Sports",
+    "website": "http://fwwaa.org",
+    "places": [
+      {
+        "id": "ORG-1285",
+        "city": "San Jose",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.2639,
+        "longitude": -121.933,
+        "sports": ["court", "shooting"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1286",
+    "slug": "delta-fencing-center",
+    "name": "Delta Fencing Center",
+    "website": "http://www.deltafencingcenter.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1286",
+        "city": "Stockton",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.9577,
+        "longitude": -121.2908,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1287",
+    "slug": "colorado-silverbacks",
+    "name": "Colorado Silverbacks",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1287",
+        "city": "Air Force Academy",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 38.9912,
+        "longitude": -104.8588,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1288",
+    "slug": "denver-judo",
+    "name": "Denver Judo",
+    "website": "https://denverjudo.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1288",
+        "city": "Denver",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 39.7278,
+        "longitude": -105.0033,
+        "sports": ["fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1289",
+    "slug": "oak-hill-adaptive-sports-and-fitness",
+    "name": "Oak Hill Adaptive Sports & Fitness",
+    "website": "https://sportsandfitness.oakhillct.org/",
+    "places": [
+      {
+        "id": "ORG-1289",
+        "city": "Hartford",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.797,
+        "longitude": -72.6916,
+        "sports": ["court", "fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1290",
+    "slug": "connecticut-spokebenders",
+    "name": "Connecticut Spokebenders",
+    "website": "https://c316los.wixsite.com/mysite",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1290",
+        "city": "New Britain",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.6829,
+        "longitude": -72.8009,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1291",
+    "slug": "hospital-for-special-care-adaptive-sports",
+    "name": "Hospital for Special Care Adaptive Sports",
+    "website": "https://hfsc.org/community/adaptive-sports/",
+    "places": [
+      {
+        "id": "ORG-1291",
+        "city": "New Britain",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.6612,
+        "longitude": -72.7796,
+        "sports": ["running"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1292",
+    "slug": "ryan-martin-foundation",
+    "name": "Ryan Martin Foundation",
+    "website": "https://ryanmartinfoundation.org/",
+    "places": [
+      {
+        "id": "ORG-1292",
+        "city": "New Britain",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.6612,
+        "longitude": -72.7796,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1293",
+    "slug": "rogue-fencing-academy",
+    "name": "Rogue Fencing Academy",
+    "website": "https://www.roguefencingacademy.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1293",
+        "city": "Woodbridge",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.3394,
+        "longitude": -72.9825,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1294",
+    "slug": "national-fencing-foundation-of-washington-dc",
+    "name": "National Fencing Foundation of Washington, DC",
+    "website": "https://nffdc.org",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1294",
+        "city": "Washington",
+        "region": "DC",
+        "country": "USA",
+        "latitude": 38.91,
+        "longitude": -77.04,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1295",
+    "slug": "yes-u-can-usa",
+    "name": "Yes U Can USA",
+    "website": "https://yesucanusa.org/",
+    "places": [
+      {
+        "id": "ORG-1295",
+        "city": "Newark",
+        "region": "DE",
+        "country": "USA",
+        "latitude": 39.6828,
+        "longitude": -75.7516,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1296",
+    "slug": "southwest-florida-fencing-academy",
+    "name": "Southwest Florida Fencing Academy",
+    "website": "https://swfloridafencing.academy",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1296",
+        "city": "Fort Myers",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 26.6013,
+        "longitude": -81.8618,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1297",
+    "slug": "invictus-fencing",
+    "name": "Invictus Fencing",
+    "website": "http://invictusfencingclub.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1297",
+        "city": "Gainesville",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 29.6561,
+        "longitude": -82.411,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1298",
+    "slug": "south-florida-rattlers",
+    "name": "South Florida Rattlers",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1298",
+        "city": "Lake Worth",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 26.62,
+        "longitude": -80.06,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1299",
+    "slug": "miami-fencing-club",
+    "name": "Miami Fencing Club",
+    "website": "https://miamifencing.club/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1299",
+        "city": "Miami",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 25.78,
+        "longitude": -80.21,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1300",
+    "slug": "barry-university-wheelchair-basketball",
+    "name": "Barry University Wheelchair Basketball",
+    "places": [
+      {
+        "id": "ORG-1300",
+        "city": "Miami Shores",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 25.879,
+        "longitude": -80.2015,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1301",
+    "slug": "orlando-fencing-club",
+    "name": "Orlando Fencing Club",
+    "website": "https://wgfencingacademy.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1301",
+        "city": "Orlando",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 28.5732,
+        "longitude": -81.3844,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1302",
+    "slug": "south-orlando-rowing-association",
+    "name": "South Orlando Rowing Association",
+    "website": "https://www.soracrew.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1302",
+        "city": "Orlando",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 28.4141,
+        "longitude": -81.2414,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1303",
+    "slug": "space-coast-sled-hockey",
+    "name": "Space Coast Sled Hockey",
+    "website": "https://spacecoastsledhockey.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1303",
+        "city": "Rockledge",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 28.35,
+        "longitude": -80.73,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1304",
+    "slug": "sarasota-fencing-academy",
+    "name": "Sarasota Fencing Academy",
+    "website": "https://www.srqfa.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1304",
+        "city": "Sarasota",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 27.34,
+        "longitude": -82.53,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1305",
+    "slug": "tampa-general-hospital-adaptive-sports",
+    "name": "Tampa General Hospital Adaptive Sports",
+    "website": "https://www.tgh.org/institutes-and-services/rehabilitation/patient-and-family-resources/adaptive-sports",
+    "places": [
+      {
+        "id": "ORG-1305",
+        "city": "Tampa",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 27.95,
+        "longitude": -82.46,
+        "sports": ["court", "ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1306",
+    "slug": "dixie-wheelchair-athletic-association",
+    "name": "Dixie Wheelchair Athletic Association",
+    "website": "https://dixiegames.com/",
+    "places": [
+      {
+        "id": "ORG-1306",
+        "city": "Winter Park",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 28.5978,
+        "longitude": -81.351,
+        "sports": ["running", "swimming"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1307",
+    "slug": "augusta-fencers-club",
+    "name": "Augusta Fencers Club",
+    "website": "https://www.augustafencersclub.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1307",
+        "city": "Augusta",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 33.471,
+        "longitude": -81.9591,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1308",
+    "slug": "lotus-fencing-academy",
+    "name": "Lotus Fencing Academy",
+    "website": "http://www.lotusfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1308",
+        "city": "Chamblee",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 33.8896,
+        "longitude": -84.2947,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1309",
+    "slug": "elite-fencing-academy",
+    "name": "Elite Fencing Academy",
+    "website": "https://elitefencingacademy.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1309",
+        "city": "Johns Creek",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 34.056,
+        "longitude": -84.1718,
+        "sports": ["court"]
+      },
+      {
+        "id": "ORG-1309-2",
+        "name": "Elite Fencing Academy Virginia",
+        "city": "Springfield",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.805,
+        "longitude": -77.2148,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1310",
+    "slug": "iowa-city-fencing-center",
+    "name": "Iowa City Fencing Center",
+    "website": "https://www.iowacityfencingcenter.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1310",
+        "city": "Iowa City",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.6457,
+        "longitude": -91.5295,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1311",
+    "slug": "siouxland-adaptive-sports",
+    "name": "Siouxland Adaptive Sports",
+    "website": "https://siouxlandadaptivesports.com/",
+    "places": [
+      {
+        "id": "ORG-1311",
+        "city": "Sioux Center",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 43.0866,
+        "longitude": -96.173,
+        "sports": ["ice", "running"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1312",
+    "slug": "bogus-basin-nordic-team",
+    "name": "Bogus Basin Nordic Team",
+    "website": "https://bogusbasinnordicteam.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1312",
+        "city": "Boise",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 43.62,
+        "longitude": -116.2,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1313",
+    "slug": "boise-fencing-club",
+    "name": "Boise Fencing Club",
+    "website": "https://www.FencingBoise.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1313",
+        "city": "Boise",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 43.6108,
+        "longitude": -116.311,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1314",
+    "slug": "idaho-sled-hockey-association",
+    "name": "Idaho Sled Hockey Association",
+    "website": "https://idahosledhockeyassociation.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1314",
+        "city": "Boise",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 43.5377,
+        "longitude": -116.1593,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1315",
+    "slug": "idaho-wheelchair-tennis-association",
+    "name": "Idaho Wheelchair Tennis Association",
+    "website": "https://www.idahowta.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1315",
+        "city": "Boise",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 43.62,
+        "longitude": -116.2,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1316",
+    "slug": "chicago-hornets-sled-hockey",
+    "name": "Chicago Hornets Sled Hockey",
+    "website": "https://cisledhockey.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1316",
+        "city": "Chicago",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.88,
+        "longitude": -87.63,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1317",
+    "slug": "seaspar",
+    "name": "SEASPAR",
+    "website": "https://seaspar.org/adapted-sports/",
+    "places": [
+      {
+        "id": "ORG-1317",
+        "city": "Downers Grove",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.8043,
+        "longitude": -88.0381,
+        "sports": ["ice", "court", "golf"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1318",
+    "slug": "synergy-adaptive-athletics",
+    "name": "Synergy Adaptive Athletics",
+    "website": "https://synergyaa.org/",
+    "places": [
+      {
+        "id": "ORG-1318",
+        "city": "New Lenox",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.51,
+        "longitude": -87.97,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1319",
+    "slug": "advance-fencing",
+    "name": "Advance Fencing",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1319",
+        "city": "Orland Park",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.6307,
+        "longitude": -87.8536,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1320",
+    "slug": "northwest-special-recreation-association",
+    "name": "Northwest Special Recreation Association",
+    "website": "https://nwsra.org/",
+    "places": [
+      {
+        "id": "ORG-1320",
+        "city": "Rolling Meadows",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 42.0842,
+        "longitude": -88.0131,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1321",
+    "slug": "indysabre",
+    "name": "IndySabre",
+    "website": "https://indysabre.us",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1321",
+        "city": "Indianapolis",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.77,
+        "longitude": -86.16,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1322",
+    "slug": "indianapolis-fencing-club",
+    "name": "Indianapolis Fencing Club",
+    "website": "https://www.indyfencing.net",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1322",
+        "city": "Noblesville",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 40.0406,
+        "longitude": -86.0319,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1323",
+    "slug": "heartland-fencing-academy",
+    "name": "Heartland Fencing Academy",
+    "website": "https://www.heartlandfencing.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1323",
+        "city": "Overland Park",
+        "region": "KS",
+        "country": "USA",
+        "latitude": 38.9276,
+        "longitude": -94.6615,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1324",
+    "slug": "wichita-adaptive-sports",
+    "name": "Wichita Adaptive Sports",
+    "website": "https://wichitaadaptivesports.org/",
+    "places": [
+      {
+        "id": "ORG-1324",
+        "city": "Wichita",
+        "region": "KS",
+        "country": "USA",
+        "latitude": 37.6875,
+        "longitude": -97.3789,
+        "sports": ["court", "running", "swimming", "cycling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1325",
+    "slug": "bluegrass-fencers-club",
+    "name": "Bluegrass Fencers' Club",
+    "website": "http://bluegrassfencers.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1325",
+        "city": "Lexington",
+        "region": "KY",
+        "country": "USA",
+        "latitude": 38.04,
+        "longitude": -84.5,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1326",
+    "slug": "derby-city-fencing-academy",
+    "name": "Derby City Fencing Academy",
+    "website": "https://www.derbycityfencing.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1326",
+        "city": "Louisville",
+        "region": "KY",
+        "country": "USA",
+        "latitude": 38.2255,
+        "longitude": -85.6935,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1327",
+    "slug": "cajun-wheelers",
+    "name": "Cajun Wheelers",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1327",
+        "city": "Lafayette",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 30.2051,
+        "longitude": -92.0194,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1328",
+    "slug": "new-orleans-fencers-club",
+    "name": "New Orleans Fencers Club",
+    "website": "http://www.neworleansfencersclub.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1328",
+        "city": "Metairie",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 29.9958,
+        "longitude": -90.1603,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1329",
+    "slug": "new-orleans-krewe",
+    "name": "New Orleans Krewe",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1329",
+        "city": "New Orleans",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 30.0146,
+        "longitude": -90.0519,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1330",
+    "slug": "louisiana-gumbo",
+    "name": "Louisiana GUMBO",
+    "website": "https://sites.google.com/site/louisianagumboinc/home",
+    "places": [
+      {
+        "id": "ORG-1330",
+        "city": "Pineville",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 31.3224,
+        "longitude": -92.4343,
+        "sports": ["running"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1331",
+    "slug": "south-coast-wheelchair-tennis-foundation",
+    "name": "South Coast Wheelchair Tennis Foundation",
+    "website": "https://southcoastwheelchairtennis.org/",
+    "places": [
+      {
+        "id": "ORG-1331",
+        "city": "Attleboro",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 41.944,
+        "longitude": -71.2804,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1332",
+    "slug": "boston-fencing-club",
+    "name": "Boston Fencing Club",
+    "website": "http://www.bostonfencingclub.org",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1332",
+        "city": "Boston",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.3599,
+        "longitude": -71.1379,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1333",
+    "slug": "community-rowing-inc",
+    "name": "Community Rowing, Inc.",
+    "website": "https://communityrowing.org/",
+    "places": [
+      {
+        "id": "ORG-1333",
+        "city": "Boston",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.3585,
+        "longitude": -71.1607,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1334",
+    "slug": "rollin-celtics",
+    "name": "Rollin' Celtics",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1334",
+        "city": "Boston",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.3889,
+        "longitude": -71.0108,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1335",
+    "slug": "cape-cod-curling-club",
+    "name": "Cape Cod Curling Club",
+    "website": "https://capecodcurling.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1335",
+        "city": "Falmouth",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 41.5515,
+        "longitude": -70.6148,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1336",
+    "slug": "five-points-fencing-academy",
+    "name": "Five Points Fencing Academy",
+    "website": "https://fivepointsfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1336",
+        "city": "Hanover",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.1098,
+        "longitude": -70.8115,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1337",
+    "slug": "holyoke-rows",
+    "name": "Holyoke Rows",
+    "website": "https://holyokerows.org/",
+    "places": [
+      {
+        "id": "ORG-1337",
+        "city": "Holyoke",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.172,
+        "longitude": -72.6309,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1338",
+    "slug": "marshfield-tennis-club",
+    "name": "Marshfield Tennis Club",
+    "website": "https://www.marshfieldtennis.com/",
+    "places": [
+      {
+        "id": "ORG-1338",
+        "city": "Marshfield",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.0918,
+        "longitude": -70.7056,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1339",
+    "slug": "international-fencing-club",
+    "name": "International Fencing Club",
+    "website": "https://www.internationalfencingclub.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1339",
+        "city": "West Roxbury",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.2792,
+        "longitude": -71.1693,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1340",
+    "slug": "baltimore-adapted-recreation-and-sports-bars",
+    "name": "Baltimore Adapted Recreation and Sports (BARS)",
+    "website": "https://barsinfo.org/",
+    "places": [
+      {
+        "id": "ORG-1340",
+        "city": "Baltimore",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.29,
+        "longitude": -76.61,
+        "sports": ["court", "snow", "cycling", "shooting"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1341",
+    "slug": "baltimore-city-recreation-and-parks-therapeutic-recreation",
+    "name": "Baltimore City Recreation & Parks Therapeutic Recreation",
+    "website": "https://bcrp.baltimorecity.gov/therapeutic-recreation",
+    "places": [
+      {
+        "id": "ORG-1341",
+        "city": "Baltimore",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.29,
+        "longitude": -76.61,
+        "sports": ["court", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1342",
+    "slug": "university-of-maryland-rehabilitation-and-orthopaedic-institute-adapted-sports",
+    "name": "University of Maryland Rehabilitation & Orthopaedic Institute Adapted Sports",
+    "website": "https://www.umms.org/rehab/health-services/adapted-sports",
+    "places": [
+      {
+        "id": "ORG-1342",
+        "city": "Baltimore",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.3132,
+        "longitude": -76.7089,
+        "sports": ["court", "golf"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1343",
+    "slug": "university-of-maryland-terrapin-fencing",
+    "name": "University of Maryland Terrapin Fencing",
+    "website": "http://www.umdfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1343",
+        "city": "College Park",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 38.98,
+        "longitude": -76.94,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1344",
+    "slug": "royal-fencing-academy",
+    "name": "Royal Fencing Academy",
+    "website": "https://royalfencing.org",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1344",
+        "city": "Gaithersburg",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.12,
+        "longitude": -77.1882,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1345",
+    "slug": "cannonsburg-challenged-ski-association",
+    "name": "Cannonsburg Challenged Ski Association",
+    "website": "https://skiccsa.org",
+    "places": [
+      {
+        "id": "ORG-1345",
+        "city": "Belmont",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 43.0756,
+        "longitude": -85.6092,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1346",
+    "slug": "detroit-wheelchair-rugby-club",
+    "name": "Detroit Wheelchair Rugby Club",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1346",
+        "city": "Detroit",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.33,
+        "longitude": -83.05,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1347",
+    "slug": "rehabilitation-institute-of-michigan-adapted-sports",
+    "name": "Rehabilitation Institute of Michigan Adapted Sports",
+    "website": "https://www.dmc.org/rim-rehab/services/adapted-sports-program",
+    "places": [
+      {
+        "id": "ORG-1347",
+        "city": "Detroit",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.33,
+        "longitude": -83.05,
+        "sports": ["court", "swimming", "cycling", "surf", "paddling", "snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1348",
+    "slug": "michigan-state-university-adaptive-sports-and-recreation-club",
+    "name": "Michigan State University Adaptive Sports & Recreation Club",
+    "website": "https://education.msu.edu/news/2017/08/adapted-sports-msu-adds-wheelchair-rugby-to-award-winning-club",
+    "places": [
+      {
+        "id": "ORG-1348",
+        "city": "East Lansing",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.732,
+        "longitude": -84.4722,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1349",
+    "slug": "west-michigan-fencing-academy",
+    "name": "West Michigan Fencing Academy",
+    "website": "https://fencewmfa.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1349",
+        "city": "Grand Rapids",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 43.0273,
+        "longitude": -85.6321,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1350",
+    "slug": "demmer-center-michigan-state-university",
+    "name": "Demmer Center, Michigan State University",
+    "website": "https://rhs.msu.edu/demmer-center",
+    "places": [
+      {
+        "id": "ORG-1350",
+        "city": "Lansing",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.6818,
+        "longitude": -84.4783,
+        "sports": ["shooting"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1351",
+    "slug": "motor-city-wheelz",
+    "name": "Motor City Wheelz",
+    "website": "https://www.motorcitywheelz.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1351",
+        "city": "Sterling Heights",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.549,
+        "longitude": -83.0209,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1352",
+    "slug": "north-star-community-rowing",
+    "name": "North Star Community Rowing",
+    "website": "https://nscrmn.org/",
+    "places": [
+      {
+        "id": "ORG-1352",
+        "city": "Minneapolis",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.98,
+        "longitude": -93.27,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1353",
+    "slug": "rochester-mustangs-sled-hockey",
+    "name": "Rochester Mustangs Sled Hockey",
+    "website": "https://www.rochestersledhockey.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1353",
+        "city": "Rochester",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.011,
+        "longitude": -92.397,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1354",
+    "slug": "university-of-missouri-wheelchair-basketball",
+    "name": "University of Missouri Wheelchair Basketball",
+    "website": "https://mizzourec.missouri.edu/mizzou-wheelchair-basketball/",
+    "places": [
+      {
+        "id": "ORG-1354",
+        "city": "Columbia",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 38.9421,
+        "longitude": -92.3179,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1355",
+    "slug": "fence-st-louis",
+    "name": "Fence St. Louis",
+    "website": "https://www.stlfencers.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1355",
+        "city": "St. Louis",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 38.6254,
+        "longitude": -90.19,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1356",
+    "slug": "mississippi-wheelcats",
+    "name": "Mississippi Wheelcats",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1356",
+        "city": "Clinton",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.3385,
+        "longitude": -90.3275,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1357",
+    "slug": "metro-area-community-empowerment-mace",
+    "name": "Metro Area Community Empowerment (MACE)",
+    "website": "https://mace-mississippi.org/",
+    "places": [
+      {
+        "id": "ORG-1357",
+        "city": "Tougaloo",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.3976,
+        "longitude": -90.159,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1358",
+    "slug": "bozeman-fencing-association",
+    "name": "Bozeman Fencing Association",
+    "website": "http://www.bozemanfencingassociation.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1358",
+        "city": "Bozeman",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 45.6637,
+        "longitude": -111.054,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1359",
+    "slug": "charlotte-curling-association",
+    "name": "Charlotte Curling Association",
+    "website": "https://charlottecurling.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1359",
+        "city": "Charlotte",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.3132,
+        "longitude": -80.8375,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1360",
+    "slug": "charlotte-rollin-hornets",
+    "name": "Charlotte Rollin' Hornets",
+    "website": "https://rollinhornets.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1360",
+        "city": "Charlotte",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.0707,
+        "longitude": -80.7725,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1361",
+    "slug": "forge-fencing-teams",
+    "name": "Forge Fencing Teams",
+    "website": "https://www.forgefencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1361",
+        "city": "Durham",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.0046,
+        "longitude": -78.9056,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1362",
+    "slug": "fayetteville-cumberland-parks-and-recreation-adaptive-sports",
+    "name": "Fayetteville-Cumberland Parks & Recreation Adaptive Sports",
+    "website": "https://www.fcpr.us/athletics/adaptive-sports",
+    "places": [
+      {
+        "id": "ORG-1362",
+        "city": "Fayetteville",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.05,
+        "longitude": -78.88,
+        "sports": ["court", "shooting", "swimming"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1363",
+    "slug": "city-of-greensboro-adaptive-sports",
+    "name": "City of Greensboro Adaptive Sports",
+    "website": "https://www.greensboro-nc.gov/departments/parks-recreation/adaptive-inclusive-recreation/adaptive-sports",
+    "places": [
+      {
+        "id": "ORG-1363",
+        "city": "Greensboro",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.0865,
+        "longitude": -79.7956,
+        "sports": ["court", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1364",
+    "slug": "greensboro-fencing-academy",
+    "name": "Greensboro Fencing Academy",
+    "website": "https://gsofencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1364",
+        "city": "Greensboro",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.0876,
+        "longitude": -79.7595,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1365",
+    "slug": "triple-threat-fencing-academy",
+    "name": "Triple Threat Fencing Academy",
+    "website": "https://triplethreatfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1365",
+        "city": "Monroe",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.0481,
+        "longitude": -80.6139,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1366",
+    "slug": "raleigh-sidewinders",
+    "name": "Raleigh Sidewinders",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1366",
+        "city": "Raleigh",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.78,
+        "longitude": -78.64,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1367",
+    "slug": "triangle-special-hockey-association",
+    "name": "Triangle Special Hockey Association",
+    "website": "https://tshanc.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1367",
+        "city": "Raleigh",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.78,
+        "longitude": -78.64,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1368",
+    "slug": "port-city-spokesmen",
+    "name": "Port City Spokesmen",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1368",
+        "city": "Wilmington",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 34.231,
+        "longitude": -77.9387,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1369",
+    "slug": "triad-trackers",
+    "name": "Triad Trackers",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1369",
+        "city": "Winston-Salem",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.1365,
+        "longitude": -80.2438,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1370",
+    "slug": "lincoln-fencing-club",
+    "name": "Lincoln Fencing Club",
+    "website": "http://www.lincolnfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1370",
+        "city": "Lincoln",
+        "region": "NE",
+        "country": "USA",
+        "latitude": 40.8157,
+        "longitude": -96.6274,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1371",
+    "slug": "paralyzed-veterans-of-america-great-plains-chapter",
+    "name": "Paralyzed Veterans of America, Great Plains Chapter",
+    "website": "https://greatplainspva.org/",
+    "places": [
+      {
+        "id": "ORG-1371",
+        "city": "Omaha",
+        "region": "NE",
+        "country": "USA",
+        "latitude": 41.285,
+        "longitude": -96.0313,
+        "sports": ["shooting", "court", "golf"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1372",
+    "slug": "valhalla-fencing",
+    "name": "Valhalla Fencing",
+    "website": "https://www.valhallafencingclub.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1372",
+        "city": "Hackettstown",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 40.8413,
+        "longitude": -74.8216,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1373",
+    "slug": "new-jersey-phantoms",
+    "name": "New Jersey Phantoms",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1373",
+        "city": "Highland Park",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 40.4964,
+        "longitude": -74.4231,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1374",
+    "slug": "zeljkovic-fencing-academy",
+    "name": "Zeljkovic Fencing Academy",
+    "website": "https://www.zeljkovicfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1374",
+        "city": "Moorestown",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 39.9671,
+        "longitude": -74.9427,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1375",
+    "slug": "childrens-specialized-hospital-lightning-wheels",
+    "name": "Children's Specialized Hospital Lightning Wheels",
+    "website": "https://www.rwjbh.org/childrens-specialized-hospital/",
+    "places": [
+      {
+        "id": "ORG-1375",
+        "city": "Mountainside",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 40.67,
+        "longitude": -74.36,
+        "sports": ["running", "swimming", "shooting"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1376",
+    "slug": "fencing-club-of-mercer-county",
+    "name": "Fencing Club of Mercer County",
+    "website": "http://www.fencingclubofmercercounty.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1376",
+        "city": "Robbinsville",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 40.2163,
+        "longitude": -74.6198,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1377",
+    "slug": "albuquerque-kings",
+    "name": "Albuquerque Kings",
+    "website": "https://abqkings.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1377",
+        "city": "Albuquerque",
+        "region": "NM",
+        "country": "USA",
+        "latitude": 35.076,
+        "longitude": -106.601,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1379",
+    "slug": "vegas-golden-chariots",
+    "name": "Vegas Golden Chariots",
+    "website": "https://www.nhl.com/goldenknights/news/vegas-golden-chariots-a-community-of-sled-hockey-in-the-las-vegas-valley",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1379",
+        "city": "Las Vegas",
+        "region": "NV",
+        "country": "USA",
+        "latitude": 36.1674,
+        "longitude": -115.1484,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1380",
+    "slug": "vegas-high-rollers",
+    "name": "Vegas High Rollers",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1380",
+        "city": "Las Vegas",
+        "region": "NV",
+        "country": "USA",
+        "latitude": 36.1674,
+        "longitude": -115.1484,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1381",
+    "slug": "reno-high-fives",
+    "name": "Reno High Fives",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1381",
+        "city": "Reno",
+        "region": "NV",
+        "country": "USA",
+        "latitude": 39.5262,
+        "longitude": -119.8127,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1382",
+    "slug": "new-york-warriors",
+    "name": "New York Warriors",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1382",
+        "city": "Albertson",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.7725,
+        "longitude": -73.6468,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1383",
+    "slug": "move-along-inc",
+    "name": "Move Along, Inc.",
+    "website": "https://www.movealonginc.org/",
+    "places": [
+      {
+        "id": "ORG-1383",
+        "city": "Baldwinsville",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 43.1587,
+        "longitude": -76.3327,
+        "sports": ["court", "ice", "cycling", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1384",
+    "slug": "cloak-and-dagger-fencing-club",
+    "name": "Cloak and Dagger Fencing Club",
+    "website": "http://www.cdfencingclub.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1384",
+        "city": "Dobbs Ferry",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 41.0145,
+        "longitude": -73.8726,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1385",
+    "slug": "brooklyn-nets-wheelchair-basketball",
+    "name": "Brooklyn Nets Wheelchair Basketball",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1385",
+        "city": "New York",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.7514,
+        "longitude": -73.834,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1386",
+    "slug": "cuny-wheelchair-basketball",
+    "name": "CUNY Wheelchair Basketball",
+    "website": "https://cunyathletics.com/",
+    "places": [
+      {
+        "id": "ORG-1386",
+        "city": "New York",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.77,
+        "longitude": -73.95,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1387",
+    "slug": "cary-leeds-center-for-tennis-and-learning",
+    "name": "Cary Leeds Center for Tennis & Learning",
+    "places": [
+      {
+        "id": "ORG-1387",
+        "city": "New York",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.8396,
+        "longitude": -73.895,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1388",
+    "slug": "commonpoint-tennis-and-athletic-center",
+    "name": "Commonpoint Tennis & Athletic Center",
+    "website": "https://commonpointtennis.org/",
+    "places": [
+      {
+        "id": "ORG-1388",
+        "city": "New York",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.74,
+        "longitude": -73.7342,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1389",
+    "slug": "fencers-club",
+    "name": "Fencers Club",
+    "website": "https://fencersclub.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1389",
+        "city": "New York",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.77,
+        "longitude": -73.95,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1390",
+    "slug": "new-york-rollin-knicks",
+    "name": "New York Rollin' Knicks",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1390",
+        "city": "New York",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.7371,
+        "longitude": -73.818,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1391",
+    "slug": "row-new-york",
+    "name": "Row New York",
+    "website": "https://www.rownewyork.org/",
+    "places": [
+      {
+        "id": "ORG-1391",
+        "city": "New York",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.77,
+        "longitude": -73.95,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1392",
+    "slug": "wsf-new-york-sled-rangers",
+    "name": "WSF New York Sled Rangers",
+    "website": "https://wsfsledrangers.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1392",
+        "city": "New York",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.77,
+        "longitude": -73.95,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1393",
+    "slug": "allegro-fencing-center",
+    "name": "Allegro Fencing Center",
+    "website": "https://www.allegrofencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1393",
+        "city": "Plainview",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.7975,
+        "longitude": -73.4645,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1394",
+    "slug": "the-phoenix-center",
+    "name": "The Phoenix Center",
+    "website": "https://www.swordsarefun.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1394",
+        "city": "Poughkeepsie",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 41.6867,
+        "longitude": -73.911,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1395",
+    "slug": "ludus-fencing-studio",
+    "name": "Ludus Fencing Studio",
+    "website": "https://www.ludusfencing.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1395",
+        "city": "Rochester",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 43.1573,
+        "longitude": -77.6152,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1396",
+    "slug": "western-new-york-wreckers",
+    "name": "Western New York Wreckers",
+    "website": "https://www.wnywreckers.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1396",
+        "city": "Rochester",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 43.0841,
+        "longitude": -77.6062,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1397",
+    "slug": "mission-fencing-center",
+    "name": "Mission Fencing Center",
+    "website": "http://www.missionfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1397",
+        "city": "Rocky Point",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.9473,
+        "longitude": -72.9048,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1398",
+    "slug": "cleveland-wheelchair-cavaliers",
+    "name": "Cleveland Wheelchair Cavaliers",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1398",
+        "city": "Brunswick",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.2384,
+        "longitude": -81.8168,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1399",
+    "slug": "cincinnati-recreation-commission-therapeutic-recreation",
+    "name": "Cincinnati Recreation Commission Therapeutic Recreation",
+    "website": "https://www.cincinnati-oh.gov/recreation/programs-activities/therapeutic-recreation/",
+    "places": [
+      {
+        "id": "ORG-1399",
+        "city": "Cincinnati",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.1035,
+        "longitude": -84.5209,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1400",
+    "slug": "cincinnati-royals-wheelchair-basketball",
+    "name": "Cincinnati Royals Wheelchair Basketball",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1400",
+        "city": "Cincinnati",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.1236,
+        "longitude": -84.4676,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1401",
+    "slug": "queen-city-fencers-club",
+    "name": "Queen City Fencers Club",
+    "website": "http://www.queencityfencersclub.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1401",
+        "city": "Cincinnati",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.2123,
+        "longitude": -84.4684,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1402",
+    "slug": "cap-city-cardinals",
+    "name": "Cap City Cardinals",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1402",
+        "city": "Columbus",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.9675,
+        "longitude": -82.9537,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1403",
+    "slug": "ohio-buckeye-blitz",
+    "name": "Ohio Buckeye Blitz",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1403",
+        "city": "Columbus",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.96,
+        "longitude": -83,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1404",
+    "slug": "columbus-fencing-and-fitness",
+    "name": "Columbus Fencing and Fitness",
+    "website": "http://www.614fencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1404",
+        "city": "Dublin",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.1087,
+        "longitude": -83.1003,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1405",
+    "slug": "ohio-fencing-center",
+    "name": "Ohio Fencing Center",
+    "website": "https://www.ohiofencingcenter.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1405",
+        "city": "Dublin",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.107,
+        "longitude": -83.0952,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1406",
+    "slug": "great-miami-rowing-center",
+    "name": "Great Miami Rowing Center",
+    "website": "https://greatmiamirowing.com/",
+    "places": [
+      {
+        "id": "ORG-1406",
+        "city": "Hamilton",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.4061,
+        "longitude": -84.5633,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1407",
+    "slug": "the-ability-center-of-greater-toledo",
+    "name": "The Ability Center of Greater Toledo",
+    "website": "https://www.abilitycenter.org/",
+    "places": [
+      {
+        "id": "ORG-1407",
+        "city": "Sylvania",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.7079,
+        "longitude": -83.6718,
+        "sports": ["shooting", "court", "golf", "fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1408",
+    "slug": "okc-wheels-of-thunder",
+    "name": "OKC Wheels of Thunder",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1408",
+        "city": "Oklahoma City",
+        "region": "OK",
+        "country": "USA",
+        "latitude": 35.5358,
+        "longitude": -97.5109,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1409",
+    "slug": "evergreen-curling-club",
+    "name": "Evergreen Curling Club",
+    "website": "https://www.evergreencurling.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1409",
+        "city": "Beaverton",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 45.483,
+        "longitude": -122.7904,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1410",
+    "slug": "northwest-fencing-center",
+    "name": "Northwest Fencing Center",
+    "website": "https://www.nwfencing.org",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1410",
+        "city": "Portland",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 45.5202,
+        "longitude": -122.6742,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1411",
+    "slug": "portland-pounders",
+    "name": "Portland Pounders",
+    "website": "https://www.portlandpounders.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1411",
+        "city": "Portland",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 45.5202,
+        "longitude": -122.6742,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1412",
+    "slug": "palmyra-black-knights-sled-hockey",
+    "name": "Palmyra Black Knights Sled Hockey",
+    "website": "https://palmyrablackknights.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1412",
+        "city": "Annville",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.3296,
+        "longitude": -76.5152,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1413",
+    "slug": "fates-fencing-academy",
+    "name": "Fates Fencing Academy",
+    "website": "https://www.fatesfencingacademy.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1413",
+        "city": "Coplay",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.6711,
+        "longitude": -75.5014,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1414",
+    "slug": "salle-hinton",
+    "name": "Salle Hinton",
+    "website": "https://www.sallehinton.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1414",
+        "city": "Lemoyne",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.2365,
+        "longitude": -76.8973,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1415",
+    "slug": "pa-lions-wheelchair-basketball",
+    "name": "PA Lions Wheelchair Basketball",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1415",
+        "city": "Manheim",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.16,
+        "longitude": -76.4,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1416",
+    "slug": "jefferson-moss-magee-rehabilitation-wheelchair-sports",
+    "name": "Jefferson Moss-Magee Rehabilitation Wheelchair Sports",
+    "website": "https://www.jeffersonhealth.org/clinical-specialties/rehabilitation-medicine/wheelchair-sports",
+    "places": [
+      {
+        "id": "ORG-1416",
+        "city": "Philadelphia",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 39.95,
+        "longitude": -75.17,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1417",
+    "slug": "philadelphia-rough-riders",
+    "name": "Philadelphia Rough Riders",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1417",
+        "city": "Philadelphia",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 39.943,
+        "longitude": -75.1493,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1418",
+    "slug": "wallingford-swarthmore-panthers",
+    "name": "Wallingford-Swarthmore Panthers",
+    "website": "https://sites.google.com/view/wallingford-swarthmorepanthers/home",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1418",
+        "city": "Wallingford",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 39.8796,
+        "longitude": -75.3607,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1419",
+    "slug": "fencing-academy-of-philadelphia",
+    "name": "Fencing Academy of Philadelphia",
+    "website": "https://fencefap.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1419",
+        "city": "Wyncote",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.0972,
+        "longitude": -75.1448,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1420",
+    "slug": "febasiru-puerto-rico",
+    "name": "Febasiru Puerto Rico",
+    "places": [
+      {
+        "id": "ORG-1420",
+        "city": "San Juan",
+        "region": "PR",
+        "country": "USA",
+        "latitude": 18.3842,
+        "longitude": -66.0534,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1421",
+    "slug": "charleston-cruisers",
+    "name": "Charleston Cruisers",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1421",
+        "city": "Charleston",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 32.79,
+        "longitude": -79.86,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1422",
+    "slug": "columbia-heat",
+    "name": "Columbia Heat",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1422",
+        "city": "Columbia",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 34.0007,
+        "longitude": -81.0352,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1423",
+    "slug": "coastal-chairmen",
+    "name": "Coastal Chairmen",
+    "website": "https://coastalchairmen.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1423",
+        "city": "North Myrtle Beach",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 33.8286,
+        "longitude": -78.685,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1424",
+    "slug": "city-of-chattanooga-therapeutic-recreation",
+    "name": "City of Chattanooga Therapeutic Recreation",
+    "website": "https://chattanooga.gov/parks/recreation/therapeutic-recreation",
+    "places": [
+      {
+        "id": "ORG-1424",
+        "city": "Chattanooga",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.0266,
+        "longitude": -85.2715,
+        "sports": ["court", "paddling", "cycling", "climbing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1425",
+    "slug": "tennessee-tornadoes",
+    "name": "Tennessee Tornadoes",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1425",
+        "city": "Knoxville",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.9949,
+        "longitude": -83.9299,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1426",
+    "slug": "tri-state-adaptive-sports-association",
+    "name": "Tri-State Adaptive Sports Association",
+    "website": "https://tasaweb.org/",
+    "places": [
+      {
+        "id": "ORG-1426",
+        "city": "Memphis",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.15,
+        "longitude": -90.05,
+        "sports": ["shooting", "court", "cycling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1427",
+    "slug": "national-wheelcats",
+    "name": "National Wheelcats",
+    "website": "https://nationalwheelcats.org/",
+    "places": [
+      {
+        "id": "ORG-1427",
+        "city": "Nashville",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 36.16,
+        "longitude": -86.78,
+        "sports": ["court", "ice", "surf", "fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1428",
+    "slug": "fencing-tn-alliance",
+    "name": "Fencing TN Alliance",
+    "website": "https://fencingTN.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1428",
+        "city": "Nolensville",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.9599,
+        "longitude": -86.6727,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1429",
+    "slug": "dallas-wheelchair-mavericks",
+    "name": "Dallas Wheelchair Mavericks",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1429",
+        "city": "Arlington",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.7307,
+        "longitude": -97.1166,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1430",
+    "slug": "lady-mavericks-wheelchair-basketball",
+    "name": "Lady Mavericks Wheelchair Basketball",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1430",
+        "city": "Arlington",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.7307,
+        "longitude": -97.1166,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1431",
+    "slug": "austin-river-city-recers",
+    "name": "Austin River City Rec'ers",
+    "website": "https://www.austinrecers.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1431",
+        "city": "Austin",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 30.2707,
+        "longitude": -97.7142,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1432",
+    "slug": "heart-of-texas-fencing-academy",
+    "name": "Heart of Texas Fencing Academy",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1432",
+        "city": "Austin",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 30.27,
+        "longitude": -97.74,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1433",
+    "slug": "texas-rowing-for-all",
+    "name": "Texas Rowing for All",
+    "website": "https://texasrowingforall.org/",
+    "places": [
+      {
+        "id": "ORG-1433",
+        "city": "Austin",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 30.2721,
+        "longitude": -97.7688,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1434",
+    "slug": "texas-stampede",
+    "name": "Texas Stampede",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1434",
+        "city": "Austin",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 30.27,
+        "longitude": -97.74,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1435",
+    "slug": "all-texas-athletic-center",
+    "name": "All Texas Athletic Center",
+    "website": "http://www.atacfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1435",
+        "city": "Boerne",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 29.7947,
+        "longitude": -98.732,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1436",
+    "slug": "ballhogs",
+    "name": "Ballhogs",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1436",
+        "city": "Carrollton",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.9713,
+        "longitude": -96.893,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1437",
+    "slug": "fencing-institute-of-texas",
+    "name": "Fencing Institute of Texas",
+    "website": "https://fenceintexas.org/",
+    "places": [
+      {
+        "id": "ORG-1437",
+        "city": "Carrollton",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.9477,
+        "longitude": -96.9103,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1438",
+    "slug": "dfw-rangers",
+    "name": "DFW Rangers",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1438",
+        "city": "Dallas",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.78,
+        "longitude": -96.8,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1439",
+    "slug": "bee-abled",
+    "name": "Bee Abled",
+    "website": "https://beeabled.org/",
+    "places": [
+      {
+        "id": "ORG-1439",
+        "city": "Deer Park",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 29.7052,
+        "longitude": -95.1238,
+        "sports": ["court", "fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1440",
+    "slug": "sea-star-base-galveston",
+    "name": "Sea Star Base Galveston",
+    "website": "https://ssbgalveston.org/",
+    "places": [
+      {
+        "id": "ORG-1440",
+        "city": "Galveston",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 29.2867,
+        "longitude": -94.8546,
+        "sports": ["sailing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1441",
+    "slug": "harker-heights-parks-and-recreation-adaptive-sports",
+    "name": "Harker Heights Parks and Recreation Adaptive Sports",
+    "website": "https://www.harkerheights.gov/index.php/athletics/adaptive-sports",
+    "places": [
+      {
+        "id": "ORG-1441",
+        "city": "Harker Heights",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 31.0668,
+        "longitude": -97.6637,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1442",
+    "slug": "university-of-houston-adaptive-athletics",
+    "name": "University of Houston Adaptive Athletics",
+    "website": "https://www.uh.edu/class/hhp/hhp_adaptive_athletics/",
+    "places": [
+      {
+        "id": "ORG-1442",
+        "city": "Houston",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 29.7604,
+        "longitude": -95.3698,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1443",
+    "slug": "atx-wheelchair-basketball",
+    "name": "ATX Wheelchair Basketball",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1443",
+        "city": "Manchaca",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 30.1393,
+        "longitude": -97.8366,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1444",
+    "slug": "straps-at-morgans-wonderland-sports",
+    "name": "STRAPS at Morgan's Wonderland Sports",
+    "website": "https://morganswonderlandsports.com/straps/",
+    "places": [
+      {
+        "id": "ORG-1444",
+        "city": "San Antonio",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 29.5404,
+        "longitude": -98.3949,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1445",
+    "slug": "starskaters",
+    "name": "STARskaters",
+    "website": "https://starskaters.org/",
+    "places": [
+      {
+        "id": "ORG-1445",
+        "city": "Sugar Land",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 29.6197,
+        "longitude": -95.635,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1446",
+    "slug": "rogue-fencers-guild",
+    "name": "Rogue Fencers Guild",
+    "website": "https://texasfencing.wixsite.com/website",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1446",
+        "city": "Texas City",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 29.3857,
+        "longitude": -94.9851,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1447",
+    "slug": "texas-outlaws",
+    "name": "Texas Outlaws",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1447",
+        "city": "Weatherford",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.7687,
+        "longitude": -97.7974,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1448",
+    "slug": "north-texas-equestrian-center",
+    "name": "North Texas Equestrian Center",
+    "website": "https://ntecdfw.com/",
+    "places": [
+      {
+        "id": "ORG-1448",
+        "city": "Wylie",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 33.0152,
+        "longitude": -96.5388,
+        "sports": ["horses"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1449",
+    "slug": "wasatch-fencing",
+    "name": "Wasatch Fencing",
+    "website": "https://www.wasatchfencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1449",
+        "city": "Kaysville",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 41.0436,
+        "longitude": -111.9504,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1450",
+    "slug": "wheelin-jazz",
+    "name": "Wheelin' Jazz",
+    "website": "https://www.utahwheelinjazz.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1450",
+        "city": "Midvale",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.598,
+        "longitude": -111.9011,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1451",
+    "slug": "cache-valley-fencing-academy",
+    "name": "Cache Valley Fencing Academy",
+    "website": "http://www.cvfencingacademy.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1451",
+        "city": "North Logan",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 41.7694,
+        "longitude": -111.8047,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1452",
+    "slug": "schoolhouse-fencing",
+    "name": "Schoolhouse Fencing",
+    "website": "http://www.schoolhousefencing.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1452",
+        "city": "Ogden",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 41.223,
+        "longitude": -111.9738,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1453",
+    "slug": "valkyrie-fencing-club",
+    "name": "Valkyrie Fencing Club",
+    "website": "https://www.valkyriefencingclub.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1453",
+        "city": "Pleasant Grove",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.3648,
+        "longitude": -111.7499,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1454",
+    "slug": "ashburn-xtreme-sled-hockey",
+    "name": "Ashburn Xtreme Sled Hockey",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1454",
+        "city": "Ashburn",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 39.0298,
+        "longitude": -77.4744,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1455",
+    "slug": "blue-ridge-fencing-center",
+    "name": "Blue Ridge Fencing Center",
+    "website": "http://www.blueridgefencing.org",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1455",
+        "city": "Charlottesville",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.0316,
+        "longitude": -78.4656,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1456",
+    "slug": "piedmont-area-tennis-association",
+    "name": "Piedmont Area Tennis Association",
+    "website": "https://www.patatennis.org/",
+    "places": [
+      {
+        "id": "ORG-1456",
+        "city": "Charlottesville",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.03,
+        "longitude": -78.48,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1457",
+    "slug": "nova-fencing-club",
+    "name": "Nova Fencing Club",
+    "website": "https://www.novafencingclub.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1457",
+        "city": "Falls Church",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.8493,
+        "longitude": -77.1235,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1458",
+    "slug": "harrisonburg-cardinals",
+    "name": "Harrisonburg Cardinals",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1458",
+        "city": "Harrisonburg",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.4493,
+        "longitude": -78.8689,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1459",
+    "slug": "richmond-tennis-association",
+    "name": "Richmond Tennis Association",
+    "website": "https://richmondtennis.org/",
+    "places": [
+      {
+        "id": "ORG-1459",
+        "city": "Richmond",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.5385,
+        "longitude": -77.4343,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1460",
+    "slug": "cardinal-fencing-academy",
+    "name": "Cardinal Fencing Academy",
+    "website": "https://www.cardinalfencingacademy.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1460",
+        "city": "Sterling",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 39.0294,
+        "longitude": -77.4087,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1461",
+    "slug": "edd-adaptive-sports",
+    "name": "EDD Adaptive Sports",
+    "website": "https://eddfund.org/who-we-are.html",
+    "places": [
+      {
+        "id": "ORG-1461",
+        "city": "Williston",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.4385,
+        "longitude": -73.0728,
+        "sports": ["court", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1462",
+    "slug": "plateau-fencing-of-enumclaw",
+    "name": "Plateau Fencing of Enumclaw",
+    "website": "https://plateaufencing.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1462",
+        "city": "Enumclaw",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 47.2053,
+        "longitude": -121.9911,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1463",
+    "slug": "next-step-archery",
+    "name": "Next Step Archery",
+    "website": "https://nextsteparchery.org/",
+    "places": [
+      {
+        "id": "ORG-1463",
+        "city": "Mountlake Terrace",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 47.7963,
+        "longitude": -122.3271,
+        "sports": ["shooting"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1464",
+    "slug": "salle-auriol-seattle",
+    "name": "Salle Auriol Seattle",
+    "website": "https://www.salleauriol.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1464",
+        "city": "Seattle",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 47.6315,
+        "longitude": -122.3754,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1465",
+    "slug": "providence-st-lukes-wheelchair-basketball-team-st-lukes",
+    "name": "Providence St. Luke's Wheelchair Basketball (Team St. Luke's)",
+    "places": [
+      {
+        "id": "ORG-1465",
+        "city": "Spokane",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 47.6585,
+        "longitude": -117.2034,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1466",
+    "slug": "parks-tacoma-adaptive-recreation",
+    "name": "Parks Tacoma Adaptive Recreation",
+    "website": "https://www.parkstacoma.gov/adaptive",
+    "places": [
+      {
+        "id": "ORG-1466",
+        "city": "Tacoma",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 47.2423,
+        "longitude": -122.4994,
+        "sports": ["court", "running"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1467",
+    "slug": "orion-fencing",
+    "name": "Orion Fencing",
+    "website": "https://www.orionfencing.org",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1467",
+        "city": "Vancouver",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 45.6307,
+        "longitude": -122.6745,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1468",
+    "slug": "ataba-fencing-club",
+    "name": "Ataba Fencing Club",
+    "website": "https://www.atabafencingclub.com/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1468",
+        "city": "Hartland",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 43.0839,
+        "longitude": -88.3572,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1469",
+    "slug": "mars-fencing-club",
+    "name": "Mars Fencing Club",
+    "website": "https://marsfencingclub.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1469",
+        "city": "Kenosha",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 42.5654,
+        "longitude": -87.8643,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1470",
+    "slug": "coulee-region-frost-sled-hockey",
+    "name": "Coulee Region Frost Sled Hockey",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1470",
+        "city": "La Crosse",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 43.8,
+        "longitude": -91.24,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1471",
+    "slug": "badger-fencing-club",
+    "name": "Badger Fencing Club",
+    "website": "http://www.badgerfencingclub.com",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1471",
+        "city": "Madison",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 43.0592,
+        "longitude": -89.509,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1472",
+    "slug": "dairyland-sports",
+    "name": "Dairyland Sports",
+    "website": "https://dairylandsports.org/",
+    "places": [
+      {
+        "id": "ORG-1472",
+        "city": "Madison",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 43.07,
+        "longitude": -89.4,
+        "sports": ["court", "fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1473",
+    "slug": "wausau-curling-club",
+    "name": "Wausau Curling Club",
+    "website": "https://www.wausaucurling.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1473",
+        "city": "Wausau",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 44.9598,
+        "longitude": -89.6273,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1474",
+    "slug": "charleston-sled-hockey",
+    "name": "Charleston Sled Hockey",
+    "website": "https://charlestonwvsledhockey.com/",
+    "places": [
+      {
+        "id": "ORG-1474",
+        "city": "South Charleston",
+        "region": "WV",
+        "country": "USA",
+        "latitude": 38.325,
+        "longitude": -81.7162,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1475",
+    "slug": "casper-mountain-biathlon-club",
+    "name": "Casper Mountain Biathlon Club",
+    "website": "https://caspermountainbiathlonclub.org/",
+    "club": true,
+    "places": [
+      {
+        "id": "ORG-1475",
+        "city": "Casper",
+        "region": "WY",
+        "country": "USA",
+        "latitude": 42.85,
+        "longitude": -106.33,
+        "sports": ["snow"]
       }
     ]
   }
