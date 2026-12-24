@@ -1,0 +1,73 @@
+name: Staging site
+on:
+  push:
+    branches: [staging]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-site
+  cancel-in-progress: true
+
+jobs:
+  staging:
+    if: >-
+      github.repository == 'Alfredx48/TheSciClub' &&
+      github.ref == 'refs/heads/staging' &&
+      vars.STAGING_DEPLOY_ENABLED == 'yes'
+    runs-on: ubuntu-latest
+    environment: site-staging
+    timeout-minutes: 20
+    env:
+      VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
+      TEST_SUPABASE_REF: ${{ vars.STAGING_SUPABASE_REF }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Verify isolated staging configuration
+        env:
+          STAGING_READY: ${{ vars.STAGING_READY }}
+          EXISTING_TEST_REF: ${{ vars.TEST_SUPABASE_REF }}
+        run: |
+          set -euo pipefail
+          [[ "$STAGING_READY" == yes ]] || { echo "Staging isolation has not been verified"; exit 1; }
+          [[ "$EXISTING_TEST_REF" =~ ^[a-z]{20}$ && "$EXISTING_TEST_REF" != "$TEST_SUPABASE_REF" ]]
+          [[ "$TEST_SUPABASE_REF" =~ ^[a-z]{20}$ && "$VITE_SUPABASE_URL" == "https://$TEST_SUPABASE_REF.supabase.co" ]]
+          [[ "$VITE_SUPABASE_ANON_KEY" == sb_publishable_* ]]
+          # The shared header generator rejects the production ref.
+          node --input-type=module -e "import {cloudflareHeaders} from './scripts/cloudflare-site-rules.mjs'; cloudflareHeaders('', process.env.TEST_SUPABASE_REF)"
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: npm ci --ignore-scripts --prefix cloudflare/staging
+      - run: |
+          curl -fsS "$VITE_SUPABASE_URL/auth/v1/.well-known/jwks.json" >cloudflare/staging/keys.json
+          node --test cloudflare/staging/email-checks.mjs
+          node -e "if (!require('./cloudflare/staging/keys.json').keys.some(k => k.alg === 'ES256' && k.kty === 'EC' && !k.d)) process.exit(1)"
+          # Earlier staging revisions predate the shared sign-in improvements on tests.
+          if ! grep -q 'data-signin-contact' src/routes/onboarding/sign-in-steps.tsx; then
+            git apply cloudflare/staging/login.patch
+          fi
+          git apply cloudflare/staging/app.patch
+          pnpm build
+          node scripts/cloudflare-site.mjs
+      - name: Deploy only the staging Worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          test -n "$CLOUDFLARE_API_TOKEN"
+          test -n "$CLOUDFLARE_ACCOUNT_ID"
+          pnpm dlx --allow-build=esbuild --allow-build=workerd wrangler@4.149.0 deploy \
+            --config cloudflare/staging/wrangler.toml \
+            --var "VITE_SUPABASE_URL:$VITE_SUPABASE_URL" \
+            --var "VITE_SUPABASE_ANON_KEY:$VITE_SUPABASE_ANON_KEY"
