@@ -22,6 +22,7 @@ import {
 } from '@/lib/auth-email';
 import { useBrowserSignIn } from '@/lib/browser-sign-in';
 import { describeError } from '@/lib/describe-error';
+import { platformWords, surface } from '@/lib/device-check';
 import { type EmailProof, emailProofNow, sendEmailLink } from '@/lib/email-proof';
 import {
   keepPendingRegistration,
@@ -749,12 +750,16 @@ export default function OnboardingPage() {
   useEffect(() => {
     if (resendLeft <= 0) return;
     const timer = window.setTimeout(() => {
-      setResendLeft((n) => n - 1);
+      setResendLeft((n) =>
+        step === 'check-email' && emailCodeFor === 'signin' && codeSentAt
+          ? resendWaitLeft(codeSentAt)
+          : n - 1,
+      );
     }, 1000);
     return () => {
       window.clearTimeout(timer);
     };
-  }, [resendLeft]);
+  }, [resendLeft, step, emailCodeFor, codeSentAt]);
 
   /** Google's widget picked an account; a session follows and the gate takes over. */
   async function signInWithToken(token: string, nonce: string) {
@@ -1541,7 +1546,9 @@ export default function OnboardingPage() {
       : step === 'signin'
         ? usePassword
           ? 'Sign in'
-          : 'Email me a link'
+          : keptCodeSent('email')?.to === cleanEmail(data.email)
+            ? 'Enter existing code or resend'
+            : 'Email me a link'
         : step === 'join'
           ? 'Continue'
           : step === 'forgot' || (step === 'your-email' && addedEmail.trim() !== '')
@@ -1586,6 +1593,7 @@ export default function OnboardingPage() {
 
   return (
     <StepFrame
+      key={step === 'check-email' ? 'email-code' : 'onboarding'}
       stepNumber={n}
       totalSteps={questions.length}
       onSubmit={advance}
@@ -1739,6 +1747,21 @@ export default function OnboardingPage() {
             >
               {step === 'signin' ? 'New here? Join the club' : 'Already a member? Sign in'}
             </LinkButton>
+          ) : null}
+          {step === 'signin' && import.meta.env.VITE_APP_BUILT ? (
+            <p className="mt-1 text-center text-[0.75rem] text-grey">
+              Last updated{' '}
+              {new Date(`${import.meta.env.VITE_APP_BUILT}Z`).toLocaleString('en-US', {
+                timeZone: 'America/Los_Angeles',
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit',
+                timeZoneName: 'short',
+              })}
+              {` · ${platformWords(surface(), navigator.userAgent, navigator.maxTouchPoints)}`}
+            </p>
           ) : null}
           {step === 'forgot' && forgotSent ? (
             <LinkButton

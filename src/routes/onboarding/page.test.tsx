@@ -1673,9 +1673,9 @@ describe('signing in with email', () => {
     expect(link.compareDocumentPosition(number)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
-  it('lets the browser offer a passkey in the email box', async () => {
+  it('asks for a contact email when passkey autofill is inactive', async () => {
     await openSignIn();
-    expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'username webauthn');
+    expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'email');
   });
 
   // The owner, 2026-12-08: "For e-mail it should be e-mail me a link. With
@@ -2533,10 +2533,10 @@ describe('the email box on Welcome back', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Log in to your account' }));
   };
 
-  it('is open at once, above Google, and takes the focus', async () => {
+  it('opens above Google and waits for a tap before showing the keyboard', async () => {
     await toSignIn();
     const email = screen.getByLabelText('Email');
-    expect(email).toHaveFocus();
+    expect(email).not.toHaveFocus();
     expect(screen.getByRole('button', { name: 'Email me a link' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Sign in with email' })).toBeNull();
     await openMoreWays();
@@ -2577,6 +2577,7 @@ describe('the email box on Welcome back', () => {
     await toSignIn();
     await waitFor(() => {
       expect(calls.order).toContain('startAuthentication');
+      expect(screen.getByLabelText('Email')).toHaveAttribute('autocomplete', 'username webauthn');
     });
     Reflect.deleteProperty(navigator, 'credentials');
   });
@@ -3795,7 +3796,7 @@ describe('a reload while a sign-in code is on its way', () => {
     const page = await openSignIn();
     await askForLink('sam@example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Change email' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
+    await userEvent.click(screen.getByRole('button', { name: 'Enter existing code or resend' }));
     expect(await screen.findByText(/^Email sent at/)).toBeInTheDocument();
     expect(sends()).toBe(1);
     page.unmount();

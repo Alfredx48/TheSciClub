@@ -18,6 +18,12 @@ const HELD = '.sheet-above-keyboard, .screen-above-keyboard';
 export function revealTyping(root: HTMLElement = document.documentElement): void {
   const box = document.activeElement;
   if (!takesTyping(box) || !(box instanceof HTMLElement) || !('keyboard' in root.dataset)) return;
+  // Leave an already visible sign-in email in place while the keyboard opens.
+  if (box.hasAttribute('data-signin-contact') && window.visualViewport) {
+    const { top, bottom } = box.getBoundingClientRect();
+    const { offsetTop, height } = window.visualViewport;
+    if (top >= offsetTop && bottom <= offsetTop + height) return;
+  }
   // Any box: the app's frame is shorter too, and a box low in it can be left below what it
   // shows (keyboard-check's `frame`). Send goes with it only in a sheet, where the two fit;
   // on a long form it would push the box back out of sight.
