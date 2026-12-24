@@ -8,9 +8,17 @@ export interface Filters {
   costs: readonly Cost[];
   /** Ids of EQUIPMENT in organization-filters.ts, or 'unknown'. */
   equipment: readonly string[];
+  /** Sports clubs and teams are left out. */
+  noClubs: boolean;
 }
 
-export const NO_FILTERS: Filters = { offers: [], costs: [], equipment: [] };
+/** The lists that are asked for something. */
+export type List = 'offers' | 'costs' | 'equipment';
 
-export const howMany = ({ offers, costs, equipment }: Filters): number =>
+export const NO_FILTERS: Filters = { offers: [], costs: [], equipment: [], noClubs: false };
+
+/** How much is asked for. */
+export const askedFor = ({ offers, costs, equipment }: Filters): number =>
   offers.length + costs.length + equipment.length;
+
+export const howMany = (filters: Filters): number => askedFor(filters) + Number(filters.noClubs);

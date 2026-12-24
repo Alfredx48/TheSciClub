@@ -2,7 +2,7 @@ import { SlidersHorizontal, Wrench, X } from 'lucide-react';
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { colorOf, familiesOf } from './families';
 import { FilterSheet, filtersInWords } from './filter-sheet';
-import { type Filters, howMany, NO_FILTERS } from './filters';
+import { askedFor, type Filters, howMany, NO_FILTERS } from './filters';
 import { GuideLinks } from './guide-links';
 import { guidesFor } from './guide-search';
 import { SeveralSports } from './icons';
@@ -239,6 +239,7 @@ export function Find({ kind: always, first = always }: FindProps) {
 
   const [filters, setFilters] = useState<Filters>(before?.filters ?? NO_FILTERS);
   const filtering = howMany(filters);
+  const asked = askedFor(filters);
   const on = filtering + (!always && kind !== null ? 1 : 0);
   const [choosing, setChoosing] = useState(false);
   const [known, setKnown] = useState(knownNow);
@@ -287,14 +288,16 @@ export function Find({ kind: always, first = always }: FindProps) {
     const matches =
       filtering > 0 && known
         ? all.filter(
-            ({ maker, organization }) => !maker && known.passes(organization, kind, filters),
+            // Makers are neither clubs nor asked for anything.
+            ({ maker, organization }) =>
+              maker ? asked === 0 : known.passes(organization, kind, filters),
           )
         : all;
     // One organization's places, those that were searched for before the others.
     return only
       ? [...new Set([...matches, ...shownPlaces(only)])].filter((o) => o.organization === only)
       : matches;
-  }, [only, all, kind, filtering, filters, known]);
+  }, [only, all, kind, filtering, asked, filters, known]);
   const onMap = useMemo(() => found.filter(isPlaced), [found]);
   // What was searched for is shown wherever it is.
   const meant = useMemo(() => (kind === 'makers' ? null : sportIn(words)), [kind, words]);
