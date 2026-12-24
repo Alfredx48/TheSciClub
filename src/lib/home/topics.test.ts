@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { toHomeTopics } from '@/lib/home/topics';
 import type { HomeTopicSummary } from '@/lib/home/types';
