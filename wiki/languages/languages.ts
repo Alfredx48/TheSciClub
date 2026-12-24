@@ -1,4 +1,4 @@
-export type LanguageId = 'en' | 'fr' | 'pl';
+export type LanguageId = 'en' | 'de' | 'fr' | 'pl';
 
 interface Language {
   name: string;
@@ -13,6 +13,7 @@ interface Language {
 /** The languages of the wiki. English is at `/`, each of the others under its own name, such as `/fr/`. */
 export const LANGUAGES: Readonly<Record<LanguageId, Language>> = {
   en: { name: 'English', locale: 'en-US', and: 'and', capitals: false },
+  de: { name: 'Deutsch', locale: 'de-DE', and: 'und', capitals: true },
   fr: { name: 'Français', locale: 'fr-FR', and: 'et', capitals: false },
   pl: {
     name: 'Polski',
