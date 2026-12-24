@@ -28,6 +28,7 @@ import {
 import { ITEMS } from './items';
 import { WikiMap } from './lazy-map';
 import { makerDetailsOf } from './maker-details';
+import { MapCredit } from './map-credit';
 import { detailsOf, type Equipment } from './organization-pages';
 import {
   byOrganization,
@@ -138,6 +139,7 @@ export function Where({ title, riding, makers, own, makersOnly, add = SUGGEST }:
           )}
         </div>
       </div>
+      {placed.length > 0 && !failed && <MapCredit />}
       <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2">
         {makersOnly
           ? 'Do you make one?'
@@ -631,6 +633,7 @@ export function MakerPage({ maker }: { maker: Organization }) {
           )
         )}
       </div>
+      {!first?.picture && place && isPlaced(place) && cycles.length === 0 && <MapCredit />}
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-start">
         <div className="grid min-w-0 gap-12">
           {about.length > 0 && (
