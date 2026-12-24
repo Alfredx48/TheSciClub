@@ -14,5 +14,5 @@ preview_urls = false
 directory = "../../dist-wiki"
 binding = "ASSETS"
 # Every language of wiki/languages/languages.ts but English.
-run_worker_first = ["/near", "/pl", "/pl/*"]
+run_worker_first = ["/near", "/fr", "/fr/*", "/pl", "/pl/*"]
 not_found_handling = "404-page"
