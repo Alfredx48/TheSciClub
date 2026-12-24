@@ -1,4 +1,4 @@
-export type LanguageId = 'en' | 'de' | 'es' | 'fr' | 'it' | 'nl' | 'pl';
+export type LanguageId = 'en' | 'de' | 'es' | 'fr' | 'it' | 'nl' | 'pl' | 'pt';
 
 interface Language {
   name: string;
@@ -25,6 +25,7 @@ export const LANGUAGES: Readonly<Record<LanguageId, Language>> = {
     capitals: false,
     held: /(?<=^|[\s(„])([aiouwz]) /gi,
   },
+  pt: { name: 'Português', locale: 'pt-PT', and: 'e', capitals: false },
 };
 export const LANGUAGE_IDS = Object.keys(LANGUAGES) as LanguageId[];
 
