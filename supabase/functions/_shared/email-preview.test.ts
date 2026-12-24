@@ -4,7 +4,7 @@ import { proofEmail } from '../prove-invite/compose.ts';
 import { inviteEmail } from '../send-invite/compose.ts';
 
 function preview(html: string) {
-  return html.match(/<div aria-hidden="true"[^>]*>(.*?)&zwnj;/)?.[1];
+  return /<div aria-hidden="true"[^>]*>(.*?)&zwnj;/.exec(html)?.[1];
 }
 
 it('greets the invitee by first name and escapes the invitation', () => {
