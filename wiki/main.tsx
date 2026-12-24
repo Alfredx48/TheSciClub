@@ -4,6 +4,7 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { pageInAddress } from './address';
 import { App } from './app';
 import { today } from './dates';
+import { elsewhere, startLanguage } from './languages/load';
 
 // A part that is gone because a newer version is out: load that, once.
 const RELOADED = 'wiki-reloaded';
@@ -14,9 +15,14 @@ window.addEventListener('vite:preloadError', (event) => {
   window.location.reload();
 });
 
-const root = document.getElementById('root');
-if (root) {
+async function start(root: HTMLElement) {
+  const other = elsewhere(window.location);
+  if (other) {
+    window.location.replace(other);
+    return;
+  }
   const page = pageInAddress();
+  await startLanguage(page);
   // Written out at build time (scripts/prerender-wiki.mjs), and for which page.
   const { page: ready, day = today() } = root.dataset;
   const app = (
@@ -27,3 +33,6 @@ if (root) {
   if (ready === page) hydrateRoot(root, app);
   else createRoot(root).render(app);
 }
+
+const root = document.getElementById('root');
+if (root) void start(root);

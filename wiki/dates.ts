@@ -1,3 +1,5 @@
+import { localeNow } from './languages/words';
+
 /** Days as YYYY-MM-DD, compared as words, so no time zone can move one. */
 
 /** Today where the reader is. */
@@ -8,7 +10,7 @@ export function today(now = new Date()): string {
 
 const at = (day: string) => new Date(`${day}T12:00:00Z`);
 const words = (options: Intl.DateTimeFormatOptions) =>
-  new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options });
+  new Intl.DateTimeFormat(localeNow(), { timeZone: 'UTC', ...options });
 
 export const dayWords = (day: string): string =>
   words({ month: 'long', day: 'numeric', year: 'numeric' }).format(at(day));

@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useRef,
   useState,
 } from 'react';
 import { type Page, pageInAddress, putInAddress } from './address';
@@ -18,6 +19,8 @@ import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
 import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, styleOf } from './handcycles';
+import { wordsFor } from './languages/load';
+import { translate } from './languages/words';
 import { LandingPage } from './landing-page';
 import { MakersPage } from './makers-page';
 import { makerOf, organizationOf } from './organizations';
@@ -152,7 +155,9 @@ function pageFor(
 
 export const titleOf = (page: Page, day: string): string => {
   const { title } = pageFor(page, day);
-  return title ? `${title}: Able Bodied Wiki` : `Able Bodied Wiki: find ${WHAT} near you`;
+  return title
+    ? `${translate(title)}${translate(': Able Bodied Wiki')}`
+    : translate(`Able Bodied Wiki: find ${WHAT} near you`);
 };
 
 interface AppProps {
@@ -172,20 +177,37 @@ export function App({ page, part = '', written }: AppProps) {
   const { body, suggest } = pageFor(shown.page, day);
   const title = titleOf(shown.page, day);
 
-  const open = useCallback<Open>((page, part) => {
-    putInAddress(page, part);
-    setShown({ page, part });
+  // In another language a page's words come first. Only the page asked for last is shown.
+  const asked = useRef(0);
+  const show = useCallback((next: Shown) => {
+    asked.current += 1;
+    const turn = asked.current;
+    const words = wordsFor(next.page);
+    if (!words) {
+      setShown(next);
+      return;
+    }
+    void words.then(() => {
+      if (turn === asked.current) setShown(next);
+    });
   }, []);
+  const open = useCallback<Open>(
+    (page, part) => {
+      putInAddress(page, part);
+      show({ page, part });
+    },
+    [show],
+  );
 
   useEffect(() => {
     const onBack = () => {
-      setShown({ page: pageInAddress(), back: true });
+      show({ page: pageInAddress(), back: true });
     };
     window.addEventListener('popstate', onBack);
     return () => {
       window.removeEventListener('popstate', onBack);
     };
-  }, []);
+  }, [show]);
 
   useLayoutEffect(() => {
     document.title = title;
@@ -218,7 +240,7 @@ export function App({ page, part = '', written }: AppProps) {
 
   return (
     <OpenContext value={open}>
-      <Shell suggest={suggest}>{body}</Shell>
+      <Shell page={shown.page} suggest={suggest}>{body}</Shell>
     </OpenContext>
   );
 }

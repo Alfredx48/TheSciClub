@@ -1,0 +1,30 @@
+interface Language {
+  name: string;
+  locale: string;
+  and: string;
+  /** Nouns have a capital letter in the middle of a sentence too. */
+  capitals: boolean;
+}
+
+/** The languages of the wiki. English is at `/`, each of the others under its own name, such as `/fr/`. */
+export const LANGUAGES = {
+  en: { name: 'English', locale: 'en-US', and: 'and', capitals: false },
+  pl: { name: 'Polski', locale: 'pl-PL', and: 'i', capitals: false },
+} satisfies Record<string, Language>;
+export type LanguageId = keyof typeof LANGUAGES;
+export const LANGUAGE_IDS = Object.keys(LANGUAGES) as LanguageId[];
+
+export const isLanguage = (id: string | null | undefined): id is LanguageId =>
+  id !== null && id !== undefined && Object.hasOwn(LANGUAGES, id);
+
+/** The language in an address, and the rest of the address. */
+export function languageIn(pathname: string): { language: LanguageId; rest: string } {
+  const [, first = '', ...others] = pathname.split('/');
+  return first !== 'en' && isLanguage(first)
+    ? { language: first, rest: `/${others.join('/')}` }
+    : { language: 'en', rest: pathname };
+}
+
+/** The first of the visitor's own languages that the wiki has. */
+export const preferred = (theirs: readonly string[]): LanguageId =>
+  theirs.map((one) => one.toLowerCase().split('-')[0]).find(isLanguage) ?? 'en';

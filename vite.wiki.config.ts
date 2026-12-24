@@ -74,8 +74,11 @@ function headersFile(): Plugin {
 export default defineConfig({
   root: path.join(root, 'wiki'),
   publicDir: path.join(root, 'wiki/public'),
-  plugins: [react(), tailwindcss(), sharedFiles(), headersFile()],
-  resolve: { alias: { '@': path.join(root, 'src') } },
+  // Texts are put in the language of the page as they are drawn (wiki/languages/jsx-runtime.ts).
+  plugins: [react({ jsxImportSource: 'wiki-words' }), tailwindcss(), sharedFiles(), headersFile()],
+  resolve: {
+    alias: { '@': path.join(root, 'src'), 'wiki-words': path.join(root, 'wiki/languages') },
+  },
   build: {
     outDir: path.join(root, 'dist-wiki'),
     emptyOutDir: true,

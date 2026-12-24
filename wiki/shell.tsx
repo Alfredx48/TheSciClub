@@ -1,6 +1,8 @@
 import { createContext, type MouseEvent, type ReactNode, use } from 'react';
 import { hrefOf, type Page } from './address';
 import { CompareBar } from './compare-bar';
+import { LanguageMenu } from './languages/language-menu';
+import { languageNow } from './languages/words';
 import logo from './pictures/able-bodied-logo.jpg';
 import { HANDCYCLING_ONLY } from './sports';
 
@@ -21,6 +23,9 @@ export const suggestForHandcycle = ({ slug, name }: { slug: string; name: string
 export const suggestForMaker = (name: string) => `${SUGGEST}?maker=${encodeURIComponent(name)}`;
 /** The form with a piece of equipment filled in, whoever has one. */
 export const suggestForItem = (name: string) => `${SUGGEST}?item=${encodeURIComponent(name)}`;
+/** The form about a page's translation: what to correct goes in its own words. */
+const suggestForWords = (page: Page) =>
+  `${SUGGEST}?name=${encodeURIComponent(`Translation of ${hrefOf(page)}`)}`;
 /** The form at its photos. */
 export const photosIn = (form: string) => `${form}#photos`;
 
@@ -74,7 +79,7 @@ const CLUB = 'The SCI Club';
 const ENTRY =
   'flex min-h-12 items-center px-2 font-bold sm:px-2.5 text-ink underline-offset-4 hover:underline';
 
-function Header() {
+function Header({ page }: { page: Page }) {
   return (
     <header className="border-line border-b bg-paper">
       <div className={`${WIDTH} flex flex-wrap items-center justify-between gap-x-8`}>
@@ -86,10 +91,13 @@ function Header() {
           Wiki
         </PageLink>
         {/* On a phone beside the logo: the others fill the row under it. */}
-        <PageLink page="" part="#join" className={`${ENTRY} -mr-2 max-[22rem]:hidden lg:hidden`}>
-          {CLUB}
-        </PageLink>
-        <nav aria-label="Main" className="-mx-2 flex flex-wrap">
+        <div className="-mr-2 flex items-center lg:order-last">
+          <PageLink page="" part="#join" className={`${ENTRY} max-[24rem]:hidden lg:hidden`}>
+            {CLUB}
+          </PageLink>
+          <LanguageMenu page={page} />
+        </div>
+        <nav aria-label="Main" className="-mx-2 flex flex-wrap lg:ml-auto">
           {NAV.map(({ page = '', part = '', label }) => (
             <PageLink key={label} page={page} part={part} className={ENTRY}>
               {label}
@@ -124,9 +132,11 @@ export function SkipTo({ id, children }: { id: string; children: ReactNode }) {
 
 /** What every page has around it. */
 export function Shell({
+  page,
   suggest = SUGGEST,
   children,
 }: {
+  page: Page;
   /** The form's address, for what the page is about. */
   suggest?: string | undefined;
   children: ReactNode;
@@ -134,7 +144,7 @@ export function Shell({
   return (
     <div className="min-h-dvh bg-canvas text-ink">
       <SkipTo id="content">Skip the menu</SkipTo>
-      <Header />
+      <Header page={page} />
       <div id="content" tabIndex={-1} className="outline-none">
         {children}
       </div>
@@ -150,6 +160,14 @@ export function Shell({
           <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
             About Able Bodied
           </a>
+          {languageNow() !== 'en' && (
+            <p className="w-full text-ink2">
+              This page was translated by AI.{' '}
+              <a href={suggestForWords(page)} className={LINK}>
+                Suggest a better translation
+              </a>
+            </p>
+          )}
         </div>
       </footer>
       <CompareBar />

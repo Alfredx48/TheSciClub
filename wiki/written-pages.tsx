@@ -2,11 +2,14 @@ import { StrictMode } from 'react';
 import { prerender } from 'react-dom/static.edge';
 import { hrefOf, type Page } from './address';
 import { App, titleOf } from './app';
-import { CAMPS } from './camps';
+import { CAMPS, campOf } from './camps';
 import { today } from './dates';
-import { FUNDERS, NEEDS } from './grants';
-import { ITEM_NAMES, typesOf } from './guides';
-import { HANDCYCLES, STYLES } from './handcycles';
+import { FUNDERS, funderOf, NEEDS } from './grants';
+import { type Guide, ITEM_NAMES, typeNamed, typesOf } from './guides';
+import { HANDCYCLES, handcycleOf, STYLES } from './handcycles';
+import { ITEMS } from './items';
+import { LANGUAGE_IDS, type LanguageId } from './languages/languages';
+import { addWords, languageNow, translate, useLanguage, type Words, watching } from './languages/words';
 import { detailsOf } from './organization-pages';
 import {
   COUNTED_SPORTS,
@@ -14,6 +17,7 @@ import {
   EVERY_ORGANIZATION,
   MAKERS,
   ORGANIZATIONS,
+  organizationOf,
 } from './organizations';
 import { HANDCYCLING_ONLY, SPORTS } from './sports';
 
@@ -113,13 +117,72 @@ export const PAGES: readonly Written[] = [
 ];
 
 /** The page's file: /org/borp is org/borp.html, which is served without its ending. */
-export const fileOf = (page: Page) => (page ? `${hrefOf(page).slice(1)}.html` : 'index.html');
+export const fileOf = (page: Page) => `${hrefOf(page).slice(1)}${page ? '.html' : 'index.html'}`;
+
+const FILES = import.meta.glob<Words>('./languages/*/*.json', { eager: true, import: 'default' });
+const GUIDES = import.meta.glob<Guide>('./data/guides/*.json', { eager: true, import: 'default' });
+/** In every page's scripts (languages/load.ts), so not in its HTML. */
+const SHARED = /\/(ui|places|search)\.json$/;
+
+/** Everything a page can say, also what is folded away until it is asked for. */
+function dataOf(page: Page): unknown {
+  const [kind, value = ''] = page.split('=');
+  const guide = (sport: string) => GUIDES[`./data/guides/${sport}.json`];
+  if (kind === 'org') {
+    const organization = organizationOf(value);
+    return organization && [detailsOf(organization), CAMPS.filter(({ org }) => org === organization.id)];
+  }
+  if (kind === 'sport') return guide(value);
+  if (kind === 'equipment') {
+    const type = typeNamed(value);
+    return type && guide(type.sport)?.types.find(({ id }) => id === type.id);
+  }
+  if (kind === 'item') return ITEMS.find(({ slug }) => slug === value);
+  if (kind === 'handcycle') return handcycleOf(value);
+  if (kind === 'camp') return campOf(value);
+  return kind === 'grant' ? funderOf(value) : undefined;
+}
+
+function textsIn(data: unknown, texts: string[] = []): string[] {
+  if (typeof data === 'string') texts.push(data);
+  else if (data !== null && typeof data === 'object')
+    for (const each of Object.values(data)) textsIn(each, texts);
+  return texts;
+}
+
+let own: Words = {};
+const used = new Set<string>();
+/** Texts with no translation, and a page that has each. */
+const missed = new Map<string, Page>();
+
+/** From here on pages are written in this language. */
+export function begin(language: LanguageId) {
+  const file = (name: string) => FILES[`./languages/${language}/${name}.json`];
+  own = Object.fromEntries(
+    Object.entries(FILES)
+      .filter(([path]) => path.includes(`/${language}/`) && !SHARED.test(path))
+      .flatMap(([, words]) => Object.entries(words)),
+  );
+  useLanguage(language, file('ui'), file('places'));
+  addWords(own);
+  used.clear();
+  missed.clear();
+}
+
+/** What the pages written since `begin` lack, and translations no page uses any more. */
+export const report = () => ({
+  missed: [...missed],
+  unused: Object.keys(own).filter((key) => !used.has(key)),
+});
+export { LANGUAGE_IDS };
 
 const escaped = (words: string) =>
   words.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 /** Its HTML, in the built index.html, whose scripts then take over. */
 export async function write(shell: string, { page, about, hidden }: Written, live: boolean) {
+  const seen = { used: new Set<string>(), missed: new Set<string>() };
+  watching(seen);
   const { prelude } = await prerender(
     <StrictMode>
       <App page={page} written={DAY} />
@@ -129,14 +192,34 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
   );
   const markup = await new Response(prelude).text();
   const title = escaped(titleOf(page, DAY));
-  const words = escaped(about.length > 160 ? `${about.slice(0, 157).trimEnd()}…` : about);
+  const said = translate(about);
+  const words = escaped(said.length > 160 ? `${said.slice(0, 157).trimEnd()}…` : said);
+  for (const text of textsIn(dataOf(page))) if (Object.hasOwn(own, text)) seen.used.add(text);
+  watching(null);
+  for (const text of seen.used) used.add(text);
+  for (const text of seen.missed) if (!missed.has(text)) missed.set(text, page);
+  const language = languageNow();
+  const itsOwn = Object.fromEntries(
+    [...seen.used].flatMap((key) => (own[key] === undefined ? [] : [[key, own[key]]])),
+  );
+  // Read by languages/load.ts. Not a script that runs, so the site's rules allow it.
+  const ownWords =
+    language === 'en'
+      ? ''
+      : `<script type="application/json" id="words">${JSON.stringify(itsOwn).replace(/</g, '\\u003c')}</script>`;
+  const others = LANGUAGE_IDS.map(
+    (id) => `<link rel="alternate" hreflang="${id}" href="${SITE}${hrefOf(page, '', id)}" />`,
+  );
   const written = shell
     .replace(TITLE, () => `<title>${title}</title>`)
     .replace(ABOUT, () => `<meta name="description" content="${words}" />`)
     .replace(ROBOTS, (meta) =>
-      live && !hidden ? `<link rel="canonical" href="${SITE}${hrefOf(page)}" />` : meta,
+      live && !hidden
+        ? [`<link rel="canonical" href="${SITE}${hrefOf(page)}" />`, ...others].join('')
+        : meta,
     )
-    .replace(ROOT, () => `<div id="root" data-page="${page}" data-day="${DAY}">${markup}</div>`);
+    .replace('<html lang="en">', () => `<html lang="${language}">`)
+    .replace(ROOT, () => `<div id="root" data-page="${page}" data-day="${DAY}">${markup}</div>${ownWords}`);
   if (!written.includes('data-page=') || !written.includes(words))
     throw new Error('wiki/index.html no longer has the title, description and root this expects');
   return written;
@@ -146,8 +229,10 @@ export const sitemap = () =>
   [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...PAGES.filter(({ hidden }) => !hidden).map(
-      ({ page }) => `<url><loc>${SITE}${hrefOf(page)}</loc></url>`,
+    ...LANGUAGE_IDS.flatMap((language) =>
+      PAGES.filter(({ hidden }) => !hidden).map(
+        ({ page }) => `<url><loc>${SITE}${hrefOf(page, '', language)}</loc></url>`,
+      ),
     ),
     '</urlset>',
     '',
