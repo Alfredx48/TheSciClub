@@ -1,0 +1,174 @@
+{
+  "Anchorage, Alaska": {
+    "latitude": 61.2181,
+    "longitude": -149.9003
+  },
+  "Barrie, Ontario, Canada": {
+    "latitude": 44.4001,
+    "longitude": -79.6663
+  },
+  "Beech Mountain, North Carolina": {
+    "latitude": 36.1846,
+    "longitude": -81.8815
+  },
+  "Bend, Oregon": {
+    "latitude": 44.0582,
+    "longitude": -121.3153
+  },
+  "Big Sky, Montana": {
+    "latitude": 45.2846,
+    "longitude": -111.3683
+  },
+  "Boise, Idaho": {
+    "latitude": 43.6135,
+    "longitude": -116.2035
+  },
+  "Breckenridge, Colorado": {
+    "latitude": 39.4817,
+    "longitude": -106.0383
+  },
+  "Cayman Brac": {
+    "latitude": 19.7167,
+    "longitude": -79.8167
+  },
+  "Chicago, Illinois": {
+    "latitude": 41.85,
+    "longitude": -87.65
+  },
+  "Clermont, Florida": {
+    "latitude": 28.5494,
+    "longitude": -81.7729
+  },
+  "College Park, Maryland": {
+    "latitude": 38.9807,
+    "longitude": -76.9369
+  },
+  "Divide, Montana": {
+    "latitude": 45.751,
+    "longitude": -112.7472
+  },
+  "Durango, Colorado": {
+    "latitude": 37.2753,
+    "longitude": -107.8801
+  },
+  "East Burke, Vermont": {
+    "latitude": 44.5892,
+    "longitude": -71.9404
+  },
+  "Estes Park, Colorado": {
+    "latitude": 40.3772,
+    "longitude": -105.5217
+  },
+  "Fort Lauderdale, Florida": {
+    "latitude": 26.1223,
+    "longitude": -80.1434
+  },
+  "Foster, Oregon": {
+    "latitude": 44.4104,
+    "longitude": -122.6723
+  },
+  "Gulfport, Mississippi": {
+    "latitude": 30.3674,
+    "longitude": -89.0928
+  },
+  "Hammond, Indiana": {
+    "latitude": 41.5834,
+    "longitude": -87.5
+  },
+  "Homestead, Florida": {
+    "latitude": 25.4687,
+    "longitude": -80.4776
+  },
+  "Jacksons' Gap, Alabama": {
+    "latitude": 32.8862,
+    "longitude": -85.8116
+  },
+  "Knoxville, Tennessee": {
+    "latitude": 35.9606,
+    "longitude": -83.9207
+  },
+  "Lake City, Colorado": {
+    "latitude": 38.03,
+    "longitude": -107.3153
+  },
+  "Lead, South Dakota": {
+    "latitude": 44.3522,
+    "longitude": -103.7652
+  },
+  "Mammoth Lakes, California": {
+    "latitude": 37.6486,
+    "longitude": -118.9721
+  },
+  "Martinsville, Indiana": {
+    "latitude": 39.4278,
+    "longitude": -86.4283
+  },
+  "Mt. Crested Butte, Colorado": {
+    "latitude": 38.8997,
+    "longitude": -106.9661
+  },
+  "Nathrop, Colorado": {
+    "latitude": 38.7472,
+    "longitude": -106.0756
+  },
+  "Ouray, Colorado": {
+    "latitude": 38.0228,
+    "longitude": -107.6714
+  },
+  "Petawawa, Ontario, Canada": {
+    "latitude": 45.8945,
+    "longitude": -77.2801
+  },
+  "Pleasant Prairie, Wisconsin": {
+    "latitude": 42.5531,
+    "longitude": -87.9334
+  },
+  "Rumney, New Hampshire": {
+    "latitude": 43.8053,
+    "longitude": -71.8126
+  },
+  "San Saba, Texas": {
+    "latitude": 31.1957,
+    "longitude": -98.7181
+  },
+  "Snowbird, Utah": {
+    "latitude": 40.5817,
+    "longitude": -111.6559
+  },
+  "Snowmass Village, Colorado": {
+    "latitude": 39.213,
+    "longitude": -106.9378
+  },
+  "Soda Springs, California": {
+    "latitude": 39.3232,
+    "longitude": -120.3799
+  },
+  "Steamboat Springs, Colorado": {
+    "latitude": 40.485,
+    "longitude": -106.8317
+  },
+  "Stowe, Vermont": {
+    "latitude": 44.4653,
+    "longitude": -72.6846
+  },
+  "Telluride, Colorado": {
+    "latitude": 37.9375,
+    "longitude": -107.8123
+  },
+  "Turkey Point, Ontario, Canada": {
+    "latitude": 42.6883,
+    "longitude": -80.3311
+  },
+  "Waterloo, Ontario, Canada": {
+    "latitude": 43.4668,
+    "longitude": -80.5164
+  },
+  "West Yellowstone, Montana": {
+    "latitude": 44.6621,
+    "longitude": -111.1041
+  },
+  "Winter Park, Colorado": {
+    "latitude": 39.8916,
+    "longitude": -105.7631
+  }
+}

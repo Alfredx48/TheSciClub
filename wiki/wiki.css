@@ -1,0 +1,11 @@
+/* The app's stylesheet, with its classes found in this folder: this build's root is wiki/. */
+@import "../src/index.css";
+
+html {
+  scroll-padding-top: 1rem;
+}
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}

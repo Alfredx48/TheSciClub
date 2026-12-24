@@ -17,6 +17,8 @@ interface ImportMetaEnv {
   readonly VITE_VISIT_LOG?: string;
   /** "Text me a code" sign-in (src/lib/phone-sign-in.ts); off when unset. */
   readonly VITE_PHONE_SIGN_IN?: string;
+  /** "cycling" keeps the public wiki to handcycling (wiki/sports.ts); every sport with a guide when unset. */
+  readonly VITE_WIKI_SPORTS?: string;
   /** Live updates transport: defaults to per-member Broadcast; set "postgres_changes" to fall back. */
   readonly VITE_LIVE_UPDATES?: string;
 }

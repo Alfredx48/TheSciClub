@@ -1,0 +1,749 @@
+{
+  "id": "surf",
+  "name": "Surfing and water skiing",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "You can surf lying down, sitting up or with a partner, and water ski in a seat behind a boat. Programs bring the boards, the boat and the crew.",
+    "typesHeading": "Different ways to ride",
+    "typesIntro": "Two questions sort them. Is there a wave or a boat? And can you hold a rope or a paddle?",
+    "start": [
+      "Go to a surf day or a water ski clinic first. The gear, the crew and often the fee are taken care of.",
+      "Ask how they get you across the sand or the dock, and whether they have a beach wheelchair.",
+      "Tell them your injury level, weight and hip width ahead of time, so the seat fits.",
+      "Start on a tandem board or a wide sit ski."
+    ],
+    "safety": [
+      "Make sure you can roll face up in your life vest. Practice it in calm water with someone next to you.",
+      "Practice opening every belt and strap under water.",
+      "Agree on hand signals for faster, slower and stop, and have a spotter watch you."
+    ]
+  },
+  "groups": [
+    {
+      "id": "surf",
+      "name": "Ocean waves"
+    },
+    {
+      "id": "tow",
+      "name": "Behind a boat or cable"
+    },
+    {
+      "id": "kite",
+      "name": "With a kite"
+    }
+  ],
+  "types": [
+    {
+      "id": "tandem-board",
+      "group": "surf",
+      "name": "Tandem surfboard",
+      "about": "A long board for two. You lie or sit in front, and an experienced surfer steers and catches the wave.",
+      "good": "Your first waves, at any injury level",
+      "mind": "You need a trained partner and a crew",
+      "pros": [
+        "No need to paddle or steer",
+        "Works with little arm function",
+        "You learn what a wave feels like first"
+      ],
+      "cons": ["You can not go alone", "Big and heavy to carry"],
+      "suits": "First timers, and quadriplegics who want to surf with a partner.",
+      "quad": {
+        "ok": "yes",
+        "how": "The person behind you paddles and steers. Volunteers in the water help with the start and the finish."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "Most surf programs put you on a tandem first. There are lying-down tandem boards and tandem waveskis, where both riders sit. One surfer with a C7 injury told New Mobility he started on the front of a tandem board a year after his injury, and later founded a surf program.",
+      "sources": ["nm", "inf"],
+      "picture": {
+        "src": "/guide/c4eddc5ab164ddc7.webp",
+        "from": "WHYY",
+        "page": "https://whyy.org/segments/new-surfboard-technology-opens-lineups-to-paraplegic-surfers",
+        "alt": "A surfer lying on a long board while volunteers in green shirts steady it",
+        "fills": true
+      }
+    },
+    {
+      "id": "prone-board",
+      "group": "surf",
+      "name": "Lying-down (prone) board",
+      "about": "A surfboard you ride on your stomach, shaped to hold your legs and lift your chest.",
+      "good": "Surfing without holding a paddle",
+      "mind": "Lying on your front with your neck and back raised",
+      "pros": [
+        "Lowest and steadiest way to surf",
+        "No paddle to grip",
+        "Handles let helpers carry and launch you"
+      ],
+      "cons": ["Hard on neck and shoulders", "Climbing back on takes strength"],
+      "suits": "Paraplegics, and quadriplegics with a helper to push and catch.",
+      "quad": {
+        "ok": "with help",
+        "how": "Handles, a chest wedge and a chin support help. A helper pushes you into the wave and gets you back on."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Custom prone board",
+          "maker": "Infinity Surfboards",
+          "url": "https://infinitysurf.com/pages/wave-skis-for-disabled",
+          "price": null
+        }
+      ],
+      "detail": "These boards are often made to order. The deck is hollowed so your legs stay on, with pads or fins at the sides and straps to pull for turning. A wedge holds up your chest or chin. An upturned nose keeps the board from digging in.\n\nBeginner boards are wide, so they are steady but slow to turn. Contests have two lying-down classes for surfers who sit in wheelchairs: one for those who paddle and get back on alone, one for those who have help.",
+      "sources": ["nm", "inf"],
+      "picture": {
+        "src": "/guide/c77b75b0ba9d969b.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+        "alt": "A man lying on a beginner board gets a push into a wave",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/6ed461843f5ca886.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+          "alt": "A surfer rides a wave lying on a prone board.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "waveski",
+      "group": "surf",
+      "name": "Waveski",
+      "about": "A surfboard with a molded seat, a seat belt and a kayak paddle.",
+      "good": "Sitting up and surfing on your own",
+      "mind": "You need balance, grip, and practice at getting back on",
+      "pros": [
+        "You see the wave and use both arms",
+        "Turns hard once you are skilled",
+        "Back rest and knee supports can be added"
+      ],
+      "cons": ["You must release the belt under water", "Tippy until you learn it"],
+      "suits": "Paraplegics with fair balance and strong arms. A higher injury needs a back rest.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "You need to hold a paddle. If you can not, a lying-down board suits you better, one maker says."
+      },
+      "price": {
+        "from": 2000,
+        "to": 2500,
+        "currency": "USD",
+        "note": "one Florida maker, 2025.",
+        "sources": ["obs"]
+      },
+      "examples": [
+        {
+          "name": "Macski",
+          "maker": "Macski Surf Gear",
+          "url": "https://waveskisurfingunited.org",
+          "price": null
+        },
+        {
+          "name": "Infinity waveski",
+          "maker": "Infinity Surfboards",
+          "url": "https://infinitysurf.com/pages/wave-skis-for-disabled",
+          "price": null
+        }
+      ],
+      "detail": "Learn on a tandem waveski or a wide, steady model in flat water, then in small waves. After a fall you pull yourself back up, swing your legs into place and balance before the next wave comes. Pick a seat belt with a quick release and practice opening it upside down with someone beside you.",
+      "sources": ["nm", "inf", "obs"],
+      "picture": {
+        "src": "/guide/cf0cbbde2b608f3c.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+        "alt": "A man seated on a waveski turning at the bottom of a wave, paddle in hand",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/cf0cbbde2b608f3c.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+          "alt": "A surfer sits on a waveski under a large wave.",
+          "fills": true
+        },
+        {
+          "src": "/guide/fc6341ef2b3703e0.webp",
+          "from": "New Mobility",
+          "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+          "alt": "A surfer turns a waveski with a paddle in a contest.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "electric-board",
+      "group": "surf",
+      "name": "Powered surfboard",
+      "about": "A board with an electric motor. It carries you out through the surf, or across flat water with no wave.",
+      "good": "Surfing when paddling is too much",
+      "mind": "Costly, heavy, and batteries near salt water",
+      "pros": ["No paddling", "Reach the waves with less help", "Some work on a flat lake"],
+      "cons": ["Few sellers", "More weight to carry", "Fast, so learn with a coach"],
+      "suits": "Surfers with weak arms or shoulder pain who already know the water.",
+      "quad": {
+        "ok": "with help",
+        "how": "A motor replaces paddling. You still need help to launch, and after a fall."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "Electric board",
+          "maker": "LIND",
+          "url": "https://highfivesfoundation.org/?p=69969",
+          "price": null
+        }
+      ],
+      "detail": "WHYY reported on boards with a small jet motor, started from a wrist control, that cost about $4,000 at the time. A well-known surfer with quadriplegia used one to surf without friends towing him out. We could not confirm that this board is still sold. High Fives Foundation has since shown two of its athletes on an electric board from LIND.",
+      "sources": ["why", "lind"]
+    },
+    {
+      "id": "sit-water-ski",
+      "group": "tow",
+      "name": "Sit water ski",
+      "about": "A wide ski with a padded metal seat, called a cage. A boat pulls you.",
+      "good": "Lakes, beginners, and most injury levels",
+      "mind": "You must be able to roll face up in a life vest",
+      "pros": [
+        "A block can hold the rope, so you need no grip",
+        "Outriggers and a back support can be added",
+        "Lessons are common, with gear included"
+      ],
+      "cons": [
+        "You need a boat, a driver and a crew",
+        "Hard falls at speed",
+        "Seat has to fit your hips"
+      ],
+      "suits": "Paraplegics and quadriplegics. Beginners use a wide ski.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "A block on the ski holds the rope at the start. Add a high back and outriggers, and skiers beside you."
+      },
+      "price": {
+        "from": 3345,
+        "to": 3620,
+        "currency": "USD",
+        "note": "ski plus seat, new, list prices of one maker added up.",
+        "sources": ["law", "las"]
+      },
+      "examples": [
+        {
+          "name": "FreshStart Ski (ski only)",
+          "maker": "Liquid Access",
+          "url": "https://liquidaccess.org/shop/freshstart-ski/",
+          "price": 1995
+        },
+        {
+          "name": "Phoenix Ski (ski only)",
+          "maker": "Liquid Access",
+          "url": "https://liquidaccess.org/shop/phoenix-ski/",
+          "price": 2270
+        },
+        {
+          "name": "Ski Seat",
+          "maker": "Liquid Access",
+          "url": "https://liquidaccess.org/shop/ski-seat/",
+          "price": 1350
+        }
+      ],
+      "detail": "The seat is sized to your hips and bolts to the ski, so one seat can go on several skis. Wide skis are for learning. Narrow ones are for slalom.\n\nMost people start in a clinic. You get fitted on land, float with helpers, and the rope sits in a notch or block on the ski while the boat pulls you up. Some boats have a boom, a bar at the side, so that you start close to the crew. Northeast Passage in New Hampshire rents a beginner ski with a seat for $40 a day, and asks you to take one of its clinics first.",
+      "sources": ["nch", "qw", "hub", "laf", "law", "las", "laq", "lae", "nep"],
+      "picture": {
+        "src": "/guide/f2010acbfb14cb0a.webp",
+        "from": "Adaptive Rec Hub",
+        "page": "https://activeproject.kellybrushfoundation.org/?p=3235",
+        "alt": "A seated water skier next to a standing skier on a lake",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/144ccd2775ea3c7c.webp",
+          "from": "Tampa VA on Flickr, public domain",
+          "page": "https://www.flickr.com/photos/jahvh/9296487706/",
+          "alt": "A sit-skier behind a boat with a water skier on each side.",
+          "fills": true
+        },
+        {
+          "src": "/guide/f2010acbfb14cb0a.webp",
+          "from": "Adaptive Rec Hub",
+          "page": "https://adaptiverechub.org/sports/water-skiing-wakeboarding/",
+          "alt": "A sit water skier with an instructor beside him.",
+          "fills": true
+        },
+        {
+          "src": "/guide/ce0125129132e0b5.webp",
+          "from": "NCHPAD",
+          "page": "https://www.nchpad.org/resources/water-skiing/",
+          "alt": "A man on a sit water ski holds the tow rope.",
+          "fills": true
+        }
+      ]
+    },
+    {
+      "id": "sit-wakeboard",
+      "group": "tow",
+      "name": "Sit wakeboard",
+      "about": "A seat frame on a normal wakeboard, for a boat or a cable park.",
+      "good": "Cable parks, jumps and tricks",
+      "mind": "Harder to balance than a wide sit ski",
+      "pros": [
+        "Fits most wakeboards",
+        "A cable park needs no boat",
+        "Suspension softens landings on some"
+      ],
+      "cons": ["Hard falls", "Needs good trunk control or a high seat"],
+      "suits": "Paraplegics who already sit ski, or who are athletic.",
+      "quad": {
+        "ok": "with help",
+        "how": "Possible with a high seat and a rope block, but learn on a wide sit ski first."
+      },
+      "price": {
+        "from": 1595,
+        "to": 1595,
+        "currency": "USD",
+        "note": "seat only, without a board.",
+        "sources": ["lab"]
+      },
+      "examples": [
+        {
+          "name": "Wakeboard Seat",
+          "maker": "Liquid Access",
+          "url": "https://liquidaccess.org/shop/wakeboard-seat/",
+          "price": 1595
+        },
+        {
+          "name": "Swaik",
+          "maker": "Tessier",
+          "url": "https://www.tessier.sport/eau/swaik/",
+          "price": null
+        },
+        {
+          "name": "Swaik Air",
+          "maker": "Tessier",
+          "url": "https://www.tessier.sport/eau/swaik-air/",
+          "price": null
+        }
+      ],
+      "detail": "The frame sets your height, seat angle and balance point. Liquid Access makes a seat with plates that match the bolt holes of nearly all wakeboards. Tessier, in France, sells the Swaik from €3,332 and the Swaik Air, with suspension, from €5,153. Both prices are with French tax and include a seat and a foot binding.",
+      "sources": ["lab", "tes", "tea", "hub", "wp"],
+      "picture": {
+        "src": "/guide/298b597225960fab.webp",
+        "from": "Tessier",
+        "page": "https://www.tessier.sport/eau/swaik/",
+        "alt": "A black seat on a metal frame bolted to a blue wakeboard"
+      }
+    },
+    {
+      "id": "wakesurf",
+      "group": "tow",
+      "name": "Wake surfing",
+      "about": "Lying on a surfboard close behind a boat, riding the wave it makes.",
+      "good": "Surfing on a lake",
+      "mind": "Only behind a boat made for it, with a trained crew",
+      "pros": ["The same wave, again and again", "The rope pulls you up, then you let go"],
+      "cons": ["Few programs offer it", "You need one hand on the rope at the start"],
+      "suits": "Paraplegics, and people far from the ocean.",
+      "quad": {
+        "ok": "unclear",
+        "how": "We found no source on doing it with weak hands. Ask the program how it would hold the rope for you."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "A writer with a T10 injury described it for New Mobility: he lay on the board with one hand on the rope and one on the board, let go when the wave formed, and was surfing. The propeller must be under the hull, never at the back, so do this only from a wakesurf boat.",
+      "sources": ["nm"],
+      "picture": {
+        "src": "/guide/18b0fe619a225460.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+        "alt": "A man lying on a surfboard holding a tow rope behind a boat",
+        "fills": true
+      }
+    },
+    {
+      "id": "sit-kite",
+      "group": "kite",
+      "name": "Sit kitesurfing",
+      "about": "A board with a seat, pulled by a large kite that is attached to the seat.",
+      "good": "Wind, speed, and going far with little water",
+      "mind": "The most demanding one, and only with a trained school",
+      "pros": ["The kite does the pulling", "Works on flat water, waves are not needed"],
+      "cons": [
+        "Long to learn",
+        "Hard to turn board and kite around after a fall",
+        "Wind can change fast"
+      ],
+      "suits": "Paraplegics with strong arms and quick reactions.",
+      "quad": {
+        "ok": "unclear",
+        "how": "Steering the kite takes both hands. We found no source on doing it with weak hands."
+      },
+      "price": null,
+      "examples": [],
+      "detail": "The kite clips to the chair and not to you. After a fall the kite pulls the board sideways, so good schools teach you to rescue yourself before you go alone. Choose a school with a motorboat, steady wind, few waves, warm water and accessible toilets and showers. Most boards have a quick release for the kite.",
+      "sources": ["pk"],
+      "picture": {
+        "src": "/guide/d594299aa1dcd95f.webp",
+        "from": "Swiss Paraplegic Group community",
+        "page": "https://community.paraplegie.ch/en/blog/travel-leisure/adaptive-kitesurfing-with-spinal-cord-injury",
+        "alt": "A man seated on a kiteboard riding across the water",
+        "fills": true
+      },
+      "photos": [
+        {
+          "src": "/guide/277eee23f4f5b24c.webp",
+          "from": "IKSURFMAG",
+          "page": "https://www.iksurfmag.com/articles/issue83/the-willem-hooft-story/",
+          "alt": "A seated kitesurfer waits on the beach with the kite up.",
+          "fills": true
+        }
+      ]
+    }
+  ],
+  "accessories": [
+    {
+      "id": "easy-up-block",
+      "name": "Rope block",
+      "about": "A block in the front of the ski that holds the rope handle while you start, and lets it go.",
+      "quad": true,
+      "url": "https://liquidaccess.org/shop/easy-up-block/",
+      "price": 150,
+      "sources": ["lae", "hub"]
+    },
+    {
+      "id": "quad-back",
+      "name": "High back support",
+      "about": "A padded frame behind and beside you, for a higher injury or weak trunk.",
+      "quad": true,
+      "url": "https://liquidaccess.org/shop/quad-back/",
+      "price": 525,
+      "sources": ["laq"]
+    },
+    {
+      "id": "ski-outriggers",
+      "name": "Outriggers",
+      "about": "Small floats or skis at the sides that keep the sit ski from tipping.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["nch", "hub"]
+    },
+    {
+      "id": "delgar-sling",
+      "name": "One-arm sling",
+      "about": "A shoulder harness that shares the pull with your other side, and frees itself when you let go.",
+      "quad": false,
+      "url": "https://liquidaccess.org/shop/delgar-sling/",
+      "price": 450,
+      "sources": ["lad", "hub", "nch"]
+    },
+    {
+      "id": "leg-straps",
+      "name": "Leg straps",
+      "about": "Soft straps that keep your legs together and on the board. They matter more in big waves.",
+      "quad": false,
+      "url": null,
+      "price": null,
+      "sources": ["nm"]
+    },
+    {
+      "id": "chest-wedge",
+      "name": "Chest or chin wedge",
+      "about": "Foam that holds your upper body up when you lie on the board.",
+      "quad": true,
+      "url": null,
+      "price": null,
+      "sources": ["nm", "inf"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegia",
+      "text": "All of these. A waveski or sit ski suits good arms and fair balance.",
+      "sources": ["nm", "hub"]
+    },
+    {
+      "who": "Quadriplegia",
+      "text": "Tandem or lying-down board with helpers, or a wide sit ski with a rope block, high back and outriggers.",
+      "sources": ["nm", "inf", "hub", "laq"]
+    },
+    {
+      "who": "One arm",
+      "text": "A one-arm sling for the tow rope. Never tie yourself to the rope with anything that can not let go by itself.",
+      "sources": ["nch", "lad"]
+    },
+    {
+      "who": "Amputation",
+      "text": "Many people use standard boards and skis, with or without a prosthesis.",
+      "sources": ["nch", "hf"]
+    },
+    {
+      "who": "Low vision",
+      "text": "A guide skis beside you on a rope with two handles.",
+      "sources": ["nch"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "A little history",
+      "text": "Jesse Billauer, a young surfer injured at C6 in 1996, went back to surfing lying down and started Life Rolls On in 2001. Its They Will Surf Again days spread the idea along both coasts. The International Surfing Association has held a world championship since 2015.",
+      "sources": ["nm", "wik"]
+    },
+    {
+      "heading": "Contests",
+      "text": "Para surfing has nine classes. Three are for people who use a wheelchair: seated on a waveski, lying down without help, and lying down with help.",
+      "sources": ["nm", "wik"]
+    },
+    {
+      "heading": "What it costs to begin",
+      "text": "Usually little. Programs lend the gear, and many surf days are free or cheap. Buy only after you know what fits, because boards and seats are made to your size.",
+      "sources": ["qs", "nep"]
+    },
+    {
+      "heading": "Choosing the day",
+      "text": "Beginners want slow, soft waves and little wind. A storm far out at sea can still bring rough surf, so check the forecast with the program.",
+      "sources": ["qs"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "BWSW Inclusive Watersports",
+      "by": "British Water Ski & Wakeboard",
+      "url": "https://www.youtube.com/watch?v=6JbDiR95jcI",
+      "about": "Water skiing and wakeboarding for people with different disabilities.",
+      "checked": true,
+      "poster": "/guide/1689ff581d2b08e5.webp"
+    },
+    {
+      "title": "Adaptive Electric Surfing with Dariel Meléndez",
+      "by": "High Fives Foundation",
+      "url": "https://www.youtube.com/watch?v=vZLTz-DuV6s",
+      "about": "An adaptive surfer tries an electric board on flat water.",
+      "checked": true,
+      "poster": "/guide/b1013ad75362885a.webp"
+    },
+    {
+      "title": "SWAIK, adaptive wakeboard, Meme Pagnini in action",
+      "by": "Tessier",
+      "url": "https://www.youtube.com/watch?v=aaLyh6oIj34",
+      "about": "A world champion on a sit wakeboard.",
+      "checked": true,
+      "poster": "/guide/c10911d34ad81663.webp"
+    },
+    {
+      "title": "Canadian Adaptive Water Ski Camp 2015",
+      "by": "johndiamond101",
+      "url": "https://www.youtube.com/watch?v=R22GyYzo7VU",
+      "about": "Seated water skiers at a camp in Florida.",
+      "checked": true,
+      "poster": "/guide/b0d381f55aaf96b8.webp"
+    },
+    {
+      "title": "Jesse Billauer: Life Rolls On",
+      "by": "CBS LA",
+      "url": "https://www.youtube.com/watch?v=_DIxo6IHLNQ",
+      "about": "The founder of the first adaptive surf program.",
+      "checked": true,
+      "poster": "/guide/7ab323d7d8a7fcc5.webp"
+    },
+    {
+      "title": "Fernando Fernandes kitesurfing on Maui",
+      "by": "Cabrinha",
+      "url": "https://www.youtube.com/watch?v=sYRjVDmf_Mk",
+      "about": "Expert sit kitesurfing.",
+      "checked": true,
+      "poster": "/guide/a471fc527aa35875.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Life Rolls On",
+      "by": "Life Rolls On",
+      "url": "https://liferollson.org",
+      "about": "Free surf days in the United States."
+    },
+    {
+      "title": "Adaptive water skiing",
+      "by": "USA Water Ski & Wake Sports",
+      "url": "https://www.usawaterski.org/adaptive-water-skiing",
+      "about": "The national body, with contests and rankings."
+    },
+    {
+      "title": "Clinic locator",
+      "by": "Liquid Access",
+      "url": "https://liquidaccess.org/clinic-locator/",
+      "about": "Where to find a water ski clinic."
+    },
+    {
+      "title": "Adaptive surfing",
+      "by": "High Fives Foundation",
+      "url": "https://highfivesfoundation.org/adaptive-sport/surf/",
+      "about": "Surf camps and grants."
+    }
+  ],
+  "sources": [
+    {
+      "id": "nm",
+      "title": "Zen and the Art of Adaptive Surfing",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/adaptive-surfing-and-wave-skiing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "inf",
+      "title": "Wave Skis for Disabled",
+      "by": "Infinity Surfboards",
+      "url": "https://infinitysurf.com/pages/wave-skis-for-disabled",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "obs",
+      "title": "Turning the Tide: Flagler County Waveski Designer",
+      "by": "Observer Local News",
+      "url": "https://www.observerlocalnews.com/news/2025/mar/26/turning-the-tide-flagler-county-waveski-designer-putting-all-his-money-and-energy-into-helping-adaptive-surfers",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "why",
+      "title": "New Surfboard Technology Opens Lineups to Paraplegic Surfers",
+      "by": "WHYY",
+      "url": "https://whyy.org/segments/new-surfboard-technology-opens-lineups-to-paraplegic-surfers",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "lind",
+      "title": "Adaptive Electric Surfing",
+      "by": "High Fives Foundation",
+      "url": "https://highfivesfoundation.org/?p=69969",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "hf",
+      "title": "Adaptive Surfing",
+      "by": "High Fives Foundation",
+      "url": "https://highfivesfoundation.org/adaptive-sport/surf/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "qs",
+      "title": "Adaptive Surfing for Wheelchair Users",
+      "by": "Quantum Rehab",
+      "url": "https://www.quantumrehab.com/resources/consumer-article-adaptive-surfing-for-wheelchair-users.asp",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wik",
+      "title": "Para surfing",
+      "by": "Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Para_surfing",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nch",
+      "title": "Explore Adapted Water Skiing",
+      "by": "NCHPAD",
+      "url": "https://www.nchpad.org/resources/water-skiing/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "qw",
+      "title": "Adaptive Water Skiing for Wheelchair Users",
+      "by": "Quantum Rehab",
+      "url": "https://www.quantumrehab.com/resources/consumer-article-adaptive-water-skiing-for-wheelchair-users.asp",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "hub",
+      "title": "Water Skiing and Wakeboarding",
+      "by": "Kelly Brush Foundation, Adaptive Rec Hub",
+      "url": "https://activeproject.kellybrushfoundation.org/?p=3235",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "laf",
+      "title": "FreshStart Ski",
+      "by": "Liquid Access",
+      "url": "https://liquidaccess.org/shop/freshstart-ski/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "law",
+      "title": "Water Skis",
+      "by": "Liquid Access",
+      "url": "https://liquidaccess.org/product-category/water-skis/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "las",
+      "title": "Ski Seats",
+      "by": "Liquid Access",
+      "url": "https://liquidaccess.org/product-category/ski-seats/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "lab",
+      "title": "Wakeboard Seat",
+      "by": "Liquid Access",
+      "url": "https://liquidaccess.org/shop/wakeboard-seat/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "laq",
+      "title": "Quad Back",
+      "by": "Liquid Access",
+      "url": "https://liquidaccess.org/shop/quad-back/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "lae",
+      "title": "Easy-Up-Block",
+      "by": "Liquid Access",
+      "url": "https://liquidaccess.org/shop/easy-up-block/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "lad",
+      "title": "Delgar Sling",
+      "by": "Liquid Access",
+      "url": "https://liquidaccess.org/shop/delgar-sling/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "nep",
+      "title": "Liquid Access Fresh Start rental",
+      "by": "Northeast Passage",
+      "url": "https://nepassage.org/resource/liquid-access-fresh-start",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tes",
+      "title": "Swaik (in French)",
+      "by": "Tessier",
+      "url": "https://www.tessier.sport/eau/swaik/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "tea",
+      "title": "Swaik Air (in French)",
+      "by": "Tessier",
+      "url": "https://www.tessier.sport/eau/swaik-air/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "wp",
+      "title": "Water Skiing and Wakeboarding",
+      "by": "WheelPower",
+      "url": "https://www.wheelpower.org.uk/sports/water-skiing-and-waterboarding/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "pk",
+      "title": "Adaptive Kitesurfing with Spinal Cord Injury",
+      "by": "Swiss Paraplegic Group community",
+      "url": "https://community.paraplegie.ch/en/blog/travel-leisure/adaptive-kitesurfing-with-spinal-cord-injury",
+      "read": "2026-12-23"
+    }
+  ]
+}

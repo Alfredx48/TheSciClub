@@ -1,0 +1,542 @@
+{
+  "id": "fitness",
+  "name": "Fitness, yoga and dance",
+  "updated": "2026-12-23",
+  "page": {
+    "lead": "At home or in a gym, in your own chair. A little twice a week already counts.",
+    "typesHeading": "Different types of equipment",
+    "typesIntro": "Start with the cheap things. Try the big ones in a gym or rehab center.",
+    "start": [
+      "Ask your doctor what to look out for.",
+      "Begin with two or three minutes at a time, then rest.",
+      "Build up to 20 minutes, twice a week.",
+      "Add strength twice a week: three sets for each big muscle."
+    ],
+    "safety": [
+      "Stay cool: many people can’t sweat enough.",
+      "Pull as much as you push, to spare your shoulders."
+    ]
+  },
+  "types": [
+    {
+      "id": "weights",
+      "name": "Wrist weights and bands",
+      "about": "Weights that strap to your wrist, and stretch bands with loops for your hands.",
+      "good": "A first workout at home",
+      "mind": "Bands wear out: check them for cracks",
+      "pros": ["The cheapest way to start", "No grip needed", "Fits in a drawer"],
+      "cons": ["Limited resistance", "Need somebody to hook up some bands"],
+      "suits": "Everybody.",
+      "quad": {
+        "ok": "yes",
+        "how": "Wrist weights with a thumb hole stay on. Bands with seven rings let you hook a hand in."
+      },
+      "price": {
+        "from": 15,
+        "to": 20,
+        "currency": "USD",
+        "note": "for a band, or a pair of light weights.",
+        "sources": ["hw"]
+      },
+      "examples": [],
+      "detail": "",
+      "sources": ["hw", "be"],
+      "group": "home",
+      "picture": {
+        "src": "/guide/70b5ac96d7c1331a.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/wheelchair-users-favorite-home-workout-products/",
+        "alt": "Man in a wheelchair with his arms out, wearing wrist weights",
+        "fills": true
+      }
+    },
+    {
+      "id": "cable",
+      "name": "Portable cable machine",
+      "about": "A 10 lb box that mounts on a door or wall and pulls back when you pull.",
+      "good": "Strength training in a small space",
+      "mind": "You need a strong door or wall",
+      "pros": ["From 5 to 300 lb of resistance", "Many exercises for the back and shoulders"],
+      "cons": ["Costs far more than bands", "Changing the setup takes hand use"],
+      "suits": "People with good hands, or with gripping gloves and some help.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "With gripping gloves on the handles."
+      },
+      "price": {
+        "from": 749,
+        "to": null,
+        "currency": "USD",
+        "note": "new, before options.",
+        "sources": ["hw"]
+      },
+      "examples": [
+        {
+          "name": "MAXPRO",
+          "maker": "MAXPRO",
+          "url": "https://newmobility.com/wheelchair-users-favorite-home-workout-products/",
+          "price": 749
+        }
+      ],
+      "detail": "",
+      "sources": ["hw", "gg"],
+      "group": "home",
+      "picture": {
+        "src": "/guide/62d4bbb4e8e04cf9.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/maxpro-cable-fitness-machine-reviewed/",
+        "alt": "Man in a wheelchair pulling a cable machine mounted on a door",
+        "fills": true
+      }
+    },
+    {
+      "id": "skierg",
+      "name": "Ski machine",
+      "about": "You pull two handles down, as if you were cross-country skiing.",
+      "good": "Getting out of breath without legs",
+      "mind": "Handles hang high without hooks",
+      "pros": [
+        "Works the back as well as the arms",
+        "Many gyms have one, so try it first",
+        "Roll up in your own chair"
+      ],
+      "cons": ["Needs a wall or a wide stand", "A weak trunk needs a chest strap"],
+      "suits": "Paraplegics, and quadriplegics with gripping gloves.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "With gripping gloves, and hooks that keep the handles low."
+      },
+      "price": {
+        "from": 850,
+        "to": null,
+        "currency": "USD",
+        "note": "before the stand.",
+        "sources": ["hw"]
+      },
+      "examples": [
+        {
+          "name": "SkiErg",
+          "maker": "Concept2",
+          "url": "https://www.concept2.com/training/adaptive/skiing",
+          "price": 850
+        }
+      ],
+      "detail": "Machines made from July 10, 2023 come with hooks that hold the handles within reach.",
+      "sources": ["c2", "hw", "be", "sc"],
+      "group": "home",
+      "picture": {
+        "src": "/guide/6c9bf7a313e9fd41.webp",
+        "from": "Concept2",
+        "page": "https://www.concept2.com/ski/",
+        "alt": "Black SkiErg on its wall mount"
+      }
+    },
+    {
+      "id": "glide",
+      "name": "Seated push and pull machine",
+      "about": "You roll in and slide two arms back and forth, like rowing or skiing.",
+      "good": "Shoulders that need pulling, not only pushing",
+      "mind": "Large: 56 by 48 inches",
+      "pros": [
+        "Made for wheelchairs",
+        "Each arm has its own resistance",
+        "Rowing or skiing motion"
+      ],
+      "cons": ["Expensive", "Two people and 90 minutes to put together"],
+      "suits": "Wheelchair users with an injury at C5 or below, says a reviewer.",
+      "quad": {
+        "ok": "with adaptations",
+        "how": "With gripping gloves. The tester has no hand function. There are no tri-pin handles yet."
+      },
+      "price": {
+        "from": 3299,
+        "to": null,
+        "currency": "USD",
+        "note": "plus shipping.",
+        "sources": ["vg"]
+      },
+      "examples": [
+        {
+          "name": "VitaGlide",
+          "maker": "VitaGlide",
+          "url": "https://newmobility.com/vitaglide-is-back-is-it-better/",
+          "price": 3299
+        }
+      ],
+      "detail": "Insurance hasn’t paid for it so far, but some veterans got it through the VA.",
+      "sources": ["vg", "be"],
+      "group": "home",
+      "picture": {
+        "src": "/guide/20330d748011f6d9.webp",
+        "from": "New Mobility",
+        "page": "https://newmobility.com/vitaglide-is-back-is-it-better/",
+        "alt": "Man in a wheelchair using a VitaGlide",
+        "fills": true
+      }
+    },
+    {
+      "id": "fes",
+      "name": "Electric stimulation bike",
+      "about": "Small currents make your own leg or arm muscles pedal.",
+      "good": "Moving paralyzed muscles",
+      "mind": "Start in rehab, with a therapist",
+      "pros": ["Moves muscles you can’t control", "Arm and leg versions"],
+      "cons": ["Very expensive to own", "Not for everybody: your doctor has to agree"],
+      "suits": "People with a spinal cord injury, at a rehab center first.",
+      "quad": {
+        "ok": "yes",
+        "how": "Your legs do the work. A helper places the pads."
+      },
+      "price": null,
+      "examples": [
+        {
+          "name": "RT300",
+          "maker": "Restorative Therapies",
+          "url": "https://www.spinalcord.com/2022-best-adaptive-exercise-equipment",
+          "price": null
+        }
+      ],
+      "detail": "Often called FES, for functional electrical stimulation.",
+      "sources": ["be", "sc"],
+      "group": "home"
+    },
+    {
+      "id": "gym-chair",
+      "name": "Fitness wheelchair",
+      "about": "A tough, stable chair for the gym, for lifting, ropes and boxing.",
+      "good": "Hard training several times a week",
+      "mind": "You don’t need one to start",
+      "pros": ["Built for hard use"],
+      "cons": ["One more chair to pay for"],
+      "suits": "Paraplegics and amputees who train a lot.",
+      "quad": {
+        "ok": "unclear",
+        "how": "Ask the maker about straps and rim covers."
+      },
+      "price": {
+        "from": 4345,
+        "to": null,
+        "currency": "USD",
+        "note": "new, before options.",
+        "sources": ["px"]
+      },
+      "examples": [
+        {
+          "name": "X-Fit",
+          "maker": "PER4MAX",
+          "url": "https://per4max.com/collections/sport",
+          "price": 4345
+        }
+      ],
+      "detail": "",
+      "sources": ["px"],
+      "group": "gym",
+      "picture": {
+        "src": "/guide/e7d6bdded60c40c3.webp",
+        "from": "per4max.com",
+        "page": "https://per4max.com/collections/sport/products/x-fit"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "id": "home",
+      "name": "At home or in a gym",
+      "about": "From stretch bands to big machines."
+    },
+    {
+      "id": "gym",
+      "name": "Chairs",
+      "about": "For people who train often."
+    }
+  ],
+  "accessories": [
+    {
+      "id": "grip",
+      "name": "Gripping gloves",
+      "about": "Hold your hand around a handle or weight. Two kinds were tested by a C5-6 quadriplegic: $94.95 and $99.50 each.",
+      "quad": true,
+      "url": "https://newmobility.com/battle-of-the-gripping-gloves/",
+      "price": 94.95,
+      "sources": ["gg"]
+    },
+    {
+      "id": "strap",
+      "name": "Chest strap and wheel wedges",
+      "about": "Keep you upright, and keep the chair from rolling.",
+      "quad": true,
+      "url": "https://community.scireproject.com/topic/physical-activity/",
+      "price": null,
+      "sources": ["sc"]
+    },
+    {
+      "id": "ropes",
+      "name": "Split jump ropes",
+      "about": "Two short ropes to swing beside your chair. $99 to $165.",
+      "quad": false,
+      "url": "https://newmobility.com/wheelchair-users-favorite-home-workout-products/",
+      "price": 99,
+      "sources": ["hw"]
+    },
+    {
+      "id": "trainer",
+      "name": "Handcycle trainer",
+      "about": "Holds your handcycle in place to ride indoors. $199 to $550.",
+      "quad": false,
+      "url": "https://newmobility.com/wheelchair-users-favorite-home-workout-products/",
+      "price": 199,
+      "sources": ["hw"]
+    },
+    {
+      "id": "app",
+      "name": "Wheel With Me Fit",
+      "about": "Workout videos and live classes made by wheelchair users, by the month.",
+      "quad": false,
+      "url": "https://newmobility.com/wheelchair-users-favorite-home-workout-products/",
+      "price": 14.99,
+      "sources": ["hw"]
+    }
+  ],
+  "who": [
+    {
+      "who": "Paraplegics",
+      "text": "Nearly everything, from your own chair. Balance arm pushing with pulling.",
+      "sources": ["sc", "hw"]
+    },
+    {
+      "who": "Quadriplegics",
+      "text": "Gripping gloves, wrist weights and ring bands. Ben Clark, a quadriplegic trainer, has free videos.",
+      "sources": ["hw", "gg"]
+    },
+    {
+      "who": "Amputees and people who walk",
+      "text": "Regular gym machines, seated.",
+      "sources": ["sc"]
+    },
+    {
+      "who": "Weak balance",
+      "text": "Chair yoga, with a table or wall near you.",
+      "sources": ["ya", "yo"]
+    }
+  ],
+  "detail": [
+    {
+      "heading": "How much",
+      "text": "For adults with a spinal cord injury, the guideline is at least 20 minutes of moderate to hard exercise and three sets of strength for each big muscle group, both twice a week. For more benefit to the heart: 30 minutes, three times a week.\n\nHow hard? Between 5 and 7 on a scale of 10.",
+      "sources": ["ms", "sc"]
+    },
+    {
+      "heading": "Which gripping glove",
+      "text": "The tester found that the Active Hands glove lets the wrist be pulled down by heavy weights. The Grip Glove USA has a metal wrist support and rings to hang weights on, but it tends to turn the forearm.",
+      "sources": ["gg"]
+    }
+  ],
+  "videos": [
+    {
+      "title": "Lightweight Exercise: Wheelchair Workout (C5, C6, C7)",
+      "by": "Mason Ellis",
+      "url": "https://www.youtube.com/watch?v=XbjGww3MCnk",
+      "about": "A quadriplegic’s workout with light weights.",
+      "checked": true,
+      "poster": "/guide/83fa73211a16d338.webp"
+    },
+    {
+      "title": "27-Min Wheelchair Workout",
+      "by": "Paul Eugene",
+      "url": "https://www.youtube.com/watch?v=v5MoN6X6wmI",
+      "about": "Seated cardio and stretching.",
+      "checked": true,
+      "poster": "/guide/dcf449105959493c.webp"
+    },
+    {
+      "title": "Adaptive Yoga with Nina, Class 1",
+      "by": "WheelPower",
+      "url": "https://www.youtube.com/watch?v=amiNhmeGe3U",
+      "about": "A full class in your chair.",
+      "checked": true,
+      "poster": "/guide/a9965034f4c1e5e9.webp"
+    },
+    {
+      "title": "Adaptive Wheelchair Yoga",
+      "by": "Yoga Vista",
+      "url": "https://www.youtube.com/watch?v=DYj0Y-QmJc8",
+      "about": "Another class, with two teachers.",
+      "checked": true,
+      "poster": "/guide/03c16efce6ae4f69.webp"
+    },
+    {
+      "title": "Wheelchair Dancing Tutorial (Beginner)",
+      "by": "Chelsie Hill",
+      "url": "https://www.youtube.com/watch?v=ujC-kNgPg08",
+      "about": "A first routine.",
+      "checked": true,
+      "poster": "/guide/69fde0e6e31e07d3.webp"
+    },
+    {
+      "title": "Can’t Stop The Feeling: Wheelchair Dance Fitness",
+      "by": "Sit Down AJ",
+      "url": "https://www.youtube.com/watch?v=4zww0h9cHu0",
+      "about": "One song to work up a sweat.",
+      "checked": true,
+      "poster": "/guide/1ca78081e75cccab.webp"
+    }
+  ],
+  "links": [
+    {
+      "title": "Exercise after spinal cord injury",
+      "by": "MSKTC",
+      "url": "https://msktc.org/node/869",
+      "about": "What to do and what to watch for."
+    },
+    {
+      "title": "Physical activity",
+      "by": "SCIRE Community",
+      "url": "https://community.scireproject.com/topic/physical-activity/",
+      "about": "The guideline and the research."
+    },
+    {
+      "title": "Yoga for your health",
+      "by": "Christopher & Dana Reeve Foundation",
+      "url": "https://www.christopherreeve.org/living-with-paralysis/health/staying-active/video-series-yoga-for-your-health",
+      "about": "A series of videos."
+    },
+    {
+      "title": "Favorite home workout products",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/wheelchair-users-favorite-home-workout-products/",
+      "about": "Picked by wheelchair users."
+    }
+  ],
+  "sources": [
+    {
+      "id": "ms",
+      "title": "Exercise after spinal cord injury",
+      "by": "MSKTC",
+      "url": "https://msktc.org/node/869",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "sc",
+      "title": "Physical activity",
+      "by": "SCIRE Community",
+      "url": "https://community.scireproject.com/topic/physical-activity/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "gg",
+      "title": "Battle of the gripping gloves",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/battle-of-the-gripping-gloves/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "hw",
+      "title": "Wheelchair users’ favorite home workout products",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/wheelchair-users-favorite-home-workout-products/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "vg",
+      "title": "VitaGlide is back: is it better?",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/vitaglide-is-back-is-it-better/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "c2",
+      "title": "SkiErg for adaptive athletes",
+      "by": "Concept2",
+      "url": "https://www.concept2.com/training/adaptive/skiing",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "be",
+      "title": "Best adaptive exercise equipment (2022)",
+      "by": "SpinalCord.com",
+      "url": "https://www.spinalcord.com/2022-best-adaptive-exercise-equipment",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "px",
+      "title": "Sport chairs",
+      "by": "PER4MAX",
+      "url": "https://per4max.com/collections/sport",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "yo",
+      "title": "The basics of adaptive yoga",
+      "by": "SpinalCord.com",
+      "url": "https://www.spinalcord.com/blog/the-basics-of-adaptive-yoga",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "ya",
+      "title": "Foundations of adaptive yoga, part 1",
+      "by": "Shirley Ryan AbilityLab",
+      "url": "https://www.sralab.org/articles/blog/foundations-adaptive-yoga-part-1",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "da",
+      "title": "Wheelchair dancing",
+      "by": "NCHPAD",
+      "url": "https://www.nchpad.org/983/5217/Wheelchair~Dancing",
+      "read": "2026-12-23",
+      "gone": true
+    },
+    {
+      "id": "bx",
+      "title": "Adaptive boxing rolls into the ring",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/adaptive-boxing-rolls-into-the-ring/",
+      "read": "2026-12-23"
+    },
+    {
+      "id": "mt",
+      "title": "Martial arts for wheelers",
+      "by": "New Mobility",
+      "url": "https://newmobility.com/martial-arts-for-wheelers/",
+      "read": "2026-12-23"
+    }
+  ],
+  "sports": [
+    {
+      "id": "yoga",
+      "name": "Adaptive yoga",
+      "about": "Breathing, stretching and balance, in your chair or on a mat.",
+      "who": "Everybody, beginners included.",
+      "how": "Poses are changed to fit you. Straps, blocks, bands and pillows help, and so do volunteers who move you to the mat.",
+      "start": "Do a class online in your chair, or find one with helpers. Skip any pose that doesn’t feel right.",
+      "sources": ["yo", "ya"]
+    },
+    {
+      "id": "dance",
+      "name": "Wheelchair dance",
+      "about": "Ballroom, Latin, line dance, ballet and more.",
+      "who": "Everybody. Often a wheelchair user with a standing partner.",
+      "how": "In “combi” dance one partner stands. It is a competition sport in some 40 countries.",
+      "start": "Follow a beginner’s video, then look for a class.",
+      "sources": ["da"]
+    },
+    {
+      "id": "boxing",
+      "name": "Adaptive boxing",
+      "about": "Boxing with the chair locked in place, so it is all timing and hands.",
+      "who": "Wheelchair users with spinal cord injuries and related disabilities.",
+      "how": "A board holds your chair. Headgear, mouthpiece and gloves are a must. Rounds are two or three minutes.",
+      "start": "Ask a coach first how they will keep you safe.",
+      "sources": ["bx"]
+    },
+    {
+      "id": "martial-arts",
+      "name": "Martial arts and self-defense",
+      "about": "Karate, tai chi and others, with the chair as part of the move.",
+      "who": "Everybody who finds the right teacher.",
+      "how": "Kicks become strikes or throws. Wheelchair tai chi has 13 movements.",
+      "start": "Try a class and see how the teacher takes it on. Shop around.",
+      "sources": ["mt"]
+    }
+  ]
+}
