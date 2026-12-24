@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react';
 import { type ComponentType, type ReactNode, useId, useMemo, useState } from 'react';
 import { colorOf } from './families';
-import { type Cost, type Filters, howMany, NO_FILTERS, type Offer } from './filters';
+import { type Cost, type Filters, howMany, type List, NO_FILTERS, type Offer } from './filters';
 import type * as Known from './organization-filters';
 import {
   byOrganization,
@@ -52,7 +52,7 @@ export function filtersInWords(
   known: typeof Known,
   organizations: readonly Organization[],
   kind: Kind,
-): { on: string[]; leftOut: { list: keyof Filters; what: string; count: number }[] } {
+): { on: string[]; leftOut: { list: List; what: string; count: number }[] } {
   const options = { offers: OFFERS, costs: COSTS, equipment: known.EQUIPMENT };
   const on = LISTS.flatMap(({ list, what }) =>
     filters[list].map((id) =>
@@ -70,6 +70,7 @@ export function filtersInWords(
       known.passes(one, kind, { ...filters, [list]: ['unknown'] }),
     ).length,
   }));
+  if (filters.noClubs) on.push('sports clubs hidden');
   return { on, leftOut: leftOut.filter(({ count }) => count > 0) };
 }
 
@@ -104,7 +105,7 @@ function Choice({ on, count, icon: Icon, color, onPress, children }: ChoiceProps
       <span
         className={`-mr-1.5 grid h-6 min-w-6 place-items-center rounded-full px-1.5 font-normal text-[0.9375rem] ${on ? 'bg-white text-navy' : 'bg-tint text-ink2'}`}
       >
-        {count}
+        {count.toLocaleString('en-US')}
       </span>
     </button>
   );
@@ -171,7 +172,7 @@ function Choices(props: Props & { known: typeof Known }) {
       byOrganization(matching(of, words).filter(({ maker }) => !maker)).map(([one]) => one);
     const here = listed(kind);
     /** How many each choice of a list would show, given what is chosen in the others. */
-    const counter = (list: keyof Filters) => {
+    const counter = (list: List) => {
       const others = here.filter((one) => passes(one, kind, { ...filters, [list]: [] }));
       return (id: string) =>
         others.filter((one) => passes(one, kind, { ...NO_FILTERS, [list]: [id] })).length;
@@ -189,6 +190,8 @@ function Choices(props: Props & { known: typeof Known }) {
       equipment: new Map(
         ['unknown', ...EQUIPMENT.map(({ id }) => id)].map((id) => [id, equipment(id)]),
       ),
+      clubs: here.filter((one) => one.club && passes(one, kind, { ...filters, noClubs: false }))
+        .length,
       shown: here.filter((one) => passes(one, kind, filters)).length,
     };
   }, [kind, words, filters, EQUIPMENT, passes]);
@@ -255,6 +258,21 @@ function Choices(props: Props & { known: typeof Known }) {
         )}
         {!makers && (
           <>
+            <Group title="Sports clubs">
+              <label className="flex min-h-11 w-full cursor-pointer items-center gap-3">
+                <input
+                  type="checkbox"
+                  checked={filters.noClubs}
+                  onChange={() => {
+                    onFilters({ ...filters, noClubs: !filters.noClubs });
+                  }}
+                  className="h-6 w-6 shrink-0 accent-navy"
+                />
+                <span className="font-bold">
+                  Hide {at.clubs.toLocaleString('en-US')} sports clubs
+                </span>
+              </label>
+            </Group>
             <Group title="Equipment">
               <label className="relative mb-1 block w-full">
                 <span className="sr-only">Search equipment</span>
@@ -360,7 +378,7 @@ function Choices(props: Props & { known: typeof Known }) {
             ? `Show ${MAKER_COUNT} makers`
             : at.shown === 1
               ? 'Show 1 organization'
-              : `Show ${at.shown} organizations`}
+              : `Show ${at.shown.toLocaleString('en-US')} organizations`}
         </button>
       </div>
     </>
