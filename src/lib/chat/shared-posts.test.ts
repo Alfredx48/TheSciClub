@@ -18,24 +18,22 @@ const db = vi.hoisted(() => ({
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
     rpc: (name: string, args: Record<string, unknown>) => {
-      db.rpcs.push({ name, args });
-      const result =
-        name === 'chat_open_direct'
-          ? { data: 'dm-new', error: null }
-          : { data: db.rpcError ? null : db.cards, error: db.rpcError };
-      return Object.assign(Promise.resolve(result), {
-        abortSignal: () => Promise.resolve(result),
-      });
-    },
-    from: () => ({
-      insert: (row: Record<string, unknown>) => {
+      if (name === 'chat_send_once') {
+        const row = {
+          thread_id: args.conversation,
+          author_id: args.sender,
+          body: args.words,
+          attachments: args.photos,
+          shared_post_id: args.shared,
+        };
         db.inserts.push(row);
         return {
           select: () => ({
+            abortSignal: vi.fn(),
             single: () =>
               Promise.resolve(
                 db.insertError
-                  ? { data: null, error: db.insertError }
+                  ? { data: null, status: 403, error: db.insertError }
                   : {
                       data: {
                         id: 'm1',
@@ -57,8 +55,16 @@ vi.mock('@/lib/supabase', () => ({
               ),
           }),
         };
-      },
-    }),
+      }
+      db.rpcs.push({ name, args });
+      const result =
+        name === 'chat_open_direct'
+          ? { data: 'dm-new', error: null }
+          : { data: db.rpcError ? null : db.cards, error: db.rpcError };
+      return Object.assign(Promise.resolve(result), {
+        abortSignal: () => Promise.resolve(result),
+      });
+    },
   }),
 }));
 

@@ -70,12 +70,13 @@ function ShareButton({
                 elsewhere
                 linkNote={linkNote}
                 sendNote="It arrives as a message with its link."
-                send={(to, authorId, line) =>
+                send={(to, authorId, line, identity) =>
                   shareLinkInChat(
                     { title: when ? `${title}\n${when}` : title, url },
                     to,
                     authorId,
                     line,
+                    identity,
                   )
                 }
                 onClose={() => {

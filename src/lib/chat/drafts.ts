@@ -1,4 +1,5 @@
 import { forgetDraftMedia } from '@/lib/draft-media';
+import { forgetPendingSends } from './pending-send';
 
 const PREFIX = 'club:draft:';
 const LOCAL_PREFIX = 'club:kept-draft:';
@@ -68,6 +69,7 @@ export function writeDraft(
 
 /** Forget drafts and photo hand-offs on sign-out. */
 export function forgetDrafts() {
+  forgetPendingSends();
   const clearing = forgetDraftMedia();
   for (const storage of ['sessionStorage', 'localStorage'] as const) {
     try {

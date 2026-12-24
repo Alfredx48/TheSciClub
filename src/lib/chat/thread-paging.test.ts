@@ -1,6 +1,7 @@
 import { act, renderHook, waitFor } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Attachments from '@/lib/chat/attachments';
+import { forgetPendingSends } from '@/lib/chat/pending-send';
 import {
   beforeFilter,
   dropMessage,
@@ -49,6 +50,8 @@ function before(filter: string) {
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
     rpc: (name: string) => {
+      if (name === 'chat_send_once')
+        return { select: () => ({ abortSignal: vi.fn(), single: db.insert }) };
       db.rpc.push(name);
       // The thread and its roster, read beside the messages (20261215200000).
       const thread = {
@@ -194,6 +197,7 @@ const ids = (loaded: LoadedMessages) => loaded.messages.map((m) => m.id);
 const pending = message(999, { id: 'pending:1', pending: true });
 
 beforeEach(() => {
+  forgetPendingSends();
   db.rows = Array.from({ length: 250 }, (_, n) => row(n));
   db.requests = [];
   db.fail = false;
@@ -275,7 +279,7 @@ const opened = async () => {
 };
 
 describe('a long conversation', () => {
-  it('releases a stuck send after 15 seconds and reconciles with a read only', async () => {
+  it('releases a stuck send after 40 seconds and reconciles with a read only', async () => {
     const { result, unmount } = await opened();
     vi.useFakeTimers();
     try {
@@ -283,7 +287,10 @@ describe('a long conversation', () => {
       db.removeFiles.mockClear();
       await act(async () => {
         const sending = result.current.send('Hello', ['thread/photo']);
-        await vi.advanceTimersByTimeAsync(15_000);
+        await vi.waitFor(() => {
+          expect(db.insert).toHaveBeenCalledTimes(1);
+        });
+        await vi.advanceTimersByTimeAsync(40_000);
         expect(await sending).toContain('confirm delivery');
       });
       expect(result.current.messages.some((m) => m.pending)).toBe(false);
@@ -304,9 +311,9 @@ describe('a long conversation', () => {
     async (status) => {
       db.insert.mockReset();
       db.removeFiles.mockClear();
-      if (status === 'thrown') db.insert.mockRejectedValueOnce(new Error('Lost response'));
+      if (status === 'thrown') db.insert.mockRejectedValue(new Error('Lost response'));
       else
-        db.insert.mockResolvedValueOnce({
+        db.insert.mockResolvedValue({
           data: null,
           status,
           error: { message: 'failed', code: status === 403 ? '42501' : '' },
@@ -318,13 +325,49 @@ describe('a long conversation', () => {
         if (status !== 403) expect(problem).toContain('confirm delivery');
       });
       expect(result.current.messages.some((m) => m.pending)).toBe(false);
-      expect(db.insert).toHaveBeenCalledTimes(1);
+      expect(db.insert).toHaveBeenCalledTimes(status === 403 ? 1 : 3);
       expect(db.removeFiles).toHaveBeenCalledTimes(status === 403 ? 1 : 0);
     },
   );
 
-  it('treats an explicit database cancellation as a failed send without replaying it', async () => {
-    db.insert.mockReset().mockResolvedValueOnce({
+  it('preserves uploaded photos after an uncertain send and refused manual retry', async () => {
+    db.insert.mockReset().mockResolvedValue({
+      data: null,
+      status: 400,
+      error: { code: '55P03', message: 'Still saving' },
+    });
+    db.removeFiles.mockClear();
+    const { result } = await opened();
+    await act(async () => {
+      expect(await result.current.send('Hello', ['thread/photo'])).toContain('confirm delivery');
+      db.insert.mockResolvedValue({
+        data: null,
+        status: 403,
+        error: { code: '42501', message: 'Denied' },
+      });
+      expect(await result.current.send('Hello', ['thread/photo'])).toContain('confirm delivery');
+    });
+    expect(db.insert).toHaveBeenCalledTimes(4);
+    expect(db.removeFiles).not.toHaveBeenCalled();
+  });
+
+  it('retires the upload paths after a changed replay without deleting the original files', async () => {
+    db.insert
+      .mockReset()
+      .mockResolvedValue({ data: null, status: 400, error: { code: '22023', message: 'Changed' } });
+    db.removeFiles.mockClear();
+    const { result } = await opened();
+    await act(async () => {
+      expect(await result.current.send('Hello', ['thread/photo'])).toContain(
+        'create a new message',
+      );
+    });
+    expect(db.insert).toHaveBeenCalledTimes(1);
+    expect(db.removeFiles).not.toHaveBeenCalled();
+  });
+
+  it('reports a failed send after bounded database cancellation retries', async () => {
+    db.insert.mockReset().mockResolvedValue({
       data: null,
       status: 500,
       error: { code: '57014', message: 'canceling statement due to statement timeout' },
@@ -334,7 +377,7 @@ describe('a long conversation', () => {
     await act(async () => {
       expect(await result.current.send('Hello', ['thread/photo'])).toContain('wasn’t sent');
     });
-    expect(db.insert).toHaveBeenCalledTimes(1);
+    expect(db.insert).toHaveBeenCalledTimes(3);
     expect(db.removeFiles).toHaveBeenCalledTimes(1);
   });
 

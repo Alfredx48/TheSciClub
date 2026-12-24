@@ -4,6 +4,7 @@ import { useAnnounce } from '@/lib/announce';
 import { noteError } from '@/lib/app-errors';
 import { MAX_ATTACHMENTS } from '@/lib/chat/attachments';
 import { forgetHandedPhotos, handedPhotos, readKeptDraft, writeDraft } from '@/lib/chat/drafts';
+import { discardIdentity } from '@/lib/chat/pending-send';
 import type { MentionScope } from '@/lib/mentions';
 import { linkedPaste, pasteInto } from '@/lib/paste-links';
 import { type PhotoTarget, pastePhotos } from '@/lib/paste-photos';
@@ -415,6 +416,7 @@ export function Composer({
     value: draft,
     onChange: (next) => {
       draftVersion.current += 1;
+      if (!editing) discardIdentity(draftKey);
       setDraft(next);
       if (!editing) onTyping?.(next.trim() !== '');
       requestAnimationFrame(resize);
@@ -506,6 +508,7 @@ export function Composer({
           draftVersion.current === submittedVersion ||
           setAside.current?.version === submittedVersion
         ) {
+          discardIdentity(draftKey);
           if (draftKey && readKeptDraft(draftKey)?.text === draft) writeDraft(draftKey, '');
           if (draftVersion.current === submittedVersion) setDraft('');
           else if (setAside.current) setAside.current.text = '';
@@ -546,6 +549,7 @@ export function Composer({
       }}
       onChange={(event) => {
         draftVersion.current += 1;
+        if (!editing) discardIdentity(draftKey);
         setDraft(event.target.value);
         if (!editing) onTyping?.(event.target.value.trim() !== '');
         resize();
@@ -727,6 +731,7 @@ export function Composer({
             files={editing ? editFiles : files}
             disabled={sending}
             onRemove={(index) => {
+              if (!editing) discardIdentity(draftKey);
               (editing ? setEditFiles : setFiles)((current) =>
                 current.filter((_, i) => i !== index),
               );
@@ -762,7 +767,10 @@ export function Composer({
             <PhotoPicker
               ref={photos}
               files={files}
-              onChange={setFiles}
+              onChange={(value) => {
+                discardIdentity(draftKey);
+                setFiles(value);
+              }}
               disabled={sending || loadingPhotos}
               onProblem={setPhotoProblem}
               compact

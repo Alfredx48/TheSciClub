@@ -9,7 +9,7 @@ const sheet = vi.hoisted(() => ({
     heading: string;
     what: string;
     link?: string;
-    send: (to: ShareTarget, authorId: string, line: string) => Promise<unknown>;
+    send: (to: ShareTarget, authorId: string, line: string, identity: string) => Promise<unknown>;
   },
   sent: [] as unknown[],
 }));
@@ -44,7 +44,7 @@ describe('sharing an event or an organization', () => {
     await userEvent.click(screen.getByRole('button', { name: 'Share this event' }));
     expect(await screen.findByText('Share event')).toBeInTheDocument();
     expect(sheet.props?.link).toBe('https://thesciclub.com/e/happy-hour');
-    await sheet.props?.send({ threadId: 'g1' }, 'me', 'Coming?');
+    await sheet.props?.send({ threadId: 'g1' }, 'me', 'Coming?', 'draft');
     expect(sheet.sent).toEqual([
       [
         // When it is, in the message itself (the owner, 2026-11-08).
@@ -55,6 +55,7 @@ describe('sharing an event or an organization', () => {
         { threadId: 'g1' },
         'me',
         'Coming?',
+        'draft',
       ],
     ]);
   });

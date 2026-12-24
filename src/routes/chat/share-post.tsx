@@ -135,7 +135,7 @@ export function SharePostSheet({
       linkHeading="Link, for admins"
       linkNote="Send it only in a private message. Never post it anywhere. Only members can open it."
       sendNote="Only members who can read the post will see it."
-      send={(to, authorId, line) => sharePost(postId, to, authorId, line)}
+      send={(to, authorId, line, identity) => sharePost(postId, to, authorId, line, identity)}
       onClose={onClose}
     />
   );
@@ -629,7 +629,7 @@ export function ShareSheet({
   linkHeading?: string;
   linkNote: string;
   sendNote: string;
-  send: (to: ShareTarget, authorId: string, line: string) => Promise<ShareResult>;
+  send: (to: ShareTarget, authorId: string, line: string, identity: string) => Promise<ShareResult>;
   onClose: () => void;
 }) {
   const account = useAccount();
@@ -649,6 +649,7 @@ export function ShareSheet({
   const authors = useChatAuthors(offered.map((t) => t.otherMemberId));
   const [search, setSearch] = useState('');
   const [targets, setTargets] = useState<{ value: ShareTarget; name: string }[]>([]);
+  const [identity] = useState(() => crypto.randomUUID());
   const [line, setLine] = useState('');
   const [sending, setSending] = useState(false);
   const [failure, setFailure] = useState<string | null>(null);
@@ -707,7 +708,7 @@ export function ShareSheet({
     const tos = targets.map((to) => ({ ...to, name: nameOf(to) }));
     void Promise.all(
       tos.map((to) =>
-        deliver(to.value, memberId, line).catch(
+        deliver(to.value, memberId, line, identity).catch(
           (): ShareResult => ({ ok: false, error: 'It was not shared.' }),
         ),
       ),
