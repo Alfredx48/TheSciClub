@@ -1,7 +1,7 @@
-import { emailPreview } from '../_shared/email-preview.ts';
-import { greetingName } from '../_shared/event-invite-email.ts';
 /** What the invite email says, kept apart from sending so it can be tested. */
 
+import { emailPreview } from '../_shared/email-preview.ts';
+import { greetingName } from '../_shared/event-invite-email.ts';
 import { unsubscribeHeaders } from '../_shared/unsubscribe.ts';
 
 export interface InviteEmail {

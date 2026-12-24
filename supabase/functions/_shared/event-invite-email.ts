@@ -1,4 +1,3 @@
-import { emailPreview } from './email-preview.ts';
 /**
  * The email for an invite to an event (20261114070000; the owner, 2026-11-14:
  * "a nice e-mail that looks like you are on the invite page for the event").
@@ -21,6 +20,7 @@ import { emailPreview } from './email-preview.ts';
  * body's own padding.
  */
 
+import { emailPreview } from './email-preview.ts';
 import { unsubscribeHeaders } from './unsubscribe.ts';
 
 export interface EventCard {
