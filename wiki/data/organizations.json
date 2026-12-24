@@ -6463,7 +6463,7 @@
         "country": "France",
         "latitude": 43.55062,
         "longitude": 1.48819,
-        "sports": ["cycling"]
+        "sports": ["cycling", "court", "fitness"]
       }
     ],
     "unsure": ["cycling"]
@@ -16937,7 +16937,7 @@
         "country": "France",
         "latitude": 48.05487,
         "longitude": -0.74136,
-        "sports": ["cycling", "trails"]
+        "sports": ["cycling", "trails", "fitness", "court"]
       }
     ]
   },
@@ -17242,7 +17242,7 @@
         "country": "France",
         "latitude": 46.61857,
         "longitude": 7.14178,
-        "sports": ["cycling", "trails"]
+        "sports": ["cycling", "trails", "ice"]
       }
     ]
   },
@@ -17338,7 +17338,7 @@
         "country": "France",
         "latitude": 43.71537,
         "longitude": 3.42328,
-        "sports": ["cycling", "trails"]
+        "sports": ["cycling", "trails", "snow"]
       }
     ]
   },
@@ -17362,7 +17362,6 @@
     "id": "ORG-QX384",
     "slug": "giroud-sports",
     "name": "Giroud Sports",
-    "website": "https://giroudsports.com/",
     "places": [
       {
         "id": "ORG-QX384",
@@ -17419,7 +17418,7 @@
         "country": "France",
         "latitude": 45.97449,
         "longitude": 6.46013,
-        "sports": ["cycling", "trails"]
+        "sports": ["cycling", "trails", "snow"]
       }
     ]
   },
@@ -17499,7 +17498,7 @@
         "country": "France",
         "latitude": 42.978,
         "longitude": -0.74672,
-        "sports": ["cycling", "trails"]
+        "sports": ["cycling", "trails", "snow"]
       }
     ]
   },
@@ -17547,7 +17546,7 @@
         "country": "France",
         "latitude": 45.86209,
         "longitude": 6.32904,
-        "sports": ["cycling", "trails"]
+        "sports": ["cycling", "trails", "snow"]
       }
     ]
   },
@@ -17724,7 +17723,7 @@
         "country": "France",
         "latitude": 43.34869,
         "longitude": 3.24343,
-        "sports": ["cycling", "trails"]
+        "sports": ["cycling", "trails", "court"]
       }
     ]
   },
@@ -17740,7 +17739,7 @@
         "country": "France",
         "latitude": 45.50704,
         "longitude": 2.86137,
-        "sports": ["cycling", "trails"]
+        "sports": ["cycling", "trails", "snow"]
       }
     ]
   },
@@ -30172,7 +30171,7 @@
         "id": "ORG-2014",
         "city": "Innsbruck",
         "country": "Austria",
-        "sports": ["court", "swimming", "running", "snow"],
+        "sports": ["court", "swimming", "running", "snow", "ice", "fitness"],
         "latitude": 47.25,
         "longitude": 11.4167
       }
@@ -32097,7 +32096,7 @@
         "id": "ORG-2135",
         "city": "Aix-En-Provence",
         "country": "France",
-        "sports": ["court", "paddling", "swimming", "shooting"],
+        "sports": ["court", "paddling", "swimming", "shooting", "fitness"],
         "latitude": 43.5283,
         "longitude": 5.4497
       }
@@ -32156,7 +32155,7 @@
         "id": "ORG-2138",
         "city": "Saint Nazaire",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "shooting"],
         "latitude": 47.2751,
         "longitude": -2.2179
       }
@@ -32270,7 +32269,7 @@
         "id": "ORG-2145",
         "city": "Evreux",
         "country": "France",
-        "sports": ["court", "trails"],
+        "sports": ["court", "trails", "shooting"],
         "latitude": 49.0241,
         "longitude": 1.1508
       }
@@ -32336,7 +32335,7 @@
         "id": "ORG-2149",
         "city": "Metabief",
         "country": "France",
-        "sports": ["trails"],
+        "sports": ["trails", "sailing"],
         "latitude": 46.7783,
         "longitude": 6.3721
       }
@@ -32386,7 +32385,7 @@
         "id": "ORG-2152",
         "city": "Toulouse",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "trails", "cycling", "running"],
         "latitude": 43.6043,
         "longitude": 1.4437
       }
@@ -32885,7 +32884,7 @@
         "id": "ORG-2182",
         "city": "Quetigny",
         "country": "France",
-        "sports": ["climbing", "trails", "snow", "shooting"],
+        "sports": ["climbing", "trails", "snow", "shooting", "fitness"],
         "latitude": 47.2991,
         "longitude": 5.1337
       }
@@ -33074,7 +33073,6 @@
     "id": "ORG-2194",
     "slug": "association-plus",
     "name": "Association Plus",
-    "website": "https://ffepgv.fr/club/nZMtgF",
     "club": true,
     "places": [
       {
@@ -33486,7 +33484,7 @@
         "id": "ORG-2218",
         "city": "Toulouse",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "running", "cycling", "swimming", "snow"],
         "latitude": 43.6043,
         "longitude": 1.4437
       }
@@ -33503,7 +33501,7 @@
         "id": "ORG-2219",
         "city": "Clermont Ferrand Cedex 2",
         "country": "France",
-        "sports": ["court", "running", "cycling", "fitness"],
+        "sports": ["court", "running", "cycling", "fitness", "swimming"],
         "latitude": 45.7797,
         "longitude": 3.0868
       }
@@ -33711,7 +33709,6 @@
     "id": "ORG-2232",
     "slug": "avh-avignon",
     "name": "Avh Avignon",
-    "website": "https://avh.asso.fr",
     "club": true,
     "places": [
       {
@@ -34270,7 +34267,7 @@
         "id": "ORG-2267",
         "city": "Raimbeaucourt",
         "country": "France",
-        "sports": ["cycling", "court", "swimming"],
+        "sports": ["cycling", "court", "swimming", "running", "trails"],
         "latitude": 50.4347,
         "longitude": 3.0933
       }
@@ -34321,7 +34318,7 @@
         "id": "ORG-2270",
         "city": "Lorient",
         "country": "France",
-        "sports": ["court", "fitness"],
+        "sports": ["court", "fitness", "swimming"],
         "latitude": 47.7482,
         "longitude": -3.3718
       }
@@ -35422,7 +35419,7 @@
         "id": "ORG-2340",
         "city": "Castelnau-Barbarens",
         "country": "France",
-        "sports": ["trails", "snow"],
+        "sports": ["trails", "snow", "paddling", "cycling"],
         "latitude": 43.5058,
         "longitude": 0.6942
       }
@@ -35716,7 +35713,7 @@
         "id": "ORG-2358",
         "city": "Varennes-Vauzelles",
         "country": "France",
-        "sports": ["court", "running", "trails", "fitness", "golf"],
+        "sports": ["court", "running", "trails", "fitness", "golf", "shooting"],
         "latitude": 47.0168,
         "longitude": 3.1404
       }
@@ -36168,7 +36165,8 @@
           "fitness",
           "trails",
           "shooting",
-          "surf"
+          "surf",
+          "climbing"
         ],
         "latitude": 48.3903,
         "longitude": -4.4863
@@ -36375,7 +36373,7 @@
         "id": "ORG-2397",
         "city": "Asserac",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "cycling"],
         "latitude": 47.4491,
         "longitude": -2.3172
       }
@@ -36640,7 +36638,6 @@
     "id": "ORG-2413",
     "slug": "handisport-saint-jacques-roquetaillade",
     "name": "Handisport Saint Jacques Roquetaillade",
-    "website": "https://www.ordredemaltefrance.org/",
     "club": true,
     "places": [
       {
@@ -36741,7 +36738,7 @@
         "id": "ORG-2418",
         "city": "Thonon-Les-Bains",
         "country": "France",
-        "sports": ["cycling", "court", "snow", "swimming", "paddling"],
+        "sports": ["cycling", "court", "snow", "swimming", "paddling", "trails"],
         "latitude": 46.3794,
         "longitude": 6.5256
       }
@@ -36965,7 +36962,7 @@
         "id": "ORG-2431",
         "city": "Chavelot",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 48.2627,
         "longitude": 6.5122
       }
@@ -37182,7 +37179,7 @@
         "id": "ORG-2444",
         "city": "Poitiers",
         "country": "France",
-        "sports": ["court", "running", "fitness"],
+        "sports": ["court", "running", "fitness", "shooting"],
         "latitude": 46.5826,
         "longitude": 0.3435
       }
@@ -37408,7 +37405,7 @@
         "id": "ORG-2459",
         "city": "Montpellier",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 43.6109,
         "longitude": 3.8764
       }
@@ -37434,7 +37431,6 @@
     "id": "ORG-2461",
     "slug": "moulins-les-metz-handisport",
     "name": "Moulins les Metz Handisport",
-    "website": "https://www.mmh.fr",
     "club": true,
     "places": [
       {
@@ -37607,7 +37603,7 @@
         "id": "ORG-2471",
         "city": "Nozay",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 47.5948,
         "longitude": -1.6803
       }
@@ -37641,7 +37637,7 @@
         "id": "ORG-2473",
         "city": "Arras",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 50.293,
         "longitude": 2.7819
       }
@@ -37908,7 +37904,7 @@
         "id": "ORG-2490",
         "city": "Biesles",
         "country": "France",
-        "sports": ["court", "fitness"],
+        "sports": ["court", "fitness", "golf"],
         "latitude": 48.086,
         "longitude": 5.2941
       }
@@ -37934,7 +37930,6 @@
     "id": "ORG-2492",
     "slug": "promo-sport-dole-crissey",
     "name": "Promo Sport Dole Crissey",
-    "website": "https://www.psdolecrissey.com",
     "club": true,
     "places": [
       {
@@ -38057,7 +38052,7 @@
         "id": "ORG-2499",
         "city": "Montpellier",
         "country": "France",
-        "sports": ["trails"],
+        "sports": ["trails", "cycling"],
         "latitude": 43.6109,
         "longitude": 3.8764
       }
@@ -38253,7 +38248,7 @@
         "id": "ORG-2511",
         "city": "Saint-Paul",
         "country": "France",
-        "sports": ["court"],
+        "sports": ["court", "fitness", "swimming"],
         "latitude": -21.01,
         "longitude": 55.27
       }
@@ -38335,7 +38330,7 @@
         "id": "ORG-2516",
         "city": "Six-Fours-Les-Plages",
         "country": "France",
-        "sports": ["cycling", "court", "fitness", "trails", "swimming", "paddling"],
+        "sports": ["cycling", "court", "fitness", "trails", "swimming", "paddling", "ice"],
         "latitude": 43.0917,
         "longitude": 5.8247
       }
@@ -39299,7 +39294,6 @@
     "id": "ORG-2575",
     "slug": "vsop-handioz",
     "name": "Vsop Handi'Oz",
-    "website": "https://www.vsop-ozoir.fr",
     "club": true,
     "places": [
       {
@@ -39390,7 +39384,7 @@
         "id": "ORG-2580",
         "city": "Kiel",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 54.3061,
         "longitude": 10.1448
       }
@@ -39407,7 +39401,7 @@
         "id": "ORG-2581",
         "city": "Halle",
         "country": "Germany",
-        "sports": ["running"],
+        "sports": ["running", "swimming", "fitness"],
         "latitude": 51.5124,
         "longitude": 11.9055
       }
@@ -39434,7 +39428,6 @@
     "id": "ORG-2583",
     "slug": "alstersport-e-v",
     "name": "Alstersport e. V.",
-    "website": "http://www.alstersport.de",
     "club": true,
     "places": [
       {
@@ -39475,7 +39468,7 @@
         "id": "ORG-2585",
         "city": "Schwerin",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 53.6382,
         "longitude": 11.3766
       }
@@ -39526,7 +39519,7 @@
         "id": "ORG-2588",
         "city": "Bonn",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 50.6813,
         "longitude": 7.1546
       }
@@ -39560,7 +39553,7 @@
         "id": "ORG-2590",
         "city": "Hersfeld",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 50.9,
         "longitude": 9.7667
       }
@@ -39745,7 +39738,7 @@
         "id": "ORG-2602",
         "city": "Berlin",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "swimming", "trails"],
         "latitude": 52.4486,
         "longitude": 13.3338
       }
@@ -39778,7 +39771,7 @@
         "id": "ORG-2604",
         "city": "Gummersbach",
         "country": "Germany",
-        "sports": ["court", "fitness", "swimming", "paddling"],
+        "sports": ["court", "fitness", "swimming", "paddling", "sailing"],
         "latitude": 51.0333,
         "longitude": 7.55
       }
@@ -39844,7 +39837,7 @@
         "id": "ORG-2608",
         "city": "Otter",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 53.2402,
         "longitude": 9.7425
       }
@@ -39911,7 +39904,7 @@
         "id": "ORG-2612",
         "city": "Cottbus",
         "country": "Germany",
-        "sports": ["court", "cycling", "running", "horses"],
+        "sports": ["court", "cycling", "running", "horses", "swimming"],
         "latitude": 51.7324,
         "longitude": 14.3347
       }
@@ -39945,7 +39938,7 @@
         "id": "ORG-2614",
         "city": "Saarbrücken",
         "country": "Germany",
-        "sports": ["court", "shooting"],
+        "sports": ["court", "shooting", "swimming"],
         "latitude": 49.2333,
         "longitude": 7.0
       }
@@ -39962,7 +39955,7 @@
         "id": "ORG-2615",
         "city": "Ostfildern",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness", "swimming"],
         "latitude": 48.727,
         "longitude": 9.2495
       }
@@ -39996,7 +39989,7 @@
         "id": "ORG-2617",
         "city": "Aachen",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "swimming", "fitness"],
         "latitude": 50.7564,
         "longitude": 6.0914
       }
@@ -40046,7 +40039,7 @@
         "id": "ORG-2620",
         "city": "Bochum",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "shooting"],
         "latitude": 51.4745,
         "longitude": 7.311
       }
@@ -40097,7 +40090,7 @@
         "id": "ORG-2623",
         "city": "Göppingen",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 48.6959,
         "longitude": 9.6647
       }
@@ -40114,7 +40107,7 @@
         "id": "ORG-2624",
         "city": "Kassel",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 51.2988,
         "longitude": 9.5297
       }
@@ -40181,7 +40174,7 @@
         "id": "ORG-2628",
         "city": "Kausbeuren",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 47.8824,
         "longitude": 10.6219
       }
@@ -40425,7 +40418,6 @@
     "id": "ORG-2643",
     "slug": "dragon-wheelers-im-qtsv-e-v",
     "name": "Dragon Wheelers im QTSV e. V.",
-    "website": "http://www.dragon-wheelers.de",
     "club": true,
     "places": [
       {
@@ -41049,7 +41041,7 @@
         "id": "ORG-2681",
         "city": "München",
         "country": "Germany",
-        "sports": ["court", "running", "shooting", "snow"],
+        "sports": ["court", "running", "shooting", "snow", "climbing", "trails"],
         "latitude": 48.1738,
         "longitude": 11.5858
       }
@@ -41066,7 +41058,7 @@
         "id": "ORG-2682",
         "city": "Rostock",
         "country": "Germany",
-        "sports": ["court", "swimming"],
+        "sports": ["court", "swimming", "fitness"],
         "latitude": 54.0872,
         "longitude": 12.1062
       }
@@ -41076,7 +41068,6 @@
     "id": "ORG-2683",
     "slug": "internationaler-fussball-club-rostock-ev",
     "name": "Internationaler Fußball-Club Rostock e.V.",
-    "website": "https://www.ifc-rostock.de/",
     "club": true,
     "places": [
       {
@@ -41100,7 +41091,7 @@
         "id": "ORG-2684",
         "city": "Neuwied",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness", "swimming"],
         "latitude": 50.4369,
         "longitude": 7.5452
       }
@@ -41151,7 +41142,7 @@
         "id": "ORG-2688",
         "city": "Konstanz",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 47.6895,
         "longitude": 9.1882
       }
@@ -41228,7 +41219,6 @@
     "id": "ORG-2693",
     "slug": "lc-cottbus-e-v",
     "name": "LC Cottbus e. V.",
-    "website": "http://www.rbb-cottbus.de",
     "club": true,
     "places": [
       {
@@ -41252,7 +41242,7 @@
         "id": "ORG-2694",
         "city": "Borgholzhausen",
         "country": "Germany",
-        "sports": ["cycling"],
+        "sports": ["cycling", "running", "trails"],
         "latitude": 52.1034,
         "longitude": 8.3021
       }
@@ -41354,7 +41344,7 @@
         "id": "ORG-2701",
         "city": "Stuttgart",
         "country": "Germany",
-        "sports": ["cycling", "court", "running", "swimming", "snow"],
+        "sports": ["cycling", "court", "running", "swimming", "snow", "beach"],
         "latitude": 48.7736,
         "longitude": 9.1641
       }
@@ -41438,7 +41428,7 @@
         "id": "ORG-2706",
         "city": "Paderborn",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 51.7327,
         "longitude": 8.6885
       }
@@ -41522,7 +41512,7 @@
         "id": "ORG-2711",
         "city": "Berlin",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 52.5522,
         "longitude": 13.4121
       }
@@ -41549,7 +41539,6 @@
     "id": "ORG-2713",
     "slug": "powerchair-hockey-degendorf-pflanz-e-v",
     "name": "Powerchair Hockey Degendorf Pflanz e. V.",
-    "website": "http://www.pflanztime.de",
     "club": true,
     "places": [
       {
@@ -41590,7 +41579,7 @@
         "id": "ORG-2715",
         "city": "Weimar",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 50.9804,
         "longitude": 11.3263
       }
@@ -41607,7 +41596,7 @@
         "id": "ORG-2717",
         "city": "Zwickau",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 50.7439,
         "longitude": 12.4781
       }
@@ -41722,7 +41711,7 @@
         "id": "ORG-2724",
         "city": "Mühlhausen",
         "country": "Germany",
-        "sports": ["cycling", "court", "fitness"],
+        "sports": ["cycling", "court", "fitness", "trails"],
         "latitude": 51.209,
         "longitude": 10.4528
       }
@@ -41755,7 +41744,7 @@
         "id": "ORG-2726",
         "city": "Freiburg",
         "country": "Germany",
-        "sports": ["cycling", "court", "snow"],
+        "sports": ["cycling", "court", "snow", "fitness"],
         "latitude": 48.0207,
         "longitude": 7.8167
       }
@@ -41821,7 +41810,7 @@
         "id": "ORG-2730",
         "city": "Ronneburg",
         "country": "Germany",
-        "sports": ["cycling", "court", "running", "swimming"],
+        "sports": ["cycling", "court", "running", "swimming", "fitness"],
         "latitude": 50.2278,
         "longitude": 9.0556
       }
@@ -41938,7 +41927,7 @@
         "id": "ORG-2737",
         "city": "Köln",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 50.9387,
         "longitude": 6.9547
       }
@@ -41971,7 +41960,7 @@
         "id": "ORG-2740",
         "city": "Massenbachhausen",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 49.1778,
         "longitude": 9.0433
       }
@@ -42073,7 +42062,7 @@
         "id": "ORG-2747",
         "city": "Frankfurt",
         "country": "Germany",
-        "sports": ["court", "ice", "fitness", "swimming"],
+        "sports": ["court", "ice", "fitness", "swimming", "cycling"],
         "latitude": 50.1383,
         "longitude": 8.7116
       }
@@ -42175,7 +42164,7 @@
         "id": "ORG-2753",
         "city": "Isernhagen",
         "country": "Germany",
-        "sports": ["court", "running", "swimming"],
+        "sports": ["court", "running", "swimming", "fitness"],
         "latitude": 52.4333,
         "longitude": 9.85
       }
@@ -42322,7 +42311,7 @@
         "id": "ORG-2762",
         "city": "Wetzlar",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 50.5455,
         "longitude": 8.505
       }
@@ -42339,7 +42328,7 @@
         "id": "ORG-2763",
         "city": "Murnau",
         "country": "Germany",
-        "sports": ["snow"],
+        "sports": ["snow", "court", "swimming"],
         "latitude": 47.6803,
         "longitude": 11.201
       }
@@ -42473,7 +42462,7 @@
         "id": "ORG-2774",
         "city": "Regensburg",
         "country": "Germany",
-        "sports": ["court", "paddling"],
+        "sports": ["court", "paddling", "fitness"],
         "latitude": 49.0178,
         "longitude": 12.0989
       }
@@ -42573,7 +42562,7 @@
         "id": "ORG-2782",
         "city": "Waldsolms",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 50.4167,
         "longitude": 8.5167
       }
@@ -42641,7 +42630,7 @@
         "id": "ORG-2786",
         "city": "Berlin",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 52.5073,
         "longitude": 13.2879
       }
@@ -42742,7 +42731,7 @@
         "id": "ORG-2792",
         "city": "Heidelberg",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "swimming"],
         "latitude": 49.4167,
         "longitude": 8.7
       }
@@ -42759,7 +42748,7 @@
         "id": "ORG-2793",
         "city": "Erfurt",
         "country": "Germany",
-        "sports": ["court", "running"],
+        "sports": ["court", "running", "fitness"],
         "latitude": 51.0143,
         "longitude": 10.9929
       }
@@ -42819,7 +42808,6 @@
     "id": "ORG-2797",
     "slug": "sv-adelby-von-1950-e-v",
     "name": "SV Adelby von 1950 e. V.",
-    "website": "http://www.sportverein-flensburg.de",
     "club": true,
     "places": [
       {
@@ -42927,7 +42915,7 @@
         "id": "ORG-2804",
         "city": "Stralsund",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness", "swimming"],
         "latitude": 54.3272,
         "longitude": 13.0642
       }
@@ -43028,7 +43016,7 @@
         "id": "ORG-2810",
         "city": "Augsburg",
         "country": "Germany",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 48.3291,
         "longitude": 10.8578
       }
@@ -43315,7 +43303,7 @@
         "id": "ORG-2827",
         "city": "Ulm",
         "country": "Germany",
-        "sports": ["cycling", "court"],
+        "sports": ["cycling", "court", "fitness"],
         "latitude": 48.4171,
         "longitude": 9.9635
       }
