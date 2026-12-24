@@ -55903,5 +55903,658 @@
         "longitude": 21.0118
       }
     ]
+  },
+  {
+    "id": "ORG-3579",
+    "slug": "prorace-poland",
+    "name": "ProRace Poland",
+    "places": [
+      {
+        "id": "ORG-3579",
+        "city": "Wrocław",
+        "country": "Poland",
+        "sports": ["cycling"],
+        "latitude": 51.1029,
+        "longitude": 17.0301
+      }
+    ]
+  },
+  {
+    "id": "ORG-3580",
+    "slug": "fundacja-rafala-wilka-sport-jest-jeden",
+    "name": "Fundacja Rafała Wilka Sport Jest Jeden",
+    "places": [
+      {
+        "id": "ORG-3580",
+        "city": "Rzeszów",
+        "country": "Poland",
+        "sports": ["cycling"],
+        "latitude": 50.0413,
+        "longitude": 21.999
+      }
+    ]
+  },
+  {
+    "id": "ORG-3581",
+    "slug": "ks-zero-zalamki-trzcianka",
+    "name": "KS Zero Załamki Trzcianka",
+    "places": [
+      {
+        "id": "ORG-3581",
+        "city": "Trzcianka",
+        "country": "Poland",
+        "sports": ["cycling"],
+        "latitude": 53.0406,
+        "longitude": 16.4563
+      }
+    ]
+  },
+  {
+    "id": "ORG-3582",
+    "slug": "skorpion-polkowice",
+    "name": "Skorpion Polkowice",
+    "website": "https://skorpion-polkowice.pl",
+    "places": [
+      {
+        "id": "ORG-3582",
+        "city": "Polkowice",
+        "country": "Poland",
+        "sports": ["cycling"],
+        "latitude": 51.5039,
+        "longitude": 16.0726
+      }
+    ]
+  },
+  {
+    "id": "ORG-3583",
+    "slug": "iks-smok-orneta",
+    "name": "IKS Smok Orneta",
+    "places": [
+      {
+        "id": "ORG-3583",
+        "city": "Orneta",
+        "country": "Poland",
+        "sports": ["cycling", "running"],
+        "latitude": 54.1148,
+        "longitude": 20.1333
+      }
+    ]
+  },
+  {
+    "id": "ORG-3584",
+    "slug": "stowarzyszenie-syrenka-warszawa",
+    "name": "Stowarzyszenie Syrenka Warszawa",
+    "places": [
+      {
+        "id": "ORG-3584",
+        "city": "Warszawa",
+        "country": "Poland",
+        "sports": ["paddling", "cycling", "running", "swimming"],
+        "latitude": 52.2298,
+        "longitude": 21.0118
+      }
+    ]
+  },
+  {
+    "id": "ORG-3585",
+    "slug": "klub-razem-poznan",
+    "name": "Klub Razem Poznań",
+    "places": [
+      {
+        "id": "ORG-3585",
+        "city": "Poznań",
+        "country": "Poland",
+        "sports": ["cycling"],
+        "latitude": 52.4069,
+        "longitude": 16.9299
+      }
+    ]
+  },
+  {
+    "id": "ORG-3586",
+    "slug": "oks-warmia-i-mazury-olsztyn",
+    "name": "OKS Warmia i Mazury Olsztyn",
+    "places": [
+      {
+        "id": "ORG-3586",
+        "city": "Olsztyn",
+        "country": "Poland",
+        "sports": ["paddling", "cycling", "running", "swimming"],
+        "latitude": 53.7838,
+        "longitude": 20.4927
+      }
+    ]
+  },
+  {
+    "id": "ORG-3587",
+    "slug": "ksn-omega-lodz",
+    "name": "KSN Omega Łódź",
+    "places": [
+      {
+        "id": "ORG-3587",
+        "city": "Łódź",
+        "country": "Poland",
+        "sports": ["cycling"],
+        "latitude": 51.7706,
+        "longitude": 19.4739
+      }
+    ]
+  },
+  {
+    "id": "ORG-3588",
+    "slug": "klub-tandemowy-hetman-lublin",
+    "name": "Klub Tandemowy Hetman Lublin",
+    "website": "https://hetman-cycling.eu",
+    "places": [
+      {
+        "id": "ORG-3588",
+        "city": "Lublin",
+        "country": "Poland",
+        "sports": ["cycling"],
+        "latitude": 51.2506,
+        "longitude": 22.5701
+      }
+    ]
+  },
+  {
+    "id": "ORG-3589",
+    "slug": "stowarzyszenie-w-labiryncie-chorzow",
+    "name": "Stowarzyszenie W Labiryncie Chorzów",
+    "places": [
+      {
+        "id": "ORG-3589",
+        "city": "Chorzów",
+        "country": "Poland",
+        "sports": ["cycling", "running"],
+        "latitude": 50.3058,
+        "longitude": 18.9742
+      }
+    ]
+  },
+  {
+    "id": "ORG-3590",
+    "slug": "klub-luczniczka-bydgoszcz",
+    "name": "Klub Łuczniczka Bydgoszcz",
+    "places": [
+      {
+        "id": "ORG-3590",
+        "city": "Bydgoszcz",
+        "country": "Poland",
+        "sports": ["cycling"],
+        "latitude": 53.1235,
+        "longitude": 18.0076
+      }
+    ]
+  },
+  {
+    "id": "ORG-3591",
+    "slug": "uks-budo-grodzisk-mazowiecki",
+    "name": "UKS Budo Grodzisk Mazowiecki",
+    "places": [
+      {
+        "id": "ORG-3591",
+        "city": "Grodzisk Mazowiecki",
+        "country": "Poland",
+        "sports": ["fitness"],
+        "latitude": 52.1039,
+        "longitude": 20.6337
+      }
+    ]
+  },
+  {
+    "id": "ORG-3592",
+    "slug": "uks-budo-ursus",
+    "name": "UKS Budo Ursus",
+    "places": [
+      {
+        "id": "ORG-3592",
+        "city": "Warszawa",
+        "country": "Poland",
+        "sports": ["fitness"],
+        "latitude": 52.2298,
+        "longitude": 21.0118
+      }
+    ]
+  },
+  {
+    "id": "ORG-3594",
+    "slug": "ks-bronowianka-krakow",
+    "name": "KS Bronowianka Kraków",
+    "places": [
+      {
+        "id": "ORG-3594",
+        "city": "Kraków",
+        "country": "Poland",
+        "sports": ["court"],
+        "latitude": 50.0614,
+        "longitude": 19.9366
+      }
+    ]
+  },
+  {
+    "id": "ORG-3595",
+    "slug": "mks-wodnik-radom",
+    "name": "MKS Wodnik Radom",
+    "website": "https://mkswodnik.pl/",
+    "places": [
+      {
+        "id": "ORG-3595",
+        "city": "Radom",
+        "country": "Poland",
+        "sports": ["swimming"],
+        "latitude": 51.4025,
+        "longitude": 21.1471
+      }
+    ]
+  },
+  {
+    "id": "ORG-3596",
+    "slug": "uks-g-8-bielany",
+    "name": "UKS G-8 Bielany",
+    "website": "https://www.uksg-8.pl/",
+    "places": [
+      {
+        "id": "ORG-3596",
+        "city": "Warszawa",
+        "country": "Poland",
+        "sports": ["swimming"],
+        "latitude": 52.2298,
+        "longitude": 21.0118
+      }
+    ]
+  },
+  {
+    "id": "ORG-3597",
+    "slug": "uks-sp-149-lodz",
+    "name": "UKS SP 149 Łódź",
+    "places": [
+      {
+        "id": "ORG-3597",
+        "city": "Łódź",
+        "country": "Poland",
+        "sports": ["swimming"],
+        "latitude": 51.7706,
+        "longitude": 19.4739
+      }
+    ]
+  },
+  {
+    "id": "ORG-3598",
+    "slug": "ks-olimpia-grudziadz",
+    "name": "KS Olimpia Grudziądz",
+    "places": [
+      {
+        "id": "ORG-3598",
+        "city": "Grudziądz",
+        "country": "Poland",
+        "sports": ["running"],
+        "latitude": 53.4841,
+        "longitude": 18.7537
+      }
+    ]
+  },
+  {
+    "id": "ORG-3599",
+    "slug": "mgoksir-korfantow",
+    "name": "MGOKSiR Korfantów",
+    "places": [
+      {
+        "id": "ORG-3599",
+        "city": "Korfantów",
+        "country": "Poland",
+        "sports": ["running"],
+        "latitude": 50.4889,
+        "longitude": 17.599
+      }
+    ]
+  },
+  {
+    "id": "ORG-3600",
+    "slug": "fundacja-handicap-zakopane",
+    "name": "Fundacja Handicap Zakopane",
+    "website": "https://handicap-zakopane.pl/",
+    "places": [
+      {
+        "id": "ORG-3600",
+        "city": "Zakopane",
+        "country": "Poland",
+        "sports": ["snow"],
+        "latitude": 49.299,
+        "longitude": 19.9489
+      }
+    ]
+  },
+  {
+    "id": "ORG-3602",
+    "slug": "iks-jezioro-tarnobrzeg",
+    "name": "IKS Jezioro Tarnobrzeg",
+    "website": "https://ikstarnobrzeg.pl",
+    "places": [
+      {
+        "id": "ORG-3602",
+        "city": "Tarnobrzeg",
+        "country": "Poland",
+        "sports": ["court"],
+        "latitude": 50.573,
+        "longitude": 21.6794
+      }
+    ]
+  },
+  {
+    "id": "ORG-3603",
+    "slug": "tzsn-start-tarnow",
+    "name": "TZSN Start Tarnów",
+    "places": [
+      {
+        "id": "ORG-3603",
+        "city": "Tarnów",
+        "country": "Poland",
+        "sports": ["running", "swimming", "fitness"],
+        "latitude": 50.0138,
+        "longitude": 20.987
+      }
+    ]
+  },
+  {
+    "id": "ORG-3604",
+    "slug": "zsn-start-skierniewice",
+    "name": "ZSN Start Skierniewice",
+    "places": [
+      {
+        "id": "ORG-3604",
+        "city": "Skierniewice",
+        "country": "Poland",
+        "sports": ["court"],
+        "latitude": 51.9549,
+        "longitude": 20.1584
+      }
+    ]
+  },
+  {
+    "id": "ORG-3605",
+    "slug": "iks-siedlce",
+    "name": "IKS Siedlce",
+    "places": [
+      {
+        "id": "ORG-3605",
+        "city": "Siedlce",
+        "country": "Poland",
+        "sports": ["running"],
+        "latitude": 52.1677,
+        "longitude": 22.2901
+      }
+    ]
+  },
+  {
+    "id": "ORG-3606",
+    "slug": "sson-start-siedlce",
+    "name": "SSON Start Siedlce",
+    "places": [
+      {
+        "id": "ORG-3606",
+        "city": "Siedlce",
+        "country": "Poland",
+        "sports": ["running", "court"],
+        "latitude": 52.1677,
+        "longitude": 22.2901
+      }
+    ]
+  },
+  {
+    "id": "ORG-3607",
+    "slug": "ks-start-opole",
+    "name": "KS Start Opole",
+    "places": [
+      {
+        "id": "ORG-3607",
+        "city": "Opole",
+        "country": "Poland",
+        "sports": ["swimming"],
+        "latitude": 50.6712,
+        "longitude": 17.926
+      }
+    ]
+  },
+  {
+    "id": "ORG-3608",
+    "slug": "ks-zoma-team-obidowiec",
+    "name": "KS Zoma Team Obidowiec",
+    "places": [
+      {
+        "id": "ORG-3608",
+        "city": "Klikuszowa",
+        "country": "Poland",
+        "sports": ["snow"],
+        "latitude": 49.5193,
+        "longitude": 19.9849
+      }
+    ]
+  },
+  {
+    "id": "ORG-3609",
+    "slug": "zson-start-nowy-sacz",
+    "name": "ZSON Start Nowy Sącz",
+    "places": [
+      {
+        "id": "ORG-3609",
+        "city": "Nowy Sącz",
+        "country": "Poland",
+        "sports": ["paddling", "court"],
+        "latitude": 49.6218,
+        "longitude": 20.6971
+      }
+    ]
+  },
+  {
+    "id": "ORG-3610",
+    "slug": "sks-sokol-malbork",
+    "name": "SKS Sokół Malbork",
+    "places": [
+      {
+        "id": "ORG-3610",
+        "city": "Malbork",
+        "country": "Poland",
+        "sports": ["running"],
+        "latitude": 54.0359,
+        "longitude": 19.0266
+      }
+    ]
+  },
+  {
+    "id": "ORG-3611",
+    "slug": "lsss-start-makow-mazowiecki",
+    "name": "LSSS Start Maków Mazowiecki",
+    "places": [
+      {
+        "id": "ORG-3611",
+        "city": "Maków Mazowiecki",
+        "country": "Poland",
+        "sports": ["fitness"],
+        "latitude": 52.8649,
+        "longitude": 21.1005
+      }
+    ]
+  },
+  {
+    "id": "ORG-3612",
+    "slug": "stowarzyszenie-warto-byc-razem",
+    "name": "Stowarzyszenie Warto być razem",
+    "places": [
+      {
+        "id": "ORG-3612",
+        "city": "Przasnysz",
+        "country": "Poland",
+        "sports": ["court"],
+        "latitude": 53.0191,
+        "longitude": 20.8803
+      }
+    ]
+  },
+  {
+    "id": "ORG-3613",
+    "slug": "stowarzyszenie-for-move-krakow",
+    "name": "Stowarzyszenie For Move Kraków",
+    "website": "http://4mkr.pl/",
+    "places": [
+      {
+        "id": "ORG-3613",
+        "city": "Kraków",
+        "country": "Poland",
+        "sports": ["swimming"],
+        "latitude": 50.0614,
+        "longitude": 19.9366
+      }
+    ]
+  },
+  {
+    "id": "ORG-3614",
+    "slug": "azs-awf-krakow",
+    "name": "AZS AWF Kraków",
+    "places": [
+      {
+        "id": "ORG-3614",
+        "city": "Kraków",
+        "country": "Poland",
+        "sports": ["running"],
+        "latitude": 50.0614,
+        "longitude": 19.9366
+      }
+    ]
+  },
+  {
+    "id": "ORG-3615",
+    "slug": "ssn-start-koszalin",
+    "name": "SSN Start Koszalin",
+    "places": [
+      {
+        "id": "ORG-3615",
+        "city": "Koszalin",
+        "country": "Poland",
+        "sports": ["running", "fitness"],
+        "latitude": 54.1944,
+        "longitude": 16.1722
+      }
+    ]
+  },
+  {
+    "id": "ORG-3616",
+    "slug": "uks-laski",
+    "name": "UKS Laski",
+    "places": [
+      {
+        "id": "ORG-3616",
+        "city": "Izabelin",
+        "country": "Poland",
+        "sports": ["court"],
+        "latitude": 52.2999,
+        "longitude": 20.8173
+      }
+    ]
+  },
+  {
+    "id": "ORG-3617",
+    "slug": "sks-renegat-inowroclaw",
+    "name": "SKS Renegat Inowrocław",
+    "places": [
+      {
+        "id": "ORG-3617",
+        "city": "Inowrocław",
+        "country": "Poland",
+        "sports": ["fitness"],
+        "latitude": 52.7989,
+        "longitude": 18.2639
+      }
+    ]
+  },
+  {
+    "id": "ORG-3619",
+    "slug": "iks-zryw-slupsk",
+    "name": "IKS Zryw Słupsk",
+    "places": [
+      {
+        "id": "ORG-3619",
+        "city": "Słupsk",
+        "country": "Poland",
+        "sports": ["swimming"],
+        "latitude": 54.4641,
+        "longitude": 17.0287
+      }
+    ]
+  },
+  {
+    "id": "ORG-3620",
+    "slug": "klub-podkarpacie-przemysl",
+    "name": "Klub Podkarpacie Przemyśl",
+    "places": [
+      {
+        "id": "ORG-3620",
+        "city": "Przemyśl",
+        "country": "Poland",
+        "sports": ["paddling", "running", "snow"],
+        "latitude": 49.785,
+        "longitude": 22.7673
+      }
+    ]
+  },
+  {
+    "id": "ORG-3621",
+    "slug": "klub-komar-piekary-slaskie",
+    "name": "Klub KoMar Piekary Śląskie",
+    "places": [
+      {
+        "id": "ORG-3621",
+        "city": "Piekary Śląskie",
+        "country": "Poland",
+        "sports": ["paddling", "running", "snow"],
+        "latitude": 50.3802,
+        "longitude": 18.9265
+      }
+    ]
+  },
+  {
+    "id": "ORG-3623",
+    "slug": "stowarzyszenie-nadzieja-krakow",
+    "name": "Stowarzyszenie Nadzieja Kraków",
+    "website": "https://nadzieja-krakow.org.pl/",
+    "places": [
+      {
+        "id": "ORG-3623",
+        "city": "Kraków",
+        "country": "Poland",
+        "sports": ["snow"],
+        "latitude": 50.0614,
+        "longitude": 19.9366
+      }
+    ]
+  },
+  {
+    "id": "ORG-3625",
+    "slug": "klub-morena-ilawa",
+    "name": "Klub Morena Iława",
+    "places": [
+      {
+        "id": "ORG-3625",
+        "city": "Iława",
+        "country": "Poland",
+        "sports": ["paddling", "swimming"],
+        "latitude": 53.596,
+        "longitude": 19.5685
+      }
+    ]
+  },
+  {
+    "id": "ORG-3626",
+    "slug": "gksn-kormoran-gizycko",
+    "name": "GKSN Kormoran Giżycko",
+    "places": [
+      {
+        "id": "ORG-3626",
+        "city": "Giżycko",
+        "country": "Poland",
+        "sports": ["swimming"],
+        "latitude": 54.0381,
+        "longitude": 21.7644
+      }
+    ]
   }
 ]
