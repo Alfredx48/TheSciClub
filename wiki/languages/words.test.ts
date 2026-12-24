@@ -37,7 +37,7 @@ it('counts as the language does, and writes numbers and prices its way', () => {
     '112 miejsc',
   ]);
   expect(translate('12,345 places in this part of the map')).toMatch(
-    /^12\s345 miejsc w tej części mapy$/,
+    /^12\s345 miejsc w\stej części mapy$/,
   );
   expect(translate('From $12,500')).toMatch(/^Od 12\s500\sUSD$|^Od 12\s500\s\$$/);
 });
@@ -45,9 +45,9 @@ it('counts as the language does, and writes numbers and prices its way', () => {
 it('keeps names, and leaves in English what it does not know', () => {
   expect(translate('Radom, Poland')).toBe('Radom, Polska');
   expect(translate('Boccia, track and field and swimming')).toBe(
-    'Boccia, lekkoatletyka i pływanie',
+    'Boccia, lekkoatletyka i\u00a0pływanie',
   );
-  expect(translate('with JTCC')).toBe('z JTCC');
+  expect(translate('with JTCC')).toBe('z\u00a0JTCC');
   // Half a sentence is not translated by itself.
   expect(translate('with a helper beside you')).toBe('with a helper beside you');
 });
@@ -55,7 +55,7 @@ it('keeps names, and leaves in English what it does not know', () => {
 it('translates a sentence with links in it as one, with each link where it belongs', () => {
   const link = (href: string) => createElement('a', { href }, href);
   expect(shown('Read about ', link('a'), ' and ', link('b'), '.')).toBe(
-    '<p>O <a href="b">b</a> i <a href="a">a</a>.</p>',
+    '<p>O\u00a0<a href="b">b</a> i\u00a0<a href="a">a</a>.</p>',
   );
   expect(shown('More on ', link('a'), ' there')).toBe('<p>More on <a href="a">a</a> there</p>');
 });

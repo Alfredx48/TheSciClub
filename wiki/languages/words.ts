@@ -217,6 +217,8 @@ function lookUp(text: string): string | null {
     found = named === null ? null : raised(named);
   }
   found ??= byPattern(text) ?? byPlace(text) ?? byPieces(text);
+  const { held } = LANGUAGES[language];
+  if (held) found = found?.replace(held, '$1\u00a0') ?? null;
   known.set(text, found);
   return found;
 }
@@ -225,7 +227,8 @@ const HAS_WORDS = /\p{L}{2}/u;
 
 /** These words in the language of the page. */
 export function translate(text: string): string {
-  if (language === 'en' || !HAS_WORDS.test(text)) return text;
+  if (language === 'en') return text;
+  if (!HAS_WORDS.test(text)) return count(text);
   const [, before = '', core = '', after = ''] = /^(\s*)(.*?)(\s*)$/s.exec(text) ?? [];
   const found = lookUp(core.replace(/\s+/g, ' '));
   if (found === null) watch?.missed.add(core.replace(/\s+/g, ' '));

@@ -6,12 +6,20 @@ interface Language {
   and: string;
   /** Nouns have a capital letter in the middle of a sentence too. */
   capitals: boolean;
+  /** Words that may not stand at the end of a line. */
+  held?: RegExp;
 }
 
 /** The languages of the wiki. English is at `/`, each of the others under its own name, such as `/fr/`. */
 export const LANGUAGES: Readonly<Record<LanguageId, Language>> = {
   en: { name: 'English', locale: 'en-US', and: 'and', capitals: false },
-  pl: { name: 'Polski', locale: 'pl-PL', and: 'i', capitals: false },
+  pl: {
+    name: 'Polski',
+    locale: 'pl-PL',
+    and: 'i',
+    capitals: false,
+    held: /(?<=^|[\s(„])([aiouwz]) /gi,
+  },
 };
 export const LANGUAGE_IDS = Object.keys(LANGUAGES) as LanguageId[];
 
