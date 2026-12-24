@@ -167,6 +167,41 @@ Caching › Configuration › Browser Cache TTL must stay **Respect Existing
 Headers**, or it overrides them and apps sit on an old copy. Moving hosts
 again: read commit 529b7c9f first.
 
+## Do not search Supabase's logs (owner, 2026-12-21; copy paused 2026-12-22)
+
+**Do not search Supabase's logs**: not through the Management API
+(`analytics/endpoints/logs`), an MCP server's log tool, the command line or
+the dashboard's Logs pages. Supabase counts everything a search scans, not
+what it returns, against a monthly limit. Reading our own tables does not
+count.
+
+**The copy into `public.request_log` is paused** (`copy-request-logs`): even
+every 8 hours it used about 4 GB a day of that limit. Do not turn it on again
+without the owner's word. `request_log` has nothing after 2026-12-22 and is
+empty a week later; `request_log_5min` keeps its older sums for 90 days, and
+Admin › Stats › App speed and Server logs stop at that day too.
+
+Look here instead:
+
+| Where | What it has | Kept |
+| --- | --- | --- |
+| Admin › Cloudflare stats (`log-worker/`) | what the app itself reports: page openings, each request's name, time and status, red messages and crashes, by app and version | 30 days, daily totals longer |
+| `public.query_stats` | the database's own queries: `calls`, `total_ms`, every 15 minutes (live's only when the person you are working for says so) | 30 days |
+
+iPhone App Store builds older than the log send it nothing, and a phone sends
+when the app is put away, so the newest minutes are missing.
+
+Administrators get a push when an hour had at least 10 server errors that
+were over 5% of its requests (`private.watch_server_errors`, 20261224210000,
+from the Cloudflare log).
+
+Neither has what sign-in, the edge functions and Postgres write to their own
+logs. When only those will do, ask the person you are working for first.
+Then make one search, of one source, with the time inside the SQL
+(`timestamp >= … and timestamp <= …`, an hour at most): the API's
+`iso_timestamp_start` and `iso_timestamp_end` alone are not enough. Never
+search in a loop or on a schedule.
+
 ## Screenshot review (owner, 2026-11-12)
 
 Before you show the person you are working for screenshots of a change,

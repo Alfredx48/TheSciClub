@@ -7,11 +7,24 @@
  *                        Anybody may send, so entry.ts checks every field.
  *   GET  /stats/<name>   the numbers for Admin › Cloudflare stats. Only for those the database
  *                        lets read the admin site: the caller's own sign-in is asked.
+ *   GET  /server-errors  whether many requests failed in one of the last hours, and which hour.
+ *                        The database asks every 5 minutes and tells the administrators
+ *                        (private.watch_server_errors). Open to anybody, so it says nothing else.
  *
  * The sender's internet address is used to limit how often one may send, and is not kept.
  */
 
-import { dayOf, dayStart, keep, nextDay, Reader, type Sql, settle, setUp } from './database';
+import {
+  badHour,
+  dayOf,
+  dayStart,
+  keep,
+  nextDay,
+  Reader,
+  type Sql,
+  settle,
+  setUp,
+} from './database';
 import { clean, type ErrorRow, MAX_BODY, type PageRow } from './entry';
 
 interface Limiter {
@@ -106,6 +119,13 @@ export default {
     const origin = request.headers.get('Origin') ?? '';
     const dev = env.DEV_ORIGIN !== undefined && origin === env.DEV_ORIGIN;
     const headers = new Headers({ Vary: 'Origin' });
+    if (url.pathname === '/server-errors') {
+      if (request.method !== 'GET') return answer(405, headers);
+      if (await overLimit(request, env)) return answer(429, headers);
+      const found = await log(env).fetch(new Request('https://log/server-errors'));
+      headers.set('Content-Type', 'application/json');
+      return answer(found.status, headers, await found.text());
+    }
     const sending = url.pathname === '/visits';
     const reading = url.pathname.startsWith('/stats/');
     if (!sending && !reading) return answer(404, headers);
@@ -168,6 +188,7 @@ export class ClubLog {
       await this.setNightly();
       return new Response(null, { status: 204 });
     }
+    if (url.pathname === '/server-errors') return Response.json({ bad: badHour(storage.sql, now) });
     const key = `${url.pathname}${url.search}`;
     const known = this.answers.get(key);
     if (known && now - known.at < FRESH_MS) return new Response(known.body);

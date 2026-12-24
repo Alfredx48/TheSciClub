@@ -46,6 +46,8 @@ export function setUp(sql: Sql): void {
     create index if not exists totals_day on totals (day, kind);
     create table if not exists days (
       day text primary key, kept integer not null default 0, added_up integer) without rowid;
+    create table if not exists hours (
+      hour integer primary key, total integer not null, failed integer not null);
   `);
 }
 
@@ -109,6 +111,7 @@ export function keep(sql: Sql, pages: PageRow[], errors: ErrorRow[], now: number
            from json_each(?)`,
         JSON.stringify(pages),
       );
+      countHours(sql, pages, now);
     }
   }
   if (errors.length > 0) {
@@ -128,6 +131,48 @@ export function keep(sql: Sql, pages: PageRow[], errors: ErrorRow[], now: number
       JSON.stringify(errors),
     );
   }
+}
+
+const HOUR_MS = 3_600_000;
+/** How far back a bad hour is looked for: a phone sends when the app is put away, not at once. */
+const LOOK_BACK_MS = 6 * HOUR_MS;
+
+/** Requests by the hour they were sent, so that asking every few minutes reads six rows. */
+function countHours(sql: Sql, pages: PageRow[], now: number): void {
+  const hours = new Map<number, { total: number; failed: number }>();
+  for (const { at, requests } of pages) {
+    for (const [, sent, , status] of requests) {
+      const hour = Math.floor((at + sent) / HOUR_MS) * HOUR_MS;
+      if (hour <= now - LOOK_BACK_MS || hour > now) continue;
+      const count = hours.get(hour) ?? { total: 0, failed: 0 };
+      count.total += 1;
+      // Not 0, no answer: mostly a phone without a connection.
+      if (status >= 500) count.failed += 1;
+      hours.set(hour, count);
+    }
+  }
+  for (const [hour, { total, failed }] of hours) {
+    sql.exec(
+      `insert into hours (hour, total, failed) values (?, ?, ?)
+       on conflict (hour) do update
+         set total = total + excluded.total, failed = failed + excluded.failed`,
+      hour,
+      total,
+      failed,
+    );
+  }
+}
+
+/** The newest hour with at least 10 server errors that were over 5% of its requests. */
+export function badHour(sql: Sql, now: number): Row | null {
+  const [bad] = sql
+    .exec(
+      `select hour, failed, total from hours
+        where hour > ? and failed >= 10 and failed * 20 > total order by hour desc limit 1`,
+      now - LOOK_BACK_MS,
+    )
+    .toArray();
+  return bad ?? null;
 }
 
 /**
@@ -170,6 +215,7 @@ export function settle(sql: Sql, now: number): void {
   }
   sql.exec('delete from pages where at < ?', now - KEEP_MS);
   sql.exec('delete from errors where at < ?', now - KEEP_MS);
+  sql.exec('delete from hours where hour < ?', now - LOOK_BACK_MS);
 }
 
 // ---------------------------------------------------------------- reading --
