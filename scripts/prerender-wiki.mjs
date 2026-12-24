@@ -6,6 +6,7 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { gzipSync } from 'node:zlib';
 import { build } from 'vite';
 
 const OUT = path.resolve('dist-wiki');
@@ -23,20 +24,41 @@ await build({
     copyPublicDir: false,
   },
 });
-const { begin, fileOf, LANGUAGE_IDS, PAGES, report, ROBOTS_TXT, sitemap, write } = await import(
-  pathToFileURL(path.join(BUNDLE, 'written-pages.js')).href
-);
+const {
+  begin,
+  fileOf,
+  hrefOf,
+  LANGUAGE_IDS,
+  packed,
+  packOf,
+  PAGES,
+  report,
+  ROBOTS_TXT,
+  sitemap,
+  write,
+} = await import(pathToFileURL(path.join(BUNDLE, 'written-pages.js')).href);
 const shell = await readFile(path.join(OUT, 'index.html'), 'utf8');
 // An address that names no page: the front page, for the browser to fill in.
 await writeFile(path.join(OUT, '404.html'), shell);
 for (const language of LANGUAGE_IDS) {
   begin(language);
+  const packs = new Map();
   for (const written of PAGES) {
-    const file = path.join(OUT, fileOf(written.page));
-    await mkdir(path.dirname(file), { recursive: true });
-    await writeFile(file, await write(shell, written, live));
+    const html = await write(shell, written, live);
+    if (language === 'en') {
+      const file = path.join(OUT, fileOf(written.page));
+      await mkdir(path.dirname(file), { recursive: true });
+      await writeFile(file, html);
+      continue;
+    }
+    const rest = hrefOf(written.page, '', 'en');
+    const pack = packOf(language, rest);
+    if (!packs.has(pack)) packs.set(pack, new Map());
+    packs.get(pack).set(rest, gzipSync(html, { level: 9 }));
   }
   if (language === 'en') continue;
+  await mkdir(path.join(OUT, 'packs', language), { recursive: true });
+  for (const [pack, pages] of packs) await writeFile(path.join(OUT, pack), packed(pages));
   // What to translate next, and what to throw away (wiki/languages/README.md).
   const { missed, unused } = report();
   await mkdir(REPORTS, { recursive: true });

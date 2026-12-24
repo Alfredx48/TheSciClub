@@ -9,6 +9,7 @@ import { type Guide, ITEM_NAMES, typeNamed, typesOf } from './guides';
 import { HANDCYCLES, handcycleOf, STYLES } from './handcycles';
 import { ITEMS } from './items';
 import { LANGUAGE_IDS, type LanguageId } from './languages/languages';
+import { packed, packOf } from './languages/packs';
 import {
   addWords,
   languageNow,
@@ -184,7 +185,7 @@ export const report = () => ({
   missed: [...missed],
   unused: Object.keys(own).filter((key) => !used.has(key)),
 });
-export { LANGUAGE_IDS };
+export { hrefOf, LANGUAGE_IDS, packed, packOf };
 
 const escaped = (words: string) =>
   words.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
