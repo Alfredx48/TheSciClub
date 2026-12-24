@@ -114,7 +114,10 @@ try {
         const u = new URL(r.url());
         if (r.status() >= 400)
           errors.push([r.status(), u.pathname.split('/').slice(0, 4).join('/')]);
-        if (u.pathname.endsWith('/chat_messages') && r.request().method() === 'POST') {
+        if (
+          (u.pathname.endsWith('/chat_messages') || u.pathname.endsWith('/rpc/chat_send_once')) &&
+          r.request().method() === 'POST'
+        ) {
           posts++;
           console.log('post', i, Math.round(Date.now() - r.request().timing().startTime));
         }
@@ -292,7 +295,7 @@ try {
               .getEntriesByType('resource')
               .filter(
                 (x) =>
-                  x.name.includes('/chat_messages') &&
+                  (x.name.includes('/chat_messages') || x.name.includes('/rpc/chat_send_once')) &&
                   x.startTime >= t - performance.timeOrigin - 3,
               )
               .map((x) => [

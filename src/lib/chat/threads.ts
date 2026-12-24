@@ -31,6 +31,8 @@ import { tellOtherTabs } from '@/lib/read-elsewhere';
 import { pacedDelay } from '@/lib/read-pacing';
 import { readPages } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
+import { draftIdentity, pendingSend, UNCONFIRMED_SEND } from './pending-send';
+import { retrySend } from './send-retry';
 
 /**
  * Direct conversations: the chat half of Chat.
@@ -1025,7 +1027,12 @@ export interface ThreadMessagesState {
    * the paths of photographs already uploaded under this thread, and the
    * message this one answers, if any.
    */
-  send: (body: string, attachments?: string[], replyTo?: string | null) => Promise<string | null>;
+  send: (
+    body: string,
+    attachments?: string[],
+    replyTo?: string | null,
+    identity?: string,
+  ) => Promise<string | null>;
   /** Change the words of the reader's own message. Not optimistic: see below. */
   edit: (messageId: string, body: string) => Promise<string | null>;
   /** Remove a message: the reader's own, or anybody's for an administrator. */
@@ -2081,6 +2088,7 @@ export function useThreadMessages(
       body: string,
       attachments: string[] = [],
       replyTo: string | null = null,
+      identity?: string,
     ): Promise<string | null> => {
       if (!threadId || !memberId) {
         if (attachments.length) void deleteAttachments(attachments);
@@ -2122,12 +2130,19 @@ export function useThreadMessages(
         timer = setTimeout(() => {
           resolve(unconfirmedSend());
           controller.abort();
-        }, 15_000);
+        }, 40_000);
       });
       const result = await Promise.race([
-        sendMessage(threadId, memberId, body, attachments, replyTo, null, controller.signal).catch(
-          unconfirmedSend,
-        ),
+        sendMessage(
+          threadId,
+          memberId,
+          body,
+          attachments,
+          replyTo,
+          null,
+          controller.signal,
+          identity,
+        ).catch(unconfirmedSend),
         deadline,
       ]);
       clearTimeout(timer);
@@ -2247,11 +2262,20 @@ const MESSAGE_REFUSALS = {
   },
 };
 
+// Keep the original files intact but retire their paths along with the
+// token. A deleted message may have already lost its stored photographs.
+function expiredSend() {
+  return {
+    ...unconfirmedSend(),
+    error: 'Check the conversation first. Sending again will create a new message.',
+  } as const;
+}
+
 function unconfirmedSend() {
   return {
     ok: false,
     unconfirmed: true,
-    error: 'We couldn’t confirm delivery. Check the conversation before sending again.',
+    error: UNCONFIRMED_SEND,
   } as const;
 }
 
@@ -2266,25 +2290,57 @@ export async function sendMessage(
   /** A post from a room to share, drawn as a card (shared-posts.ts). */
   sharedPostId: string | null = null,
   signal?: AbortSignal,
+  identity = draftIdentity(`${authorId}:thread:${threadId}`),
 ): Promise<ChatWriteResult<ChatMessage>> {
-  // One promise for both: a query builder sends again each time it is awaited.
-  const insert = getSupabase()
-    .from('chat_messages')
-    // Only the columns insert is granted on (20260918070000); any other fails with
-    // `permission denied`. reply_to only when set, for databases without the column.
-    .insert({
-      thread_id: threadId,
-      author_id: authorId,
-      body,
-      attachments,
-      ...(replyTo ? { reply_to: replyTo } : {}),
-      ...(sharedPostId ? { shared_post_id: sharedPostId } : {}),
-    })
-    .select(MESSAGE_COLUMNS);
-  if (signal) insert.abortSignal(signal);
-  const request = Promise.resolve(insert.single());
+  const pending = await pendingSend([
+    identity,
+    authorId,
+    threadId,
+    body,
+    attachments,
+    replyTo,
+    sharedPostId,
+  ]);
+  if (!pending.current() || signal?.aborted) return unconfirmedSend();
+  const previous = pending.read();
+  const [token, started] = previous?.split('/') ?? [crypto.randomUUID(), String(Date.now())];
+  const age = Date.now() - Number(started);
+  if (!token || !Number.isFinite(age) || age < 0 || age > 86_400_000) {
+    pending.clear();
+    return expiredSend();
+  }
+  pending.write(`${token}/${started}`);
+  const request = retrySend(
+    (key, attemptSignal) => {
+      if (!pending.current()) throw new Error('Session changed');
+      const send = getSupabase()
+        .rpc('chat_send_once', {
+          sender: authorId,
+          conversation: threadId,
+          token: key,
+          words: body,
+          photos: attachments,
+          reply: replyTo,
+          shared: sharedPostId,
+        })
+        .select(MESSAGE_COLUMNS);
+      send.abortSignal(attemptSignal);
+      return send.single();
+    },
+    signal,
+    token,
+    !!previous,
+  );
   holdBadgesFor(request, 'send');
-  const { data, error, status } = (await request) as Result<MessageRow> & { status?: number };
+  const result = await request;
+  if (!result || !pending.current() || signal?.aborted) return unconfirmedSend();
+  if (result.error?.code === '22023') {
+    pending.clear();
+    return expiredSend();
+  }
+  const { data, error, status } = result as Result<MessageRow> & { status?: number };
+  if (data || (error && status && status < 500 && status !== 408) || error?.code === '57014')
+    pending.clear();
   // A PostgreSQL cancellation rolls the transaction back. An HTTP timeout
   // alone cannot tell us whether the message was committed.
   if (error?.code === '57014')

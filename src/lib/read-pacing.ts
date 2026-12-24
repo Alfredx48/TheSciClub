@@ -20,6 +20,7 @@
 
 import type { Failure } from '@/lib/describe-error';
 import { onForgetSharedReads } from '@/lib/shared-reads';
+import { backgroundRead, cancelBackgroundReads } from './background-reads';
 
 export type FailureKind =
   /** The caller gave up (a screen closed, another choice made). */
@@ -151,6 +152,7 @@ let generation = 0;
 /** Discard waits when the signed-in session changes. */
 export function forgetPaces(): void {
   generation++;
+  cancelBackgroundReads();
   paces.clear();
 }
 
@@ -196,7 +198,7 @@ const pacedRpcs = new Set([
 ]);
 
 /** Pace only REST reads which have recently failed. No automatic retries,
- * cached payloads or shared queue between unrelated endpoints. */
+ * or cached payloads. Only secondary reads share a concurrency limit. */
 export function paceReads(next: typeof fetch): typeof fetch {
   return async (input, init) => {
     const req = typeof input === 'string' || input instanceof URL ? undefined : input;
@@ -219,7 +221,15 @@ export function paceReads(next: typeof fetch): typeof fetch {
         throw new DOMException('Read cancelled', 'AbortError');
     }
     try {
-      const response = await next(input, init);
+      const response = await backgroundRead(
+        match[1] ? name : '',
+        signal ?? undefined,
+        (bounded) => {
+          if (start !== generation || signal?.aborted)
+            throw new DOMException('Read cancelled', 'AbortError');
+          return next(input, bounded ? { ...init, signal: bounded } : init);
+        },
+      );
       if (start === generation && !signal?.aborted) {
         notePace(key, response.ok ? 'ok' : failureKind(response.status));
       }

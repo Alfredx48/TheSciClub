@@ -24,6 +24,12 @@ import { authorName } from '@/lib/chat/author-name';
 import { useChatAuthors } from '@/lib/chat/authors';
 import { memberDraftKey } from '@/lib/chat/drafts';
 import { acknowledgeImportant, markImportant, useThreadImportant } from '@/lib/chat/important';
+import {
+  draftIdentity,
+  pendingSend,
+  retainedPaths,
+  UNCONFIRMED_SEND,
+} from '@/lib/chat/pending-send';
 import { useReactions } from '@/lib/chat/reactions';
 import { readReceipt, useThreadReadReceipts } from '@/lib/chat/read-receipts';
 import { useRealtimeRows } from '@/lib/chat/realtime';
@@ -966,12 +972,34 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
             // Files first, under this thread's folder, which is what the read
             // policy checks. The send hook handles confirmed refusals.
             let paths: string[] = [];
-            if (files.length > 0) {
+            const identity = draftIdentity(`${account.userId}:thread:${thread.id}`);
+            const draft = files.length
+              ? await pendingSend(
+                  ['photos', identity, account.userId, thread.id, body, replyTo],
+                  files,
+                ).catch((e: unknown) =>
+                  e instanceof Error ? e.message : 'The photo could not be read.',
+                )
+              : null;
+            if (typeof draft === 'string') return draft;
+            if (draft && !draft.current()) return 'Sign in again.';
+            const retained = draft?.read();
+            if (retained) {
+              const previous = retainedPaths(
+                retained,
+                attachmentFolder('thread', thread.id),
+                files.length,
+              );
+              if (!previous) return UNCONFIRMED_SEND;
+              paths = previous;
+            } else if (files.length > 0) {
               const up = await uploadAttachments(files, attachmentFolder('thread', thread.id));
               if (!up.ok) return up.error;
               paths = up.value;
+              draft?.write(JSON.stringify(paths));
             }
-            const problem = await send(body, paths, replyTo ?? null);
+            const problem = await send(body, paths, replyTo ?? null, identity);
+            if (problem !== UNCONFIRMED_SEND) draft?.clear();
             if (problem) return problem;
             setReplyingTo(null);
             return null;

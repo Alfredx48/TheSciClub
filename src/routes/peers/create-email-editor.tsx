@@ -93,6 +93,7 @@ export function CreateEmailEditor({
   const [subject, setSubject] = useState(CLUB_OPEN.subject);
   const [body, setBody] = useState(CLUB_OPEN.body);
   // Typed in before the saved messages came: keep what they wrote.
+  const [identity] = useState(() => crypto.randomUUID());
   const touched = useRef(false);
   const box = useRef<HTMLTextAreaElement>(null);
   const [opening, setOpening] = useState(false);
@@ -190,7 +191,16 @@ export function CreateEmailEditor({
         setError(opened.error);
         return;
       }
-      const sent = await sendMessage(opened.value, me ?? '', filledBody.trim());
+      const sent = await sendMessage(
+        opened.value,
+        me ?? '',
+        filledBody.trim(),
+        [],
+        null,
+        null,
+        undefined,
+        identity,
+      );
       if (!sent.ok) {
         setError(sent.error);
         return;

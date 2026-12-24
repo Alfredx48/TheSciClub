@@ -23,7 +23,7 @@ afterEach(() => {
 });
 
 // The real client, so read pacing and the library's own retries are both in play.
-it('sends at once and only once while reads of the same tables are backing off', async () => {
+it('starts writes immediately and retries only keyed messages while reads of the same tables are backing off', async () => {
   vi.useFakeTimers();
   vi.stubEnv('VITE_SUPABASE_URL', 'https://project.test');
   vi.stubEnv('VITE_SUPABASE_ANON_KEY', 'anon');
@@ -46,14 +46,15 @@ it('sends at once and only once while reads of the same tables are backing off',
   ]);
   await vi.advanceTimersByTimeAsync(0);
   const writes = [
-    'POST /rest/v1/chat_messages',
+    'POST /rest/v1/rpc/chat_send_once',
     'POST /rest/v1/chat_posts',
     'POST /rest/v1/rpc/chat_create_topic',
   ];
-  expect([...sent].sort()).toEqual(writes);
+  expect([...sent].sort()).toEqual([...writes].sort());
+  await vi.advanceTimersByTimeAsync(3000);
   expect((await results).map((result) => result.ok)).toEqual([false, false, false]);
   await vi.advanceTimersByTimeAsync(60_000);
-  expect(sent).toHaveLength(writes.length);
+  expect(sent.slice(3)).toEqual([writes[0], writes[0]]);
   // Each one holds the badge recount back while it is out.
   expect(held).toHaveLength(writes.length);
 });

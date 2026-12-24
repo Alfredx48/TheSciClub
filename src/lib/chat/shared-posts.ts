@@ -127,6 +127,7 @@ export async function sharePost(
   target: ShareTarget,
   authorId: string,
   line: string,
+  identity: string = crypto.randomUUID(),
 ): Promise<ShareResult> {
   try {
     let threadId: string;
@@ -137,7 +138,16 @@ export async function sharePost(
     } else {
       threadId = target.threadId;
     }
-    const sent = await sendMessage(threadId, authorId, line.trim(), [], null, postId);
+    const sent = await sendMessage(
+      threadId,
+      authorId,
+      line.trim(),
+      [],
+      null,
+      postId,
+      undefined,
+      identity,
+    );
     if (!sent.ok) return sent;
     return { ok: true, threadId };
   } catch (e) {
@@ -155,6 +165,7 @@ export async function shareLinkInChat(
   target: ShareTarget,
   authorId: string,
   line: string,
+  identity: string = crypto.randomUUID(),
 ): Promise<ShareResult> {
   try {
     let threadId: string;
@@ -167,7 +178,7 @@ export async function shareLinkInChat(
     }
     const words = line.trim();
     const body = `${words ? `${words}\n\n` : ''}${item.title}\n${item.url}`;
-    const sent = await sendMessage(threadId, authorId, body);
+    const sent = await sendMessage(threadId, authorId, body, [], null, null, undefined, identity);
     if (!sent.ok) return sent;
     return { ok: true, threadId };
   } catch (e) {
