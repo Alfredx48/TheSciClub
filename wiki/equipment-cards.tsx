@@ -12,6 +12,17 @@ import { LINK, PageLink, suggestFor } from './shell';
 const photoForm = (organization: Organization, item: string) =>
   `${suggestFor(organization)}&item=${encodeURIComponent(item)}`;
 
+/** Which of an organization's places have it, by name while there are few. */
+function whereOf({ at = [] }: Equipment, { places }: Organization): string | undefined {
+  const names = places.flatMap(({ id, name, city }) =>
+    at.includes(id) ? (name ?? city ?? []) : [],
+  );
+  if (names.length === 0) return undefined;
+  return names.length > 3
+    ? `At ${names.length} of their ${places.length} places`
+    : `At ${names.join(', ')}`;
+}
+
 interface OneEquipmentProps {
   item: Equipment;
   organization: Organization;
@@ -21,6 +32,7 @@ interface OneEquipmentProps {
 
 function OneEquipment({ item, organization, photo }: OneEquipmentProps) {
   const { name, about, style, eAssist, quad, picture, example, cycle, maker } = item;
+  const where = whereOf(item, organization);
   const page: Page | undefined = cycle
     ? `handcycle=${cycle}`
     : maker
@@ -63,6 +75,7 @@ function OneEquipment({ item, organization, photo }: OneEquipmentProps) {
           )}
         </h3>
         {(style ?? about) && <p className="mt-0.5 text-ink2">{style ?? about}</p>}
+        {where && <p className="mt-0.5 text-ink2">{where}</p>}
         {photo && (
           <p className="mt-2 text-[0.9375rem] text-ink2 [overflow-wrap:anywhere]">
             <Caption {...photo} />

@@ -2950,6 +2950,36 @@
         "sports": ["fishing", "trails"],
         "latitude": 39.223,
         "longitude": -107.7959
+      },
+      {
+        "id": "ORG-108-8",
+        "name": "Cherry Creek State Park",
+        "city": "Aurora",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 39.6298,
+        "longitude": -104.8522,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-108-9",
+        "name": "Trinidad Lake State Park",
+        "city": "Trinidad",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 37.1334,
+        "longitude": -104.589,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-108-10",
+        "name": "Jackson Lake State Park",
+        "city": "Orchard",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 40.3813,
+        "longitude": -104.0799,
+        "sports": ["trails"]
       }
     ],
     "unsure": ["beach", "paddling"]
@@ -18343,6 +18373,26 @@
         "latitude": 35.1164,
         "longitude": -75.986,
         "sports": ["beach"]
+      },
+      {
+        "id": "ORG-667-28",
+        "name": "Carl Sandburg Home National Historic Site",
+        "city": "Flat Rock",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.2677,
+        "longitude": -82.4509,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-29",
+        "name": "Capitol Reef National Park",
+        "city": "Torrey",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 38.067,
+        "longitude": -111.1553,
+        "sports": ["trails"]
       }
     ]
   },
@@ -18746,6 +18796,26 @@
         "country": "USA",
         "latitude": 41.7409,
         "longitude": -73.1607,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-686-10",
+        "name": "Stratton Brook State Park",
+        "city": "Simsbury",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.8596,
+        "longitude": -72.849,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-686-11",
+        "name": "Wadsworth Falls State Park",
+        "city": "Middletown",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.5312,
+        "longitude": -72.6825,
         "sports": ["trails"]
       }
     ]
@@ -19614,6 +19684,36 @@
         "latitude": 27.4787,
         "longitude": -80.3031,
         "sports": ["beach"]
+      },
+      {
+        "id": "ORG-722-23",
+        "name": "Windley Key State Park",
+        "city": "Islamorada",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 24.9503,
+        "longitude": -80.595,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-722-24",
+        "name": "Jonathan Dickinson State Park",
+        "city": "Hobe Sound",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 27.0091,
+        "longitude": -80.1384,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-722-25",
+        "name": "Collier-Seminole State Park",
+        "city": "Naples",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 25.937,
+        "longitude": -81.5596,
+        "sports": ["trails"]
       }
     ]
   },
@@ -20697,6 +20797,16 @@
         "latitude": 31.9657,
         "longitude": -81.0711,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-762-20",
+        "name": "Charlie Elliott Wildlife Center",
+        "city": "Mansfield",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 33.4418,
+        "longitude": -83.7411,
+        "sports": ["trails"]
       }
     ]
   },
@@ -21420,6 +21530,276 @@
         "country": "USA",
         "latitude": 40.7745,
         "longitude": -85.605,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-11",
+        "name": "Brookville Lake",
+        "city": "Brookville",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.5299,
+        "longitude": -84.9986,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-12",
+        "name": "Cagles Mill Lake (Lieber and Cataract Falls SRA)",
+        "city": "Cloverdale",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.4676,
+        "longitude": -86.893,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-13",
+        "name": "Raccoon (Cecil M. Harden Lake)",
+        "city": "Rockville",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.7415,
+        "longitude": -87.1822,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-14",
+        "name": "Clifty Falls State Park",
+        "city": "Madison",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.7542,
+        "longitude": -85.4197,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-15",
+        "name": "Deam Lake",
+        "city": "Borden",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.4704,
+        "longitude": -85.858,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-16",
+        "name": "Falls of the Ohio State Park",
+        "city": "Clarksville",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.2753,
+        "longitude": -85.7629,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-17",
+        "name": "Fort Harrison State Park",
+        "city": "Indianapolis",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.8693,
+        "longitude": -86.019,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-18",
+        "name": "Hardy Lake",
+        "city": "Scottsburg",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.7729,
+        "longitude": -85.6867,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-19",
+        "name": "Harmonie State Park",
+        "city": "New Harmony",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.0687,
+        "longitude": -87.9509,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-20",
+        "name": "Interlake OSRA",
+        "city": "Lynnville",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.2246,
+        "longitude": -87.2266,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-21",
+        "name": "Lincoln State Park",
+        "city": "Lincoln City",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.1019,
+        "longitude": -87.0022,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-22",
+        "name": "Mississinewa Lake",
+        "city": "Peru",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 40.7059,
+        "longitude": -85.9559,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-23",
+        "name": "Monroe Lake",
+        "city": "Bloomington",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.0582,
+        "longitude": -86.4442,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-24",
+        "name": "Ouabache State Park",
+        "city": "Bluffton",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 40.7179,
+        "longitude": -85.1079,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-25",
+        "name": "Patoka Lake",
+        "city": "Birdseye",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.4019,
+        "longitude": -86.6902,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-26",
+        "name": "Prophetstown State Park",
+        "city": "West Lafayette",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 40.508,
+        "longitude": -86.8244,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-27",
+        "name": "Redbird OSRA",
+        "city": "Linton",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.0869,
+        "longitude": -87.2387,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-28",
+        "name": "Shades State Park",
+        "city": "Waveland",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.9392,
+        "longitude": -87.0818,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-29",
+        "name": "Shakamak State Park",
+        "city": "Jasonville",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.1702,
+        "longitude": -87.2387,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-30",
+        "name": "Spring Mill State Park",
+        "city": "Mitchell",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.7327,
+        "longitude": -86.4164,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-31",
+        "name": "Starve Hollow SRA",
+        "city": "Vallonia",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.8151,
+        "longitude": -86.078,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-32",
+        "name": "Summit Lake State Park",
+        "city": "New Castle",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 40.0274,
+        "longitude": -85.308,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-33",
+        "name": "Tippecanoe River State Park",
+        "city": "Winamac",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 41.1316,
+        "longitude": -86.5876,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-34",
+        "name": "Trine SRA",
+        "city": "Angola",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 41.6311,
+        "longitude": -85.0106,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-35",
+        "name": "Turkey Run State Park",
+        "city": "Marshall",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.8942,
+        "longitude": -87.204,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-36",
+        "name": "Versailles State Park",
+        "city": "Versailles",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.0709,
+        "longitude": -85.222,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-798-37",
+        "name": "Whitewater Memorial State Park",
+        "city": "Liberty",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.615,
+        "longitude": -84.9652,
         "sports": ["trails"]
       }
     ]
@@ -23157,6 +23537,26 @@
         "country": "USA",
         "latitude": 42.6217,
         "longitude": -85.4731,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-853-39",
+        "name": "P.H. Hoeft State Park",
+        "city": "Rogers City",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 45.4635,
+        "longitude": -83.8824,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-853-40",
+        "name": "Michigan Fisheries Visitors Center",
+        "city": "Oden",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 45.354,
+        "longitude": -84.8783,
         "sports": ["trails"]
       }
     ]
@@ -28116,6 +28516,26 @@
         "latitude": 27.6779,
         "longitude": -97.185,
         "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1084-28",
+        "name": "Big Bend Ranch State Park",
+        "city": "Presidio",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 29.9219,
+        "longitude": -104.5422,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1084-29",
+        "name": "Colorado Bend State Park",
+        "city": "Bend",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 31.0395,
+        "longitude": -98.4853,
+        "sports": ["trails"]
       }
     ]
   },
@@ -53223,6 +53643,2095 @@
         "sports": ["court"],
         "latitude": 49.6705,
         "longitude": 5.816
+      }
+    ]
+  },
+  {
+    "id": "ORG-1149",
+    "slug": "alabama-state-parks",
+    "name": "Alabama State Parks",
+    "website": "https://www.alapark.com",
+    "places": [
+      {
+        "id": "ORG-1149-1",
+        "name": "Oak Mountain State Park",
+        "city": "Pelham",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 33.3434,
+        "longitude": -86.7222,
+        "sports": ["trails", "golf"]
+      },
+      {
+        "id": "ORG-1149-2",
+        "name": "Lakepoint State Park",
+        "city": "Eufaula",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 31.9906,
+        "longitude": -85.1153,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1149-3",
+        "name": "Gulf State Park",
+        "city": "Gulf Shores",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 30.2669,
+        "longitude": -87.6491,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1149-4",
+        "name": "Monte Sano State Park",
+        "city": "Huntsville",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 34.7312,
+        "longitude": -86.5149,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1149-5",
+        "name": "Joe Wheeler State Park",
+        "city": "Rogersville",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 34.7897,
+        "longitude": -87.385,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1149-6",
+        "name": "Lake Guntersville State Park",
+        "city": "Guntersville",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 34.3949,
+        "longitude": -86.208,
+        "sports": ["trails", "golf"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1150",
+    "slug": "montana-state-parks",
+    "name": "Montana State Parks",
+    "website": "https://fwp.mt.gov",
+    "places": [
+      {
+        "id": "ORG-1150-1",
+        "name": "Lone Pine State Park",
+        "city": "Kalispell",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 48.1767,
+        "longitude": -114.3388,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1150-2",
+        "name": "Lake Elmo State Park",
+        "city": "Billings",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 45.8411,
+        "longitude": -108.4839,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1151",
+    "slug": "north-dakota-state-parks",
+    "name": "North Dakota State Parks",
+    "website": "https://www.parkrec.nd.gov",
+    "places": [
+      {
+        "id": "ORG-1151-1",
+        "name": "Lake Metigoshe State Park",
+        "city": "Bottineau",
+        "region": "ND",
+        "country": "USA",
+        "latitude": 48.9891,
+        "longitude": -100.3264,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1151-2",
+        "name": "Lake Sakakawea State Park",
+        "city": "Pick City",
+        "region": "ND",
+        "country": "USA",
+        "latitude": 47.5197,
+        "longitude": -101.4534,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1152",
+    "slug": "iowa-state-parks",
+    "name": "Iowa State Parks",
+    "website": "https://www.iowadnr.gov",
+    "places": [
+      {
+        "id": "ORG-1152-1",
+        "name": "Big Creek State Park",
+        "city": "Polk City",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.815,
+        "longitude": -93.7438,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1152-2",
+        "name": "Backbone State Park",
+        "city": "Dundee",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 42.6203,
+        "longitude": -91.5627,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1152-3",
+        "name": "Pikes Peak State Park",
+        "city": "McGregor",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 43.0081,
+        "longitude": -91.1735,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1153",
+    "slug": "south-carolina-state-parks",
+    "name": "South Carolina State Parks",
+    "website": "https://southcarolinaparks.com",
+    "places": [
+      {
+        "id": "ORG-1153-1",
+        "name": "Hunting Island State Park",
+        "city": "Hunting Island",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 32.3519,
+        "longitude": -80.4634,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1153-2",
+        "name": "Edisto Beach State Park",
+        "city": "Edisto Island",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 32.5074,
+        "longitude": -80.3103,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1153-3",
+        "name": "Myrtle Beach State Park",
+        "city": "Myrtle Beach",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 33.6506,
+        "longitude": -78.9311,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1153-4",
+        "name": "Paris Mountain State Park",
+        "city": "Greenville",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 34.942,
+        "longitude": -82.3902,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1154",
+    "slug": "louisiana-state-parks",
+    "name": "Louisiana State Parks",
+    "website": "https://www.lastateparks.com",
+    "places": [
+      {
+        "id": "ORG-1154-1",
+        "name": "Jimmie Davis State Park",
+        "city": "Chatham",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 32.2495,
+        "longitude": -92.5204,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1154-2",
+        "name": "Lake D'Arbonne State Park",
+        "city": "Farmerville",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 32.7772,
+        "longitude": -92.4866,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1154-3",
+        "name": "Louisiana State Arboretum",
+        "city": "Ville Platte",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 30.6902,
+        "longitude": -92.2775,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1154-4",
+        "name": "North Toledo Bend State Park",
+        "city": "Zwolle",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 31.5565,
+        "longitude": -93.7455,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1154-5",
+        "name": "Port Hudson State Historic Site",
+        "city": "Jackson",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 30.6888,
+        "longitude": -91.2865,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1154-6",
+        "name": "Sam Houston Jones State Park",
+        "city": "Lake Charles",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 30.298,
+        "longitude": -93.2669,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1154-7",
+        "name": "Bogue Chitto State Park",
+        "city": "Franklinton",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 30.7672,
+        "longitude": -90.1521,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1154-8",
+        "name": "Fontainebleau State Park",
+        "city": "Mandeville",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 30.3361,
+        "longitude": -90.0255,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1155",
+    "slug": "arkansas-state-parks",
+    "name": "Arkansas State Parks",
+    "website": "https://www.arkansasstateparks.com",
+    "places": [
+      {
+        "id": "ORG-1155-1",
+        "name": "Pinnacle Mountain State Park",
+        "city": "Roland",
+        "region": "AR",
+        "country": "USA",
+        "latitude": 34.8344,
+        "longitude": -92.4712,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1155-2",
+        "name": "Logoly State Park",
+        "city": "Magnolia",
+        "region": "AR",
+        "country": "USA",
+        "latitude": 33.3479,
+        "longitude": -93.1849,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1156",
+    "slug": "olmsted-county-parks-oxbow-park-and-zollman-zoo",
+    "name": "Olmsted County Parks (Oxbow Park and Zollman Zoo)",
+    "website": "https://www.olmstedcounty.gov",
+    "places": [
+      {
+        "id": "ORG-1156",
+        "city": "Byron",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.0844,
+        "longitude": -92.6489,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1157",
+    "slug": "jay-c-hormel-nature-center",
+    "name": "Jay C. Hormel Nature Center",
+    "website": "https://www.hormelnaturecenter.org",
+    "places": [
+      {
+        "id": "ORG-1157",
+        "city": "Austin",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 43.6786,
+        "longitude": -92.9396,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1158",
+    "slug": "deep-portage-learning-center",
+    "name": "Deep Portage Learning Center",
+    "website": "https://www.deep-portage.org",
+    "places": [
+      {
+        "id": "ORG-1158",
+        "city": "Hackensack",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 46.93,
+        "longitude": -94.5204,
+        "sports": ["trails", "snow", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1159",
+    "slug": "river-bend-nature-center",
+    "name": "River Bend Nature Center",
+    "website": "https://rbnc.org",
+    "places": [
+      {
+        "id": "ORG-1159",
+        "city": "Faribault",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.2815,
+        "longitude": -93.2485,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1160",
+    "slug": "lexington-parks-and-recreation",
+    "name": "Lexington Parks & Recreation",
+    "website": "https://www.lexingtonky.gov",
+    "places": [
+      {
+        "id": "ORG-1160-1",
+        "name": "Raven Run Nature Sanctuary",
+        "city": "Lexington",
+        "region": "KY",
+        "country": "USA",
+        "latitude": 37.8941,
+        "longitude": -84.3934,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1161",
+    "slug": "cleveland-metroparks",
+    "name": "Cleveland Metroparks",
+    "website": "https://www.clevelandmetroparks.com",
+    "places": [
+      {
+        "id": "ORG-1161",
+        "city": "Cleveland",
+        "region": "OH",
+        "country": "USA",
+        "sports": ["golf"]
+      },
+      {
+        "id": "ORG-1161-1",
+        "name": "Garfield Park Reservation",
+        "city": "Garfield Heights",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.4296,
+        "longitude": -81.6059,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1161-2",
+        "name": "Wallace Lake",
+        "city": "Berea",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.3604,
+        "longitude": -81.8601,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1161-3",
+        "name": "Huntington Beach",
+        "city": "Bay Village",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.4909,
+        "longitude": -81.9346,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1161-4",
+        "name": "Edgewater Beach",
+        "city": "Cleveland",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.4898,
+        "longitude": -81.7401,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1161-5",
+        "name": "Villa Angela Beach",
+        "city": "Cleveland",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.5857,
+        "longitude": -81.5669,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1162",
+    "slug": "kalamazoo-nature-center",
+    "name": "Kalamazoo Nature Center",
+    "website": "https://naturecenter.org",
+    "places": [
+      {
+        "id": "ORG-1162",
+        "city": "Kalamazoo",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.3611,
+        "longitude": -85.5902,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1163",
+    "slug": "historic-charlton-park",
+    "name": "Historic Charlton Park",
+    "website": "https://barrycountyparks.org",
+    "places": [
+      {
+        "id": "ORG-1163",
+        "city": "Hastings",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.6353,
+        "longitude": -85.2118,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1164",
+    "slug": "huron-clinton-metroparks",
+    "name": "Huron-Clinton Metroparks",
+    "website": "https://www.metroparks.com",
+    "places": [
+      {
+        "id": "ORG-1164-1",
+        "name": "Kensington Metropark",
+        "city": "Milford",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.5552,
+        "longitude": -83.632,
+        "sports": ["trails", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1165",
+    "slug": "beaver-creek-reserve",
+    "name": "Beaver Creek Reserve",
+    "website": "https://www.beavercreekreserve.org",
+    "places": [
+      {
+        "id": "ORG-1165",
+        "city": "Fall Creek",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 44.7661,
+        "longitude": -91.2772,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1166",
+    "slug": "dane-county-parks",
+    "name": "Dane County Parks",
+    "website": "https://www.danecountyparks.com",
+    "places": [
+      {
+        "id": "ORG-1166-1",
+        "name": "Capital Springs Recreation Area",
+        "city": "Madison",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 43.0747,
+        "longitude": -89.3842,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1167",
+    "slug": "access-ability-wisconsin",
+    "name": "Access Ability Wisconsin",
+    "website": "https://www.accessabilitywi.org",
+    "places": [
+      {
+        "id": "ORG-1167",
+        "city": "Mineral Point",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 42.8601,
+        "longitude": -90.1798,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1168",
+    "slug": "baltimore-woods-nature-center",
+    "name": "Baltimore Woods Nature Center",
+    "website": "https://baltimorewoods.org",
+    "places": [
+      {
+        "id": "ORG-1168",
+        "city": "Marcellus",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 42.9649,
+        "longitude": -76.3446,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1169",
+    "slug": "lime-hollow-nature-center",
+    "name": "Lime Hollow Nature Center",
+    "website": "https://www.limehollow.org",
+    "places": [
+      {
+        "id": "ORG-1169",
+        "city": "Cortland",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 42.5691,
+        "longitude": -76.2514,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1170",
+    "slug": "soar-experiences",
+    "name": "SOAR Experiences",
+    "website": "https://soarexperiences.org",
+    "places": [
+      {
+        "id": "ORG-1170",
+        "city": "Ellenville",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 41.717,
+        "longitude": -74.3957,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1171",
+    "slug": "blue-ridge-packs-and-tracks",
+    "name": "Blue Ridge Packs and Tracks",
+    "website": "https://www.blueridgepacksandtracks.org",
+    "places": [
+      {
+        "id": "ORG-1171",
+        "city": "Waynesboro",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.0687,
+        "longitude": -78.8894,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1172",
+    "slug": "forest-preserve-district-of-will-county",
+    "name": "Forest Preserve District of Will County",
+    "website": "https://www.reconnectwithnature.org",
+    "places": [
+      {
+        "id": "ORG-1172-1",
+        "name": "Four Rivers Environmental Education Center",
+        "city": "Channahon",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.4295,
+        "longitude": -88.2287,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1173",
+    "slug": "forest-preserve-district-of-dupage-county",
+    "name": "Forest Preserve District of DuPage County",
+    "website": "https://www.dupageforest.org",
+    "places": [
+      {
+        "id": "ORG-1173",
+        "city": "Wheaton",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.8647,
+        "longitude": -88.1102,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1174",
+    "slug": "bernheim-forest-and-arboretum",
+    "name": "Bernheim Forest and Arboretum",
+    "website": "https://bernheim.org",
+    "places": [
+      {
+        "id": "ORG-1174",
+        "city": "Clermont",
+        "region": "KY",
+        "country": "USA",
+        "latitude": 37.9243,
+        "longitude": -85.6623,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1175",
+    "slug": "montgomery-parks",
+    "name": "Montgomery Parks",
+    "website": "https://montgomeryparks.org",
+    "places": [
+      {
+        "id": "ORG-1175",
+        "city": "Wheaton",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.0391,
+        "longitude": -77.0521,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1176",
+    "slug": "bushnell-sage-library",
+    "name": "Bushnell-Sage Library",
+    "website": "https://www.bushnellsagelibrary.org",
+    "places": [
+      {
+        "id": "ORG-1176",
+        "city": "Sheffield",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.1083,
+        "longitude": -73.3529,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1177",
+    "slug": "beaufort-county-passive-parks",
+    "name": "Beaufort County Passive Parks",
+    "website": "https://www.beaufortcountysc.gov",
+    "places": [
+      {
+        "id": "ORG-1177",
+        "city": "Beaufort",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 32.3851,
+        "longitude": -80.6923,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1178",
+    "slug": "lummi-island-heritage-trust",
+    "name": "Lummi Island Heritage Trust",
+    "website": "https://liht.org",
+    "places": [
+      {
+        "id": "ORG-1178",
+        "city": "Lummi Island",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 48.6946,
+        "longitude": -122.67,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1179",
+    "slug": "positive-ride",
+    "name": "Positive Ride",
+    "website": "https://www.positiveride.com",
+    "places": [
+      {
+        "id": "ORG-1179",
+        "city": "San Luis Obispo",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 35.2828,
+        "longitude": -120.6596,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1180",
+    "slug": "trail-access-project",
+    "name": "Trail Access Project",
+    "website": "https://www.trailaccessproject.org",
+    "places": [
+      {
+        "id": "ORG-1180",
+        "city": "Las Vegas",
+        "region": "NV",
+        "country": "USA",
+        "latitude": 36.1674,
+        "longitude": -115.1484,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1181",
+    "slug": "city-of-sand-springs-keystone-ancient-forest",
+    "name": "City of Sand Springs (Keystone Ancient Forest)",
+    "website": "https://www.sandspringsok.gov",
+    "places": [
+      {
+        "id": "ORG-1181",
+        "city": "Sand Springs",
+        "region": "OK",
+        "country": "USA",
+        "latitude": 36.1394,
+        "longitude": -96.11,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1182",
+    "slug": "the-alaska-zoo",
+    "name": "The Alaska Zoo",
+    "website": "https://www.alaskazoo.org",
+    "places": [
+      {
+        "id": "ORG-1182",
+        "city": "Anchorage",
+        "region": "AK",
+        "country": "USA",
+        "latitude": 61.1247,
+        "longitude": -149.7922,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1183",
+    "slug": "beach-mobility-rentals",
+    "name": "Beach Mobility Rentals",
+    "website": "https://www.getonthesand.com",
+    "places": [
+      {
+        "id": "ORG-1183",
+        "city": "Daytona Beach",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 29.2108,
+        "longitude": -81.0228,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1184",
+    "slug": "oceans-of-hope-foundation",
+    "name": "Oceans of Hope Foundation",
+    "website": "https://oceansofhopefoundation.org",
+    "places": [
+      {
+        "id": "ORG-1184",
+        "city": "Daytona Beach",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 29.2108,
+        "longitude": -81.0228,
+        "sports": ["paddling", "surf"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1185",
+    "slug": "aimee-copeland-foundation-all-terrain-georgia",
+    "name": "Aimee Copeland Foundation (All Terrain Georgia)",
+    "website": "https://aimeecopelandfoundation.org",
+    "places": [
+      {
+        "id": "ORG-1185",
+        "city": "Dawsonville",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 34.4212,
+        "longitude": -84.1191,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1186",
+    "slug": "always-choose-adventures",
+    "name": "Always Choose Adventures",
+    "website": "https://www.alwayschooseadventures.org",
+    "places": [
+      {
+        "id": "ORG-1186",
+        "city": "Central City",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 39.8019,
+        "longitude": -105.5142,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1187",
+    "slug": "nephi-city-adaptive-sports",
+    "name": "Nephi City Adaptive Sports",
+    "website": "https://www.nephi.utah.gov",
+    "places": [
+      {
+        "id": "ORG-1187",
+        "city": "Nephi",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 39.7102,
+        "longitude": -111.8363,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1188",
+    "slug": "montech-university-of-montana",
+    "name": "MonTECH, University of Montana",
+    "website": "https://montech.ruralinstitute.umt.edu",
+    "places": [
+      {
+        "id": "ORG-1188",
+        "city": "Missoula",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 46.8701,
+        "longitude": -113.9953,
+        "sports": ["cycling", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1189",
+    "slug": "outdoor-access-project",
+    "name": "Outdoor Access Project",
+    "website": "https://outdooraccessproject.org",
+    "places": [
+      {
+        "id": "ORG-1189",
+        "city": "Payson",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.0424,
+        "longitude": -111.7311,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1190",
+    "slug": "pleasant-grove-adaptive-programs",
+    "name": "Pleasant Grove Adaptive Programs",
+    "website": "https://www.pgcityutah.gov",
+    "places": [
+      {
+        "id": "ORG-1190",
+        "city": "Pleasant Grove",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.364,
+        "longitude": -111.7387,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1191",
+    "slug": "partners-in-adventure",
+    "name": "Partners in Adventure",
+    "website": "https://www.partnersinadventure.org",
+    "places": [
+      {
+        "id": "ORG-1191",
+        "city": "Burlington",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.4762,
+        "longitude": -73.2129,
+        "sports": ["swimming"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1192",
+    "slug": "vermont-state-parks",
+    "name": "Vermont State Parks",
+    "website": "https://vtstateparks.com",
+    "places": [
+      {
+        "id": "ORG-1192-1",
+        "name": "Alburgh Dunes State Park",
+        "city": "Alburgh",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.9267,
+        "longitude": -73.2854,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-2",
+        "name": "Branbury State Park",
+        "city": "Salisbury",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 43.9069,
+        "longitude": -73.0661,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-3",
+        "name": "Bomoseen State Park",
+        "city": "Castleton",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 43.6726,
+        "longitude": -73.2378,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-4",
+        "name": "Brighton State Park",
+        "city": "Island Pond",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.799,
+        "longitude": -71.8489,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-5",
+        "name": "Camp Plymouth State Park",
+        "city": "Ludlow",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 43.4796,
+        "longitude": -72.6915,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-6",
+        "name": "Crystal Lake State Park",
+        "city": "Barton",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.7475,
+        "longitude": -72.1682,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-7",
+        "name": "Emerald Lake State Park",
+        "city": "Dorset",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 43.2798,
+        "longitude": -73.0098,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-8",
+        "name": "Lake Shaftsbury State Park",
+        "city": "Shaftsbury",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 43.0195,
+        "longitude": -73.1834,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-9",
+        "name": "Lake St. Catherine State Park",
+        "city": "Poultney",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 43.4806,
+        "longitude": -73.2023,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-10",
+        "name": "Sand Bar State Park",
+        "city": "Milton",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.6279,
+        "longitude": -73.2372,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-11",
+        "name": "Silver Lake State Park",
+        "city": "Barnard",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 43.7327,
+        "longitude": -72.6138,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1192-12",
+        "name": "Waterbury Center State Park",
+        "city": "Waterbury Center",
+        "region": "VT",
+        "country": "USA",
+        "latitude": 44.3811,
+        "longitude": -72.7284,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1193",
+    "slug": "two-top-mountain-adaptive-sports-foundation",
+    "name": "Two Top Mountain Adaptive Sports Foundation",
+    "website": "https://twotopadaptive.org",
+    "places": [
+      {
+        "id": "ORG-1193-1",
+        "name": "Whitetail Resort",
+        "city": "Mercersburg",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 39.7432,
+        "longitude": -77.9375,
+        "sports": ["snow", "cycling", "surf", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1194",
+    "slug": "neuroworx-utah-rush",
+    "name": "Neuroworx (Utah Rush)",
+    "website": "https://neuroworx.org",
+    "places": [
+      {
+        "id": "ORG-1194",
+        "city": "Sandy",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.5738,
+        "longitude": -111.8915,
+        "sports": ["cycling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1195",
+    "slug": "ultimate-access-equipment",
+    "name": "Ultimate Access Equipment",
+    "website": "https://www.ultimateaccessequipment.com",
+    "places": [
+      {
+        "id": "ORG-1195",
+        "city": "Roy",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 41.1715,
+        "longitude": -112.0274,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1197",
+    "slug": "foresight-ski-guides",
+    "name": "Foresight Ski Guides",
+    "website": "https://www.foresightskiguides.org",
+    "places": [
+      {
+        "id": "ORG-1197",
+        "city": "Vail",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 39.6438,
+        "longitude": -106.3888,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1199",
+    "slug": "camp-smile",
+    "name": "Camp SMILE",
+    "website": "https://www.campsmilemobile.org",
+    "places": [
+      {
+        "id": "ORG-1199",
+        "city": "Mobile",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 30.6913,
+        "longitude": -88.0438,
+        "sports": ["horses", "paddling", "swimming"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1200",
+    "slug": "operation-enduring-warrior",
+    "name": "Operation Enduring Warrior",
+    "website": "https://www.enduringwarrior.org",
+    "places": [
+      {
+        "id": "ORG-1200",
+        "city": "Midlothian",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.4868,
+        "longitude": -77.6473,
+        "sports": ["running"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1201",
+    "slug": "friends-of-staunton-state-park",
+    "name": "Friends of Staunton State Park",
+    "website": "https://friendsofstauntonstatepark.org",
+    "places": [
+      {
+        "id": "ORG-1201-1",
+        "name": "Staunton State Park",
+        "city": "Pine",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 39.5084,
+        "longitude": -105.416,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1202",
+    "slug": "cris-adaptive-adventures",
+    "name": "CRIS Adaptive Adventures",
+    "website": "https://crisadaptive.ca",
+    "places": [
+      {
+        "id": "ORG-1202",
+        "city": "Kelowna",
+        "region": "BC",
+        "country": "Canada",
+        "latitude": 49.8879,
+        "longitude": -119.4959,
+        "sports": ["trails", "cycling", "paddling", "snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1203",
+    "slug": "squamish-adaptive-mountain-biking-association",
+    "name": "Squamish Adaptive Mountain Biking Association",
+    "website": "https://squamishadaptive.com",
+    "places": [
+      {
+        "id": "ORG-1203",
+        "city": "Squamish",
+        "region": "BC",
+        "country": "Canada",
+        "latitude": 49.6981,
+        "longitude": -123.1559,
+        "sports": ["cycling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1204",
+    "slug": "power-to-be",
+    "name": "Power To Be",
+    "website": "https://powertobe.ca",
+    "places": [
+      {
+        "id": "ORG-1204",
+        "city": "Victoria",
+        "region": "BC",
+        "country": "Canada",
+        "latitude": 48.4283,
+        "longitude": -123.3649,
+        "sports": ["paddling", "trails", "climbing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1205",
+    "slug": "adaptive-sports-at-sun-peaks",
+    "name": "Adaptive Sports at Sun Peaks",
+    "website": "https://www.adaptivesportsatsunpeaks.org",
+    "places": [
+      {
+        "id": "ORG-1205",
+        "city": "Sun Peaks",
+        "region": "BC",
+        "country": "Canada",
+        "latitude": 50.8845,
+        "longitude": -119.8823,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1206",
+    "slug": "silverstar-adaptive-snow-sports",
+    "name": "SilverStar Adaptive Snow Sports",
+    "website": "https://ssass.bc.ca",
+    "places": [
+      {
+        "id": "ORG-1206",
+        "city": "Vernon",
+        "region": "BC",
+        "country": "Canada",
+        "latitude": 50.2669,
+        "longitude": -119.2718,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1207",
+    "slug": "vancouver-adaptive-snow-sports",
+    "name": "Vancouver Adaptive Snow Sports",
+    "website": "https://vass.ca",
+    "places": [
+      {
+        "id": "ORG-1207",
+        "city": "North Vancouver",
+        "region": "BC",
+        "country": "Canada",
+        "latitude": 49.3206,
+        "longitude": -123.0738,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1208",
+    "slug": "vancouver-island-society-for-adaptive-snowsports",
+    "name": "Vancouver Island Society for Adaptive Snowsports",
+    "website": "https://visasweb.ca",
+    "places": [
+      {
+        "id": "ORG-1208",
+        "city": "Courtenay",
+        "region": "BC",
+        "country": "Canada",
+        "latitude": 49.6894,
+        "longitude": -124.9955,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1209",
+    "slug": "cads-alberta",
+    "name": "CADS Alberta",
+    "website": "https://cadsalberta.ca",
+    "places": [
+      {
+        "id": "ORG-1209",
+        "region": "AB",
+        "country": "Canada",
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1210",
+    "slug": "cads-calgary",
+    "name": "CADS Calgary",
+    "website": "https://cadscalgary.ca",
+    "places": [
+      {
+        "id": "ORG-1210",
+        "city": "Calgary",
+        "region": "AB",
+        "country": "Canada",
+        "latitude": 51.0809,
+        "longitude": -114.2164,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1211",
+    "slug": "cads-edmonton",
+    "name": "CADS Edmonton",
+    "website": "https://cadsedmonton.ca",
+    "places": [
+      {
+        "id": "ORG-1211",
+        "city": "Edmonton",
+        "region": "AB",
+        "country": "Canada",
+        "latitude": 53.5462,
+        "longitude": -113.4912,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1212",
+    "slug": "cads-national-capital-division",
+    "name": "CADS National Capital Division",
+    "website": "https://cads-ncd.ca",
+    "places": [
+      {
+        "id": "ORG-1212-1",
+        "name": "Calabogie Peaks",
+        "city": "Calabogie",
+        "region": "ON",
+        "country": "Canada",
+        "latitude": 45.269,
+        "longitude": -76.7869,
+        "sports": ["snow"]
+      },
+      {
+        "id": "ORG-1212-2",
+        "name": "Camp Fortune",
+        "city": "Chelsea",
+        "region": "QC",
+        "country": "Canada",
+        "latitude": 45.5108,
+        "longitude": -75.8435,
+        "sports": ["snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1213",
+    "slug": "abilities-in-motion",
+    "name": "Abilities in Motion",
+    "website": "https://abilitiesinmotion.ca",
+    "places": [
+      {
+        "id": "ORG-1213-1",
+        "name": "Earl Rowe Provincial Park",
+        "city": "Alliston",
+        "region": "ON",
+        "country": "Canada",
+        "latitude": 44.1596,
+        "longitude": -79.9073,
+        "sports": ["paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1214",
+    "slug": "heartland-forest",
+    "name": "Heartland Forest",
+    "website": "https://www.heartlandforest.org",
+    "places": [
+      {
+        "id": "ORG-1214",
+        "city": "Niagara Falls",
+        "region": "ON",
+        "country": "Canada",
+        "latitude": 43.1066,
+        "longitude": -79.0639,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1215",
+    "slug": "steadward-centre-university-of-alberta",
+    "name": "Steadward Centre, University of Alberta",
+    "website": "https://www.ualberta.ca",
+    "places": [
+      {
+        "id": "ORG-1215",
+        "city": "Edmonton",
+        "region": "AB",
+        "country": "Canada",
+        "latitude": 53.5462,
+        "longitude": -113.4912,
+        "sports": ["fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1216",
+    "slug": "city-of-duluth-parks-and-recreation",
+    "name": "City of Duluth Parks & Recreation",
+    "website": "https://duluthmn.gov",
+    "places": [
+      {
+        "id": "ORG-1216",
+        "city": "Duluth",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 46.7839,
+        "longitude": -92.1053,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1217",
+    "slug": "wright-county-parks-and-recreation",
+    "name": "Wright County Parks & Recreation",
+    "website": "https://www.co.wright.mn.us/132/Parks-Recreation",
+    "places": [
+      {
+        "id": "ORG-1217",
+        "city": "Buffalo",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 45.2065,
+        "longitude": -93.8667,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1218",
+    "slug": "garvin-park-lyon-county",
+    "name": "Garvin Park (Lyon County)",
+    "places": [
+      {
+        "id": "ORG-1218",
+        "city": "Garvin",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.2157,
+        "longitude": -95.7583,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1219",
+    "slug": "minnesota-zoo",
+    "name": "Minnesota Zoo",
+    "website": "https://mnzoo.org",
+    "places": [
+      {
+        "id": "ORG-1219",
+        "city": "Apple Valley",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.7685,
+        "longitude": -93.1938,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1220",
+    "slug": "quarry-hill-nature-center",
+    "name": "Quarry Hill Nature Center",
+    "website": "https://www.qhnc.org",
+    "places": [
+      {
+        "id": "ORG-1220",
+        "city": "Rochester",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.0323,
+        "longitude": -92.4626,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1221",
+    "slug": "washington-county-parks",
+    "name": "Washington County Parks",
+    "website": "https://www.washingtoncountymn.gov",
+    "places": [
+      {
+        "id": "ORG-1221-1",
+        "name": "Cottage Grove Ravine Regional Park",
+        "city": "Cottage Grove",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.8055,
+        "longitude": -92.8995,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1222",
+    "slug": "dakota-county-parks",
+    "name": "Dakota County Parks",
+    "website": "https://www.co.dakota.mn.us/parks",
+    "places": [
+      {
+        "id": "ORG-1222-1",
+        "name": "Lebanon Hills Regional Park",
+        "city": "Eagan",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.7794,
+        "longitude": -93.1491,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1223",
+    "slug": "dubuque-county-conservation-swiss-valley-nature-center",
+    "name": "Dubuque County Conservation (Swiss Valley Nature Center)",
+    "website": "https://www.mycountyparks.com",
+    "places": [
+      {
+        "id": "ORG-1223",
+        "city": "Peosta",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 42.447,
+        "longitude": -90.8434,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1224",
+    "slug": "sioux-county-conservation",
+    "name": "Sioux County Conservation",
+    "website": "https://siouxcountyparks.org",
+    "places": [
+      {
+        "id": "ORG-1224",
+        "city": "Hawarden",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 42.9957,
+        "longitude": -96.4853,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1225",
+    "slug": "outagamie-county-parks",
+    "name": "Outagamie County Parks",
+    "website": "https://www.outagamie.gov",
+    "places": [
+      {
+        "id": "ORG-1225",
+        "city": "Appleton",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 44.2593,
+        "longitude": -88.4102,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1226",
+    "slug": "westchester-county-parks",
+    "name": "Westchester County Parks",
+    "website": "https://parks.westchestergov.com",
+    "places": [
+      {
+        "id": "ORG-1226",
+        "city": "Mount Kisco",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 41.2,
+        "longitude": -73.7305,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1227",
+    "slug": "new-york-state-parks",
+    "name": "New York State Parks",
+    "website": "https://parks.ny.gov",
+    "places": [
+      {
+        "id": "ORG-1227-1",
+        "name": "Chenango Valley State Park",
+        "city": "Chenango Forks",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 42.2169,
+        "longitude": -75.8395,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1227-2",
+        "name": "Rockefeller State Park Preserve",
+        "city": "Pleasantville",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 41.1077,
+        "longitude": -73.831,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1228",
+    "slug": "metroparks-toledo",
+    "name": "Metroparks Toledo",
+    "website": "https://metroparkstoledo.com",
+    "places": [
+      {
+        "id": "ORG-1228",
+        "city": "Toledo",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.6779,
+        "longitude": -83.5819,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1229",
+    "slug": "pittsburgh-parks-conservancy-frick-park",
+    "name": "Pittsburgh Parks Conservancy (Frick Park)",
+    "website": "https://pittsburghparks.org",
+    "places": [
+      {
+        "id": "ORG-1229",
+        "city": "Pittsburgh",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.4365,
+        "longitude": -79.9076,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1230",
+    "slug": "howard-county-recreation-and-parks",
+    "name": "Howard County Recreation & Parks",
+    "website": "https://www.howardcountymd.gov/rap",
+    "places": [
+      {
+        "id": "ORG-1230",
+        "city": "Columbia",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.1748,
+        "longitude": -76.8311,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1231",
+    "slug": "forsyth-county-parks-sawnee-mountain-preserve",
+    "name": "Forsyth County Parks (Sawnee Mountain Preserve)",
+    "places": [
+      {
+        "id": "ORG-1231-1",
+        "name": "Sawnee Mountain Preserve",
+        "city": "Cumming",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 34.2368,
+        "longitude": -84.1518,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1232",
+    "slug": "peoria-park-district",
+    "name": "Peoria Park District",
+    "website": "https://peoriaparks.org",
+    "places": [
+      {
+        "id": "ORG-1232",
+        "city": "West Peoria",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 40.6925,
+        "longitude": -89.6279,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1233",
+    "slug": "forest-preserve-district-of-kane-county",
+    "name": "Forest Preserve District of Kane County",
+    "website": "https://www.kaneforest.com",
+    "places": [
+      {
+        "id": "ORG-1233",
+        "city": "Geneva",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.8875,
+        "longitude": -88.3054,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1234",
+    "slug": "giant-city-state-park",
+    "name": "Giant City State Park",
+    "website": "https://dnr.illinois.gov/parks/park.giantcity.html",
+    "places": [
+      {
+        "id": "ORG-1234",
+        "city": "Makanda",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 37.6176,
+        "longitude": -89.192,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1235",
+    "slug": "city-of-laguna-beach",
+    "name": "City of Laguna Beach",
+    "website": "https://www.lagunabeachcity.net",
+    "places": [
+      {
+        "id": "ORG-1235",
+        "city": "Laguna Beach",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.5427,
+        "longitude": -117.7854,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1236",
+    "slug": "north-dakota-game-and-fish-department",
+    "name": "North Dakota Game and Fish Department",
+    "website": "https://gf.nd.gov/disabled-services",
+    "places": [
+      {
+        "id": "ORG-1236",
+        "city": "Bismarck",
+        "region": "ND",
+        "country": "USA",
+        "latitude": 46.7957,
+        "longitude": -100.8164,
+        "sports": ["trails", "fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1237",
+    "slug": "missouri-disabled-sportsmen",
+    "name": "Missouri Disabled Sportsmen",
+    "website": "https://www.missouridisabledsportsmen.org",
+    "places": [
+      {
+        "id": "ORG-1237",
+        "city": "Moberly",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 39.4201,
+        "longitude": -92.4364,
+        "sports": ["fishing", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1239",
+    "slug": "mecklenburg-county-park-and-recreation",
+    "name": "Mecklenburg County Park and Recreation",
+    "website": "https://parkandrec.mecknc.gov",
+    "places": [
+      {
+        "id": "ORG-1239",
+        "city": "Charlotte",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.2213,
+        "longitude": -80.8396,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1240",
+    "slug": "pipestem-resort-state-park",
+    "name": "Pipestem Resort State Park",
+    "website": "https://wvstateparks.com/park/pipestem-resort-state-park/",
+    "places": [
+      {
+        "id": "ORG-1240",
+        "city": "Pipestem",
+        "region": "WV",
+        "country": "USA",
+        "latitude": 37.542,
+        "longitude": -80.9828,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1241",
+    "slug": "lake-murray-state-park",
+    "name": "Lake Murray State Park",
+    "website": "https://www.travelok.com/state-parks/lake-murray-state-park",
+    "places": [
+      {
+        "id": "ORG-1241",
+        "city": "Ardmore",
+        "region": "OK",
+        "country": "USA",
+        "latitude": 34.1729,
+        "longitude": -97.1309,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1242",
+    "slug": "nebraska-game-and-parks",
+    "name": "Nebraska Game and Parks",
+    "website": "https://outdoornebraska.gov",
+    "places": [
+      {
+        "id": "ORG-1242-1",
+        "name": "Ponca State Park",
+        "city": "Ponca",
+        "region": "NE",
+        "country": "USA",
+        "latitude": 42.6113,
+        "longitude": -96.7247,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1243",
+    "slug": "new-jersey-state-parks",
+    "name": "New Jersey State Parks",
+    "website": "https://dep.nj.gov/parksandforests",
+    "places": [
+      {
+        "id": "ORG-1243",
+        "region": "NJ",
+        "country": "USA",
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1244",
+    "slug": "pennsylvania-state-parks",
+    "name": "Pennsylvania State Parks",
+    "website": "https://www.pa.gov/agencies/dcnr",
+    "places": [
+      {
+        "id": "ORG-1244",
+        "city": "Harrisburg",
+        "region": "PA",
+        "country": "USA",
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1245",
+    "slug": "seacoast-science-center",
+    "name": "Seacoast Science Center",
+    "website": "https://www.seacoastsciencecenter.org",
+    "places": [
+      {
+        "id": "ORG-1245",
+        "city": "Rye",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 43.012,
+        "longitude": -70.7719,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1246",
+    "slug": "somerset-county-park-commission",
+    "name": "Somerset County Park Commission",
+    "website": "https://www.somersetcountyparks.org",
+    "places": [
+      {
+        "id": "ORG-1246",
+        "city": "Bridgewater",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 40.5598,
+        "longitude": -74.5517,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1247",
+    "slug": "anoka-county-parks",
+    "name": "Anoka County Parks",
+    "website": "https://www.anokacountymn.gov",
+    "places": [
+      {
+        "id": "ORG-1247",
+        "city": "Lino Lakes",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 45.1602,
+        "longitude": -93.0888,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1248",
+    "slug": "parklands-foundation",
+    "name": "ParkLands Foundation",
+    "website": "https://www.parklandsfoundation.org",
+    "places": [
+      {
+        "id": "ORG-1248",
+        "city": "Bloomington",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 40.4798,
+        "longitude": -88.9939,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1249",
+    "slug": "kreher-preserve-and-nature-center-auburn-university",
+    "name": "Kreher Preserve and Nature Center, Auburn University",
+    "website": "https://kpnc.auburn.edu",
+    "places": [
+      {
+        "id": "ORG-1249",
+        "city": "Auburn",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 32.6099,
+        "longitude": -85.4808,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1250",
+    "slug": "necedah-national-wildlife-refuge",
+    "name": "Necedah National Wildlife Refuge",
+    "website": "https://www.fws.gov/refuge/necedah",
+    "places": [
+      {
+        "id": "ORG-1250",
+        "city": "Necedah",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 44.0254,
+        "longitude": -90.0721,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-1251",
+    "slug": "jeffers-petroglyphs-minnesota-historical-society",
+    "name": "Jeffers Petroglyphs (Minnesota Historical Society)",
+    "website": "https://www.mnhs.org",
+    "places": [
+      {
+        "id": "ORG-1251",
+        "city": "Comfrey",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.1102,
+        "longitude": -94.9047,
+        "sports": ["trails"]
       }
     ]
   }

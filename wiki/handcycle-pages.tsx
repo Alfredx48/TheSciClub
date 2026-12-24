@@ -62,9 +62,15 @@ const nameOf = ({ organization }: Place) => organization.name;
 const nothing = () => undefined;
 const PHOTOS: Readonly<Record<string, readonly Photo[]>> = makerPhotos;
 
-/** Where an organization that has one of these takes people cycling. */
+/** The places that have one of these: those named, else where the organization takes people cycling. */
 function having(is: (item: Equipment) => boolean): Place[] {
-  return ORGANIZATIONS.filter((one) => detailsOf(one).equipment?.some(is)).flatMap(({ places }) => {
+  return ORGANIZATIONS.flatMap((organization) => {
+    const { places } = organization;
+    const theirs =
+      detailsOf(organization).equipment?.filter((item) => !item.unsure && is(item)) ?? [];
+    if (theirs.length === 0) return [];
+    if (theirs.every(({ at }) => at))
+      return places.filter(({ id }) => theirs.some(({ at }) => at?.includes(id)));
     const cycling = places.filter(({ sports }) => sports.includes('cycling'));
     return cycling.length > 0 ? cycling : places;
   });
@@ -151,10 +157,15 @@ export function Where({ title, riding, makers, own, makersOnly, add = SUGGEST }:
   );
 }
 
+/** How many are named before the rest are asked for. */
+const MOST = 12;
+
 function Named({ groups }: { groups: readonly [Organization, readonly Place[]][] }) {
+  const [all, setAll] = useState(false);
+  const shown = all || groups.length <= MOST + 3 ? groups : groups.slice(0, MOST);
   return (
     <ul className="mt-1.5 grid gap-2.5">
-      {groups.map(([organization, places]) => {
+      {shown.map(([organization, places]) => {
         const towns = [...new Set(places.map(townOf).filter(Boolean))];
         return (
           <li key={organization.id}>
@@ -169,6 +180,19 @@ function Named({ groups }: { groups: readonly [Organization, readonly Place[]][]
           </li>
         );
       })}
+      {shown.length < groups.length && (
+        <li>
+          <button
+            type="button"
+            className={`${LINK} inline-flex min-h-11 items-center`}
+            onClick={() => {
+              setAll(true);
+            }}
+          >
+            Show all {groups.length} organizations
+          </button>
+        </li>
+      )}
     </ul>
   );
 }
@@ -513,8 +537,10 @@ export function MakerPage({ maker }: { maker: Organization }) {
   const cycles = HANDCYCLES.filter((one) => one.maker === (SELLS[slug] ?? slug));
   const riding = useMemo(() => {
     const made = new Set(cycles.map((one) => one.slug));
-    return having(({ cycle, name: item }) => (cycle ? made.has(cycle) : item === name));
-  }, [cycles, name]);
+    return having(({ cycle, name: item, maker: by }) =>
+      cycle ? made.has(cycle) : by === slug || item === name,
+    );
+  }, [cycles, name, slug]);
   const [place] = places;
   const photos = [...photosSentOf(maker.id), ...(PHOTOS[slug] ?? [])];
   const town = place ? townOf(place) : '';
