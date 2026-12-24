@@ -19,6 +19,7 @@ import { ProsAndCons } from './handcycle-cards';
 import { FromMaker, Where } from './handcycle-pages';
 import { ITEMS, itemsOf } from './items';
 import { withGuide } from './load-guide';
+import { othersNear } from './order';
 import {
   byOrganization,
   COUNTED_SPORTS,
@@ -378,7 +379,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
   const { gone, madeBy, note, videos = [], dealers = [], sources = [] } = item;
   const kind = typeNamed(typeSlug(sport, type ?? ''));
   const maker = makerOf(item.maker);
-  const others = itemsOf(sport, type ?? null).filter((one) => one !== item);
+  const others = othersNear(item, itemsOf(sport, type ?? null));
   const [first, ...rest] = pictures;
   const photos = [
     ...photosSentOf(`item-${slug}`),

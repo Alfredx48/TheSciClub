@@ -10,6 +10,7 @@ import { FUNDERS } from './grants';
 import { HANDCYCLES, styleOf } from './handcycles';
 import { WikiMap } from './lazy-map';
 import { MapCredit } from './map-credit';
+import { together } from './order';
 import {
   type Details,
   detailsOf,
@@ -248,7 +249,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
 
   const sent = sentFor(organization);
   const { photos: sentPhotos = [], rides = [], bySport = {} } = sent;
-  const equipment = withSent(details.equipment ?? [], sentPhotos).map(withExample);
+  const equipment = together(withSent(details.equipment ?? [], sentPhotos).map(withExample));
   const photoOf = (item: Equipment) => sentPhotos.find((one) => one.item === item.name);
   const { lead, more } = introOf(details.about ?? []);
   // Written over what was here, so it often begins with the words that lead the page.
