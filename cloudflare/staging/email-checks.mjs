@@ -28,7 +28,7 @@ test('only a signed sign-in event for the approved ID and alias can send to the 
   async function send(id, email, action = 'magiclink', valid = true, settings = env) {
     const now = new Date();
     const body = JSON.stringify({
-      user: { id, email },
+      user: { id, email, user_metadata: { first_name: 'Example' } },
       email_data: {
         email_action_type: action,
         token: '012345',
@@ -80,6 +80,15 @@ test('only a signed sign-in event for the approved ID and alias can send to the 
     assert.equal(visible.match(/012345/g)?.length, 1);
   }
   assert.equal(await send(extra.id, tester.alias, 'magiclink', true, config), 403);
+  const unnamed = {
+    ...config,
+    STAGING_TESTERS: JSON.stringify([{ ...tester, firstName: null }, extra]),
+  };
+  assert.equal(await send(tester.id, tester.alias, 'magiclink', true, unnamed), 200);
+  assert.match(sent[2].text, /^Hi Example, your staging sign-in code/);
+  assert.equal(await send(extra.id, extra.alias, 'magiclink', true, unnamed), 200);
+  assert.match(sent[3].html, />Your verification code is 012345/);
+  assert.ok(!sent[3].html.includes('Hi Example'));
 });
 test('unknown requests look the same and do not reach Auth', async (t) => {
   const calls = [];

@@ -33,14 +33,18 @@ export async function deliver(req, env) {
       ? JSON.parse(env.STAGING_TESTERS).find((t) => t.id === tester.owner && !t.owner)
       : tester;
     if (!recipient || !JSON.parse(env.STAGING_IDS).includes(recipient.id)) return rejected();
+    // An onboarding alias can have a different profile from the receiving tester.
+    const metadata = tester.owner ? undefined : user.user_metadata;
+    const first = [recipient.firstName, metadata?.first_name, metadata?.given_name]
+      .find((value) => typeof value === 'string' && value.trim())
+      ?.trim();
     const message = render({
       action: join ? 'signup' : 'magiclink',
       code: data.token,
       hash: data.token_hash,
-      firstName: recipient.firstName,
+      firstName: first,
       redirect: destination,
     });
-    const first = recipient.firstName?.trim();
     const greeting = first ? `Hi ${first}, your` : 'Your';
     const res = await fetch('https://api.resend.com/emails', {
       method: 'POST',
