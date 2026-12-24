@@ -240,7 +240,7 @@ export function ItemCards({ items }: { items: readonly Item[] }) {
           onClick={() => {
             setAll(true);
           }}
-          className={`${LINK} mt-4 min-h-11`}
+          className={`${LINK} mt-4 block min-h-11`}
         >
           Show all {ordered.length} models
         </button>
