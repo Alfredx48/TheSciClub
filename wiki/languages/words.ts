@@ -121,11 +121,14 @@ const numberIn = (text: string) => Number(text.replace(/[^\d.]/g, ''));
 const money = (text: string) => {
   const dollars = /^\$\s?([\d,]+)$/.exec(text)?.[1];
   return dollars
-    ? numberIn(dollars).toLocaleString(localeNow(), {
-        style: 'currency',
-        currency: 'USD',
-        maximumFractionDigits: 0,
-      })
+    ? numberIn(dollars)
+        .toLocaleString(localeNow(), {
+          style: 'currency',
+          currency: 'USD',
+          maximumFractionDigits: 0,
+        })
+        // French, Spanish and Portuguese say whose dollars. The texts just write "$".
+        .replace(/US\$|\$US/, '$')
     : text;
 };
 /** "1,234" and "1.5", as the data and the pages write them. */
