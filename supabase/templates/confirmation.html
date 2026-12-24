@@ -9,8 +9,7 @@
         <td style="padding:0 0 24px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:bold;color:#112b4c;">The SCI Club</td>
       </tr>
     </table>
-    <p style="margin:0 0 8px;">{{ with or .Data.first_name .Data.given_name .Data.display_name .Data.full_name .Data.name }}Hi {{ . }}, your verification code is{{ else }}Your verification code is{{ end }}</p>
-    <p style="margin:0 0 8px;font-size:34px;font-weight:bold;letter-spacing:4px;font-family:'Courier New',Courier,monospace;">{{ .Token }}</p>
+    <p style="margin:0 0 8px;">{{ with or .Data.first_name .Data.given_name .Data.display_name .Data.full_name .Data.name }}Hi {{ . }}, your verification code is{{ else }}Your verification code is{{ end }} <span style="display:block;padding-top:8px;font-size:34px;font-weight:bold;letter-spacing:4px;font-family:'Courier New',Courier,monospace;">{{ .Token }}</span></p>
     <p style="margin:0 0 28px;">To copy the code, press and hold the code and tap Copy. Then tap Paste code where you are joining.</p>
     <p style="margin:0 0 20px;">Or tap the button to confirm your email and finish joining The SCI Club.</p>
     <p style="margin:0 0 32px;">
