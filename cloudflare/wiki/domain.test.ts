@@ -21,7 +21,7 @@ describe("the wiki's address", () => {
 
   it('refuses every AI training crawler that robots.txt names, and no search engine', async () => {
     // Names that are only read in robots.txt: no crawler calls itself by them.
-    const optOuts = ['__usage_ai-training', 'Google-Extended', 'Applebot-Extended'];
+    const optOuts = ['Google-Extended', 'Applebot-Extended'];
     for (const agent of AI_TRAINING.filter((name) => !optOuts.includes(name))) {
       expect([agent, await statusFor(agent)]).toEqual([agent, 403]);
       expect([agent, await statusFor(agent, '/robots.txt')]).toEqual([agent, 200]);
@@ -31,8 +31,10 @@ describe("the wiki's address", () => {
       'bingbot',
       'DuckDuckBot',
       'Applebot',
+      'GPTBot',
       'OAI-SearchBot',
       'ChatGPT-User',
+      'ClaudeBot',
       'Claude-SearchBot',
       'PerplexityBot',
       'facebookexternalhit',
