@@ -1,0 +1,202 @@
+diff --git a/src/lib/auth-email.ts b/src/lib/auth-email.ts
+index 3b70666f..c980b25c 100644
+--- a/src/lib/auth-email.ts
++++ b/src/lib/auth-email.ts
+@@ -143,4 +143,11 @@
+ 
+ export async function signUpWithEmail(email: string, password: string): Promise<Result> {
++  if (location.hostname === 'staging.thesciclub.com') {
++    const { error } = await getSupabase().auth.signInWithOtp({
++      email: cleanEmail(email),
++      options: { shouldCreateUser: false, data: { staging_join: true } },
++    });
++    return error ? { ok: false, error: 'Could not request a staging code.' } : { ok: true };
++  }
+   const next = signInDestination(window.location.search);
+   const query = new URLSearchParams({ [CONFIRMED_PARAM]: '1', next });
+@@ -263,4 +270,5 @@
+   password: string,
+ ): Promise<'in' | 'waiting' | 'stop'> {
++  if (location.hostname === 'staging.thesciclub.com') return 'stop';
+   try {
+     const { error } = await getSupabase().auth.signInWithPassword({
+@@ -287,4 +295,11 @@
+ 
+ export async function resendConfirmation(email: string): Promise<Result> {
++  if (location.hostname === 'staging.thesciclub.com') {
++    const { error } = await getSupabase().auth.signInWithOtp({
++      email: cleanEmail(email),
++      options: { shouldCreateUser: false, data: { staging_join: true } },
++    });
++    return error ? { ok: false, error: 'Could not request a staging code.' } : { ok: true };
++  }
+   const next = signInDestination(window.location.search);
+   const query = new URLSearchParams({ [CONFIRMED_PARAM]: '1', next });
+diff --git a/src/lib/joining.ts b/src/lib/joining.ts
+index bb83c70f..417b0baa 100644
+--- a/src/lib/joining.ts
++++ b/src/lib/joining.ts
+@@ -17,4 +17,6 @@
+  */
+ export async function fetchJoiningIsOpen(): Promise<boolean> {
++  if (location.hostname === 'staging.thesciclub.com')
++    return new URLSearchParams(location.search).get('onboarding') === '1';
+   try {
+     const response = await getSupabase().rpc('joining_is_open');
+diff --git a/src/lib/register-worker.ts b/src/lib/register-worker.ts
+index f4d8a760..488657e5 100644
+--- a/src/lib/register-worker.ts
++++ b/src/lib/register-worker.ts
+@@ -11,4 +11,5 @@
+  */
+ export function registerWorker(): void {
++  if (location.hostname === 'staging.thesciclub.com') return;
+   if (isNative() || !('serviceWorker' in navigator)) return;
+   const register = () => {
+diff --git a/src/lib/sign-in-account.ts b/src/lib/sign-in-account.ts
+index 79acb3e6..b7429d8b 100644
+--- a/src/lib/sign-in-account.ts
++++ b/src/lib/sign-in-account.ts
+@@ -12,4 +12,5 @@
+   by: { phone: string } | { email: string },
+ ): Promise<boolean | null> {
++  if (location.hostname === 'staging.thesciclub.com') return null;
+   try {
+     const answer: { data: unknown; error: unknown } = await getSupabase().rpc(
+diff --git a/src/lib/supabase.ts b/src/lib/supabase.ts
+index eefdc277..1dc57aac 100644
+--- a/src/lib/supabase.ts
++++ b/src/lib/supabase.ts
+@@ -23,4 +23,12 @@
+ export function getSupabase(): SupabaseClient {
+   if (client) return client;
++  // Retire only the old staging suggestion, leaving the pending sign-in intact.
++  try {
++    localStorage.removeItem('stage:last-email');
++    localStorage.removeItem('stage:requested-email');
++    sessionStorage.removeItem('stage:forgot-email');
++  } catch {
++    // Storage can be unavailable in private browsing.
++  }
+ 
+   const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
+@@ -45,5 +53,15 @@
+   // Every request is timed for page speed (src/lib/page-speed.ts); a write
+   // lets the kept tabs' reads go (src/lib/kept-reads.ts).
+-  const global = { fetch: noticeWrites(paceReads(timedFetch())) };
++  const send = noticeWrites(paceReads(timedFetch()));
++  // Only email requests and code checks need staging address translation.
++  const global = { fetch: ((input, init) => {
++    const endpoint = new URL(input instanceof Request ? input.url : String(input), location.href);
++    if (endpoint.origin === url && (endpoint.pathname === '/auth/v1/otp' || endpoint.pathname === '/auth/v1/verify') && init?.method === 'POST') {
++      return fetch('/_staging/' + (endpoint.pathname.endsWith('/otp') ? 'request' : 'verify'), {
++        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: init.body ?? null, signal: init.signal ?? null,
++      });
++    }
++    return send(input, init);
++  }) as typeof fetch };
+   // Let the screen decide when to recover. The SDK otherwise retries failed
+   // table reads before our caller can coalesce them or show a stale state.
+diff --git a/src/lib/visit-log.ts b/src/lib/visit-log.ts
+index 2991517f..65d163bc 100644
+--- a/src/lib/visit-log.ts
++++ b/src/lib/visit-log.ts
+@@ -25,4 +25,5 @@
+ /** The log this copy of the app sends to, and its admin site reads. */
+ export function logAddress(): string | null {
++  if (location.hostname === 'staging.thesciclub.com') return null;
+   const { VITE_VISIT_LOG, VITE_SUPABASE_URL, PROD } = import.meta.env;
+   if (VITE_VISIT_LOG) return VITE_VISIT_LOG;
+diff --git a/src/lib/web-analytics.ts b/src/lib/web-analytics.ts
+index 4888851d..e2afa880 100644
+--- a/src/lib/web-analytics.ts
++++ b/src/lib/web-analytics.ts
+@@ -33,4 +33,5 @@
+ /** Counts this page by its kind; the frame follows each page after. */
+ export function countVisit(pathname: string, origin: string = COUNT_ORIGIN): void {
++  if (location.hostname === 'staging.thesciclub.com') return;
+   if (origin === '' || isNative() || !import.meta.env.PROD) return;
+   // Local production builds used for load tests must not count as club visits.
+--- a/src/routes/onboarding/page.tsx
++++ b/src/routes/onboarding/page.tsx
+@@ -1038,5 +1038,5 @@
+       return;
+     }
+-    setAwaiting({ email: data.email, password });
++    setAwaiting(null);
+     rememberAwaiting(data.email);
+     set({ password: '' });
+@@ -1234,5 +1234,5 @@
+       }
+       openSignInEmail(Date.now() - (sent.ok ? 0 : sentAgo(sent.sentAlready)));
+-      if (sent.ok) setNotice('Sent again.');
++      if (sent.ok) setNotice('New email requested.');
+       return;
+     }
+@@ -1549,5 +1549,5 @@
+           : keptCodeSent('email')?.to === cleanEmail(data.email)
+             ? 'Enter existing code or resend'
+-            : 'Email me a link'
++            : 'Email me a code'
+         : step === 'join'
+           ? 'Continue'
+--- a/src/routes/onboarding/sign-in-steps.tsx
++++ b/src/routes/onboarding/sign-in-steps.tsx
+@@ -8,5 +8,5 @@
+ import { PasswordReveal } from '@/components/password-reveal';
+ import { appleSignInEnabled } from '@/lib/apple-sign-in';
+-import { CODE_LENGTH, CONFIRMATION_FROM } from '@/lib/auth-email';
++import { CODE_LENGTH } from '@/lib/auth-email';
+ import type { BrowserSignIn } from '@/lib/browser-sign-in';
+ import type { GoogleInBrowser } from '@/lib/google-in-browser';
+@@ -346,5 +346,5 @@
+ /** What Welcome back says: the email comes first now (the owner, 2026-12-08). */
+ const SIGN_IN_HINT =
+-  'Sign in with a link to your email, a code to your number, or the way you joined.';
++  'Sign in with an email code or the way you joined.';
+ 
+ /** Welcome back's email: a code to it, or the password for those who have one. */
+@@ -441,5 +441,5 @@
+         </button>
+         {emailButton.onLinkInstead ? (
+-          <LinkButton onClick={emailButton.onLinkInstead}>Email me a link instead</LinkButton>
++          <LinkButton onClick={emailButton.onLinkInstead}>Email me a code instead</LinkButton>
+         ) : null}
+       </div>
+@@ -592,5 +592,5 @@
+         </>
+       ) : (
+-        <Fine>We email you a link and a code to sign in with.</Fine>
++        <Fine>We email you a six-digit sign-in code.</Fine>
+       )}
+     </>
+@@ -774,5 +774,5 @@
+   return (
+     <p className="mt-4 text-[0.875rem] text-ink leading-[1.5]">
+-      {what} sent at{' '}
++      {what === 'Email' ? 'Email requested' : 'Text sent'} at{' '}
+       <b>{new Date(at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })}</b>
+     </p>
+@@ -799,5 +799,5 @@
+   onChangeAddress,
+   onCode,
+-  from = CONFIRMATION_FROM,
++  from = 'noreply@thesciclub.com',
+   anyDevice = false,
+   sentAt = null,
+@@ -857,5 +857,5 @@
+       <Question>{title}</Question>
+       <Sub>
+-        We emailed a link and a code to <b className="text-ink">{email}</b>
++        If approved, look for {anyDevice ? 'a link and code' : 'a code'} sent to <b className="text-ink">{email}</b>
+         {from ? (
+           <>
+@@ -866,6 +866,6 @@
+         {anyDevice
+           ? `Tap the button in it, on any device, to ${what}, or enter its ${CODE_LENGTH}-digit code below. This screen moves on once you confirm.`
+-          : `Tap the button in it on this device to ${what}, or enter its ${CODE_LENGTH}-digit code below to go straight in.`}{' '}
+-        Look in spam if it does not arrive in a minute.
++          : `Enter its ${CODE_LENGTH}-digit code below to ${what}.`}{' '}
++        No email? Check spam or tap Resend email below for a fresh code.
+       </Sub>
+       <SentAt what="Email" at={sentAt} />

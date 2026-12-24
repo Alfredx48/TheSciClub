@@ -1,0 +1,126 @@
+diff --git a/src/lib/keep-typing-in-view.ts b/src/lib/keep-typing-in-view.ts
+index d68a4477..d33cecd5 100644
+--- a/src/lib/keep-typing-in-view.ts
++++ b/src/lib/keep-typing-in-view.ts
+@@ -19,4 +19,10 @@ export function revealTyping(root: HTMLElement = document.documentElement): void
+   const box = document.activeElement;
+   if (!takesTyping(box) || !(box instanceof HTMLElement) || !('keyboard' in root.dataset)) return;
++  // Leave an already visible sign-in email in place while the keyboard opens.
++  if (box.hasAttribute('data-signin-contact') && window.visualViewport) {
++    const { top, bottom } = box.getBoundingClientRect();
++    const { offsetTop, height } = window.visualViewport;
++    if (top >= offsetTop && bottom <= offsetTop + height) return;
++  }
+   // Any box: the app's frame is shorter too, and a box low in it can be left below what it
+   // shows (keyboard-check's `frame`). Send goes with it only in a sheet, where the two fit;
+diff --git a/src/routes/onboarding/page.tsx b/src/routes/onboarding/page.tsx
+index 4a1d8103..d0a787e8 100644
+--- a/src/routes/onboarding/page.tsx
++++ b/src/routes/onboarding/page.tsx
+@@ -23,4 +23,5 @@ import {
+ import { useBrowserSignIn } from '@/lib/browser-sign-in';
+ import { describeError } from '@/lib/describe-error';
++import { platformWords, surface } from '@/lib/device-check';
+ import { type EmailProof, emailProofNow, sendEmailLink } from '@/lib/email-proof';
+ import {
+@@ -750,10 +751,14 @@ export default function OnboardingPage() {
+     if (resendLeft <= 0) return;
+     const timer = window.setTimeout(() => {
+-      setResendLeft((n) => n - 1);
++      setResendLeft((n) =>
++        step === 'check-email' && emailCodeFor === 'signin' && codeSentAt
++          ? resendWaitLeft(codeSentAt)
++          : n - 1,
++      );
+     }, 1000);
+     return () => {
+       window.clearTimeout(timer);
+     };
+-  }, [resendLeft]);
++  }, [resendLeft, step, emailCodeFor, codeSentAt]);
+ 
+   /** Google's widget picked an account; a session follows and the gate takes over. */
+@@ -1542,5 +1547,7 @@ export default function OnboardingPage() {
+         ? usePassword
+           ? 'Sign in'
+-          : 'Email me a link'
++          : keptCodeSent('email')?.to === cleanEmail(data.email)
++            ? 'Enter existing code or resend'
++            : 'Email me a link'
+         : step === 'join'
+           ? 'Continue'
+@@ -1587,4 +1594,5 @@ export default function OnboardingPage() {
+   return (
+     <StepFrame
++      key={step === 'check-email' ? 'email-code' : 'onboarding'}
+       stepNumber={n}
+       totalSteps={questions.length}
+@@ -1741,4 +1749,19 @@ export default function OnboardingPage() {
+             </LinkButton>
+           ) : null}
++          {step === 'signin' && import.meta.env.VITE_APP_BUILT ? (
++            <p className="mt-1 text-center text-[0.75rem] text-grey">
++              Last updated{' '}
++              {new Date(`${import.meta.env.VITE_APP_BUILT}Z`).toLocaleString('en-US', {
++                timeZone: 'America/Los_Angeles',
++                month: 'short',
++                day: 'numeric',
++                year: 'numeric',
++                hour: 'numeric',
++                minute: '2-digit',
++                timeZoneName: 'short',
++              })}
++              {` · ${platformWords(surface(), navigator.userAgent, navigator.maxTouchPoints)}`}
++            </p>
++          ) : null}
+           {step === 'forgot' && forgotSent ? (
+             <LinkButton
+diff --git a/src/routes/onboarding/sign-in-steps.tsx b/src/routes/onboarding/sign-in-steps.tsx
+index 3a1b4538..d99128b6 100644
+--- a/src/routes/onboarding/sign-in-steps.tsx
++++ b/src/routes/onboarding/sign-in-steps.tsx
+@@ -421,5 +421,11 @@ export function SignInStep({
+       {/* No focus with the browser or the number there: neither box is the
+           one to start in, and the keyboard would cover them. */}
+-      <SignInFields data={data} set={set} emailWay={emailWay} focus={!phoneWay && !browser} />
++      <SignInFields
++        data={data}
++        set={set}
++        emailWay={emailWay}
++        passkeyAutofill={ways.passkeyAutofill}
++        focus={!phoneWay && !browser}
++      />
+       <div className="mt-4">
+         {/* The number's blue, on the website too (the owner, 2026-12-10: "Yes,
+@@ -532,9 +538,11 @@ function SignInFields({
+   set,
+   emailWay,
++  passkeyAutofill,
+   focus,
+-}: FieldsProps & { emailWay: EmailWay; focus: boolean }) {
++}: FieldsProps & { emailWay: EmailWay; passkeyAutofill: boolean; focus: boolean }) {
+   const { usePassword, onForgot } = emailWay;
+   // Its button is right under it, so no footer to bring up over the keyboard.
+-  const emailRef = useAutoFocus(focus);
++  const emailRef = useAutoFocus(focus && usePassword);
++  const contact = !usePassword && !passkeyAutofill;
+   return (
+     <>
+@@ -547,6 +555,7 @@ function SignInFields({
+         type="email"
+         inputMode="email"
+-        // "webauthn" lets the browser offer a saved passkey right in this box.
+-        autoComplete="username webauthn"
++        name={contact ? 'email' : 'username'}
++        data-signin-contact={contact ? '' : undefined}
++        autoComplete={contact ? 'email' : 'username webauthn'}
+         autoCapitalize="none"
+         placeholder="you@example.com"
+@@ -866,4 +875,7 @@ export function CheckEmailLinkStep({
+       <input
+         id="email-code"
++        name="code"
++        type="text"
++        pattern={`[0-9]{${CODE_LENGTH}}`}
+         inputMode="numeric"
+         autoComplete="one-time-code"

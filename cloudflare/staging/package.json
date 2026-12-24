@@ -1,0 +1,9 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "jose": "6.2.12",
+    "sharp": "0.34.5",
+    "standardwebhooks": "1.4.2"
+  }
+}
