@@ -26,6 +26,7 @@ import {
   ORGANIZATIONS,
   organizationOf,
 } from './organizations';
+import { robotsTxt } from './robots';
 import { HANDCYCLING_ONLY, SPORTS } from './sports';
 
 /**
@@ -250,4 +251,4 @@ export const sitemap = () =>
     '',
   ].join('\n');
 
-export const ROBOTS_TXT = `User-agent: *\nAllow: /\nSitemap: ${SITE}/sitemap.xml\n`;
+export const ROBOTS_TXT = robotsTxt(SITE);

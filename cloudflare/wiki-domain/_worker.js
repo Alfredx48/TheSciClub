@@ -7,9 +7,57 @@
 
 const WORKER = 'ablebodied-wiki.sciclub.workers.dev';
 
+// Crawlers that gather pages for training AI models (wiki/robots.ts, where robots.txt asks them
+// to stay away): refused here, for those that do not ask. Search engines are not on it.
+const AI_TRAINING = new RegExp(
+  `\\b(?:${[
+    'GPTBot',
+    'ClaudeBot',
+    'anthropic-ai',
+    'meta-externalagent',
+    'FacebookBot',
+    'Amazonbot',
+    'CCBot',
+    'Bytespider',
+    'TikTokSpider',
+    'DoubaoBot',
+    'DeepSeekBot',
+    'ChatGLM-Spider',
+    'ERNIEBot',
+    'Hunyuan',
+    'KimiBot',
+    'MoonshotBot',
+    'PanguBot',
+    'QwenBot',
+    'YiBot',
+    'AI2Bot',
+    'Ai2Bot-Dolma',
+    'cohere-training-data-crawler',
+    'Diffbot',
+    'GrokBot',
+    'xAI-Grok',
+    'ICC-Crawler',
+    'img2dataset',
+    'LAIONDownloader',
+    'MistralAI-Training',
+    'omgili',
+    'SBIntuitionsBot',
+    'Timpibot',
+    'webzio-extended',
+  ].join('|')})\\b`,
+  'i',
+);
+
 export default {
   async fetch(request) {
     const url = new URL(request.url);
+    // robots.txt stays readable, so that a crawler can learn why.
+    if (
+      url.pathname !== '/robots.txt' &&
+      AI_TRAINING.test(request.headers.get('User-Agent') ?? '')
+    ) {
+      return new Response('This wiki is not for training AI models.\n', { status: 403 });
+    }
     // Answered here, as worker.ts there does: behind this, that one would see Cloudflare, not the
     // visitor.
     if (url.pathname === '/near') {
