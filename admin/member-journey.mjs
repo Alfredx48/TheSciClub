@@ -127,8 +127,9 @@ async function run(config) {
       async () => {
         await go('/home');
         await page.getByRole('textbox', { name: 'Ask or post to the club' }).waitFor();
+        // The feed follows the composer. Ignore lists inside the composer or navigation.
         await page
-          .locator('ul.arrive > li')
+          .locator('[data-intro="home-ask"] ~ ul > li')
           .or(page.getByText('Nothing here yet.', { exact: true }))
           .first()
           .waitFor();
