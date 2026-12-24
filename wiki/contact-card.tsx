@@ -1,4 +1,4 @@
-import { Camera, Globe, type LucideIcon, Mail, MapPin, Phone } from 'lucide-react';
+import { Camera, Globe, type LucideIcon, Mail, MapPin, MessageSquare, Phone } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { timeWords } from './dates';
 import { dial, directions } from './place-facts';
@@ -34,6 +34,8 @@ export interface Contact {
   /** Who answers, or when. */
   phoneNote?: string | undefined;
   email?: string | undefined;
+  /** Their page with a form, or with everybody's number. */
+  contact?: string | undefined;
   /** Their own list of dealers. */
   resellers?: string | undefined;
   /** Whom to ask for. */
@@ -50,6 +52,7 @@ export function ContactCard({
   phone,
   phoneNote,
   email,
+  contact,
   resellers,
   person,
   website,
@@ -73,6 +76,11 @@ export function ContactCard({
         {email && (
           <ContactLine icon={Mail} href={`mailto:${email}`}>
             {email}
+          </ContactLine>
+        )}
+        {contact && (
+          <ContactLine icon={MessageSquare} href={contact}>
+            Contact page
           </ContactLine>
         )}
         {website && (
