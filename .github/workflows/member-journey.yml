@@ -55,6 +55,13 @@ jobs:
         if: steps.config.outputs.configured == 'true'
         with:
           persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /pnpm-workspace.yaml
+            /jobs/event-ingest/package.json
+            /admin/member-journey.mjs
       - uses: pnpm/action-setup@v4
         if: steps.config.outputs.configured == 'true'
       - uses: actions/setup-node@v5
@@ -66,7 +73,7 @@ jobs:
         if: steps.config.outputs.configured == 'true'
         run: |
           pnpm install --frozen-lockfile
-          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright install --with-deps --only-shell chromium
       - name: Check member journey
         if: steps.config.outputs.configured == 'true'
         run: |

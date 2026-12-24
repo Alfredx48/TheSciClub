@@ -94,10 +94,22 @@ const git = (...args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8'
 
 /** The baseline, today's releases, and what is on tests, oldest first. */
 function defaultRefs() {
-  const tags = git('tag', '--list', 'release-*', '--sort=creatordate')
+  // Read all commit times in one process. Annotated tags need their target's
+  // time, while lightweight tags point directly at the commit.
+  const tags = git(
+    'tag',
+    '--list',
+    'release-*',
+    '--sort=creatordate',
+    '--format=%(refname:strip=2)%09%(committerdate:unix)%09%(*committerdate:unix)',
+  )
     .split('\n')
     .filter(Boolean)
-    .map((tag) => ({ tag, at: Number(git('log', '-1', '--format=%ct', tag)) }));
+    .map((line) => {
+      const [tag, direct, target] = line.split('\t');
+      // A tag on another tag needs more than one dereference.
+      return { tag, at: Number(direct || target || git('log', '-1', '--format=%ct', tag)) };
+    });
   const since = Date.now() / 1000 - 24 * 60 * 60;
   const recent = tags.filter((t) => t.at >= since).map((t) => t.tag);
   const baseline = tags.filter((t) => t.at < since).at(-1)?.tag;
