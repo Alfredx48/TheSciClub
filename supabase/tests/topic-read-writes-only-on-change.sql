@@ -9,6 +9,9 @@
 -- rows. A paused or removed member, or a closed room, is still refused, and
 -- the grants are unchanged.
 --
+-- Notifications are cleared after the topic's views lock is taken, the order a
+-- new post uses, so reading and posting cannot deadlock (20261225010000).
+--
 --   docker run --rm -i --network host -e PGPASSWORD=postgres postgres:17-alpine \
 --     psql -h 127.0.0.1 -p 54322 -U postgres -d postgres \
 --     -f - < supabase/tests/topic-read-writes-only-on-change.sql
@@ -186,6 +189,52 @@ begin
     and (select count(*) from pg_proc p where p.proname = 'chat_mark_topic_read_through'
           and p.pronamespace = 'public'::regnamespace) = 2,
     'both versions still return nothing, members may call them, signed-out visitors may not');
+end $$;
+
+-- A topic whose lock this transaction does not hold yet (its rows are written
+-- without triggers), and a note, when a notification changes, of whether it does.
+set local session_replication_role = replica;
+insert into public.chat_topics (id, room_id, title, author_id) values
+  ('11040002-0000-0000-0000-000000000003', 'probe-1104b-open', 'Locks', 'a0000000-1104-0002-0000-000000000002');
+insert into public.chat_posts (id, topic_id, author_id, body, created_at) values
+  ('11040002-0000-0000-0001-000000000005', '11040002-0000-0000-0000-000000000003', 'a0000000-1104-0002-0000-000000000002', 'First',  now() - interval '30 minutes'),
+  ('11040002-0000-0000-0001-000000000006', '11040002-0000-0000-0000-000000000003', 'a0000000-1104-0002-0000-000000000002', 'Second', now() - interval '20 minutes');
+insert into public.notifications (member_id, kind, tag, topic_id, post_id, actor_id)
+values ('a0000000-1104-0002-0000-000000000001', 'reply_participant', 'probe-1104-lock', '11040002-0000-0000-0000-000000000003',
+        '11040002-0000-0000-0001-000000000005', 'a0000000-1104-0002-0000-000000000002');
+set local session_replication_role = origin;
+
+create function pg_temp.note_lock() returns trigger language plpgsql as $$
+begin
+  perform set_config('probe.lock_held', (exists (
+    select 1 from pg_locks where locktype = 'advisory' and pid = pg_backend_pid() and granted
+       and classid = 20261222 and objsubid = 2
+       and objid::bigint = (hashtext(new.topic_id::text)::bigint & 4294967295)))::text, true);
+  return new;
+end $$;
+create trigger probe_note_lock before update on public.notifications
+  for each row when (new.tag = 'probe-1104-lock') execute function pg_temp.note_lock();
+
+do $$
+declare
+  ana constant uuid := 'a0000000-1104-0002-0000-000000000001';
+  t constant uuid := '11040002-0000-0000-0000-000000000003';
+begin
+  -- Let go of the lock again, so that the second visit has to take it too.
+  begin
+    perform pg_temp.open(ana, t, '11040002-0000-0000-0001-000000000005');
+    perform pg_temp.check_true(current_setting('probe.lock_held', true) = 'true',
+      'a first visit has the topic''s lock before it clears a notification');
+    raise exception using errcode = 'ZZ001';
+  exception when sqlstate 'ZZ001' then null;
+  end;
+  set local session_replication_role = replica;
+  insert into public.chat_topic_reads (topic_id, member_id, last_read_at) values (t, ana, now() - interval '30 minutes');
+  set local session_replication_role = origin;
+  perform pg_temp.open(ana, t, '11040002-0000-0000-0001-000000000006');
+  perform pg_temp.check_true(current_setting('probe.lock_held', true) = 'true'
+      and not exists (select 1 from public.notifications where member_id = ana and topic_id = t and read_at is null),
+    'and so does a later one, which clears it');
 end $$;
 
 rollback;
