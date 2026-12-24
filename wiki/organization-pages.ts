@@ -18,6 +18,10 @@ export interface Equipment {
   cycle?: string;
   /** Its maker's page here, where the model is not known or has none. */
   maker?: string;
+  /** The ids of the places that have it. Left out where it is for all, none where it is not known which. */
+  at?: readonly string[];
+  /** From an old list, so not told as a place that has one. */
+  unsure?: true;
 }
 
 /** What is known about one of its places, besides what the map needs. */

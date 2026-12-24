@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
 import pages from './data/organization-pages.json';
 import { guidesFor } from './guide-search';
 import { HANDCYCLES, handcycleOf, isStyle } from './handcycles';
-import { withExample } from './organization-pages';
+import { detailsOf, withExample } from './organization-pages';
 import { EVERY_MAKER, EVERY_ORGANIZATION, makerOf, matching } from './organizations';
 import { isOpen } from './sports';
 
@@ -20,8 +20,15 @@ it('ties every handcycle to its type and maker, and what an organization has to 
   expect(new Set(HANDCYCLES.map(({ slug }) => slug)).size).toBe(HANDCYCLES.length);
   expect(new Set(EVERY_MAKER.map(({ slug }) => slug)).size).toBe(EVERY_MAKER.length);
   expect(HANDCYCLES.filter(({ style, maker }) => !isStyle(style) || !makerOf(maker))).toEqual([]);
-  const had = Object.values(pages).flatMap((page) => ('equipment' in page ? page.equipment : []));
-  const cycles = had.flatMap((item) => ('cycle' in item ? String(item.cycle) : []));
+  const had = EVERY_ORGANIZATION.flatMap((one) =>
+    (detailsOf(one).equipment ?? []).map((item) => ({ ...item, places: one.places })),
+  );
+  const cycles = had.flatMap(({ cycle }) => cycle ?? []);
+  expect(had.filter(({ maker }) => maker && !makerOf(maker))).toEqual([]);
+  // Which of its places have it: a park agency has a chair at some.
+  expect(
+    had.filter(({ at, places }) => at?.some((p) => !places.some(({ id }) => id === p))),
+  ).toEqual([]);
   expect(cycles.length).toBeGreaterThan(0);
   expect(cycles.filter((slug) => !handcycleOf(slug))).toEqual([]);
   // "Quadrix", its model not known, said it had no picture, though its maker's page showed one.

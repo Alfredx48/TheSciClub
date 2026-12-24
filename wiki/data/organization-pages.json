@@ -127,6 +127,25 @@
         "eAssist": "yes",
         "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
         "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Bowhead Kids Rogue",
+        "about": "Listed by the maker",
+        "maker": "bowhead"
+      },
+      {
+        "name": "Tessier Scarver",
+        "about": "Listed by the maker",
+        "picture": "/guide/1587d0411ca61f5e.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
       }
     ],
     "gear": "Year-round adaptive equipment",
@@ -668,7 +687,21 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Scarver",
+        "about": "Listed by the maker",
+        "picture": "/guide/1587d0411ca61f5e.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Swaik",
+        "about": "Listed by the maker",
+        "picture": "/guide/4fa679b36a5c8f02.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-005": {
     "about": [
@@ -904,6 +937,13 @@
         "page": "https://www.ozasa.org/archery",
         "description": "Archers lined up at an indoor range",
         "sport": "shooting"
+      },
+      {
+        "src": "/org-photos/ozark-adaptive-sports-association-b6cad68f.webp",
+        "from": "ozasa.org",
+        "page": "https://www.ozasa.org/fishing",
+        "description": "A person fishing from a wheelchair at the edge of a dock",
+        "sport": "fishing"
       },
       {
         "src": "/org-photos/ozark-adaptive-sports-association-b6cad68f.webp",
@@ -1834,7 +1874,31 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-008": {
     "about": [
@@ -1916,6 +1980,22 @@
         "style": "Road",
         "picture": "/org-photos/top-end-force-rx-photo-dd49.webp",
         "cycle": "top-end-force-rx"
+      },
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
       }
     ],
     "sports": {
@@ -2708,7 +2788,25 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      }
+    ]
   },
   "ORG-015": {
     "about": [
@@ -3022,7 +3120,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
   },
   "ORG-018": {
     "about": [
@@ -4239,7 +4346,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Freedom Trax",
+        "about": "Listed by the maker",
+        "maker": "freedom-trax",
+        "picture": "/guide/24fa92c0129d7817.webp",
+        "example": "Freedom Trax FT 1 Pro",
+        "at": []
+      }
+    ]
   },
   "ORG-032": {
     "about": [
@@ -4657,7 +4774,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-034": {
     "about": [
@@ -4957,7 +5082,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true
+      }
+    ]
   },
   "ORG-037": {
     "about": [
@@ -5087,7 +5222,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
   },
   "ORG-039": {
     "about": [
@@ -6259,7 +6403,32 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      }
+    ]
   },
   "ORG-053": {
     "about": [
@@ -7053,7 +7222,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Wheeleez Sandcruiser",
+        "about": "Listed by the maker",
+        "picture": "/guide/63f78f4bad6c1b7f.webp",
+        "maker": "wheeleez-inc"
+      }
+    ]
   },
   "ORG-062": {
     "about": [
@@ -7928,7 +8105,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
   },
   "ORG-072": {
     "about": [
@@ -8100,7 +8286,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Freedom Trax",
+        "about": "Listed by the maker",
+        "maker": "freedom-trax",
+        "picture": "/guide/24fa92c0129d7817.webp",
+        "example": "Freedom Trax FT 1 Pro",
+        "at": ["ORG-073-1"]
+      }
+    ]
   },
   "ORG-074": {
     "about": [
@@ -8215,7 +8411,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true
+      }
+    ]
   },
   "ORG-075": {
     "about": [
@@ -9015,7 +9221,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-082": {
     "about": [
@@ -9275,7 +9489,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Freedom Trax",
+        "about": "Listed by the maker",
+        "maker": "freedom-trax",
+        "picture": "/guide/24fa92c0129d7817.webp",
+        "example": "Freedom Trax FT 1 Pro",
+        "at": []
+      }
+    ]
   },
   "ORG-084": {
     "about": [
@@ -10037,7 +10261,21 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Scarver",
+        "about": "Listed by the maker",
+        "picture": "/guide/1587d0411ca61f5e.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-093": {
     "about": [
@@ -10325,7 +10563,29 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Huckleberry hiking cart",
+        "about": "Listed by the maker",
+        "maker": "huckleberry-hiking",
+        "picture": "/guide/78531ac989505a77.webp",
+        "example": "Huckleberry Hiking Cascade Tandem Hiking Cart",
+        "at": ["ORG-095"]
+      }
+    ]
   },
   "ORG-096": {
     "about": [
@@ -10564,7 +10824,34 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Scarver",
+        "about": "Listed by the maker",
+        "picture": "/guide/1587d0411ca61f5e.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker, but ask first",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      },
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-098": {
     "about": [
@@ -10738,7 +11025,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
   },
   "ORG-101": {
     "about": [
@@ -11053,7 +11349,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
   },
   "ORG-104": {
     "about": [
@@ -11513,6 +11818,24 @@
         "notes": {
           "all-terrain wheelchairs": "Two Landeez chairs and three one-handed fishing poles to borrow"
         }
+      },
+      "ORG-108-8": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "4201 South Parker Road"
+      },
+      "ORG-108-9": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "32610 Highway 12"
+      },
+      "ORG-108-10": {
+        "notes": {
+          "": "Freedom Trax"
+        },
+        "link": "https://cpw.state.co.us/park-visitors-experiencing-disabilities"
       }
     },
     "photos": [
@@ -11588,7 +11911,25 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Freedom Trax",
+        "about": "Listed by the maker",
+        "maker": "freedom-trax",
+        "picture": "/guide/24fa92c0129d7817.webp",
+        "example": "Freedom Trax FT 1 Pro",
+        "at": ["ORG-108-10"]
+      },
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-108-1", "ORG-108-4", "ORG-108-5", "ORG-108-6", "ORG-108-8", "ORG-108-9"]
+      }
+    ]
   },
   "ORG-115": {
     "about": ["Men Hand Cycle and Women Hand Cycle start groups; handcycle course record listed."],
@@ -11826,7 +12167,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      }
+    ]
   },
   "ORG-118": {
     "about": [
@@ -12911,7 +13262,31 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-129": {
     "about": [
@@ -13517,7 +13892,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-134": {
     "about": [
@@ -13984,7 +14367,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
+      }
+    ]
   },
   "ORG-139": {
     "about": [
@@ -14703,7 +15096,38 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      },
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-143": {
     "about": [
@@ -15670,7 +16094,32 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Ranger",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-ranger-photo-a476.webp",
+        "cycle": "bowhead-ranger"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      }
+    ]
   },
   "ORG-152": {
     "about": [
@@ -16058,7 +16507,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
   },
   "ORG-154": {
     "about": [
@@ -16328,7 +16786,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-155": {
     "about": [
@@ -16679,7 +17145,34 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Leisure Dualski, Piloted Dualski. Listed by the maker",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-156": {
     "about": [
@@ -16770,7 +17263,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      }
+    ]
   },
   "ORG-157": {
     "about": [
@@ -17802,7 +18305,25 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      }
+    ]
   },
   "ORG-161": {
     "about": [
@@ -18807,7 +19328,31 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      },
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      },
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
+      }
+    ]
   },
   "ORG-167": {
     "about": [
@@ -19386,6 +19931,13 @@
         "style": "Recreational",
         "picture": "/org-photos/top-end-excelerator-photo-405b.webp",
         "cycle": "top-end-excelerator"
+      },
+      {
+        "name": "Huckleberry hiking cart",
+        "about": "Listed by the maker",
+        "maker": "huckleberry-hiking",
+        "picture": "/guide/78531ac989505a77.webp",
+        "example": "Huckleberry Hiking Cascade Tandem Hiking Cart"
       }
     ],
     "cost": "Free to $15 a session",
@@ -19847,7 +20399,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      }
+    ]
   },
   "ORG-171": {
     "about": [
@@ -21482,7 +22044,32 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Ranger",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-ranger-photo-a476.webp",
+        "cycle": "bowhead-ranger"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      }
+    ]
   },
   "ORG-177": {
     "about": [
@@ -21904,6 +22491,41 @@
         "style": "Off-road, one wheel in front",
         "picture": "/org-photos/lasher-ath-fs-photo-10c9.webp",
         "cycle": "lasher-ath-fs"
+      },
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
       }
     ],
     "sports": {
@@ -22517,7 +23139,31 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Ranger",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-ranger-photo-a476.webp",
+        "cycle": "bowhead-ranger"
+      },
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
+      }
+    ]
   },
   "ORG-181": {
     "about": [
@@ -22636,7 +23282,23 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-182": {
     "about": [
@@ -23168,7 +23830,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-187": {
     "about": [
@@ -23551,7 +24221,43 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Eskaip",
+        "about": "Listed by the maker",
+        "picture": "/guide/3a760bec165ed46c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true,
+        "at": ["ORG-189"]
+      },
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true,
+        "at": ["ORG-188"]
+      }
+    ]
   },
   "ORG-190": {
     "about": [
@@ -24007,14 +24713,16 @@
     "offers": ["Handcycling lessons"],
     "equipment": [
       {
-        "name": "Bowhead",
-        "about": "Model not known",
-        "maker": "bowhead"
-      },
-      {
         "name": "Ti-Trikes",
         "about": "Model not known",
         "maker": "ti-trikes"
+      },
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
       }
     ],
     "cost": "Mountain biking $225 a day; kayaking $175 a day; child lesson $225",
@@ -24207,11 +24915,6 @@
     "offers": ["Handcycling lessons", "Handcycles to borrow or rent"],
     "equipment": [
       {
-        "name": "Bowhead",
-        "about": "Model not known",
-        "maker": "bowhead"
-      },
-      {
         "name": "ReActive Adaptations",
         "about": "Model not known",
         "maker": "reactive-adaptations"
@@ -24226,6 +24929,20 @@
         "style": "Recreational",
         "picture": "/org-photos/varna-ii.webp",
         "cycle": "varna-ii"
+      },
+      {
+        "name": "Bowhead Ranger",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-ranger-photo-a476.webp",
+        "cycle": "bowhead-ranger"
+      },
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
       }
     ],
     "sports": {
@@ -25025,7 +25742,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-200": {
     "about": [
@@ -25247,7 +25972,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-201": {
     "about": [
@@ -26795,7 +27528,54 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Eskaip",
+        "about": "Listed by the maker",
+        "picture": "/guide/3a760bec165ed46c.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-207": {
     "about": [
@@ -28966,7 +29746,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
   },
   "ORG-220": {
     "about": [
@@ -29508,7 +30297,58 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      },
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Ranger",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-ranger-photo-a476.webp",
+        "cycle": "bowhead-ranger"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker, but ask first",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      },
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-221": {
     "about": [
@@ -29571,6 +30411,47 @@
       },
       {
         "name": "Mountain handcycles and off-road recumbents"
+      },
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      },
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Kartski. Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Huckleberry hiking cart",
+        "about": "Listed by the maker",
+        "maker": "huckleberry-hiking",
+        "picture": "/guide/78531ac989505a77.webp",
+        "example": "Huckleberry Hiking Cascade Tandem Hiking Cart"
       }
     ],
     "sports": {
@@ -30069,7 +30950,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      }
+    ]
   },
   "ORG-223": {
     "about": [
@@ -30148,6 +31039,39 @@
         "style": "Gravel",
         "picture": "/org-photos/top-end-force-3-photo-5dc8.webp",
         "cycle": "top-end-force-3"
+      },
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker, but ask first",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
       }
     ],
     "cost": "$45 for a 2-hour lesson for Utah students; scholarships",
@@ -31078,7 +32002,16 @@
         "link": "https://disabledathletics.org/programs/",
         "about": ["Adaptive water skiing. No dates are on the page, so ask first."]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Angle Oar paddle holder",
+        "about": "Listed by the maker",
+        "maker": "angle-oar",
+        "picture": "/guide/8b24021188baf188.webp",
+        "example": "Angle Oar Versa Paddle System"
+      }
+    ]
   },
   "ORG-228": {
     "photos": [
@@ -31347,6 +32280,52 @@
     },
     "about": [
       "Adaptive sports across Vermont, all year: ski and snowboard lessons in winter; mountain biking, kayaking, sailing, climbing and horse riding in summer, and yoga."
+    ],
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true,
+        "at": ["ORG-228"]
+      }
     ]
   },
   "ORG-235": {
@@ -31417,6 +32396,32 @@
         "name": "ReActive Adaptations Stinger",
         "cycle": "reactive-adaptations-stinger",
         "picture": "/org-photos/reactive-adaptations-stinger-photo-8276.webp"
+      },
+      {
+        "name": "Tessier Eskaip",
+        "about": "Listed by the maker",
+        "picture": "/guide/3a760bec165ed46c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Piloted Dualski. Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true,
+        "at": ["ORG-235-1"]
       }
     ],
     "places": {
@@ -33845,6 +34850,40 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Eskaip",
+        "about": "Listed by the maker",
+        "picture": "/guide/3a760bec165ed46c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Tandem'Ski. Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -33888,7 +34927,15 @@
         "link": "https://www.youtube.com/channel/UCDPHRhT8v8KbOzJ5jx0Q5nA"
       }
     ],
-    "offers": ["Handcycles to borrow or rent", "Handcycling events"]
+    "offers": ["Handcycles to borrow or rent", "Handcycling events"],
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-445": {
     "about": [
@@ -34073,7 +35120,14 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Van Raam bikes",
+        "about": "Listed by the maker",
+        "maker": "van-raam"
+      }
+    ]
   },
   "ORG-449": {
     "about": [
@@ -36130,6 +37184,36 @@
         "eAssist": "yes",
         "picture": "/org-photos/sport-on-jeetrike-photo-4af1.webp",
         "cycle": "sport-on-jeetrike"
+      },
+      {
+        "name": "Mountain Trike",
+        "about": "Listed by the maker",
+        "picture": "/guide/47bade7f474fee19.webp",
+        "maker": "mountain-trike-company"
+      },
+      {
+        "name": "Mountain Trike eTrike",
+        "about": "Listed by the maker",
+        "picture": "/guide/792a31bb67a45471.webp",
+        "maker": "mountain-trike-company"
+      },
+      {
+        "name": "Mountain Trike MT Evo",
+        "about": "Listed by the maker",
+        "picture": "/guide/92b9c400e5ceeb57.webp",
+        "maker": "mountain-trike-company"
+      },
+      {
+        "name": "Mountain Trike MT ePush",
+        "about": "Listed by the maker",
+        "picture": "/guide/95c20af8ccd2d59e.webp",
+        "maker": "mountain-trike-company"
+      },
+      {
+        "name": "Mountain Trike SDMotion Trike",
+        "about": "Listed by the maker",
+        "picture": "/guide/c214238e66dad3b9.webp",
+        "maker": "mountain-trike-company"
       }
     ],
     "email": "info@experiencecommunity.co.uk",
@@ -37380,6 +38464,24 @@
         "style": "Recreational",
         "picture": "/org-photos/pacific-cycles-handy.webp",
         "cycle": "pacific-cycles-handy"
+      },
+      {
+        "name": "Mountain Trike",
+        "about": "Listed by the maker",
+        "picture": "/guide/47bade7f474fee19.webp",
+        "maker": "mountain-trike-company"
+      },
+      {
+        "name": "Mountain Trike eTrike",
+        "about": "Listed by the maker",
+        "picture": "/guide/792a31bb67a45471.webp",
+        "maker": "mountain-trike-company"
+      },
+      {
+        "name": "Tessier Eskaip",
+        "about": "Listed by the maker",
+        "picture": "/guide/3a760bec165ed46c.webp",
+        "maker": "tessier"
       }
     ],
     "email": "info@radsociety.ca",
@@ -37532,6 +38634,20 @@
         "eAssist": "yes",
         "picture": "/org-photos/sport-on-explorer-photo-d663.webp",
         "cycle": "sport-on-explorer"
+      },
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      },
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
       }
     ],
     "phone": "604-905-4493",
@@ -40850,7 +41966,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Freedom Trax",
+        "about": "Listed by the maker",
+        "maker": "freedom-trax",
+        "picture": "/guide/24fa92c0129d7817.webp",
+        "example": "Freedom Trax FT 1 Pro"
+      }
+    ]
   },
   "ORG-554": {
     "about": [
@@ -42243,7 +43368,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
   },
   "ORG-574": {
     "about": [
@@ -43247,7 +44381,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
   },
   "ORG-590": {
     "about": [
@@ -44353,7 +45496,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-603-1", "ORG-603-2"]
+      }
+    ]
   },
   "ORG-604": {
     "about": [
@@ -45478,7 +46631,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
   },
   "ORG-614": {
     "about": [
@@ -45756,7 +46918,37 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      },
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-618": {
     "about": [
@@ -48525,7 +49717,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Freedom Trax",
+        "about": "Listed by the maker",
+        "maker": "freedom-trax",
+        "picture": "/guide/24fa92c0129d7817.webp",
+        "example": "Freedom Trax FT 1 Pro"
+      }
+    ]
   },
   "ORG-653": {
     "about": ["Golf class for ages 7 to 18 with a physical, sensory or cognitive disability."],
@@ -48762,6 +49963,20 @@
       },
       {
         "name": "Top End XLT and XLT Pro"
+      },
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      },
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
       }
     ],
     "photos": [
@@ -49166,6 +50381,28 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Trialp",
+        "about": "Listed by the maker",
+        "picture": "/guide/895d8be706c87908.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Eskaip",
+        "about": "Listed by the maker",
+        "picture": "/guide/3a760bec165ed46c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier sit-ski",
+        "about": "Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -49296,6 +50533,17 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
       }
     ]
   },
@@ -49413,6 +50661,11 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -49439,6 +50692,11 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -49582,6 +50840,46 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tandem'Flex",
+        "about": "Listed by the maker",
+        "picture": "/guide/e8ead8a988b5e077.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Kartski, Leisure Uniski, Leisure Dualski, Piloted Dualski. Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -49621,6 +50919,40 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tandem'Flex",
+        "about": "Listed by the maker",
+        "picture": "/guide/e8ead8a988b5e077.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Eskaip",
+        "about": "Listed by the maker",
+        "picture": "/guide/3a760bec165ed46c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Tetraski. Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -49634,6 +50966,64 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Trialp",
+        "about": "Listed by the maker",
+        "picture": "/guide/895d8be706c87908.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tandem'Flex",
+        "about": "Listed by the maker",
+        "picture": "/guide/e8ead8a988b5e077.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Scarver",
+        "about": "Listed by the maker",
+        "picture": "/guide/1587d0411ca61f5e.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Kartski, Tetraski, Leisure Uniski, Leisure Dualski, Piloted Dualski. Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -49699,6 +51089,23 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tandem'Flex",
+        "about": "Listed by the maker",
+        "picture": "/guide/e8ead8a988b5e077.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
       }
     ]
   },
@@ -49777,6 +51184,11 @@
         "style": "Adaptive ATV",
         "about": "Model not known",
         "maker": "quadrix"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -50325,7 +51737,22 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-657": {
     "about": [
@@ -50578,7 +52005,42 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Tandem'Flex",
+        "about": "Listed by the maker",
+        "picture": "/guide/e8ead8a988b5e077.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true,
+        "at": []
+      }
+    ]
   },
   "ORG-658": {
     "about": [
@@ -50835,7 +52297,18 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true,
+        "at": ["ORG-660"]
+      }
+    ]
   },
   "ORG-661": {
     "about": [
@@ -50977,7 +52450,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker, but ask first",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
   },
   "ORG-662": {
     "about": [
@@ -51849,6 +53331,18 @@
         "notes": {
           "": "252-928-4531"
         }
+      },
+      "ORG-667-28": {
+        "notes": {
+          "": "Extreme Motus"
+        },
+        "link": "https://www.nps.gov/carl/planyourvisit/accessibility.htm"
+      },
+      "ORG-667-29": {
+        "notes": {
+          "": "Two Extreme Motus chairs"
+        },
+        "link": "https://www.nps.gov/care/planyourvisit/all-terrain-wheelchairs.htm"
       }
     },
     "sports": {
@@ -51884,7 +53378,50 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair",
+        "at": ["ORG-667-19", "ORG-667-20", "ORG-667-21", "ORG-667-22", "ORG-667-28", "ORG-667-29"]
+      },
+      {
+        "name": "Freedom Trax",
+        "about": "Listed by the maker",
+        "maker": "freedom-trax",
+        "picture": "/guide/24fa92c0129d7817.webp",
+        "example": "Freedom Trax FT 1 Pro",
+        "at": ["ORG-667-8"]
+      },
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-667-5", "ORG-667-6", "ORG-667-12"]
+      },
+      {
+        "name": "Huckleberry hiking cart",
+        "about": "Listed by the maker, at Shenandoah National Park",
+        "maker": "huckleberry-hiking",
+        "picture": "/guide/78531ac989505a77.webp",
+        "example": "Huckleberry Hiking Cascade Tandem Hiking Cart",
+        "at": []
+      },
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true,
+        "at": []
+      }
+    ]
   },
   "ORG-668": {
     "about": [
@@ -52668,7 +54205,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Swaik",
+        "about": "Listed by the maker",
+        "picture": "/guide/4fa679b36a5c8f02.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-682": {
     "about": ["Year-round adaptive sports and outings from Barrow Neurological Institute."],
@@ -53030,6 +54575,18 @@
         "notes": {
           "": "Reserve ahead"
         }
+      },
+      "ORG-686-10": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "149 Farms Village Road"
+      },
+      "ORG-686-11": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "721 Wadsworth Street"
       }
     },
     "sports": {
@@ -53077,7 +54634,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-686-2", "ORG-686-7", "ORG-686-8", "ORG-686-9", "ORG-686-10", "ORG-686-11"]
+      }
+    ]
   },
   "ORG-687": {
     "about": ["Therapeutic riding, horsemanship and carriage driving for children and adults."],
@@ -53188,7 +54755,21 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-689": {
     "about": ["Adaptive riding lessons for children and adults, year-round."],
@@ -53547,7 +55128,25 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-694-1", "ORG-694-2"]
+      },
+      {
+        "name": "Huckleberry hiking cart",
+        "about": "Listed by the maker",
+        "maker": "huckleberry-hiking",
+        "picture": "/guide/78531ac989505a77.webp",
+        "example": "Huckleberry Hiking Cascade Tandem Hiking Cart",
+        "at": []
+      }
+    ]
   },
   "ORG-695": {
     "about": ["Boccia, aquatics and yoga for children with disabilities."],
@@ -54519,7 +56118,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true
+      }
+    ]
   },
   "ORG-716": {
     "about": ["Beach wheelchairs to borrow or rent. Call before you go."],
@@ -54692,7 +56301,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-722": {
     "about": ["Beach wheelchairs at more than 20 state parks. Call the park before you go."],
@@ -54716,7 +56333,37 @@
           }
         ]
       }
-    }
+    },
+    "places": {
+      "ORG-722-23": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "84900 Overseas Highway"
+      },
+      "ORG-722-24": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "16450 SE Federal Highway"
+      },
+      "ORG-722-25": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "20200 Tamiami Trail E."
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-722-23", "ORG-722-24", "ORG-722-25"]
+      }
+    ]
   },
   "ORG-723": {
     "about": ["Beach wheelchairs to borrow or rent. Call before you go."],
@@ -55026,7 +56673,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
   },
   "ORG-732": {
     "about": ["Beach wheelchairs to borrow or rent. Call before you go."],
@@ -55177,7 +56832,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true
+      }
+    ]
   },
   "ORG-737": {
     "about": [
@@ -56434,7 +58099,37 @@
           }
         ]
       }
-    }
+    },
+    "places": {
+      "ORG-762-20": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "543 Elliott Trail"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": [
+          "ORG-762-2",
+          "ORG-762-4",
+          "ORG-762-5",
+          "ORG-762-6",
+          "ORG-762-8",
+          "ORG-762-11",
+          "ORG-762-12",
+          "ORG-762-13",
+          "ORG-762-17",
+          "ORG-762-18",
+          "ORG-762-20"
+        ]
+      }
+    ]
   },
   "ORG-763": {
     "about": ["Free adaptive golf clinics for children, adults and veterans."],
@@ -58303,6 +59998,167 @@
         "notes": {
           "": "260-468-2127"
         }
+      },
+      "ORG-798-11": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "14108 State Road 101"
+      },
+      "ORG-798-12": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "1317 W Lieber Rd Ste 1"
+      },
+      "ORG-798-13": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "1588 S Raccoon Parkway"
+      },
+      "ORG-798-14": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "1501 Green Road"
+      },
+      "ORG-798-15": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "1217 Deam Lake Road"
+      },
+      "ORG-798-16": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "201 W Riverside Drive"
+      },
+      "ORG-798-17": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "6000 N Post Road"
+      },
+      "ORG-798-18": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "4171 E Harrod Road"
+      },
+      "ORG-798-19": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "3451 Harmonie State Park Road"
+      },
+      "ORG-798-20": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "200 E State Road 68"
+      },
+      "ORG-798-21": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "15476 N County Road 300 E"
+      },
+      "ORG-798-22": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "4673 S 625 E"
+      },
+      "ORG-798-23": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "4850 S State Road 446"
+      },
+      "ORG-798-24": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "4930 E State Road 201"
+      },
+      "ORG-798-25": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "3084 North Dillard Rd"
+      },
+      "ORG-798-26": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "4112 E State Road 225"
+      },
+      "ORG-798-27": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "15298 W County Road 350 N"
+      },
+      "ORG-798-28": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "7751 S County Road 890 W"
+      },
+      "ORG-798-29": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "6265 W State Road"
+      },
+      "ORG-798-30": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "3333 Highway 60 East"
+      },
+      "ORG-798-31": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "4345 S County Road 275 W"
+      },
+      "ORG-798-32": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "5993 N Messick Rd"
+      },
+      "ORG-798-33": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "4200 N US 35"
+      },
+      "ORG-798-34": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "450 Lane 100 Lake James"
+      },
+      "ORG-798-35": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "8121 E Park Rd"
+      },
+      "ORG-798-36": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        }
+      },
+      "ORG-798-37": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "1418 S State Road 101"
       }
     },
     "sports": {
@@ -58350,7 +60206,54 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": [
+          "ORG-798-1",
+          "ORG-798-2",
+          "ORG-798-3",
+          "ORG-798-5",
+          "ORG-798-6",
+          "ORG-798-7",
+          "ORG-798-8",
+          "ORG-798-9",
+          "ORG-798-10",
+          "ORG-798-11",
+          "ORG-798-12",
+          "ORG-798-13",
+          "ORG-798-14",
+          "ORG-798-15",
+          "ORG-798-16",
+          "ORG-798-17",
+          "ORG-798-18",
+          "ORG-798-19",
+          "ORG-798-20",
+          "ORG-798-21",
+          "ORG-798-22",
+          "ORG-798-23",
+          "ORG-798-24",
+          "ORG-798-25",
+          "ORG-798-26",
+          "ORG-798-27",
+          "ORG-798-28",
+          "ORG-798-29",
+          "ORG-798-30",
+          "ORG-798-31",
+          "ORG-798-32",
+          "ORG-798-33",
+          "ORG-798-34",
+          "ORG-798-35",
+          "ORG-798-36",
+          "ORG-798-37"
+        ]
+      }
+    ]
   },
   "ORG-799": {
     "about": [
@@ -58955,7 +60858,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": []
+      }
+    ]
   },
   "ORG-806": {
     "about": ["Adaptive sports in Louisville, for youth and adults."],
@@ -60574,7 +62487,34 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0",
+        "at": []
+      },
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": []
+      },
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true,
+        "at": []
+      }
+    ]
   },
   "ORG-830": {
     "about": ["Adaptive water skiing on Webster Lake and Lake Quinsigamond."],
@@ -61934,6 +63874,17 @@
         "notes": {
           "": "Reserve by email, weekdays Memorial Day to Labor Day"
         }
+      },
+      "ORG-853-39": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        },
+        "address": "5001 US-23 North"
+      },
+      "ORG-853-40": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        }
       }
     },
     "photos": [
@@ -61969,7 +63920,57 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": [
+          "ORG-853-1",
+          "ORG-853-2",
+          "ORG-853-3",
+          "ORG-853-4",
+          "ORG-853-5",
+          "ORG-853-6",
+          "ORG-853-7",
+          "ORG-853-8",
+          "ORG-853-9",
+          "ORG-853-10",
+          "ORG-853-11",
+          "ORG-853-12",
+          "ORG-853-13",
+          "ORG-853-14",
+          "ORG-853-15",
+          "ORG-853-16",
+          "ORG-853-18",
+          "ORG-853-19",
+          "ORG-853-20",
+          "ORG-853-21",
+          "ORG-853-22",
+          "ORG-853-23",
+          "ORG-853-24",
+          "ORG-853-25",
+          "ORG-853-26",
+          "ORG-853-27",
+          "ORG-853-28",
+          "ORG-853-29",
+          "ORG-853-30",
+          "ORG-853-31",
+          "ORG-853-32",
+          "ORG-853-33",
+          "ORG-853-34",
+          "ORG-853-35",
+          "ORG-853-36",
+          "ORG-853-37",
+          "ORG-853-38",
+          "ORG-853-39",
+          "ORG-853-40"
+        ]
+      }
+    ]
   },
   "ORG-854": {
     "about": [
@@ -62979,7 +64980,38 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": [
+          "ORG-871-1",
+          "ORG-871-2",
+          "ORG-871-4",
+          "ORG-871-5",
+          "ORG-871-6",
+          "ORG-871-7",
+          "ORG-871-8",
+          "ORG-871-10",
+          "ORG-871-11",
+          "ORG-871-12",
+          "ORG-871-14",
+          "ORG-871-15",
+          "ORG-871-16",
+          "ORG-871-17",
+          "ORG-871-18",
+          "ORG-871-19",
+          "ORG-871-20",
+          "ORG-871-21",
+          "ORG-871-22",
+          "ORG-871-23"
+        ]
+      }
+    ]
   },
   "ORG-872": {
     "about": ["Adaptive ski and snowboard lessons at Buck Hill and Wild Mountain."],
@@ -63374,7 +65406,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-880": {
     "about": [
@@ -63445,7 +65485,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-880-1", "ORG-880-3", "ORG-880-5"]
+      }
+    ]
   },
   "ORG-881": {
     "about": [
@@ -65094,7 +67144,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true
+      }
+    ]
   },
   "ORG-909": {
     "about": ["Wheelchair basketball and other adaptive sports in Jacksonville."],
@@ -65419,7 +67479,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
   },
   "ORG-915": {
     "about": ["Park district adaptive programs, with group swim lessons and drop-in bowling."],
@@ -66496,7 +68565,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
+      }
+    ]
   },
   "ORG-932": {
     "about": ["Beach wheelchairs at seven state park beaches, and a track chair at Bear Brook."],
@@ -66584,7 +68663,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-932-7"]
+      }
+    ]
   },
   "ORG-933": {
     "about": [
@@ -66630,7 +68719,26 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Kartski. Listed by the maker",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-934": {
     "about": ["Adaptive ski and snowboard lessons at Mountain Creek."],
@@ -68997,7 +71105,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-984": {
     "about": [
@@ -72004,7 +74120,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
   },
   "ORG-1041": {
     "about": ["Adaptive sports for children with medical conditions near Charleston."],
@@ -72369,7 +74494,16 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
   },
   "ORG-1049": {
     "about": ["Adaptive ski and snowboard lessons in the Black Hills."],
@@ -72925,7 +75059,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair",
+        "at": []
+      }
+    ]
   },
   "ORG-1058": {
     "about": ["Small-group adaptive swim lessons and an outdoor adaptive bootcamp."],
@@ -74396,6 +76540,17 @@
         "notes": {
           "": "Two chairs; bring a helper"
         }
+      },
+      "ORG-1084-28": {
+        "notes": {
+          "": "Listed by the maker of the chair, call first"
+        }
+      },
+      "ORG-1084-29": {
+        "notes": {
+          "": "Hiking cart"
+        },
+        "link": "https://tpwd.texas.gov/state-parks/park-information/assistive-chairs"
       }
     },
     "photos": [
@@ -74459,7 +76614,41 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair",
+        "at": []
+      },
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0",
+        "at": []
+      },
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-1084-1", "ORG-1084-7", "ORG-1084-11", "ORG-1084-28"]
+      },
+      {
+        "name": "Huckleberry hiking cart",
+        "about": "Listed by the maker",
+        "maker": "huckleberry-hiking",
+        "picture": "/guide/78531ac989505a77.webp",
+        "example": "Huckleberry Hiking Cascade Tandem Hiking Cart",
+        "at": ["ORG-1084-4", "ORG-1084-5", "ORG-1084-7", "ORG-1084-16"]
+      }
+    ]
   },
   "ORG-1085": {
     "about": ["Adaptive horsemanship at Texas Tech, and programs for veterans."],
@@ -76079,7 +78268,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-1116": {
     "about": ["Adaptive ski and snowboard lessons at Mount Snow for all disabilities."],
@@ -77157,7 +79354,17 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-1134-2", "ORG-1134-9"]
+      }
+    ]
   },
   "ORG-1135": {
     "about": ["Therapeutic riding for children and adults."],
@@ -77225,7 +79432,26 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-1137": {
     "about": ["Therapeutic riding for children and adults."],
@@ -77638,7 +79864,15 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-1144": {
     "about": ["Adaptive riding lessons from age 3."],
@@ -77885,7 +80119,30 @@
           }
         ]
       }
-    }
+    },
+    "equipment": [
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      }
+    ]
   },
   "ORG-1148": {
     "about": ["Free athletic program for Wyoming veterans, up to Paralympic level."],
@@ -79093,6 +81350,13 @@
         "name": "The French Handisport Federation: list of clubs",
         "link": "https://extranet.handisport.org/public/structures/2520"
       }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      }
     ]
   },
   "ORG-2121": {
@@ -79363,6 +81627,14 @@
       {
         "name": "The French Handisport Federation: list of clubs",
         "link": "https://extranet.handisport.org/public/structures/3304"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Trialp",
+        "about": "Listed by the maker",
+        "picture": "/guide/895d8be706c87908.webp",
+        "maker": "tessier"
       }
     ]
   },
@@ -80955,6 +83227,14 @@
         "name": "The French Handisport Federation: list of clubs",
         "link": "https://extranet.handisport.org/public/structures/3383"
       }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Trialp",
+        "about": "Listed by the maker",
+        "picture": "/guide/895d8be706c87908.webp",
+        "maker": "tessier"
+      }
     ]
   },
   "ORG-2311": {
@@ -81263,6 +83543,14 @@
       {
         "name": "The French Handisport Federation: list of clubs",
         "link": "https://extranet.handisport.org/public/structures/5484"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
       }
     ]
   },
@@ -81919,6 +84207,14 @@
         "name": "The French Handisport Federation: list of clubs",
         "link": "https://extranet.handisport.org/public/structures/1365"
       }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
     ]
   },
   "ORG-2405": {
@@ -82343,6 +84639,20 @@
         "name": "The French Handisport Federation: list of clubs",
         "link": "https://extranet.handisport.org/public/structures/4393"
       }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      }
     ]
   },
   "ORG-2446": {
@@ -82567,6 +84877,19 @@
       {
         "name": "The French Handisport Federation: list of clubs",
         "link": "https://extranet.handisport.org/public/structures/4934"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tandem'Flex",
+        "about": "Listed by the maker",
+        "picture": "/guide/e8ead8a988b5e077.webp",
+        "maker": "tessier"
       }
     ]
   },
@@ -82974,6 +85297,13 @@
         "name": "The French Handisport Federation: list of clubs",
         "link": "https://extranet.handisport.org/public/structures/1397"
       }
+    ],
+    "equipment": [
+      {
+        "name": "Quadrix",
+        "about": "Listed by the maker",
+        "maker": "quadrix"
+      }
     ]
   },
   "ORG-2512": {
@@ -83045,6 +85375,54 @@
       {
         "name": "The French Handisport Federation: list of clubs",
         "link": "https://extranet.handisport.org/public/structures/5073"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Cimgo",
+        "about": "Listed by the maker",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Trialp",
+        "about": "Listed by the maker",
+        "picture": "/guide/895d8be706c87908.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tandem'Flex",
+        "about": "Listed by the maker",
+        "picture": "/guide/e8ead8a988b5e077.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Tandem'Ski. Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -84846,6 +87224,14 @@
       {
         "name": "The German Wheelchair Sports Federation: list of clubs",
         "link": "https://drs.org/verein-finden/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Eskaip",
+        "about": "Listed by the maker",
+        "picture": "/guide/3a760bec165ed46c.webp",
+        "maker": "tessier"
       }
     ]
   },
@@ -88066,6 +90452,20 @@
         "name": "Uniek Sporten: list of clubs",
         "link": "https://www.unieksporten.nl/sportaanbieder/4474/ski-uniek"
       }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      }
     ]
   },
   "ORG-3070": {
@@ -88233,6 +90633,37 @@
         "name": "Uniek Sporten: list of clubs",
         "link": "https://www.unieksporten.nl/sportaanbieder/2641/stichting-gehandicapten-op-skis--shos-"
       }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Scarver",
+        "about": "Listed by the maker",
+        "picture": "/guide/1587d0411ca61f5e.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Leisure Uniski, Leisure Dualski, Piloted Dualski. Listed by the maker",
+        "maker": "tessier"
+      }
     ]
   },
   "ORG-3087": {
@@ -88386,6 +90817,25 @@
       {
         "name": "Uniek Sporten: list of clubs",
         "link": "https://www.unieksporten.nl/sportaanbieder/2799/stichting-wintersport-gehandicapten"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Leisure Uniski, Leisure Dualski. Listed by the maker",
+        "maker": "tessier"
       }
     ]
   },
@@ -92556,6 +95006,2234 @@
   "ORG-3566": {
     "about": [
       "Wheelchair basketball. Listed by the French-speaking disability sports league (LHF)."
+    ]
+  },
+  "ORG-1149": {
+    "about": [
+      "Track chairs, Terrain Hoppers, hiking carts and a golf mobility device to reserve at six parks, at least 3 days ahead."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.alapark.com/outdoor-mobility-devices"
+      }
+    ],
+    "places": {
+      "ORG-1149-1": {
+        "notes": {
+          "": "Reserve at 205-620-2520"
+        },
+        "address": "200 Terrace Drive"
+      },
+      "ORG-1149-2": {
+        "notes": {
+          "": "Reserve at 334-687-8011"
+        }
+      },
+      "ORG-1149-3": {
+        "notes": {
+          "": "Reserve at 251-540-4000"
+        }
+      },
+      "ORG-1149-4": {
+        "notes": {
+          "": "Huckleberry hiking cart, 256-534-6589"
+        }
+      },
+      "ORG-1149-5": {
+        "notes": {
+          "": "Terrain Hopper, 256-247-6971"
+        }
+      },
+      "ORG-1149-6": {
+        "notes": {
+          "": "Terrain Hopper, 256-571-5440"
+        }
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-1149-1"]
+      }
+    ]
+  },
+  "ORG-1150": {
+    "about": [
+      "Track chair at Lone Pine State Park; the one at Lake Elmo was in maintenance in December 2026."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://fwp.mt.gov/stateparks/lone-pine"
+      }
+    ],
+    "places": {
+      "ORG-1150-1": {
+        "notes": {
+          "": "406-755-2706"
+        },
+        "address": "300 Lone Pine Rd"
+      },
+      "ORG-1150-2": {
+        "notes": {
+          "": "Chair in maintenance December 2026, call 406-247-2955"
+        },
+        "address": "2300 Lake Elmo Drive",
+        "link": "https://fwp.mt.gov/stateparks/lake-elmo/"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1151": {
+    "about": ["Track chairs at Lake Metigoshe and Lake Sakakawea state parks."],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.parkrec.nd.gov/lake-metigoshe-state-park"
+      }
+    ],
+    "places": {
+      "ORG-1151-1": {
+        "notes": {
+          "": "701-263-4651"
+        },
+        "address": "2 Lake Metigoshe State Park"
+      },
+      "ORG-1151-2": {
+        "notes": {
+          "": "701-487-3315"
+        },
+        "address": "720 Park Ave",
+        "link": "https://www.parkrec.nd.gov/lake-sakakawea-state-park"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1152": {
+    "about": [
+      "Track chair at Big Creek State Park. The maker also lists hiking carts at Backbone and Pikes Peak state parks."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-1152-1": {
+        "notes": {
+          "": "515-984-6473"
+        },
+        "address": "8794 NW 125th Avenue"
+      },
+      "ORG-1152-2": {
+        "notes": {
+          "": "Hiking cart, Listed by the maker of the chair, call first"
+        }
+      },
+      "ORG-1152-3": {
+        "notes": {
+          "": "Hiking cart, Listed by the maker of the chair, call first"
+        }
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-1152-1"]
+      },
+      {
+        "name": "Huckleberry hiking cart",
+        "about": "Listed by the maker",
+        "maker": "huckleberry-hiking",
+        "picture": "/guide/78531ac989505a77.webp",
+        "example": "Huckleberry Hiking Cascade Tandem Hiking Cart",
+        "at": ["ORG-1152-2", "ORG-1152-3"]
+      }
+    ]
+  },
+  "ORG-1153": {
+    "about": [
+      "Track chairs at Hunting Island and other state parks. Huntington Beach State Park has its own entry."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://southcarolinaparks.com/hunting-island"
+      }
+    ],
+    "places": {
+      "ORG-1153-1": {
+        "notes": {
+          "": "843-838-2011"
+        },
+        "address": "2555 Sea Island PKWY"
+      },
+      "ORG-1153-2": {
+        "notes": {
+          "": "Listed by the maker of the chair, call 843-869-2156"
+        },
+        "address": "8377 State Cabin Road"
+      },
+      "ORG-1153-3": {
+        "notes": {
+          "": "Listed by the maker of the chair, call 843-238-5325"
+        },
+        "address": "4401 South Kings HWY"
+      },
+      "ORG-1153-4": {
+        "notes": {
+          "": "Listed by the maker of the chair, call 864-244-5565"
+        },
+        "address": "2401 State Park Road"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      },
+      {
+        "name": "AccessRec beach wheelchair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "accessrec",
+        "picture": "/guide/f408c849710bc97f.webp",
+        "example": "AccessRec WaterWheels",
+        "unsure": true,
+        "at": ["ORG-1153-2"]
+      }
+    ]
+  },
+  "ORG-1154": {
+    "about": [
+      "Free track chairs at eight state parks and historic sites. Reserve 48 hours ahead. Listed by a local newspaper and the maker of the chairs, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free",
+    "links": [
+      {
+        "name": "Lincoln Parish Journal, November 2023",
+        "link": "https://lincolnparishjournal.com/2023/11/23/all-terrain-track-chairs-available-at-eight-state-parks/"
+      }
+    ],
+    "places": {
+      "ORG-1154-1": {
+        "notes": {
+          "": "318-249-2595"
+        },
+        "address": "1209 State Park Road"
+      },
+      "ORG-1154-2": {
+        "notes": {
+          "": "318-368-2086"
+        },
+        "address": "3628 Evergreen Road"
+      },
+      "ORG-1154-3": {
+        "notes": {
+          "": "337-363-2403"
+        },
+        "address": "1300 Sudie Lawton Lane"
+      },
+      "ORG-1154-4": {
+        "notes": {
+          "": "318-645-4715"
+        },
+        "address": "2907 North Toledo Park Road"
+      },
+      "ORG-1154-5": {
+        "notes": {
+          "": "225-654-3775"
+        },
+        "address": "236 Hwy. 61"
+      },
+      "ORG-1154-6": {
+        "notes": {
+          "": "337-855-2665"
+        },
+        "address": "107 Sutherland Road"
+      },
+      "ORG-1154-7": {
+        "notes": {
+          "": "985-839-5707"
+        },
+        "address": "17049 State Park Blvd."
+      },
+      "ORG-1154-8": {
+        "notes": {
+          "": "985-624-4443"
+        },
+        "address": "62883 Hwy 1089"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1155": {
+    "about": [
+      "Track chairs at Pinnacle Mountain and Logoly state parks. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.arkansas.com/state-parks/explore/parks/pinnacle-mountain-state-park"
+      }
+    ],
+    "places": {
+      "ORG-1155-1": {
+        "notes": {
+          "": "501-868-5806"
+        },
+        "address": "9600 Highway 300"
+      },
+      "ORG-1155-2": {
+        "notes": {
+          "": "501-682-7777"
+        },
+        "address": "131 Columbia Road 459"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1156": {
+    "about": ["Track chair for the trails at Oxbow Park."],
+    "address": "5731 County Road 105 NW, Byron, MN",
+    "phone": "507-328-7340",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.olmstedcounty.gov/residents/parks-recreation"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1157": {
+    "about": ["Nature center with a track chair for its trails."],
+    "address": "1304 21st St NE, Austin, MN",
+    "phone": "507-437-7519",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1158": {
+    "about": ["Nature center with a track chair, a sit-ski and adaptive canoeing."],
+    "address": "2197 Nature Center Drive NW, Hackensack, MN",
+    "phone": "218-682-2325",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1159": {
+    "about": ["Nature center with a track chair for its trails."],
+    "address": "1000 Rustad Rd, Faribault, MN",
+    "phone": "507-332-7151",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1160": {
+    "about": ["Track chair program at Raven Run Nature Sanctuary."],
+    "address": "3885 Raven Run Way, Lexington, KY",
+    "phone": "859-288-2934",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.lexingtonky.gov/news/parks-recreation-announces-accessible-trackchair-program"
+      }
+    ],
+    "places": {
+      "ORG-1160-1": {
+        "notes": {
+          "": "859-272-6105"
+        },
+        "address": "3885 Raven Run Way"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1161": {
+    "about": [
+      "Track chair and GRIT chair on staffed programs, beach wheelchairs at four beaches, and adaptive golf. Reserve a week ahead."
+    ],
+    "address": "4101 Fulton Parkway, Cleveland, OH",
+    "phone": "216-341-1704",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.clevelandmetroparks.com/about/cleveland-metroparks-organization/accessibility/inclusive-outdoor-experiences"
+      }
+    ],
+    "places": {
+      "ORG-1161-1": {
+        "notes": {
+          "": "Tuesday afternoons, mid-June to mid-September"
+        }
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-1161-1"]
+      }
+    ]
+  },
+  "ORG-1162": {
+    "about": ["GRIT all-terrain chairs in adult and youth sizes for the trails."],
+    "address": "7000 N Westnedge Ave, Kalamazoo, MI",
+    "phone": "269-381-1574",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://naturecenter.org/visit"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1163": {
+    "about": ["Free track chair, Tuesday to Friday. Reserve a week ahead."],
+    "address": "2545 S Charlton Park Road, Hastings, MI",
+    "phone": "269-945-3775",
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free",
+    "season": "April to mid-December",
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://barrycountyparks.org/reservations/track-chair-reservation.html"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1164": {
+    "about": ["Track chair at Kensington Metropark and free adaptive sports clinics."],
+    "address": "13000 High Ridge Drive, Brighton, MI",
+    "phone": "810-227-2757",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Angle Oar paddle holder",
+        "about": "Listed by the maker",
+        "maker": "angle-oar",
+        "picture": "/guide/8b24021188baf188.webp",
+        "example": "Angle Oar Versa Paddle System"
+      },
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1165": {
+    "about": ["Nature center with an all-terrain wheelchair for its trails."],
+    "address": "S1 County Highway K, Fall Creek, WI",
+    "phone": "715-877-2212",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1166": {
+    "about": ["All-terrain chair at Capital Springs Recreation Area."],
+    "address": "3101 Lake Farm Road, Madison, WI",
+    "phone": "608-224-3604",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1167": {
+    "about": ["Lends about 35 track chairs with trailers from places all over Wisconsin."],
+    "address": "166 Jones Branch Road, Mineral Point, WI",
+    "phone": "608-886-9388",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1168": {
+    "about": ["Track chair for more than two miles of trails. Reserve at least 24 hours ahead."],
+    "address": "4007 Bishop Hill Road, Marcellus, NY",
+    "phone": "315-673-1350",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://baltimorewoods.org/visit/trackchair/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1169": {
+    "about": ["Two free track chairs, all year, for its forest trails."],
+    "address": "338 McLean Road, Cortland, NY",
+    "phone": "607-662-4632",
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free",
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.limehollow.org/trackchair"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1170": {
+    "about": ["Free guided hikes with track chairs in New York and Connecticut."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free",
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
+  },
+  "ORG-1171": {
+    "about": [
+      "Guided track chair hikes at the Blue Ridge Tunnel and other trails, by reservation."
+    ],
+    "phone": "540-241-2805",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1172": {
+    "about": [
+      "GRIT all-terrain chair at the Four Rivers Environmental Education Center, first come, first served."
+    ],
+    "address": "25055 W Walnut St, Channahon, IL",
+    "phone": "815-722-9470",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.reconnectwithnature.org/four-rivers-grit-freedom-chair-frequently-asked-questions"
+      }
+    ],
+    "places": {
+      "ORG-1172-1": {
+        "address": "25055 W Walnut St"
+      }
+    },
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
+  },
+  "ORG-1173": {
+    "about": ["Extreme Motus and GRIT all-terrain chairs for the preserves."],
+    "phone": "630-933-7667",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.dupageforest.org/about-us/accessibility"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1174": {
+    "about": ["GRIT all-terrain chair, 10 to 4, first come, first served."],
+    "address": "2075 Clermont Road, Clermont, KY",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
+  },
+  "ORG-1175": {
+    "about": ["Lends GRIT all-terrain chairs and other adaptive equipment for county parks."],
+    "address": "2425 Reedie Drive, Wheaton, MD",
+    "phone": "301-495-2581",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://montgomeryparks.org/about/parks/accessibility/adaptive-equipment/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
+  },
+  "ORG-1176": {
+    "about": ["Library card holders can borrow GRIT all-terrain chairs, adult and junior."],
+    "address": "48 Main Street, Sheffield, MA",
+    "phone": "413-229-7004",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.bushnellsagelibrary.org/library-of-things"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
+  },
+  "ORG-1177": {
+    "about": ["Three free all-terrain chairs for the county's nature preserves."],
+    "phone": "843-255-2152",
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free",
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.beaufortcountysc.gov/land-preservation/policies-and-rentals.html"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
+  },
+  "ORG-1178": {
+    "about": ["Mountain Trike all-terrain wheelchair for the Otto Preserve trails."],
+    "phone": "360-758-7997",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Mountain Trike MT Push",
+        "about": "Listed by the maker",
+        "picture": "/guide/348c8e10a0ea6128.webp",
+        "maker": "mountain-trike-company"
+      }
+    ]
+  },
+  "ORG-1179": {
+    "about": ["Takes wheelchair users to trails, beach and snow with Freedom Trax."],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.positiveride.com/adaptive-hiking"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Freedom Trax",
+        "about": "Listed by the maker",
+        "maker": "freedom-trax",
+        "picture": "/guide/24fa92c0129d7817.webp",
+        "example": "Freedom Trax FT 1 Pro"
+      }
+    ]
+  },
+  "ORG-1180": {
+    "about": ["Outings on trails around Las Vegas with adaptive equipment."],
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Mountain Trike",
+        "about": "Listed by the maker",
+        "picture": "/guide/47bade7f474fee19.webp",
+        "maker": "mountain-trike-company"
+      },
+      {
+        "name": "Mountain Trike eTrike",
+        "about": "Listed by the maker",
+        "picture": "/guide/792a31bb67a45471.webp",
+        "maker": "mountain-trike-company"
+      },
+      {
+        "name": "Mountain Trike MT Evo",
+        "about": "Listed by the maker",
+        "picture": "/guide/92b9c400e5ceeb57.webp",
+        "maker": "mountain-trike-company"
+      }
+    ]
+  },
+  "ORG-1181": {
+    "about": ["Free track chairs for the trails of the Keystone Ancient Forest."],
+    "address": "160 Ancient Forest Drive, Sand Springs, OK",
+    "phone": "918-246-7795",
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free",
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.sandspringsok.gov/566/Track-Chair-Program"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      },
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1182": {
+    "about": ["Rents an Extreme Motus all-terrain wheelchair for its gravel and hill paths."],
+    "address": "4731 O'Malley Road, Anchorage, AK",
+    "phone": "907-346-2133",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.alaskazoo.org/mobility-accommodations"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1183": {
+    "about": ["Rents beach wheelchairs between Jacksonville and Vero Beach."],
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1184": {
+    "about": ["Adaptive kayaking and surfing days on the coast around Daytona Beach."],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1185": {
+    "about": ["Free all-terrain wheelchairs at Georgia state parks after a short certification."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free",
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      },
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1186": {
+    "about": ["Off-grid outdoor education campground with adaptive equipment."],
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker, but ask first",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1187": {
+    "about": ["City seasons of adaptive soccer, basketball and softball."],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.nephi.utah.gov/733/Adaptive-Sports"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1188": {
+    "about": [
+      "Montana's equipment loan program, with adaptive trikes and an Extreme Motus all-terrain wheelchair."
+    ],
+    "phone": "406-243-5511",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      },
+      {
+        "name": "Huckleberry hiking cart",
+        "about": "Listed by the maker",
+        "maker": "huckleberry-hiking",
+        "picture": "/guide/78531ac989505a77.webp",
+        "example": "Huckleberry Hiking Cascade Tandem Hiking Cart"
+      }
+    ]
+  },
+  "ORG-1189": {
+    "about": [
+      "Scholarships for adaptive equipment and outings for people with mobility challenges."
+    ],
+    "address": "78 E 100 S, Payson, UT",
+    "offers": ["Equipment to borrow or rent"],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1190": {
+    "about": [
+      "City recreation center programs for people with disabilities, from summer adventures to seasonal activities."
+    ],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.pgcityutah.gov/departments/recreation/programs/adaptive_programs.php"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1191": {
+    "about": ["Inclusive camps for youth, and beach wheelchairs at Vermont state parks."],
+    "equipment": [
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
+  },
+  "ORG-1192": {
+    "about": [
+      "Floating beach wheelchairs at 12 state parks. Call the park to reserve, or drop in and ask. Listed by Partners in Adventure."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "season": "Summer",
+    "links": [
+      {
+        "name": "Partners in Adventure's list",
+        "link": "https://www.partnersinadventure.org"
+      }
+    ]
+  },
+  "ORG-1193": {
+    "about": [
+      "Ski and snowboard lessons at Whitetail Resort, and cycling, waterskiing and rafting in summer."
+    ],
+    "phone": "717-331-6895",
+    "season": "Year-round",
+    "places": {
+      "ORG-1193-1": {
+        "notes": {
+          "": "December to March, by reservation"
+        }
+      }
+    },
+    "equipment": [
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      }
+    ]
+  },
+  "ORG-1194": {
+    "about": ["Paralysis rehabilitation center with recreation for wheelchair users."],
+    "address": "90 Albion Village Way, Sandy, UT",
+    "phone": "801-619-3670",
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1195": {
+    "about": ["Rents track chairs and Extreme Motus all-terrain wheelchairs in Utah and Alaska."],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.ultimateaccessequipment.com/book-online"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1197": {
+    "about": ["Guides for blind and low-vision skiers at Vail and Beaver Creek."],
+    "phone": "303-506-3859",
+    "season": "Winter",
+    "equipment": [
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
+  },
+  "ORG-1199": {
+    "about": [
+      "Summer camp with horseback riding, kayaking and swimming for people with disabilities."
+    ],
+    "season": "Summer",
+    "equipment": [
+      {
+        "name": "Buddy Bike tandem",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "buddy-bike",
+        "unsure": true
+      }
+    ]
+  },
+  "ORG-1200": {
+    "about": [
+      "Endurance and recreation programs for wounded veterans and law enforcement officers."
+    ],
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
+    ]
+  },
+  "ORG-1201": {
+    "about": ["Nonprofit partner behind the track chair program at Staunton State Park."],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-1201-1": {
+        "address": "12102 S Elk Creek Rd"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1202": {
+    "about": ["Guided outdoor adventures for people of all abilities in the Okanagan."],
+    "equipment": [
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
+      },
+      {
+        "name": "Tessier Eskaip",
+        "about": "Listed by the maker",
+        "picture": "/guide/3a760bec165ed46c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
+      }
+    ]
+  },
+  "ORG-1203": {
+    "about": ["Demo rides on adaptive mountain bikes."],
+    "equipment": [
+      {
+        "name": "Bowhead RX",
+        "style": "Off-road, two wheels in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rx-photo-09ab.webp",
+        "cycle": "bowhead-rx"
+      },
+      {
+        "name": "Bowhead Reach",
+        "style": "Adaptive ATV",
+        "quad": true,
+        "picture": "/org-photos/bowhead-reach-photo-a936.webp",
+        "cycle": "bowhead-reach"
+      },
+      {
+        "name": "Bowhead Rogue",
+        "style": "Off-road, one wheel in front",
+        "eAssist": "yes",
+        "quad": true,
+        "picture": "/org-photos/bowhead-rogue-photo-ac57.webp",
+        "cycle": "bowhead-rogue"
+      }
+    ]
+  },
+  "ORG-1204": {
+    "about": ["Outdoor programs for all ages and abilities, all year, in Victoria and Vancouver."],
+    "season": "Year-round",
+    "equipment": [
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
+      }
+    ]
+  },
+  "ORG-1205": {
+    "about": ["Volunteer ski and snowboard lessons all winter, and summer programs."],
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Other Tessier sit-skis",
+        "about": "Leisure Dualski. Listed by the maker",
+        "maker": "tessier"
+      }
+    ]
+  },
+  "ORG-1206": {
+    "about": ["Adaptive ski and snowboard lessons at SilverStar."],
+    "season": "Winter",
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
+  },
+  "ORG-1207": {
+    "about": ["Ski, sit-ski and snowboard lessons on Vancouver's North Shore mountains."],
+    "season": "Winter",
+    "equipment": [
+      {
+        "name": "Tessier Snow'Kart",
+        "about": "Listed by the maker",
+        "picture": "/guide/676ce1e7a91a9265.webp",
+        "maker": "tessier"
+      }
+    ]
+  },
+  "ORG-1208": {
+    "about": [
+      "Lessons with certified volunteer instructors on Mount Washington, equipment included."
+    ],
+    "season": "Winter",
+    "equipment": [
+      {
+        "name": "Tessier Scarver",
+        "about": "Listed by the maker",
+        "picture": "/guide/1587d0411ca61f5e.webp",
+        "maker": "tessier"
+      }
+    ]
+  },
+  "ORG-1209": {
+    "about": [
+      "Provincial body for adaptive skiing and snowboarding, with programs all over Alberta."
+    ],
+    "phone": "1-855-603-0483",
+    "season": "Winter",
+    "equipment": [
+      {
+        "name": "Tessier Scarver",
+        "about": "Listed by the maker",
+        "picture": "/guide/1587d0411ca61f5e.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      }
+    ]
+  },
+  "ORG-1210": {
+    "about": ["Adaptive ski and snowboard lessons at Canada Olympic Park."],
+    "address": "88 Canada Olympic Rd SW, Calgary, AB",
+    "phone": "403-286-8050",
+    "season": "Winter",
+    "equipment": [
+      {
+        "name": "Tessier Tempo Uniski",
+        "about": "Listed by the maker",
+        "picture": "/guide/f86557c0e2d76c8c.webp",
+        "maker": "tessier"
+      }
+    ]
+  },
+  "ORG-1211": {
+    "about": ["Adaptive ski and snowboard lessons in Edmonton."],
+    "season": "Winter",
+    "equipment": [
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Duo",
+        "about": "Listed by the maker",
+        "picture": "/guide/2997da9ec4fc9bcb.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      }
+    ]
+  },
+  "ORG-1212": {
+    "about": ["Seven ski and snowboard programs in Eastern Ontario and Western Quebec."],
+    "season": "Winter",
+    "equipment": [
+      {
+        "name": "Tessier Tempo Access",
+        "about": "Listed by the maker",
+        "picture": "/guide/55e1ea0dcb8cee63.webp",
+        "maker": "tessier"
+      },
+      {
+        "name": "Tessier Tempo Dualski",
+        "about": "Listed by the maker",
+        "picture": "/guide/853f2725e3f35604.webp",
+        "maker": "tessier"
+      }
+    ]
+  },
+  "ORG-1213": {
+    "about": ["Adaptive canoeing and kayaking in Alliston and London."],
+    "season": "Summer",
+    "equipment": [
+      {
+        "name": "Angle Oar paddle holder",
+        "about": "Listed by the maker",
+        "maker": "angle-oar",
+        "picture": "/guide/8b24021188baf188.webp",
+        "example": "Angle Oar Versa Paddle System"
+      }
+    ]
+  },
+  "ORG-1214": {
+    "about": ["Accessible forest with trails and nature programs for all abilities."],
+    "equipment": [
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
+      }
+    ]
+  },
+  "ORG-1215": {
+    "about": ["Fitness and adapted sport programs for people with disabilities."],
+    "phone": "780-492-8339",
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.ualberta.ca/en/steadward-centre"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "TrailRider hiking chair",
+        "about": "On an older list by the maker, so ask if they still have it",
+        "maker": "bc-mobility-opportunities-society-kawak-access-equipment",
+        "picture": "/guide/826f039240a25c19.webp",
+        "example": "BC Mobility Opportunities Society TrailRider",
+        "unsure": true
+      }
+    ]
+  },
+  "ORG-1216": {
+    "about": [
+      "Track chair to borrow for city trails. Listed by the maker of the chair, so call first."
+    ],
+    "address": "411 West 1st Street, Duluth, MN",
+    "phone": "218-730-5000",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1217": {
+    "about": [
+      "Track chair to borrow for county parks. Listed by the maker of the chair, so call first."
+    ],
+    "address": "3650 Braddock Avenue NE, Buffalo, MN",
+    "phone": "763-682-3900",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1218": {
+    "about": [
+      "Track chair to borrow in the county park. Listed by the maker of the chair, so call first."
+    ],
+    "address": "1442 US-59, Garvin, MN",
+    "phone": "507-532-8214",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1219": {
+    "about": ["Track chair to borrow at the zoo. Listed by the maker of the chair, so call first."],
+    "address": "13000 Zoo Boulevard, Apple Valley, MN",
+    "phone": "952-431-9200",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1220": {
+    "about": [
+      "Track chair to borrow for the park's trails. Listed by the maker of the chair, so call first."
+    ],
+    "address": "2100 9th Street NE, Rochester, MN",
+    "phone": "507-328-2525",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1221": {
+    "about": [
+      "Track chair at Cottage Grove Ravine Regional Park. Listed by the maker of the chair, so call first."
+    ],
+    "phone": "651-430-8370",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1222": {
+    "about": [
+      "Track chair at Lebanon Hills Regional Park. Listed by the maker of the chair, so call first."
+    ],
+    "address": "860 Cliff Road, Eagan, MN",
+    "phone": "651-554-6530",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "places": {
+      "ORG-1222-1": {
+        "address": "860 Cliff Road"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1223": {
+    "about": [
+      "Track chair to borrow for the nature center's trails. Listed by the maker of the chair, so call first."
+    ],
+    "address": "13606 Swiss Valley Road, Peosta, IA",
+    "phone": "563-556-6745",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1224": {
+    "about": [
+      "Track chair to borrow for county parks. Listed by the maker of the chair, so call first."
+    ],
+    "address": "1603 Oak Grove Road, Hawarden, IA",
+    "phone": "712-552-1047",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1225": {
+    "about": [
+      "Track chair to borrow for county parks. Listed by the maker of the chair, so call first."
+    ],
+    "address": "320 S Walnut St, Appleton, WI",
+    "phone": "920-832-4791",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1226": {
+    "about": [
+      "Track chair to borrow for county parks. Listed by the maker of the chair, so call first."
+    ],
+    "address": "104 Smith Avenue, Mount Kisco, NY",
+    "phone": "914-231-4600",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1227": {
+    "about": [
+      "Track chair at Chenango Valley and all-terrain wheelchairs at Rockefeller State Park Preserve. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "places": {
+      "ORG-1227-1": {
+        "notes": {
+          "": "607-648-5251"
+        },
+        "address": "153 State Park Rd"
+      },
+      "ORG-1227-2": {
+        "notes": {
+          "": "Mountain Trike eTrike and ePush, per the maker"
+        }
+      }
+    },
+    "equipment": [
+      {
+        "name": "Mountain Trike eTrike",
+        "about": "Listed by the maker",
+        "picture": "/guide/792a31bb67a45471.webp",
+        "maker": "mountain-trike-company",
+        "at": ["ORG-1227-2"]
+      },
+      {
+        "name": "Mountain Trike MT ePush",
+        "about": "Listed by the maker",
+        "picture": "/guide/95c20af8ccd2d59e.webp",
+        "maker": "mountain-trike-company",
+        "at": ["ORG-1227-2"]
+      },
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST",
+        "at": ["ORG-1227-1"]
+      }
+    ]
+  },
+  "ORG-1228": {
+    "about": [
+      "Track chair to borrow for the metroparks. Listed by the maker of the chair, so call first."
+    ],
+    "address": "5100 W Central Avenue, Toledo, OH",
+    "phone": "419-407-9700",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1229": {
+    "about": [
+      "Track chair program at Frick Park. Listed by the maker of the chair, so call first."
+    ],
+    "address": "2005 Beechwood Blvd, Pittsburgh, PA",
+    "phone": "412-586-4576",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://pittsburghparks.org/trackchair-program/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1230": {
+    "about": [
+      "Track chair to borrow for county parks. Listed by the maker of the chair, so call first."
+    ],
+    "address": "7120 Oakland Mills Road, Columbia, MD",
+    "phone": "410-313-4700",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1231": {
+    "about": [
+      "Track chair to borrow for the preserve's trails. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1232": {
+    "about": [
+      "Track chair to borrow for district parks. Listed by the maker of the chair, so call first."
+    ],
+    "address": "1314 N Park Rd, West Peoria, IL",
+    "phone": "309-686-3360",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1233": {
+    "about": [
+      "Track chair to borrow for the forest preserves. Listed by the maker of the chair, so call first."
+    ],
+    "address": "1996 S Kirk Rd, Geneva, IL",
+    "phone": "630-444-3095",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1234": {
+    "about": [
+      "Track chair to borrow for the park's trails. Listed by the maker of the chair, so call first."
+    ],
+    "address": "235 Giant City Rd, Makanda, IL",
+    "phone": "618-457-4836",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1235": {
+    "about": [
+      "Track chair to borrow from the city. Listed by the maker of the chair, so call first."
+    ],
+    "phone": "949-497-0310",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1236": {
+    "about": [
+      "State agency with a track chair to borrow for fishing trips. Listed by the maker of the chair, so call first."
+    ],
+    "address": "100 N Bismarck Expy, Bismarck, ND",
+    "phone": "701-328-6615",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1237": {
+    "about": ["Fishing trips with track chairs. Listed by the maker of the chair, so call first."],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1239": {
+    "about": [
+      "Track chair and Extreme Motus all-terrain wheelchair for county parks. Listed by the maker of the chair, so call first."
+    ],
+    "address": "600 E 4th St, Charlotte, NC",
+    "phone": "980-314-1000",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      },
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1240": {
+    "about": [
+      "Track chair to borrow for the park's trails. Listed by the maker of the chair, so call first."
+    ],
+    "address": "3405 Pipestem Dr, Pipestem, WV",
+    "phone": "304-466-1800",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1241": {
+    "about": [
+      "Track chair to borrow in the park. Listed by the maker of the chair, so call first."
+    ],
+    "address": "13528 Scenic Hwy 77, Ardmore, OK",
+    "phone": "580-223-4044",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1242": {
+    "about": [
+      "Track chairs for the state's parks, with one at Ponca State Park. Listed by the maker of the chair, so call first."
+    ],
+    "phone": "402-471-0641",
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Action Trackchair's list of places",
+        "link": "https://thetrackchair.com/finder/"
+      }
+    ],
+    "places": {
+      "ORG-1242-1": {
+        "address": "88090 Spur 26E"
+      }
+    },
+    "equipment": [
+      {
+        "name": "Action Trackchair",
+        "about": "Listed by the maker",
+        "maker": "action-trackchair",
+        "picture": "/guide/b20ae9e3cc6c3aa6.webp",
+        "example": "Action Trackchair ST"
+      }
+    ]
+  },
+  "ORG-1243": {
+    "about": [
+      "Extreme Motus all-terrain wheelchairs at five state parks. The maker gives only the towns, so ask which park."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Extreme Motus's map of places",
+        "link": "https://extrememotus.com/map/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1244": {
+    "about": [
+      "Extreme Motus all-terrain wheelchair. Ask which park has it. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Extreme Motus's map of places",
+        "link": "https://extrememotus.com/map/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1245": {
+    "about": [
+      "Free all-terrain wheelchair for Odiorne Point State Park. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free",
+    "links": [
+      {
+        "name": "Extreme Motus's map of places",
+        "link": "https://extrememotus.com/map/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1246": {
+    "about": [
+      "County therapeutic recreation with an Extreme Motus all-terrain wheelchair. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Extreme Motus's map of places",
+        "link": "https://extrememotus.com/map/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1247": {
+    "about": [
+      "Extreme Motus all-terrain wheelchair to borrow. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Extreme Motus's map of places",
+        "link": "https://extrememotus.com/map/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1248": {
+    "about": [
+      "Extreme Motus all-terrain wheelchair for its nature preserves. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Extreme Motus's map of places",
+        "link": "https://extrememotus.com/map/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1249": {
+    "about": [
+      "Extreme Motus all-terrain wheelchair for the preserve's trails. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Extreme Motus's map of places",
+        "link": "https://extrememotus.com/map/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1250": {
+    "about": [
+      "Extreme Motus all-terrain wheelchair to borrow at the refuge. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Extreme Motus's map of places",
+        "link": "https://extrememotus.com/map/"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "Extreme Motus",
+        "about": "Listed by the maker",
+        "maker": "extreme-motus",
+        "picture": "/guide/f857afedda52b132.webp",
+        "example": "Extreme Motus All Terrain Wheelchair"
+      }
+    ]
+  },
+  "ORG-1251": {
+    "about": [
+      "GRIT all-terrain chair for the site's prairie trails. Listed by the maker of the chair, so call first."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "GRIT's list of places",
+        "link": "https://www.gogrit.us/partner-organizations"
+      }
+    ],
+    "equipment": [
+      {
+        "name": "GRIT chair",
+        "about": "Listed by the maker",
+        "maker": "grit",
+        "picture": "/guide/e9462d0ec11660cb.webp",
+        "example": "GRIT Freedom Chair 3.0"
+      }
     ]
   }
 }
