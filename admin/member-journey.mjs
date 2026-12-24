@@ -31,6 +31,25 @@ export function allowedRequest(url, method, supabase) {
   );
 }
 
+// Opening a conversation now marks it read by default. The server returns
+// before writing when p_mark is false. Never forward the original body.
+export async function routeJourneyRequest(route, { supabase, thread }) {
+  const request = route.request();
+  const url = new URL(request.url());
+  if (
+    request.method() === 'POST' &&
+    url.origin === supabase &&
+    url.pathname === '/rest/v1/rpc/chat_open_thread'
+  ) {
+    if (request.postDataJSON()?.p_thread === thread) {
+      return route.continue({ postData: { p_thread: thread, p_mark: false } });
+    }
+  } else if (allowedRequest(url, request.method(), supabase)) {
+    return route.continue();
+  }
+  return route.fulfill({ status: 403 });
+}
+
 function need(env, name) {
   if (!env[name]) throw new Error(`Set ${name} before enabling this journey.`);
   return env[name];
@@ -95,11 +114,8 @@ async function run(config) {
   let failed = null;
   try {
     // Suppress analytics, read receipts and any other app writes in the probe.
-    await context.route('**/*', async (route) => {
-      const url = new URL(route.request().url());
-      if (allowedRequest(url, route.request().method(), config.supabase)) await route.continue();
-      else await route.fulfill({ status: 403 });
-    });
+    await context.route('**/*', (route) => routeJourneyRequest(route, config));
+    let checkpoint;
     const page = await context.newPage();
     const go = async (path) => {
       const response = await page.goto(config.origin + path, { waitUntil: 'domcontentloaded' });
@@ -142,7 +158,9 @@ async function run(config) {
           .getByRole('navigation', { name: 'Main' })
           .getByRole('link', { name: /^Chat/ })
           .click();
+        checkpoint = 'conversation link';
         await page.locator(`a[href="/chat/t/${config.thread}"]`).click();
+        checkpoint = 'message list';
         await page.getByRole('log', { name: /^Messages with / }).waitFor();
       },
       async () => {
@@ -153,8 +171,11 @@ async function run(config) {
     for (const [index, action] of actions.entries()) {
       const started = performance.now();
       try {
+        checkpoint = names[index];
         await action();
       } catch {
+        // Only fixed step names belong in public logs, never browser errors or URLs.
+        console.log(`Failed at ${checkpoint}`);
         failed = index + 1;
       }
       const elapsed = Math.round(performance.now() - started);
