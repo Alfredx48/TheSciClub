@@ -9,6 +9,10 @@
 --    (every column), and nothing where the room list has no row;
 --  - chat_topics_page, followed page by page, is exactly chat_topics_for in
 --    order, no gaps or duplicates, at 40, 7 and 1 a page;
+--  - chat_topics_ranked, page by page, and Home's views order
+--    (home_topics_shown) hold the same topics, ranked with the same rows
+--    (20261225020000: views, ranks and rooms are read from what is kept, while
+--    chat_topics_for still counts the views and checks the room itself);
 --  - blocked authors' topics are in neither, both ways; a paused or removed
 --    member reads nothing; a signed-out visitor is refused.
 --
@@ -43,6 +47,9 @@ insert into public.member_blocks (blocker_id, blocked_id) values
 insert into public.chat_rooms (id, name, description, category, sort_order, opened_at) values
   ('probe-1104-open',   'Probe 1104 open',   'For the probe.', 'Life', 9941, now()),
   ('probe-1104-closed', 'Probe 1104 closed', 'For the probe.', 'Life', 9942, null);
+
+-- Home shows this room's topics only, so its hundred are not other rooms'.
+update public.chat_rooms set show_in_home = false where id <> 'probe-1104-open';
 
 -- 95 topics: every tenth Blk's, every tenth Bkd's, the rest Thd's and Ord's.
 create temp table probe_who (n int primary key, id uuid);
@@ -92,6 +99,10 @@ insert into public.chat_topic_reads (topic_id, member_id, last_read_at)
 select ('11040000-0000-0000-0000-' || lpad(i::text, 12, '0'))::uuid, 'a0000000-1104-0000-0000-000000000001',
        now() - interval '70 minutes'
   from generate_series(1, 95, 4) i
+on conflict do nothing;
+-- Authors read their own, which is no view.
+insert into public.chat_topic_reads (topic_id, member_id)
+select id, author_id from public.chat_topics where room_id = 'probe-1104-open'
 on conflict do nothing;
 insert into public.chat_post_views (post_id, member_id)
 select ('11040000-0000-0000-0002-' || lpad(i::text, 12, '0'))::uuid, w.id
@@ -153,6 +164,33 @@ begin
   alone := coalesce(alone, '{}'); alone_list := coalesce(alone_list, '{}');
 end $$;
 
+-- The room's other lists against the same list: Top, 40 a page, has its rows
+-- whole and none twice; Home, asked by views, has its topics, most seen first.
+create function pg_temp.other_lists_match(who uuid, room text, list jsonb) returns boolean
+language plpgsql as $$
+declare ranked jsonb := '[]'; part jsonb; home uuid[]; want uuid[];
+begin
+  perform set_config('request.jwt.claims', json_build_object('sub', who, 'role', 'authenticated')::text, true);
+  set local role authenticated;
+  loop
+    select coalesce(jsonb_agg(to_jsonb(r) - 'score'), '[]') into part
+      from public.chat_topics_ranked(room, 40, jsonb_array_length(ranked)) r;
+    ranked := ranked || part;
+    exit when jsonb_array_length(part) < 40;
+  end loop;
+  select array_agg(h.topic_id order by h.ord) into home from public.home_topics_shown('all', 'views', 100) h;
+  reset role;
+  select array_agg(h.id order by h.n) into home from unnest(home) with ordinality h(id, n)
+    join public.chat_topics t on t.id = h.id where t.room_id = room;
+  select array_agg((x ->> 'id')::uuid order by (x ->> 'view_count')::int desc,
+                   (x ->> 'last_post_at')::timestamptz desc, (x ->> 'id')::uuid desc)
+    into want from jsonb_array_elements(list) x;
+  return jsonb_array_length(ranked) = jsonb_array_length(list)
+     and ranked @> list and list @> ranked
+     -- Home never shows a closed room, to an administrator either.
+     and home is not distinct from case when room = 'probe-1104-open' then want end;
+end $$;
+
 do $$
 declare
   who record; size int; room text; got record;
@@ -177,6 +215,8 @@ begin
             = (select count(distinct x ->> 'id') from jsonb_array_elements(got.paged) x),
           format('%s, %s, %s a page: no topic twice', who.label, room, size));
       end loop;
+      perform pg_temp.check_true(pg_temp.other_lists_match(who.id, room, got.list),
+        format('%s, %s: Top''s pages and Home''s views order hold the list''s topics, no more and no fewer', who.label, room));
       perform pg_temp.check_true(got.alone = got.alone_list,
         format('%s, %s: each topic alone is its row in the list (%s topics)',
                who.label, room, (select count(*) from jsonb_object_keys(got.alone))));
