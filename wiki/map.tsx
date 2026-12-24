@@ -23,9 +23,10 @@ const CIRCLES = 'circles';
 const PINS = 'pins';
 const NAMES = 'names';
 /** Clear of the map's credits and buttons, and less at the sides of a phone's narrow map. */
-const paddingIn = (box: HTMLElement | null) => {
-  const side = (box?.clientWidth ?? 0) < 500 ? 24 : 48;
-  return { top: 60, right: side, bottom: 72, left: side };
+const paddingIn = (box: HTMLElement | null, full: boolean) => {
+  const side = !full && (box?.clientWidth ?? 0) < 500 ? 24 : 48;
+  // Filling the screen, the search box and what it found are over the top of it.
+  return { top: full ? 190 : 60, right: side, bottom: 72, left: side };
 };
 const ALL_MAKERS: ExpressionSpecification = ['==', ['get', 'makers'], ['get', 'point_count']];
 /** A circle's color: that of the pins in it where they all have one, else navy. */
@@ -255,9 +256,9 @@ export function WikiMap<T extends Point>({
   /** Where it was last sent. */
   const fitted = useRef(focus);
   // What the map's own listeners read: the newest of each, without making the map again.
-  const latest = useRef({ places, focus, camera, sport, labelOf, onView, onPick, onFail });
+  const latest = useRef({ places, focus, camera, sport, labelOf, onView, onPick, onFail, full });
   useEffect(() => {
-    latest.current = { places, focus, camera, sport, labelOf, onView, onPick, onFail };
+    latest.current = { places, focus, camera, sport, labelOf, onView, onPick, onFail, full };
   });
 
   useEffect(() => {
@@ -273,7 +274,10 @@ export function WikiMap<T extends Point>({
           (latest.current.focus.length > 0
             ? {
                 bounds: around(latest.current.focus),
-                fitBoundsOptions: { padding: paddingIn(box.current), maxZoom: 9 },
+                fitBoundsOptions: {
+                  padding: paddingIn(box.current, latest.current.full),
+                  maxZoom: 9,
+                },
               }
             : { center: [0, 30], zoom: 0 })),
         // Under 0, so that the whole world fits on a phone.
@@ -409,7 +413,10 @@ export function WikiMap<T extends Point>({
     }
     fitted.current = focus;
     if (focus.length > 0) {
-      made.fitBounds(around(focus), { padding: paddingIn(box.current), maxZoom: 9 });
+      made.fitBounds(around(focus), {
+        padding: paddingIn(box.current, latest.current.full),
+        maxZoom: 9,
+      });
     }
   }, [places, focus, sport]);
 
