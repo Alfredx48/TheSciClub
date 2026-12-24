@@ -10362,12 +10362,11 @@
         "city": "Eugene",
         "region": "OR",
         "country": "USA",
-        "sports": ["climbing"],
+        "sports": ["climbing", "fitness", "swimming"],
         "latitude": 44.0433,
         "longitude": -123.0701
       }
-    ],
-    "unsure": ["climbing"]
+    ]
   },
   {
     "id": "ORG-596",
@@ -11113,8 +11112,7 @@
         "latitude": 48.7559,
         "longitude": -122.4764
       }
-    ],
-    "unsure": ["court", "fitness"]
+    ]
   },
   {
     "id": "ORG-617",
@@ -31470,7 +31468,7 @@
         "id": "ORG-2094",
         "city": "Frederiksberg",
         "country": "Denmark",
-        "sports": ["court", "running", "swimming"],
+        "sports": ["court", "running", "swimming", "fitness"],
         "latitude": 55.6825,
         "longitude": 12.5179
       }
@@ -31535,7 +31533,7 @@
         "id": "ORG-2098",
         "city": "Randers NØ",
         "country": "Denmark",
-        "sports": ["fitness", "running"],
+        "sports": ["fitness", "running", "swimming"],
         "latitude": 56.4835,
         "longitude": 10.0844
       }
@@ -41900,23 +41898,6 @@
     ]
   },
   {
-    "id": "ORG-2736",
-    "slug": "rollstuhlbasketballclub-koln-99ers-ev",
-    "name": "Rollstuhlbasketballclub Köln 99ers e.V.",
-    "website": "https://www.koeln99ers.de/de/",
-    "club": true,
-    "places": [
-      {
-        "id": "ORG-2736",
-        "city": "Köln",
-        "country": "Germany",
-        "sports": ["court"],
-        "latitude": 50.9549,
-        "longitude": 7.0121
-      }
-    ]
-  },
-  {
     "id": "ORG-2737",
     "slug": "rollstuhlclub-koln",
     "name": "Rollstuhlclub Köln",
@@ -42331,23 +42312,6 @@
         "sports": ["snow", "court", "swimming"],
         "latitude": 47.6803,
         "longitude": 11.201
-      }
-    ]
-  },
-  {
-    "id": "ORG-2764",
-    "slug": "rsv-heilbronn-e-v",
-    "name": "RSV-Heilbronn e. V.",
-    "website": "http://www.rsv-heilbronn.de",
-    "club": true,
-    "places": [
-      {
-        "id": "ORG-2764",
-        "city": "Heilbronn",
-        "country": "Germany",
-        "sports": ["court", "fitness"],
-        "latitude": 49.1423,
-        "longitude": 9.2234
       }
     ]
   },
@@ -42851,23 +42815,6 @@
         "sports": ["court"],
         "latitude": 53.3528,
         "longitude": 7.2184
-      }
-    ]
-  },
-  {
-    "id": "ORG-2800",
-    "slug": "sv-eiche-05-biederitz-e-v",
-    "name": "SV Eiche 05 Biederitz e. V.",
-    "website": "http://www.eiche05.de",
-    "club": true,
-    "places": [
-      {
-        "id": "ORG-2800",
-        "city": "Biederitz",
-        "country": "Germany",
-        "sports": ["court"],
-        "latitude": 52.15,
-        "longitude": 11.7167
       }
     ]
   },
@@ -44647,7 +44594,7 @@
         "id": "ORG-2918",
         "city": "Cantù",
         "country": "Italy",
-        "sports": ["court"],
+        "sports": ["court", "swimming", "running"],
         "latitude": 45.741,
         "longitude": 9.1308
       }
@@ -44731,7 +44678,7 @@
         "id": "ORG-2923",
         "city": "Parma",
         "country": "Italy",
-        "sports": ["court"],
+        "sports": ["court", "swimming", "fitness"],
         "latitude": 44.7994,
         "longitude": 10.3262
       }
@@ -44799,7 +44746,7 @@
         "id": "ORG-2927",
         "city": "Brescia",
         "country": "Italy",
-        "sports": ["court"],
+        "sports": ["court", "running"],
         "latitude": 45.5356,
         "longitude": 10.2147
       }
@@ -49278,7 +49225,6 @@
     "id": "ORG-3200",
     "slug": "bush-hill-bowls-club",
     "name": "Bush Hill Bowls Club",
-    "website": "https://www.bushhillbowls.co.uk",
     "club": true,
     "places": [
       {
@@ -49601,7 +49547,7 @@
         "id": "ORG-3219",
         "city": "Hornchurch",
         "country": "UK",
-        "sports": ["court"],
+        "sports": ["court", "swimming", "running"],
         "latitude": 51.5568,
         "longitude": 0.2166
       }
@@ -49801,7 +49747,7 @@
         "id": "ORG-3231",
         "city": "Bristol",
         "country": "UK",
-        "sports": ["court"],
+        "sports": ["court", "shooting"],
         "latitude": 51.4546,
         "longitude": -2.5818
       }
@@ -52024,7 +51970,7 @@
         "id": "ORG-3370",
         "city": "Oslo",
         "country": "Norway",
-        "sports": ["court", "running"],
+        "sports": ["court", "running", "ice"],
         "latitude": 59.9127,
         "longitude": 10.7461
       }
@@ -52058,7 +52004,7 @@
         "id": "ORG-3372",
         "city": "Oslo",
         "country": "Norway",
-        "sports": ["court"],
+        "sports": ["court", "climbing", "fitness"],
         "latitude": 59.9127,
         "longitude": 10.7461
       }
@@ -52621,7 +52567,7 @@
         "id": "ORG-3407",
         "city": "Ljubljana",
         "country": "Slovenia",
-        "sports": ["court"],
+        "sports": ["court", "cycling"],
         "latitude": 46.0511,
         "longitude": 14.5051
       }
@@ -53115,7 +53061,6 @@
     "id": "ORG-3438",
     "slug": "bkhu-levski",
     "name": "BKHU Levski",
-    "website": "https://levskiwheelchair.com/",
     "club": true,
     "places": [
       {
@@ -53283,7 +53228,7 @@
         "id": "ORG-3448",
         "city": "Vilnius",
         "country": "Lithuania",
-        "sports": ["court"],
+        "sports": ["court", "swimming"],
         "latitude": 54.6892,
         "longitude": 25.2798
       }
@@ -53483,7 +53428,7 @@
         "id": "ORG-3460",
         "city": "Hafnarfjörður",
         "country": "Iceland",
-        "sports": ["court", "swimming"],
+        "sports": ["court", "swimming", "running"],
         "latitude": 64.0671,
         "longitude": -21.9377
       }
@@ -53927,7 +53872,7 @@
         "id": "ORG-3488",
         "city": "Elbląg",
         "country": "Poland",
-        "sports": ["court", "ice", "running", "swimming", "fitness"],
+        "sports": ["court", "ice", "running", "swimming", "fitness", "trails"],
         "latitude": 54.1522,
         "longitude": 19.4088
       }
@@ -54026,7 +53971,7 @@
         "id": "ORG-3494",
         "city": "Kraków",
         "country": "Poland",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 50.0614,
         "longitude": 19.9366
       }
@@ -54303,7 +54248,7 @@
         "id": "ORG-3511",
         "city": "Warszawa",
         "country": "Poland",
-        "sports": ["court"],
+        "sports": ["court", "fitness"],
         "latitude": 52.2298,
         "longitude": 21.0118
       }
@@ -54369,7 +54314,7 @@
         "id": "ORG-3515",
         "city": "Poznań",
         "country": "Poland",
-        "sports": ["court", "paddling", "running", "shooting", "swimming", "snow"],
+        "sports": ["court", "paddling", "running", "shooting", "swimming", "snow", "fitness"],
         "latitude": 52.4069,
         "longitude": 16.9299
       }
@@ -55352,7 +55297,7 @@
         "country": "USA",
         "latitude": 48.9891,
         "longitude": -100.3264,
-        "sports": ["trails"]
+        "sports": ["trails", "paddling"]
       },
       {
         "id": "ORG-1151-2",
@@ -55767,7 +55712,7 @@
         "country": "USA",
         "latitude": 42.5552,
         "longitude": -83.632,
-        "sports": ["trails", "paddling"]
+        "sports": ["trails", "paddling", "cycling", "court", "beach"]
       }
     ]
   },
@@ -55802,7 +55747,7 @@
         "country": "USA",
         "latitude": 43.0747,
         "longitude": -89.3842,
-        "sports": ["trails"]
+        "sports": ["trails", "fishing"]
       }
     ]
   },
@@ -56024,7 +55969,7 @@
         "country": "USA",
         "latitude": 35.2828,
         "longitude": -120.6596,
-        "sports": ["trails"]
+        "sports": ["trails", "beach"]
       }
     ]
   },
@@ -56041,7 +55986,7 @@
         "country": "USA",
         "latitude": 36.1674,
         "longitude": -115.1484,
-        "sports": ["trails"]
+        "sports": ["trails", "cycling"]
       }
     ]
   },
@@ -56211,7 +56156,7 @@
         "country": "USA",
         "latitude": 40.364,
         "longitude": -111.7387,
-        "sports": ["trails"]
+        "sports": ["trails", "fitness", "swimming", "running"]
       }
     ]
   },
@@ -56228,7 +56173,7 @@
         "country": "USA",
         "latitude": 44.4762,
         "longitude": -73.2129,
-        "sports": ["swimming"]
+        "sports": ["swimming", "sailing", "horses", "climbing"]
       }
     ]
   },
@@ -56391,7 +56336,7 @@
         "country": "USA",
         "latitude": 40.5738,
         "longitude": -111.8915,
-        "sports": ["cycling"]
+        "sports": ["cycling", "court", "fitness"]
       }
     ]
   },
@@ -56442,7 +56387,7 @@
         "country": "USA",
         "latitude": 30.6913,
         "longitude": -88.0438,
-        "sports": ["horses", "paddling", "swimming"]
+        "sports": ["horses", "paddling", "swimming", "fishing"]
       }
     ]
   },
@@ -56477,7 +56422,7 @@
         "country": "USA",
         "latitude": 39.5084,
         "longitude": -105.416,
-        "sports": ["trails"]
+        "sports": ["trails", "fishing"]
       }
     ]
   },
@@ -56528,7 +56473,7 @@
         "country": "Canada",
         "latitude": 48.4283,
         "longitude": -123.3649,
-        "sports": ["paddling", "trails", "climbing"]
+        "sports": ["paddling", "trails", "climbing", "fitness"]
       }
     ]
   },
@@ -56545,7 +56490,7 @@
         "country": "Canada",
         "latitude": 50.8845,
         "longitude": -119.8823,
-        "sports": ["snow"]
+        "sports": ["snow", "cycling"]
       }
     ]
   },
@@ -56878,7 +56823,7 @@
         "country": "USA",
         "latitude": 42.9957,
         "longitude": -96.4853,
-        "sports": ["trails"]
+        "sports": ["trails", "fishing"]
       }
     ]
   },
@@ -57208,7 +57153,7 @@
         "city": "Harrisburg",
         "region": "PA",
         "country": "USA",
-        "sports": ["trails"]
+        "sports": ["trails", "beach"]
       }
     ]
   },
@@ -57392,7 +57337,7 @@
         "id": "ORG-3570",
         "city": "Szczecin",
         "country": "Poland",
-        "sports": ["court", "cycling", "running", "swimming", "paddling"],
+        "sports": ["court", "cycling", "running", "swimming", "paddling", "fitness"],
         "latitude": 53.4289,
         "longitude": 14.553
       }
