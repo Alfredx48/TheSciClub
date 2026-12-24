@@ -56,3 +56,5 @@ site is: a change here never makes an installed app reload.
   OpenFreeMap is down, the pins and the list still work, over our own state lines.
 - The pins are `pins.tsx`: the icon of the sport there (`sports.ts`), one for several
   sports, a wrench for a maker. A map about one sport has that sport's icon in every pin.
+- Lists of equipment are ordered by `order.ts`: by maker, each model's versions side by side,
+  from the cheapest. The order in the data does not matter.

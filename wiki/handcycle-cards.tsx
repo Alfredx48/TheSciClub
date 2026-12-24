@@ -13,6 +13,7 @@ import {
   styleOf,
 } from './handcycles';
 import { Handcycle as HandcycleIcon, QuadFriendly } from './icons';
+import { inOrder } from './order';
 import { LINK, PageLink } from './shell';
 
 const models = (n: number) => (n === 1 ? '1 model' : `${n} models`);
@@ -234,12 +235,6 @@ export function Picture({ handcycle, className }: { handcycle: Handcycle; classN
   );
 }
 
-/** The cheapest first and those without a price in dollars last. */
-const byPrice = (handcycles: readonly Handcycle[]) =>
-  handcycles.toSorted(
-    (a, b) => (a.usd ?? Number.POSITIVE_INFINITY) - (b.usd ?? Number.POSITIVE_INFINITY) || 0,
-  );
-
 /** Named for each model on its maker's page, where they are known. */
 const FACTS = ['Weight', 'Range', 'Top speed'];
 
@@ -247,10 +242,7 @@ const FACTS = ['Weight', 'Range', 'Top speed'];
 export function Lineup({ handcycles }: { handcycles: readonly Handcycle[] }) {
   return (
     <ul className="mt-5 grid gap-4 lg:grid-cols-2">
-      {[
-        ...byPrice(handcycles.filter(({ gone }) => !gone)),
-        ...handcycles.filter(({ gone }) => gone),
-      ].map((handcycle) => {
+      {inOrder(handcycles).map((handcycle) => {
         const { slug, name, price, style, gone, note, specs = {} } = handcycle;
         const facts = FACTS.filter((fact) => specs[fact]);
         return (
@@ -293,11 +285,11 @@ export function Lineup({ handcycles }: { handcycles: readonly Handcycle[] }) {
   );
 }
 
-/** Models, small. */
+/** Models, small, in the order given (order.ts). */
 export function HandcycleCards({ handcycles }: { handcycles: readonly Handcycle[] }) {
   return (
     <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {byPrice(handcycles).map((handcycle) => (
+      {handcycles.map((handcycle) => (
         <li
           key={handcycle.slug}
           className="relative flex overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis sm:flex-col"
