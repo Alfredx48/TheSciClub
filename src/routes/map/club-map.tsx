@@ -33,7 +33,7 @@ import {
   type MapMouseEvent,
 } from '@/lib/map';
 import { LOWER_48 } from '@/lib/map/tiles';
-import type { MapContents, MapOrganization } from '@/lib/map-data';
+import type { MapContents, MapOrganization, MapPoint } from '@/lib/map-data';
 import { useBrowseMembers } from '@/lib/members';
 import { ALL_TYPES, NO_CATEGORY, ORGANIZATION_CATEGORIES } from '@/lib/organization-categories';
 import { useOrganizationFollows } from '@/lib/organization-follows';
@@ -71,6 +71,7 @@ import {
 import { MapSheet } from '@/routes/map/map-sheet';
 import { MapPlaceholder } from '@/routes/map/map-view';
 import { MemberRow } from '@/routes/map/member-row';
+import { openingView } from '@/routes/map/near';
 import { type PhotoSource, setPhotoBoxes } from '@/routes/map/peer-photos';
 import {
   apart,
@@ -112,6 +113,8 @@ import {
 
 export interface ClubMapProps {
   contents: MapContents;
+  /** Rough U.S. location from Cloudflare (/near) when the member has no home city. */
+  near?: MapPoint | null;
   /** The layer the screen is about: on when the map opens, and when it changes. */
   focus: Layer;
   /** The list's events, filtered. Absent, the map reads the next 30 days. */
@@ -214,6 +217,7 @@ function useSourceData(
 
 export default function ClubMap({
   contents,
+  near: nearSpot = null,
   focus,
   types,
   events,
@@ -744,6 +748,25 @@ export default function ClubMap({
 
   const eventsQuiet = eventsNote && layers.has('events') ? eventsNote : null;
 
+  // Frame the starting spot (`home`, or rough `/near` when home is unset) with the nearest places
+  // on the active layer so sparse areas do not open to an empty map. If the screen's filtered list
+  // has not loaded yet and no filter is active, fall back to the raw map contents for that layer.
+  const openingPlaces: readonly MapPoint[] = (() => {
+    const filtered = Boolean(filters?.count);
+    if (focus === 'events') {
+      return spots.length > 0 || filtered ? spots : contents.events;
+    }
+    if (focus === 'peers') {
+      return cities.length > 0 || filtered ? cities : contents.peerCities;
+    }
+    return placedOrganizations.spots.length > 0 || filtered || hiddenTypes.size > 0
+      ? placedOrganizations.spots
+      : contents.organizations;
+  })();
+  const initialCamera = openingView(contents.home ?? nearSpot, openingPlaces, {
+    approximate: !contents.home && nearSpot !== null,
+  });
+
   return (
     <div
       ref={frame}
@@ -756,8 +779,10 @@ export default function ClubMap({
       {/* Its own boundary, so this screen keeps its state while MapLibre arrives. */}
       <Suspense fallback={<MapPlaceholder />}>
         <MapCanvas
-          {...(contents.home
-            ? { center: [contents.home.longitude, contents.home.latitude], zoom: CITY_ZOOM }
+          {...(initialCamera
+            ? 'bounds' in initialCamera
+              ? { bounds: initialCamera.bounds, maxBoundsZoom: CITY_ZOOM }
+              : { center: initialCamera.center, zoom: CITY_ZOOM }
             : {})}
           label="Map of the club’s events, members and organizations"
           onReady={onReady}

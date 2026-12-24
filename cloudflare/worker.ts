@@ -42,6 +42,9 @@ export default {
       env: { get: (name: string) => settings[name] },
     };
     const url = new URL(request.url);
+    if (url.pathname === '/near') {
+      return near(request);
+    }
     if (url.pathname === '/rest/v1/rpc/home_first_cards') {
       return homeFirst(request, env.VITE_SUPABASE_URL, env.VITE_SUPABASE_ANON_KEY);
     }
@@ -87,4 +90,25 @@ function notFound(): Response {
     status: 404,
     headers: { 'content-type': 'text/plain; charset=utf-8', 'cache-control': 'no-store' },
   });
+}
+
+interface FromCloudflare extends Request {
+  cf?: { latitude?: string; longitude?: string };
+}
+
+const rounded = (degrees = ''): number | null => {
+  if (degrees === '') return null;
+  const value = Number(degrees);
+  return Number.isFinite(value) ? Math.round(value * 10) / 10 : null;
+};
+
+/**
+ * Rough location from Cloudflare's edge (~10 km), so the map can open near a member who has not
+ * set a home city without asking for GPS. Told to that visitor alone, kept nowhere.
+ */
+export function near({ cf }: FromCloudflare): Response {
+  return Response.json(
+    { latitude: rounded(cf?.latitude), longitude: rounded(cf?.longitude) },
+    { headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } },
+  );
 }

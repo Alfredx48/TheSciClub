@@ -2,11 +2,16 @@ import { render } from '@testing-library/react';
 import { Activity } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-const made = vi.hoisted(() => ({ styles: [] as string[], setStyle: vi.fn() }));
+const made = vi.hoisted(() => ({
+  styles: [] as string[],
+  options: [] as Record<string, unknown>[],
+  setStyle: vi.fn(),
+}));
 vi.mock('maplibre-gl', () => ({
   Map: class {
-    constructor(options: { style: { sprite: string } }) {
+    constructor(options: { style: { sprite: string }; [key: string]: unknown }) {
       made.styles.push(options.style.sprite);
+      made.options.push(options);
     }
     touchZoomRotate = { disableRotation: vi.fn() };
     keyboard = { disableRotation: vi.fn() };
@@ -36,6 +41,7 @@ vi.spyOn(window, 'getComputedStyle').mockImplementation(
 
 afterEach(() => {
   made.styles = [];
+  made.options = [];
   made.setStyle.mockClear();
   theme = 'light';
 });
@@ -77,5 +83,30 @@ describe('a map hidden in a kept tab', () => {
       </Activity>,
     );
     expect(onReady).toHaveBeenLastCalledWith(null);
+  });
+
+  it('opens fitted to starting bounds, then keeps the member’s camera after hiding', () => {
+    const bounds: [number, number, number, number] = [-112, 40, -111, 46];
+    const { rerender } = render(
+      <Activity mode="visible">
+        <MapCanvas bounds={bounds} maxBoundsZoom={10} />
+      </Activity>,
+    );
+    expect(made.options[0]).toMatchObject({
+      bounds,
+      fitBoundsOptions: { maxZoom: 10 },
+    });
+    rerender(
+      <Activity mode="hidden">
+        <MapCanvas bounds={bounds} maxBoundsZoom={10} />
+      </Activity>,
+    );
+    rerender(
+      <Activity mode="visible">
+        <MapCanvas bounds={bounds} maxBoundsZoom={10} />
+      </Activity>,
+    );
+    expect(made.options[1]).toMatchObject({ center: [-122, 37], zoom: 10 });
+    expect(made.options[1]?.bounds).toBeUndefined();
   });
 });
