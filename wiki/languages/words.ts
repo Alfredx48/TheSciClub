@@ -127,9 +127,13 @@ const money = (text: string) => {
       })
     : text;
 };
-/** "1,234", as the data and the pages write it. */
+/** "1,234" and "1.5", as the data and the pages write them. */
 const count = (text: string) =>
-  /^\d{1,3}(,\d{3})+$/.test(text) ? numberIn(text).toLocaleString(localeNow()) : text;
+  /^\d{1,3}(,\d{3})+$/.test(text)
+    ? numberIn(text).toLocaleString(localeNow())
+    : /^\d+\.\d+$/.test(text)
+      ? text.replace('.', (1.5).toLocaleString(localeNow()).charAt(1))
+      : text;
 
 const formOf = (to: Translation, n = 1): string =>
   typeof to === 'string'

@@ -1029,5 +1029,90 @@
   "November 2027": "listopad 2027",
   "December 2026": "grudzień 2026",
   "December 2027": "grudzień 2027",
-  "All {n} sports": "Wszystkie sporty ({n})"
+  "All {n} sports": "Wszystkie sporty ({n})",
+  "{n} in": {
+    "one": "{n} cala",
+    "few": "{n} cale",
+    "many": "{n} cali"
+  },
+  "{n} in ({n} cm)": "{1} cm",
+  "{n} in ({n} mm)": "{1} mm",
+  "{n} to {n} in ({n} to {n} cm)": "od {2} do {3} cm",
+  "{n} to {n} in ({n} to {n} mm)": "od {2} do {3} mm",
+  "{n} or {n} in ({n} or {n} cm)": "{2} lub {3} cm",
+  "{n}, {n} or {n} in ({n}, {n} or {n} cm)": "{3}, {4} lub {5} cm",
+  "{n} ft {n} in to {n} ft {n} in ({n} to {n} m)": "od {4} do {5} m",
+  "{n} to {n} ft ({n} to {n} m)": "od {2} do {3} m",
+  "{n} lb ({n} kg)": "{1} kg",
+  "{n} lb": "{n} lb",
+  "{n} kg ({n} lb)": "{0} kg",
+  "{n} to {n} lb ({n} to {n} kg)": "od {2} do {3} kg",
+  "{n} mph ({n} km/h)": "{1} km/h",
+  "{n} to {n} mph ({n} to {n} km/h)": "od {2} do {3} km/h",
+  "{n} miles ({n} km)": "{1} km",
+  "{n} to {n} miles ({n} to {n} km)": "od {2} do {3} km",
+  "{n} miles": {
+    "one": "{n} mili",
+    "few": "{n} mile",
+    "many": "{n} mil"
+  },
+  "From {n} in ({n} cm)": "Od {1} cm",
+  "From {n} lb ({n} kg)": "Od {1} kg",
+  "About {n} in ({n} cm)": "Około {1} cm",
+  "About {n} lb ({n} kg)": "Około {1} kg",
+  "About {n} to {n} lb ({n} to {n} kg)": "Około {2} do {3} kg",
+  "About {n} mph ({n} km/h)": "Około {1} km/h",
+  "About {n} miles": "Około {n} mil",
+  "About {n} mph": "Około {n} mph",
+  "Up to {n} in ({n} cm)": "Do {1} cm",
+  "Up to {n} lb ({n} kg)": "Do {1} kg",
+  "Up to {n} mph ({n} km/h)": "Do {1} km/h",
+  "Up to {n} miles ({n} km)": "Do {1} km",
+  "Up to {n} miles": "Do {n} mil",
+  "{n} speeds": {
+    "one": "{n} bieg",
+    "few": "{n} biegi",
+    "many": "{n} biegów"
+  },
+  "{n} speeds, electronic": "{n} biegów, elektroniczne",
+  "{n} or {n} in": "{n} lub {n} cali",
+  "{n}, {n} or {n} in": "{n}, {n} lub {n} cali",
+  "{n} to {n} in": "od {n} do {n} cali",
+  "{n} in front": "{n} cali z przodu",
+  "{n} in rear": "{n} cali z tyłu",
+  "{n} in front, {n} in rear": "{n} cali z przodu, {n} z tyłu",
+  "{n} or {n} in rear": "{n} lub {n} cali z tyłu",
+  "{n} years": {
+    "one": "{n} rok",
+    "few": "{n} lata",
+    "many": "{n} lat"
+  },
+  "{n} hours": {
+    "one": "{n} godzina",
+    "few": "{n} godziny",
+    "many": "{n} godzin"
+  },
+  "{n} and up": "Od {n} lat",
+  "{n} degrees": {
+    "one": "{n} stopień",
+    "few": "{n} stopnie",
+    "many": "{n} stopni"
+  },
+  "{n} mm in front, {n} mm at the rear": "{n} mm z przodu, {n} mm z tyłu",
+  "{n} mm front, {n} mm rear": "{n} mm z przodu, {n} mm z tyłu",
+  "{n} in long, {n} in wide, {n} in high": "{n} cali długości, {n} szerokości, {n} wysokości",
+  "{n} to {n} in long, {n} in wide, {n} to {n} in high": "{n} do {n} cali długości, {n} szerokości, {n} do {n} wysokości",
+  "{n} W, {n} W peak": "{n} W, szczytowo {n} W",
+  "{n} W rated, {n} W peak": "{n} W, szczytowo {n} W",
+  "{n} or {n} Wh": "{n} lub {n} Wh",
+  "{n} months": {
+    "one": "{n} miesiąc",
+    "few": "{n} miesiące",
+    "many": "{n} miesięcy"
+  },
+  "{n} weeks": {
+    "one": "{n} tydzień",
+    "few": "{n} tygodnie",
+    "many": "{n} tygodni"
+  }
 }
