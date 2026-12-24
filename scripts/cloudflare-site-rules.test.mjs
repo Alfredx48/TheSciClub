@@ -31,6 +31,7 @@ describe('the Cloudflare headers', () => {
   // Worker runs, so its 404 for a missing script (cloudflare/worker.ts, missingFile) never ran.
   it("send the app's scripts and styles through the Worker", () => {
     const wrangler = readFileSync('cloudflare/wrangler.toml', 'utf8');
+    expect(wrangler).toContain('"/near"');
     expect(wrangler).toContain('"/assets/*.js"');
     expect(wrangler).toContain('"/assets/*.css"');
   });

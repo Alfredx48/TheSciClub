@@ -1,6 +1,7 @@
 import { Component, lazy, type ReactNode, Suspense, useEffect, useRef, useState } from 'react';
 import { useMapData } from '@/lib/map-data';
 import type { ClubMapProps } from '@/routes/map/club-map';
+import { useNear } from '@/routes/map/near';
 import { loadClubMap } from '@/routes/map/view-switch';
 
 /**
@@ -14,7 +15,8 @@ import { loadClubMap } from '@/routes/map/view-switch';
 /** Why the list stands in for the map. */
 export type MapProblem = { kind: 'unsupported' } | { kind: 'error'; retry: () => void };
 
-export interface MapViewProps extends Omit<ClubMapProps, 'contents' | 'onUnsupported' | 'hidden'> {
+export interface MapViewProps
+  extends Omit<ClubMapProps, 'contents' | 'near' | 'onUnsupported' | 'hidden'> {
   hidden: boolean;
   onProblem: (problem: MapProblem | null) => void;
 }
@@ -26,6 +28,14 @@ export function MapView({ hidden, onProblem, ...map }: MapViewProps) {
   const retry = useRef(data.retry);
   retry.current = data.retry;
   const { status } = data;
+  // Ask Cloudflare for a rough U.S. location once, only when the member has no home city and is
+  // not jumping straight to a specific event ("View on the map"). Once opened, never unmount.
+  const [opened, setOpened] = useState(false);
+  const waitingForNear =
+    !opened && !hidden && status === 'ready' && !data.contents.home && !map.show;
+  const near = useNear(waitingForNear);
+  const canOpen = status === 'ready' && (!waitingForNear || near !== undefined);
+  if (canOpen && !opened) setOpened(true);
   // A new lazy screen on "Try the map again": React keeps a failed one failed.
   const [ClubMap, setClubMap] = useState(() => lazy(loadClubMap));
 
@@ -43,7 +53,7 @@ export function MapView({ hidden, onProblem, ...map }: MapViewProps) {
 
   return (
     <div hidden={hidden} className="relative min-h-0 flex-1">
-      {status === 'ready' ? (
+      {canOpen ? (
         <MapFailed
           onRetry={() => {
             setClubMap(() => lazy(loadClubMap));
@@ -53,6 +63,7 @@ export function MapView({ hidden, onProblem, ...map }: MapViewProps) {
             <ClubMap
               {...map}
               contents={data.contents}
+              near={near ?? null}
               hidden={hidden}
               onUnsupported={() => {
                 report.current({ kind: 'unsupported' });

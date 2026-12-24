@@ -23,10 +23,14 @@ export interface MapMarker {
 }
 
 export interface MapCanvasProps {
-  /** Where it opens, [longitude, latitude]; without it, California. Read once. */
+  /** Where it opens, [longitude, latitude]; without it or `bounds`, California. Read once. */
   center?: [number, number];
   /** Read once, with `center`. */
   zoom?: number;
+  /** A starting box, [west, south, east, north], instead of `center`/`zoom`. Read once. */
+  bounds?: [number, number, number, number];
+  /** Highest zoom when fitting `bounds`, so nearby pins do not zoom past a city view. */
+  maxBoundsZoom?: number;
   /** The map's name for a screen reader. */
   label?: string;
   /** The map, once its style is in, for the caller's sources and layers. */
@@ -78,6 +82,8 @@ const BUTTON =
 export default function MapCanvas({
   center,
   zoom,
+  bounds,
+  maxBoundsZoom,
   label = 'Map',
   onReady,
   onUnsupported,
@@ -90,7 +96,7 @@ export default function MapCanvas({
   const dark = usePageDark();
   const callbacks = useRef({ onReady, onUnsupported });
   callbacks.current = { onReady, onUnsupported };
-  const initial = useRef({ center, zoom, label });
+  const initial = useRef({ center, zoom, bounds, maxBoundsZoom, label });
   const shownDark = useRef(dark);
 
   useEffect(() => {
@@ -104,9 +110,19 @@ export default function MapCanvas({
       created = new MapLibreMap({
         container: element,
         style: basemapStyle(dark),
-        ...(initial.current.center
-          ? { center: initial.current.center, zoom: initial.current.zoom ?? 10 }
-          : { bounds: CALIFORNIA, fitBoundsOptions: { padding: 16 } }),
+        ...(initial.current.bounds
+          ? {
+              bounds: initial.current.bounds,
+              fitBoundsOptions: {
+                padding: { top: 64, right: 56, bottom: 72, left: 24 },
+                ...(initial.current.maxBoundsZoom !== undefined
+                  ? { maxZoom: initial.current.maxBoundsZoom }
+                  : {}),
+              },
+            }
+          : initial.current.center
+            ? { center: initial.current.center, zoom: initial.current.zoom ?? 10 }
+            : { bounds: CALIFORNIA, fitBoundsOptions: { padding: 16 } }),
         minZoom: 2,
         maxZoom: 18,
         maxPitch: 0,
@@ -137,7 +153,12 @@ export default function MapCanvas({
     return () => {
       // Hidden and shown again (a kept tab), it opens where it was left.
       const { lng, lat } = created.getCenter();
-      initial.current = { ...initial.current, center: [lng, lat], zoom: created.getZoom() };
+      initial.current = {
+        ...initial.current,
+        center: [lng, lat],
+        zoom: created.getZoom(),
+        bounds: undefined,
+      };
       setMap(null);
       callbacks.current.onReady?.(null);
       created.remove();

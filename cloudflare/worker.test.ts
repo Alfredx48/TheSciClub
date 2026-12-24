@@ -54,4 +54,20 @@ describe('the site on Cloudflare', () => {
     expect((await ask('/assets/page-CdIPbr0M.js', script)).status).toBe(200);
     expect((await ask('/peers/somebody', page)).status).toBe(200);
   });
+
+  it('answers /near with the visitor’s rough location, rounded and uncached', async () => {
+    const env: Env = {
+      ASSETS: { fetch: () => Promise.resolve(new Response('unused', { status: 500 })) },
+    };
+    const withCf = new Request('https://thesciclub.com/near');
+    Object.assign(withCf, { cf: { latitude: '41.8781', longitude: '-87.6298' } });
+    const located = await worker.fetch(withCf, env);
+    expect(located.status).toBe(200);
+    expect(located.headers.get('cache-control')).toBe('private, no-store');
+    expect(located.headers.get('x-robots-tag')).toBe('noindex');
+    expect(await located.json()).toEqual({ latitude: 41.9, longitude: -87.6 });
+
+    const withoutCf = await worker.fetch(new Request('https://thesciclub.com/near'), env);
+    expect(await withoutCf.json()).toEqual({ latitude: null, longitude: null });
+  });
 });
