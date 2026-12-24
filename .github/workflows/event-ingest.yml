@@ -64,6 +64,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /pnpm-workspace.yaml
+            /jobs/event-ingest/
 
       - uses: pnpm/action-setup@v4
 
@@ -76,7 +83,7 @@ jobs:
 
       # The job needs cheerio and supabase-js; nothing here builds the app.
       - name: Install
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --prod --frozen-lockfile
 
       - name: Ingest
         working-directory: jobs/event-ingest
