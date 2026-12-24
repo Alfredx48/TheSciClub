@@ -32,6 +32,17 @@ export interface Price {
   note?: string;
 }
 
+/** A product of a type that has no models of its own here. */
+export interface Example {
+  name: string;
+  maker?: string;
+  url?: string;
+  price?: number | null;
+  /** Its page here, under another sport. */
+  item?: string;
+  picture?: Picture;
+}
+
 export interface EquipmentType {
   id: string;
   group?: string;
@@ -44,7 +55,7 @@ export interface EquipmentType {
   suits?: string;
   quad?: { ok: 'yes' | 'with adaptations' | 'with help' | 'no' | 'unclear'; how?: string };
   price?: Price | null;
-  examples?: readonly { name: string; maker?: string; url?: string; price?: number | null }[];
+  examples?: readonly Example[];
   /** Markdown. */
   detail?: string;
   sources?: readonly string[];

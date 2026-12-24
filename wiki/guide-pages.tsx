@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Dealers, Sources } from './dealers';
+import { Examples } from './examples';
 import { TagNote } from './facts';
 import { Find } from './find';
 import {
@@ -332,25 +333,7 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
         examples.length > 0 && (
           <section id="models" className={SECTION}>
             <h2 className={HEADING}>Examples</h2>
-            <ul className={`${CARD} mt-5 divide-y divide-line py-1 sm:py-1`}>
-              {examples.map(({ name, maker, url, price }) => (
-                <li key={name} className="flex items-baseline justify-between gap-5 py-3">
-                  <span>
-                    {url ? (
-                      <a href={url} className={LINK}>
-                        {name}
-                      </a>
-                    ) : (
-                      <span className="font-bold">{name}</span>
-                    )}
-                    {maker && !name.includes(maker) && (
-                      <span className="block text-ink2">{maker}</span>
-                    )}
-                  </span>
-                  {price ? <span className="font-bold">{priceText({ from: price })}</span> : null}
-                </li>
-              ))}
-            </ul>
+            <Examples examples={examples} sport={sport} />
           </section>
         )
       )}
