@@ -89571,5 +89571,1996 @@
         ]
       }
     }
+  },
+  "ORG-1252": {
+    "about": [
+      "Wheelchair basketball team in Montgomery. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "1445 Wilson Park Dr, Montgomery, AL",
+    "email": "woody@castministries.org"
+  },
+  "ORG-1253": {
+    "about": [
+      "Wheelchair basketball club near Little Rock with two adult teams. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "51 Shelby Rd, Sherwood, AR",
+    "email": "bob_haugen@yahoo.com"
+  },
+  "ORG-1254": {
+    "about": [
+      "Sled hockey for people who cannot play standing hockey, in the Phoenix area. Ask before you go."
+    ],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/coyotessledhockey"
+      }
+    ]
+  },
+  "ORG-1255": {
+    "about": ["Rowing club on Tempe Town Lake with an adaptive rowing program."],
+    "contact": "https://rowrio.org/row/adaptive-rowing/",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/RowRio"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/row_rio"
+      }
+    ]
+  },
+  "ORG-1256": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "4500 N Oracle Rd, Tucson, AZ",
+    "phone": "520-390-0242",
+    "email": "info@germanfencingacademy.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/german.fencing.academy"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/germanfencingacademy"
+      }
+    ]
+  },
+  "ORG-1257": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "2030 18th Street, 2nd Floor, Bakersfield, CA",
+    "email": "info@kernaff.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/KernAthleticFencingFoundation"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/kernathleticfencingfoundation"
+      }
+    ]
+  },
+  "ORG-1258": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "1111 Addison St., Berkeley, CA",
+    "phone": "510-883-1111",
+    "email": "westberkeleyfencing@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/WestBerkeleyFencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/westberkeleyfencing"
+      }
+    ]
+  },
+  "ORG-1259": {
+    "about": ["Fencing club only for para fencers."],
+    "address": "1515 N Glenoaks Blvd, Burbank, CA",
+    "email": "burbankparafencingcenter@gmail.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/burbankparafencingcenter"
+      }
+    ]
+  },
+  "ORG-1260": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "1130 W. Isabel Street, Burbank, CA",
+    "phone": "818-566-1777",
+    "email": "office@splafencing.com"
+  },
+  "ORG-1261": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "2121 2nd St., Davis, CA",
+    "phone": "530-758-7087",
+    "email": "davisfencing@gmail.com"
+  },
+  "ORG-1262": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "10036 San Pablo Ave, El Cerrito, CA",
+    "phone": "510-256-3941"
+  },
+  "ORG-1263": {
+    "about": [
+      "Adult wheelchair basketball team in the Sacramento area. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "66 Clarksville Rd, Folsom, CA",
+    "email": "crodriguez@oneheal.org"
+  },
+  "ORG-1264": {
+    "about": [
+      "Adult wheelchair basketball team in Fresno. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "212 S First, Fresno, CA",
+    "email": "centralvalleyballers@aol.com"
+  },
+  "ORG-1265": {
+    "about": [
+      "Wheelchair basketball club, going since 1976, with adult teams and a junior team in San Jose."
+    ],
+    "address": "25555 Hesperian Blvd, Hayward, CA",
+    "email": "pkjack22@aol.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/pages/The-Golden-State-Road-Warriors-Wheelchair-Basketball-Team/110347128983672"
+      }
+    ]
+  },
+  "ORG-1266": {
+    "about": [
+      "Sports for people with physical disabilities in Riverside County and the Coachella Valley."
+    ],
+    "email": "info@socaladaptivesports.org"
+  },
+  "ORG-1267": {
+    "about": ["Adaptive ski and snowboard trips for people from Orange County."],
+    "phone": "949-460-6969",
+    "email": "info@theachievers.org",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/ocachievers"
+      }
+    ]
+  },
+  "ORG-1268": {
+    "about": [
+      "Outrigger canoe paddling for people with disabilities. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "phone": "714-868-6252"
+  },
+  "ORG-1269": {
+    "about": [
+      "Wheelchair basketball team in Long Beach. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "1305 E Pacific Coast Hwy, Long Beach, CA",
+    "email": "shampoo23@hotmail.com"
+  },
+  "ORG-1270": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."]
+  },
+  "ORG-1271": {
+    "about": [
+      "Wheelchair basketball club with two adult teams. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "1126 N Hazard Ave, Los Angeles, CA",
+    "email": "margieamenero@gmail.com"
+  },
+  "ORG-1272": {
+    "about": [
+      "Adult wheelchair basketball team in Los Angeles. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "1641 Preuss Rd, Los Angeles, CA",
+    "email": "moreno.gerard@gmail.com"
+  },
+  "ORG-1273": {
+    "about": [
+      "Wheelchair rugby team in Lake View Terrace. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "joeymearig@yahoo.com"
+  },
+  "ORG-1274": {
+    "about": [
+      "Adaptive sports and recreation for students, staff and people from the Los Angeles area."
+    ],
+    "phone": "310-825-3701",
+    "email": "info@recreation.ucla.edu",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/UCLARec"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/uclarec"
+      }
+    ]
+  },
+  "ORG-1275": {
+    "about": [
+      "Wheelchair rugby team in the Bay Area. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "grayson.holden@gmail.com"
+  },
+  "ORG-1276": {
+    "about": ["Wheelchair tennis and other racquet sports in south Orange County."],
+    "phone": "949-900-0038",
+    "email": "info@t3adaptive.org"
+  },
+  "ORG-1277": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "16775 Bernardo Center Dr, San Diego, CA",
+    "email": "info@eifencer.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/eifencersclub"
+      }
+    ]
+  },
+  "ORG-1278": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "2650 Truxtun Rd, San Diego, CA",
+    "phone": "858-344-7975",
+    "email": "fortefencingclub@yahoo.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/Forte-Fencing-Club-101277265767692"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/fortefencingclub"
+      }
+    ]
+  },
+  "ORG-1279": {
+    "about": ["Rowing club on Mission Bay, listed for adaptive rowing. Ask before you go."],
+    "address": "1220 El Carmel Place, San Diego, CA",
+    "phone": "858-488-1893",
+    "email": "info@sandiegorowing.org",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/sandiegorowing"
+      }
+    ]
+  },
+  "ORG-1280": {
+    "about": [
+      "Wheelchair basketball club with an adult team and a women's team, the Lady Silverbacks. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "3911 Landis St, San Diego, CA",
+    "email": "rolltosuccess@yahoo.com"
+  },
+  "ORG-1281": {
+    "about": ["Adapted sports program for student athletes with disabilities. Ask before you go."]
+  },
+  "ORG-1282": {
+    "about": ["Wheelchair basketball for active duty service members and veterans."],
+    "phone": "619-927-7467",
+    "email": "produsn@yahoo.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/wolfpackwheelchairbasketball"
+      }
+    ]
+  },
+  "ORG-1283": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "2125 Powell St., San Francisco, CA"
+  },
+  "ORG-1284": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "6940 Almaden Expy, San Jose, CA",
+    "phone": "408-912-9812",
+    "email": "office@almadenfencing.com"
+  },
+  "ORG-1285": {
+    "about": [
+      "Wheelchair sports for adults and youth in the San Jose area. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "address": "3369 Union Ave, San Jose, CA",
+    "phone": "408-794-6676"
+  },
+  "ORG-1286": {
+    "about": ["Fencing club that teaches para fencing."],
+    "phone": "209-507-2633",
+    "email": "info@deltafencingcenter.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/pages/Delta-Fencing-Center/196803323676878"
+      }
+    ]
+  },
+  "ORG-1287": {
+    "about": [
+      "Wheelchair basketball team near Colorado Springs. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "email": "dan.hendrix1@gmail.com"
+  },
+  "ORG-1288": {
+    "about": ["Judo club led by a three-time Paralympic medalist."],
+    "address": "719 Mariposa St, Denver, CO",
+    "phone": "303-621-6976",
+    "email": "info@denverjudo.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/denver.judo.dojo"
+      }
+    ]
+  },
+  "ORG-1289": {
+    "about": ["Accessible gym with group classes, boccia and pickleball."],
+    "address": "33 Coventry St, Hartford, CT",
+    "phone": "860-243-2869",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/OakHillAdaptive"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/oakhilladaptivesportsfitness"
+      }
+    ]
+  },
+  "ORG-1290": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "370 Osgood Ave, New Britain, CT",
+    "email": "quiles.carlosm@gmail.com"
+  },
+  "ORG-1291": {
+    "about": [
+      "Rehabilitation hospital with adaptive sports, sponsor of the Cruisers youth wheelchair track and field team."
+    ],
+    "phone": "860-223-2761",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/HospitalforSpecialCare"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/hospitalforspecialcare"
+      }
+    ]
+  },
+  "ORG-1292": {
+    "about": [
+      "Wheelchair basketball teams and camps for children, teens and adults. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "phone": "860-383-8333"
+  },
+  "ORG-1293": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "14 Selden Street, Woodbridge, CT"
+  },
+  "ORG-1294": {
+    "about": ["Fencing club that teaches para fencing."],
+    "email": "fence.nffdc@gmail.com"
+  },
+  "ORG-1295": {
+    "about": [
+      "Adapted sports and fitness for children and adults, with the Delaware Destroyers wheelchair basketball team."
+    ],
+    "phone": "302-690-3481",
+    "email": "info@yesucanusa.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/YesUcanUSA"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/yesucanusa"
+      }
+    ]
+  },
+  "ORG-1296": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "4210 Fowler St, Fort Myers, FL",
+    "email": "engarde@swfloridafencing.academy",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/swfloridafencingofficial"
+      }
+    ]
+  },
+  "ORG-1297": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "6419 W.Newberry Rd, Gainesville, FL",
+    "email": "invictusfencinginfo@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/InvictusFencingClub"
+      }
+    ]
+  },
+  "ORG-1298": {
+    "about": [
+      "Wheelchair rugby team in Palm Beach County. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "afrye1406@yahoo.com"
+  },
+  "ORG-1299": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "6304 SW 78 Street, Miami, FL",
+    "phone": "786-776-9634",
+    "email": "themiamifencingclub.official@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/people/Miami-Fencing-Club/61591763166815"
+      }
+    ]
+  },
+  "ORG-1300": {
+    "about": [
+      "Wheelchair basketball team at Barry University. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "11300 NE 2nd Ave, Miami Shores, FL",
+    "email": "heatwheels@gmail.com"
+  },
+  "ORG-1301": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "2393 Elizabeth Avenue, Orlando, FL",
+    "phone": "407-461-7107"
+  },
+  "ORG-1302": {
+    "about": ["Rowing club at Moss Park, listed for adaptive rowing. Ask before you go."],
+    "address": "10524 Moss Park Rd, Orlando, FL",
+    "email": "program@soracrew.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/soracrewteam"
+      }
+    ]
+  },
+  "ORG-1303": {
+    "about": ["Sled hockey team in Brevard County."],
+    "phone": "321-720-7515",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/spacecoastsledhockey"
+      }
+    ]
+  },
+  "ORG-1304": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "phone": "941-287-8547",
+    "email": "srqfa1@gmail.com"
+  },
+  "ORG-1305": {
+    "about": [
+      "Adaptive sports program of a hospital, with wheelchair rugby, wheelchair basketball and sled hockey."
+    ],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/tampageneralhospital"
+      }
+    ]
+  },
+  "ORG-1306": {
+    "about": [
+      "Holds the Dixie Games, a regional competition for wheelchair athletes. Listed by the US Olympic & Paralympic Committee. Call before you go."
+    ]
+  },
+  "ORG-1307": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "464 Greene Street, Augusta, GA",
+    "phone": "706-722-8878",
+    "email": "augustafencersclub@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/augustafencers"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/augusta_fencers_club"
+      }
+    ]
+  },
+  "ORG-1308": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "3400 W. Hospital Ave., Chamblee, GA",
+    "phone": "404-808-5991",
+    "email": "lotusfencing@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/lotusfencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/lotusfencing"
+      }
+    ]
+  },
+  "ORG-1309": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "11300 Lakefield Dr., Johns Creek, GA",
+    "phone": "404-500-8285",
+    "email": "info@elitefencingacademy.com",
+    "places": {
+      "ORG-1309-2": {
+        "address": "5401B Port Royal Road"
+      }
+    },
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/elitefencingacademy"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/elitefencingacademy"
+      }
+    ]
+  },
+  "ORG-1310": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "415 Highland Ave, Iowa City, IA",
+    "phone": "319-338-7171",
+    "email": "icfencingcenter@gmail.com"
+  },
+  "ORG-1311": {
+    "about": [
+      "Sled hockey, track and other sports for people in northwest Iowa. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "address": "163 9th Street Circle NE, Sioux Center, IA",
+    "phone": "806-268-0415"
+  },
+  "ORG-1312": {
+    "about": ["Cross-country ski club with para athletes. Ask before you go."]
+  },
+  "ORG-1313": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "10306 W Emerald Street, Boise, ID",
+    "phone": "208-373-1060",
+    "email": "info@fencingboise.com"
+  },
+  "ORG-1314": {
+    "about": ["Sled hockey for adults and youth at Idaho IceWorld."],
+    "address": "7072 S Eisenman Rd, Boise, ID",
+    "email": "admin@idahosledhockeyassociation.org"
+  },
+  "ORG-1315": {
+    "about": [
+      "Wheelchair tennis in the Boise area. Listed by the US Tennis Association. Ask before you go."
+    ]
+  },
+  "ORG-1316": {
+    "about": ["Sled hockey for children and adults. Ask before you go."]
+  },
+  "ORG-1317": {
+    "about": ["Adapted sports from sled hockey to boccia in the southwest suburbs of Chicago."],
+    "address": "4500 Belmont Rd, Downers Grove, IL",
+    "phone": "630-960-7600",
+    "email": "info@seaspar.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/SEASPAR"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/weareseaspar"
+      }
+    ]
+  },
+  "ORG-1318": {
+    "about": [
+      "Sports for people of all ages with a physical disability, including competitive wheelchair basketball."
+    ],
+    "email": "information@synergyaa.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/SynergyAA"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/synergy_aa"
+      }
+    ]
+  },
+  "ORG-1319": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."]
+  },
+  "ORG-1320": {
+    "about": [
+      "Recreation and sports for people with disabilities in the northwest suburbs of Chicago. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "address": "3000 W Central Rd, Suite 205, Rolling Meadows, IL",
+    "phone": "847-392-2848",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/nwsra"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/nwsra_ig"
+      }
+    ]
+  },
+  "ORG-1321": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "10454 e 79 st, Indianapolis, IN",
+    "phone": "317-826-1477",
+    "email": "info@indysabre.us"
+  },
+  "ORG-1322": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "1706 E Pleasant Street, Noblesville, IN",
+    "phone": "317-835-9429",
+    "email": "indyfencing@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/indyfencing"
+      }
+    ]
+  },
+  "ORG-1323": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "6600 College Blvd, Overland Park, KS",
+    "phone": "913-636-3769",
+    "email": "hfafencing@gmail.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/heartlandfencingacademy"
+      }
+    ]
+  },
+  "ORG-1324": {
+    "about": [
+      "Adaptive sports for south-central Kansas, with the Wichita Wildfire wheelchair basketball team."
+    ],
+    "address": "3033 W 2nd St N, Wichita, KS"
+  },
+  "ORG-1325": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "phone": "859-907-8606"
+  },
+  "ORG-1326": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "2005 Douglass blvd, Louisville, KY",
+    "phone": "502-208-9821"
+  },
+  "ORG-1327": {
+    "about": [
+      "Wheelchair basketball club with an adult team and a junior team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "500 Girard Park Dr, Lafayette, LA",
+    "email": "cajunwheelers@gmail.com"
+  },
+  "ORG-1328": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "2340 Severn Ave, Metairie, LA",
+    "phone": "504-430-0053"
+  },
+  "ORG-1329": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "5420 Franklin Ave, New Orleans, LA",
+    "email": "1stephencarrier@gmail.com"
+  },
+  "ORG-1330": {
+    "about": ["Track and field games for children and adults with physical or visual disabilities."]
+  },
+  "ORG-1331": {
+    "about": ["Wheelchair tennis clinics and a junior program."],
+    "email": "info@southcoastwheelchairtennis.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/SouthCoastWheelchairTennisFoundation"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/SouthCoastWheelchairTennis"
+      }
+    ]
+  },
+  "ORG-1332": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "100 Holton, Boston, MA",
+    "phone": "857-204-5191",
+    "email": "info@bostonfencingclub.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/bostonfencingclub"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/bostonfencingclub"
+      }
+    ]
+  },
+  "ORG-1333": {
+    "about": ["Rowing center in Brighton with para and adaptive programs for all levels."],
+    "address": "20 Nonantum Rd, Boston, MA",
+    "phone": "617-779-8267",
+    "email": "info@communityrowing.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/CommunityRowing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/criboston"
+      }
+    ]
+  },
+  "ORG-1334": {
+    "about": [
+      "Adult wheelchair basketball team in Boston. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "86 Boardman St, Boston, MA",
+    "email": "seleonard914@gmail.com"
+  },
+  "ORG-1335": {
+    "about": ["Curling club that has held an international wheelchair bonspiel since 2010."],
+    "phone": "508-540-2414"
+  },
+  "ORG-1336": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "386 Columbia Road, Hanover, MA",
+    "phone": "781-204-4282",
+    "email": "rob@fivepointsfencing.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/fivepointsfencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/fivepointsfencing"
+      }
+    ]
+  },
+  "ORG-1337": {
+    "about": [
+      "Community rowing on the Connecticut River, listed for adaptive rowing. Ask before you go."
+    ],
+    "address": "25 Jones Ferry Rd, Holyoke, MA",
+    "phone": "413-320-3134"
+  },
+  "ORG-1338": {
+    "about": [
+      "Tennis club with sport wheelchairs to use and free lessons for wheelchair players on request."
+    ],
+    "email": "info@marshfieldtennis.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/MarshfieldTennis"
+      }
+    ]
+  },
+  "ORG-1339": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "1208 B VFW Parkway, West Roxbury, MA",
+    "phone": "617-821-7983"
+  },
+  "ORG-1340": {
+    "about": [
+      "Volunteer-run sports and recreation for people with physical and developmental disabilities since 1991."
+    ]
+  },
+  "ORG-1341": {
+    "about": ["City recreation programs for people with disabilities."],
+    "address": "4501 Farring Ct, Baltimore, MD",
+    "phone": "410-396-1550"
+  },
+  "ORG-1342": {
+    "about": [
+      "Adapted sports of a rehabilitation hospital, home of the Maryland Mayhem wheelchair rugby team."
+    ],
+    "address": "2200 Kernan Dr, Baltimore, MD",
+    "phone": "410-448-6275"
+  },
+  "ORG-1343": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "1115 Eppley Recreation Center, College Park, MD",
+    "email": "umcpfencing@gmail.com"
+  },
+  "ORG-1344": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "16021 Industrial Drive, Gaithersburg, MD"
+  },
+  "ORG-1345": {
+    "about": [
+      "Adaptive ski lessons at Cannonsburg Ski Area. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "phone": "616-226-3970"
+  },
+  "ORG-1346": {
+    "about": [
+      "Wheelchair rugby team in Detroit. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "ericchase22@hotmail.com"
+  },
+  "ORG-1347": {
+    "about": [
+      "Adapted sports program of a rehabilitation hospital, with clinics through the year."
+    ],
+    "phone": "313-745-1055"
+  },
+  "ORG-1348": {
+    "about": [
+      "University club with adaptive sports for people with many kinds of disabilities. Ask before you go."
+    ]
+  },
+  "ORG-1349": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "3518B Plainfield Ave NE, Grand Rapids, MI",
+    "email": "fencewmfa@gmail.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/fencewmfa"
+      }
+    ]
+  },
+  "ORG-1350": {
+    "about": [
+      "Indoor and outdoor archery center, listed as a Paralympic sport program. Ask before you go."
+    ],
+    "address": "4830 E Jolly Rd, Lansing, MI",
+    "phone": "517-355-1855",
+    "email": "demmer@msu.edu"
+  },
+  "ORG-1351": {
+    "about": ["Junior wheelchair basketball for ages 5 to 21 in metro Detroit."],
+    "address": "8900 15 Mile Rd, Sterling Heights, MI",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/motorcitywheelz"
+      }
+    ]
+  },
+  "ORG-1352": {
+    "about": ["Rowing on the Mississippi for adults and teens with physical disabilities."],
+    "email": "info@nscrmn.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/NorthStarCommunityRowing"
+      }
+    ]
+  },
+  "ORG-1353": {
+    "about": ["Sled hockey team with weekly practices."],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/RochesterMustangs"
+      }
+    ]
+  },
+  "ORG-1354": {
+    "about": ["College wheelchair basketball team."],
+    "address": "1000 E Rollins St, Columbia, MO",
+    "phone": "573-882-0369",
+    "email": "mizzourecinfo@missouri.edu"
+  },
+  "ORG-1355": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "phone": "314-472-3121",
+    "email": "info@stlfencers.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/fencestl"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/stlfencers"
+      }
+    ]
+  },
+  "ORG-1356": {
+    "about": [
+      "Junior wheelchair basketball, with an adult team, the MS ThunderCats. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "102 Clinton Pkwy, Clinton, MS",
+    "email": "wheelcatsrep@gmail.com"
+  },
+  "ORG-1357": {
+    "about": ["Wheelchair sports for people with spinal cord injuries and other disabilities."],
+    "phone": "601-918-5830",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/macemississippi"
+      }
+    ]
+  },
+  "ORG-1358": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "15 Tai Lane, Bozeman, MT",
+    "phone": "406-570-9887",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/bozemanfencingassociation"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/bozemanfencingassociation"
+      }
+    ]
+  },
+  "ORG-1359": {
+    "about": ["Curling club that welcomes wheelchair curlers."],
+    "address": "6525 Old Statesville Rd, Charlotte, NC",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/charlottecurling"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/cltcurling"
+      }
+    ]
+  },
+  "ORG-1360": {
+    "about": ["Wheelchair basketball club with adult, veteran and junior teams."],
+    "address": "10140 Providence Church Ln, Charlotte, NC",
+    "phone": "704-651-9900",
+    "email": "miketeamship@gmail.com"
+  },
+  "ORG-1361": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "610 North Duke Street, Durham, NC",
+    "phone": "919-800-7886",
+    "email": "coaches@forgefencing.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/forge.fencing"
+      }
+    ]
+  },
+  "ORG-1362": {
+    "about": [
+      "City and county adaptive sports programs. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "phone": "910-433-1329"
+  },
+  "ORG-1363": {
+    "about": ["City clinics in adaptive tennis and adaptive paddling."],
+    "address": "905 Cridland Rd, Greensboro, NC",
+    "phone": "336-294-3918"
+  },
+  "ORG-1364": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "2001 E Wendover Avenue, Greensboro, NC",
+    "phone": "336-525-6263",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/gsofencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/gsofencingacademy"
+      }
+    ]
+  },
+  "ORG-1365": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "2613 Executive Point Dr., Monroe, NC",
+    "phone": "704-207-3339",
+    "email": "info@triplethreatfencing.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/T3fencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/t3_fencing"
+      }
+    ]
+  },
+  "ORG-1366": {
+    "about": [
+      "Wheelchair rugby team. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "debbie@ncscia.org"
+  },
+  "ORG-1367": {
+    "about": ["Ice hockey for people with disabilities, listed for sled hockey. Ask before you go."]
+  },
+  "ORG-1368": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "401 S 8th St, Wilmington, NC",
+    "email": "mootdog35@aol.com"
+  },
+  "ORG-1369": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "501 Reynolds Blvd, Winston-Salem, NC",
+    "email": "carweels@gmail.com"
+  },
+  "ORG-1370": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "6800 P St, Lincoln, NE",
+    "phone": "402-730-9029",
+    "email": "info@lincolnfencing.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/lincolnfencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/lincolnfencingclub"
+      }
+    ]
+  },
+  "ORG-1371": {
+    "about": ["Sports and support for paralyzed veterans and others in Nebraska and western Iowa."],
+    "address": "7612 Maple St, Omaha, NE",
+    "phone": "402-398-1422",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/greatplainspva"
+      }
+    ]
+  },
+  "ORG-1372": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "112 East Avenue, Hackettstown, NJ",
+    "phone": "833-825-5973",
+    "email": "info@valhallafencingclub.com"
+  },
+  "ORG-1373": {
+    "about": [
+      "Junior wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "435 Mansfield St, Highland Park, NJ",
+    "email": "ronidw80@gmail.com"
+  },
+  "ORG-1374": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "400NJ-38, Moorestown, NJ",
+    "phone": "856-905-8364",
+    "email": "zfencingacademy@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/ZeljkovicFencingAcademy"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/zeljkovicfencingacademy"
+      }
+    ]
+  },
+  "ORG-1375": {
+    "about": [
+      "Competitive para sports team for children and teens. Listed on adaptiverechub.org. Ask before you go."
+    ]
+  },
+  "ORG-1376": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "1274 Rte 130, Robbinsville, NJ",
+    "phone": "609-696-5613",
+    "email": "fcmercercounty@gmail.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/fcmercercounty"
+      }
+    ]
+  },
+  "ORG-1377": {
+    "about": ["Wheelchair basketball team in Albuquerque."]
+  },
+  "ORG-1379": {
+    "about": ["Sled hockey for youth and adults, with the Vegas Golden Knights. Ask before you go."]
+  },
+  "ORG-1380": {
+    "about": [
+      "Wheelchair rugby team. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "bradley.boe.2014@gmail.com"
+  },
+  "ORG-1381": {
+    "about": [
+      "Wheelchair rugby team. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "debrahmolson@gmail.com"
+  },
+  "ORG-1382": {
+    "about": [
+      "Wheelchair rugby team on Long Island. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "darrenjtempleton@gmail.com"
+  },
+  "ORG-1383": {
+    "about": ["Adaptive sports around Syracuse, with the CNY Flyers sled hockey team."]
+  },
+  "ORG-1384": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "email": "info@cdfencingclub.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/cloak_and_dagger_fencing"
+      }
+    ]
+  },
+  "ORG-1385": {
+    "about": [
+      "Adult wheelchair basketball team that practices in Flushing, Queens. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "131-40 Fowler Ave, New York, NY",
+    "email": "isaiahjmoore11@yahoo.com"
+  },
+  "ORG-1386": {
+    "about": [
+      "College wheelchair basketball for students of the City University of New York. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "email": "alyssa.gunther@cuny.edu"
+  },
+  "ORG-1387": {
+    "about": [
+      "Tennis center in the Bronx with wheelchair tennis. Listed by the US Tennis Association. Ask before you go."
+    ],
+    "address": "1720 Crotona Ave, New York, NY"
+  },
+  "ORG-1388": {
+    "about": [
+      "Tennis center in Queens with a wheelchair tennis program. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "address": "79-20 Winchester Blvd, New York, NY",
+    "phone": "718-255-2127",
+    "email": "tennis@commonpoint.org",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/commonpoint_tennis"
+      }
+    ]
+  },
+  "ORG-1389": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "20 West 33rd Street, 2nd Floor, New York, NY"
+  },
+  "ORG-1390": {
+    "about": [
+      "Adult wheelchair basketball team that practices in Flushing, Queens. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "65-30 Kissena Blvd, New York, NY",
+    "email": "nyknick30@yahoo.com"
+  },
+  "ORG-1391": {
+    "about": [
+      "Rowing in New York City with an adaptive program. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "phone": "718-433-3075",
+    "email": "info@rownewyork.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/rownewyork"
+      }
+    ]
+  },
+  "ORG-1392": {
+    "about": ["Sled hockey for young people aged 5 to 21."],
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/wsfsledrangers"
+      }
+    ]
+  },
+  "ORG-1393": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "101 Dupont Street #32, Plainview, NY",
+    "phone": "516-442-8347",
+    "email": "allegrofencing@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/allegrofencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/allegrofencing"
+      }
+    ]
+  },
+  "ORG-1394": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "250 Hooker Ave, Poughkeepsie, NY",
+    "phone": "845-486-4525",
+    "email": "info@phoenix-center.net",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/PHXCenter"
+      }
+    ]
+  },
+  "ORG-1395": {
+    "about": ["Fencing club that teaches para fencing."],
+    "phone": "570-793-1522",
+    "email": "ludusfencing@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/ludusfencing"
+      }
+    ]
+  },
+  "ORG-1396": {
+    "about": ["Wheelchair rugby team."],
+    "address": "1025 Commons Way, Rochester, NY",
+    "email": "wnywreckers@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/wnywreckers"
+      }
+    ]
+  },
+  "ORG-1397": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "346 Route 25A, Rocky Point, NY"
+  },
+  "ORG-1398": {
+    "about": [
+      "Wheelchair basketball club with an adult team and a women's team, the Cleveland Rockers. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "3637 Center Rd, Brunswick, OH",
+    "email": "timfox925@gmail.com"
+  },
+  "ORG-1399": {
+    "about": ["City recreation programs for people with disabilities."],
+    "address": "805 Central Ave, Suite 800, Cincinnati, OH",
+    "phone": "513-352-4000"
+  },
+  "ORG-1400": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "2335 Riverside Dr, Cincinnati, OH",
+    "email": "haake1@hotmail.com"
+  },
+  "ORG-1401": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "4066 E Galbraith Rd, Cincinnati, OH",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/QueenCityFencersClub"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/queencityfencersclub"
+      }
+    ]
+  },
+  "ORG-1402": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "1755 E Broad St, Columbus, OH",
+    "email": "dougefresh1983@gmail.com"
+  },
+  "ORG-1403": {
+    "about": [
+      "Wheelchair rugby team. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "jlfinton@gmail.com"
+  },
+  "ORG-1404": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "4150 Tuller Road, Dublin, OH"
+  },
+  "ORG-1405": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "6791 Dublin Center Drive, Dublin, OH",
+    "phone": "380-250-7636",
+    "email": "info@ohiofencingcenter.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/ohiofencingcenter"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/ohiofencingcenter"
+      }
+    ]
+  },
+  "ORG-1406": {
+    "about": ["Rowing center listed for adaptive rowing. Ask before you go."],
+    "address": "330 N B St, Hamilton, OH",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/greatmiamicrew"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/greatmiamirowing"
+      }
+    ]
+  },
+  "ORG-1407": {
+    "about": [
+      "Independent living center with adaptive sports and recreation. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "address": "5605 Monroe St, Sylvania, OH",
+    "phone": "419-885-5733",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/abilitycenter"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/abilitycenter"
+      }
+    ]
+  },
+  "ORG-1408": {
+    "about": [
+      "Adult wheelchair basketball team that practices at the Santa Fe Family Life Center. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "6300 N Santa Fe Ave, Oklahoma City, OK",
+    "email": "timeeldridge@gmail.com"
+  },
+  "ORG-1409": {
+    "about": ["Curling club listed for wheelchair curling. Ask before you go."],
+    "address": "10950 SW 5th St, Suite 155, Beaverton, OR",
+    "phone": "503-430-0910",
+    "email": "curlinfo@evergreencurling.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/evergreencurling"
+      }
+    ]
+  },
+  "ORG-1410": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "11117 SW Greenburg Road, Portland, OR",
+    "phone": "503-277-2237",
+    "email": "alex@nwfencing.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/NWFencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/nwfencing"
+      }
+    ]
+  },
+  "ORG-1411": {
+    "about": ["Wheelchair rugby team."],
+    "email": "mlenderman17@gmail.com"
+  },
+  "ORG-1412": {
+    "about": ["Sled hockey team at Klick Lewis Arena. Ask before you go."],
+    "address": "101 Landings Dr, Annville, PA",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/PBKSled"
+      }
+    ]
+  },
+  "ORG-1413": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "155 North 9th Street, Coplay, PA",
+    "phone": "610-440-0351",
+    "email": "info@fatesfencingacademy.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/fatesfencing"
+      }
+    ]
+  },
+  "ORG-1414": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "315 South 10th St, Lemoyne, PA"
+  },
+  "ORG-1415": {
+    "about": [
+      "Youth and women's wheelchair basketball in Lancaster County. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "75 Champ Blvd, Manheim, PA",
+    "email": "kmcminn2215@gmail.com"
+  },
+  "ORG-1416": {
+    "about": [
+      "Wheelchair sports of a rehabilitation hospital, home of the Magee Eagles (rugby) and Magee Spokesmen (basketball)."
+    ],
+    "email": "sports@mageerehab.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/jeffersonhealth"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/jeffersonhealth"
+      }
+    ]
+  },
+  "ORG-1417": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "401 Lombard St, Philadelphia, PA",
+    "email": "ctua34179@gmail.com"
+  },
+  "ORG-1418": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "2 Chester Road, Wallingford, PA",
+    "phone": "215-917-3371"
+  },
+  "ORG-1419": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "827 Glenside Avenue, Wyncote, PA",
+    "phone": "215-445-2191",
+    "email": "info@fencefap.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/fencingacademyphiladelphia"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/fencingacademyphiladelphia"
+      }
+    ]
+  },
+  "ORG-1420": {
+    "about": [
+      "Wheelchair basketball in San Juan, Puerto Rico. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "email": "febasiru@gmail.com"
+  },
+  "ORG-1421": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "email": "thomas.shipeck@gmail.com"
+  },
+  "ORG-1422": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "6429 Bishop Ave, Columbia, SC",
+    "email": "davidstringer@bellsouth.net"
+  },
+  "ORG-1423": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "1100 2nd Ave S, North Myrtle Beach, SC",
+    "email": "lindustrez@yahoo.com"
+  },
+  "ORG-1424": {
+    "about": ["City recreation programs for youth and adults with disabilities."],
+    "address": "1102 S Watkins St, Chattanooga, TN",
+    "phone": "423-643-6081"
+  },
+  "ORG-1425": {
+    "about": [
+      "Junior wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "931 Oglewood Ave, Knoxville, TN",
+    "email": "joshualoop@gmail.com"
+  },
+  "ORG-1426": {
+    "about": ["Adaptive sports for disabled veterans and people with visual impairments."]
+  },
+  "ORG-1427": {
+    "about": ["Wheelchair sports in middle Tennessee and southern Kentucky."],
+    "email": "skeltonweise@hotmail.com"
+  },
+  "ORG-1428": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "7248 Nolensville Rd, Nolensville, TN",
+    "email": "info@fencingtn.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/fencingtn"
+      }
+    ]
+  },
+  "ORG-1429": {
+    "about": [
+      "Adult wheelchair basketball club with a veterans' team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "801 Greek Row Dr, Arlington, TX",
+    "email": "jillianmcphail92@gmail.com"
+  },
+  "ORG-1430": {
+    "about": [
+      "Women's wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "801 Greek Row Dr, Arlington, TX",
+    "email": "morgan.wood@uta.edu"
+  },
+  "ORG-1431": {
+    "about": ["Adult wheelchair basketball team."],
+    "address": "2300 Rosewood Ave, Austin, TX",
+    "email": "austinadaptedsport@gmail.com"
+  },
+  "ORG-1432": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."]
+  },
+  "ORG-1433": {
+    "about": ["Adaptive rowing and paddling on Lady Bird Lake."],
+    "address": "1541 W Cesar Chavez St, Austin, TX",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/texasrowingforall"
+      }
+    ]
+  },
+  "ORG-1434": {
+    "about": [
+      "Wheelchair rugby team. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "gagachef60@gmail.com"
+  },
+  "ORG-1435": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "email": "info@atacfencing.com"
+  },
+  "ORG-1436": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "1720 Keller Springs Rd, Carrollton, TX",
+    "email": "tyler@tylermalone.com"
+  },
+  "ORG-1437": {
+    "about": ["Fencing school with para fencing."],
+    "address": "1000 W Crosby Rd, Suite 134, Carrollton, TX",
+    "phone": "972-242-0399",
+    "email": "info@fenceintexas.org",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/fenceintexas"
+      }
+    ]
+  },
+  "ORG-1438": {
+    "about": [
+      "Wheelchair rugby team. Listed by the US Wheelchair Rugby Association. Ask before you go."
+    ],
+    "email": "amy.nichelle@yahoo.com"
+  },
+  "ORG-1439": {
+    "about": [
+      "Sports and fitness for athletes with disabilities and veterans, with the Bayou City wheelchair basketball team."
+    ],
+    "email": "info@beeabled.org",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/beeabled.htx"
+      }
+    ]
+  },
+  "ORG-1440": {
+    "about": ["Sailing and water programs with adaptive events."],
+    "address": "7509 Broadway St, Galveston, TX",
+    "phone": "409-572-2560",
+    "email": "info@ssbgalveston.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/SSBGalveston"
+      }
+    ]
+  },
+  "ORG-1441": {
+    "about": ["City adaptive sports programs. Listed on adaptiverechub.org. Ask before you go."],
+    "address": "307 Millers Crossing, Harker Heights, TX",
+    "phone": "254-953-5600"
+  },
+  "ORG-1442": {
+    "about": [
+      "Adaptive sports for students and other athletes, with wheelchair rugby and tournaments."
+    ],
+    "email": "uhadaptiveathletics@gmail.com"
+  },
+  "ORG-1443": {
+    "about": [
+      "Junior wheelchair basketball south of Austin. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "1215 FM 1626, Manchaca, TX",
+    "email": "lbrown7301@gmail.com"
+  },
+  "ORG-1444": {
+    "about": [
+      "Adaptive sports teams at an accessible sports complex, with the San Antonio Ruff Ryders rugby team. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "address": "5025 David Edwards Dr, San Antonio, TX",
+    "phone": "210-495-5888"
+  },
+  "ORG-1445": {
+    "about": [
+      "Skating and sled hockey for people with disabilities, with the Houston Hellhounds sled hockey team. Ask before you go."
+    ],
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/starskaters"
+      }
+    ]
+  },
+  "ORG-1446": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "6622 Park Avenue, Texas City, TX"
+  },
+  "ORG-1447": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "910 N Main St, Weatherford, TX",
+    "email": "chrrtexas@yahoo.com"
+  },
+  "ORG-1448": {
+    "about": ["Riding school where para dressage riders train."],
+    "address": "1765 South View Dr, Wylie, TX",
+    "phone": "972-442-7544",
+    "email": "info@ntecdfw.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/northtexasequestriancenter"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/northtexasequestriancenter"
+      }
+    ]
+  },
+  "ORG-1449": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "353 Market Street, Kaysville, UT",
+    "phone": "801-923-8293",
+    "email": "ronh@wasatchfencing.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/wasatchfencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/wasatchfencing"
+      }
+    ]
+  },
+  "ORG-1450": {
+    "about": ["Wheelchair basketball club with adult teams and support for young players."],
+    "address": "8446 Harrison St, Midvale, UT",
+    "email": "mrdanmoore@comcast.net"
+  },
+  "ORG-1451": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "phone": "435-213-1710",
+    "email": "cvfencingacademy@gmail.com"
+  },
+  "ORG-1452": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."]
+  },
+  "ORG-1453": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "560 W State St, Pleasant Grove, UT",
+    "phone": "801-896-8178",
+    "email": "valkyriefencing@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/valkyriefencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/valkyriefencing"
+      }
+    ]
+  },
+  "ORG-1454": {
+    "about": ["Sled hockey team that won a national title in 2022. Ask before you go."]
+  },
+  "ORG-1455": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "1326 East High Street, Charlottesville, VA",
+    "phone": "434-953-0056",
+    "email": "info@blueridgefencing.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/BlueRidgeFencingCenterFencingCharlottesville"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/blueridgefencingcenterva"
+      }
+    ]
+  },
+  "ORG-1456": {
+    "about": ["Community tennis with a wheelchair program."],
+    "email": "piedmontareatennis@gmail.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/piedmonttennis"
+      }
+    ]
+  },
+  "ORG-1457": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "3505 Carlin Springs Road, Falls Church, VA",
+    "phone": "703-999-8077",
+    "email": "info@novafencingclub.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/NovaFencingClub"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/novafencing"
+      }
+    ]
+  },
+  "ORG-1458": {
+    "about": [
+      "Adult wheelchair basketball team. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "325 Cornerstone Ln, Harrisonburg, VA",
+    "email": "gayl@govail.org"
+  },
+  "ORG-1459": {
+    "about": ["Community tennis with wheelchair and adaptive programs."],
+    "phone": "804-357-3793",
+    "email": "info@richmondtennis.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/richmondtennis"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/rta.in.rva"
+      }
+    ]
+  },
+  "ORG-1460": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "45980 Center Oak Plaza, Sterling, VA",
+    "phone": "240-424-0749",
+    "email": "info@cardinalfencingacademy.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/CardinalFA"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/cardinalfencingacademy"
+      }
+    ]
+  },
+  "ORG-1461": {
+    "about": [
+      "Free adaptive sports in northern Vermont. Listed on adaptiverechub.org. Ask before you go."
+    ]
+  },
+  "ORG-1462": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "1708 Porter St, Enumclaw, WA",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/PlateauFencingofEnumclaw"
+      }
+    ]
+  },
+  "ORG-1463": {
+    "about": [
+      "Archery range with adaptive archery. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "address": "22313 70th Ave W, Mountlake Terrace, WA",
+    "phone": "425-312-3345",
+    "email": "info@nextsteparchery.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/NextStepArchery"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/nextsteparchery.seattle"
+      }
+    ]
+  },
+  "ORG-1464": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "1461 Elliott Avenue W, Seattle, WA",
+    "phone": "206-623-8357",
+    "email": "info@salleauriol.com"
+  },
+  "ORG-1465": {
+    "about": [
+      "Wheelchair basketball team of a rehabilitation hospital, also called the Providence Saints. Listed by the National Wheelchair Basketball Association. Ask before you go."
+    ],
+    "address": "14927 E Sprague Ave, Spokane, WA",
+    "email": "candice.belcourt@providence.org"
+  },
+  "ORG-1466": {
+    "about": [
+      "City adaptive sports for youth and adults. Listed on adaptiverechub.org. Ask before you go."
+    ],
+    "address": "4702 S 19th St, Tacoma, WA",
+    "phone": "253-404-3955"
+  },
+  "ORG-1467": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "1321 NE 76th St, Vancouver, WA",
+    "phone": "360-254-5999",
+    "email": "info@orionfencing.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/orionfencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/orionfencing"
+      }
+    ]
+  },
+  "ORG-1468": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "1010 Richards Road, Hartland, WI",
+    "phone": "262-567-9627",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/atabafencing"
+      }
+    ]
+  },
+  "ORG-1469": {
+    "about": ["Fencing club listed by USA Fencing for para fencing. Ask before you go."],
+    "address": "4623 75th St, Kenosha, WI",
+    "phone": "262-818-1501",
+    "email": "info@marsfencingclub.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/marsfencingclub"
+      }
+    ]
+  },
+  "ORG-1470": {
+    "about": ["Sled hockey team in western Wisconsin. Ask before you go."]
+  },
+  "ORG-1471": {
+    "about": ["Fencing club that teaches para fencing."],
+    "address": "7333 Mineral Point Rd, Madison, WI",
+    "phone": "608-817-5153",
+    "email": "info@badgerfencingclub.com",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/badgerfencing"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/badgerfencing"
+      }
+    ]
+  },
+  "ORG-1472": {
+    "about": [
+      "Adaptive sports and competition, with the Mad City Badgers junior wheelchair basketball team."
+    ],
+    "email": "info@dairylandsports.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/TeamDairylandWI"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/teamdairylandwi"
+      }
+    ]
+  },
+  "ORG-1473": {
+    "about": ["Curling club that has hosted the national wheelchair curling team."],
+    "phone": "715-842-3614",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/wausaucurling"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/wausaucurling"
+      }
+    ]
+  },
+  "ORG-1474": {
+    "about": ["Sled hockey for youth and adults, home of the Charleston Thunder."],
+    "address": "20 RHL Blvd, South Charleston, WV",
+    "phone": "304-340-3527",
+    "email": "charlestonwvsledhockey@gmail.com",
+    "social": [
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/charlestonwvsledhockey"
+      }
+    ]
+  },
+  "ORG-1475": {
+    "about": ["Biathlon and cross-country skiing with an adaptive program."],
+    "phone": "307-277-0318",
+    "email": "info@caspermountainbiathlonclub.org",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/CasperBiathlon"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/casper_mountain_biathlon"
+      }
+    ]
   }
 }
