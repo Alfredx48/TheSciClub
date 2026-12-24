@@ -77,7 +77,7 @@ const NAV: readonly { page?: Page; part?: string; label: string }[] = [
 ];
 const CLUB = 'The SCI Club';
 const ENTRY =
-  'flex min-h-12 items-center px-2 font-bold sm:px-2.5 text-ink underline-offset-4 hover:underline';
+  'flex min-h-12 items-center px-1.5 font-bold sm:px-2.5 text-ink underline-offset-4 hover:underline';
 
 function Header({ page }: { page: Page }) {
   return (
@@ -103,7 +103,7 @@ function Header({ page }: { page: Page }) {
           </PageLink>
           <LanguageMenu page={page} />
         </div>
-        <nav aria-label="Main" className="-mx-2 flex flex-wrap lg:ml-auto">
+        <nav aria-label="Main" className="-mx-1.5 flex flex-wrap sm:-mx-2 lg:ml-auto">
           {NAV.map(({ page = '', part = '', label }) => (
             <PageLink key={label} page={page} part={part} className={ENTRY}>
               {label}
