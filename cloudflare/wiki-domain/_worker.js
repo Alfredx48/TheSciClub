@@ -8,12 +8,10 @@
 const WORKER = 'ablebodied-wiki.sciclub.workers.dev';
 
 // Crawlers that gather pages for training AI models (wiki/robots.ts, where robots.txt asks them
-// to stay away): refused here, for those that do not ask. Search engines are not on it.
+// to stay away): refused here, for those that do not ask. Search engines are not on it, nor are OpenAI and
+// Anthropic.
 const AI_TRAINING = new RegExp(
   `\\b(?:${[
-    'GPTBot',
-    'ClaudeBot',
-    'anthropic-ai',
     'meta-externalagent',
     'FacebookBot',
     'Amazonbot',
@@ -56,7 +54,7 @@ export default {
       url.pathname !== '/robots.txt' &&
       AI_TRAINING.test(request.headers.get('User-Agent') ?? '')
     ) {
-      return new Response('This wiki is not for training AI models.\n', { status: 403 });
+      return new Response('This crawler may not read the wiki.\n', { status: 403 });
     }
     // Answered here, as worker.ts there does: behind this, that one would see Cloudflare, not the
     // visitor.

@@ -1,15 +1,11 @@
 /**
  * Crawlers, and names that are only an opt-out, that gather pages for training AI models. Search
- * engines are left out, and so are the AI search crawlers that link back to the wiki
- * (OAI-SearchBot, Claude-SearchBot, PerplexityBot). ablebodied.org's robots.txt has the same
- * list, and cloudflare/wiki-domain/_worker.js refuses the crawlers on it.
+ * engines are left out, and so are the AI search crawlers that link back to the wiki, and all of
+ * OpenAI's and Anthropic's, which may send people here. That is why the opt-out for every
+ * company, __usage_ai-training, is not on it: those two back it. ablebodied.org's robots.txt
+ * has the same list, and cloudflare/wiki-domain/_worker.js refuses the crawlers on it.
  */
 export const AI_TRAINING: readonly string[] = [
-  // Not a crawler: one opt-out for every company that honors it.
-  '__usage_ai-training',
-  'GPTBot',
-  'ClaudeBot',
-  'anthropic-ai',
   'Google-Extended',
   'Applebot-Extended',
   'meta-externalagent',
@@ -49,7 +45,7 @@ export const robotsTxt = (site: string): string =>
     'User-agent: *',
     'Allow: /',
     '',
-    '# Not for training AI models.',
+    '# Not for these to train AI models on.',
     ...AI_TRAINING.map((name) => `User-agent: ${name}`),
     'Disallow: /',
     '',
