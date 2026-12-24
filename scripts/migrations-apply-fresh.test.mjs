@@ -1,3 +1,4 @@
+// @vitest-environment node
 // Every migration must apply on a fresh local stack (`supabase start`,
 // `supabase db reset`). The Supabase CLI sends a file without BEGIN, and
 // Postgres refuses a bare LOCK TABLE there ("can only be used in transaction

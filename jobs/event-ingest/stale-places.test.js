@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { RateLimited, Unreachable } from './scrapers/geocode.js';
 import { placeStaleEvents } from './stale-places.js';

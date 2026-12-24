@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { firstUnreadIndex, firstUnreadThread, sortTopics, threadPosts } from '@/lib/chat/topics';
 import type { ChatPost, ChatTopic } from '@/lib/chat/types';

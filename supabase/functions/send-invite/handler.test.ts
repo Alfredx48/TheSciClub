@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { greetingName } from '../_shared/event-invite-email.ts';
 import { fromHeader, inviteEmail, inviteLink } from './compose.ts';
