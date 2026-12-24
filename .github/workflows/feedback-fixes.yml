@@ -37,6 +37,11 @@ jobs:
           ref: main
           fetch-depth: 0
           fetch-tags: true
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /scripts/feedback-fix-updates.mjs
+            /admin/feedback-fix.ts
 
       - uses: actions/setup-node@v5
         with:
