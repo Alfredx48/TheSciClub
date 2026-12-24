@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { MEMBER_TEXT_MAX, memberTextMax } from '@/lib/member-limits';
 import { QUESTIONS } from '@/routes/profile/questions';

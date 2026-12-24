@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 import { READ_PAGE_SIZE, readPages } from '@/lib/read-pages';
 

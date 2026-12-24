@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { runsSport } from '@/lib/organization-sports';
 import type { Organization } from '@/types/domain';
