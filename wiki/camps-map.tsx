@@ -3,6 +3,7 @@ import type { Camp } from './camps';
 import towns from './data/camp-towns.json';
 import { rangeWords } from './dates';
 import { WikiMap } from './lazy-map';
+import { MapCredit } from './map-credit';
 import { Sheet } from './sheet';
 import { LINK, OpenContext, PageLink } from './shell';
 
@@ -49,6 +50,7 @@ export function CampsMap({ camps }: { camps: readonly Camp[] }) {
           />
         </Suspense>
       </div>
+      <MapCredit />
       {left > 0 && (
         <p className="mt-2 text-[0.9375rem] text-ink2">
           {left === 1 ? '1 has' : `${left} have`} no town yet, and {left === 1 ? 'is' : 'are'} only

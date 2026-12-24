@@ -9,6 +9,7 @@ import { Fact } from './facts';
 import { FUNDERS } from './grants';
 import { HANDCYCLES, styleOf } from './handcycles';
 import { WikiMap } from './lazy-map';
+import { MapCredit } from './map-credit';
 import {
   type Details,
   detailsOf,
@@ -396,6 +397,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
           map && <div className="h-64 bg-tint text-ink sm:h-80 lg:h-full">{map}</div>
         )}
       </div>
+      {!photo && map && <MapCredit />}
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-start">
         <div className="grid min-w-0 gap-10">
@@ -552,9 +554,12 @@ export function OrganizationPage({ organization, day }: PageProps) {
                 {programs.length > 0 ? 'Programs' : listed.length > 1 ? 'Places' : 'Where'}
               </h2>
               {photo && map && (
-                <div className="mt-4 h-72 overflow-hidden rounded-2xl border border-line bg-tint">
-                  {map}
-                </div>
+                <>
+                  <div className="mt-4 h-72 overflow-hidden rounded-2xl border border-line bg-tint">
+                    {map}
+                  </div>
+                  <MapCredit />
+                </>
               )}
               <div className={`${CARD} mt-4 divide-y divide-line py-0 sm:py-0`}>
                 {programs.map((program) => (

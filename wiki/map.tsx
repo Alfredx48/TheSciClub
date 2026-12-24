@@ -294,12 +294,16 @@ export function WikiMap<T extends Point>({
     map.current = made;
     made.touchZoomRotate.disableRotation();
 
-    // Whose map it is opens over a phone's map; it folds to its "i", as OpenStreetMap allows.
-    const fold = window.setTimeout(() => {
+    // Whose map it is opens over a phone's map and its buttons: folded to its "i" as soon as it is
+    // there, once, so that the visitor can open it. It is said beside the map too (map-credit.tsx).
+    const fold = new MutationObserver(() => {
       const credit = box.current?.querySelector('.maplibregl-ctrl-attrib.maplibregl-compact');
-      credit?.classList.remove('maplibregl-compact-show');
-      credit?.removeAttribute('open');
-    }, 5000);
+      if (!credit) return;
+      fold.disconnect();
+      credit.classList.remove('maplibregl-compact-show');
+      credit.removeAttribute('open');
+    });
+    fold.observe(box.current, { subtree: true, attributeFilter: ['class'] });
 
     const tellView = () => {
       const bounds = made.getBounds();
@@ -385,7 +389,7 @@ export function WikiMap<T extends Point>({
 
     return () => {
       resized.disconnect();
-      window.clearTimeout(fold);
+      fold.disconnect();
       ready.current = false;
       map.current = null;
       made.remove();
