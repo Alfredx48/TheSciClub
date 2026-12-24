@@ -78,6 +78,8 @@ export interface Details {
   address?: string;
   phone?: string;
   email?: string;
+  /** Their page with a form, or with everybody's number. */
+  contact?: string;
   /** Whom to ask for, where their own website names somebody. */
   person?: string;
   social?: readonly { name: string; link: string }[];

@@ -52040,7 +52040,7 @@
         "id": "ORG-3464",
         "city": "Głogów",
         "country": "Poland",
-        "sports": ["court"],
+        "sports": ["court", "running"],
         "latitude": 51.6636,
         "longitude": 16.0845
       }
@@ -52056,7 +52056,7 @@
         "id": "ORG-3465",
         "city": "Zielona Góra",
         "country": "Poland",
-        "sports": ["court", "running"],
+        "sports": ["court"],
         "latitude": 51.9355,
         "longitude": 15.5064
       }
@@ -52149,7 +52149,7 @@
         "id": "ORG-3471",
         "city": "Złotów",
         "country": "Poland",
-        "sports": ["court"],
+        "sports": ["running"],
         "latitude": 53.3635,
         "longitude": 17.0408
       }
@@ -52164,7 +52164,7 @@
         "id": "ORG-3472",
         "city": "Zduńska Wola",
         "country": "Poland",
-        "sports": ["court", "paddling", "running", "fitness"],
+        "sports": ["court"],
         "latitude": 51.5992,
         "longitude": 18.9397
       }
@@ -52180,7 +52180,7 @@
         "id": "ORG-3473",
         "city": "Wrocław",
         "country": "Poland",
-        "sports": ["court", "running"],
+        "sports": ["court", "paddling", "cycling", "running", "swimming", "fitness"],
         "latitude": 51.1029,
         "longitude": 17.0301
       }
@@ -52196,7 +52196,7 @@
         "id": "ORG-3474",
         "city": "Włoszczowa",
         "country": "Poland",
-        "sports": ["court", "paddling", "cycling", "running", "swimming", "fitness"],
+        "sports": ["court", "running"],
         "latitude": 50.8526,
         "longitude": 19.9659
       }
@@ -52211,7 +52211,7 @@
         "id": "ORG-3475",
         "city": "Wejherowo",
         "country": "Poland",
-        "sports": ["court", "running"],
+        "sports": ["court"],
         "latitude": 54.6057,
         "longitude": 18.2356
       }
@@ -52241,7 +52241,7 @@
         "id": "ORG-3477",
         "city": "Piła",
         "country": "Poland",
-        "sports": ["court", "cycling", "running", "swimming", "paddling"],
+        "sports": ["running", "snow"],
         "latitude": 53.1514,
         "longitude": 16.7378
       }
@@ -52256,24 +52256,9 @@
         "id": "ORG-3478",
         "city": "Radom",
         "country": "Poland",
-        "sports": ["court", "swimming"],
+        "sports": ["court", "running", "shooting", "fitness"],
         "latitude": 51.4025,
         "longitude": 21.1471
-      }
-    ]
-  },
-  {
-    "id": "ORG-3479",
-    "slug": "mosrtiw-invasportstart-przemysl",
-    "name": "MOSRTiW Invasportstart Przemyśl",
-    "places": [
-      {
-        "id": "ORG-3479",
-        "city": "Przemyśl",
-        "country": "Poland",
-        "sports": ["court", "running", "shooting", "fitness"],
-        "latitude": 49.785,
-        "longitude": 22.7673
       }
     ]
   },
@@ -52286,7 +52271,7 @@
         "id": "ORG-3480",
         "city": "Lublin",
         "country": "Poland",
-        "sports": ["court", "swimming"],
+        "sports": ["court"],
         "latitude": 51.2506,
         "longitude": 22.5701
       }
@@ -52301,7 +52286,7 @@
         "id": "ORG-3481",
         "city": "Lublin",
         "country": "Poland",
-        "sports": ["court"],
+        "sports": ["court", "shooting", "swimming"],
         "latitude": 51.2506,
         "longitude": 22.5701
       }
@@ -52316,7 +52301,7 @@
         "id": "ORG-3482",
         "city": "Leszno",
         "country": "Poland",
-        "sports": ["court", "shooting", "swimming"],
+        "sports": ["court"],
         "latitude": 51.8403,
         "longitude": 16.5749
       }
@@ -52331,7 +52316,7 @@
         "id": "ORG-3483",
         "city": "Kraków",
         "country": "Poland",
-        "sports": ["court", "swimming"],
+        "sports": ["cycling", "snow"],
         "latitude": 50.0614,
         "longitude": 19.9366
       }
@@ -52347,7 +52332,7 @@
         "id": "ORG-3484",
         "city": "Katowice",
         "country": "Poland",
-        "sports": ["court", "running", "shooting", "swimming", "snow"],
+        "sports": ["court", "running", "shooting", "swimming", "fitness", "snow"],
         "latitude": 50.2597,
         "longitude": 19.0217
       }
@@ -52362,7 +52347,7 @@
         "id": "ORG-3485",
         "city": "Kalisz",
         "country": "Poland",
-        "sports": ["court", "running", "shooting", "swimming", "fitness", "snow"],
+        "sports": ["swimming"],
         "latitude": 51.7611,
         "longitude": 18.091
       }
@@ -52393,7 +52378,7 @@
         "id": "ORG-3487",
         "city": "Gorzów Wielkopolski",
         "country": "Poland",
-        "sports": ["court", "fitness"],
+        "sports": ["cycling", "running", "shooting", "swimming", "court"],
         "latitude": 52.7337,
         "longitude": 15.225
       }
@@ -52409,7 +52394,7 @@
         "id": "ORG-3488",
         "city": "Elbląg",
         "country": "Poland",
-        "sports": ["court", "running", "shooting", "swimming"],
+        "sports": ["court", "ice", "running", "swimming", "fitness"],
         "latitude": 54.1522,
         "longitude": 19.4088
       }
@@ -52424,7 +52409,7 @@
         "id": "ORG-3489",
         "city": "Częstochowa",
         "country": "Poland",
-        "sports": ["court", "ice", "running", "swimming", "fitness"],
+        "sports": ["court", "fitness", "running", "swimming"],
         "latitude": 50.7965,
         "longitude": 19.1241
       }
@@ -52439,7 +52424,7 @@
         "id": "ORG-3490",
         "city": "Cieszyn",
         "country": "Poland",
-        "sports": ["court", "fitness", "running", "swimming"],
+        "sports": ["running", "swimming"],
         "latitude": 49.7513,
         "longitude": 18.6321
       }
@@ -52454,7 +52439,7 @@
         "id": "ORG-3491",
         "city": "Bielsko-Biała",
         "country": "Poland",
-        "sports": ["court", "paddling", "running", "swimming", "fitness"],
+        "sports": ["court", "cycling", "running", "swimming", "snow"],
         "latitude": 49.8225,
         "longitude": 19.0469
       }
@@ -52470,7 +52455,7 @@
         "id": "ORG-3492",
         "city": "Warszawa",
         "country": "Poland",
-        "sports": ["court", "cycling", "running", "swimming", "snow"],
+        "sports": ["court", "swimming", "fitness"],
         "latitude": 52.2298,
         "longitude": 21.0118
       }
@@ -52486,7 +52471,7 @@
         "id": "ORG-3493",
         "city": "Szczecin",
         "country": "Poland",
-        "sports": ["court", "running", "swimming"],
+        "sports": ["court"],
         "latitude": 53.4289,
         "longitude": 14.553
       }
@@ -52517,7 +52502,7 @@
         "id": "ORG-3495",
         "city": "Rzeszów",
         "country": "Poland",
-        "sports": ["court"],
+        "sports": ["court", "swimming"],
         "latitude": 50.0413,
         "longitude": 21.999
       }
@@ -52532,7 +52517,7 @@
         "id": "ORG-3496",
         "city": "Białystok",
         "country": "Poland",
-        "sports": ["court", "swimming"],
+        "sports": ["court", "paddling", "running", "swimming", "snow"],
         "latitude": 53.1333,
         "longitude": 23.1643
       }
@@ -52547,7 +52532,7 @@
         "id": "ORG-3497",
         "city": "Olsztyn",
         "country": "Poland",
-        "sports": ["court", "paddling", "running", "swimming", "snow"],
+        "sports": ["court"],
         "latitude": 53.7838,
         "longitude": 20.4927
       }
@@ -52824,7 +52809,7 @@
         "id": "ORG-3515",
         "city": "Poznań",
         "country": "Poland",
-        "sports": ["court"],
+        "sports": ["court", "paddling", "running", "shooting", "swimming", "snow"],
         "latitude": 52.4069,
         "longitude": 16.9299
       }
@@ -55732,6 +55717,190 @@
         "latitude": 44.1102,
         "longitude": -94.9047,
         "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-3567",
+    "slug": "fundacja-autenticon-slawa",
+    "name": "Fundacja AUTENTICON Sława",
+    "website": "https://www.facebook.com/fundacja.autenticon",
+    "places": [
+      {
+        "id": "ORG-3567",
+        "city": "Sława",
+        "country": "Poland",
+        "sports": ["court"],
+        "latitude": 51.8762,
+        "longitude": 16.0721
+      }
+    ]
+  },
+  {
+    "id": "ORG-3568",
+    "slug": "zsr-start-zielona-gora",
+    "name": "ZSR Start Zielona Góra",
+    "website": "https://start.zgora.pl",
+    "places": [
+      {
+        "id": "ORG-3568",
+        "city": "Zielona Góra",
+        "country": "Poland",
+        "sports": ["court", "paddling", "running", "fitness"],
+        "latitude": 51.9355,
+        "longitude": 15.5064
+      }
+    ]
+  },
+  {
+    "id": "ORG-3569",
+    "slug": "aks-on-krok-za-krokiem-zamosc",
+    "name": "AKS-ON Krok za krokiem Zamość",
+    "places": [
+      {
+        "id": "ORG-3569",
+        "city": "Zamość",
+        "country": "Poland",
+        "sports": ["court", "running"],
+        "latitude": 50.7231,
+        "longitude": 23.252
+      }
+    ]
+  },
+  {
+    "id": "ORG-3570",
+    "slug": "ksi-start-szczecin",
+    "name": "KSI Start Szczecin",
+    "website": "https://start-szczecin.pl",
+    "places": [
+      {
+        "id": "ORG-3570",
+        "city": "Szczecin",
+        "country": "Poland",
+        "sports": ["court", "cycling", "running", "swimming", "paddling"],
+        "latitude": 53.4289,
+        "longitude": 14.553
+      }
+    ]
+  },
+  {
+    "id": "ORG-3571",
+    "slug": "ssn-start-lodz",
+    "name": "SSN Start Łódź",
+    "places": [
+      {
+        "id": "ORG-3571",
+        "city": "Łódź",
+        "country": "Poland",
+        "sports": ["court", "swimming"],
+        "latitude": 51.7706,
+        "longitude": 19.4739
+      }
+    ]
+  },
+  {
+    "id": "ORG-3572",
+    "slug": "iks-druga-strona-sportu-krakow",
+    "name": "IKS Druga Strona Sportu Kraków",
+    "places": [
+      {
+        "id": "ORG-3572",
+        "city": "Kraków",
+        "country": "Poland",
+        "sports": ["court", "swimming"],
+        "latitude": 50.0614,
+        "longitude": 19.9366
+      }
+    ]
+  },
+  {
+    "id": "ORG-3573",
+    "slug": "zsir-start-kielce",
+    "name": "ZSiR Start Kielce",
+    "places": [
+      {
+        "id": "ORG-3573",
+        "city": "Kielce",
+        "country": "Poland",
+        "sports": ["court", "running", "shooting", "swimming", "snow"],
+        "latitude": 50.8703,
+        "longitude": 20.6275
+      }
+    ]
+  },
+  {
+    "id": "ORG-3574",
+    "slug": "jeleniogorski-klub-sportowo-rehabilitacyjny",
+    "name": "Jeleniogórski Klub Sportowo-Rehabilitacyjny",
+    "places": [
+      {
+        "id": "ORG-3574",
+        "city": "Jelenia Góra",
+        "country": "Poland",
+        "sports": ["court"],
+        "latitude": 50.8997,
+        "longitude": 15.729
+      }
+    ]
+  },
+  {
+    "id": "ORG-3575",
+    "slug": "ks-integracja-conan-gizycko",
+    "name": "KS Integracja Conan Giżycko",
+    "places": [
+      {
+        "id": "ORG-3575",
+        "city": "Giżycko",
+        "country": "Poland",
+        "sports": ["court", "fitness"],
+        "latitude": 54.0381,
+        "longitude": 21.7644
+      }
+    ]
+  },
+  {
+    "id": "ORG-3576",
+    "slug": "srs-szansa-start-gdansk",
+    "name": "SRS Szansa-Start Gdańsk",
+    "website": "https://szansa-gdansk.pl",
+    "places": [
+      {
+        "id": "ORG-3576",
+        "city": "Gdańsk",
+        "country": "Poland",
+        "sports": ["court", "running", "shooting", "swimming"],
+        "latitude": 54.3523,
+        "longitude": 18.6491
+      }
+    ]
+  },
+  {
+    "id": "ORG-3577",
+    "slug": "ssiron-start-bydgoszcz",
+    "name": "SSiRON Start Bydgoszcz",
+    "places": [
+      {
+        "id": "ORG-3577",
+        "city": "Bydgoszcz",
+        "country": "Poland",
+        "sports": ["court", "paddling", "running", "swimming", "fitness"],
+        "latitude": 53.1235,
+        "longitude": 18.0076
+      }
+    ]
+  },
+  {
+    "id": "ORG-3578",
+    "slug": "ksn-start-warszawa",
+    "name": "KSN Start Warszawa",
+    "places": [
+      {
+        "id": "ORG-3578",
+        "city": "Warszawa",
+        "country": "Poland",
+        "sports": ["court", "running", "swimming"],
+        "latitude": 52.2298,
+        "longitude": 21.0118
       }
     ]
   }

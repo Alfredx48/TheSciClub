@@ -628,6 +628,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
           <ContactCard
             phone={phone}
             email={email}
+            contact={details.contact}
             person={person}
             website={website}
             cycling={cycling}
