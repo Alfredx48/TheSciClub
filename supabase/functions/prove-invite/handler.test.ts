@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 import { type Deps, proveInvite, SLOWEST_SEND_MS, sha256Hex } from './handler.ts';
 

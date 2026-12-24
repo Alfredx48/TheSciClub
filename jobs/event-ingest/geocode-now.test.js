@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { geocodeNow, RUN_FOR_MS } from './geocode-now.js';
 

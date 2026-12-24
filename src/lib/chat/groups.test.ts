@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { GROUP_CAP, GROUP_NAME_MAX, groupProblem, renameProblem } from '@/lib/chat/groups';
 

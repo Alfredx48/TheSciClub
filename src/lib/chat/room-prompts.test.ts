@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { GENERAL_PROMPT, roomPrompt } from '@/lib/chat/room-prompts';
 
