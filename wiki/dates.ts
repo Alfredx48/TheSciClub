@@ -27,7 +27,9 @@ export const rangeWords = (from: string, to: string): string =>
   withFirst(
     words({ month: 'long', day: 'numeric', year: 'numeric' })
       .formatRange(at(from), at(to))
-      .replace(/\s/g, ' '),
+      .replace(/\s/g, ' ')
+      // Browsers write an Italian range as "01–06 febbraio".
+      .replace(/(?<!\d)0(?=\d)/g, ''),
   );
 
 /** As a heading: many languages write their months small. */
