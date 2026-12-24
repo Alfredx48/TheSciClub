@@ -40,7 +40,10 @@ for (const language of LANGUAGE_IDS) {
   // What to translate next, and what to throw away (wiki/languages/README.md).
   const { missed, unused } = report();
   await mkdir(REPORTS, { recursive: true });
-  await writeFile(path.join(REPORTS, `${language}.json`), JSON.stringify({ missed, unused }, null, 1));
+  await writeFile(
+    path.join(REPORTS, `${language}.json`),
+    JSON.stringify({ missed, unused }, null, 1),
+  );
   console.log(`  ${language}: ${missed.length} texts not translated, ${unused.length} not used`);
 }
 begin('en');
@@ -49,4 +52,6 @@ if (live) {
   await writeFile(path.join(OUT, 'robots.txt'), ROBOTS_TXT);
 }
 await rm(BUNDLE, { recursive: true, force: true });
-console.log(`  ${PAGES.length} pages in ${LANGUAGE_IDS.length} languages in dist-wiki/${live ? '' : ', kept out of search engines'}`);
+console.log(
+  `  ${PAGES.length} pages in ${LANGUAGE_IDS.length} languages in dist-wiki/${live ? '' : ', kept out of search engines'}`,
+);

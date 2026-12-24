@@ -2,6 +2,7 @@ import { US_STATES } from '@/types/domain';
 import makerData from './data/makers.json';
 import data from './data/organizations.json';
 import { HANDCYCLES } from './handcycles';
+import { inEnglish } from './languages/words';
 import { plain, sportIn } from './sport-words';
 import { isOpen, SPORTS, type SportId } from './sports';
 
@@ -220,12 +221,14 @@ export function matching(kind: Kind, words: string): Place[] {
     return each.every((word) => text.includes(` ${word}`));
   };
   const each = plain(words).split(' ').filter(Boolean);
+  const english = plain(inEnglish(words)).split(' ').filter(Boolean);
   // "Kayak Colorado" is not only what has kayak in its name.
   const meant = kind === 'makers' ? null : sportIn(words);
   const others = meant?.rest.split(' ').filter(Boolean) ?? [];
   return offering(kind).filter(
     ({ id, maker, organization, sports }) =>
       has(id, each) ||
+      has(id, english) ||
       (meant !== null &&
         (maker ? madeFor(organization) : sports).includes(meant.sport) &&
         has(id, others)),

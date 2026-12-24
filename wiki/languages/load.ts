@@ -1,9 +1,9 @@
 import { hrefOf, type Page } from '../address';
 import { type LanguageId, languageIn, preferred } from './languages';
-import { addWords, languageNow, useLanguage, type Words } from './words';
+import { addWords, languageNow, setLanguage, type Words } from './words';
 
 /** What every page says, and the names of countries and states. What one page says comes with it. */
-const SHARED = import.meta.glob<Words>('./*/{ui,places}.json', { import: 'default' });
+const SHARED = import.meta.glob<Words>('./*/{ui,places,search}.json', { import: 'default' });
 const CHOSEN = 'wiki-language';
 /** In a page's HTML: its own words (written-pages.tsx). */
 const OWN = /<script type="application\/json" id="words">(.*?)<\/script>/s;
@@ -41,8 +41,8 @@ export async function startLanguage(page: Page) {
   const { language } = languageIn(window.location.pathname);
   if (language === 'en') return;
   const load = async (what: string) => (await SHARED[`./${language}/${what}.json`]?.()) ?? {};
-  const [ui, places] = await Promise.all([load('ui'), load('places')]);
-  useLanguage(language, ui, places);
+  const [ui, places, search] = await Promise.all([load('ui'), load('places'), load('search')]);
+  setLanguage(language, ui, places, search);
   const own = document.getElementById('words')?.textContent;
   if (own) {
     addWords(JSON.parse(own) as Words);

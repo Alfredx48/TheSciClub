@@ -9,7 +9,14 @@ import { type Guide, ITEM_NAMES, typeNamed, typesOf } from './guides';
 import { HANDCYCLES, handcycleOf, STYLES } from './handcycles';
 import { ITEMS } from './items';
 import { LANGUAGE_IDS, type LanguageId } from './languages/languages';
-import { addWords, languageNow, translate, useLanguage, type Words, watching } from './languages/words';
+import {
+  addWords,
+  languageNow,
+  setLanguage,
+  translate,
+  type Words,
+  watching,
+} from './languages/words';
 import { detailsOf } from './organization-pages';
 import {
   COUNTED_SPORTS,
@@ -130,7 +137,9 @@ function dataOf(page: Page): unknown {
   const guide = (sport: string) => GUIDES[`./data/guides/${sport}.json`];
   if (kind === 'org') {
     const organization = organizationOf(value);
-    return organization && [detailsOf(organization), CAMPS.filter(({ org }) => org === organization.id)];
+    return (
+      organization && [detailsOf(organization), CAMPS.filter(({ org }) => org === organization.id)]
+    );
   }
   if (kind === 'sport') return guide(value);
   if (kind === 'equipment') {
@@ -163,7 +172,7 @@ export function begin(language: LanguageId) {
       .filter(([path]) => path.includes(`/${language}/`) && !SHARED.test(path))
       .flatMap(([, words]) => Object.entries(words)),
   );
-  useLanguage(language, file('ui'), file('places'));
+  setLanguage(language, file('ui'), file('places'));
   addWords(own);
   used.clear();
   missed.clear();
@@ -219,7 +228,10 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
         : meta,
     )
     .replace('<html lang="en">', () => `<html lang="${language}">`)
-    .replace(ROOT, () => `<div id="root" data-page="${page}" data-day="${DAY}">${markup}</div>${ownWords}`);
+    .replace(
+      ROOT,
+      () => `<div id="root" data-page="${page}" data-day="${DAY}">${markup}</div>${ownWords}`,
+    );
   if (!written.includes('data-page=') || !written.includes(words))
     throw new Error('wiki/index.html no longer has the title, description and root this expects');
   return written;

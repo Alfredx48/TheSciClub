@@ -82,16 +82,22 @@ const ENTRY =
 function Header({ page }: { page: Page }) {
   return (
     <header className="border-line border-b bg-paper">
-      <div className={`${WIDTH} flex flex-wrap items-center justify-between gap-x-8`}>
+      <div className={`${WIDTH} flex flex-wrap items-center justify-between gap-x-2 sm:gap-x-8`}>
         <PageLink
           page=""
           className="flex min-h-14 items-center gap-2.5 py-1.5 font-bold font-display text-[1.25rem] text-emphasis"
         >
-          <img src={logo} alt="Able Bodied" width={180} height={62} className="h-11 w-auto" />
+          <img
+            src={logo}
+            alt="Able Bodied"
+            width={180}
+            height={62}
+            className="h-9 w-auto sm:h-11"
+          />
           Wiki
         </PageLink>
         {/* On a phone beside the logo: the others fill the row under it. */}
-        <div className="-mr-2 flex items-center lg:order-last">
+        <div className="-mr-2 ml-auto flex items-center lg:order-last lg:ml-0">
           <PageLink page="" part="#join" className={`${ENTRY} max-[24rem]:hidden lg:hidden`}>
             {CLUB}
           </PageLink>

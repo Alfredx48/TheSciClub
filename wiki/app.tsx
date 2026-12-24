@@ -19,9 +19,9 @@ import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
 import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, styleOf } from './handcycles';
+import { LandingPage } from './landing-page';
 import { wordsFor } from './languages/load';
 import { translate } from './languages/words';
-import { LandingPage } from './landing-page';
 import { MakersPage } from './makers-page';
 import { makerOf, organizationOf } from './organizations';
 import { startRemembering } from './remembered';
@@ -240,7 +240,9 @@ export function App({ page, part = '', written }: AppProps) {
 
   return (
     <OpenContext value={open}>
-      <Shell page={shown.page} suggest={suggest}>{body}</Shell>
+      <Shell page={shown.page} suggest={suggest}>
+        {body}
+      </Shell>
     </OpenContext>
   );
 }

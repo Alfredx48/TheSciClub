@@ -2,7 +2,7 @@ import { campOf } from './camps';
 import { type FunderId, isFunder, isNeed, type NeedId } from './grants';
 import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, type StyleId } from './handcycles';
-import { languageIn, type LanguageId } from './languages/languages';
+import { type LanguageId, languageIn } from './languages/languages';
 import { languageNow } from './languages/words';
 import { makerOf, organizationOf } from './organizations';
 import { HANDCYCLING_ONLY, isOpen, isSport, type SportId } from './sports';
@@ -45,11 +45,8 @@ const KEYS = [
 const pathOf = (page: Page): string => `/${page.replace('=', '/').replace(/\/$/, '')}`;
 
 /** Its address in the language being read, or in another: /org/borp, /fr/org/borp. */
-export const hrefOf = (
-  page: Page,
-  part = '',
-  language: LanguageId = languageNow(),
-): string => `${language === 'en' ? '' : `/${language}`}${pathOf(page)}${part}`;
+export const hrefOf = (page: Page, part = '', language: LanguageId = languageNow()): string =>
+  `${language === 'en' ? '' : `/${language}`}${pathOf(page)}${part}`;
 
 /** What is asked for, as `?org=…` or, since 2026-12-22, `/org/…`: links to the first kind were sent out. */
 function askedFor({ pathname, search }: Pick<Location, 'pathname' | 'search'>): URLSearchParams {

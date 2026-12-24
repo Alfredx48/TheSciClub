@@ -13,6 +13,7 @@ export type Translation = string | Readonly<Partial<Record<Intl.LDMLPluralRule, 
 export type Words = Readonly<Record<string, Translation>>;
 
 interface Pattern {
+  key: string;
   is: RegExp;
   /** The longest piece of plain text in it: without that there is no need to try. */
   has: string;
@@ -24,6 +25,8 @@ let language: LanguageId = 'en';
 let entries = new Map<string, Translation>();
 let patterns: Pattern[] = [];
 let places = new Map<string, string>();
+/** What people type, and its name in English, the longest first. */
+let searched: (readonly [string, string])[] = [];
 let known = new Map<string, string | null>();
 /** Set at build time, to learn what a page uses and what it lacks. */
 let watch: { used: Set<string>; missed: Set<string> } | null = null;
@@ -42,6 +45,7 @@ function patternOf(key: string, to: Translation): Pattern {
   const holes = parts.filter((_, n) => n % 2 === 1);
   const text = parts.filter((_, n) => n % 2 === 0);
   return {
+    key,
     is: new RegExp(
       `^${parts.map((part, n) => (n % 2 === 1 ? HOLES[part] : escaped(part))).join('')}$`,
       's',
@@ -56,12 +60,40 @@ export const languageNow = (): LanguageId => language;
 /** For dates and numbers. */
 export const localeNow = (): string => LANGUAGES[language].locale;
 
-export function useLanguage(next: LanguageId, words: Words = {}, named: Words = {}) {
+export function setLanguage(
+  next: LanguageId,
+  words: Words = {},
+  named: Words = {},
+  search: Words = {},
+) {
   language = next;
   entries = new Map();
   patterns = [];
-  places = new Map(Object.entries(named).map(([name, to]) => [name, String(to)]));
+  places = new Map(Object.entries(named).map(([name, to]) => [name, formOf(to)]));
+  searched = [
+    ...Object.entries(search).map(([theirs, english]) => [plain(theirs), formOf(english)] as const),
+    ...[...places].map(([english, theirs]) => [plain(theirs), english] as const),
+  ]
+    .filter(([theirs, english]) => theirs !== plain(english))
+    .toSorted(([a], [b]) => b.length - a.length);
   addWords(words);
+}
+
+/** In small letters, without accents and signs. */
+export const plain = (words: string) =>
+  words
+    .normalize('NFD')
+    .replaceAll(/\p{M}/gu, '')
+    .replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
+    .toLowerCase()
+    .trim();
+
+/** What somebody searches for, with the sports, equipment and countries by their English names. */
+export function inEnglish(asked: string): string {
+  if (searched.length === 0) return asked;
+  let words = ` ${plain(asked)} `;
+  for (const [theirs, english] of searched) words = words.replace(` ${theirs} `, ` ${english} `);
+  return words.trim();
 }
 
 /** More of the same language: what one page says, besides what they all do. */
@@ -105,13 +137,14 @@ const formOf = (to: Translation, n = 1): string =>
     : (to[new Intl.PluralRules(localeNow()).select(n)] ?? to.other ?? Object.values(to)[0] ?? '');
 
 function byPattern(text: string): string | null {
-  for (const { is, has, holes, to } of patterns) {
+  for (const { key, is, has, holes, to } of patterns) {
     if (!text.includes(has)) continue;
     const found = is.exec(text)?.slice(1);
     if (!found) continue;
     // Words of a sentence and not a name: half of a sentence is not translated by itself.
     if (found.some((words, n) => holes[n] === 'x' && IN_A_SENTENCE.test(words) && !lookUp(words)))
       continue;
+    watch?.used.add(key);
     const first = found[holes.indexOf('n')];
     const filled = found.map((words, n) =>
       holes[n] === 'x'
@@ -142,13 +175,18 @@ function byPlace(text: string): string | null {
     : parts.map((part, i) => (i < n ? part : places.get(part))).join(', ');
 }
 
-/** Several that are known, one after the other: "Handcycles, Sit-skis". */
+/** Two or more that are known: "Boccia, track and field and swimming". */
 function byPieces(text: string): string | null {
-  for (const between of ['; ', ', ', ' · ', ' and ']) {
+  for (const between of ['; ', ' · ', ', ']) {
     if (!text.includes(between)) continue;
     const pieces = text.split(between).map(lookUp);
-    if (pieces.every((piece) => piece !== null))
-      return pieces.join(between === ' and ' ? ` ${LANGUAGES[language].and} ` : between);
+    if (pieces.every((piece) => piece !== null)) return pieces.join(between);
+  }
+  // The "and" may be part of a name: each is tried as the one between two names.
+  for (const { index } of text.matchAll(/ and /g)) {
+    const last = lookUp(text.slice(index + 5));
+    const before = last === null ? null : lookUp(text.slice(0, index));
+    if (before !== null) return `${before} ${LANGUAGES[language].and} ${last}`;
   }
   return null;
 }
@@ -165,6 +203,7 @@ function exactly(text: string): string | null {
 
 /** The translation of these words, or null where there is none. */
 function lookUp(text: string): string | null {
+  // At build time each page learns its own words, so nothing is remembered from the last one.
   const before = watch ? undefined : known.get(text);
   if (before !== undefined) return before;
   let found = exactly(text);
@@ -172,6 +211,10 @@ function lookUp(text: string): string | null {
     // Named in the middle of a sentence. German writes its nouns the same way there.
     const named = exactly(raised(text));
     found = named !== null && !LANGUAGES[language].capitals ? lowered(named) : named;
+  }
+  if (found === null && lowered(text) !== text) {
+    const named = exactly(lowered(text));
+    found = named === null ? null : raised(named);
   }
   found ??= byPattern(text) ?? byPlace(text) ?? byPieces(text);
   known.set(text, found);
@@ -190,9 +233,10 @@ export function translate(text: string): string {
 }
 
 type Piece = string | number | Exclude<ReactNode, string | number>;
-const isText = (piece: Piece): piece is string | number =>
+const isText = (piece: ReactNode): piece is string | number =>
   typeof piece === 'string' || typeof piece === 'number';
-const isNothing = (piece: Piece) => piece === null || piece === undefined || typeof piece === 'boolean';
+const isNothing = (piece: Piece) =>
+  piece === null || piece === undefined || typeof piece === 'boolean';
 
 /** One piece by itself. Punctuation before it, as in ". Bring a helper", stays. */
 function alone(piece: string | number): string {
@@ -209,8 +253,8 @@ export function translated(children: ReactNode): ReactNode {
   if (language === 'en') return children;
   if (typeof children === 'string') return translate(children);
   if (!Array.isArray(children)) return children;
-  const pieces = children as Piece[];
-  if (!pieces.some((piece) => typeof piece === 'string' && HAS_WORDS.test(piece))) return children;
+  const pieces: readonly Piece[] = children;
+  if (!pieces.some((piece) => typeof piece === 'string' && HAS_WORDS.test(piece))) return pieces;
 
   const kept = pieces.map((piece, n): ReactNode => {
     if (isText(piece) || isNothing(piece)) return piece;
@@ -237,7 +281,7 @@ export function translated(children: ReactNode): ReactNode {
   const found = lookUp(key);
   const middle: ReactNode[] =
     found === null
-      ? kept.slice(from, to).map((piece) => (isText(piece as Piece) ? alone(piece as string) : piece))
+      ? kept.slice(from, to).map((piece) => (isText(piece) ? alone(piece) : piece))
       : [
           before,
           ...found.split(/<(\d)>/).map((part, n) => (n % 2 === 1 ? inside[Number(part)] : part)),

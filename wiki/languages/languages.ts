@@ -1,3 +1,5 @@
+export type LanguageId = 'en' | 'pl';
+
 interface Language {
   name: string;
   locale: string;
@@ -7,11 +9,10 @@ interface Language {
 }
 
 /** The languages of the wiki. English is at `/`, each of the others under its own name, such as `/fr/`. */
-export const LANGUAGES = {
+export const LANGUAGES: Readonly<Record<LanguageId, Language>> = {
   en: { name: 'English', locale: 'en-US', and: 'and', capitals: false },
   pl: { name: 'Polski', locale: 'pl-PL', and: 'i', capitals: false },
-} satisfies Record<string, Language>;
-export type LanguageId = keyof typeof LANGUAGES;
+};
 export const LANGUAGE_IDS = Object.keys(LANGUAGES) as LanguageId[];
 
 export const isLanguage = (id: string | null | undefined): id is LanguageId =>
