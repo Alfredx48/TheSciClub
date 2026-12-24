@@ -23,7 +23,7 @@ themselves, and `<0>` a link inside the text. A translation can move them: `{1}`
 Where the form depends on a number, the translation is `{"one": …, "few": …, "many": …}`.
 
 Days and hours, such as "Mondays, 6 to 8 pm", are written by `when.ts` in any language. It needs
-only the words beside them, whose keys begin with `(when)`.
+only the words beside them, whose keys (and only the keys) begin with `(when)`.
 
 Words put anywhere but in JSX, such as the name under a pin on the map, need `translate()`.
 

@@ -68,8 +68,23 @@ it('writes days and hours itself, on a 24-hour clock', () => {
   expect(translate('Boccia: Tuesdays, 10 to noon. Swimming: Sundays from 9 am, 11 to 1 pm')).toBe(
     'Boccia: wtorek, 10:00–12:00. Pływanie: niedziela od 9:00, 11:00–13:00',
   );
+  expect(translate('Saturday, November 20, 2027, 11 am to 1 pm')).toBe(
+    'Sobota, 20 listopada 2027, 11:00–13:00',
+  );
   // A sentence with a day in it is left as it is.
   expect(translate('Open to all on Mondays.')).toBe('Open to all on Mondays.');
+});
+
+it('shows no mark of a key', () => {
+  const files = import.meta.glob<Record<string, unknown>>('./*/*.json', {
+    eager: true,
+    import: 'default',
+  });
+  const marked = Object.values(files)
+    .flatMap((words) => Object.values(words))
+    .filter((to) => typeof to === 'string' && to.startsWith('(when)'));
+  expect(Object.keys(files).length).toBeGreaterThan(40);
+  expect(marked).toEqual([]);
 });
 
 it('finds sports and countries by their names in the language', () => {

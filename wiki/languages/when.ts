@@ -1,5 +1,22 @@
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'];
 const DAY = `(${DAYS.join('|')})s?`;
+const MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+];
+const DATE = new RegExp(String.raw`\b(${MONTHS.join('|')}) (\d{1,2}), (\d{4})\b`, 'g');
+/** Stands for a date while the words around it are looked up. */
+const A_DATE = '\uE000';
 const HOUR = String.raw`(\d{1,2})(?::(\d\d))?`;
 const TIMES = new RegExp(
   String.raw`\b${HOUR}(?: (am|pm))? to (?:${HOUR} (am|pm)|(noon|midnight))|\b${HOUR} (am|pm)|\b(noon|midnight)\b`,
@@ -50,7 +67,13 @@ export function whenIn(
   const format = new Intl.DateTimeFormat(locale, { weekday: 'long', timeZone: 'UTC' });
   // January 5, 2026, is a Monday.
   const dayNames = DAYS.map((_, n) => format.format(Date.UTC(2026, 0, 5 + n)));
-  const days = inHours(text)
+  const written = new Intl.DateTimeFormat(locale, { dateStyle: 'long', timeZone: 'UTC' });
+  const dates: string[] = [];
+  const undated = text.replace(DATE, (_, month: string, day: string, year: string) => {
+    dates.push(written.format(Date.UTC(Number(year), MONTHS.indexOf(month), Number(day))));
+    return A_DATE;
+  });
+  const days = inHours(undated)
     .replace(new RegExp(String.raw`\b${DAY} to ${DAY}\b`, 'g'), '$1–$2')
     .replace(/,? and (?=\d|(?:Mon|Tues|Wednes|Thurs|Fri|Satur|Sun)day)/g, ` ${and} `);
   const unknown: string[] = [];
@@ -70,9 +93,11 @@ export function whenIn(
     .join('');
   // As a sentence begins, also after a full stop.
   return unknown.length === 0
-    ? words.replaceAll(
-        /(^|\. )(\p{Ll})/gu,
-        (_, before: string, first: string) => before + first.toLocaleUpperCase(locale),
-      )
+    ? words
+        .replaceAll(
+          /(^|\. )(\p{Ll})/gu,
+          (_, before: string, first: string) => before + first.toLocaleUpperCase(locale),
+        )
+        .replaceAll(A_DATE, () => dates.shift() ?? '')
     : null;
 }
