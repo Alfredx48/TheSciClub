@@ -1,4 +1,4 @@
-import { Search, SlidersHorizontal, Wrench } from 'lucide-react';
+import { SlidersHorizontal, Wrench, X } from 'lucide-react';
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { colorOf, familiesOf } from './families';
 import { FilterSheet, filtersInWords } from './filter-sheet';
@@ -27,6 +27,7 @@ import {
   townOf,
 } from './organizations';
 import { type Region, remember, remembered } from './remembered';
+import { SearchField } from './search-field';
 import { PageLink, SkipTo } from './shell';
 import { sportIn } from './sport-words';
 import { HANDCYCLING_ONLY, isOpen, isSport, SPORTS, type SportId, sportName } from './sports';
@@ -432,7 +433,7 @@ export function Find({ kind: always, first = always }: FindProps) {
       </p>
       {inWords.leftOut.map(({ list, what, count }) => (
         <p key={list} className="text-[0.9375rem] text-ink2">
-          At {organizations(count)} we do not know {what}.{' '}
+          We do not know {what} at {count === 1 ? '1 more' : `${count} more`}.{' '}
           <button
             type="button"
             onClick={() => {
@@ -478,37 +479,35 @@ export function Find({ kind: always, first = always }: FindProps) {
     </div>
   );
 
+  const search = (next: string) => {
+    setWords(next);
+    setOnly(null);
+  };
+  const example = `For example, ${always === 'makers' ? 'Bowhead' : always ? 'Colorado' : 'Colorado or kayak'}`;
+  const foundLine =
+    (words.trim() !== '' || filtering > 0) &&
+    (found.length === 0
+      ? nothing
+      : `Found: ${foundWords}${meant ? ` for ${sportName(meant.sport).toLowerCase()}` : ''}`);
+
   return (
     <section ref={section} id="map" aria-label="Map of places" className="scroll-mt-4">
-      <label className="block">
-        <span className="mb-1 block font-bold">
-          {always === 'makers'
-            ? 'Town, country, maker or model'
-            : 'Place, organization, sport or equipment'}
-        </span>
-        <span className="relative block">
-          <Search
-            aria-hidden="true"
-            className="pointer-events-none absolute top-1/2 left-3.5 h-5 w-5 -translate-y-1/2 text-ink2"
-          />
-          <input
-            type="search"
-            value={words}
-            onChange={(event) => {
-              setWords(event.target.value);
-              setOnly(null);
-            }}
-            placeholder={`For example, ${always === 'makers' ? 'Bowhead' : always ? 'Colorado' : 'Colorado or kayak'}`}
-            className="h-12 w-full rounded-xl border border-grey bg-paper pr-3 pl-11 text-[1.0625rem] placeholder:text-ink2"
-          />
-        </span>
+      <label htmlFor="search" className="mb-1 block font-bold">
+        {always === 'makers'
+          ? 'Town, country, maker or model'
+          : 'Place, organization, sport or equipment'}
       </label>
+      <SearchField
+        id="search"
+        words={words}
+        onWords={search}
+        placeholder={example}
+        className="rounded-xl border-grey"
+      />
       {/* With no list under the map on a phone, this says there what the search found. */}
-      {!failed && !listOnPhone && (words.trim() !== '' || filtering > 0) && (
+      {!failed && !listOnPhone && foundLine && (
         <p aria-live="polite" className="mt-3 font-bold sm:hidden">
-          {found.length === 0
-            ? nothing
-            : `Found: ${foundWords}${meant ? ` for ${sportName(meant.sport).toLowerCase()}` : ''}`}
+          {foundLine}
         </p>
       )}
       {guides.length > 0 && (
@@ -542,11 +541,44 @@ export function Find({ kind: always, first = always }: FindProps) {
                 onFull={setFull}
               />
               <div
-                className={`absolute left-3 ${full ? 'top-[calc(0.75rem+env(safe-area-inset-top))]' : 'top-3'}`}
+                className={
+                  full
+                    ? 'pointer-events-none absolute top-[calc(0.75rem+env(safe-area-inset-top))] right-[4.25rem] left-3 grid max-w-md gap-2 *:pointer-events-auto *:justify-self-start'
+                    : 'absolute top-3 left-3'
+                }
               >
+                {full && (
+                  // The page's own box is under the map.
+                  <div className="w-full">
+                    <SearchField
+                      label="Search the map"
+                      words={words}
+                      onWords={search}
+                      placeholder="Search the map"
+                      className="rounded-full border-line shadow"
+                    />
+                  </div>
+                )}
                 {filterButton}
-                {full && summary && (
-                  <div className="mt-2 mr-20 max-w-sm rounded-xl border border-line bg-paper px-3.5 py-2 shadow">
+                {full && only && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setOnly(null);
+                    }}
+                    className="flex min-h-11 items-center gap-2 rounded-3xl border border-line bg-paper py-2 pr-3 pl-4 text-left font-bold text-emphasis shadow hover:bg-tint"
+                  >
+                    <span>Showing only {only.name}</span>
+                    <X aria-label="Show the others too" className="h-5 w-5 shrink-0" />
+                  </button>
+                )}
+                {full && !only && (foundLine || summary) && (
+                  <div className="rounded-xl border border-line bg-paper px-3.5 py-2 text-ink shadow">
+                    {foundLine && (
+                      <p aria-live="polite" className="font-bold">
+                        {foundLine}
+                      </p>
+                    )}
                     {summary}
                   </div>
                 )}
