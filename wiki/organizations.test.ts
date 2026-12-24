@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import pages from './data/organization-pages.json';
+import europe from './data/organization-pages-europe.json';
 import { guidesFor } from './guide-search';
 import { HANDCYCLES, handcycleOf, isStyle } from './handcycles';
 import { detailsOf, withExample } from './organization-pages';
@@ -9,7 +10,7 @@ import { isOpen } from './sports';
 it('gives every organization a page of its own, about places it really has', () => {
   expect(new Set(EVERY_ORGANIZATION.map(({ slug }) => slug)).size).toBe(EVERY_ORGANIZATION.length);
   const known = new Map(EVERY_ORGANIZATION.map(({ id, places }) => [id, places.map((p) => p.id)]));
-  for (const [id, page] of Object.entries(pages)) {
+  for (const [id, page] of Object.entries({ ...pages, ...europe })) {
     expect(known.has(id), id).toBe(true);
     const places = 'places' in page ? Object.keys(page.places) : [];
     expect(places.filter((place) => !known.get(id)?.includes(place))).toEqual([]);
