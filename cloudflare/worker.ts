@@ -12,9 +12,11 @@
 import eventPreview from '../netlify/edge-functions/event-preview.ts';
 import topicPreview from '../netlify/edge-functions/topic-preview.ts';
 import youtubeEmbed from '../netlify/edge-functions/youtube-embed.ts';
+import { controlPage } from './autofill-controls.ts';
 import { homeFirst } from './home-first.ts';
 
 export interface Env {
+  AUTOFILL_CONTROLS?: string;
   ASSETS: { fetch(request: Request): Promise<Response> };
   VITE_SUPABASE_URL?: string;
   VITE_SUPABASE_ANON_KEY?: string;
@@ -34,6 +36,21 @@ export function handlerFor(path: string): Handler | null {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    if (
+      url.pathname === '/_staging/control-email.html' ||
+      url.pathname === '/_staging/control-code.html'
+    ) {
+      if (env.AUTOFILL_CONTROLS !== 'tests' || !['HEAD', 'GET'].includes(request.method)) {
+        return new Response(null, { status: 404 });
+      }
+      return controlPage(
+        url.pathname.endsWith('code.html'),
+        env.VITE_SUPABASE_URL ?? '',
+        env.VITE_SUPABASE_ANON_KEY ?? '',
+        request.method === 'HEAD',
+      );
+    }
     const settings: Record<string, string | undefined> = {
       VITE_SUPABASE_URL: env.VITE_SUPABASE_URL,
       VITE_SUPABASE_ANON_KEY: env.VITE_SUPABASE_ANON_KEY,
@@ -41,7 +58,6 @@ export default {
     (globalThis as { Netlify?: unknown }).Netlify = {
       env: { get: (name: string) => settings[name] },
     };
-    const url = new URL(request.url);
     if (url.pathname === '/near') {
       return near(request);
     }

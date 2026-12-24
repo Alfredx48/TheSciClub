@@ -7,6 +7,26 @@ import worker, { type Env } from './worker';
  * a 307 to /; Netlify had answered with the page.
  */
 describe('the site on Cloudflare', () => {
+  it('only serves the keyboard checks on the test worker, without a code verification endpoint', async () => {
+    const env = {
+      ASSETS: { fetch: () => Promise.reject(new Error('unexpected asset request')) },
+      VITE_SUPABASE_URL: 'https://example.supabase.co',
+      VITE_SUPABASE_ANON_KEY: 'sb_publishable_sample',
+    };
+    const tests = { ...env, AUTOFILL_CONTROLS: 'tests' };
+    for (const kind of ['email', 'code']) {
+      const url = `https://tests.thesciclub.com/_staging/control-${kind}.html`;
+      expect((await worker.fetch(new Request(url), env)).status).toBe(404);
+      expect((await worker.fetch(new Request(url, { method: 'POST' }), tests)).status).toBe(404);
+      const response = await worker.fetch(new Request(url), tests);
+      expect(response.status).toBe(200);
+      const html = await response.text();
+      expect(html).not.toContain('/verify');
+      if (kind === 'email') expect(html).not.toContain('fetch(');
+      else expect(html).toContain('create_user: false');
+    }
+  });
+
   it('answers /index.html with the page itself, not a redirect', async () => {
     const asked: string[] = [];
     const env: Env = {

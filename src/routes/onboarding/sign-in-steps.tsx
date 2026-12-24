@@ -420,7 +420,13 @@ export function SignInStep({
       ) : null}
       {/* No focus with the browser or the number there: neither box is the
           one to start in, and the keyboard would cover them. */}
-      <SignInFields data={data} set={set} emailWay={emailWay} focus={!phoneWay && !browser} />
+      <SignInFields
+        data={data}
+        set={set}
+        emailWay={emailWay}
+        passkeyAutofill={ways.passkeyAutofill}
+        focus={!phoneWay && !browser}
+      />
       <div className="mt-4">
         {/* The number's blue, on the website too (the owner, 2026-12-10: "Yes,
             match them"): empty, the gold one looked fainter than Text me a
@@ -531,11 +537,13 @@ function SignInFields({
   data,
   set,
   emailWay,
+  passkeyAutofill,
   focus,
-}: FieldsProps & { emailWay: EmailWay; focus: boolean }) {
+}: FieldsProps & { emailWay: EmailWay; passkeyAutofill: boolean; focus: boolean }) {
   const { usePassword, onForgot } = emailWay;
   // Its button is right under it, so no footer to bring up over the keyboard.
-  const emailRef = useAutoFocus(focus);
+  const emailRef = useAutoFocus(focus && usePassword);
+  const contact = !usePassword && !passkeyAutofill;
   return (
     <>
       <label htmlFor="email" className="mt-5 block font-bold text-[0.8125rem] text-ink">
@@ -546,8 +554,9 @@ function SignInFields({
         id="email"
         type="email"
         inputMode="email"
-        // "webauthn" lets the browser offer a saved passkey right in this box.
-        autoComplete="username webauthn"
+        name={contact ? 'email' : 'username'}
+        data-signin-contact={contact ? '' : undefined}
+        autoComplete={contact ? 'email' : 'username webauthn'}
         autoCapitalize="none"
         placeholder="you@example.com"
         value={data.email}
@@ -865,6 +874,9 @@ export function CheckEmailLinkStep({
       </label>
       <input
         id="email-code"
+        name="code"
+        type="text"
+        pattern={`[0-9]{${CODE_LENGTH}}`}
         inputMode="numeric"
         autoComplete="one-time-code"
         maxLength={CODE_LENGTH + 2}
