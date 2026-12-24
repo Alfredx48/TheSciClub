@@ -1114,5 +1114,8 @@
     "one": "{n} tydzień",
     "few": "{n} tygodnie",
     "many": "{n} tygodni"
-  }
+  },
+  "{x}. {n} places, from {n} organizations.": "{x}. Miejsca: {n}, organizacje: {n}.",
+  "Equipment from {x}: {x}.": "Sprzęt producenta {x}: {x}.",
+  "Equipment from {x}: for adaptive sports.": "Sprzęt producenta {x} do sportu adaptacyjnego."
 }

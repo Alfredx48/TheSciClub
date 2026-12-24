@@ -232,7 +232,7 @@ const HAS_WORDS = /\p{L}{2}/u;
 /** These words in the language of the page. */
 export function translate(text: string): string {
   if (language === 'en') return text;
-  if (!HAS_WORDS.test(text)) return count(text);
+  if (!HAS_WORDS.test(text)) return money(count(text));
   const [, before = '', core = '', after = ''] = /^(\s*)(.*?)(\s*)$/s.exec(text) ?? [];
   const found = lookUp(core.replace(/\s+/g, ' '));
   if (found === null) watch?.missed.add(core.replace(/\s+/g, ' '));
