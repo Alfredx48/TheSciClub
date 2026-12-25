@@ -193,15 +193,23 @@ if (import.meta.main) {
   try {
     const config = settings(process.env);
     const build = await buildOf(config.origin);
-    const { steps, failed } = await run(config);
-    const result = await post(config, '/rest/v1/rpc/record_member_journey', {
-      p_token: config.resultToken,
-      p_build: build,
-      p_steps_ms: steps,
-      p_failed_step: failed,
-    });
-    if (!result.ok)
-      throw new Error(`The dashboard could not accept the result (HTTP ${result.status}).`);
+    // The second failure in a row tells the administrators (20261224230000), so one slow
+    // moment is tried again before anybody is told.
+    let failed = null;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 30_000));
+      const outcome = await run(config);
+      failed = outcome.failed;
+      const result = await post(config, '/rest/v1/rpc/record_member_journey', {
+        p_token: config.resultToken,
+        p_build: build,
+        p_steps_ms: outcome.steps,
+        p_failed_step: failed,
+      });
+      if (!result.ok)
+        throw new Error(`The dashboard could not accept the result (HTTP ${result.status}).`);
+      if (!failed) break;
+    }
     if (failed) process.exitCode = 1;
   } catch (error) {
     console.error(error instanceof Error ? error.message : 'The member journey could not run.');
