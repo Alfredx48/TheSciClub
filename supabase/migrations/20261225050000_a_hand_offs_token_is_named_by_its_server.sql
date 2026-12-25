@@ -21,7 +21,7 @@
 -- Also: what takes an account's locks takes the account first, then its note,
 -- its sessions, and the rest; a registration for a cancelled date stays as it
 -- is instead of stopping a sign-in; and taking an account back ends a number
--- waiting to be claimed.
+-- waiting to be claimed, a texted code, and a sign-in not yet finished.
 --
 -- The functions the two edge functions called have new names, so an older
 -- copy of either with this database, or a newer copy with the database before
@@ -82,7 +82,8 @@ begin
       ('auth.sessions', 'select'), ('auth.sessions', 'update'), ('auth.sessions', 'delete'),
       ('auth.identities', 'select'), ('auth.identities', 'delete'),
       ('auth.one_time_tokens', 'select'), ('auth.one_time_tokens', 'delete'),
-      ('auth.webauthn_credentials', 'select'), ('auth.webauthn_credentials', 'delete')
+      ('auth.webauthn_credentials', 'select'), ('auth.webauthn_credentials', 'delete'),
+      ('auth.flow_state', 'select'), ('auth.flow_state', 'update'), ('auth.flow_state', 'delete')
     ) e(tab, may)
    where to_regclass(e.tab) is null
       or not has_table_privilege(to_regclass(e.tab), e.may)
@@ -94,7 +95,9 @@ begin
   select string_agg(e.tab || '.' || e.col, ', ') into wrong
     from (values
       ('auth.webauthn_credentials', 'user_id'), ('auth.one_time_tokens', 'relates_to'),
-      ('auth.one_time_tokens', 'token_hash'), ('auth.one_time_tokens', 'token_type')
+      ('auth.one_time_tokens', 'token_hash'), ('auth.one_time_tokens', 'token_type'),
+      ('auth.flow_state', 'user_id'), ('auth.flow_state', 'linking_target_id'),
+      ('auth.flow_state', 'auth_code_issued_at')
     ) e(tab, col)
    where not exists (
      select 1 from pg_catalog.pg_attribute a
@@ -122,7 +125,9 @@ $$;
 
 -- ----------------------------------------------------- one record a hand-off --
 -- The only table locked, and first, so nothing here waits holding another.
-lock table private.home_screen_sign_ins in access exclusive mode;
+do $$ begin
+  lock table private.home_screen_sign_ins in access exclusive mode;
+end $$;
 
 alter table private.home_screen_sign_ins
   drop constraint home_screen_sign_ins_pkey,
@@ -482,15 +487,16 @@ begin
    where t.user_id = new.id
      and t.token_type::text = 'recovery_token'
      and t.token_hash = old.recovery_token;
+  -- Every token of the account was used or cancelled since it was sent.
   if sent_to is null then
-    perform private.end_links(new.id);
-    return new;
+    raise exception 'That link has ended.';
   end if;
   if sent_to <> lower(new.email::text) then
     raise exception 'That link was sent to another address.';
   end if;
   -- The request may have found the account by a token that was over by the
-  -- time it got here. Auth gives a request ten seconds.
+  -- time it got here. now() is when it began, so it may take as long as it
+  -- likes: the ten seconds are for Auth to save a new token over that one.
   if exists (
     select 1 from private.home_screen_sign_ins h
      where h.account = new.id and h.over_at > now() - interval '10 seconds'
@@ -561,6 +567,22 @@ $w$  delete from private.email_proofs where account = p_account;
 select pg_temp.reword_times('private.end_ways_in(uuid)',
   'delete from private.home_screen_sign_ins where account = p_account;',
   'delete from private.home_screen_sign_ins where account = p_account and hand_off is not null;', 1);
+-- And a sign-in Auth finished but has not handed over, or a Google or Apple
+-- being added. The first is only one whose code was given out: Auth still needs
+-- the row of the link being opened now. The second is left with nobody to be
+-- added to, not deleted: Auth still needs the row of the one being added now.
+select pg_temp.reword_times('private.end_ways_in(uuid)',
+$w$  delete from auth.one_time_tokens where user_id = p_account;$w$,
+$w$  delete from auth.one_time_tokens where user_id = p_account;
+  delete from auth.flow_state where user_id = p_account and auth_code_issued_at is not null;
+  update auth.flow_state set linking_target_id = gen_random_uuid() where linking_target_id = p_account;$w$, 1);
+-- A texted code still waiting goes too.
+select pg_temp.reword_times('private.take_back_by_email(uuid, uuid)',
+$w$         recovery_token = '',
+$w$, $w$         confirmation_token = '',
+         confirmation_sent_at = null,
+         recovery_token = '',
+$w$, 1);
 -- A number typed on the profile before then is not the owner's to have claimed,
 -- and what waited for the address never decides whether they get in.
 select pg_temp.reword_times('private.take_back_by_email(uuid, uuid)',
