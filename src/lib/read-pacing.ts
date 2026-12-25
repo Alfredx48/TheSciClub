@@ -18,7 +18,7 @@
  *   rows, no member ids.
  */
 
-import type { Failure } from '@/lib/describe-error';
+import { type Failure, NO_ANSWER_FAILURE } from '@/lib/describe-error';
 import { onForgetSharedReads } from '@/lib/shared-reads';
 
 export type FailureKind =
@@ -30,6 +30,8 @@ export type FailureKind =
   | 'busy'
   /** No answer at all: offline, or the connection dropped. */
   | 'offline'
+  /** Sent, and nothing came back in time (read-limit.ts). */
+  | 'silent'
   /** The session or a policy refused it. */
   | 'refused'
   | 'other';
@@ -71,6 +73,7 @@ export function failureKind(failure: unknown, signal?: AbortSignal): FailureKind
   if (typeof status === 'number' && status > 0) return kindOfStatus(status);
   // supabase-js turns a dropped connection into an error with no code.
   if (message && OFFLINE.test(message)) return 'offline';
+  if (message?.includes(NO_ANSWER_FAILURE)) return 'silent';
   return 'other';
 }
 
@@ -84,7 +87,7 @@ function kindOfStatus(status: number): FailureKind {
 
 /** Whether waiting before asking again is called for. */
 export function backsOff(kind: FailureKind): boolean {
-  return kind === 'busy' || kind === 'offline';
+  return kind === 'busy' || kind === 'offline' || kind === 'silent';
 }
 
 /** The most any read waits, however many failures came before it. */
@@ -158,6 +161,7 @@ export function forgetPaces(): void {
 export function pacedMessage(kind: FailureKind, attempt: string): string {
   if (kind === 'busy') return `${attempt} The club is busy right now. Try again in a minute.`;
   if (kind === 'offline') return `${attempt} You are offline. Check your connection and try again.`;
+  if (kind === 'silent') return `${attempt} ${NO_ANSWER_FAILURE}`;
   if (kind === 'refused') return `${attempt} Sign in again and try again.`;
   if (kind === 'missing') return `${attempt} The club is being updated. Try again in a minute.`;
   return `${attempt} Try again in a minute.`;

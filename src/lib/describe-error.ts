@@ -41,6 +41,8 @@ export const GENERIC_FAILURE = 'Something went wrong. Try again in a minute.';
 /** Shown for every kind of schema drift — never the raw text, which names tables. */
 export const UPDATING_FAILURE = 'The club is being updated. Try again in a minute.';
 export const OFFLINE_FAILURE = 'You are offline. Check your connection and try again.';
+/** A read that got no answer in time (read-limit.ts), which throws this sentence. */
+export const NO_ANSWER_FAILURE = 'The club is not answering. Check your connection and try again.';
 
 /** Schema drift — the client is ahead of the database, or behind it. */
 const DRIFT_CODES = new Set(['PGRST202', 'PGRST205', '42883', '42P01', '42703']);
@@ -99,6 +101,8 @@ export function describeError(error: Failure, context?: string | ErrorContext): 
 
   // A fetch that never got through: "Failed to fetch" with code '', or thrown by fetch itself.
   if (OFFLINE.test(message)) return OFFLINE_FAILURE;
+  // The client puts the error's name before it.
+  if (message.includes(NO_ANSWER_FAILURE)) return NO_ANSWER_FAILURE;
   // A hook that aborted its own request has already checked for that and
   // returned, so this is the tab leaving mid-write.
   if (error.name === 'AbortError' || ABORTED.test(message)) {
