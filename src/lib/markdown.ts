@@ -1,4 +1,5 @@
 import { findLinks } from '@/lib/links';
+import { type Block, type Inline, PHOTO, parseBlocks, parseInline } from '@/lib/markdown-blocks';
 import { type MentionOrganization, splitMentions } from '@/lib/mentions';
 
 /**
@@ -12,7 +13,7 @@ import { type MentionOrganization, splitMentions } from '@/lib/mentions';
  * exactly the toolbar is a page of code; a library for all of Markdown is a
  * dependency and a much larger surface to sanitize.
  *
- * It is read once, into blocks (`parseBlocks`), which this file draws as HTML
+ * It is read once, into blocks (`parseBlocks`, in markdown-blocks.ts), which this file draws as HTML
  * and the post editor (lib/markdown-doc.ts) loads as its own document, so the
  * two cannot disagree about what a line means.
  *
@@ -33,141 +34,12 @@ import { type MentionOrganization, splitMentions } from '@/lib/mentions';
  * and addresses as links, as LinkedText drew them.
  */
 
-const HEADING = /^(#{1,3})\s+(.+)$/;
-const BULLET = /^\s*[-*•]\s+(.+)$/;
-const NUMBERED = /^\s*(\d{1,3})[.)]\s+(.+)$/;
-const QUOTE = /^\s*>\s?(.*)$/;
-/** A photograph, alone on its line. */
-const PHOTO = /^\s*!\[[^\]\n]*\]\(([^)\s]+)\)\s*$/;
-
-/** Inline pieces: words, or a mark around more pieces. */
-export type Inline =
-  | { kind: 'text'; text: string }
-  | { kind: 'bold' | 'italic'; children: Inline[] }
-  | { kind: 'link'; href: string; children: Inline[] };
-
-export type Block =
-  /** Lines joined by line breaks. */
-  | { kind: 'paragraph'; lines: Inline[][] }
-  | { kind: 'heading'; content: Inline[] }
-  | { kind: 'list'; ordered: boolean; start: number; items: Inline[][] }
-  | { kind: 'quote'; blocks: Block[] }
-  | { kind: 'photo'; path: string };
-
-/** The text's blocks, as every reader of it sees them. */
-export function parseBlocks(text: string): Block[] {
-  const blocks: Block[] = [];
-  let paragraph: string[] = [];
-  let list = null as { ordered: boolean; start: number; items: string[] } | null;
-  let quote: string[] | null = null;
-
-  const closeParagraph = () => {
-    if (paragraph.length) blocks.push({ kind: 'paragraph', lines: paragraph.map(parseInline) });
-    paragraph = [];
-  };
-  const closeList = () => {
-    if (list) {
-      blocks.push({
-        kind: 'list',
-        ordered: list.ordered,
-        start: list.start,
-        items: list.items.map(parseInline),
-      });
-    }
-    list = null;
-  };
-  const closeQuote = () => {
-    if (quote) blocks.push({ kind: 'quote', blocks: parseBlocks(quote.join('\n')) });
-    quote = null;
-  };
-  const closeAll = () => {
-    closeParagraph();
-    closeList();
-    closeQuote();
-  };
-
-  for (const raw of text.replace(/\r\n?/g, '\n').split('\n')) {
-    const line = raw.trimEnd();
-    const quoted = QUOTE.exec(line);
-    if (quoted) {
-      closeParagraph();
-      closeList();
-      quote ??= [];
-      quote.push(quoted[1] ?? '');
-      continue;
-    }
-    closeQuote();
-    if (!line.trim()) {
-      closeAll();
-      continue;
-    }
-    const photo = PHOTO.exec(line);
-    if (photo?.[1]) {
-      closeAll();
-      blocks.push({ kind: 'photo', path: photo[1] });
-      continue;
-    }
-    const heading = HEADING.exec(line);
-    if (heading?.[2]) {
-      closeAll();
-      blocks.push({ kind: 'heading', content: parseInline(heading[2]) });
-      continue;
-    }
-    const bullet = BULLET.exec(line);
-    const numbered = bullet ? null : NUMBERED.exec(line);
-    const item = bullet?.[1] ?? numbered?.[2];
-    if (item) {
-      const ordered = !bullet;
-      closeParagraph();
-      if (list && list.ordered !== ordered) closeList();
-      list ??= { ordered, start: Number(numbered?.[1] ?? 1), items: [] };
-      list.items.push(item);
-      continue;
-    }
-    closeList();
-    paragraph.push(line);
-  }
-  closeAll();
-  return blocks;
-}
-
-/**
- * A backslash before a mark (\* \_ \[ \# …), bold (**…**), italic (*…* or
- * _…_) and links ([words](address)). Markers must hug their words, so
- * "2 * 3 * 4" and snake_case_words stay as typed.
- */
-const INLINE =
-  /\\([\\`*_{}[\]()#+\-.!>•])|\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*(?=\S)(.+?)(?<=\S)\*\*|(?<![\w*])\*(?=\S)(.+?)(?<=\S)\*(?![\w*])|(?<![\w_])_(?=\S)(.+?)(?<=\S)_(?![\w_])/g;
-
-export function parseInline(text: string): Inline[] {
-  const out: Inline[] = [];
-  let words = '';
-  const flush = () => {
-    if (words) out.push({ kind: 'text', text: words });
-    words = '';
-  };
-  let at = 0;
-  for (const match of text.matchAll(INLINE)) {
-    words += text.slice(at, match.index);
-    const [whole, escaped, linkText, href, bold, starItalic, underscoreItalic] = match;
-    if (escaped !== undefined) {
-      words += escaped;
-    } else if (linkText !== undefined && href !== undefined) {
-      flush();
-      out.push({ kind: 'link', href, children: parseInline(linkText) });
-    } else if (bold !== undefined) {
-      flush();
-      out.push({ kind: 'bold', children: parseInline(bold) });
-    } else {
-      flush();
-      out.push({ kind: 'italic', children: parseInline(starItalic ?? underscoreItalic ?? '') });
-    }
-    at = match.index + whole.length;
-  }
-  words += text.slice(at);
-  flush();
-  return out;
-}
+export {
+  type Block,
+  type Inline,
+  parseBlocks,
+  parseInline,
+} from '@/lib/markdown-blocks';
 
 /** Where an @username links to, or null to leave it as words (a post's mentions). */
 export type MentionHref = (username: string) => string | null;
@@ -309,18 +181,22 @@ export function markdownToPlain(text: string): string {
       .split('\n')
       .filter((line) => !PHOTO.test(line))
       .map((line) =>
-        line
-          .replace(/^(\s*)>\s?/, '$1')
-          .replace(/^(\s*)#{1,3}\s+/, '$1')
-          .replace(/^(\s*)[-*•]\s+/, '$1')
-          .replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, '$1')
-          .replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g, '$1')
-          .replace(/(?<![\w*\\])\*(?=\S)(.+?)(?<=[^\s\\])\*(?![\w*])/g, '$1')
-          .replace(/(?<![\w_\\])_(?=\S)(.+?)(?<=[^\s\\])_(?![\w_])/g, '$1')
-          .replace(/\\([\\`*_{}[\]()#+\-.!>•])/g, '$1'),
+        inlineWords(
+          parseInline(
+            line
+              .replace(/^(\s*)>\s?/, '$1')
+              .replace(/^(\s*)#{1,3}\s+/, '$1')
+              .replace(/^(\s*)[-*•]\s+/, '$1'),
+          ),
+        ),
       )
       .join('\n')
       // A photograph's line gone leaves one gap, not two.
       .replace(/\n{3,}/g, '\n\n')
   );
 }
+
+const inlineWords = (pieces: Inline[]): string =>
+  pieces
+    .map((piece) => (piece.kind === 'text' ? piece.text : inlineWords(piece.children)))
+    .join('');

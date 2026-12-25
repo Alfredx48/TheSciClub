@@ -13,6 +13,7 @@ import StarterKit from '@tiptap/starter-kit';
 import { X } from 'lucide-react';
 import { type Ref, useContext, useEffect, useImperativeHandle, useRef } from 'react';
 import { useSmallCopies } from '@/lib/chat/attachments';
+import { hasTypedLink } from '@/lib/markdown-blocks';
 import { docToMarkdown, markdownToDoc } from '@/lib/markdown-doc';
 import type { MentionScope } from '@/lib/mentions';
 import { pastedImages } from '@/lib/paste-photos';
@@ -110,9 +111,11 @@ export function RichEditor({
       },
       handleKeyDown: (_view, event) =>
         mentionKeys.current(event) || (latest.current.onKeyDown?.(event) ?? false),
-      handlePaste: (view, event) => {
+      handlePaste: (view, event): boolean => {
         const images = pastedImages(event.clipboardData);
-        if (images.length === 0) return false;
+        if (images.length === 0) {
+          return pasteMarkdown(event.clipboardData?.getData('text/plain') ?? '', editorRef.current);
+        }
         const paths = latest.current.onPhotos(images);
         if (paths) insertPhotoNodes(view.state.selection.from, paths, editorRef.current);
         return true;
@@ -268,6 +271,26 @@ export function RichEditor({
 
 /** Markdown as the editor's JSON: the shapes are the same, typed apart. */
 const load = (markdown: string) => markdownToDoc(markdown) as JSONContent;
+
+/**
+ * Words copied as Markdown (an AI chat's Copy, say) go in as what they mean. Left to the editor,
+ * `[words](address)` stayed as characters with the address a link inside it (found 2026-12-25).
+ * Only for words with such a link: anything else pastes as before. False when it is not used.
+ */
+function pasteMarkdown(text: string, editor: Editor | null): boolean {
+  if (!editor || !hasTypedLink(text)) return false;
+  const blocks = markdownToDoc(text).content ?? [];
+  // A photograph's line names a file of another post's, which this one cannot show.
+  if (blocks.some((block) => block.type === 'image')) return false;
+  const [first] = blocks;
+  // One paragraph joins the line the caret is in.
+  const content = blocks.length === 1 && first?.type === 'paragraph' ? first.content : blocks;
+  return editor
+    .chain()
+    .focus()
+    .insertContent(content ?? [])
+    .run();
+}
 
 /**
  * Photographs at `at`, or just after the quote `at` is in: a post's
