@@ -239,17 +239,36 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
   return written;
 }
 
-export const sitemap = () =>
+const NAMESPACE = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';
+const xml = (kind: 'urlset' | 'sitemapindex', entries: string[]) =>
   [
     '<?xml version="1.0" encoding="UTF-8"?>',
-    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...LANGUAGE_IDS.flatMap((language) =>
+    `<${kind} ${NAMESPACE}>`,
+    ...entries,
+    `</${kind}>`,
+    '',
+  ].join('\n');
+
+/** One for each language, as a sitemap holds 50,000 addresses at most, and the one that lists them. */
+export const sitemaps = (): [name: string, xml: string][] => [
+  ...LANGUAGE_IDS.map((language): [string, string] => [
+    `sitemap-${language}.xml`,
+    xml(
+      'urlset',
       PAGES.filter(({ hidden }) => !hidden).map(
         ({ page }) => `<url><loc>${SITE}${hrefOf(page, '', language)}</loc></url>`,
       ),
     ),
-    '</urlset>',
-    '',
-  ].join('\n');
+  ]),
+  [
+    'sitemap.xml',
+    xml(
+      'sitemapindex',
+      LANGUAGE_IDS.map(
+        (language) => `<sitemap><loc>${SITE}/sitemap-${language}.xml</loc></sitemap>`,
+      ),
+    ),
+  ],
+];
 
 export const ROBOTS_TXT = robotsTxt(SITE);
