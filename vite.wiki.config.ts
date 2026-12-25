@@ -64,6 +64,12 @@ function headersFile(): Plugin {
           '/assets/*',
           '  ! Cache-Control',
           '  Cache-Control: public, max-age=31536000, immutable',
+          // Asked for again on every page otherwise, and each time counts at Cloudflare.
+          ...['fonts', 'guide', 'org-photos', 'photos'].flatMap((folder) => [
+            `/${folder}/*`,
+            '  ! Cache-Control',
+            '  Cache-Control: public, max-age=604800',
+          ]),
           '',
         ].join('\n'),
       });
