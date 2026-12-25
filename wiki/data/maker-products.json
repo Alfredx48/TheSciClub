@@ -22,13 +22,6 @@
       "about": "All-terrain beach chair",
       "price": "$2,650 (sale)",
       "link": "https://www.accessrec.com/terrawheels-beach-wheelchairs"
-    },
-    {
-      "name": "WaterWheels floating beach wheelchair",
-      "kind": "Beach wheelchair",
-      "about": "Floating, attendant-pushed",
-      "price": "$2,795",
-      "link": "https://reach.dog/shop/skywardmedical/products/accessrec-waterwheels-floating-beach-wheelchair"
     }
   ],
   "action-trackchair": [
@@ -960,26 +953,11 @@
       "link": "https://www.rollinginparadise.com/freedom-trax"
     },
     {
-      "name": "FTX",
-      "kind": "Track chair",
-      "about": "Tracked power base, tracks outboard of rear wheels",
-      "price": "From $7,799",
-      "link": "https://www.rollinginparadise.com/product-page/freedom-trax-ftx"
-    },
-    {
       "name": "FT 1 Pro",
       "kind": "Track chair",
       "about": "Tracked power base that a manual wheelchair docks onto",
       "price": "From $7,999",
       "link": "https://www.rollinginparadise.com/product-page/freedom-trax-ft-1-pro"
-    }
-  ],
-  "freewheel-llc": [
-    {
-      "name": "FreeWheel Wheelchair Attachment",
-      "about": "Passive front-wheel attachment",
-      "price": "$649",
-      "link": "https://www.gofreewheel.com/product-page/freewheel-standard-black"
     }
   ],
   "gm-system": [
