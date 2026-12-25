@@ -13,7 +13,6 @@ import {
 } from '@/lib/app-handoff';
 import { onNotificationRow } from '@/lib/badges';
 import { useDialogFocus } from '@/lib/dialog-focus';
-import { homeScreenStepsOpened } from '@/lib/home-screen-handoff';
 import {
   currentAppleDevice,
   currentInstallPlatform,
@@ -473,9 +472,6 @@ export function InstallSheet({
   useDialogFocus(dialog, heading, onClose);
   const { intro, steps } = INSTALL_STEPS[platform];
   const ios = platform.startsWith('ios');
-  useEffect(() => {
-    if (ios) homeScreenStepsOpened();
-  }, [ios]);
 
   return (
     <>
