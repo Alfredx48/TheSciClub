@@ -21,6 +21,7 @@ import {
   useState,
 } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { RowsAsNeeded } from '@/components/rows-as-needed';
 import { useRsvpSheet } from '@/components/rsvp-sheet';
 import { canLocate, deviceLocation } from '@/lib/device-location';
 import { setRsvp, useEvents, useViewerEvents } from '@/lib/events';
@@ -1243,6 +1244,10 @@ function YouAreHere() {
   );
 }
 
+/** What a sheet draws at a time: about two phone screens. */
+const MEMBER_ROWS = 30;
+const EVENT_CARDS = 10;
+
 export function PlaceSheet({
   contents: given,
   layers,
@@ -1319,12 +1324,19 @@ export function PlaceSheet({
       {shown.has('events') ? (
         <Section title="Events">
           {renderEvent ? (
-            contents.events.map(({ event, exact }) => (
-              <div key={event.id}>
-                {exact ? null : <Approximate city={event.city} />}
-                {renderEvent(event)}
-              </div>
-            ))
+            <RowsAsNeeded
+              items={contents.events}
+              by={EVENT_CARDS}
+              as="div"
+              label="Show more events"
+            >
+              {({ event, exact }) => (
+                <div key={event.id}>
+                  {exact ? null : <Approximate city={event.city} />}
+                  {renderEvent(event)}
+                </div>
+              )}
+            </RowsAsNeeded>
           ) : (
             <OwnEventCards items={contents.events} backState={backState} />
           )}
@@ -1336,16 +1348,23 @@ export function PlaceSheet({
             Counted by city only. Nobody is placed any finer.
           </p>
           <ul className="-mx-2">
-            {contents.members.map((member) => (
-              <MemberRow
-                key={member.id}
-                member={member}
-                withCity={area || cityNames.length > 1}
-                onOpen={() => {
-                  void navigate(`/peers/${member.id}`, { state: backState });
-                }}
-              />
-            ))}
+            <RowsAsNeeded
+              items={contents.members}
+              by={MEMBER_ROWS}
+              as="li"
+              label="Show more members"
+            >
+              {(member) => (
+                <MemberRow
+                  key={member.id}
+                  member={member}
+                  withCity={area || cityNames.length > 1}
+                  onOpen={() => {
+                    void navigate(`/peers/${member.id}`, { state: backState });
+                  }}
+                />
+              )}
+            </RowsAsNeeded>
           </ul>
         </Section>
       ) : null}
@@ -1415,29 +1434,31 @@ function OwnEventCards({
   }
   return (
     <>
-      {items.map(({ event, exact }) => (
-        <div key={event.id}>
-          {exact ? null : <Approximate city={event.city} />}
-          <EventCard
-            event={event}
-            past={isPastEvent(event)}
-            status={viewer.rsvps.get(event.id) ?? null}
-            organization={event.organizationId ? (byId.get(event.organizationId) ?? null) : null}
-            onOpen={() => {
-              void navigate(`/events/${event.id}`, { state: backState });
-            }}
-            onOpenOrganization={(id) => {
-              void navigate(`/events/organizations/${id}`, { state: backState });
-            }}
-            onOpenMember={(id) => {
-              void navigate(`/peers/${id}`, { state: backState });
-            }}
-            onRsvp={(next) => {
-              onRsvp(event, next);
-            }}
-          />
-        </div>
-      ))}
+      <RowsAsNeeded items={items} by={EVENT_CARDS} as="div" label="Show more events">
+        {({ event, exact }) => (
+          <div key={event.id}>
+            {exact ? null : <Approximate city={event.city} />}
+            <EventCard
+              event={event}
+              past={isPastEvent(event)}
+              status={viewer.rsvps.get(event.id) ?? null}
+              organization={event.organizationId ? (byId.get(event.organizationId) ?? null) : null}
+              onOpen={() => {
+                void navigate(`/events/${event.id}`, { state: backState });
+              }}
+              onOpenOrganization={(id) => {
+                void navigate(`/events/organizations/${id}`, { state: backState });
+              }}
+              onOpenMember={(id) => {
+                void navigate(`/peers/${id}`, { state: backState });
+              }}
+              onRsvp={(next) => {
+                onRsvp(event, next);
+              }}
+            />
+          </div>
+        )}
+      </RowsAsNeeded>
       {sheet}
     </>
   );
