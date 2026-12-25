@@ -229,8 +229,18 @@ interface Run {
   href: string | null;
 }
 
-/** A link's Markdown still there as characters, after its line was read. */
-const TYPED_LINK = /\[([^\]\n]+)\]\(([^)\s]+)\)/g;
+/** Links to the web still there as Markdown's characters after their line was read, first to last. */
+function typedLinks(text: string): { at: number; words: string; href: string; end: number }[] {
+  const read = linkReader(text);
+  const found: ReturnType<typeof typedLinks> = [];
+  let at = text.indexOf('[');
+  while (at !== -1) {
+    const link = read(at);
+    if (link?.href && WEB.test(link.href)) found.push({ ...link, at, href: withScheme(link.href) });
+    at = text.indexOf('[', link ? link.end : at + 1);
+  }
+  return found;
+}
 
 /**
  * Markdown pasted into the post editor was saved as characters, a backslash before each mark and
@@ -241,36 +251,30 @@ const TYPED_LINK = /\[([^\]\n]+)\]\(([^)\s]+)\)/g;
  */
 function mended(pieces: Inline[]): Inline[] {
   let runs = flat(pieces, { bold: false, italic: false, href: null });
-  let changed = false;
+  const links = typedLinks(joined(runs));
+  runs = edited(
+    runs,
+    links.flatMap(({ at, words, href, end }) => [
+      { from: at, to: at + 1 },
+      { from: at + 1, to: at + 1 + words.length, marks: { href } },
+      { from: at + 1 + words.length, to: end },
+    ]),
+  );
 
-  const typed = [...joined(runs).matchAll(TYPED_LINK)].filter((match) => WEB.test(match[2] ?? ''));
-  // From the last, so the places of those before it hold.
-  for (const match of typed.reverse()) {
-    const [whole, words = '', address = ''] = match;
-    const start = match.index;
-    const href = withScheme(address);
-    runs = [
-      ...cut(runs, 0, start),
-      ...cut(runs, start + 1, start + 1 + words.length).map((run) => ({ ...run, href })),
-      ...cut(runs, start + whole.length),
-    ];
-    changed = true;
+  const stars = runs.some((run) => run.href)
+    ? [...joined(runs).matchAll(/(?<!\*)\*\*(?!\*)/g)].map((match) => match.index)
+    : [];
+  const edits: Edit[] = [];
+  for (let i = 1; i < stars.length; i += 2) {
+    const open = stars[i - 1] ?? 0;
+    const close = stars[i] ?? 0;
+    edits.push(
+      { from: open, to: open + 2 },
+      { from: open + 2, to: close, marks: { bold: true } },
+      { from: close, to: close + 2 },
+    );
   }
-
-  if (runs.some((run) => run.href)) {
-    const stars = [...joined(runs).matchAll(/(?<!\*)\*\*(?!\*)/g)].map((match) => match.index);
-    for (let i = (stars.length >> 1) * 2 - 2; i >= 0; i -= 2) {
-      const open = stars[i] ?? 0;
-      const close = stars[i + 1] ?? 0;
-      runs = [
-        ...cut(runs, 0, open),
-        ...cut(runs, open + 2, close).map((run) => ({ ...run, bold: true })),
-        ...cut(runs, close + 2),
-      ];
-      changed = true;
-    }
-  }
-  return changed ? nested(runs) : pieces;
+  return links.length || edits.length ? nested(edited(runs, edits)) : pieces;
 }
 
 const joined = (runs: Run[]) => runs.map((run) => run.text).join('');
@@ -283,14 +287,38 @@ function flat(pieces: Inline[], marks: Omit<Run, 'text'>): Run[] {
   });
 }
 
-/** The runs between two places in their joined words. */
-function cut(runs: Run[], from: number, to = Number.POSITIVE_INFINITY): Run[] {
-  let at = 0;
-  return runs.flatMap((run) => {
-    const text = run.text.slice(Math.max(0, from - at), Math.max(0, to - at));
-    at += run.text.length;
-    return text ? [{ ...run, text }] : [];
-  });
+/** Words between two places in the runs' joined words: more marks for them, or without any, taken out. */
+interface Edit {
+  from: number;
+  to: number;
+  marks?: Partial<Run>;
+}
+
+/** The runs with every edit made, in one pass however many there are: the edits are in order. */
+function edited(runs: Run[], edits: Edit[]): Run[] {
+  const out: Run[] = [];
+  let next = 0;
+  let start = 0;
+  for (const run of runs) {
+    const end = start + run.text.length;
+    let at = start;
+    while (at < end) {
+      let edit = edits[next];
+      while (edit && edit.to <= at) edit = edits[++next];
+      const inside = edit !== undefined && edit.from <= at;
+      const to = Math.min(end, (inside ? edit?.to : edit?.from) ?? end);
+      if (!inside || edit?.marks) {
+        out.push({
+          ...run,
+          text: run.text.slice(at - start, to - start),
+          ...(inside && edit?.marks),
+        });
+      }
+      at = to;
+    }
+    start = end;
+  }
+  return out;
 }
 
 /** Flat runs as pieces again: a link around bold around italic, neighbours alike in one. */
@@ -332,5 +360,5 @@ function nested(runs: Run[]): Inline[] {
 
 /** Whether words copied as plain text hold a Markdown link, so were Markdown where they came from. */
 export function hasTypedLink(text: string): boolean {
-  return [...text.matchAll(TYPED_LINK)].some((match) => WEB.test(match[2] ?? ''));
+  return typedLinks(text).length > 0;
 }
