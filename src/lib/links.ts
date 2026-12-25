@@ -42,28 +42,29 @@ const CANDIDATE = /\b(?:https?:\/\/|www\.)[^\s<>"[\]]+/gi;
 /** Web endings a bare address must end in. Not `it`, `me` or `in`: "got.it". */
 const ENDINGS =
   'com|org|net|edu|gov|mil|io|co|us|info|biz|app|dev|tv|ly|ai|ca|uk|au|nz|de|fr|es|nl|mx|health|news|shop|store|online|site|tech|club|link|page|fit|gg';
-const EMAIL = '[A-Za-z0-9._%+-]+@(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}';
+/** At most 64 characters before the "@", an address's own limit. */
+const EMAIL = '[A-Za-z0-9._%+-]{1,64}@(?:[A-Za-z0-9-]+\\.)+[A-Za-z]{2,}';
 const PHONE = '(?:\\+?1[\\s.-]?)?(?:\\(\\d{3}\\)\\s?|\\d{3}[\\s.-])\\d{3}[\\s.-]\\d{4}';
 const BARE = `(?:[A-Za-z0-9](?:[A-Za-z0-9-]*[A-Za-z0-9])?\\.)+(?:${ENDINGS})(?:\\/[^\\s<>"]*)?`;
 const OTHER = new RegExp(
   `(?<![\\w.+@/-])(?:(?<email>${EMAIL})|(?<phone>${PHONE})|(?<bare>${BARE}))(?![\\w@-])`,
   'gi',
 );
-const TRAILING = /[.,;:!?'"’”)\]}>]$/;
+const TRAILING = /[.,;:!?'"’”)\]}>]/;
 
 /** Strip sentence punctuation off the end, and a bracket the address did not open. */
 function trimEnd(candidate: string): string {
-  let value = candidate;
-  while (TRAILING.test(value)) {
-    const last = value.slice(-1);
-    if (last === ')') {
-      const opened = (value.match(/\(/g) ?? []).length;
-      const closed = (value.match(/\)/g) ?? []).length;
-      if (closed <= opened) break;
+  let end = candidate.length;
+  // How many more brackets close than open in what is kept.
+  let unopened = candidate.split(')').length - candidate.split('(').length;
+  while (end > 0 && TRAILING.test(candidate[end - 1] ?? '')) {
+    if (candidate[end - 1] === ')') {
+      if (unopened <= 0) break;
+      unopened -= 1;
     }
-    value = value.slice(0, -1);
+    end -= 1;
   }
-  return value;
+  return candidate.slice(0, end);
 }
 
 /** The address to open, or null when it is not a safe web address. */

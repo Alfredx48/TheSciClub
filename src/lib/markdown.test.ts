@@ -1,5 +1,6 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { markdownToHtml, markdownToPlain } from '@/lib/markdown';
+import { markReader } from '@/lib/markdown-blocks';
 import { sanitizeHtml } from '@/routes/events/rich-text';
 
 /** What a member's browser gets: converted, then through the allowlist. */
@@ -136,5 +137,20 @@ describe('markdownToPlain', () => {
     expect(markdownToPlain('2 * 3 * 4 and room_one_two\nhttps://norcalsci.org')).toBe(
       '2 * 3 * 4 and room_one_two\nhttps://norcalsci.org',
     );
+  });
+});
+
+describe('markReader', () => {
+  it('reads on for a closing mark only once the last one found is passed', () => {
+    const close = /\*(?!\w)/g;
+    const looks = vi.spyOn(close, 'exec');
+    const read = markReader('*a *b c* *d *e', '*', close);
+    expect([read(0), read(3)]).toEqual([
+      { words: 'a *b c', end: 8 },
+      { words: 'b c', end: 8 },
+    ]);
+    expect(looks).toHaveBeenCalledTimes(1);
+    expect([read(9), read(12)]).toEqual([null, null]);
+    expect(looks).toHaveBeenCalledTimes(2);
   });
 });
