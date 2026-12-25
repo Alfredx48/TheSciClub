@@ -297,8 +297,13 @@ describe('sharing a post into a conversation', () => {
     expect(screen.getAllByRole('checkbox', { name: /Jan/ })).toHaveLength(1);
   });
 
+  // The list draws 24 people and then more: Sam is found, and stays, beyond them.
   it('keeps a member chosen from a search on screen once it is cleared', async () => {
     const user = userEvent.setup();
+    db.members = [
+      ...db.members,
+      ...Array.from({ length: 60 }, (_, i) => makeMember({ id: `m${i}`, displayName: `Ada ${i}` })),
+    ];
     renderButton();
     await user.click(screen.getByRole('button', { name: /^Share / }));
     await user.type(screen.getByRole('searchbox', { name: 'Search' }), 'sam');
@@ -306,6 +311,14 @@ describe('sharing a post into a conversation', () => {
     await user.clear(screen.getByRole('searchbox', { name: 'Search' }));
     expect(screen.getByRole('checkbox', { name: /Sam/ })).toBeChecked();
     expect(screen.getByRole('button', { name: 'Send to Sam' })).toBeEnabled();
+    expect(screen.getAllByRole('checkbox', { name: /^Ada/ })).toHaveLength(24);
+    await user.click(screen.getByRole('button', { name: 'Show more members' }));
+    // Not lost with the button, which would send the next Tab to the top of the sheet.
+    expect(screen.getByRole('checkbox', { name: /Sam/ })).toHaveFocus();
+    expect(screen.getAllByRole('checkbox', { name: /^Ada/ })).toHaveLength(48);
+    // Let go, the box is still there to tick again.
+    await user.click(screen.getByRole('checkbox', { name: /Sam/ }));
+    expect(screen.getByRole('checkbox', { name: /Sam/ })).not.toBeChecked();
   });
 
   it('says when nobody matches', async () => {
