@@ -34,6 +34,8 @@ describe('the Cloudflare headers', () => {
     expect(wrangler).toContain('"/near"');
     expect(wrangler).toContain('"/assets/*.js"');
     expect(wrangler).toContain('"/assets/*.css"');
+    // The release's files in one (release-pack.ts).
+    expect(wrangler).toContain('"/assets/*.txt"');
   });
 
   // An installed app only updates if these are asked for afresh every time:
