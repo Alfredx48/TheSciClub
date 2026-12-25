@@ -54746,7 +54746,7 @@
   },
   "ORG-667": {
     "about": [
-      "Beach, trail and track wheelchairs to borrow at national parks and seashores. Contact the park ahead of time. Track chairs and all-terrain chairs at some parks."
+      "Beach, trail and track wheelchairs to borrow at national parks and seashores. Contact the park ahead of time. Track chairs and all-terrain chairs at some parks. Some places have accessible kayak launches and accessible fishing: see the list of places."
     ],
     "offers": ["Equipment to borrow or rent"],
     "links": [
@@ -54777,6 +54777,146 @@
           "": "Two Extreme Motus chairs"
         },
         "link": "https://www.nps.gov/care/planyourvisit/all-terrain-wheelchairs.htm"
+      },
+      "ORG-667-30": {
+        "notes": {
+          "": "All-terrain wheelchair loans. At the Brooks Camp Visitor Center."
+        }
+      },
+      "ORG-667-31": {
+        "notes": {
+          "": "Accessible raft trips, accessible boat tours. Rafts: Wilderness River Adventures, 800-992-8022."
+        }
+      },
+      "ORG-667-32": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-667-33": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-667-34": {
+        "notes": {
+          "": "Beach wheelchair loans, beach mat. The pin shows the town, not the park."
+        }
+      },
+      "ORG-667-35": {
+        "notes": {
+          "": "Accessible fishing dock."
+        }
+      },
+      "ORG-667-36": {
+        "notes": {
+          "": "Beach wheelchair loans, beach mat. Ask ahead, piro_information@nps.gov."
+        }
+      },
+      "ORG-667-37": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-667-38": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-667-39": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-667-40": {
+        "notes": {
+          "": "Beach wheelchair loans."
+        }
+      },
+      "ORG-667-41": {
+        "notes": {
+          "": "Beach wheelchair loans."
+        }
+      },
+      "ORG-667-42": {
+        "notes": {
+          "": "All-terrain wheelchair loans. GRIT chair from the Conservancy for Cuyahoga Valley National Park. The pin shows the town, not the park."
+        }
+      },
+      "ORG-667-43": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-667-44": {
+        "notes": {
+          "": "All-terrain wheelchair loans."
+        }
+      },
+      "ORG-667-45": {
+        "notes": {
+          "": "Accessible fishing docks."
+        }
+      },
+      "ORG-667-46": {
+        "notes": {
+          "": "Scooter and wheelchair loans. The pin shows the town, not the park."
+        }
+      },
+      "ORG-667-47": {
+        "notes": {
+          "": "Scooter loans. Electric scooter."
+        }
+      },
+      "ORG-667-48": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-667-49": {
+        "notes": {
+          "": "All-terrain wheelchair loans. GRIT Freedom Chair."
+        }
+      },
+      "ORG-667-50": {
+        "notes": {
+          "": "All-terrain wheelchair loans. At the visitor center."
+        }
+      },
+      "ORG-667-51": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-667-52": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-667-53": {
+        "notes": {
+          "": "All-terrain wheelchair loans."
+        }
+      },
+      "ORG-667-54": {
+        "notes": {
+          "": "Beach wheelchair loans."
+        }
+      },
+      "ORG-667-55": {
+        "notes": {
+          "": "Beach wheelchair loans."
+        }
+      },
+      "ORG-667-56": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-667-57": {
+        "notes": {
+          "": "Beach mat."
+        }
       }
     },
     "sports": {
@@ -56077,7 +56217,7 @@
   },
   "ORG-686": {
     "about": [
-      "Free beach wheelchairs at five state beaches, and free all-terrain wheelchairs at five parks, reserved ahead."
+      "Free beach wheelchairs at five state beaches, and free all-terrain wheelchairs at five parks, reserved ahead. Some places have accessible fishing: see the list of places."
     ],
     "phone": "860-424-3200",
     "offers": ["Equipment to borrow or rent"],
@@ -56146,6 +56286,41 @@
           "": "Listed by the maker of the chair, call first"
         },
         "address": "721 Wadsworth Street"
+      },
+      "ORG-686-12": {
+        "notes": {
+          "": "Accessible fishing. The pin shows the town, not the park."
+        }
+      },
+      "ORG-686-13": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-686-14": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-686-15": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-686-16": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-686-17": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-686-18": {
+        "notes": {
+          "": "Accessible fishing."
+        }
       }
     },
     "sports": {
@@ -56692,7 +56867,7 @@
   },
   "ORG-694": {
     "about": [
-      "Free track chairs for the trails of five state parks, reserved in three-hour blocks."
+      "Free track chairs for the trails of five state parks, reserved in three-hour blocks. Some places have beach wheelchairs or mats: see the list of places."
     ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free",
@@ -56766,7 +56941,19 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/destateparks"
       }
-    ]
+    ],
+    "places": {
+      "ORG-694-6": {
+        "notes": {
+          "": "Beach wheelchair loans. 302-227-2800."
+        }
+      },
+      "ORG-694-7": {
+        "notes": {
+          "": "Beach wheelchair loans. 302-227-2800."
+        }
+      }
+    }
   },
   "ORG-695": {
     "about": ["Boccia, aquatics and yoga for children with disabilities."],
@@ -58053,7 +58240,9 @@
     ]
   },
   "ORG-722": {
-    "about": ["Beach wheelchairs at more than 20 state parks. Call the park before you go."],
+    "about": [
+      "Beach wheelchairs at more than 20 state parks. Call the park before you go. Some places have accessible kayak launches, accessible fishing and an accessible pool: see the list of places."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "links": [
       {
@@ -58093,6 +58282,41 @@
           "": "Listed by the maker of the chair, call first"
         },
         "address": "20200 Tamiami Trail E."
+      },
+      "ORG-722-26": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the ranger station."
+        }
+      },
+      "ORG-722-27": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the ranger station."
+        }
+      },
+      "ORG-722-28": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-722-29": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-722-30": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the ranger station."
+        }
+      },
+      "ORG-722-31": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the ranger station."
+        }
+      },
+      "ORG-722-32": {
+        "notes": {
+          "": "Beach and floating wheelchair loans, accessible pool. Ask at the ranger station. The pin shows the town, not the park."
+        }
       }
     },
     "equipment": [
@@ -60068,6 +60292,26 @@
           "": "Listed by the maker of the chair, call first"
         },
         "address": "543 Elliott Trail"
+      },
+      "ORG-762-21": {
+        "notes": {
+          "": "All-terrain wheelchair loans. GRIT Freedom Chair, reserve with the online form."
+        }
+      },
+      "ORG-762-22": {
+        "notes": {
+          "": "All-terrain wheelchair loans. GRIT Freedom Chair, reserve with the online form."
+        }
+      },
+      "ORG-762-23": {
+        "notes": {
+          "": "All-terrain wheelchair loans. GRIT Freedom Chair, reserve with the online form."
+        }
+      },
+      "ORG-762-24": {
+        "notes": {
+          "": "All-terrain wheelchair loans. GRIT Freedom Chair, reserve with the online form."
+        }
       }
     },
     "equipment": [
@@ -68324,7 +68568,7 @@
   },
   "ORG-880": {
     "about": [
-      "Free track chairs at six state parks and historic sites, two hours at a time. Call 48 hours ahead."
+      "Free track chairs at six state parks and historic sites, two hours at a time. Call 48 hours ahead. Some places have beach wheelchairs or mats: see the list of places."
     ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free",
@@ -68363,6 +68607,76 @@
       "ORG-880-6": {
         "notes": {
           "": "660-963-2525"
+        }
+      },
+      "ORG-880-7": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-8": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-9": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-10": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-11": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-12": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-13": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-14": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-15": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-16": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-17": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-18": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-19": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
+        }
+      },
+      "ORG-880-20": {
+        "notes": {
+          "": "Beach wheelchair loans. Floating beach chair, free, photo ID, up to 253 lb."
         }
       }
     },
@@ -70141,7 +70455,7 @@
   },
   "ORG-907": {
     "about": [
-      "Free beach wheelchairs at two coastal parks, and rides up the dune at Jockey's Ridge."
+      "Free beach wheelchairs at two coastal parks, and rides up the dune at Jockey's Ridge. Some places have accessible fishing: see the list of places."
     ],
     "phone": "919-707-9300",
     "offers": ["Equipment to borrow or rent"],
@@ -70156,6 +70470,61 @@
       "ORG-907-3": {
         "notes": {
           "": "Ride up the dune by all-terrain vehicle: call 24 hours ahead, 252-441-7132"
+        }
+      },
+      "ORG-907-4": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-907-5": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-907-6": {
+        "notes": {
+          "": "Accessible ferry to the beach."
+        }
+      },
+      "ORG-907-7": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-907-8": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-907-9": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-907-10": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-907-11": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-907-12": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-907-13": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-907-14": {
+        "notes": {
+          "": "All-terrain wheelchair loans. ZOOM chairs, sign up first, 919-971-3168."
         }
       }
     },
@@ -71932,7 +72301,9 @@
     ]
   },
   "ORG-932": {
-    "about": ["Beach wheelchairs at seven state park beaches, and a track chair at Bear Brook."],
+    "about": [
+      "Beach wheelchairs at seven state park beaches, and a track chair at Bear Brook. Some places have accessible fishing: see the list of places."
+    ],
     "phone": "603-271-3556",
     "email": "nhparks@dncr.nh.gov",
     "offers": ["Equipment to borrow or rent"],
@@ -71977,6 +72348,16 @@
       "ORG-932-7": {
         "notes": {
           "": "Reserve ahead"
+        }
+      },
+      "ORG-932-8": {
+        "notes": {
+          "": "Accessible fishing platform."
+        }
+      },
+      "ORG-932-9": {
+        "notes": {
+          "": "Beach wheelchair loans."
         }
       }
     },
@@ -77915,7 +78296,7 @@
   },
   "ORG-1032": {
     "about": [
-      "Free beach wheelchairs at 14 state beaches, parks and campgrounds, up to 250 lb. Tell the beach before you come."
+      "Free beach wheelchairs at 14 state beaches, parks and campgrounds, up to 250 lb. Tell the beach before you come. Some places have accessible fishing and trails for handcycles: see the list of places."
     ],
     "phone": "401-667-6200",
     "offers": ["Equipment to borrow or rent"],
@@ -77953,7 +78334,19 @@
       }
     },
     "email": "dem.riparks@dem.ri.gov",
-    "contact": "https://riparks.ri.gov/contact"
+    "contact": "https://riparks.ri.gov/contact",
+    "places": {
+      "ORG-1032-14": {
+        "notes": {
+          "": "Accessible fishing pier, paved trail for handcycles."
+        }
+      },
+      "ORG-1032-15": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      }
+    }
   },
   "ORG-1033": {
     "about": [
@@ -79346,7 +79739,7 @@
   },
   "ORG-1057": {
     "about": [
-      "Free all-terrain wheelchairs for trails at 31 state parks. Ask the park ahead of time."
+      "Free all-terrain wheelchairs for trails at 31 state parks. Ask the park ahead of time. Some places have accessible kayak launches: see the list of places."
     ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free",
@@ -79404,7 +79797,54 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/tennesseestateparks"
       }
-    ]
+    ],
+    "places": {
+      "ORG-1057-32": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Reserve with the park first."
+        }
+      },
+      "ORG-1057-33": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Reserve with the park first."
+        }
+      },
+      "ORG-1057-34": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Reserve with the park first. The pin shows the town, not the park."
+        }
+      },
+      "ORG-1057-35": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Reserve with the park first. The pin shows the town, not the park."
+        }
+      },
+      "ORG-1057-36": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Reserve with the park first."
+        }
+      },
+      "ORG-1057-37": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-1057-38": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-1057-39": {
+        "notes": {
+          "": "Accessible kayak launch. The pin shows the town, not the park."
+        }
+      },
+      "ORG-1057-40": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Reserve with the park first."
+        }
+      }
+    }
   },
   "ORG-1058": {
     "about": ["Small-group adaptive swim lessons and an outdoor adaptive bootcamp."],
@@ -81035,7 +81475,7 @@
   },
   "ORG-1084": {
     "about": [
-      "Hand-driven all-terrain chairs, track chairs and beach wheelchairs to borrow at about 30 state parks. Contact the park first."
+      "Hand-driven all-terrain chairs, track chairs and beach wheelchairs to borrow at about 30 state parks. Contact the park first. Some places have accessible kayak launches and accessible fishing: see the list of places."
     ],
     "phone": "512-389-4800",
     "offers": ["Equipment to borrow or rent"],
@@ -81087,6 +81527,71 @@
           "": "Hiking cart"
         },
         "link": "https://tpwd.texas.gov/state-parks/park-information/assistive-chairs"
+      },
+      "ORG-1084-30": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-1084-31": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-32": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-33": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-34": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-35": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-36": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-37": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-38": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-39": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-40": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-41": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1084-42": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
       }
     },
     "photos": [
@@ -84232,6 +84737,21 @@
         "notes": {
           "": "Reserve online"
         }
+      },
+      "ORG-1134-23": {
+        "notes": {
+          "": "Beach mat. Contact the park first."
+        }
+      },
+      "ORG-1134-24": {
+        "notes": {
+          "": "Adaptive kayak loans, accessible kayak launch. Contact the park first."
+        }
+      },
+      "ORG-1134-25": {
+        "notes": {
+          "": "Beach mat. Contact the park first."
+        }
       }
     },
     "photos": [
@@ -85320,7 +85840,7 @@
   },
   "ORG-1149": {
     "about": [
-      "State parks with devices to reserve for free time outdoors: track chairs, Terrain Hoppers, hiking carts and a VertaCat for golf."
+      "State parks with devices to reserve for free time outdoors: track chairs, Terrain Hoppers, hiking carts and a VertaCat for golf. Some places have accessible fishing: see the list of places."
     ],
     "offers": ["Equipment to borrow or rent"],
     "links": [
@@ -85359,6 +85879,11 @@
       "ORG-1149-6": {
         "notes": {
           "": "Terrain Hopper, 256-571-5440"
+        }
+      },
+      "ORG-1149-7": {
+        "notes": {
+          "": "Accessible fishing platform."
         }
       }
     },
@@ -85423,7 +85948,7 @@
   },
   "ORG-1150": {
     "about": [
-      "State parks with free track chairs at Lone Pine, near Kalispell, and Lake Elmo, in Billings. In December 2026 the page said the Lone Pine chair was being repaired, so call first."
+      "State parks with free track chairs at Lone Pine, near Kalispell, and Lake Elmo, in Billings. In December 2026 the page said the Lone Pine chair was being repaired, so call first. Some places have accessible fishing and accessible kayak launches: see the list of places."
     ],
     "offers": ["Equipment to borrow or rent"],
     "links": [
@@ -85445,6 +85970,31 @@
         },
         "address": "2300 Lake Elmo Drive",
         "link": "https://fwp.mt.gov/stateparks/lake-elmo/"
+      },
+      "ORG-1150-3": {
+        "notes": {
+          "": "Accessible fishing dock."
+        }
+      },
+      "ORG-1150-4": {
+        "notes": {
+          "": "Adaptive kayak launch, accessible fishing dock."
+        }
+      },
+      "ORG-1150-5": {
+        "notes": {
+          "": "Accessible fishing platforms."
+        }
+      },
+      "ORG-1150-6": {
+        "notes": {
+          "": "Accessible fishing dock."
+        }
+      },
+      "ORG-1150-7": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
       }
     },
     "equipment": [
@@ -85558,7 +86108,7 @@
   },
   "ORG-1152": {
     "about": [
-      "State parks with a free track chair at Big Creek, for trails, beach and fishing jetties, and a guide to accessible trails and overlooks."
+      "State parks with a free track chair at Big Creek, for trails, beach and fishing jetties, and a guide to accessible trails and overlooks. Some places have accessible fishing and accessible kayak launches: see the list of places."
     ],
     "offers": ["Equipment to borrow or rent"],
     "places": {
@@ -85576,6 +86126,46 @@
       "ORG-1152-3": {
         "notes": {
           "": "Hiking cart, Listed by the maker of the chair, call first"
+        }
+      },
+      "ORG-1152-4": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1152-5": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1152-6": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1152-7": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1152-8": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1152-9": {
+        "notes": {
+          "": "Accessible fishing trail."
+        }
+      },
+      "ORG-1152-10": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1152-11": {
+        "notes": {
+          "": "Accessible kayak launch."
         }
       }
     },
@@ -89808,7 +90398,7 @@
   },
   "ORG-1227": {
     "about": [
-      "Track chair at Chenango Valley and all-terrain wheelchairs at Rockefeller State Park Preserve. Listed by the maker of the chair, so call first."
+      "Track chair at Chenango Valley and all-terrain wheelchairs at Rockefeller State Park Preserve. Listed by the maker of the chair, so call first. Some places have beach wheelchairs or mats and accessible kayak launches: see the list of places."
     ],
     "offers": ["Equipment to borrow or rent"],
     "links": [
@@ -89827,6 +90417,41 @@
       "ORG-1227-2": {
         "notes": {
           "": "Mountain Trike eTrike and ePush, per the maker"
+        }
+      },
+      "ORG-1227-3": {
+        "notes": {
+          "": "Beach and all-terrain wheelchair loans. Hippocampe chair."
+        }
+      },
+      "ORG-1227-4": {
+        "notes": {
+          "": "Beach and all-terrain wheelchair loans. Hippocampe chair."
+        }
+      },
+      "ORG-1227-5": {
+        "notes": {
+          "": "Beach and all-terrain wheelchair loans, accessible kayak launch. Hippocampe chair, Memorial Day to Labor Day."
+        }
+      },
+      "ORG-1227-6": {
+        "notes": {
+          "": "Beach and all-terrain wheelchair loans. Hippocampe chair, free, first come, in the beach season, 315-637-6111."
+        }
+      },
+      "ORG-1227-7": {
+        "notes": {
+          "": "Floating beach wheelchair loans. At Zach's Bay."
+        }
+      },
+      "ORG-1227-8": {
+        "notes": {
+          "": "Floating beach wheelchair loans. At fields 2, 3 and 5."
+        }
+      },
+      "ORG-1227-9": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the park."
         }
       }
     },
@@ -90329,6 +90954,11 @@
     "places": {
       "ORG-1242-1": {
         "address": "88090 Spur 26E"
+      },
+      "ORG-1242-2": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Free, first come, during office hours."
+        }
       }
     },
     "equipment": [
@@ -90360,11 +90990,43 @@
         "picture": "/guide/f857afedda52b132.webp",
         "example": "Extreme Motus All Terrain Wheelchair"
       }
-    ]
+    ],
+    "places": {
+      "ORG-1243-2": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Extreme Motus chair, pushed by a companion, call 732-793-0506."
+        }
+      },
+      "ORG-1243-3": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Extreme Motus chair, pushed by a companion, call 201-915-3400."
+        }
+      },
+      "ORG-1243-4": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Extreme Motus chair, pushed by a companion, call 856-358-8616."
+        }
+      },
+      "ORG-1243-5": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Extreme Motus chair, pushed by a companion, call 908-236-6355."
+        }
+      },
+      "ORG-1243-6": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Extreme Motus chair, pushed by a companion, call 973-347-1835. The pin shows the town, not the park."
+        }
+      },
+      "ORG-1243-7": {
+        "notes": {
+          "": "Track chair loans. Reserve first, 609-561-0024."
+        }
+      }
+    }
   },
   "ORG-1244": {
     "about": [
-      "State parks and forests, with online lists of accessible beaches, boat launches, trails and visitor centers. Some parks have beach wheelchairs to reserve."
+      "State parks and forests, with online lists of accessible beaches, boat launches, trails and visitor centers. Some parks have beach wheelchairs to reserve. Some places have accessible fishing and accessible kayak launches: see the list of places."
     ],
     "offers": ["Equipment to borrow or rent"],
     "links": [
@@ -90418,7 +91080,129 @@
         "from": "pa.gov",
         "page": "https://www.pa.gov/agencies/dcnr"
       }
-    ]
+    ],
+    "places": {
+      "ORG-1244-2": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-3": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-1244-4": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-5": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-1244-6": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-7": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-8": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-9": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-10": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-11": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-12": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-1244-13": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-1244-14": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-1244-15": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-16": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-17": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible fishing pier."
+        }
+      },
+      "ORG-1244-18": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-1244-19": {
+        "notes": {
+          "": "Accessible fishing pier. The pin shows the town, not the park."
+        }
+      },
+      "ORG-1244-20": {
+        "notes": {
+          "": "Accessible kayak launch. The pin shows the town, not the park."
+        }
+      },
+      "ORG-1244-21": {
+        "notes": {
+          "": "Beach wheelchair loans."
+        }
+      },
+      "ORG-1244-22": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-23": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-24": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-1244-25": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      }
+    }
   },
   "ORG-1245": {
     "about": [
