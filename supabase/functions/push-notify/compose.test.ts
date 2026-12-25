@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import {
+  combineOrgEvents,
   compose,
   LIKED_LENGTH,
   type Owed,
@@ -379,6 +380,38 @@ describe('compose', () => {
     );
     expect(compose(owed({ kind: 'org_events', subject: 'NorCal SCI', detail: '1' }))?.body).toBe(
       '1 new event.',
+    );
+  });
+
+  // The owner, 2026-12-25: four arrived at once.
+  it('combines several organizations’ new events into one push for each device', () => {
+    const from = (endpoint: string, subject: string, detail: string) =>
+      owed({ endpoint, kind: 'org_events', subject, detail, url: `/o/${subject}`, tag: subject });
+    const reminder = owed({ endpoint: 'one', kind: 'event_reminder', subject: 'Picnic' });
+    const alone = from('two', 'Crew', '1');
+    const rows = combineOrgEvents([
+      from('one', 'Crew', '1'),
+      reminder,
+      alone,
+      from('one', 'NorCal SCI', '2'),
+      from('one', 'Broken', 'many'),
+    ]);
+    expect(rows).toHaveLength(3);
+    expect(rows).toContainEqual(reminder);
+    expect(rows).toContainEqual(alone);
+    const combined = rows.find((row) => row.organizations);
+    expect(combined?.endpoint).toBe('one');
+    expect(combined && compose(combined)).toEqual({
+      title: '3 new events',
+      body: 'From NorCal SCI and Crew.',
+      url: '/notifications?n=org_events',
+      tag: 'org_events',
+    });
+
+    const many = Array.from({ length: 9 }, (_, i) => from('one', `Adaptive Sports Club ${i}`, '1'));
+    const [crowded] = combineOrgEvents(many);
+    expect(crowded && compose(crowded)?.body).toMatch(
+      /^From Adaptive Sports Club 0, .* and [2-8] more\.$/,
     );
   });
 

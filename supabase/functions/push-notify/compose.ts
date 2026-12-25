@@ -19,6 +19,8 @@
  *   Invite joined    "Somebody you invited joined" + "Ana joined the club."
  *   Event reminder   "Tomorrow: <event title>"   + "You're going. It starts at 10:00am."
  *   Org digest       "New from <organization>"   + "3 new events."
+ *                    ("5 new events" + "From <organization> and <organization>."
+ *                    when several added some: one push, 2026-12-25)
  *
  * And for administrators, weekly, 2026-10-22 (20261022090000):
  *
@@ -94,6 +96,8 @@ export interface Owed {
   tag: string;
   /** Kinds of notification the recipient's bell has not shown (20261028010000). */
   badge: number | null;
+  /** Several organizations' new events in one push (combineOrgEvents): their names. */
+  organizations?: string[];
 }
 
 /** The payload the service worker reads (src/lib/push/payload.ts). */
@@ -191,6 +195,65 @@ export function familyAs(relation: string | null): string {
       return ', as your brother or sister';
     default:
       return '';
+  }
+}
+
+/** How many new events a row says, or null when it does not say. */
+function eventCount(owed: Owed): number | null {
+  const count = Number(owed.detail);
+  return Number.isInteger(count) && count > 0 ? count : null;
+}
+
+/**
+ * The daily run owes a device one row for each organization with new events,
+ * and they all arrived at once (the owner, 2026-12-25). Several for one device
+ * become one, which opens the bell, where each organization still has its own
+ * line. Its tag is no line's, so opening it leaves those lines unread. One
+ * organization's stays as it was, and so does every other kind.
+ */
+export function combineOrgEvents(rows: Owed[]): Owed[] {
+  const byDevice = new Map<string, Owed[]>();
+  const kept: Owed[] = [];
+  for (const row of rows) {
+    if (row.kind !== 'org_events') {
+      kept.push(row);
+      continue;
+    }
+    // One that compose would not send is not counted either.
+    if ((row.subject ?? '').trim() === '' || eventCount(row) === null) continue;
+    byDevice.set(row.endpoint, [...(byDevice.get(row.endpoint) ?? []), row]);
+  }
+  for (const [first, ...others] of byDevice.values()) {
+    if (!first) continue;
+    if (others.length === 0) {
+      kept.push(first);
+      continue;
+    }
+    // Whoever added the most first.
+    const all = [first, ...others].sort(
+      (a, b) =>
+        (eventCount(b) ?? 0) - (eventCount(a) ?? 0) ||
+        (a.subject ?? '').localeCompare(b.subject ?? ''),
+    );
+    kept.push({
+      ...first,
+      subject: null,
+      detail: String(all.reduce((sum, row) => sum + (eventCount(row) ?? 0), 0)),
+      url: '/notifications',
+      tag: 'org_events',
+      organizations: all.map((row) => shorten(row.subject ?? '', 60)),
+    });
+  }
+  return kept;
+}
+
+/** "From A, B and C.", or "From A, B and 4 more." when they do not all fit. */
+function fromOrganizations(names: string[]): string {
+  for (let shown = names.length; ; shown--) {
+    const left = names.length - shown;
+    const parts = left > 0 ? [...names.slice(0, shown), `${String(left)} more`] : names;
+    const said = `From ${parts.slice(0, -1).join(', ')} and ${parts.at(-1) ?? ''}.`;
+    if (said.length <= PREVIEW_LENGTH || shown <= 1) return said;
   }
 }
 
@@ -525,8 +588,15 @@ export function compose(owed: Owed): PushMessage | null {
         ...where,
       };
     case 'org_events': {
-      const count = Number(owed.detail);
-      if (subject === '' || !Number.isInteger(count) || count < 1) return null;
+      const count = eventCount(owed);
+      if (count === null) return null;
+      if (owed.organizations)
+        return {
+          title: `${String(count)} new events`,
+          body: fromOrganizations(owed.organizations),
+          ...where,
+        };
+      if (subject === '') return null;
       return {
         title: `New from ${subject}`,
         body: count === 1 ? '1 new event.' : `${count} new events.`,
