@@ -5,7 +5,7 @@ import { forgetTrail } from '@/lib/back-trail';
 import { resetAttachmentUrls } from '@/lib/chat/attachments';
 import { forgetKeptConversations, keptDrawEpoch, memberConfirmed } from '@/lib/chat/device-cache';
 import { forgetDrafts } from '@/lib/chat/drafts';
-import { describeError, describeThrown } from '@/lib/describe-error';
+import { describeError, describeThrown, NO_ANSWER_FAILURE } from '@/lib/describe-error';
 import { takeEarlyStart } from '@/lib/early-start';
 import { type InitialFeed, readHomeFeed } from '@/lib/home/feed-read';
 import {
@@ -18,6 +18,7 @@ import {
 import { DEFAULT_HOME_VIEW } from '@/lib/home/types';
 import { ownRowChanged, readOwnRow, type SharedRow, seedOwnRow } from '@/lib/own-row';
 import { forgetThisDevice } from '@/lib/push/notifications';
+import { afterOnScreen, READ_WAIT_MS } from '@/lib/read-limit';
 import { forgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
@@ -202,6 +203,7 @@ export function useOwnAccount({
     const aborted = () => controller.signal.aborted;
     const supabase = getSupabase();
     const settle = (next: Account, epoch?: number) => {
+      stopWaiting();
       known.current = next.status !== 'error';
       // What the next opening may start from: a member, and nobody else.
       if (next.status === 'member' && next.userId) {
@@ -224,6 +226,18 @@ export function useOwnAccount({
       if (known.current && !aborted()) return;
       settle(next);
     };
+
+    // One limit for all the door waits on (the session, the row, the second
+    // try): then it says so. Nothing is called off, so a late answer still opens.
+    const stopWaiting = afterOnScreen(READ_WAIT_MS, () => {
+      fail({
+        status: 'error',
+        userId: null,
+        isAdmin: false,
+        displayName: null,
+        error: NO_ANSWER_FAILURE,
+      });
+    });
 
     let revision = attempt;
     // Reuse a row read within OWN_ROW_FRESH_MS across route changes; require
@@ -428,6 +442,7 @@ export function useOwnAccount({
     window.addEventListener('online', onVisibility);
 
     return () => {
+      stopWaiting();
       controller.abort();
       earlyFeed?.abort();
       sub.subscription.unsubscribe();

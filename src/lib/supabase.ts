@@ -2,6 +2,7 @@ import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 import { watchForAppleRefreshToken } from '@/lib/apple-web-token';
 import { noticeWrites } from '@/lib/kept-reads';
 import { timedFetch } from '@/lib/page-speed';
+import { limitReads } from '@/lib/read-limit';
 import { paceReads } from '@/lib/read-pacing';
 import { watchForRecoveryLink } from '@/lib/recovery-link';
 import { watchSignIns } from '@/lib/sign-in-record';
@@ -43,8 +44,10 @@ export function getSupabase(): SupabaseClient {
       : {}),
   };
   // Every request is timed for page speed (src/lib/page-speed.ts); a write
-  // lets the kept tabs' reads go (src/lib/kept-reads.ts).
-  const global = { fetch: noticeWrites(paceReads(timedFetch())) };
+  // lets the kept tabs' reads go (src/lib/kept-reads.ts). A read's time limit
+  // starts as it is sent, not while it waits its turn (src/lib/read-limit.ts).
+  const limited = limitReads((...args) => fetch(...args));
+  const global = { fetch: noticeWrites(paceReads(timedFetch(limited))) };
   // Let the screen decide when to recover. The SDK otherwise retries failed
   // table reads before our caller can coalesce them or show a stale state.
   const db = { retry: false };
