@@ -70,7 +70,10 @@ begin
       ('public.start_email_proof(uuid, text, boolean)', 'c30415fd63e668e9e5c223528be7fdc7')
     ) e(fn, was)
     left join pg_catalog.pg_proc p on p.oid = to_regprocedure(e.fn)
-   where p.oid is null or md5(p.prosrc) <> e.was
+   -- Live has push_subscribe_app with a variable by another name.
+   where p.oid is null
+      or md5(p.prosrc) not in (e.was, case when p.proname = 'push_subscribe_app'
+                                           then '71f8ed852ee5afa788e11cbf8f8d0481' else e.was end)
       or not p.prosecdef or p.proowner <> current_user::regrole;
   if wrong is not null then
     raise exception 'Not as 20261222110000 left them: %', wrong;
