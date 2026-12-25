@@ -1,5 +1,5 @@
 import { findLinks } from '@/lib/links';
-import { type Block, type Inline, PHOTO, parseBlocks } from '@/lib/markdown-blocks';
+import { type Block, type Inline, PHOTO, parseBlocks, parseInline } from '@/lib/markdown-blocks';
 import { type MentionOrganization, splitMentions } from '@/lib/mentions';
 
 /**
@@ -181,18 +181,22 @@ export function markdownToPlain(text: string): string {
       .split('\n')
       .filter((line) => !PHOTO.test(line))
       .map((line) =>
-        line
-          .replace(/^(\s*)>\s?/, '$1')
-          .replace(/^(\s*)#{1,3}\s+/, '$1')
-          .replace(/^(\s*)[-*•]\s+/, '$1')
-          .replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, '$1')
-          .replace(/\*\*(?=\S)(.+?)(?<=\S)\*\*/g, '$1')
-          .replace(/(?<![\w*\\])\*(?=\S)(.+?)(?<=[^\s\\])\*(?![\w*])/g, '$1')
-          .replace(/(?<![\w_\\])_(?=\S)(.+?)(?<=[^\s\\])_(?![\w_])/g, '$1')
-          .replace(/\\([\\`*_{}[\]()#+\-.!>•])/g, '$1'),
+        inlineWords(
+          parseInline(
+            line
+              .replace(/^(\s*)>\s?/, '$1')
+              .replace(/^(\s*)#{1,3}\s+/, '$1')
+              .replace(/^(\s*)[-*•]\s+/, '$1'),
+          ),
+        ),
       )
       .join('\n')
       // A photograph's line gone leaves one gap, not two.
       .replace(/\n{3,}/g, '\n\n')
   );
 }
+
+const inlineWords = (pieces: Inline[]): string =>
+  pieces
+    .map((piece) => (piece.kind === 'text' ? piece.text : inlineWords(piece.children)))
+    .join('');
