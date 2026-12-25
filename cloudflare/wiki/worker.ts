@@ -1,5 +1,6 @@
 import { languageIn } from '../../wiki/languages/languages';
 import { packOf, pageIn, tidy } from '../../wiki/languages/packs';
+import { AI_TRAINING } from '../../wiki/robots';
 
 interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
@@ -8,6 +9,9 @@ interface Env {
 interface FromCloudflare extends Request {
   cf?: { latitude?: string; longitude?: string };
 }
+
+/** For those that read on whatever robots.txt says. English pages never come through here. */
+const REFUSED = new RegExp(`\\b(?:${AI_TRAINING.join('|')})\\b`, 'i');
 
 const rounded = (degrees = '') => (degrees === '' ? null : Math.round(Number(degrees) * 10) / 10);
 
@@ -53,6 +57,8 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === '/near') return near(request);
+    if (REFUSED.test(request.headers.get('User-Agent') ?? ''))
+      return new Response('This crawler may not read the wiki.\n', { status: 403 });
     return languageIn(pathname).language === 'en'
       ? env.ASSETS.fetch(request)
       : translated(request, env);
