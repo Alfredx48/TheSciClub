@@ -2,10 +2,12 @@ import { useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { BackLink } from '@/components/back-link';
 import { MemberAvatar } from '@/components/member-avatar';
+import { MoreRows } from '@/components/more-rows';
 import { useAccount } from '@/lib/account';
 import { openDirect } from '@/lib/chat/threads';
 import { describeThrown } from '@/lib/describe-error';
 import { useBrowseMembers } from '@/lib/members';
+import { useRowWindow } from '@/lib/row-window';
 import { matchesSearch } from '@/lib/search';
 import { cityAndState, injuryLabel } from '@/types/domain';
 
@@ -35,6 +37,7 @@ export default function NewMessagePage() {
       .filter((member) => member.id !== viewerId)
       .filter((member) => matchesSearch([member.displayName, member.username], needle));
   }, [members, viewerId, filter]);
+  const { shown, limit, more } = useRowWindow(offered, filter);
 
   function open(memberId: string) {
     if (opening) return;
@@ -116,10 +119,16 @@ export default function NewMessagePage() {
           </p>
         ) : (
           <ul className="mt-2.5 overflow-hidden rounded-[14px] border border-line bg-paper">
-            {offered.map((member) => {
+            {shown.map((member, index) => {
               const level = injuryLabel(member);
               return (
-                <li key={member.id} className="border-line border-b last:border-b-0">
+                <li
+                  key={member.id}
+                  // Everybody, for a screen reader's count: not only the rows drawn so far.
+                  aria-setsize={offered.length}
+                  aria-posinset={index + 1}
+                  className="border-line border-b last:border-b-0"
+                >
                   <button
                     type="button"
                     disabled={opening !== null}
@@ -159,6 +168,11 @@ export default function NewMessagePage() {
             })}
           </ul>
         )}
+        {!loading && !error && shown.length < offered.length ? (
+          <MoreRows key={limit} more={more}>
+            Show more members
+          </MoreRows>
+        ) : null}
       </div>
     </div>
   );
