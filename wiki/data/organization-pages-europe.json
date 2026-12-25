@@ -58223,7 +58223,27 @@
   "ORG-6169": {
     "about": ["City adaptive recreation programs, on land and in the water."],
     "address": "370 Zoo Pkwy, Jacksonville, FL",
-    "phone": "904-255-5466"
+    "phone": "904-255-5466",
+    "places": {
+      "ORG-6169-2": {
+        "address": "10790 Key Haven Blvd",
+        "notes": {
+          "": "Adaptive kayak launch."
+        }
+      },
+      "ORG-6169-3": {
+        "address": "500 Wonderwood Dr",
+        "notes": {
+          "": "Adaptive kayak launch."
+        }
+      },
+      "ORG-6169-4": {
+        "address": "1001 Museum Cir",
+        "notes": {
+          "": "Adaptive kayak launch."
+        }
+      }
+    }
   },
   "ORG-6170": {
     "about": [
@@ -64555,5 +64575,2143 @@
     "about": [
       "Baseball for children and adults with disabilities on an accessible field, with buddies to help. No website of its own found. The national Miracle League office (770-760-1933) can put you in touch."
     ]
+  },
+  "ORG-5000": {
+    "about": [
+      "Lakes and ponds in the national forests with a fishing pier, dock or platform built for wheelchair users."
+    ],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.fs.usda.gov/visit"
+      }
+    ],
+    "places": {
+      "ORG-5000-1": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-2": {
+        "notes": {
+          "": "Accessible fishing pier. Ozark-St. Francis National Forests."
+        }
+      },
+      "ORG-5000-3": {
+        "notes": {
+          "": "Accessible fishing pier. Tonto National Forest."
+        }
+      },
+      "ORG-5000-4": {
+        "notes": {
+          "": "Accessible fishing pier. 928-699-1239."
+        }
+      },
+      "ORG-5000-5": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-6": {
+        "notes": {
+          "": "Accessible fishing pier. 831-245-6891."
+        }
+      },
+      "ORG-5000-7": {
+        "notes": {
+          "": "Accessible fishing pier. San Bernardino National Forest."
+        }
+      },
+      "ORG-5000-8": {
+        "notes": {
+          "": "Accessible fishing platform. Shasta-Trinity National Forest."
+        }
+      },
+      "ORG-5000-9": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-10": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-5000-11": {
+        "notes": {
+          "": "Accessible fishing pier. Stanislaus National Forest."
+        }
+      },
+      "ORG-5000-12": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-13": {
+        "notes": {
+          "": "Accessible fishing pier. Medicine Bow-Routt NFs and Thunder Basin NG."
+        }
+      },
+      "ORG-5000-14": {
+        "notes": {
+          "": "Accessible fishing pier. 435-245-6521."
+        }
+      },
+      "ORG-5000-15": {
+        "notes": {
+          "": "Accessible fishing pier. Pike-San Isabel National Forests."
+        }
+      },
+      "ORG-5000-16": {
+        "notes": {
+          "": "Accessible fishing platform. White River National Forest."
+        }
+      },
+      "ORG-5000-17": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-18": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-19": {
+        "notes": {
+          "": "Accessible fishing pier. 877-444-6777."
+        }
+      },
+      "ORG-5000-20": {
+        "notes": {
+          "": "Accessible fishing platform. Rio Grande National Forest."
+        }
+      },
+      "ORG-5000-21": {
+        "notes": {
+          "": "Accessible fishing pier. Rio Grande National Forest."
+        }
+      },
+      "ORG-5000-22": {
+        "notes": {
+          "": "Accessible fishing pier. National Forests in Florida."
+        }
+      },
+      "ORG-5000-23": {
+        "notes": {
+          "": "Accessible fishing pier. National Forests in Florida."
+        }
+      },
+      "ORG-5000-24": {
+        "notes": {
+          "": "Accessible fishing pier. 706-747-3816."
+        }
+      },
+      "ORG-5000-25": {
+        "notes": {
+          "": "Accessible fishing pier. 208-558-7658."
+        }
+      },
+      "ORG-5000-26": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-27": {
+        "notes": {
+          "": "Accessible fishing pier. 812-843-4880."
+        }
+      },
+      "ORG-5000-28": {
+        "notes": {
+          "": "Accessible fishing pier. Pike-San Isabel National Forests."
+        }
+      },
+      "ORG-5000-29": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-30": {
+        "notes": {
+          "": "Accessible fishing pier. Ottawa National Forest."
+        }
+      },
+      "ORG-5000-31": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-32": {
+        "notes": {
+          "": "Accessible fishing pier. 218-246-2123."
+        }
+      },
+      "ORG-5000-33": {
+        "notes": {
+          "": "Accessible fishing pier. Superior National Forest."
+        }
+      },
+      "ORG-5000-34": {
+        "notes": {
+          "": "Accessible fishing platform. Superior National Forest."
+        }
+      },
+      "ORG-5000-35": {
+        "notes": {
+          "": "Accessible fishing pier. 218-365-7600."
+        }
+      },
+      "ORG-5000-36": {
+        "notes": {
+          "": "Accessible fishing pier. Chippewa National Forest."
+        }
+      },
+      "ORG-5000-37": {
+        "notes": {
+          "": "Accessible fishing pier. Superior National Forest."
+        }
+      },
+      "ORG-5000-38": {
+        "notes": {
+          "": "Accessible fishing pier. Superior National Forest."
+        }
+      },
+      "ORG-5000-39": {
+        "notes": {
+          "": "Accessible fishing pier. 218-246-2123."
+        }
+      },
+      "ORG-5000-40": {
+        "notes": {
+          "": "Accessible fishing pier. Superior National Forest."
+        }
+      },
+      "ORG-5000-41": {
+        "notes": {
+          "": "Accessible fishing pier. 573-729-6656."
+        }
+      },
+      "ORG-5000-42": {
+        "notes": {
+          "": "Accessible fishing pier. Mark Twain National Forest."
+        }
+      },
+      "ORG-5000-43": {
+        "notes": {
+          "": "Accessible fishing pier. Mark Twain National Forest."
+        }
+      },
+      "ORG-5000-44": {
+        "notes": {
+          "": "Accessible fishing pier. National Forests in Mississippi."
+        }
+      },
+      "ORG-5000-45": {
+        "notes": {
+          "": "Accessible fishing pier. National Forests in Mississippi."
+        }
+      },
+      "ORG-5000-46": {
+        "notes": {
+          "": "Accessible fishing pier. 662-285-3264."
+        }
+      },
+      "ORG-5000-47": {
+        "notes": {
+          "": "Accessible fishing pier. 406-587-9054."
+        }
+      },
+      "ORG-5000-48": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-49": {
+        "notes": {
+          "": "Accessible fishing pier. 406-646-1012."
+        }
+      },
+      "ORG-5000-50": {
+        "notes": {
+          "": "Accessible fishing pier. 406-821-3913."
+        }
+      },
+      "ORG-5000-51": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-52": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-53": {
+        "notes": {
+          "": "Accessible fishing pier. National Forests in North Carolina."
+        }
+      },
+      "ORG-5000-54": {
+        "notes": {
+          "": "Accessible fishing pier. National Forests in North Carolina."
+        }
+      },
+      "ORG-5000-55": {
+        "notes": {
+          "": "Accessible fishing pier. National Forests in North Carolina."
+        }
+      },
+      "ORG-5000-56": {
+        "notes": {
+          "": "Accessible fishing pier. National Forests in North Carolina."
+        }
+      },
+      "ORG-5000-57": {
+        "notes": {
+          "": "Accessible fishing pier. 828-877-3265."
+        }
+      },
+      "ORG-5000-58": {
+        "notes": {
+          "": "Accessible fishing pier. 308-533-2257."
+        }
+      },
+      "ORG-5000-59": {
+        "notes": {
+          "": "Accessible fishing pier. White Mountain National Forest."
+        }
+      },
+      "ORG-5000-60": {
+        "notes": {
+          "": "Accessible fishing pier. Cibola National Forest and Grasslands."
+        }
+      },
+      "ORG-5000-61": {
+        "notes": {
+          "": "Accessible fishing pier. 541-676-9187."
+        }
+      },
+      "ORG-5000-62": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-63": {
+        "notes": {
+          "": "Accessible fishing pier. 503-392-5100."
+        }
+      },
+      "ORG-5000-64": {
+        "notes": {
+          "": "Accessible fishing platform. 801-226-3564."
+        }
+      },
+      "ORG-5000-65": {
+        "notes": {
+          "": "Accessible fishing pier. Malheur National Forest."
+        }
+      },
+      "ORG-5000-66": {
+        "notes": {
+          "": "Accessible fishing platform. Rogue River-Siskiyou National Forest."
+        }
+      },
+      "ORG-5000-67": {
+        "notes": {
+          "": "Accessible fishing pier. Siuslaw National Forest."
+        }
+      },
+      "ORG-5000-68": {
+        "notes": {
+          "": "Accessible fishing pier. 503-630-5721."
+        }
+      },
+      "ORG-5000-69": {
+        "notes": {
+          "": "Accessible fishing platform. 541-967-3917."
+        }
+      },
+      "ORG-5000-70": {
+        "notes": {
+          "": "Accessible fishing pier. 814-368-4158."
+        }
+      },
+      "ORG-5000-71": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-72": {
+        "notes": {
+          "": "Accessible fishing pier. Black Hills National Forest."
+        }
+      },
+      "ORG-5000-73": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-74": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5000-75": {
+        "notes": {
+          "": "Accessible fishing pier. 435-654-0470."
+        }
+      },
+      "ORG-5000-76": {
+        "notes": {
+          "": "Accessible fishing pier. George Washington & Jefferson National Forest."
+        }
+      },
+      "ORG-5000-77": {
+        "notes": {
+          "": "Accessible fishing pier. George Washington & Jefferson National Forest."
+        }
+      },
+      "ORG-5000-78": {
+        "notes": {
+          "": "Accessible fishing pier. 509-486-2186."
+        }
+      },
+      "ORG-5000-79": {
+        "notes": {
+          "": "Accessible fishing pier. Colville National Forest."
+        }
+      },
+      "ORG-5000-80": {
+        "notes": {
+          "": "Accessible fishing pier. Chequamegon-Nicolet NF."
+        }
+      },
+      "ORG-5000-81": {
+        "notes": {
+          "": "Accessible fishing pier. 304-567-3082."
+        }
+      },
+      "ORG-5000-82": {
+        "notes": {
+          "": "Accessible fishing pier. 406-587-9054."
+        }
+      }
+    }
+  },
+  "ORG-5001": {
+    "about": [
+      "Lakes with a fishing pier or dock built for wheelchair users. Two also have an accessible kayak launch."
+    ],
+    "places": {
+      "ORG-5001-1": {
+        "notes": {
+          "": "Accessible fishing pier. 205-373-6328."
+        }
+      },
+      "ORG-5001-2": {
+        "notes": {
+          "": "Accessible fishing pier. 501-767-2101."
+        }
+      },
+      "ORG-5001-3": {
+        "notes": {
+          "": "Accessible fishing pier. 870-385-7126."
+        }
+      },
+      "ORG-5001-4": {
+        "notes": {
+          "": "Accessible fishing pier. 870-285-2151."
+        }
+      },
+      "ORG-5001-5": {
+        "notes": {
+          "": "Accessible fishing pier. 515-276-0873."
+        }
+      },
+      "ORG-5001-6": {
+        "notes": {
+          "": "Accessible fishing pier. 563-419-7594."
+        }
+      },
+      "ORG-5001-7": {
+        "notes": {
+          "": "Accessible fishing pier. 319-338-3543."
+        }
+      },
+      "ORG-5001-8": {
+        "notes": {
+          "": "Accessible fishing pier. 618-594-5253."
+        }
+      },
+      "ORG-5001-9": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-5001-10": {
+        "notes": {
+          "": "Accessible fishing pier. 217-774-3951. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5001-11": {
+        "notes": {
+          "": "Accessible fishing pier. 217-774-3951."
+        }
+      },
+      "ORG-5001-12": {
+        "notes": {
+          "": "Accessible fishing pier. 785-843-7665."
+        }
+      },
+      "ORG-5001-13": {
+        "notes": {
+          "": "Accessible fishing pier. 785-238-5714."
+        }
+      },
+      "ORG-5001-14": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5001-15": {
+        "notes": {
+          "": "Accessible fishing pier. 508-248-5697."
+        }
+      },
+      "ORG-5001-16": {
+        "notes": {
+          "": "Accessible fishing pier. 651-290-5793."
+        }
+      },
+      "ORG-5001-17": {
+        "notes": {
+          "": "Accessible fishing pier. 660-438-7317."
+        }
+      },
+      "ORG-5001-18": {
+        "notes": {
+          "": "Accessible fishing pier. 417-995-2045."
+        }
+      },
+      "ORG-5001-19": {
+        "notes": {
+          "": "Accessible fishing pier. 417-276-3113."
+        }
+      },
+      "ORG-5001-20": {
+        "notes": {
+          "": "Accessible fishing pier. 573-222-8234."
+        }
+      },
+      "ORG-5001-21": {
+        "notes": {
+          "": "Accessible fishing pier. 573-222-8233."
+        }
+      },
+      "ORG-5001-22": {
+        "notes": {
+          "": "Accessible fishing pier. 417-637-5303."
+        }
+      },
+      "ORG-5001-23": {
+        "notes": {
+          "": "Accessible fishing pier. 417-276-3113."
+        }
+      },
+      "ORG-5001-24": {
+        "notes": {
+          "": "Accessible fishing pier. 662-369-2832."
+        }
+      },
+      "ORG-5001-25": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5001-26": {
+        "notes": {
+          "": "Accessible fishing pier. 336-921-3390."
+        }
+      },
+      "ORG-5001-27": {
+        "notes": {
+          "": "Accessible fishing pier. 701-845-2970."
+        }
+      },
+      "ORG-5001-28": {
+        "notes": {
+          "": "Accessible fishing pier. 402-667-2546."
+        }
+      },
+      "ORG-5001-29": {
+        "notes": {
+          "": "Accessible fishing pier. 603-746-3601."
+        }
+      },
+      "ORG-5001-30": {
+        "notes": {
+          "": "Accessible fishing pier. 740-454-2225."
+        }
+      },
+      "ORG-5001-31": {
+        "notes": {
+          "": "Accessible fishing pier. 937-365-1470."
+        }
+      },
+      "ORG-5001-32": {
+        "notes": {
+          "": "Accessible fishing pier. 918-569-4131."
+        }
+      },
+      "ORG-5001-33": {
+        "notes": {
+          "": "Accessible fishing pier. 580-766-2001."
+        }
+      },
+      "ORG-5001-34": {
+        "notes": {
+          "": "Accessible fishing pier. 814-658-3405."
+        }
+      },
+      "ORG-5001-35": {
+        "notes": {
+          "": "Accessible fishing pier. 724-646-1124."
+        }
+      },
+      "ORG-5001-36": {
+        "notes": {
+          "": "Accessible fishing pier. 402-667-2546."
+        }
+      },
+      "ORG-5001-37": {
+        "notes": {
+          "": "Accessible fishing pier. 434-738-6143."
+        }
+      },
+      "ORG-5001-38": {
+        "address": "64 North Bend Dr",
+        "notes": {
+          "": "Accessible canoe and kayak launch. 434-738-0059."
+        }
+      },
+      "ORG-5001-39": {
+        "notes": {
+          "": "Accessible fishing pier. 434-738-0059."
+        }
+      },
+      "ORG-5001-40": {
+        "notes": {
+          "": "Accessible fishing pier. 304-872-3459."
+        }
+      }
+    }
+  },
+  "ORG-5002": {
+    "about": [
+      "Trails made for adaptive cycles in Colorado, Utah and Wyoming, plus accessible fishing docks and a kayak launch with a transfer bench."
+    ],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.blm.gov/visit"
+      }
+    ],
+    "places": {
+      "ORG-5002-1": {
+        "notes": {
+          "": "All-terrain wheelchair for children. During programs and events, 907-267-1247."
+        }
+      },
+      "ORG-5002-2": {
+        "notes": {
+          "": "Accessible fishing pier. 928-505-1200."
+        }
+      },
+      "ORG-5002-3": {
+        "notes": {
+          "": "Accessible fishing pier. 530-279-6101."
+        }
+      },
+      "ORG-5002-4": {
+        "notes": {
+          "": "Accessible fishing pier. 970-240-5300."
+        }
+      },
+      "ORG-5002-5": {
+        "notes": {
+          "": "Natural trails widened for handcycles. Evan's Loop, 2 miles, 970-642-4940."
+        }
+      },
+      "ORG-5002-6": {
+        "notes": {
+          "": "Accessible fishing platform. 406-896-5298."
+        }
+      },
+      "ORG-5002-7": {
+        "notes": {
+          "": "Accessible fishing platform. 406-683-8000."
+        }
+      },
+      "ORG-5002-8": {
+        "notes": {
+          "": "Accessible fishing platform. 775-289-1800."
+        }
+      },
+      "ORG-5002-9": {
+        "notes": {
+          "": "Accessible fishing platform. 503-375-5646."
+        }
+      },
+      "ORG-5002-10": {
+        "notes": {
+          "": "Accessible fishing pier. 541-416-6700."
+        }
+      },
+      "ORG-5002-11": {
+        "notes": {
+          "": "Accessible fishing platform. 503-375-5646."
+        }
+      },
+      "ORG-5002-12": {
+        "notes": {
+          "": "Accessible fishing platform. 541-756-0100."
+        }
+      },
+      "ORG-5002-13": {
+        "notes": {
+          "": "Accessible fishing pier. 541-416-6700."
+        }
+      },
+      "ORG-5002-14": {
+        "notes": {
+          "": "Adaptive cycling trails, 9 miles. About 12 miles south of Moab."
+        }
+      },
+      "ORG-5002-15": {
+        "notes": {
+          "": "Accessible fishing dock. 703-339-8009."
+        }
+      },
+      "ORG-5002-16": {
+        "notes": {
+          "": "Accessible kayak launch, accessible boat dock. Transfer bench and grab rail, 307-578-5900."
+        }
+      },
+      "ORG-5002-17": {
+        "notes": {
+          "": "Adaptive mountain bike trails."
+        }
+      }
+    }
+  },
+  "ORG-5003": {
+    "about": [
+      "Wildlife refuges with accessible fishing piers and kayak launches. Two lend a track chair or beach wheelchair."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.fws.gov/accessibility"
+      }
+    ],
+    "places": {
+      "ORG-5003-1": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-2": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-3": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-4": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-5": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-6": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-7": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing piers."
+        }
+      },
+      "ORG-5003-8": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-9": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-10": {
+        "notes": {
+          "": "Accessible fishing pier. 337-598-2216."
+        }
+      },
+      "ORG-5003-11": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-12": {
+        "address": "80 Hospital Rd",
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-5003-13": {
+        "notes": {
+          "": "Beach wheelchair loans. At Lot 1, parkerriver@fws.gov."
+        }
+      },
+      "ORG-5003-14": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-5003-15": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-16": {
+        "notes": {
+          "": "Accessible fishing pier. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5003-17": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-18": {
+        "notes": {
+          "": "Accessible canoe, kayak and tube launch."
+        }
+      },
+      "ORG-5003-19": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing dock."
+        }
+      },
+      "ORG-5003-20": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-21": {
+        "address": "14000 W State Route 2",
+        "notes": {
+          "": "Track chair loans, accessible kayak launch. Free chair from Friends of Ottawa National Wildlife Refuge, 419-707-7756."
+        }
+      },
+      "ORG-5003-22": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-23": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-24": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-25": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-5003-26": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-27": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-28": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-29": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5003-30": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier. Launch on Camp 70 Rd, pier on Timberline Rd."
+        }
+      }
+    }
+  },
+  "ORG-5004": {
+    "about": ["Lakes and rivers with an accessible fishing dock or pier."],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.usbr.gov/recreation/"
+      }
+    ],
+    "places": {
+      "ORG-5004-1": {
+        "notes": {
+          "": "Accessible fishing pier. 928-754-7250. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5004-2": {
+        "notes": {
+          "": "Accessible fishing pier. 406-475-3921."
+        }
+      }
+    }
+  },
+  "ORG-5005": {
+    "about": ["Accessible fishing docks and platforms at four recreation sites."],
+    "places": {
+      "ORG-5005-1": {
+        "notes": {
+          "": "Accessible fishing platform. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5005-2": {
+        "notes": {
+          "": "Accessible fishing dock. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5005-3": {
+        "notes": {
+          "": "Accessible fishing dock."
+        }
+      }
+    },
+    "phone": "907-269-8400"
+  },
+  "ORG-5006": {
+    "about": [
+      "Lends TerrainHopper all-terrain wheelchairs at three parks. A fourth has accessible fishing piers."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://azstateparks.com/terrainhopper"
+      }
+    ],
+    "places": {
+      "ORG-5006-1": {
+        "notes": {
+          "": "Accessible fishing piers. Call first, the piers are being upgraded. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5006-2": {
+        "notes": {
+          "": "All-terrain wheelchair loans. TerrainHopper, reserve online up to 60 days ahead, $50 refundable deposit, age 8 and up, a companion aged 18 or over comes along."
+        }
+      },
+      "ORG-5006-3": {
+        "notes": {
+          "": "All-terrain wheelchair loans. TerrainHopper, reserve online up to 60 days ahead, $50 refundable deposit, age 8 and up, a companion aged 18 or over comes along."
+        }
+      },
+      "ORG-5006-4": {
+        "notes": {
+          "": "All-terrain wheelchair loans. TerrainHopper, reserve online up to 60 days ahead, $50 refundable deposit, age 8 and up, a companion aged 18 or over comes along."
+        }
+      }
+    },
+    "phone": "877-697-2757"
+  },
+  "ORG-5007": {
+    "about": ["Lends track chairs and all-terrain wheelchairs free of charge."],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://parksandrecreation.idaho.gov/track-chair-rig/"
+      }
+    ],
+    "places": {
+      "ORG-5007-1": {
+        "address": "3035 S Hwy 77 Spur",
+        "notes": {
+          "": "All-terrain wheelchair loans. The Rig, free, reserve 48 hours ahead, 208-824-5901."
+        }
+      },
+      "ORG-5007-2": {
+        "address": "165 S Eagle Island Pkwy",
+        "notes": {
+          "": "Track chair and all-terrain wheelchair loans. Free, reserve 48 hours ahead, 208-939-0696."
+        }
+      },
+      "ORG-5007-3": {
+        "address": "57 Chatcolet Rd",
+        "notes": {
+          "": "All-terrain wheelchair loans. GRIT chair, free, reserve 48 hours ahead, 208-686-1308."
+        }
+      },
+      "ORG-5007-4": {
+        "address": "5657 Warm Springs Ave",
+        "notes": {
+          "": "All-terrain wheelchair loans. The Rig, free, reserve 48 hours ahead, 208-334-4199."
+        }
+      },
+      "ORG-5007-5": {
+        "address": "970 Dam Rd",
+        "notes": {
+          "": "Track chair loans. Free, reserve 48 hours ahead, 208-382-6544."
+        }
+      },
+      "ORG-5007-6": {
+        "address": "3592 Park Ln",
+        "notes": {
+          "": "Track chair loans. Free, reserve 48 hours ahead, 208-548-2672."
+        }
+      },
+      "ORG-5007-7": {
+        "address": "1920 N Davis Ave",
+        "notes": {
+          "": "Track chair loans. Free, reserve 48 hours ahead, 208-634-2164."
+        }
+      },
+      "ORG-5007-8": {
+        "address": "1786 Forest Rd",
+        "notes": {
+          "": "All-terrain wheelchair loans. GRIT chair, free, reserve 48 hours ahead, 208-924-7563."
+        }
+      }
+    },
+    "phone": "208-334-4199"
+  },
+  "ORG-5008": {
+    "about": ["Accessible fishing piers and docks at parks across the state."],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://dnr.illinois.gov/parks/accessibility.html"
+      }
+    ],
+    "places": {
+      "ORG-5008-1": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-2": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-3": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-4": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-5": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-6": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-7": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-8": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-9": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-10": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-11": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-12": {
+        "notes": {
+          "": "Accessible fishing pier. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5008-13": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-14": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-15": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-16": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-17": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-18": {
+        "notes": {
+          "": "Accessible fishing pier. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5008-19": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-20": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-21": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-22": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-23": {
+        "notes": {
+          "": "Accessible fishing pier. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5008-24": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-25": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-26": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-27": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-28": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-29": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-30": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-31": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-32": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-33": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-34": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-35": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-36": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5008-37": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      }
+    },
+    "phone": "217-782-6302"
+  },
+  "ORG-5009": {
+    "about": [
+      "An accessible kayak launch at Paintsville Lake and accessible fishing piers on Kentucky Lake."
+    ],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://parks.ky.gov/things-to-do/paddling"
+      }
+    ],
+    "places": {
+      "ORG-5009-1": {
+        "notes": {
+          "": "Accessible fishing pier. Call first."
+        }
+      },
+      "ORG-5009-2": {
+        "notes": {
+          "": "Accessible fishing pier. Call first."
+        }
+      },
+      "ORG-5009-3": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing. Call first."
+        }
+      }
+    },
+    "phone": "502-564-2172"
+  },
+  "ORG-5010": {
+    "about": ["Lends beach wheelchairs at ten parks."],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-5010-1": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the park."
+        }
+      },
+      "ORG-5010-2": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the park."
+        }
+      },
+      "ORG-5010-3": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the park."
+        }
+      },
+      "ORG-5010-4": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the park."
+        }
+      },
+      "ORG-5010-5": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the park."
+        }
+      },
+      "ORG-5010-6": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the park."
+        }
+      },
+      "ORG-5010-7": {
+        "notes": {
+          "": "Beach wheelchair loans, transfer dock. Ask at the park."
+        }
+      },
+      "ORG-5010-8": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the park. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5010-9": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible fishing pier. Ask at the park."
+        }
+      },
+      "ORG-5010-10": {
+        "notes": {
+          "": "Beach wheelchair loans. Ask at the park."
+        }
+      }
+    },
+    "phone": "207-287-3200"
+  },
+  "ORG-5011": {
+    "about": [
+      "Lends beach, water and all-terrain wheelchairs, with accessible fishing piers and a lift into boats."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://dnr.maryland.gov/publiclands/Pages/accessibleactivities.aspx?activity=AdaptiveRecreationEquipment"
+      }
+    ],
+    "places": {
+      "ORG-5011-1": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible fishing pier."
+        }
+      },
+      "ORG-5011-2": {
+        "notes": {
+          "": "Beach and all-terrain wheelchair loans, accessible fishing pier."
+        }
+      },
+      "ORG-5011-3": {
+        "notes": {
+          "": "Water and all-terrain wheelchair loans, accessible fishing pier."
+        }
+      },
+      "ORG-5011-4": {
+        "notes": {
+          "": "Accessible fishing pier. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5011-5": {
+        "notes": {
+          "": "Beach and all-terrain wheelchair loans."
+        }
+      },
+      "ORG-5011-6": {
+        "notes": {
+          "": "Accessible canoe and kayak launch."
+        }
+      },
+      "ORG-5011-7": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5011-8": {
+        "notes": {
+          "": "Water and all-terrain wheelchair loans, accessible fishing pier."
+        }
+      },
+      "ORG-5011-9": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5011-10": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5011-11": {
+        "address": "Klee Mill Rd",
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5011-12": {
+        "notes": {
+          "": "Lift into boats, accessible fishing pier."
+        }
+      },
+      "ORG-5011-13": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5011-14": {
+        "notes": {
+          "": "Water and all-terrain wheelchair loans, accessible fishing pier."
+        }
+      },
+      "ORG-5011-15": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5011-16": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5011-17": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      }
+    },
+    "phone": "888-432-2267"
+  },
+  "ORG-5012": {
+    "about": ["Accessible fishing piers at state parks and all the state lakes."],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://dev.mdwfp.com/sites/default/files/2024-02/outdoor_recreational_opportunities_for_physically_challenged_or_impaired_users.pdf"
+      }
+    ],
+    "places": {
+      "ORG-5012-1": {
+        "address": "1134 Calling Panther Ln",
+        "notes": {
+          "": "Accessible fishing pier. 601-892-4776. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5012-2": {
+        "address": "386 Clarkco Rd",
+        "notes": {
+          "": "Accessible fishing pier. 601-776-6651."
+        }
+      },
+      "ORG-5012-3": {
+        "address": "272 CR 995",
+        "notes": {
+          "": "Accessible fishing pier. 662-620-6314."
+        }
+      },
+      "ORG-5012-4": {
+        "address": "2104 Damascus Rd",
+        "notes": {
+          "": "Accessible fishing pier. 601-253-2237."
+        }
+      },
+      "ORG-5012-5": {
+        "address": "5369 State Park Rd",
+        "notes": {
+          "": "Accessible fishing pier. 662-653-3351."
+        }
+      },
+      "ORG-5012-6": {
+        "address": "1199 Kemper Co. Lake Rd",
+        "notes": {
+          "": "Accessible fishing pier. 601-743-5505. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5012-7": {
+        "address": "81 Landing Cir",
+        "notes": {
+          "": "Accessible fishing pier. 601-736-1861."
+        }
+      },
+      "ORG-5012-8": {
+        "address": "149 Lake Bogue Homa Rd",
+        "notes": {
+          "": "Accessible fishing pier. 601-425-2148."
+        }
+      },
+      "ORG-5012-9": {
+        "address": "237 CR 50319",
+        "notes": {
+          "": "Accessible fishing pier. 601-727-3561."
+        }
+      },
+      "ORG-5012-10": {
+        "address": "81 Lake Columbia Dr",
+        "notes": {
+          "": "Accessible fishing pier. 601-736-1861."
+        }
+      },
+      "ORG-5012-11": {
+        "address": "16 Lake Dr",
+        "notes": {
+          "": "Accessible fishing pier. 601-792-8225. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5012-12": {
+        "address": "922 CR 813",
+        "notes": {
+          "": "Accessible fishing pier. 662-869-2009."
+        }
+      },
+      "ORG-5012-13": {
+        "address": "3319 Lake Lowndes Rd",
+        "notes": {
+          "": "Accessible fishing pier. 662-328-2110."
+        }
+      },
+      "ORG-5012-14": {
+        "address": "396 Lake Mary Ln",
+        "notes": {
+          "": "Accessible fishing pier. 601-587-7853."
+        }
+      },
+      "ORG-5012-15": {
+        "address": "66 Lake Dr",
+        "notes": {
+          "": "Accessible fishing pier. 601-765-4024."
+        }
+      },
+      "ORG-5012-16": {
+        "address": "20018 Lake Monroe Dr",
+        "notes": {
+          "": "Accessible fishing pier. 662-256-9637."
+        }
+      },
+      "ORG-5012-17": {
+        "address": "281 Lake Perry Rd",
+        "notes": {
+          "": "Accessible fishing pier. 601-784-6119."
+        }
+      },
+      "ORG-5012-18": {
+        "address": "3224 North Shore Dr",
+        "notes": {
+          "": "Accessible fishing pier. 601-632-4679."
+        }
+      },
+      "ORG-5012-19": {
+        "address": "2140 Riverside Dr",
+        "notes": {
+          "": "Accessible fishing pier. 601-987-3923."
+        }
+      },
+      "ORG-5012-20": {
+        "address": "1400 Hwy 12 W",
+        "notes": {
+          "": "Accessible fishing pier. 662-827-5436."
+        }
+      },
+      "ORG-5012-21": {
+        "address": "230B Wickcliff",
+        "notes": {
+          "": "Accessible fishing pier. 601-442-2658."
+        }
+      },
+      "ORG-5012-22": {
+        "address": "10360 Rd 1711",
+        "notes": {
+          "": "Accessible fishing pier. 601-656-7376."
+        }
+      },
+      "ORG-5012-23": {
+        "address": "319 Geiger Lake Rd",
+        "notes": {
+          "": "Accessible fishing pier. 601-582-7721."
+        }
+      },
+      "ORG-5012-24": {
+        "address": "103 Ross Barnett Ln",
+        "notes": {
+          "": "Accessible fishing pier. 601-733-2611. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5012-25": {
+        "address": "2149 Hwy 13 S",
+        "notes": {
+          "": "Accessible fishing pier. 601-732-6316."
+        }
+      },
+      "ORG-5012-26": {
+        "address": "137 Legion Lake Rd",
+        "notes": {
+          "": "Accessible fishing pier. 601-849-4886."
+        }
+      },
+      "ORG-5012-27": {
+        "address": "1180 B CR 410",
+        "notes": {
+          "": "Accessible fishing pier. 662-837-9850."
+        }
+      },
+      "ORG-5012-28": {
+        "address": "2139 Faulkner Rd",
+        "notes": {
+          "": "Accessible fishing pier. 662-489-2958."
+        }
+      }
+    },
+    "phone": "601-432-2400"
+  },
+  "ORG-5013": {
+    "about": ["Lends a track chair at Manzano Mountains State Park."],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.emnrd.nm.gov/spd/find-a-park/manzano-mountains-state-park/"
+      }
+    ],
+    "places": {
+      "ORG-5013-1": {
+        "notes": {
+          "": "Track chair loans. Contact the park first."
+        }
+      }
+    },
+    "email": "nm.parks@emnrd.nm.gov",
+    "phone": "888-667-2757"
+  },
+  "ORG-5014": {
+    "about": [
+      "Accessible kayak launches and fishing piers, beach mats and an adaptive mountain bike trail."
+    ],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://ohiodnr.gov/go-and-do/outdoor/accessible-activities-facilities"
+      }
+    ],
+    "places": {
+      "ORG-5014-1": {
+        "notes": {
+          "": "Adaptive mountain bike trail, beach mat."
+        }
+      },
+      "ORG-5014-2": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-3": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-4": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-5": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-5014-6": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-5014-7": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-5014-8": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-9": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-10": {
+        "notes": {
+          "": "Beach mat."
+        }
+      },
+      "ORG-5014-11": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-12": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-5014-13": {
+        "notes": {
+          "": "Adaptive kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-5014-14": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-15": {
+        "notes": {
+          "": "Beach mat, accessible fishing pier."
+        }
+      },
+      "ORG-5014-16": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-17": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-18": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-19": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-20": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5014-21": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      }
+    }
+  },
+  "ORG-5015": {
+    "about": ["Accessible kayak launches and, in summer, beach mats. Call before you go."],
+    "places": {
+      "ORG-5015-1": {
+        "notes": {
+          "": "Beach mat. In summer, call first."
+        }
+      },
+      "ORG-5015-2": {
+        "notes": {
+          "": "Beach mat. In summer, call first."
+        }
+      },
+      "ORG-5015-3": {
+        "notes": {
+          "": "Accessible kayak launch. From a 2022 article, call first."
+        }
+      },
+      "ORG-5015-4": {
+        "notes": {
+          "": "Accessible kayak launch. From a 2022 article, call first."
+        }
+      },
+      "ORG-5015-5": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing dock. Call first."
+        }
+      }
+    }
+  },
+  "ORG-5016": {
+    "about": ["Accessible fishing at ten state park reservoirs. Call before you go."],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://wildlife.utah.gov/accessibility/fishing"
+      }
+    ],
+    "places": {
+      "ORG-5016-1": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      },
+      "ORG-5016-2": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      },
+      "ORG-5016-3": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      },
+      "ORG-5016-4": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      },
+      "ORG-5016-5": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      },
+      "ORG-5016-6": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      },
+      "ORG-5016-7": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      },
+      "ORG-5016-8": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      },
+      "ORG-5016-9": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      },
+      "ORG-5016-10": {
+        "notes": {
+          "": "Accessible fishing. Call first, the state says these sites may not meet every ADA standard."
+        }
+      }
+    },
+    "phone": "801-538-7220"
+  },
+  "ORG-5017": {
+    "about": [
+      "Lends all-terrain and beach wheelchairs free of charge, with accessible fishing piers and kayak launches."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.dcr.virginia.gov/state-parks/all-terrain-wheelchairs"
+      }
+    ],
+    "places": {
+      "ORG-5017-1": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5017-2": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing pier."
+        }
+      },
+      "ORG-5017-3": {
+        "notes": {
+          "": "All-terrain wheelchair loans, accessible fishing pier. Free, reserve 48 hours ahead, 800-933-7275."
+        }
+      },
+      "ORG-5017-4": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-5017-5": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-5017-6": {
+        "notes": {
+          "": "All-terrain and beach wheelchair loans. Free, reserve 48 hours ahead, 800-933-7275."
+        }
+      },
+      "ORG-5017-7": {
+        "notes": {
+          "": "Beach mat, accessible fishing pier."
+        }
+      },
+      "ORG-5017-8": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5017-9": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5017-10": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible fishing pier. Ask at the park."
+        }
+      },
+      "ORG-5017-11": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5017-12": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-5017-13": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Free, reserve 48 hours ahead, 800-933-7275."
+        }
+      },
+      "ORG-5017-14": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Free, reserve 48 hours ahead, 800-933-7275."
+        }
+      },
+      "ORG-5017-15": {
+        "notes": {
+          "": "Handcycle-friendly mountain bike trails."
+        }
+      },
+      "ORG-5017-16": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Free, reserve 48 hours ahead, 800-933-7275."
+        }
+      },
+      "ORG-5017-17": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Free, reserve 48 hours ahead, 800-933-7275."
+        }
+      },
+      "ORG-5017-18": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5017-19": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-5017-20": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Free, reserve 48 hours ahead, 800-933-7275."
+        }
+      },
+      "ORG-5017-21": {
+        "notes": {
+          "": "All-terrain wheelchair loans. Free, reserve 48 hours ahead, 800-933-7275."
+        }
+      }
+    },
+    "email": "resvs@dcr.virginia.gov",
+    "phone": "800-933-7275"
+  },
+  "ORG-5018": {
+    "about": ["Accessible fishing piers at two parks."],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://wvstateparks.com/plan-your-almost-heaven-accessible-getaway-to-a-wv-state-park/"
+      }
+    ],
+    "places": {
+      "ORG-5018-1": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5018-2": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      }
+    },
+    "email": "info@wvstateparks.com",
+    "phone": "833-987-2757"
+  },
+  "ORG-5019": {
+    "about": ["Lends track chairs at three parks free of charge. Call before you go."],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-5019-1": {
+        "notes": {
+          "": "Track chair loans. Free, first come, call first (from a 2023 report)."
+        }
+      },
+      "ORG-5019-2": {
+        "notes": {
+          "": "Accessible fishing pier."
+        }
+      },
+      "ORG-5019-3": {
+        "notes": {
+          "": "Track chair loans. Free, first come, call first (from a 2023 report)."
+        }
+      },
+      "ORG-5019-4": {
+        "notes": {
+          "": "Track chair loans. Free, first come, call first (from a 2023 report). The pin shows the town, not the park."
+        }
+      }
+    }
+  },
+  "ORG-5020": {
+    "about": [
+      "Lends a GRIT all-terrain wheelchair free of charge, with accessible kayak launches and fishing."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://www.metroparks.net/accessibility/"
+      }
+    ],
+    "places": {
+      "ORG-5020-1": {
+        "notes": {
+          "": "Accessible fishing. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5020-2": {
+        "notes": {
+          "": "All-terrain wheelchair loans. GRIT chair, reserve first. The pin shows the town, not the park."
+        }
+      },
+      "ORG-5020-3": {
+        "notes": {
+          "": "Accessible kayak launch."
+        }
+      },
+      "ORG-5020-4": {
+        "notes": {
+          "": "Accessible kayak launch, accessible fishing."
+        }
+      },
+      "ORG-5020-5": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      },
+      "ORG-5020-6": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      }
+    },
+    "email": "accessibility@metroparks.net"
+  },
+  "ORG-5022": {
+    "about": ["Lends an all-terrain wheelchair for its sensory trail. Call before you go."],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-5022-1": {
+        "notes": {
+          "": "All-terrain wheelchair loans. For the sensory trail, reserve first, 845-255-0919 ext. 1221."
+        }
+      }
+    },
+    "phone": "845-255-0919"
+  },
+  "ORG-5023": {
+    "about": ["Lends beach wheelchairs and lays mats on the sand. Call before you go."],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-5023-1": {
+        "notes": {
+          "": "Beach wheelchair loans. Reserve first, 516-431-1810. The pin shows the town, not the park."
+        }
+      }
+    },
+    "email": "info@longbeachny.gov",
+    "phone": "516-431-1810"
+  },
+  "ORG-5024": {
+    "about": ["Lends beach wheelchairs at town beaches. Call before you go."],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-5024-1": {
+        "notes": {
+          "": "Beach wheelchair loans. When lifeguards are on duty, 631-324-2417."
+        }
+      }
+    },
+    "phone": "631-324-2417"
+  },
+  "ORG-5025": {
+    "about": ["Lends beach wheelchairs when lifeguards are on duty. Call before you go."],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-5025-1": {
+        "notes": {
+          "": "Beach wheelchair loans. When lifeguards are on duty."
+        }
+      },
+      "ORG-5025-2": {
+        "notes": {
+          "": "Beach wheelchair loans. When lifeguards are on duty."
+        }
+      }
+    },
+    "phone": "631-283-6000"
+  },
+  "ORG-5026": {
+    "about": [
+      "Lends a beach wheelchair and a floating chair at Wilcox Memorial Park. Call before you go."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-5026-1": {
+        "notes": {
+          "": "Beach and floating wheelchair loans. Free, first come, Thursday to Monday in season."
+        }
+      }
+    },
+    "email": "dutchesscountyparks@dutchessny.gov",
+    "phone": "845-298-4600"
+  },
+  "ORG-5027": {
+    "about": ["Lends beach wheelchairs at Ontario Beach Park. Call before you go."],
+    "offers": ["Equipment to borrow or rent"],
+    "places": {
+      "ORG-5027-1": {
+        "notes": {
+          "": "Beach wheelchair loans. Free, at the lifeguard station, leave an ID."
+        }
+      }
+    }
+  },
+  "ORG-5028": {
+    "about": ["Lends a beach wheelchair at Lake George Beach. Call before you go."],
+    "offers": ["Equipment to borrow or rent"],
+    "links": [
+      {
+        "name": "Their page about it",
+        "link": "https://dec.ny.gov/places-to-go/accessible-recreation"
+      }
+    ],
+    "places": {
+      "ORG-5028-1": {
+        "notes": {
+          "": "Beach wheelchair loans. When lifeguards are on duty."
+        }
+      }
+    }
   }
 }

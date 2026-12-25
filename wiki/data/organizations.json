@@ -19141,6 +19141,286 @@
         "latitude": 38.067,
         "longitude": -111.1553,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-30",
+        "name": "Katmai National Park, Brooks Camp",
+        "city": "King Salmon",
+        "region": "AK",
+        "country": "USA",
+        "latitude": 58.556,
+        "longitude": -155.7789,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-31",
+        "name": "Glen Canyon National Recreation Area",
+        "city": "Page",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 36.9357,
+        "longitude": -111.4856,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-667-32",
+        "name": "Lake Mead National Recreation Area, Katherine Landing",
+        "city": "Bullhead City",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 35.22,
+        "longitude": -114.5672,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-33",
+        "name": "Lake Mead National Recreation Area, Willow Beach",
+        "city": "Willow Beach",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 35.8698,
+        "longitude": -114.6601,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-34",
+        "name": "Cape Cod National Seashore, Race Point Beach",
+        "city": "Provincetown",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.0584,
+        "longitude": -70.1787,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-667-35",
+        "name": "Pictured Rocks National Lakeshore, Grand Sable Lake",
+        "city": "Grand Marais",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 46.6528,
+        "longitude": -86.029,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-36",
+        "name": "Pictured Rocks National Lakeshore, Sand Point Beach",
+        "city": "Munising",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 46.4495,
+        "longitude": -86.6072,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-667-37",
+        "name": "Sleeping Bear Dunes National Lakeshore, Loon Lake",
+        "city": "Honor",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 44.7097,
+        "longitude": -86.1294,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-667-38",
+        "name": "Blue Ridge Parkway, Price Lake",
+        "city": "Blowing Rock",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.1356,
+        "longitude": -81.7354,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-39",
+        "name": "Lake Mead National Recreation Area, Hemenway Harbor",
+        "city": "Boulder City",
+        "region": "NV",
+        "country": "USA",
+        "latitude": 36.0341,
+        "longitude": -114.774,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-40",
+        "name": "Fire Island National Seashore, Sailors Haven",
+        "city": "Sayville",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.6571,
+        "longitude": -73.1042,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-667-41",
+        "name": "Fire Island National Seashore, Watch Hill",
+        "city": "Patchogue",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.6898,
+        "longitude": -72.9893,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-667-42",
+        "name": "Cuyahoga Valley National Park, Boston Mill Visitor Center",
+        "city": "Peninsula",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.2412,
+        "longitude": -81.5529,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-43",
+        "name": "Cuyahoga Valley National Park, Horseshoe Pond",
+        "city": "Peninsula",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.2346,
+        "longitude": -81.5683,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-44",
+        "name": "Hopewell Culture National Historical Park, Mound City Group",
+        "city": "Chillicothe",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.3754,
+        "longitude": -83.0065,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-45",
+        "name": "Chickasaw National Recreation Area",
+        "city": "Sulphur",
+        "region": "OK",
+        "country": "USA",
+        "latitude": 34.4605,
+        "longitude": -97.0072,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-46",
+        "name": "Lewis and Clark National Historical Park, Fort Clatsop",
+        "city": "Astoria",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 46.1879,
+        "longitude": -123.8313,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-47",
+        "name": "Allegheny Portage Railroad National Historic Site",
+        "city": "Gallitzin",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.4298,
+        "longitude": -78.5743,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-48",
+        "name": "Ninety Six National Historic Site, Star Fort Pond",
+        "city": "Ninety Six",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 34.1486,
+        "longitude": -82.009,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-49",
+        "name": "Jewel Cave National Monument",
+        "city": "Custer",
+        "region": "SD",
+        "country": "USA",
+        "latitude": 43.731,
+        "longitude": -103.83,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-50",
+        "name": "Appomattox Court House National Historical Park",
+        "city": "Appomattox",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.3802,
+        "longitude": -78.7986,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-51",
+        "name": "Blue Ridge Parkway, Abbott Lake, Peaks of Otter (milepost 85.6)",
+        "city": "Bedford",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.4462,
+        "longitude": -79.6051,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-52",
+        "name": "Blue Ridge Parkway, Otter Lake (milepost 63.1)",
+        "city": "Monroe",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.5558,
+        "longitude": -79.3553,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-53",
+        "name": "Manassas National Battlefield Park, Henry Hill Visitor Center",
+        "city": "Manassas",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.8168,
+        "longitude": -77.5363,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-667-54",
+        "name": "Virgin Islands National Park, Cinnamon Bay",
+        "city": "St. John",
+        "region": "VI",
+        "country": "USA",
+        "latitude": 18.3523,
+        "longitude": -64.7541,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-667-55",
+        "name": "Virgin Islands National Park, Trunk Bay",
+        "city": "St. John",
+        "region": "VI",
+        "country": "USA",
+        "latitude": 18.3525,
+        "longitude": -64.7699,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-667-56",
+        "name": "North Cascades National Park, Colonial Creek",
+        "city": "Marblemount",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 48.691,
+        "longitude": -121.101,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-667-57",
+        "name": "Apostle Islands National Lakeshore, Little Sand Bay",
+        "city": "Bayfield",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 46.9502,
+        "longitude": -90.8857,
+        "sports": ["beach"]
       }
     ]
   },
@@ -19565,6 +19845,76 @@
         "latitude": 41.5312,
         "longitude": -72.6825,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-686-12",
+        "name": "Bigelow Hollow State Park",
+        "city": "Union",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.9911,
+        "longitude": -72.1578,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-686-13",
+        "name": "Chatfield Hollow State Park",
+        "city": "Killingworth",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.3709,
+        "longitude": -72.5913,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-686-14",
+        "name": "Day Pond State Park",
+        "city": "Colchester",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.5569,
+        "longitude": -72.4177,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-686-15",
+        "name": "Devil's Hopyard State Park",
+        "city": "East Haddam",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.4749,
+        "longitude": -72.338,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-686-16",
+        "name": "Fort Trumbull State Park",
+        "city": "New London",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.3436,
+        "longitude": -72.0935,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-686-17",
+        "name": "Haddam Meadows State Park",
+        "city": "Haddam",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.4806,
+        "longitude": -72.5094,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-686-18",
+        "name": "Pattaconk Reservoir, Cockaponset State Forest",
+        "city": "Chester",
+        "region": "CT",
+        "country": "USA",
+        "latitude": 41.3827,
+        "longitude": -72.4893,
+        "sports": ["fishing"]
       }
     ]
   },
@@ -19744,6 +20094,26 @@
         "latitude": 38.5197,
         "longitude": -75.4686,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-694-6",
+        "name": "Delaware Seashore State Park",
+        "city": "Rehoboth Beach",
+        "region": "DE",
+        "country": "USA",
+        "latitude": 38.6389,
+        "longitude": -75.0721,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-694-7",
+        "name": "Fenwick Island State Park",
+        "city": "Fenwick Island",
+        "region": "DE",
+        "country": "USA",
+        "latitude": 38.4901,
+        "longitude": -75.053,
+        "sports": ["beach"]
       }
     ]
   },
@@ -20465,6 +20835,76 @@
         "latitude": 25.937,
         "longitude": -81.5596,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-722-26",
+        "name": "Fort Clinch State Park",
+        "city": "Fernandina Beach",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 30.6954,
+        "longitude": -81.4499,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-722-27",
+        "name": "Fort Zachary Taylor Historic State Park",
+        "city": "Key West",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 24.5473,
+        "longitude": -81.8104,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-722-28",
+        "name": "Lake Kissimmee State Park",
+        "city": "Lake Wales",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 27.9408,
+        "longitude": -81.3686,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-722-29",
+        "name": "Oscar Scherer State Park",
+        "city": "Osprey",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 27.1807,
+        "longitude": -82.4602,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-722-30",
+        "name": "St. Andrews State Park",
+        "city": "Panama City Beach",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 30.1174,
+        "longitude": -85.7191,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-722-31",
+        "name": "Topsail Hill Preserve State Park",
+        "city": "Santa Rosa Beach",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 30.3664,
+        "longitude": -86.2918,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-722-32",
+        "name": "William J. \"Billy Joe\" Rish Recreation Area",
+        "city": "Port St. Joe",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 29.8176,
+        "longitude": -85.3092,
+        "sports": ["beach", "swimming"]
       }
     ]
   },
@@ -21561,6 +22001,46 @@
         "country": "USA",
         "latitude": 33.4418,
         "longitude": -83.7411,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-762-21",
+        "name": "F.D. Roosevelt State Park",
+        "city": "Pine Mountain",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 32.8533,
+        "longitude": -84.76,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-762-22",
+        "name": "Fort McAllister State Park",
+        "city": "Richmond Hill",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 31.887,
+        "longitude": -81.1893,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-762-23",
+        "name": "James H. Floyd State Park",
+        "city": "Summerville",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 34.4398,
+        "longitude": -85.3422,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-762-24",
+        "name": "Mistletoe State Park",
+        "city": "Appling",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 33.6481,
+        "longitude": -82.3759,
         "sports": ["trails"]
       }
     ]
@@ -25054,6 +25534,146 @@
         "latitude": 39.7904,
         "longitude": -93.1709,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-880-7",
+        "name": "Cuivre River State Park",
+        "city": "Troy",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 39.0356,
+        "longitude": -90.9326,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-8",
+        "name": "Finger Lakes State Park",
+        "city": "Columbia",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 39.0897,
+        "longitude": -92.3189,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-9",
+        "name": "Harry S Truman State Park",
+        "city": "Warsaw",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 38.2801,
+        "longitude": -93.4448,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-10",
+        "name": "Lake Wappapello State Park",
+        "city": "Williamsville",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 36.9497,
+        "longitude": -90.3366,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-11",
+        "name": "Lake of the Ozarks State Park",
+        "city": "Kaiser",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 38.0951,
+        "longitude": -92.6123,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-12",
+        "name": "Long Branch State Park",
+        "city": "Macon",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 39.767,
+        "longitude": -92.519,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-13",
+        "name": "Mark Twain State Park",
+        "city": "Florida",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 39.4854,
+        "longitude": -91.8044,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-14",
+        "name": "Pomme de Terre State Park",
+        "city": "Pittsburg",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 37.8837,
+        "longitude": -93.3012,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-15",
+        "name": "St. Joe State Park",
+        "city": "Park Hills",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 37.8079,
+        "longitude": -90.503,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-16",
+        "name": "Stockton State Park",
+        "city": "Dadeville",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 37.6071,
+        "longitude": -93.7506,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-17",
+        "name": "Thousand Hills State Park",
+        "city": "Kirksville",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 40.1766,
+        "longitude": -92.6425,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-18",
+        "name": "Trail of Tears State Park",
+        "city": "Jackson",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 37.4984,
+        "longitude": -89.3466,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-19",
+        "name": "Wakonda State Park",
+        "city": "La Grange",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 40.0045,
+        "longitude": -91.5146,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-880-20",
+        "name": "Watkins Mill State Park",
+        "city": "Lawson",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 39.4045,
+        "longitude": -94.2599,
+        "sports": ["beach"]
       }
     ]
   },
@@ -25534,6 +26154,116 @@
         "latitude": 35.9626,
         "longitude": -75.6339,
         "sports": ["beach", "trails"]
+      },
+      {
+        "id": "ORG-907-4",
+        "name": "Carolina Beach State Park",
+        "city": "Carolina Beach",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 34.0453,
+        "longitude": -77.9122,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-907-5",
+        "name": "Falls Lake State Recreation Area",
+        "city": "Wake Forest",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.0259,
+        "longitude": -78.7148,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-907-6",
+        "name": "Hammocks Beach State Park",
+        "city": "Swansboro",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 34.6412,
+        "longitude": -77.1393,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-907-7",
+        "name": "Hanging Rock State Park",
+        "city": "Danbury",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.396,
+        "longitude": -80.2644,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-907-8",
+        "name": "Kerr Lake State Recreation Area",
+        "city": "Henderson",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.3792,
+        "longitude": -78.3958,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-907-9",
+        "name": "Lake James State Park",
+        "city": "Nebo",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.76,
+        "longitude": -81.8804,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-907-10",
+        "name": "Lake Norman State Park",
+        "city": "Troutman",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.6642,
+        "longitude": -80.9373,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-907-11",
+        "name": "Morrow Mountain State Park",
+        "city": "Albemarle",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.3668,
+        "longitude": -80.0833,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-907-12",
+        "name": "Pettigrew State Park",
+        "city": "Creswell",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.7928,
+        "longitude": -76.4297,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-907-13",
+        "name": "Stone Mountain State Park",
+        "city": "Roaring Gap",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.3973,
+        "longitude": -81.0706,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-907-14",
+        "name": "William B. Umstead State Park",
+        "city": "Raleigh",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.8555,
+        "longitude": -78.7517,
+        "sports": ["trails"]
       }
     ]
   },
@@ -26004,6 +26734,26 @@
         "latitude": 43.1327,
         "longitude": -71.3531,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-932-8",
+        "name": "Franconia Notch State Park",
+        "city": "Franconia",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 44.1444,
+        "longitude": -71.691,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-932-9",
+        "name": "White Lake State Park",
+        "city": "Tamworth",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 43.841,
+        "longitude": -71.223,
+        "sports": ["beach"]
       }
     ]
   },
@@ -27937,6 +28687,26 @@
         "latitude": 41.3878,
         "longitude": -71.474,
         "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1032-14",
+        "name": "Colt State Park",
+        "city": "Bristol",
+        "region": "RI",
+        "country": "USA",
+        "latitude": 41.6775,
+        "longitude": -71.2985,
+        "sports": ["fishing", "cycling"]
+      },
+      {
+        "id": "ORG-1032-15",
+        "name": "Rocky Point State Park",
+        "city": "Warwick",
+        "region": "RI",
+        "country": "USA",
+        "latitude": 41.6903,
+        "longitude": -71.3677,
+        "sports": ["fishing"]
       }
     ]
   },
@@ -28697,6 +29467,96 @@
         "latitude": 36.5096,
         "longitude": -82.4827,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1057-32",
+        "name": "Big Hill Pond State Park",
+        "city": "Pocahontas",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.0498,
+        "longitude": -88.7276,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1057-33",
+        "name": "Bledsoe Creek State Park",
+        "city": "Gallatin",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 36.378,
+        "longitude": -86.3554,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1057-34",
+        "name": "Cumberland Trail State Park",
+        "city": "Pikeville",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.6154,
+        "longitude": -85.1934,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1057-35",
+        "name": "Dry Branch State Natural Area",
+        "city": "Hohenwald",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.5515,
+        "longitude": -87.5539,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1057-36",
+        "name": "Fiery Gizzard State Park",
+        "city": "Monteagle",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.2579,
+        "longitude": -85.789,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1057-37",
+        "name": "Montgomery Bell State Park",
+        "city": "Burns",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 36.0877,
+        "longitude": -87.2782,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-1057-38",
+        "name": "Norris Dam State Park",
+        "city": "Rocky Top",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 36.239,
+        "longitude": -84.1001,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-1057-39",
+        "name": "Seven Islands State Birding Park",
+        "city": "Kodak",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.9745,
+        "longitude": -83.6268,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-1057-40",
+        "name": "Sycamore Shoals State Historic Park",
+        "city": "Elizabethton",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 36.3449,
+        "longitude": -82.253,
+        "sports": ["trails"]
       }
     ]
   },
@@ -29432,6 +30292,136 @@
         "latitude": 31.0395,
         "longitude": -98.4853,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1084-30",
+        "name": "Blanco State Park",
+        "city": "Blanco",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 30.0936,
+        "longitude": -98.4273,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-1084-31",
+        "name": "Caddo Lake State Park",
+        "city": "Karnack",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.6872,
+        "longitude": -94.1874,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-32",
+        "name": "Choke Canyon State Park",
+        "city": "Three Rivers",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 28.4705,
+        "longitude": -98.2505,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-33",
+        "name": "Cleburne State Park",
+        "city": "Cleburne",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.2636,
+        "longitude": -97.5558,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-34",
+        "name": "Eisenhower State Park",
+        "city": "Denison",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 33.7488,
+        "longitude": -96.5336,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-35",
+        "name": "Huntsville State Park",
+        "city": "Huntsville",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 30.6221,
+        "longitude": -95.5304,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-36",
+        "name": "Lake Arrowhead State Park",
+        "city": "Wichita Falls",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 33.7576,
+        "longitude": -98.3906,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-37",
+        "name": "Lake Brownwood State Park",
+        "city": "Brownwood",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 31.8559,
+        "longitude": -99.0257,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-38",
+        "name": "Lake Colorado City State Park",
+        "city": "Colorado City",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.3244,
+        "longitude": -100.9333,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-39",
+        "name": "Lake Livingston State Park",
+        "city": "Livingston",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 30.6622,
+        "longitude": -95.0036,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-40",
+        "name": "Martin Creek Lake State Park",
+        "city": "Tatum",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.2769,
+        "longitude": -94.5697,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-41",
+        "name": "Meridian State Park",
+        "city": "Meridian",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 31.8917,
+        "longitude": -97.7027,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1084-42",
+        "name": "Possum Kingdom State Park",
+        "city": "Caddo",
+        "region": "TX",
+        "country": "USA",
+        "latitude": 32.8658,
+        "longitude": -98.5652,
+        "sports": ["fishing", "paddling"]
       }
     ]
   },
@@ -30508,6 +31498,36 @@
         "latitude": 42.7713,
         "longitude": -89.9636,
         "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-1134-23",
+        "name": "Governor Thompson State Park",
+        "city": "Crivitz",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 45.3365,
+        "longitude": -88.2456,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1134-24",
+        "name": "Kettle Moraine State Forest, Northern Unit",
+        "city": "Campbellsport",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 43.6493,
+        "longitude": -88.1484,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-1134-25",
+        "name": "Richard Bong State Recreation Area",
+        "city": "Kansasville",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 42.6376,
+        "longitude": -88.1558,
+        "sports": ["beach"]
       }
     ]
   },
@@ -56052,6 +57072,16 @@
         "latitude": 34.3949,
         "longitude": -86.208,
         "sports": ["trails", "golf"]
+      },
+      {
+        "id": "ORG-1149-7",
+        "name": "Frank Jackson State Park",
+        "city": "Opp",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 31.3221,
+        "longitude": -86.2641,
+        "sports": ["fishing"]
       }
     ]
   },
@@ -56080,6 +57110,56 @@
         "latitude": 45.8411,
         "longitude": -108.4839,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1150-3",
+        "name": "Black Sandy State Park",
+        "city": "Helena",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 46.7469,
+        "longitude": -111.8879,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1150-4",
+        "name": "Frenchtown Pond State Park",
+        "city": "Frenchtown",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 47.0231,
+        "longitude": -114.2581,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-1150-5",
+        "name": "Giant Springs State Park",
+        "city": "Great Falls",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 47.5333,
+        "longitude": -111.2228,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1150-6",
+        "name": "Spring Meadow Lake State Park",
+        "city": "Helena",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 46.6106,
+        "longitude": -112.0752,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1150-7",
+        "name": "Thompson Falls State Park",
+        "city": "Thompson Falls",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 47.6178,
+        "longitude": -115.3887,
+        "sports": ["fishing"]
       }
     ]
   },
@@ -56146,6 +57226,86 @@
         "latitude": 43.0081,
         "longitude": -91.1735,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1152-4",
+        "name": "Black Hawk State Park",
+        "city": "Lake View",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 42.2896,
+        "longitude": -95.0263,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1152-5",
+        "name": "Brushy Creek State Recreation Area",
+        "city": "Lehigh",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 42.3996,
+        "longitude": -93.9885,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1152-6",
+        "name": "George Wyth State Park",
+        "city": "Waterloo",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 42.5275,
+        "longitude": -92.3983,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1152-7",
+        "name": "Green Valley State Park",
+        "city": "Creston",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.1102,
+        "longitude": -94.3893,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1152-8",
+        "name": "Lake Ahquabi State Park",
+        "city": "Indianola",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.2894,
+        "longitude": -93.5899,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1152-9",
+        "name": "Lake Darling State Park",
+        "city": "Brighton",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.1907,
+        "longitude": -91.8924,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1152-10",
+        "name": "Lake Manawa State Park",
+        "city": "Council Bluffs",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.1961,
+        "longitude": -95.8557,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1152-11",
+        "name": "Red Haw State Park",
+        "city": "Chariton",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 40.9966,
+        "longitude": -93.2738,
+        "sports": ["paddling"]
       }
     ]
   },
@@ -57686,6 +58846,76 @@
         "latitude": 41.1077,
         "longitude": -73.831,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1227-3",
+        "name": "Delta Lake State Park",
+        "city": "Rome",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 43.2913,
+        "longitude": -75.4222,
+        "sports": ["trails", "beach"]
+      },
+      {
+        "id": "ORG-1227-4",
+        "name": "Gilbert Lake State Park",
+        "city": "Laurens",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 42.5866,
+        "longitude": -75.1325,
+        "sports": ["trails", "beach"]
+      },
+      {
+        "id": "ORG-1227-5",
+        "name": "Glimmerglass State Park",
+        "city": "Cooperstown",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 42.7935,
+        "longitude": -74.8693,
+        "sports": ["trails", "beach", "paddling"]
+      },
+      {
+        "id": "ORG-1227-6",
+        "name": "Green Lakes State Park",
+        "city": "Fayetteville",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 43.0478,
+        "longitude": -75.9751,
+        "sports": ["trails", "beach"]
+      },
+      {
+        "id": "ORG-1227-7",
+        "name": "Jones Beach State Park",
+        "city": "Wantagh",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.598,
+        "longitude": -73.5059,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1227-8",
+        "name": "Robert Moses State Park",
+        "city": "Babylon",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.626,
+        "longitude": -73.2622,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1227-9",
+        "name": "Woodlawn Beach State Park",
+        "city": "Blasdell",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 42.788,
+        "longitude": -78.8526,
+        "sports": ["beach"]
       }
     ]
   },
@@ -57925,6 +59155,16 @@
         "latitude": 42.6113,
         "longitude": -96.7247,
         "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1242-2",
+        "name": "Smith Falls State Park",
+        "city": "Valentine",
+        "region": "NE",
+        "country": "USA",
+        "latitude": 42.8888,
+        "longitude": -100.3147,
+        "sports": ["trails"]
       }
     ]
   },
@@ -57938,6 +59178,66 @@
         "id": "ORG-1243",
         "region": "NJ",
         "country": "USA",
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1243-2",
+        "name": "Island Beach State Park",
+        "city": "Seaside Park",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 39.8864,
+        "longitude": -74.0837,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1243-3",
+        "name": "Liberty State Park",
+        "city": "Jersey City",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 40.7036,
+        "longitude": -74.0509,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1243-4",
+        "name": "Parvin State Park",
+        "city": "Pittsgrove",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 39.5113,
+        "longitude": -75.1444,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1243-5",
+        "name": "Round Valley Recreation Area",
+        "city": "Lebanon",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 40.6165,
+        "longitude": -74.8283,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1243-6",
+        "name": "Waterloo Village Historic Site",
+        "city": "Stanhope",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 40.9134,
+        "longitude": -74.7036,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-1243-7",
+        "name": "Wharton State Forest, Batsto Village",
+        "city": "Hammonton",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 39.7186,
+        "longitude": -74.6434,
         "sports": ["trails"]
       }
     ]
@@ -57954,6 +59254,246 @@
         "region": "PA",
         "country": "USA",
         "sports": ["trails", "beach"]
+      },
+      {
+        "id": "ORG-1244-2",
+        "name": "Bald Eagle State Park",
+        "city": "Howard",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.0254,
+        "longitude": -77.6471,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-3",
+        "name": "Black Moshannon State Park",
+        "city": "Philipsburg",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.9008,
+        "longitude": -78.0631,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-1244-4",
+        "name": "Canoe Creek State Park",
+        "city": "Hollidaysburg",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.4855,
+        "longitude": -78.2793,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-5",
+        "name": "Chapman State Park",
+        "city": "Clarendon",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.7519,
+        "longitude": -79.1761,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-1244-6",
+        "name": "Colonel Denning State Park",
+        "city": "Newville",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.284,
+        "longitude": -77.4124,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-7",
+        "name": "Cowans Gap State Park",
+        "city": "Fort Loudon",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 39.9912,
+        "longitude": -77.9292,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-8",
+        "name": "French Creek State Park",
+        "city": "Elverson",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.2129,
+        "longitude": -75.7815,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-9",
+        "name": "Greenwood Furnace State Park",
+        "city": "Huntingdon",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.6477,
+        "longitude": -77.7618,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-10",
+        "name": "Hickory Run State Park",
+        "city": "White Haven",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.0283,
+        "longitude": -75.6702,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-11",
+        "name": "Hills Creek State Park",
+        "city": "Wellsboro",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.8107,
+        "longitude": -77.1974,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-12",
+        "name": "Laurel Hill State Park",
+        "city": "Somerset",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.0074,
+        "longitude": -79.2437,
+        "sports": ["beach", "fishing", "paddling"]
+      },
+      {
+        "id": "ORG-1244-13",
+        "name": "Little Buffalo State Park",
+        "city": "Newport",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.4529,
+        "longitude": -77.1857,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-1244-14",
+        "name": "Moraine State Park",
+        "city": "Portersville",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.9548,
+        "longitude": -80.0621,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-1244-15",
+        "name": "Parker Dam State Park",
+        "city": "Penfield",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.2005,
+        "longitude": -78.5066,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-16",
+        "name": "Point State Park",
+        "city": "Pittsburgh",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.4413,
+        "longitude": -80.0095,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-17",
+        "name": "Presque Isle State Park",
+        "city": "Erie",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 42.1578,
+        "longitude": -80.1063,
+        "sports": ["beach", "fishing"]
+      },
+      {
+        "id": "ORG-1244-18",
+        "name": "Prince Gallitzin State Park",
+        "city": "Patton",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.6741,
+        "longitude": -78.5472,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-1244-19",
+        "name": "Promised Land State Park",
+        "city": "Greentown",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.3218,
+        "longitude": -75.3055,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-20",
+        "name": "Pymatuning State Park",
+        "city": "Jamestown",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.4037,
+        "longitude": -78.6588,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-1244-21",
+        "name": "Raymond B. Winter State Park",
+        "city": "Mifflinburg",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.9926,
+        "longitude": -77.1881,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-1244-22",
+        "name": "Ricketts Glen State Park",
+        "city": "Benton",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.3348,
+        "longitude": -76.3084,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-23",
+        "name": "Ridley Creek State Park",
+        "city": "Media",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 39.9525,
+        "longitude": -75.4457,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-24",
+        "name": "Sinnemahoning State Park",
+        "city": "Austin",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.4495,
+        "longitude": -78.0415,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-1244-25",
+        "name": "Tobyhanna State Park",
+        "city": "Tobyhanna",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.2246,
+        "longitude": -75.4101,
+        "sports": ["fishing"]
       }
     ]
   },
@@ -79896,6 +81436,36 @@
         "latitude": 30.4007,
         "longitude": -81.6445,
         "sports": ["paddling", "surf", "swimming", "court", "cycling"]
+      },
+      {
+        "id": "ORG-6169-2",
+        "name": "Bethesda Park",
+        "city": "Jacksonville",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 30.4328,
+        "longitude": -81.7249,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-6169-3",
+        "name": "Kathryn Abbey Hanna Park",
+        "city": "Jacksonville",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 30.3644,
+        "longitude": -81.4335,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-6169-4",
+        "name": "Southbank Riverwalk",
+        "city": "Jacksonville",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 30.3184,
+        "longitude": -81.6606,
+        "sports": ["paddling"]
       }
     ]
   },
@@ -92343,6 +93913,3820 @@
         "latitude": 41.5129,
         "longitude": -109.4708,
         "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5000",
+    "slug": "us-forest-service",
+    "name": "U.S. Forest Service",
+    "website": "https://www.fs.usda.gov",
+    "places": [
+      {
+        "id": "ORG-5000-1",
+        "name": "Bear Creek Lake Recreation Area",
+        "city": "LaGrange",
+        "region": "AR",
+        "country": "USA",
+        "latitude": 34.7122,
+        "longitude": -90.6938,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-2",
+        "name": "Shores Lake Recreation Area",
+        "city": "Mulberry",
+        "region": "AR",
+        "country": "USA",
+        "latitude": 35.6407,
+        "longitude": -93.9598,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-3",
+        "name": "Canyon Lake",
+        "city": "Gold Canyon",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 33.5423,
+        "longitude": -111.4365,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-4",
+        "name": "Kaibab Lake Campground",
+        "city": "Williams",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 35.2811,
+        "longitude": -112.1569,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-5",
+        "name": "Fraser Flat",
+        "city": "Cold Springs",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.1707,
+        "longitude": -120.0747,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-6",
+        "name": "Gerle Creek Campground",
+        "city": "Tahoma",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.975,
+        "longitude": -120.3917,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-7",
+        "name": "Jenks Lake Day Use Area",
+        "city": "Big Bear Lake",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.1656,
+        "longitude": -116.8817,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-8",
+        "name": "Lakin Dam",
+        "city": "McCloud",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 41.2322,
+        "longitude": -122.0089,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-9",
+        "name": "Letts Lake Campground",
+        "city": "Stonyford",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.3028,
+        "longitude": -122.7077,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-10",
+        "name": "Lewiston Lake",
+        "city": "Lewiston",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 40.7279,
+        "longitude": -122.8022,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-11",
+        "name": "Pinecrest Lake",
+        "city": "Strawberry",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.194,
+        "longitude": -119.9864,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-12",
+        "name": "Pyramid Lake, Emigrant Landing",
+        "city": "Hasley Canyon",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.65,
+        "longitude": -118.7667,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-13",
+        "name": "Bear Lake Fishing Pier",
+        "city": "Yampa",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 40.0449,
+        "longitude": -107.073,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-14",
+        "name": "Big Meadows Reservoir Campground",
+        "city": "South Fork",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 37.5381,
+        "longitude": -106.7961,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-15",
+        "name": "Cottonwood Lake",
+        "city": "Buena Vista",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 38.7811,
+        "longitude": -106.2778,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-16",
+        "name": "Giberson Bay Day Use Fishing Site",
+        "city": "Frisco",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 39.5999,
+        "longitude": -106.0821,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-17",
+        "name": "Haviland Lake Campground",
+        "city": "Durango",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 37.5347,
+        "longitude": -107.8058,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-18",
+        "name": "Island Lake, Grand Mesa",
+        "city": "Cedaredge",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 39.0397,
+        "longitude": -107.9866,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-19",
+        "name": "O'Haver Lake Campground",
+        "city": "Salida",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 38.4278,
+        "longitude": -106.1431,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-20",
+        "name": "Spectacle Lake Fishing Site",
+        "city": "Capulin",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 37.1686,
+        "longitude": -106.4392,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-21",
+        "name": "Tucker Ponds Fishing Site",
+        "city": "South Fork",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 37.4959,
+        "longitude": -106.76,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-22",
+        "name": "Lake Eaton Campground",
+        "city": "Lake Kerr",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 29.2533,
+        "longitude": -81.8655,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-23",
+        "name": "Watertown Lake",
+        "city": "Watertown",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 30.1932,
+        "longitude": -82.6029,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-24",
+        "name": "Lake Winfield Scott Recreation Area",
+        "city": "Suches",
+        "region": "GA",
+        "country": "USA",
+        "latitude": 34.7403,
+        "longitude": -83.892,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-25",
+        "name": "Buffalo Campground",
+        "city": "Island Park",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 44.4264,
+        "longitude": -111.3689,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-26",
+        "name": "Fenn Pond",
+        "city": "Elk City",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 46.0954,
+        "longitude": -115.5512,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-27",
+        "name": "Indian Celina Lake",
+        "city": "Bristow",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 38.1992,
+        "longitude": -86.5983,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-28",
+        "name": "Cimarron Ponds Fishing Site",
+        "city": "Richfield",
+        "region": "KS",
+        "country": "USA",
+        "latitude": 37.1358,
+        "longitude": -101.8212,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-29",
+        "name": "Colwell Lake Campground",
+        "city": "Munising",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 46.2217,
+        "longitude": -86.4375,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-30",
+        "name": "Henry Lake Campground",
+        "city": "Marenisco",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 46.3309,
+        "longitude": -89.7912,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-31",
+        "name": "Nichols Lake South Campground",
+        "city": "Walkerville",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 43.7231,
+        "longitude": -85.9025,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-32",
+        "name": "Clubhouse Lake Campground",
+        "city": "Deer River",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 47.6097,
+        "longitude": -93.5769,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-33",
+        "name": "Crescent Lake Campground",
+        "city": "Lutsen",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 47.8327,
+        "longitude": -90.7741,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-34",
+        "name": "Dark Lake",
+        "city": "Kinney",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 47.639,
+        "longitude": -92.7783,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-35",
+        "name": "Fenske Lake Campground",
+        "city": "Ely",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 47.9953,
+        "longitude": -91.9139,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-36",
+        "name": "Gilstad Lake Boat Site",
+        "city": "Blackduck",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 47.6631,
+        "longitude": -94.5324,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-37",
+        "name": "Hogback Lake Campground",
+        "city": "Finland",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 47.6446,
+        "longitude": -91.1351,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-38",
+        "name": "Meander Lake",
+        "city": "Ely",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 48.1363,
+        "longitude": -92.1453,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-39",
+        "name": "Onegume Campground, Lake Winnibigoshish",
+        "city": "Deer River",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 47.5119,
+        "longitude": -94.0439,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-40",
+        "name": "White Pine Lake Campground",
+        "city": "Lutsen",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 47.74,
+        "longitude": -90.7527,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-41",
+        "name": "Loggers Lake Campground",
+        "city": "Bunker",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 37.38,
+        "longitude": -91.27,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-42",
+        "name": "Pinewoods Lake Recreation Area",
+        "city": "Ellsinore",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 36.9224,
+        "longitude": -90.7736,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-43",
+        "name": "Ripley Lake",
+        "city": "Doniphan",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 36.6598,
+        "longitude": -90.9555,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-44",
+        "name": "Chewalla Lake",
+        "city": "Potts Camp",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 34.7326,
+        "longitude": -89.3389,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-45",
+        "name": "Choctaw Lake",
+        "city": "Ackerman",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 33.2753,
+        "longitude": -89.1458,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-46",
+        "name": "Davis Lake Campground",
+        "city": "New Houlka",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 34.0472,
+        "longitude": -88.9389,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-47",
+        "name": "Basin Campground",
+        "city": "Red Lodge",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 45.1625,
+        "longitude": -109.3917,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-48",
+        "name": "Moose Creek Flat Campground",
+        "city": "Big Sky",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 45.3567,
+        "longitude": -111.1714,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-49",
+        "name": "Pine Creek Campground",
+        "city": "Pray",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 45.2953,
+        "longitude": -110.3127,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-50",
+        "name": "Spring Gulch Campground",
+        "city": "Sula",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 45.8586,
+        "longitude": -114.0231,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-51",
+        "name": "West Rosebud Lake Fishing Access",
+        "city": "Roscoe",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 45.2527,
+        "longitude": -109.7093,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-52",
+        "name": "Badin Lake Recreation Area",
+        "city": "Badin",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.4477,
+        "longitude": -80.0762,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-53",
+        "name": "Balsam Lake",
+        "city": "Glenville",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.273,
+        "longitude": -82.9696,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-54",
+        "name": "Hanging Dog Recreation Area",
+        "city": "Murphy",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.105,
+        "longitude": -84.0838,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-55",
+        "name": "Jackrabbit Mountain Recreation Area",
+        "city": "Hayesville",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.0101,
+        "longitude": -83.7695,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-56",
+        "name": "Lake Powhatan",
+        "city": "Bent Creek",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.4815,
+        "longitude": -82.6271,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-57",
+        "name": "Sycamore Flats, Davidson River",
+        "city": "Pisgah Forest",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.2753,
+        "longitude": -82.7106,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-58",
+        "name": "Bessey Recreation Complex",
+        "city": "Halsey",
+        "region": "NE",
+        "country": "USA",
+        "latitude": 41.9006,
+        "longitude": -100.2991,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-59",
+        "name": "Covered Bridge Campground",
+        "city": "Bartlett",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 44.0031,
+        "longitude": -71.2322,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-60",
+        "name": "Black Kettle Lake",
+        "city": "Strong City",
+        "region": "OK",
+        "country": "USA",
+        "latitude": 35.7469,
+        "longitude": -99.7154,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-61",
+        "name": "Bull Prairie Campground",
+        "city": "Spray",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.9736,
+        "longitude": -119.6636,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-62",
+        "name": "Detroit Lake",
+        "city": "Detroit",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.7104,
+        "longitude": -122.2204,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-63",
+        "name": "Hebo Lake Campground",
+        "city": "Hebo",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 45.2313,
+        "longitude": -123.7943,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-64",
+        "name": "Hoover Campground",
+        "city": "Detroit",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.7133,
+        "longitude": -122.124,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-65",
+        "name": "Magone Lake Campground",
+        "city": "John Day",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.5527,
+        "longitude": -118.9094,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-66",
+        "name": "Spalding Pond Campground",
+        "city": "Selma",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 42.347,
+        "longitude": -123.702,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-67",
+        "name": "Tahkenitch Landing",
+        "city": "Gardiner",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 43.7998,
+        "longitude": -124.1463,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-68",
+        "name": "Trillium Lake",
+        "city": "Government Camp",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 45.2707,
+        "longitude": -121.7345,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-69",
+        "name": "Yukwah Campground",
+        "city": "Cascadia",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.4,
+        "longitude": -122.3385,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-70",
+        "name": "Kiasutha Recreation Area",
+        "city": "Sheffield",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.785,
+        "longitude": -78.9025,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-71",
+        "name": "Lick Fork Lake",
+        "city": "Edgefield",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 33.7295,
+        "longitude": -82.0416,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-72",
+        "name": "Horsethief Lake",
+        "city": "Keystone",
+        "region": "SD",
+        "country": "USA",
+        "latitude": 43.893,
+        "longitude": -103.482,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-73",
+        "name": "Veterans Point Fishing Pier",
+        "city": "Rapid City",
+        "region": "SD",
+        "country": "USA",
+        "latitude": 44.0822,
+        "longitude": -103.4935,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-74",
+        "name": "Indian Boundary Lake",
+        "city": "Tellico Plains",
+        "region": "TN",
+        "country": "USA",
+        "latitude": 35.395,
+        "longitude": -84.1186,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-75",
+        "name": "Currant Creek Campground",
+        "city": "Heber City",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.3297,
+        "longitude": -111.0669,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-76",
+        "name": "Bark Camp Recreation Area",
+        "city": "Dungannon",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.8667,
+        "longitude": -82.5242,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-77",
+        "name": "Lake Keokee Day Use Area",
+        "city": "Keokee",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.8539,
+        "longitude": -82.8625,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-78",
+        "name": "Bonaparte Lake Campground",
+        "city": "Tonasket",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 48.7925,
+        "longitude": -119.0574,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-79",
+        "name": "Lake Ellen",
+        "city": "Inchelium",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 48.4985,
+        "longitude": -118.2551,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-80",
+        "name": "Kathryn Lake Recreation Area",
+        "city": "Gilman",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 45.2003,
+        "longitude": -90.6201,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-81",
+        "name": "Spruce Knob Lake",
+        "city": "Riverton",
+        "region": "WV",
+        "country": "USA",
+        "latitude": 38.7497,
+        "longitude": -79.5003,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5000-82",
+        "name": "Sibley Lake Campground",
+        "city": "Dayton",
+        "region": "WY",
+        "country": "USA",
+        "latitude": 44.7714,
+        "longitude": -107.4431,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5001",
+    "slug": "us-army-corps-of-engineers",
+    "name": "U.S. Army Corps of Engineers",
+    "website": "https://www.usace.army.mil",
+    "places": [
+      {
+        "id": "ORG-5001-1",
+        "name": "Pickensville Campground",
+        "city": "Carrollton",
+        "region": "AL",
+        "country": "USA",
+        "latitude": 33.2264,
+        "longitude": -88.2767,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-2",
+        "name": "Avery, Lake Ouachita",
+        "city": "Royal",
+        "region": "AR",
+        "country": "USA",
+        "latitude": 34.5678,
+        "longitude": -93.193,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-3",
+        "name": "Little Coon Creek Park",
+        "city": "Grannis",
+        "region": "AR",
+        "country": "USA",
+        "latitude": 34.2304,
+        "longitude": -94.2514,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-4",
+        "name": "Riverside Day Use Area, Lake Greeson",
+        "city": "Murfreesboro",
+        "region": "AR",
+        "country": "USA",
+        "latitude": 34.144,
+        "longitude": -93.7117,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-5",
+        "name": "Bob Shetler Recreation Area",
+        "city": "Johnston",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.7017,
+        "longitude": -93.6853,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-6",
+        "name": "Clarks Ferry",
+        "city": "Montpelier",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.4664,
+        "longitude": -90.8094,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-7",
+        "name": "Tailwater West Day Use Area",
+        "city": "Iowa City",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.7227,
+        "longitude": -91.5323,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-8",
+        "name": "Dam West Spillway, Carlyle Lake",
+        "city": "Carlyle",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 38.6083,
+        "longitude": -89.3583,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-9",
+        "name": "Jackie Branch, Rend Lake",
+        "city": "Sesser",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 38.0976,
+        "longitude": -88.996,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-5001-10",
+        "name": "Lake Shelbyville, Spillway",
+        "city": "Shelbyville",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.4095,
+        "longitude": -88.8,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-11",
+        "name": "Opossum Creek",
+        "city": "Shelbyville",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.4456,
+        "longitude": -88.7725,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-12",
+        "name": "Bloomington East",
+        "city": "Lawrence",
+        "region": "KS",
+        "country": "USA",
+        "latitude": 38.9079,
+        "longitude": -95.3753,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-13",
+        "name": "Curtis Creek",
+        "city": "Junction City",
+        "region": "KS",
+        "country": "USA",
+        "latitude": 39.0928,
+        "longitude": -96.955,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-14",
+        "name": "Carr Creek Lake",
+        "city": "Sassafras",
+        "region": "KY",
+        "country": "USA",
+        "latitude": 37.2327,
+        "longitude": -83.0344,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-15",
+        "name": "Buffumville Lake",
+        "city": "Charlton",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.1219,
+        "longitude": -71.9086,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-16",
+        "name": "Cross Lake Recreation Area",
+        "city": "Crosslake",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 46.6697,
+        "longitude": -94.1083,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-17",
+        "name": "Bledsoe Ferry, Truman Lake",
+        "city": "Warsaw",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 38.2619,
+        "longitude": -93.3978,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-18",
+        "name": "Cedar Ridge",
+        "city": "Aldrich",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 37.5756,
+        "longitude": -93.6814,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-19",
+        "name": "Masters Recreation Area, Stockton Lake",
+        "city": "Fair Play",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 37.6038,
+        "longitude": -93.6838,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-20",
+        "name": "Peoples Creek, Wappapello Lake",
+        "city": "Wappapello",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 36.9464,
+        "longitude": -90.2752,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-21",
+        "name": "Redman Creek, Wappapello Lake",
+        "city": "Wappapello",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 36.9274,
+        "longitude": -90.2838,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-22",
+        "name": "Ruark Bluff East",
+        "city": "Greenfield",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 37.5222,
+        "longitude": -93.8053,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-23",
+        "name": "Stockton Park",
+        "city": "Stockton",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 37.6845,
+        "longitude": -93.7889,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-24",
+        "name": "Blue Bluff Campground",
+        "city": "Aberdeen",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 33.8444,
+        "longitude": -88.5322,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-25",
+        "name": "McCurdy Point",
+        "city": "Enid",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 34.1594,
+        "longitude": -89.8991,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-26",
+        "name": "Keowee Park, W. Kerr Scott Reservoir",
+        "city": "Boomer",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.1042,
+        "longitude": -81.2833,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-27",
+        "name": "West Ashtabula Crossing, Lake Ashtabula",
+        "city": "Valley City",
+        "region": "ND",
+        "country": "USA",
+        "latitude": 47.106,
+        "longitude": -98.0101,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-28",
+        "name": "Nebraska Tailwaters",
+        "city": "Crofton",
+        "region": "NE",
+        "country": "USA",
+        "latitude": 42.8489,
+        "longitude": -97.4703,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-29",
+        "name": "Elm Brook Park",
+        "city": "Contoocook",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 43.1886,
+        "longitude": -71.7278,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-30",
+        "name": "Dillon Lake",
+        "city": "Zanesville",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.9953,
+        "longitude": -82.0769,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-31",
+        "name": "Paint Creek Lake, dam site",
+        "city": "Bainbridge",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.2444,
+        "longitude": -83.3528,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-32",
+        "name": "Potato Hills Central",
+        "city": "Clayton",
+        "region": "OK",
+        "country": "USA",
+        "latitude": 34.625,
+        "longitude": -95.325,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-33",
+        "name": "Supply Park",
+        "city": "Fort Supply",
+        "region": "OK",
+        "country": "USA",
+        "latitude": 36.5493,
+        "longitude": -99.5759,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-34",
+        "name": "Aitch, Raystown Lake",
+        "city": "Hesston",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 40.3761,
+        "longitude": -78.1626,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-35",
+        "name": "Shenango Lake, Clark",
+        "city": "Hermitage",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.2844,
+        "longitude": -80.4267,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-36",
+        "name": "Cottonwood Campground, Lake Yankton",
+        "city": "Yankton",
+        "region": "SD",
+        "country": "USA",
+        "latitude": 42.8586,
+        "longitude": -97.4825,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-37",
+        "name": "Island Creek Park",
+        "city": "Clarksville",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.5482,
+        "longitude": -78.4693,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-38",
+        "name": "John H. Kerr Dam, Tailrace Park",
+        "city": "Boydton",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.5883,
+        "longitude": -78.3258,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5001-39",
+        "name": "North Bend Park",
+        "city": "Baskerville",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.5948,
+        "longitude": -78.3111,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5001-40",
+        "name": "Battle Run, Summersville Lake",
+        "city": "Summersville",
+        "region": "WV",
+        "country": "USA",
+        "latitude": 38.2217,
+        "longitude": -80.9097,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5002",
+    "slug": "bureau-of-land-management",
+    "name": "Bureau of Land Management",
+    "website": "https://www.blm.gov",
+    "places": [
+      {
+        "id": "ORG-5002-1",
+        "name": "Campbell Creek Science Center",
+        "city": "Anchorage",
+        "region": "AK",
+        "country": "USA",
+        "latitude": 61.1642,
+        "longitude": -149.7771,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5002-2",
+        "name": "Take Off Point",
+        "city": "Lake Havasu City",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 34.3004,
+        "longitude": -114.1367,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-3",
+        "name": "Pit River Campground",
+        "city": "Fall River Mills",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 40.9918,
+        "longitude": -121.5077,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-4",
+        "name": "Cottonwood Grove Campground",
+        "city": "Lazear",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 38.7777,
+        "longitude": -107.8519,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-5",
+        "name": "Hartman Rocks Recreation Area",
+        "city": "Gunnison",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 38.5057,
+        "longitude": -106.9405,
+        "sports": ["cycling"]
+      },
+      {
+        "id": "ORG-5002-6",
+        "name": "Matthews Recreation Area",
+        "city": "Miles City",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 46.502,
+        "longitude": -105.73,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-7",
+        "name": "Trail Creek Picnic Area",
+        "city": "McAllister",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 45.4539,
+        "longitude": -111.6496,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-8",
+        "name": "Sacramento Pass Recreation Area",
+        "city": "Baker",
+        "region": "NV",
+        "country": "USA",
+        "latitude": 39.1215,
+        "longitude": -114.305,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-9",
+        "name": "Alder Glen Recreation Site",
+        "city": "Beaver",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 45.2665,
+        "longitude": -123.5816,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-10",
+        "name": "Chimney Rock Campground",
+        "city": "Prineville",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.1354,
+        "longitude": -120.8142,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-11",
+        "name": "Fan Creek Recreation Site",
+        "city": "Sheridan",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 45.2912,
+        "longitude": -123.494,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-12",
+        "name": "Loon Lake Recreation Site",
+        "city": "Reedsport",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 43.5972,
+        "longitude": -123.8403,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-13",
+        "name": "Palisades Campground",
+        "city": "Prineville",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.1314,
+        "longitude": -120.8235,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-14",
+        "name": "Mud Springs adaptive cycling trails",
+        "city": "Moab",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 38.4286,
+        "longitude": -109.4217,
+        "sports": ["cycling"]
+      },
+      {
+        "id": "ORG-5002-15",
+        "name": "Meadowood, Hidden Pond",
+        "city": "Lorton",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.675,
+        "longitude": -77.1974,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5002-16",
+        "name": "Hogan and Luce Campground",
+        "city": "Cody",
+        "region": "WY",
+        "country": "USA",
+        "latitude": 44.7879,
+        "longitude": -109.2577,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5002-17",
+        "name": "Old Quarry Trails",
+        "city": "Newcastle",
+        "region": "WY",
+        "country": "USA",
+        "latitude": 43.8045,
+        "longitude": -104.0949,
+        "sports": ["cycling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5003",
+    "slug": "us-fish-and-wildlife-service",
+    "name": "U.S. Fish and Wildlife Service",
+    "website": "https://www.fws.gov",
+    "places": [
+      {
+        "id": "ORG-5003-1",
+        "name": "Havasu National Wildlife Refuge, Catfish Paradise",
+        "city": "Topock",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 34.6957,
+        "longitude": -114.4597,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-2",
+        "name": "Browns Park National Wildlife Refuge",
+        "city": "Maybell",
+        "region": "CO",
+        "country": "USA",
+        "latitude": 40.8101,
+        "longitude": -108.9395,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-3",
+        "name": "Arthur R. Marshall Loxahatchee National Wildlife Refuge",
+        "city": "Boynton Beach",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 26.5029,
+        "longitude": -80.3396,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-4",
+        "name": "Crystal River National Wildlife Refuge",
+        "city": "Crystal River",
+        "region": "FL",
+        "country": "USA",
+        "latitude": 28.9073,
+        "longitude": -82.6358,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-5",
+        "name": "DeSoto National Wildlife Refuge",
+        "city": "Missouri Valley",
+        "region": "IA",
+        "country": "USA",
+        "latitude": 41.5161,
+        "longitude": -96.0166,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-6",
+        "name": "Deer Flat National Wildlife Refuge",
+        "city": "Nampa",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 43.5536,
+        "longitude": -116.671,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-7",
+        "name": "Crab Orchard National Wildlife Refuge, Bluegill Bay",
+        "city": "Marion",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 37.6878,
+        "longitude": -89.0698,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-5003-8",
+        "name": "Bayou Cocodrie National Wildlife Refuge",
+        "city": "Ferriday",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 31.5525,
+        "longitude": -91.6208,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-9",
+        "name": "Bogue Chitto National Wildlife Refuge",
+        "city": "Pearl River",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 30.5438,
+        "longitude": -89.8031,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-10",
+        "name": "Sabine National Wildlife Refuge",
+        "city": "Hackberry",
+        "region": "LA",
+        "country": "USA",
+        "latitude": 29.9007,
+        "longitude": -93.5858,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-11",
+        "name": "Assabet River National Wildlife Refuge",
+        "city": "Sudbury",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.4086,
+        "longitude": -71.4728,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-12",
+        "name": "Oxbow National Wildlife Refuge",
+        "city": "Devens",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.5096,
+        "longitude": -71.6231,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5003-13",
+        "name": "Parker River National Wildlife Refuge",
+        "city": "Newburyport",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.7468,
+        "longitude": -70.8072,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5003-14",
+        "name": "Detroit River International Wildlife Refuge, Refuge Gateway",
+        "city": "Trenton",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.1159,
+        "longitude": -83.187,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5003-15",
+        "name": "Seney National Wildlife Refuge",
+        "city": "Seney",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 46.2523,
+        "longitude": -86.0899,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-16",
+        "name": "Alligator River National Wildlife Refuge",
+        "city": "Manteo",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 35.8986,
+        "longitude": -75.6513,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-17",
+        "name": "Mackay Island National Wildlife Refuge",
+        "city": "Knotts Island",
+        "region": "NC",
+        "country": "USA",
+        "latitude": 36.5238,
+        "longitude": -75.9485,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-18",
+        "name": "Fort Niobrara National Wildlife Refuge",
+        "city": "Valentine",
+        "region": "NE",
+        "country": "USA",
+        "latitude": 42.8973,
+        "longitude": -100.4848,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5003-19",
+        "name": "Wallkill River National Wildlife Refuge, Owens Station Crossing",
+        "city": "Vernon",
+        "region": "NJ",
+        "country": "USA",
+        "latitude": 41.2742,
+        "longitude": -74.5355,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-5003-20",
+        "name": "Iroquois National Wildlife Refuge",
+        "city": "Alabama",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 43.1298,
+        "longitude": -78.3914,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-21",
+        "name": "Ottawa National Wildlife Refuge",
+        "city": "Oak Harbor",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.602,
+        "longitude": -83.1745,
+        "sports": ["trails", "paddling"]
+      },
+      {
+        "id": "ORG-5003-22",
+        "name": "Wichita Mountains Wildlife Refuge",
+        "city": "Indiahoma",
+        "region": "OK",
+        "country": "USA",
+        "latitude": 34.7667,
+        "longitude": -98.7003,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-23",
+        "name": "Allegheny National Fish Hatchery",
+        "city": "Warren",
+        "region": "PA",
+        "country": "USA",
+        "latitude": 41.6492,
+        "longitude": -79.0124,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-24",
+        "name": "Ouray National Wildlife Refuge",
+        "city": "Randlett",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.1557,
+        "longitude": -109.6132,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-25",
+        "name": "James River National Wildlife Refuge, Powell Creek",
+        "city": "Prince George",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.2762,
+        "longitude": -77.1323,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5003-26",
+        "name": "Rappahannock River Valley National Wildlife Refuge",
+        "city": "Warsaw",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.9784,
+        "longitude": -76.8476,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-27",
+        "name": "Leavenworth National Fish Hatchery",
+        "city": "Leavenworth",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 47.5561,
+        "longitude": -120.6715,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-28",
+        "name": "Little Pend Oreille National Wildlife Refuge",
+        "city": "Colville",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 48.473,
+        "longitude": -117.6473,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-29",
+        "name": "McNary National Wildlife Refuge",
+        "city": "Burbank",
+        "region": "WA",
+        "country": "USA",
+        "latitude": 46.1331,
+        "longitude": -118.9498,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5003-30",
+        "name": "Canaan Valley National Wildlife Refuge, Laurel Landing",
+        "city": "Davis",
+        "region": "WV",
+        "country": "USA",
+        "latitude": 39.0994,
+        "longitude": -79.3885,
+        "sports": ["fishing", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5004",
+    "slug": "bureau-of-reclamation",
+    "name": "Bureau of Reclamation",
+    "website": "https://www.usbr.gov",
+    "places": [
+      {
+        "id": "ORG-5004-1",
+        "name": "Davis Dam Camp",
+        "city": "Bullhead City",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 35.1274,
+        "longitude": -114.556,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5004-2",
+        "name": "Riverside Campground",
+        "city": "Helena",
+        "region": "MT",
+        "country": "USA",
+        "latitude": 46.6564,
+        "longitude": -111.7348,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5005",
+    "slug": "alaska-state-parks",
+    "name": "Alaska State Parks",
+    "website": "https://dnr.alaska.gov/parks/",
+    "places": [
+      {
+        "id": "ORG-5005-1",
+        "name": "Buskin River State Recreation Site",
+        "city": "Kodiak",
+        "region": "AK",
+        "country": "USA",
+        "latitude": 57.7912,
+        "longitude": -152.4197,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5005-2",
+        "name": "Lost Lake, Quartz Lake State Recreation Area",
+        "city": "Delta Junction",
+        "region": "AK",
+        "country": "USA",
+        "latitude": 64.0573,
+        "longitude": -145.7,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5005-3",
+        "name": "Quartz Lake State Recreation Area",
+        "city": "Delta Junction",
+        "region": "AK",
+        "country": "USA",
+        "latitude": 64.2014,
+        "longitude": -145.8426,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5006",
+    "slug": "arizona-state-parks-and-trails",
+    "name": "Arizona State Parks and Trails",
+    "website": "https://azstateparks.com",
+    "places": [
+      {
+        "id": "ORG-5006-1",
+        "name": "Dead Horse Ranch State Park",
+        "city": "Cottonwood",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 34.7539,
+        "longitude": -112.0208,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5006-2",
+        "name": "Lake Havasu State Park",
+        "city": "Lake Havasu City",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 34.4669,
+        "longitude": -114.3603,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5006-3",
+        "name": "Oracle State Park",
+        "city": "Oracle",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 32.6205,
+        "longitude": -110.7247,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5006-4",
+        "name": "Rockin' River Ranch State Park",
+        "city": "Camp Verde",
+        "region": "AZ",
+        "country": "USA",
+        "latitude": 34.4982,
+        "longitude": -111.82,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5007",
+    "slug": "idaho-state-parks",
+    "name": "Idaho State Parks",
+    "website": "https://parksandrecreation.idaho.gov",
+    "places": [
+      {
+        "id": "ORG-5007-1",
+        "name": "Castle Rocks State Park",
+        "city": "Almo",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 42.1342,
+        "longitude": -113.6676,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5007-2",
+        "name": "Eagle Island State Park",
+        "city": "Eagle",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 43.6845,
+        "longitude": -116.3936,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5007-3",
+        "name": "Heyburn State Park",
+        "city": "Plummer",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 47.3571,
+        "longitude": -116.7571,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5007-4",
+        "name": "Idaho Parks and Recreation headquarters",
+        "city": "Boise",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 43.5623,
+        "longitude": -116.1144,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5007-5",
+        "name": "Lake Cascade State Park",
+        "city": "Cascade",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 44.5222,
+        "longitude": -116.0488,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5007-6",
+        "name": "Massacre Rocks State Park",
+        "city": "American Falls",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 42.6785,
+        "longitude": -112.9858,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5007-7",
+        "name": "Ponderosa State Park",
+        "city": "McCall",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 44.9554,
+        "longitude": -116.0749,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5007-8",
+        "name": "Winchester Lake State Park",
+        "city": "Winchester",
+        "region": "ID",
+        "country": "USA",
+        "latitude": 46.2341,
+        "longitude": -116.6204,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5008",
+    "slug": "illinois-state-parks",
+    "name": "Illinois State Parks",
+    "website": "https://dnr.illinois.gov/parks.html",
+    "places": [
+      {
+        "id": "ORG-5008-1",
+        "name": "Argyle Lake State Park",
+        "city": "Colchester",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 40.4564,
+        "longitude": -90.7904,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-2",
+        "name": "Beall Woods State Park",
+        "city": "Keensburg",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 38.3551,
+        "longitude": -87.8267,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-3",
+        "name": "Beaver Dam State Park",
+        "city": "Plainview",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.2108,
+        "longitude": -89.9768,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-4",
+        "name": "Eldon Hazlet State Recreation Area",
+        "city": "Carlyle",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 38.6654,
+        "longitude": -89.3264,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-5",
+        "name": "Franklin Creek State Natural Area",
+        "city": "Franklin Grove",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.8519,
+        "longitude": -89.3403,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-6",
+        "name": "Gebhard Woods State Park",
+        "city": "Morris",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.3573,
+        "longitude": -88.436,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-7",
+        "name": "Horseshoe Lake State Park",
+        "city": "Granite City",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 38.6899,
+        "longitude": -90.0867,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-8",
+        "name": "Jim Edgar Panther Creek State Fish and Wildlife Area",
+        "city": "Chandlerville",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 40.0044,
+        "longitude": -90.1032,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-9",
+        "name": "Johnson-Sauk Trail State Park",
+        "city": "Kewanee",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.322,
+        "longitude": -89.8904,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-10",
+        "name": "Kankakee River State Park",
+        "city": "Bourbonnais",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.203,
+        "longitude": -87.999,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-11",
+        "name": "Kickapoo State Recreation Area",
+        "city": "Oakwood",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 40.1435,
+        "longitude": -87.7397,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-12",
+        "name": "Kinkaid Lake State Fish and Wildlife Area",
+        "city": "Murphysboro",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 37.7672,
+        "longitude": -89.3324,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-13",
+        "name": "LaSalle Lake State Fish and Wildlife Area",
+        "city": "Marseilles",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.2542,
+        "longitude": -88.6306,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-14",
+        "name": "Lake Le-Aqua-Na State Recreation Area",
+        "city": "Lena",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 42.4209,
+        "longitude": -89.8349,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-15",
+        "name": "Lake Murphysboro State Park",
+        "city": "Murphysboro",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 37.7818,
+        "longitude": -89.3829,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-16",
+        "name": "Lincoln Trail State Park",
+        "city": "Marshall",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.3469,
+        "longitude": -87.7156,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-17",
+        "name": "Moraine Hills State Park",
+        "city": "McHenry",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 42.3174,
+        "longitude": -88.2339,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-18",
+        "name": "Moraine View State Recreation Area",
+        "city": "LeRoy",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 42.4551,
+        "longitude": -88.7634,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-19",
+        "name": "Morrison-Rockwood State Park",
+        "city": "Morrison",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.8484,
+        "longitude": -89.963,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-20",
+        "name": "Newton Lake State Fish and Wildlife Area",
+        "city": "Newton",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 38.9226,
+        "longitude": -88.304,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-21",
+        "name": "North Point Marina",
+        "city": "Winthrop Harbor",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 42.4764,
+        "longitude": -87.8063,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-22",
+        "name": "Ramsey Lake State Recreation Area",
+        "city": "Ramsey",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.1654,
+        "longitude": -89.1333,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-23",
+        "name": "Randolph County State Recreation Area",
+        "city": "Chester",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 37.9258,
+        "longitude": -89.8277,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-24",
+        "name": "Rock Cut State Park",
+        "city": "Loves Park",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 42.3544,
+        "longitude": -88.9839,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-25",
+        "name": "Sahara Woods State Recreation Area",
+        "city": "Carrier Mills",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 37.7162,
+        "longitude": -88.6802,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-26",
+        "name": "Saline County State Fish and Wildlife Area",
+        "city": "Equality",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 37.703,
+        "longitude": -88.3783,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-27",
+        "name": "Sam Dale Lake State Fish and Wildlife Area",
+        "city": "Johnsonville",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 38.5401,
+        "longitude": -88.5846,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-28",
+        "name": "Sam Parr State Fish and Wildlife Area",
+        "city": "Newton",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.0232,
+        "longitude": -88.1207,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-29",
+        "name": "Sangchris Lake State Recreation Area",
+        "city": "Rochester",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.6385,
+        "longitude": -89.4671,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-30",
+        "name": "Shabbona Lake State Recreation Area",
+        "city": "Shabbona",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.746,
+        "longitude": -88.8623,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-31",
+        "name": "Siloam Springs State Park",
+        "city": "Clayton",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.8882,
+        "longitude": -90.921,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-32",
+        "name": "Silver Springs State Fish and Wildlife Area",
+        "city": "Yorkville",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.6276,
+        "longitude": -88.5263,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-33",
+        "name": "Ten Mile Creek State Fish and Wildlife Area",
+        "city": "McLeansboro",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 38.1,
+        "longitude": -88.62,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-34",
+        "name": "Walnut Point State Park",
+        "city": "Oakland",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.6984,
+        "longitude": -88.0356,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-35",
+        "name": "Wayne Fitzgerrell State Recreation Area",
+        "city": "Whittington",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 38.1138,
+        "longitude": -88.935,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-36",
+        "name": "Weldon Springs State Park",
+        "city": "Clinton",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 40.1191,
+        "longitude": -88.9207,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5008-37",
+        "name": "White Pines Forest State Park",
+        "city": "Mount Morris",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.9934,
+        "longitude": -89.4684,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5009",
+    "slug": "kentucky-state-parks",
+    "name": "Kentucky State Parks",
+    "website": "https://parks.ky.gov",
+    "places": [
+      {
+        "id": "ORG-5009-1",
+        "name": "Kenlake State Resort Park",
+        "city": "Aurora",
+        "region": "KY",
+        "country": "USA",
+        "latitude": 36.7734,
+        "longitude": -88.1361,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5009-2",
+        "name": "Kentucky Dam Village State Resort Park",
+        "city": "Gilbertsville",
+        "region": "KY",
+        "country": "USA",
+        "latitude": 37.0003,
+        "longitude": -88.292,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5009-3",
+        "name": "Paintsville Lake State Park",
+        "city": "Staffordsville",
+        "region": "KY",
+        "country": "USA",
+        "latitude": 37.8415,
+        "longitude": -82.8695,
+        "sports": ["fishing", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5010",
+    "slug": "maine-state-parks",
+    "name": "Maine State Parks",
+    "website": "https://www.maine.gov/dacf/parks/",
+    "places": [
+      {
+        "id": "ORG-5010-1",
+        "name": "Crescent Beach State Park",
+        "city": "Cape Elizabeth",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 43.5626,
+        "longitude": -70.2348,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5010-2",
+        "name": "Damariscotta Lake State Park",
+        "city": "Jefferson",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 44.1979,
+        "longitude": -69.454,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5010-3",
+        "name": "Ferry Beach State Park",
+        "city": "Saco",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 43.4793,
+        "longitude": -70.3893,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5010-4",
+        "name": "Mount Blue State Park",
+        "city": "Weld",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 44.7158,
+        "longitude": -70.399,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5010-5",
+        "name": "Peaks-Kenny State Park",
+        "city": "Dover-Foxcroft",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 45.2614,
+        "longitude": -69.2823,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5010-6",
+        "name": "Popham Beach State Park",
+        "city": "Phippsburg",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 43.7424,
+        "longitude": -69.7952,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5010-7",
+        "name": "Range Pond State Park",
+        "city": "Poland",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 44.0354,
+        "longitude": -70.3378,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5010-8",
+        "name": "Reid State Park",
+        "city": "Georgetown",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 43.8043,
+        "longitude": -69.7555,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5010-9",
+        "name": "Sebago Lake State Park",
+        "city": "Casco",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 43.9216,
+        "longitude": -70.5768,
+        "sports": ["beach", "fishing"]
+      },
+      {
+        "id": "ORG-5010-10",
+        "name": "Swan Lake State Park",
+        "city": "Swanville",
+        "region": "ME",
+        "country": "USA",
+        "latitude": 44.5684,
+        "longitude": -68.9803,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5011",
+    "slug": "maryland-state-parks",
+    "name": "Maryland State Parks",
+    "website": "https://dnr.maryland.gov/publiclands",
+    "places": [
+      {
+        "id": "ORG-5011-1",
+        "name": "Assateague State Park",
+        "city": "Berlin",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 38.2272,
+        "longitude": -75.1451,
+        "sports": ["beach", "fishing"]
+      },
+      {
+        "id": "ORG-5011-2",
+        "name": "Cunningham Falls State Park",
+        "city": "Thurmont",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.6066,
+        "longitude": -77.4505,
+        "sports": ["trails", "beach", "fishing"]
+      },
+      {
+        "id": "ORG-5011-3",
+        "name": "Deep Creek Lake State Park",
+        "city": "Swanton",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.5222,
+        "longitude": -79.2926,
+        "sports": ["trails", "beach", "fishing"]
+      },
+      {
+        "id": "ORG-5011-4",
+        "name": "Fair Hill Natural Resources Management Area",
+        "city": "Elkton",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.6058,
+        "longitude": -75.8217,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5011-5",
+        "name": "Greenbrier State Park",
+        "city": "Boonsboro",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.5377,
+        "longitude": -77.6214,
+        "sports": ["trails", "beach"]
+      },
+      {
+        "id": "ORG-5011-6",
+        "name": "Greenwell State Park",
+        "city": "Hollywood",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 38.3659,
+        "longitude": -76.5307,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5011-7",
+        "name": "Gunpowder Falls State Park",
+        "city": "Kingsville",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.359,
+        "longitude": -76.3521,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5011-8",
+        "name": "Herrington Manor State Park",
+        "city": "Oakland",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.4613,
+        "longitude": -79.4601,
+        "sports": ["trails", "beach", "fishing"]
+      },
+      {
+        "id": "ORG-5011-9",
+        "name": "Janes Island State Park",
+        "city": "Crisfield",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 38.0056,
+        "longitude": -75.8682,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5011-10",
+        "name": "Martinak State Park",
+        "city": "Denton",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 38.8602,
+        "longitude": -75.8309,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5011-11",
+        "name": "Morgan Run Natural Environment Area",
+        "city": "Westminster",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.4664,
+        "longitude": -76.9707,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5011-12",
+        "name": "Pocomoke River State Park",
+        "city": "Snow Hill",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 38.1498,
+        "longitude": -75.4233,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-5011-13",
+        "name": "Point Lookout State Park",
+        "city": "Scotland",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 38.058,
+        "longitude": -76.3349,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5011-14",
+        "name": "Rocky Gap State Park",
+        "city": "Flintstone",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.7068,
+        "longitude": -78.6532,
+        "sports": ["trails", "beach", "fishing"]
+      },
+      {
+        "id": "ORG-5011-15",
+        "name": "Sandy Point State Park",
+        "city": "Annapolis",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.0241,
+        "longitude": -76.4088,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5011-16",
+        "name": "Smallwood State Park",
+        "city": "Marbury",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 38.5521,
+        "longitude": -77.1861,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5011-17",
+        "name": "Susquehanna State Park",
+        "city": "Havre de Grace",
+        "region": "MD",
+        "country": "USA",
+        "latitude": 39.6026,
+        "longitude": -76.1526,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5012",
+    "slug": "mississippi-state-parks-and-lakes",
+    "name": "Mississippi State Parks and Lakes",
+    "website": "https://www.mdwfp.com",
+    "places": [
+      {
+        "id": "ORG-5012-1",
+        "name": "Calling Panther Lake",
+        "city": "Crystal Springs",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.99,
+        "longitude": -90.3553,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-2",
+        "name": "Clarkco State Park",
+        "city": "Quitman",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.0977,
+        "longitude": -88.6898,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-3",
+        "name": "Elvis Presley Lake",
+        "city": "Tupelo",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 34.3084,
+        "longitude": -88.8102,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-4",
+        "name": "Golden Memorial State Park",
+        "city": "Walnut Grove",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.5741,
+        "longitude": -89.4059,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-5",
+        "name": "Holmes County State Park",
+        "city": "Durant",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 33.0275,
+        "longitude": -89.9143,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-6",
+        "name": "Kemper County Lake",
+        "city": "De Kalb",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.7731,
+        "longitude": -88.6561,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-7",
+        "name": "Lake Bill Waller",
+        "city": "Columbia",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.1966,
+        "longitude": -89.7168,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-8",
+        "name": "Lake Bogue Homa",
+        "city": "Laurel",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.713,
+        "longitude": -89.0123,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-9",
+        "name": "Lake Claude Bennett",
+        "city": "Rose Hill",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.1439,
+        "longitude": -88.9976,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-10",
+        "name": "Lake Columbia",
+        "city": "Columbia",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.187,
+        "longitude": -89.7364,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-11",
+        "name": "Lake Jeff Davis",
+        "city": "Prentiss",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.5995,
+        "longitude": -89.8747,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-12",
+        "name": "Lake Lamar Bruce",
+        "city": "Saltillo",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 34.3927,
+        "longitude": -88.6702,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-13",
+        "name": "Lake Lowndes State Park",
+        "city": "Columbus",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 33.4327,
+        "longitude": -88.2976,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-14",
+        "name": "Lake Mary Crawford",
+        "city": "Monticello",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.5767,
+        "longitude": -90.158,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-15",
+        "name": "Lake Mike Conner",
+        "city": "Collins",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.5752,
+        "longitude": -89.6501,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-16",
+        "name": "Lake Monroe",
+        "city": "Aberdeen",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 33.9487,
+        "longitude": -88.5658,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-17",
+        "name": "Lake Perry",
+        "city": "Beaumont",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.1577,
+        "longitude": -88.9229,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-18",
+        "name": "Lake Tom Bailey",
+        "city": "Toomsuba",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.4201,
+        "longitude": -88.5167,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-19",
+        "name": "LeFleur's Bluff State Park",
+        "city": "Jackson",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.328,
+        "longitude": -90.1495,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-20",
+        "name": "Leroy Percy State Park",
+        "city": "Hollandale",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 33.1612,
+        "longitude": -90.9342,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-21",
+        "name": "Natchez State Park",
+        "city": "Natchez",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.5429,
+        "longitude": -91.3825,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-22",
+        "name": "Neshoba County Lake",
+        "city": "Philadelphia",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.7682,
+        "longitude": -89.0928,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-23",
+        "name": "Paul B. Johnson State Park",
+        "city": "Hattiesburg",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.1413,
+        "longitude": -89.2407,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-24",
+        "name": "Prentiss Walker Lake",
+        "city": "Mize",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.8664,
+        "longitude": -89.5542,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-25",
+        "name": "Roosevelt State Park",
+        "city": "Morton",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 32.32,
+        "longitude": -89.6774,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-26",
+        "name": "Simpson County Lake",
+        "city": "Mendenhall",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 31.9167,
+        "longitude": -89.7913,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-27",
+        "name": "Tippah County Lake",
+        "city": "Ripley",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 34.7606,
+        "longitude": -88.9422,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5012-28",
+        "name": "Trace State Park",
+        "city": "Belden",
+        "region": "MS",
+        "country": "USA",
+        "latitude": 34.2612,
+        "longitude": -88.9033,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5013",
+    "slug": "new-mexico-state-parks",
+    "name": "New Mexico State Parks",
+    "website": "https://www.emnrd.nm.gov/spd/",
+    "places": [
+      {
+        "id": "ORG-5013-1",
+        "name": "Manzano Mountains State Park",
+        "city": "Mountainair",
+        "region": "NM",
+        "country": "USA",
+        "latitude": 34.602,
+        "longitude": -106.3638,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5014",
+    "slug": "ohio-state-parks",
+    "name": "Ohio State Parks",
+    "website": "https://ohiodnr.gov",
+    "places": [
+      {
+        "id": "ORG-5014-1",
+        "name": "Alum Creek State Park",
+        "city": "Delaware",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.2465,
+        "longitude": -82.962,
+        "sports": ["beach", "cycling"]
+      },
+      {
+        "id": "ORG-5014-2",
+        "name": "Barkcamp State Park",
+        "city": "Belmont",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.041,
+        "longitude": -81.016,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-3",
+        "name": "Buck Creek State Park",
+        "city": "Springfield",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.9668,
+        "longitude": -83.7287,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-4",
+        "name": "Burr Oak State Park",
+        "city": "Glouster",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.5446,
+        "longitude": -82.0315,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-5",
+        "name": "Cowan Lake State Park",
+        "city": "Wilmington",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.3863,
+        "longitude": -83.8993,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-5014-6",
+        "name": "Delaware State Park",
+        "city": "Delaware",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.2858,
+        "longitude": -83.0936,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5014-7",
+        "name": "Findley State Park",
+        "city": "Wellington",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.1305,
+        "longitude": -82.2095,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5014-8",
+        "name": "Grand Lake St. Marys State Park",
+        "city": "St. Marys",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.512,
+        "longitude": -84.5049,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-9",
+        "name": "Guilford Lake State Park",
+        "city": "Lisbon",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.8007,
+        "longitude": -80.8782,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-10",
+        "name": "Headlands Beach State Park",
+        "city": "Mentor",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.7577,
+        "longitude": -81.2879,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5014-11",
+        "name": "Hueston Woods State Park",
+        "city": "College Corner",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.5752,
+        "longitude": -84.7497,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-12",
+        "name": "Indian Lake State Park",
+        "city": "Lakeview",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.503,
+        "longitude": -83.8712,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-5014-13",
+        "name": "Lake Loramie State Park",
+        "city": "Minster",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.3844,
+        "longitude": -84.3584,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-5014-14",
+        "name": "Lake Milton State Park",
+        "city": "Lake Milton",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.0603,
+        "longitude": -80.9632,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-15",
+        "name": "Maumee Bay State Park",
+        "city": "Oregon",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.6813,
+        "longitude": -83.3849,
+        "sports": ["beach", "fishing"]
+      },
+      {
+        "id": "ORG-5014-16",
+        "name": "Portage Lakes State Park",
+        "city": "Akron",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.9682,
+        "longitude": -81.5541,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-17",
+        "name": "Pymatuning State Park",
+        "city": "Andover",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.6064,
+        "longitude": -80.5343,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-18",
+        "name": "Rocky Fork State Park",
+        "city": "Hillsboro",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.1865,
+        "longitude": -83.4903,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-19",
+        "name": "Stonelick State Park",
+        "city": "Pleasant Plain",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.2171,
+        "longitude": -84.069,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-20",
+        "name": "West Branch State Park",
+        "city": "Ravenna",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.1396,
+        "longitude": -81.1311,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5014-21",
+        "name": "Wingfoot Lake State Park",
+        "city": "Mogadore",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 41.0089,
+        "longitude": -81.36,
+        "sports": ["fishing", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5015",
+    "slug": "oregon-state-parks",
+    "name": "Oregon State Parks",
+    "website": "https://stateparks.oregon.gov",
+    "places": [
+      {
+        "id": "ORG-5015-1",
+        "name": "Beverly Beach State Park",
+        "city": "Newport",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.73,
+        "longitude": -124.0522,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5015-2",
+        "name": "D River State Recreation Site",
+        "city": "Lincoln City",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.9674,
+        "longitude": -124.0173,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5015-3",
+        "name": "Milo McIver State Park",
+        "city": "Estacada",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 45.2992,
+        "longitude": -122.3677,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5015-4",
+        "name": "The Cove Palisades State Park",
+        "city": "Culver",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 44.5627,
+        "longitude": -121.2771,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5015-5",
+        "name": "William M. Tugman State Park, Eel Lake",
+        "city": "Lakeside",
+        "region": "OR",
+        "country": "USA",
+        "latitude": 43.6104,
+        "longitude": -124.1745,
+        "sports": ["fishing", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5016",
+    "slug": "utah-state-parks",
+    "name": "Utah State Parks",
+    "website": "https://stateparks.utah.gov",
+    "places": [
+      {
+        "id": "ORG-5016-1",
+        "name": "Deer Creek State Park",
+        "city": "Midway",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.4357,
+        "longitude": -111.4969,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5016-2",
+        "name": "Escalante Petrified Forest State Park, Wide Hollow Reservoir",
+        "city": "Escalante",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 37.7912,
+        "longitude": -111.6167,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5016-3",
+        "name": "Huntington State Park",
+        "city": "Huntington",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 39.3471,
+        "longitude": -110.9482,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5016-4",
+        "name": "Jordanelle State Park",
+        "city": "Heber City",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.6261,
+        "longitude": -111.4138,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5016-5",
+        "name": "Millsite State Park",
+        "city": "Ferron",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 39.0916,
+        "longitude": -111.1927,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5016-6",
+        "name": "Palisade State Park",
+        "city": "Sterling",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 39.2187,
+        "longitude": -111.6599,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5016-7",
+        "name": "Rockport State Park",
+        "city": "Peoa",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.772,
+        "longitude": -111.392,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5016-8",
+        "name": "Scofield State Park",
+        "city": "Scofield",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 39.7761,
+        "longitude": -111.1529,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5016-9",
+        "name": "Utah Lake State Park",
+        "city": "Provo",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.2366,
+        "longitude": -111.7382,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5016-10",
+        "name": "Yuba State Park",
+        "city": "Levan",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 39.3554,
+        "longitude": -111.9432,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5017",
+    "slug": "virginia-state-parks",
+    "name": "Virginia State Parks",
+    "website": "https://www.dcr.virginia.gov/state-parks/",
+    "places": [
+      {
+        "id": "ORG-5017-1",
+        "name": "Bear Creek Lake State Park",
+        "city": "Cumberland",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.5294,
+        "longitude": -78.2716,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5017-2",
+        "name": "Belle Isle State Park",
+        "city": "Lancaster",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.779,
+        "longitude": -76.5973,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-5017-3",
+        "name": "Claytor Lake State Park",
+        "city": "Dublin",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.0572,
+        "longitude": -80.6277,
+        "sports": ["trails", "fishing"]
+      },
+      {
+        "id": "ORG-5017-4",
+        "name": "Douthat State Park",
+        "city": "Millboro",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.8971,
+        "longitude": -79.8087,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5017-5",
+        "name": "Fairy Stone State Park",
+        "city": "Stuart",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.7846,
+        "longitude": -80.0935,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5017-6",
+        "name": "First Landing State Park",
+        "city": "Virginia Beach",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.9057,
+        "longitude": -76.0193,
+        "sports": ["trails", "beach"]
+      },
+      {
+        "id": "ORG-5017-7",
+        "name": "Holliday Lake State Park",
+        "city": "Appomattox",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.3989,
+        "longitude": -78.6397,
+        "sports": ["beach", "fishing"]
+      },
+      {
+        "id": "ORG-5017-8",
+        "name": "Hungry Mother State Park",
+        "city": "Marion",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.8823,
+        "longitude": -81.5357,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5017-9",
+        "name": "James River State Park",
+        "city": "Gladstone",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.6257,
+        "longitude": -78.8086,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5017-10",
+        "name": "Kiptopeke State Park",
+        "city": "Cape Charles",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.1658,
+        "longitude": -75.978,
+        "sports": ["beach", "fishing"]
+      },
+      {
+        "id": "ORG-5017-11",
+        "name": "Leesylvania State Park",
+        "city": "Woodbridge",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.5921,
+        "longitude": -77.2603,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5017-12",
+        "name": "Machicomoco State Park",
+        "city": "Hayes",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.3035,
+        "longitude": -76.5424,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5017-13",
+        "name": "Mason Neck State Park",
+        "city": "Lorton",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.6761,
+        "longitude": -77.2274,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5017-14",
+        "name": "New River Trail State Park",
+        "city": "Max Meadows",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.8328,
+        "longitude": -80.8765,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5017-15",
+        "name": "Pocahontas State Park",
+        "city": "Chesterfield",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.364,
+        "longitude": -77.5808,
+        "sports": ["cycling"]
+      },
+      {
+        "id": "ORG-5017-16",
+        "name": "Powhatan State Park",
+        "city": "Powhatan",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.6755,
+        "longitude": -77.9306,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5017-17",
+        "name": "Shenandoah River State Park",
+        "city": "Bentonville",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.8522,
+        "longitude": -78.3255,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5017-18",
+        "name": "Smith Mountain Lake State Park",
+        "city": "Huddleston",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.0878,
+        "longitude": -79.5958,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5017-19",
+        "name": "Westmoreland State Park",
+        "city": "Montross",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 38.161,
+        "longitude": -76.8648,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5017-20",
+        "name": "Wilderness Road State Park",
+        "city": "Ewing",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 36.6327,
+        "longitude": -83.5241,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5017-21",
+        "name": "York River State Park",
+        "city": "Williamsburg",
+        "region": "VA",
+        "country": "USA",
+        "latitude": 37.4051,
+        "longitude": -76.7144,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5018",
+    "slug": "west-virginia-state-parks",
+    "name": "West Virginia State Parks",
+    "website": "https://wvstateparks.com",
+    "places": [
+      {
+        "id": "ORG-5018-1",
+        "name": "Beech Fork State Park",
+        "city": "Barboursville",
+        "region": "WV",
+        "country": "USA",
+        "latitude": 38.3102,
+        "longitude": -82.3478,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5018-2",
+        "name": "Tomlinson Run State Park",
+        "city": "New Manchester",
+        "region": "WV",
+        "country": "USA",
+        "latitude": 40.5489,
+        "longitude": -80.5895,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5019",
+    "slug": "wyoming-state-parks",
+    "name": "Wyoming State Parks",
+    "website": "https://wyoparks.wyo.gov",
+    "places": [
+      {
+        "id": "ORG-5019-1",
+        "name": "Bear River State Park",
+        "city": "Evanston",
+        "region": "WY",
+        "country": "USA",
+        "latitude": 41.2613,
+        "longitude": -110.9382,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5019-2",
+        "name": "Edness K. Wilkins State Park",
+        "city": "Evansville",
+        "region": "WY",
+        "country": "USA",
+        "latitude": 42.8541,
+        "longitude": -106.1786,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5019-3",
+        "name": "Seminoe State Park",
+        "city": "Sinclair",
+        "region": "WY",
+        "country": "USA",
+        "latitude": 42.027,
+        "longitude": -106.835,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5019-4",
+        "name": "South Pass City State Historic Site",
+        "city": "South Pass City",
+        "region": "WY",
+        "country": "USA",
+        "latitude": 42.4692,
+        "longitude": -108.8032,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5020",
+    "slug": "columbus-and-franklin-county-metro-parks",
+    "name": "Columbus and Franklin County Metro Parks",
+    "website": "https://www.metroparks.net",
+    "places": [
+      {
+        "id": "ORG-5020-1",
+        "name": "Chestnut Ridge Metro Park",
+        "city": "Carroll",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.525,
+        "longitude": -81.0927,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5020-2",
+        "name": "Columbus and Franklin County Metro Parks",
+        "city": "Westerville",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.1234,
+        "longitude": -82.9133,
+        "sports": ["trails"]
+      },
+      {
+        "id": "ORG-5020-3",
+        "name": "Prairie Oaks Metro Park",
+        "city": "West Jefferson",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.9944,
+        "longitude": -83.2559,
+        "sports": ["paddling"]
+      },
+      {
+        "id": "ORG-5020-4",
+        "name": "Quarry Trails Metro Park",
+        "city": "Columbus",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.0029,
+        "longitude": -83.0991,
+        "sports": ["fishing", "paddling"]
+      },
+      {
+        "id": "ORG-5020-5",
+        "name": "Scioto Grove Metro Park",
+        "city": "Grove City",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 39.8466,
+        "longitude": -83.0242,
+        "sports": ["fishing"]
+      },
+      {
+        "id": "ORG-5020-6",
+        "name": "Sharon Woods Metro Park",
+        "city": "Westerville",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.1168,
+        "longitude": -82.9612,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5022",
+    "slug": "mohonk-preserve",
+    "name": "Mohonk Preserve",
+    "website": "https://www.mohonkpreserve.org",
+    "places": [
+      {
+        "id": "ORG-5022-1",
+        "name": "Mohonk Preserve",
+        "city": "Gardiner",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 41.7632,
+        "longitude": -74.1689,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5023",
+    "slug": "city-of-long-beach-new-york",
+    "name": "City of Long Beach (New York)",
+    "website": "https://www.longbeachny.gov",
+    "places": [
+      {
+        "id": "ORG-5023-1",
+        "name": "Long Beach boardwalk beaches",
+        "city": "Long Beach",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.5858,
+        "longitude": -73.6654,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5024",
+    "slug": "town-of-east-hampton",
+    "name": "Town of East Hampton",
+    "website": "https://ehamptonny.gov",
+    "places": [
+      {
+        "id": "ORG-5024-1",
+        "name": "Ditch Plains Beach",
+        "city": "Montauk",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 41.0403,
+        "longitude": -71.9174,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5025",
+    "slug": "town-of-southampton",
+    "name": "Town of Southampton",
+    "website": "https://www.southamptontownny.gov",
+    "places": [
+      {
+        "id": "ORG-5025-1",
+        "name": "Foster Memorial Beach",
+        "city": "Sag Harbor",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 41.0,
+        "longitude": -72.3216,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5025-2",
+        "name": "Ponquogue Beach",
+        "city": "Hampton Bays",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 40.8378,
+        "longitude": -72.4887,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5026",
+    "slug": "dutchess-county-parks",
+    "name": "Dutchess County Parks",
+    "website": "https://www.dutchessny.gov/Departments/Parks/Parks.htm",
+    "places": [
+      {
+        "id": "ORG-5026-1",
+        "name": "Wilcox Memorial Park",
+        "city": "Milan",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 41.955,
+        "longitude": -73.7296,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5027",
+    "slug": "monroe-county-parks",
+    "name": "Monroe County Parks",
+    "website": "https://www.monroecounty.gov/parks",
+    "places": [
+      {
+        "id": "ORG-5027-1",
+        "name": "Ontario Beach Park",
+        "city": "Rochester",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 43.2587,
+        "longitude": -77.6077,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5028",
+    "slug": "new-york-state-department-of-environmental-conservation",
+    "name": "New York State Department of Environmental Conservation",
+    "website": "https://dec.ny.gov",
+    "places": [
+      {
+        "id": "ORG-5028-1",
+        "name": "Lake George Beach",
+        "city": "Lake George",
+        "region": "NY",
+        "country": "USA",
+        "latitude": 43.4155,
+        "longitude": -73.7029,
+        "sports": ["beach"]
       }
     ]
   }
