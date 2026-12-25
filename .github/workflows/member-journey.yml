@@ -1,6 +1,25 @@
+# Member journey: a robot signs in as a made-up member, opens Home, a conversation and an event,
+# and can write nothing (admin/member-journey.mjs). Failing twice in a row sends the
+# administrators a push.
+#
+# On live it runs after each release and on the schedule, as the store review's Demo Peer.
+# Settings, in the environments site-tests and site-live: the variable JOURNEY_EVENT_TITLE; the
+# secrets JOURNEY_EMAIL, JOURNEY_PASSWORD and JOURNEY_RESULT_TOKEN (the vault's
+# member_journey_result_token); JOURNEY_THREAD_ID and JOURNEY_EVENT_ID, either way. Without the
+# token nothing runs.
+#
+# While a build is in App Store review, set the variable JOURNEY_PAUSED to yes on site-live: the
+# reviewer may block or delete what the robot opens. After scripts/demo-reviewers.mjs --reset,
+# set JOURNEY_THREAD_ID to the new conversation, then remove JOURNEY_PAUSED.
+
 name: Member journey
 
 on:
+  # Site has finished on main. The first step below asks whether it released the app.
+  workflow_run:
+    workflows: [Site]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '13,43 * * * *'
   workflow_dispatch:
@@ -20,7 +39,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: member-journey-${{ inputs.target || (github.event_name == 'schedule' && 'live' || 'tests') }}
+  group: member-journey-${{ inputs.target || ((github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'live' || 'tests') }}
   cancel-in-progress: false
 
 jobs:
@@ -30,13 +49,13 @@ jobs:
       (inputs.target != 'live' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: ${{ (inputs.target == 'live' || github.event_name == 'schedule') && 'site-live' || 'site-tests' }}
+    environment: ${{ (inputs.target == 'live' || github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'site-live' || 'site-tests' }}
     env:
-      JOURNEY_TARGET: ${{ inputs.target || (github.event_name == 'schedule' && 'live' || 'tests') }}
+      JOURNEY_TARGET: ${{ inputs.target || ((github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'live' || 'tests') }}
       JOURNEY_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
       JOURNEY_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
-      JOURNEY_THREAD_ID: ${{ vars.JOURNEY_THREAD_ID }}
-      JOURNEY_EVENT_ID: ${{ vars.JOURNEY_EVENT_ID }}
+      JOURNEY_THREAD_ID: ${{ secrets.JOURNEY_THREAD_ID || vars.JOURNEY_THREAD_ID }}
+      JOURNEY_EVENT_ID: ${{ secrets.JOURNEY_EVENT_ID || vars.JOURNEY_EVENT_ID }}
       JOURNEY_EVENT_TITLE: ${{ vars.JOURNEY_EVENT_TITLE }}
       JOURNEY_EMAIL: ${{ secrets.JOURNEY_EMAIL }}
       JOURNEY_PASSWORD: ${{ secrets.JOURNEY_PASSWORD }}
@@ -44,8 +63,22 @@ jobs:
     steps:
       - id: config
         name: Check configuration
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAUSED: ${{ vars.JOURNEY_PAUSED }}
+          RELEASED: ${{ github.event.workflow_run.head_sha }}
         run: |
           set -eu
+          if [ "$PAUSED" = yes ]; then
+            echo "::notice::Member journey is paused for this environment (JOURNEY_PAUSED)."
+            exit 0
+          fi
+          # Site tags the commit when it releases the app, not for the admin site or the wiki.
+          if [ -n "$RELEASED" ] && ! gh api "repos/$GITHUB_REPOSITORY/git/matching-refs/tags/release-" \
+               --paginate --jq '.[].object.sha' | grep -Fx "$RELEASED" >/dev/null; then
+            echo "::notice::That push did not release the app."
+            exit 0
+          fi
           if [ -z "$JOURNEY_RESULT_TOKEN" ]; then
             echo "::notice::Member journey reporting has not been configured for this environment."
             exit 0

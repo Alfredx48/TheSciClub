@@ -163,7 +163,9 @@ citing a HANDOFF section mean), `932a809` (product decisions). Comments citing
   `deleteme@` are in the review notes (all Zoho aliases; passwords only in
   App Store Connect and the owner's password manager). Don't use the demo
   accounts during review; after release run `scripts/demo-reviewers.mjs
-  --live --reset`, and keep them for every update. A rejection arrives in
+  --live --reset`, and keep them for every update. The live member journey
+  signs in as Demo Peer: pause it during review and give it the new
+  conversation after a reset (`.github/workflows/member-journey.yml`). A rejection arrives in
   App Store Connect → App Review. Owner-side sheet:
   `owner-files/app-store/CURRENT/submission-guide-click-by-click.md`
   (untracked; `owner-files/app-store/README.md` lists the rest).
