@@ -36,6 +36,14 @@ it('finds a page in another language in the file it shares with others', async (
   expect((await ask('/pl/org/none')).status).toBe(404);
 });
 
+it('turns away crawlers that train AI models, and no search engine', async () => {
+  const from = async (agent: string) =>
+    (await ask('/pl/org/borp', { 'User-Agent': `Mozilla/5.0 (compatible; ${agent}/1.0)` })).status;
+  expect(await from('Bytespider')).toBe(403);
+  for (const agent of ['Googlebot', 'Applebot', 'GPTBot', 'ClaudeBot', 'facebookexternalhit'])
+    expect([agent, await from(agent)]).toEqual([agent, 200]);
+});
+
 it('is asked for the pages of every language but English', () => {
   for (const id of LANGUAGE_IDS.filter((one) => one !== 'en'))
     expect(toml).toContain(`"/${id}", "/${id}/*"`);
