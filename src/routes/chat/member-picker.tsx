@@ -1,6 +1,8 @@
 import { useMemo, useState } from 'react';
 import { MemberAvatar } from '@/components/member-avatar';
+import { MoreRows } from '@/components/more-rows';
 import { useBrowseMembers } from '@/lib/members';
+import { useRowWindow } from '@/lib/row-window';
 import { matchesSearch } from '@/lib/search';
 import { cityAndState, injuryLabel } from '@/types/domain';
 
@@ -58,6 +60,7 @@ export function MemberPicker({
       .filter((member) => !exclude.has(member.id))
       .filter((member) => matchesSearch([member.displayName, member.username], needle));
   }, [members, exclude, filter]);
+  const { shown, limit, more } = useRowWindow(offered, filter, picked);
 
   const chosen = new Set(picked);
 
@@ -105,8 +108,11 @@ export function MemberPicker({
         // stick or a head pointer. In `em`, so it grows with the text size
         // instead of cropping more rows at `larger`. Eighteen shows five or six
         // people and still leaves the button and its sentence on screen.
-        <div className="mt-2.5 max-h-[18em] overflow-y-auto rounded-[14px] border border-line bg-paper px-3.5">
-          {offered.map((member) => {
+        //
+        // No scroll anchoring: held at people picked from far down, the list would load all the
+        // rows between, one page after another.
+        <div className="mt-2.5 max-h-[18em] overflow-y-auto [overflow-anchor:none] rounded-[14px] border border-line bg-paper px-3.5">
+          {shown.map((member) => {
             const level = injuryLabel(member);
             return (
               // The row is the label, so the whole of it is the target — a
@@ -145,6 +151,11 @@ export function MemberPicker({
               </label>
             );
           })}
+          {shown.length < offered.length ? (
+            <MoreRows key={limit} more={more}>
+              Show more members
+            </MoreRows>
+          ) : null}
         </div>
       )}
     </>
