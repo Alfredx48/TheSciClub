@@ -44,10 +44,10 @@ export function wordsBesideClubLink(
   if (!text) return null;
   const words = text
     .replace(/https?:\/\/[^\s<>"]+/gi, (address) => {
-      const found = toClubLink(address.replace(/[.,;:!?)\]]+$/, ''));
+      const found = toClubLink(address.replace(/(?<![.,;:!?)\]])[.,;:!?)\]]+$/, ''));
       return found?.kind === link.kind && found.href === link.href ? '' : address;
     })
-    .replace(/[ \t]+\n/g, '\n')
+    .replace(/(?<![ \t])[ \t]+\n/g, '\n')
     .replace(/\n{3,}/g, '\n\n')
     .trim();
   return words === '' ? null : words;

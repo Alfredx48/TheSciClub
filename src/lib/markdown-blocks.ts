@@ -3,12 +3,15 @@
  * (wiki/rich-text.tsx) reads the same, and must not load what finds a post's @names.
  */
 
-const HEADING = /^(#{1,3})\s+(.+)$/;
-const BULLET = /^\s*[-*•]\s+(.+)$/;
-const NUMBERED = /^\s*(\d{1,3})[.)]\s+(.+)$/;
+const HEADING = /^(#{1,3})\s+(\S.*)$/;
+const BULLET = /^\s*[-*•]\s+(\S.*)$/;
+const NUMBERED = /^\s*(\d{1,3})[.)]\s+(\S.*)$/;
 const QUOTE = /^\s*>\s?(.*)$/;
 /** A photograph, alone on its line. */
 export const PHOTO = /^\s*!\[[^\]\n]*\]\(([^)\s]+)\)\s*$/;
+
+/** How far marks nest in marks, and quotes in quotes. */
+const DEEPEST = 100;
 
 /** Inline pieces: words, or a mark around more pieces. */
 export type Inline =
@@ -25,7 +28,7 @@ export type Block =
   | { kind: 'photo'; path: string };
 
 /** The text's blocks, as every reader of it sees them. */
-export function parseBlocks(text: string): Block[] {
+export function parseBlocks(text: string, depth = 0): Block[] {
   const blocks: Block[] = [];
   let paragraph: string[] = [];
   let list = null as { ordered: boolean; start: number; items: string[] } | null;
@@ -47,7 +50,7 @@ export function parseBlocks(text: string): Block[] {
     list = null;
   };
   const closeQuote = () => {
-    if (quote) blocks.push({ kind: 'quote', blocks: parseBlocks(quote.join('\n')) });
+    if (quote) blocks.push({ kind: 'quote', blocks: parseBlocks(quote.join('\n'), depth + 1) });
     quote = null;
   };
   const closeAll = () => {
@@ -58,7 +61,7 @@ export function parseBlocks(text: string): Block[] {
 
   for (const raw of text.replace(/\r\n?/g, '\n').split('\n')) {
     const line = raw.trimEnd();
-    const quoted = QUOTE.exec(line);
+    const quoted = depth < DEEPEST ? QUOTE.exec(line) : null;
     if (quoted) {
       closeParagraph();
       closeList();
@@ -106,8 +109,60 @@ export function parseBlocks(text: string): Block[] {
  * _…_) and links ([words](address)). Markers must hug their words, so
  * "2 * 3 * 4" and snake_case_words stay as typed.
  */
-const INLINE =
-  /\\([\\`*_{}[\]()#+\-.!>•])|\[([^\]\n]+)\]\(([^)\s]+)\)|\*\*(?=\S)(.+?)(?<=\S)\*\*|(?<![\w*])\*(?=\S)(.+?)(?<=\S)\*(?![\w*])|(?<![\w_])_(?=\S)(.+?)(?<=\S)_(?![\w_])/g;
+const MARK = /\\([\\`*_{}[\]()#+\-.!>•])|\[|\*\*(?=\S)|(?<![\w*])\*(?=\S)|(?<![\w_])_(?=\S)/g;
+/** What closes each, or the end of the line it is on. */
+export const BOLD_END = /(?<=\S)\*\*|[\n\r\u2028\u2029]/g;
+const STAR_END = /(?<=\S)\*(?![\w*])|[\n\r\u2028\u2029]/g;
+const UNDERSCORE_END = /(?<=\S)_(?![\w_])|[\n\r\u2028\u2029]/g;
+const LINK_WORDS_END = /[\]\n]/g;
+const LINK_HREF_END = /[)\s]/g;
+
+/**
+ * Where `pattern` next matches, asked from left to right. The answer is kept until it is passed,
+ * so a line is read through once for each kind of mark.
+ */
+function finder(text: string, pattern: RegExp): (from: number) => number {
+  let found = -1;
+  return (from) => {
+    if (found < from) {
+      pattern.lastIndex = from;
+      found = pattern.exec(text)?.index ?? text.length;
+    }
+    return found;
+  };
+}
+
+interface Marked {
+  words: string;
+  href?: string;
+  /** Just past the closing mark. */
+  end: number;
+}
+/** What the mark opening at a place holds, or null when nothing closes it. Asked from left to right. */
+type Reader = (at: number) => Marked | null;
+
+export function markReader(text: string, mark: string, close: RegExp): Reader {
+  const next = finder(text, close);
+  return (at) => {
+    const start = at + mark.length;
+    const end = next(start + 1);
+    return text.startsWith(mark, end)
+      ? { words: text.slice(start, end), end: end + mark.length }
+      : null;
+  };
+}
+
+export function linkReader(text: string): Reader {
+  const wordsEnd = finder(text, LINK_WORDS_END);
+  const hrefEnd = finder(text, LINK_HREF_END);
+  return (at) => {
+    const words = wordsEnd(at + 1);
+    if (words === at + 1 || !text.startsWith('](', words)) return null;
+    const href = hrefEnd(words + 2);
+    if (href === words + 2 || text[href] !== ')') return null;
+    return { words: text.slice(at + 1, words), href: text.slice(words + 2, href), end: href + 1 };
+  };
+}
 
 /** An address of the web, its https:// written or not: "example.org/a", never "rooms/a.jpg". */
 const WEB = /^(?:https?:\/\/\S+|(?:[a-z0-9-]+\.)+[a-z]{2,}(?:[/?#]\S*)?)$/i;
@@ -116,33 +171,50 @@ const withScheme = (address: string) =>
 
 /** A line's pieces, with the marks a paste left as characters read as marks (`mended`). */
 export function parseInline(text: string): Inline[] {
-  return mended(readInline(text));
+  return mended(inline(text, 0));
 }
 
-function readInline(text: string): Inline[] {
+function inline(text: string, depth: number): Inline[] {
   const out: Inline[] = [];
   let words = '';
   const flush = () => {
     if (words) out.push({ kind: 'text', text: words });
     words = '';
   };
+  const link = linkReader(text);
+  const bold = markReader(text, '**', BOLD_END);
+  const star = markReader(text, '*', STAR_END);
+  const underscore = markReader(text, '_', UNDERSCORE_END);
   let at = 0;
-  for (const match of text.matchAll(INLINE)) {
-    words += text.slice(at, match.index);
-    const [whole, escaped, linkText, href, bold, starItalic, underscoreItalic] = match;
+  let from = 0;
+  while (depth < DEEPEST) {
+    MARK.lastIndex = from;
+    const match = MARK.exec(text);
+    if (!match) break;
+    const [mark, escaped] = match;
+    const start = match.index;
     if (escaped !== undefined) {
-      words += escaped;
-    } else if (linkText !== undefined && href !== undefined) {
-      flush();
-      out.push({ kind: 'link', href: withScheme(href), children: readInline(linkText) });
-    } else if (bold !== undefined) {
-      flush();
-      out.push({ kind: 'bold', children: readInline(bold) });
-    } else {
-      flush();
-      out.push({ kind: 'italic', children: readInline(starItalic ?? underscoreItalic ?? '') });
+      words += text.slice(at, start) + escaped;
+      at = from = start + mark.length;
+      continue;
     }
-    at = match.index + whole.length;
+    const isBold = mark === '**' ? bold(start) : null;
+    let found = isBold;
+    if (mark === '[') found = link(start);
+    else if (mark === '_') found = underscore(start);
+    // Two stars that are not bold may still open italic, as one may.
+    else if (!found && !/[\w*]/.test(text[start - 1] ?? '')) found = star(start);
+    if (!found) {
+      from = start + 1;
+      continue;
+    }
+    words += text.slice(at, start);
+    flush();
+    const children = inline(found.words, depth + 1);
+    if (found.href !== undefined)
+      out.push({ kind: 'link', href: withScheme(found.href), children });
+    else out.push({ kind: isBold ? 'bold' : 'italic', children });
+    at = from = found.end;
   }
   words += text.slice(at);
   flush();

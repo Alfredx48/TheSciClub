@@ -57,6 +57,25 @@ export interface MentionOrganization {
 /** As the database reads them: not inside a word or an address, a trailing "." or "_" left off. */
 const MENTION = /(?<![A-Za-z0-9_.@])@([A-Za-z0-9._]+)/g;
 
+type Names = { id: string; name: string; length: number }[];
+const namesRead = new WeakMap<readonly MentionOrganization[], Names>();
+
+/** The organizations' names in small letters, longest first: worked out once for each list. */
+function namesOf(organizations: readonly MentionOrganization[]): Names {
+  const read =
+    namesRead.get(organizations) ??
+    [...organizations]
+      .sort((a, b) => b.name.length - a.name.length)
+      .map(({ id, name }) => ({
+        id,
+        name: name.trim().toLowerCase(),
+        length: name.trim().length,
+      }))
+      .filter(({ name }) => name !== '');
+  namesRead.set(organizations, read);
+  return read;
+}
+
 /**
  * The text's @mentions: an organization by its full name ("@NorCal SCI"),
  * longest name first, case aside, not inside a word; then @usernames.
@@ -66,18 +85,18 @@ export function splitMentions(
   organizations: readonly MentionOrganization[] = [],
 ): MentionPiece[] {
   if (organizations.length === 0 || !text.includes('@')) return splitUsernames(text);
-  const names = [...organizations].sort((a, b) => b.name.length - a.name.length);
+  const names = namesOf(organizations);
+  const longest = Math.max(0, ...names.map(({ name }) => name.length));
   const pieces: MentionPiece[] = [];
   let from = 0;
   for (let at = text.indexOf('@'); at !== -1; at = text.indexOf('@', at + 1)) {
     if (at < from || /[A-Za-z0-9_.@]/.test(text[at - 1] ?? '')) continue;
-    const rest = text.slice(at + 1).toLowerCase();
-    const found = names.find((org) => {
-      const name = org.name.trim().toLowerCase();
-      return name !== '' && rest.startsWith(name) && !/[A-Za-z0-9]/.test(rest[name.length] ?? '');
-    });
+    const rest = text.slice(at + 1, at + longest + 2).toLowerCase();
+    const found = names.find(
+      ({ name }) => rest.startsWith(name) && !/[A-Za-z0-9]/.test(rest[name.length] ?? ''),
+    );
     if (!found) continue;
-    const end = at + 1 + found.name.trim().length;
+    const end = at + 1 + found.length;
     pieces.push(...splitUsernames(text.slice(from, at)));
     pieces.push({ kind: 'organization', text: text.slice(at, end), id: found.id });
     from = end;
@@ -91,7 +110,7 @@ function splitUsernames(text: string): MentionPiece[] {
   let at = 0;
   for (const match of text.matchAll(MENTION)) {
     const raw = match[1] ?? '';
-    const username = raw.toLowerCase().replace(/[._]+$/, '');
+    const username = raw.toLowerCase().replace(/(?<![._])[._]+$/, '');
     if (!isValidUsername(username)) continue;
     if (match.index > at) pieces.push({ kind: 'text', text: text.slice(at, match.index) });
     pieces.push({ kind: 'mention', text: `@${raw.slice(0, username.length)}`, username });

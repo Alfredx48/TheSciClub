@@ -190,7 +190,8 @@ function textblockMarkdown(nodes: DocNode[], breaks: boolean): string {
 
   // The words as typed, to judge each character by what is around it.
   const whole = segments.map((s) => s.text).join('');
-  const hasLink = segments.some((s) => s.marks?.link);
+  // A "[" before this could open a link.
+  const lastBracket = segments.some((s) => s.marks?.link) ? whole.length : whole.lastIndexOf(']');
 
   // Spaces at the edge of a mark go outside it: "** word**" is not bold.
   const pieces: Segment[] = [];
@@ -260,7 +261,7 @@ function textblockMarkdown(nodes: DocNode[], breaks: boolean): string {
       return;
     }
     close(piece.marks);
-    out += escapeText(piece.text, whole, start, hasLink, open.link !== null);
+    out += escapeText(piece.text, whole, start, lastBracket, open.link !== null);
   });
   close(NO_MARKS);
 
@@ -293,7 +294,7 @@ function escapeText(
   text: string,
   whole: string,
   start: number,
-  hasLink: boolean,
+  lastBracket: number,
   inLink: boolean,
 ): string {
   let out = '';
@@ -313,7 +314,7 @@ function escapeText(
     } else if (ch === '_') {
       out += (wordBefore && wordAfter) || (spaceBefore && spaceAfter) ? '_' : '\\_';
     } else if (ch === '[') {
-      out += hasLink || whole.slice(at).includes(']') ? '\\[' : '[';
+      out += at < lastBracket ? '\\[' : '[';
     } else if (ch === ']' && inLink) {
       // A link's words cannot hold "]"; the nearest that can.
       out += ')';
