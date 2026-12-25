@@ -78793,7 +78793,7 @@
         "country": "USA",
         "latitude": 33.674,
         "longitude": -86.8085,
-        "sports": ["fishing"]
+        "sports": ["fishing", "trails"]
       }
     ]
   },
@@ -79577,7 +79577,6 @@
     "id": "ORG-6058",
     "slug": "therapeutic-riding-center-of-huntington-beach",
     "name": "Therapeutic Riding Center of Huntington Beach",
-    "website": "https://trchb.com",
     "places": [
       {
         "id": "ORG-6058",
@@ -79620,7 +79619,7 @@
         "country": "USA",
         "latitude": 34.4114,
         "longitude": -119.857,
-        "sports": ["fitness", "court"]
+        "sports": ["fitness", "court", "cycling", "golf", "paddling"]
       }
     ]
   },
@@ -80181,7 +80180,7 @@
         "country": "USA",
         "latitude": 32.8341,
         "longitude": -117.1239,
-        "sports": ["fitness"]
+        "sports": ["fitness", "swimming"]
       }
     ]
   },
@@ -80427,7 +80426,6 @@
     "id": "ORG-6108",
     "slug": "ahead-with-horses",
     "name": "AHEAD With Horses",
-    "website": "https://aheadwithhorses.com",
     "places": [
       {
         "id": "ORG-6108",
@@ -81116,7 +81114,7 @@
         "country": "USA",
         "latitude": 41.3321,
         "longitude": -71.9066,
-        "sports": ["sailing", "surf"]
+        "sports": ["sailing", "surf", "paddling"]
       }
     ]
   },
@@ -81150,7 +81148,7 @@
         "country": "USA",
         "latitude": 41.7571,
         "longitude": -72.7433,
-        "sports": ["court"]
+        "sports": ["court", "swimming", "cycling"]
       }
     ]
   },
@@ -81834,7 +81832,7 @@
         "country": "USA",
         "latitude": 27.947,
         "longitude": -82.4575,
-        "sports": ["swimming", "fitness"]
+        "sports": ["swimming", "fitness", "court"]
       }
     ]
   },
@@ -81885,7 +81883,7 @@
         "country": "USA",
         "latitude": 34.0696,
         "longitude": -84.6769,
-        "sports": ["court"]
+        "sports": ["court", "fitness"]
       }
     ]
   },
@@ -82491,7 +82489,7 @@
         "country": "USA",
         "latitude": 21.3127,
         "longitude": -158.0061,
-        "sports": ["court", "swimming", "shooting"]
+        "sports": ["court", "swimming", "shooting", "fitness"]
       }
     ]
   },
@@ -82524,7 +82522,7 @@
         "country": "USA",
         "latitude": 20.9093,
         "longitude": -156.3693,
-        "sports": ["surf"]
+        "sports": ["surf", "fitness", "beach"]
       }
     ]
   },
@@ -82644,7 +82642,7 @@
         "country": "USA",
         "latitude": 42.4954,
         "longitude": -96.3895,
-        "sports": ["court"]
+        "sports": ["court", "golf"]
       }
     ]
   },
@@ -82898,7 +82896,7 @@
         "country": "USA",
         "latitude": 38.0226,
         "longitude": -89.2432,
-        "sports": ["court", "fishing", "shooting"]
+        "sports": ["court", "fishing", "shooting", "snow"]
       }
     ]
   },
@@ -82915,7 +82913,7 @@
         "country": "USA",
         "latitude": 41.897,
         "longitude": -87.9437,
-        "sports": ["court"]
+        "sports": ["court", "running"]
       }
     ]
   },
@@ -84187,7 +84185,7 @@
         "country": "USA",
         "latitude": 42.3834,
         "longitude": -71.4211,
-        "sports": ["beach", "fitness"]
+        "sports": ["beach", "fitness", "trails"]
       }
     ]
   },
@@ -85877,7 +85875,7 @@
         "country": "USA",
         "latitude": 38.553,
         "longitude": -76.5773,
-        "sports": ["fitness"]
+        "sports": ["fitness", "swimming"]
       }
     ]
   },
@@ -86081,7 +86079,7 @@
         "country": "USA",
         "latitude": 42.7359,
         "longitude": -83.4188,
-        "sports": ["snow"]
+        "sports": ["snow", "court", "fitness"]
       }
     ]
   },
@@ -86200,7 +86198,7 @@
         "country": "USA",
         "latitude": 43.0269,
         "longitude": -85.612,
-        "sports": ["court", "swimming", "cycling", "fitness"]
+        "sports": ["court", "swimming", "cycling", "fitness", "running"]
       }
     ]
   },
@@ -86504,7 +86502,7 @@
         "country": "USA",
         "latitude": 42.6592,
         "longitude": -83.344,
-        "sports": ["paddling", "cycling", "ice", "shooting", "fishing", "fitness"]
+        "sports": ["paddling", "cycling", "ice", "shooting", "fishing", "fitness", "trails"]
       }
     ]
   },
@@ -87430,7 +87428,7 @@
         "country": "USA",
         "latitude": 35.571,
         "longitude": -82.5527,
-        "sports": ["fitness", "trails"]
+        "sports": ["fitness", "trails", "court"]
       }
     ]
   },
@@ -87463,7 +87461,7 @@
         "country": "USA",
         "latitude": 34.0419,
         "longitude": -77.8998,
-        "sports": ["beach"]
+        "sports": ["beach", "surf"]
       }
     ]
   },
@@ -87918,7 +87916,7 @@
         "country": "USA",
         "latitude": 46.8647,
         "longitude": -96.8291,
-        "sports": ["court", "golf"]
+        "sports": ["court", "golf", "trails"]
       }
     ]
   },
@@ -88698,7 +88696,7 @@
         "country": "USA",
         "latitude": 40.6782,
         "longitude": -73.9442,
-        "sports": ["fitness"]
+        "sports": ["fitness", "climbing"]
       }
     ]
   },
@@ -89411,7 +89409,7 @@
         "country": "USA",
         "latitude": 39.7252,
         "longitude": -82.6052,
-        "sports": ["court"]
+        "sports": ["court", "swimming"]
       }
     ]
   },
@@ -89816,7 +89814,7 @@
         "country": "USA",
         "latitude": 45.5117,
         "longitude": -122.6825,
-        "sports": ["climbing", "swimming", "cycling", "paddling", "snow"]
+        "sports": ["climbing", "swimming", "cycling", "paddling", "snow", "fitness", "trails"]
       }
     ]
   },
@@ -89935,7 +89933,7 @@
         "country": "USA",
         "latitude": 40.5936,
         "longitude": -75.4784,
-        "sports": ["court"]
+        "sports": ["court", "fitness"]
       }
     ]
   },
@@ -90376,23 +90374,6 @@
         "latitude": 40.6854,
         "longitude": -75.2735,
         "sports": ["court"]
-      }
-    ]
-  },
-  {
-    "id": "ORG-6671",
-    "slug": "ivy-hill-therapeutic-equestrian-center",
-    "name": "Ivy Hill Therapeutic Equestrian Center",
-    "website": "https://www.ivyhillequestrian.org",
-    "places": [
-      {
-        "id": "ORG-6671",
-        "city": "Perkasie",
-        "region": "PA",
-        "country": "USA",
-        "latitude": 40.3268,
-        "longitude": -75.2464,
-        "sports": ["horses"]
       }
     ]
   },
@@ -91255,7 +91236,7 @@
         "country": "USA",
         "latitude": 30.1582,
         "longitude": -96.3956,
-        "sports": ["shooting"]
+        "sports": ["shooting", "horses", "swimming", "fishing", "paddling", "climbing"]
       }
     ]
   },
@@ -91289,7 +91270,7 @@
         "country": "USA",
         "latitude": 30.2413,
         "longitude": -96.578,
-        "sports": ["shooting"]
+        "sports": ["shooting", "horses", "swimming"]
       }
     ]
   },
@@ -91696,7 +91677,7 @@
         "country": "USA",
         "latitude": 30.0283,
         "longitude": -97.8545,
-        "sports": ["court", "fitness", "swimming"]
+        "sports": ["court", "fitness", "swimming", "paddling"]
       }
     ]
   },
@@ -91786,23 +91767,6 @@
     ]
   },
   {
-    "id": "ORG-6762",
-    "slug": "all-star-equestrian-foundation",
-    "name": "All Star Equestrian Foundation",
-    "website": "https://www.allstarfoundation.org",
-    "places": [
-      {
-        "id": "ORG-6762",
-        "city": "Mansfield",
-        "region": "TX",
-        "country": "USA",
-        "latitude": 32.5692,
-        "longitude": -97.1205,
-        "sports": ["horses"]
-      }
-    ]
-  },
-  {
     "id": "ORG-6763",
     "slug": "manegait-therapeutic-horsemanship",
     "name": "ManeGait Therapeutic Horsemanship",
@@ -91883,7 +91847,7 @@
         "country": "USA",
         "latitude": 33.1498,
         "longitude": -97.6886,
-        "sports": ["court", "golf"]
+        "sports": ["court", "golf", "swimming", "shooting", "climbing"]
       }
     ]
   },
@@ -92420,7 +92384,7 @@
         "country": "USA",
         "latitude": 38.8532,
         "longitude": -77.299,
-        "sports": ["golf"]
+        "sports": ["court"]
       }
     ]
   },
@@ -92580,7 +92544,6 @@
     "id": "ORG-6812",
     "slug": "grazn-acres-therapeutic-riding",
     "name": "Graz'n Acres Therapeutic Riding",
-    "website": "https://www.graznacres.org",
     "places": [
       {
         "id": "ORG-6812",
@@ -93796,7 +93759,7 @@
         "country": "USA",
         "latitude": 42.9604,
         "longitude": -88.2493,
-        "sports": ["fitness"]
+        "sports": ["fitness", "court"]
       }
     ]
   },
@@ -97727,6 +97690,329 @@
         "latitude": 43.4155,
         "longitude": -73.7029,
         "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6256",
+    "slug": "lily-cache-special-recreation-association",
+    "name": "Lily Cache Special Recreation Association",
+    "website": "https://bolingbrookparks.org",
+    "places": [
+      {
+        "id": "ORG-6256",
+        "city": "Bolingbrook",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.6949,
+        "longitude": -88.0578,
+        "sports": ["swimming", "fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6260",
+    "slug": "kts-kids",
+    "name": "KTS Kids",
+    "website": "https://www.ktskids.com",
+    "places": [
+      {
+        "id": "ORG-6260",
+        "city": "Chicago",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.837,
+        "longitude": -87.6849,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6262",
+    "slug": "northern-illinois-special-recreation-association",
+    "name": "Northern Illinois Special Recreation Association",
+    "website": "https://nisra.org",
+    "places": [
+      {
+        "id": "ORG-6262",
+        "city": "Crystal Lake",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 42.232,
+        "longitude": -88.3099,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6265",
+    "slug": "decatur-park-district-special-recreation",
+    "name": "Decatur Park District Special Recreation",
+    "website": "https://www.decatur-parks.org",
+    "places": [
+      {
+        "id": "ORG-6265",
+        "city": "Decatur",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 39.8278,
+        "longitude": -88.9457,
+        "sports": ["court", "running"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6269",
+    "slug": "west-suburban-special-recreation-association",
+    "name": "West Suburban Special Recreation Association",
+    "website": "https://wssra.net",
+    "places": [
+      {
+        "id": "ORG-6269",
+        "city": "Franklin Park",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.9318,
+        "longitude": -87.853,
+        "sports": ["court", "swimming"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6272",
+    "slug": "special-recreation-of-joliet-and-channahon",
+    "name": "Special Recreation of Joliet and Channahon",
+    "website": "https://jolietpark.org",
+    "places": [
+      {
+        "id": "ORG-6272",
+        "city": "Joliet",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.522,
+        "longitude": -88.1518,
+        "sports": ["ice"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6281",
+    "slug": "northern-will-county-special-recreation-association",
+    "name": "Northern Will County Special Recreation Association",
+    "website": "https://nwcsra.org",
+    "places": [
+      {
+        "id": "ORG-6281",
+        "city": "Romeoville",
+        "region": "IL",
+        "country": "USA",
+        "latitude": 41.6445,
+        "longitude": -88.0818,
+        "sports": ["fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6288",
+    "slug": "bloomington-parks-and-recreation-inclusive-recreation",
+    "name": "Bloomington Parks and Recreation Inclusive Recreation",
+    "website": "https://www.bloomington.in.gov/node/6205",
+    "places": [
+      {
+        "id": "ORG-6288",
+        "city": "Bloomington",
+        "region": "IN",
+        "country": "USA",
+        "latitude": 39.1696,
+        "longitude": -86.5362,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6332",
+    "slug": "brookline-therapeutic-recreation",
+    "name": "Brookline Therapeutic Recreation",
+    "website": "https://www.brooklinerec.com/152/Therapeutic-Recreation",
+    "places": [
+      {
+        "id": "ORG-6332",
+        "city": "Brookline",
+        "region": "MA",
+        "country": "USA",
+        "latitude": 42.3093,
+        "longitude": -71.1344,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6396",
+    "slug": "michigan-paralyzed-veterans-of-america",
+    "name": "Michigan Paralyzed Veterans of America",
+    "website": "https://www.michiganpva.org",
+    "places": [
+      {
+        "id": "ORG-6396",
+        "city": "Brighton",
+        "region": "MI",
+        "country": "USA",
+        "latitude": 42.571,
+        "longitude": -83.8128,
+        "sports": ["running"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6436",
+    "slug": "minnesota-paralyzed-veterans-of-america",
+    "name": "Minnesota Paralyzed Veterans of America",
+    "website": "https://www.mnpva.org",
+    "places": [
+      {
+        "id": "ORG-6436",
+        "city": "Minneapolis",
+        "region": "MN",
+        "country": "USA",
+        "latitude": 44.9019,
+        "longitude": -93.204,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6458",
+    "slug": "adaptive-warrior-kc-foundation",
+    "name": "Adaptive Warrior KC Foundation",
+    "website": "https://adaptivewarriorkc.com",
+    "places": [
+      {
+        "id": "ORG-6458",
+        "city": "Kansas City",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 39.1251,
+        "longitude": -94.5503,
+        "sports": ["court", "running"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6459",
+    "slug": "adventure-is-accessible",
+    "name": "Adventure Is Accessible",
+    "website": "https://adventureisaccessible.org",
+    "places": [
+      {
+        "id": "ORG-6459",
+        "city": "Kansas City",
+        "region": "MO",
+        "country": "USA",
+        "latitude": 39.1251,
+        "longitude": -94.5503,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6527",
+    "slug": "eastern-adaptive-sports",
+    "name": "Eastern Adaptive Sports",
+    "website": "https://www.easternadaptivesports.org",
+    "places": [
+      {
+        "id": "ORG-6527",
+        "city": "North Woodstock",
+        "region": "NH",
+        "country": "USA",
+        "latitude": 44.0396,
+        "longitude": -71.6954,
+        "sports": ["surf", "snow"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6561",
+    "slug": "nevada-paralyzed-veterans-of-america",
+    "name": "Nevada Paralyzed Veterans of America",
+    "website": "https://www.nevadapva.org",
+    "places": [
+      {
+        "id": "ORG-6561",
+        "city": "Las Vegas",
+        "region": "NV",
+        "country": "USA",
+        "latitude": 36.1642,
+        "longitude": -115.2238,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6620",
+    "slug": "integrity-gymnastics-hugs",
+    "name": "Integrity Gymnastics HUGS",
+    "website": "https://www.integritygym.com/Special-Needs-Hugs",
+    "places": [
+      {
+        "id": "ORG-6620",
+        "city": "Plain City",
+        "region": "OH",
+        "country": "USA",
+        "latitude": 40.1321,
+        "longitude": -83.1974,
+        "sports": ["fitness"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6688",
+    "slug": "city-of-charleston-therapeutic-recreation",
+    "name": "City of Charleston Therapeutic Recreation",
+    "website": "https://charleston-sc.gov/2303/Therapeutic-Recreation",
+    "places": [
+      {
+        "id": "ORG-6688",
+        "city": "Charleston",
+        "region": "SC",
+        "country": "USA",
+        "latitude": 32.7767,
+        "longitude": -79.9294,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6790",
+    "slug": "university-of-utah-adaptive-sports",
+    "name": "University of Utah Adaptive Sports",
+    "website": "https://campusrec.utah.edu/intramural-sports/adaptive-sports.php",
+    "places": [
+      {
+        "id": "ORG-6790",
+        "city": "Salt Lake City",
+        "region": "UT",
+        "country": "USA",
+        "latitude": 40.7769,
+        "longitude": -111.931,
+        "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-6853",
+    "slug": "wisconsin-paralyzed-veterans-of-america",
+    "name": "Wisconsin Paralyzed Veterans of America",
+    "website": "https://wisconsinpva.org/",
+    "places": [
+      {
+        "id": "ORG-6853",
+        "city": "Milwaukee",
+        "region": "WI",
+        "country": "USA",
+        "latitude": 43.0409,
+        "longitude": -87.898,
+        "sports": ["court"]
       }
     ]
   }
