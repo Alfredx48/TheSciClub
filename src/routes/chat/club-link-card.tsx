@@ -12,6 +12,7 @@ import {
   useEventIdOf,
   useOwnRsvp,
 } from '@/lib/chat/club-links';
+import { useMinute } from '@/lib/chat/use-minute';
 import { isEventOver } from '@/lib/event-over';
 import { setRsvp } from '@/lib/events';
 import { useOrganizations } from '@/lib/organizations';
@@ -41,6 +42,8 @@ function SharedEventLink({ linkRef }: { linkRef: string }) {
 }
 
 function SharedEventCard({ eventId }: { eventId: string }) {
+  // It may end while it is on screen.
+  useMinute();
   const navigate = useNavigate();
   const { userId } = useAccount();
   const memberId = userId ?? null;
