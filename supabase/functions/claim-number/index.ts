@@ -58,7 +58,7 @@ const deps: Deps = {
     return ((await response.json()) as { status?: string }).status === 'approved';
   },
   async claim(phone) {
-    const rows = await rpc('claim_number_given_before_codes', { p_phone: phone });
+    const rows = await rpc('claim_number_for_sign_in', { p_phone: phone });
     const row = Array.isArray(rows) ? (rows[0] as { member_id?: string; email?: string }) : null;
     return row?.member_id && row.email ? { memberId: row.member_id, email: row.email } : null;
   },
@@ -77,6 +77,9 @@ const deps: Deps = {
       properties?: { hashed_token?: string };
     };
     return body.hashed_token ?? body.properties?.hashed_token ?? null;
+  },
+  async nameToken(phone, token) {
+    return (await rpc('name_hand_off_token', { p_hand_off: phone, p_token: token })) === true;
   },
   async sendEmail(to, email) {
     if (!RESEND_API_KEY || !INVITE_FROM) {

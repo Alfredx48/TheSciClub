@@ -64,7 +64,9 @@ const deps: Deps = {
       method: 'DELETE',
       headers: serviceHeaders,
     });
-    if (!response.ok) console.error('invite-signup: could not remove', account, response.status);
+    if (response.ok || response.status === 404) return true;
+    console.error('invite-signup: could not remove', account, response.status);
+    return false;
   },
   async textInviteNumber(token) {
     const response = await serviceRpc('text_invite_for_token', { p_token: token });
@@ -83,11 +85,7 @@ const deps: Deps = {
     return typeof made.id === 'string' ? made.id : null;
   },
   async noteTextedJoin(account) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/note_texted_join`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({ p_account: account }),
-    });
+    const response = await serviceRpc('note_texted_join', { p_account: account });
     return response.ok && (await response.json()) === true;
   },
 };

@@ -59,14 +59,32 @@ export interface Deps {
   ): Promise<string | null>;
   /** Notes the account's address as unproven (note_unproven_email). */
   noteUnproven(account: string): Promise<boolean>;
-  /** Deletes an account just made. */
-  removeUser(account: string): Promise<void>;
+  /** Deletes an account just made: true once it is gone. */
+  removeUser(account: string): Promise<boolean>;
   /** The number a texted invitation's token went to (eleven digits); null for any token not usable. */
   textInviteNumber(token: string): Promise<string | null>;
   /** Makes the account with the number confirmed: its id, or null if refused for any reason. */
   createConfirmedPhoneUser(number: string, password: string): Promise<string | null>;
   /** Notes the account as joined by a texted link (note_texted_join). */
   noteTextedJoin(account: string): Promise<boolean>;
+}
+
+/**
+ * True once the account just made is noted. Otherwise, refused, failed or not
+ * answered, the account is taken away again, tried twice: without its note it
+ * would read as proven.
+ */
+async function notedOrRemoved(
+  deps: Deps,
+  account: string,
+  note: (account: string) => Promise<boolean>,
+): Promise<boolean> {
+  if (await note(account).catch(() => false)) return true;
+  for (let tries = 0; tries < 2; tries += 1) {
+    if (await deps.removeUser(account).catch(() => false)) return false;
+  }
+  console.error('invite-signup: an account was left without its note');
+  return false;
 }
 
 async function byText(body: Record<string, unknown>, deps: Deps): Promise<{ created: boolean }> {
@@ -79,9 +97,7 @@ async function byText(body: Record<string, unknown>, deps: Deps): Promise<{ crea
   if ((await deps.textInviteNumber(token.trim())) !== number) return { created: false };
   const account = await deps.createConfirmedPhoneUser(number, password);
   if (!account) return { created: false };
-  if (await deps.noteTextedJoin(account)) return { created: true };
-  await deps.removeUser(account);
-  return { created: false };
+  return { created: await notedOrRemoved(deps, account, (id) => deps.noteTextedJoin(id)) };
 }
 
 async function make(
@@ -93,9 +109,9 @@ async function make(
 ): Promise<{ created: boolean }> {
   const account = await deps.createConfirmedUser(address, password, metadata);
   if (!account) return { created: false };
-  if (proven || (await deps.noteUnproven(account))) return { created: true };
-  await deps.removeUser(account);
-  return { created: false };
+  return {
+    created: proven || (await notedOrRemoved(deps, account, (id) => deps.noteUnproven(id))),
+  };
 }
 
 export async function inviteSignup(body: unknown, deps: Deps): Promise<{ created: boolean }> {

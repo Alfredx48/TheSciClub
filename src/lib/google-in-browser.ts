@@ -90,7 +90,7 @@ export async function makePairing(): Promise<{ secret: string; pairing: string }
   return { secret, pairing: await pairingFor(secret) };
 }
 
-/** The sha256 hex of the secret, as redeem_home_screen_pairing works it out. */
+/** The sha256 hex of the secret, as start_home_screen_pairing works it out. */
 export async function pairingFor(secret: string): Promise<string> {
   const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(secret));
   return hex(new Uint8Array(digest));

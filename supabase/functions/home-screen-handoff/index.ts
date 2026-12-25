@@ -7,7 +7,8 @@
  * iOS copied into the app when it was added. Redeeming it answers the account's
  * address; Auth's admin generate_link then makes a one-time sign-in for it,
  * and the app exchanges its hash for a session of its own (verifyOtp). Nothing
- * is emailed. The rules are in handler.ts.
+ * is emailed, so the database is told which token it is before the app gets it
+ * (name_hand_off_token, 20261225050000). The rules are in handler.ts.
  *
  * `POST { pairing }` is the other way in (the owner, 2026-10-14;
  * 20261015010000): the secret the app kept when it sent the member to Chrome or
@@ -29,7 +30,7 @@ Deno.serve(async (request) => {
   const payload: unknown = await request.json().catch(() => null);
   const result = await handOff(payload, {
     async redeem(code) {
-      const response = await serviceRpc('redeem_home_screen_handoff', { code });
+      const response = await serviceRpc('start_home_screen_handoff', { code });
       if (!response.ok) {
         console.error('home-screen-handoff: redeem failed', response.status);
         return null;
@@ -38,7 +39,7 @@ Deno.serve(async (request) => {
       return typeof email === 'string' && email !== '' ? email : null;
     },
     async redeemWithSecret(code, verifier) {
-      const response = await serviceRpc('redeem_app_handoff', { code, verifier });
+      const response = await serviceRpc('start_app_handoff', { code, verifier });
       if (!response.ok) {
         console.error('home-screen-handoff: redeem with secret failed', response.status);
         return null;
@@ -47,7 +48,7 @@ Deno.serve(async (request) => {
       return typeof email === 'string' && email !== '' ? email : null;
     },
     async redeemPairing(secret) {
-      const response = await serviceRpc('redeem_home_screen_pairing', { secret });
+      const response = await serviceRpc('start_home_screen_pairing', { secret });
       if (!response.ok) {
         console.error('home-screen-handoff: redeem pairing failed', response.status);
         return null;
@@ -70,6 +71,17 @@ Deno.serve(async (request) => {
         properties?: { hashed_token?: string };
       };
       return link.hashed_token ?? link.properties?.hashed_token ?? null;
+    },
+    async nameToken(started, tokenHash) {
+      const response = await serviceRpc('name_hand_off_token', {
+        p_hand_off: started,
+        p_token: tokenHash,
+      });
+      if (!response.ok) {
+        console.error('home-screen-handoff: name_hand_off_token failed', response.status);
+        return false;
+      }
+      return (await response.json()) === true;
     },
   });
   return corsReply(result.status, result.body);

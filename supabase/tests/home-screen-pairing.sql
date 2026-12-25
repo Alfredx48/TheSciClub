@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Home Screen pairings (20261015010000)
 -- ============================================================================
--- pair_home_screen_app(pairing) for a signed-in account, redeem_home_screen_
+-- pair_home_screen_app(pairing) for a signed-in account, start_home_screen_
 -- pairing(secret) for the service role (the edge function) only. Each answer
 -- is printed and read against its expect line:
 --
@@ -49,7 +49,7 @@ grant all on secrets to authenticated, service_role, anon;
 
 \echo '== 1. not filled yet: expect <null> =='
 set local role service_role;
-select public.redeem_home_screen_pairing((select secret from secrets where label = 'first')) as not_yet;
+select public.start_home_screen_pairing((select secret from secrets where label = 'first')) as not_yet;
 reset role;
 
 \echo '== 2. signed in: expect t, then t (the same account renews it), 1 row =='
@@ -73,8 +73,8 @@ select u.email as holder from public.home_screen_pairings p join auth.users u on
 
 \echo '== 4. the service role redeems once: expect pairing@probe.test, then <null> =='
 set local role service_role;
-select public.redeem_home_screen_pairing((select secret from secrets where label = 'first')) as first_use;
-select public.redeem_home_screen_pairing((select secret from secrets where label = 'first')) as second_use;
+select public.start_home_screen_pairing((select secret from secrets where label = 'first')) as first_use;
+select public.start_home_screen_pairing((select secret from secrets where label = 'first')) as second_use;
 reset role;
 
 \echo '== 5. expect t, t, 1 row, <null> (replaced), t, <null> (expired), f, <null>, <null>, <null> =='
@@ -86,7 +86,7 @@ reset role;
 select count(*) as rows_for_account from public.home_screen_pairings
  where user_id = 'aaaaaaaa-1015-0000-0000-000000000001';
 set local role service_role;
-select public.redeem_home_screen_pairing((select secret from secrets where label = 'first')) as replaced;
+select public.start_home_screen_pairing((select secret from secrets where label = 'first')) as replaced;
 reset role;
 set local role authenticated;
 select public.pair_home_screen_app((select pairing from secrets where label = 'late')) as late_filled_hidden;
@@ -94,15 +94,15 @@ reset role;
 update public.home_screen_pairings set expires_at = now() - interval '1 second'
  where user_id = 'aaaaaaaa-1015-0000-0000-000000000001';
 set local role service_role;
-select public.redeem_home_screen_pairing((select secret from secrets where label = 'late')) as expired;
+select public.start_home_screen_pairing((select secret from secrets where label = 'late')) as expired;
 reset role;
 set local role authenticated;
 select public.pair_home_screen_app('not-a-pairing') as malformed;
 reset role;
 set local role service_role;
-select public.redeem_home_screen_pairing('') as empty;
-select public.redeem_home_screen_pairing((select pairing from secrets where label = 'second')) as pairing_not_secret;
-select public.redeem_home_screen_pairing(repeat('x', 43)) as unknown;
+select public.start_home_screen_pairing('') as empty;
+select public.start_home_screen_pairing((select pairing from secrets where label = 'second')) as pairing_not_secret;
+select public.start_home_screen_pairing(repeat('x', 43)) as unknown;
 reset role;
 
 \echo '== 6. grants: expect four permission ERRORs =='
@@ -113,12 +113,12 @@ rollback to savepoint anon_pair;
 
 savepoint anon_redeem;
 set local role anon;
-select public.redeem_home_screen_pairing('whatever');
+select public.start_home_screen_pairing('whatever');
 rollback to savepoint anon_redeem;
 
 savepoint member_redeem;
 set local role authenticated;
-select public.redeem_home_screen_pairing('whatever');
+select public.start_home_screen_pairing('whatever');
 rollback to savepoint member_redeem;
 
 savepoint member_read;

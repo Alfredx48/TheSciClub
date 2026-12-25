@@ -49,9 +49,9 @@ select count(*), date_trunc('second', min(expires_at - now()))
   from public.home_screen_handoffs where user_id = 'aaaaaaaa-1515-0000-0000-00000000000a';
 \echo ''
 \echo '== 4. the earlier press no longer signs in; the latest does, once (expect null, ada1515@example.com, null) =='
-select public.redeem_home_screen_handoff(current_setting('probe.first'));
-select public.redeem_home_screen_handoff(current_setting('probe.latest'));
-select public.redeem_home_screen_handoff(current_setting('probe.latest'));
+select public.start_home_screen_handoff(current_setting('probe.first'));
+select public.start_home_screen_handoff(current_setting('probe.latest'));
+select public.start_home_screen_handoff(current_setting('probe.latest'));
 
 \echo ''
 \echo '== 5. a code /app-sign-in binds to the app''s secret (20261115110000) =='
@@ -64,15 +64,15 @@ set local role authenticated;
 select public.issue_app_handoff_for('not-a-pairing');
 select set_config('probe.bound', public.issue_app_handoff_for(encode(extensions.digest(repeat('s', 43), 'sha256'), 'hex')), true) is not null as bound;
 reset role;
-select public.redeem_home_screen_handoff(current_setting('probe.bound'));
+select public.start_home_screen_handoff(current_setting('probe.bound'));
 select count(*) from public.home_screen_handoffs where challenge is not null;
-select public.redeem_app_handoff(current_setting('probe.bound'), repeat('x', 43));
-select public.redeem_app_handoff(current_setting('probe.bound'), repeat('s', 43));
+select public.start_app_handoff(current_setting('probe.bound'), repeat('x', 43));
+select public.start_app_handoff(current_setting('probe.bound'), repeat('s', 43));
 set local role authenticated;
 select set_config('probe.bound', public.issue_app_handoff_for(encode(extensions.digest(repeat('s', 43), 'sha256'), 'hex')), true) is not null as bound;
 reset role;
-select public.redeem_app_handoff(current_setting('probe.bound'), repeat('s', 43));
-select public.redeem_app_handoff(current_setting('probe.bound'), repeat('s', 43));
+select public.start_app_handoff(current_setting('probe.bound'), repeat('s', 43));
+select public.start_app_handoff(current_setting('probe.bound'), repeat('s', 43));
 set local role anon;
 select public.issue_app_handoff_for(repeat('a', 64));
 reset role;

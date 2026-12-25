@@ -10,6 +10,7 @@ function deps(overrides: Partial<Deps> = {}) {
     checkCode: () => Promise.resolve(true),
     claim: () => Promise.resolve({ memberId: 'm1', email: 'sam@example.com' }),
     signInToken: () => Promise.resolve('hash'),
+    nameToken: () => Promise.resolve(true),
     sendEmail: (to, email) => {
       emails.push(`${to}: ${email.text}`);
       return Promise.resolve(true);
@@ -61,5 +62,20 @@ describe('signing in by a number given before codes', () => {
     expect(emails[0]).toMatch(/^sam@example\.com: /);
     expect(emails[0]).toContain('(415) •••-••01');
     expect(emails[0]).not.toContain('555');
+  });
+
+  // 20261225050000: as home-screen-handoff's.
+  it('hands out no token the database did not take as this number’s, and still tells the address', async () => {
+    for (const nameToken of [
+      vi.fn(() => Promise.resolve(false)),
+      vi.fn(() => Promise.reject(new Error('no answer'))),
+    ]) {
+      const { all, emails } = deps({ nameToken });
+      expect((await claimNumber({ phone: '14155550101', code: '123456' }, all)).body).toEqual({
+        claimed: true,
+      });
+      expect(nameToken).toHaveBeenCalledWith('14155550101', 'hash');
+      expect(emails).toHaveLength(1);
+    }
   });
 });
