@@ -21,7 +21,7 @@ import {
   Users,
 } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { ScreenBack } from '@/components/back-line';
 import { LoadingCards } from '@/components/loading-cards';
 import { MemberAvatar } from '@/components/member-avatar';
@@ -46,6 +46,7 @@ import {
   type WaitingNotification,
   waitingFor,
 } from '@/lib/notifications';
+import { NOTIFICATION_PARAM } from '@/lib/push/opened-notification';
 import { cn } from '@/lib/utils';
 import { importantWords } from '@/routes/chat/important';
 import { useTextLinkCode } from '@/routes/text-link/follow';
@@ -143,9 +144,13 @@ export default function NotificationsPage() {
     }
   }, []);
 
+  // Read again when a pressed push opens this page while it is already open,
+  // once OpenedNotification has taken the push's tag off the address.
+  const { key, search } = useLocation();
+  const arrived = new URLSearchParams(search).has(NOTIFICATION_PARAM) ? null : key;
   useEffect(() => {
-    void load();
-  }, [load]);
+    if (arrived !== null) void load();
+  }, [load, arrived]);
 
   async function loadEarlier() {
     const last = items.at(-1);

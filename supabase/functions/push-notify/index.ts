@@ -27,7 +27,7 @@
 import { sendTrackedEmail } from '../_shared/email-clicks.ts';
 import { fromWithName, signedPhotoUrl } from '../_shared/event-invite-email.ts';
 import { apnsDevice, apnsGone, apnsKeys, sendApns } from './apns.ts';
-import { compose, type Owed, type PushMessage } from './compose.ts';
+import { combineOrgEvents, compose, type Owed, type PushMessage } from './compose.ts';
 import { type DueChange, eventChangeEmail } from './event-change-email.ts';
 import { EVENTS } from './events.ts';
 import { type DueInvite, memberInviteEmail } from './invite-email.ts';
@@ -175,7 +175,7 @@ Deno.serve(async (request) => {
     console.error('push-notify: push_owed failed', owedResponse.status, text);
     return reply(502, { error: 'could not read who is owed' });
   }
-  const owed = (await owedResponse.json()) as Owed[];
+  const owed = combineOrgEvents((await owedResponse.json()) as Owed[]);
 
   const gone: string[] = [];
   let sent = 0;
