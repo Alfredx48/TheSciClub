@@ -84,4 +84,30 @@ describe("a city's members on the map", () => {
       screen.getByRole('button', { name: 'Member 1, C5–C8 · 30 · San Jose, CA' }),
     ).toBeVisible();
   });
+
+  // Sheets drew every row at once: thousands of members froze an old phone.
+  it('draws a long list in parts, every member still reachable from the keyboard', async () => {
+    const many = Array.from({ length: 70 }, (_, i) =>
+      makeMember({ id: `n${i}`, displayName: `Neighbor ${i + 1}`, city: 'San Jose' }),
+    );
+    renderSheet(many, true);
+    // The count is of everybody, not of the rows drawn so far.
+    expect(screen.getByRole('dialog', { name: '70 members in this area' })).toBeInTheDocument();
+    const names = () => screen.getAllByRole('button', { name: /^Neighbor/ });
+    expect(names()).toHaveLength(30);
+
+    const more = () => screen.queryByRole('button', { name: 'Show more members' });
+    more()?.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(names()).toHaveLength(60);
+    // Focus goes on to the first new row, not back to the top of the page.
+    expect(names()[30]).toHaveFocus();
+
+    more()?.focus();
+    await userEvent.keyboard('{Enter}');
+    expect(names().map((row) => row.getAttribute('aria-label')?.split(',')[0])).toEqual(
+      many.map((member) => member.displayName),
+    );
+    expect(more()).toBeNull();
+  });
 });
