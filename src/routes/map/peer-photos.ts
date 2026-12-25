@@ -1,4 +1,4 @@
-import { forgetSignedUrls, isMemberPhoto, thumbPath } from '@/lib/chat/attachments';
+import { forgetSignedUrls, isMemberPhoto, thumbPath, tinyPath } from '@/lib/chat/attachments';
 import type { MapLibreMap } from '@/lib/map';
 import { photoBroke } from '@/lib/shared-reads';
 import { type Badge, pixelRatio, put } from '@/routes/map/organization-badges';
@@ -23,7 +23,7 @@ const HEAD = '"Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif';
 
 export interface PhotoSource {
   photoPath: string;
-  /** Signed URL of the small copy; null until signed, or refused. */
+  /** URL of the tiny copy; null until the map wants it and it is signed, or if refused. */
   url: string | null;
 }
 
@@ -96,6 +96,8 @@ const failedUrl = new Map<string, string>();
 const sources = new WeakMap<MapLibreMap, Map<string, PhotoSource>>();
 /** Which members' boxes each map was given, so only those follow a change. */
 const drawn = new WeakMap<MapLibreMap, Set<string>>();
+/** Told of a member whose box is drawn without their photograph, which has no URL yet. */
+const wants = new WeakMap<MapLibreMap, (memberId: string) => void>();
 
 /** For tests. */
 export function forgetPhotoBoxes(): void {
@@ -110,7 +112,7 @@ async function decode(path: string, url: string): Promise<Badge | null> {
     const response = await fetch(url, { mode: 'cors', referrerPolicy: 'no-referrer' });
     if (!response.ok) {
       // The file is gone (a changed photo) or the URL is: sign again, read again.
-      forgetSignedUrls('photos', [path, thumbPath(path)]);
+      forgetSignedUrls('photos', [path, thumbPath(path), tinyPath(path)]);
       if (isMemberPhoto(path)) photoBroke();
       return null;
     }
@@ -153,6 +155,7 @@ function draw(map: MapLibreMap, memberId: string): void {
   }
   if (one === undefined) one = drawPhotoBox({ one: true });
   put(map, id, one);
+  if (source && !source.url) wants.get(map)?.(memberId);
   if (!source?.url || failedUrl.get(source.photoPath) === source.url) return;
   const path = source.photoPath;
   void load(path, source.url).then((badge) => {
@@ -167,13 +170,26 @@ export function addPhotoBox(map: MapLibreMap, id: string): void {
   if (isPhotoBox(id)) draw(map, id.slice(PHOTO_PREFIX.length));
 }
 
-/** Each lone member's photograph; a box already drawn follows a change. */
-export function setPhotoBoxes(map: MapLibreMap, next: Map<string, PhotoSource>): void {
+/**
+ * Each lone member's photograph; a box already drawn follows a change. `want` is told of each
+ * box the map draws whose photograph has no URL yet, so only those are signed and downloaded.
+ */
+export function setPhotoBoxes(
+  map: MapLibreMap,
+  next: Map<string, PhotoSource>,
+  want: (memberId: string) => void,
+): void {
+  wants.set(map, want);
   const before = sources.get(map);
   sources.set(map, next);
   for (const memberId of drawn.get(map) ?? []) {
     const old = before?.get(memberId);
     const now = next.get(memberId);
+    if (now && !now.url && !finished.has(now.photoPath)) {
+      // Asked for again (back online): the URL that failed may be tried once more.
+      failedUrl.delete(now.photoPath);
+      want(memberId);
+    }
     if (now && (old?.photoPath !== now.photoPath || old.url !== now.url)) draw(map, memberId);
   }
 }
