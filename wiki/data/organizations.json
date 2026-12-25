@@ -59441,8 +59441,8 @@
         "city": "Jamestown",
         "region": "PA",
         "country": "USA",
-        "latitude": 40.4037,
-        "longitude": -78.6588,
+        "latitude": 41.5926,
+        "longitude": -80.5099,
         "sports": ["paddling"]
       },
       {
@@ -95716,8 +95716,8 @@
         "city": "Cottonwood",
         "region": "AZ",
         "country": "USA",
-        "latitude": 34.7539,
-        "longitude": -112.0208,
+        "latitude": 34.7532,
+        "longitude": -112.0149,
         "sports": ["fishing"]
       },
       {
@@ -96022,8 +96022,8 @@
         "city": "LeRoy",
         "region": "IL",
         "country": "USA",
-        "latitude": 42.4551,
-        "longitude": -88.7634,
+        "latitude": 40.4102,
+        "longitude": -88.7335,
         "sports": ["fishing"]
       },
       {
@@ -97538,8 +97538,8 @@
         "city": "Carroll",
         "region": "OH",
         "country": "USA",
-        "latitude": 40.525,
-        "longitude": -81.0927,
+        "latitude": 39.806,
+        "longitude": -82.7578,
         "sports": ["fishing"]
       },
       {
