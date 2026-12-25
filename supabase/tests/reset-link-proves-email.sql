@@ -126,6 +126,13 @@ select pg_temp.new_link('u', 'token-u3');
 select pg_temp.later('u');
 
 \echo '== the reset link =='
+-- Not finished yet: a sign-in with its code given out, the link being opened
+-- now by a PKCE client, a Google being added, and a texted code.
+insert into auth.flow_state (id, user_id, linking_target_id, auth_code_issued_at, provider_type, authentication_method, created_at, updated_at)
+values (gen_random_uuid(), pg_temp.id('u'), null, now(), 'probe-given', 'oauth', now(), now()),
+       (gen_random_uuid(), pg_temp.id('u'), null, null, 'probe-opened', 'recovery', now(), now()),
+       (gen_random_uuid(), null, pg_temp.id('u'), null, 'probe-added', 'oauth', now(), now());
+update auth.users set confirmation_token = 'texted', confirmation_sent_at = now() where id = pg_temp.id('u');
 select pg_temp.use_link('u');
 select pg_temp.check_true(not pg_temp.unproven('u'), 'using it proves the address');
 select pg_temp.check_true(pg_temp.sessions('u') = 0, 'and ends every session from before it');
@@ -135,6 +142,13 @@ select pg_temp.check_true(
   (select member_id from public.event_registrations where email = 'reset-u@probe.test') = pg_temp.id('u'),
   'and the registration made with it is theirs');
 select pg_temp.new_link('p', 'link-p');
+select pg_temp.check_true(
+  (select array_agg(provider_type order by provider_type) from auth.flow_state
+    where user_id = pg_temp.id('u') or linking_target_id = pg_temp.id('u')) = array['probe-opened']
+  and exists (select 1 from auth.flow_state where provider_type = 'probe-added')
+  and (select confirmation_token = '' and confirmation_sent_at is null and email_confirmed_at is not null
+         from auth.users where id = pg_temp.id('u')),
+  'and what was not finished, but not the link being opened');
 select pg_temp.use_link('p');
 select pg_temp.check_true(pg_temp.sessions('p') = 1, 'a proved account keeps its sessions');
 select pg_temp.check_true(pg_temp.has_password('p') and pg_temp.others('p') = 2, 'and everything else');
@@ -187,6 +201,12 @@ select pg_temp.new_link('k', 'link-k');
 update auth.users set email = 'reset-k2@probe.test' where id = pg_temp.id('k');
 select pg_temp.later('k');
 select pg_temp.check_true(pg_temp.link_refused('k') and pg_temp.unproven('k'), 'not for one it was changed to');
+
+\echo '== nor once every token of the account was used or cancelled =='
+select pg_temp.new_link('k', 'link-k2');
+delete from auth.one_time_tokens where user_id = pg_temp.id('k');
+select pg_temp.later('k');
+select pg_temp.check_true(pg_temp.link_refused('k') and pg_temp.unproven('k'), 'refused, not let in with nothing taken back');
 
 \echo '== a registration for a cancelled date stops nobody =='
 insert into public.event_registrations (event_id, name, email, phone, status)
