@@ -138,6 +138,8 @@ export function useReactionSlices(state: ReactionsState): (target: string) => Re
     const summary = state.countsOf?.(target);
     const pending = state.pending.has(target);
     const unread = state.unread ? state.unread.has(target) : undefined;
+    // Its own: a longer list reads one more target, not this one again.
+    const loading = state.loading && unread !== false;
     const loadingTarget = state.loadingTargets ? state.loadingTargets.has(target) : undefined;
     const failure = state.failure?.target === target ? state.failure : null;
     const hasCounts = state.countsOf !== undefined;
@@ -152,7 +154,7 @@ export function useReactionSlices(state: ReactionsState): (target: string) => Re
       old.loadingTarget === loadingTarget &&
       old.failure === failure &&
       old.error === state.error &&
-      old.loading === state.loading &&
+      old.loading === loading &&
       old.hasCounts === hasCounts &&
       old.hasLoad === hasLoad
     ) {
@@ -160,7 +162,7 @@ export function useReactionSlices(state: ReactionsState): (target: string) => Re
     }
     const sliced: ReactionsState = {
       rows,
-      loading: state.loading,
+      loading,
       error: state.error,
       failure,
       pending: pending ? new Set([target]) : NO_TARGETS,
@@ -187,7 +189,7 @@ export function useReactionSlices(state: ReactionsState): (target: string) => Re
       loadingTarget,
       failure,
       error: state.error,
-      loading: state.loading,
+      loading,
       hasCounts,
       hasLoad,
     });

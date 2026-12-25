@@ -52,7 +52,7 @@ import {
   useTopicPosts,
   useTopicRealtime,
 } from '@/lib/chat/topics';
-import type { ChatPost } from '@/lib/chat/types';
+import type { ChatEdit, ChatPost } from '@/lib/chat/types';
 import { useMinute } from '@/lib/chat/use-minute';
 import { usePostViews } from '@/lib/chat/views';
 import { describeThrown } from '@/lib/describe-error';
@@ -65,12 +65,16 @@ import { FlagSheet } from '@/routes/chat/flag-sheet';
 import { ListingPrice } from '@/routes/chat/listing-price';
 import { MoveTopic } from '@/routes/chat/move-topic';
 import { MuteButton } from '@/routes/chat/mute-button';
-import { Post } from '@/routes/chat/post';
-import { ReactionBar } from '@/routes/chat/reaction-bar';
 import { ReportSheet } from '@/routes/chat/report-sheet';
-import { SharePostButton } from '@/routes/chat/share-post-button';
+import { useReactionSlices } from '@/routes/chat/thread-rows';
+import { type PostActions, TopicPost, TopicPosts } from '@/routes/chat/topic-post';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { BlockMemberSheet } from '@/routes/peers/block-sheet';
+
+// One object each, so a post they are handed to is not drawn again for them.
+const NO_EDITS: ChatEdit[] = [];
+const BY_READER = { you: true };
+const BY_OTHER = { you: false };
 
 /** How many of the first photographs load at once. */
 const FIRST_PHOTOS = 6;
@@ -310,6 +314,7 @@ export default function TopicPage() {
     within: topicId,
     known: extras?.reactions,
   });
+  const reactionsOf = useReactionSlices(reactions);
   const likes = usePostLikes(standingIds, undefined, extras?.likers, extras?.scores ?? undefined);
   // Brought with the topic, this visit counted in; otherwise read after this
   // visit's read-through write lands, not before it too.
@@ -616,13 +621,8 @@ export default function TopicPage() {
         : ((post.authorId ? authors.get(post.authorId)?.displayName : null) ?? 'a deleted member');
 
   /** Block, on somebody else's post while they are still a member. */
-  const blockOffer = (post: ChatPost) => {
-    const author = post.authorId ? authors.get(post.authorId) : undefined;
-    if (!author || author.id === account.userId) return undefined;
-    return () => {
-      setBlocking({ id: author.id, name: author.displayName });
-    };
-  };
+  const canBlock = (post: ChatPost) =>
+    post.authorId !== null && post.authorId !== account.userId && authors.has(post.authorId);
 
   // Only while it is drawn: a removal over the wire ends the edit.
   const edited = editingId
@@ -654,11 +654,34 @@ export default function TopicPage() {
   /** An anonymous post's writer, as far as the reader knows: only ever themselves. */
   const writerShown = (post: ChatPost) => {
     const known = writers.get(post.id);
-    return known ? { you: known.memberId === account.userId } : undefined;
+    return known ? (known.memberId === account.userId ? BY_READER : BY_OTHER) : undefined;
   };
 
   /** Controls act on this specific post, including replies to replies. */
-  const postProps = (post: ChatPost) => ({
+  const actions: PostActions = {
+    edit: (id) => {
+      setReplyingTo(null);
+      setEditingId(id);
+    },
+    reply: (post) => {
+      setEditingId(null);
+      setReplyingTo(post);
+    },
+    remove: (post) => {
+      if (wholeTopic(post)) removeTopic(true);
+      else remove(post.id);
+    },
+    report: setReportingId,
+    flag: setFlaggingId,
+    block: setBlocking,
+    toggle: likes.toggle,
+    downvote: likes.downvote,
+    boost: likes.boost,
+    openLikes: (id) => likes.loadLikesFor?.(id),
+  };
+
+  /** What a post shows: plain values or objects that stay the same (topic-post.tsx). */
+  const postProps = (post: ChatPost, vote = voteFor(likes, post.id, account.userId)) => ({
     post,
     author: post.authorId ? (authors.get(post.authorId) ?? null) : null,
     place: post.authorId ? places.get(post.authorId) : undefined,
@@ -669,25 +692,13 @@ export default function TopicPage() {
     // Its Edit and Delete are in the header; the ••• menu is for the replies.
     inHeader: post.id === openingId,
     editing: edited?.id === post.id,
-    onEdit: () => {
-      setReplyingTo(null);
-      setEditingId(post.id);
-    },
     canReply: canPost,
-    onReply: () => {
-      setEditingId(null);
-      setReplyingTo(post);
-    },
     // An administrator can remove anybody's; everybody else only their own.
     // chat_remove_post decides — this only asks.
     canRemove: account.isAdmin || (writerOf(post) === account.userId && !answered(post)),
     // The opening post of the reader's own topic nobody else has posted in:
     // removing it would leave a title with nothing under it, so the topic goes.
     removeLabel: wholeTopic(post) ? 'Delete post' : undefined,
-    onRemove: () => {
-      if (wholeTopic(post)) removeTopic(true);
-      else remove(post.id);
-    },
     removing: removingId === post.id,
     // Exactly the posts the reader can neither remove nor wrote, and not a
     // former member's — see the header.
@@ -696,42 +707,30 @@ export default function TopicPage() {
       (post.authorId !== null || post.anonymous === true) &&
       writerOf(post) !== account.userId,
     reported: reports.postIds.has(post.id),
-    onReport: () => {
-      setReportingId(post.id);
-    },
     // An administrator flags an anonymous post rather than seeing whose it is.
     canFlag: account.isAdmin && post.anonymous === true && post.removedAt === null,
-    onFlag: () => {
-      setFlaggingId(post.id);
-    },
-    onBlock: blockOffer(post),
+    canBlock: canBlock(post),
     // Not from a closed room: no member could read what arrived.
-    // The opening post's shares the topic itself, from the top, under its
-    // title; it is the only Share for the topic (the owner, 2026-10-29).
-    share: closed ? null : (
-      <SharePostButton
-        postId={post.id}
-        words={post.id === openingId ? topic.title : post.body || topic.title}
-        link={
-          post.id === openingId
-            ? `/chat/rooms/${topic.roomId}/topics/${topic.id}`
-            : `/chat/rooms/${topic.roomId}/topics/${topic.id}?${new URLSearchParams({ post: post.id }).toString()}`
-        }
-        topicId={post.id === openingId ? topic.id : undefined}
-      />
-    ),
-    edits: edits.byPost.get(post.id) ?? [],
+    link: closed
+      ? null
+      : post.id === openingId
+        ? `/chat/rooms/${topic.roomId}/topics/${topic.id}`
+        : `/chat/rooms/${topic.roomId}/topics/${topic.id}?${new URLSearchParams({ post: post.id }).toString()}`,
+    topicTitle: topic.title,
+    readerId: account.userId,
+    edits: edits.byPost.get(post.id) ?? NO_EDITS,
     viewCount: views.loading ? undefined : (views.byPost.get(post.id) ?? null),
-    // Keep Like visible while counts load, without inventing a zero count.
-    reactions: (
-      <ReactionBar
-        target={post.id}
-        what={post.body || topic.title}
-        state={reactions}
-        readerId={account.userId}
-      />
-    ),
-    likes: voteFor(likes, post.id, account.userId),
+    reactionState: reactionsOf(post.id),
+    likers: vote.likedBy.join(','),
+    likeCount: vote.likeCount,
+    likesLoading: vote.likesLoading,
+    score: vote.score,
+    myVote: vote.myVote,
+    boost: vote.boost,
+    loading: vote.loading,
+    unavailable: vote.unavailable,
+    failure: vote.failure,
+    canBoost: likes.isAdmin,
   });
 
   // A question asked with no details: its first post only repeats the title,
@@ -799,18 +798,22 @@ export default function TopicPage() {
     );
   }
 
+  // The posts under each post, drawn there by the post itself (topic-post.tsx).
+  const repliesTo = new Map<string, ReactNode>();
   function renderThread(thread: PostThread, depth: number, index?: number): ReactNode {
     const first = openingStands && depth === 0 && index === 0;
     const onlyTitle = questionOnly && first;
+    repliesTo.set(
+      thread.post.id,
+      thread.replies.map((reply) => renderThread(reply, depth + 1)),
+    );
     return (
-      <Post
+      <TopicPost
         key={thread.post.id}
         {...postProps(thread.post)}
         photosFirst={photosFirst.has(thread.post.id)}
-        composer={replyingUnder?.id === thread.post.id ? replyBox(replyingUnder) : undefined}
-        {...(index === undefined || first
-          ? {}
-          : { number: index + 1 - skip, total: threads.length - skip })}
+        replying={replyingUnder?.id === thread.post.id}
+        {...(index === undefined || first ? {} : { number: index + 1 - skip })}
         nested={depth > 0}
         depth={depth}
         replies={replyCount(thread)}
@@ -822,11 +825,10 @@ export default function TopicPage() {
         }
         answers={first && isQuestion}
         repeatsTitle={first && thread.post.body.trim() === topicTitle}
-      >
-        {thread.replies.map((reply) => renderThread(reply, depth + 1))}
-      </Post>
+      />
     );
   }
+  const drawnPosts = threads.map((thread, index) => renderThread(thread, 0, index));
 
   return (
     <div className="flex flex-1 flex-col overflow-hidden">
@@ -1025,7 +1027,14 @@ export default function TopicPage() {
                 {removalFailure}
               </p>
             ) : null}
-            {threads.map((thread, index) => renderThread(thread, 0, index))}
+            <TopicPosts
+              actions={actions}
+              total={threads.length - skip}
+              replyBox={replyingUnder ? replyBox(replyingUnder) : null}
+              replies={repliesTo}
+            >
+              {drawnPosts}
+            </TopicPosts>
             {/* The question's row alone reads as unfinished; say what it is
               waiting for. */}
             {openingStands && threads.length === 1 && (threads[0]?.replies.length ?? 0) === 0 ? (

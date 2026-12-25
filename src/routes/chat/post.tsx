@@ -30,6 +30,12 @@ import type { ReactionBarProps } from '@/routes/chat/reaction-bar';
 import { ReportControl } from '@/routes/chat/report-control';
 import { ViewCount } from '@/routes/chat/view-count';
 
+/** How long ago, drawn again on the minute without the post around it. */
+function Ago({ at }: { at: string }) {
+  useMinute();
+  return chatTime(at);
+}
+
 /**
  * One post in a topic, from the mock's `fpost()`.
  *
@@ -113,7 +119,8 @@ export function Post({
   author: ChatAuthor | null;
   /** Its place among the top-level posts still standing. Absent on a reply. */
   number?: number;
-  total?: number;
+  /** Of how many. */
+  total?: ReactNode;
   /** A reply, drawn under its post: no number, no border of its own. */
   nested?: boolean;
   /** Indentation stops after four levels to leave room for words on phones. */
@@ -178,7 +185,6 @@ export function Post({
   /** The replies, as `<Post nested>` elements. */
   children?: ReactNode;
 }) {
-  useMinute();
   // The count the replies were hidden at, or null. See the header.
   const [hiddenAt, setHiddenAt] = useState<number | null>(null);
   const hidden = replies > 0 && hiddenAt === replies;
@@ -367,7 +373,7 @@ export function Post({
             ) : null}
             <PartnerLabel memberId={author?.id} />
             <span className="block text-[0.78125rem] text-grey">
-              {chatTime(post.createdAt)}
+              <Ago at={post.createdAt} />
               {place ? ` · ${place}` : null}
             </span>
           </span>
@@ -406,7 +412,9 @@ export function Post({
         <LinkPreviewCard preview={post.linkPreview} />
       ) : null}
       {post.editedAt ? (
-        <p className="mt-1 text-[0.78125rem] text-grey">Edited · {chatTime(post.editedAt)}</p>
+        <p className="mt-1 text-[0.78125rem] text-grey">
+          Edited · <Ago at={post.editedAt} />
+        </p>
       ) : null}
       {edits && edits.length > 0 ? <EarlierVersions edits={edits} from={name} /> : null}
 
