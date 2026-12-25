@@ -29,11 +29,12 @@ if (currentAppleDevice() === 'iPad') document.documentElement.dataset.ipad = '';
 // reported to Admin › Crashes by name (files-as-pages.ts): reloading cannot
 // fix that one.
 window.addEventListener('vite:preloadError', (event) => {
-  let reload = true;
+  // Offline, a reload would only lose the page.
+  let reload = navigator.onLine;
   try {
     const last = Number(sessionStorage.getItem('thesciclub.chunk-reload') ?? 0);
     if (Date.now() - last < 60_000) reload = false;
-    else sessionStorage.setItem('thesciclub.chunk-reload', String(Date.now()));
+    else if (reload) sessionStorage.setItem('thesciclub.chunk-reload', String(Date.now()));
   } catch {
     // Storage blocked: reload anyway; the browser's own cache decides.
   }

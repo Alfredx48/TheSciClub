@@ -39,6 +39,7 @@ const IGNORED = [
   /^Load failed$/i, // a request cut off as the page closed (Safari)
   /^Failed to fetch$/i, // offline: page speed counts those
   /^NetworkError when attempting to fetch resource\.?$/i,
+  /The club is not answering/, // a read with no answer in time (read-limit.ts)
   /AbortError/i,
   /The operation was aborted/i,
 ];
