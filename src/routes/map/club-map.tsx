@@ -365,9 +365,24 @@ export default function ClubMap({
   );
   // A place's one member shows their photograph (the owner, 2026-10-28).
   const lone = useMemo(() => lonePeers(cities), [cities]);
+  // Only the faces the map comes to draw are asked for: the store app downloads each one it asks for.
+  const [wanted, setWanted] = useState<ReadonlySet<string>>(() => new Set());
+  const want = useCallback((memberId: string) => {
+    setWanted((now) => (now.has(memberId) ? now : new Set(now).add(memberId)));
+  }, []);
+  useEffect(() => {
+    // Back online: the boxes still without their face ask again (setPhotoBoxes).
+    const again = () => {
+      setWanted(new Set());
+    };
+    window.addEventListener('online', again);
+    return () => {
+      window.removeEventListener('online', again);
+    };
+  }, []);
   const lonePhotos = usePhotoUrls(
-    layers.has('peers') ? lone.map((member) => member.photoPath) : [],
-    'thumb',
+    lone.filter((member) => wanted.has(member.id)).map((member) => member.photoPath),
+    'tiny',
   );
   const photoSources = useMemo(
     () =>
@@ -386,8 +401,8 @@ export default function ClubMap({
     [lone, lonePhotos],
   );
   useEffect(() => {
-    if (map) setPhotoBoxes(map, photoSources);
-  }, [map, photoSources]);
+    if (map) setPhotoBoxes(map, photoSources, want);
+  }, [map, photoSources, want]);
   useSourceData(map, SOURCES.events, eventData, hidden);
   useSourceData(map, SOURCES.peers, peerData, hidden);
   useSourceData(map, SOURCES.organizations, organizationData, hidden);
