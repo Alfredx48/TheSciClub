@@ -32,7 +32,7 @@ function deps(
     createConfirmedUser: vi.fn(() => Promise.resolve(made ? 'new-account' : null)),
     noteUnproven: vi.fn(() => Promise.resolve(noted)),
     noteTextedJoin: vi.fn(() => Promise.resolve(noted)),
-    removeUser: vi.fn(() => Promise.resolve()),
+    removeUser: vi.fn(() => Promise.resolve(true)),
   } satisfies Deps;
 }
 
@@ -90,6 +90,14 @@ describe('with a texted invitation’s link (20261206120000)', () => {
     const unnoted = deps({ noted: false });
     expect(await inviteSignup(byText, unnoted)).toEqual({ created: false });
     expect(unnoted.removeUser).toHaveBeenCalledWith('new-account');
+  });
+
+  it('takes it away as well when noting fails or gives no answer, trying the removal again', async () => {
+    const d = deps();
+    d.noteTextedJoin.mockRejectedValue(new Error('no answer'));
+    d.removeUser.mockResolvedValueOnce(false);
+    expect(await inviteSignup(byText, d)).toEqual({ created: false });
+    expect(d.removeUser).toHaveBeenCalledTimes(2);
   });
 
   it('refuses any other number, a dead link, and a number Auth already has', async () => {

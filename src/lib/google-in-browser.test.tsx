@@ -82,7 +82,7 @@ describe('in the store app', () => {
 
 describe('the pairing', () => {
   // The database finds the pairing by hashing the secret itself
-  // (redeem_home_screen_pairing). If these drift, no sign-in ever arrives.
+  // (start_home_screen_pairing). If these drift, no sign-in ever arrives.
   it('is the SHA-256 hex of the secret, as Postgres digest() gives it', async () => {
     expect(await pairingFor('abc')).toBe(
       'ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad',

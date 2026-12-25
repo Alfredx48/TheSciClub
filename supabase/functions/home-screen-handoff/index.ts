@@ -7,7 +7,8 @@
  * iOS copied into the app when it was added. Redeeming it answers the account's
  * address; Auth's admin generate_link then makes a one-time sign-in for it,
  * and the app exchanges its hash for a session of its own (verifyOtp). Nothing
- * is emailed. The rules are in handler.ts.
+ * is emailed, so the database is told which token it is before the app gets it
+ * (name_hand_off_token, 20261225050000). The rules are in handler.ts.
  *
  * `POST { pairing }` is the other way in (the owner, 2026-10-14;
  * 20261015010000): the secret the app kept when it sent the member to Chrome or
@@ -55,7 +56,7 @@ Deno.serve(async (request) => {
   const payload: unknown = await request.json().catch(() => null);
   const result = await handOff(payload, {
     async redeem(code) {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/redeem_home_screen_handoff`, {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/start_home_screen_handoff`, {
         method: 'POST',
         headers: serviceHeaders,
         body: JSON.stringify({ code }),
@@ -68,7 +69,7 @@ Deno.serve(async (request) => {
       return typeof email === 'string' && email !== '' ? email : null;
     },
     async redeemWithSecret(code, verifier) {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/redeem_app_handoff`, {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/start_app_handoff`, {
         method: 'POST',
         headers: serviceHeaders,
         body: JSON.stringify({ code, verifier }),
@@ -81,7 +82,7 @@ Deno.serve(async (request) => {
       return typeof email === 'string' && email !== '' ? email : null;
     },
     async redeemPairing(secret) {
-      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/redeem_home_screen_pairing`, {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/start_home_screen_pairing`, {
         method: 'POST',
         headers: serviceHeaders,
         body: JSON.stringify({ secret }),
@@ -108,6 +109,18 @@ Deno.serve(async (request) => {
         properties?: { hashed_token?: string };
       };
       return link.hashed_token ?? link.properties?.hashed_token ?? null;
+    },
+    async nameToken(started, tokenHash) {
+      const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/name_hand_off_token`, {
+        method: 'POST',
+        headers: serviceHeaders,
+        body: JSON.stringify({ p_hand_off: started, p_token: tokenHash }),
+      });
+      if (!response.ok) {
+        console.error('home-screen-handoff: name_hand_off_token failed', response.status);
+        return false;
+      }
+      return (await response.json()) === true;
     },
   });
   return reply(result.status, result.body);

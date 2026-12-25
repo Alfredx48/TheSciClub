@@ -1,7 +1,7 @@
 -- ============================================================================
 -- Home Screen handoff codes (20261012100000)
 -- ============================================================================
--- issue_home_screen_handoff() for a signed-in account, redeem_home_screen_
+-- issue_home_screen_handoff() for a signed-in account, start_home_screen_
 -- handoff(code) for the service role (the edge function) only. Each answer is
 -- printed and read against its expect line:
 --
@@ -48,11 +48,11 @@ select count(*) as rows_for_account from public.home_screen_handoffs where user_
 
 \echo '== 2. the service role redeems the latest once: expect handoff@probe.test, then <null> =='
 set local role service_role;
-select public.redeem_home_screen_handoff((select code from codes where label = 'second')) as first_use;
-select public.redeem_home_screen_handoff((select code from codes where label = 'second')) as second_use;
+select public.start_home_screen_handoff((select code from codes where label = 'second')) as first_use;
+select public.start_home_screen_handoff((select code from codes where label = 'second')) as second_use;
 
 \echo '== 3. expect <null> on every line: replaced, expired, empty, unknown =='
-select public.redeem_home_screen_handoff((select code from codes where label = 'first')) as replaced;
+select public.start_home_screen_handoff((select code from codes where label = 'first')) as replaced;
 reset role;
 set local role authenticated;
 insert into codes select 'expired', public.issue_home_screen_handoff();
@@ -60,9 +60,9 @@ reset role;
 update public.home_screen_handoffs set expires_at = now() - interval '1 second'
  where user_id = 'aaaaaaaa-1210-0000-0000-000000000001';
 set local role service_role;
-select public.redeem_home_screen_handoff((select code from codes where label = 'expired')) as expired;
-select public.redeem_home_screen_handoff('') as empty;
-select public.redeem_home_screen_handoff(repeat('x', 43)) as unknown;
+select public.start_home_screen_handoff((select code from codes where label = 'expired')) as expired;
+select public.start_home_screen_handoff('') as empty;
+select public.start_home_screen_handoff(repeat('x', 43)) as unknown;
 reset role;
 
 \echo '== 4. grants: expect four permission ERRORs =='
@@ -73,12 +73,12 @@ rollback to savepoint anon_issue;
 
 savepoint anon_redeem;
 set local role anon;
-select public.redeem_home_screen_handoff('whatever');
+select public.start_home_screen_handoff('whatever');
 rollback to savepoint anon_redeem;
 
 savepoint member_redeem;
 set local role authenticated;
-select public.redeem_home_screen_handoff('whatever');
+select public.start_home_screen_handoff('whatever');
 rollback to savepoint member_redeem;
 
 savepoint member_read;

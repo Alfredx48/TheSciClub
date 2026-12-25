@@ -12,10 +12,16 @@ export interface Deps {
   sendCode(phone: string): Promise<boolean>;
   /** Twilio Verify: true when the code is right and fresh. */
   checkCode(phone: string, code: string): Promise<boolean>;
-  /** claim_number_given_before_codes: the account it now signs in to. */
+  /** claim_number_for_sign_in: the account it now signs in to. */
   claim(phone: string): Promise<{ memberId: string; email: string } | null>;
   /** A one-time sign-in for that address, from Auth; sends nothing. */
   signInToken(email: string): Promise<string | null>;
+  /**
+   * Tells the database that token is this number's, so using it is not read as
+   * the emailed link opened (20261225050000). False when the account was taken
+   * back or another token replaced it meanwhile.
+   */
+  nameToken(phone: string, token: string): Promise<boolean>;
   sendEmail(to: string, email: { subject: string; text: string; html: string }): Promise<boolean>;
 }
 
@@ -59,7 +65,9 @@ export async function claimNumber(payload: unknown, deps: Deps): Promise<Reply> 
   }
   const account = await deps.claim(phone);
   if (!account) return { status: 200, body: { claimed: false } };
-  const token = await deps.signInToken(account.email);
+  const made = await deps.signInToken(account.email);
+  // Not named, not handed out.
+  const token = made && (await deps.nameToken(phone, made).catch(() => false)) ? made : null;
   // The number is already on the account: if the one-time sign-in failed, a
   // second code signs in by it as for any member.
   await deps.sendEmail(account.email, numberClaimedEmail(phone));

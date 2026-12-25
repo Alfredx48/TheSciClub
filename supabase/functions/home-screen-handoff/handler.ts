@@ -4,7 +4,10 @@
  */
 
 export interface Deps {
-  /** Uses the code up; the account's confirmed address, or null for any refusal. */
+  /**
+   * Uses the code up and opens the hand-off's record; the account's confirmed
+   * address, or null for any refusal.
+   */
   redeem: (code: string) => Promise<string | null>;
   /**
    * The same, for a code with the secret the app kept (20261115110000): a code
@@ -18,6 +21,12 @@ export interface Deps {
   redeemPairing: (secret: string) => Promise<string | null>;
   /** A one-time sign-in for that address, as a token hash; nothing is emailed. */
   signInHash: (email: string) => Promise<string | null>;
+  /**
+   * Tells the database that hash is this code's or secret's, so using it is not
+   * read as the emailed link opened (20261225050000). False when the account was
+   * taken back or another token replaced it meanwhile.
+   */
+  nameToken: (handOff: string, tokenHash: string) => Promise<boolean>;
 }
 
 export interface Reply {
@@ -45,17 +54,23 @@ export async function handOff(payload: unknown, deps: Deps): Promise<Reply> {
   const pairing = given?.pairing;
   const verifier = given?.verifier;
   let email: string | null;
+  let started: string;
   if (typeof code === 'string' && CODE.test(code)) {
+    started = code;
     email =
       typeof verifier === 'string' && CODE.test(verifier)
         ? await deps.redeemWithSecret(code, verifier)
         : await deps.redeem(code);
   } else if (typeof pairing === 'string' && CODE.test(pairing)) {
+    started = pairing;
     email = await deps.redeemPairing(pairing);
   } else return gone;
   if (!email) return gone;
 
   const tokenHash = await deps.signInHash(email);
-  if (!tokenHash) return { status: 502, body: { error: 'Could not sign you in. Sign in here.' } };
+  // Not named, not handed out.
+  if (!tokenHash || !(await deps.nameToken(started, tokenHash).catch(() => false))) {
+    return { status: 502, body: { error: 'Could not sign you in. Sign in here.' } };
+  }
   return { status: 200, body: { token_hash: tokenHash } };
 }

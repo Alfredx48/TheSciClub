@@ -10,6 +10,7 @@ function deps(overrides: Partial<Deps> = {}): Deps {
     redeemPairing: vi.fn(() => Promise.resolve('dana@example.com')),
     redeemWithSecret: vi.fn(() => Promise.resolve('dana@example.com')),
     signInHash: vi.fn(() => Promise.resolve('the-hash')),
+    nameToken: vi.fn(() => Promise.resolve(true)),
     ...overrides,
   };
 }
@@ -56,6 +57,22 @@ describe('home-screen-handoff', () => {
   it('says so when Auth will not make the sign-in', async () => {
     const d = deps({ signInHash: vi.fn(() => Promise.resolve(null)) });
     expect((await handOff({ code: CODE }, d)).status).toBe(502);
+  });
+
+  // 20261225050000: a token the database was not told about would read as the
+  // emailed link opened.
+  it('hands out no token the database did not take as this hand-off’s', async () => {
+    const named = deps();
+    await handOff({ pairing: CODE }, named);
+    expect(named.nameToken).toHaveBeenCalledWith(CODE, 'the-hash');
+    for (const nameToken of [
+      () => Promise.resolve(false),
+      () => Promise.reject(new Error('no answer')),
+    ]) {
+      const reply = await handOff({ code: CODE }, deps({ nameToken }));
+      expect(reply.status).toBe(502);
+      expect(JSON.stringify(reply.body)).not.toContain('the-hash');
+    }
   });
 
   it('trades a filled pairing for a sign-in, through the pairing redeem only', async () => {

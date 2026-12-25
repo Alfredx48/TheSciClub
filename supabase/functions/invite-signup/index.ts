@@ -106,7 +106,9 @@ const deps: Deps = {
       method: 'DELETE',
       headers: serviceHeaders,
     });
-    if (!response.ok) console.error('invite-signup: could not remove', account, response.status);
+    if (response.ok || response.status === 404) return true;
+    console.error('invite-signup: could not remove', account, response.status);
+    return false;
   },
   async textInviteNumber(token) {
     const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/text_invite_for_token`, {
