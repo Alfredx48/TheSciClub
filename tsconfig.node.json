@@ -30,6 +30,7 @@
     "vite.admin.config.ts",
     "capacitor.config.ts",
     "native-csp.ts",
+    "release-pack.ts",
     "scripts"
   ]
 }

@@ -4,10 +4,11 @@
 #
 # The built app is served as static assets. The Worker (worker.ts) runs only
 # for run_worker_first: the link previews and the YouTube page, which were
-# Netlify edge functions, and the app's scripts and styles, so that one the
-# site does not have is a 404 rather than the app's page kept for a year
-# (worker.ts, missingFile). dist/_headers and dist/_redirects are written from
-# netlify.toml by scripts/cloudflare-site.mjs.
+# Netlify edge functions, and the app's scripts and styles (and the file that
+# has them all, assets/release-*.txt), so that one the site does not have is a
+# 404 rather than the app's page kept for a year (worker.ts, missingFile).
+# dist/_headers and dist/_redirects are written from netlify.toml by
+# scripts/cloudflare-site.mjs.
 
 name = "thesciclub"
 main = "worker.ts"
@@ -34,6 +35,7 @@ run_worker_first = [
   "/embed/youtube",
   "/assets/*.js",
   "/assets/*.css",
+  "/assets/*.txt",
 ]
 
 [env.tests]

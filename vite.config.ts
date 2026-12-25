@@ -1,4 +1,4 @@
-import { readFileSync, rmSync } from 'node:fs';
+import { readFileSync, rmSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
@@ -6,6 +6,7 @@ import type { Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { configDefaults, defineConfig } from 'vitest/config';
 import { nativeCsp, webCsp } from './native-csp.ts';
+import { isPacked, packRelease } from './release-pack.ts';
 
 /** The policy as a <meta> right after the charset, before the inline scripts it allows. */
 function nativeCspPlugin(): Plugin {
@@ -49,8 +50,9 @@ function versionFile(): Plugin {
   };
 }
 
+let outDir = '';
+
 function noTilesInBuild(): Plugin {
-  let outDir = '';
   return {
     name: 'no-tiles-in-build',
     apply: 'build',
@@ -119,6 +121,19 @@ export default defineConfig(({ mode }) => ({
           '351f1d05184f1216b6844862231b8fbc.html',
           'embed/**',
           ...MAP_FILES,
+        ],
+        // The scripts and styles again in one file, for the worker to download at once
+        // (src/lib/release-pack.ts). On the list only to tell the worker its name.
+        manifestTransforms: [
+          (entries) => {
+            const files = entries.filter(isPacked).map(({ url }) => ({
+              url,
+              bytes: readFileSync(path.join(outDir, url)),
+            }));
+            const { url, body } = packRelease(files);
+            writeFileSync(path.join(outDir, url), body);
+            return { manifest: [...entries, { url, revision: null, size: 0 }], warnings: [] };
+          },
         ],
       },
       manifest: {
