@@ -48751,6 +48751,66 @@
         "notes": {
           "achilles boulder": "Sundays, 9 AM"
         }
+      },
+      "ORG-632-4": {
+        "address": "8525 N Central Ave"
+      },
+      "ORG-632-5": {
+        "address": "550 E Tempe Town Lake"
+      },
+      "ORG-632-6": {
+        "address": "1100 S Alvernon Way"
+      },
+      "ORG-632-8": {
+        "address": "2484 Ocean Front Walk"
+      },
+      "ORG-632-11": {
+        "address": "3222 Mariners Way"
+      },
+      "ORG-632-13": {
+        "address": "104 South Lakeview Avenue"
+      },
+      "ORG-632-15": {
+        "address": "27 South Patterson Park Ave"
+      },
+      "ORG-632-16": {
+        "address": "276 Newbury Street"
+      },
+      "ORG-632-21": {
+        "address": "995 Springfield Ave"
+      },
+      "ORG-632-22": {
+        "address": "1 Audrey Zapp Dr"
+      },
+      "ORG-632-23": {
+        "address": "805 Newman Springs Rd"
+      },
+      "ORG-632-24": {
+        "address": "355 Powerville Rd"
+      },
+      "ORG-632-26": {
+        "address": "3 Lotz Lane"
+      },
+      "ORG-632-27": {
+        "address": "299 Rockland Lake Rd"
+      },
+      "ORG-632-28": {
+        "address": "232 N 12th Street"
+      },
+      "ORG-632-34": {
+        "address": "1730 East Woodlawn Road"
+      },
+      "ORG-632-35": {
+        "address": "202 W NC Highway 54"
+      },
+      "ORG-632-36": {
+        "address": "1601 Chestnut Street"
+      },
+      "ORG-632-38": {
+        "address": "2102 Veterans Drive"
+      },
+      "ORG-632-39": {
+        "address": "1500 Hermann Drive"
       }
     },
     "photos": [
@@ -73539,6 +73599,38 @@
             "link": "https://www.adaptiveclimbinggroup.org/climbing-programs"
           }
         ]
+      }
+    },
+    "places": {
+      "ORG-964-2": {
+        "address": "11 44th Dr"
+      },
+      "ORG-964-3": {
+        "address": "321 Starr St"
+      },
+      "ORG-964-4": {
+        "address": "1 Commerce St"
+      },
+      "ORG-964-5": {
+        "address": "6 Neptune Rd"
+      },
+      "ORG-964-6": {
+        "address": "600 N Franklin St"
+      },
+      "ORG-964-7": {
+        "address": "1423 Clinton St"
+      },
+      "ORG-964-8": {
+        "address": "77 River St"
+      },
+      "ORG-964-9": {
+        "address": "100 S Morgan St"
+      },
+      "ORG-964-10": {
+        "address": "879 E McLemore Ave"
+      },
+      "ORG-964-11": {
+        "address": "825 Ilaniwai St"
       }
     }
   },
