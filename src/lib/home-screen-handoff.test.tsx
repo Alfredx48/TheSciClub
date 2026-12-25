@@ -31,7 +31,6 @@ const {
   forgetHandoff,
   handoffApplies,
   heldHandoff,
-  homeScreenStepsOpened,
   leaveHandoff,
   LeaveHomeScreenHandoff,
   takeHandoff,
@@ -96,15 +95,9 @@ describe('leaving a code in Safari', () => {
     expect(heldHandoff()).toBeNull();
   });
 
-  it('a signed-in iPhone tab leaves no cookie until the Home Screen steps sheet opens', async () => {
+  it('a signed-in iPhone tab leaves the cookie without the Home Screen steps being opened', async () => {
     on(IPHONE, false);
     render(<LeaveHomeScreenHandoff />);
-    expect(auth.rpc).not.toHaveBeenCalled();
-    expect(heldHandoff()).toBeNull();
-
-    act(() => {
-      homeScreenStepsOpened();
-    });
     await vi.waitFor(() => {
       expect(heldHandoff()).toBe(CODE);
     });
