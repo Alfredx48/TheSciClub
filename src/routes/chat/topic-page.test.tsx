@@ -1,6 +1,6 @@
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { type PropsWithChildren, useImperativeHandle, useRef } from 'react';
+import { type ComponentProps, type PropsWithChildren, useImperativeHandle, useRef } from 'react';
 import { MemoryRouter, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Blocks from '@/lib/blocks';
@@ -14,6 +14,7 @@ import type * as Reports from '@/lib/chat/reports';
 import type * as ChatRooms from '@/lib/chat/rooms';
 import type * as Topics from '@/lib/chat/topics';
 import type { ChatAuthor, ChatEdit, ChatPost, ChatRoom, ChatTopic } from '@/lib/chat/types';
+import type * as PostBodyModule from '@/routes/chat/post-body';
 import type * as RichEditorModule from '@/routes/chat/rich-editor';
 import TopicPage from '@/routes/chat/topic-page';
 
@@ -84,6 +85,19 @@ vi.mock('@/routes/chat/rich-editor', async (importOriginal) => ({
     );
   },
 }));
+
+// The posts whose words were drawn, in order: which posts a change redraws.
+const drawn = vi.hoisted(() => [] as string[]);
+vi.mock('@/routes/chat/post-body', async (importOriginal) => {
+  const real = await importOriginal<typeof PostBodyModule>();
+  return {
+    ...real,
+    PostBody: (props: ComponentProps<typeof PostBodyModule.PostBody>) => {
+      drawn.push(props.text);
+      return <real.PostBody {...props} />;
+    },
+  };
+});
 
 // Likes are a read and a write of the club; the hook has its own test. The
 // pure functions stay real.
@@ -645,6 +659,36 @@ describe('likes', () => {
       screen.getByRole('button', { name: "Upvote Jan's post" }).closest('article'),
     );
   });
+});
+
+// A like or a reply redrew every post: seconds on an old phone in a long topic (2026-12-24).
+it('draws only the post a like or a new reply is about, and the new total', () => {
+  const page = () => (
+    <MemoryRouter initialEntries={['/chat/rooms/bowel/topics/t']}>
+      <Routes>
+        <Route path="/chat/rooms/:roomId/topics/:topicId" element={<TopicPage />} />
+      </Routes>
+    </MemoryRouter>
+  );
+  db.posts = [
+    post({ id: '1', body: 'Question' }),
+    post({ id: '2', body: 'First', createdAt: LATER }),
+    post({ id: '3', body: 'Under it', replyTo: '2', createdAt: LATER }),
+  ];
+  const { rerender } = render(page());
+  expect(screen.getByText('1/1')).toBeInTheDocument();
+  drawn.length = 0;
+
+  db.likes = new Map([['3', ['jan']]]);
+  rerender(page());
+  expect(drawn).toEqual(['Under it']);
+  expect(screen.getByRole('button', { name: /^Score 1 on/ })).toBeInTheDocument();
+  drawn.length = 0;
+
+  db.posts = [...db.posts, post({ id: '4', body: 'Second', createdAt: '2026-09-03T10:00:00Z' })];
+  rerender(page());
+  expect(drawn).toEqual(['Second']);
+  expect(screen.getByText('1/2')).toBeInTheDocument();
 });
 
 describe('views on every standing post', () => {
