@@ -3,6 +3,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link } from 'react-router-dom';
 import { GroupAvatar, MemberAvatar } from '@/components/member-avatar';
+import { MoreRows } from '@/components/more-rows';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
 import { useChatAuthors } from '@/lib/chat/authors';
@@ -15,6 +16,7 @@ import { useBrowseMembers } from '@/lib/members';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
 import { linkWithCode, shareTopicCode, turnOffQrCode } from '@/lib/qr-codes';
+import { useRowWindow } from '@/lib/row-window';
 import { matchesSearch } from '@/lib/search';
 import { canShareElsewhere, copyLink, shareLink } from '@/lib/share-link';
 import { noteShareTap, type SharedThing, useShareRef, withRef } from '@/lib/share-refs';
@@ -855,7 +857,8 @@ export function ShareSheet({
               ) : threads.error ? (
                 <p className="py-4 text-[0.875rem] text-ink2">{threads.error}</p>
               ) : (
-                <div className="share-list mt-2 h-[min(20em,40dvh)] overflow-y-auto rounded-[14px] border border-line px-3.5">
+                // No scroll anchoring, as in member-picker.tsx.
+                <div className="share-list mt-2 h-[min(20em,40dvh)] overflow-y-auto [overflow-anchor:none] rounded-[14px] border border-line px-3.5">
                   {shownThreads.length > 0 ? (
                     <p className="pt-2.5 pb-1 font-bold text-[0.75rem] text-grey uppercase tracking-[0.04em]">
                       Your conversations
@@ -997,7 +1000,7 @@ function MemberChoices({
   onChoose: (memberId: string, name: string) => void;
 }) {
   const { members, loading, error } = useBrowseMembers('names');
-  const shown = useMemo(() => {
+  const found = useMemo(() => {
     const direct = new Set(conversations.map((thread) => thread.otherMemberId));
     return members
       .filter((member) => member.id !== viewerId)
@@ -1010,6 +1013,8 @@ function MemberChoices({
       )
       .sort((a, b) => a.displayName.localeCompare(b.displayName));
   }, [members, viewerId, needle, conversations, chosen]);
+  const picked = found.filter((member) => chosen.has(`member:${member.id}`)).map((m) => m.id);
+  const { shown, limit, more } = useRowWindow(found, needle, picked);
 
   if (loading) {
     return (
@@ -1071,6 +1076,11 @@ function MemberChoices({
               </label>
             );
           })}
+          {shown.length < found.length ? (
+            <MoreRows key={limit} more={more}>
+              Show more members
+            </MoreRows>
+          ) : null}
         </>
       )}
     </>

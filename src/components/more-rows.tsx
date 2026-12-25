@@ -9,7 +9,7 @@ export function MoreRows({ more, children }: { more: () => void; children: strin
     if (near) more();
   }, [more, near]);
   return (
-    <button type="button" className="w-full py-4" ref={ref} onClick={more}>
+    <button type="button" data-more-rows="" className="w-full py-4" ref={ref} onClick={more}>
       {children}
     </button>
   );
