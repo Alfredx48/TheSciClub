@@ -43,6 +43,34 @@ describe('markdownToHtml', () => {
   });
 });
 
+// A comment read "**[example.org](example.org) and more**", marks and all (2026-12-25): Markdown
+// pasted into the post editor was saved as characters, in one of these ways.
+describe('a link whose Markdown was saved as characters', () => {
+  const LINK =
+    '<a href="https://example.org" target="_blank" rel="noopener noreferrer">example.org</a>';
+  const words = (text: string) =>
+    new DOMParser().parseFromString(shown(text), 'text/html').body.textContent;
+
+  it.each([
+    '**See \\*\\*\\[example.org](example.org)** and more\\*\\*',
+    '**See \\*\\*\\[**[**example.org**](https://example.org)**](**[**example.org**](https://example.org)**)** and more\\*\\*',
+    '**See** \\[[example.org](https://example.org)]([example.org](https://example.org))\\*\\* and more\\*\\*',
+    '**See **[example.org](example.org)** and more**',
+  ])('is one link that opens, with no marks left: %s', (saved) => {
+    const links = new DOMParser().parseFromString(shown(saved), 'text/html').querySelectorAll('a');
+    expect([...links].map((a) => a.getAttribute('href'))).toEqual(['https://example.org']);
+    expect(words(saved)).toBe('See example.org and more');
+    expect(markdownToPlain(saved)).toBe('See example.org and more');
+  });
+
+  it('opens an address written without https://, and leaves other brackets as typed', () => {
+    expect(shown('[example.org](example.org)')).toBe(`<p>${LINK}</p>`);
+    expect(shown('\\[1](see below) \\[x](javascript:alert) \\*\\*')).toBe(
+      '<p>[1](see below) [x](javascript:alert) **</p>',
+    );
+  });
+});
+
 describe('what is shown, after the allowlist', () => {
   it('escapes HTML that was typed rather than running it', () => {
     const html = shown('<script>alert(1)</script> <img src=x onerror=alert(1)>');
