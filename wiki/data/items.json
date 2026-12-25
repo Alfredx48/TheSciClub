@@ -7784,7 +7784,7 @@
     "sport": "trails",
     "type": "front-wheel",
     "about": "Clip-on front wheel for manual chairs.",
-    "price": "About $500 (older figure)",
+    "price": "$649",
     "checked": "December 2026",
     "specs": {
       "Weight": "5 lb",
@@ -8529,7 +8529,8 @@
     "sport": "trails",
     "type": "off-road-vehicle",
     "about": "4-wheel adaptive electric ATV.",
-    "price": "$26,500",
+    "price": "From $23,500",
+    "note": "$23,500 with two-wheel drive, $26,500 with four. Shipping, import and options are extra.",
     "checked": "December 2026",
     "specs": {
       "Motor": "up to 6000W, up to 4 motors, 350 Nm",
