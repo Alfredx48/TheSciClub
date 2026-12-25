@@ -24,7 +24,7 @@
 
 /// <reference lib="webworker" />
 
-import { clientsClaim, copyResponse } from 'workbox-core';
+import { cacheNames, clientsClaim, copyResponse } from 'workbox-core';
 import {
   addPlugins,
   cleanupOutdatedCaches,
@@ -41,6 +41,7 @@ import {
   readPushPayload,
   safePath,
 } from './lib/push/payload';
+import { RELEASE_PACK, unpackRelease } from './lib/release-pack';
 import { SHARE_CACHE, SHARE_MAX_FILES, SHARE_META, shareFileKey } from './lib/share-target';
 
 declare const self: ServiceWorkerGlobalScope;
@@ -56,7 +57,31 @@ addPlugins([
       response.redirected ? await copyResponse(response) : response,
   },
 ]);
-precacheAndRoute(self.__WB_MANIFEST);
+// The release's scripts and styles in one download, before Workbox looks for the first of its
+// files; it fetches whatever that did not bring (src/lib/release-pack.ts). The build adds the
+// pack to the list to say its name (vite.config.ts), and it is not itself a file to keep.
+const listed = self.__WB_MANIFEST.map((entry) =>
+  typeof entry === 'string' ? { url: entry, revision: null } : entry,
+);
+const pack = listed.find(({ url }) => RELEASE_PACK.test(url));
+const files = listed.filter((entry) => entry !== pack);
+let unpacked: Promise<void> | undefined;
+addPlugins([
+  {
+    handlerWillStart: async ({ event }) => {
+      // Not the first install: it runs while the first screen is still reading, and there one
+      // big download took the connection from it (4g: 5.1 s to 6.2 s before it showed).
+      if (!pack || event.type !== 'install' || !self.registration.active) return;
+      unpacked ??= unpackRelease(
+        pack.url,
+        files.filter(({ revision }) => !revision).map(({ url }) => url),
+        cacheNames.precache,
+      ).catch(() => undefined);
+      await unpacked;
+    },
+  },
+]);
+precacheAndRoute(files);
 cleanupOutdatedCaches();
 // Not for an address that is a file. Opened in a tab, an image is a
 // navigation too, and served index.html it became the app, which sent it to
