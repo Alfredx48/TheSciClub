@@ -13434,7 +13434,7 @@
     ],
     "sports": {
       "fishing": {
-        "note": "Ice fishing and hunts with adaptive equipment.",
+        "note": "Ice fishing with adaptive equipment.",
         "link": "https://outdoorbuddies.org/fishing/",
         "about": [
           "Fishing days for four to twelve people, each with a volunteer, and ice fishing. The newest dates found are from 2025, so ask first."
@@ -44330,22 +44330,8 @@
     "contact": "https://www.santacruzca.gov/Government/City-Departments/Contact-by-Department"
   },
   "ORG-581": {
-    "about": [
-      "Wheelchair-accessible floating waterfowl blinds at three properties: Denverton and Grizzly Ranch in the Suisun Marsh, and Goose Lake in the Tulare Basin."
-    ],
     "address": "1346 Blue Oaks Blvd, Roseville, CA",
     "phone": "916-648-1406",
-    "photos": [
-      {
-        "src": "/org-photos/california-waterfowl-027219b2.webp",
-        "from": "calwaterfowl.org"
-      },
-      {
-        "src": "/org-photos/california-waterfowl-794868c1.webp",
-        "from": "calwaterfowl.org",
-        "sport": "shooting"
-      }
-    ],
     "social": [
       {
         "name": "Facebook",
@@ -44368,7 +44354,6 @@
         "link": "https://www.linkedin.com/company/california-waterfowl-assn"
       }
     ],
-    "sports": {},
     "email": "codegard@calwaterfowl.org",
     "contact": "https://calwaterfowl.org/contact"
   },
