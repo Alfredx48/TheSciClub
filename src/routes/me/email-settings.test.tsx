@@ -20,7 +20,8 @@ vi.mock('@/lib/supabase', () => ({
         eq: () => ({ maybeSingle: () => Promise.resolve({ data: db.row, error: null }) }),
       }),
       update: (values: Record<string, boolean>) => ({
-        eq: () => {
+        eq: (column: string, id: string) => {
+          expect([column, id]).toEqual(['id', 'me']);
           db.updates.push(values);
           return Promise.resolve({ error: null });
         },
@@ -54,13 +55,19 @@ describe('EmailSettings', () => {
 
     await userEvent.click(all);
     expect(db.updates).toEqual([
-      { email_messages: true },
-      { email_roundup: true },
-      { email_event_reminders: true },
-      { email_waiting: true },
+      {
+        email_messages: true,
+        email_roundup: true,
+        email_event_reminders: true,
+        email_waiting: true,
+      },
     ]);
     expect(db.digestSet).toEqual([true]);
     expect(all).toHaveAttribute('aria-pressed', 'true');
+
+    await userEvent.click(screen.getByRole('button', { name: /Monday email/ }));
+    expect(db.updates).toHaveLength(1);
+    expect(db.digestSet).toEqual([true, false]);
   });
 
   it('shows no Monday email to a member who is not an administrator', async () => {
@@ -68,6 +75,7 @@ describe('EmailSettings', () => {
     await screen.findByRole('button', { name: /All of these/ });
     expect(screen.queryByRole('button', { name: /Monday email/ })).not.toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: /All of these/ }));
+    expect(db.updates).toHaveLength(1);
     expect(db.digestSet).toEqual([]);
   });
 });
