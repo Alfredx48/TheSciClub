@@ -53,7 +53,7 @@ jobs:
           cache: pnpm
 
       - name: Install
-        run: pnpm install --prod --frozen-lockfile
+        run: pnpm install --filter @thesciclub/event-ingest --fail-if-no-match --prod --frozen-lockfile
 
       - name: Place saved addresses
         working-directory: jobs/event-ingest
