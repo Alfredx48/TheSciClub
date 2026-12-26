@@ -63,7 +63,8 @@ function Sports() {
         {COUNTED_SPORTS.map(({ id, name, icon: Icon, count }) => {
           const photo = inUse(id);
           return (
-            <li key={id}>
+            // Alone in the last row on a phone, a card has all of its width.
+            <li key={id} className="max-lg:last:odd:col-span-2">
               <PageLink
                 page={`sport=${id}`}
                 className={`flex h-full overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis ${HANDCYCLING_ONLY ? 'flex-col sm:flex-row' : 'flex-col'}`}
@@ -77,7 +78,7 @@ function Sports() {
                   />
                 )}
                 <span
-                  className={`flex grow items-center sm:gap-3.5 sm:p-5 ${HANDCYCLING_ONLY ? 'gap-3.5 p-4' : 'p-3'}`}
+                  className={`flex grow items-start sm:items-center sm:gap-3.5 sm:p-5 ${HANDCYCLING_ONLY ? 'gap-3.5 p-4' : 'p-3'}`}
                 >
                   <span
                     className={`h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-white sm:grid ${HANDCYCLING_ONLY ? 'grid' : 'hidden'}`}
@@ -90,7 +91,7 @@ function Sports() {
                     </span>
                     <span className="mt-0.5 block">
                       {HANDCYCLING_ONLY && 'Types of handcycles, pros and cons, prices, camps and '}
-                      {count} places
+                      {count.toLocaleString('en-US')} places
                     </span>
                   </span>
                   <ArrowRight
