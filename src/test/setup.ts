@@ -1,5 +1,3 @@
-import '@testing-library/jest-dom/vitest';
-import { cleanup, configure } from '@testing-library/react';
 import { afterEach } from 'vitest';
 import { resetPageReturnForTest } from '@/lib/page-return';
 import { forgetSharedReads } from '@/lib/shared-reads';
@@ -15,20 +13,28 @@ import { forgetSharedReads } from '@/lib/shared-reads';
  */
 // Unmount before invalidating stores. A mounted subscriber would otherwise
 // start requests after its test has cleared the mocks.
-afterEach(() => {
-  cleanup();
-  forgetSharedReads();
-});
+if (typeof document !== 'undefined') {
+  await import('@testing-library/jest-dom/vitest');
+  const { cleanup, configure } = await import('@testing-library/react');
+  afterEach(() => {
+    cleanup();
+    forgetSharedReads();
+  });
 
-/**
- * A find or waitFor gives up after 3 seconds, not Testing Library's 1.
- *
- * The whole suite runs a file per core, and on a busy machine a screen's first
- * render, or code it loads on first use, can take over a second: the same
- * tests failed there and passed alone, on main too (2026-12-10). A passing
- * find still returns the moment it finds; only a failing one waits longer.
- */
-configure({ asyncUtilTimeout: 3000 });
+  /**
+   * A find or waitFor gives up after 3 seconds, not Testing Library's 1.
+   *
+   * The whole suite runs a file per core, and on a busy machine a screen's first
+   * render, or code it loads on first use, can take over a second: the same
+   * tests failed there and passed alone, on main too (2026-12-10). A passing
+   * find still returns the moment it finds; only a failing one waits longer.
+   */
+  configure({ asyncUtilTimeout: 3000 });
+} else {
+  afterEach(() => {
+    forgetSharedReads();
+  });
+}
 
 /** Each test's first focus is a return of its own (lib/page-return.ts). */
 afterEach(resetPageReturnForTest);

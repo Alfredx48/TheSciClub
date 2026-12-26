@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { meetingService } from '../../../src/lib/meeting-link.ts';
 import { cityOf, isMeetingLink, whereOf } from './place.ts';

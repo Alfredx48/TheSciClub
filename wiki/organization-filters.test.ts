@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { expect, it } from 'vitest';
 import { NO_FILTERS } from './filters';
 import { costsIn, passes } from './organization-filters';
