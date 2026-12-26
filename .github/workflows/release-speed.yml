@@ -58,7 +58,7 @@ jobs:
       - name: Install
         run: |
           pnpm install --frozen-lockfile
-          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright install --with-deps --only-shell chromium
 
       - name: Time the releases
         env:

@@ -35,6 +35,13 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /package.json
+            /pnpm-lock.yaml
+            /pnpm-workspace.yaml
+            /jobs/event-ingest/
 
       - uses: pnpm/action-setup@v4
 
@@ -46,7 +53,7 @@ jobs:
           cache: pnpm
 
       - name: Install
-        run: pnpm install --frozen-lockfile
+        run: pnpm install --prod --frozen-lockfile
 
       - name: Place saved addresses
         working-directory: jobs/event-ingest
