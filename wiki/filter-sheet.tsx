@@ -31,7 +31,8 @@ const COSTS: readonly { id: Cost; name: string }[] = [
 /** Those that most organizations have first, and in their place whatever is chosen. */
 const SPORTS_IN_ORDER = COUNTED_SPORTS.map((sport) => ({
   sport,
-  of: byOrganization(matching(sport.id, '').filter(({ maker }) => !maker)).length,
+  of: byOrganization(matching(sport.id, '').filter(({ maker, office }) => !maker && !office))
+    .length,
 }))
   .toSorted((a, b) => b.of - a.of)
   .map(({ sport }) => sport);
@@ -169,7 +170,9 @@ function Choices(props: Props & { known: typeof Known }) {
 
   const at = useMemo(() => {
     const listed = (of: Kind) =>
-      byOrganization(matching(of, words).filter(({ maker }) => !maker)).map(([one]) => one);
+      byOrganization(matching(of, words).filter(({ maker, office }) => !maker && !office)).map(
+        ([one]) => one,
+      );
     const here = listed(kind);
     /** How many each choice of a list would show, given what is chosen in the others. */
     const counter = (list: List) => {
@@ -196,7 +199,7 @@ function Choices(props: Props & { known: typeof Known }) {
     };
   }, [kind, words, filters, EQUIPMENT, passes]);
 
-  const makers = kind === 'makers';
+  const makers = kind === 'makers' || kind === 'grants';
   const sports = every
     ? SPORTS_IN_ORDER
     : SPORTS_IN_ORDER.filter(({ id }, n) => n < FEW_SPORTS || id === kind);

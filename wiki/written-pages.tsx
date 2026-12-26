@@ -94,6 +94,10 @@ export const PAGES: readonly Written[] = [
     }),
   ),
   { page: 'map=makers', about: MAKERS_ABOUT },
+  {
+    page: 'map=grants',
+    about: 'Organizations that give grants to people with disabilities, on a map.',
+  },
   { page: 'makers=', about: MAKERS_ABOUT },
   ...COUNTED_SPORTS.flatMap(({ id, name }) =>
     typesOf(id).map(

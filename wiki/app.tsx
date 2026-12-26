@@ -96,11 +96,13 @@ function pageFor(
   if (kind === 'equipment') return { title: 'Equipment', body: <EquipmentPage /> };
   const item = kind === 'item' && itemName(value);
   if (item) return { title: item, body: later(<ItemPage key={value} slug={value} day={day} />) };
-  if (kind === 'map' && (isSport(value) || value === 'makers'))
+  if (kind === 'map' && (isSport(value) || value === 'makers' || value === 'grants')) {
+    const names = { makers: MAKERS_TITLE, grants: 'Grant organizations' };
     return {
-      title: `${value === 'makers' ? MAKERS_TITLE : sportName(value)} on the map`,
+      title: `${isSport(value) ? sportName(value) : names[value]} on the map`,
       body: <LandingPage key={value} day={day} kind={value} />,
     };
+  }
   if (kind === 'grants') {
     const need = isNeed(value) ? value : null;
     return { title: 'Grant guide', body: <GrantsPage day={day} need={need} /> };
