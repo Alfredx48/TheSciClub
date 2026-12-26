@@ -30,6 +30,14 @@ jobs:
 
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Keep wiki sources and redirects for tests. Only the wiki build needs the photos.
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/wiki/public/guide/
+            !/wiki/public/org-photos/
+            !/wiki/public/photos/
 
       - uses: pnpm/action-setup@v4
 

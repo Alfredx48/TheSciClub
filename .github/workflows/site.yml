@@ -170,6 +170,8 @@ jobs:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          # Wrangler bundles this standalone worker. Cone mode also keeps the root manifests.
+          sparse-checkout: log-worker
 
       - uses: pnpm/action-setup@v4
 
