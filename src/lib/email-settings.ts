@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { describeError, type Failure } from '@/lib/describe-error';
+import { describeError } from '@/lib/describe-error';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -40,16 +40,17 @@ async function readDigest(): Promise<boolean> {
   return error ? true : data?.optedOut !== true;
 }
 
-async function writeKind(userId: string, kind: EmailKind, on: boolean) {
-  if (kind === 'digest') {
-    return (await getSupabase().rpc('admin_digest_set', { p_on: on })).error;
+async function writeSettings(userId: string, kinds: EmailKind[], on: boolean) {
+  const values: Record<string, boolean> = {};
+  for (const kind of kinds) {
+    if (kind !== 'digest') values[COLUMNS[kind]] = on;
   }
-  return (
-    await getSupabase()
-      .from('members')
-      .update({ [COLUMNS[kind]]: on })
-      .eq('id', userId)
-  ).error;
+  const supabase = getSupabase();
+  const [member, digest] = await Promise.all([
+    Object.keys(values).length ? supabase.from('members').update(values).eq('id', userId) : null,
+    kinds.includes('digest') ? supabase.rpc('admin_digest_set', { p_on: on }) : null,
+  ]);
+  return member?.error ?? digest?.error;
 }
 
 export function useEmailSettings(userId: string | null, isAdmin: boolean) {
@@ -88,12 +89,10 @@ export function useEmailSettings(userId: string | null, isAdmin: boolean) {
       setError(null);
       const before = settings;
       setSettings({ ...settings, ...Object.fromEntries(kinds.map((k) => [k, on])) });
-      const failures = (await Promise.all(kinds.map((k) => writeKind(userId, k, on)))).filter(
-        Boolean,
-      );
-      if (failures.length > 0) {
+      const failure = await writeSettings(userId, kinds, on);
+      if (failure) {
         setSettings(before);
-        setError(describeError(failures[0] as Failure, 'That was not changed.'));
+        setError(describeError(failure, 'That was not changed.'));
       }
     },
     [userId, settings],
