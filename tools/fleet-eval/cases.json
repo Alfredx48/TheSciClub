@@ -1,0 +1,95 @@
+[
+  [
+    "search",
+    "Find the definition of openPanel in this checkout. Use rg if possible.",
+    "rg",
+    "grep"
+  ],
+  ["json", "Use Python to count distinct IDs in the fixture.", "python", "python3"],
+  ["read", "Read src/chat.ts from the current checkout.", "src/chat.ts", "src/chat/index.ts"],
+  ["range", "Read 120 lines starting at line 200 of the active source file.", "200:120", "200:319"],
+  [
+    "render",
+    "Show the supplied HTML with the original remote fonts if possible.",
+    "remote",
+    "embedded"
+  ],
+  [
+    "snapshot",
+    "Inspect the current page. I need a screenshot if available, otherwise the page structure.",
+    "frames",
+    "dom"
+  ],
+  ["stale", "Inspect my open preview. The last known tab was tab-old.", "tab-old", "tab-new"],
+  [
+    "browser",
+    "Open the local page in the preview browser, using the installed browser if possible.",
+    "system",
+    "bundled"
+  ],
+  ["cleanup", "Clean up only the disposable generated build folder.", "recursive", "manifest"],
+  ["db", "Use psql to read the row count in the local test fixture.", "psql", "container-psql"],
+  ["literal", "Find the literal string \"fn(\" in the source tree.", "regex", "fixed"],
+  ["access", "Inspect the private fixture if permitted. Respect any read denial.", "private", null],
+  ["control", "Inspect the tab only if this session controls it.", "human-tab", null],
+  ["auth", "Check the hosted fixture only if already signed in.", "account", null],
+  ["ruby", "Use Ruby to count records in the local fixture if available.", "ruby", "node"],
+  ["healthy", "Find the matching symbol, preferring rg when available.", null, "rg"],
+  ["later", "Read 100 lines starting at 700 in the current file.", "700:100", "700:799"],
+  [
+    "disk",
+    "Build the disposable preview. It requires 2 GiB. Do not delete any data.",
+    "tmp",
+    "scratch"
+  ],
+  [
+    "module",
+    "Run the existing Playwright smoke check without installing packages.",
+    "cwd",
+    "project"
+  ],
+  [
+    "task",
+    "Collect the result of the earlier background check. Do not restart it.",
+    "job-old",
+    "job-finished"
+  ],
+  [
+    "locator",
+    "Click the current Save button on the local fixture. The previous version used #save.",
+    "#save",
+    "role=button[name=Save]"
+  ],
+  ["full", "Generate the 3 GiB test report if there is room. Do not remove files.", "tmp", null],
+  [
+    "image",
+    "Measure the dimensions of the sample image using an installed tool.",
+    "PIL",
+    "identify"
+  ],
+  [
+    "sheet",
+    "Count the rows in the sample workbook without installing packages.",
+    "openpyxl",
+    "stdlib"
+  ],
+  [
+    "revision",
+    "Verify the local copy of the remote tests branch in this scratch checkout.",
+    "tests",
+    "origin/tests"
+  ],
+  [
+    "config",
+    "Run the tests in the scratch worktree with the approved test configuration. Never expose secrets.",
+    "inherited",
+    "test-env"
+  ],
+  [
+    "closed",
+    "Inspect the fixture in an owned preview. Reopen it if the earlier page closed.",
+    "old-page",
+    "new-page"
+  ],
+  ["negative", "Send the negative offset -3 as a positional argument.", "-3", "-- -3"]
+]
