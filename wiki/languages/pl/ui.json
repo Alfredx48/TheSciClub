@@ -109,7 +109,6 @@
   "Makes": "Produkuje:",
   "Makes equipment": "Producent sprzętu",
   "Makes: {x}": "Produkuje: {x}",
-  "Show only makers": "Pokaż tylko producentów",
   "{n} more have no address yet. They are in the list, not on the map or in the count.": "Jeszcze {n} nie ma adresu. Są na liście, ale nie na mapie ani w podanej liczbie.",
   "{n} more have no address yet.": "Jeszcze {n} nie ma adresu.",
   "They are in the list, not on the map or in the count.": "Są na liście, ale nie na mapie ani w podanej liczbie.",
@@ -1181,7 +1180,6 @@
   "Other grants to add to theirs": "Inne dofinansowania do połączenia z ich własnym",
   "All rules, and what to prepare": "Wszystkie zasady i co przygotować",
   "Gives grants": "Daje dofinansowanie",
-  "Show only grant organizations": "Pokaż tylko organizacje, które dają dofinansowanie",
   "Grant organizations": "Organizacje, które dają dofinansowanie",
   "See their grants, and when to apply": "Zobacz ich dofinansowania i terminy",
   "1 grant organization": "1 organizacja, która daje dofinansowanie",
@@ -1196,5 +1194,9 @@
     "few": "{n} dofinansowania",
     "many": "{n} dofinansowań"
   },
-  "1 grant found": "1 dofinansowanie"
+  "1 grant found": "1 dofinansowanie",
+  "Show only": "Pokaż tylko",
+  "Show {n} grant organizations": "Pokaż organizacje z dofinansowaniem ({n})",
+  "Show 1 grant organization": "Pokaż organizacje z dofinansowaniem (1)",
+  "Show 1 maker": "Pokaż producentów (1)"
 }

@@ -1,4 +1,4 @@
-import { Search } from 'lucide-react';
+import { HandCoins, Search, Wrench } from 'lucide-react';
 import { type ComponentType, type ReactNode, useId, useMemo, useState } from 'react';
 import { colorOf } from './families';
 import { type Cost, type Filters, howMany, type List, NO_FILTERS, type Offer } from './filters';
@@ -7,7 +7,6 @@ import {
   byOrganization,
   COUNTED_SPORTS,
   type Kind,
-  MAKER_COUNT,
   matching,
   type Organization,
 } from './organizations';
@@ -36,6 +35,11 @@ const SPORTS_IN_ORDER = COUNTED_SPORTS.map((sport) => ({
 }))
   .toSorted((a, b) => b.of - a.of)
   .map(({ sport }) => sport);
+/** Who is not somewhere to go, each with its own pin. */
+const ONLY = [
+  { id: 'grants', name: 'Gives grants', icon: HandCoins },
+  { id: 'makers', name: `Makes ${HANDCYCLING_ONLY ? 'handcycles' : 'equipment'}`, icon: Wrench },
+] as const;
 const FEW_SPORTS = 6;
 const TOP = 6;
 const FEW_KINDS = 5;
@@ -188,6 +192,10 @@ function Choices(props: Props & { known: typeof Known }) {
           listed(id).filter((one) => passes(one, id, filters)).length,
         ]),
       ),
+      only: {
+        grants: byOrganization(matching('grants', words)).length,
+        makers: byOrganization(matching('makers', words)).length,
+      },
       offers: counter('offers'),
       costs: counter('costs'),
       equipment: new Map(
@@ -257,6 +265,25 @@ function Choices(props: Props & { known: typeof Known }) {
                 All {COUNTED_SPORTS.length} sports
               </button>
             )}
+          </Group>
+        )}
+        {!fixed && (
+          <Group title="Show only">
+            {ONLY.map(({ id, name, icon }) => (
+              <Choice
+                key={id}
+                on={kind === id}
+                count={at.only[id]}
+                icon={icon}
+                onPress={() => {
+                  // What the other filters ask is not known of these.
+                  onFilters(NO_FILTERS);
+                  onKind(kind === id ? null : id);
+                }}
+              >
+                {name}
+              </Choice>
+            ))}
           </Group>
         )}
         {!makers && (
@@ -377,11 +404,17 @@ function Choices(props: Props & { known: typeof Known }) {
           onClick={onClose}
           className="min-h-12 rounded-full bg-navy px-6 font-bold text-white"
         >
-          {makers
-            ? `Show ${MAKER_COUNT} makers`
-            : at.shown === 1
-              ? 'Show 1 organization'
-              : `Show ${at.shown.toLocaleString('en-US')} organizations`}
+          {kind === 'makers'
+            ? at.only.makers === 1
+              ? 'Show 1 maker'
+              : `Show ${at.only.makers} makers`
+            : kind === 'grants'
+              ? at.only.grants === 1
+                ? 'Show 1 grant organization'
+                : `Show ${at.only.grants} grant organizations`
+              : at.shown === 1
+                ? 'Show 1 organization'
+                : `Show ${at.shown.toLocaleString('en-US')} organizations`}
         </button>
       </div>
     </>

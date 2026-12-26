@@ -101,7 +101,6 @@
   "Makes": "Κατασκευάζει",
   "Makes equipment": "Κατασκευάζει εξοπλισμό",
   "Makes: {x}": "Κατασκευάζει: {x}",
-  "Show only makers": "Μόνο κατασκευαστές",
   "{n} more have no address yet. They are in the list, not on the map or in the count.": "{n} ακόμη δεν έχουν διεύθυνση. Είναι στη λίστα, όχι στον χάρτη ούτε στο σύνολο.",
   "{n} more have no address yet.": "{n} ακόμη δεν έχουν διεύθυνση.",
   "They are in the list, not on the map or in the count.": "Είναι στη λίστα, όχι στον χάρτη ούτε στο σύνολο.",
@@ -1158,12 +1157,15 @@
   "Other grants to add to theirs": "Άλλες επιχορηγήσεις μαζί με τη δική τους",
   "All rules, and what to prepare": "Όλοι οι όροι και τι να ετοιμάσετε",
   "Gives grants": "Δίνει επιχορηγήσεις",
-  "Show only grant organizations": "Εμφάνιση μόνο οργανισμών που δίνουν επιχορηγήσεις",
   "Grant organizations": "Οργανισμοί που δίνουν επιχορηγήσεις",
   "See their grants, and when to apply": "Δείτε τις επιχορηγήσεις τους και πότε να κάνετε αίτηση",
   "1 grant organization": "1 οργανισμός που δίνει επιχορηγήσεις",
   "{n} grant organizations": "{n} οργανισμοί που δίνουν επιχορηγήσεις",
   "Organizations that give grants to people with disabilities, on a map.": "Οργανισμοί που δίνουν επιχορηγήσεις σε άτομα με αναπηρία, σε χάρτη.",
   "{n} grants found": "{n} επιχορηγήσεις",
-  "1 grant found": "1 επιχορήγηση"
+  "1 grant found": "1 επιχορήγηση",
+  "Show only": "Εμφάνιση μόνο",
+  "Show {n} grant organizations": "Εμφάνιση οργανισμών με επιχορηγήσεις ({n})",
+  "Show 1 grant organization": "Εμφάνιση οργανισμών με επιχορηγήσεις (1)",
+  "Show 1 maker": "Εμφάνιση 1 κατασκευαστών"
 }

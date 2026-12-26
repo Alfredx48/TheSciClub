@@ -109,7 +109,6 @@
   "Makes": "Производит",
   "Makes equipment": "Производит снаряжение",
   "Makes: {x}": "Производит: {x}",
-  "Show only makers": "Показать только производителей",
   "{n} more have no address yet. They are in the list, not on the map or in the count.": "Пока без адреса: {n}. Они есть в списке, но не на карте и не в подсчёте.",
   "{n} more have no address yet.": "Пока без адреса: {n}.",
   "They are in the list, not on the map or in the count.": "Они есть в списке, но не на карте и не в подсчёте.",
@@ -1181,7 +1180,6 @@
   "Other grants to add to theirs": "Другие гранты в дополнение к их грантам",
   "All rules, and what to prepare": "Все условия и что подготовить",
   "Gives grants": "Даёт гранты",
-  "Show only grant organizations": "Показать только организации с грантами",
   "Grant organizations": "Организации с грантами",
   "See their grants, and when to apply": "Их гранты и когда подавать заявку",
   "1 grant organization": "1 организация с грантами",
@@ -1196,5 +1194,9 @@
     "few": "{n} гранта",
     "many": "{n} грантов"
   },
-  "1 grant found": "1 грант"
+  "1 grant found": "1 грант",
+  "Show only": "Показать только",
+  "Show {n} grant organizations": "Показать организации с грантами ({n})",
+  "Show 1 grant organization": "Показать организации с грантами (1)",
+  "Show 1 maker": "Показать производителей (1)"
 }
