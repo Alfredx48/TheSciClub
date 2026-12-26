@@ -518,10 +518,11 @@ export function useEvents({ from, to, id, organizationId, ids }: EventQuery = {}
     }
     // A kept tab shown again within the minute (lib/kept-reads.ts).
     const read = `${query}#${round}`;
-    if (kept.fresh(read)) return;
+    // An empty selection can clear the rows while the last read is still fresh.
+    const again = shown.current === query;
+    if (again && kept.fresh(read)) return;
     const landed = kept.start(read);
     const started = eventsGeneration;
-    const again = shown.current === query;
     const controller = new AbortController();
     const { signal } = controller;
     // Read through a call, not a property: the type checker narrows
