@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { estimateLoad, keptLoad, measureLoad, type RequestCounts, toKeep } from './load';
 

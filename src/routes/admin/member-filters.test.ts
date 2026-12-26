@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { type MemberFilters, NO_MEMBER_FILTERS, passesMemberFilters } from './member-filters';
 import type { AdminMember, MemberReach } from './members-admin';

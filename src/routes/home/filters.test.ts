@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { FeedItem, HomeTopic } from '@/lib/home/types';
 import {

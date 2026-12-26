@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { MapContents } from '@/lib/map-data';
 import { STATE_HEIGHT, STATE_REACH, STATE_WIDTH } from '@/routes/map/map-layers';

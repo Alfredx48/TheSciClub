@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { expect, it } from 'vitest';
 import { hrefOf, pageInAddress } from './address';
 import redirects from './public/_redirects?raw';

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import type { HomeTopic } from '@/lib/home/types';
 import { searchHome } from '@/routes/home/home-search';

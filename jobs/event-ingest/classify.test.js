@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { classifyFormat, classifyTags, containsContactDetails } from './classify.js';
 

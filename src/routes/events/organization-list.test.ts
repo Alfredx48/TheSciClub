@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { ALL_TYPES, tapTypeChip, typeChipOn } from '@/lib/organization-categories';
 import {
