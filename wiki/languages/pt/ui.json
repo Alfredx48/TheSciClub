@@ -101,7 +101,6 @@
   "Makes": "Fabrica",
   "Makes equipment": "Fabrica equipamento",
   "Makes: {x}": "Fabrica: {x}",
-  "Show only makers": "Mostrar só fabricantes",
   "{n} more have no address yet. They are in the list, not on the map or in the count.": "Mais {n} ainda não têm morada. Estão na lista, mas não no mapa nem na contagem.",
   "{n} more have no address yet.": "Mais {n} ainda não têm morada.",
   "They are in the list, not on the map or in the count.": "Estão na lista, mas não no mapa nem na contagem.",
@@ -1158,12 +1157,15 @@
   "Other grants to add to theirs": "Outros apoios para somar aos deles",
   "All rules, and what to prepare": "Todas as regras e o que preparar",
   "Gives grants": "Dá apoios",
-  "Show only grant organizations": "Mostrar só organizações que dão apoios",
   "Grant organizations": "Organizações que dão apoios",
   "See their grants, and when to apply": "Ver os apoios e quando se candidatar",
   "1 grant organization": "1 organização que dá apoios",
   "{n} grant organizations": "{n} organizações que dão apoios",
   "Organizations that give grants to people with disabilities, on a map.": "Organizações que dão apoios a pessoas com deficiência, num mapa.",
   "{n} grants found": "{n} apoios",
-  "1 grant found": "1 apoio"
+  "1 grant found": "1 apoio",
+  "Show only": "Mostrar só",
+  "Show {n} grant organizations": "Mostrar {n} organizações que dão apoios",
+  "Show 1 grant organization": "Mostrar 1 organizações que dão apoios",
+  "Show 1 maker": "Mostrar 1 fabricantes"
 }

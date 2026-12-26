@@ -746,19 +746,6 @@ export function Find({ kind: always, first = always }: FindProps) {
                 </span>
                 Gives grants
               </p>
-              {!always && kind === null && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    chosen.current = true;
-                    setKind('grants');
-                    setOnly(null);
-                  }}
-                  className={`${LINK} min-h-11`}
-                >
-                  Show only grant organizations
-                </button>
-              )}
               {kind === 'grants' && (
                 <PageLink page="grants=" className={`${LINK} flex min-h-11 items-center`}>
                   See their grants, and when to apply
@@ -767,26 +754,12 @@ export function Find({ kind: always, first = always }: FindProps) {
             </>
           )}
           {makersToo && (
-            <>
-              <p className="flex items-center gap-2">
-                <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-navy">
-                  <Wrench aria-hidden="true" className="h-4 w-4" />
-                </span>
-                Makes {HANDCYCLING_ONLY ? 'handcycles' : 'equipment'}
-              </p>
-              {!always && kind === null && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setKind('makers');
-                    setOnly(null);
-                  }}
-                  className={`${LINK} min-h-11`}
-                >
-                  Show only makers
-                </button>
-              )}
-            </>
+            <p className="flex items-center gap-2">
+              <span className="grid h-7 w-7 place-items-center rounded-full bg-gold text-navy">
+                <Wrench aria-hidden="true" className="h-4 w-4" />
+              </span>
+              Makes {HANDCYCLING_ONLY ? 'handcycles' : 'equipment'}
+            </p>
           )}
           {!always && isSport(kind) && (
             <PageLink page={`sport=${kind}`} className={`${LINK} flex min-h-11 items-center`}>

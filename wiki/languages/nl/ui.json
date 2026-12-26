@@ -101,7 +101,6 @@
   "Makes": "Maakt",
   "Makes equipment": "Maakt materiaal",
   "Makes: {x}": "Maakt: {x}",
-  "Show only makers": "Alleen fabrikanten tonen",
   "{n} more have no address yet. They are in the list, not on the map or in the count.": "Nog {n} hebben geen adres. Ze staan in de lijst, maar niet op de kaart of in het aantal.",
   "{n} more have no address yet.": "Nog {n} hebben geen adres.",
   "They are in the list, not on the map or in the count.": "Ze staan in de lijst, maar niet op de kaart of in het aantal.",
@@ -1158,12 +1157,15 @@
   "Other grants to add to theirs": "Andere subsidies om bij die van hen op te tellen",
   "All rules, and what to prepare": "Alle voorwaarden, en wat je voorbereidt",
   "Gives grants": "Geeft subsidies",
-  "Show only grant organizations": "Toon alleen organisaties die subsidies geven",
   "Grant organizations": "Organisaties die subsidies geven",
   "See their grants, and when to apply": "Bekijk hun subsidies en wanneer je aanvraagt",
   "1 grant organization": "1 organisatie die subsidies geeft",
   "{n} grant organizations": "{n} organisaties die subsidies geven",
   "Organizations that give grants to people with disabilities, on a map.": "Organisaties die subsidies geven aan mensen met een beperking, op een kaart.",
   "{n} grants found": "{n} subsidies",
-  "1 grant found": "1 subsidie"
+  "1 grant found": "1 subsidie",
+  "Show only": "Toon alleen",
+  "Show {n} grant organizations": "Toon {n} organisaties die subsidies geven",
+  "Show 1 grant organization": "Toon 1 organisaties die subsidies geven",
+  "Show 1 maker": "1 fabrikanten tonen"
 }
