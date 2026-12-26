@@ -575,15 +575,14 @@ export function Find({ kind: always, first = always }: FindProps) {
                     <X aria-label="Show the others too" className="h-5 w-5 shrink-0" />
                   </button>
                 )}
-                {full && !only && (foundLine || summary) && (
-                  <div className="rounded-xl border border-line bg-paper px-3.5 py-2 text-ink shadow">
-                    {foundLine && (
-                      <p aria-live="polite" className="font-bold">
-                        {foundLine}
-                      </p>
-                    )}
-                    {summary}
-                  </div>
+                {/* What was found is on the map: only an empty one says so. */}
+                {full && !only && found.length === 0 && (
+                  <p
+                    aria-live="polite"
+                    className="rounded-3xl border border-line bg-paper px-4 py-2 font-bold text-ink shadow"
+                  >
+                    {nothing}
+                  </p>
                 )}
               </div>
               {!searched && (
