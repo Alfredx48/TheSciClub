@@ -6,10 +6,10 @@
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { availableParallelism } from 'node:os';
 import path from 'node:path';
+import { setImmediate } from 'node:timers/promises';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { isMainThread, parentPort, Worker, workerData } from 'node:worker_threads';
 import { gzipSync } from 'node:zlib';
-import { build } from 'vite';
 
 const OUT = path.resolve('dist-wiki');
 const BUNDLE = path.resolve('node_modules/.cache/wiki-pages');
@@ -17,6 +17,7 @@ const REPORTS = path.resolve('node_modules/.cache/wiki-languages');
 const live = process.env.VITE_WIKI_LIVE === '1';
 
 if (isMainThread) {
+  const { build } = await import('vite');
   await build({
     configFile: 'vite.wiki.config.ts',
     logLevel: 'error',
@@ -49,7 +50,10 @@ const shell = isMainThread
 async function writeIn(language) {
   begin(language);
   const packs = new Map();
+  let count = 0;
   for (const written of PAGES) {
+    // Give finished workers a chance to request their next language during CPU-bound renders.
+    if (isMainThread && ++count % 100 === 0) await setImmediate();
     const html = await write(shell, written, live);
     if (language === 'en') {
       const file = path.join(OUT, fileOf(written.page));
@@ -60,7 +64,14 @@ async function writeIn(language) {
     const rest = hrefOf(written.page, '', 'en');
     const pack = packOf(language, rest);
     if (!packs.has(pack)) packs.set(pack, new Map());
-    packs.get(pack).set(rest, gzipSync(html, { level: 9 }));
+    // A short gzip result still retains zlib's whole output buffer until the pack is written.
+    const compressed = gzipSync(html, { level: 9 });
+    packs
+      .get(pack)
+      .set(
+        rest,
+        compressed.length < compressed.buffer.byteLength ? new Uint8Array(compressed) : compressed,
+      );
   }
   if (language === 'en') return null;
   await mkdir(path.join(OUT, 'packs', language), { recursive: true });
@@ -80,20 +91,27 @@ if (isMainThread) {
   await writeFile(path.join(OUT, '404.html'), shell);
   // Each language takes most of a minute, so they are shared out.
   const waiting = [...LANGUAGE_IDS];
-  const help = async () => {
-    const worker = new Worker(fileURLToPath(import.meta.url), { workerData: { shell } });
+  const help = async (worker) => {
     for (let language = waiting.shift(); language; language = waiting.shift()) {
-      const said = await new Promise((resolve, reject) => {
-        worker.once('message', resolve);
-        worker.once('error', reject);
-        worker.postMessage(language);
-      });
-      worker.removeAllListeners('error');
+      const said = worker
+        ? await new Promise((resolve, reject) => {
+            worker.once('message', resolve);
+            worker.once('error', reject);
+            worker.postMessage(language);
+          })
+        : await writeIn(language);
+      worker?.removeAllListeners('error');
       if (said) console.log(said);
     }
-    await worker.terminate();
+    await worker?.terminate();
   };
-  await Promise.all(Array.from({ length: Math.min(4, availableParallelism()) }, help));
+  // The coordinator already holds the full page bundle. Use it for one language at a time too.
+  const lanes = Math.min(4, availableParallelism(), waiting.length);
+  const local = help();
+  const helpers = Array.from({ length: lanes - 1 }, () =>
+    help(new Worker(fileURLToPath(import.meta.url), { workerData: { shell } })),
+  );
+  await Promise.all([local, ...helpers]);
   if (live) {
     for (const [name, xml] of sitemaps()) await writeFile(path.join(OUT, name), xml);
     await writeFile(path.join(OUT, 'robots.txt'), ROBOTS_TXT);
