@@ -120,9 +120,7 @@ export default function EventFormPage() {
   // Listed first, with a search for the rest (the owner, 2026-11-05).
   const memberOf = useMemberOrganizations(memberId ?? undefined);
   const { organizations, loading: organizationsLoading } = useOrganizations();
-  const { events, loading: eventsLoading } = useEvents({
-    id: id ?? '00000000-0000-0000-0000-000000000000',
-  });
+  const { events, loading: eventsLoading } = useEvents(id ? { id } : { ids: [] });
   const existing = id ? (events.find((event) => event.id === id) ?? null) : null;
   const changeable = useMayChangeEvent(
     existing,

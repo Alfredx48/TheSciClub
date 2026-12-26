@@ -181,6 +181,24 @@ describe('a kept tab showing again', () => {
     expect(result.current.events).toHaveLength(1005);
   });
 
+  it('reads the same event again after an empty selection cleared the form', async () => {
+    const { result, rerender } = renderHook(
+      (editing: boolean) => useEvents(editing ? { id: 'event-0000' } : { ids: [] }),
+      { initialProps: true },
+    );
+    await waitFor(() => {
+      expect(result.current.events[0]?.id).toBe('event-0000');
+    });
+    const reads = state.requests();
+    rerender(false);
+    expect(result.current.events).toEqual([]);
+    expect(state.requests()).toBe(reads);
+    rerender(true);
+    await waitFor(() => {
+      expect(result.current.events[0]?.id).toBe('event-0000');
+    });
+  });
+
   it('keeps the faces drawn while they are read again', async () => {
     state.tables = {
       ...state.tables,
