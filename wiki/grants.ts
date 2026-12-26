@@ -2,7 +2,7 @@ import funders from './data/grants.json';
 import { dayWords, nextWindow, rangeWords, type Window } from './dates';
 
 /** The grants are in data/grants.json, from each funder's own page, checked on GRANTS_CHECKED. */
-export const GRANTS_CHECKED = '2026-12-22';
+export const GRANTS_CHECKED = '2026-12-26';
 
 export const NEEDS = [
   { id: 'sport', name: 'Sports equipment' },
@@ -18,13 +18,77 @@ export type NeedId = (typeof NEEDS)[number]['id'];
 export const isNeed = (value: string | null): value is NeedId =>
   NEEDS.some(({ id }) => id === value);
 
+/** How long the money waits once they say yes, which is the order to apply in. */
+export const STEPS = [
+  {
+    step: 1,
+    name: 'Apply first: the money waits',
+    about: 'You have a year or more to spend it. Get these, then look for the rest.',
+  },
+  {
+    step: 2,
+    name: 'Then: spend it in time',
+    about: 'You have less than a year. Know what you want and who sells it.',
+  },
+  {
+    step: 3,
+    name: 'Last: spend it right away',
+    about: 'Apply when this is the last part you need.',
+  },
+  {
+    step: 0,
+    name: 'They do not say how long you have',
+    about: 'Ask before you accept.',
+  },
+] as const;
+export type Step = (typeof STEPS)[number]['step'];
+
+export const CONDITIONS = [
+  { id: 'sci', name: 'Spinal cord injury' },
+  { id: 'amputation', name: 'Amputation or limb difference' },
+  { id: 'other', name: 'Another physical disability' },
+] as const;
+export type ConditionId = (typeof CONDITIONS)[number]['id'];
+
+export const PEOPLE = [
+  { id: 'adults', name: 'Adult' },
+  { id: 'kids', name: 'Under 18' },
+  { id: 'service', name: 'Veteran or first responder' },
+] as const;
+export type PersonId = (typeof PEOPLE)[number]['id'];
+
+/** Who can apply. What is left out they do not say. */
+export interface Rules {
+  disability: string;
+  lives?: string;
+  age?: string;
+  money?: string;
+  also?: readonly string[];
+}
+
+/** The same, for the filters. What is left out rules nobody out. */
+export interface Fit {
+  conditions?: readonly ConditionId[];
+  /** Only for people in these states. */
+  states?: readonly string[];
+  /** For everybody in the United States, these states before the others. */
+  first?: readonly string[];
+  /** Outside the United States too. */
+  beyond?: 'canada' | 'world';
+  ages?: 'adults' | 'kids';
+  /** Only for veterans, service members or first responders. */
+  service?: boolean;
+}
+
 export interface Grant {
   name: string;
   amount: string;
   short: string;
   pays: readonly NeedId[];
-  /** Who can apply. */
-  who: readonly string[];
+  rules: Rules;
+  /** Who can't apply. */
+  cannot?: readonly string[];
+  fit?: Fit;
   link: string;
   covers?: readonly string[];
   not?: readonly string[];
@@ -32,6 +96,15 @@ export interface Grant {
   /** Whom the money goes to, how soon it must be spent, and when one can apply again. */
   paid?: string;
   spend?: string;
+  /** How long they give is from Able Bodied's experience, not from their website. */
+  spendFromUs?: boolean;
+  step?: Exclude<Step, 0>;
+  /** What they say about other grants for the same thing. */
+  stack?: string;
+  /** They pay only once the rest of the price is there. */
+  last?: boolean;
+  /** What they gave lately. */
+  given?: string;
   again?: string;
   /** When they answer. */
   decision?: string;
@@ -41,6 +114,8 @@ export interface Grant {
   deadlines?: readonly string[];
   /** The month it should open again, where no day is given: only to put it in order. */
   around?: string;
+  /** The days of a year they usually take applications, as MM-DD, where this year's are not posted. */
+  usual?: readonly (readonly [from: string, to: string])[];
   /** When applications are taken, in words. */
   when?: string;
   allYear?: boolean;
@@ -56,6 +131,10 @@ export interface Funder {
   email?: string;
   phone?: string;
   place?: string;
+  /** The organization it is on the map, where it also runs programs. */
+  org?: string;
+  /** Where it is, for the map, where it only gives grants. */
+  at?: { city: string; region: string; latitude: number; longitude: number };
   tips?: readonly string[];
   /** Said where their own page could not be read. */
   unchecked?: string;
@@ -72,6 +151,17 @@ export const funderOf = (id: FunderId): Funder | undefined =>
 export const isFunder = (value: string | null): value is FunderId =>
   value !== null && !!funderOf(value);
 
+/** A grant's part of its funder's page. */
+export const partOf = ({ name }: Grant): string =>
+  name
+    .toLowerCase()
+    .replaceAll(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+/** The grants of an organization that also runs programs. */
+export const funderBehind = ({ id }: { id: string }): Funder | undefined =>
+  FUNDERS.find(({ org }) => org === id);
+
 export type State = 'open' | 'next' | 'always' | 'closed';
 
 /** The rounds after the one that is open or next, in words. */
@@ -87,6 +177,12 @@ export const laterRounds = ({ windows = [], deadlines = [] }: Grant, day: string
     .slice(1)
     .map((last) => `by ${dayWords(last)}`),
 ];
+
+/** The same, after the first of them. */
+export const roundsAfter = (grant: Grant, day: string): string => {
+  const later = laterRounds(grant, day);
+  return later.length > 0 ? `Then ${later.join(', and ')}` : '';
+};
 
 /** Where a grant is on a day: what to say, and what to sort by among those in the same state. */
 export function stateOf(grant: Grant, day: string): { state: State; words: string; order: string } {
@@ -119,6 +215,106 @@ export interface Listed {
   state: State;
   words: string;
   order: string;
+}
+
+export interface About {
+  condition: ConditionId | null;
+  /** A state's code, or somewhere else. */
+  state: string | null;
+  person: PersonId | null;
+}
+export const ANYBODY: About = { condition: null, state: null, person: null };
+export const CANADA = 'Canada';
+export const ELSEWHERE = 'Elsewhere';
+
+/** Whether somebody could apply, as far as the filters know. */
+export function fits({ fit = {} }: Grant, { condition, state, person }: About): boolean {
+  if (condition && fit.conditions && !fit.conditions.includes(condition)) return false;
+  if (person !== 'service' && person && fit.service) return false;
+  if (person === 'kids' ? fit.ages === 'adults' : person && fit.ages === 'kids') return false;
+  if (!state) return true;
+  if (state === ELSEWHERE) return fit.beyond === 'world';
+  if (state === CANADA) return fit.beyond !== undefined;
+  return !fit.states || fit.states.includes(state);
+}
+
+const NOT_STACKED: readonly NeedId[] = ['school', 'travel'];
+/** Whether the second is not for a smaller group than the first. Its kind of injury is said beside it. */
+const reaches = (one: Fit = {}, other: Fit = {}): boolean =>
+  (!other.service || !!one.service) &&
+  (!other.ages || other.ages === one.ages) &&
+  (!other.states || !!one.states?.every((state) => other.states?.includes(state))) &&
+  (!other.conditions ||
+    !one.conditions ||
+    one.conditions.some((condition) => other.conditions?.includes(condition)));
+
+/** Grants from others for the same thing, in the order to apply for them. */
+export function stackedWith(funder: Funder, grant: Grant, day: string): Listed[] {
+  const [need] = grant.pays;
+  if (!need || NOT_STACKED.includes(need)) return [];
+  return listed(day, need).filter(
+    (one) => one.funder !== funder && !one.grant.paused && reaches(grant.fit, one.grant.fit),
+  );
+}
+
+export interface Bar {
+  /** Parts of the twelve months, from 0 to 1. */
+  from: number;
+  to: number;
+  /** The funder gave these days. The others are when they usually ask. */
+  sure: boolean;
+}
+
+/** The first days of the twelve months that begin with this day's. */
+export function monthsFrom(day: string): string[] {
+  const [year = 0, month = 1] = day.split('-').map(Number);
+  return Array.from({ length: 12 }, (_, n) => {
+    const at = month - 1 + n;
+    return `${year + Math.floor(at / 12)}-${String((at % 12) + 1).padStart(2, '0')}-01`;
+  });
+}
+
+/** Where a day is in those months, from 0 to 1: each is as wide as the others. */
+export function placeOf(date: string, months: readonly string[]): number {
+  const [year = 0, month = 1, day = 1] = date.split('-').map(Number);
+  const [firstYear = 0, firstMonth = 1] = (months[0] ?? '').split('-').map(Number);
+  const length = new Date(Date.UTC(year, month, 0)).getUTCDate();
+  const at = (year - firstYear) * 12 + (month - firstMonth) + (day - 1) / length;
+  return Math.min(1, Math.max(0, at / 12));
+}
+
+/** A month to apply before a last day with no first one. */
+const LEAD = 30;
+const daysBefore = (date: string, days: number) =>
+  new Date(Date.parse(`${date}T12:00:00Z`) - days * 86_400_000).toISOString().slice(0, 10);
+
+/** When one can apply in the twelve months from this one. */
+export function barsOf(grant: Grant, day: string): Bar[] {
+  const { windows = [], deadlines = [], usual = [], allYear, paused } = grant;
+  if (paused) return [];
+  if (allYear) return [{ from: 0, to: 1, sure: true }];
+  const months = monthsFrom(day);
+  const posted = [
+    ...windows,
+    ...deadlines.map((closes) => ({ opens: daysBefore(closes, LEAD), closes })),
+  ].filter(({ closes }) => closes >= day);
+  const year = Number(day.slice(0, 4));
+  // Where they gave this year's days, the usual ones say nothing more.
+  const expected = posted.length > 0 ? [] : usual;
+  const guessed = [year, year + 1].flatMap((y) =>
+    expected.map(([from, to]) => ({ opens: `${y}-${from}`, closes: `${y}-${to}` })),
+  );
+  return [
+    ...posted.map((one) => ({ ...one, sure: true })),
+    ...guessed.filter(({ closes }) => closes >= day).map((one) => ({ ...one, sure: false })),
+  ]
+    .map(({ opens, closes, sure }) => ({
+      from: placeOf(opens, months),
+      to: placeOf(daysBefore(closes, -1), months),
+      sure,
+    }))
+    .filter(({ from, to }) => to > from)
+    .toSorted((a, b) => a.from - b.from);
 }
 
 /** Every grant for a need, or for any: soonest first, and by name where there is no date. */

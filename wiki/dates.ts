@@ -39,6 +39,8 @@ export const monthAndYear = (day: string): string =>
     .replace(/^\p{Ll}/u, (first) => first.toUpperCase());
 
 export const monthOf = (day: string): string => words({ month: 'short' }).format(at(day));
+/** Its first letter, where there is no room for more. */
+export const monthLetter = (day: string): string => words({ month: 'narrow' }).format(at(day));
 export const dayOf = (day: string): string => words({ day: 'numeric' }).format(at(day));
 
 export interface Window {

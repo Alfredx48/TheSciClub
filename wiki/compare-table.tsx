@@ -25,7 +25,7 @@ interface Column {
   price: string;
   maker: string | undefined;
   /** Its maker's page, where it has one. */
-  makerPage?: `maker=${string}` | `org=${string}` | undefined;
+  makerPage?: ReturnType<typeof pageOf> | undefined;
   type: string | undefined;
   facts: Readonly<Record<string, string>>;
 }

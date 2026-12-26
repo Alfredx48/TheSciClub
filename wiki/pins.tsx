@@ -1,4 +1,4 @@
-import { Wrench } from 'lucide-react';
+import { HandCoins, Wrench } from 'lucide-react';
 import type { ComponentType } from 'react';
 import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
@@ -7,16 +7,18 @@ import { isOpen, SPORTS, type SportId } from './sports';
 
 export const NAVY = '#102a4c';
 export const GOLD = '#d4a83a';
+export const GREEN = '#1d7048';
 
 type Icon = ComponentType<{ className?: string }>;
-export type Pin = SportId | 'several' | 'maker' | 'plain';
+export type Pin = SportId | 'several' | 'maker' | 'grants' | 'plain';
 
 /** What is drawn in a place's pin: the sport the map is about, else its own one, or that it has several. */
 export function pinOf(
-  { maker, sports = [] }: { maker?: true; sports?: readonly SportId[] },
+  { maker, grants, sports = [] }: { maker?: true; grants?: true; sports?: readonly SportId[] },
   about: SportId | null,
 ): Pin {
   if (maker) return 'maker';
+  if (grants) return 'grants';
   if (about) return about;
   const shown = sports.filter(isOpen);
   return shown.length > 1 ? 'several' : (shown[0] ?? 'plain');
@@ -89,5 +91,6 @@ export const pinImages = (): Promise<(readonly [Pin, ImageData | null])[]> =>
     ),
     pinImage(SeveralSports, NAVY, '#fff').then((image) => ['several', image] as const),
     pinImage(Wrench, GOLD, NAVY).then((image) => ['maker', image] as const),
+    pinImage(HandCoins, GREEN, '#fff').then((image) => ['grants', image] as const),
     pinImage(null, NAVY, GOLD).then((image) => ['plain', image] as const),
   ]);

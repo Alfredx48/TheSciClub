@@ -10,8 +10,8 @@ import { isOpen, isSport, type SportId } from './sports';
 /** A page of the wiki, as it is written in the address. `org=able-bodied` is at /org/able-bodied. */
 export type Page =
   | ''
-  /** The front page, its map showing one sport or the makers. */
-  | `map=${SportId | 'makers'}`
+  /** The front page, its map showing one sport, the makers or who gives grants. */
+  | `map=${SportId | 'makers' | 'grants'}`
   | `sport=${SportId}`
   | `grants=${NeedId | ''}`
   | `grant=${FunderId}`
@@ -61,7 +61,8 @@ export function pageInAddress(
 ): Page {
   const asked = askedFor(address);
   const onMap = asked.get('map');
-  if ((isSport(onMap) && isOpen(onMap)) || onMap === 'makers') return `map=${onMap}`;
+  if ((isSport(onMap) && isOpen(onMap)) || onMap === 'makers' || onMap === 'grants')
+    return `map=${onMap}`;
   const sport = asked.get('sport');
   if (isSport(sport) && isOpen(sport)) return `sport=${sport}`;
   const funder = asked.get('grant');

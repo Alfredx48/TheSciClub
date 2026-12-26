@@ -54,7 +54,9 @@ it('finds a maker in its sport and by its models, and shows only sports that hav
     expect.arrayContaining(['sport=snow', 'equipment=snow-mono-ski']),
   );
   expect(guidesFor('Denver')).toEqual([]);
-  expect(matching(null, '').filter(({ maker, sports }) => !maker && !sports.some(isOpen))).toEqual(
-    [],
-  );
+  expect(
+    matching(null, '').filter(
+      ({ maker, office, sports }) => !maker && !office && !sports.some(isOpen),
+    ),
+  ).toEqual([]);
 });

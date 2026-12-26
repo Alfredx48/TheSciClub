@@ -13,7 +13,7 @@ import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import { useEffect, useRef } from 'react';
 import { translate } from './languages/words';
 import { MAP_STYLE } from './map-style';
-import { GOLD, NAVY, PIN_RATIO, pinImages, pinOf } from './pins';
+import { GOLD, GREEN, NAVY, PIN_RATIO, pinImages, pinOf } from './pins';
 import type { SportId } from './sports';
 
 setWorkerUrl(workerUrl);
@@ -28,7 +28,30 @@ const paddingIn = (box: HTMLElement | null, full: boolean) => {
   // Filling the screen, the search box and what it found are over the top of it.
   return { top: full ? 190 : 60, right: side, bottom: 72, left: side };
 };
-const ALL_MAKERS: ExpressionSpecification = ['==', ['get', 'makers'], ['get', 'point_count']];
+/** Counted on their own, each in its own color, on the upper edge of a circle: `side` 1 is its right. */
+const APART = [
+  { what: 'makers', pin: 'maker', color: GOLD, ink: NAVY, side: 1 },
+  { what: 'grants', pin: 'grants', color: GREEN, ink: '#fff', side: -1 },
+] as const;
+const allOf = (what: string): ExpressionSpecification => [
+  '==',
+  ['get', what],
+  ['get', 'point_count'],
+];
+const OTHERS: ExpressionSpecification = [
+  '-',
+  ['get', 'point_count'],
+  ['+', ['get', 'makers'], ['get', 'grants']],
+];
+/** By what a circle holds: only makers, only grants, or anything else. */
+const byWhat = (makers: string, grants: string, others: string): ExpressionSpecification => [
+  'case',
+  allOf('makers'),
+  makers,
+  allOf('grants'),
+  grants,
+  others,
+];
 /** Half a 44px target around a tap. */
 const REACH = 22;
 /** Closer than this, places in one circle are at one address: list them instead of zooming. */
@@ -41,6 +64,7 @@ export interface Point {
   longitude: number;
   /** Drawn in the other colors. */
   maker?: true;
+  grants?: true;
   /** What is there: its icon is in the pin. */
   sports?: readonly SportId[];
 }
@@ -107,7 +131,9 @@ function addLayers(map: MapLibreMap, pins: Awaited<ReturnType<typeof pinImages>>
     // On a phone's narrow map, smaller circles that tell more apart.
     clusterRadius: map.getContainer().clientWidth < 500 ? 40 : 58,
     clusterMaxZoom: 17,
-    clusterProperties: { makers: ['+', ['case', ['==', ['get', 'pin'], 'maker'], 1, 0]] },
+    clusterProperties: Object.fromEntries(
+      APART.map(({ what, pin }) => [what, ['+', ['case', ['==', ['get', 'pin'], pin], 1, 0]]]),
+    ),
   });
   map.addLayer({
     id: CIRCLES,
@@ -115,8 +141,8 @@ function addLayers(map: MapLibreMap, pins: Awaited<ReturnType<typeof pinImages>>
     source: SOURCE,
     filter: ['has', 'point_count'],
     paint: {
-      // Gold like their pins, where all of them are makers.
-      'circle-color': ['case', ALL_MAKERS, GOLD, NAVY],
+      // Like their pins, where all of them are makers or all give grants.
+      'circle-color': byWhat(GOLD, GREEN, NAVY),
       'circle-radius': ['step', ['get', 'point_count'], 16, 10, 20, 50, 25],
       'circle-stroke-color': '#fff',
       'circle-stroke-width': 2,
@@ -128,62 +154,57 @@ function addLayers(map: MapLibreMap, pins: Awaited<ReturnType<typeof pinImages>>
     source: SOURCE,
     filter: ['has', 'point_count'],
     layout: {
-      // The makers in it are counted on their own, in gold (below).
-      'text-field': [
-        'to-string',
-        ['case', ALL_MAKERS, ['get', 'makers'], ['-', ['get', 'point_count'], ['get', 'makers']]],
-      ],
+      // The makers and the grants in it are counted on their own (below), beside anything else.
+      'text-field': ['to-string', ['case', ['>', OTHERS, 0], OTHERS, ['get', 'point_count']]],
       'text-font': ['Noto Sans Bold'],
       'text-size': 14,
       'text-allow-overlap': true,
     },
-    paint: { 'text-color': ['case', ALL_MAKERS, NAVY, '#fff'] },
+    paint: { 'text-color': byWhat(NAVY, '#fff', '#fff') },
   });
-  const some: FilterSpecification = [
-    'all',
-    ['has', 'point_count'],
-    ['>', ['get', 'makers'], 0],
-    ['<', ['get', 'makers'], ['get', 'point_count']],
-  ];
-  // On the circle's upper right edge: farther out on a larger circle.
-  for (const [size, least, most, away] of [
-    ['small', 0, 10, 14],
-    ['medium', 10, 50, 17],
-    ['large', 50, Number.MAX_SAFE_INTEGER, 21],
-  ] as const) {
-    const filter: FilterSpecification = [
-      'all',
-      some,
-      ['>=', ['get', 'point_count'], least],
-      ['<', ['get', 'point_count'], most],
-    ];
-    map.addLayer({
-      id: `makers-${size}`,
-      type: 'circle',
-      source: SOURCE,
-      filter,
-      paint: {
-        'circle-color': GOLD,
-        'circle-radius': 11,
-        'circle-translate': [away, -away],
-        'circle-stroke-color': '#fff',
-        'circle-stroke-width': 1.5,
-      },
-    });
-    map.addLayer({
-      id: `makers-${size}-count`,
-      type: 'symbol',
-      source: SOURCE,
-      filter,
-      layout: {
-        'text-field': ['to-string', ['get', 'makers']],
-        'text-font': ['Noto Sans Bold'],
-        'text-size': 12,
-        'text-allow-overlap': true,
-      },
-      paint: { 'text-color': NAVY, 'text-translate': [away, -away] },
-    });
-  }
+  // On the circle's upper edge: farther out on a larger circle.
+  for (const { what, color, ink, side } of APART)
+    for (const [size, least, most, away] of [
+      ['small', 0, 10, 14],
+      ['medium', 10, 50, 17],
+      ['large', 50, Number.MAX_SAFE_INTEGER, 21],
+    ] as const) {
+      const filter: FilterSpecification = [
+        'all',
+        ['has', 'point_count'],
+        ['>', ['get', what], 0],
+        ['>', OTHERS, 0],
+        ['>=', ['get', 'point_count'], least],
+        ['<', ['get', 'point_count'], most],
+      ];
+      const offset: [number, number] = [away * side, -away];
+      map.addLayer({
+        id: `${what}-${size}`,
+        type: 'circle',
+        source: SOURCE,
+        filter,
+        paint: {
+          'circle-color': color,
+          'circle-radius': 11,
+          'circle-translate': offset,
+          'circle-stroke-color': '#fff',
+          'circle-stroke-width': 1.5,
+        },
+      });
+      map.addLayer({
+        id: `${what}-${size}-count`,
+        type: 'symbol',
+        source: SOURCE,
+        filter,
+        layout: {
+          'text-field': ['to-string', ['get', what]],
+          'text-font': ['Noto Sans Bold'],
+          'text-size': 12,
+          'text-allow-overlap': true,
+        },
+        paint: { 'text-color': ink, 'text-translate': offset },
+      });
+    }
   // A pin's name, as on the club's map, where there is room for it. Under the
   // pins, which take their room first, so that no name covers one.
   map.addLayer({
