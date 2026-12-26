@@ -523,12 +523,14 @@ async function ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun 
   try {
     const { data: allForFeed, error: readError } = await supabase
       .from('events')
-      .select('external_id, title, start_time')
+      .select('external_id, title, start_time, series_id')
       .eq('feed_id', feed.id);
     if (readError) throw new Error(readError.message);
 
     const idByKey = await syncSeries(supabase, feed.id, allForFeed, log);
+    const currentSeries = new Map(allForFeed.map((row) => [row.external_id, row.series_id]));
     for (const { external_id, series_id } of seriesAssignments(allForFeed, idByKey)) {
+      if (currentSeries.get(external_id) === series_id) continue;
       const { error: assignError } = await supabase
         .from('events')
         .update({ series_id })
