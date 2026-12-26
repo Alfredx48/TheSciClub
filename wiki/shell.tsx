@@ -1,9 +1,9 @@
 import { createContext, type MouseEvent, type ReactNode, use } from 'react';
+import { AbleBodiedLogo } from './able-bodied-logo';
 import { hrefOf, type Page } from './address';
 import { CompareBar } from './compare-bar';
 import { LanguageMenu } from './languages/language-menu';
 import { languageNow } from './languages/words';
-import logo from './pictures/able-bodied-logo.jpg';
 import { HANDCYCLING_ONLY } from './sports';
 
 export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
@@ -87,13 +87,7 @@ function Header({ page }: { page: Page }) {
           page=""
           className="flex min-h-14 items-center gap-2.5 py-1.5 font-bold font-display text-[1.25rem] text-emphasis"
         >
-          <img
-            src={logo}
-            alt="Able Bodied"
-            width={180}
-            height={62}
-            className="h-9 w-auto sm:h-11"
-          />
+          <AbleBodiedLogo className="h-9 w-auto sm:h-11" />
           Wiki
         </PageLink>
         {/* On a phone beside the logo: the others fill the row under it. */}
