@@ -132,7 +132,7 @@ export function GrantFilters({ need, about, onAbout, found }: Props) {
       </div>
       <p className="mt-3 flex min-h-11 flex-wrap items-center gap-x-5">
         <span aria-live="polite" className="font-bold">
-          {found === 1 ? '1 grant' : `${found} grants`}
+          {found === 1 ? '1 grant found' : `${found} grants found`}
         </span>
         {on && (
           <button
