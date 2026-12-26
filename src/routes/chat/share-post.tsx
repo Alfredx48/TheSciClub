@@ -195,7 +195,7 @@ function ShareOutside({
     organization: string | null;
   } | null>(null);
   const [making, setMaking] = useState(false);
-  const { byId } = useOrganizations();
+  const { byId } = useOrganizations(Boolean(inviteTopic));
   // The owner, 2026-11-19: their organization when they have one, none when
   // they have several. Until they choose, the default follows the read.
   const [picked, setPicked] = useState<InviteOrganization | null>(null);
