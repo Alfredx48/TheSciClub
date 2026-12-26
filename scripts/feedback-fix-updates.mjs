@@ -81,16 +81,20 @@ for (const line of git('log', '--no-merges', '--format=%H%x09%s', main).split('\
   if (hash) onMain.set(k, hash);
 }
 
-// STORE_VERSION stands in for Apple's answer, to try it on the test project.
-const store = process.env.STORE_VERSION || (await storeVersion());
-console.log(`${rows.length} to look at; the App Store has ${store ?? 'an unknown version'}.`);
-
+// Ask Apple only for a pending app notice with a build to check. Cache failures
+// too: undefined means we haven't asked yet, null means Apple couldn't tell us.
+let store;
 for (const row of rows) {
   const hash = onMain.get(row.fix_key);
   if (!hash) continue; // Not on main yet: not on the website, nor in any version.
   const inApp = inTheApp(git('show', '--name-only', '--format=', hash).split('\n').filter(Boolean));
   const version = inApp ? firstVersionWith(hash) : null;
-  const appOut = !inApp || (version !== null && store !== null && versionAtLeast(store, version));
+  if (row.app_told_at === null && version !== null && store === undefined) {
+    // STORE_VERSION stands in for Apple's answer, to try it on the test project.
+    store = process.env.STORE_VERSION || (await storeVersion());
+    console.log(`The App Store has ${store ?? 'an unknown version'}.`);
+  }
+  const appOut = !inApp || (version !== null && store != null && versionAtLeast(store, version));
   const web = row.web_told_at === null;
   const app = row.app_told_at === null && appOut;
   const body = followUp({ web, app, inApp, version });
