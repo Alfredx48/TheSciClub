@@ -723,7 +723,7 @@ export function Find({ kind: always, first = always }: FindProps) {
                 >
                   <OneIcon className="h-[1.125rem] max-w-5" />
                 </span>
-                {one ? 'A place to go' : 'Several sports'}
+                {one ? 'A place to go' : 'Sports org'}
               </p>
               {families.map(({ name, color }) => (
                 <p key={name} className="flex items-center gap-2">
