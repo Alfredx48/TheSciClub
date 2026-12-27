@@ -80,11 +80,11 @@ index eefdc277..1dc57aac 100644
 +  }
  
    const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-@@ -45,5 +53,15 @@
-   // Every request is timed for page speed (src/lib/page-speed.ts); a write
-   // lets the kept tabs' reads go (src/lib/kept-reads.ts).
--  const global = { fetch: noticeWrites(paceReads(timedFetch())) };
-+  const send = noticeWrites(paceReads(timedFetch()));
+@@ -48,5 +56,15 @@
+   // starts as it is sent, not while it waits its turn (src/lib/read-limit.ts).
+   const limited = limitReads((...args) => fetch(...args));
+-  const global = { fetch: noticeWrites(paceReads(timedFetch(limited))) };
++  const send = noticeWrites(paceReads(timedFetch(limited)));
 +  // Only email requests and code checks need staging address translation.
 +  const global = { fetch: ((input, init) => {
 +    const endpoint = new URL(input instanceof Request ? input.url : String(input), location.href);
