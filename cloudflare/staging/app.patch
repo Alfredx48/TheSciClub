@@ -67,7 +67,7 @@ diff --git a/src/lib/supabase.ts b/src/lib/supabase.ts
 index eefdc277..1dc57aac 100644
 --- a/src/lib/supabase.ts
 +++ b/src/lib/supabase.ts
-@@ -23,4 +23,12 @@
+@@ -24,4 +24,12 @@
  export function getSupabase(): SupabaseClient {
    if (client) return client;
 +  // Retire only the old staging suggestion, leaving the pending sign-in intact.
@@ -80,11 +80,11 @@ index eefdc277..1dc57aac 100644
 +  }
  
    const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
-@@ -48,5 +56,15 @@
+@@ -49,5 +57,15 @@
    // starts as it is sent, not while it waits its turn (src/lib/read-limit.ts).
    const limited = limitReads((...args) => fetch(...args));
--  const global = { fetch: noticeWrites(paceReads(timedFetch(limited))) };
-+  const send = noticeWrites(paceReads(timedFetch(limited)));
+-  const global = { fetch: endGivenUp(noticeWrites(paceReads(timedFetch(limited)))) };
++  const send = endGivenUp(noticeWrites(paceReads(timedFetch(limited))));
 +  // Only email requests and code checks need staging address translation.
 +  const global = { fetch: ((input, init) => {
 +    const endpoint = new URL(input instanceof Request ? input.url : String(input), location.href);
