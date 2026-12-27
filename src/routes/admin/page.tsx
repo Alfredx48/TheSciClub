@@ -1791,10 +1791,10 @@ function Row({
               className="mt-0.5 h-4 w-4 flex-none accent-[var(--destructive)]"
             />
             <span>
-              <span className="block font-bold text-ink">Block them from coming back too</span>
+              <span className="block font-bold text-ink">Block their email and phone too</span>
               <span className="block text-grey">
-                The email address and phone number they sign in with are blocked. Nobody can invite
-                them back until an administrator unblocks them.
+                Nobody can invite the email address or phone number they sign in with until an
+                administrator unblocks it.
               </span>
             </span>
           </label>

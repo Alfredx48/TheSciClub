@@ -802,7 +802,7 @@ describe('blocking an address', () => {
     await user.click(await screen.findByRole('button', { name: 'Remove' }));
 
     expect(
-      screen.getByRole('checkbox', { name: /Block them from coming back too/ }),
+      screen.getByRole('checkbox', { name: /Block their email and phone too/ }),
     ).not.toBeChecked();
     await user.click(screen.getByRole('button', { name: 'Remove them' }));
 
@@ -818,7 +818,7 @@ describe('blocking an address', () => {
     renderAdmin();
     await manage();
     await user.click(await screen.findByRole('button', { name: 'Remove' }));
-    await user.click(screen.getByRole('checkbox', { name: /Block them from coming back too/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Block their email and phone too/ }));
 
     // The button says what it will do, rather than leaving the tick to be
     // remembered.
@@ -839,7 +839,7 @@ describe('blocking an address', () => {
     renderAdmin();
     await manage();
     await user.click(await screen.findByRole('button', { name: 'Remove' }));
-    await user.click(screen.getByRole('checkbox', { name: /Block them from coming back too/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Block their email and phone too/ }));
     await user.type(screen.getByLabelText(/Reason/), '   ');
     await user.click(screen.getByRole('button', { name: 'Remove and block' }));
 
@@ -906,7 +906,7 @@ describe('blocking an address', () => {
     await manage();
     await user.click(await screen.findByRole('button', { name: 'Remove' }));
 
-    await user.click(screen.getByRole('checkbox', { name: /Block them from coming back too/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Block their email and phone too/ }));
     await user.click(screen.getByRole('button', { name: 'Remove and block' }));
     await waitFor(() => {
       expect(api.blockCalls).toEqual([['s1', null]]);
