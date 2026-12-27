@@ -38,8 +38,8 @@ function headersFile(): Plugin {
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${MAP_TILES}`,
     "font-src 'self'",
-    // A guide's videos, once one is played.
-    'frame-src https://www.youtube-nocookie.com https://player.vimeo.com',
+    // A guide's videos, once one is played, and an organization's posts, once asked for.
+    'frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://www.instagram.com',
     `connect-src 'self' ${MAP_TILES}`,
     "object-src 'none'",
     "base-uri 'self'",

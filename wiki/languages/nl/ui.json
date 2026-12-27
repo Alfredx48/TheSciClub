@@ -1167,5 +1167,18 @@
   "Show only": "Toon alleen",
   "Show {n} grant organizations": "Toon {n} organisaties die subsidies geven",
   "Show 1 grant organization": "Toon 1 organisaties die subsidies geven",
-  "Show 1 maker": "1 fabrikanten tonen"
+  "Show 1 maker": "1 fabrikanten tonen",
+  "Upcoming events": "Komende activiteiten",
+  "Latest news": "Laatste nieuws",
+  "Also {x}": "Ook {x}",
+  "Show all {n} events": "Alle {n} activiteiten tonen",
+  "Their full calendar": "Hun volledige agenda",
+  "From their own website. Check there before you go.": "Van hun eigen website. Kijk daar voordat je gaat.",
+  "Show Facebook posts": "Facebook-berichten tonen",
+  "Show Instagram posts": "Instagram-berichten tonen",
+  "Facebook posts of {x}": "Facebook-berichten van {x}",
+  "Instagram posts of {x}": "Instagram-berichten van {x}",
+  "Facebook and Instagram can see that you open their posts here.": "Facebook en Instagram kunnen zien dat je hun berichten hier opent.",
+  "Their Facebook page": "Hun Facebook-pagina",
+  "Their Instagram page": "Hun Instagram-pagina"
 }

@@ -1167,5 +1167,18 @@
   "Show only": "Εμφάνιση μόνο",
   "Show {n} grant organizations": "Εμφάνιση οργανισμών με επιχορηγήσεις ({n})",
   "Show 1 grant organization": "Εμφάνιση οργανισμών με επιχορηγήσεις (1)",
-  "Show 1 maker": "Εμφάνιση 1 κατασκευαστών"
+  "Show 1 maker": "Εμφάνιση 1 κατασκευαστών",
+  "Upcoming events": "Προσεχείς εκδηλώσεις",
+  "Latest news": "Τελευταία νέα",
+  "Also {x}": "Επίσης {x}",
+  "Show all {n} events": "Εμφάνιση και των {n} εκδηλώσεων",
+  "Their full calendar": "Ολόκληρο το ημερολόγιό τους",
+  "From their own website. Check there before you go.": "Από τον δικό τους ιστότοπο. Ελέγξτε εκεί πριν πάτε.",
+  "Show Facebook posts": "Εμφάνιση αναρτήσεων Facebook",
+  "Show Instagram posts": "Εμφάνιση αναρτήσεων Instagram",
+  "Facebook posts of {x}": "Αναρτήσεις Facebook: {x}",
+  "Instagram posts of {x}": "Αναρτήσεις Instagram: {x}",
+  "Facebook and Instagram can see that you open their posts here.": "Το Facebook και το Instagram βλέπουν ότι ανοίγετε τις αναρτήσεις τους εδώ.",
+  "Their Facebook page": "Η σελίδα τους στο Facebook",
+  "Their Instagram page": "Η σελίδα τους στο Instagram"
 }
