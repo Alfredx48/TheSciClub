@@ -1747,8 +1747,7 @@ function Row({
           <p>
             Their profile is deleted and their invite is revoked. Everything they said they were
             going to, the organizations they follow and any strikes on their record go with it —
-            rejoining later starts them from nothing. Their sign-in still exists but shows them
-            nothing.
+            rejoining later starts them from nothing. Their sign-in is deleted too.
           </p>
           {/* And the half that does not go, which is the owner's decision of
               2026-09-18 and the opposite of what the paragraph above trains an
