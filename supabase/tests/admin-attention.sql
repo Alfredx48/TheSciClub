@@ -92,4 +92,39 @@ begin
 end;
 $$;
 
+-- A failed journey tells the one administrator named, and all of them when that
+-- person cannot be told; other alerts always tell them all.
+do $$
+declare
+  secret text;
+  one uuid := (select id from public.members where is_admin and status = 'active' order by id limit 1);
+  other uuid := (select id from public.members where not is_admin and status = 'active' order by id limit 1);
+  journey constant jsonb := '{"kind": "journey_failed", "text": "x"}';
+begin
+  perform vault.create_secret('push-probe-secret', 'push_notify_secret')
+    where not exists (select from vault.decrypted_secrets where name = 'push_notify_secret');
+  select decrypted_secret into secret from vault.decrypted_secrets where name = 'push_notify_secret';
+  delete from public.push_subscriptions;
+  update public.members set is_admin = true where id = other;
+  insert into public.push_subscriptions (member_id, endpoint, p256dh, auth) values
+    (one, 'https://fcm.googleapis.com/fcm/send/journey-probe-one', repeat('k', 87), repeat('a', 22)), (other, 'https://fcm.googleapis.com/fcm/send/journey-probe-other', repeat('k', 87), repeat('a', 22));
+
+  if (select count(*) from public.push_admin_alert_owed(secret, journey)) <> 2 then
+    raise exception 'With nobody named, not every administrator was told';
+  end if;
+  update private.watch_settings set journey_alert_member = one;
+  if (select array_agg(o.endpoint) from public.push_admin_alert_owed(secret, journey) o)
+     is distinct from array['https://fcm.googleapis.com/fcm/send/journey-probe-one'] then
+    raise exception 'The journey told somebody besides the administrator named';
+  end if;
+  if (select count(*) from public.push_admin_alert_owed(secret, '{"kind": "app_down"}')) <> 2 then
+    raise exception 'Another alert did not tell every administrator';
+  end if;
+  delete from public.push_subscriptions where member_id = one;
+  if (select count(*) from public.push_admin_alert_owed(secret, journey)) <> 1 then
+    raise exception 'Naming somebody with no device left nobody told';
+  end if;
+end;
+$$;
+
 rollback;
