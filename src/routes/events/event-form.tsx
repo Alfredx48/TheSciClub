@@ -529,13 +529,21 @@ function EventForm({
         : { ...reading.payload, description };
     const payload =
       accessDetails === initial.accessDetails.trim() ? withWords : { ...withWords, accessDetails };
+    const audienceChoice = {
+      audience: chosenAudience.audience,
+      groups: chosenAudience.groups,
+      organizations: chosenAudience.organizations,
+      people: chosenAudience.people.map((p) => p.id),
+    };
+    // Saved with the event, in one call (20261227210000).
+    const withAudience = audienceChanged ? { ...payload, audience: audienceChoice } : payload;
     void (async () => {
       const result =
         repeat && isNew
-          ? await saveEventSeries(payload, repeat)
+          ? await saveEventSeries(withAudience, repeat)
           : imported && eventId
             ? await adminChangeImportedEvent(eventId, payload)
-            : await saveEvent({ id: eventId, ...payload });
+            : await saveEvent({ id: eventId, ...withAudience });
       if (!result.ok) {
         setFailure(result.error);
         return;
@@ -597,13 +605,8 @@ function EventForm({
           return;
         }
       }
-      if (audienceChanged) {
-        const saved = await setEventVisibility(result.id, {
-          audience: chosenAudience.audience,
-          groups: chosenAudience.groups,
-          organizations: chosenAudience.organizations,
-          people: chosenAudience.people.map((p) => p.id),
-        });
+      if (imported && audienceChanged) {
+        const saved = await setEventVisibility(result.id, audienceChoice);
         if (!saved.ok) {
           void navigate(`/events/${result.id}/edit`, {
             replace: true,

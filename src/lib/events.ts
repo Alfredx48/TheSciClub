@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
+import { type AudienceChoice, audienceLists } from '@/lib/event-audience';
 import type { EventWhen } from '@/lib/event-over';
 import { preparePhoto } from '@/lib/image';
 import { keptReadsStale, useKeptRead, useTabReadVersion } from '@/lib/kept-reads';
@@ -1021,6 +1022,8 @@ export interface EventDraftPayload {
   state: string | null;
   url: string;
   registrationUrl: string;
+  /** Who can see it, saved in the same call (20261227210000). Left out, it stays as it is. */
+  audience?: AudienceChoice;
 }
 
 const SAVE_EVENT_REFUSAL = {
@@ -1028,6 +1031,17 @@ const SAVE_EVENT_REFUSAL = {
   refused: 'You cannot add or change this event.',
   missing: 'That event is not on the calendar any more.',
 };
+
+function audienceArgs(choice: AudienceChoice | undefined) {
+  if (!choice) return {};
+  const lists = audienceLists(choice);
+  return {
+    audience: choice.audience,
+    audience_groups: lists.groups,
+    audience_organizations: lists.organizations,
+    audience_people: lists.people,
+  };
+}
 
 /** Adds or changes a hand-added event, through `save_event` (20261005020000). Resolves to its id. */
 export async function saveEvent(
@@ -1049,6 +1063,7 @@ export async function saveEvent(
       link: draft.url,
       registration: draft.registrationUrl,
       state: draft.state,
+      ...audienceArgs(draft.audience),
     })) as { data: string | null; error: Failure | null };
     if (error || !data) {
       return { ok: false, error: describeError(error ?? { message: '' }, SAVE_EVENT_REFUSAL) };
@@ -1324,6 +1339,7 @@ export async function saveEventSeries(
       ends_on: repeat.endsOn,
       ends_after: repeat.endsAfter,
       state: draft.state,
+      ...audienceArgs(draft.audience),
     })) as { data: string | null; error: Failure | null };
     if (error || !data) {
       return { ok: false, error: describeError(error ?? { message: '' }, SAVE_EVENT_REFUSAL) };

@@ -46,4 +46,27 @@ describe('saving an event by hand', () => {
     await saveEvent({ id: 'e1', ...payload, state: null });
     expect(calls.rpc[0]?.[1]).toHaveProperty('state', null);
   });
+
+  it('sends who can see it in the same call, with only the list it uses', async () => {
+    const audience = {
+      audience: 'people' as const,
+      groups: ['g1'],
+      organizations: [],
+      people: ['m1'],
+    };
+    await saveEvent({ id: null, ...payload, audience });
+    await saveEventSeries(
+      { ...payload, audience },
+      { unit: 'week', every: 1, endsOn: null, endsAfter: 4 },
+    );
+    expect(calls.rpc.map(([name]) => name)).toEqual(['save_event', 'save_event_series']);
+    for (const [, args] of calls.rpc) {
+      expect(args).toMatchObject({
+        audience: 'people',
+        audience_groups: [],
+        audience_organizations: [],
+        audience_people: ['m1'],
+      });
+    }
+  });
 });

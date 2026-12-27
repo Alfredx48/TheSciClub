@@ -171,6 +171,22 @@ export async function fetchEventVisibility(
   };
 }
 
+export interface AudienceChoice {
+  audience: EventAudience;
+  groups: string[];
+  organizations: string[];
+  people: string[];
+}
+
+/** Only the list the chosen audience uses; the form keeps the others while somebody decides. */
+export function audienceLists(choice: AudienceChoice) {
+  return {
+    groups: choice.audience === 'groups' ? choice.groups : [],
+    organizations: choice.audience === 'organizations' ? choice.organizations : [],
+    people: choice.audience === 'people' ? choice.people : [],
+  };
+}
+
 /**
  * Who sees the event: this date and, in a series, every later one. An org
  * admin may do it on an imported event too. Resolves to how many were newly
@@ -178,16 +194,17 @@ export async function fetchEventVisibility(
  */
 export function setEventVisibility(
   eventId: string,
-  choice: { audience: EventAudience; groups: string[]; organizations: string[]; people: string[] },
+  choice: AudienceChoice,
 ): Promise<Result<number>> {
+  const lists = audienceLists(choice);
   return call<number>(
     'set_event_visibility',
     {
       p_event: eventId,
       p_audience: choice.audience,
-      p_groups: choice.audience === 'groups' ? choice.groups : [],
-      p_organizations: choice.audience === 'organizations' ? choice.organizations : [],
-      p_people: choice.audience === 'people' ? choice.people : [],
+      p_groups: lists.groups,
+      p_organizations: lists.organizations,
+      p_people: lists.people,
     },
     'Who can see the event was not saved.',
   );

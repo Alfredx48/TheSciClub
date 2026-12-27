@@ -212,6 +212,43 @@ select e.audience, (select count(*) from public.event_invitees i where i.event_i
   from public.events e where e.id = 'eeeeeeee-9e9e-0000-0000-0000000000e1';
 
 \echo ''
+\echo '== 19b. saved with who can see it: Dee is invited, Eve cannot see it (expect people | t | f) =='
+set local role authenticated;
+set local request.jwt.claims = '{"sub":"aaaaaaaa-9e9e-0000-0000-000000000001","role":"authenticated"}';
+select public.save_event(event => null, organization => '11111111-9e9e-0000-0000-000000000001', host => '',
+  title => 'Probe private from the start', description => '', starts => now() + interval '6 days', ends => null,
+  format => 'in_person', place => 'Lake Merritt', city => 'Oakland', link => '', registration => '', state => 'CA',
+  audience => 'people', audience_groups => '{}', audience_organizations => '{}',
+  audience_people => array['dddddddd-9e9e-0000-0000-000000000004']::uuid[]) as closed \gset
+reset role;
+select audience,
+       private.member_sees_event('dddddddd-9e9e-0000-0000-000000000004', id) as dee,
+       private.member_sees_event('eeeeeeee-9e9e-0000-0000-000000000005', id) as eve
+  from public.events where id = :'closed';
+
+\echo ''
+\echo '== 19c. an audience that is refused saves no event (expect ERROR only organizations you are an org admin of, then 0) =='
+set local role authenticated;
+savepoint s19c;
+select public.save_event(event => null, organization => '11111111-9e9e-0000-0000-000000000001', host => '',
+  title => 'Probe never saved', description => '', starts => now() + interval '6 days', ends => null,
+  format => 'in_person', place => 'Lake Merritt', city => 'Oakland', link => '', registration => '', state => 'CA',
+  audience => 'organizations', audience_groups => '{}',
+  audience_organizations => array['33333333-9e9e-0000-0000-000000000003']::uuid[], audience_people => '{}');
+rollback to savepoint s19c;
+reset role;
+select count(*) from public.events where title = 'Probe never saved';
+
+\echo ''
+\echo '== 19d. every date of a private series deleted: the next one is private too (expect people | 1 guest) =='
+delete from public.events where series_id = '55555555-9e9e-0000-0000-000000000005';
+insert into public.events (id, title, start_time, organization_id, event_format, location, series_id)
+values ('eeeeeeee-9e9e-0000-0000-0000000000e7', 'Probe weekly', now() + interval '28 days',
+        '11111111-9e9e-0000-0000-000000000001', 'online', '', '55555555-9e9e-0000-0000-000000000005');
+select audience, (select count(*) from public.event_invitees i where i.event_id = e.id)
+  from public.events e where id = 'eeeeeeee-9e9e-0000-0000-0000000000e7';
+
+\echo ''
 \echo '== 20. signed out, nothing to call (expect ERROR permission denied, twice) =='
 set local role anon;
 set local request.jwt.claims = '{"role":"anon"}';
