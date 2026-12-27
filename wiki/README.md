@@ -65,3 +65,12 @@ site is: a change here never makes an installed app reload.
   sports, a wrench for a maker, a hand with coins for who gives grants. A map about one sport has that sport's icon in every pin.
 - Lists of equipment are ordered by `order.ts`: by maker, each model's versions side by side,
   from the cheapest. The order in the data does not matter.
+- An organization's page lists what is next on the calendar of its own website, as `data/events.json`
+  has it. `node wiki/events/read.mjs` writes that file: it asks each calendar of `events/feeds.json`
+  (Google, Squarespace, WordPress, .ics, or what a page tells search engines) once. `only` there marks
+  a place whose calendar is mostly about other things, of which only the events that say they are for
+  people with disabilities are kept (`events/choose.mjs`). Board meetings, private bookings, emails,
+  phone numbers and meeting links are left out.
+- "Latest news" is Facebook's and Instagram's own frame with the latest posts (`news.ts`), for the
+  organizations of `data/news.json`, whose frames were seen to work without signing in. Nothing is
+  asked of either until a visitor presses the button; that is then kept on their device.

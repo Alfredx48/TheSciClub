@@ -1167,5 +1167,18 @@
   "Show only": "Mostra solo",
   "Show {n} grant organizations": "Mostra {n} organizzazioni che danno contributi",
   "Show 1 grant organization": "Mostra 1 organizzazioni che danno contributi",
-  "Show 1 maker": "Mostra 1 produttori"
+  "Show 1 maker": "Mostra 1 produttori",
+  "Upcoming events": "Prossimi eventi",
+  "Latest news": "Ultime notizie",
+  "Also {x}": "Anche {x}",
+  "Show all {n} events": "Mostra tutti i {n} eventi",
+  "Their full calendar": "Il loro calendario completo",
+  "From their own website. Check there before you go.": "Dal loro sito web. Controlla lì prima di andare.",
+  "Show Facebook posts": "Mostra i post di Facebook",
+  "Show Instagram posts": "Mostra i post di Instagram",
+  "Facebook posts of {x}": "Post di Facebook di {x}",
+  "Instagram posts of {x}": "Post di Instagram di {x}",
+  "Facebook and Instagram can see that you open their posts here.": "Facebook e Instagram possono vedere che apri qui i loro post.",
+  "Their Facebook page": "La loro pagina Facebook",
+  "Their Instagram page": "La loro pagina Instagram"
 }

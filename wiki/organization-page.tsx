@@ -9,8 +9,10 @@ import { Fact } from './facts';
 import { GrantBrief } from './grant-cards';
 import { funderBehind } from './grants';
 import { HANDCYCLES, styleOf } from './handcycles';
+import { LatestNews } from './latest-news';
 import { WikiMap } from './lazy-map';
 import { MapCredit } from './map-credit';
+import { postsOf } from './news';
 import { together } from './order';
 import {
   type Details,
@@ -30,6 +32,7 @@ import { HEADING, LINK, PageLink, photosIn, suggestFor, WIDTH } from './shell';
 import { SportBox } from './sport-box';
 import { Checks, SportPart } from './sport-part';
 import { isOpen, SPORTS, type SportId, sportName } from './sports';
+import { Upcoming } from './upcoming';
 import { Videos } from './video';
 
 const CARD = 'rounded-2xl border border-line bg-paper p-5 sm:p-6';
@@ -433,6 +436,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
             </section>
           )}
 
+          <Upcoming organization={organization} day={day} />
+
           {/* With nothing more to tell of any, the box at the top has said it all. */}
           {parts.length > 0 && (
             <section>
@@ -548,6 +553,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
               </ul>
             </section>
           )}
+
+          <LatestNews posts={postsOf(organization, details)} name={name} />
 
           {rides.length > 0 && <Rides rides={rides} />}
 
