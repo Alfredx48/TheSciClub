@@ -202,8 +202,11 @@ export function useReactions(
           if (old.scope !== readScope) return old;
           const next = new Map(old.byTarget);
           const fresh = targets.filter((t) => (written.current.get(t) ?? 0) === versions.get(t));
-          for (const target of fresh) next.set(target, []);
-          for (const row of rows ?? []) next.get(row.target_id)?.push(row);
+          const read = new Map<string, ReactionRow[]>(fresh.map((t) => [t, []]));
+          // Only into the fresh ones: a target written since keeps its own rows,
+          // and adding these to them counted the reader's reaction twice.
+          for (const row of rows ?? []) read.get(row.target_id)?.push(row);
+          for (const [target, found] of read) next.set(target, found);
           return { scope: readScope, byTarget: next };
         });
       } catch (e) {
