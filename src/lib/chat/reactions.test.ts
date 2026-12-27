@@ -185,6 +185,37 @@ describe('emoji reactions', () => {
       await first;
     });
   });
+  // 2026-12-26: one ❤️ showed as 2. Its live row arrived while it was being
+  // saved, and the read that followed added it to the row already held.
+  it('counts the reader’s own reaction once when a read overlaps its write', async () => {
+    let saved: () => void = () => undefined;
+    let answered: () => void = () => undefined;
+    const { result } = renderHook(() => useReactions('post', ['p1'], 'me'));
+    await loaded(result);
+    db.hold = new Promise<void>((resolve) => {
+      saved = resolve;
+    });
+    let choosing: Promise<boolean> | undefined;
+    act(() => {
+      choosing = result.current.choose('p1', '❤️');
+    });
+    db.readHold = new Promise<void>((resolve) => {
+      answered = resolve;
+    });
+    act(() => db.row?.({ target_id: 'p1', member_id: 'me', emoji: '❤️' }));
+    // The read after the write is still on its way when the overlapping one lands.
+    const overlapping = db.readHold;
+    await act(async () => {
+      db.readHold = null;
+      saved();
+      await choosing;
+    });
+    await act(async () => {
+      answered();
+      await overlapping;
+    });
+    expect(result.current.rows).toEqual([{ target_id: 'p1', member_id: 'me', emoji: '❤️' }]);
+  });
   it('keeps the old count when a write is refused', async () => {
     db.rows = [{ target_id: 'p1', member_id: 'me', emoji: '👍' }];
     db.writeError = { code: '42501', message: 'You cannot react.' };
