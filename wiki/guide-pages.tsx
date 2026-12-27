@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import { Dealers, Sources } from './dealers';
+import { Examples } from './examples';
 import { TagNote } from './facts';
 import { Find } from './find';
 import {
@@ -18,6 +19,7 @@ import { ProsAndCons } from './handcycle-cards';
 import { FromMaker, Where } from './handcycle-pages';
 import { ITEMS, itemsOf } from './items';
 import { withGuide } from './load-guide';
+import { othersNear } from './order';
 import {
   byOrganization,
   COUNTED_SPORTS,
@@ -332,25 +334,7 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
         examples.length > 0 && (
           <section id="models" className={SECTION}>
             <h2 className={HEADING}>Examples</h2>
-            <ul className={`${CARD} mt-5 divide-y divide-line py-1 sm:py-1`}>
-              {examples.map(({ name, maker, url, price }) => (
-                <li key={name} className="flex items-baseline justify-between gap-5 py-3">
-                  <span>
-                    {url ? (
-                      <a href={url} className={LINK}>
-                        {name}
-                      </a>
-                    ) : (
-                      <span className="font-bold">{name}</span>
-                    )}
-                    {maker && !name.includes(maker) && (
-                      <span className="block text-ink2">{maker}</span>
-                    )}
-                  </span>
-                  {price ? <span className="font-bold">{priceText({ from: price })}</span> : null}
-                </li>
-              ))}
-            </ul>
+            <Examples examples={examples} sport={sport} />
           </section>
         )
       )}
@@ -395,7 +379,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
   const { gone, madeBy, note, videos = [], dealers = [], sources = [] } = item;
   const kind = typeNamed(typeSlug(sport, type ?? ''));
   const maker = makerOf(item.maker);
-  const others = itemsOf(sport, type ?? null).filter((one) => one !== item);
+  const others = othersNear(item, itemsOf(sport, type ?? null));
   const [first, ...rest] = pictures;
   const photos = [
     ...photosSentOf(`item-${slug}`),

@@ -1,12 +1,13 @@
-import type { Page } from './address';
 import { dayWords } from './dates';
+import { GrantCalendar } from './grant-calendar';
 import { Get1Help2, GrantCards } from './grant-cards';
+import { GrantFilters, useAbout } from './grant-filters';
 import {
+  fits,
   GIVERS,
   GRANT_COUNT,
   GRANTS_CHECKED,
   listed,
-  NEEDS,
   type NeedId,
   type State,
 } from './grants';
@@ -19,13 +20,10 @@ const GROUPS: readonly { state: State; name: string }[] = [
   { state: 'closed', name: 'Paused, or no dates yet' },
 ];
 
-/** Every grant we know of, by when to apply. */
+/** Every grant we know of: who can have it, and when to apply. */
 export function GrantsPage({ day, need }: { day: string; need: NeedId | null }) {
-  const grants = listed(day, need);
-  const kinds: readonly { page: Page; name: string; on: boolean }[] = [
-    { page: 'grants=', name: 'All grants', on: !need },
-    ...NEEDS.map(({ id, name }) => ({ page: `grants=${id}` as const, name, on: need === id })),
-  ];
+  const [about, setAbout] = useAbout();
+  const grants = listed(day, need).filter(({ grant }) => fits(grant, about));
   return (
     <main className={`${WIDTH} pt-6 pb-14 sm:pt-8`}>
       <h1 className="font-bold font-display text-[2.125rem] text-emphasis leading-[1.1] sm:text-[2.875rem]">
@@ -34,26 +32,24 @@ export function GrantsPage({ day, need }: { day: string; need: NeedId | null }) 
       <p className="mt-3 max-w-[42rem] text-[1.125rem]">
         {GRANT_COUNT} grants from {GIVERS.length} organizations.
       </p>
+      <PageLink
+        page="map=grants"
+        part="#map"
+        className={`${LINK} inline-flex min-h-11 items-center`}
+      >
+        See grant organizations on the map
+      </PageLink>
+      <GrantFilters
+        need={need}
+        about={about}
+        onAbout={setAbout}
+        found={grants.filter(({ funder }) => !funder.campaign).length}
+      />
+      {grants.length === 0 && (
+        <p className="mt-6 text-[1.0625rem]">No grant fits all of that. Clear a filter.</p>
+      )}
+      <GrantCalendar grants={grants} day={day} />
       <Get1Help2 />
-      <h2 id="kinds" className="mt-9 scroll-mt-4 font-bold text-[1.1875rem]">
-        What for?
-      </h2>
-      <ul className="mt-3 flex flex-wrap gap-2">
-        {kinds.map(({ page, name, on }) => (
-          <li key={page}>
-            <PageLink
-              page={page}
-              part="#kinds"
-              current={on}
-              className={`flex min-h-12 items-center rounded-full border px-4 font-bold ${
-                on ? 'border-navy bg-navy text-white' : 'border-line bg-paper hover:border-emphasis'
-              }`}
-            >
-              {name}
-            </PageLink>
-          </li>
-        ))}
-      </ul>
       {GROUPS.map(({ state, name }) => {
         const group = grants.filter((one) => one.state === state);
         return (

@@ -1,13 +1,7 @@
+import { inEnglish, plain } from './languages/words';
 import { isOpen, SPORTS, type SportId } from './sports';
 
-/** In small letters, without accents and signs. */
-export const plain = (words: string) =>
-  words
-    .normalize('NFD')
-    .replaceAll(/\p{M}/gu, '')
-    .replaceAll(/[^\p{L}\p{N}]+/gu, ' ')
-    .toLowerCase()
-    .trim();
+export { plain };
 
 /** What people call each sport and what is used for it, besides its name here. In the singular. */
 const SPORT_WORDS: Readonly<Partial<Record<SportId, readonly string[]>>> = {
@@ -103,7 +97,7 @@ const FILLER = new Set(['a', 'adaptive', 'and', 'around', 'for', 'in', 'lessons'
 /** The sport somebody asks for by its name or by what is used for it, and what else they say. */
 export function sportIn(words: string): { sport: SportId; called: string; rest: string } | null {
   // "Kayaks" is "kayak": each word is taken in the singular too.
-  const asked = plain(words);
+  const asked = plain(inEnglish(words));
   const single = asked.replaceAll(/(?<=\p{L}{3})s(?= |$)/gu, '');
   const alone = ALONE[single] ?? ALONE[asked];
   if (alone && isOpen(alone)) return { sport: alone, called: single, rest: '' };

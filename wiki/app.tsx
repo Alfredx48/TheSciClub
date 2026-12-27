@@ -5,6 +5,7 @@ import {
   useCallback,
   useEffect,
   useLayoutEffect,
+  useRef,
   useState,
 } from 'react';
 import { type Page, pageInAddress, putInAddress } from './address';
@@ -12,12 +13,15 @@ import { CampPage } from './camp-page';
 import { campOf } from './camps';
 import { CampsPage } from './camps-page';
 import { today } from './dates';
+import { EquipmentPage } from './equipment-page';
 import { FunderPage } from './funder-page';
 import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
 import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, styleOf } from './handcycles';
 import { LandingPage } from './landing-page';
+import { wordsFor } from './languages/load';
+import { translate } from './languages/words';
 import { MakersPage } from './makers-page';
 import { makerOf, organizationOf } from './organizations';
 import { startRemembering } from './remembered';
@@ -89,13 +93,16 @@ function pageFor(
       title: type.name,
       body: later(<TypePage key={value} sport={type.sport} type={type.id} day={day} />),
     };
+  if (kind === 'equipment') return { title: 'Equipment', body: <EquipmentPage /> };
   const item = kind === 'item' && itemName(value);
   if (item) return { title: item, body: later(<ItemPage key={value} slug={value} day={day} />) };
-  if (kind === 'map' && (isSport(value) || value === 'makers'))
+  if (kind === 'map' && (isSport(value) || value === 'makers' || value === 'grants')) {
+    const names = { makers: MAKERS_TITLE, grants: 'Grant organizations' };
     return {
-      title: `${value === 'makers' ? MAKERS_TITLE : sportName(value)} on the map`,
+      title: `${isSport(value) ? sportName(value) : names[value]} on the map`,
       body: <LandingPage key={value} day={day} kind={value} />,
     };
+  }
   if (kind === 'grants') {
     const need = isNeed(value) ? value : null;
     return { title: 'Grant guide', body: <GrantsPage day={day} need={need} /> };
@@ -150,7 +157,9 @@ function pageFor(
 
 export const titleOf = (page: Page, day: string): string => {
   const { title } = pageFor(page, day);
-  return title ? `${title}: Able Bodied Wiki` : `Able Bodied Wiki: find ${WHAT} near you`;
+  return title
+    ? `${translate(title)}${translate(': Able Bodied Wiki')}`
+    : translate(`Able Bodied Wiki: find ${WHAT} near you`);
 };
 
 interface AppProps {
@@ -170,32 +179,72 @@ export function App({ page, part = '', written }: AppProps) {
   const { body, suggest } = pageFor(shown.page, day);
   const title = titleOf(shown.page, day);
 
-  const open = useCallback<Open>((page, part) => {
-    putInAddress(page, part);
-    setShown({ page, part });
+  // In another language a page's words come first. Only the page asked for last is shown.
+  const asked = useRef(0);
+  const show = useCallback((next: Shown) => {
+    asked.current += 1;
+    const turn = asked.current;
+    const words = wordsFor(next.page);
+    if (!words) {
+      setShown(next);
+      return;
+    }
+    void words.then(() => {
+      if (turn === asked.current) setShown(next);
+    });
   }, []);
+  const open = useCallback<Open>(
+    (page, part) => {
+      putInAddress(page, part);
+      show({ page, part });
+    },
+    [show],
+  );
 
   useEffect(() => {
     const onBack = () => {
-      setShown({ page: pageInAddress(), back: true });
+      show({ page: pageInAddress(), back: true });
     };
     window.addEventListener('popstate', onBack);
     return () => {
       window.removeEventListener('popstate', onBack);
     };
-  }, []);
+  }, [show]);
 
   useLayoutEffect(() => {
     document.title = title;
     if (shown.back) return;
-    const part = shown.part ? document.getElementById(shown.part.slice(1)) : null;
-    if (part) part.scrollIntoView();
-    else window.scrollTo({ top: 0, behavior: 'instant' });
+    const id = shown.part?.slice(1);
+    const goTo = () => {
+      const part = id ? document.getElementById(id) : null;
+      part?.scrollIntoView();
+      return part !== null;
+    };
+    if (goTo()) return;
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!id) return;
+    // A page that is still on its way: its part is gone to when it is there, unless they moved on.
+    const coming = new MutationObserver(() => {
+      if (goTo()) stop();
+    });
+    const stop = () => {
+      coming.disconnect();
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('keydown', stop);
+    };
+    coming.observe(document.body, { childList: true, subtree: true });
+    window.addEventListener('wheel', stop);
+    window.addEventListener('touchstart', stop);
+    window.addEventListener('keydown', stop);
+    return stop;
   }, [shown, title]);
 
   return (
     <OpenContext value={open}>
-      <Shell suggest={suggest}>{body}</Shell>
+      <Shell page={shown.page} suggest={suggest}>
+        {body}
+      </Shell>
     </OpenContext>
   );
 }

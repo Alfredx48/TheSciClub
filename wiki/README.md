@@ -11,6 +11,8 @@ site is: a change here never makes an installed app reload.
 - Every page has an address of its own, such as `/org/able-bodied-inc` (`address.ts`),
   and is written as HTML at build time, with its title and description
   (`written-pages.tsx`, `scripts/prerender-wiki.mjs`). The older `?org=` kind still works.
+- It is also in other languages, at `/pl/` and so on: `languages/README.md`. Pages and data are
+  written in English only.
 - `VITE_WIKI_LIVE=1` builds it for its real address: search engines are let in, and
   there is a sitemap.
 - `public/_redirects` sends the old wiki's addresses to their pages here, and those
@@ -37,9 +39,16 @@ site is: a change here never makes an installed app reload.
   Cycling's begins with the types of handcycles (`handcycles.ts`).
 - The pictures are Able Bodied's own or already on its website.
 - Every organization that gives grants has a page (`/grant/`), with each of its
-  grants on it: when to apply, how much, who can, what to prepare. The grant
-  guide (`/grants`) lists them all by date. They are in `data/grants.json`, which
-  `grants.ts` reads; `campaign` marks a place to raise money, not a grant.
+  grants on it: when to apply, how long the money waits, who can and who can't, what to
+  prepare, and the other grants to add to it. The grant guide (`/grants`) has filters, a
+  calendar of the next twelve months, and all of them by date. They are in
+  `data/grants.json`, edited by hand, which `grants.ts` reads:
+  - `rules` and `cannot` say who can apply; `fit` says the same to the filters.
+  - `step` is the order to apply in: 1 waits a year or more, 2 less, 3 must be spent at once.
+    `spendFromUs` marks a time that is Able Bodied's experience, not on the funder's website.
+  - `windows` and `deadlines` are days the funder posted, `usual` the days of other years.
+  - `org` ties a funder to the organization it is on the map; `at` places one that only gives
+    grants. `campaign` marks a place to raise money, not a grant.
 - Every camp to come has a page (`/camp/`), and is listed on the page of the
   organization that runs it.
 - `/camps` lists every camp by month, and `/camps/snow` those for one sport.
@@ -53,4 +62,6 @@ site is: a change here never makes an installed app reload.
   terrain tiles on Amazon's open data; without them the map is only flatter. If
   OpenFreeMap is down, the pins and the list still work, over our own state lines.
 - The pins are `pins.tsx`: the icon of the sport there (`sports.ts`), one for several
-  sports, a wrench for a maker. A map about one sport has that sport's icon in every pin.
+  sports, a wrench for a maker, a hand with coins for who gives grants. A map about one sport has that sport's icon in every pin.
+- Lists of equipment are ordered by `order.ts`: by maker, each model's versions side by side,
+  from the cheapest. The order in the data does not matter.

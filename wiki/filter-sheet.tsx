@@ -1,12 +1,11 @@
-import { Search } from 'lucide-react';
+import { HandCoins, Search, Wrench } from 'lucide-react';
 import { type ComponentType, type ReactNode, useId, useMemo, useState } from 'react';
-import { type Cost, type Filters, howMany, NO_FILTERS, type Offer } from './filters';
+import { type Cost, type Filters, howMany, type List, NO_FILTERS, type Offer } from './filters';
 import type * as Known from './organization-filters';
 import {
   byOrganization,
   COUNTED_SPORTS,
   type Kind,
-  MAKER_COUNT,
   matching,
   type Organization,
 } from './organizations';
@@ -30,10 +29,16 @@ const COSTS: readonly { id: Cost; name: string }[] = [
 /** Those that most organizations have first, and in their place whatever is chosen. */
 const SPORTS_IN_ORDER = COUNTED_SPORTS.map((sport) => ({
   sport,
-  of: byOrganization(matching(sport.id, '').filter(({ maker }) => !maker)).length,
+  of: byOrganization(matching(sport.id, '').filter(({ maker, office }) => !maker && !office))
+    .length,
 }))
   .toSorted((a, b) => b.of - a.of)
   .map(({ sport }) => sport);
+/** Who is not somewhere to go, each with its own pin. */
+const ONLY = [
+  { id: 'grants', name: 'Gives grants', icon: HandCoins },
+  { id: 'makers', name: `Makes ${HANDCYCLING_ONLY ? 'handcycles' : 'equipment'}`, icon: Wrench },
+] as const;
 const FEW_SPORTS = 6;
 const TOP = 6;
 const FEW_KINDS = 5;
@@ -51,7 +56,7 @@ export function filtersInWords(
   known: typeof Known,
   organizations: readonly Organization[],
   kind: Kind,
-): { on: string[]; leftOut: { list: keyof Filters; what: string; count: number }[] } {
+): { on: string[]; leftOut: { list: List; what: string; count: number }[] } {
   const options = { offers: OFFERS, costs: COSTS, equipment: known.EQUIPMENT };
   const on = LISTS.flatMap(({ list, what }) =>
     filters[list].map((id) =>
@@ -69,6 +74,7 @@ export function filtersInWords(
       known.passes(one, kind, { ...filters, [list]: ['unknown'] }),
     ).length,
   }));
+  if (filters.noClubs) on.push('sports clubs hidden');
   return { on, leftOut: leftOut.filter(({ count }) => count > 0) };
 }
 
@@ -94,7 +100,7 @@ function Choice({ on, count, icon: Icon, onPress, children }: ChoiceProps) {
       <span
         className={`-mr-1.5 grid h-6 min-w-6 place-items-center rounded-full px-1.5 font-normal text-[0.9375rem] ${on ? 'bg-white text-navy' : 'bg-tint text-ink2'}`}
       >
-        {count}
+        {count.toLocaleString('en-US')}
       </span>
     </button>
   );
@@ -158,10 +164,12 @@ function Choices(props: Props & { known: typeof Known }) {
 
   const at = useMemo(() => {
     const listed = (of: Kind) =>
-      byOrganization(matching(of, words).filter(({ maker }) => !maker)).map(([one]) => one);
+      byOrganization(matching(of, words).filter(({ maker, office }) => !maker && !office)).map(
+        ([one]) => one,
+      );
     const here = listed(kind);
     /** How many each choice of a list would show, given what is chosen in the others. */
-    const counter = (list: keyof Filters) => {
+    const counter = (list: List) => {
       const others = here.filter((one) => passes(one, kind, { ...filters, [list]: [] }));
       return (id: string) =>
         others.filter((one) => passes(one, kind, { ...NO_FILTERS, [list]: [id] })).length;
@@ -174,16 +182,22 @@ function Choices(props: Props & { known: typeof Known }) {
           listed(id).filter((one) => passes(one, id, filters)).length,
         ]),
       ),
+      only: {
+        grants: byOrganization(matching('grants', words)).length,
+        makers: byOrganization(matching('makers', words)).length,
+      },
       offers: counter('offers'),
       costs: counter('costs'),
       equipment: new Map(
         ['unknown', ...EQUIPMENT.map(({ id }) => id)].map((id) => [id, equipment(id)]),
       ),
+      clubs: here.filter((one) => one.club && passes(one, kind, { ...filters, noClubs: false }))
+        .length,
       shown: here.filter((one) => passes(one, kind, filters)).length,
     };
   }, [kind, words, filters, EQUIPMENT, passes]);
 
-  const makers = kind === 'makers';
+  const makers = kind === 'makers' || kind === 'grants';
   const sports = every
     ? SPORTS_IN_ORDER
     : SPORTS_IN_ORDER.filter(({ id }, n) => n < FEW_SPORTS || id === kind);
@@ -242,8 +256,42 @@ function Choices(props: Props & { known: typeof Known }) {
             )}
           </Group>
         )}
+        {!fixed && (
+          <Group title="Show only">
+            {ONLY.map(({ id, name, icon }) => (
+              <Choice
+                key={id}
+                on={kind === id}
+                count={at.only[id]}
+                icon={icon}
+                onPress={() => {
+                  // What the other filters ask is not known of these.
+                  onFilters(NO_FILTERS);
+                  onKind(kind === id ? null : id);
+                }}
+              >
+                {name}
+              </Choice>
+            ))}
+          </Group>
+        )}
         {!makers && (
           <>
+            <Group title="Sports clubs">
+              <label className="flex min-h-11 w-full cursor-pointer items-center gap-3">
+                <input
+                  type="checkbox"
+                  checked={filters.noClubs}
+                  onChange={() => {
+                    onFilters({ ...filters, noClubs: !filters.noClubs });
+                  }}
+                  className="h-6 w-6 shrink-0 accent-navy"
+                />
+                <span className="font-bold">
+                  Hide {at.clubs.toLocaleString('en-US')} sports clubs
+                </span>
+              </label>
+            </Group>
             <Group title="Equipment">
               <label className="relative mb-1 block w-full">
                 <span className="sr-only">Search equipment</span>
@@ -345,11 +393,17 @@ function Choices(props: Props & { known: typeof Known }) {
           onClick={onClose}
           className="min-h-12 rounded-full bg-navy px-6 font-bold text-white"
         >
-          {makers
-            ? `Show ${MAKER_COUNT} makers`
-            : at.shown === 1
-              ? 'Show 1 organization'
-              : `Show ${at.shown} organizations`}
+          {kind === 'makers'
+            ? at.only.makers === 1
+              ? 'Show 1 maker'
+              : `Show ${at.only.makers} makers`
+            : kind === 'grants'
+              ? at.only.grants === 1
+                ? 'Show 1 grant organization'
+                : `Show ${at.only.grants} grant organizations`
+              : at.shown === 1
+                ? 'Show 1 organization'
+                : `Show ${at.shown.toLocaleString('en-US')} organizations`}
         </button>
       </div>
     </>

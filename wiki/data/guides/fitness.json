@@ -75,7 +75,14 @@
           "name": "MAXPRO",
           "maker": "MAXPRO",
           "url": "https://newmobility.com/wheelchair-users-favorite-home-workout-products/",
-          "price": 749
+          "price": 749,
+          "picture": {
+            "src": "/guide/62d4bbb4e8e04cf9.webp",
+            "from": "New Mobility",
+            "page": "https://newmobility.com/maxpro-cable-fitness-machine-reviewed/",
+            "alt": "Man in a wheelchair pulling a cable machine mounted on a door",
+            "fills": true
+          }
         }
       ],
       "detail": "",
@@ -118,7 +125,13 @@
           "name": "SkiErg",
           "maker": "Concept2",
           "url": "https://www.concept2.com/training/adaptive/skiing",
-          "price": 850
+          "price": 850,
+          "picture": {
+            "src": "/guide/6c9bf7a313e9fd41.webp",
+            "from": "Concept2",
+            "page": "https://www.concept2.com/ski/",
+            "alt": "Black SkiErg on its wall mount"
+          }
         }
       ],
       "detail": "Machines made from July 10, 2023 come with hooks that hold the handles within reach.",
@@ -160,7 +173,14 @@
           "name": "VitaGlide",
           "maker": "VitaGlide",
           "url": "https://newmobility.com/vitaglide-is-back-is-it-better/",
-          "price": 3299
+          "price": 3299,
+          "picture": {
+            "src": "/guide/20330d748011f6d9.webp",
+            "from": "New Mobility",
+            "page": "https://newmobility.com/vitaglide-is-back-is-it-better/",
+            "alt": "Man in a wheelchair using a VitaGlide",
+            "fills": true
+          }
         }
       ],
       "detail": "Insurance hasn’t paid for it so far, but some veterans got it through the VA.",
@@ -193,12 +213,24 @@
           "name": "RT300",
           "maker": "Restorative Therapies",
           "url": "https://www.spinalcord.com/2022-best-adaptive-exercise-equipment",
-          "price": null
+          "price": null,
+          "picture": {
+            "src": "/photos/example-rt300.webp",
+            "from": "Restorative Therapies",
+            "page": "https://restorative-therapies.com/rt300/",
+            "alt": "RT300 with pedals for legs and arms"
+          }
         }
       ],
       "detail": "Often called FES, for functional electrical stimulation.",
       "sources": ["be", "sc"],
-      "group": "home"
+      "group": "home",
+      "picture": {
+        "src": "/photos/example-rt300.webp",
+        "from": "Restorative Therapies",
+        "page": "https://restorative-therapies.com/rt300/",
+        "alt": "RT300 with pedals for legs and arms"
+      }
     },
     {
       "id": "gym-chair",

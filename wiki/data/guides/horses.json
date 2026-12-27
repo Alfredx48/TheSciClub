@@ -69,12 +69,26 @@
           "name": "Custom saddle",
           "maker": "Gray’s Custom Saddlery",
           "url": "https://www.agrability.org/new-toolbox/1272/",
-          "price": 1000
+          "price": 1000,
+          "picture": {
+            "src": "/photos/example-gray-saddles.webp",
+            "from": "Country Magazine",
+            "page": "https://www.thehealthy.com/healthcare/caregiving/custom-made-horse-saddles-changing-world/",
+            "alt": "Saddles with a padded back and a seat belt",
+            "fills": true
+          }
         }
       ],
       "detail": "If a horse bolts or falls, you have to come free. So a belt may support you, but nothing should tie you to the saddle.",
       "sources": ["bi", "cu", "nc"],
-      "group": "ride"
+      "group": "ride",
+      "picture": {
+        "src": "/photos/example-gray-saddles.webp",
+        "from": "Country Magazine",
+        "page": "https://www.thehealthy.com/healthcare/caregiving/custom-made-horse-saddles-changing-world/",
+        "alt": "Saddles with a padded back and a seat belt",
+        "fills": true
+      }
     },
     {
       "id": "ramp",
@@ -101,12 +115,26 @@
           "name": "Portable horse mounting ramp",
           "maker": "Handi-Ramp",
           "url": "https://handiramp.com/product/handi-ramp-portable-horse-mounting-ramp",
-          "price": 3959.95
+          "price": 3959.95,
+          "picture": {
+            "src": "/photos/example-handi-ramp.webp",
+            "from": "Handi-Ramp",
+            "page": "https://handiramp.com/product/handi-ramp-portable-horse-mounting-ramp/",
+            "alt": "A rider gets on a horse from the top of a ramp",
+            "fills": true
+          }
         }
       ],
       "detail": "That one carries 750 lb. The platform is 4 by 6 feet and about 30 inches high.",
       "sources": ["ra", "nc"],
-      "group": "mount"
+      "group": "mount",
+      "picture": {
+        "src": "/photos/example-handi-ramp.webp",
+        "from": "Handi-Ramp",
+        "page": "https://handiramp.com/product/handi-ramp-portable-horse-mounting-ramp/",
+        "alt": "A rider gets on a horse from the top of a ramp",
+        "fills": true
+      }
     },
     {
       "id": "lift",
@@ -127,7 +155,14 @@
           "name": "Equestrian lift",
           "maker": "LifeLyfts",
           "url": "https://www.agrability.org/new-toolbox/263/",
-          "price": null
+          "price": null,
+          "picture": {
+            "src": "/guide/f727aaacb35adba6.webp",
+            "from": "LifeLyfts",
+            "page": "https://lifelyfts.com",
+            "alt": "Rider in a sling being lowered onto a horse by an electric lift",
+            "fills": true
+          }
         }
       ],
       "detail": "",

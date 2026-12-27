@@ -180,7 +180,8 @@ export const EQUIPMENT: readonly Equipped[] = [
     return {
       id,
       name: kind === 'maker' && !alone ? `${name}, any model` : name,
-      named: kind === 'cycle' || alone,
+      // A maker of track chairs alone has no handcycle to stand for.
+      named: kind === 'cycle' || (alone && makerOf(slug)?.makes?.includes('Handcycles') === true),
       count: ALL.filter((one) => one.id === id).length,
     };
   })
@@ -193,10 +194,11 @@ const meets = <T>(asked: readonly T[], has: readonly T[]) =>
 export function passes(
   organization: Organization,
   kind: Kind,
-  { offers, costs, equipment }: Filters,
+  { offers, costs, equipment, noClubs }: Filters,
 ): boolean {
   const had = HAVE.get(organization)?.map(({ id }) => id) ?? [];
   return (
+    !(noClubs && organization.club) &&
     (offers.length === 0 || meets(offers, offersOf(organization, kind))) &&
     (costs.length === 0 || meets(costs, costsOf(organization, kind))) &&
     meets(equipment, had.length > 0 ? had : ['unknown'])

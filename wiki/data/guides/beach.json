@@ -45,7 +45,14 @@
           "name": "Mobi-Mat",
           "maker": "Deschamps",
           "url": "https://sci-bc.ca/resource/mobi-mat/",
-          "price": null
+          "price": null,
+          "picture": {
+            "src": "/photos/example-mobi-mat.webp",
+            "from": "Mobi-Mat",
+            "page": "https://www.mobi-mat.com/en",
+            "alt": "People push wheelchairs along a blue mat to the sea",
+            "fills": true
+          }
         }
       ],
       "detail": "A town puts it down for the season or all year. LA County keeps mats at several beaches, two of them from April to October only.\n\nYou can bring your own path too: folding panels of 3 by 3 feet, about 5 lb each, for about $95 a panel. A few panels, moved from back to front by a helper, get a chair across.",
@@ -280,7 +287,14 @@
         {
           "name": "Seatrac",
           "maker": "TOBEA",
-          "url": "https://seatrac.gr/en/about-seatrac/"
+          "url": "https://seatrac.gr/en/about-seatrac/",
+          "picture": {
+            "src": "/photos/seatrac-messini.webp",
+            "from": "seatrac.gr",
+            "page": "https://seatrac.gr/en/news/",
+            "alt": "The seat, its solar panel and shower on the beach in Messini",
+            "fills": true
+          }
         }
       ],
       "at": "ORG-SEATRAC",

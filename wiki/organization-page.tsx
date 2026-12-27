@@ -6,10 +6,12 @@ import { ContactCard, FillIn, hostOf } from './contact-card';
 import { timeWords } from './dates';
 import { EquipmentCards } from './equipment-cards';
 import { Fact } from './facts';
-import { FUNDERS } from './grants';
+import { GrantBrief } from './grant-cards';
+import { funderBehind } from './grants';
 import { HANDCYCLES, styleOf } from './handcycles';
 import { WikiMap } from './lazy-map';
 import { MapCredit } from './map-credit';
+import { together } from './order';
 import {
   type Details,
   detailsOf,
@@ -248,7 +250,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
 
   const sent = sentFor(organization);
   const { photos: sentPhotos = [], rides = [], bySport = {} } = sent;
-  const equipment = withSent(details.equipment ?? [], sentPhotos).map(withExample);
+  const equipment = together(withSent(details.equipment ?? [], sentPhotos).map(withExample));
   const photoOf = (item: Equipment) => sentPhotos.find((one) => one.item === item.name);
   const { lead, more } = introOf(details.about ?? []);
   // Written over what was here, so it often begins with the words that lead the page.
@@ -307,9 +309,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
   const gallery = otherPhotos.filter(({ sport }) => !sport || !parts.includes(sport));
   const missing = missingOf(details, Boolean(photo), equipment.length > 0);
   const camps = campsFrom(day, null).filter(({ org }) => org === id);
-  const funder = FUNDERS.find(
-    (one) => one.name === name || hostOf(one.website) === hostOf(website),
-  );
+  const funder = funderBehind(organization);
   // With no photo, the map is at the top: a single place with no name is not listed again.
   const listed =
     photo || others.length > 1 || programs.length > 0 ? others : others.filter((p) => p.name);
@@ -401,6 +401,24 @@ export function OrganizationPage({ organization, day }: PageProps) {
 
       <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_21rem] lg:items-start">
         <div className="grid min-w-0 gap-10">
+          {funder && (
+            <section id="grants">
+              <h2 className={HEADING}>
+                {funder.grants.length === 1 ? 'Their grant' : 'Their grants'}
+              </h2>
+              {funder.grants.map((grant) => (
+                <GrantBrief key={grant.name} funder={funder} grant={grant} day={day} />
+              ))}
+              <PageLink
+                page={`grant=${funder.id}`}
+                part="#stack"
+                className={`${LINK} mt-3 inline-flex min-h-11 items-center`}
+              >
+                Other grants to add to theirs
+              </PageLink>
+            </section>
+          )}
+
           {gallery.length > 0 && (
             <section>
               <h2 className={HEADING}>Photos</h2>
@@ -628,24 +646,13 @@ export function OrganizationPage({ organization, day }: PageProps) {
           <ContactCard
             phone={phone}
             email={email}
+            contact={details.contact}
             person={person}
             website={website}
             cycling={cycling}
             address={address}
             social={social}
           />
-          {funder && (
-            <section className={CARD}>
-              <h2 className="font-bold font-display text-[1.375rem]">They give grants</h2>
-              <p className="mt-1.5">When to apply, how much, and what to prepare.</p>
-              <PageLink
-                page={`grant=${funder.id}`}
-                className={`${LINK} mt-1 inline-flex min-h-11 items-center`}
-              >
-                See their grants
-              </PageLink>
-            </section>
-          )}
           <FillIn missing={missing} href={form} />
         </aside>
       </div>

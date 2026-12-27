@@ -1,4 +1,5 @@
 import data from './data/organization-pages.json';
+import europe from './data/organization-pages-europe.json';
 import { HANDCYCLES, styleOf } from './handcycles';
 import { makerOf, type Organization } from './organizations';
 import type { SportId } from './sports';
@@ -78,6 +79,8 @@ export interface Details {
   address?: string;
   phone?: string;
   email?: string;
+  /** Their page with a form, or with everybody's number. */
+  contact?: string;
   /** Whom to ask for, where their own website names somebody. */
   person?: string;
   social?: readonly { name: string; link: string }[];
@@ -101,9 +104,10 @@ export interface Details {
   places?: Readonly<Record<string, PlaceDetails>>;
 }
 
-const PAGES = data as unknown as Readonly<Record<string, Details>>;
+/** In two files, since one is too large for the tools that check it. */
+const PAGES = { ...data, ...europe } as unknown as Readonly<Record<string, Details>>;
 
-/** The only reader of data/organization-pages.json, which is loaded with the first page that needs it. */
+/** The only reader of data/organization-pages*.json, which are loaded with the first page that needs it. */
 export const detailsOf = ({ id }: Organization): Details => PAGES[id] ?? {};
 
 /** Where only its maker is known, one that the maker sells stands for it, of the same style if there is one. */

@@ -203,7 +203,14 @@
           "name": "Delivery stick",
           "maker": "Curling clubs lend them",
           "url": "https://www.usacurling.org/adaptive-curling",
-          "price": null
+          "price": null,
+          "picture": {
+            "src": "/guide/361be093afabb800.webp",
+            "from": "New Mobility",
+            "page": "https://newmobility.com/wheelchair-curling/",
+            "alt": "A man in a wheelchair pushes a curling stone with a long stick",
+            "fills": true
+          }
         }
       ],
       "detail": "A stone weighs about 44 pounds and slides about 120 feet. You do not lift it. The stick fits over its handle, and a small turn of the wrist makes it curve. There is no sweeping in wheelchair curling, so your aim has to be right.\n\nLock your brakes. A teammate holds your chair from behind while you push. Before you go on the ice, clean your wheels and let them cool for about five minutes, or they will mark the ice. Clubs often hold open days where you can try it for free.",

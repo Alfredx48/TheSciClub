@@ -64,6 +64,31 @@ export function QuadTag({
   ) : null;
 }
 
+/** Photos with the equipment near the bottom, which a card would cut off (2026-12-24). */
+const LOW: ReadonlySet<string> = new Set([
+  '/guide/d9582c5f2a719066.webp', // Aquatrek2 AQ-1000 Beach/Trail Wheelchair
+  '/guide/63f78f4bad6c1b7f.webp', // Wheeleez Sandcruiser
+  '/guide/2709248beb7ed85e.webp', // KSM Beach Mobility Chair
+  '/guide/a54c06516be5fb0f.webp', // Wheeleez Sandcruiser Dune Buster
+  '/guide/b2a7cda4efd4aeab.webp', // Wheeleez Sandpiper
+  '/guide/42de1699887deea3.webp', // The Box Beach Bomber
+  '/guide/9e3f6389b154bc4b.webp', // Wolturnus Basket
+  '/guide/ab89cf1c966b7e0f.webp', // Wolturnus Tennis
+  '/guide/5ffd6b84922ad70f.webp', // Box Wheelchairs Nemesis
+  '/guide/a7f88f144d582d05.webp', // Vesco offensive chair
+  '/guide/8b24021188baf188.webp', // Angle Oar Versa Paddle System
+  '/guide/5d551146d8a271d1.webp', // Dillenschneider Designs One-Arm Freedom Canoe Paddle
+  '/guide/8bc00ae641b644f6.webp', // KAPE Boatworks Martin 16
+  '/guide/07ae4671690f7a96.webp', // Hansa 2.3
+  '/guide/1fe50acfa0340ab2.webp', // Hansa 303
+  '/guide/79e0abcae8645f8a.webp', // Tetradapt Community TetraSki
+  '/guide/c780f5d822ed5276.webp', // NICON-TEC Wheelblades S
+  '/guide/c267ccdfa03c6b53.webp', // Bowhead Corp Ranger 2WD
+  '/guide/19ea552c4c39fb7a.webp', // Bowhead Corp Ranger 4WD
+  '/guide/7a27f6b76e13fd67.webp', // Joëlette (single-wheel)
+  '/guide/24fa92c0129d7817.webp', // Freedom Trax FT 1 Pro
+]);
+
 /** Its picture, or the sport's sign where there is none. */
 export function Shown({
   picture,
@@ -83,7 +108,7 @@ export function Shown({
       src={picture.src}
       alt={picture.alt ?? ''}
       loading="lazy"
-      className={`${className} ${(cover ?? picture.fills) ? 'bg-tint object-[50%_30%] object-cover' : 'bg-white object-contain p-2'}`}
+      className={`${className} ${(cover ?? picture.fills) ? `bg-tint object-cover ${LOW.has(picture.src) ? 'object-[50%_70%]' : 'object-[50%_30%]'}` : 'bg-white object-contain p-2'}`}
     />
   ) : (
     <span className={`${className} grid place-items-center bg-tint text-ink2`}>
@@ -196,20 +221,13 @@ export function Types({ guide }: { guide: Guide }) {
 /** A few more than this are shown at once. */
 const FEW = 6;
 
-/** Products, small. */
+/** Products, small, in the order given (order.ts). */
 export function ItemCards({ items }: { items: readonly Item[] }) {
   const [all, setAll] = useState(false);
-  // What has a picture and a price first.
-  const ordered = items.toSorted(
-    (a, b) =>
-      Number(a.gone ?? false) - Number(b.gone ?? false) ||
-      Number(Boolean(b.pictures)) - Number(Boolean(a.pictures)) ||
-      Number(Boolean(b.price)) - Number(Boolean(a.price)),
-  );
   return (
     <>
       <ul className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {ordered
+        {items
           .slice(0, all ? undefined : FEW)
           .map(({ slug, name, price, about, quad, pictures, sport, gone }) => (
             <li key={slug} className="relative">
@@ -234,7 +252,7 @@ export function ItemCards({ items }: { items: readonly Item[] }) {
             </li>
           ))}
       </ul>
-      {!all && ordered.length > FEW && (
+      {!all && items.length > FEW && (
         <button
           type="button"
           onClick={() => {
@@ -242,7 +260,7 @@ export function ItemCards({ items }: { items: readonly Item[] }) {
           }}
           className={`${LINK} mt-4 block min-h-11`}
         >
-          Show all {ordered.length} models
+          Show all {items.length} models
         </button>
       )}
     </>

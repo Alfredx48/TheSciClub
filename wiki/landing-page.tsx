@@ -53,19 +53,22 @@ function About() {
   );
 }
 
-/** The sports with a guide, each with somebody at it, then those whose guide is still to come. */
+/**
+ * The sports with a guide, then those whose guide is still to come. On a phone each has only its
+ * sign, two in a row; where there is room, somebody at it too.
+ */
 function Sports() {
   const waiting = SPORTS.filter(({ id }) => !isOpen(id));
   return (
     <section id="sports" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Explore different sports</h2>
-      <ul
-        className={`mt-5 grid gap-3 ${HANDCYCLING_ONLY ? '' : 'min-[26rem]:grid-cols-2 lg:grid-cols-3'}`}
-      >
-        {COUNTED_SPORTS.map(({ id, name, icon: Icon, count }) => {
+      <ul className={`mt-5 grid gap-3 ${HANDCYCLING_ONLY ? '' : 'grid-cols-2 lg:grid-cols-3'}`}>
+        {COUNTED_SPORTS.map(({ id, name, icon: Icon, count }, n) => {
           const photo = inUse(id);
+          // Alone in the last row on a phone, a card has all of its width.
+          const alone = n % 2 === 0 && n === COUNTED_SPORTS.length - 1;
           return (
-            <li key={id}>
+            <li key={id} className={alone ? 'max-lg:col-span-2' : ''}>
               <PageLink
                 page={`sport=${id}`}
                 className={`flex h-full overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis ${HANDCYCLING_ONLY ? 'flex-col sm:flex-row' : 'flex-col'}`}
@@ -75,23 +78,33 @@ function Sports() {
                     src={photo.src}
                     alt=""
                     loading="lazy"
-                    className={`h-40 w-full bg-tint object-cover ${HANDCYCLING_ONLY ? 'sm:h-44 sm:w-80' : 'sm:h-48'}`}
+                    className={`w-full bg-tint object-cover ${HANDCYCLING_ONLY ? 'h-40 sm:h-44 sm:w-80' : 'h-48 max-sm:hidden'}`}
                   />
                 )}
-                <span className="flex grow items-center gap-3.5 p-4 sm:p-5">
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-navy text-white">
-                    <Icon aria-hidden="true" className="h-7 w-7" />
+                <span
+                  className={`flex grow gap-3.5 sm:items-center sm:p-5 ${HANDCYCLING_ONLY ? 'items-center p-4' : `p-3.5 ${alone ? 'items-center' : 'max-sm:flex-col max-sm:gap-2'}`}`}
+                >
+                  <span
+                    className={`grid shrink-0 place-items-center rounded-xl bg-navy text-white ${HANDCYCLING_ONLY ? 'h-12 w-12' : 'h-10 w-10 sm:h-12 sm:w-12'}`}
+                  >
+                    <Icon
+                      aria-hidden="true"
+                      className={HANDCYCLING_ONLY ? 'h-7 w-7' : 'h-6 w-6 sm:h-7 sm:w-7'}
+                    />
                   </span>
                   <span className="grow">
-                    <span className="block font-bold font-display text-[1.25rem] text-emphasis leading-tight">
+                    <span className="block font-bold font-display text-[1.125rem] text-emphasis leading-tight sm:text-[1.25rem]">
                       {name}
                     </span>
                     <span className="mt-0.5 block">
                       {HANDCYCLING_ONLY && 'Types of handcycles, pros and cons, prices, camps and '}
-                      {count} places
+                      {count.toLocaleString('en-US')} places
                     </span>
                   </span>
-                  <ArrowRight aria-hidden="true" className="h-5 w-5 shrink-0 text-emphasis" />
+                  <ArrowRight
+                    aria-hidden="true"
+                    className="h-5 w-5 shrink-0 text-emphasis max-sm:hidden"
+                  />
                 </span>
               </PageLink>
             </li>

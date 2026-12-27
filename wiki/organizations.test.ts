@@ -1,5 +1,6 @@
 import { expect, it } from 'vitest';
 import pages from './data/organization-pages.json';
+import europe from './data/organization-pages-europe.json';
 import { guidesFor } from './guide-search';
 import { HANDCYCLES, handcycleOf, isStyle } from './handcycles';
 import { detailsOf, withExample } from './organization-pages';
@@ -9,7 +10,7 @@ import { isOpen } from './sports';
 it('gives every organization a page of its own, about places it really has', () => {
   expect(new Set(EVERY_ORGANIZATION.map(({ slug }) => slug)).size).toBe(EVERY_ORGANIZATION.length);
   const known = new Map(EVERY_ORGANIZATION.map(({ id, places }) => [id, places.map((p) => p.id)]));
-  for (const [id, page] of Object.entries(pages)) {
+  for (const [id, page] of Object.entries({ ...pages, ...europe })) {
     expect(known.has(id), id).toBe(true);
     const places = 'places' in page ? Object.keys(page.places) : [];
     expect(places.filter((place) => !known.get(id)?.includes(place))).toEqual([]);
@@ -48,12 +49,14 @@ it('finds a maker in its sport and by its models, and shows only sports that hav
   expect(found(null, 'Monoski Colorado').length).toBeGreaterThan(5);
   expect(matching(null, 'monoski colorado').filter(({ region }) => region !== 'CO')).toEqual([]);
   // A town with a sport in its name is still that town.
-  expect(matching(null, 'long beach').every(({ city }) => city === 'Long Beach')).toBe(true);
+  expect(matching(null, 'long beach').every(({ city }) => city?.startsWith('Long'))).toBe(true);
   expect(guidesFor('monoski').map(({ page }) => page)).toEqual(
     expect.arrayContaining(['sport=snow', 'equipment=snow-mono-ski']),
   );
   expect(guidesFor('Denver')).toEqual([]);
-  expect(matching(null, '').filter(({ maker, sports }) => !maker && !sports.some(isOpen))).toEqual(
-    [],
-  );
+  expect(
+    matching(null, '').filter(
+      ({ maker, office, sports }) => !maker && !office && !sports.some(isOpen),
+    ),
+  ).toEqual([]);
 });

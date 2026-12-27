@@ -112,7 +112,13 @@
           "name": "Mantis",
           "maker": "Freedom Concepts",
           "url": "https://www.spinlife.com/spinkids/Freedom-Concepts-Mantis-Frame-Runner-Trikes/spec.cfm?productID=184369",
-          "price": 4500
+          "price": 4500,
+          "picture": {
+            "src": "/guide/424eef6184a4b89f.webp",
+            "from": "SpinLife",
+            "page": "https://www.spinlife.com/spinkids/Freedom-Concepts-Mantis-Frame-Runner-Trikes/spec.cfm?productID=184369",
+            "alt": "Mantis running frame"
+          }
         }
       ],
       "detail": "Also called a RaceRunner. Utah’s assistive technology program lends them for up to four weeks. Ask whether your state’s program does too.",
@@ -178,11 +184,23 @@
           "name": "Throwing frame",
           "maker": "Neuff",
           "url": "https://www.neuff.co.uk/products/throwing-frame",
-          "price": 835.5
+          "price": 835.5,
+          "picture": {
+            "src": "/photos/example-neuff-frame.webp",
+            "from": "Neuff",
+            "page": "https://www.neuff.co.uk/products/throwing-frame",
+            "alt": "Tall throwing frame with a seat and a pole to hold"
+          }
         }
       ],
       "detail": "Ask a track club first: it may have a frame, and light implements to learn with.",
-      "sources": ["nf", "wp"]
+      "sources": ["nf", "wp"],
+      "picture": {
+        "src": "/photos/example-neuff-frame.webp",
+        "from": "Neuff",
+        "page": "https://www.neuff.co.uk/products/throwing-frame",
+        "alt": "Tall throwing frame with a seat and a pole to hold"
+      }
     }
   ],
   "groups": [],

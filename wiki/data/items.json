@@ -4729,11 +4729,11 @@
       }
     ],
     "specs": {
-      "Weight": "48.5 lb (22 kg) in T92.6, 51.8 lb (42, 23.5 kg) in T48",
-      "Max rider weight": "176.4 lb (80 kg) in T92.6, 220 lb (42, 100 kg) in T48",
-      "Seat width": "16.5 in (420 mm) in T1.7, 18.9 in (42, 480 mm) in T48",
-      "Length": "67.6 in (1716 mm) in T1.7, 73.5 in (42, 1866 mm) in T48",
-      "Width": "25.5 in (648 mm) in T1.7, 27.9 in (42, 708 mm) in T48",
+      "Weight": "48.5 lb (22 kg) in T42, 51.8 lb (23.5 kg) in T48",
+      "Max rider weight": "176.4 lb (80 kg) in T42, 220 lb (100 kg) in T48",
+      "Seat width": "16.5 in (420 mm) in T42, 18.9 in (480 mm) in T48",
+      "Length": "67.6 in (1716 mm) in T42, 73.5 in (1866 mm) in T48",
+      "Width": "25.5 in (648 mm) in T42, 27.9 in (708 mm) in T48",
       "Ground clearance": "5.9 in (150 mm)",
       "Folded size": "36.6 x 16.5 x 20.9 in (930 x 420 x 530 mm) in T42",
       "Backrest": "100 to 111 degrees",
@@ -7784,7 +7784,7 @@
     "sport": "trails",
     "type": "front-wheel",
     "about": "Clip-on front wheel for manual chairs.",
-    "price": "About $500 (older figure)",
+    "price": "$649",
     "checked": "December 2026",
     "specs": {
       "Weight": "5 lb",
@@ -8529,7 +8529,8 @@
     "sport": "trails",
     "type": "off-road-vehicle",
     "about": "4-wheel adaptive electric ATV.",
-    "price": "$26,500",
+    "price": "From $23,500",
+    "note": "$23,500 with two-wheel drive, $26,500 with four. Shipping, import and options are extra.",
     "checked": "December 2026",
     "specs": {
       "Motor": "up to 6000W, up to 4 motors, 350 Nm",

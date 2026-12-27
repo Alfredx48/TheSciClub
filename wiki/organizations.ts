@@ -1,7 +1,9 @@
 import { US_STATES } from '@/types/domain';
 import makerData from './data/makers.json';
 import data from './data/organizations.json';
+import { type FunderId, funderBehind, GIVERS } from './grants';
 import { HANDCYCLES } from './handcycles';
+import { inEnglish } from './languages/words';
 import { plain, sportIn } from './sport-words';
 import { isOpen, SPORTS, type SportId } from './sports';
 
@@ -26,6 +28,10 @@ export interface Place {
   longitude?: number;
   /** Where equipment is made, not somewhere to go. */
   maker?: true;
+  /** Somebody who gives grants, with its own pin. */
+  grants?: true;
+  /** It only gives grants: not somewhere to go. */
+  office?: true;
   organization: Organization;
 }
 
@@ -40,6 +46,10 @@ export interface Organization {
   makes?: readonly string[];
   /** What to know about a maker: that it has closed, or changed its name. */
   note?: string;
+  /** It gives grants, and does nothing else: its page is that of its grants. */
+  gives?: FunderId;
+  /** A local sports club or team, of which there are so many that the map can leave them out. */
+  club?: true;
   /** Sports its own website does not bear out: not listed for them until somebody knows. */
   unsure?: readonly SportId[];
   places: Place[];
@@ -56,9 +66,11 @@ type Row = Omit<Organization, 'places'> & { places: Omit<Place, 'organization'>[
 export const EVERY_ORGANIZATION: readonly Organization[] = (data as Row[])
   .map((row) => {
     const organization: Organization = { ...row, places: [] };
+    const grants = funderBehind(row) && ({ grants: true } as const);
     // What is not sure is neither listed nor counted.
     organization.places = row.places.map((place) => ({
       ...place,
+      ...grants,
       sports: place.sports.filter((sport) => !row.unsure?.includes(sport)),
       organization,
     }));
@@ -88,9 +100,40 @@ export const EVERY_MAKER: readonly Organization[] = (makerData as MakerRow[])
 export const makerOf = (slug: string): Organization | undefined =>
   EVERY_MAKER.find((maker) => maker.slug === slug);
 
+/** Those that only give grants, each at its office. The others are among the organizations. */
+const EVERY_FUNDER: readonly Organization[] = GIVERS.flatMap(({ id, name, website, at }) => {
+  if (!at) return [];
+  const funder: Organization = {
+    id: `GRANT-${id}`,
+    slug: id,
+    name,
+    website,
+    gives: id,
+    places: [],
+  };
+  funder.places = [
+    {
+      ...at,
+      id: funder.id,
+      country: 'USA',
+      grants: true,
+      office: true,
+      sports: [],
+      organization: funder,
+    },
+  ];
+  return [funder];
+});
+
 /** Its page here. */
-export const pageOf = ({ slug, makes }: Organization): `maker=${string}` | `org=${string}` =>
-  makes ? `maker=${slug}` : `org=${slug}`;
+export const pageOf = ({
+  slug,
+  makes,
+  gives,
+}: Organization): `maker=${string}` | `org=${string}` | `grant=${string}` => {
+  if (gives) return `grant=${gives}`;
+  return makes ? `maker=${slug}` : `org=${slug}`;
+};
 
 export const organizationOf = (slug: string): Organization | undefined =>
   EVERY_ORGANIZATION.find((organization) => organization.slug === slug);
@@ -115,8 +158,8 @@ const MADE_FOR: Readonly<Record<string, SportId>> = {
 const madeFor = ({ makes = [] }: Organization): SportId[] =>
   makes.flatMap((what) => MADE_FOR[what] ?? []);
 
-const isShown = ({ maker, sports, organization }: Place) =>
-  (maker ? madeFor(organization) : sports).some(isOpen);
+const isShown = ({ maker, office, sports, organization }: Place) =>
+  office === true || (maker ? madeFor(organization) : sports).some(isOpen);
 /** Its places on the map: those with a sport that is shown. */
 export const shownPlaces = ({ places }: Organization): Place[] => places.filter(isShown);
 const listed = (one: Organization) => shownPlaces(one).length > 0;
@@ -124,6 +167,7 @@ const listed = (one: Organization) => shownPlaces(one).length > 0;
 /** Those the wiki lists. */
 export const ORGANIZATIONS = EVERY_ORGANIZATION.filter(listed);
 export const MAKERS = EVERY_MAKER.filter(listed);
+export const ONLY_FUNDERS = EVERY_FUNDER;
 
 const PLACES: readonly Place[] = ORGANIZATIONS.flatMap(shownPlaces);
 
@@ -132,14 +176,16 @@ export const PLACE_COUNT = PLACES.filter(isPlaced).length;
 export const MAKER_COUNT = MAKERS.length;
 
 const MAKER_PLACES: readonly Place[] = MAKERS.flatMap(({ places }) => places);
-const EVERYWHERE: readonly Place[] = [...PLACES, ...MAKER_PLACES];
+const OFFICES: readonly Place[] = EVERY_FUNDER.flatMap(({ places }) => places);
+const EVERYWHERE: readonly Place[] = [...PLACES, ...MAKER_PLACES, ...OFFICES];
 
-/** What the map shows: one sport's places, the makers of equipment, or, with null, everything. */
-export type Kind = SportId | 'makers' | null;
+/** What the map shows: one sport's places, the makers of equipment, who gives grants, or, with null, everything. */
+export type Kind = SportId | 'makers' | 'grants' | null;
 
 const offering = (kind: Kind): readonly Place[] => {
   if (kind === null) return EVERYWHERE;
   if (kind === 'makers') return MAKER_PLACES;
+  if (kind === 'grants') return EVERYWHERE.filter(({ grants }) => grants);
   // With those who make what the sport needs: a maker of handcycles belongs to cycling.
   return [
     ...PLACES.filter(({ sports }) => sports.includes(kind)),
@@ -198,6 +244,7 @@ const searched = new Map(
         o.organization.name,
         ...(o.organization.makes ?? []),
         ...HANDCYCLES.filter(({ maker }) => maker === o.organization.slug).map(({ name }) => name),
+        o.grants && 'grant grants funding',
         o.name,
         ...(o.programs ?? []).map(({ name }) => name),
         o.city,
@@ -218,12 +265,14 @@ export function matching(kind: Kind, words: string): Place[] {
     return each.every((word) => text.includes(` ${word}`));
   };
   const each = plain(words).split(' ').filter(Boolean);
+  const english = plain(inEnglish(words)).split(' ').filter(Boolean);
   // "Kayak Colorado" is not only what has kayak in its name.
-  const meant = kind === 'makers' ? null : sportIn(words);
+  const meant = kind === 'makers' || kind === 'grants' ? null : sportIn(words);
   const others = meant?.rest.split(' ').filter(Boolean) ?? [];
   return offering(kind).filter(
     ({ id, maker, organization, sports }) =>
       has(id, each) ||
+      has(id, english) ||
       (meant !== null &&
         (maker ? madeFor(organization) : sports).includes(meant.sport) &&
         has(id, others)),

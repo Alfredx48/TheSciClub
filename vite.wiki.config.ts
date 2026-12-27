@@ -64,6 +64,12 @@ function headersFile(): Plugin {
           '/assets/*',
           '  ! Cache-Control',
           '  Cache-Control: public, max-age=31536000, immutable',
+          // Asked for again on every page otherwise, and each time counts at Cloudflare.
+          ...['fonts', 'guide', 'org-photos', 'photos'].flatMap((folder) => [
+            `/${folder}/*`,
+            '  ! Cache-Control',
+            '  Cache-Control: public, max-age=604800',
+          ]),
           '',
         ].join('\n'),
       });
@@ -74,8 +80,11 @@ function headersFile(): Plugin {
 export default defineConfig({
   root: path.join(root, 'wiki'),
   publicDir: path.join(root, 'wiki/public'),
-  plugins: [react(), tailwindcss(), sharedFiles(), headersFile()],
-  resolve: { alias: { '@': path.join(root, 'src') } },
+  // Texts are put in the language of the page as they are drawn (wiki/languages/jsx-runtime.ts).
+  plugins: [react({ jsxImportSource: 'wiki-words' }), tailwindcss(), sharedFiles(), headersFile()],
+  resolve: {
+    alias: { '@': path.join(root, 'src'), 'wiki-words': path.join(root, 'wiki/languages') },
+  },
   build: {
     outDir: path.join(root, 'dist-wiki'),
     emptyOutDir: true,

@@ -29,6 +29,7 @@ import { ITEMS } from './items';
 import { WikiMap } from './lazy-map';
 import { makerDetailsOf } from './maker-details';
 import { MapCredit } from './map-credit';
+import { byKind, inOrder, othersNear } from './order';
 import { detailsOf, type Equipment } from './organization-pages';
 import {
   byOrganization,
@@ -257,7 +258,7 @@ export function StylePage({ style }: { style: Style }) {
       </div>
       <section id="models" className="mt-14 sm:mt-16">
         <h2 className={HEADING}>{cycles.length === 1 ? 'The model' : `${cycles.length} models`}</h2>
-        <HandcycleCards handcycles={cycles} />
+        <HandcycleCards handcycles={inOrder(cycles)} />
         <TagNoteFor handcycles={cycles} />
       </section>
       <Where title="Where to try one" riding={riding} makers={makers} />
@@ -300,7 +301,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
     () => ({ riding: having(({ cycle }) => cycle === slug), makers: makersOf([handcycle]) }),
     [slug, handcycle],
   );
-  const others = ofStyle(style.id).filter((one) => one !== handcycle);
+  const others = othersNear(handcycle, ofStyle(style.id));
   const facts: [string, string][] = [
     ...(eAssist ? [['E-assist', E_ASSIST[eAssist]] as [string, string]] : []),
     ...(quad ? [['Quad controls or grips', 'Yes'] as [string, string]] : []),
@@ -435,8 +436,8 @@ export function FromMaker({ maker, except }: { maker: Organization; except: stri
   const cycles = HANDCYCLES.filter(
     (one) => one.maker === (SELLS[maker.slug] ?? maker.slug) && one.slug !== except,
   );
-  const items = ITEMS.filter(
-    (item) => item.maker === maker.slug && !item.cycle && item.slug !== except,
+  const items = byKind(
+    ITEMS.filter((item) => item.maker === maker.slug && !item.cycle && item.slug !== except),
   );
   if (cycles.length === 0 && items.length === 0) return null;
   return (
@@ -447,7 +448,7 @@ export function FromMaker({ maker, except }: { maker: Organization; except: stri
           {maker.name}
         </PageLink>
       </h2>
-      {cycles.length > 0 && <HandcycleCards handcycles={cycles.slice(0, 6)} />}
+      {cycles.length > 0 && <HandcycleCards handcycles={inOrder(cycles).slice(0, 6)} />}
       {items.length > 0 && <ItemCards items={items} />}
       {cycles.length > 6 && (
         <PageLink page={pageOf(maker)} className={`${LINK} mt-4 inline-flex min-h-11 items-center`}>
@@ -547,9 +548,13 @@ export function MakerPage({ maker }: { maker: Organization }) {
   const photos = [...photosSentOf(maker.id), ...(PHOTOS[slug] ?? [])];
   const town = place ? townOf(place) : '';
   const address = [place?.street, town].filter(Boolean).join(', ');
-  const items = ITEMS.filter((item) => item.maker === slug && !item.cycle);
-  const products = (PRODUCTS[slug] ?? []).filter(
+  const items = byKind(ITEMS.filter((item) => item.maker === slug && !item.cycle));
+  const listed = (PRODUCTS[slug] ?? []).filter(
     (product) => ![...items, ...cycles].some((item) => item.name.endsWith(product.name)),
+  );
+  const kinds = [...new Set(listed.map(({ kind }) => kind))];
+  const products = kinds.flatMap((kind) =>
+    inOrder(listed.filter((one) => one.kind === kind).map((one) => ({ ...one, maker: slug }))),
   );
   // A trike pedaled by foot is no handcycle, and is listed apart.
   const handed = cycles.filter(({ style }) => style !== 'recumbent-trike');

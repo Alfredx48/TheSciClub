@@ -28,7 +28,7 @@ export function SportBox({ organization, sports, told }: SportBoxProps) {
   if (shown.length === 0) return null;
   return (
     <nav aria-label="Sports here" className="mt-5 rounded-2xl bg-white/10 px-4 py-2">
-      <ul className="grid grid-cols-2 gap-x-3 sm:grid-cols-3">
+      <ul className="grid grid-cols-[auto_auto] gap-x-3 sm:grid-cols-3">
         {shown.map(({ id, name, icon: Icon }) => (
           <li key={id}>
             <PageLink
@@ -37,7 +37,7 @@ export function SportBox({ organization, sports, told }: SportBoxProps) {
               className="flex min-h-11 items-center gap-2 font-bold underline-offset-4 hover:underline"
             >
               <Icon aria-hidden="true" className="h-5.5 w-7 shrink-0 text-gold-hi" />
-              {SHORT[id] ?? name}
+              <span className="min-w-0 hyphens-auto break-words">{SHORT[id] ?? name}</span>
             </PageLink>
           </li>
         ))}
