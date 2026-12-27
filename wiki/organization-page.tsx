@@ -436,8 +436,6 @@ export function OrganizationPage({ organization, day }: PageProps) {
             </section>
           )}
 
-          <Upcoming organization={organization} day={day} />
-
           {/* With nothing more to tell of any, the box at the top has said it all. */}
           {parts.length > 0 && (
             <section>
@@ -531,6 +529,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
               </div>
             </section>
           )}
+
+          <Upcoming organization={organization} day={day} />
 
           {details.programs && (
             <section>
