@@ -95,12 +95,16 @@ function Sports({ sports, kind, onSport }: SportsProps) {
 
 const LINK = 'font-bold text-emphasis underline underline-offset-2';
 
+/** Its name, where that is not the organization's own, and its town. */
+const whereOf = (place: Place) =>
+  [place.name !== place.organization.name && place.name, townOf(place)].filter(Boolean).join(', ');
+
 /** One of several places: its name and town, and which of the organization's programs are there. */
 function PlaceLine({ place }: { place: Place }) {
   const { programs = [] } = place;
   return (
     <>
-      {[place.name, townOf(place)].filter(Boolean).join(', ')}
+      {whereOf(place)}
       {programs.length > 0 && (
         <span className="block text-[0.9375rem] text-ink2">
           {programs.map(({ name, note }, n) => (
@@ -142,7 +146,7 @@ function Row({ organization, here, kind, onSport, onAll }: RowProps) {
     );
   const [first] = here;
   if (all.length === 1 && first) {
-    const where = [first.name, townOf(first)].filter(Boolean).join(', ');
+    const where = whereOf(first);
     const notes = (first.programs ?? []).flatMap(({ note }) => note ?? []);
     return (
       <li className="border-line border-b px-4 py-3 last:border-b-0">

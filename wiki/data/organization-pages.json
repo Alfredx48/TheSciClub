@@ -4194,56 +4194,17 @@
   },
   "ORG-031": {
     "about": [
-      "Free beach wheelchairs for Mendocino-coast state beaches (Van Damme, MacKerricher, Big River, Russian Gulch, Caspar) reserved through State Parks; Mendocino Land Trust also lends chairs."
+      "Lends a beach wheelchair and a beach walker for free. Pick them up at the office in Fort Bragg, or have them brought to Big River, Van Damme, Hare Creek or Caspar Beach."
     ],
-    "phone": "(707) 937-5721",
+    "phone": "707-962-0470",
     "email": "info@mendocinolandtrust.org",
     "offers": ["Equipment to borrow or rent", "Events"],
     "cost": "Free",
     "season": "Year-round",
     "places": {
-      "ORG-031-1": {
-        "address": "State Highway 128",
-        "notes": {
-          "beach wheelchairs": "No chair on site, pick up at Van Damme or MacKerricher"
-        }
-      },
-      "ORG-031-2": {
-        "address": "41060 North Highway 1",
-        "notes": {
-          "beach wheelchairs": "No chair on site, pick up at Van Damme or MacKerricher"
-        }
-      },
-      "ORG-031-3": {
-        "address": "8001 Hwy 1",
-        "notes": {
-          "beach wheelchairs": "Call 707-937-5804"
-        }
-      },
-      "ORG-031-4": {
-        "address": "24100 MacKerricher Park Rd",
-        "notes": {
-          "beach wheelchairs": "Call 707-937-5804"
-        }
-      },
-      "ORG-031-5": {
-        "notes": {
-          "beach wheelchairs": "No chair on site, pick up at Van Damme or MacKerricher"
-        }
-      },
-      "ORG-031-6": {
-        "notes": {
-          "beach wheelchairs": "No chair on site, pick up at Van Damme or MacKerricher"
-        }
-      },
-      "ORG-031-7": {
-        "notes": {
-          "beach wheelchairs": "No chair on site, pick up at Van Damme or MacKerricher"
-        }
-      },
       "ORG-031-8": {
         "notes": {
-          "beach wheelchairs": "Pick up at the Mendocino Land Trust"
+          "beach wheelchairs": "You need a car with high clearance to get to this beach."
         }
       }
     },
@@ -4259,7 +4220,7 @@
       {
         "src": "/org-photos/california-state-parks-mendocino-sector-mendocino-land-trust-e0338823.webp",
         "from": "mendocinolandtrust.org",
-        "sport": "trails"
+        "sport": "beach"
       }
     ],
     "social": [
@@ -4278,18 +4239,24 @@
     ],
     "sports": {
       "beach": {
-        "note": "Beach wheelchair to borrow; ask at least a week ahead.",
-        "link": "https://www.mendocinolandtrust.org/beaches-and-bucket-lists/",
-        "about": ["A beach wheelchair to borrow."],
+        "note": "A free beach wheelchair and beach walker.",
+        "link": "https://www.mendocinolandtrust.org/our-projects/beach-accessibility/",
+        "about": [
+          "A beach wheelchair and a beach walker with big tires. Beach mats are lent for community events: call or email."
+        ],
         "facts": [
           {
             "name": "Sign up",
-            "value": "Ask a week ahead, 707-962-0470",
-            "link": "https://www.mendocinolandtrust.org/beaches-and-bucket-lists/"
+            "value": "Form on their page, five business days ahead",
+            "link": "https://www.mendocinolandtrust.org/our-projects/beach-accessibility/"
           },
           {
-            "name": "Where",
-            "value": "Mendocino coast, California"
+            "name": "Cost",
+            "value": "Free"
+          },
+          {
+            "name": "Weight limit",
+            "value": "350 lb"
           }
         ]
       }
@@ -6061,60 +6028,12 @@
   },
   "ORG-050": {
     "about": [
-      "Ten free manual beach wheelchairs at Natural Bridges, Seabright, Twin Lakes, Seacliff and Sunset State Beaches (reservations at Natural Bridges, Seacliff, Sunset; first-come at Twin Lakes/Seabright lifeguard towers)."
+      "Takes the reservations for the free beach wheelchairs at Natural Bridges, New Brighton, Seacliff, Manresa and Sunset State Beaches."
     ],
-    "phone": "831-400-8519",
+    "phone": "831-429-1840",
     "offers": ["Equipment to borrow or rent"],
-    "cost": "Free (ID + checkout form)",
+    "cost": "Free",
     "season": "Year-round",
-    "places": {
-      "ORG-050-1": {
-        "address": "1500 Park Ave",
-        "notes": {
-          "beach wheelchairs": "Reserve 5 days ahead"
-        }
-      },
-      "ORG-050-2": {
-        "address": "599 Oceanview Dr",
-        "notes": {
-          "beach wheelchairs": "Reserve 5 days ahead"
-        }
-      },
-      "ORG-050-3": {
-        "address": "2531 W Cliff Dr",
-        "notes": {
-          "beach wheelchairs": "Reserve 5 days ahead"
-        }
-      },
-      "ORG-050-4": {
-        "notes": {
-          "beach wheelchairs": "Lifeguards bring it, call 831-345-2038"
-        }
-      },
-      "ORG-050-5": {
-        "notes": {
-          "beach wheelchairs": "Lifeguards bring it, call 831-345-2038"
-        }
-      },
-      "ORG-050-6": {
-        "address": "State Park Dr",
-        "notes": {
-          "beach wheelchairs": "Reserve 5 days ahead"
-        }
-      },
-      "ORG-050-7": {
-        "address": "201 Sunset Beach Rd",
-        "notes": {
-          "beach wheelchairs": "Reserve 5 days ahead"
-        }
-      },
-      "ORG-050-8": {
-        "address": "2660 Beach Rd",
-        "notes": {
-          "beach wheelchairs": "Reserve 5 days ahead"
-        }
-      }
-    },
     "photos": [
       {
         "src": "/org-photos/friends-of-santa-cruz-state-parks-ca-state-parks-santa-cruz-18e292c9.webp",
@@ -6127,22 +6046,18 @@
     ],
     "sports": {
       "beach": {
-        "note": "Free beach wheelchairs; reserve five business days ahead if you can.",
-        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/542",
-        "about": ["Beach wheelchairs to borrow."],
+        "note": "Reserve a free beach wheelchair for the state beaches around Santa Cruz.",
+        "link": "https://thatsmypark.org/",
+        "about": ["Reserve a free beach wheelchair for the state beaches around Santa Cruz."],
         "facts": [
           {
             "name": "Sign up",
-            "value": "Online or 831-429-1840, best five business days ahead",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/542"
+            "value": "Online or 831-429-1840, five business days ahead",
+            "link": "https://thatsmypark.org/"
           },
           {
-            "name": "Where",
-            "value": "State beaches around Santa Cruz"
-          },
-          {
-            "name": "Cost",
-            "value": "Free"
+            "name": "Weight limit",
+            "value": "300 lb"
           }
         ]
       }
@@ -41629,337 +41544,6 @@
     },
     "email": "classinfo@breakthebarriers.org",
     "contact": "https://breakthebarriers.org/contact/"
-  },
-  "ORG-546": {
-    "about": [
-      "State parks across California that lend free beach wheelchairs and have accessible trails, campsites and pools."
-    ],
-    "offers": ["Equipment to borrow or rent", "Events"],
-    "season": "Varies by park; call ahead. Año Nuevo tours about December to March, reserve 5 days ahead",
-    "places": {
-      "ORG-546-1": {
-        "address": "10791 East Empire Street",
-        "notes": {
-          "all-terrain wheelchairs": "Call 530-273-8522"
-        }
-      },
-      "ORG-546-2": {
-        "address": "15701 E Avenue M",
-        "notes": {
-          "all-terrain wheelchairs": "Contact the park"
-        }
-      },
-      "ORG-546-3": {
-        "address": "1 New Years Creek Road & Hwy 1",
-        "notes": {
-          "accessible tours": "December to March, reserve 5 days ahead"
-        }
-      },
-      "ORG-546-4": {
-        "address": "27829 Hwy 1",
-        "notes": {
-          "accessible tours": "Call 831-624-4909"
-        }
-      },
-      "ORG-546-5": {
-        "address": "Bale Lane"
-      },
-      "ORG-546-6": {
-        "address": "3415 Hot Springs Road",
-        "notes": {
-          "accessible pools": "Call 530-694-2249"
-        }
-      },
-      "ORG-546-7": {
-        "address": "17150 Armstrong Woods Road",
-        "notes": {
-          "beach wheelchairs": "For the park trails, call 707-869-2015"
-        }
-      },
-      "ORG-546-8": {
-        "address": "Rim of Lake Rd",
-        "notes": {
-          "beach wheelchairs": "At Lake Britton"
-        }
-      },
-      "ORG-546-9": {
-        "address": "7755 Folsom Auburn Road",
-        "notes": {
-          "beach wheelchairs": "At Beals Point, all year, photo ID"
-        }
-      },
-      "ORG-546-10": {
-        "address": "28000 South Austin Road",
-        "notes": {
-          "beach wheelchairs": "River beach"
-        }
-      },
-      "ORG-546-11": {
-        "address": "31426 Gonzaga Road",
-        "notes": {
-          "beach wheelchairs": "North Beach"
-        }
-      },
-      "ORG-546-12": {
-        "address": "17801 Lake Perris Drive",
-        "notes": {
-          "beach wheelchairs": "Call 951-940-5603"
-        }
-      },
-      "ORG-546-13": {
-        "address": "2886 Pecho Valley Rd",
-        "notes": {
-          "beach wheelchairs": "Call 805-528-0513"
-        }
-      },
-      "ORG-546-14": {
-        "address": "2570 S Coast Highway 101",
-        "notes": {
-          "beach wheelchairs": "Self-service locker, sign up at San Elijo campground"
-        }
-      },
-      "ORG-546-15": {
-        "address": "Redwood Highway",
-        "notes": {
-          "beach wheelchairs": "Gold Bluffs Beach campground kiosk, 707-601-4634"
-        }
-      },
-      "ORG-546-16": {
-        "address": "5000 Hwy 75",
-        "notes": {
-          "beach wheelchairs": "Ask at the entry station"
-        }
-      },
-      "ORG-546-17": {
-        "address": "North Beach parking lot",
-        "notes": {
-          "beach wheelchairs": "First come, from 9 AM"
-        }
-      },
-      "ORG-546-18": {
-        "address": "2050 S Coast Hwy 101",
-        "notes": {
-          "beach wheelchairs": "Chair is at Cardiff State Beach"
-        }
-      },
-      "ORG-546-19": {
-        "address": "7201 Carlsbad Blvd",
-        "notes": {
-          "beach wheelchairs": "Self-service locker, sign up at the campground kiosk"
-        }
-      },
-      "ORG-546-20": {
-        "address": "Beach Club Rd",
-        "notes": {
-          "beach wheelchairs": "June 1 to September 15 call 949-366-8592"
-        }
-      },
-      "ORG-546-21": {
-        "address": "225 W Calafia Ave",
-        "notes": {
-          "beach wheelchairs": "Ask at the entrance kiosk"
-        }
-      },
-      "ORG-546-22": {
-        "address": "25300 Dana Point Harbor Dr",
-        "notes": {
-          "beach wheelchairs": "Lifeguard headquarters"
-        }
-      },
-      "ORG-546-23": {
-        "address": "17851 Pacific Coast Hwy",
-        "notes": {
-          "beach wheelchairs": "Call 714-377-5691"
-        }
-      },
-      "ORG-546-24": {
-        "address": "21601 Pacific Coast Hwy",
-        "notes": {
-          "beach wheelchairs": "Magnolia St. kiosk"
-        }
-      },
-      "ORG-546-25": {
-        "address": "Mulholland Hwy and Pacific Coast Hwy",
-        "notes": {
-          "beach wheelchairs": "Call 310-457-8143"
-        }
-      },
-      "ORG-546-26": {
-        "address": "9000 Pacific Coast Hwy",
-        "notes": {
-          "beach wheelchairs": "Call 805-488-7844"
-        }
-      },
-      "ORG-546-27": {
-        "address": "2211 N Harbor Blvd",
-        "notes": {
-          "beach wheelchairs": "Call 805-648-3321 first"
-        }
-      },
-      "ORG-546-28": {
-        "address": "901 San Pedro St",
-        "notes": {
-          "beach wheelchairs": "Call 805-585-4589"
-        }
-      },
-      "ORG-546-29": {
-        "address": "5361 6th St",
-        "notes": {
-          "beach wheelchairs": "Call 805-585-4589"
-        }
-      },
-      "ORG-546-30": {
-        "notes": {
-          "beach wheelchairs": "Ask at the entrance or camp host"
-        }
-      },
-      "ORG-546-31": {
-        "address": "10 Refugio Beach Rd",
-        "notes": {
-          "beach wheelchairs": "Call 805-968-3834"
-        }
-      },
-      "ORG-546-32": {
-        "notes": {
-          "beach wheelchairs": "Camp host, site 38"
-        }
-      },
-      "ORG-546-33": {
-        "address": "804 Crocker Ave",
-        "notes": {
-          "beach wheelchairs": "Conference grounds front desk"
-        }
-      },
-      "ORG-546-34": {
-        "address": "2211 Garden Rd (pickup)",
-        "notes": {
-          "beach wheelchairs": "Lifeguard headquarters, call first"
-        }
-      },
-      "ORG-546-35": {
-        "address": "95 Kelly Ave",
-        "notes": {
-          "beach wheelchairs": "Call 650-726-8820"
-        }
-      },
-      "ORG-546-36": {
-        "notes": {
-          "beach wheelchairs": "May 1 to Labor Day, call 415-669-1140"
-        }
-      },
-      "ORG-546-37": {
-        "notes": {
-          "beach wheelchairs": "Call 707-875-3483"
-        }
-      },
-      "ORG-546-38": {
-        "notes": {
-          "beach wheelchairs": "Call 707-875-3483"
-        }
-      },
-      "ORG-546-39": {
-        "address": "19005 Hwy 1",
-        "notes": {
-          "beach wheelchairs": "Call 707-847-3437"
-        }
-      },
-      "ORG-546-40": {
-        "address": "4150 Patrick's Point Dr",
-        "notes": {
-          "beach wheelchairs": "For use at nearby beaches, not here"
-        }
-      },
-      "ORG-546-41": {
-        "notes": {
-          "beach wheelchairs": "No chair on site, pick up at Sue-meg"
-        }
-      },
-      "ORG-546-42": {
-        "notes": {
-          "beach wheelchairs": "Sue-meg staff arrange it, 707-677-3570"
-        }
-      }
-    },
-    "photos": [
-      {
-        "src": "/org-photos/california-state-parks-e9ee10ae.webp",
-        "from": "parks.ca.gov"
-      },
-      {
-        "src": "/org-photos/california-state-parks-dbcc9c03.webp",
-        "from": "parks.ca.gov"
-      },
-      {
-        "src": "/org-photos/california-state-parks-22537c98.webp",
-        "from": "parks.ca.gov",
-        "sport": "trails"
-      },
-      {
-        "src": "/org-photos/california-state-parks-9147ab4a.webp",
-        "from": "parks.ca.gov",
-        "sport": "trails"
-      }
-    ],
-    "phone": "800-777-0369",
-    "sports": {
-      "beach": {
-        "note": "Free beach wheelchairs at many state parks and beaches.",
-        "link": "https://www.parks.ca.gov/?page_id=30400",
-        "about": [
-          "Many state beaches lend beach wheelchairs. At Asilomar in Pacific Grove there is a walker for the sand too."
-        ],
-        "facts": [
-          {
-            "name": "Cost",
-            "value": "Free at Asilomar"
-          },
-          {
-            "name": "Sign up",
-            "value": "Call the park; Asilomar is 831-372-8016",
-            "link": "https://www.parks.ca.gov/?page_id=30400"
-          }
-        ]
-      },
-      "swimming": {
-        "note": "An accessible trail to the pool at some parks.",
-        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/508",
-        "about": [
-          "Some parks have accessible pools. At Grover Hot Springs the hot pool has a lift."
-        ],
-        "facts": [
-          {
-            "name": "Where",
-            "value": "Grover Hot Springs State Park, Markleeville"
-          }
-        ]
-      },
-      "trails": {
-        "note": "Accessible trails and campsites at many state parks.",
-        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/523",
-        "about": [
-          "Each park has a page with its accessible trails and campsites. At Año Nuevo a boardwalk leads to the elephant seals, and an accessible van takes you there."
-        ],
-        "facts": [
-          {
-            "name": "Sign up",
-            "value": "Call the park; Año Nuevo is 650-879-2025, five days ahead",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/523"
-          }
-        ]
-      }
-    },
-    "email": "pubinfo@parks.ca.gov",
-    "contact": "https://www.parks.ca.gov/Contact-Us",
-    "social": [
-      {
-        "name": "Facebook",
-        "link": "https://www.facebook.com/CaliforniaStateParks"
-      },
-      {
-        "name": "Instagram",
-        "link": "https://www.instagram.com/castateparks"
-      }
-    ]
   },
   "ORG-547": {
     "about": [

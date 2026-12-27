@@ -573,6 +573,12 @@
 /books/united-states/page/servicemembers-undertaking-disabled-sports-suds /org/suds 301
 /books/united-states/page/the-adaptive-and-rehabilitative-sports-program-team-kennedy-krieger-of-kennedy-krieger-institute /org/kennedy-krieger-adaptive-sports 301
 /books/united-states/page/wheels-in-motion /org/wheels-in-motion 301
+/org/california-state-parks /map/beach 301
+/org/california-state-parks-mendocino-sector-mendocino-land-trust /org/mendocino-land-trust 301
+/org/friends-of-santa-cruz-state-parks-ca-state-parks-santa-cruz /org/friends-of-santa-cruz-state-parks 301
+/:language/org/california-state-parks /:language/map/beach 301
+/:language/org/california-state-parks-mendocino-sector-mendocino-land-trust /:language/org/mendocino-land-trust 301
+/:language/org/friends-of-santa-cruz-state-parks-ca-state-parks-santa-cruz /:language/org/friends-of-santa-cruz-state-parks 301
 /books/grant-guide/* /grants 301
 /books/handcycle-manufacturers/* /makers 302
 /books/* / 302

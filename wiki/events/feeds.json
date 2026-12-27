@@ -1,0 +1,2453 @@
+{
+  "ORG-014": {
+    "link": "https://accessmammoth.org/events/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://accessmammoth.org/events/?ical=1"
+      }
+    ]
+  },
+  "ORG-018": {
+    "link": "https://adaptivefreedomfoundation.org/events/charity-golf-tournament-2027",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://adaptivefreedomfoundation.org/events/charity-golf-tournament-2027"
+      }
+    ]
+  },
+  "ORG-021": {
+    "link": "https://angelcitysports.org/calendar/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://angelcitysports.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-037": {
+    "link": "https://www.challengedsailors.org/calendar",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "c_62161d1bbdc8f0697e5513550f4335023ac7de6275670e772f2ebec2dbfcc192@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-045": {
+    "link": "https://crystalcove.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://crystalcove.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-056": {
+    "link": "https://www.mccourtfoundation.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.mccourtfoundation.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-069": {
+    "link": "https://sharedadventures.org/our-adventures/events-activities/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "sharedadventures.santacruz@gmail.com"
+      }
+    ]
+  },
+  "ORG-075": {
+    "link": "https://teampossabilities.org/events/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "lluhpossabilities@gmail.com"
+      }
+    ]
+  },
+  "ORG-081": {
+    "link": "https://www.usarc.org/calendar/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.usarc.org/calendar/usarc.ics"
+      }
+    ]
+  },
+  "ORG-094": {
+    "link": "https://bouldercounty.gov/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://bouldercounty.gov/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-096": {
+    "link": "https://challengeaspen.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://challengeaspen.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1002": {
+    "link": "https://columbusrecparks.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://columbusrecparks.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1015": {
+    "link": "https://hammerheads.hockey/schedule/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "esl5t42icmbg9mmqn72f1acre6c0vuio@import.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-1018": {
+    "link": "https://www.phantomshockey.com/schedule/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.phantomshockey.com/phantoms-calendar/schedule.ics"
+      }
+    ]
+  },
+  "ORG-1022": {
+    "link": "https://pennstatehealthnews.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://pennstatehealthnews.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1024": {
+    "link": "https://gofightingscots.com/sports/softball/schedule",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://gofightingscots.com/sports/softball/schedule"
+      }
+    ]
+  },
+  "ORG-1027": {
+    "link": "https://philadelphiapowerplay.com/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://philadelphiapowerplay.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1028": {
+    "link": "https://pittsburghcurlingclub.com/club-calendar/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "c_bf3699fd3db04b7cbbe597981ecc8a9d9a36f1d4902efe841ef360b19b15345c@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "c_bf3699fd3db04b7cbbe597981ecc8a9d9a36f1d4902efe841ef360b19b15345c@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-1043": {
+    "link": "https://www.greatbearpark.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.greatbearpark.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1046": {
+    "link": "https://www.sanfordhealth.org/classes-and-events/online-safety/12-30-26",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.sanfordhealth.org/classes-and-events/online-safety/12-30-26"
+      }
+    ]
+  },
+  "ORG-1050": {
+    "link": "https://www.ableyouth.org/calendar/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.ableyouth.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1054": {
+    "link": "https://www.covenanthealth.com/events/month/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.covenanthealth.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1066": {
+    "link": "https://www.roundrocktexas.gov/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.roundrocktexas.gov/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1069": {
+    "link": "https://www.visitgalveston.com/events/annual-events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.visitgalveston.com/events/annual-events/"
+      }
+    ]
+  },
+  "ORG-1072": {
+    "link": "https://www.lonestarparalysis.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.lonestarparalysis.org/events"
+      }
+    ]
+  },
+  "ORG-108": {
+    "link": "https://cpw.state.co.us/event/education/2026/12/creature-feature",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://cpw.state.co.us/event/education/2026/12/creature-feature"
+      }
+    ]
+  },
+  "ORG-1089": {
+    "link": "https://unitedspinal.org",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://unitedspinal.org"
+      }
+    ]
+  },
+  "ORG-1095": {
+    "link": "https://www.brianhead.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.brianhead.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1100": {
+    "link": "https://www.utahsledhockey.com/event-details/reno-rumble-sled-hockey-tournament",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.utahsledhockey.com/event-details/reno-rumble-sled-hockey-tournament"
+      }
+    ]
+  },
+  "ORG-1117": {
+    "link": "https://centralvermontpioneers.org/calendar/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "centralvermontpioneers@gmail.com"
+      }
+    ]
+  },
+  "ORG-1121": {
+    "link": "https://www.smuggs.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.smuggs.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1125": {
+    "link": "https://www.jccmilwaukee.org/calendar/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.jccmilwaukee.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1127": {
+    "link": "https://mtlacrosse.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://mtlacrosse.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1152": {
+    "link": "https://www.iowadnr.gov/newsroom/event-calendars",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "iowa.gov_m9pefopnfmssjmsr4d9es5rab8@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "iowa.gov_qu8rf92snjoo5k8lhfti71fj2k@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-1159": {
+    "link": "https://rbnc.org/events",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://rbnc.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1168": {
+    "link": "https://baltimorewoods.org/programs/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://baltimorewoods.org/events/?ical=1"
+      }
+    ]
+  },
+  "ORG-1177": {
+    "link": "https://www.beaufortcountysc.gov/calendar.html",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://beaufortcountysc.gov/events/calendar.ics"
+      }
+    ]
+  },
+  "ORG-1202": {
+    "link": "https://www.adaptiveadventures.ca/events",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.adaptiveadventures.ca/events"
+      }
+    ]
+  },
+  "ORG-1229": {
+    "link": "https://pittsburghparks.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://pittsburghparks.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1232": {
+    "link": "https://peoriaparks.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://peoriaparks.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1248": {
+    "link": "https://www.parklandsfoundation.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.parklandsfoundation.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1258": {
+    "link": "https://westberkeleyfencing.com/events",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://westberkeleyfencing.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-135": {
+    "link": "https://tellurideadaptivesports.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://tellurideadaptivesports.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1359": {
+    "link": "https://charlottecurling.com/calendar/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://charlottecurling.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1410": {
+    "link": "https://www.nwfencing.org/schedule/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "c_51fd8573625476c936dcba2d5cf540badf90074b64a4fde00fed12a609e55d90@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "c_5a59fb4d7bd2d83fc5d3d0082daf8593294816d886b6c6af04e5a771de6cbe42@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "c_1a46271f3daa2e66b45841b164565d53fa11ff5e94b09a6a516a64736a4cfd0b@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "c_a15fd6bfab15e6bfbf7c97fd6ac919656644bdf01946ff659b63a85ff38dc231@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "c_a69ec6443d81678a60c7b163580a3ff1cf70f51ee3f69cd9beded78dfa9544e2@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "c_b4c98d561676aaf407d7231dbd6387998a4f3e3e0b1d12d5ecc2762559e8b9ed@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "c_c8223ef29116a52faa1cb2b7d7e70e300522af55f4477db3d53fae4585e657bb@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "marketing@nwfencing.org"
+      }
+    ]
+  },
+  "ORG-145": {
+    "link": "https://blazesports.org/events/month/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://blazesports.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1463": {
+    "link": "https://nextsteparchery.org/event/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "nextsteparchery@gmail.com"
+      }
+    ]
+  },
+  "ORG-1482": {
+    "link": "https://oregonsci.org/calendar/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "c_bae09fd6d86791a0a7fc82ccc77be62d5e96764ac05e5b0049e3c885cab4a5a5@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-1495": {
+    "link": "https://lovingthunder.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://lovingthunder.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1507": {
+    "link": "https://www.camphighhopes.com/event-details-registration/whiskey-wildflowers",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.camphighhopes.com/event-details-registration/whiskey-wildflowers"
+      }
+    ]
+  },
+  "ORG-152": {
+    "link": "https://shepherd.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://shepherd.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-1527": {
+    "link": "https://www.safescuba.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.safescuba.org/events"
+      }
+    ]
+  },
+  "ORG-159": {
+    "link": "https://glasa.org/calendar/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://glasa.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-177": {
+    "link": "https://www.dasasports.org/events",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "dasa@dasasports.org"
+      }
+    ]
+  },
+  "ORG-194": {
+    "link": "https://www.gounlimited.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.gounlimited.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-197": {
+    "link": "https://rochesteraccessibleadventures.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://rochesteraccessibleadventures.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-199": {
+    "link": "https://adaptivesportsconnection.org/events-at-a-glance/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "taasc.org_j4o9d8cii2703ulsvb4rruub0g@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-200": {
+    "link": "https://adaptivesportsohio.org/calendar/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "c_9kmlomu8j7ci7mpapdn3e95d88@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "c_be643qmju04fkk6a0scvv002ss@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "c_sue8pmpjnoijhbe9gvjae81ang@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "adaptivesportsohio.org_530ibjs470bhd5jm36te4tprcc@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "adaptivesportsohio.org_7oaq7gvbrs2gu406pqathdqlo0@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "adaptivesportsohio.org_2rut6jea95fqirlv1rttfoddeg@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "adaptivesportsohio.org_vi2os6alm8heiie2di212cujfo@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "adaptivesportsohio.org_hmmh53oo8v2v2gop8k0r7nusso@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-205": {
+    "link": "https://adaptivesportsnw.org/our-events/",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://adaptivesportsnw.org/our-events/"
+      }
+    ]
+  },
+  "ORG-206": {
+    "link": "https://oregonadaptivesports.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://oregonadaptivesports.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-2135": {
+    "link": "https://www.auc.fr/agenda/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.auc.fr/agenda/?ical=1"
+      }
+    ]
+  },
+  "ORG-2152": {
+    "link": "https://haute-garonne.apf-francehandicap.org/agenda",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "paquetscadeaux.apf@gmail.com"
+      }
+    ]
+  },
+  "ORG-217": {
+    "link": "https://www.riseadaptivesports.org/events.html",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.riseadaptivesports.org/events.html"
+      }
+    ]
+  },
+  "ORG-219": {
+    "link": "https://cgadventures.org/special-events/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "cgadventures.org_classroom473fd67b@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-224": {
+    "link": "https://sportable.org/events/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "programs@sportable.org"
+      }
+    ]
+  },
+  "ORG-2274": {
+    "link": "https://cerclepaulbert.asso.fr/agenda/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://cerclepaulbert.asso.fr/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-2277": {
+    "link": "https://www.cah63.fr",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "cah63000@gmail.com"
+      }
+    ]
+  },
+  "ORG-228": {
+    "link": "https://www.vermontadaptive.org/events-outreach/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "aef2b4a49cd8bd12572c3278ccd4b86d4880ed5a569d3ebc834a47cfcfd0cd7c@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-2340": {
+    "link": "https://www.grandr.fr/agenda/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.grandr.fr/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-2416": {
+    "link": "https://www.handisport-valence.com/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.handisport-valence.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-2487": {
+    "link": "https://pbc.kalisport.com/accueil",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://pbc.kalisport.com/accueil"
+      }
+    ]
+  },
+  "ORG-2502": {
+    "link": "https://www.rfctpm.com/matchs",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.rfctpm.com/matchs"
+      }
+    ]
+  },
+  "ORG-2570": {
+    "link": "https://www.veloclubrumillien.com/evenements/2027/05/01/tdjv-rumilly-2592479",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.veloclubrumillien.com/evenements/2027/05/01/tdjv-rumilly-2592479"
+      }
+    ]
+  },
+  "ORG-2584": {
+    "link": "https://www.anpfiff-hoffenheim.de/termine/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.anpfiff-hoffenheim.de/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-2636": {
+    "link": "https://www.cbf-suedpfalz.de/termine/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.cbf-suedpfalz.de/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-2656": {
+    "link": "https://erc-waldbronn.de/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://erc-waldbronn.de/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-2703": {
+    "link": "https://www.chemnitz99.de/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.chemnitz99.de/spielplan.ics"
+      }
+    ]
+  },
+  "ORG-2763": {
+    "link": "https://www.rsv-murnau.de/Veranstaltungskalender/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.rsv-murnau.de/Veranstaltungskalender/"
+      }
+    ]
+  },
+  "ORG-2776": {
+    "link": "https://www.rolling-chocolate.de/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.rolling-chocolate.de/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-2820": {
+    "link": "https://tg-neuss.de/my-calendar/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://tg-neuss.de/my-calendar/"
+      }
+    ]
+  },
+  "ORG-2856": {
+    "link": "https://www.tvk-essen.de/infocenter/onlinebuchung/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "34lvjtv2h5khp3a84mheiqopjo@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "gnsl1jn37s0uqevsqg759aig0s@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "dl9oaddhda2thq7ac4ivrb5ptk@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "fkdp1mvkoj06ecnir39bmllo44@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-2955": {
+    "link": "https://at-para.nl",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "e9cede99355a28f99edd31dd229842470de1662c28a2e9e7f3f7f34929fab3e7@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-2982": {
+    "link": "https://www.ccpwa.nl/curling-kalender/kalender-cc-pwa/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "blbi2iap8anm73qq8kp30e5p58@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "iaoopo73ncm6t4qobbb0rmvnho@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-3143": {
+    "link": "https://vcspaarnestad.nl/agenda/nojk-863788eb/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://vcspaarnestad.nl/agenda/nojk-863788eb/"
+      }
+    ]
+  },
+  "ORG-3171": {
+    "link": "https://cfrjura.ch/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://cfrjura.ch/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-3184": {
+    "link": "https://www.rc-sg.ch/club/termine/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.rc-sg.ch/veranstaltungen/?ical=1"
+      }
+    ]
+  },
+  "ORG-3187": {
+    "link": "https://www.rczentralschweiz.ch/homepage/kalender.html",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "web@rczentralschweiz.ch"
+      }
+    ]
+  },
+  "ORG-3189": {
+    "link": "https://www.rc-zuerich.ch/events",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://calendar.proton.me/api/calendar/v1/url/fq4XpRVUoiu7kPSWhC378_vHhAmrFm2VhjOWx8R4oXtDjtwjUDmCfbpDG1Sznps3DNnbqSJ5PYKy4CVWpBANsw==/calendar.ics?CacheKey=yABH2vb4NRpJvUGvBacAOw%3D%3D&PassphraseKey=FqtTVXrgxIDkxswMFJpKHD872K_9-hVXMCImZ9iyM7M%3D"
+      }
+    ]
+  },
+  "ORG-3192": {
+    "link": "https://www.rtca.ch/Kalender/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "rtcaargau@gmail.com"
+      }
+    ]
+  },
+  "ORG-3511": {
+    "link": "https://www.fundacjaavalon.pl/wydarzenia/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.fundacjaavalon.pl/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-3632": {
+    "link": "https://spagaatje.be/activiteiten/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "spagaatjehoogstraten@gmail.com"
+      }
+    ]
+  },
+  "ORG-3640": {
+    "link": "https://aquariuslebbeke.be/kalender/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://aquariuslebbeke.be/kalender/"
+      }
+    ]
+  },
+  "ORG-3663": {
+    "link": "https://dehoefslag.be/activiteiten/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://dehoefslag.be/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-3665": {
+    "link": "https://dendermonderugbyclub.be/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://dendermonderugbyclub.be/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-3667": {
+    "link": "https://rcdiabolos.be/wedstrijden/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://rcdiabolos.be/wedstrijden/"
+      }
+    ]
+  },
+  "ORG-3689": {
+    "link": "https://www.goldstarwichelen.com/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.goldstarwichelen.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-3691": {
+    "link": "https://golfclubbeveren.be/business-club/business-club-events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://golfclubbeveren.be/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-3697": {
+    "link": "https://www.balanske.be/kalender",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "13b8c12b3190a72151d5fdd5fd69de35cd6884d45189063520387e3730fb80cc@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "2f0a8a24967a6685c6fe2ef6c71f88ddea3f1b926d353b079953978d8f4ef0a6@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "46b2d513b6e570aefc66de3f2c36c99d98a057ff909d8ce0340e4c84dd82d7e3@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "4ef560ba6e36e9608c056c31aae44ed1453bd35d633f307ae328dbac69b30122@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "51cd37e8d14d4e63a52021ace2fca0b6cd418f01df51228eb5f706a5997c6f24@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "a19b090a9ec4c4f45fb839c6f48f6ff3e9d84bea85eabc9459e9c9b4ffc30a9f@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "e39da98b8a32b9675b05d43f3e0d048e9f1421051b96b115553e1eb5c8f69085@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-3709": {
+    "link": "https://www.kastelsekayakklub.be/kalender.html",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "kastelsekayakklub@gmail.com"
+      }
+    ]
+  },
+  "ORG-3742": {
+    "link": "https://www.rycb.be/event-details/eindejaarsvuurwerk-26-27",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.rycb.be/event-details/eindejaarsvuurwerk-26-27"
+      }
+    ]
+  },
+  "ORG-3791": {
+    "link": "https://acpa-sainte-julie.sportsregions.fr/evenements/2027/04/10/journee-decouverte-2595995",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://acpa-sainte-julie.sportsregions.fr/evenements/2027/04/10/journee-decouverte-2595995"
+      }
+    ]
+  },
+  "ORG-3801": {
+    "link": "https://alpina-millau.fr/agenda",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "alpina.millau@gmail.com"
+      }
+    ]
+  },
+  "ORG-3822": {
+    "link": "https://asclehavrenatation.jimdofree.com/agenda/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "asclehavrenatation@gmail.com"
+      }
+    ]
+  },
+  "ORG-3854": {
+    "link": "https://asscfhb78.kalisport.com",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://asscfhb78.kalisport.com"
+      }
+    ]
+  },
+  "ORG-3856": {
+    "link": "https://asttligne.fr/my-calendar/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://asttligne.fr/my-calendar/"
+      }
+    ]
+  },
+  "ORG-3873": {
+    "link": "https://www.badminton-castanet.fr",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.badminton-castanet.fr/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-3875": {
+    "link": "https://www.lesvolantsdecergy.fr/p/agenda-et-evenements-badminton-cergy.html",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "uklu0j57sba2oj3qtlcl744ifg@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-3886": {
+    "link": "https://www.cabctennisdetable.fr/agenda/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "fd556baade10e3ccb40854b4c6e723333b6e2c0f5af40334b8a410429fc83f36@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-3904": {
+    "link": "https://cefc.fr/agenda",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://cefc.fr/agenda/cefc.ics"
+      }
+    ]
+  },
+  "ORG-3915": {
+    "link": "https://www.cchartresnatation.fr/evenements/2027/01/09/match-regional-waterpolo-contre-blois-2573562",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.cchartresnatation.fr/evenements/2027/01/09/match-regional-waterpolo-contre-blois-2573562"
+      }
+    ]
+  },
+  "ORG-3925": {
+    "link": "https://www.cap-arverne-plongee.com/calendrier-du-cap",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "42e46a152ee2a3ae575a80994b1202532444e329ad6e8f8e304ced1991721a49@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "jlb693ddv7phh8k1k4kklaf6js@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "92ae91aeb806112043d01005dd04ec8f9c8fded9f3f950cc14aad7f2c5350a50@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "caparverne@gmail.com"
+      },
+      {
+        "kind": "google",
+        "url": "f73494183f79f223348a5e34e30f0c1841e43955d4083277f34ca512caf351fe@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "lngprpnhtpc74msl2lp3prhhfk@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "vlci3detd6a2er2vnk94o30bcs@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-3927": {
+    "link": "https://clubathletiqueparthenaisien.athle.fr/accueil.aspx",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "8de612613bdf9b07a5139344ab0d748f59543d4aaa8f0e4dfd9733d492eb8cec@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-3930": {
+    "link": "https://www.cpsg38.fr/agenda",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "cpsg38@gmail.com"
+      }
+    ]
+  },
+  "ORG-3933": {
+    "link": "https://www.cnbrive.fr/evenements/2027/02/05/lna-tour-2522408",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.cnbrive.fr/evenements/2027/02/05/lna-tour-2522408"
+      }
+    ]
+  },
+  "ORG-3943": {
+    "link": "https://plongee-tarbes-lamailherk.blogspot.com/p/agenda.html",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "club.lamailherk@gmail.com"
+      }
+    ]
+  },
+  "ORG-3975": {
+    "link": "https://easqy.fr/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://easqy.fr/"
+      }
+    ]
+  },
+  "ORG-3977": {
+    "link": "https://reims-athletisme.fr/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://reims-athletisme.fr/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-3978": {
+    "link": "https://gagny-judo-club.com/agenda-du-club/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "egjudoclub@gmail.com"
+      }
+    ]
+  },
+  "ORG-4059": {
+    "link": "https://archersdeboe.fr/evenements/2027/03/06/tournois-poussins-2472377",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://archersdeboe.fr/evenements/2027/03/06/tournois-poussins-2472377"
+      }
+    ]
+  },
+  "ORG-4060": {
+    "link": "https://www.archers-kervignac.fr/evenements/2027/01/07/tournoi-interne-n-5-2599240",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.archers-kervignac.fr/evenements/2027/01/07/tournoi-interne-n-5-2599240"
+      }
+    ]
+  },
+  "ORG-4082": {
+    "link": "https://www.massiliaarcclub.com/evenements/2027/01/16/special-jeunes-2587018",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.massiliaarcclub.com/evenements/2027/01/16/special-jeunes-2587018"
+      }
+    ]
+  },
+  "ORG-4110": {
+    "link": "https://ppcparthenay.com/evenements/2027/01/09/top-8-jeunes-2480756",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://ppcparthenay.com/evenements/2027/01/09/top-8-jeunes-2480756"
+      }
+    ]
+  },
+  "ORG-4150": {
+    "link": "https://sep-rhone-alpes-dauphine.fr/nosactivites/agenda/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "2d7b3bfd6f05c561deafaffcfa5a2421460dcc04f189db91eb3896b2f892687e@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-4152": {
+    "link": "https://seynod-tt.fr/le-club/calendrier-du-club/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "seynodtt@gmail.com"
+      }
+    ]
+  },
+  "ORG-4154": {
+    "link": "https://www.skiclublizon.net/evenements/2027/01/09/cours-de-ski-n3-2476154",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.skiclublizon.net/evenements/2027/01/09/cours-de-ski-n3-2476154"
+      }
+    ]
+  },
+  "ORG-4157": {
+    "link": "https://ski-marseille.com/evenements/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://ski-marseille.com/evenements/liste/?ical=1"
+      }
+    ]
+  },
+  "ORG-4197": {
+    "link": "https://tt-gresivaudan.com/saison2026-2027/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "ttgresivaudan.com@gmail.com"
+      }
+    ]
+  },
+  "ORG-4214": {
+    "link": "https://www.tours-nageavecpalmes.org/agenda/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "382dfdfb59a357cf5607b14b6bd6b69fa35ddc18282ff3fa50f22346c7297952@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "4e8b4a2841eb611935c2029b31443b4bb864acbc29fa026ce3a198827a9c8bdb@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-4220": {
+    "link": "https://www.triel-tt.fr/evenements/2026/12/28/stage-stage-de-noel-2545495",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.triel-tt.fr/evenements/2026/12/28/stage-stage-de-noel-2545495"
+      }
+    ]
+  },
+  "ORG-423": {
+    "link": "https://handbikeverenigingbocht18.nl/clubinfo/agenda",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "bocht18@gmail.com"
+      }
+    ]
+  },
+  "ORG-4247": {
+    "link": "https://usonhb.fr",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://usonhb.fr/matchs.ics"
+      }
+    ]
+  },
+  "ORG-4250": {
+    "link": "https://vannesagglonatation.com/evenements/2027/02/06/meeting-cpb-2516159",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://vannesagglonatation.com/evenements/2027/02/06/meeting-cpb-2516159"
+      }
+    ]
+  },
+  "ORG-4251": {
+    "link": "https://vercorshandisport.org",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://vercorshandisport.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-4255": {
+    "link": "https://www.ycbl.fr/le-club/calendrier-vie-de-club/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "ycblofficiel@gmail.com"
+      }
+    ]
+  },
+  "ORG-4263": {
+    "link": "https://www.avv-atletiek.nl/Clubkalender",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "b8406e8162965314e6d431604d81e345654a5531c343e5751449cc8d10da0a12@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-4269": {
+    "link": "https://avweert.nl/evenementen/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://avweert.nl/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-4301": {
+    "link": "https://disnierats.nl/mc-events/heren-1-thuis/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://disnierats.nl/mc-events/heren-1-thuis/"
+      }
+    ]
+  },
+  "ORG-4304": {
+    "link": "https://www.erc69.nl/club-agenda-2/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "c_4c00283d392880ceb396ca6d40e19234034bac7dce247ac6dc964579cecda755@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "f040ebc518b6d41a1bbd7f8383f8ad0ae35c43b7c6a04a07586f13ccfafa1138@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "fb9746156d33c1b28bb9edbc511265c26e9a0212e88fc7f110fca29f95817302@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-4321": {
+    "link": "https://www.hbsvzos.nl/vzos-agenda/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.hbsvzos.nl/vzos-agenda/"
+      }
+    ]
+  },
+  "ORG-439": {
+    "link": "https://www.rsctu.at/termine/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.rsctu.at/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-4397": {
+    "link": "https://dedelftsehout.nl/agenda/ladies-day-3",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://dedelftsehout.nl/agenda/ladies-day-3"
+      }
+    ]
+  },
+  "ORG-441": {
+    "link": "https://rcwsh.ch/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://rcwsh.ch/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-4413": {
+    "link": "https://www.willem3.nl/agenda",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.willem3.nl/agenda"
+      }
+    ]
+  },
+  "ORG-4415": {
+    "link": "https://www.handboogsport-zwolle.nl/evenementen/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.handboogsport-zwolle.nl/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-4435": {
+    "link": "https://gympanzees.org/appeal/get-involved/events",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "bristolsendevents@gmail.com"
+      }
+    ]
+  },
+  "ORG-502": {
+    "link": "https://www.paracycling.sg/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.paracycling.sg/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-543": {
+    "link": "https://www.gobair.org/Calendar",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "2ggb56j463gb2vekqb9ug98fis@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "3jud6vocbi8mh4n7rbnega0av0@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "g9dhp1emk9env4kbnn7bfr8ss0@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-554": {
+    "link": "https://projectride.org/events/crab-feed-fundraiser/",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://projectride.org/events/crab-feed-fundraiser/"
+      }
+    ]
+  },
+  "ORG-570": {
+    "link": "https://www.ci.oceanside.ca.us/residents/meetings-events-calendar",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.ci.oceanside.ca.us/residents/meetings-events-calendar"
+      }
+    ]
+  },
+  "ORG-574": {
+    "link": "https://healthebay.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://healthebay.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-576": {
+    "link": "https://www.channelislandsharbor.org/events-festivals/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.channelislandsharbor.org/events/?ical=1"
+      }
+    ]
+  },
+  "ORG-589": {
+    "link": "https://davidschair.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://davidschair.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-599": {
+    "link": "https://www.seasideor.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.seasideor.com/events/list/?ical=1"
+      }
+    ]
+  },
+  "ORG-604": {
+    "link": "https://www.seattleadaptivesports.org/our-programs/calendar/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "2d0ec656f3080dc66213ec0d5897c5287700036b83c5bb651f0f7bf481a17043@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "d4fa7391e3cc91aaa73c3bf2ad66cffbcf9e3204c626c4cb41c937980ca6485d@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "dc9f6082d645ab440472f01ab752cba2d63b11e5e67eede2e31d68dae80df467@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-6054": {
+    "link": "https://onewiththewater.org/swim-lessons-schedule/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "brekiutcoitvfsti48ib06r3lg@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-6097": {
+    "link": "https://wheelchairdancers.org/class-schedule/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "c_7304f2035820f17eaf53b8b1931fe9c2676695e13484f99afe3e4b5797a4b69c@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-6102": {
+    "link": "https://www.sanjosepowersoccer.com/flash/schedule",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "sjflash201819@gmail.com"
+      }
+    ]
+  },
+  "ORG-6107": {
+    "link": "https://www.militaryadaptivecourtsports.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.militaryadaptivecourtsports.org/events"
+      }
+    ]
+  },
+  "ORG-611": {
+    "link": "https://www.littlebit.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.littlebit.org/events"
+      }
+    ]
+  },
+  "ORG-613": {
+    "link": "https://www.biparks.org/aquatics/schedule",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "0bec5572b30c5de3c46cb1a985ed072906f368c22f055d2726517d2bb160f045@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "218b71feabfbdb9d839dbeb142bdc190a556f2507cca261dda28d9e93b2290ab@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "29f1ff577d032b066197680fb0d88bc6fbda807eb2f8dae193ea8815e705ddd6@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "42d17744452c8fbf14b7ea1f0e4ecccdaaf500482c506181bd2ade5b3db25bc1@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-6139": {
+    "link": "https://www.shepardmeadows.org/event-details/functional-movement-from-the-barn-to-the-saddle",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.shepardmeadows.org/event-details/functional-movement-from-the-barn-to-the-saddle"
+      }
+    ]
+  },
+  "ORG-6175": {
+    "link": "https://whisperingmanes.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://whisperingmanes.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6178": {
+    "link": "https://www.quantumleapfarm.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.quantumleapfarm.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6200": {
+    "link": "https://focus-ga.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://focus-ga.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6211": {
+    "link": "https://www.strideahead.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.strideahead.org/events"
+      }
+    ]
+  },
+  "ORG-6215": {
+    "link": "https://www.jekyllisland.com/events-calendar/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.jekyllisland.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6226": {
+    "link": "https://parkwoodfarms.org/calendar",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "parkwoodhorses@gmail.com"
+      }
+    ]
+  },
+  "ORG-6231": {
+    "link": "https://espyouandme.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://espyouandme.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-625": {
+    "link": "https://www.coloradorapids.com/schedule/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://images.mlssoccer.com/raw/upload/v1793903607/assets/col/Colorado_Rapids_2027_Sprint_Schedule_ebxnn8.ics"
+      }
+    ]
+  },
+  "ORG-6288": {
+    "link": "https://www.bloomington.in.gov/calendars",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "bloomington.in.gov_35a6qiaiperdn7b1r6v2ksjlig@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "bloomington.in.gov_c657mi332p5sjpq2lcht9imu60@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "bloomington.in.gov_r7b1mkrme1r8uhl3b5amhb50bc@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-6338": {
+    "link": "https://dbms.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "c_c3dhqapeptsfduhhud6bmmcug8@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-6350": {
+    "link": "https://www.windrushfarm.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.windrushfarm.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6385": {
+    "link": "https://pgparks.com/things-to-do/events",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://pgparks.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6401": {
+    "link": "https://hestovinstables.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://hestovinstables.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6417": {
+    "link": "https://equestcenter.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://equestcenter.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6453": {
+    "link": "https://rivervalleyriders.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://rivervalleyriders.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-646": {
+    "link": "https://sunlightmtn.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://sunlightmtn.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-647": {
+    "link": "https://skimonarch.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://skimonarch.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6483": {
+    "link": "https://www.asheville-equinetherapy.org/event-details/pal-around-pony-school",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.asheville-equinetherapy.org/event-details/pal-around-pony-school"
+      }
+    ]
+  },
+  "ORG-650": {
+    "link": "https://longmontcolorado.gov/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://longmontcolorado.gov/events/"
+      }
+    ]
+  },
+  "ORG-6574": {
+    "link": "https://beautifulpeoplesports.org/calendar/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "c_9ed0fc9833217ca918d5608757cc042274d100d7200f31ac63c9b7f78fab5013@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-6597": {
+    "link": "https://dancingwheels.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://dancingwheels.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-661": {
+    "link": "https://highcountryadaptive.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://highcountryadaptive.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-663": {
+    "link": "https://rec2connect.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://rec2connect.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-666": {
+    "link": "https://wheelsinmotion.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://wheelsinmotion.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6679": {
+    "link": "https://www.specialequestrians.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.specialequestrians.org/events"
+      }
+    ]
+  },
+  "ORG-6682": {
+    "link": "https://gnomesurf.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://gnomesurf.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6692": {
+    "link": "https://www.ucagnow.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.ucagnow.org/events"
+      }
+    ]
+  },
+  "ORG-673": {
+    "link": "https://www.huntsvilleal.gov/city-calendar/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.huntsvilleal.gov/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6732": {
+    "link": "https://campforall.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://campforall.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-677": {
+    "link": "https://bamaadapted.com/sports/wheelchair-track/schedule",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://bamaadapted.com/sports/wheelchair-track/schedule"
+      }
+    ]
+  },
+  "ORG-6782": {
+    "link": "https://www.campfirecreek.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.campfirecreek.org/events"
+      }
+    ]
+  },
+  "ORG-681": {
+    "link": "https://www.azadaptivewatersports.org/event-calendar",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.azadaptivewatersports.org/event-calendar"
+      }
+    ]
+  },
+  "ORG-6813": {
+    "link": "https://www.aidanother.com/event-details-registration/ballers-basketball-27",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.aidanother.com/event-details-registration/ballers-basketball-27"
+      }
+    ]
+  },
+  "ORG-6814": {
+    "link": "https://ainsleysangels.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://ainsleysangels.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-6850": {
+    "link": "https://county.milwaukee.gov/EN/News--Events/Events",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "422g272rdf4ht2ta8ofda0m4l0@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "exfabulamilwaukee@gmail.com"
+      },
+      {
+        "kind": "google",
+        "url": "l79g4co4q9c5n0vdlodq4qtcd8@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "tacwi.org_vnekh3t61fogu13iq91hamfp3g@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "wehrnaturecenter@milwcnty.com"
+      }
+    ]
+  },
+  "ORG-6854": {
+    "link": "https://www.beaminginc.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.beaminginc.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-699": {
+    "link": "https://brooksadaptivesports.org/our-events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://brooksadaptivesports.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-719": {
+    "link": "https://www.costasurf.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://www.costasurf.org/events"
+      }
+    ]
+  },
+  "ORG-744": {
+    "link": "https://shiftinggearsunited.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://shiftinggearsunited.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-755": {
+    "link": "https://ymcacf.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://ymcacf.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-764": {
+    "link": "https://kylepeasefoundation.org/events",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://kylepeasefoundation.org/events"
+      }
+    ]
+  },
+  "ORG-765": {
+    "link": "https://waltonoptions.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://waltonoptions.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-766": {
+    "link": "https://www.accessurf.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.accessurf.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-767": {
+    "link": "https://alohatherapeutichorsemanship.org/calendar",
+    "feeds": [
+      {
+        "kind": "squarespace",
+        "url": "https://alohatherapeutichorsemanship.org/calendar"
+      }
+    ]
+  },
+  "ORG-778": {
+    "link": "https://sundownmtn.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://sundownmtn.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-784": {
+    "link": "https://www.schweitzer.com/things-to-do/events/taps-new-years-eve",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.schweitzer.com/things-to-do/events/taps-new-years-eve"
+      }
+    ]
+  },
+  "ORG-795": {
+    "link": "https://www.wdsra.com/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.wdsra.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-796": {
+    "link": "https://fortwaynecurling.com/index.php/calendar-heading/events",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "curlingfw@gmail.com"
+      }
+    ]
+  },
+  "ORG-803": {
+    "link": "https://turnstone.org/about/events/casino-night",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://turnstone.org/about/events/casino-night"
+      }
+    ]
+  },
+  "ORG-821": {
+    "link": "https://adaptivesportsne.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://adaptivesportsne.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-822": {
+    "link": "https://www.boston.gov/calendar/beginning-boston",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.boston.gov/calendar/beginning-boston"
+      }
+    ]
+  },
+  "ORG-839": {
+    "link": "https://jtcc.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://jtcc.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-848": {
+    "link": "https://carlisleacademymaine.com/calendar/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://carlisleacademymaine.com/calendar/"
+      }
+    ]
+  },
+  "ORG-860": {
+    "link": "https://tccurling.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://tccurling.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-868": {
+    "link": "https://www.mindbodysolutions.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.mindbodysolutions.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-873": {
+    "link": "https://powderridge.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://powderridge.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-875": {
+    "link": "https://smsumustangs.com/sports/baseball/schedule",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://smsumustangs.com/sports/baseball/schedule"
+      }
+    ]
+  },
+  "ORG-879": {
+    "link": "https://www.midwestadaptivesports.org/event-details-registration/adaptive-pickleball-2027-01-18-18-00",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.midwestadaptivesports.org/event-details-registration/adaptive-pickleball-2027-01-18-18-00"
+      }
+    ]
+  },
+  "ORG-890": {
+    "link": "https://www.eaglemount.net/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "t6ptmq7n4sko7o8r622d9dgl407c2gve@import.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "ugltg20tsknehbb96ocookt38niv2rtj@import.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-896": {
+    "link": "https://www.beechmountainresort.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.beechmountainresort.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-898": {
+    "link": "https://www.bridge2sports.org/calendar",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "ce9e6b1ca9622a5cfbad5c9fa1138d39edd9e89d096c36a96e25a03d6cba330c@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "bridge2sports@gmail.com"
+      },
+      {
+        "kind": "google",
+        "url": "dc993f3f9398a875182d9847e7a8290e08859272a1ff813b1b137d05d22434d2@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "e27b6f1906d3514122f58475634318fcfe470676b766748708ece5e047ada5c2@group.calendar.google.com"
+      },
+      {
+        "kind": "google",
+        "url": "f7812d7cb4dd2d45c44ec9128a4e1ebaa753a4d6da6f07c1487fcd87493e7922@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-902": {
+    "link": "https://hurricanessledhockey.com/events/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "7595546aa61e9d920ac35eacc1fda8ef7ae11ed0442e598248c39d8e5a4d7491@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-915": {
+    "link": "https://www.bisparks.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.bisparks.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-925": {
+    "link": "https://www.nebraskaadaptivesports.org/calendar",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "a7414b77e254268053edf8b0a40840b0f577827b8b07be3b5e96c34a8166bdcc@group.calendar.google.com"
+      }
+    ]
+  },
+  "ORG-931": {
+    "link": "https://nehsa.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://nehsa.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-940": {
+    "link": "https://www.jccotp.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.jccotp.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-955": {
+    "link": "https://www.angelfireresort.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://www.angelfireresort.com/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-961": {
+    "link": "https://www.skitaos.com/events",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://www.skitaos.com/events"
+      }
+    ]
+  },
+  "ORG-966": {
+    "link": "https://buffalocurlingclub.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://buffalocurlingclub.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-977": {
+    "link": "https://helenhayeshospital.org/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://helenhayeshospital.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-982": {
+    "link": "https://lisledhockey.org/schedule/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.lisledhockey.org/calendar.ics"
+      }
+    ]
+  },
+  "ORG-987": {
+    "link": "https://swain.com/event/winter-carnival/",
+    "feeds": [
+      {
+        "kind": "page",
+        "url": "https://swain.com/event/winter-carnival/"
+      }
+    ]
+  },
+  "ORG-999": {
+    "link": "https://buckeyepva.org/events/",
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://buckeyepva.org/wp-json/tribe/events/v1/events"
+      }
+    ]
+  },
+  "ORG-QX1284": {
+    "link": "https://handisport-savoie.org/agenda/",
+    "feeds": [
+      {
+        "kind": "google",
+        "url": "arvicom73@gmail.com"
+      }
+    ]
+  }
+}

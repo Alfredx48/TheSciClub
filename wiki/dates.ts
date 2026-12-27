@@ -43,6 +43,18 @@ export const monthOf = (day: string): string => words({ month: 'short' }).format
 export const monthLetter = (day: string): string => words({ month: 'narrow' }).format(at(day));
 export const dayOf = (day: string): string => words({ day: 'numeric' }).format(at(day));
 
+/** In English, as the other texts are: languages/when.ts writes days and hours in the others. */
+export const weekdayWords = (day: string): string =>
+  new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', weekday: 'long' }).format(at(day));
+/** "18:30" as "6:30 pm". */
+export function clockWords(time: string): string {
+  const [hour = 0, minute = 0] = time.split(':').map(Number);
+  const minutes = minute ? `:${String(minute).padStart(2, '0')}` : '';
+  return `${hour % 12 || 12}${minutes} ${hour < 12 ? 'am' : 'pm'}`;
+}
+export const shortDay = (day: string): string =>
+  words({ month: 'short', day: 'numeric' }).format(at(day));
+
 export interface Window {
   opens: string;
   closes: string;
