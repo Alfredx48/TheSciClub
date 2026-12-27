@@ -1174,11 +1174,11 @@
   "Show all {n} events": "Εμφάνιση και των {n} εκδηλώσεων",
   "Their full calendar": "Ολόκληρο το ημερολόγιό τους",
   "From their own website. Check there before you go.": "Από τον δικό τους ιστότοπο. Ελέγξτε εκεί πριν πάτε.",
-  "Show Facebook posts": "Εμφάνιση αναρτήσεων Facebook",
-  "Show Instagram posts": "Εμφάνιση αναρτήσεων Instagram",
   "Facebook posts of {x}": "Αναρτήσεις Facebook: {x}",
   "Instagram posts of {x}": "Αναρτήσεις Instagram: {x}",
-  "Facebook and Instagram can see that you open their posts here.": "Το Facebook και το Instagram βλέπουν ότι ανοίγετε τις αναρτήσεις τους εδώ.",
   "Their Facebook page": "Η σελίδα τους στο Facebook",
-  "Their Instagram page": "Η σελίδα τους στο Instagram"
+  "Their Instagram page": "Η σελίδα τους στο Instagram",
+  "Instagram and Facebook can see that you visit this page.": "Το Instagram και το Facebook βλέπουν ότι επισκέπτεστε αυτή τη σελίδα.",
+  "Facebook can see that you visit this page.": "Το Facebook βλέπει ότι επισκέπτεστε αυτή τη σελίδα.",
+  "Instagram can see that you visit this page.": "Το Instagram βλέπει ότι επισκέπτεστε αυτή τη σελίδα."
 }

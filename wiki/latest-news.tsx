@@ -1,47 +1,11 @@
-import { useCallback, useState, useSyncExternalStore } from 'react';
+import { useCallback, useState } from 'react';
 import { translate } from './languages/words';
 import type { Posts } from './news';
-import { HEADING, LINK } from './shell';
+import { LINK } from './shell';
 
-const KEY = 'wiki-show-posts';
-const listeners = new Set<() => void>();
-
-function read(network: string): boolean {
-  try {
-    return localStorage.getItem(`${KEY}-${network}`) === '1';
-  } catch {
-    return false;
-  }
-}
-
-/** Whether this visitor asked for a network's posts, here or on an earlier page. */
-function useAsked(network: string): [boolean, () => void] {
-  const [here, setHere] = useState(false);
-  const before = useSyncExternalStore(
-    (changed) => {
-      listeners.add(changed);
-      return () => listeners.delete(changed);
-    },
-    () => read(network),
-    () => false,
-  );
-  return [
-    here || before,
-    () => {
-      setHere(true);
-      try {
-        localStorage.setItem(`${KEY}-${network}`, '1');
-      } catch {
-        // Asked again on the next page.
-      }
-      for (const changed of listeners) changed();
-    },
-  ];
-}
-
-/** Nothing is asked of Facebook or Instagram, which follow their visitors, until somebody wants it. */
+/** A network's own frame. It is asked for only when the visitor comes near it. */
 function Feed({ network, link, frame, name }: Posts & { name: string }) {
-  const [asked, ask] = useAsked(network);
+  // Facebook's frame keeps the width it is first given, so it waits until that is known.
   const [width, setWidth] = useState(0);
   const measure = useCallback((box: HTMLDivElement | null) => {
     if (box) setWidth(box.clientWidth);
@@ -49,25 +13,15 @@ function Feed({ network, link, frame, name }: Posts & { name: string }) {
   const { src, height } = frame(width);
   return (
     <div ref={measure} className="min-w-0">
-      {asked ? (
-        width > 0 && (
-          <iframe
-            src={src}
-            title={translate(`${network} posts of ${name}`)}
-            loading="lazy"
-            allow="encrypted-media"
-            style={{ height }}
-            className="w-full rounded-2xl border border-line bg-white"
-          />
-        )
-      ) : (
-        <button
-          type="button"
-          onClick={ask}
-          className="flex min-h-24 w-full items-center justify-center rounded-2xl border-2 border-navy bg-paper px-5 font-bold text-[1.0625rem] hover:bg-tint"
-        >
-          Show {network} posts
-        </button>
+      {width > 0 && (
+        <iframe
+          src={src}
+          title={translate(`${network} posts of ${name}`)}
+          loading="lazy"
+          allow="encrypted-media"
+          style={{ height }}
+          className="w-full rounded-2xl border border-line bg-white"
+        />
       )}
       <a href={link} className={`${LINK} mt-1 inline-flex min-h-11 items-center`}>
         Their {network} page
@@ -76,16 +30,16 @@ function Feed({ network, link, frame, name }: Posts & { name: string }) {
   );
 }
 
-/** The organization's own latest posts. */
+/** The organization's own latest posts, beside its page, or at its end on a phone. */
 export function LatestNews({ posts, name }: { posts: readonly Posts[]; name: string }) {
   if (posts.length === 0) return null;
   return (
-    <section id="news">
-      <h2 className={HEADING}>Latest news</h2>
+    <section id="news" className="mt-2">
+      <h2 className="font-bold font-display text-[1.375rem]">Latest news</h2>
       <p className="mt-1 text-ink2">
-        Facebook and Instagram can see that you open their posts here.
+        {posts.map(({ network }) => network).join(' and ')} can see that you visit this page.
       </p>
-      <div className="mt-4 grid items-start gap-4 sm:grid-cols-2">
+      <div className="mt-3 grid gap-4">
         {posts.map((one) => (
           <Feed key={one.network} name={name} {...one} />
         ))}
