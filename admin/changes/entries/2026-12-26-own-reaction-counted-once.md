@@ -12,6 +12,8 @@ Before, one ❤️ from you could show as 2 until the page was opened again. Onl
 
 ## Prompts
 
+> Put 10, 14, 15, 17, 18 and 19 on tests, then tell me what to try to test them.
+
 > Can you make two robots for each test and run them through WebKit, Firefox, Android Studio and iOS? For iOS use GitHub Actions.
 
 Claude: the robots found two bugs that are already live, a reaction counted twice and faces missing on the map; asked whether to put both fixes on tests.
