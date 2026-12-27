@@ -197,6 +197,8 @@ describe("the store app's Content-Security-Policy", () => {
     expect(appDirective('connect-src')).toEqual([
       "'self'",
       'capacitor://localhost',
+      // The map reads a photograph this device keeps (2026-12-26: it showed "1").
+      'blob:',
       'https://erijdvqnxavwezsbbojv.supabase.co',
       'wss://erijdvqnxavwezsbbojv.supabase.co',
       'https://nominatim.openstreetmap.org',
