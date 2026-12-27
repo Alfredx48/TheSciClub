@@ -554,8 +554,6 @@ export function OrganizationPage({ organization, day }: PageProps) {
             </section>
           )}
 
-          <LatestNews posts={postsOf(organization, details)} name={name} />
-
           {rides.length > 0 && <Rides rides={rides} />}
 
           {links.length > 0 && (
@@ -660,6 +658,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
             address={address}
             social={social}
           />
+          <LatestNews posts={postsOf(organization, details)} name={name} />
           <FillIn missing={missing} href={form} />
         </aside>
       </div>

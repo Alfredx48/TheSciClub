@@ -72,5 +72,5 @@ site is: a change here never makes an installed app reload.
   people with disabilities are kept (`events/choose.mjs`). Board meetings, private bookings, emails,
   phone numbers and meeting links are left out.
 - "Latest news" is Facebook's and Instagram's own frame with the latest posts (`news.ts`), for the
-  organizations of `data/news.json`, whose frames were seen to work without signing in. Nothing is
-  asked of either until a visitor presses the button; that is then kept on their device.
+  organizations of `data/news.json`, whose frames were seen to work without signing in. Each
+  is asked for only when the visitor comes near it, and the page says that they can see the visit.
