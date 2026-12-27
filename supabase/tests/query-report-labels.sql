@@ -21,7 +21,7 @@ begin
                   'extensions.pg_stat_statements(', 'pg_temp.sample_stats(');
 end;
 $$;
-truncate private.query_stats_last, public.query_stats;
+truncate private.query_stats_last, private.query_samples, private.query_labels;
 insert into counters select i,1,i,'label '||i from generate_series(1,60) i;
 select private.snapshot_query_stats();
 do $$
@@ -44,7 +44,7 @@ begin
 end;
 $$;
 truncate scans;
-update public.query_stats set at=at+interval '1 second';
+update private.query_samples set at=at+interval '1 second';
 update counters set calls=3,total_exec_time=3*queryid;
 select private.snapshot_query_stats();
 do $$
@@ -56,8 +56,8 @@ begin
 end;
 $$;
 truncate scans;
-delete from public.query_stats where at=date_trunc('minute',now());
-update public.query_stats set at=at-interval '1 day';
+delete from private.query_samples where at=date_trunc('minute',now());
+update private.query_samples set at=at-interval '1 day';
 update counters set calls=4,total_exec_time=4*queryid,query='fresh '||queryid;
 select private.snapshot_query_stats();
 do $$
@@ -65,6 +65,13 @@ begin
   if (select count(*) from public.query_stats where query='fresh '||queryid)<>50
      or (select count(*) from scans where with_text)<>1
   then raise exception 'stale labels carried forward'; end if;
+end;
+$$;
+delete from private.query_samples;
+select private.tidy_request_logs();
+do $$
+begin
+  if exists (table private.query_labels) then raise exception 'orphaned query labels'; end if;
 end;
 $$;
 rollback;
