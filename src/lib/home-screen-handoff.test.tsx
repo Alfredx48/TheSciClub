@@ -172,6 +172,26 @@ describe('taking it in the Home Screen app', () => {
     expect(auth.invoke).not.toHaveBeenCalled();
   });
 
+  it('a late answer never signs in over somebody who signed in meanwhile, or once given up on', async () => {
+    on(IPHONE, true);
+    holdCookie(CODE);
+    auth.invoke.mockImplementation(() => {
+      auth.session = { user: { id: 'somebody-else' } };
+      return Promise.resolve({ data: { token_hash: 'the-hash' }, error: null });
+    });
+    expect(await takeHandoff()).toBe('none');
+
+    auth.session = null;
+    holdCookie(CODE);
+    const givenUp = new AbortController();
+    auth.invoke.mockImplementation(() => {
+      givenUp.abort();
+      return Promise.resolve({ data: { token_hash: 'the-hash' }, error: null });
+    });
+    expect(await takeHandoff(givenUp.signal)).toBe('none');
+    expect(auth.verifyOtp).not.toHaveBeenCalled();
+  });
+
   it('does nothing without a code', async () => {
     on(IPHONE, true);
     expect(await takeHandoff()).toBe('none');
