@@ -114,51 +114,14 @@ describe('adding an invite', () => {
 });
 
 describe('removing a member and blocking the way back', () => {
-  const emailMember = { id: 'm1', email: 'nuisance@example.com', phone: '14085550150' };
-
-  // Block first. If the removal then fails the address is barred and the
-  // member is visibly still there; the other order can leave somebody removed
-  // and free to be invited again, and look like it worked.
-  it('blocks the address before it removes the member', async () => {
-    await expect(removeAndBlock(emailMember, 'Harassing')).resolves.toEqual({ ok: true });
-    expect(calls.log).toEqual([
-      'admin_block_email(nuisance@example.com,Harassing)',
-      'admin_delete_member(m1)',
-    ]);
+  it('names the member by id', async () => {
+    await expect(removeAndBlock('m1', 'Harassing')).resolves.toEqual({ ok: true });
+    expect(calls.log).toEqual(['admin_remove_and_block(m1,Harassing)']);
   });
 
-  it('removes nobody when the block is refused', async () => {
-    calls.rpc.set('admin_block_email', {
-      error: { message: 'An administrator cannot be blocked from the application' },
-    });
-    const result = await removeAndBlock(emailMember, null);
-    expect(result.ok).toBe(false);
-    expect(calls.log).toEqual(['admin_block_email(nuisance@example.com,)']);
-  });
-
-  it('says the address is blocked when only the removal failed', async () => {
-    calls.rpc.set('admin_delete_member', { error: { message: 'No such member' } });
-    const result = await removeAndBlock(emailMember, null);
-    expect(result.ok).toBe(false);
-    expect(result.error).toMatch(
-      /nuisance@example\.com is blocked, but the member was not removed/,
-    );
-  });
-
-  // A phone account that never added an email: blocked by number, which
-  // removes the member inside the function; deleting again is then "No such
-  // member", which is the first call having done it.
-  it('blocks a member with no email by number, and treats "no such member" as done', async () => {
-    calls.rpc.set('admin_delete_member', { error: { message: 'No such member' } });
-    const result = await removeAndBlock({ id: 'm2', email: null, phone: '14085550150' }, 'x');
-    expect(result).toEqual({ ok: true });
-    expect(calls.log[0]).toBe('admin_block_number(14085550150,x)');
-  });
-
-  it('refuses plainly when there is neither an address nor a number to block', async () => {
-    const result = await removeAndBlock({ id: 'm3', email: null, phone: null }, null);
-    expect(result.ok).toBe(false);
-    expect(calls.log).toEqual([]);
+  it('says why when the database refuses', async () => {
+    calls.rpc.set('admin_remove_and_block', { error: { message: 'No such member' } });
+    await expect(removeAndBlock('m1', null)).resolves.toMatchObject({ ok: false });
   });
 });
 

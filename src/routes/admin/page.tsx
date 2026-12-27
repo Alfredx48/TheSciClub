@@ -975,9 +975,7 @@ export default function AdminPage() {
                     act(m.id, () => removePartner(m.id));
                   }}
                   onRemove={(block, reason) => {
-                    // Blocks the address first, then removes: see
-                    // removeAndBlock for why that order.
-                    act(m.id, () => (block ? removeAndBlock(m, reason) : deleteMember(m.id)));
+                    act(m.id, () => (block ? removeAndBlock(m.id, reason) : deleteMember(m.id)));
                   }}
                   onStrike={(reason, rule) => {
                     setNotice(null);
@@ -1040,9 +1038,7 @@ export default function AdminPage() {
                     act(m.id, () => setMemberType(m.id, m.type === 'peer' ? 'mentor' : 'peer'));
                   }}
                   onRemove={(block, reason) => {
-                    // Blocks the address first, then removes: see
-                    // removeAndBlock for why that order.
-                    act(m.id, () => (block ? removeAndBlock(m, reason) : deleteMember(m.id)));
+                    act(m.id, () => (block ? removeAndBlock(m.id, reason) : deleteMember(m.id)));
                   }}
                   onStrike={(reason, rule) => {
                     setNotice(null);
@@ -1795,12 +1791,10 @@ function Row({
               className="mt-0.5 h-4 w-4 flex-none accent-[var(--destructive)]"
             />
             <span>
-              <span className="block font-bold text-ink">
-                {member.email ? 'Block this email address too' : 'Block this number too'}
-              </span>
+              <span className="block font-bold text-ink">Block them from coming back too</span>
               <span className="block text-grey">
-                Nobody — no organization and no mentor — can put it back on the list until an
-                administrator unblocks it.
+                The email address and phone number they sign in with are blocked. Nobody can invite
+                them back until an administrator unblocks them.
               </span>
             </span>
           </label>

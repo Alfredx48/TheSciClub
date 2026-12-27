@@ -17,8 +17,8 @@
 -- Since 20261012000000 blocking is by email (email-is-the-account.sql,
 -- email-invites-and-admin.sql). Blocked NUMBERS remain for the old phone
 -- invites and members: what is left to prove is the trigger on phone invites,
--- that blocking removes the member Auth verified on that number (auth.users,
--- never the number a member typed), and the administrator guards. No function
+-- that Remove and block takes the member it names and the number Auth verified
+-- (auth.users, never the number a member typed), and the administrator guards. No function
 -- or policy writes a phone invite any more, so those are written here as the
 -- superuser.
 -- ============================================================================
@@ -29,10 +29,10 @@
 begin;
 
 -- The numbers Auth verified. admin_block_number finds members through these.
-insert into auth.users (id, instance_id, aud, role, phone) values
-  ('aaaaaaaa-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '19990000010'),
-  ('cccccccc-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '14085550150'),
-  ('eeeeeeee-0000-0000-0000-00000000000e', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '19990000012');
+insert into auth.users (id, instance_id, aud, role, phone, phone_confirmed_at) values
+  ('aaaaaaaa-0000-0000-0000-00000000000a', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '19990000010', now()),
+  ('cccccccc-0000-0000-0000-00000000000c', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '14085550150', now()),
+  ('eeeeeeee-0000-0000-0000-00000000000e', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '19990000012', now());
 
 insert into public.members (id, type, status, display_name, phone, birth_date, level_range, state, is_admin)
 values
@@ -69,8 +69,31 @@ select public.has_active_invite('14085550150') as can_join;
 set local role authenticated;
 
 \echo ''
-\echo '== 2. ban it (expect no error) =='
+\echo '== 1b. a member''s number is not a way to remove them (expect ERROR A member signs in with that number) =='
+savepoint by_number;
 select public.admin_block_number('(408) 555-0150', 'Harassing members');
+rollback to savepoint by_number;
+
+\echo ''
+\echo '== 1c. only the member named goes, whatever number their profile has =='
+\echo '   expect: 1 there | 0 there | 19990000099 blocked, not 14085550150'
+savepoint typed_another;
+reset role;
+insert into auth.users (id, instance_id, aud, role, phone, phone_confirmed_at) values
+  ('ffffffff-0000-0000-0000-00000000000f', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', '19990000099', now());
+insert into public.members (id, type, status, display_name, phone, birth_date, level_range, state)
+values ('ffffffff-0000-0000-0000-00000000000f', 'peer', 'active', 'Typist', '4085550150', '1985-01-01', 'C5–C8', 'CA');
+set local role authenticated;
+select public.admin_remove_and_block('ffffffff-0000-0000-0000-00000000000f', 'probe');
+select count(*) filter (where id = 'cccccccc-0000-0000-0000-00000000000c') as nuisance,
+       count(*) filter (where id = 'ffffffff-0000-0000-0000-00000000000f') as typist,
+       (select string_agg(phone, ',') from public.admin_blocked_numbers) as blocked
+  from public.admin_members;
+rollback to savepoint typed_another;
+
+\echo ''
+\echo '== 2. ban them (expect no error) =='
+select public.admin_remove_and_block('cccccccc-0000-0000-0000-00000000000c', 'Harassing members');
 
 \echo ''
 \echo '== 3. the member is gone, and their invite is revoked =='

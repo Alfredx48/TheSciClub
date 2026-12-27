@@ -9,8 +9,8 @@
 --   2. admin_revoke_invite, which judged "already used" by the invite's number
 --   3. delete_my_account, which frees an email invite and must NOT free a
 --      stranger's phone invite just because the member typed that number
---   4. admin_block_number, which must find a member by the number Auth
---      verified, not by the number they typed
+--   4. admin_remove_and_block, which blocks the number Auth verified, not one
+--      somebody typed
 --   5. event_host_contacts, admin only, Going members only
 --   6. the admin views and browse_members show the new columns, to the
 --      right people
@@ -45,6 +45,9 @@ insert into auth.users (id, instance_id, aud, role, email, email_confirmed_at, p
   ('aaaaaaaa-1013-0000-0000-000000000007', '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'interested@probe.test', now(), null);
 -- Each signed in, by a session with their own id (20261222110000).
 insert into auth.sessions (id, user_id) select u.id, u.id from auth.users u where u.id::text like 'aaaaaaaa-%';
+
+update auth.users set phone_confirmed_at = now()
+ where phone is not null and id::text like 'aaaaaaaa-1013-%';
 
 insert into public.members (id, type, status, display_name, username, phone, birth_date, level_range, state, is_admin) values
   ('aaaaaaaa-1013-0000-0000-000000000001', 'mentor', 'active', 'Admin',      'probe.admin2',   null,              '1980-01-01', 'T1–T6', 'CA', true),
@@ -162,13 +165,12 @@ rollback to admin_leaves;
 
 -- ================================================ 4. blocking a number, still --
 \echo ''
-\echo '== 4. admin_block_number finds a member by the number Auth verified =='
+\echo '== 4. admin_remove_and_block takes the member it names, and the number Auth verified =='
 \echo '   expect: 1 | 1 (Typist and Phoned both there) then 1 | 0'
-\echo '   (Typist typed Phoned''s number: blocking it removes Phoned, who signed in with it, and not Typist)'
 select count(*) filter (where id = 'aaaaaaaa-1013-0000-0000-000000000004') as typist,
        count(*) filter (where id = 'aaaaaaaa-1013-0000-0000-000000000005') as phoned
   from public.admin_members;
-select public.admin_block_number('(408) 555-7200', 'probe');
+select public.admin_remove_and_block('aaaaaaaa-1013-0000-0000-000000000005', 'probe');
 select count(*) filter (where id = 'aaaaaaaa-1013-0000-0000-000000000004') as typist,
        count(*) filter (where id = 'aaaaaaaa-1013-0000-0000-000000000005') as phoned
   from public.admin_members;

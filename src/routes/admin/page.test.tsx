@@ -199,16 +199,10 @@ vi.mock('@/routes/admin/members-admin', async (importOriginal) => ({
     api.blockCalls.push([email, reason]);
     return Promise.resolve({ ok: true });
   },
-  // The real one calls blockEmail and deleteMember inside the module, which a
-  // mock of those two cannot intercept; its own two-step order is tested in
-  // members-admin.test.ts. Here: one call that blocks and removes.
-  removeAndBlock: (
-    m: { id: string; email: string | null; phone: string | null },
-    reason: string | null,
-  ) => {
+  removeAndBlock: (id: string, reason: string | null) => {
     if (api.failWith) return Promise.resolve({ ok: false, error: api.failWith });
-    api.blockCalls.push([m.email ?? m.phone ?? '', reason]);
-    api.members = api.members.filter((x) => x.id !== m.id);
+    api.blockCalls.push([id, reason]);
+    api.members = api.members.filter((x) => x.id !== id);
     return Promise.resolve({ ok: true });
   },
   unblockEmail: (email: string) => {
@@ -808,7 +802,7 @@ describe('blocking an address', () => {
     await user.click(await screen.findByRole('button', { name: 'Remove' }));
 
     expect(
-      screen.getByRole('checkbox', { name: /Block this email address too/ }),
+      screen.getByRole('checkbox', { name: /Block them from coming back too/ }),
     ).not.toBeChecked();
     await user.click(screen.getByRole('button', { name: 'Remove them' }));
 
@@ -824,7 +818,7 @@ describe('blocking an address', () => {
     renderAdmin();
     await manage();
     await user.click(await screen.findByRole('button', { name: 'Remove' }));
-    await user.click(screen.getByRole('checkbox', { name: /Block this email address too/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Block them from coming back too/ }));
 
     // The button says what it will do, rather than leaving the tick to be
     // remembered.
@@ -832,7 +826,7 @@ describe('blocking an address', () => {
     await user.click(screen.getByRole('button', { name: 'Remove and block' }));
 
     await waitFor(() => {
-      expect(api.blockCalls).toEqual([['nuisance@example.com', 'Harassing members']]);
+      expect(api.blockCalls).toEqual([['m9', 'Harassing members']]);
     });
     // One call, removeAndBlock, rather than a block and a separate delete
     // from the page: the order of the two is that function's to keep.
@@ -845,12 +839,12 @@ describe('blocking an address', () => {
     renderAdmin();
     await manage();
     await user.click(await screen.findByRole('button', { name: 'Remove' }));
-    await user.click(screen.getByRole('checkbox', { name: /Block this email address too/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Block them from coming back too/ }));
     await user.type(screen.getByLabelText(/Reason/), '   ');
     await user.click(screen.getByRole('button', { name: 'Remove and block' }));
 
     await waitFor(() => {
-      expect(api.blockCalls).toEqual([['nuisance@example.com', null]]);
+      expect(api.blockCalls).toEqual([['m9', null]]);
     });
   });
 
@@ -912,10 +906,10 @@ describe('blocking an address', () => {
     await manage();
     await user.click(await screen.findByRole('button', { name: 'Remove' }));
 
-    await user.click(screen.getByRole('checkbox', { name: /Block this number too/ }));
+    await user.click(screen.getByRole('checkbox', { name: /Block them from coming back too/ }));
     await user.click(screen.getByRole('button', { name: 'Remove and block' }));
     await waitFor(() => {
-      expect(api.blockCalls).toEqual([['15555550000', null]]);
+      expect(api.blockCalls).toEqual([['s1', null]]);
     });
   });
 

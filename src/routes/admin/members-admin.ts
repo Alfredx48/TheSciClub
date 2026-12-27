@@ -838,48 +838,17 @@ export async function unblockEmail(email: string): Promise<{ ok: boolean; error?
 }
 
 /**
- * Remove a member and bar the way back in.
- *
- * `admin_block_email` does not remove a member, so this is two calls, **block
- * first**: if the second fails the address is barred and the member is still
- * there, which an administrator can see and finish; the other order could
- * leave somebody removed and free to be invited again, and look like it
- * worked. A member with no email (a phone account that never added one) is
- * blocked by number, which does both in one function.
+ * Remove a member and bar the way back in, in one step: the email address and
+ * the number they confirmed are blocked, and only they are removed
+ * (20261227220000).
  */
 export async function removeAndBlock(
-  member: { id: string; email: string | null; phone: string | null },
+  target: string,
   reason: string | null,
 ): Promise<{ ok: boolean; error?: string }> {
-  if (member.email) {
-    const blocked = await blockEmail(member.email, reason);
-    if (!blocked.ok) return blocked;
-    const removed = await deleteMember(member.id);
-    return removed.ok
-      ? removed
-      : {
-          ok: false,
-          error: `${member.email} is blocked, but the member was not removed: ${removed.error ?? 'try again'}`,
-        };
-  }
-  if (!member.phone) {
-    return {
-      ok: false,
-      error: 'They have no email address or number on file to block. Remove them without blocking.',
-    };
-  }
-  const { error } = await getSupabase().rpc('admin_block_number', {
-    raw_phone: member.phone,
-    block_reason: reason,
-  });
+  const { error } = await getSupabase().rpc('admin_remove_and_block', { target, reason });
   if (error) return { ok: false, error: describeError(error, 'They were not removed.') };
-  // admin_block_number removes the member found by the number Auth verified. A
-  // row with no such account (a seeded profile, or a member whose typed number
-  // differs) is still there, so finish the removal; "No such member" means the
-  // first call already did it.
-  const removed = await deleteMember(member.id);
-  if (!removed.ok && removed.error !== 'No such member') return removed;
-  await clearPhotoFolder(member.id);
+  await clearPhotoFolder(target);
   return { ok: true };
 }
 
