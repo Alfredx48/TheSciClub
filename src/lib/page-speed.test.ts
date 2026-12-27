@@ -286,21 +286,21 @@ describe('measuring only some visits', () => {
     expect(send).not.toHaveBeenCalled();
   });
 
-  it('measures one visit in ten', async () => {
-    expect(ONE_VISIT_IN).toBe(10);
+  it('measures one visit in three', async () => {
+    expect(ONE_VISIT_IN).toBe(3);
     const random = vi.spyOn(Math, 'random');
     const send = vi.fn(() => Promise.resolve());
     const fetcher = timedFetch(() => Promise.resolve(new Response('[]', { status: 200 })));
 
-    random.mockReturnValue(0.09);
+    random.mockReturnValue(0.33);
     startPageSpeed(send);
     await fetcher(`${BASE}/rest/v1/members`, {});
     flush();
     expect(send).toHaveBeenCalledTimes(1);
 
-    // Not measured past a tenth.
+    // Not measured past a third.
     resetPageSpeed();
-    random.mockReturnValue(0.11);
+    random.mockReturnValue(0.34);
     startPageSpeed(send);
     await fetcher(`${BASE}/rest/v1/members`, {});
     flush();
@@ -308,12 +308,12 @@ describe('measuring only some visits', () => {
     random.mockRestore();
   });
 
-  it('measures about a tenth of many page loads', () => {
+  it('measures about a third of many page loads', () => {
     const loads = 50_000;
     let measured = 0;
     for (let i = 0; i < loads; i++) if (measuredVisit()) measured += 1;
-    expect(measured / loads).toBeGreaterThan(0.09);
-    expect(measured / loads).toBeLessThan(0.11);
+    expect(measured / loads).toBeGreaterThan(0.32);
+    expect(measured / loads).toBeLessThan(0.35);
   });
 
   it('keeps one visit’s requests together under one id', async () => {

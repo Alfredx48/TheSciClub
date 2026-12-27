@@ -66,7 +66,6 @@ select toStartOfMinute(timestamp) as minute,
        ]) as requests
   from logs
  where source = 'edge_logs'
-   and coalesce(log_attributes['request.method'], '') != 'OPTIONS'
    and timestamp >= ${moment(from)}
    and timestamp <= ${moment(to)}
  group by minute
