@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { endWhenGivenUp } from '@/lib/given-up';
 import { currentInstallPlatform } from '@/lib/install';
 import { useSession } from '@/lib/session';
 import { hintSignIn } from '@/lib/sign-in-record';
@@ -123,9 +124,13 @@ export function LeaveHomeScreenHandoff(): null {
  * In the Home Screen app, opened with a handoff code and no session: trades
  * the code for a session of its own. The cookie goes either way, since a code
  * works once. Run before the first render, so the app opens signed in rather
- * than at the welcome screen.
+ * than at the welcome screen. Once the app has stopped waiting (`givenUp`) or
+ * somebody has signed in by hand, a late answer is dropped: it would sign in
+ * over them.
  */
-export async function takeHandoff(): Promise<'none' | 'signed-in' | 'refused'> {
+export async function takeHandoff(
+  givenUp?: AbortSignal,
+): Promise<'none' | 'signed-in' | 'refused'> {
   // Never in the store app, which is to sign in natively (F6 to F9).
   if (isNative() || !isStandalone()) return 'none';
   const code = heldHandoff();
@@ -139,6 +144,10 @@ export async function takeHandoff(): Promise<'none' | 'signed-in' | 'refused'> {
   });
   const tokenHash = answer.data?.token_hash;
   if (answer.error || typeof tokenHash !== 'string') return 'refused';
+  const { data: since } = await supabase.auth.getSession();
+  if (givenUp?.aborted || since.session) return 'none';
+  // From here the client saves the session by itself, so giving up ends the request.
+  if (givenUp) endWhenGivenUp(tokenHash, givenUp);
   // A one-time code whatever the browser used: the database looks that up.
   hintSignIn({ homeScreen: true });
   const verified = await supabase.auth.verifyOtp({ token_hash: tokenHash, type: 'email' });

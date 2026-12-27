@@ -94,10 +94,14 @@ function render() {
 // The iPhone Home Screen app's first open after being added from a signed-in
 // Safari tab: signed in before the first screen (src/lib/home-screen-handoff.ts).
 // Anywhere else takeHandoff answers at once; it is never waited on for long.
+const givenUp = new AbortController();
 const handoff = Promise.race([
-  takeHandoff().catch(() => 'refused'),
-  new Promise((resolve) => {
-    setTimeout(resolve, 8000);
+  takeHandoff(givenUp.signal).catch(() => 'refused'),
+  new Promise<void>((resolve) => {
+    setTimeout(() => {
+      givenUp.abort();
+      resolve();
+    }, 8000);
   }),
 ]);
 
