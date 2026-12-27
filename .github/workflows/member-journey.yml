@@ -2,15 +2,17 @@
 # and can write nothing (admin/member-journey.mjs). Failing twice in a row sends the
 # administrators a push.
 #
-# On live it runs after each release and on the schedule, as the store review's Demo Peer.
+# On live it runs after each release and every hour. The database starts the hourly run
+# (private.start_member_journey, 20261227200000): GitHub's own schedule skipped most of them.
 # Settings, in the environments site-tests and site-live: the variable JOURNEY_EVENT_TITLE; the
 # secrets JOURNEY_EMAIL, JOURNEY_PASSWORD and JOURNEY_RESULT_TOKEN (the vault's
 # member_journey_result_token); JOURNEY_THREAD_ID and JOURNEY_EVENT_ID, either way. Without the
 # token nothing runs.
 #
 # While a build is in App Store review, set the variable JOURNEY_PAUSED to yes on site-live: the
-# reviewer may block or delete what the robot opens. After scripts/demo-reviewers.mjs --reset,
-# set JOURNEY_THREAD_ID to the new conversation, then remove JOURNEY_PAUSED.
+# reviewer may block or delete what the robot opens. Clear journey_target in live's
+# private.watch_settings too, or three hours without a result sends a push. After
+# scripts/demo-reviewers.mjs --reset, set JOURNEY_THREAD_ID to the new conversation, then undo both.
 
 name: Member journey
 
@@ -20,8 +22,6 @@ on:
     workflows: [Site]
     types: [completed]
     branches: [main]
-  schedule:
-    - cron: '13,43 * * * *'
   workflow_dispatch:
     inputs:
       target:
@@ -39,7 +39,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: member-journey-${{ inputs.target || ((github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'live' || 'tests') }}
+  group: member-journey-${{ inputs.target || (github.event_name == 'workflow_run' && 'live' || 'tests') }}
   cancel-in-progress: false
 
 jobs:
@@ -49,9 +49,9 @@ jobs:
       (inputs.target != 'live' || github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment: ${{ (inputs.target == 'live' || github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'site-live' || 'site-tests' }}
+    environment: ${{ (inputs.target == 'live' || github.event_name == 'workflow_run') && 'site-live' || 'site-tests' }}
     env:
-      JOURNEY_TARGET: ${{ inputs.target || ((github.event_name == 'schedule' || github.event_name == 'workflow_run') && 'live' || 'tests') }}
+      JOURNEY_TARGET: ${{ inputs.target || (github.event_name == 'workflow_run' && 'live' || 'tests') }}
       JOURNEY_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
       JOURNEY_ANON_KEY: ${{ vars.VITE_SUPABASE_ANON_KEY }}
       JOURNEY_THREAD_ID: ${{ secrets.JOURNEY_THREAD_ID || vars.JOURNEY_THREAD_ID }}

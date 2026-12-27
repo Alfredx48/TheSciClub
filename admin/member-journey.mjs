@@ -194,11 +194,11 @@ if (import.meta.main) {
   try {
     const config = settings(process.env);
     const build = await buildOf(config.origin);
-    // The second failure in a row tells the administrators (20261224230000), so one slow
-    // moment is tried again before anybody is told.
+    // The second failure in a row sends a push (20261224230000), so a slow moment is given
+    // three minutes to pass before anybody is told.
     let failed = null;
     for (let attempt = 1; attempt <= 2; attempt++) {
-      if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 30_000));
+      if (attempt > 1) await new Promise((resolve) => setTimeout(resolve, 180_000));
       const outcome = await run(config);
       failed = outcome.failed;
       const result = await post(config, '/rest/v1/rpc/record_member_journey', {

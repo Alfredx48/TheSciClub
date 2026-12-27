@@ -127,4 +127,27 @@ begin
 end;
 $$;
 
+-- Checks that stop coming send one push, and none while the hourly start is off.
+do $$
+declare
+  silent bigint;
+begin
+  delete from told;
+  delete from private.member_journey_runs;
+  delete from vault.secrets where name = 'geocode_github_token';
+  insert into private.member_journey_runs (checked_at, steps_ms)
+    values (now() - interval '3 hours 30 minutes', array[1, 1, 1, 1]) returning id into silent;
+  update private.watch_settings set journey_target = null;
+  perform private.start_member_journey();
+  if exists (select from told) then raise exception 'A journey switched off sent a push'; end if;
+  update private.watch_settings set journey_target = 'tests';
+  perform private.start_member_journey();
+  update private.member_journey_runs set checked_at = now() - interval '4 hours 30 minutes' where id = silent;
+  perform private.start_member_journey();
+  if (select count(*) from told) <> 1 then
+    raise exception 'Checks that stopped did not send exactly one push';
+  end if;
+end;
+$$;
+
 rollback;
