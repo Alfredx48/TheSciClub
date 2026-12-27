@@ -6,8 +6,6 @@ ux: small
 ---
 Welcome back asks the keyboard for a contact email when password and passkey suggestions are off. The code opens in its own form. When you return from your inbox, the resend timer counts the time you spent away. The sign-in screen also shows when the app was built.
 
-The test site uses a pink icon and has separate pages for checking email and code suggestions. The email check sends nothing. The code check can request a message but cannot sign you in.
-
 ## Prompts
 
 > Can you make the logo of the app pink for the staging site?
