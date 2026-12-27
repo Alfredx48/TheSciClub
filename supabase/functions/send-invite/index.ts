@@ -18,39 +18,21 @@
 
 import { sendTrackedEmail } from '../_shared/email-clicks.ts';
 import { signedPhotoUrl } from '../_shared/event-invite-email.ts';
+import {
+  CORS,
+  callerId,
+  corsReply,
+  SERVICE_KEY,
+  SUPABASE_URL,
+  serviceHeaders,
+  serviceRpc,
+} from '../_shared/service.ts';
 import { fromHeader, SITE_URL } from './compose.ts';
 import { type Deps, type InviteRow, sendInvite } from './handler.ts';
 
-declare const Deno: {
-  env: { get(name: string): string | undefined };
-  serve(handler: (request: Request) => Response | Promise<Response>): void;
-};
-
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const RESEND_API_KEY = Deno.env.get('RESEND_API_KEY') ?? '';
 const INVITE_FROM = Deno.env.get('INVITE_FROM') ?? '';
 const SITE = Deno.env.get('SITE_URL') ?? SITE_URL;
-
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
-
-function reply(status: number, body: Record<string, unknown>): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...CORS, 'Content-Type': 'application/json' },
-  });
-}
-
-const serviceHeaders: Record<string, string> = {
-  apikey: SERVICE_KEY,
-  'Content-Type': 'application/json',
-};
-if (!SERVICE_KEY.startsWith('sb_')) serviceHeaders.Authorization = `Bearer ${SERVICE_KEY}`;
 
 async function rest<T>(path: string): Promise<T | null> {
   const response = await fetch(`${SUPABASE_URL}/rest/v1/${path}`, { headers: serviceHeaders });
@@ -59,13 +41,7 @@ async function rest<T>(path: string): Promise<T | null> {
 }
 
 const deps: Deps = {
-  async callerId(jwt) {
-    const response = await fetch(`${SUPABASE_URL}/auth/v1/user`, {
-      headers: { apikey: ANON_KEY, Authorization: `Bearer ${jwt}` },
-    });
-    if (!response.ok) return null;
-    return ((await response.json()) as { id?: string }).id ?? null;
-  },
+  callerId,
   async isAdmin(memberId) {
     const rows = await rest<unknown[]>(
       `members?select=id&id=eq.${memberId}&is_admin=eq.true&status=eq.active`,
@@ -182,11 +158,7 @@ const deps: Deps = {
     return response.ok;
   },
   async emailStop(email) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/email_stop_for`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({ p_email: email }),
-    });
+    const response = await serviceRpc('email_stop_for', { p_email: email });
     if (!response.ok) {
       console.error('send-invite: email_stop_for failed', response.status);
       return null;
@@ -207,12 +179,12 @@ const deps: Deps = {
 
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-  if (request.method !== 'POST') return reply(405, { error: 'POST only' });
+  if (request.method !== 'POST') return corsReply(405, { error: 'POST only' });
   if (!RESEND_API_KEY || !INVITE_FROM) {
     console.error('send-invite: RESEND_API_KEY or INVITE_FROM is not set');
-    return reply(500, { error: 'not configured' });
+    return corsReply(500, { error: 'not configured' });
   }
   const payload: unknown = await request.json().catch(() => null);
   const result = await sendInvite(request.headers.get('Authorization'), payload, deps);
-  return reply(result.status, result.body);
+  return corsReply(result.status, result.body);
 });

@@ -11,52 +11,18 @@
  * SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by the platform.
  */
 
+import { CORS, corsReply, SUPABASE_URL, serviceHeaders, serviceRpc } from '../_shared/service.ts';
 import { type Deps, inviteSignup } from './handler.ts';
-
-declare const Deno: {
-  env: { get(name: string): string | undefined };
-  serve(handler: (request: Request) => Response | Promise<Response>): void;
-};
-
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
-
-function reply(status: number, body: Record<string, unknown>): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...CORS, 'Content-Type': 'application/json' },
-  });
-}
-
-const serviceHeaders: Record<string, string> = {
-  apikey: SERVICE_KEY,
-  'Content-Type': 'application/json',
-};
-if (!SERVICE_KEY.startsWith('sb_')) serviceHeaders.Authorization = `Bearer ${SERVICE_KEY}`;
 
 const deps: Deps = {
   async inviteAddress(token) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/invite_address_for_token`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({ token }),
-    });
+    const response = await serviceRpc('invite_address_for_token', { token });
     if (!response.ok) return null;
     const address: unknown = await response.json();
     return typeof address === 'string' ? address : null;
   },
   async codeAdmits(code) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/qr_code_details`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({ p_code: code }),
-    });
+    const response = await serviceRpc('qr_code_details', { p_code: code });
     if (!response.ok) return false;
     const rows = (await response.json()) as { admits?: boolean }[];
     return rows[0]?.admits === true;
@@ -71,11 +37,7 @@ const deps: Deps = {
     return ((await response.json()) as unknown[]).length > 0;
   },
   async mayJoin(address) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/email_may_join_now`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({ p_address: address }),
-    });
+    const response = await serviceRpc('email_may_join_now', { p_address: address });
     return response.ok && (await response.json()) === true;
   },
   async createConfirmedUser(email, password, metadata) {
@@ -94,11 +56,7 @@ const deps: Deps = {
     return typeof made.id === 'string' ? made.id : null;
   },
   async noteUnproven(account) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/note_unproven_email`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({ p_account: account }),
-    });
+    const response = await serviceRpc('note_unproven_email', { p_account: account });
     return response.ok && (await response.json()) === true;
   },
   async removeUser(account) {
@@ -109,11 +67,7 @@ const deps: Deps = {
     if (!response.ok) console.error('invite-signup: could not remove', account, response.status);
   },
   async textInviteNumber(token) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/text_invite_for_token`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({ p_token: token }),
-    });
+    const response = await serviceRpc('text_invite_for_token', { p_token: token });
     if (!response.ok) return null;
     const rows = (await response.json()) as { phone?: unknown }[];
     return typeof rows[0]?.phone === 'string' ? rows[0].phone : null;
@@ -140,11 +94,11 @@ const deps: Deps = {
 
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response('ok', { headers: CORS });
-  if (request.method !== 'POST') return reply(405, { created: false });
+  if (request.method !== 'POST') return corsReply(405, { created: false });
   try {
-    return reply(200, await inviteSignup(await request.json(), deps));
+    return corsReply(200, await inviteSignup(await request.json(), deps));
   } catch (e) {
     console.error('invite-signup failed', e);
-    return reply(200, { created: false });
+    return corsReply(200, { created: false });
   }
 });

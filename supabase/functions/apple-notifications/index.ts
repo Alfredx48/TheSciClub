@@ -12,28 +12,8 @@
  */
 
 import { APPLE_KEYS_URL } from '../_shared/apple.ts';
+import { reply, serviceRpc } from '../_shared/service.ts';
 import { type AppleJwk, appleKeyCache, type Deps, receiveNotification } from './handler.ts';
-
-declare const Deno: {
-  env: { get(name: string): string | undefined };
-  serve(handler: (request: Request) => Response | Promise<Response>): void;
-};
-
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
-
-function reply(status: number, body: Record<string, unknown>): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json' },
-  });
-}
-
-const serviceHeaders: Record<string, string> = {
-  apikey: SERVICE_KEY,
-  'Content-Type': 'application/json',
-};
-if (!SERVICE_KEY.startsWith('sb_')) serviceHeaders.Authorization = `Bearer ${SERVICE_KEY}`;
 
 const deps: Deps = {
   keys: appleKeyCache(async () => {
@@ -46,10 +26,11 @@ const deps: Deps = {
     }
   }, Date.now),
   async record(sub, kind, email, jti) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/apple_notification_record`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({ p_sub: sub, p_kind: kind, p_email: email, p_jti: jti }),
+    const response = await serviceRpc('apple_notification_record', {
+      p_sub: sub,
+      p_kind: kind,
+      p_email: email,
+      p_jti: jti,
     });
     if (!response.ok) {
       console.error('apple-notifications: apple_notification_record failed', response.status);

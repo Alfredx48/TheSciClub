@@ -18,36 +18,10 @@ import {
   appleKeyFrom,
   postToApple,
 } from '../_shared/apple.ts';
+import { ANON_KEY, CORS, corsReply, SUPABASE_URL, serviceRpc } from '../_shared/service.ts';
 import { type Deps, keepAppleToken } from './handler.ts';
 
-declare const Deno: {
-  env: { get(name: string): string | undefined };
-  serve(handler: (request: Request) => Response | Promise<Response>): void;
-};
-
-const SUPABASE_URL = Deno.env.get('SUPABASE_URL') ?? '';
-const ANON_KEY = Deno.env.get('SUPABASE_ANON_KEY') ?? '';
-const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY') ?? '';
 const KEY = appleKeyFrom((name) => Deno.env.get(name));
-
-const CORS = {
-  'Access-Control-Allow-Origin': '*',
-  'Access-Control-Allow-Headers': 'authorization, x-client-info, apikey, content-type',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-};
-
-function reply(status: number, body: Record<string, unknown>): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { ...CORS, 'Content-Type': 'application/json' },
-  });
-}
-
-const serviceHeaders: Record<string, string> = {
-  apikey: SERVICE_KEY,
-  'Content-Type': 'application/json',
-};
-if (!SERVICE_KEY.startsWith('sb_')) serviceHeaders.Authorization = `Bearer ${SERVICE_KEY}`;
 
 interface AuthUser {
   id?: string;
@@ -77,15 +51,11 @@ const deps: Deps = {
     });
   },
   async keep(userId, sub, client, refreshToken) {
-    const response = await fetch(`${SUPABASE_URL}/rest/v1/rpc/apple_token_keep`, {
-      method: 'POST',
-      headers: serviceHeaders,
-      body: JSON.stringify({
-        p_user: userId,
-        p_sub: sub,
-        p_client_id: client,
-        p_refresh_token: refreshToken,
-      }),
+    const response = await serviceRpc('apple_token_keep', {
+      p_user: userId,
+      p_sub: sub,
+      p_client_id: client,
+      p_refresh_token: refreshToken,
     });
     return response.ok && ((await response.json()) as unknown) === true;
   },
@@ -96,12 +66,12 @@ const deps: Deps = {
 
 Deno.serve(async (request) => {
   if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: CORS });
-  if (request.method !== 'POST') return reply(405, { error: 'POST only' });
+  if (request.method !== 'POST') return corsReply(405, { error: 'POST only' });
   if (!KEY) {
     console.error('apple-token: APPLE_TEAM_ID, APPLE_SIWA_KEY_ID or APPLE_SIWA_KEY_P8 is not set');
-    return reply(500, { error: 'not configured' });
+    return corsReply(500, { error: 'not configured' });
   }
   const payload: unknown = await request.json().catch(() => null);
   const result = await keepAppleToken(request.headers.get('Authorization'), payload, deps);
-  return reply(result.status, result.body);
+  return corsReply(result.status, result.body);
 });
