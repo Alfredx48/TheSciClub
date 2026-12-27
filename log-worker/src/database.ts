@@ -1,4 +1,4 @@
-import { type ErrorRow, KEEP_MS, type PageRow } from './entry';
+import { type ErrorRow, KEEP_MS, MAX_MS, type PageRow } from './entry';
 
 /**
  * The log's own SQLite database: what is kept, for how long, and the numbers Admin › Cloudflare
@@ -46,6 +46,8 @@ export function setUp(sql: Sql): void {
     create index if not exists totals_day on totals (day, kind);
     create table if not exists days (
       day text primary key, kept integer not null default 0, added_up integer) without rowid;
+    create table if not exists error_days (day text primary key, n integer not null) without rowid;
+    create table if not exists error_intake (minute integer primary key, n integer not null);
     create table if not exists hours (
       hour integer primary key, total integer not null, failed integer not null);
   `);
@@ -90,7 +92,7 @@ export function nextDay(day: string, by = 1): string {
 // ---------------------------------------------------------------- writing --
 
 /** Keeps what one call brought. A day past MOST_A_DAY keeps no more page openings. */
-export function keep(sql: Sql, pages: PageRow[], errors: ErrorRow[], now: number): void {
+export function keep(sql: Sql, pages: PageRow[], errors: ErrorRow[], now: number): boolean {
   if (pages.length > 0) {
     const [today] = sql
       .exec(
@@ -111,26 +113,56 @@ export function keep(sql: Sql, pages: PageRow[], errors: ErrorRow[], now: number
            from json_each(?)`,
         JSON.stringify(pages),
       );
-      countHours(sql, pages, now);
     }
+    // The page limit bounds detail storage, not server health monitoring.
+    countHours(sql, pages, now);
   }
   if (errors.length > 0) {
-    // A flood (a loop, or somebody sending them on purpose) stops here.
+    // Count arrivals by server minute, not the phone's reported age.
+    // At most eleven counters to read, including the partial first minute.
+    const minute = Math.floor(now / 60000);
     const [recent] = sql
-      .exec('select count(*) as n from errors where at > ?', now - 600_000)
+      .exec('select sum(n) as n from error_intake where minute >= ?', minute - 10)
       .toArray();
-    if (Number(recent?.n ?? 0) > 2000) return;
+    // A rolling burst limit alone still permits 288,000 errors a day.
+    // Leave room for page reports and rollups even with sustained failures.
+    const today = dayOf(now);
+    const [daily] = sql.exec('select n from error_days where day=?', today).toArray();
+    const room = Math.min(2000 - Number(recent?.n ?? 0), 5000 - Number(daily?.n ?? 0));
+    // Reject the whole error batch so a successful response acknowledges every ID.
+    if (room < errors.length) return false;
     // Sent again when the app never heard that the first arrived: kept once.
-    sql.exec(
-      `insert or ignore into errors (id, at, visit, app, version, release, page, kind, said,
+    const inserted = sql
+      .exec(
+        `insert or ignore into errors (id, at, visit, app, version, release, page, kind, said,
                                      place, after, before)
        select value ->> 'id', value ->> 'at', value ->> 'visit', value ->> 'app',
               value ->> 'version', value ->> 'release', value ->> 'page', value ->> 'kind',
               value ->> 'said', value ->> 'place', value ->> 'after', value -> 'before'
-         from json_each(?)`,
-      JSON.stringify(errors),
+         from json_each(?) returning at`,
+        JSON.stringify(errors),
+      )
+      .toArray();
+    if (inserted.length === 0) return true;
+    sql.exec(
+      'insert into error_intake(minute,n) values(?,?) on conflict(minute) do update set n=n+excluded.n',
+      minute,
+      inserted.length,
     );
+    sql.exec(
+      'insert into error_days(day,n) values(?,?) on conflict(day) do update set n=n+excluded.n',
+      today,
+      inserted.length,
+    );
+    // Reopen an older day only on a new offline report. Never rebuild
+    // from a partial day at the edge of retention.
+    for (const day of new Set(inserted.map((row) => dayOf(Number(row.at))))) {
+      if (day < today && dayStart(day) >= now - KEEP_MS) {
+        sql.exec('update days set added_up=0 where day=? and added_up>0', day);
+      }
+    }
   }
+  return true;
 }
 
 const HOUR_MS = 3_600_000;
@@ -142,6 +174,7 @@ function countHours(sql: Sql, pages: PageRow[], now: number): void {
   const hours = new Map<number, { total: number; failed: number }>();
   for (const { at, requests } of pages) {
     for (const [, sent, , status] of requests) {
+      if (status === 0) continue;
       const hour = Math.floor((at + sent) / HOUR_MS) * HOUR_MS;
       if (hour <= now - LOOK_BACK_MS || hour > now) continue;
       const count = hours.get(hour) ?? { total: 0, failed: 0 };
@@ -183,19 +216,28 @@ export function badHour(sql: Sql, now: number): Row | null {
 export function settle(sql: Sql, now: number): void {
   const today = dayOf(now);
   const again = nextDay(today, -2);
-  const [oldest] = sql.exec('select min(at) as at from pages').toArray();
+  const [oldest] = sql
+    .exec(
+      'select min(at) as at from (select min(at) at from pages union all select min(at) at from errors)',
+    )
+    .toArray();
   if (oldest?.at != null) {
-    const done = new Set(
+    // Zero marks an already settled day with new errors. Recompute only
+    // those counts. Leave the much larger page and request totals intact.
+    const done = new Map(
       sql
-        .exec('select day from days where added_up is not null')
+        .exec('select day, added_up from days where added_up is not null')
         .toArray()
-        .map((row) => row.day),
+        .map((row) => [row.day, row.added_up]),
     );
     for (let day = dayOf(Number(oldest.at)); day < today; day = nextDay(day)) {
-      if (done.has(day) && day < again) continue;
-      sql.exec('delete from totals where day = ?', day);
+      const errorsOnly = done.get(day) === 0 && day < again;
+      if (done.has(day) && day < again && !errorsOnly) continue;
+      if (errorsOnly) sql.exec("delete from totals where day=? and kind='error'", day);
+      else sql.exec('delete from totals where day = ?', day);
       const whole: Bucket[] = [{ key: day, from: dayStart(day), to: dayStart(nextDay(day)) }];
       for (const kind of ['load', 'request', 'action', 'visit', 'error'] as const) {
+        if (errorsOnly && kind !== 'error') continue;
         sql.exec(`
           insert into totals (day, kind, name, page, detail, app, version, release, failed,
                               ms_sum, ms_max, extra, first_at, last_at, bands)
@@ -215,6 +257,8 @@ export function settle(sql: Sql, now: number): void {
   }
   sql.exec('delete from pages where at < ?', now - KEEP_MS);
   sql.exec('delete from errors where at < ?', now - KEEP_MS);
+  sql.exec('delete from error_days where day < ?', today);
+  sql.exec('delete from error_intake where minute < ?', Math.floor(now / 60000) - 10);
   sql.exec('delete from hours where hour < ?', now - LOOK_BACK_MS);
 }
 
@@ -235,8 +279,11 @@ const WHO = 'p.app as app, p.version as version, p.release as release, p.visit a
 /** Each thing of a kind in the entries, one row each. A page's later taps count at their time. */
 function each(kind: Exclude<Kind, 'visit'>, from: number, to: number): string {
   const pages = `pages p where p.at >= ${from} and p.at < ${to}`;
+  // Requests and taps can start hours after the page opened. placed()
+  // assigns each one by its own timestamp, even across Pacific midnight.
+  const earliest = from - MAX_MS;
   const inPages = (list: string) =>
-    `pages p, json_each(p.${list}) r where p.at >= ${from} and p.at < ${to}`;
+    `pages p, json_each(p.${list}) r where p.at >= ${list === 'requests' ? earliest : from} and p.at < ${to}`;
   if (kind === 'load') {
     return `
       select p.at as at, r.key as name, p.page as page, '' as detail, ${WHO},
@@ -264,7 +311,7 @@ function each(kind: Exclude<Kind, 'visit'>, from: number, to: number): string {
       select p.at + (r.value ->> 0) as at, s.value as name, '' as page, '' as detail, ${WHO},
              r.value ->> 2 as ms, 0 as failed, r.value ->> 1 as extra
         from pages p, json_each(p.actions) r, json_each(json_array('all', r.value ->> 3)) s
-       where p.at >= ${from} and p.at < ${to} and s.value <> ''`;
+       where p.at >= ${earliest} and p.at < ${to} and s.value <> ''`;
   }
   return `
     select p.at as at, p.said as name, p.page as page,
@@ -356,16 +403,16 @@ export class Reader {
   private readonly sql: Sql;
   private readonly now: number;
   /** Days added up and past changing: read from `totals`. */
-  private readonly added: ReadonlySet<string>;
+  private readonly added: ReadonlyMap<string, boolean>;
 
   constructor(sql: Sql, now: number) {
     this.sql = sql;
     this.now = now;
-    this.added = new Set(
+    this.added = new Map(
       sql
-        .exec('select day from days where added_up is not null')
+        .exec('select day, added_up from days where added_up is not null')
         .toArray()
-        .map((row) => String(row.day)),
+        .map((row) => [String(row.day), row.added_up !== 0]),
     );
   }
 
@@ -386,7 +433,8 @@ export class Reader {
   private facts(kind: Kind, buckets: readonly Bucket[]): string {
     const whole = (b: Bucket) =>
       typeof b.key === 'string' &&
-      this.added.has(b.key) &&
+      // A delayed error invalidates only the error totals.
+      (kind === 'error' ? this.added.get(b.key) : this.added.has(b.key)) &&
       b.to - b.from === dayStart(nextDay(b.key)) - dayStart(b.key);
     const totals = buckets.filter(whole).map((b) => String(b.key));
     const entries = buckets.filter((b) => !whole(b));

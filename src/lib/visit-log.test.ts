@@ -71,3 +71,34 @@ describe('the club’s speed and error log', () => {
     expect(localStorage).toHaveLength(0);
   });
 });
+
+it.each([400, 413, 429, 503])(
+  'retries only errors after a mixed upload returns %i',
+  async (status) => {
+    startVisitLog('https://log.test');
+    logPage('/home', performance.now(), true);
+    logError('shown', 'Not saved.', 'save', '/home');
+    send.mockResolvedValueOnce(new Response(null, { status }));
+    sendVisitLog();
+    await vi.advanceTimersByTimeAsync(1);
+    resetVisitLog();
+    startVisitLog('https://log.test');
+    await vi.advanceTimersByTimeAsync(3000);
+    expect(sent()[1]).toMatchObject({ pages: [], errors: [{ said: 'Not saved.' }] });
+  },
+);
+
+it('keeps the newest twenty reports until acknowledged, even across a reload', async () => {
+  startVisitLog('https://log.test');
+  for (let i = 0; i < 21; i++) logError('shown', `Error ${i}`, 'save', '/home');
+  send.mockImplementationOnce(() => new Promise<Response>(() => undefined));
+  sendVisitLog();
+  expect(sent()[0]?.errors).toHaveLength(20);
+  resetVisitLog();
+  startVisitLog('https://log.test');
+  resetVisitLog();
+  startVisitLog('https://log.test');
+  await vi.advanceTimersByTimeAsync(3000);
+  expect(sent()[1]?.errors.at(-1)?.said).toBe('Error 20');
+  expect(localStorage).toHaveLength(0);
+});

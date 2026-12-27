@@ -50,7 +50,7 @@ const MAX_PAGES = 60;
 const MAX_REQUESTS = 100;
 const MAX_ERRORS = 20;
 /** Six hours: a page left open on a computer. Longer says nothing. */
-const MAX_MS = 6 * 3_600_000;
+export const MAX_MS = 6 * 3_600_000;
 
 const VISIT = /^[0-9a-z-]{8,40}$/;
 const APP = /^(?:iphone|ipad|android|computer)(?:-store)?(?:-app)?$/;
@@ -83,11 +83,24 @@ function when(ago: unknown, now: number): number | null {
 }
 
 /** Words the app already cleaned (src/lib/app-errors.ts), looked at once more. */
-function words(value: unknown, most: number): string | null {
+function words(
+  value: unknown,
+  most: number,
+  field: 'database' | 'place' | 'message',
+): string | null {
   if (typeof value !== 'string') return null;
+  const location = field === 'place' && /\.js:\d+:\d+$/.test(value);
   const said = value
+    .slice(0, 1024)
     .replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g, '<email>')
     .replace(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/gi, '<id>')
+    .replace(/https?:\/\/[^\s?#]+[?#]\S+/gi, (url) => url.split(/[?#]/)[0] ?? '')
+    .replace(/(?:\+?1[ .-]?)?\(?\d{3}\)?[ .-]?\d{3}[ .-]?\d{4}\b/g, '<phone>')
+    .replace(/\b\d{5,}\b/g, (digits, offset: number, current: string) => {
+      if (field === 'database' && offset === 0 && /^\d{5,8}: /.test(current)) return digits;
+      if (location && offset >= current.lastIndexOf('.js:') + 4) return digits;
+      return '<n>';
+    })
     .replace(/\s+/g, ' ')
     .trim()
     .slice(0, most);
@@ -183,7 +196,7 @@ function error(value: unknown, now: number): ErrorRow | null {
   const id = like(e.id, VISIT);
   const visit = like(e.visit, VISIT);
   const app = like(e.app, APP);
-  const said = words(e.said, 300);
+  const said = words(e.said, 300, e.kind === 'database' ? 'database' : 'message');
   if (at === null || !id || !visit || !app || !said) return null;
   if (typeof e.kind !== 'string' || !KINDS.has(e.kind)) return null;
   return {
@@ -196,7 +209,7 @@ function error(value: unknown, now: number): ErrorRow | null {
     page: like(e.page, PAGE) ?? '/other',
     kind: e.kind,
     said,
-    place: words(e.where, 200),
+    place: words(e.where, 200, 'place'),
     after: ms(e.after),
     before: requests(e.before, 10),
   };

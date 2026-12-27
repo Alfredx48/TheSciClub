@@ -173,7 +173,11 @@ export function logError(kind: string, said: string, where: string | null, scree
     after: on ? since(on, now) : null,
     before: on ? on.requests.slice(-10) : [],
   });
-  if (address) timer ??= setTimeout(sendErrors, WAIT_MS);
+  if (errors.length > 20) errors.shift();
+  if (address) {
+    updateKept(errors, false);
+    timer ??= setTimeout(sendErrors, WAIT_MS);
+  }
 }
 
 /** Whether what a page showed had come from the club by then, or was a copy kept on the device. */
@@ -216,29 +220,42 @@ function send(going: readonly Page[], broken: readonly Kept[] = []): void {
       body,
       keepalive: true,
       credentials: 'omit',
-    }).catch(() => {
-      keep(broken);
-    });
+    })
+      .then((response) => {
+        if (response.ok || (!worth.length && (response.status === 400 || response.status === 413)))
+          updateKept(broken, true);
+      })
+      .catch(() => undefined);
   } catch {
-    keep(broken);
+    // The errors are already waiting for the next opening.
   }
 }
 
-/** Errors that could not be sent wait here for the next opening, twenty at most. */
-function keep(unsent: readonly Kept[]): void {
-  if (unsent.length === 0) return;
+// Save before the app can close. A late acknowledgement must not erase
+// newer errors. Only errors have IDs and can safely be sent again.
+function updateKept(batch: readonly Kept[], acknowledged: boolean): void {
+  if (!batch.length) return;
   try {
-    localStorage.setItem(KEPT, JSON.stringify([...takeKept(), ...unsent].slice(-20)));
+    const pending = new Map(readKept().map((error) => [error.id, error]));
+    for (const error of batch) {
+      if (acknowledged) pending.delete(error.id);
+      else pending.set(error.id, error);
+    }
+    if (pending.size) localStorage.setItem(KEPT, JSON.stringify([...pending.values()].slice(-20)));
+    else localStorage.removeItem(KEPT);
   } catch {
-    // Storage full or blocked: they are dropped.
+    // Storage may be blocked or full. The in-memory batch still goes.
   }
 }
 
-function takeKept(): Kept[] {
+function readKept(): Kept[] {
   try {
     const kept: unknown = JSON.parse(localStorage.getItem(KEPT) ?? '[]');
-    localStorage.removeItem(KEPT);
-    return Array.isArray(kept) ? (kept as Kept[]) : [];
+    return Array.isArray(kept)
+      ? (kept as (Kept | null)[])
+          .filter((e): e is Kept => typeof e?.id === 'string' && Date.now() - e.at < 30 * 86400000)
+          .slice(-20)
+      : [];
   } catch {
     return [];
   }
@@ -264,7 +281,7 @@ export function startVisitLog(to: string | null = logAddress()): void {
   void appVersion().then((v) => {
     version = v;
   });
-  errors.unshift(...takeKept());
+  errors = [...readKept(), ...errors].slice(-20);
   if (errors.length > 0) timer ??= setTimeout(sendErrors, WAIT_MS);
 }
 

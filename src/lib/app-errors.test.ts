@@ -17,6 +17,7 @@ afterEach(() => {
 // member typed or anything naming them leaves the phone in the message.
 describe('the app reports its crashes', () => {
   it('takes addresses, ids, links and long numbers out of the message', () => {
+    expect(scrub('Call (202) 555-0118')).toBe('Call <phone>');
     expect(
       scrub(
         'Could not load bo@example.com for 3f2b1c9e-1d2a-4b3c-8d4e-5f6a7b8c9d0e at https://x.supabase.co/rest/v1/members?id=eq.3f2b1c9e-1d2a-4b3c-8d4e-5f6a7b8c9d0e (code 4155551234)',

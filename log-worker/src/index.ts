@@ -85,7 +85,7 @@ async function receive(request: Request, env: Env, headers: Headers): Promise<Re
     const saved = await log(env).fetch(
       new Request('https://log/keep', { method: 'POST', body: JSON.stringify(kept) }),
     );
-    if (!saved.ok) return answer(503, headers);
+    if (!saved.ok) return answer(saved.status === 429 ? 429 : 503, headers);
   }
   return answer(204, headers);
 }
@@ -182,11 +182,9 @@ export class ClubLog {
         pages: PageRow[];
         errors: ErrorRow[];
       };
-      storage.transactionSync(() => {
-        keep(storage.sql, pages, errors, now);
-      });
+      const accepted = storage.transactionSync(() => keep(storage.sql, pages, errors, now));
       await this.setNightly();
-      return new Response(null, { status: 204 });
+      return new Response(null, { status: accepted ? 204 : 429 });
     }
     if (url.pathname === '/server-errors') return Response.json({ bad: badHour(storage.sql, now) });
     const key = `${url.pathname}${url.search}`;

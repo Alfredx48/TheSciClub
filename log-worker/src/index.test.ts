@@ -225,10 +225,10 @@ describe('the server error alert', () => {
     add(8 * HOUR, 500, 50);
     expect(badHour(sql, NOW)).toBeNull();
     add(HOUR, 503, 1);
-    expect(badHour(sql, NOW)).toEqual({ hour, failed: 10, total: 50 });
+    expect(badHour(sql, NOW)).toEqual({ hour, failed: 10, total: 30 });
     // 10 of 200 is not over 5%.
     add(HOUR, 200, 100);
-    add(HOUR, 200, 50);
+    add(HOUR, 200, 70);
     expect(badHour(sql, NOW)).toBeNull();
   });
 });
@@ -256,5 +256,172 @@ describe('who may read it', () => {
     expect((await read({ ...site, Authorization: 'Bearer a-member' })).status).toBe(403);
     access.mockResolvedValueOnce(Response.json('read'));
     expect((await read({ ...site, Authorization: 'Bearer an-administrator' })).status).toBe(200);
+  });
+});
+
+it('counts a request and tap after Pacific midnight once even on a page opened yesterday', () => {
+  const sql = database();
+  const midnight = dayStart('2026-12-19');
+  const { pages } = clean(
+    sent({}, [{ ago: NOW - midnight + 1000, requests: [['rpc:home_feed', 2000, 2200, 503]] }]),
+    NOW,
+  );
+  keep(sql, pages, [], NOW);
+  settle(sql, NOW);
+  expect(
+    sql
+      .exec(
+        "select day, kind from totals where kind='request' or (kind='action' and name='all') order by kind",
+      )
+      .toArray(),
+  ).toEqual([
+    { day: '2026-12-19', kind: 'action' },
+    { day: '2026-12-19', kind: 'request' },
+  ]);
+});
+
+it('includes an offline error even if no page openings were received', () => {
+  const sql = database();
+  const { errors } = clean(
+    {
+      errors: [
+        {
+          ago: 72 * HOUR,
+          id: 'error-0001',
+          visit: 'visit-0001',
+          app: 'iphone',
+          kind: 'shown',
+          said: 'Try again.',
+        },
+      ],
+    },
+    NOW,
+  );
+  keep(sql, [], errors, NOW);
+  settle(sql, NOW);
+  expect(sql.exec("select name from totals where kind='error'").toArray()).toEqual([
+    { name: 'Try again.' },
+  ]);
+});
+
+it('adds a delayed error to a finished day only once and filters contact details', () => {
+  const sql = database();
+  const ago = 4 * 24 * HOUR;
+  keep(
+    sql,
+    clean(sent({}, [{ ago, requests: [['rpc:home_feed', 100, 400, 200]] }]), NOW).pages,
+    [],
+    NOW,
+  );
+  settle(sql, NOW);
+  sql.exec(`create trigger protect_pages before delete on totals
+    when old.kind <> 'error' begin select raise(abort, 'unnecessary page rebuild'); end;`);
+  const { errors } = clean(
+    {
+      errors: [
+        {
+          ago,
+          id: 'error-0001',
+          visit: 'visit-0001',
+          app: 'iphone',
+          kind: 'shown',
+          said: 'Call (202) 555-0118',
+          where: 'https://example.invalid/page?token=private',
+        },
+      ],
+    },
+    NOW,
+  );
+  keep(sql, [], errors, NOW);
+  keep(sql, [], errors, NOW);
+  // The finished page totals must remain available without the raw page.
+  sql.exec('delete from pages');
+  expect(new Reader(sql, NOW).pageSpeed(7).find((r) => r.metric === 'rpc:home_feed')?.samples).toBe(
+    1,
+  );
+  settle(sql, NOW);
+  const totals = sql.exec("select name,detail from totals where kind='error'").toArray();
+  expect(totals).toHaveLength(1);
+  expect(JSON.stringify([errors, totals])).not.toMatch(/0118|private/);
+});
+
+it('keeps watching server responses after page storage fills, without counting offline requests', () => {
+  const sql = database();
+  sql.exec('insert into days(day,kept) values (?,30000)', dayOf(NOW));
+  for (const status of [0, 0, 500]) {
+    const { pages } = clean(
+      sent({}, [
+        {
+          ago: HOUR,
+          requests: Array.from({ length: status ? 10 : 100 }, () => [
+            'rpc:home_feed',
+            0,
+            10,
+            status,
+          ]),
+        },
+      ]),
+      NOW,
+    );
+    keep(sql, pages, [], NOW);
+  }
+  expect(badHour(sql, NOW)).toEqual({ hour: NOW - HOUR, total: 10, failed: 10 });
+  expect(sql.exec('select count(*) n from pages').toArray()).toEqual([{ n: 0 }]);
+});
+
+it('limits delayed reports by receipt time, including across a ten-minute boundary', () => {
+  const sql = database();
+  for (let i = 0; i < 101; i++) {
+    const { errors } = clean(
+      {
+        errors: Array.from({ length: 20 }, (_, j) => ({
+          ago: HOUR,
+          id: `error-${i}-${j}`,
+          visit: 'visit-0001',
+          app: 'iphone',
+          kind: 'shown',
+          said: 'Try again.',
+        })),
+      },
+      NOW,
+    );
+    keep(sql, [], errors, i === 100 ? NOW : NOW - 1);
+  }
+  expect(sql.exec('select count(*) n from errors').toArray()).toEqual([{ n: 2000 }]);
+  sql.exec('update error_days set n=5000');
+  const late = clean(
+    {
+      errors: [
+        {
+          ago: HOUR,
+          id: 'late-0001',
+          visit: 'visit-0001',
+          app: 'iphone',
+          kind: 'shown',
+          said: 'Late',
+        },
+      ],
+    },
+    NOW,
+  ).errors;
+  expect(keep(sql, [], late, NOW + HOUR)).toBe(false);
+  expect(sql.exec('select count(*) n from errors').toArray()).toEqual([{ n: 2000 }]);
+  expect(keep(sql, [], late, NOW + 24 * HOUR)).toBe(true);
+  expect(sql.exec('select count(*) n from errors').toArray()).toEqual([{ n: 2001 }]);
+});
+
+it('keeps SQLSTATE and the exact location of a crash', () => {
+  const from = {
+    ago: 5,
+    id: 'error-0001',
+    visit: 'visit-0001',
+    app: 'iphone',
+    kind: 'database',
+    said: '23505: duplicate key',
+    where: 'assets/index-B1a2.js:12:45678',
+  };
+  expect(clean({ errors: [from] }, NOW).errors[0]).toMatchObject({
+    said: from.said,
+    place: from.where,
   });
 });

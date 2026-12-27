@@ -57,6 +57,7 @@ export function scrub(message: string): string {
         return '<url>';
       }
     })
+    .replace(/(?:\+?1[ .-]?)?(?:\(\d{3}\)[ .-]?|\d{3}[ .-])\d{3}[ .-]?\d{4}\b/g, '<phone>')
     .replace(/\b\d{5,}\b/g, '<n>')
     .replace(/\s+/g, ' ')
     .trim()
@@ -162,7 +163,7 @@ const WITHOUT_WORDS: readonly [RegExp, string][] = [
   // peers/create-email-editor.tsx: what an administrator typed between braces.
   [/^.+ would go out as typed/, '<words> would go out as typed'],
   // A telephone number as the app writes one: (555) 123-4567.
-  [/\(?\d{3}\)?[ .-]\d{3}[ .-]\d{4}\b/g, '<phone>'],
+  [/(?:\(\d{3}\)[ .-]?|\d{3}[ .-])\d{3}[ .-]?\d{4}\b/g, '<phone>'],
 ];
 
 function withoutWords(message: string): string {
