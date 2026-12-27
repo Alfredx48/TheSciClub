@@ -708,135 +708,17 @@
   },
   {
     "id": "ORG-031",
-    "slug": "california-state-parks-mendocino-sector-mendocino-land-trust",
-    "name": "California State Parks Mendocino Sector / Mendocino Land Trust",
+    "slug": "mendocino-land-trust",
+    "name": "Mendocino Land Trust",
     "website": "https://www.mendocinolandtrust.org/",
     "places": [
-      {
-        "id": "ORG-031-1",
-        "name": "Navarro River Redwoods State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/435",
-            "note": "No chair on site, pick up at Van Damme or MacKerricher"
-          }
-        ],
-        "city": "Albion",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 39.175,
-        "longitude": -123.6768
-      },
-      {
-        "id": "ORG-031-2",
-        "name": "Westport-Union Landing State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/440",
-            "note": "No chair on site, pick up at Van Damme or MacKerricher"
-          }
-        ],
-        "city": "Westport",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 39.6761,
-        "longitude": -123.7905
-      },
-      {
-        "id": "ORG-031-3",
-        "name": "Van Damme State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/433"
-          }
-        ],
-        "city": "Little River",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 39.2729,
-        "longitude": -123.791
-      },
-      {
-        "id": "ORG-031-4",
-        "name": "MacKerricher State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/436"
-          }
-        ],
-        "city": "Fort Bragg",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 39.5193,
-        "longitude": -123.7788
-      },
-      {
-        "id": "ORG-031-5",
-        "name": "Big River Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/436",
-            "note": "No chair on site, pick up at Van Damme or MacKerricher"
-          }
-        ],
-        "city": "Mendocino",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 39.3016,
-        "longitude": -123.7961
-      },
-      {
-        "id": "ORG-031-6",
-        "name": "Russian Gulch State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/432",
-            "note": "No chair on site, pick up at Van Damme or MacKerricher"
-          }
-        ],
-        "city": "Mendocino",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 39.3285,
-        "longitude": -123.8049
-      },
-      {
-        "id": "ORG-031-7",
-        "name": "Caspar Headlands State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/436",
-            "note": "No chair on site, pick up at Van Damme or MacKerricher"
-          }
-        ],
-        "city": "Caspar",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 39.3599,
-        "longitude": -123.8172
-      },
       {
         "id": "ORG-031-8",
         "name": "Hare Creek Beach",
         "programs": [
           {
             "name": "Beach wheelchairs",
-            "link": "https://www.mendocinolandtrust.org/our-projects/beach-accessibility/",
-            "note": "Pick up at the Mendocino Land Trust"
+            "link": "https://www.mendocinolandtrust.org/our-projects/beach-accessibility/"
           }
         ],
         "city": "Fort Bragg",
@@ -1177,139 +1059,16 @@
   },
   {
     "id": "ORG-050",
-    "slug": "friends-of-santa-cruz-state-parks-ca-state-parks-santa-cruz",
-    "name": "Friends of Santa Cruz State Parks / CA State Parks Santa Cruz District",
+    "slug": "friends-of-santa-cruz-state-parks",
+    "name": "Friends of Santa Cruz State Parks",
     "website": "https://thatsmypark.org/",
     "places": [
       {
-        "id": "ORG-050-1",
-        "name": "New Brighton State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/542"
-          }
-        ],
-        "city": "Capitola",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.9799,
-        "longitude": -121.9379
-      },
-      {
-        "id": "ORG-050-2",
-        "name": "Manresa State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/545"
-          }
-        ],
-        "city": "Watsonville",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.9199,
-        "longitude": -121.8529
-      },
-      {
-        "id": "ORG-050-3",
-        "name": "Natural Bridges State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/541"
-          }
-        ],
+        "id": "ORG-050",
         "city": "Santa Cruz",
         "region": "CA",
         "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.952,
-        "longitude": -122.0575
-      },
-      {
-        "id": "ORG-050-4",
-        "name": "Seabright Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/547",
-            "note": "Lifeguards bring it, call 831-345-2038"
-          }
-        ],
-        "city": "Santa Cruz",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.9633,
-        "longitude": -122.0077
-      },
-      {
-        "id": "ORG-050-5",
-        "name": "Twin Lakes State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/547",
-            "note": "Lifeguards bring it, call 831-345-2038"
-          }
-        ],
-        "city": "Santa Cruz",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.9612,
-        "longitude": -121.997
-      },
-      {
-        "id": "ORG-050-6",
-        "name": "Seacliff State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/543"
-          }
-        ],
-        "city": "Aptos",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.9726,
-        "longitude": -121.9125
-      },
-      {
-        "id": "ORG-050-7",
-        "name": "Sunset State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/544"
-          }
-        ],
-        "city": "Watsonville",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.8828,
-        "longitude": -121.8285
-      },
-      {
-        "id": "ORG-050-8",
-        "name": "Palm Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/544"
-          }
-        ],
-        "city": "Watsonville",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.8668,
-        "longitude": -121.8198
+        "sports": ["beach"]
       }
     ]
   },
@@ -7953,690 +7712,6 @@
         "sports": ["fitness", "shooting", "swimming"],
         "latitude": 36.8601,
         "longitude": -119.7568
-      }
-    ]
-  },
-  {
-    "id": "ORG-546",
-    "slug": "california-state-parks",
-    "name": "California State Parks",
-    "website": "https://www.parks.ca.gov/",
-    "places": [
-      {
-        "id": "ORG-546-1",
-        "name": "Empire Mine State Historic Park",
-        "programs": [
-          {
-            "name": "All-terrain wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/499"
-          }
-        ],
-        "city": "Grass Valley",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["trails"],
-        "latitude": 39.2074,
-        "longitude": -121.0462
-      },
-      {
-        "id": "ORG-546-2",
-        "name": "Antelope Valley Indian Museum State Historic Park",
-        "programs": [
-          {
-            "name": "All-terrain wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/632"
-          }
-        ],
-        "city": "Lancaster",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["trails"],
-        "latitude": 34.6499,
-        "longitude": -117.85
-      },
-      {
-        "id": "ORG-546-3",
-        "name": "Año Nuevo State Park",
-        "programs": [
-          {
-            "name": "Accessible tours",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/523"
-          }
-        ],
-        "city": "Pescadero",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["trails"],
-        "latitude": 37.124,
-        "longitude": -122.3085
-      },
-      {
-        "id": "ORG-546-4",
-        "name": "Point Lobos State Natural Reserve",
-        "programs": [
-          {
-            "name": "Accessible tours",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/571"
-          }
-        ],
-        "city": "Carmel",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["trails"],
-        "latitude": 36.516,
-        "longitude": -121.9371
-      },
-      {
-        "id": "ORG-546-5",
-        "name": "Bothe-Napa Valley State Park",
-        "programs": [
-          {
-            "name": "Accessible pools",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/477"
-          }
-        ],
-        "city": "Calistoga",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["swimming"],
-        "latitude": 38.5532,
-        "longitude": -122.5257
-      },
-      {
-        "id": "ORG-546-6",
-        "name": "Grover Hot Springs State Park",
-        "programs": [
-          {
-            "name": "Accessible pools",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/508"
-          }
-        ],
-        "city": "Markleeville",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["swimming"],
-        "latitude": 38.696,
-        "longitude": -119.843
-      },
-      {
-        "id": "ORG-546-7",
-        "name": "Armstrong Redwoods State Natural Reserve",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/450"
-          }
-        ],
-        "city": "Guerneville",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 38.532,
-        "longitude": -123.003
-      },
-      {
-        "id": "ORG-546-8",
-        "name": "McArthur-Burney Falls State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/455"
-          }
-        ],
-        "city": "Burney",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 41.011,
-        "longitude": -121.6496
-      },
-      {
-        "id": "ORG-546-9",
-        "name": "Folsom Lake State Recreation Area",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/500"
-          }
-        ],
-        "city": "Folsom",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 38.7089,
-        "longitude": -121.1704
-      },
-      {
-        "id": "ORG-546-10",
-        "name": "Caswell Memorial State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/557"
-          }
-        ],
-        "city": "Ripon",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 37.7,
-        "longitude": -121.1829
-      },
-      {
-        "id": "ORG-546-11",
-        "name": "San Luis Reservoir State Recreation Area",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/558"
-          }
-        ],
-        "city": "Gustine",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 37.0363,
-        "longitude": -121.0918
-      },
-      {
-        "id": "ORG-546-12",
-        "name": "Lake Perris State Recreation Area",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/651"
-          }
-        ],
-        "city": "Perris",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 33.86,
-        "longitude": -117.2028
-      },
-      {
-        "id": "ORG-546-13",
-        "name": "Montaña de Oro State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/592"
-          }
-        ],
-        "city": "Los Osos",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 35.3002,
-        "longitude": -120.8629
-      },
-      {
-        "id": "ORG-546-14",
-        "name": "Cardiff State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/656"
-          }
-        ],
-        "city": "Cardiff-by-the-Sea",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 33.0028,
-        "longitude": -117.278
-      },
-      {
-        "id": "ORG-546-15",
-        "name": "Prairie Creek Redwoods State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/415"
-          }
-        ],
-        "city": "Orick",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 41.3638,
-        "longitude": -124.0209
-      },
-      {
-        "id": "ORG-546-16",
-        "name": "Silver Strand State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/654"
-          }
-        ],
-        "city": "Coronado",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 32.635,
-        "longitude": -117.1418
-      },
-      {
-        "id": "ORG-546-17",
-        "name": "Torrey Pines State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/658"
-          }
-        ],
-        "city": "San Diego",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 32.9175,
-        "longitude": -117.2591
-      },
-      {
-        "id": "ORG-546-18",
-        "name": "San Elijo State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/662",
-            "note": "Chair is at Cardiff State Beach"
-          }
-        ],
-        "city": "Cardiff-by-the-Sea",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 33.0253,
-        "longitude": -117.2868
-      },
-      {
-        "id": "ORG-546-19",
-        "name": "South Carlsbad State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/660"
-          }
-        ],
-        "city": "Carlsbad",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 33.0988,
-        "longitude": -117.317
-      },
-      {
-        "id": "ORG-546-20",
-        "name": "San Onofre State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/647"
-          }
-        ],
-        "city": "San Clemente",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 33.3809,
-        "longitude": -117.5808
-      },
-      {
-        "id": "ORG-546-21",
-        "name": "San Clemente State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/646"
-          }
-        ],
-        "city": "San Clemente",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 33.4052,
-        "longitude": -117.6071
-      },
-      {
-        "id": "ORG-546-22",
-        "name": "Doheny State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/645"
-          }
-        ],
-        "city": "Dana Point",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 33.4608,
-        "longitude": -117.6816
-      },
-      {
-        "id": "ORG-546-23",
-        "name": "Bolsa Chica State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/642"
-          }
-        ],
-        "city": "Huntington Beach",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 33.6898,
-        "longitude": -118.0432
-      },
-      {
-        "id": "ORG-546-24",
-        "name": "Huntington State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/643"
-          }
-        ],
-        "city": "Huntington Beach",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 33.6393,
-        "longitude": -117.9743
-      },
-      {
-        "id": "ORG-546-25",
-        "name": "Leo Carrillo State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/616"
-          }
-        ],
-        "city": "Malibu",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 34.0445,
-        "longitude": -118.934
-      },
-      {
-        "id": "ORG-546-26",
-        "name": "Point Mugu State Park, Sycamore Cove",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/630"
-          }
-        ],
-        "city": "Malibu",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 34.0761,
-        "longitude": -119.0225
-      },
-      {
-        "id": "ORG-546-27",
-        "name": "McGrath State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/607"
-          }
-        ],
-        "city": "Oxnard",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 34.2112,
-        "longitude": -119.2566
-      },
-      {
-        "id": "ORG-546-28",
-        "name": "San Buenaventura State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/600"
-          }
-        ],
-        "city": "Ventura",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 34.2681,
-        "longitude": -119.2804
-      },
-      {
-        "id": "ORG-546-29",
-        "name": "Carpinteria State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/599"
-          }
-        ],
-        "city": "Carpinteria",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 34.3894,
-        "longitude": -119.5192
-      },
-      {
-        "id": "ORG-546-30",
-        "name": "El Capitán State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/601"
-          }
-        ],
-        "city": "Goleta",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 34.4588,
-        "longitude": -120.0252
-      },
-      {
-        "id": "ORG-546-31",
-        "name": "Refugio State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/603"
-          }
-        ],
-        "city": "Goleta",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 34.4614,
-        "longitude": -120.0649
-      },
-      {
-        "id": "ORG-546-32",
-        "name": "Gaviota State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/606"
-          }
-        ],
-        "city": "Gaviota",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 34.4708,
-        "longitude": -120.2271
-      },
-      {
-        "id": "ORG-546-33",
-        "name": "Asilomar State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/566"
-          }
-        ],
-        "city": "Pacific Grove",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.6211,
-        "longitude": -121.9381
-      },
-      {
-        "id": "ORG-546-34",
-        "name": "Monterey State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/576"
-          }
-        ],
-        "city": "Monterey",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 36.6008,
-        "longitude": -121.8886
-      },
-      {
-        "id": "ORG-546-35",
-        "name": "Half Moon Bay State Beach, Francis Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/531"
-          }
-        ],
-        "city": "Half Moon Bay",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 37.4652,
-        "longitude": -122.4465
-      },
-      {
-        "id": "ORG-546-36",
-        "name": "Tomales Bay State Park, Heart's Desire Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/470"
-          }
-        ],
-        "city": "Inverness",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 38.1314,
-        "longitude": -122.8936
-      },
-      {
-        "id": "ORG-546-37",
-        "name": "Sonoma Coast State Park, Wright's Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/451"
-          }
-        ],
-        "city": "Bodega Bay",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 38.4039,
-        "longitude": -123.0987
-      },
-      {
-        "id": "ORG-546-38",
-        "name": "Sonoma Coast State Park, Bodega Dunes",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/451"
-          }
-        ],
-        "city": "Bodega Bay",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 38.3376,
-        "longitude": -123.0561
-      },
-      {
-        "id": "ORG-546-39",
-        "name": "Fort Ross State Historic Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/449"
-          }
-        ],
-        "city": "Jenner",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 38.516,
-        "longitude": -123.246
-      },
-      {
-        "id": "ORG-546-40",
-        "name": "Sue-meg State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/417",
-            "note": "For use at nearby beaches, not here"
-          }
-        ],
-        "city": "Trinidad",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 41.1365,
-        "longitude": -124.1552
-      },
-      {
-        "id": "ORG-546-41",
-        "name": "Trinidad State Beach",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/418",
-            "note": "No chair on site, pick up at Sue-meg"
-          }
-        ],
-        "city": "Trinidad",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 41.0615,
-        "longitude": -124.1412
-      },
-      {
-        "id": "ORG-546-42",
-        "name": "Humboldt Lagoons State Park",
-        "programs": [
-          {
-            "name": "Beach wheelchairs",
-            "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/416",
-            "note": "Sue-meg staff arrange it, 707-677-3570"
-          }
-        ],
-        "city": "Trinidad",
-        "region": "CA",
-        "country": "USA",
-        "sports": ["beach"],
-        "latitude": 41.2226,
-        "longitude": -124.1087
       }
     ]
   },
@@ -98013,6 +97088,1350 @@
         "latitude": 43.0409,
         "longitude": -87.898,
         "sports": ["court"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5029",
+    "slug": "sue-meg-state-park",
+    "name": "Sue-meg State Park",
+    "website": "https://www.parks.ca.gov/?page_id=417",
+    "places": [
+      {
+        "id": "ORG-5029",
+        "name": "Sue-meg State Park",
+        "city": "Trinidad",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 41.1365,
+        "longitude": -124.1552,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5030",
+    "slug": "trinidad-state-beach",
+    "name": "Trinidad State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=418",
+    "places": [
+      {
+        "id": "ORG-5030",
+        "name": "Trinidad State Beach",
+        "city": "Trinidad",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 41.0615,
+        "longitude": -124.1412,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5031",
+    "slug": "humboldt-lagoons-state-park",
+    "name": "Humboldt Lagoons State Park",
+    "website": "https://www.parks.ca.gov/?page_id=416",
+    "places": [
+      {
+        "id": "ORG-5031",
+        "name": "Humboldt Lagoons State Park",
+        "city": "Trinidad",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 41.2226,
+        "longitude": -124.1087,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5032",
+    "slug": "prairie-creek-redwoods-state-park",
+    "name": "Prairie Creek Redwoods State Park",
+    "website": "https://www.parks.ca.gov/?page_id=415",
+    "places": [
+      {
+        "id": "ORG-5032",
+        "name": "Prairie Creek Redwoods State Park",
+        "city": "Orick",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 41.3638,
+        "longitude": -124.0209,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5033",
+    "slug": "humboldt-redwoods-state-park",
+    "name": "Humboldt Redwoods State Park",
+    "website": "https://www.parks.ca.gov/?page_id=425",
+    "places": [
+      {
+        "id": "ORG-5033",
+        "name": "Humboldt Redwoods State Park",
+        "city": "Weott",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 40.3072,
+        "longitude": -123.908,
+        "sports": ["horses", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5034",
+    "slug": "mackerricher-state-park",
+    "name": "MacKerricher State Park",
+    "website": "https://www.parks.ca.gov/?page_id=436",
+    "places": [
+      {
+        "id": "ORG-5034",
+        "name": "MacKerricher State Park",
+        "city": "Fort Bragg",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.5193,
+        "longitude": -123.7788,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5035",
+    "slug": "van-damme-state-park",
+    "name": "Van Damme State Park",
+    "website": "https://www.parks.ca.gov/?page_id=433",
+    "places": [
+      {
+        "id": "ORG-5035",
+        "name": "Van Damme State Park",
+        "city": "Little River",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.2729,
+        "longitude": -123.791,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5036",
+    "slug": "caspar-headlands-state-beach",
+    "name": "Caspar Headlands State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=444",
+    "places": [
+      {
+        "id": "ORG-5036",
+        "name": "Caspar Headlands State Beach",
+        "city": "Caspar",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.3599,
+        "longitude": -123.8172,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5037",
+    "slug": "mendocino-headlands-state-park-big-river-beach",
+    "name": "Mendocino Headlands State Park, Big River Beach",
+    "website": "https://www.parks.ca.gov/?page_id=442",
+    "places": [
+      {
+        "id": "ORG-5037",
+        "name": "Mendocino Headlands State Park, Big River Beach",
+        "city": "Mendocino",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.3016,
+        "longitude": -123.7961,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5038",
+    "slug": "russian-gulch-state-park",
+    "name": "Russian Gulch State Park",
+    "website": "https://www.parks.ca.gov/?page_id=432",
+    "places": [
+      {
+        "id": "ORG-5038",
+        "name": "Russian Gulch State Park",
+        "city": "Mendocino",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.3285,
+        "longitude": -123.8049,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5039",
+    "slug": "navarro-river-redwoods-state-park",
+    "name": "Navarro River Redwoods State Park",
+    "website": "https://www.parks.ca.gov/?page_id=435",
+    "places": [
+      {
+        "id": "ORG-5039",
+        "name": "Navarro River Redwoods State Park",
+        "city": "Albion",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.175,
+        "longitude": -123.6768,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5040",
+    "slug": "westport-union-landing-state-beach",
+    "name": "Westport-Union Landing State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=440",
+    "places": [
+      {
+        "id": "ORG-5040",
+        "name": "Westport-Union Landing State Beach",
+        "city": "Westport",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.6761,
+        "longitude": -123.7905,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5041",
+    "slug": "fort-ross-state-historic-park",
+    "name": "Fort Ross State Historic Park",
+    "website": "https://www.parks.ca.gov/?page_id=449",
+    "places": [
+      {
+        "id": "ORG-5041",
+        "name": "Fort Ross State Historic Park",
+        "city": "Jenner",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.516,
+        "longitude": -123.246,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5042",
+    "slug": "sonoma-coast-state-park",
+    "name": "Sonoma Coast State Park",
+    "website": "https://www.parks.ca.gov/?page_id=451",
+    "places": [
+      {
+        "id": "ORG-5042-1",
+        "name": "Sonoma Coast State Park, Wright's Beach",
+        "city": "Bodega Bay",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.4039,
+        "longitude": -123.0987,
+        "sports": ["beach", "trails"]
+      },
+      {
+        "id": "ORG-5042-2",
+        "name": "Sonoma Coast State Park, Bodega Dunes",
+        "city": "Bodega Bay",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.3376,
+        "longitude": -123.0561,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5043",
+    "slug": "armstrong-redwoods-state-natural-reserve",
+    "name": "Armstrong Redwoods State Natural Reserve",
+    "website": "https://www.parks.ca.gov/?page_id=450",
+    "places": [
+      {
+        "id": "ORG-5043",
+        "name": "Armstrong Redwoods State Natural Reserve",
+        "city": "Guerneville",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.532,
+        "longitude": -123.003,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5044",
+    "slug": "tomales-bay-state-park",
+    "name": "Tomales Bay State Park",
+    "website": "https://www.parks.ca.gov/?page_id=470",
+    "places": [
+      {
+        "id": "ORG-5044",
+        "name": "Tomales Bay State Park",
+        "city": "Inverness",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.1314,
+        "longitude": -122.8936,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5045",
+    "slug": "china-camp-state-park",
+    "name": "China Camp State Park",
+    "website": "https://www.parks.ca.gov/?page_id=466",
+    "places": [
+      {
+        "id": "ORG-5045",
+        "name": "China Camp State Park",
+        "city": "San Rafael",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.0006,
+        "longitude": -122.4614,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5046",
+    "slug": "angel-island-state-park",
+    "name": "Angel Island State Park",
+    "website": "https://www.parks.ca.gov/?page_id=468",
+    "places": [
+      {
+        "id": "ORG-5046",
+        "name": "Angel Island State Park",
+        "city": "Tiburon",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.8729,
+        "longitude": -122.4559,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5047",
+    "slug": "half-moon-bay-state-beach",
+    "name": "Half Moon Bay State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=531",
+    "places": [
+      {
+        "id": "ORG-5047",
+        "name": "Half Moon Bay State Beach",
+        "city": "Half Moon Bay",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.4652,
+        "longitude": -122.4465,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5048",
+    "slug": "ano-nuevo-state-park",
+    "name": "Año Nuevo State Park",
+    "website": "https://www.parks.ca.gov/?page_id=523",
+    "places": [
+      {
+        "id": "ORG-5048",
+        "name": "Año Nuevo State Park",
+        "city": "Pescadero",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.124,
+        "longitude": -122.3085,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5049",
+    "slug": "trione-annadel-state-park",
+    "name": "Trione-Annadel State Park",
+    "website": "https://www.parks.ca.gov/?page_id=480",
+    "places": [
+      {
+        "id": "ORG-5049",
+        "name": "Trione-Annadel State Park",
+        "city": "Santa Rosa",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.4519,
+        "longitude": -122.6335,
+        "sports": ["trails", "horses"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5050",
+    "slug": "jack-london-state-historic-park",
+    "name": "Jack London State Historic Park",
+    "website": "https://www.parks.ca.gov/?page_id=478",
+    "places": [
+      {
+        "id": "ORG-5050",
+        "name": "Jack London State Historic Park",
+        "city": "Glen Ellen",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.3567,
+        "longitude": -122.544,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5051",
+    "slug": "bothe-napa-valley-state-park",
+    "name": "Bothe-Napa Valley State Park",
+    "website": "https://www.parks.ca.gov/?page_id=477",
+    "places": [
+      {
+        "id": "ORG-5051",
+        "name": "Bothe-Napa Valley State Park",
+        "city": "Calistoga",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.5532,
+        "longitude": -122.5257,
+        "sports": ["swimming", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5052",
+    "slug": "brannan-island-state-recreation-area",
+    "name": "Brannan Island State Recreation Area",
+    "website": "https://www.parks.ca.gov/?page_id=487",
+    "places": [
+      {
+        "id": "ORG-5052",
+        "name": "Brannan Island State Recreation Area",
+        "city": "Rio Vista",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.1106,
+        "longitude": -121.6984,
+        "sports": ["fishing", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5053",
+    "slug": "bethany-reservoir-state-recreation-area",
+    "name": "Bethany Reservoir State Recreation Area",
+    "website": "https://www.parks.ca.gov/?page_id=562",
+    "places": [
+      {
+        "id": "ORG-5053",
+        "name": "Bethany Reservoir State Recreation Area",
+        "city": "Byron",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.7829,
+        "longitude": -121.6172,
+        "sports": ["fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5054",
+    "slug": "henry-cowell-redwoods-state-park",
+    "name": "Henry Cowell Redwoods State Park",
+    "website": "https://www.parks.ca.gov/?page_id=546",
+    "places": [
+      {
+        "id": "ORG-5054",
+        "name": "Henry Cowell Redwoods State Park",
+        "city": "Felton",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.0401,
+        "longitude": -122.064,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5055",
+    "slug": "natural-bridges-state-beach",
+    "name": "Natural Bridges State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=541",
+    "places": [
+      {
+        "id": "ORG-5055",
+        "name": "Natural Bridges State Beach",
+        "city": "Santa Cruz",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.952,
+        "longitude": -122.0575,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5056",
+    "slug": "twin-lakes-state-beach",
+    "name": "Twin Lakes State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=547",
+    "places": [
+      {
+        "id": "ORG-5056-1",
+        "name": "Twin Lakes State Beach",
+        "city": "Santa Cruz",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.9612,
+        "longitude": -121.997,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5056-2",
+        "name": "Seabright Beach",
+        "city": "Santa Cruz",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.9633,
+        "longitude": -122.0077,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5057",
+    "slug": "new-brighton-state-beach",
+    "name": "New Brighton State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=542",
+    "places": [
+      {
+        "id": "ORG-5057",
+        "name": "New Brighton State Beach",
+        "city": "Capitola",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.9799,
+        "longitude": -121.9379,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5058",
+    "slug": "seacliff-state-beach",
+    "name": "Seacliff State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=543",
+    "places": [
+      {
+        "id": "ORG-5058",
+        "name": "Seacliff State Beach",
+        "city": "Aptos",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.9726,
+        "longitude": -121.9125,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5059",
+    "slug": "manresa-state-beach",
+    "name": "Manresa State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=545",
+    "places": [
+      {
+        "id": "ORG-5059",
+        "name": "Manresa State Beach",
+        "city": "Watsonville",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.9199,
+        "longitude": -121.8529,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5060",
+    "slug": "sunset-state-beach",
+    "name": "Sunset State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=544",
+    "places": [
+      {
+        "id": "ORG-5060-1",
+        "name": "Sunset State Beach",
+        "city": "Watsonville",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.8828,
+        "longitude": -121.8285,
+        "sports": ["beach"]
+      },
+      {
+        "id": "ORG-5060-2",
+        "name": "Palm Beach",
+        "city": "Watsonville",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.8668,
+        "longitude": -121.8198,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5061",
+    "slug": "monterey-state-beach",
+    "name": "Monterey State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=576",
+    "places": [
+      {
+        "id": "ORG-5061",
+        "name": "Monterey State Beach",
+        "city": "Monterey",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.6008,
+        "longitude": -121.8886,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5062",
+    "slug": "asilomar-state-beach",
+    "name": "Asilomar State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=566",
+    "places": [
+      {
+        "id": "ORG-5062",
+        "name": "Asilomar State Beach",
+        "city": "Pacific Grove",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.6211,
+        "longitude": -121.9381,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5063",
+    "slug": "point-lobos-state-natural-reserve",
+    "name": "Point Lobos State Natural Reserve",
+    "website": "https://www.parks.ca.gov/?page_id=571",
+    "places": [
+      {
+        "id": "ORG-5063",
+        "name": "Point Lobos State Natural Reserve",
+        "city": "Carmel",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.516,
+        "longitude": -121.9371,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5064",
+    "slug": "point-sur-state-historic-park",
+    "name": "Point Sur State Historic Park",
+    "website": "https://www.parks.ca.gov/?page_id=565",
+    "places": [
+      {
+        "id": "ORG-5064",
+        "name": "Point Sur State Historic Park",
+        "city": "Big Sur",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 36.3096,
+        "longitude": -121.8863,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5065",
+    "slug": "hearst-san-simeon-state-historical-monument",
+    "name": "Hearst San Simeon State Historical Monument",
+    "website": "https://www.parks.ca.gov/?page_id=591",
+    "places": [
+      {
+        "id": "ORG-5065",
+        "name": "Hearst San Simeon State Historical Monument",
+        "city": "San Simeon",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 35.6503,
+        "longitude": -121.186,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5066",
+    "slug": "montana-de-oro-state-park",
+    "name": "Montaña de Oro State Park",
+    "website": "https://www.parks.ca.gov/?page_id=592",
+    "places": [
+      {
+        "id": "ORG-5066",
+        "name": "Montaña de Oro State Park",
+        "city": "Los Osos",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 35.3002,
+        "longitude": -120.8629,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5067",
+    "slug": "morro-strand-state-beach",
+    "name": "Morro Strand State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=593",
+    "places": [
+      {
+        "id": "ORG-5067",
+        "name": "Morro Strand State Beach",
+        "city": "Morro Bay",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 35.3775,
+        "longitude": -120.8639,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5068",
+    "slug": "pismo-state-beach",
+    "name": "Pismo State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=595",
+    "places": [
+      {
+        "id": "ORG-5068",
+        "name": "Pismo State Beach",
+        "city": "Pismo Beach",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 35.1064,
+        "longitude": -120.627,
+        "sports": ["beach", "fishing", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5069",
+    "slug": "oceano-dunes-state-vehicular-recreation-area",
+    "name": "Oceano Dunes State Vehicular Recreation Area",
+    "website": "https://www.parks.ca.gov/?page_id=1207",
+    "places": [
+      {
+        "id": "ORG-5069",
+        "name": "Oceano Dunes State Vehicular Recreation Area",
+        "city": "Oceano",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 35.1056,
+        "longitude": -120.6302,
+        "sports": ["beach", "fishing", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5070",
+    "slug": "gaviota-state-park",
+    "name": "Gaviota State Park",
+    "website": "https://www.parks.ca.gov/?page_id=606",
+    "places": [
+      {
+        "id": "ORG-5070",
+        "name": "Gaviota State Park",
+        "city": "Gaviota",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.4708,
+        "longitude": -120.2271,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5071",
+    "slug": "refugio-state-beach",
+    "name": "Refugio State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=603",
+    "places": [
+      {
+        "id": "ORG-5071",
+        "name": "Refugio State Beach",
+        "city": "Goleta",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.4614,
+        "longitude": -120.0649,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5072",
+    "slug": "el-capitan-state-beach",
+    "name": "El Capitán State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=601",
+    "places": [
+      {
+        "id": "ORG-5072",
+        "name": "El Capitán State Beach",
+        "city": "Goleta",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.4588,
+        "longitude": -120.0252,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5073",
+    "slug": "carpinteria-state-beach",
+    "name": "Carpinteria State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=599",
+    "places": [
+      {
+        "id": "ORG-5073",
+        "name": "Carpinteria State Beach",
+        "city": "Carpinteria",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.3894,
+        "longitude": -119.5192,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5074",
+    "slug": "emma-wood-state-beach",
+    "name": "Emma Wood State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=604",
+    "places": [
+      {
+        "id": "ORG-5074",
+        "name": "Emma Wood State Beach",
+        "city": "Ventura",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.2768,
+        "longitude": -119.3137,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5075",
+    "slug": "san-buenaventura-state-beach",
+    "name": "San Buenaventura State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=600",
+    "places": [
+      {
+        "id": "ORG-5075",
+        "name": "San Buenaventura State Beach",
+        "city": "Ventura",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.2681,
+        "longitude": -119.2804,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5076",
+    "slug": "mcgrath-state-beach",
+    "name": "McGrath State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=607",
+    "places": [
+      {
+        "id": "ORG-5076",
+        "name": "McGrath State Beach",
+        "city": "Oxnard",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.2112,
+        "longitude": -119.2566,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5077",
+    "slug": "point-mugu-state-park",
+    "name": "Point Mugu State Park",
+    "website": "https://www.parks.ca.gov/?page_id=630",
+    "places": [
+      {
+        "id": "ORG-5077",
+        "name": "Point Mugu State Park",
+        "city": "Malibu",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.0761,
+        "longitude": -119.0225,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5078",
+    "slug": "leo-carrillo-state-park",
+    "name": "Leo Carrillo State Park",
+    "website": "https://www.parks.ca.gov/?page_id=616",
+    "places": [
+      {
+        "id": "ORG-5078",
+        "name": "Leo Carrillo State Park",
+        "city": "Malibu",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.0445,
+        "longitude": -118.934,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5079",
+    "slug": "bolsa-chica-state-beach",
+    "name": "Bolsa Chica State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=642",
+    "places": [
+      {
+        "id": "ORG-5079",
+        "name": "Bolsa Chica State Beach",
+        "city": "Huntington Beach",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.6898,
+        "longitude": -118.0432,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5080",
+    "slug": "huntington-state-beach",
+    "name": "Huntington State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=643",
+    "places": [
+      {
+        "id": "ORG-5080",
+        "name": "Huntington State Beach",
+        "city": "Huntington Beach",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.6393,
+        "longitude": -117.9743,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5081",
+    "slug": "doheny-state-beach",
+    "name": "Doheny State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=645",
+    "places": [
+      {
+        "id": "ORG-5081",
+        "name": "Doheny State Beach",
+        "city": "Dana Point",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.4608,
+        "longitude": -117.6816,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5082",
+    "slug": "san-clemente-state-beach",
+    "name": "San Clemente State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=646",
+    "places": [
+      {
+        "id": "ORG-5082",
+        "name": "San Clemente State Beach",
+        "city": "San Clemente",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.4052,
+        "longitude": -117.6071,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5083",
+    "slug": "san-onofre-state-beach",
+    "name": "San Onofre State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=647",
+    "places": [
+      {
+        "id": "ORG-5083",
+        "name": "San Onofre State Beach",
+        "city": "San Clemente",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.3809,
+        "longitude": -117.5808,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5084",
+    "slug": "south-carlsbad-state-beach",
+    "name": "South Carlsbad State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=660",
+    "places": [
+      {
+        "id": "ORG-5084",
+        "name": "South Carlsbad State Beach",
+        "city": "Carlsbad",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.0988,
+        "longitude": -117.317,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5085",
+    "slug": "san-elijo-state-beach",
+    "name": "San Elijo State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=662",
+    "places": [
+      {
+        "id": "ORG-5085",
+        "name": "San Elijo State Beach",
+        "city": "Cardiff-by-the-Sea",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.0253,
+        "longitude": -117.2868,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5086",
+    "slug": "cardiff-state-beach",
+    "name": "Cardiff State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=656",
+    "places": [
+      {
+        "id": "ORG-5086",
+        "name": "Cardiff State Beach",
+        "city": "Cardiff-by-the-Sea",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.0028,
+        "longitude": -117.278,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5087",
+    "slug": "torrey-pines-state-beach",
+    "name": "Torrey Pines State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=658",
+    "places": [
+      {
+        "id": "ORG-5087",
+        "name": "Torrey Pines State Beach",
+        "city": "San Diego",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 32.9175,
+        "longitude": -117.2591,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5088",
+    "slug": "silver-strand-state-beach",
+    "name": "Silver Strand State Beach",
+    "website": "https://www.parks.ca.gov/?page_id=654",
+    "places": [
+      {
+        "id": "ORG-5088",
+        "name": "Silver Strand State Beach",
+        "city": "Coronado",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 32.635,
+        "longitude": -117.1418,
+        "sports": ["beach"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5089",
+    "slug": "lake-perris-state-recreation-area",
+    "name": "Lake Perris State Recreation Area",
+    "website": "https://www.parks.ca.gov/?page_id=651",
+    "places": [
+      {
+        "id": "ORG-5089",
+        "name": "Lake Perris State Recreation Area",
+        "city": "Perris",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.86,
+        "longitude": -117.2028,
+        "sports": ["beach", "trails", "horses", "fishing"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5090",
+    "slug": "chino-hills-state-park",
+    "name": "Chino Hills State Park",
+    "website": "https://www.parks.ca.gov/?page_id=648",
+    "places": [
+      {
+        "id": "ORG-5090",
+        "name": "Chino Hills State Park",
+        "city": "Chino Hills",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 33.9545,
+        "longitude": -117.7024,
+        "sports": ["horses"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5091",
+    "slug": "cuyamaca-rancho-state-park",
+    "name": "Cuyamaca Rancho State Park",
+    "website": "https://www.parks.ca.gov/?page_id=667",
+    "places": [
+      {
+        "id": "ORG-5091",
+        "name": "Cuyamaca Rancho State Park",
+        "city": "Descanso",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 32.9595,
+        "longitude": -116.5792,
+        "sports": ["horses", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5092",
+    "slug": "antelope-valley-indian-museum-state-historic-park",
+    "name": "Antelope Valley Indian Museum State Historic Park",
+    "website": "https://www.parks.ca.gov/?page_id=632",
+    "places": [
+      {
+        "id": "ORG-5092",
+        "name": "Antelope Valley Indian Museum State Historic Park",
+        "city": "Lancaster",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.6499,
+        "longitude": -117.85,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5093",
+    "slug": "antelope-valley-california-poppy-reserve",
+    "name": "Antelope Valley California Poppy Reserve",
+    "website": "https://www.parks.ca.gov/?page_id=627",
+    "places": [
+      {
+        "id": "ORG-5093",
+        "name": "Antelope Valley California Poppy Reserve",
+        "city": "Lancaster",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 34.7249,
+        "longitude": -118.3968,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5094",
+    "slug": "mcarthur-burney-falls-memorial-state-park",
+    "name": "McArthur-Burney Falls Memorial State Park",
+    "website": "https://www.parks.ca.gov/?page_id=455",
+    "places": [
+      {
+        "id": "ORG-5094",
+        "name": "McArthur-Burney Falls Memorial State Park",
+        "city": "Burney",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 41.011,
+        "longitude": -121.6496,
+        "sports": ["beach", "fishing", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5095",
+    "slug": "lake-oroville-state-recreation-area",
+    "name": "Lake Oroville State Recreation Area",
+    "website": "https://www.parks.ca.gov/?page_id=462",
+    "places": [
+      {
+        "id": "ORG-5095",
+        "name": "Lake Oroville State Recreation Area",
+        "city": "Oroville",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.5343,
+        "longitude": -121.467,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5096",
+    "slug": "empire-mine-state-historic-park",
+    "name": "Empire Mine State Historic Park",
+    "website": "https://www.parks.ca.gov/?page_id=499",
+    "places": [
+      {
+        "id": "ORG-5096",
+        "name": "Empire Mine State Historic Park",
+        "city": "Grass Valley",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 39.2074,
+        "longitude": -121.0462,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5097",
+    "slug": "folsom-lake-state-recreation-area",
+    "name": "Folsom Lake State Recreation Area",
+    "website": "https://www.parks.ca.gov/?page_id=500",
+    "places": [
+      {
+        "id": "ORG-5097",
+        "name": "Folsom Lake State Recreation Area",
+        "city": "Folsom",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.7089,
+        "longitude": -121.1704,
+        "sports": ["beach", "horses", "trails", "fishing", "paddling"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5098",
+    "slug": "grover-hot-springs-state-park",
+    "name": "Grover Hot Springs State Park",
+    "website": "https://www.parks.ca.gov/?page_id=508",
+    "places": [
+      {
+        "id": "ORG-5098",
+        "name": "Grover Hot Springs State Park",
+        "city": "Markleeville",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.696,
+        "longitude": -119.843,
+        "sports": ["swimming", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5099",
+    "slug": "bodie-state-historic-park",
+    "name": "Bodie State Historic Park",
+    "website": "https://www.parks.ca.gov/?page_id=509",
+    "places": [
+      {
+        "id": "ORG-5099",
+        "name": "Bodie State Historic Park",
+        "city": "Bridgeport",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.2135,
+        "longitude": -119.0156,
+        "sports": ["trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5100",
+    "slug": "caswell-memorial-state-park",
+    "name": "Caswell Memorial State Park",
+    "website": "https://www.parks.ca.gov/?page_id=557",
+    "places": [
+      {
+        "id": "ORG-5100",
+        "name": "Caswell Memorial State Park",
+        "city": "Ripon",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.7,
+        "longitude": -121.1829,
+        "sports": ["beach", "trails"]
+      }
+    ]
+  },
+  {
+    "id": "ORG-5101",
+    "slug": "san-luis-reservoir-state-recreation-area",
+    "name": "San Luis Reservoir State Recreation Area",
+    "website": "https://www.parks.ca.gov/?page_id=558",
+    "places": [
+      {
+        "id": "ORG-5101",
+        "name": "San Luis Reservoir State Recreation Area",
+        "city": "Gustine",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 37.0363,
+        "longitude": -121.0918,
+        "sports": ["beach", "trails"]
       }
     ]
   }

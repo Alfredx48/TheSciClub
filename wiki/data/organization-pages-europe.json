@@ -81427,5 +81427,2664 @@
     },
     "phone": "414-328-8910",
     "contact": "https://wisconsinpva.org/contact-us"
+  },
+  "ORG-5029": {
+    "about": [
+      "Lends a beach wheelchair at the entrance kiosk. The beach here is not accessible, so take the chair to Trinidad State Beach or Humboldt Lagoons. Accessible trails lead along the bluffs, up to 0.9 mile."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "707-677-3570",
+    "places": {
+      "ORG-5029": {
+        "address": "4150 Patrick's Point Dr",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. For use at nearby beaches, not here."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair at the entrance kiosk. The beach here is not accessible, so take the chair to Trinidad State Beach or Humboldt Lagoons.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/417",
+        "about": [
+          "Lends a beach wheelchair at the entrance kiosk. The beach here is not accessible, so take the chair to Trinidad State Beach or Humboldt Lagoons."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "For use at nearby beaches, not here"
+          },
+          {
+            "name": "Phone",
+            "value": "707-677-3570"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Accessible trails lead along the bluffs, up to 0.9 mile.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/417",
+        "about": ["Accessible trails lead along the bluffs, up to 0.9 mile."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5030": {
+    "about": [
+      "No chair at the beach: borrow one at the Sue-meg State Park kiosk and bring it here."
+    ],
+    "phone": "707-677-3570",
+    "places": {
+      "ORG-5030": {
+        "notes": {
+          "": "No chair on site, pick up at Sue-meg State Park."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "No chair at the beach: borrow one at the Sue-meg State Park kiosk and bring it here.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/418",
+        "about": [
+          "No chair at the beach: borrow one at the Sue-meg State Park kiosk and bring it here."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "No chair on site, pick up at Sue-meg State Park"
+          },
+          {
+            "name": "Phone",
+            "value": "707-677-3570"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The Horse Trail through the forest is accessible for 0.2 mile.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/418",
+        "about": ["The Horse Trail through the forest is accessible for 0.2 mile."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5031": {
+    "about": [
+      "A beach wheelchair can be used at Stone Lagoon. Sue-meg State Park staff arrange it. The Azalea trail is a 0.6-mile accessible loop."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "707-677-3570",
+    "places": {
+      "ORG-5031": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Call Sue-meg State Park first, they arrange the chair. Park office: 707-440-3330."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "A beach wheelchair can be used at Stone Lagoon. Sue-meg State Park staff arrange it.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/416",
+        "about": [
+          "A beach wheelchair can be used at Stone Lagoon. Sue-meg State Park staff arrange it."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call Sue-meg State Park first, they arrange the chair"
+          },
+          {
+            "name": "Phone",
+            "value": "707-677-3570"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The Azalea trail is a 0.6-mile accessible loop.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/416",
+        "about": ["The Azalea trail is a 0.6-mile accessible loop."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5032": {
+    "about": [
+      "Lends a beach wheelchair at the Gold Bluffs Beach campground kiosk. Four accessible trails run through the redwoods, the longest 1.2 miles each way."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "707-601-4634",
+    "places": {
+      "ORG-5032": {
+        "address": "Redwood Highway",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Beach wheelchair at the Gold Bluffs Beach campground kiosk. Park office: 707-464-6101."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair at the Gold Bluffs Beach campground kiosk.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/415",
+        "about": ["Lends a beach wheelchair at the Gold Bluffs Beach campground kiosk."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Beach wheelchair at the Gold Bluffs Beach campground kiosk"
+          },
+          {
+            "name": "Phone",
+            "value": "707-601-4634"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Four accessible trails run through the redwoods, the longest 1.2 miles each way.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/415",
+        "about": [
+          "Four accessible trails run through the redwoods, the longest 1.2 miles each way."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5033": {
+    "about": [
+      "Cuneo Creek Horse Camp has an accessible platform for getting on your own horse. Two accessible loop trails run through old redwoods, 0.6 and 1.7 miles."
+    ],
+    "phone": "707-946-2409",
+    "places": {
+      "ORG-5033": {
+        "notes": {
+          "": "Horseback riding, accessible trails. Bring your own horse."
+        }
+      }
+    },
+    "sports": {
+      "horses": {
+        "note": "Cuneo Creek Horse Camp has an accessible platform for getting on your own horse.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/425",
+        "about": [
+          "Cuneo Creek Horse Camp has an accessible platform for getting on your own horse."
+        ]
+      },
+      "trails": {
+        "note": "Two accessible loop trails run through old redwoods, 0.6 and 1.7 miles.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/425",
+        "about": ["Two accessible loop trails run through old redwoods, 0.6 and 1.7 miles."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5034": {
+    "about": [
+      "Keeps two beach wheelchairs for any state beach on the Mendocino coast. The Laguna Point boardwalk is a half-mile loop."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "707-964-9112",
+    "places": {
+      "ORG-5034": {
+        "address": "24100 MacKerricher Park Rd",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Reserve, or first come at the entrance kiosk. The chair does not fold."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Keeps two beach wheelchairs for any state beach on the Mendocino coast.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/436",
+        "about": ["Keeps two beach wheelchairs for any state beach on the Mendocino coast."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Reserve, or first come at the entrance kiosk. The chair does not fold"
+          },
+          {
+            "name": "Phone",
+            "value": "707-964-9112"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The Laguna Point boardwalk is a half-mile loop.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/436",
+        "about": ["The Laguna Point boardwalk is a half-mile loop."]
+      }
+    },
+    "email": "mendocino.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5035": {
+    "about": [
+      "Keeps two beach wheelchairs for any state beach on the Mendocino coast. A quarter-mile boardwalk goes through the pygmy forest."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "707-937-0851",
+    "places": {
+      "ORG-5035": {
+        "address": "8001 Hwy 1",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Reserve, or first come at the entrance kiosk. The chair does not fold."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Keeps two beach wheelchairs for any state beach on the Mendocino coast.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/433",
+        "about": ["Keeps two beach wheelchairs for any state beach on the Mendocino coast."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Reserve, or first come at the entrance kiosk. The chair does not fold"
+          },
+          {
+            "name": "Phone",
+            "value": "707-937-0851"
+          }
+        ]
+      },
+      "trails": {
+        "note": "A quarter-mile boardwalk goes through the pygmy forest.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/433",
+        "about": ["A quarter-mile boardwalk goes through the pygmy forest."]
+      }
+    },
+    "email": "mendocino.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5036": {
+    "about": [
+      "No chair at the beach: borrow one at MacKerricher or Van Damme State Park and bring it here."
+    ],
+    "phone": "707-964-9112",
+    "places": {
+      "ORG-5036": {
+        "notes": {
+          "": "No chair on site, pick up at MacKerricher (707-964-9112) or Van Damme (707-937-0851). Park office: 707-937-5804."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "No chair at the beach: borrow one at MacKerricher or Van Damme State Park and bring it here.",
+        "link": "https://coastal.ca.gov/access/beach-wheelchairs.html",
+        "about": [
+          "No chair at the beach: borrow one at MacKerricher or Van Damme State Park and bring it here."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "No chair on site, pick up at MacKerricher (707-964-9112) or Van Damme (707-937-0851)"
+          },
+          {
+            "name": "Phone",
+            "value": "707-964-9112"
+          }
+        ]
+      }
+    },
+    "email": "mendocino.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5037": {
+    "about": [
+      "No chair at the beach: borrow one at Van Damme or MacKerricher State Park and bring it here."
+    ],
+    "phone": "707-937-0851",
+    "places": {
+      "ORG-5037": {
+        "notes": {
+          "": "No chair on site, pick up at Van Damme (707-937-0851) or MacKerricher (707-964-9112). Park office: 707-937-5804."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "No chair at the beach: borrow one at Van Damme or MacKerricher State Park and bring it here.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/442",
+        "about": [
+          "No chair at the beach: borrow one at Van Damme or MacKerricher State Park and bring it here."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "No chair on site, pick up at Van Damme (707-937-0851) or MacKerricher (707-964-9112)"
+          },
+          {
+            "name": "Phone",
+            "value": "707-937-0851"
+          }
+        ]
+      }
+    },
+    "email": "mendocino.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5038": {
+    "about": [
+      "No chair at the beach: borrow one at Van Damme or MacKerricher State Park and bring it here."
+    ],
+    "phone": "707-937-0851",
+    "places": {
+      "ORG-5038": {
+        "notes": {
+          "": "No chair on site, pick up at Van Damme (707-937-0851) or MacKerricher (707-964-9112). Park office: 707-937-0497."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "No chair at the beach: borrow one at Van Damme or MacKerricher State Park and bring it here.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/432",
+        "about": [
+          "No chair at the beach: borrow one at Van Damme or MacKerricher State Park and bring it here."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "No chair on site, pick up at Van Damme (707-937-0851) or MacKerricher (707-964-9112)"
+          },
+          {
+            "name": "Phone",
+            "value": "707-937-0851"
+          }
+        ]
+      }
+    },
+    "email": "mendocino.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5039": {
+    "about": [
+      "No chair at the beach: borrow one at Van Damme or MacKerricher State Park and bring it here."
+    ],
+    "phone": "707-937-0851",
+    "places": {
+      "ORG-5039": {
+        "address": "State Highway 128",
+        "notes": {
+          "": "No chair on site, pick up at Van Damme (707-937-0851) or MacKerricher (707-964-9112). Park office: 707-937-5804."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "No chair at the beach: borrow one at Van Damme or MacKerricher State Park and bring it here.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/435",
+        "about": [
+          "No chair at the beach: borrow one at Van Damme or MacKerricher State Park and bring it here."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "No chair on site, pick up at Van Damme (707-937-0851) or MacKerricher (707-964-9112)"
+          },
+          {
+            "name": "Phone",
+            "value": "707-937-0851"
+          }
+        ]
+      }
+    },
+    "email": "mendocino.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5040": {
+    "about": [
+      "No chair at the beach: borrow one at MacKerricher or Van Damme State Park and bring it here. The Bluff Trail is accessible for 0.4 mile."
+    ],
+    "phone": "707-964-9112",
+    "places": {
+      "ORG-5040": {
+        "address": "41060 North Highway 1",
+        "notes": {
+          "": "No chair on site, pick up at MacKerricher (707-964-9112) or Van Damme (707-937-0851). Park office: 707-937-5804."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "No chair at the beach: borrow one at MacKerricher or Van Damme State Park and bring it here.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/440",
+        "about": [
+          "No chair at the beach: borrow one at MacKerricher or Van Damme State Park and bring it here."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "No chair on site, pick up at MacKerricher (707-964-9112) or Van Damme (707-937-0851)"
+          },
+          {
+            "name": "Phone",
+            "value": "707-964-9112"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The Bluff Trail is accessible for 0.4 mile.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/440",
+        "about": ["The Bluff Trail is accessible for 0.4 mile."]
+      }
+    },
+    "email": "mendocino.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5041": {
+    "about": [
+      "Lends a beach wheelchair. An accessible trail of 0.3 mile leads from the visitor center to the fort."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "707-847-3437",
+    "places": {
+      "ORG-5041": {
+        "address": "19005 Hwy 1",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Call first."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/449",
+        "about": ["Lends a beach wheelchair."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call first"
+          },
+          {
+            "name": "Phone",
+            "value": "707-847-3437"
+          }
+        ]
+      },
+      "trails": {
+        "note": "An accessible trail of 0.3 mile leads from the visitor center to the fort.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/449",
+        "about": ["An accessible trail of 0.3 mile leads from the visitor center to the fort."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5042": {
+    "about": [
+      "Lends beach wheelchairs. Accessible trails include the 1.9-mile Bodega Head loop and part of the Kortum Trail."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "707-875-3483",
+    "places": {
+      "ORG-5042-1": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Call first."
+        }
+      },
+      "ORG-5042-2": {
+        "notes": {
+          "": "Beach wheelchair loans. Call first."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends beach wheelchairs.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/451",
+        "about": ["Lends beach wheelchairs."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call first"
+          },
+          {
+            "name": "Phone",
+            "value": "707-875-3483"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Accessible trails include the 1.9-mile Bodega Head loop and part of the Kortum Trail.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/451",
+        "about": [
+          "Accessible trails include the 1.9-mile Bodega Head loop and part of the Kortum Trail."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5043": {
+    "about": [
+      "Lends a free wheelchair with beach tires for the trails among the redwoods. The Pioneer Nature Trail is accessible for 0.8 mile."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "707-869-2015",
+    "places": {
+      "ORG-5043": {
+        "address": "17150 Armstrong Woods Road",
+        "notes": {
+          "": "All-terrain wheelchair loan, accessible trails. Call first. Stewards of the Coast and Redwoods hands out the chair."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Lends a free wheelchair with beach tires for the trails among the redwoods. The Pioneer Nature Trail is accessible for 0.8 mile.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/450",
+        "about": [
+          "Lends a free wheelchair with beach tires for the trails among the redwoods. The Pioneer Nature Trail is accessible for 0.8 mile."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call first. Stewards of the Coast and Redwoods hands out the chair"
+          },
+          {
+            "name": "Phone",
+            "value": "707-869-2015"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5044": {
+    "about": [
+      "Lends a beach wheelchair for Heart's Desire Beach in summer. The Millerton Point Trail is a 1.2-mile accessible loop."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "season": "May 1 to Labor Day",
+    "phone": "415-669-1140",
+    "places": {
+      "ORG-5044": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. May 1 to Labor Day only, call ahead."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair for Heart's Desire Beach in summer.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/470",
+        "about": ["Lends a beach wheelchair for Heart's Desire Beach in summer."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "May 1 to Labor Day only, call ahead"
+          },
+          {
+            "name": "Phone",
+            "value": "415-669-1140"
+          },
+          {
+            "name": "Season",
+            "value": "May 1 to Labor Day"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The Millerton Point Trail is a 1.2-mile accessible loop.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/470",
+        "about": ["The Millerton Point Trail is a 1.2-mile accessible loop."],
+        "facts": [
+          {
+            "name": "Season",
+            "value": "May 1 to Labor Day"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5045": {
+    "about": [
+      "Has two beach wheelchairs, first come, first served, at the China Camp Village cafe. Accessible trails follow the bay shore."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "season": "Cafe open weekends in spring and fall, Friday to Monday in summer, closed in winter",
+    "phone": "415-456-0766",
+    "places": {
+      "ORG-5045": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. At the China Camp Village cafe, closed in winter."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Has two beach wheelchairs, first come, first served, at the China Camp Village cafe.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/466",
+        "about": [
+          "Has two beach wheelchairs, first come, first served, at the China Camp Village cafe."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "At the China Camp Village cafe, closed in winter"
+          },
+          {
+            "name": "Phone",
+            "value": "415-456-0766"
+          },
+          {
+            "name": "Season",
+            "value": "Cafe open weekends in spring and fall, Friday to Monday in summer, closed in winter"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Accessible trails follow the bay shore.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/466",
+        "about": ["Accessible trails follow the bay shore."],
+        "facts": [
+          {
+            "name": "Season",
+            "value": "Cafe open weekends in spring and fall, Friday to Monday in summer, closed in winter"
+          }
+        ]
+      }
+    },
+    "email": "info@friendsofchinacamp.org",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5046": {
+    "about": [
+      "Lends a wheelchair at the dock, first come, first served. The one-hour tram tour has two trams with a lift and wheelchair spaces. You get there by ferry."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "season": "Tram tours from spring to early fall",
+    "phone": "415-435-5390",
+    "places": {
+      "ORG-5046": {
+        "notes": {
+          "": "Loaner wheelchair, accessible tram tours. Tram tours: 415-435-3392."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Lends a wheelchair at the dock, first come, first served. The one-hour tram tour has two trams with a lift and wheelchair spaces. You get there by ferry.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/468",
+        "about": [
+          "Lends a wheelchair at the dock, first come, first served. The one-hour tram tour has two trams with a lift and wheelchair spaces. You get there by ferry."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Tram tours: 415-435-3392"
+          },
+          {
+            "name": "Phone",
+            "value": "415-435-5390"
+          },
+          {
+            "name": "Season",
+            "value": "Tram tours from spring to early fall"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5047": {
+    "about": [
+      "Lends a free beach wheelchair at the Francis Beach entrance. The paved Coastal Trail runs 2.4 miles each way."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "650-726-8820",
+    "places": {
+      "ORG-5047": {
+        "address": "95 Kelly Ave",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. At the Francis Beach entrance station. Park office: 650-726-8819."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a free beach wheelchair at the Francis Beach entrance.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/531",
+        "about": ["Lends a free beach wheelchair at the Francis Beach entrance."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "At the Francis Beach entrance station"
+          },
+          {
+            "name": "Phone",
+            "value": "650-726-8820"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The paved Coastal Trail runs 2.4 miles each way.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/531",
+        "about": ["The paved Coastal Trail runs 2.4 miles each way."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5048": {
+    "about": [
+      "Runs two-hour tours to see the elephant seals for people who cannot walk the 3 miles. An accessible van takes you to a boardwalk."
+    ],
+    "season": "December to March",
+    "phone": "650-879-2025",
+    "places": {
+      "ORG-5048": {
+        "address": "1 New Years Creek Road & Hwy 1",
+        "notes": {
+          "": "Accessible elephant seal tours, accessible trails. Reserve at least 5 days ahead."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Runs two-hour tours to see the elephant seals for people who cannot walk the 3 miles. An accessible van takes you to a boardwalk.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/523",
+        "about": [
+          "Runs two-hour tours to see the elephant seals for people who cannot walk the 3 miles. An accessible van takes you to a boardwalk."
+        ],
+        "facts": [
+          {
+            "name": "Season",
+            "value": "December to March"
+          }
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/org-photos/california-state-parks-9147ab4a.webp",
+        "from": "parks.ca.gov",
+        "page": "https://www.parks.ca.gov/AccessibleFeatures/Details/523",
+        "sport": "trails"
+      }
+    ],
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5049": {
+    "about": [
+      "Lends a GRIT Freedom Chair, a lever-driven off-road wheelchair, for free. There is also an accessible platform for getting on your own horse."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "707-539-3911",
+    "places": {
+      "ORG-5049": {
+        "notes": {
+          "": "All-terrain wheelchair loan, horseback riding. Ask at the visitor center."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Lends a GRIT Freedom Chair, a lever-driven off-road wheelchair, for free.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/480",
+        "about": ["Lends a GRIT Freedom Chair, a lever-driven off-road wheelchair, for free."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Ask at the visitor center"
+          },
+          {
+            "name": "Phone",
+            "value": "707-539-3911"
+          }
+        ]
+      },
+      "horses": {
+        "note": "There is also an accessible platform for getting on your own horse.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/480",
+        "about": ["There is also an accessible platform for getting on your own horse."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5050": {
+    "about": [
+      "Volunteers drive visitors around by golf cart if you can transfer and arrange it ahead. The museum has a wheelchair lift."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "707-938-5216",
+    "places": {
+      "ORG-5050": {
+        "notes": {
+          "": "Golf cart rides. Arrange the ride ahead. You need to be able to transfer."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Volunteers drive visitors around by golf cart if you can transfer and arrange it ahead. The museum has a wheelchair lift.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/478",
+        "about": [
+          "Volunteers drive visitors around by golf cart if you can transfer and arrange it ahead. The museum has a wheelchair lift."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5051": {
+    "about": ["The swimming pool has a lift and is open in summer."],
+    "season": "Summer",
+    "phone": "707-942-4575",
+    "places": {
+      "ORG-5051": {
+        "address": "Bale Lane",
+        "notes": {
+          "": "Pools with a lift, accessible trails. Pool open in summer."
+        }
+      }
+    },
+    "sports": {
+      "swimming": {
+        "note": "The swimming pool has a lift and is open in summer.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/477",
+        "about": ["The swimming pool has a lift and is open in summer."],
+        "facts": [
+          {
+            "name": "Season",
+            "value": "Summer"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The Cemetery Loop of the History Trail is a 0.3-mile accessible loop.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/477",
+        "about": ["The Cemetery Loop of the History Trail is a 0.3-mile accessible loop."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5052": {
+    "about": [
+      "Has an accessible fishing platform and two boat slips for people who can transfer. A paved 3-mile loop goes around the park."
+    ],
+    "phone": "916-777-4004",
+    "places": {
+      "ORG-5052": {
+        "notes": {
+          "": "Accessible fishing, accessible boat slips, accessible trails. The fishing pier is closed since a fire. The platform on the trail is not."
+        }
+      }
+    },
+    "sports": {
+      "fishing": {
+        "note": "Has an accessible fishing platform and two boat slips for people who can transfer.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/487",
+        "about": [
+          "Has an accessible fishing platform and two boat slips for people who can transfer."
+        ]
+      },
+      "trails": {
+        "note": "A paved 3-mile loop goes around the park.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/487",
+        "about": ["A paved 3-mile loop goes around the park."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5053": {
+    "about": ["Has an accessible fishing platform by the main parking lot."],
+    "phone": "925-447-2867",
+    "places": {
+      "ORG-5053": {
+        "notes": {
+          "": "Accessible fishing."
+        }
+      }
+    },
+    "sports": {
+      "fishing": {
+        "note": "Has an accessible fishing platform by the main parking lot.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/562",
+        "about": ["Has an accessible fishing platform by the main parking lot."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5054": {
+    "about": [
+      "Lends two manual wheelchairs for free, at the visitor center and the nature store. The Redwood Loop is accessible for 0.75 mile."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "831-335-7077",
+    "places": {
+      "ORG-5054": {
+        "notes": {
+          "": "Loaner wheelchairs, accessible trails. Nature store: 831-335-0782. Park office: 831-335-4598."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Lends two manual wheelchairs for free, at the visitor center and the nature store. The Redwood Loop is accessible for 0.75 mile.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/546",
+        "about": [
+          "Lends two manual wheelchairs for free, at the visitor center and the nature store. The Redwood Loop is accessible for 0.75 mile."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Nature store: 831-335-0782"
+          },
+          {
+            "name": "Phone",
+            "value": "831-335-7077"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5055": {
+    "about": ["Lends free beach wheelchairs. A short boardwalk leads to the monarch butterflies."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "831-423-4609",
+    "places": {
+      "ORG-5055": {
+        "address": "2531 W Cliff Dr",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/541",
+        "about": ["Lends free beach wheelchairs."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb"
+          },
+          {
+            "name": "Phone",
+            "value": "831-423-4609"
+          }
+        ]
+      },
+      "trails": {
+        "note": "A short boardwalk leads to the monarch butterflies.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/541",
+        "about": ["A short boardwalk leads to the monarch butterflies."]
+      }
+    },
+    "email": "SCD.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5056": {
+    "about": [
+      "Lends free beach wheelchairs at Twin Lakes and Seabright Beach. Call the lifeguards that day and they bring it to you."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "831-427-4868",
+    "places": {
+      "ORG-5056-1": {
+        "notes": {
+          "": "Beach wheelchair loans. First come, first served. Lifeguard on the day: 831-345-2038. Up to 300 lb."
+        }
+      },
+      "ORG-5056-2": {
+        "notes": {
+          "": "Beach wheelchair loans. First come, first served. Lifeguard on the day: 831-345-2038. Up to 300 lb."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs at Twin Lakes and Seabright Beach. Call the lifeguards that day and they bring it to you.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/547",
+        "about": [
+          "Lends free beach wheelchairs at Twin Lakes and Seabright Beach. Call the lifeguards that day and they bring it to you."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "First come, first served. Lifeguard on the day: 831-345-2038. Up to 300 lb"
+          },
+          {
+            "name": "Phone",
+            "value": "831-427-4868"
+          }
+        ]
+      }
+    },
+    "email": "SCD.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5057": {
+    "about": ["Lends free beach wheelchairs."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "831-464-6329",
+    "places": {
+      "ORG-5057": {
+        "address": "1500 Park Ave",
+        "notes": {
+          "": "Beach wheelchair loans. Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/542",
+        "about": ["Lends free beach wheelchairs."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb"
+          },
+          {
+            "name": "Phone",
+            "value": "831-464-6329"
+          }
+        ]
+      }
+    },
+    "email": "SCD.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5058": {
+    "about": ["Lends free beach wheelchairs."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "831-685-6500",
+    "places": {
+      "ORG-5058": {
+        "address": "State Park Dr",
+        "notes": {
+          "": "Beach wheelchair loans. Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/543",
+        "about": ["Lends free beach wheelchairs."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb"
+          },
+          {
+            "name": "Phone",
+            "value": "831-685-6500"
+          }
+        ]
+      }
+    },
+    "email": "SCD.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5059": {
+    "about": ["Lends free beach wheelchairs."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "831-724-3750",
+    "places": {
+      "ORG-5059": {
+        "address": "599 Oceanview Dr",
+        "notes": {
+          "": "Beach wheelchair loans. Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/545",
+        "about": ["Lends free beach wheelchairs."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb"
+          },
+          {
+            "name": "Phone",
+            "value": "831-724-3750"
+          }
+        ]
+      }
+    },
+    "email": "SCD.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5060": {
+    "about": ["Lends free beach wheelchairs, also for Palm Beach."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "831-763-7063",
+    "places": {
+      "ORG-5060-1": {
+        "address": "201 Sunset Beach Rd",
+        "notes": {
+          "": "Beach wheelchair loans. Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb."
+        }
+      },
+      "ORG-5060-2": {
+        "address": "2660 Beach Rd",
+        "notes": {
+          "": "Beach wheelchair loans. Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs, also for Palm Beach.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/544",
+        "about": ["Lends free beach wheelchairs, also for Palm Beach."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Reserve 5 business days ahead at thatsmypark.org or 831-429-1840. Sooner than that, call the park. Up to 300 lb"
+          },
+          {
+            "name": "Phone",
+            "value": "831-763-7063"
+          }
+        ]
+      }
+    },
+    "email": "SCD.specialevents@parks.ca.gov",
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5061": {
+    "about": [
+      "Lends a beach wheelchair from the lifeguard headquarters, first come, first served."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "831-649-2808",
+    "places": {
+      "ORG-5061": {
+        "address": "2211 Garden Rd (pickup)",
+        "notes": {
+          "": "Beach wheelchair loans. Pick up at 2211 Garden Rd, call first. Park office: 831-649-2836."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair from the lifeguard headquarters, first come, first served.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/576",
+        "about": [
+          "Lends a beach wheelchair from the lifeguard headquarters, first come, first served."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Pick up at 2211 Garden Rd, call first"
+          },
+          {
+            "name": "Phone",
+            "value": "831-649-2808"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5062": {
+    "about": [
+      "Lends a beach wheelchair and a beach walker for any Monterey County beach, free. Boardwalks run through the dunes and along the bluffs."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "831-372-8016",
+    "places": {
+      "ORG-5062": {
+        "address": "804 Crocker Ave",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Front desk in Phoebe Hearst Social Hall. Park office: 831-646-6440."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair and a beach walker for any Monterey County beach, free. Boardwalks run through the dunes and along the bluffs.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/566",
+        "about": [
+          "Lends a beach wheelchair and a beach walker for any Monterey County beach, free. Boardwalks run through the dunes and along the bluffs."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Front desk in Phoebe Hearst Social Hall"
+          },
+          {
+            "name": "Phone",
+            "value": "831-372-8016"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The Coast Trail is accessible for 0.75 mile along the bluffs, and a boardwalk runs 0.25 mile through the dunes.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/566",
+        "about": [
+          "The Coast Trail is accessible for 0.75 mile along the bluffs, and a boardwalk runs 0.25 mile through the dunes."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5063": {
+    "about": [
+      "Accessible trails lead to views of coves, sea lions and otters. The longest is about 0.4 mile."
+    ],
+    "phone": "831-624-4909",
+    "places": {
+      "ORG-5063": {
+        "address": "27829 Hwy 1",
+        "notes": {
+          "": "Accessible trails, nature tours."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Accessible trails lead to views of coves, sea lions and otters. The longest is about 0.4 mile.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/571",
+        "about": [
+          "Accessible trails lead to views of coves, sea lions and otters. The longest is about 0.4 mile."
+        ]
+      }
+    },
+    "photos": [
+      {
+        "src": "/org-photos/california-state-parks-22537c98.webp",
+        "from": "parks.ca.gov",
+        "page": "https://www.parks.ca.gov/AccessibleFeatures/Details/571",
+        "sport": "trails"
+      }
+    ],
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5064": {
+    "about": [
+      "If you can transfer to a car, staff can drive you to a point above the lighthouse during a tour."
+    ],
+    "phone": "831-667-2315",
+    "places": {
+      "ORG-5064": {
+        "notes": {
+          "": "Accessible tours. Arrange the ride ahead. Park office: 831-625-4419."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "If you can transfer to a car, staff can drive you to a point above the lighthouse during a tour.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/565",
+        "about": [
+          "If you can transfer to a car, staff can drive you to a point above the lighthouse during a tour."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5065": {
+    "about": [
+      "Hearst Castle runs three to six accessible tours a day, with a lift bus and electric carts. It also lends wheelchairs for free."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "800-444-4445",
+    "places": {
+      "ORG-5065": {
+        "notes": {
+          "": "Accessible tours, loaner wheelchairs. Reserve ahead. Chairs must fit a 28-inch door."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Hearst Castle runs three to six accessible tours a day, with a lift bus and electric carts. It also lends wheelchairs for free.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/591",
+        "about": [
+          "Hearst Castle runs three to six accessible tours a day, with a lift bus and electric carts. It also lends wheelchairs for free."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Reserve ahead. Chairs must fit a 28-inch door"
+          },
+          {
+            "name": "Phone",
+            "value": "800-444-4445"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5066": {
+    "about": [
+      "Lends a beach wheelchair for Spooner's Cove, which has a firm route to the beach. The Bluff Trail is accessible for 2.4 miles."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "805-528-0513",
+    "places": {
+      "ORG-5066": {
+        "address": "2886 Pecho Valley Rd",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Call first. Park office: 805-772-6101."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair for Spooner's Cove, which has a firm route to the beach.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/592",
+        "about": [
+          "Lends a beach wheelchair for Spooner's Cove, which has a firm route to the beach."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call first"
+          },
+          {
+            "name": "Phone",
+            "value": "805-528-0513"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The Bluff Trail is accessible for 2.4 miles.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/592",
+        "about": ["The Bluff Trail is accessible for 2.4 miles."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5067": {
+    "about": ["Lends a beach wheelchair at the campground kiosk."],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "805-772-7434",
+    "places": {
+      "ORG-5067": {
+        "notes": {
+          "": "Beach wheelchair loans. From the Coastal Commission's list, call first. Park office: 805-772-6101."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair at the campground kiosk.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/593",
+        "about": ["Lends a beach wheelchair at the campground kiosk."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "From the Coastal Commission's list, call first"
+          },
+          {
+            "name": "Phone",
+            "value": "805-772-7434"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5068": {
+    "about": [
+      "Lends free beach wheelchairs at every entrance station, first come, first served. Two accessible fishing piers stand on the lagoon."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "805-473-7220",
+    "places": {
+      "ORG-5068": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible fishing, accessible trails. First come, first served."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs at every entrance station, first come, first served.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/595",
+        "about": [
+          "Lends free beach wheelchairs at every entrance station, first come, first served."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "First come, first served"
+          },
+          {
+            "name": "Phone",
+            "value": "805-473-7220"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "Two accessible fishing piers stand on the lagoon.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/595",
+        "about": ["Two accessible fishing piers stand on the lagoon."]
+      },
+      "trails": {
+        "note": "The Guiton Trail runs 0.65 mile each way along the lagoon, and the Coastal Access Trail 1 mile each way.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/595",
+        "about": [
+          "The Guiton Trail runs 0.65 mile each way along the lagoon, and the Coastal Access Trail 1 mile each way."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5069": {
+    "about": [
+      "Lends beach wheelchairs at the entrance kiosks, first come, first served. The Oso Flaco Lake Trail runs 1 mile over a bridge and boardwalk to the ocean, with places to fish."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "805-473-7220",
+    "places": {
+      "ORG-5069": {
+        "notes": {
+          "": "Beach wheelchair loans, accessible fishing, accessible trails. First come, first served. Park office: 805-773-7170."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends beach wheelchairs at the entrance kiosks, first come, first served.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/1207",
+        "about": ["Lends beach wheelchairs at the entrance kiosks, first come, first served."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "First come, first served"
+          },
+          {
+            "name": "Phone",
+            "value": "805-473-7220"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "The bridge on the Oso Flaco Lake Trail has openings in the rails for fishing.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/1207",
+        "about": ["The bridge on the Oso Flaco Lake Trail has openings in the rails for fishing."]
+      },
+      "trails": {
+        "note": "The Oso Flaco Lake Trail runs 1 mile each way over a bridge and boardwalk to an ocean overlook. Sand sometimes drifts onto the boardwalk.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/1207",
+        "about": [
+          "The Oso Flaco Lake Trail runs 1 mile each way over a bridge and boardwalk to an ocean overlook. Sand sometimes drifts onto the boardwalk."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5070": {
+    "about": ["Lends a beach wheelchair. Ask the camp host at site 38."],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "805-968-1033",
+    "places": {
+      "ORG-5070": {
+        "notes": {
+          "": "Beach wheelchair loans. Reserve with the camp host, site 38, or call 8 AM to 4 PM."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair. Ask the camp host at site 38.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/606",
+        "about": ["Lends a beach wheelchair. Ask the camp host at site 38."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Reserve with the camp host, site 38, or call 8 AM to 4 PM"
+          },
+          {
+            "name": "Phone",
+            "value": "805-968-1033"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5071": {
+    "about": ["Lends free beach wheelchairs."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "805-968-3834",
+    "places": {
+      "ORG-5071": {
+        "address": "10 Refugio Beach Rd",
+        "notes": {
+          "": "Beach wheelchair loans. Call Monday to Friday to reserve. Park office: 805-968-1033."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/603",
+        "about": ["Lends free beach wheelchairs."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call Monday to Friday to reserve"
+          },
+          {
+            "name": "Phone",
+            "value": "805-968-3834"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5072": {
+    "about": ["Lends free beach wheelchairs. Ask at the entrance station or the camp host."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "805-968-1033",
+    "places": {
+      "ORG-5072": {
+        "notes": {
+          "": "Beach wheelchair loans. Call 8 AM to 4 PM."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs. Ask at the entrance station or the camp host.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/601",
+        "about": ["Lends free beach wheelchairs. Ask at the entrance station or the camp host."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call 8 AM to 4 PM"
+          },
+          {
+            "name": "Phone",
+            "value": "805-968-1033"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5073": {
+    "about": ["Lends a beach wheelchair. Call or ask at the entrance station."],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "805-585-4589",
+    "places": {
+      "ORG-5073": {
+        "address": "5361 6th St",
+        "notes": {
+          "": "Beach wheelchair loans. Call first. Park office: 805-566-2494."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair. Call or ask at the entrance station.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/599",
+        "about": ["Lends a beach wheelchair. Call or ask at the entrance station."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call first"
+          },
+          {
+            "name": "Phone",
+            "value": "805-585-4589"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5074": {
+    "about": ["Lends beach wheelchairs, first come, first served."],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "805-585-1850",
+    "places": {
+      "ORG-5074": {
+        "notes": {
+          "": "Beach wheelchair loans. From the Coastal Commission's list, call that morning."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends beach wheelchairs, first come, first served.",
+        "link": "https://coastal.ca.gov/access/beach-wheelchairs.html",
+        "about": ["Lends beach wheelchairs, first come, first served."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "From the Coastal Commission's list, call that morning"
+          },
+          {
+            "name": "Phone",
+            "value": "805-585-1850"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5075": {
+    "about": ["Lends a beach wheelchair."],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "805-585-4589",
+    "places": {
+      "ORG-5075": {
+        "address": "901 San Pedro St",
+        "notes": {
+          "": "Beach wheelchair loans. Call to reserve. Park office: 805-585-1850."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/600",
+        "about": ["Lends a beach wheelchair."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call to reserve"
+          },
+          {
+            "name": "Phone",
+            "value": "805-585-4589"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5076": {
+    "about": [
+      "The beach wheelchair must be reserved by phone. The park was listed as closed in December 2026."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "805-648-3321",
+    "places": {
+      "ORG-5076": {
+        "address": "2211 N Harbor Blvd",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Closed when checked on December 27, 2026, call first. Park office: 805-585-1850."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "The beach wheelchair must be reserved by phone. The park was listed as closed in December 2026.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/607",
+        "about": [
+          "The beach wheelchair must be reserved by phone. The park was listed as closed in December 2026."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Closed when checked on December 27, 2026, call first"
+          },
+          {
+            "name": "Phone",
+            "value": "805-648-3321"
+          }
+        ]
+      },
+      "trails": {
+        "note": "A nature trail to an overlook of the Santa Clara River is generally accessible.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/607",
+        "about": ["A nature trail to an overlook of the Santa Clara River is generally accessible."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5077": {
+    "about": [
+      "Lends a free beach wheelchair at Sycamore Cove. Part of the Sycamore Canyon fire road is accessible."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "805-488-7844",
+    "places": {
+      "ORG-5077": {
+        "address": "9000 Pacific Coast Hwy",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Call first, or 805-488-1827 ext. 100. Park office: 310-457-8144."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a free beach wheelchair at Sycamore Cove. Part of the Sycamore Canyon fire road is accessible.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/630",
+        "about": [
+          "Lends a free beach wheelchair at Sycamore Cove. Part of the Sycamore Canyon fire road is accessible."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call first, or 805-488-1827 ext. 100"
+          },
+          {
+            "name": "Phone",
+            "value": "805-488-7844"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Part of the Sycamore Canyon fire road is accessible, about 0.75 mile.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/630",
+        "about": ["Part of the Sycamore Canyon fire road is accessible, about 0.75 mile."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5078": {
+    "about": [
+      "Lends beach wheelchairs at the entrance. The park closed in December 2026 because of flooding."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "310-457-8143",
+    "places": {
+      "ORG-5078": {
+        "address": "Mulholland Hwy and Pacific Coast Hwy",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Closed for flooding when checked on December 27, 2026, call first. Park office: 310-457-8144."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends beach wheelchairs at the entrance. The park closed in December 2026 because of flooding.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/616",
+        "about": [
+          "Lends beach wheelchairs at the entrance. The park closed in December 2026 because of flooding."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Closed for flooding when checked on December 27, 2026, call first"
+          },
+          {
+            "name": "Phone",
+            "value": "310-457-8143"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Two accessible trails run about 0.6 mile each way: the Camp 13 Trail, and the Nicholas Pond Trail to a deck over the pond.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/616",
+        "about": [
+          "Two accessible trails run about 0.6 mile each way: the Camp 13 Trail, and the Nicholas Pond Trail to a deck over the pond."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5079": {
+    "about": [
+      "Lends a free beach wheelchair. Two paved ramps cross the sand toward the water, and a paved trail runs 2.9 miles along the beach."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "714-377-5691",
+    "places": {
+      "ORG-5079": {
+        "address": "17851 Pacific Coast Hwy",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Ask park staff or call."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a free beach wheelchair.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/642",
+        "about": ["Lends a free beach wheelchair."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Ask park staff or call"
+          },
+          {
+            "name": "Phone",
+            "value": "714-377-5691"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Two paved ramps cross the sand toward the water, and a paved trail runs 2.9 miles along the beach.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/642",
+        "about": [
+          "Two paved ramps cross the sand toward the water, and a paved trail runs 2.9 miles along the beach."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5080": {
+    "about": [
+      "Lends a free beach wheelchair at the Magnolia Street kiosk. Six paved ramps cross the sand toward the water, and a paved trail runs 1.9 miles along the beach."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "714-536-1454",
+    "places": {
+      "ORG-5080": {
+        "address": "21601 Pacific Coast Hwy",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Magnolia St. kiosk."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a free beach wheelchair at the Magnolia Street kiosk.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/643",
+        "about": ["Lends a free beach wheelchair at the Magnolia Street kiosk."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Magnolia St. kiosk"
+          },
+          {
+            "name": "Phone",
+            "value": "714-536-1454"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Six paved ramps cross the sand toward the water, and a paved trail runs 1.9 miles along the beach.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/643",
+        "about": [
+          "Six paved ramps cross the sand toward the water, and a paved trail runs 1.9 miles along the beach."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5081": {
+    "about": ["Lends beach wheelchairs at the lifeguard headquarters. Two mats cross the sand."],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "949-607-0078",
+    "places": {
+      "ORG-5081": {
+        "address": "25300 Dana Point Harbor Dr",
+        "notes": {
+          "": "Beach wheelchair loans, beach mats, accessible trails. Lifeguard headquarters near Tower 11, bring ID. Park office: 949-492-0802."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends beach wheelchairs at the lifeguard headquarters. Two mats cross the sand.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/645",
+        "about": [
+          "Lends beach wheelchairs at the lifeguard headquarters. Two mats cross the sand."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Lifeguard headquarters near Tower 11, bring ID"
+          },
+          {
+            "name": "Phone",
+            "value": "949-607-0078"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The paved Beach Promenade runs 0.3 mile through the park.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/645",
+        "about": ["The paved Beach Promenade runs 0.3 mile through the park."]
+      }
+    },
+    "photos": [
+      {
+        "src": "/org-photos/california-state-parks-e9ee10ae.webp",
+        "from": "parks.ca.gov",
+        "page": "https://www.parks.ca.gov/?page_id=645"
+      },
+      {
+        "src": "/org-photos/california-state-parks-dbcc9c03.webp",
+        "from": "parks.ca.gov",
+        "page": "https://www.parks.ca.gov/?page_id=645"
+      }
+    ],
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5082": {
+    "about": [
+      "Lends beach wheelchairs at the entrance kiosk. Staff can help bring you or the chair down to the beach."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "949-492-3156",
+    "places": {
+      "ORG-5082": {
+        "address": "225 W Calafia Ave",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Ask at the entrance kiosk. Park office: 949-492-0802."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends beach wheelchairs at the entrance kiosk.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/646",
+        "about": ["Lends beach wheelchairs at the entrance kiosk."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Ask at the entrance kiosk"
+          },
+          {
+            "name": "Phone",
+            "value": "949-492-3156"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Staff can help bring you or the chair down to the beach.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/646",
+        "about": ["Staff can help bring you or the chair down to the beach."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5083": {
+    "about": ["Lends a free beach wheelchair. Call the lifeguard tower to reserve."],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "season": "Any day June 1 to September 15, weekends the rest of the year",
+    "phone": "949-366-8592",
+    "places": {
+      "ORG-5083": {
+        "address": "Beach Club Rd",
+        "notes": {
+          "": "Beach wheelchair loans. Part of the park was closed when checked on December 27, 2026, call first (park: 949-492-4872)."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a free beach wheelchair. Call the lifeguard tower to reserve.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/647",
+        "about": ["Lends a free beach wheelchair. Call the lifeguard tower to reserve."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Part of the park was closed when checked on December 27, 2026, call first (park: 949-492-4872)"
+          },
+          {
+            "name": "Phone",
+            "value": "949-366-8592"
+          },
+          {
+            "name": "Season",
+            "value": "Any day June 1 to September 15, weekends the rest of the year"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5084": {
+    "about": [
+      "Has a beach wheelchair in a self-service locker. Sign up at the campground kiosk to get the code."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "760-438-3143",
+    "places": {
+      "ORG-5084": {
+        "address": "7201 Carlsbad Blvd",
+        "notes": {
+          "": "Beach wheelchair loans. Sign up at the campground entrance kiosk."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Has a beach wheelchair in a self-service locker. Sign up at the campground kiosk to get the code.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/660",
+        "about": [
+          "Has a beach wheelchair in a self-service locker. Sign up at the campground kiosk to get the code."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Sign up at the campground entrance kiosk"
+          },
+          {
+            "name": "Phone",
+            "value": "760-438-3143"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5085": {
+    "about": [
+      "Sign up here at the campground kiosk for the beach wheelchair, which is in a locker at Cardiff State Beach nearby."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "760-753-5091",
+    "places": {
+      "ORG-5085": {
+        "address": "2050 S Coast Hwy 101",
+        "notes": {
+          "": "Beach wheelchair loans. The chair is at Cardiff State Beach."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Sign up here at the campground kiosk for the beach wheelchair, which is in a locker at Cardiff State Beach nearby.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/662",
+        "about": [
+          "Sign up here at the campground kiosk for the beach wheelchair, which is in a locker at Cardiff State Beach nearby."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "The chair is at Cardiff State Beach"
+          },
+          {
+            "name": "Phone",
+            "value": "760-753-5091"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5086": {
+    "about": [
+      "Has a free beach wheelchair in a self-service locker. In summer a mat crosses the sand at Tower 15."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "760-753-5091",
+    "places": {
+      "ORG-5086": {
+        "address": "2570 S Coast Highway 101",
+        "notes": {
+          "": "Beach wheelchair loans, beach mats. Sign up at the San Elijo campground kiosk, bring photo ID. Park office: 760-720-7001."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Has a free beach wheelchair in a self-service locker. In summer a mat crosses the sand at Tower 15.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/656",
+        "about": [
+          "Has a free beach wheelchair in a self-service locker. In summer a mat crosses the sand at Tower 15."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Sign up at the San Elijo campground kiosk, bring photo ID"
+          },
+          {
+            "name": "Phone",
+            "value": "760-753-5091"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5087": {
+    "about": [
+      "Lends a free beach wheelchair at the North Beach parking lot, first come, first served from 9 AM."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "858-755-2063",
+    "places": {
+      "ORG-5087": {
+        "address": "North Beach parking lot",
+        "notes": {
+          "": "Beach wheelchair loans. Bring government ID to the South Beach kiosk. Return an hour before sunset."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a free beach wheelchair at the North Beach parking lot, first come, first served from 9 AM.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/658",
+        "about": [
+          "Lends a free beach wheelchair at the North Beach parking lot, first come, first served from 9 AM."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Bring government ID to the South Beach kiosk. Return an hour before sunset"
+          },
+          {
+            "name": "Phone",
+            "value": "858-755-2063"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5088": {
+    "about": ["Lends beach wheelchairs at the entry station and puts mats on the sand."],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "619-435-5184",
+    "places": {
+      "ORG-5088": {
+        "address": "5000 Hwy 75",
+        "notes": {
+          "": "Beach wheelchair loans, beach mats. Ask at the entry station."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends beach wheelchairs at the entry station and puts mats on the sand.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/654",
+        "about": ["Lends beach wheelchairs at the entry station and puts mats on the sand."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Ask at the entry station"
+          },
+          {
+            "name": "Phone",
+            "value": "619-435-5184"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5089": {
+    "about": [
+      "Lends free beach wheelchairs. There is an accessible fishing pier, a platform for getting on your own horse, and almost 6 miles of accessible trail around the lake."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "cost": "Free to borrow",
+    "phone": "951-940-5603",
+    "places": {
+      "ORG-5089": {
+        "address": "17801 Lake Perris Drive",
+        "notes": {
+          "": "Beach wheelchair loans, accessible fishing, horseback riding, accessible trails. Call first. Park office: 951-940-5600."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends free beach wheelchairs.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/651",
+        "about": ["Lends free beach wheelchairs."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call first"
+          },
+          {
+            "name": "Phone",
+            "value": "951-940-5603"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Almost 6 miles of the paved trail around the lake are accessible.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/651",
+        "about": ["Almost 6 miles of the paved trail around the lake are accessible."]
+      },
+      "horses": {
+        "note": "The horse camp has an accessible platform for getting on your own horse.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/651",
+        "about": ["The horse camp has an accessible platform for getting on your own horse."]
+      },
+      "fishing": {
+        "note": "There is an accessible fishing pier at the west end of Lot 1.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/651",
+        "about": ["There is an accessible fishing pier at the west end of Lot 1."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5090": {
+    "about": ["Has an accessible platform for getting on your own horse, at Rolling M Ranch."],
+    "phone": "951-780-6222",
+    "places": {
+      "ORG-5090": {
+        "notes": {
+          "": "Horseback riding. Bring your own horse."
+        }
+      }
+    },
+    "sports": {
+      "horses": {
+        "note": "Has an accessible platform for getting on your own horse, at Rolling M Ranch.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/648",
+        "about": ["Has an accessible platform for getting on your own horse, at Rolling M Ranch."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5091": {
+    "about": [
+      "The equestrian campground has a platform for getting on your own horse. Two accessible loop trails run through the forest, 0.6 and 1.4 miles."
+    ],
+    "phone": "760-765-3020",
+    "places": {
+      "ORG-5091": {
+        "notes": {
+          "": "Horseback riding, accessible trails. Bring your own horse."
+        }
+      }
+    },
+    "sports": {
+      "horses": {
+        "note": "The equestrian campground has a platform for getting on your own horse.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/667",
+        "about": ["The equestrian campground has a platform for getting on your own horse."]
+      },
+      "trails": {
+        "note": "Two accessible loop trails run through the forest, 0.6 and 1.4 miles.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/667",
+        "about": ["Two accessible loop trails run through the forest, 0.6 and 1.4 miles."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5092": {
+    "about": ["Lends an all-terrain wheelchair for the grounds, where the ground is sand."],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "661-946-3055",
+    "places": {
+      "ORG-5092": {
+        "address": "15701 E Avenue M",
+        "notes": {
+          "": "All-terrain wheelchair loan. Call for opening hours."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Lends an all-terrain wheelchair for the grounds, where the ground is sand.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/632",
+        "about": ["Lends an all-terrain wheelchair for the grounds, where the ground is sand."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call for opening hours"
+          },
+          {
+            "name": "Phone",
+            "value": "661-946-3055"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5093": {
+    "about": [
+      "Lends a manual wheelchair at the visitor center when the poppies bloom. A paved loop of 0.6 mile goes through the flowers."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "season": "Wildflower season, in spring",
+    "phone": "661-724-1180",
+    "places": {
+      "ORG-5093": {
+        "notes": {
+          "": "Loaner wheelchair, accessible trails. Wildflower season only."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Lends a manual wheelchair at the visitor center when the poppies bloom. A paved loop of 0.6 mile goes through the flowers.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/627",
+        "about": [
+          "Lends a manual wheelchair at the visitor center when the poppies bloom. A paved loop of 0.6 mile goes through the flowers."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Wildflower season only"
+          },
+          {
+            "name": "Phone",
+            "value": "661-724-1180"
+          },
+          {
+            "name": "Season",
+            "value": "Wildflower season, in spring"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5094": {
+    "about": [
+      "Lends beach wheelchairs at Lake Britton. There are accessible fishing piers at the lake and on Burney Creek."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "530-335-2777",
+    "places": {
+      "ORG-5094": {
+        "address": "Rim of Lake Rd",
+        "notes": {
+          "": "Beach wheelchair loans, accessible fishing, accessible trails. Ask park staff."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends beach wheelchairs at Lake Britton.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/455",
+        "about": ["Lends beach wheelchairs at Lake Britton."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Ask park staff"
+          },
+          {
+            "name": "Phone",
+            "value": "530-335-2777"
+          }
+        ]
+      },
+      "fishing": {
+        "note": "There are accessible fishing piers at the lake and on Burney Creek.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/455",
+        "about": ["There are accessible fishing piers at the lake and on Burney Creek."]
+      },
+      "trails": {
+        "note": "The Burney Creek Trail is accessible for 1.3 miles and the Headwaters Trail for 0.7 mile each way.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/455",
+        "about": [
+          "The Burney Creek Trail is accessible for 1.3 miles and the Headwaters Trail for 0.7 mile each way."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5095": {
+    "about": [
+      "Bidwell Marina rents pontoon boats and Lake Oroville Marina rents houseboats that are built for wheelchair users."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "530-538-2200",
+    "places": {
+      "ORG-5095": {
+        "notes": {
+          "": "Accessible boat rentals, accessible trails. Bidwell Marina 530-589-9175, Lake Oroville Marina 530-877-2414."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "The North Forebay trails are accessible for 1.6 miles, with water views and beach access.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/462",
+        "about": [
+          "The North Forebay trails are accessible for 1.6 miles, with water views and beach access."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5096": {
+    "about": ["Lends a manual all-terrain wheelchair for the historic grounds."],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "530-273-8522",
+    "places": {
+      "ORG-5096": {
+        "address": "10791 East Empire Street",
+        "notes": {
+          "": "All-terrain wheelchair loan. Ask at the visitor center."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Lends a manual all-terrain wheelchair for the historic grounds.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/499",
+        "about": ["Lends a manual all-terrain wheelchair for the historic grounds."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Ask at the visitor center"
+          },
+          {
+            "name": "Phone",
+            "value": "530-273-8522"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5097": {
+    "about": [
+      "Lends beach wheelchairs at Beals Point all year. There is an accessible fishing platform at Nimbus Flats and a platform for getting on your own horse."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "season": "All year",
+    "phone": "916-988-0205",
+    "places": {
+      "ORG-5097": {
+        "address": "7755 Folsom Auburn Road",
+        "notes": {
+          "": "Beach wheelchair loans, accessible fishing, horseback riding, accessible trails. Bring photo ID."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends beach wheelchairs at Beals Point all year.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/500",
+        "about": ["Lends beach wheelchairs at Beals Point all year."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Bring photo ID"
+          },
+          {
+            "name": "Phone",
+            "value": "916-988-0205"
+          },
+          {
+            "name": "Season",
+            "value": "All year"
+          }
+        ]
+      },
+      "horses": {
+        "note": "The horse area has an accessible platform for getting on your own horse; the dirt path to it may need a hand.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/500",
+        "about": [
+          "The horse area has an accessible platform for getting on your own horse; the dirt path to it may need a hand."
+        ],
+        "facts": [
+          {
+            "name": "Season",
+            "value": "All year"
+          }
+        ]
+      },
+      "trails": {
+        "note": "Accessible trails include the Oaks Nature Trail, 0.8 mile each way, and Doton's Cove, 0.5 mile each way.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/500",
+        "about": [
+          "Accessible trails include the Oaks Nature Trail, 0.8 mile each way, and Doton's Cove, 0.5 mile each way."
+        ]
+      },
+      "fishing": {
+        "note": "Nimbus Flats on Lake Natoma has an accessible fishing platform with lowered railings.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/500",
+        "about": [
+          "Nimbus Flats on Lake Natoma has an accessible fishing platform with lowered railings."
+        ]
+      },
+      "paddling": {
+        "note": "The CSUS Aquatic Center on Lake Natoma rents canoes and kayaks to people who can transfer on their own.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/500",
+        "about": [
+          "The CSUS Aquatic Center on Lake Natoma rents canoes and kayaks to people who can transfer on their own."
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5098": {
+    "about": [
+      "The hot springs pool has a lift. A 0.8-mile accessible trail connects it to the campground."
+    ],
+    "phone": "530-694-2249",
+    "places": {
+      "ORG-5098": {
+        "address": "3415 Hot Springs Road",
+        "notes": {
+          "": "Pools with a lift, accessible trails. Call before you go, the pool can be closed. Park office: 530-694-2248."
+        }
+      }
+    },
+    "sports": {
+      "swimming": {
+        "note": "The hot springs pool has a lift.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/508",
+        "about": ["The hot springs pool has a lift."]
+      },
+      "trails": {
+        "note": "A 0.8-mile accessible trail connects it to the campground.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/508",
+        "about": ["A 0.8-mile accessible trail connects it to the campground."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5099": {
+    "about": [
+      "Lends a wheelchair with balloon tires for the dirt streets of this gold-mining ghost town."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "760-616-5040",
+    "places": {
+      "ORG-5099": {
+        "notes": {
+          "": "All-terrain wheelchair loan. Call to borrow it."
+        }
+      }
+    },
+    "sports": {
+      "trails": {
+        "note": "Lends a wheelchair with balloon tires for the dirt streets of this gold-mining ghost town.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/509",
+        "about": [
+          "Lends a wheelchair with balloon tires for the dirt streets of this gold-mining ghost town."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call to borrow it"
+          },
+          {
+            "name": "Phone",
+            "value": "760-616-5040"
+          }
+        ]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5100": {
+    "about": [
+      "Lends a beach wheelchair for the river beach. The riverbank is steep in places. The nature trail is a 0.7-mile accessible loop."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "209-599-3810",
+    "places": {
+      "ORG-5100": {
+        "address": "28000 South Austin Road",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Call first."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair for the river beach. The riverbank is steep in places.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/557",
+        "about": [
+          "Lends a beach wheelchair for the river beach. The riverbank is steep in places."
+        ],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call first"
+          },
+          {
+            "name": "Phone",
+            "value": "209-599-3810"
+          }
+        ]
+      },
+      "trails": {
+        "note": "The nature trail is a 0.7-mile accessible loop.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/557",
+        "about": ["The nature trail is a 0.7-mile accessible loop."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-5101": {
+    "about": [
+      "Lends a beach wheelchair at North Beach. A paved 3-mile trail follows the shore and passes several fishing spots."
+    ],
+    "offers": ["Equipment to borrow or rent"],
+    "phone": "209-826-1197",
+    "places": {
+      "ORG-5101": {
+        "address": "31426 Gonzaga Road",
+        "notes": {
+          "": "Beach wheelchair loans, accessible trails. Call first."
+        }
+      }
+    },
+    "sports": {
+      "beach": {
+        "note": "Lends a beach wheelchair at North Beach.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/558",
+        "about": ["Lends a beach wheelchair at North Beach."],
+        "facts": [
+          {
+            "name": "How to borrow",
+            "value": "Call first"
+          },
+          {
+            "name": "Phone",
+            "value": "209-826-1197"
+          }
+        ]
+      },
+      "trails": {
+        "note": "A paved 3-mile trail follows the shore and passes several fishing spots.",
+        "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/558",
+        "about": ["A paved 3-mile trail follows the shore and passes several fishing spots."]
+      }
+    },
+    "contact": "https://www.parks.ca.gov/Contact-Us"
   }
 }
