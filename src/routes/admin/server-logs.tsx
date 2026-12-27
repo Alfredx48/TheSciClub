@@ -366,7 +366,12 @@ function Moment({ range }: { range: { from: Date; to: Date } }) {
   if (!moment.ok) return <Problem text={moment.error} />;
   const m = moment.value;
   if (m.requests === 0) {
-    return <p className="py-2 text-[0.8125rem] text-ink2">No requests kept for that time.</p>;
+    return (
+      <div>
+        <p className="py-2 text-[0.8125rem] text-ink2">No requests kept for that time.</p>
+        <QueryReport queries={queries} />
+      </div>
+    );
   }
 
   return (
@@ -520,6 +525,14 @@ function Moment({ range }: { range: { from: Date; to: Date } }) {
         />
       ) : null}
 
+      <QueryReport queries={queries} />
+    </div>
+  );
+}
+
+function QueryReport({ queries }: { queries: Read<QueryRow[]> | null }) {
+  return (
+    <div>
       <Subheading>Was it the database?</Subheading>
       <p className="text-[0.75rem] text-ink2">
         The queries that took the most time then, and their usual time over the week before.
