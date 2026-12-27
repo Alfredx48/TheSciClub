@@ -95,6 +95,12 @@ set local role authenticated;
 select count(*) from public.chat_messages where thread_id = :'crew';
 
 \echo ''
+\echo '== 6b. nor join it while adding somebody (expect ERROR You can join only when you start the group) =='
+savepoint s6b;
+select public.connect_members(array['99999999-c5c5-0000-0000-000000000007']::uuid[], 'Hi', true, :'crew');
+rollback to savepoint s6b;
+
+\echo ''
 \echo '== 7. a group I neither started nor am in (expect ERROR There is no such group) =='
 set local request.jwt.claims = '{"sub":"bbbbbbbb-c5c5-0000-0000-000000000002","role":"authenticated"}';
 select public.chat_create_group('Not yours', array['cccccccc-c5c5-0000-0000-000000000003'::uuid]) as other \gset

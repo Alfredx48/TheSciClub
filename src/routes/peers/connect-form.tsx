@@ -88,7 +88,9 @@ export function useConnectForm(locked?: { id: string; displayName: string }) {
   const everyone = lockedPerson ? [lockedPerson, ...people] : people;
   const group = groups?.find((g) => g.id === groupId) ?? null;
   const copying = where === 'existing' && copy;
-  const alreadyIn = where === 'existing' && !copy && group?.mine === true;
+  // Joining is only for when the group is started (20261227230000).
+  const adding = where === 'existing' && !copy;
+  const alreadyIn = adding && group?.mine === true;
 
   const missing =
     where === 'new' && everyone.length < 2
@@ -115,7 +117,7 @@ export function useConnectForm(locked?: { id: string; displayName: string }) {
       const result = await connectMembers({
         people: everyone.map((p) => p.id),
         note,
-        join: alreadyIn ? false : join,
+        join: adding ? false : join,
         groupId: where === 'existing' ? groupId : null,
         name: where === 'existing' && !copy ? '' : name,
         copy: copying,
@@ -125,7 +127,6 @@ export function useConnectForm(locked?: { id: string; displayName: string }) {
         return null;
       }
       const names = listNames(everyone.map((p) => p.displayName));
-      const adding = where === 'existing' && !copy;
       const groupName = adding ? (group?.name ?? '') : name.trim();
       const done: Connected = {
         summary: adding
@@ -134,7 +135,7 @@ export function useConnectForm(locked?: { id: string; displayName: string }) {
             ? `${names} ${everyone.length === 1 ? 'is' : 'are'} connected with “${group?.name ?? ''}” in a new group, “${groupName}”.`
             : `${names} are connected in “${groupName}”.`,
         threadId: result.value,
-        canOpen: alreadyIn || join,
+        canOpen: alreadyIn || (join && !adding),
       };
       setPeople([]);
       setName('');
@@ -170,6 +171,7 @@ export function useConnectForm(locked?: { id: string; displayName: string }) {
     copy,
     setCopy,
     copying,
+    adding,
     alreadyIn,
     note,
     setNote,
@@ -209,7 +211,13 @@ export function ConnectFields({ form }: { form: ConnectForm }) {
               : 'Why they might like to meet. They will all read it, so leave out health details.'
         }
       />
-      {form.alreadyIn ? null : (
+      {form.adding ? (
+        form.group && !form.alreadyIn ? (
+          <p className="mt-3 text-[0.8125rem] text-grey leading-[1.45]">
+            You stay out of the group, and can still add people to it later.
+          </p>
+        ) : null
+      ) : (
         <>
           <label className="mt-3 flex min-h-[44px] items-center gap-2.5 text-[0.9375rem] text-ink">
             <input
@@ -227,13 +235,9 @@ export function ConnectFields({ form }: { form: ConnectForm }) {
               ? form.join
                 ? 'A new group opens with its members and the people you chose, with a line saying you connected them, and your note. You will be in it too.'
                 : 'A new group opens with its members and the people you chose, with a line saying you connected them, and your note. You stay out of it.'
-              : form.where === 'existing'
-                ? form.join
-                  ? 'You will be added to the group too.'
-                  : 'You stay out of the group, and can still add people to it later.'
-                : form.join
-                  ? 'A group opens right away, with a line saying you connected them, and your note. You will be in it too.'
-                  : 'A group opens right away, with a line saying you connected them, and your note. Only they will be in it, and you can add people to it later.'}
+              : form.join
+                ? 'A group opens right away, with a line saying you connected them, and your note. You will be in it too.'
+                : 'A group opens right away, with a line saying you connected them, and your note. Only they will be in it, and you can add people to it later.'}
           </p>
         </>
       )}

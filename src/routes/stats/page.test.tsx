@@ -531,13 +531,15 @@ describe('connecting members', () => {
     await add(section, 'cy', /Cy Park/);
     await userEvent.click(within(section).getByRole('radio', { name: /Existing group/ }));
     expect(within(section).getByText('Choose a group.')).toBeInTheDocument();
-    await userEvent.click(within(section).getByRole('radio', { name: /Tuesday swimmers/ }));
     // A new group with its members is the default; adding into it is chosen.
-    await userEvent.click(within(section).getByRole('radio', { name: /Add them to this group/ }));
-    // Already in it: nothing to join.
-    expect(
-      within(section).queryByRole('checkbox', { name: 'Join the conversation yourself' }),
-    ).toBeNull();
+    // Nobody joins a group that exists, one they started and are not in included.
+    for (const name of [/Saturday riders/, /Tuesday swimmers/]) {
+      await userEvent.click(within(section).getByRole('radio', { name }));
+      await userEvent.click(within(section).getByRole('radio', { name: /Add them to this group/ }));
+      expect(
+        within(section).queryByRole('checkbox', { name: 'Join the conversation yourself' }),
+      ).toBeNull();
+    }
     await userEvent.type(within(section).getByLabelText('A note to everyone'), 'Cy swims too.');
     await userEvent.click(within(section).getByRole('button', { name: 'Add to the group' }));
     expect(state.connected[0]?.[0]).toMatchObject({ people: ['cy'], groupId: 'g2', join: false });
