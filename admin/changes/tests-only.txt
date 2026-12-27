@@ -2,3 +2,5 @@
 # One commit first line per line, exactly as git shows it.
 Tests takes back the two change-log commits of 2026-12-01 (On tests leaves out what is staged; screenshots open over the page): admin-site changes go straight to staging, not tests (the owner, 2026-12-01)
 Deliver Android notifications through FCM
+Restore the green test site icons and leave staging pink
+Tests only: match the script policy to the existing age visibility read
