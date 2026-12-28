@@ -236,12 +236,17 @@ const COUNTRY_WORDS: Readonly<Record<string, string>> = {
   UK: 'United Kingdom Great Britain England',
 };
 
+/** "thelionheart" of www.thelionheart.community: some are known by their address. Not its ending, or "co" would find each .com. */
+const hostName = ({ website = '' }: Organization) =>
+  /^https?:\/\/(?:www\.)?([^/.]+)\./i.exec(website)?.[1] ?? '';
+
 const searched = new Map(
   EVERYWHERE.map((o) => [
     o.id,
     plain(
       [
         o.organization.name,
+        hostName(o.organization),
         ...(o.organization.makes ?? []),
         ...HANDCYCLES.filter(({ maker }) => maker === o.organization.slug).map(({ name }) => name),
         o.grants && 'grant grants funding',

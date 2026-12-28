@@ -84086,5 +84086,98 @@
       }
     },
     "contact": "https://www.parks.ca.gov/Contact-Us"
+  },
+  "ORG-6867": {
+    "about": [
+      "Support groups, peer mentors and outings for people living with paralysis in the Sacramento area, from bowling nights to hiking, handcycling and kayaking.",
+      "Online: a weekly Zoom meeting on Wednesdays, 3 to 4:30 pm, and a women's group on the 2nd Thursday, 3 to 4 pm."
+    ],
+    "offers": ["Equipment to borrow or rent", "Events"],
+    "season": "Support groups year-round; ask for outing dates",
+    "phone": "209-200-7153",
+    "email": "info@thelionheart.community",
+    "social": [
+      {
+        "name": "Facebook",
+        "link": "https://www.facebook.com/TheLionheart.Community"
+      },
+      {
+        "name": "Instagram",
+        "link": "https://www.instagram.com/thelionheart.community"
+      }
+    ],
+    "sports": {
+      "cycling": {
+        "note": "Hand cycling outings. Ask for dates.",
+        "link": "https://www.bigdayofgiving.org/organization/Lionheart-Community",
+        "about": ["Hand cycling outings. Ask for dates."]
+      },
+      "trails": {
+        "note": "Hikes along the American River and with NatureTrack. Ask for dates.",
+        "link": "https://www.bigdayofgiving.org/organization/Lionheart-Community",
+        "about": ["Hikes along the American River and with NatureTrack. Ask for dates."]
+      },
+      "paddling": {
+        "note": "Kayaking and white water rafting trips. Ask for dates.",
+        "link": "https://www.bigdayofgiving.org/organization/Lionheart-Community",
+        "about": ["Kayaking and white water rafting trips. Ask for dates."]
+      },
+      "court": {
+        "note": "Bowling nights. Its calendar also lists weekly wheelchair tennis and basketball run by other groups.",
+        "link": "https://www.thelionheart.community/",
+        "about": [
+          "Bowling nights. Its calendar also lists weekly wheelchair tennis and basketball run by other groups."
+        ]
+      }
+    },
+    "places": {
+      "ORG-6867-1": {
+        "notes": {
+          "": "Outings. The pin shows the town: ask where they meet."
+        }
+      },
+      "ORG-6867-2": {
+        "notes": {
+          "support groups": "4th Saturday of the month, 3 to 4:30 pm"
+        }
+      },
+      "ORG-6867-3": {
+        "notes": {
+          "support groups": "3rd Thursday of March, June, September and December, 4 to 5:30 pm"
+        }
+      },
+      "ORG-6867-4": {
+        "notes": {
+          "support groups": "2nd Tuesday of the month, 6:30 to 8 pm"
+        }
+      },
+      "ORG-6867-5": {
+        "notes": {
+          "support groups": "3rd Wednesday of the month, 5:15 to 6:30 pm"
+        }
+      }
+    },
+    "photos": [
+      {
+        "src": "/photos/the-lionheart-community-support-group.webp",
+        "from": "thelionheart.community",
+        "page": "https://www.thelionheart.community/",
+        "description": "The Sonoma Marin support group outside its meeting place, most of them in wheelchairs"
+      },
+      {
+        "src": "/photos/the-lionheart-community-hands-together.webp",
+        "from": "thelionheart.community",
+        "page": "https://www.thelionheart.community/",
+        "description": "Hands of people in a circle of wheelchairs put together"
+      },
+      {
+        "src": "/photos/the-lionheart-community-wheelchair-tennis.webp",
+        "from": "thelionheart.community",
+        "page": "https://www.thelionheart.community/",
+        "description": "Two wheelchair tennis players clasping hands over the net",
+        "sport": "court"
+      }
+    ],
+    "contact": "https://www.thelionheart.community/contact/"
   }
 }

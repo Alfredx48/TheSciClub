@@ -98434,5 +98434,86 @@
         "sports": ["beach", "trails"]
       }
     ]
+  },
+  {
+    "id": "ORG-6867",
+    "slug": "the-lionheart-community",
+    "name": "The Lionheart Community",
+    "website": "https://www.thelionheart.community/",
+    "places": [
+      {
+        "id": "ORG-6867-1",
+        "city": "Sacramento",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.5816,
+        "longitude": -121.4944,
+        "sports": ["cycling", "trails", "paddling", "court"]
+      },
+      {
+        "id": "ORG-6867-2",
+        "name": "UC Davis Rehabilitation Hospital",
+        "city": "Sacramento",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.5474,
+        "longitude": -121.4511,
+        "sports": [],
+        "programs": [
+          {
+            "name": "Support groups",
+            "link": "https://www.thelionheart.community/events/"
+          }
+        ]
+      },
+      {
+        "id": "ORG-6867-3",
+        "name": "Sacramento Rehabilitation Hospital",
+        "city": "Sacramento",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.6518,
+        "longitude": -121.5292,
+        "sports": [],
+        "programs": [
+          {
+            "name": "Support groups",
+            "link": "https://www.thelionheart.community/events/"
+          }
+        ]
+      },
+      {
+        "id": "ORG-6867-4",
+        "name": "Sutter Rehabilitation Institute",
+        "city": "Roseville",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.7668,
+        "longitude": -121.2471,
+        "sports": [],
+        "programs": [
+          {
+            "name": "Support groups",
+            "link": "https://www.thelionheart.community/events/"
+          }
+        ]
+      },
+      {
+        "id": "ORG-6867-5",
+        "name": "Sonoma Marin SCI Support Group",
+        "city": "Petaluma",
+        "region": "CA",
+        "country": "USA",
+        "latitude": 38.2771,
+        "longitude": -122.6684,
+        "sports": [],
+        "programs": [
+          {
+            "name": "Support groups",
+            "link": "https://www.thelionheart.community/events/"
+          }
+        ]
+      }
+    ]
   }
 ]
