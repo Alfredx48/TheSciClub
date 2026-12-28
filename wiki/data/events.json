@@ -1301,6 +1301,12 @@
         "more": true
       },
       {
+        "title": "DASA- Boccia Practice",
+        "days": ["2027-01-07", "2027-01-14", "2027-01-21"],
+        "time": "18:00",
+        "place": "Gym"
+      },
+      {
         "title": "Varsity Basketball",
         "days": [
           "2027-01-07",
@@ -1313,12 +1319,6 @@
         "time": "18:00",
         "place": "Bridgeton Recreation Center, 4201 Fee Fee Rd, Bridgeton, MO 63044",
         "more": true
-      },
-      {
-        "title": "DASA- Boccia Practice",
-        "days": ["2027-01-07", "2027-01-14", "2027-01-21"],
-        "time": "18:00",
-        "place": "Gym"
       },
       {
         "title": "W&G- Adaptive Tennis",
@@ -1611,10 +1611,10 @@
         "more": true
       },
       {
-        "title": "Austintown Falcons vs Tallmadge Blue Devils Game",
+        "title": "Wooster Generals vs Triway Titans Game",
         "days": ["2027-01-06"],
         "time": "18:30",
-        "place": "Austintown Middle School, 800 S. Raccoon Road, Austintown, OH 44515"
+        "place": "Wooster High School, 515 Oldman Road, Wooster, Ohio 44691"
       },
       {
         "title": "Wadsworth Grizzlies vs Jackson Polar Bears Game",
@@ -1623,10 +1623,10 @@
         "place": "Wadsworth Intermediate School, 675 Broad Street, Wadsworth, Ohio 44281"
       },
       {
-        "title": "Wooster Generals vs Triway Titans Game",
+        "title": "Austintown Falcons vs Tallmadge Blue Devils Game",
         "days": ["2027-01-06"],
         "time": "18:30",
-        "place": "Wooster High School, 515 Oldman Road, Wooster, Ohio 44691"
+        "place": "Austintown Middle School, 800 S. Raccoon Road, Austintown, OH 44515"
       },
       {
         "title": "Wildcats Sled Hockey Practice",
@@ -1917,7 +1917,7 @@
         "more": true
       },
       {
-        "title": "Youth Wheelchair Basketball",
+        "title": "Rock Climbing",
         "days": [
           "2027-01-05",
           "2027-01-12",
@@ -1930,7 +1930,7 @@
         "more": true
       },
       {
-        "title": "Rock Climbing",
+        "title": "Youth Wheelchair Basketball",
         "days": [
           "2027-01-05",
           "2027-01-12",
@@ -3786,17 +3786,17 @@
         "link": "https://focus-ga.org/event/family-valentines-dance-4/"
       },
       {
-        "title": "Peachtree City Share Group",
-        "days": ["2027-02-27", "2027-03-27"],
-        "time": "10:00",
-        "link": "https://focus-ga.org/event/peachtree-city-share-group-17-2-3/2027-02-27/"
-      },
-      {
         "title": "“For the Love of Children” Dinner, Dance, and Auction",
         "days": ["2027-03-13"],
         "time": "18:00",
         "place": "Greek Orthodox Cathedral, Thalia N.Carlos Center, Atlanta",
         "link": "https://focus-ga.org/event/for-the-love-of-children-dinner-dance-and-auction-2/"
+      },
+      {
+        "title": "Spring Family Camp",
+        "days": ["2027-04-02"],
+        "end": "2027-04-04",
+        "link": "https://focus-ga.org/event/spring-family-camp-3/"
       }
     ]
   },
@@ -5762,18 +5762,18 @@
         "link": "https://triumph-foundation.org/tf-event/cheers-to-2026-a-triumph-year-end-celebration/"
       },
       {
-        "title": "Push to the Pier – Long Beach",
-        "days": ["2027-01-02"],
-        "time": "10:00",
-        "place": "Bay Shore Beach Park, 5400 East Ocean Blvd, Long Beach, CA 90803",
-        "link": "https://triumph-foundation.org/tf-event/pushtothepier010227/"
-      },
-      {
         "title": "North County Santa Barbara SCI Life Series New Year Outreach Party",
         "days": ["2027-01-05"],
         "time": "17:00",
         "place": "The Depot Bar, 515 Bell St., Los Alamos, CA 93440",
         "link": "https://triumph-foundation.org/tf-event/ncsbnewyears2027/"
+      },
+      {
+        "title": "Rugby Clinic & more EVERY SUNDAY!",
+        "days": ["2027-01-10", "2027-02-07", "2027-03-07"],
+        "time": "09:00",
+        "place": "McCambridge Park, 1515 N Glenoaks Blvd, Burbank, CA 91504",
+        "link": "https://triumph-foundation.org/tf-event/rugbyclinic/"
       },
       {
         "title": "Perfect Step SCI Life Series New Year Outreach Party",
@@ -5791,11 +5791,25 @@
         "link": "https://triumph-foundation.org/tf-event/abilities-expo-2027/"
       },
       {
+        "title": "Push to the Pier – Long Beach",
+        "days": ["2027-01-16"],
+        "time": "10:00",
+        "place": "Bay Shore Beach Park, 5400 East Ocean Blvd, Long Beach, CA 90803",
+        "link": "https://triumph-foundation.org/tf-event/pushtothepier011627/"
+      },
+      {
         "title": "Handcycle Clinic – Triumph Headquarters",
         "days": ["2027-01-23"],
         "time": "10:00",
         "place": "Triumph Headquarters, 27811 Avenue Hopkins, Unit 5, Valencia, CA 91355",
         "link": "https://triumph-foundation.org/tf-event/handcycle012327/"
+      },
+      {
+        "title": "Handcycle Clinic – Buellton",
+        "days": ["2027-02-27"],
+        "time": "10:00",
+        "place": "River View Park, 151 Sycamore Dr., Buellton, CA 93427",
+        "link": "https://triumph-foundation.org/tf-event/handcycle-clinic-022727/"
       }
     ]
   },
