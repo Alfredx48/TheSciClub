@@ -2,8 +2,9 @@
  * Reads calendars organizations publish on their own websites, as days and times of day where the
  * event is: "2027-01-05" and "18:00". Nobody's time zone moves them after that.
  *
- * Every reader gives a list of { title, day, time?, end?, place?, link? }, one for each date from
- * `from` to `to`. What cannot be read for certain is left out.
+ * Every reader gives a list of { title, day, time?, end?, place?, link?, zone? }, one for each date
+ * from `from` to `to`. `zone` is the time zone of `time`, where the calendar says. What cannot be
+ * read for certain is left out.
  */
 
 const DAY = 86_400_000;
@@ -63,6 +64,16 @@ export function wallTime(at, zone) {
     time: `${parts.hour}:${parts.minute}`,
   };
 }
+
+/** A zone's name where it is that of a place: UTC says nothing about the time there. */
+export const placeZone = (name) => {
+  if (!name?.includes('/') || name.startsWith('Etc/')) return undefined;
+  try {
+    return new Intl.DateTimeFormat('en', { timeZone: name }).resolvedOptions().timeZone;
+  } catch {
+    return undefined;
+  }
+};
 
 /** Lines of an .ics file, with the folded ones joined, as { name, params, value }. */
 function linesOf(text) {
@@ -188,16 +199,11 @@ export function readIcs(text, { from, to, zone: known }) {
     } else if (line.name === 'END') {
       inside = inside.slice(0, -1);
       if (line.value === 'VEVENT' && event) events.push(event);
-    } else if (line.name === 'X-WR-TIMEZONE') zone = line.value.trim();
+    } else if (line.name === 'X-WR-TIMEZONE') zone = placeZone(line.value.trim());
     else if (inside.at(-1) === 'VEVENT' && event) {
       if (line.name === 'EXDATE') event.except.push(line);
       else event[line.name] ??= line;
     }
-  }
-  try {
-    new Intl.DateTimeFormat('en', { timeZone: zone });
-  } catch {
-    zone = undefined;
   }
   zone ??= known;
 
@@ -227,6 +233,7 @@ export function readIcs(text, { from, to, zone: known }) {
     const days = one.RRULE ? repeats(start.day, one.RRULE.value, to, zone) : [start.day];
     const place = unescaped(one.LOCATION?.value ?? '');
     const link = one.URL?.value.trim();
+    const zoneThere = placeZone(one.DTSTART.params.TZID) ?? zone;
     return (days ?? [])
       .filter(
         (day) =>
@@ -242,6 +249,7 @@ export function readIcs(text, { from, to, zone: known }) {
         ...(long > 0 && { end: addDays(day, long) }),
         ...(place && { place }),
         ...(link && { link }),
+        ...(start.time && zoneThere && { zone: zoneThere }),
       }));
   });
 }
@@ -253,7 +261,7 @@ const splitTime = (words) => {
 
 const within = ({ day, end }, { from, to }) => (end ?? day) >= from && day <= to;
 
-const eventOf = ({ title, start, end, allDay, place, link }) => {
+const eventOf = ({ title, start, end, allDay, place, link, zone }) => {
   const event = { title: plain(title), day: start.day };
   if (start.time && !allDay) event.time = start.time;
   if (end && end.day > start.day && !(end.time === '00:00' && end.day === addDays(start.day, 1)))
@@ -261,6 +269,7 @@ const eventOf = ({ title, start, end, allDay, place, link }) => {
   const where = plain(place);
   if (where) event.place = where;
   if (link) event.link = link;
+  if (event.time && placeZone(zone)) event.zone = placeZone(zone);
   return event;
 };
 
@@ -280,6 +289,7 @@ export function readTribe(text, range) {
         allDay: one.all_day,
         place: [venue, city].filter(Boolean).join(', '),
         link: one.url,
+        zone: one.timezone,
       });
     })
     .filter((event) => within(event, range));
@@ -300,6 +310,7 @@ export function readSquarespace(text, range) {
         end: one.endDate ? wallTime(one.endDate, zone) : null,
         place: addressTitle || addressLine1,
         link: one.fullUrl && new URL(one.fullUrl, page.website.baseUrl).href,
+        zone,
       });
     })
     .filter((event) => within(event, range));
