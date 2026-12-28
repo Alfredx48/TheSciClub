@@ -71,6 +71,10 @@ site is: a change here never makes an installed app reload.
   a place whose calendar is mostly about other things, of which only the events that say they are for
   people with disabilities are kept (`events/choose.mjs`). Board meetings, private bookings, emails,
   phone numbers and meeting links are left out.
+  A title nobody has read is not shown: `--new <file>` lists those, and `--check <file>` keeps what
+  was decided on them in `events/checked.json` (then `pnpm exec biome format --write wiki/events
+  wiki/data/events.json`). The club's nightly import reads the American calendars with the same
+  lists (`jobs/event-ingest/README.md`), and calendars of kind `club` are the club's, read by its readers.
 - "Latest news" is Facebook's and Instagram's own frame with the latest posts (`news.ts`), for the
   organizations of `data/news.json`, whose frames were seen to work without signing in. Each
   is asked for only when the visitor comes near it, and the page says that they can see the visit.

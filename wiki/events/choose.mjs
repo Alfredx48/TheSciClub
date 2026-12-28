@@ -28,42 +28,64 @@ const cut = (words, most) =>
 /** A meeting's number or password is for those who signed up. */
 const SECRET = /pass ?code|password|meeting id|\bpwd\b/i;
 
+/** A link by itself: some calendars have the page's own HTML around it. */
+const addressIn = (link = '') =>
+  /^https?:\/\/[^\s"<>]+/.exec(link)?.[0].replace(/(?:&nbsp;|[.,;])+$/, '');
+
+/** What a title is known by, once it was read by somebody: its dates and numbers may change. */
+export const titleKey = (title) =>
+  title
+    .toLowerCase()
+    .replace(/[^\p{L}]+/gu, ' ')
+    .trim();
+
 /**
- * The next events, each title once with its next dates. `only` keeps those that say they are for
- * people with disabilities, for places whose calendar is mostly about other things.
+ * The events that may be shown, one for each date, the next first. `only` keeps those that say they
+ * are for people with disabilities, for places whose calendar is mostly about other things.
+ * `checked` keeps those whose title was read before (checked.json), and `onNew` hears of the others.
  */
-export function lineUp(events, { only = false, from = '' } = {}) {
-  const byTitle = new Map();
+export function fitting(events, { only = false, from = '', checked, onNew } = {}) {
   const seen = new Set();
-  for (const event of events.toSorted((a, b) =>
-    `${a.day} ${a.time ?? ''}`.localeCompare(`${b.day} ${b.time ?? ''}`),
-  )) {
-    const { day, end, time, link } = event;
-    const title = tidy(event.title);
-    const place = SECRET.test(event.place ?? '')
-      ? ''
-      : tidy(event.place).replace(/, (?:USA|United States)$/, '');
-    if (title.length < 4 || NOT_FOR_VISITORS.test(title) || HELD_BACK.test(title)) continue;
-    if (JUST_A_DAY.test(title)) continue;
-    if (only && !FOR_US.test(`${title} ${place ?? ''}`)) continue;
-    if ((end ?? day) < from) continue;
-    const key = `${title.toLowerCase()} ${time ?? ''}`;
-    if (seen.has(`${key} ${day}`)) continue;
-    seen.add(`${key} ${day}`);
-    const known = byTitle.get(key);
-    if (known) {
-      if (known.days.length < DATES) known.days.push(day);
-      else known.more = true;
-      continue;
-    }
-    byTitle.set(key, {
-      title: cut(title, 120),
-      days: [day],
-      ...(end && { end }),
-      ...(time && { time }),
-      ...(place && { place: cut(place, 90) }),
-      ...(/^https?:\/\//.test(link ?? '') && { link }),
+  return events
+    .toSorted((a, b) => `${a.day} ${a.time ?? ''}`.localeCompare(`${b.day} ${b.time ?? ''}`))
+    .flatMap(({ day, end, time, link, zone, ...event }) => {
+      const title = cut(tidy(event.title), 120);
+      const place = SECRET.test(event.place ?? '')
+        ? ''
+        : cut(tidy(event.place).replace(/, (?:USA|United States)$/, ''), 90);
+      if (title.length < 4 || NOT_FOR_VISITORS.test(title) || HELD_BACK.test(title)) return [];
+      if (JUST_A_DAY.test(title) || (end ?? day) < from) return [];
+      if (only && !FOR_US.test(`${title} ${place}`)) return [];
+      const key = `${title.toLowerCase()} ${time ?? ''} ${day}`;
+      if (seen.has(key)) return [];
+      seen.add(key);
+      const address = addressIn(link);
+      const one = {
+        title,
+        day,
+        ...(end && { end }),
+        ...(time && { time }),
+        ...(place && { place }),
+        ...(address && { link: address }),
+        ...(zone && { zone }),
+      };
+      if (checked && !checked.has(titleKey(title))) {
+        onNew?.(one);
+        return [];
+      }
+      return one;
     });
+}
+
+/** The next events as a page lists them: each title once, with its next dates. */
+export function lineUp(events, options) {
+  const byTitle = new Map();
+  for (const { day, zone, ...event } of fitting(events, options)) {
+    const key = `${event.title.toLowerCase()} ${event.time ?? ''}`;
+    const known = byTitle.get(key);
+    if (!known) byTitle.set(key, { title: event.title, days: [day], ...event });
+    else if (known.days.length < DATES) known.days.push(day);
+    else known.more = true;
   }
   return [...byTitle.values()].slice(0, MOST);
 }
