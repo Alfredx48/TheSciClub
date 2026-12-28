@@ -2569,5 +2569,124 @@
         "url": "https://naturetrack.org/naturetrack-freedom-trax/"
       }
     ]
+  },
+  "ORG-6867": {
+    "link": "https://www.thelionheart.community/events/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.thelionheart.community/events.ics"
+      }
+    ]
+  },
+  "ORG-212": {
+    "link": "https://www.adaptiveexpeditions.org/events/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.adaptiveexpeditions.org/events.ics"
+      }
+    ]
+  },
+  "ORG-456": {
+    "link": "https://www.handivienne.org/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.handivienne.org/events.ics"
+      }
+    ]
+  },
+  "ORG-3188": {
+    "link": "https://www.rczo.ch/events/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.rczo.ch/events.ics"
+      }
+    ]
+  },
+  "ORG-694": {
+    "link": "https://destateparks.com/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://destateparks.com/events.ics"
+      }
+    ]
+  },
+  "ORG-3810": {
+    "link": "https://amisplegiques.fr/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://amisplegiques.fr/events.ics"
+      }
+    ]
+  },
+  "ORG-1357": {
+    "link": "https://mace-mississippi.org/events/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://mace-mississippi.org/events.ics"
+      }
+    ]
+  },
+  "ORG-1265": {
+    "link": "https://www.goldenstateroadwarriors.com/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.goldenstateroadwarriors.com/events.ics"
+      }
+    ]
+  },
+  "ORG-6159": {
+    "link": "https://www.stirrupsnstrides.com/events/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.stirrupsnstrides.com/events.ics"
+      }
+    ]
+  },
+  "ORG-6719": {
+    "link": "https://magnoliaequine.org/events/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://magnoliaequine.org/events.ics"
+      }
+    ]
+  },
+  "ORG-6827": {
+    "link": "https://sailsandpoint.org/events/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://sailsandpoint.org/events.ics"
+      }
+    ]
+  },
+  "ORG-6798": {
+    "link": "https://www.cloverleafequinecenter.org/events-calendar/",
+    "feeds": [
+      {
+        "kind": "ics",
+        "url": "https://www.cloverleafequinecenter.org/events-calendar/?ical=1"
+      }
+    ]
+  },
+  "ORG-5016": {
+    "link": "https://stateparks.utah.gov/events/",
+    "only": true,
+    "feeds": [
+      {
+        "kind": "tribe",
+        "url": "https://stateparks.utah.gov/wp-json/tribe/events/v1/events"
+      }
+    ]
   }
 }
