@@ -1205,11 +1205,11 @@
   "Show all {n} events": "Показать все мероприятия ({n})",
   "Their full calendar": "Их полный календарь",
   "From their own website. Check there before you go.": "С их собственного сайта. Проверьте там перед поездкой.",
-  "Show Facebook posts": "Показать публикации Facebook",
-  "Show Instagram posts": "Показать публикации Instagram",
   "Facebook posts of {x}": "Публикации Facebook: {x}",
   "Instagram posts of {x}": "Публикации Instagram: {x}",
-  "Facebook and Instagram can see that you open their posts here.": "Facebook и Instagram видят, что вы открываете здесь их публикации.",
   "Their Facebook page": "Их страница в Facebook",
-  "Their Instagram page": "Их страница в Instagram"
+  "Their Instagram page": "Их страница в Instagram",
+  "Instagram and Facebook can see that you visit this page.": "Instagram и Facebook видят, что вы посещаете эту страницу.",
+  "Facebook can see that you visit this page.": "Facebook видит, что вы посещаете эту страницу.",
+  "Instagram can see that you visit this page.": "Instagram видит, что вы посещаете эту страницу."
 }

@@ -1174,11 +1174,11 @@
   "Show all {n} events": "Alle {n} activiteiten tonen",
   "Their full calendar": "Hun volledige agenda",
   "From their own website. Check there before you go.": "Van hun eigen website. Kijk daar voordat je gaat.",
-  "Show Facebook posts": "Facebook-berichten tonen",
-  "Show Instagram posts": "Instagram-berichten tonen",
   "Facebook posts of {x}": "Facebook-berichten van {x}",
   "Instagram posts of {x}": "Instagram-berichten van {x}",
-  "Facebook and Instagram can see that you open their posts here.": "Facebook en Instagram kunnen zien dat je hun berichten hier opent.",
   "Their Facebook page": "Hun Facebook-pagina",
-  "Their Instagram page": "Hun Instagram-pagina"
+  "Their Instagram page": "Hun Instagram-pagina",
+  "Instagram and Facebook can see that you visit this page.": "Instagram en Facebook kunnen zien dat je deze pagina bezoekt.",
+  "Facebook can see that you visit this page.": "Facebook kan zien dat je deze pagina bezoekt.",
+  "Instagram can see that you visit this page.": "Instagram kan zien dat je deze pagina bezoekt."
 }

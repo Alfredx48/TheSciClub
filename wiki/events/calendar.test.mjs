@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 import { readIcs, readPage, readSquarespace, readTribe, repeats } from './calendar.mjs';
-import { lineUp } from './choose.mjs';
+import { lineUp, titleKey } from './choose.mjs';
 
 const range = { from: '2027-01-01', to: '2027-06-30' };
 const calendar = (...lines) =>
@@ -14,18 +14,25 @@ it('keeps the day and hour of the place, also of times in UTC and across the clo
     'DTSTART;TZID=America/Los_Angeles:20270307T180000',
     'RRULE:FREQ=WEEKLY;COUNT=3',
   );
+  const zone = 'America/Los_Angeles';
   expect(readIcs(calendar(late, weekly), range)).toEqual([
-    { title: 'Sled hockey', day: '2027-01-04', time: '19:30' },
-    { title: 'Handcycling', day: '2027-03-07', time: '18:00' },
-    { title: 'Handcycling', day: '2027-03-14', time: '18:00' },
-    { title: 'Handcycling', day: '2027-03-21', time: '18:00' },
+    { title: 'Sled hockey', day: '2027-01-04', time: '19:30', zone },
+    { title: 'Handcycling', day: '2027-03-07', time: '18:00', zone },
+    { title: 'Handcycling', day: '2027-03-14', time: '18:00', zone },
+    { title: 'Handcycling', day: '2027-03-21', time: '18:00', zone },
   ]);
   const page = JSON.stringify({
     website: { timeZone: 'America/Denver', baseUrl: 'https://example.org' },
     upcoming: [{ title: 'Camp', startDate: Date.parse('2027-02-02T05:00:00Z'), fullUrl: '/a' }],
   });
   expect(readSquarespace(page, range)).toEqual([
-    { title: 'Camp', day: '2027-02-01', time: '22:00', link: 'https://example.org/a' },
+    {
+      title: 'Camp',
+      day: '2027-02-01',
+      time: '22:00',
+      link: 'https://example.org/a',
+      zone: 'America/Denver',
+    },
   ]);
 });
 
@@ -108,4 +115,18 @@ it('shows nobody’s contact details, meeting links or private bookings', () => 
     { title: 'Yoga, call or', days: [day] },
     { title: 'Coffee hour', days: [day] },
   ]);
+});
+
+it('holds back a title that nobody has read, and lets a read one’s new dates through', () => {
+  const held = [];
+  const shown = lineUp(
+    [
+      { title: 'Sled Hockey 2027!', day: '2027-01-10', link: 'https://example.org/a">there</a>' },
+      { title: 'Something new', day: '2027-01-11' },
+    ],
+    { checked: new Set([titleKey('Sled hockey 2026')]), onNew: ({ title }) => held.push(title) },
+  );
+  expect(shown.map(({ title }) => title)).toEqual(['Sled Hockey 2027!']);
+  expect(shown[0].link).toBe('https://example.org/a');
+  expect(held).toEqual(['Something new']);
 });

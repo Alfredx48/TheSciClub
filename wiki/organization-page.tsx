@@ -436,8 +436,6 @@ export function OrganizationPage({ organization, day }: PageProps) {
             </section>
           )}
 
-          <Upcoming organization={organization} day={day} />
-
           {/* With nothing more to tell of any, the box at the top has said it all. */}
           {parts.length > 0 && (
             <section>
@@ -532,6 +530,8 @@ export function OrganizationPage({ organization, day }: PageProps) {
             </section>
           )}
 
+          <Upcoming organization={organization} day={day} />
+
           {details.programs && (
             <section>
               <h2 className={HEADING}>Programs</h2>
@@ -553,8 +553,6 @@ export function OrganizationPage({ organization, day }: PageProps) {
               </ul>
             </section>
           )}
-
-          <LatestNews posts={postsOf(organization, details)} name={name} />
 
           {rides.length > 0 && <Rides rides={rides} />}
 
@@ -660,6 +658,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
             address={address}
             social={social}
           />
+          <LatestNews posts={postsOf(organization, details)} name={name} />
           <FillIn missing={missing} href={form} />
         </aside>
       </div>

@@ -1174,11 +1174,11 @@
   "Show all {n} events": "Mostra tutti i {n} eventi",
   "Their full calendar": "Il loro calendario completo",
   "From their own website. Check there before you go.": "Dal loro sito web. Controlla lì prima di andare.",
-  "Show Facebook posts": "Mostra i post di Facebook",
-  "Show Instagram posts": "Mostra i post di Instagram",
   "Facebook posts of {x}": "Post di Facebook di {x}",
   "Instagram posts of {x}": "Post di Instagram di {x}",
-  "Facebook and Instagram can see that you open their posts here.": "Facebook e Instagram possono vedere che apri qui i loro post.",
   "Their Facebook page": "La loro pagina Facebook",
-  "Their Instagram page": "La loro pagina Instagram"
+  "Their Instagram page": "La loro pagina Instagram",
+  "Instagram and Facebook can see that you visit this page.": "Instagram e Facebook possono vedere che visiti questa pagina.",
+  "Facebook can see that you visit this page.": "Facebook può vedere che visiti questa pagina.",
+  "Instagram can see that you visit this page.": "Instagram può vedere che visiti questa pagina."
 }

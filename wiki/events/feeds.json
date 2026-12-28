@@ -3,8 +3,13 @@
     "link": "https://accessmammoth.org/events/",
     "feeds": [
       {
-        "kind": "ics",
-        "url": "https://accessmammoth.org/events/?ical=1"
+        "kind": "club",
+        "type": "ics-events",
+        "url": "https://accessmammoth.org/events/?ical=1",
+        "options": {
+          "days": 365,
+          "exclude": "extravaganza|springtacular"
+        }
       }
     ]
   },
@@ -30,8 +35,14 @@
     "link": "https://www.challengedsailors.org/calendar",
     "feeds": [
       {
-        "kind": "google",
-        "url": "c_62161d1bbdc8f0697e5513550f4335023ac7de6275670e772f2ebec2dbfcc192@group.calendar.google.com"
+        "kind": "club",
+        "type": "ics-events",
+        "url": "https://calendar.google.com/calendar/ical/c_62161d1bbdc8f0697e5513550f4335023ac7de6275670e772f2ebec2dbfcc192%40group.calendar.google.com/public/basic.ics",
+        "options": {
+          "days": 90,
+          "include": "sailing",
+          "exclude": "race only|no sailing|no rec|orientation|board|regatta|group sail"
+        }
       }
     ]
   },
@@ -68,8 +79,14 @@
     "link": "https://teampossabilities.org/events/",
     "feeds": [
       {
-        "kind": "google",
-        "url": "lluhpossabilities@gmail.com"
+        "kind": "club",
+        "type": "ics-events",
+        "url": "https://calendar.google.com/calendar/ical/nip2s8fg88p8eombbispjb2ge4%40group.calendar.google.com/public/basic.ics",
+        "options": {
+          "days": 90,
+          "include": "stretch|exercise|spinal|mixer|arts|wheelchair|adaptive|handcycl|kayak|climb|basketball",
+          "exclude": "grant|scholarship|party"
+        }
       }
     ]
   },
@@ -256,7 +273,8 @@
         "kind": "page",
         "url": "https://unitedspinal.org"
       }
-    ]
+    ],
+    "notInClub": true
   },
   "ORG-1095": {
     "link": "https://www.brianhead.com/events/",
@@ -470,8 +488,13 @@
     "link": "https://blazesports.org/events/month/",
     "feeds": [
       {
-        "kind": "tribe",
-        "url": "https://blazesports.org/wp-json/tribe/events/v1/events"
+        "kind": "club",
+        "type": "tribe-events",
+        "url": "https://blazesports.org",
+        "options": {
+          "timezone": "America/New_York",
+          "exclude": "triumph of the human spirit|gala"
+        }
       }
     ]
   },
@@ -2447,6 +2470,103 @@
       {
         "kind": "google",
         "url": "arvicom73@gmail.com"
+      }
+    ]
+  },
+  "ORG-080": {
+    "link": "https://triumph-foundation.org/events/",
+    "feeds": [
+      {
+        "kind": "club",
+        "type": "triumph-events",
+        "url": "https://triumph-foundation.org/events/",
+        "host": "Triumph Foundation"
+      }
+    ]
+  },
+  "ORG-1266": {
+    "link": "https://socaladaptivesports.org/events",
+    "feeds": [
+      {
+        "kind": "club",
+        "type": "squarespace-events",
+        "url": "https://socaladaptivesports.org/events"
+      }
+    ]
+  },
+  "ORG-059": {
+    "link": "https://norcalsci.org/events",
+    "feeds": [
+      {
+        "kind": "club",
+        "type": "norcalsci-events",
+        "url": "https://norcalsci.org/events"
+      }
+    ]
+  },
+  "ORG-023": {
+    "link": "https://www.baads.org",
+    "feeds": [
+      {
+        "kind": "club",
+        "type": "mycalendar-events",
+        "url": "https://www.baads.org",
+        "options": {
+          "category": "Sailing",
+          "days": 365
+        }
+      }
+    ]
+  },
+  "ORG-060": {
+    "link": "https://www.paracliffhangers.org/indoor",
+    "feeds": [
+      {
+        "kind": "club",
+        "type": "paracliffhangers-meetups",
+        "url": "https://www.paracliffhangers.org/indoor",
+        "options": {
+          "days": 92
+        }
+      }
+    ]
+  },
+  "ORG-785": {
+    "link": "https://diveheart.org",
+    "feeds": [
+      {
+        "kind": "club",
+        "type": "tribe-events",
+        "url": "https://diveheart.org",
+        "options": {
+          "days": 365,
+          "exclude": "dema|dive show|presents"
+        }
+      }
+    ]
+  },
+  "ORG-040": {
+    "link": "https://anc.apm.activecommunities.com/cityofsacparksandrec/activity/search",
+    "feeds": [
+      {
+        "kind": "club",
+        "type": "activenet-events",
+        "url": "https://anc.apm.activecommunities.com/cityofsacparksandrec/rest/activities/list?locale=en-US",
+        "options": {
+          "category": 25,
+          "title_prefix": "^ACL\\s*-\\s*",
+          "exclude": "blind and low vision"
+        }
+      }
+    ]
+  },
+  "ORG-553": {
+    "link": "https://naturetrack.org/naturetrack-freedom-trax/",
+    "feeds": [
+      {
+        "kind": "club",
+        "type": "naturetrack-trax",
+        "url": "https://naturetrack.org/naturetrack-freedom-trax/"
       }
     ]
   }

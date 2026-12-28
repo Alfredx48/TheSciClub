@@ -40,7 +40,7 @@ function framed(network: Posts['network'], link: string): Posts['frame'] | null 
 
 /** The networks whose latest posts can be shown on an organization's page. */
 export function postsOf({ id }: Organization, { social = [] }: Details): Posts[] {
-  return (['Facebook', 'Instagram'] as const).flatMap((network) => {
+  return (['Instagram', 'Facebook'] as const).flatMap((network) => {
     const link = SHOWN[id]?.includes(network) && social.find(({ name }) => name === network)?.link;
     const frame = link && framed(network, link);
     return frame ? [{ network, link, frame }] : [];
