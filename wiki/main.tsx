@@ -2,6 +2,7 @@ import './wiki.css';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { pageInAddress } from './address';
+import { startAnalytics } from './analytics';
 import { App } from './app';
 import { today } from './dates';
 import { elsewhere, startLanguage } from './languages/load';
@@ -32,6 +33,7 @@ async function start(root: HTMLElement) {
   );
   if (ready === page) hydrateRoot(root, app);
   else createRoot(root).render(app);
+  startAnalytics();
 }
 
 const root = document.getElementById('root');
