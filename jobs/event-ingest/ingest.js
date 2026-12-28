@@ -140,6 +140,19 @@ export function matchOrganization(hostName, organizations) {
 }
 
 /**
+ * The club's organizations to put beside an event's host. None once the event
+ * has another host than the one the reader gave: an administrator changed it,
+ * or the club has no such organization.
+ */
+export function cohostIds(event, payload, organizations) {
+  const host = matchOrganization(event.host_name, organizations);
+  if (!host || host !== payload.organization_id) return [];
+  return (event.cohost_names ?? [])
+    .map((name) => matchOrganization(name, organizations))
+    .filter((id) => id && id !== host);
+}
+
+/**
  * Whether the scraped copy differs from what is on file.
  *
  * Only the fields a source can actually change. `updated_at` is excluded
@@ -551,6 +564,20 @@ async function ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun 
     const eventId = idByExternalId.get(event.external_id);
     if (!eventId) continue;
     await syncTags(supabase, eventId, classifyTags(event), tagIdsBySlug);
+  }
+
+  // Added, never taken away: an organizer may have added others by hand.
+  const cohosts = usable.flatMap((event, i) =>
+    cohostIds(event, payloads[i], organizations).map((organization_id) => ({
+      event_id: idByExternalId.get(event.external_id),
+      organization_id,
+    })),
+  );
+  if (cohosts.length > 0) {
+    const { error: cohostError } = await supabase
+      .from('event_cohosts')
+      .upsert(cohosts, { onConflict: 'event_id,organization_id', ignoreDuplicates: true });
+    if (cohostError) throw new Error(`Could not add co-hosts: ${cohostError.message}`);
   }
 
   await touchFeed(supabase, feed);

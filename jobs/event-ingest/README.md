@@ -49,11 +49,15 @@ migrated database is ready.
 | `adaptiverechub-events` | adaptiverechub.org | HTML list + per-event pages | Slow, see below |
 | `naturetrack-trax` | naturetrack.org | One page's schedule block | One request |
 
-**NorCal SCI** publishes one organization's calendar, so every event in it is
-theirs. Roughly 100 events at any time, but only about 15 distinct ones — most
-are weekly groups repeating. Only about one in eight carries a location; the
-rest are Zoom groups that say so only in the description, which is why
-`classify.js` reads prose as well as the venue field.
+**NorCal SCI** publishes one organization's calendar, so an event in it is
+theirs unless its words say otherwise
+([`norcalsci-hosts.js`](scrapers/norcalsci-hosts.js)): one The Lionheart
+Community hosts is Lionheart's alone, and one that names Sonoma is hosted by the
+Sonoma-Marin SCI Support Group with Lionheart as co-host. Roughly 100 events at
+any time, but only about 15 distinct ones — most are weekly groups repeating.
+Only about one in eight carries a location; the rest are Zoom groups that say so
+only in the description, which is why `classify.js` reads prose as well as the
+venue field.
 
 **Adaptive Rec Hub** is an aggregator: one feed carrying many organizations'
 events, each naming its host in a "Program" field. Its `robots.txt` asks for a

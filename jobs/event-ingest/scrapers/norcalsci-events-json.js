@@ -20,6 +20,7 @@
 
 import * as cheerio from 'cheerio';
 import { checkAnswer } from './http.js';
+import { hostsOf } from './norcalsci-hosts.js';
 import { convertRichText } from './rich-text.js';
 import { reinterpretInstant, zonedParts } from './timezone.js';
 
@@ -209,10 +210,11 @@ export class NorCalSCIEventsJsonScraper {
     const url = this.toAbsoluteUrl(item.fullUrl) || this.eventsUrl;
     const description = convertRichText(this.extractBodyHtml(item.body), url);
 
+    const title = decodeEntities(item.title).trim() || 'Untitled Event';
     const event = {
       feed_id: feedId,
       external_id: url,
-      title: decodeEntities(item.title).trim() || 'Untitled Event',
+      title,
       description: description.text,
       description_html: description.html,
       location: this.formatLocation(item.location),
@@ -222,6 +224,7 @@ export class NorCalSCIEventsJsonScraper {
       registration_url: null,
       category: 'events',
       updated_at: new Date().toISOString(),
+      ...hostsOf({ title, description: description.text }),
     };
 
     checkTimezoneCorrectionAgainstCopy(event);
