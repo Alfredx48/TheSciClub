@@ -68,6 +68,7 @@
   },
   "ORG-069": {
     "link": "https://sharedadventures.org/our-adventures/events-activities/",
+    "notInClub": "The club reads this calendar as a checked source (event_drafts).",
     "feeds": [
       {
         "kind": "google",

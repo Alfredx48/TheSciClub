@@ -75,6 +75,14 @@ hand in [`camps.json`](camps.json) with the day they were checked. Change a camp
 and the next run changes its event; take it off, and its event goes. `notInClub` keeps
 a camp on the public wiki only, such as one that another feed already brings.
 
+**The wiki's calendars** are those of about 140 American organizations that the public
+wiki shows on their pages: [`wiki/events/`](../../wiki/events) has their addresses
+(`feeds.json`) and the titles somebody has read (`checked.json`). A new title waits for
+the weekly look at them; a checked one's dates are read every night, 60 days ahead. An
+event that another feed has, of the same host at the same moment, is left to that feed.
+Organizations with a feed of their own here are marked `club` there, and the wiki reads
+them with the same readers.
+
 ## What it does to what it scrapes
 
 1. **Drops events with no start time**, loudly. The card is built around a date
