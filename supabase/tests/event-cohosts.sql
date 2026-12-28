@@ -146,6 +146,15 @@ values ('eeeeeeee-c0c0-0000-0000-000000000014', 'Probe weekly', now() + interval
 select count(*) as fourth_date_cohosts from public.event_cohosts where event_id = 'eeeeeeee-c0c0-0000-0000-000000000014';
 
 \echo ''
+\echo '== 9b. an imported date is put in the series after it is added (expect 1) =='
+insert into public.events (id, title, start_time, organization_id, event_format, location)
+values ('eeeeeeee-c0c0-0000-0000-000000000015', 'Probe weekly', now() + interval '35 days',
+        '11111111-c0c0-0000-0000-000000000001', 'online', '');
+update public.events set series_id = '55555555-c0c0-0000-0000-000000000005'
+ where id = 'eeeeeeee-c0c0-0000-0000-000000000015';
+select count(*) as imported_date_cohosts from public.event_cohosts where event_id = 'eeeeeeee-c0c0-0000-0000-000000000015';
+
+\echo ''
 \echo '== 10. the fourth date''s host becomes Bee (expect 0: a lead is not its own co-host) =='
 update public.events set organization_id = '22222222-c0c0-0000-0000-000000000002'
  where id = 'eeeeeeee-c0c0-0000-0000-000000000014';
