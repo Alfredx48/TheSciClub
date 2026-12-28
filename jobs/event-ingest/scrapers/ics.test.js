@@ -162,6 +162,21 @@ describe('icsEvents', () => {
       }),
     ).toEqual([]);
   });
+
+  it('ends a place at its ZIP, which the map needs, and reads a web page’s codes', () => {
+    const text = calendar(
+      vevent([
+        'UID:j',
+        'SUMMARY:Basketball',
+        'DTSTART;TZID=America/Los_Angeles:20261021T190000',
+        'LOCATION:Gym\\, 1 Main St\\, Folsom\\, CA\\, 95630\\, Sacramento Area\\, United States',
+        'DESCRIPTION:Prep &amp; JV\\n\\n&nbsp;\\n\\nSundays',
+      ]),
+    );
+    const [event] = icsEvents(text, { fromDay: '2026-10-20', untilDay: '2026-12-31' });
+    expect(event.location).toBe('Gym, 1 Main St, Folsom, CA 95630');
+    expect(event.description).toBe('Prep & JV\n\nSundays');
+  });
 });
 
 describe('a calendar description', () => {
