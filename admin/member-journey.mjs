@@ -19,10 +19,19 @@ const reads = new Set([
   'public_event',
 ]);
 
-export function allowedRequest(url, method, supabase) {
+export function allowedRequest(url, method, supabase, site) {
   if (url.origin !== supabase && url.hostname.endsWith('.supabase.co')) return false;
   if (['GET', 'HEAD', 'OPTIONS'].includes(method)) return true;
+  // Home's first cards come through the site itself, as for a member (index.html).
+  if (method === 'POST' && url.origin === site) {
+    return url.pathname === '/rest/v1/rpc/home_first_cards';
+  }
   if (url.origin !== supabase) return false;
+  // The server can refuse a sign-in this new ("JWT issued at future"). The app then renews it,
+  // once, and opens. Blocked, that left the robot outside a working app (2026-12-28).
+  if (method === 'POST' && url.pathname === '/auth/v1/token') {
+    return url.searchParams.get('grant_type') === 'refresh_token';
+  }
   return (
     method === 'POST' &&
     (url.pathname === '/storage/v1/object/sign' ||
@@ -33,7 +42,7 @@ export function allowedRequest(url, method, supabase) {
 
 // Opening a conversation now marks it read by default. The server returns
 // before writing when p_mark is false. Never forward the original body.
-export async function routeJourneyRequest(route, { supabase, thread }) {
+export async function routeJourneyRequest(route, { supabase, thread, origin }) {
   const request = route.request();
   const url = new URL(request.url());
   if (
@@ -44,7 +53,7 @@ export async function routeJourneyRequest(route, { supabase, thread }) {
     if (request.postDataJSON()?.p_thread === thread) {
       return route.continue({ postData: { p_thread: thread, p_mark: false } });
     }
-  } else if (allowedRequest(url, request.method(), supabase)) {
+  } else if (allowedRequest(url, request.method(), supabase, origin)) {
     return route.continue();
   }
   return route.fulfill({ status: 403 });
@@ -141,13 +150,16 @@ async function run(config) {
       },
       async () => {
         await go('/home');
+        checkpoint = 'post box';
         await page.getByRole('textbox', { name: 'Ask or post to the club' }).waitFor();
+        checkpoint = 'feed';
         // The feed follows the composer. Ignore lists inside the composer or navigation.
         await page
           .locator('[data-intro="home-ask"] ~ ul > li')
           .or(page.getByText('Nothing here yet.', { exact: true }))
           .first()
           .waitFor();
+        checkpoint = 'chat link';
         await page
           .getByRole('navigation', { name: 'Main' })
           .getByRole('link', { name: /^Chat/ })
@@ -176,6 +188,10 @@ async function run(config) {
       } catch {
         // Only fixed step names belong in public logs, never browser errors or URLs.
         console.log(`Failed at ${checkpoint}`);
+        const shut = page.getByText('Could not open the club', { exact: true });
+        if (await shut.isVisible().catch(() => false)) {
+          console.log('The app said it could not open the club.');
+        }
         failed = index + 1;
       }
       const elapsed = Math.round(performance.now() - started);
