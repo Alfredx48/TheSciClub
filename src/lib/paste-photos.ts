@@ -8,7 +8,7 @@ import type { ClipboardEvent } from 'react';
  *
  * The picker stays the one place that decides what may be attached: the
  * paste hands the pictures to it (`PhotoTarget.add`), so four, images only
- * and 10MB are checked, and said, exactly as for a picture chosen with the
+ * and 50MB are checked, and said, exactly as for a picture chosen with the
  * button. Text in the same paste still lands as text.
  */
 

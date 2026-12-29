@@ -40,7 +40,7 @@ final class PhotoSelectionPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewContr
 
     @objc func pick(_ call: CAPPluginCall) {
         guard let limit = call.getInt("limit"), (1...50).contains(limit),
-              let maxBytes = call.getInt("maxBytes"), (1...10_485_760).contains(maxBytes) else {
+              let maxBytes = call.getInt("maxBytes"), (1...52_428_800).contains(maxBytes) else {
             call.reject("There are no open photo slots.")
             return
         }
@@ -219,7 +219,7 @@ final class PhotoSelectionPlugin: CAPPlugin, CAPBridgedPlugin, PHPickerViewContr
                 finish(["photos": photos, "transfer": id, "overflow": count > selection.limit])
             } catch let ImportError.tooLarge(name) {
                 try? FileManager.default.removeItem(at: directory)
-                fail("\(name) is over 10MB. Try a smaller one.")
+                fail("\(name) is over 50MB. Try a smaller one.")
             } catch {
                 try? FileManager.default.removeItem(at: directory)
                 fail("Could not read the selected photos. Try again.")

@@ -2,7 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { BackLink } from '@/components/back-link';
 import { useAccount } from '@/lib/account';
-import { attachmentFolder, deleteAttachments, uploadAttachments } from '@/lib/chat/attachments';
+import {
+  attachmentFolder,
+  deleteAttachments,
+  type UploadProgress,
+  uploadAttachments,
+} from '@/lib/chat/attachments';
 import { memberDraftKey, readKeptDraft, writeDraft } from '@/lib/chat/drafts';
 import { PRICED_ROOM, parsePrice, setListingPrice } from '@/lib/chat/listing-prices';
 import {
@@ -30,6 +35,7 @@ import { PhotoPicker, PhotoStrip } from '@/routes/chat/photo-picker';
 import { PlaceAsk } from '@/routes/chat/place-ask';
 import { PostAsPicker } from '@/routes/chat/post-as-picker';
 import { PostOptions } from '@/routes/chat/post-options';
+import { SendingPhotos } from '@/routes/chat/sending-photos';
 import { DescriptionEditor } from '@/routes/events/description-editor';
 import { backToHome } from '@/routes/home/back';
 import { appFeedbackRoom } from '@/routes/home/feedback-card';
@@ -188,6 +194,7 @@ function NewTopicForm({
   // Pictures pasted into the post join the photographs (lib/paste-photos.ts).
   const photoTarget = useRef<PhotoTarget | null>(null);
   const [saving, setSaving] = useState(false);
+  const [progress, setProgress] = useState<UploadProgress | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
 
   const room = rooms.find((r) => r.id === (destination ?? roomId)) ?? null;
@@ -254,7 +261,12 @@ function NewTopicForm({
       // on its first post. A refused topic takes its files back out.
       let paths: string[] = [];
       if (files.length > 0) {
-        const up = await uploadAttachments(files, attachmentFolder('room', roomId));
+        const up = await uploadAttachments(
+          files,
+          attachmentFolder('room', roomId),
+          undefined,
+          setProgress,
+        );
         if (!up.ok) return up;
         paths = up.value;
       }
@@ -300,6 +312,7 @@ function NewTopicForm({
       })
       .finally(() => {
         setSaving(false);
+        setProgress(null);
       });
   }
 
@@ -316,13 +329,18 @@ function NewTopicForm({
           setFiles((current) => current.filter((_, i) => i !== index));
         }}
       />
-      <PhotoPicker
-        ref={photoTarget}
-        files={files}
-        onChange={setFiles}
-        disabled={saving || photoDraft.loading}
-        addLabel={feedback ? 'Add a screenshot' : 'Add a photograph'}
-      />
+      {/* In the picker's place, so the button just pressed does not move. */}
+      {progress ? (
+        <SendingPhotos progress={progress} noun={feedback ? 'screenshot' : 'photo'} />
+      ) : (
+        <PhotoPicker
+          ref={photoTarget}
+          files={files}
+          onChange={setFiles}
+          disabled={saving || photoDraft.loading}
+          addLabel={feedback ? 'Add a screenshot' : 'Add a photograph'}
+        />
+      )}
     </div>
   );
 
