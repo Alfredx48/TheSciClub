@@ -1,7 +1,6 @@
 {
   "Is anything missing? Help us fill it in.": "Λείπει κάτι; Βοηθήστε μας να το συμπληρώσουμε.",
   "Add photos or details": "Προσθέστε φωτογραφίες ή στοιχεία",
-  "Cycling guide": "Οδηγός ποδηλασίας",
   "All sport guides": "Οδηγοί για όλα τα αθλήματα",
   "About Able Bodied": "Για την Able Bodied",
   "Able Bodied Inc. is a nonprofit, tax-exempt charitable organization (tax ID number 99-3439521) under Section 501(c)(3) of the Internal Revenue Code. Donations are tax-deductible as allowed by law.": "Η Able Bodied Inc. είναι μη κερδοσκοπική φιλανθρωπική οργάνωση, απαλλαγμένη από φόρους (αριθμός φορολογικού μητρώου ΗΠΑ 99-3439521) σύμφωνα με το Section 501(c)(3) του φορολογικού κώδικα των ΗΠΑ. Οι δωρεές εκπίπτουν από τον φόρο όπως ορίζει ο νόμος των ΗΠΑ.",
@@ -21,6 +20,7 @@
   "Sports": "Αθλήματα",
   "Equipment": "Εξοπλισμός",
   "Handcycles": "Χειροποδήλατα",
+  "Handcycles:": "Χειροποδήλατα:",
   "Camps": "Κατασκηνώσεις",
   "Grants": "Επιχορηγήσεις",
   "Loading…": "Φόρτωση…",
@@ -471,7 +471,6 @@
   "Sources ({n})": "Πηγές ({n})",
   "Other sports": "Άλλα αθλήματα",
   "All sports": "Όλα τα αθλήματα",
-  "All equipment": "Όλος ο εξοπλισμός",
   "All {x}": "Όλα: {x}",
   "All": "Όλα",
   "Other {x} equipment": "Άλλος εξοπλισμός: {x}",
@@ -481,12 +480,11 @@
   "New, before options": "Καινούριο, χωρίς πρόσθετα",
   "What there is, what it is good for, and what it costs.": "Τι υπάρχει, για τι είναι καλό και πόσο κοστίζει.",
   "Sport, equipment or model": "Άθλημα, εξοπλισμός ή μοντέλο",
-  "{n} more types": {
-    "one": "{n} ακόμη τύπος",
-    "other": "{n} ακόμη τύποι"
+  "{n} types": {
+    "one": "{n} τύπος",
+    "other": "{n} τύποι"
   },
   "Who makes it": "Ποιος το κατασκευάζει",
-  "Equipment for other sports": "Εξοπλισμός για άλλα αθλήματα",
   "See all {n} equipment makers": "Δείτε και τους {n} κατασκευαστές εξοπλισμού",
   "See the equipment makers": "Δείτε τους κατασκευαστές εξοπλισμού",
   "Equipment makers": "Κατασκευαστές εξοπλισμού",
