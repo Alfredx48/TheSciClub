@@ -1,6 +1,6 @@
 # The public wiki on Cloudflare (wiki/README.md): static files on a Worker of its own,
 # with no database and no address of the club's. Its only code (worker.ts) tells the map about where
-# the visitor is. .github/workflows/wiki.yml builds it
+# the visitor is, and shows the update form (ablebodied.org's). .github/workflows/wiki.yml builds it
 # (vite.wiki.config.ts) and deploys it, from main as ablebodied-wiki. Its headers are in
 # dist-wiki/_headers; the preview's keep it out of search engines.
 
@@ -13,5 +13,5 @@ preview_urls = false
 [assets]
 directory = "../../dist-wiki"
 binding = "ASSETS"
-run_worker_first = ["/near"]
+run_worker_first = ["/near", "/update", "/update/"]
 not_found_handling = "404-page"
