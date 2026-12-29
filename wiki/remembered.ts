@@ -17,6 +17,8 @@ export interface Remembered {
   camera: Camera | null;
   /** The map filled the screen. */
   full: boolean;
+  /** The list was shown in place of the map. */
+  asList: boolean;
 }
 
 let running = false;

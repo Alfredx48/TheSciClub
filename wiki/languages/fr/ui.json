@@ -1222,5 +1222,7 @@
   "swimming": "natation",
   "surfing": "surf",
   "water skiing": "ski nautique",
-  "wakeboarding": "wakeboard"
+  "wakeboarding": "wakeboard",
+  "List": "Liste",
+  "Show as": "Afficher en"
 }

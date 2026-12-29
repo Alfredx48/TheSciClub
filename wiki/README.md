@@ -76,6 +76,8 @@ site is: a change here never makes an installed app reload.
   `activities.ts` lists what each sport is made of, how people ask for it and how the pages say it.
   The build works out who has what (`said.ts`), so it follows the data by itself. A new activity
   needs its name in each `languages/<language>/ui.json` too.
+- On a phone and on the full screen the list takes the map's place with the club's own switch
+  (`view-switch.tsx`). The map stays behind it, unseen, since the list is what is in its view.
 - An organization's page lists what is next on the calendar of its own website, as `data/events.json`
   has it. `node wiki/events/read.mjs` writes that file: it asks each calendar of `events/feeds.json`
   (Google, Squarespace, WordPress, .ics, or what a page tells search engines) once. `only` there marks
