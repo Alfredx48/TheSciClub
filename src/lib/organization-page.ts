@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { organizationPageKey } from '@/lib/organization-page-key';
 import { onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
@@ -115,14 +116,6 @@ export interface OrganizationPage {
   places?: PagePlace[];
   links?: { name: string; link: string }[];
 }
-
-/** The file's name, from the organization's. */
-export const organizationPageKey = (name: string): string =>
-  name
-    .toLowerCase()
-    .normalize('NFKD')
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '');
 
 const read = new Map<string, Promise<OrganizationPage | null>>();
 onForgetSharedReads(() => {

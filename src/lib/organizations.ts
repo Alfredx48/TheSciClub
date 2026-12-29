@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
-import type { OrganizationCategory } from '@/lib/organization-categories';
+import type { SavedCategory } from '@/lib/organization-categories';
+import { categoryOf, sportsOf } from '@/lib/organization-sports';
 import { readPages } from '@/lib/read-pages';
 import { onCalendarChanged, onDirectoryChanged, onForgetSharedReads } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
@@ -23,7 +24,7 @@ interface OrganizationRow {
   can_invite: boolean;
   logo_path: string | null;
   state?: string | null;
-  category?: OrganizationCategory | null;
+  category?: SavedCategory | null;
   organization_places?: PlaceRow[] | null;
 }
 
@@ -59,6 +60,7 @@ export function toOrganizationPlaces(rows: PlaceRow[] | null | undefined): Organ
 }
 
 export function toOrganization(row: OrganizationRow): Organization {
+  const category = categoryOf(row.name, row.category);
   return {
     id: row.id,
     shortCode: row.short_code,
@@ -69,7 +71,14 @@ export function toOrganization(row: OrganizationRow): Organization {
     canInvite: row.can_invite,
     logoPath: row.logo_path,
     state: row.state ?? null,
-    category: row.category ?? null,
+    category,
+    savedCategory: row.category ?? null,
+    sports: sportsOf({
+      name: row.name,
+      description: [row.summary, row.description].filter(Boolean).join(' '),
+      tags: row.tags ?? [],
+      category,
+    }),
     joinsNeedApproval: row.joins_need_approval === true,
     collectsRsvps: row.collects_rsvps === true,
     summary: row.summary ?? null,
@@ -148,6 +157,8 @@ function loadStored(): { read: OrganizationsRead; at: number } | null {
     if (
       typeof parsed.at !== 'number' ||
       !Array.isArray(parsed.organizations) ||
+      // Kept by a version of the app before sports and the new types.
+      parsed.organizations.some((one: Partial<Organization>) => !Array.isArray(one.sports)) ||
       Date.now() - parsed.at >= ORGANIZATIONS_FRESH_MS
     ) {
       localStorage.removeItem(ORGANIZATIONS_STORAGE_KEY);

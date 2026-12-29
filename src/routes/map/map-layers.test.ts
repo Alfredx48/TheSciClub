@@ -34,6 +34,7 @@ function oldSafariPen() {
       lineTo: record('lineTo'),
       arcTo: record('arcTo'),
       arc: record('arc'),
+      rotate: () => undefined,
       translate: record('translate'),
       quadraticCurveTo: record('quadraticCurveTo'),
       closePath: record('closePath'),

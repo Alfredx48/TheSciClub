@@ -1,32 +1,28 @@
 /**
- * What kind of organization each is (20261101030000): a pin's colour and icon
- * on the map, and a row under Types in Layers. Colour and icon together, so
- * telling them apart never rests on colour alone. Not navy or gold, which are
- * events' and members'.
+ * What kind of organization each is: a pin's colour and icon on the map, and a
+ * row under Types in Layers. Colour and icon together, so telling them apart
+ * never rests on colour alone. Not navy or gold, which are events' and members'.
  *
  * `icon` is an outline on a 24 by 24 grid, drawn in white on the map and in the
  * key alike.
+ *
+ * One kind for everybody who runs a sport, with the sports themselves under it
+ * (organization-sports.ts), since 2026-12-29. The database still has the kinds
+ * before that (SAVED_CATEGORIES); organization-sorting.ts turns those into these.
  */
 export const ORGANIZATION_CATEGORIES = [
   {
-    id: 'outdoor',
-    label: 'Outdoor adventure',
-    color: '#2e7d32',
-    icon: 'M3 20 10 7l4 6 2-3 5 10Z',
-  },
-  {
-    id: 'team',
-    label: 'Team sports & leagues',
-    color: '#795548',
-    // A ball (the owner, 2026-11-05: a cup read as a wine glass).
-    icon: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M3 12h18 M12 3v18 M5.6 5.6c3 3 3 9.8 0 12.8 M18.4 5.6c-3 3-3 9.8 0 12.8',
-  },
-  {
-    id: 'multi_sport',
-    label: 'Multi-sport programs',
+    id: 'sports',
+    label: 'Adaptive sports',
     color: '#e8590c',
     // A trophy, not a heartbeat line, which read as medical.
     icon: 'M7 4h10v4a5 5 0 0 1-10 0Z M7 6H4.5a2.5 2.5 0 0 0 3 4 M17 6h2.5a2.5 2.5 0 0 1-3 4 M12 13v4 M8 20h8 M9 17h6',
+  },
+  {
+    id: 'peer',
+    label: 'Peer support & community',
+    color: '#d81b60',
+    icon: 'M12 20s-7-4.500-9-9a4.800 4.800 0 0 1 9-3 4.800 4.800 0 0 1 9 3c-2 4.500-9 9-9 9Z',
   },
   {
     id: 'hospital',
@@ -41,17 +37,22 @@ export const ORGANIZATION_CATEGORIES = [
     icon: 'M6.5 6.500v11 M17.500 6.500v11 M3 9v6 M21 9v6 M6.500 12h11',
   },
   {
-    id: 'peer',
-    label: 'Peer support & community',
-    color: '#d81b60',
-    icon: 'M12 20s-7-4.500-9-9a4.800 4.800 0 0 1 9-3 4.800 4.800 0 0 1 9 3c-2 4.500-9 9-9 9Z',
-  },
-  {
     id: 'funding',
-    // Equipment loans and makers sit here too (2026-11-05).
-    label: 'Funding & equipment',
+    label: 'Grants & funding',
     color: '#00838f',
     icon: 'M12 3v18 M17 7c-1-2-9-3-9 1.500S17 12 17 16.500 9 21 8 17',
+  },
+  {
+    id: 'equipment',
+    label: 'Equipment',
+    color: '#795548',
+    icon: 'M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.106-3.105c.32-.322.863-.22.983.218a6 6 0 0 1-8.259 7.057l-7.91 7.91a1 1 0 0 1-2.999-3l7.91-7.91a6 6 0 0 1 7.057-8.259c.438.12.54.662.219.984z',
+  },
+  {
+    id: 'parks',
+    label: 'Parks & city recreation',
+    color: '#2e7d32',
+    icon: 'M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0ZM7 16v6M13 19v3M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5',
   },
   {
     id: 'veterans',
@@ -63,15 +64,43 @@ export const ORGANIZATION_CATEGORIES = [
 
 export type OrganizationCategory = (typeof ORGANIZATION_CATEGORIES)[number]['id'];
 
+/** What the database keeps, and an administrator chooses from, until it has the kinds above. */
+export const SAVED_CATEGORIES = [
+  { id: 'outdoor', label: 'Outdoor adventure' },
+  { id: 'team', label: 'Team sports & leagues' },
+  { id: 'multi_sport', label: 'Multi-sport programs' },
+  { id: 'hospital', label: 'Hospitals & rehab' },
+  { id: 'gym', label: 'Recovery gyms' },
+  { id: 'peer', label: 'Peer support & community' },
+  { id: 'funding', label: 'Funding & equipment' },
+  { id: 'veterans', label: 'Veterans' },
+] as const;
+
+export type SavedCategory = (typeof SAVED_CATEGORIES)[number]['id'];
+
 /** The plain pin, of an organization with no type yet. */
 export const NO_CATEGORY = 'none';
 export const NO_CATEGORY_COLOR = '#3b4252';
+
+/** Before a sport's id, on the pin of an organization that runs only that one. */
+export const SPORT_PIN = 'sport-';
 
 /** Everything that can be hidden, the plain pin too. */
 export const ALL_TYPES: readonly string[] = [
   ...ORGANIZATION_CATEGORIES.map((type) => type.id),
   NO_CATEGORY,
 ];
+
+/**
+ * Whether it shows with these kinds hidden: by its own kind, or, for a hospital
+ * or a city that runs sports, under Adaptive sports too.
+ */
+export function isShown(
+  { category, sports = [] }: { category?: string | null; sports?: readonly string[] },
+  hidden: ReadonlySet<string>,
+): boolean {
+  return !hidden.has(category ?? NO_CATEGORY) || (sports.length > 0 && !hidden.has('sports'));
+}
 
 /**
  * The Type chips in the filter, over the same hidden set as the checkboxes in

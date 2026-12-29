@@ -1,6 +1,6 @@
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { preparePhoto, squareOnOwnGround } from '@/lib/image';
-import type { OrganizationCategory } from '@/lib/organization-categories';
+import type { SavedCategory } from '@/lib/organization-categories';
 import { forgetOrganizationDescriptions } from '@/lib/organization-descriptions';
 import { PHOTOS_BUCKET } from '@/lib/photos';
 import { calendarChanged } from '@/lib/shared-reads';
@@ -14,7 +14,7 @@ export interface OrganizationDraft {
   tags: string[];
   canInvite: boolean;
   /** What kind it is (20261101030000). Absent leaves it as it is. */
-  category?: OrganizationCategory | null;
+  category?: SavedCategory | null;
   /** '' clears it; null or absent keeps what is saved. */
   state?: string | null;
 }

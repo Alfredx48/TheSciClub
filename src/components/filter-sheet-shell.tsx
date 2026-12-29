@@ -1,3 +1,4 @@
+import { ChevronDown } from 'lucide-react';
 import { useId, useRef } from 'react';
 import { SheetGrip } from '@/components/sheet-grip';
 import { useDialogFocus } from '@/lib/dialog-focus';
@@ -139,6 +140,8 @@ export function FilterChip({
   onClick,
   icon: Icon,
   leading,
+  count,
+  opens = false,
 }: {
   label: string;
   on: boolean;
@@ -147,6 +150,10 @@ export function FilterChip({
   icon?: React.ComponentType<{ className?: string; 'aria-hidden'?: boolean }>;
   /** Drawn before the label instead of an icon, such as a type's badge. */
   leading?: React.ReactNode;
+  /** How many there are of it. */
+  count?: number;
+  /** Being on, it shows more to choose from under it. */
+  opens?: boolean;
 }) {
   return (
     <button
@@ -159,7 +166,8 @@ export function FilterChip({
         // a page of buttons.
         'min-h-[38px] rounded-full px-3 font-semibold text-[0.8125rem] leading-[1.25]',
         'transition-colors',
-        (Icon !== undefined || leading !== undefined) && 'inline-flex items-center gap-1.5',
+        (Icon !== undefined || leading !== undefined || count !== undefined) &&
+          'inline-flex items-center gap-1.5',
         on
           ? 'bg-action text-white hover:bg-action-hi'
           : 'border border-line bg-paper text-ink2 hover:bg-tint',
@@ -167,6 +175,15 @@ export function FilterChip({
     >
       {Icon ? <Icon className="h-[15px] w-[15px] flex-none" aria-hidden={true} /> : leading}
       {label}
+      {count === undefined ? null : (
+        <span className={cn('font-normal', on ? 'text-white/85' : 'text-grey')}>{count}</span>
+      )}
+      {opens ? (
+        <ChevronDown
+          aria-hidden="true"
+          className={cn('h-4 w-4 flex-none transition-transform', on && 'rotate-180')}
+        />
+      ) : null}
     </button>
   );
 }

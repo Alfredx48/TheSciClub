@@ -11,10 +11,13 @@ import {
   NO_CATEGORY,
   NO_CATEGORY_COLOR,
   ORGANIZATION_CATEGORIES,
+  SPORT_PIN,
 } from '@/lib/organization-categories';
+import { ORGANIZATION_SPORTS } from '@/lib/organization-sports';
 import { BADGE_SIZE, setBadgeScale } from '@/routes/map/organization-badges';
 import { addPhotoBox, isPhotoBox, PHOTO_PREFIX } from '@/routes/map/peer-photos';
 import { type Box, LAYERS, type Layer } from '@/routes/map/places';
+import { HANDCYCLE, SIT_SKIER, SPORT_OUTLINES } from '@/routes/map/sport-outlines';
 
 /**
  * The club's sources and layers on a MapLibre map: pins drawn by the GPU,
@@ -92,9 +95,11 @@ const EVENT_PIN = 'club-event-pin';
 const EVENT_PIN_COUNTED = 'club-event-pin-counted';
 /** An organization's pin: its type's colour and icon (20261101030000). */
 const TYPE_PREFIX = 'club-org-type-';
-const TYPE_ICONS = [...ORGANIZATION_CATEGORIES.map((type) => type.id), NO_CATEGORY].map(
-  (type) => `${TYPE_PREFIX}${type}`,
-);
+const TYPE_ICONS = [
+  ...ORGANIZATION_CATEGORIES.map((type) => type.id),
+  NO_CATEGORY,
+  ...ORGANIZATION_SPORTS.map((sport) => `${SPORT_PIN}${sport.id}`),
+].map((type) => `${TYPE_PREFIX}${type}`);
 const PIN_ICONS = [EVENT_PIN, EVENT_PIN_COUNTED, ORGANIZATION_ICON, ...TYPE_ICONS];
 const ICONS = [PEER_ICON, COUNT_CHIP, HOME, ...PIN_ICONS];
 
@@ -146,7 +151,12 @@ function drawPin(id: string): ImageData | null {
   if (!pen) return null;
   pen.scale(ICON_RATIO, ICON_RATIO);
   const event = id === EVENT_PIN || id === EVENT_PIN_COUNTED;
-  const type = ORGANIZATION_CATEGORIES.find((each) => `${TYPE_PREFIX}${each.id}` === id);
+  const sport = id.startsWith(`${TYPE_PREFIX}${SPORT_PIN}`)
+    ? id.slice(TYPE_PREFIX.length + SPORT_PIN.length)
+    : null;
+  const type = ORGANIZATION_CATEGORIES.find(
+    (each) => each.id === (sport ? 'sports' : id.slice(TYPE_PREFIX.length)),
+  );
   const middle = PIN_WIDTH / 2;
   const r = 11.5;
   // Where the head's round gives way to the sides that narrow to the tip.
@@ -171,14 +181,36 @@ function drawPin(id: string): ImageData | null {
     pen.fill();
   }
   if (type) {
-    // The icon's 24 by 24 grid, in the middle of the head.
-    pen.translate(middle - PIN_ICON / 2, PIN_HEAD - PIN_ICON / 2);
-    pen.scale(PIN_ICON / 24, PIN_ICON / 24);
     pen.strokeStyle = WHITE;
+    pen.fillStyle = WHITE;
     pen.lineWidth = 2.6;
     pen.lineCap = 'round';
     pen.lineJoin = 'round';
-    pen.stroke(new Path2D(type.icon));
+    if (sport === 'cycling') {
+      // Long and low: as wide as the head allows.
+      const scale = (PIN_ICON + 3) / HANDCYCLE.width;
+      pen.translate(
+        middle - (PIN_ICON + 3) / 2,
+        PIN_HEAD - (HANDCYCLE.height / 2 + HANDCYCLE.top) * scale,
+      );
+      pen.scale(scale, scale);
+      pen.lineWidth = 3.5;
+      pen.stroke(new Path2D(HANDCYCLE.wheels));
+      pen.fill(new Path2D(HANDCYCLE.rider));
+    } else {
+      // The icon's 24 by 24 grid, in the middle of the head.
+      pen.translate(middle - PIN_ICON / 2, PIN_HEAD - PIN_ICON / 2);
+      pen.scale(PIN_ICON / 24, PIN_ICON / 24);
+      if (sport === 'snow') {
+        pen.translate(12, 12);
+        pen.rotate((16 * Math.PI) / 180);
+        pen.translate(-12, -12);
+        pen.fill(new Path2D(SIT_SKIER.head));
+        pen.stroke(new Path2D(SIT_SKIER.lines));
+      } else {
+        pen.stroke(new Path2D((sport ? SPORT_OUTLINES[sport] : undefined) ?? type.icon));
+      }
+    }
   }
   return pen.getImageData(0, 0, canvas.width, canvas.height);
 }

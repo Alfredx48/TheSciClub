@@ -2,9 +2,8 @@ import { Search, X } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { FilterChip } from '@/components/filter-sheet-shell';
 import { californiaToday, type Grant, grantStatus, useGrantsByOrganization } from '@/lib/grants';
-import { NO_CATEGORY } from '@/lib/organization-categories';
+import { isShown } from '@/lib/organization-categories';
 import { useWithDescriptions } from '@/lib/organization-descriptions';
-import { runsSport } from '@/lib/organization-sports';
 import { matchesSearch, searchWords } from '@/lib/search';
 import { FollowButton } from '@/routes/events/follow-button';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
@@ -76,8 +75,8 @@ export function matchesDirectory(
   if (filters.grantsOpen && !hasOpenGrant(facts.grants, facts.today)) return false;
   if (filters.onCalendar && facts.eventCount === 0) return false;
   if (filters.following && !facts.following) return false;
-  if (filters.hiddenTypes.has(organization.category ?? NO_CATEGORY)) return false;
-  if (filters.sports.length > 0 && !filters.sports.some((s) => runsSport(organization, s))) {
+  if (!isShown(organization, filters.hiddenTypes)) return false;
+  if (filters.sports.length > 0 && !filters.sports.some((s) => organization.sports?.includes(s))) {
     return false;
   }
   return true;

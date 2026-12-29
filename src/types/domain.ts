@@ -1,4 +1,4 @@
-import type { OrganizationCategory } from '@/lib/organization-categories';
+import type { OrganizationCategory, SavedCategory } from '@/lib/organization-categories';
 
 /**
  * Domain types for The SCI Club.
@@ -693,6 +693,10 @@ export interface Organization {
   state?: string | null;
   /** What kind it is, for its pin (20261101030000). */
   category?: OrganizationCategory | null;
+  /** Its kind as the database has it, which the administrators' editor sets. */
+  savedCategory?: SavedCategory | null;
+  /** The sports it runs (organization-sports.ts), and their parts. */
+  sports?: readonly string[];
   /** Where it is, main place first (20261025015000). */
   places?: OrganizationPlace[];
 }

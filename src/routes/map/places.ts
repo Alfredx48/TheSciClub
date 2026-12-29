@@ -1,5 +1,5 @@
 import type { MapContents, MapOrganization, MapPoint } from '@/lib/map-data';
-import { NO_CATEGORY } from '@/lib/organization-categories';
+import { pinOf } from '@/lib/organization-sports';
 import type { BrowseMember, ClubEvent, Organization } from '@/types/domain';
 
 /**
@@ -251,7 +251,7 @@ export function organizationFeatures(spots: OrganizationSpot[]): Features {
       const [first] = [...spot.organizations].sort((a, b) => a.name.localeCompare(b.name));
       if (first) {
         point.properties.organizationId = first.id;
-        point.properties.category = first.category ?? NO_CATEGORY;
+        point.properties.category = pinOf(first);
         point.properties.label = shortLabel(first.name);
       }
       return point;

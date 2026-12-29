@@ -4,7 +4,7 @@ import { motionReduced } from '@/lib/accessibility';
 import { useAnnounce } from '@/lib/announce';
 import { useFormDraft } from '@/lib/form-draft';
 import { squareOnOwnGround } from '@/lib/image';
-import { ORGANIZATION_CATEGORIES, type OrganizationCategory } from '@/lib/organization-categories';
+import { SAVED_CATEGORIES, type SavedCategory } from '@/lib/organization-categories';
 import { readDescription } from '@/lib/organization-descriptions';
 import {
   logoFillsTile,
@@ -135,7 +135,10 @@ function OrganizationForm({
   } = useFormDraft(
     newDraftKey,
     () => {
-      const fields: OrganizationDraft = organization ??
+      const fields: OrganizationDraft = (organization && {
+        ...organization,
+        category: organization.savedCategory ?? null,
+      }) ??
         request?.draft ?? {
           name: '',
           shortCode: '',
@@ -433,12 +436,12 @@ function OrganizationForm({
               onChange={(event) => {
                 setDraft({
                   ...draft,
-                  category: (event.target.value || null) as OrganizationCategory | null,
+                  category: (event.target.value || null) as SavedCategory | null,
                 });
               }}
             >
               <option value="">Choose a type</option>
-              {ORGANIZATION_CATEGORIES.map((type) => (
+              {SAVED_CATEGORIES.map((type) => (
                 <option key={type.id} value={type.id}>
                   {type.label}
                 </option>

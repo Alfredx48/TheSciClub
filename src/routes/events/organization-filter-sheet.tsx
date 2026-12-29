@@ -1,8 +1,15 @@
+import { Fragment } from 'react';
 import { FilterChip, FilterGroup, FilterSheetShell } from '@/components/filter-sheet-shell';
 import { TypeBadge } from '@/components/type-badge';
 import type { NearHomeStatus } from '@/lib/near-home';
-import { ORGANIZATION_CATEGORIES, tapTypeChip, typeChipOn } from '@/lib/organization-categories';
-import { ANY_SPORT_ID, ORGANIZATION_SPORTS } from '@/lib/organization-sports';
+import {
+  ALL_TYPES,
+  isShown,
+  ORGANIZATION_CATEGORIES,
+  tapTypeChip,
+  typeChipOn,
+} from '@/lib/organization-categories';
+import { ORGANIZATION_SPORTS } from '@/lib/organization-sports';
 import { DistanceFilter } from '@/routes/events/distance-filter';
 import {
   type DirectoryChip,
@@ -11,6 +18,7 @@ import {
   NO_FILTERS,
   useDirectory,
 } from '@/routes/events/organization-list';
+import { SportIcon } from '@/routes/events/organization-sport-icons';
 import type { ClubEvent, Organization } from '@/types/domain';
 
 const CHIPS: [DirectoryChip, string][] = [
@@ -19,6 +27,24 @@ const CHIPS: [DirectoryChip, string][] = [
   ['onCalendar', 'On the calendar'],
   ['following', 'Member of'],
 ];
+
+const only = (type: string): ReadonlySet<string> =>
+  new Set(ALL_TYPES.filter((one) => one !== type));
+
+const byCount = <T extends { count: number }>(all: readonly T[]): T[] =>
+  all.filter(({ count }) => count > 0).sort((a, b) => b.count - a.count);
+
+/** A part of a sport is asked for in place of all of it; with the last one off, all of it again. */
+export function tapPart(
+  sports: readonly string[],
+  sport: { id: string; parts: readonly { id: string }[] },
+  part: string,
+): string[] {
+  const next = sports.includes(part)
+    ? sports.filter((id) => id !== part)
+    : [...sports.filter((id) => id !== sport.id), part];
+  return sport.parts.some(({ id }) => next.includes(id)) ? next : [...next, sport.id];
+}
 
 /**
  * The directory's chips as a sheet, behind the header's filter button in the
@@ -51,6 +77,22 @@ export function OrganizationFilterSheet({
   const count = shown.length;
   // Off the map's count too, where it does nothing.
   const counted = distance ? filters : { ...filters, withinMiles: startingMiles };
+  const countOf = (counts: (organization: Organization) => boolean) =>
+    organizations.filter(counts).length;
+  // What most of them run first; what nobody here runs is not offered.
+  const sports = ORGANIZATION_SPORTS.map(({ id, label, parts = [] }) => ({
+    id,
+    label,
+    count: countOf((one) => one.sports?.includes(id) === true),
+    parts: byCount(
+      parts.map((part) => ({
+        ...part,
+        count: countOf((one) => one.sports?.includes(part.id) === true),
+      })),
+    ),
+  }));
+  const picked = (sport: { id: string; parts: readonly { id: string }[] }) =>
+    [sport, ...sport.parts].some(({ id }) => filters.sports.includes(id));
   return (
     <FilterSheetShell
       title="Filter organizations"
@@ -76,30 +118,70 @@ export function OrganizationFilterSheet({
       ) : null}
       <FilterGroup title="Type">
         {ORGANIZATION_CATEGORIES.map((type) => (
-          <FilterChip
-            key={type.id}
-            label={type.label}
-            leading={<TypeBadge type={type} />}
-            on={typeChipOn(filters.hiddenTypes, type.id)}
-            onClick={() => {
-              onChange({ ...filters, hiddenTypes: tapTypeChip(filters.hiddenTypes, type.id) });
-            }}
-          />
-        ))}
-      </FilterGroup>
-      <FilterGroup title="Sports">
-        {[{ id: ANY_SPORT_ID, label: 'Any sport' }, ...ORGANIZATION_SPORTS].map((sport) => (
-          <FilterChip
-            key={sport.id}
-            label={sport.label}
-            on={filters.sports.includes(sport.id)}
-            onClick={() => {
-              const sports = filters.sports.includes(sport.id)
-                ? filters.sports.filter((one) => one !== sport.id)
-                : [...filters.sports, sport.id];
-              onChange({ ...filters, sports });
-            }}
-          />
+          <Fragment key={type.id}>
+            <FilterChip
+              opens={type.id === 'sports'}
+              label={type.label}
+              count={countOf((one) => isShown(one, only(type.id)))}
+              leading={<TypeBadge type={type} />}
+              on={typeChipOn(filters.hiddenTypes, type.id)}
+              onClick={() => {
+                const hiddenTypes = tapTypeChip(filters.hiddenTypes, type.id);
+                onChange({
+                  ...filters,
+                  hiddenTypes,
+                  // Its sports go with it.
+                  sports: typeChipOn(hiddenTypes, 'sports') ? filters.sports : [],
+                });
+              }}
+            />
+            {type.id === 'sports' && typeChipOn(filters.hiddenTypes, 'sports') ? (
+              <fieldset className="my-1 flex w-full flex-wrap gap-1.5 border-line border-l-[3px] py-1 pl-3">
+                <legend className="sr-only">Which sports</legend>
+                {byCount(sports).map((sport) => (
+                  <Fragment key={sport.id}>
+                    <FilterChip
+                      label={sport.label}
+                      count={sport.count}
+                      leading={
+                        <SportIcon sport={sport.id} className="h-[17px] w-[17px] flex-none" />
+                      }
+                      opens={sport.parts.length > 0}
+                      on={picked(sport)}
+                      onClick={() => {
+                        const without = filters.sports.filter(
+                          (id) => id !== sport.id && !sport.parts.some((part) => part.id === id),
+                        );
+                        onChange({
+                          ...filters,
+                          sports: picked(sport) ? without : [...without, sport.id],
+                        });
+                      }}
+                    />
+                    {picked(sport) && sport.parts.length > 1 ? (
+                      <fieldset className="flex w-full flex-wrap gap-1.5 border-line border-l-[3px] py-1 pl-3">
+                        <legend className="sr-only">{sport.label}</legend>
+                        {sport.parts.map((part) => (
+                          <FilterChip
+                            key={part.id}
+                            label={part.label}
+                            count={part.count}
+                            on={filters.sports.includes(part.id)}
+                            onClick={() => {
+                              onChange({
+                                ...filters,
+                                sports: tapPart(filters.sports, sport, part.id),
+                              });
+                            }}
+                          />
+                        ))}
+                      </fieldset>
+                    ) : null}
+                  </Fragment>
+                ))}
+              </fieldset>
+            ) : null}
+          </Fragment>
         ))}
       </FilterGroup>
       <FilterGroup title="Show only">

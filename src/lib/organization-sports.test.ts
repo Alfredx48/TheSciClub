@@ -1,29 +1,36 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { runsSport } from '@/lib/organization-sports';
-import type { Organization } from '@/types/domain';
+import { isShown } from '@/lib/organization-categories';
+import { categoryOf, pinOf, sportsOf } from '@/lib/organization-sports';
 
-const organization = (fields: Partial<Organization>) =>
-  ({ name: 'Club', description: '', tags: [], category: null, ...fields }) as Organization;
+const organization = (fields: Partial<Parameters<typeof sportsOf>[0]>) => ({
+  name: 'Not in the file',
+  description: '',
+  tags: [],
+  ...fields,
+});
 
-describe('runsSport', () => {
-  it('reads the sport from the description and the tags', () => {
-    expect(runsSport(organization({ description: 'Handcycling lessons' }), 'cycling')).toBe(true);
-    expect(runsSport(organization({ tags: ['Winter sports'] }), 'winter')).toBe(true);
+describe('the sports of an organization that is not in the file', () => {
+  it('are read from its description and tags, by whole words', () => {
+    expect(sportsOf(organization({ description: 'Handcycling lessons' }))).toEqual(['cycling']);
+    expect(sportsOf(organization({ tags: ['Winter sports'] }))).toEqual(['snow']);
+    expect(sportsOf(organization({ description: 'A low risk program' }))).toEqual([]);
   });
 
-  it('matches whole words', () => {
-    expect(runsSport(organization({ description: 'A low risk program' }), 'winter')).toBe(false);
+  it('do not take a gym’s bikes for cycling', () => {
+    expect(sportsOf(organization({ category: 'gym', description: 'Stationary bikes' }))).toEqual(
+      [],
+    );
   });
+});
 
-  it('does not take a gym’s bikes for cycling', () => {
-    const gym = organization({ category: 'gym', description: 'Stationary bikes' });
-    expect(runsSport(gym, 'cycling')).toBe(false);
-  });
-
-  it('counts any named sport, or the word itself, as any sport', () => {
-    expect(runsSport(organization({ tags: ['Adaptive sport'] }), 'any')).toBe(true);
-    expect(runsSport(organization({ description: 'Surfing days' }), 'any')).toBe(true);
-    expect(runsSport(organization({ description: 'Grants for rent' }), 'any')).toBe(false);
+describe('the kinds of organization', () => {
+  it('put every sport kind of the database in one, and a hospital that runs sports in two', () => {
+    expect(categoryOf('Not in the file', 'team')).toBe('sports');
+    expect(pinOf({ category: 'sports', sports: ['paddling', 'kayaking'] })).toBe('sport-paddling');
+    expect(pinOf({ category: 'sports', sports: ['paddling', 'golf'] })).toBe('sports');
+    const hospital = { category: 'hospital', sports: ['cycling'] };
+    expect(isShown(hospital, new Set(['hospital']))).toBe(true);
+    expect(isShown(hospital, new Set(['hospital', 'sports']))).toBe(false);
   });
 });

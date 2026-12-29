@@ -36,7 +36,7 @@ import {
 import { LOWER_48 } from '@/lib/map/tiles';
 import type { MapContents, MapOrganization, MapPoint } from '@/lib/map-data';
 import { useBrowseMembers } from '@/lib/members';
-import { ALL_TYPES, NO_CATEGORY, ORGANIZATION_CATEGORIES } from '@/lib/organization-categories';
+import { ALL_TYPES, isShown, ORGANIZATION_CATEGORIES } from '@/lib/organization-categories';
 import { useOrganizationFollows } from '@/lib/organization-follows';
 import { useOrganizations } from '@/lib/organizations';
 import { usePhotoUrls } from '@/lib/photos';
@@ -313,9 +313,7 @@ export default function ClubMap({
     if (hiddenTypes.size === 0) return placed;
     // A place shared with a type still shown stays, for the ones still shown.
     const spots = placed.spots.flatMap((spot) => {
-      const kept = spot.organizations.filter(
-        (organization) => !hiddenTypes.has(organization.category ?? NO_CATEGORY),
-      );
+      const kept = spot.organizations.filter((organization) => isShown(organization, hiddenTypes));
       return kept.length > 0 ? [{ ...spot, organizations: kept }] : [];
     });
     return { ...placed, spots };

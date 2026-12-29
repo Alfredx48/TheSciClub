@@ -87,6 +87,7 @@ describe('the Type and Sports filters', () => {
     description: 'Surfing days',
     tags: [],
     category: 'gym',
+    sports: ['surf'],
   } as unknown as Organization;
 
   it('shows only the first type tapped, adds the next, and ends with all of them', () => {
@@ -108,15 +109,15 @@ describe('the Type and Sports filters', () => {
       ...NO_FILTERS,
       query: 'gym',
       hiddenTypes: new Set(['gym']),
-      sports: ['winter'],
+      sports: ['snow'],
     };
     expect(matchesDirectory(gym, typed, facts)).toBe(true);
   });
 
   it('narrows the directory', () => {
     const hidden = { ...NO_FILTERS, hiddenTypes: new Set(['gym']) };
-    expect(matchesDirectory(gym, hidden, facts)).toBe(false);
-    expect(matchesDirectory(gym, { ...NO_FILTERS, sports: ['water', 'winter'] }, facts)).toBe(true);
-    expect(matchesDirectory(gym, { ...NO_FILTERS, sports: ['winter'] }, facts)).toBe(false);
+    expect(matchesDirectory({ ...gym, sports: [] }, hidden, facts)).toBe(false);
+    expect(matchesDirectory(gym, { ...NO_FILTERS, sports: ['surf', 'snow'] }, facts)).toBe(true);
+    expect(matchesDirectory(gym, { ...NO_FILTERS, sports: ['snow'] }, facts)).toBe(false);
   });
 });
