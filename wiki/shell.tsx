@@ -171,16 +171,18 @@ function AboutUs() {
           >
             info@ablebodied.org
           </a>
-          {SOCIAL.map(({ name, href }) => (
-            <a
-              key={name}
-              href={href}
-              translate="no"
-              className={`${LINK} flex min-h-11 items-center`}
-            >
-              {name}
-            </a>
-          ))}
+          <div className="flex flex-wrap gap-x-6">
+            {SOCIAL.map(({ name, href }) => (
+              <a
+                key={name}
+                href={href}
+                translate="no"
+                className={`${LINK} flex min-h-11 items-center`}
+              >
+                {name}
+              </a>
+            ))}
+          </div>
         </div>
       </div>
     </div>
