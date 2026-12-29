@@ -13,7 +13,9 @@ import {
   draftPart,
   type EventDraft,
   fetchEventDrafts,
+  fetchListChecks,
   groupDrafts,
+  type ListCheck,
   matchDraft,
   samePlace,
 } from '@/routes/admin/event-drafts';
@@ -75,6 +77,43 @@ function Beside({ label, event, than }: { label: string; event: DraftFields; tha
       <p>{event.title}</p>
       <p className={cn(moved && 'font-bold text-ink')}>{whenOf(event)}</p>
       <p className={cn(elsewhere && 'font-bold text-ink')}>{placeOf(event)}</p>
+    </div>
+  );
+}
+
+/** What the import may have missed: events on a source and not here, or here and not there. */
+function MissedNote({ checks }: { checks: ListCheck[] }) {
+  const found = [
+    ['On the source, but not here', checks.flatMap((c) => c.missing.map((f) => [c, f] as const))],
+    ['Here, but not on the source', checks.flatMap((c) => c.extra.map((f) => [c, f] as const))],
+  ] as const;
+  const [oldest] = checks.map((check) => check.checked_at).sort();
+  if (!oldest) return null;
+  if (found.every(([, list]) => list.length === 0)) {
+    return (
+      <p className="mt-1 text-[0.8125rem] text-grey leading-[1.45]">
+        No missed events found, {dayOf(oldest)}.
+      </p>
+    );
+  }
+  return (
+    <div className="mt-2.5 rounded-[14px] border border-gold-dp bg-gold-lt p-3.5 text-[0.8125rem] text-ink leading-[1.45]">
+      {found.map(([label, list]) =>
+        list.length > 0 ? (
+          <div key={label} className="mb-2.5">
+            <h3 className="font-bold font-head text-[0.9375rem]">{label}</h3>
+            <ul className="mt-1 flex flex-col gap-1.5">
+              {list.map(([check, { what, when }]) => (
+                <li key={`${check.source} ${what} ${when}`}>
+                  <span className="font-bold">{what}</span>, {when}
+                  <span className="block text-ink2">{SOURCE[check.source] ?? check.source}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null,
+      )}
+      <p className="text-ink2">Found by the agent. The import’s code may need a fix.</p>
     </div>
   );
 }
@@ -322,16 +361,16 @@ function DraftCard({
 export function EventDraftsSection() {
   const announce = useAnnounce();
   const [drafts, setDrafts] = useState<EventDraft[] | null>(null);
+  const [checks, setChecks] = useState<ListCheck[]>([]);
   const [part, setPart] = useState<DraftPart>('look');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
   const load = useCallback(async () => {
-    const result = await fetchEventDrafts();
-    if (result.ok) {
-      setDrafts(result.drafts);
-      setError(null);
-    } else setError(result.error);
+    const [result, listed] = await Promise.all([fetchEventDrafts(), fetchListChecks()]);
+    if (result.ok) setDrafts(result.drafts);
+    if (listed.ok) setChecks(listed.checks);
+    setError(result.ok ? (listed.ok ? null : listed.error) : result.error);
   }, []);
   useEffect(() => {
     void load();
@@ -367,6 +406,7 @@ export function EventDraftsSection() {
       <p className="mt-1 text-[0.8125rem] text-grey leading-[1.45]">
         Read from the organizers’ own calendars and Adaptive Rec Hub. Members don’t see these yet.
       </p>
+      <MissedNote checks={checks} />
       <SegmentPills
         segments={PARTS.map(
           ([name, label]) => [name, `${label} ${parts.get(name)?.length ?? 0}`] as const,

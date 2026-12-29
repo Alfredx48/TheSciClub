@@ -88,3 +88,6 @@ export async function saveDrafts(url, items, send = fetch) {
     saved += (await ask(url, { action: 'save', drafts: drafts.slice(i, i + AT_ONCE) }, send)).saved;
   return saved;
 }
+
+/** Saves what is missing from each source's list, or not on it, in place of the last answer. */
+export const saveLists = (url, lists, send = fetch) => ask(url, { action: 'lists', lists }, send);
