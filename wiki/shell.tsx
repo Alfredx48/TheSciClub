@@ -2,6 +2,7 @@ import { createContext, type MouseEvent, type ReactNode, use } from 'react';
 import { AbleBodiedLogo } from './able-bodied-logo';
 import { hrefOf, type Page } from './address';
 import { CompareBar } from './compare-bar';
+import { CountAgain, CountQuestion } from './count-question';
 import { LanguageMenu } from './languages/language-menu';
 import { languageNow } from './languages/words';
 import { HANDCYCLING_ONLY } from './sports';
@@ -160,6 +161,7 @@ export function Shell({
           <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
             About Able Bodied
           </a>
+          <CountAgain className={`${LINK} flex min-h-11 items-center`} />
           {languageNow() !== 'en' && (
             <p className="w-full text-ink2">
               This page was translated by AI.{' '}
@@ -171,6 +173,7 @@ export function Shell({
         </div>
       </footer>
       <CompareBar />
+      <CountQuestion />
     </div>
   );
 }
