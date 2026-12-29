@@ -32,6 +32,7 @@ function sportOf(name: string, known: ReadonlyMap<string, string>, sports: reado
 }
 
 function organizationsOf(read: Read) {
+  const madeBy = new Map(read('makers').map(({ slug, makes }) => [slug, makes]));
   const pages: Record<string, Page | undefined> = {
     ...read('organization-pages'),
     ...read('organization-pages-europe'),
@@ -56,11 +57,23 @@ function organizationsOf(read: Read) {
       // The town, unless it has several and none is its own.
       const at = places.length === 1 || !places[0]?.name ? places[0] : undefined;
       const have = (page.equipment ?? []).filter(({ unsure }) => !unsure);
+      // As isForCycling in organization-pages.ts, which shows the same under cycling.
+      const cycles = sports.includes('cycling')
+        ? have.filter(
+            ({ cycle, style, maker }) =>
+              cycle ?? style ?? (!maker || madeBy.get(maker)?.includes('Handcycles')),
+          )
+        : [];
       const bySport = Object.fromEntries(
         others.flatMap((sport) => {
           const said = page.sports?.[sport];
           const names = have
-            .filter((one) => !one.cycle && sportOf(one.name, equipment, others) === sport)
+            .filter(
+              (one) =>
+                !one.cycle &&
+                !cycles.includes(one) &&
+                sportOf(one.name, equipment, others) === sport,
+            )
             .map((one) => one.name);
           return [
             [`${sport}-equipment`, names.join(', ')],
@@ -77,6 +90,8 @@ function organizationsOf(read: Read) {
         address,
         sports,
         handcycles: have.flatMap(({ cycle }) => cycle ?? []),
+        // By the names on its page, which its photos are sent with.
+        cycles: cycles.map((one) => [one.name, one.cycle ?? '']),
         values: some({
           name,
           type: makes

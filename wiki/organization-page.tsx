@@ -151,9 +151,10 @@ function PlaceList({
 
 /** What they have, also what only a photo sent of it tells. */
 function withSent(equipment: readonly Equipment[], photos: readonly SentPhoto[]): Equipment[] {
-  const others = [...new Set(photos.flatMap(({ item }) => item ?? []))].filter(
-    (item) => !equipment.some(({ name }) => name === item),
-  );
+  // Of another sport's, the photo is shown with that sport.
+  const others = [
+    ...new Set(photos.flatMap(({ item, sport }) => (item && !sport ? item : []))),
+  ].filter((item) => !equipment.some(({ name }) => name === item));
   return [
     ...equipment,
     ...others.map((name): Equipment => {
