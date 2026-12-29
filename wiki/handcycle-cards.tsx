@@ -119,7 +119,7 @@ export function StyleGuide() {
   );
 }
 
-function Points({
+export function Points({
   title,
   sign,
   points,
@@ -143,6 +143,9 @@ function Points({
   );
 }
 
+/** Beside what is good. */
+export const SIGN = <Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emphasis" />;
+
 /** What is good about a type, and what is not. */
 export function ProsAndCons({
   style: { pros, cons },
@@ -151,11 +154,7 @@ export function ProsAndCons({
 }) {
   return (
     <div className="grid gap-5 sm:grid-cols-2">
-      <Points
-        title="Pros"
-        points={pros}
-        sign={<Check aria-hidden="true" className="mt-0.5 h-5 w-5 shrink-0 text-emphasis" />}
-      />
+      <Points title="Pros" points={pros} sign={SIGN} />
       <Points
         title="Keep in mind"
         points={cons}

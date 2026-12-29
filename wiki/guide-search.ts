@@ -1,5 +1,6 @@
 import type { Page } from './address';
 import { COUNTED_SPORTS } from './counted-sports';
+import { GAMES } from './games';
 import { ITEM_NAMES, typesOf } from './guides';
 import { HANDCYCLES, STYLES } from './handcycles';
 import { inEnglish } from './languages/words';
@@ -60,11 +61,12 @@ export function guidesFor(words: string): Found[] {
   const all = called(asked);
   // "Monoski Colorado": the equipment by its own name, without where.
   const named = all.length === 0 && meant ? called(meant.called) : all;
+  const game = GAMES.find(({ activity }) => activity === meant?.activity);
   const sport: Found[] = meant
     ? [
         {
-          page: `sport=${meant.sport}`,
-          name: sportName(meant.sport),
+          page: `sport=${game?.slug ?? meant.sport}`,
+          name: game?.name ?? sportName(meant.sport),
           what: HANDCYCLING_ONLY ? 'Guide' : 'Sport guide',
           sport: meant.sport,
         },

@@ -1230,7 +1230,6 @@
   "power soccer": "футбол на электроколясках",
   "soccer and football": "футбол",
   "volleyball": "волейбол",
-  "baseball and softball": "бейсбол и софтбол",
   "badminton": "бадминтон",
   "fencing": "фехтование",
   "handball": "гандбол",
@@ -1254,5 +1253,20 @@
   "water skiing": "водные лыжи",
   "wakeboarding": "вейкбординг",
   "List": "Список",
-  "Show as": "Показать как"
+  "Show as": "Показать как",
+  "{x} by model": "{x}: модели",
+  "How to play": "Как играют",
+  "The game": "Игра",
+  "Who can play": "Кто может играть",
+  "Other team and court sports": "Другие командные виды спорта и спорт на площадке",
+  "Starting out:": "Для начала:",
+  "{x}: pros, cons and makers": "{x}: плюсы, минусы и производители",
+  "{x}: {n} organizations on a map, equipment and how to start.": {
+    "one": "{x}: {n} организация на карте, снаряжение и как начать.",
+    "few": "{x}: {n} организации на карте, снаряжение и как начать.",
+    "many": "{x}: {n} организаций на карте, снаряжение и как начать."
+  },
+  "softball": "софтбол",
+  "baseball": "бейсбол",
+  "Not every group here plays seated. Ask before you go.": "Не все группы играют сидя. Спросите, прежде чем ехать."
 }

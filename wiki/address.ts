@@ -1,4 +1,5 @@
 import { campOf } from './camps';
+import { type GameSlug, gameOf } from './games';
 import { type FunderId, isFunder, isNeed, type NeedId } from './grants';
 import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, type StyleId } from './handcycles';
@@ -12,7 +13,8 @@ export type Page =
   | ''
   /** The front page, its map showing one sport, the makers or who gives grants. */
   | `map=${SportId | 'makers' | 'grants'}`
-  | `sport=${SportId}`
+  /** A sport of the map, or one of those it is made of, such as wheelchair basketball. */
+  | `sport=${SportId | GameSlug}`
   | `grants=${NeedId | ''}`
   | `grant=${FunderId}`
   | `camp=${string}`
@@ -66,6 +68,8 @@ export function pageInAddress(
     return `map=${onMap}`;
   const sport = asked.get('sport');
   if (isSport(sport) && isOpen(sport)) return `sport=${sport}`;
+  const game = gameOf(sport);
+  if (game && isOpen(game.sport)) return `sport=${game.slug}`;
   const funder = asked.get('grant');
   if (isFunder(funder)) return `grant=${funder}`;
   const camp = asked.get('camp');

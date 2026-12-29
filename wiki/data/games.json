@@ -1,0 +1,1066 @@
+{
+  "wheelchair-basketball": {
+    "chair": {
+      "heading": "Basketball chairs",
+      "type": "basketball",
+      "starting": "Use a chair the team lends. Most programs have adjustable ones that fit many people."
+    },
+    "models": {
+      "types": ["basketball"]
+    },
+    "extras": ["rims"],
+    "start": [
+      "Join a practice: teams lend chairs.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": ["Strap in: waist, thighs and feet."],
+    "videos": [
+      {
+        "title": "Paralympic Sports A-Z: Wheelchair basketball",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=0RWvXzYKoHM",
+        "about": "The game in two minutes.",
+        "poster": "/guide/7601bf43e300a867.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "National Wheelchair Basketball Association",
+        "by": "NWBA",
+        "url": "https://www.nwba.org/",
+        "about": "Teams, rules and classes."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Basketball",
+        "by": "Kelly Brush Foundation",
+        "url": "https://kbf.org/activeproject/basketball/"
+      },
+      {
+        "title": "Classification",
+        "by": "National Wheelchair Basketball Association",
+        "url": "https://www.nwba.org/classification"
+      },
+      {
+        "title": "Player eligibility",
+        "by": "National Wheelchair Basketball Association",
+        "url": "https://www.nwba.org/playereligibility"
+      },
+      {
+        "title": "Sport wheelchairs",
+        "by": "PER4MAX",
+        "url": "https://per4max.com/collections/sport"
+      },
+      {
+        "title": "Wheelchairs in wheelchair sports",
+        "by": "International Paralympic Committee",
+        "url": "https://www.paralympic.org/news/para-sport-explained-wheelchairs-wheelchair-sports"
+      },
+      {
+        "title": "Adaptive equipment for basketball",
+        "by": "Challenged Athletes Foundation",
+        "url": "https://challengedathletes.org/?p=18996",
+        "gone": true
+      }
+    ],
+    "ask": true
+  },
+  "wheelchair-tennis": {
+    "chair": {
+      "heading": "Tennis chairs",
+      "type": "tennis",
+      "starting": "Start in your everyday chair, or in one that a clinic lends you."
+    },
+    "models": {
+      "types": ["tennis"],
+      "without": "pickleball"
+    },
+    "extras": ["tape", "active-hands"],
+    "start": [
+      "Find a clinic with loaner chairs, or hit with a friend on a hard court.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": [
+      "Strap in: waist, thighs and feet.",
+      "Tape or gloves protect fingers you can’t feel."
+    ],
+    "videos": [
+      {
+        "title": "Paralympic Sports A-Z: Wheelchair Tennis",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=uKTdxygcat4",
+        "about": "The game in short.",
+        "poster": "/guide/34a1dab69d325939.webp"
+      },
+      {
+        "title": "Introduction to USTA Wheelchair Tennis: Quad Tennis",
+        "by": "USTA",
+        "url": "https://www.youtube.com/watch?v=Eq4jNpK3078",
+        "about": "How players with weak hands grip, push and serve.",
+        "poster": "/guide/f116a653c7e4633c.webp"
+      },
+      {
+        "title": "How to Tape Your Hand to Your Racquet",
+        "by": "Tennis Canada",
+        "url": "https://www.youtube.com/watch?v=aib7ttoPuys",
+        "about": "Rob Shaw shows his way in two minutes.",
+        "poster": "/guide/e1e1ad87a8f8a33e.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Wheelchair tennis",
+        "by": "USTA",
+        "url": "https://www.usta.com/en/home/play/adult-tennis/programs/national/about-wheelchair-tennis.html",
+        "about": "Programs and tournaments."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wheelchair hub",
+        "by": "USTA Florida",
+        "url": "https://www.ustaflorida.com/wheelchair-hub/"
+      },
+      {
+        "title": "Wheelchair engagement guide",
+        "by": "USTA",
+        "url": "https://www.usta.com/content/dam/usta/pdfs/wheelchair_engagement_guide.pdf"
+      },
+      {
+        "title": "Tennis",
+        "by": "Kelly Brush Foundation",
+        "url": "https://kbf.org/activeproject/tennis/"
+      },
+      {
+        "title": "Sport wheelchairs",
+        "by": "PER4MAX",
+        "url": "https://per4max.com/collections/sport"
+      },
+      {
+        "title": "Wheelchairs in wheelchair sports",
+        "by": "International Paralympic Committee",
+        "url": "https://www.paralympic.org/news/para-sport-explained-wheelchairs-wheelchair-sports"
+      },
+      {
+        "title": "Tennis and badminton wheelchairs",
+        "by": "Orthotec",
+        "url": "https://www.paraplegie.ch/orthotec/en/aids/using-wheelchair/sports-devices/tennis-and-badminton-wheelchairs"
+      }
+    ],
+    "ask": true
+  },
+  "wheelchair-pickleball": {
+    "chair": {
+      "heading": "Pickleball chairs",
+      "type": "tennis",
+      "about": "Built like a tennis chair: light and quick, with small wheels front and back.",
+      "starting": "Your everyday chair is fine for the first games.",
+      "price": {
+        "from": 3895,
+        "to": 5199,
+        "currency": "USD",
+        "note": "new, before options."
+      },
+      "picture": {
+        "src": "/guide/3738a0308437b2db.webp",
+        "from": "topendsportsllc.com",
+        "page": "https://topendsportsllc.com/top-end-sportpb-pickleball-chair-dczv/",
+        "alt": "Top End Sports Sport PB Pickleball"
+      }
+    },
+    "models": {
+      "types": ["tennis"],
+      "only": "pickleball"
+    },
+    "extras": ["tape", "active-hands"],
+    "start": [
+      "Most public courts will do. USA Pickleball lists adaptive programs.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": [
+      "Strap in: waist, thighs and feet.",
+      "Tape or gloves protect fingers you can’t feel."
+    ],
+    "videos": [
+      {
+        "title": "Introduction to Wheelchair Pickleball",
+        "by": "Detours, presented by Sports N Spokes",
+        "url": "https://www.youtube.com/watch?v=0htmXh--VHM",
+        "about": "Rules and first shots.",
+        "poster": "/guide/cae257e3e3639dc8.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Adaptive pickleball",
+        "by": "USA Pickleball",
+        "url": "https://usapickleball.org/adaptive/",
+        "about": "Rules, and a list of programs."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adaptive and wheelchair pickleball",
+        "by": "USA Pickleball",
+        "url": "https://usapickleball.org/adaptive/"
+      },
+      {
+        "title": "Sport wheelchairs",
+        "by": "PER4MAX",
+        "url": "https://per4max.com/collections/sport"
+      },
+      {
+        "title": "Tennis and badminton wheelchairs",
+        "by": "Orthotec",
+        "url": "https://www.paraplegie.ch/orthotec/en/aids/using-wheelchair/sports-devices/tennis-and-badminton-wheelchairs"
+      }
+    ],
+    "ask": true
+  },
+  "wheelchair-rugby": {
+    "chair": {
+      "heading": "Rugby chairs",
+      "type": "rugby-offense",
+      "about": "Short, armored chairs made for hits. An offensive one is rounded to slip past. A defensive one has a long bumper that hooks other chairs.",
+      "points": [
+        "Covered spokes protect hands you can’t feel",
+        "Wings or a bumper in front, by your role on the team",
+        "Built for one player, so that you stay in it after a hit"
+      ],
+      "starting": "Teams have old chairs to learn in. Ask them before you order one."
+    },
+    "gear": ["rugby-offense", "rugby-defense"],
+    "models": {
+      "types": ["rugby-offense", "rugby-defense"]
+    },
+    "extras": ["rugby-gloves", "rims"],
+    "start": [
+      "Visit a team. They have old chairs, gloves and tape to try.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": [
+      "Strap in: waist, thighs and feet.",
+      "Tape or gloves protect fingers you can’t feel."
+    ],
+    "videos": [
+      {
+        "title": "Explaining Wheelchair Rugby",
+        "by": "Detours, presented by Sports N Spokes",
+        "url": "https://www.youtube.com/watch?v=QkLKFiWFm9c",
+        "about": "Nine minutes on rules, classes and chairs.",
+        "poster": "/guide/3d5df3ccbbf96d1f.webp"
+      },
+      {
+        "title": "Quad Rugby",
+        "by": "Kelly Brush Foundation",
+        "url": "https://vimeo.com/494053476",
+        "about": "Players explain the game and the chairs.",
+        "poster": "/guide/6ff1d6ea2fbfd9bf.webp"
+      },
+      {
+        "title": "Rugby Chair Transfer: Keenan (C7)",
+        "by": "Kelly Brush Foundation",
+        "url": "https://vimeo.com/488547729",
+        "about": "Getting into a rugby chair with a C7 injury.",
+        "poster": "/guide/2f14229f99ab378b.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Learn wheelchair rugby",
+        "by": "USA Wheelchair Rugby",
+        "url": "https://usawr.org/learn-wheelchair-rugby/",
+        "about": "The basics."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Quad rugby",
+        "by": "Kelly Brush Foundation",
+        "url": "https://kbf.org/activeproject/rugby/"
+      },
+      {
+        "title": "Wheelchair rugby",
+        "by": "NCHPAD",
+        "url": "https://www.nchpad.org/resources/wheelchair-rugby/"
+      },
+      {
+        "title": "Classification",
+        "by": "World Wheelchair Rugby",
+        "url": "https://worldwheelchair.rugby/the-game-classifications/"
+      },
+      {
+        "title": "Adaptive equipment for wheelchair rugby",
+        "by": "Challenged Athletes Foundation",
+        "url": "https://challengedathletes.org/?p=19117",
+        "gone": true
+      },
+      {
+        "title": "Wheelchairs in wheelchair sports",
+        "by": "International Paralympic Committee",
+        "url": "https://www.paralympic.org/news/para-sport-explained-wheelchairs-wheelchair-sports"
+      },
+      {
+        "title": "Specialized sports chairs and the people who use them (2020)",
+        "by": "Braceworks",
+        "url": "https://braceworks.ca/2020/08/03/health-tech/specialized-sports-chairs-and-the-people-who-use-them/"
+      }
+    ]
+  },
+  "power-soccer": {
+    "chair": {
+      "heading": "Power soccer chairs and guards",
+      "type": "power-soccer",
+      "starting": "Play in your own power chair with a guard on the front. Some teams lend both."
+    },
+    "models": {
+      "types": ["power-soccer"]
+    },
+    "start": [
+      "Email the nearest team. Playing for fun is free to join.",
+      "Try a guard on your own chair before you buy a second one."
+    ],
+    "safety": ["Wear a seat belt."],
+    "videos": [
+      {
+        "title": "What Is Power Soccer?",
+        "by": "U.S. Soccer",
+        "url": "https://www.youtube.com/watch?v=BwaGheMO7Co",
+        "about": "One minute.",
+        "poster": "/guide/e8e93fb4107fefdb.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "US Power Soccer Association",
+        "by": "USPSA",
+        "url": "https://www.powersoccerusa.org",
+        "about": "Teams near you, guards and chairs."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Your questions answered",
+        "by": "US Power Soccer Association",
+        "url": "https://powersoccerusa.org/resources/faq"
+      },
+      {
+        "title": "Intro to power soccer",
+        "by": "US Power Soccer Association",
+        "url": "https://www.powersoccerusa.org/discover/intro-to-power-soccer"
+      },
+      {
+        "title": "The rise of power soccer",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/the-rise-of-power-soccer/"
+      }
+    ]
+  },
+  "boccia": {
+    "chair": {
+      "heading": "What you sit in",
+      "about": "Your everyday chair, manual or power. Boccia has no chair of its own.",
+      "points": [
+        "For most classes the seat may be 26 inches (66 cm) high at most in competition",
+        "A scooter needs approval before a competition"
+      ],
+      "starting": "Come as you are. A club has the balls, and often a ramp."
+    },
+    "gear": ["boccia-ramp"],
+    "start": ["Try it on any gym floor with a set of soft balls."],
+    "videos": [
+      {
+        "title": "Boccia: how do you play the Paralympic sport?",
+        "by": "Active Sussex",
+        "url": "https://www.youtube.com/watch?v=WO8RBhKhVf8",
+        "about": "Rules, throws and the ramp.",
+        "poster": "/guide/7f5250619da6afc6.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "USA Boccia",
+        "by": "USA Boccia",
+        "url": "https://www.usaboccia.org",
+        "about": "The sport in the United States."
+      },
+      {
+        "title": "World Boccia",
+        "by": "World Boccia",
+        "url": "https://worldboccia.com",
+        "about": "Rules and competitions."
+      }
+    ],
+    "sources": [
+      {
+        "title": "10 things to know about boccia",
+        "by": "International Paralympic Committee",
+        "url": "https://www.paralympic.org/news/sport-week-10-things-know-about-boccia"
+      },
+      {
+        "title": "Classification in boccia",
+        "by": "International Paralympic Committee",
+        "url": "https://paralympic.org/boccia/classification",
+        "gone": true
+      },
+      {
+        "title": "Boccia ramp",
+        "by": "OCPSA",
+        "url": "https://ocpsa.com/product/boccia-ramp/"
+      },
+      {
+        "title": "International boccia rules",
+        "by": "BISFed",
+        "url": "https://bocciacanada.ca/wp-content/uploads/2021/08/BISFed_International_Boccia_Rules_2021_2024_v.1_.pdf"
+      }
+    ],
+    "safety": []
+  },
+  "sitting-volleyball": {
+    "chair": {
+      "heading": "No chair needed",
+      "about": "You leave your wheelchair at the side and play sitting on the floor.",
+      "starting": "Bring long pants, and somebody to help you down if you need it."
+    },
+    "start": ["Ask the regional volleyball association."],
+    "videos": [
+      {
+        "title": "Paralympic Sport A-Z: Sitting volleyball",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=uXLSzwJoT4M",
+        "about": "The game in short.",
+        "poster": "/guide/e7c5955c91c8f17c.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Sitting volleyball",
+        "by": "USA Volleyball",
+        "url": "https://usavolleyball.org/play/about-sitting-volleyball/",
+        "about": "Rules and regional programs."
+      }
+    ],
+    "sources": [
+      {
+        "title": "About sitting volleyball",
+        "by": "USA Volleyball",
+        "url": "https://usavolleyball.org/play/about-sitting-volleyball/"
+      }
+    ],
+    "ask": true,
+    "safety": []
+  },
+  "goalball": {
+    "chair": {
+      "heading": "No chair needed",
+      "about": "Players stand, kneel and dive on the gym floor.",
+      "starting": "A club has the eyeshades and the ball with bells."
+    },
+    "extras": ["pads"],
+    "start": ["The US Association of Blind Athletes can point you to a club."],
+    "videos": [
+      {
+        "title": "Paralympic Sport A-Z: Goalball",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=0bZ51jzmbAQ",
+        "about": "The game in short.",
+        "poster": "/guide/4230807930055c20.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "US Association of Blind Athletes",
+        "by": "USABA",
+        "url": "https://www.usaba.org/?p=63",
+        "about": "Goalball and blind soccer."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Introduction to goalball",
+        "by": "International Paralympic Committee",
+        "url": "https://www.paralympic.org/news/sport-week-introduction-goalball"
+      },
+      {
+        "title": "US Association of Blind Athletes",
+        "by": "USABA",
+        "url": "https://www.usaba.org/?p=63"
+      }
+    ],
+    "safety": []
+  },
+  "table-tennis": {
+    "chair": {
+      "heading": "What you sit in",
+      "about": "Most players use their everyday wheelchair. There is hardly a chair made just for table tennis.",
+      "points": [
+        "Sit as high as you can while your knees still fit under the table",
+        "One or two cushions may raise you by 15 cm (6 inches) at most in competition",
+        "Casters that lock straight help you roll only back and forth"
+      ],
+      "starting": "Your own chair, with the brakes on."
+    },
+    "extras": ["tape", "active-hands"],
+    "start": ["Any table that a wheelchair fits under."],
+    "videos": [
+      {
+        "title": "How to Play Wheelchair Table Tennis",
+        "by": "Hollister Incorporated",
+        "url": "https://www.youtube.com/watch?v=cP9JIfzGgR4",
+        "about": "The basics from a wheelchair.",
+        "poster": "/guide/7a97d74936a5d7da.webp"
+      },
+      {
+        "title": "Sport A-Z: Table Tennis",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=3mCmgBJAlR0",
+        "about": "The game in short.",
+        "poster": "/guide/e92c2b36ad91e947.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "USA Table Tennis",
+        "by": "USATT",
+        "url": "https://www.usatt.org",
+        "about": "Clubs and tournaments."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Classification in table tennis",
+        "by": "International Paralympic Committee",
+        "url": "https://www.paralympic.org/news/sport-week-classification-table-tennis"
+      },
+      {
+        "title": "Design of a wheelchair for table tennis",
+        "by": "A study, in short",
+        "url": "https://lida.sport-iat.de/ta/Record/4087551?lng=en"
+      },
+      {
+        "title": "Para table tennis",
+        "by": "Wikipedia",
+        "url": "https://en.wikipedia.org/wiki/Para_table_tennis"
+      }
+    ],
+    "ask": true,
+    "safety": []
+  },
+  "wheelchair-softball": {
+    "chair": {
+      "heading": "Softball chairs",
+      "about": "A manual sport chair with a foot platform, which the league asks for. Basketball chairs work too.",
+      "points": [
+        "Wheels angled 12 to 20 degrees, for quick turns",
+        "Metal parts above the foot platform are padded",
+        "No power chairs in league games"
+      ],
+      "starting": "Borrow a basketball chair from a team near you.",
+      "price": {
+        "from": 3995,
+        "currency": "USD",
+        "note": "new, before options."
+      },
+      "picture": {
+        "src": "/guide/63c37158cf943fc7.webp",
+        "from": "per4max.com",
+        "page": "https://per4max.com/collections/sport/products/thunder-softball",
+        "alt": "PER4MAX Thunder Softball"
+      }
+    },
+    "models": {
+      "items": ["per4max-thunder-softball", "per4max-thunder-basketball", "top-end-sports-sport-bb"]
+    },
+    "extras": ["active-hands"],
+    "start": [
+      "Any smooth, level parking lot.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": ["Strap in: waist, thighs and feet."],
+    "videos": [
+      {
+        "title": "Hitting in wheelchair softball",
+        "by": "USA Wheelchair Softball",
+        "url": "https://www.youtube.com/watch?v=XI6uikn75GE",
+        "about": "How to swing from a chair.",
+        "poster": "/guide/1dfd9396fb10133e.webp"
+      },
+      {
+        "title": "Wheelchair Softball World Series",
+        "by": "KSTP 5 Eyewitness News",
+        "url": "https://www.youtube.com/watch?v=duG10b6OJH8",
+        "about": "A look at the tournament.",
+        "poster": "/guide/cfb5fcd56693b82f.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "USA Wheelchair Softball",
+        "by": "USA Wheelchair Softball",
+        "url": "https://www.wheelchairsoftball.org",
+        "about": "Teams and tournaments."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wheelchair softball",
+        "by": "NCHPAD",
+        "url": "https://nchpad.org/1173/5760/Wheelchair~Softball",
+        "gone": true
+      },
+      {
+        "title": "Softball rules (2024)",
+        "by": "National Wheelchair Softball Association",
+        "url": "https://cdn4.sportngin.com/attachments/document/e2ea-2152129/2024_NWSA_Rulebook.pdf"
+      },
+      {
+        "title": "Sport wheelchairs",
+        "by": "PER4MAX",
+        "url": "https://per4max.com/collections/sport"
+      }
+    ],
+    "ask": true
+  },
+  "wheelchair-lacrosse": {
+    "chair": {
+      "heading": "Lacrosse chairs",
+      "about": "Most people play in a basketball or rugby chair. A few makers now build one for lacrosse.",
+      "points": [
+        "Stronger frame and bumpers, as players may body check",
+        "A balance point you can move, to suit your position"
+      ],
+      "starting": "Use the basketball or rugby chair your team has.",
+      "price": {
+        "from": 6999,
+        "currency": "USD",
+        "note": "for the Top End GOAT XT."
+      },
+      "picture": {
+        "src": "/guide/b40509f87f172bdb.webp",
+        "from": "topendsportsllc.com",
+        "page": "https://topendsportsllc.com/top-end-goat-xtra-tough-football-and-lacrosse-chair-goatxt/",
+        "alt": "Top End Sports GOAT XT"
+      }
+    },
+    "models": {
+      "items": ["top-end-sports-goat-xt", "melrose-wheelchairs-wolverine"]
+    },
+    "start": [
+      "Contact Wheelchair Lacrosse USA.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": [
+      "Strap in: waist, thighs and feet.",
+      "Wear a helmet, gloves, and arm and shoulder pads."
+    ],
+    "videos": [
+      {
+        "title": "Is this the Most Unique Version of Lacrosse?",
+        "by": "Premier Lacrosse League",
+        "url": "https://www.youtube.com/watch?v=1zcJ9u0-aNE",
+        "about": "The game and its players.",
+        "poster": "/guide/e6e953a363ebd184.webp"
+      },
+      {
+        "title": "Wheelchair Lacrosse",
+        "by": "Sharp HealthCare",
+        "url": "https://www.youtube.com/watch?v=biem4sEG-DU",
+        "about": "A team in San Diego.",
+        "poster": "/guide/925987f03e83c22a.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Wheelchair Lacrosse USA",
+        "by": "WLUSA",
+        "url": "https://wheelchairlacrosse.com",
+        "about": "Teams and clinics."
+      }
+    ],
+    "sources": [
+      {
+        "title": "8 commonly asked questions about wheelchair lacrosse",
+        "by": "USA Lacrosse",
+        "url": "https://usalacrosse.com/news-media-blog/8-commonly-asked-questions-about-wheelchair-lacrosse"
+      },
+      {
+        "title": "GOAT XT",
+        "by": "Top End",
+        "url": "https://topendsportsllc.com/top-end-goat-xtra-tough-football-and-lacrosse-chair-goatxt/"
+      }
+    ],
+    "ask": true
+  },
+  "wheelchair-football": {
+    "chair": {
+      "heading": "Football chairs",
+      "about": "A manual sport chair that takes hits. Top End builds one just for football and lacrosse.",
+      "points": [
+        "Stronger frame and bumpers",
+        "A balance point you can move, to suit your position"
+      ],
+      "starting": "Come in the sport chair you have. Some local games take any chair, power chairs too.",
+      "price": {
+        "from": 6999,
+        "currency": "USD",
+        "note": "for the Top End GOAT XT."
+      },
+      "picture": {
+        "src": "/guide/4c181868956bb4a4.webp",
+        "from": "topendsportsllc.com",
+        "page": "https://topendsportsllc.com/top-end-goat-xtra-tough-football-and-lacrosse-chair-goatxt/",
+        "alt": "Top End Sports GOAT XT"
+      }
+    },
+    "models": {
+      "items": ["top-end-sports-goat-xt"]
+    },
+    "start": [
+      "Come to a learn-to-play clinic, or fill in the league’s player form.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": ["Strap in: waist, thighs and feet."],
+    "videos": [
+      {
+        "title": "The Basics of Wheelchair Football explained",
+        "by": "Detours, presented by Sports N Spokes",
+        "url": "https://www.youtube.com/watch?v=C7-_bzY8oa8",
+        "about": "Six minutes on the game.",
+        "poster": "/guide/faed2781162266d6.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Wheelchair football league",
+        "by": "Move United",
+        "url": "https://moveunitedsport.org/sport/football-wheelchair-football/",
+        "about": "Teams, clinics and the player form."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Wheelchair football",
+        "by": "Move United",
+        "url": "https://moveunitedsport.org/sport/football-wheelchair-football/"
+      },
+      {
+        "title": "GOAT XT",
+        "by": "Top End",
+        "url": "https://topendsportsllc.com/top-end-goat-xtra-tough-football-and-lacrosse-chair-goatxt/"
+      },
+      {
+        "title": "Wheelchair football",
+        "by": "NCHPAD",
+        "url": "https://www.nchpad.org/resources/wheelchair-football/"
+      }
+    ]
+  },
+  "wheelchair-fencing": {
+    "chair": {
+      "heading": "Fencing chairs",
+      "about": "A chair that is clamped to a frame on the floor, so it never rolls. You reach and dodge with your upper body.",
+      "points": [
+        "A grab bar on one side, to pull yourself forward and back",
+        "The bar is on the left or the right, by the hand you fence with",
+        "A strap over your thighs"
+      ],
+      "starting": "Begin in your everyday chair. Many clubs lend the rest.",
+      "price": {
+        "from": 2500,
+        "currency": "GBP",
+        "note": "for one from Decathlon. A frame costs far more, so the club has it."
+      },
+      "picture": {
+        "src": "/guide/075db4a0ed30d4bf.webp",
+        "from": "decathlon.co.uk",
+        "page": "https://www.decathlon.co.uk/p/fencing-adjustable-wheelchair-fw500/_/R-p-341875"
+      }
+    },
+    "models": {
+      "items": ["decathlon-fw500", "offcarr-zodiac", "british-fencing-swordseat"]
+    },
+    "start": ["Ask a fencing club whether it has a frame. The club lends mask, jacket and glove."],
+    "videos": [
+      {
+        "title": "Paralympic Sports A-Z: Wheelchair fencing",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=wGETrQ9ZU5M",
+        "about": "The sport in short.",
+        "poster": "/guide/e10fd950148dd591.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Parafencing",
+        "by": "USA Fencing",
+        "url": "https://www.usafencing.org/parafencing",
+        "about": "Clubs and competitions."
+      }
+    ],
+    "sources": [
+      {
+        "title": "A beginner’s guide to wheelchair fencing",
+        "by": "Quantum Rehab",
+        "url": "https://www.quantumrehab.com/resources/consumer-article-a-beginners-guide-to-wheelchair-fencing.asp"
+      },
+      {
+        "title": "Wheelchair fencing equipment",
+        "by": "British Fencing",
+        "url": "https://www.britishfencing.com/buying-para-fencing-equipment-suppliers/"
+      },
+      {
+        "title": "The SwordSeat fencing chair",
+        "by": "University of Bath",
+        "url": "https://www.bath.ac.uk/announcements/bath-designed-swordseattm-fencing-chair-launched-by-british-fencing/"
+      },
+      {
+        "title": "Fencing wheelchair FW500",
+        "by": "Decathlon",
+        "url": "https://www.decathlon.co.uk/p/fencing-adjustable-wheelchair-fw500/_/R-p-341875"
+      }
+    ],
+    "ask": true,
+    "safety": []
+  },
+  "bowling": {
+    "chair": {
+      "heading": "What you sit in",
+      "about": "Your everyday chair, manual or power. What changes is how the ball gets rolling.",
+      "points": [
+        "A ramp stands in front of you, and you push the ball off",
+        "A ramp fixed to a power chair needs no use of your arms",
+        "A ball with a handle is easier to hold"
+      ],
+      "starting": "Ask for a ramp when you book."
+    },
+    "models": {
+      "heading": "Bowling ramps",
+      "items": ["silver-spring-ez-bowler", "ikan-bowler"]
+    },
+    "start": ["Call a bowling center, and ask for a ramp and a way to the lane without steps."],
+    "videos": [
+      {
+        "title": "This Is How I Bowl: Power Wheelchair Bowling",
+        "by": "Bill Miller",
+        "url": "https://www.youtube.com/watch?v=mKLNmm-A7VI",
+        "about": "A quadriplegic bowls with a ramp on his power chair.",
+        "poster": "/guide/dc8022509573e250.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "American Wheelchair Bowling Association",
+        "by": "AWBA",
+        "url": "https://awba.org/",
+        "about": "Leagues and tournaments."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Adaptive bowling",
+        "by": "Move United",
+        "url": "https://moveunitedsport.org/sport/bowling/"
+      },
+      {
+        "title": "Opening up the lanes",
+        "by": "New Mobility",
+        "url": "https://newmobility.com/opening-up-the-lanes/"
+      },
+      {
+        "title": "Adaptive bowling lessons",
+        "by": "United States Bowling Congress",
+        "url": "https://images.bowl.com/bowl/media/assets/youth/yrc/bowlers%20ed/adaptive.pdf"
+      }
+    ],
+    "safety": []
+  },
+  "wheelchair-badminton": {
+    "chair": {
+      "heading": "Badminton chairs",
+      "about": "Like a tennis chair, made as light as possible.",
+      "points": [
+        "A small wheel far behind holds you when you lean back for a high shot",
+        "Your feet are strapped to the footrest, and your waist and thighs can be",
+        "The seat is level or slopes back, never forward"
+      ],
+      "starting": "An everyday chair will do. A borrowed tennis chair is better.",
+      "picture": {
+        "src": "/guide/d9a92a8f015ca150.webp",
+        "from": "ottobock.com",
+        "page": "https://www.ottobock.com/de-de/rollstuehle/sportrollstuehle/invader",
+        "fills": true
+      }
+    },
+    "models": {
+      "items": [
+        "matsunaga-manufactory-cfrp-para-badminton-wheelchair",
+        "melrose-wheelchairs-lynx",
+        "ottobock-invader-badminton",
+        "ox-engineering-bdz"
+      ]
+    },
+    "start": [
+      "Any gym with a net will do. Ask a badminton club whether it has a para group.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": ["Strap in: waist, thighs and feet."],
+    "videos": [
+      {
+        "title": "Sport Explained: Para Badminton",
+        "by": "Paralympic Games",
+        "url": "https://www.youtube.com/watch?v=NLUxhpg16A4",
+        "about": "Rules and classes.",
+        "poster": "/guide/845908582586498c.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Para badminton",
+        "by": "USA Badminton",
+        "url": "https://usabadminton.org/para-athletes/overview/",
+        "about": "Classes, rules and tournaments."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Equipment for para badminton",
+        "by": "USA Badminton",
+        "url": "https://usabadminton.org/para-athletes/equipment/"
+      },
+      {
+        "title": "Tennis and badminton wheelchairs",
+        "by": "Orthotec",
+        "url": "https://www.paraplegie.ch/orthotec/en/aids/using-wheelchair/sports-devices/tennis-and-badminton-wheelchairs"
+      }
+    ],
+    "ask": true
+  },
+  "wheelchair-handball": {
+    "chair": {
+      "heading": "Handball chairs",
+      "type": "multi-sport",
+      "about": "A manual sport chair like the ones for basketball. We know of none made just for handball.",
+      "points": [
+        "International games ask for a wing around the front and sides",
+        "The spokes are covered, or made of carbon",
+        "One or two small wheels behind keep you from tipping"
+      ],
+      "starting": "Use a basketball chair, or an adjustable one from the club."
+    },
+    "models": {
+      "heading": "Sport chairs that suit several games",
+      "types": ["multi-sport"]
+    },
+    "start": [
+      "Look for a club on the map. Basketball players can try it in the chairs they have.",
+      "Play a season before you buy a chair.",
+      "Ask about a grant: a sport chair is seldom covered by insurance."
+    ],
+    "safety": ["Strap in: waist, thighs and feet."],
+    "videos": [
+      {
+        "title": "Brazil vs USA, wheelchair handball",
+        "by": "IHF Competitions",
+        "url": "https://www.youtube.com/watch?v=AERmrk63gBM",
+        "about": "A whole game at the world championship.",
+        "poster": "/guide/1c525b6822f6d9a3.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "Wheelchair handball",
+        "by": "International Handball Federation",
+        "url": "https://www.ihf.info/about/wheelchair",
+        "about": "Rules and championships."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Rules of wheelchair handball (2026)",
+        "by": "International Handball Federation",
+        "url": "https://www.ihf.info/sites/default/files/2026-07/09C%20-%20Rules%20of%20the%20Game_Wheelchair%20Handball_6-a-side_E.pdf"
+      }
+    ],
+    "ask": true
+  },
+  "power-hockey": {
+    "chair": {
+      "heading": "Hockey power chairs",
+      "about": "Many play in the power chair they use every day. Others have a low, light one made for hockey.",
+      "points": [
+        "Up to 9 mph (15 km/h), the most allowed in international games",
+        "A low seat that stays steady in fast turns",
+        "A stick on the front, if you can’t hold one"
+      ],
+      "starting": "Come in your own power chair, with a seat belt.",
+      "picture": {
+        "src": "/guide/52b73768a37d5a67.webp",
+        "from": "wolturnus.dk",
+        "page": "https://wolturnus.dk/produkte/sportrollstuehle-und-handbikes/e-hockey/",
+        "fills": true
+      }
+    },
+    "models": {
+      "items": ["wolturnus-e-hockey", "volt-hockey-chair"]
+    },
+    "start": ["Write to the nearest team, and go to a practice."],
+    "safety": ["Wear a seat belt and eye protection."],
+    "videos": [
+      {
+        "title": "Introducing Power Hockey at Greenbank Sports Academy",
+        "by": "Greenbank Sports Academy",
+        "url": "https://www.youtube.com/watch?v=hfVx3r8OWAk",
+        "about": "A first look at the game.",
+        "poster": "/guide/a805dae201107f73.webp"
+      },
+      {
+        "title": "The Explosive World of VOLT Hockey",
+        "by": "Accessible Media Inc.",
+        "url": "https://www.youtube.com/watch?v=Iz2IgfTIIdI",
+        "about": "Volt hockey, with three on each side.",
+        "poster": "/guide/a500dfd6a4b22fef.webp"
+      }
+    ],
+    "links": [
+      {
+        "title": "US Electric Wheelchair Hockey Association",
+        "by": "USEWHA",
+        "url": "https://www.powerhockey.com",
+        "about": "Teams and tournaments in the United States."
+      },
+      {
+        "title": "International Powerchair Hockey",
+        "by": "IPCH",
+        "url": "https://www.powerchairhockey.org",
+        "about": "Rules and world championships."
+      },
+      {
+        "title": "United States Volt Hockey Association",
+        "by": "USVHA",
+        "url": "https://www.volthockeyusa.org/",
+        "about": "Volt hockey teams."
+      }
+    ],
+    "sources": [
+      {
+        "title": "Rules of powerchair hockey (2018)",
+        "by": "Parasport Denmark",
+        "url": "https://parasport.dk/media/2391/game_rules2018.pdf"
+      },
+      {
+        "title": "Questions about power hockey",
+        "by": "WCHL",
+        "url": "https://www.thewchl.com/faq"
+      }
+    ]
+  }
+}

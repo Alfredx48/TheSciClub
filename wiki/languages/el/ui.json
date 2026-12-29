@@ -1199,7 +1199,6 @@
   "power soccer": "ποδόσφαιρο με ηλεκτρικό αμαξίδιο",
   "soccer and football": "ποδόσφαιρο",
   "volleyball": "βόλεϊ",
-  "baseball and softball": "μπέιζμπολ και σόφτμπολ",
   "badminton": "μπάντμιντον",
   "fencing": "ξιφασκία",
   "handball": "χάντμπολ",
@@ -1223,5 +1222,19 @@
   "water skiing": "θαλάσσιο σκι",
   "wakeboarding": "wakeboard",
   "List": "Λίστα",
-  "Show as": "Εμφάνιση ως"
+  "Show as": "Εμφάνιση ως",
+  "{x} by model": "{x}: μοντέλα",
+  "How to play": "Πώς παίζεται",
+  "The game": "Το παιχνίδι",
+  "Who can play": "Ποιοι μπορούν να παίξουν",
+  "Other team and court sports": "Άλλα ομαδικά αθλήματα και αθλήματα γηπέδου",
+  "Starting out:": "Για αρχή:",
+  "{x}: pros, cons and makers": "{x}: υπέρ, κατά και κατασκευαστές",
+  "{x}: {n} organizations on a map, equipment and how to start.": {
+    "one": "{x}: {n} οργάνωση σε χάρτη, εξοπλισμός και πώς να ξεκινήσετε.",
+    "other": "{x}: {n} οργανώσεις σε χάρτη, εξοπλισμός και πώς να ξεκινήσετε."
+  },
+  "softball": "σόφτμπολ",
+  "baseball": "μπέιζμπολ",
+  "Not every group here plays seated. Ask before you go.": "Δεν παίζουν όλες οι ομάδες καθιστές. Ρωτήστε πριν πάτε."
 }

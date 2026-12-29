@@ -1199,7 +1199,6 @@
   "power soccer": "elektrisch rolstoelvoetbal",
   "soccer and football": "voetbal",
   "volleyball": "volleybal",
-  "baseball and softball": "honkbal en softbal",
   "badminton": "badminton",
   "fencing": "schermen",
   "handball": "handbal",
@@ -1223,5 +1222,19 @@
   "water skiing": "waterskiën",
   "wakeboarding": "wakeboarden",
   "List": "Lijst",
-  "Show as": "Tonen als"
+  "Show as": "Tonen als",
+  "{x} by model": "{x}: modellen",
+  "How to play": "Hoe je speelt",
+  "The game": "Het spel",
+  "Who can play": "Wie kan meespelen",
+  "Other team and court sports": "Andere team- en zaalsporten",
+  "Starting out:": "Om te beginnen:",
+  "{x}: pros, cons and makers": "{x}: voordelen, nadelen en fabrikanten",
+  "{x}: {n} organizations on a map, equipment and how to start.": {
+    "one": "{x}: {n} organisatie op een kaart, materiaal en hoe je begint.",
+    "other": "{x}: {n} organisaties op een kaart, materiaal en hoe je begint."
+  },
+  "softball": "softbal",
+  "baseball": "honkbal",
+  "Not every group here plays seated. Ask before you go.": "Niet elke groep speelt zittend. Vraag het voordat je gaat."
 }

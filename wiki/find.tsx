@@ -1,7 +1,7 @@
 import { HandCoins, Minimize2, SlidersHorizontal, Wrench, X } from 'lucide-react';
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { ACTIVITIES } from './activities';
-import { COUNTED_SPORTS } from './counted-sports';
+import { ACTIVITIES, type ActivityId } from './activities';
+import { COUNTED_SPORTS, countsOfActivity } from './counted-sports';
 import { FilterSheet, filtersInWords } from './filter-sheet';
 import { askedFor, type Filters, howMany, NO_FILTERS } from './filters';
 import { GuideLinks } from './guide-links';
@@ -128,18 +128,22 @@ interface RowProps {
   here: readonly Place[];
   kind: Kind;
   onSport: SportsProps['onSport'];
+  /** Without its other sports: on the page of one game they looked like what was found. */
+  plain: boolean;
   /** Shows all of its places on the map. Null when they are what is shown. */
   onAll: (() => void) | null;
 }
 
-function Row({ organization, here, kind, onSport, onAll }: RowProps) {
+function Row({ organization, here, kind, onSport, plain, onAll }: RowProps) {
   const { name, makes = [] } = organization;
   const all = shownPlaces(organization);
   const page = pageOf(organization);
   // On a page about one sport, only the others are news.
-  const sports = [...new Set(here.flatMap((place) => place.sports))].filter(
-    (sport) => onSport !== null || sport !== kind,
-  );
+  const sports = plain
+    ? []
+    : [...new Set(here.flatMap((place) => place.sports))].filter(
+        (sport) => onSport !== null || sport !== kind,
+      );
   const line =
     sports.length > 0 && !ONE_SPORT ? (
       <Sports sports={sports} kind={kind} onSport={onSport} />
@@ -221,10 +225,12 @@ export interface FindProps {
   kind: Kind;
   /** Of all of them, the one to begin with. */
   first?: Kind;
+  /** Only who has this one of the sport's activities, such as wheelchair basketball. */
+  activity?: ActivityId | undefined;
 }
 
 /** The map of every place, what narrows it, and the same places as a list. */
-export function Find({ kind: always, first = always }: FindProps) {
+export function Find({ kind: always, first = always, activity }: FindProps) {
   const [before] = useState(remembered);
   // With one sport shown, that sport is everything there is.
   const [kind, setKind] = useState(
@@ -234,7 +240,12 @@ export function Find({ kind: always, first = always }: FindProps) {
   const near = useNear();
   /** The makers are few and far apart. New corners each time, to go back to where the map was moved from. */
   const [region, setRegion] = useState(() =>
-    goTo(before?.region ?? (always === 'makers' ? 'world' : 'usa')),
+    goTo(
+      before?.region ??
+        (always === 'makers' || (activity && countsOfActivity(activity).inUsa < FEW)
+          ? 'world'
+          : 'usa'),
+    ),
   );
   const [inView, setInView] = useState<View | null>(null);
   const [failed, setFailed] = useState(false);
@@ -294,7 +305,7 @@ export function Find({ kind: always, first = always }: FindProps) {
     };
   }, [full]);
 
-  const all = useMemo(() => matching(kind, words), [kind, words]);
+  const all = useMemo(() => matching(kind, words, activity), [kind, words, activity]);
   const found = useMemo(() => {
     const matches =
       filtering > 0 && known
@@ -756,6 +767,7 @@ export function Find({ kind: always, first = always }: FindProps) {
                       here={here}
                       kind={kind}
                       onSport={always ? null : pickSport}
+                      plain={activity !== undefined}
                       onAll={
                         only
                           ? null
@@ -797,6 +809,7 @@ export function Find({ kind: always, first = always }: FindProps) {
           known={known}
           fixed={always !== null}
           kind={kind}
+          activity={activity}
           words={words}
           filters={filters}
           onKind={(sport) => {

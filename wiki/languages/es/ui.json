@@ -1199,7 +1199,6 @@
   "power soccer": "fútbol en silla eléctrica",
   "soccer and football": "fútbol",
   "volleyball": "voleibol",
-  "baseball and softball": "béisbol y sóftbol",
   "badminton": "bádminton",
   "fencing": "esgrima",
   "handball": "balonmano",
@@ -1223,5 +1222,19 @@
   "water skiing": "esquí acuático",
   "wakeboarding": "wakeboard",
   "List": "Lista",
-  "Show as": "Mostrar como"
+  "Show as": "Mostrar como",
+  "{x} by model": "{x}: modelos",
+  "How to play": "Cómo se juega",
+  "The game": "El juego",
+  "Who can play": "Quién puede jugar",
+  "Other team and court sports": "Otros deportes de equipo y de pista",
+  "Starting out:": "Para empezar:",
+  "{x}: pros, cons and makers": "{x}: ventajas, inconvenientes y fabricantes",
+  "{x}: {n} organizations on a map, equipment and how to start.": {
+    "one": "{x}: {n} organización en un mapa, material y cómo empezar.",
+    "other": "{x}: {n} organizaciones en un mapa, material y cómo empezar."
+  },
+  "softball": "softbol",
+  "baseball": "béisbol",
+  "Not every group here plays seated. Ask before you go.": "No todos los grupos juegan sentados. Pregunta antes de ir."
 }

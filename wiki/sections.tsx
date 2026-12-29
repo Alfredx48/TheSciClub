@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react';
 import clubIcon from '../public/brand/sci-club-app-icon.svg?url';
+import { ACTIVITIES, type ActivityId } from './activities';
 import appStore from './badges/app-store.svg?url';
 import googlePlay from './badges/google-play.png';
 import { CampLists } from './camp-cards';
@@ -13,12 +14,25 @@ const NEXT_CAMPS = 6;
 const NEXT_OF_SPORT = 4;
 
 /** The next camps with room, for one sport or for all, and the way to every one. */
-export function Camps({ day, sport }: { day: string; sport: SportId | null }) {
+export function Camps({
+  day,
+  sport,
+  activity,
+}: {
+  day: string;
+  sport: SportId | null;
+  /** Only camps that name this one of the sport's activities. */
+  activity?: ActivityId;
+}) {
+  const said = ACTIVITIES.find(({ id }) => id === activity)?.said;
   // Hunting is not among the sports here, though it is on the list of camps.
-  const coming = campsFrom(day, sport).filter(({ name }) => !sport || !/hunt/i.test(name));
+  const coming = campsFrom(day, sport).filter(
+    ({ name, about }) =>
+      (!sport || !/hunt/i.test(name)) && (!said || said.test(`${name} ${about}`)),
+  );
   if (coming.length === 0) return null;
   const next = coming.filter(({ full }) => !full).slice(0, sport ? NEXT_OF_SPORT : NEXT_CAMPS);
-  const more = coming.length > next.length;
+  const more = !activity && coming.length > next.length;
   return (
     <section id="camps" className="mt-14 sm:mt-16">
       <h2 className={HEADING}>Multi-day camps</h2>
