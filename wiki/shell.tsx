@@ -6,6 +6,7 @@ import { CountAgain, CountQuestion } from './count-question';
 import { LanguageMenu } from './languages/language-menu';
 import { languageNow } from './languages/words';
 import { PRIVACY } from './privacy';
+import { SocialLinks } from './social-links';
 import { HANDCYCLING_ONLY } from './sports';
 
 export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
@@ -136,13 +137,6 @@ export function SkipTo({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
-const SOCIAL = [
-  { name: 'YouTube', href: 'https://www.youtube.com/@AbleBodiedOrg' },
-  { name: 'Facebook', href: 'https://www.facebook.com/AbleBodiedOrg/' },
-  { name: 'Instagram', href: 'https://www.instagram.com/ablebodiedorg/' },
-  { name: 'TikTok', href: 'https://www.tiktok.com/@ablebodiedorg' },
-];
-
 /** Who is behind the wiki, as at the foot of ablebodied.org (src/lib/site.ts there): change both. */
 function AboutUs() {
   return (
@@ -161,28 +155,16 @@ function AboutUs() {
         </p>
         <p className="mt-2">Lessons in San Jose and Sebastopol, California, by appointment only</p>
         <div className="mt-1 flex flex-wrap gap-x-6">
+          <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
+            About Able Bodied
+          </a>
+          <a href="mailto:info@ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
+            Email us
+          </a>
           <a href={PRIVACY} className={`${LINK} flex min-h-11 items-center`}>
             Privacy policy
           </a>
-          <a
-            href="mailto:info@ablebodied.org"
-            translate="no"
-            className={`${LINK} flex min-h-11 items-center`}
-          >
-            info@ablebodied.org
-          </a>
-          <div className="flex flex-wrap gap-x-6">
-            {SOCIAL.map(({ name, href }) => (
-              <a
-                key={name}
-                href={href}
-                translate="no"
-                className={`${LINK} flex min-h-11 items-center`}
-              >
-                {name}
-              </a>
-            ))}
-          </div>
+          <SocialLinks />
         </div>
       </div>
     </div>
@@ -209,16 +191,13 @@ export function Shell({
       </div>
       <footer className="border-line border-t bg-paper">
         <div className={`${WIDTH} flex flex-wrap items-center gap-x-8 gap-y-1 py-5`}>
-          <p>Know a place or a product?</p>
+          <p>Is anything missing? Help us fill it in.</p>
           <a href={suggest} className={`${LINK} flex min-h-11 items-center`}>
             Add photos or details
           </a>
-          <PageLink page="sport=cycling" className={`${LINK} flex min-h-11 items-center`}>
-            Cycling guide
+          <PageLink page="" part="#sports" className={`${LINK} flex min-h-11 items-center`}>
+            All sport guides
           </PageLink>
-          <a href="https://ablebodied.org" className={`${LINK} flex min-h-11 items-center`}>
-            About Able Bodied
-          </a>
           <CountAgain className={`${LINK} flex min-h-11 items-center`} />
           {languageNow() !== 'en' && (
             <p className="w-full text-ink2">
