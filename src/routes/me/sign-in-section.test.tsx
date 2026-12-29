@@ -200,7 +200,7 @@ describe('Email', () => {
     expect(screen.queryByRole('button', { name: 'Change email' })).not.toBeInTheDocument();
     expect(screen.queryByLabelText('New email')).not.toBeInTheDocument();
     expect(screen.queryByText(/new@example.com/)).not.toBeInTheDocument();
-    expect(screen.getByText(/can't be changed here/)).toBeInTheDocument();
+    expect(screen.getByText(/^Confirm both inboxes/)).toBeInTheDocument();
     expect(screen.getByText(/ask an administrator/)).toBeInTheDocument();
     expect(state.calls).toEqual([]);
   });
@@ -221,7 +221,9 @@ describe('Password', () => {
     renderSection();
     await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
     expect(state.calls).toEqual(['reset:dana@example.com']);
-    expect(await screen.findByText('Check your email for the link.')).toBeInTheDocument();
+    expect(
+      await screen.findByText('Enter the six-digit code or use the link in the email.'),
+    ).toBeInTheDocument();
     expect(screen.queryByLabelText(/password/i)).not.toBeInTheDocument();
   });
 

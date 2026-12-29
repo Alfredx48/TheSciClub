@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react';
+import { AddressCode } from '@/components/email-verification';
 import { resendEmailChange, type SignInState } from '@/lib/account-email';
 import { useAnnounce } from '@/lib/announce';
 import { describeThrown } from '@/lib/describe-error';
+import { waitLabel } from '@/lib/email-wait';
 import { AddEmailForm } from '@/routes/me/add-email-form';
 
 function remaining(sentAt: number) {
@@ -39,11 +41,7 @@ function ResendButton({
       onClick={onClick}
       className="min-h-[44px] rounded-[11px] border-[1.6px] border-emphasis px-4 font-bold font-head text-[0.875rem] text-emphasis hover:bg-tint disabled:border-line disabled:bg-transparent disabled:text-ink2 tabular-nums"
     >
-      {busy
-        ? 'One moment…'
-        : seconds
-          ? `Send again in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
-          : 'Send the link again'}
+      {busy ? 'One moment…' : seconds ? waitLabel(seconds) : 'Send the link again'}
     </button>
   );
 }
@@ -56,8 +54,8 @@ function ResendButton({
  * password with it: the address signs in by a code sent to it.
  *
  * A waiting address shows with the link offered again until it is confirmed.
- * It shows nothing while the account is being read, and nothing for an
- * account that has an email.
+ * An existing address only shows the two-inbox verification for a change
+ * already in progress. It has no address editor.
  */
 export function AddEmail({ state, reload }: { state: SignInState; reload: () => void }) {
   const announce = useAnnounce();
@@ -66,7 +64,9 @@ export function AddEmail({ state, reload }: { state: SignInState; reload: () => 
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  if (state.status !== 'ready' || state.details.email) return null;
+  if (state.status !== 'ready') return null;
+  const both = !!state.details.email;
+  if (both && !state.details.pendingEmail) return null;
   const { pendingEmail, googleAddress } = state.details;
 
   const sentAt = Math.max(
@@ -81,7 +81,11 @@ export function AddEmail({ state, reload }: { state: SignInState; reload: () => 
       const result = await resendEmailChange(address);
       if (result.ok) {
         setResent({ address, at: Date.now() });
-        announce(`We sent the link to ${address} again.`);
+        announce(
+          both
+            ? 'We sent fresh codes to both addresses.'
+            : `We sent a fresh code and link to ${address}.`,
+        );
         reload();
       } else setError(result.error);
     } catch (e: unknown) {
@@ -95,10 +99,18 @@ export function AddEmail({ state, reload }: { state: SignInState; reload: () => 
     <div className="text-ink2">
       {pendingEmail && !again ? (
         <>
-          <p role="status" className="text-[0.875rem] leading-[1.45]">
-            We sent an email to {pendingEmail}. Tap its confirm button to finish. Check your spam
-            folder if it is not there in a minute.
-          </p>
+          {both ? null : (
+            <p role="status" className="text-[0.875rem] leading-[1.45]">
+              We sent an email to {pendingEmail}. Enter the six-digit code below or tap the confirm
+              button in the email. Check your spam folder if it is not there in a minute.
+            </p>
+          )}
+          <AddressCode
+            both={both}
+            key={`${pendingEmail}:${sentAt}`}
+            pending={pendingEmail}
+            reload={reload}
+          />
           <div className="mt-3 flex flex-wrap gap-2.5">
             <ResendButton
               key={sentAt}
@@ -108,15 +120,19 @@ export function AddEmail({ state, reload }: { state: SignInState; reload: () => 
                 void resend(pendingEmail);
               }}
             />
-            <button
-              type="button"
-              onClick={() => {
-                setAgain(true);
-              }}
-              className="min-h-[44px] px-2 font-bold font-head text-[0.875rem] text-emphasis underline"
-            >
-              Use a different address
-            </button>
+            {both ? (
+              <p className="text-sm">Resending resets both approvals.</p>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  setAgain(true);
+                }}
+                className="min-h-[44px] px-2 font-bold font-head text-[0.875rem] text-emphasis underline"
+              >
+                Use a different address
+              </button>
+            )}
           </div>
           {error ? (
             <p role="alert" className="mt-2.5 text-[0.8125rem] text-destructive">

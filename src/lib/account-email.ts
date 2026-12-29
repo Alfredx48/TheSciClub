@@ -145,18 +145,18 @@ export async function resendEmailChange(email: string): Promise<Result> {
     return { ok: false, error: describeError(readError, 'Could not check your sign-in.') };
   const address = email.trim().toLowerCase();
   const { pendingEmail, email: confirmed } = readSignInDetails(data.user);
-  if (confirmed || pendingEmail?.toLowerCase() !== address) {
+  if (pendingEmail?.toLowerCase() !== address) {
     return { ok: false, error: 'Your email details changed. Reload Me to check them.' };
   }
 
   // Resend looks up the current address and silently skips a pending first address.
   // Only repeat the signed-in update while that same change is still pending.
-  if (data.user.new_email) return changeEmail(address);
+  if (!confirmed && data.user.new_email) return changeEmail(address);
 
-  // An unconfirmed signup already has the address on the account.
+  // For a pending replacement, Auth locates the account by its current inbox.
   const { error } = await auth.resend({
-    type: 'signup',
-    email: address,
+    type: confirmed ? 'email_change' : 'signup',
+    email: confirmed ?? address,
     options: { emailRedirectTo: redirect() },
   });
   return error

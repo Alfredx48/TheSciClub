@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { ProofCode } from '@/components/email-verification';
 import {
   changeUnprovenEmail,
   type EmailChange,
@@ -6,11 +7,11 @@ import {
   emailProofNow,
   sendEmailLink,
 } from '@/lib/email-proof';
+import { useEmailWait, waitLabel } from '@/lib/email-wait';
 import { Field, PrimaryButton, Question, Sub } from '@/routes/onboarding/chrome';
 
 /** How often the screen asks whether the link was opened. */
 export const PROOF_POLL_MS = 4000;
-const RESEND_WAIT = 60;
 
 const CHANGE_REFUSED: Record<Exclude<EmailChange, 'sent' | 'unsent'>, string> = {
   bad: 'That does not look like an email address. Check it and try again.',
@@ -45,7 +46,7 @@ export function ProveEmailStep({
   onProved: () => void;
 }) {
   const [proof, setProof] = useState<EmailProof>(initial);
-  const [secondsLeft, setSecondsLeft] = useState(RESEND_WAIT);
+  const { seconds: secondsLeft, sent: recordSend } = useEmailWait('proof', proof.address);
   const [busy, setBusy] = useState(false);
   const [changing, setChanging] = useState(initial.declined);
   const [typed, setTyped] = useState('');
@@ -53,16 +54,6 @@ export function ProveEmailStep({
   const [error, setError] = useState<string | null>(null);
   const proved = useRef(onProved);
   proved.current = onProved;
-
-  useEffect(() => {
-    if (secondsLeft <= 0) return;
-    const timer = window.setTimeout(() => {
-      setSecondsLeft((left) => left - 1);
-    }, 1000);
-    return () => {
-      window.clearTimeout(timer);
-    };
-  }, [secondsLeft]);
 
   // Asks now and then, and on coming back to the app from the email.
   useEffect(() => {
@@ -102,7 +93,7 @@ export function ProveEmailStep({
     const sent = await sendEmailLink();
     setBusy(false);
     if (sent === 'sent') {
-      setSecondsLeft(RESEND_WAIT);
+      recordSend();
       setNotice('Sent again.');
     } else {
       setError(
@@ -123,7 +114,7 @@ export function ProveEmailStep({
       setProof({ address: typed.trim().toLowerCase(), declined: false });
       setChanging(false);
       setTyped('');
-      setSecondsLeft(RESEND_WAIT);
+      if (result === 'sent') recordSend(typed);
       if (result === 'unsent') setError('The email was not sent. Try Resend email in a minute.');
       return;
     }
@@ -144,9 +135,8 @@ export function ProveEmailStep({
         </Sub>
       ) : (
         <Sub>
-          We emailed a link to <b className="text-ink">{proof.address}</b>. Tap its confirm button,
-          on any device, to finish joining. This screen moves on once you confirm. Look in spam if
-          it does not arrive in a minute.
+          We emailed a code and a link to <b className="text-ink">{proof.address}</b>. Enter the
+          six-digit code within 10 minutes or tap the button in the email within an hour.
         </Sub>
       )}
       {changing ? (
@@ -192,6 +182,7 @@ export function ProveEmailStep({
         </form>
       ) : (
         <>
+          <ProofCode key={proof.address} onDone={onProved} />
           <button
             type="button"
             disabled={busy || secondsLeft > 0}
@@ -200,11 +191,7 @@ export function ProveEmailStep({
             }}
             className="mt-6 flex min-h-[48px] w-full items-center justify-center rounded-[13px] border-[1.6px] border-emphasis font-bold font-head text-[0.9375rem] text-emphasis disabled:opacity-50"
           >
-            {busy
-              ? 'Sending…'
-              : secondsLeft > 0
-                ? `Resend email in ${secondsLeft}s`
-                : 'Resend email'}
+            {busy ? 'Sending…' : secondsLeft > 0 ? waitLabel(secondsLeft) : 'Resend email'}
           </button>
           <button
             type="button"

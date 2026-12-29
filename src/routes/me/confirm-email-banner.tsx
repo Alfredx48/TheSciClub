@@ -1,6 +1,8 @@
 import { useEffect, useId, useState } from 'react';
+import { ProofCode } from '@/components/email-verification';
 import { useAnnounce } from '@/lib/announce';
 import { recheckUnprovenEmail, sendEmailLink, useUnprovenEmail } from '@/lib/email-proof';
+import { useEmailWait, waitLabel } from '@/lib/email-wait';
 
 /**
  * "Confirm your email", above Me's tabs (the owner, 2026-11-04), for somebody
@@ -13,7 +15,8 @@ export function ConfirmEmailBanner() {
   const address = useUnprovenEmail();
   const announce = useAnnounce();
   const id = useId();
-  const [sent, setSent] = useState(false);
+  const wait = useEmailWait('proof', address ?? '');
+  const sent = !!wait.at;
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState<string | null>(null);
 
@@ -36,10 +39,10 @@ export function ConfirmEmailBanner() {
     const result = await sendEmailLink();
     setBusy(false);
     if (result === 'sent') {
-      setSent(true);
-      announce(`We emailed a link to ${address ?? 'your address'}.`);
+      wait.sent();
+      announce(`We emailed a code and a link to ${address ?? 'your address'}.`);
     } else if (result === 'wait') {
-      setSent(true);
+      wait.sent();
       setMessage(
         'An email went in the last minute, or this address said no to more. Wait a minute, or ask the club for help.',
       );
@@ -59,12 +62,13 @@ export function ConfirmEmailBanner() {
         </h2>
         <p className="mt-1.5 text-[0.875rem] leading-[1.5]">
           {sent
-            ? `We emailed a link to ${address}. Tap its confirm button, on any device. Look in spam if it does not arrive in a minute.`
-            : `So the club knows ${address} is yours, we will email it a link.`}
+            ? `We emailed a code and a link to ${address}. Enter the six-digit code below or tap the confirm button in the email. Look in spam if it does not arrive in a minute.`
+            : `So the club knows ${address} is yours, we will send a code and a link.`}
         </p>
+        {sent ? <ProofCode key={address} onDone={recheckUnprovenEmail} /> : null}
         <button
           type="button"
-          disabled={busy}
+          disabled={busy || wait.seconds > 0}
           onClick={() => {
             void send();
           }}
@@ -74,7 +78,13 @@ export function ConfirmEmailBanner() {
               : 'mt-3 min-h-[44px] rounded-[11px] bg-action px-4 font-bold font-head text-[0.875rem] text-white hover:bg-action-hi disabled:opacity-50'
           }
         >
-          {busy ? 'One moment…' : sent ? 'Resend email' : 'Email me a link'}
+          {busy
+            ? 'One moment…'
+            : wait.seconds
+              ? waitLabel(wait.seconds)
+              : sent
+                ? 'Resend email'
+                : 'Email me a link'}
         </button>
         {message ? (
           <p role="alert" className="mt-2.5 text-[0.8125rem] text-destructive leading-[1.45]">

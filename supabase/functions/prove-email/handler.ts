@@ -12,7 +12,12 @@ export interface Deps {
    * The address to email the code or link to, or null to send none
    * (start_email_proof). A link lasts an hour, a code 10 minutes.
    */
-  start(account: string, codeHash: string, link: boolean): Promise<string | null>;
+  start(
+    account: string,
+    codeHash: string,
+    link: boolean,
+    shortHash?: string,
+  ): Promise<string | null>;
   /** change_unproven_email: 'changed', or why not. */
   change(account: string, address: string): Promise<string>;
   /** True when the code was right (finish_email_proof). */
@@ -92,7 +97,13 @@ export async function proveEmail(
 
 async function sendLink(account: string, deps: Deps): Promise<boolean> {
   const token = deps.newToken();
-  const address = await deps.start(account, await hashOf(account, token), true);
+  const code = deps.newCode();
+  const address = await deps.start(
+    account,
+    await hashOf(account, token),
+    true,
+    await hashOf(account, code),
+  );
   if (!address) return false;
-  return deps.sendEmail(address, confirmLinkEmail(proveLinks(deps.siteUrl, account, token)));
+  return deps.sendEmail(address, confirmLinkEmail(proveLinks(deps.siteUrl, account, token), code));
 }
