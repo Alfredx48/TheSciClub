@@ -135,9 +135,24 @@ export async function declineEmailChange(
 
 /** Sends the confirmation link for a waiting address again. */
 export async function resendEmailChange(email: string): Promise<Result> {
-  const { error } = await getSupabase().auth.resend({
-    type: 'email_change',
-    email: email.trim().toLowerCase(),
+  const auth = getSupabase().auth;
+  const { data, error: readError } = await auth.getUser();
+  if (readError)
+    return { ok: false, error: describeError(readError, 'Could not check your sign-in.') };
+  const address = email.trim().toLowerCase();
+  const { pendingEmail, email: confirmed } = readSignInDetails(data.user);
+  if (confirmed || pendingEmail?.toLowerCase() !== address) {
+    return { ok: false, error: 'Your email details changed. Reload Me to check them.' };
+  }
+
+  // Resend looks up the current address and silently skips a pending first address.
+  // Only repeat the signed-in update while that same change is still pending.
+  if (data.user.new_email) return changeEmail(address);
+
+  // An unconfirmed signup already has the address on the account.
+  const { error } = await auth.resend({
+    type: 'signup',
+    email: address,
     options: { emailRedirectTo: redirect() },
   });
   return error
