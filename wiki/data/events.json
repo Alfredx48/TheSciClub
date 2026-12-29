@@ -679,7 +679,7 @@
     "events": [
       {
         "title": "Rolling Through Parenthood",
-        "days": ["2026-12-27"],
+        "days": ["2026-12-28"],
         "link": "https://unitedspinal.org/events/rolling-through-parenthood/"
       },
       {
@@ -1301,6 +1301,12 @@
         "more": true
       },
       {
+        "title": "DASA- Boccia Practice",
+        "days": ["2027-01-07", "2027-01-14", "2027-01-21"],
+        "time": "18:00",
+        "place": "Gym"
+      },
+      {
         "title": "Varsity Basketball",
         "days": [
           "2027-01-07",
@@ -1313,12 +1319,6 @@
         "time": "18:00",
         "place": "Bridgeton Recreation Center, 4201 Fee Fee Rd, Bridgeton, MO 63044",
         "more": true
-      },
-      {
-        "title": "DASA- Boccia Practice",
-        "days": ["2027-01-07", "2027-01-14", "2027-01-21"],
-        "time": "18:00",
-        "place": "Gym"
       },
       {
         "title": "W&G- Adaptive Tennis",
@@ -1611,10 +1611,10 @@
         "more": true
       },
       {
-        "title": "Austintown Falcons vs Tallmadge Blue Devils Game",
+        "title": "Wooster Generals vs Triway Titans Game",
         "days": ["2027-01-06"],
         "time": "18:30",
-        "place": "Austintown Middle School, 800 S. Raccoon Road, Austintown, OH 44515"
+        "place": "Wooster High School, 515 Oldman Road, Wooster, Ohio 44691"
       },
       {
         "title": "Wadsworth Grizzlies vs Jackson Polar Bears Game",
@@ -1623,10 +1623,10 @@
         "place": "Wadsworth Intermediate School, 675 Broad Street, Wadsworth, Ohio 44281"
       },
       {
-        "title": "Wooster Generals vs Triway Titans Game",
+        "title": "Austintown Falcons vs Tallmadge Blue Devils Game",
         "days": ["2027-01-06"],
         "time": "18:30",
-        "place": "Wooster High School, 515 Oldman Road, Wooster, Ohio 44691"
+        "place": "Austintown Middle School, 800 S. Raccoon Road, Austintown, OH 44515"
       },
       {
         "title": "Wildcats Sled Hockey Practice",
@@ -3238,7 +3238,7 @@
         "more": true
       },
       {
-        "title": "Gloucestershire Cricket Foundation | Super1s : SEND cricket | (Suggested age 12 - 25) | Frenchay Cricket Club | Seat…",
+        "title": "Bright Stars Sports Club - a sports group for 8 - 16 year olds with a learning disability and autism | Booking Requir…",
         "days": [
           "2026-12-28",
           "2027-01-04",
@@ -3251,7 +3251,7 @@
         "more": true
       },
       {
-        "title": "Bright Stars Sports Club - a sports group for 8 - 16 year olds with a learning disability and autism | Booking Requir…",
+        "title": "Gloucestershire Cricket Foundation | Super1s : SEND cricket | (Suggested age 12 - 25) | Frenchay Cricket Club | Seat…",
         "days": [
           "2026-12-28",
           "2027-01-04",
@@ -3949,7 +3949,7 @@
     "read": "2026-12-28",
     "events": [
       {
-        "title": "Fill-a-Trailer for Windrush at the Essex County Co-op",
+        "title": "Fill-a-Trailer for Windrush Farm at the Essex County Co-op in Topsfield",
         "days": ["2027-01-12"],
         "time": "10:00",
         "place": "Essex County Co-Op, Topsfield, Topsfield",
@@ -5059,15 +5059,22 @@
       }
     ]
   },
-  "ORG-767": {
-    "link": "https://alohatherapeutichorsemanship.org/calendar",
+  "ORG-795": {
+    "link": "https://www.wdsra.com/events/",
     "read": "2026-12-28",
     "events": [
       {
-        "title": "Horse show at Waikoloa Stables",
-        "days": ["2026-12-27"],
-        "time": "10:00",
-        "link": "https://alohatherapeutichorsemanship.org/calendar/event-one-rg2bh-mx2wm-jh4we-3npra"
+        "title": "The Bash – Supporting Participants & Families",
+        "days": ["2027-03-06"],
+        "time": "18:00",
+        "place": "The Abbington, Glen Ellyn",
+        "link": "https://www.wdsra.com/event/the-bash/"
+      },
+      {
+        "title": "Charlie Long/WDSRA Golf Classic",
+        "days": ["2027-06-07"],
+        "place": "Arrowhead Golf Course, Wheaton",
+        "link": "https://www.wdsra.com/event/charlie-longwdsra-golf-classic/"
       }
     ]
   },
@@ -5743,6 +5750,69 @@
       }
     ]
   },
+  "ORG-080": {
+    "link": "https://triumph-foundation.org/events/",
+    "read": "2026-12-28",
+    "events": [
+      {
+        "title": "Cheers to 2026: A Triumph Year-End Celebration!",
+        "days": ["2026-12-28"],
+        "time": "19:00",
+        "place": "Triumph Foundation Headquarters, 27811 Avenue Hopkins Unit 5, Valencia, CA 91355",
+        "link": "https://triumph-foundation.org/tf-event/cheers-to-2026-a-triumph-year-end-celebration/"
+      },
+      {
+        "title": "North County Santa Barbara SCI Life Series New Year Outreach Party",
+        "days": ["2027-01-05"],
+        "time": "17:00",
+        "place": "The Depot Bar, 515 Bell St., Los Alamos, CA 93440",
+        "link": "https://triumph-foundation.org/tf-event/ncsbnewyears2027/"
+      },
+      {
+        "title": "Rugby Clinic & more EVERY SUNDAY!",
+        "days": ["2027-01-10", "2027-02-07", "2027-03-07"],
+        "time": "09:00",
+        "place": "McCambridge Park, 1515 N Glenoaks Blvd, Burbank, CA 91504",
+        "link": "https://triumph-foundation.org/tf-event/rugbyclinic/"
+      },
+      {
+        "title": "Perfect Step SCI Life Series New Year Outreach Party",
+        "days": ["2027-01-13"],
+        "time": "13:00",
+        "place": "The Perfect Step, 764 Indigo Ct, Pomona, CA 91767",
+        "link": "https://triumph-foundation.org/tf-event/perfectstep-newyears2027/"
+      },
+      {
+        "title": "Abilities Expo",
+        "days": ["2027-01-14"],
+        "end": "2027-01-16",
+        "time": "10:00",
+        "place": "Long Beach Convention Center, 300 E. Ocean Blvd, Long Beach, CA 90802",
+        "link": "https://triumph-foundation.org/tf-event/abilities-expo-2027/"
+      },
+      {
+        "title": "Push to the Pier – Long Beach",
+        "days": ["2027-01-16"],
+        "time": "10:00",
+        "place": "Bay Shore Beach Park, 5400 East Ocean Blvd, Long Beach, CA 90803",
+        "link": "https://triumph-foundation.org/tf-event/pushtothepier011627/"
+      },
+      {
+        "title": "Handcycle Clinic – Triumph Headquarters",
+        "days": ["2027-01-23"],
+        "time": "10:00",
+        "place": "Triumph Headquarters, 27811 Avenue Hopkins, Unit 5, Valencia, CA 91355",
+        "link": "https://triumph-foundation.org/tf-event/handcycle012327/"
+      },
+      {
+        "title": "Handcycle Clinic – Buellton",
+        "days": ["2027-02-27"],
+        "time": "10:00",
+        "place": "River View Park, 151 Sycamore Dr., Buellton, CA 93427",
+        "link": "https://triumph-foundation.org/tf-event/handcycle-clinic-022727/"
+      }
+    ]
+  },
   "ORG-1266": {
     "link": "https://socaladaptivesports.org/events",
     "read": "2026-12-28",
@@ -5835,9 +5905,17 @@
     "events": [
       {
         "title": "The Lionheart Community’s Weekly Wednesdays",
-        "days": ["2026-12-30", "2027-01-06", "2027-01-13", "2027-01-27"],
+        "days": [
+          "2026-12-30",
+          "2027-01-06",
+          "2027-01-13",
+          "2027-01-20",
+          "2027-01-27",
+          "2027-02-03"
+        ],
         "time": "15:00",
-        "link": "https://norcalsci.org/events/4c7pynf2r4b2nz3-7xnpm-8kxs9-sgswb-whj5w-zm3gs-4fmfh-bzewt-t5j6n-yjkx7-6jxg6-mhj2s-lf7yc-bjs2l-eepgd"
+        "link": "https://norcalsci.org/events/4c7pynf2r4b2nz3-7xnpm-8kxs9-sgswb-whj5w-zm3gs-4fmfh-bzewt-t5j6n-yjkx7-6jxg6-mhj2s-lf7yc-bjs2l-eepgd",
+        "more": true
       },
       {
         "title": "Staying Driven Wheelchair Fitness",
@@ -5881,6 +5959,12 @@
         "link": "https://norcalsci.org/events/4n7bg7ccrf9zmry-4bbnk-cwwnk-2bzmn"
       },
       {
+        "title": "Central Valley Peer Support",
+        "days": ["2027-01-07", "2027-02-04", "2027-03-04"],
+        "time": "16:00",
+        "link": "https://norcalsci.org/events/tzsf01jxckbyhxp9gnsmmmeinnve1l"
+      },
+      {
         "title": "Free Monthly Wheelchair Repair Clinic",
         "days": ["2027-01-09", "2027-02-13", "2027-03-13"],
         "time": "14:00",
@@ -5889,16 +5973,22 @@
       },
       {
         "title": "Santa Cruz Wheelchair Support Group",
-        "days": ["2027-01-12"],
+        "days": ["2027-01-12", "2027-02-09", "2027-03-09"],
         "time": "15:00",
         "link": "https://norcalsci.org/events/santa-cruz-wheelchair-support-group-w4m2l-tcrc7-zp7ze-3cdkw-hd2ad-stsnm-e44tp-a9tbe-5z5z5-pp63d-hl6t2-kb3xk-d66gc-6s5fe-9aj93-6fnss-fwlrb-a4gz7-3awr9-3rn4t-hyfdt-7n433-ts779-8mcnt-cpnmx"
       },
       {
         "title": "Meet Up, Sutter Rehabilitation Institute, Roseville",
-        "days": ["2027-01-12"],
+        "days": ["2027-01-12", "2027-02-09", "2027-03-09"],
         "time": "18:30",
         "place": "6 Medical Plaza Drive Roseville, California, 95661 United States",
         "link": "https://norcalsci.org/events/sutter-rehabilitation-institute-roseville-hznmm-lb8pj-g3gyp-5arw3-bzrbm-fh8rl-4ga6s-efhrp-2xjzg-s65wc-pycng-rllp6-53xaz-d358x-xpgnl-fmx9t-rbxx3"
+      },
+      {
+        "title": "Sonoma-Marin SCI Support Group",
+        "days": ["2027-01-18", "2027-02-15", "2027-03-15"],
+        "time": "17:00",
+        "link": "https://norcalsci.org/events/sonoma-marin-sci-support-group-dm4gx-37ba7-3sneg-eskpc-ylprm-les26-sk9bj-w946h-bj8db-cl3j6-9wtgd-npnsy-ad25l-k3lye-a5lt6-n4brb-6padb-l6t5t-cwrm8-cxnbl-746n9-7eybl-5wmbn-hda4r-zbgby-d4bww-knjy4"
       },
       {
         "title": "Wheel Good Motherhood",
@@ -5914,16 +6004,10 @@
         "link": "https://norcalsci.org/events/san-luis-obispo-support-group-pab9l-sbd72-acdb3-9d5am-y55x9-28rsn-c5t8j-gs55p-jne74"
       },
       {
-        "title": "Meet Up, UC Davis Rehab Hospital",
-        "days": ["2027-01-23"],
-        "time": "15:00",
-        "link": "https://norcalsci.org/events/meet-up-uc-davis-rehab-hospital-cp46d-gcjd7-82ljt-hjdds-rn97y-67mbs-rzax3-xmj22-76xnb-a3xzb-2cmcp-34cke-e64ha"
-      },
-      {
         "title": "Meet Up, Sacramento Rehab Hospital",
-        "days": ["2027-02-18"],
+        "days": ["2027-01-21", "2027-02-18"],
         "time": "18:00",
-        "link": "https://norcalsci.org/events/meet-up-sacramento-rehab-hospital-jf7la-yeymf-hcyrg-zkwr4-cjbpb-rpmwr-zwbkn-ben67-xbnlk-6h62g-2h96d-zpzlh-895yp-3k3ly"
+        "link": "https://norcalsci.org/events/meet-up-sacramento-rehab-hospital-jf7la-yeymf-hcyrg-zkwr4-cjbpb-rpmwr-zwbkn-ben67-xbnlk-6h62g-2h96d-zpzlh-895yp-xt357"
       }
     ]
   },
@@ -5931,20 +6015,6 @@
     "link": "https://www.paracliffhangers.org/indoor",
     "read": "2026-12-28",
     "events": [
-      {
-        "title": "ParaCliffHangers climbing meetup in San Diego — youth",
-        "days": ["2026-12-27", "2027-01-31", "2027-02-28", "2027-03-28"],
-        "time": "10:00",
-        "place": "Mesa Rim Mission Valley, 405 Camino del Rio S, San Diego, CA 92108",
-        "link": "https://account.mesarim.com/missionvalley/programs/paracliffhangers-youth-meetup"
-      },
-      {
-        "title": "ParaCliffHangers climbing meetup in St. Petersburg",
-        "days": ["2026-12-27", "2027-01-31", "2027-02-28", "2027-03-28"],
-        "time": "15:00",
-        "place": "Vertical Ventures, 116 18th St S, St. Petersburg, FL 33712",
-        "link": "https://verticalventures.com/"
-      },
       {
         "title": "ParaCliffHangers climbing meetup in San Diego — adult",
         "days": [
@@ -6073,6 +6143,34 @@
         "time": "17:00",
         "place": "Diablo Rock Gym, 1220 Diamond Way, Concord, CA 94520",
         "link": "https://goo.gl/maps/SXiL4VdswY4D87Sr9"
+      },
+      {
+        "title": "ParaCliffHangers climbing meetup in San Marcos",
+        "days": [
+          "2027-01-12",
+          "2027-01-26",
+          "2027-02-09",
+          "2027-02-23",
+          "2027-03-09",
+          "2027-03-23"
+        ],
+        "time": "18:00",
+        "place": "Mesa Rim North City, 285 Industrial St, San Marcos, CA 92078",
+        "link": "https://account.mesarim.com/northcity/programs/paracliffhangers-community-night"
+      },
+      {
+        "title": "ParaCliffHangers climbing meetup in Pittsburgh",
+        "days": [
+          "2027-01-13",
+          "2027-01-27",
+          "2027-02-10",
+          "2027-02-24",
+          "2027-03-10",
+          "2027-03-24"
+        ],
+        "time": "18:00",
+        "place": "ASCEND Point Breeze, 7443 Thomas Blvd, Pittsburgh, PA 15208",
+        "link": "https://www.ascendclimbing.com/programs/climbing/adaptive-climbing"
       }
     ]
   },
@@ -6183,6 +6281,97 @@
         "time": "18:00",
         "place": "Hart Senior Center, 915 27th Street, Sacramento, CA 95816",
         "link": "https://apm.activecommunities.com/cityofsacparksandrec/Activity_Search/acl---casino-night---march-2027/30620?locale=en-US"
+      }
+    ]
+  },
+  "ORG-6867": {
+    "link": "https://www.thelionheart.community/events/",
+    "read": "2026-12-28",
+    "events": [
+      {
+        "title": "TLC Weekly Wednesdays on Zoom",
+        "days": ["2026-12-30", "2027-01-06"],
+        "time": "15:00",
+        "link": "https://www.thelionheart.community/events/tlc-weekly-wednesdays-on-zoom-2025-09-10-2025-09-17-2025-09-24-2025-10-01-2025-10-08-2025-10-15-2025-10-22-2025-10-29-2025-11-05-2025-11-12-2025-11-19-2025-11-26-2025-12-03-2025-12-10-20-23-2026-12-30/"
+      },
+      {
+        "title": "H.E.A.L. Basketball Program",
+        "days": [
+          "2027-01-02",
+          "2027-01-09",
+          "2027-01-16",
+          "2027-01-23",
+          "2027-01-30",
+          "2027-02-06"
+        ],
+        "time": "19:00",
+        "place": "Andy Morin Sports Complex, 66 Clarksville Road, Folsom, CA, 95630, Sacramento Metropoli…",
+        "link": "https://www.thelionheart.community/events/h-e-a-l-basketball-program-2026-01-03-2026-01-10-2026-01-17-2026-01-24-2026-01-31-2026-02-07-2026-02-14-2026-02-21-2026-02-28-2026-03-07-2026-03-14-2026-03-21-2026-03-28-2026-04-04-2026-26-2027-01-02/",
+        "more": true
+      },
+      {
+        "title": "Sutter Roseville SCI Support Group",
+        "days": ["2027-01-12", "2027-02-09", "2027-03-09", "2027-04-13", "2027-05-11"],
+        "time": "18:30",
+        "place": "Sutter Rehabilitation Institute, 6 Medical Plaza Dr., Roseville, CA, 95661, Sacramento…",
+        "link": "https://www.thelionheart.community/events/sutter-roseville-sci-support-group-2-2026-07-14-2026-08-11-2026-09-08-2026-10-13-2026-11-10-2026-12-08-2027-01-12/"
+      },
+      {
+        "title": "Queens of SCI",
+        "days": ["2027-01-14", "2027-02-11", "2027-03-11", "2027-04-08", "2027-05-13"],
+        "time": "15:00",
+        "link": "https://www.thelionheart.community/events/queens-of-sci-2026-01-08-2026-02-12-2026-03-12-2026-04-09-2026-05-14-2026-06-11-2026-07-09-2026-08-13-2026-09-10-2026-10-08-2026-11-12-2026-12-10-2027-01-14/"
+      },
+      {
+        "title": "Sonoma Marin Virtual SCI Support Group",
+        "days": ["2027-01-18", "2027-02-15", "2027-03-15", "2027-04-19", "2027-05-17"],
+        "time": "17:00",
+        "link": "https://www.thelionheart.community/events/sonoma-marin-sci-support-group-2027-01-18/"
+      },
+      {
+        "title": "Sonoma Marin In Person SCI Support Group",
+        "days": ["2027-01-20", "2027-02-17", "2027-03-17", "2027-04-21", "2027-05-19"],
+        "time": "17:15",
+        "place": "Gym, 5330 Old Redwood Hwy N, Petaluma, CA, 94954, Sonoma Marin",
+        "link": "https://www.thelionheart.community/events/sonoma-marin-in-person-sci-support-group-2026-07-15-2026-08-19-2026-09-16-2026-10-21-2026-11-18-2026-12-16-2027-01-20/"
+      },
+      {
+        "title": "UC Davis SCI Monthly Meetup",
+        "days": ["2027-01-23", "2027-02-27", "2027-03-27", "2027-04-24", "2027-05-22"],
+        "time": "15:00",
+        "place": "UC Davis Rehabilitation Hospital, 4875 Broadway, Sacramento, CA, 95820, Sacramento",
+        "link": "https://www.thelionheart.community/events/uc-davis-sci-monthly-meetup-2026-01-24-2026-02-28-2026-03-28-2026-04-25-2026-05-23-2026-06-27-2026-07-25-2026-08-22-2026-09-26-2026-10-24-2026-11-28-2026-12-26-2027-01-23/"
+      },
+      {
+        "title": "Sacramento Rehabilitation Hospital SCI Meetup with TLC",
+        "days": ["2027-03-18"],
+        "time": "16:00",
+        "place": "Sacramento Rehabilitation Hospital, 10 Advantage Court, Sacramento, CA, 95834, Sacramen…",
+        "link": "https://www.thelionheart.community/events/sacramento-rehabilitation-hospital-sci-meetup-with-tlc-2025-12-18-2026-03-19-2026-06-18-2026-09-17-2026-12-17-2027-03-18/"
+      }
+    ]
+  },
+  "ORG-694": {
+    "link": "https://destateparks.com/events/",
+    "read": "2026-12-28",
+    "events": [
+      {
+        "title": "Sensory Hike",
+        "days": ["2027-01-07"],
+        "time": "16:30",
+        "link": "https://www.destateparks.com/programs/sensory-hike39/"
+      }
+    ]
+  },
+  "ORG-6798": {
+    "link": "https://www.cloverleafequinecenter.org/events-calendar/",
+    "read": "2026-12-28",
+    "events": [
+      {
+        "title": "Reining in Anxiety",
+        "days": ["2027-02-08"],
+        "end": "2027-04-19",
+        "link": "https://www.cloverleafequinecenter.org/event/reining-in-anxiety-2/"
       }
     ]
   }

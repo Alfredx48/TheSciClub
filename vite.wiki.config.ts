@@ -29,18 +29,21 @@ function sharedFiles(): Plugin {
   };
 }
 
-/** Its headers: the page may talk to the map's server and nothing else, so never to a database. */
+/** Google Analytics (wiki/analytics.ts). */
+const COUNTED = 'https://*.google-analytics.com https://*.analytics.google.com';
+
+/** Its headers: the page may talk to the map's server and the visit counter, so never to a database. */
 function headersFile(): Plugin {
   const policy = [
     "default-src 'self'",
-    "script-src 'self'",
+    "script-src 'self' https://www.googletagmanager.com",
     "worker-src 'self' blob:",
     "style-src 'self' 'unsafe-inline'",
-    `img-src 'self' data: blob: ${MAP_TILES}`,
+    `img-src 'self' data: blob: ${MAP_TILES} ${COUNTED}`,
     "font-src 'self'",
     // A guide's videos, once one is played, and an organization's posts, once asked for.
     'frame-src https://www.youtube-nocookie.com https://player.vimeo.com https://www.facebook.com https://www.instagram.com',
-    `connect-src 'self' ${MAP_TILES}`,
+    `connect-src 'self' ${MAP_TILES} https://www.googletagmanager.com ${COUNTED}`,
     "object-src 'none'",
     "base-uri 'self'",
     "form-action 'self'",

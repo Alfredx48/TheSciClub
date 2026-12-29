@@ -28,6 +28,7 @@
     ],
     "ORG-059": [
       "caregiver meetup",
+      "central valley peer support",
       "free monthly wheelchair repair clinic",
       "meet up sacramento rehab hospital",
       "meet up sutter rehabilitation institute roseville",
@@ -35,6 +36,7 @@
       "norcal sci s friday happy hour",
       "san luis obispo support group",
       "santa cruz wheelchair support group",
+      "sonoma marin sci support group",
       "staying driven wheelchair fitness",
       "the lionheart community s weekly wednesdays",
       "wheel good motherhood"
@@ -741,7 +743,10 @@
       "esp high point family dinner",
       "esplay athens"
     ],
-    "ORG-6350": ["fill a trailer for windrush at the essex county co op"],
+    "ORG-6350": [
+      "fill a trailer for windrush at the essex county co op",
+      "fill a trailer for windrush farm at the essex county co op in topsfield"
+    ],
     "ORG-6385": ["capital wheelchair basketball tournament"],
     "ORG-6401": [
       "hearts and hooves luncheon",
@@ -994,7 +999,29 @@
     "ORG-6211": ["new volunteer orientation"],
     "ORG-681": ["breakfast fundraiser"],
     "ORG-785": ["diveheart at rusd", "oaklawn dse"],
-    "ORG-795": ["charlie long wdsra golf classic", "the bash supporting participants families"]
+    "ORG-795": ["charlie long wdsra golf classic", "the bash supporting participants families"],
+    "ORG-080": [
+      "abilities expo",
+      "cheers to a triumph year end celebration",
+      "handcycle clinic buellton",
+      "handcycle clinic triumph headquarters",
+      "north county santa barbara sci life series new year outreach party",
+      "perfect step sci life series new year outreach party",
+      "push to the pier long beach",
+      "rugby clinic more every sunday"
+    ],
+    "ORG-6867": [
+      "h e a l basketball program",
+      "queens of sci",
+      "sacramento rehabilitation hospital sci meetup with tlc",
+      "sonoma marin in person sci support group",
+      "sonoma marin virtual sci support group",
+      "sutter roseville sci support group",
+      "tlc weekly wednesdays on zoom",
+      "uc davis sci monthly meetup"
+    ],
+    "ORG-694": ["sensory hike"],
+    "ORG-6798": ["reining in anxiety"]
   },
   "leftOut": {
     "ORG-081": ["usarc volunteer party"],
@@ -1058,6 +1085,13 @@
     "ORG-059": [
       "sonoma marin sci support group copy",
       "the lionheart community s weekly wednesdays copy"
+    ],
+    "ORG-3188": ["generalversammlung", "zukunftswerkstatt"],
+    "ORG-6798": [
+      "spring season begins",
+      "spring season ends",
+      "winter season begins",
+      "winter season ends"
     ]
   }
 }
