@@ -6,7 +6,7 @@ import { typesOf } from './guides';
 import { Picture } from './handcycle-cards';
 import { handcycleOf, styleOf } from './handcycles';
 import { ITEMS } from './items';
-import { makerOf, pageOf } from './organizations';
+import { makerOf, pageOf } from './organization';
 import { LINK, PageLink } from './shell';
 
 const E_ASSIST = {

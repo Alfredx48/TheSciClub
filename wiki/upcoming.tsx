@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { clockWords, dayOf, monthOf, rangeWords, shortDay, weekdayWords } from './dates';
 import { type CalendarEvent, calendarOf } from './events';
-import type { Organization } from './organizations';
+import type { Organization } from './organization';
 import { HEADING, LINK } from './shell';
 
 const FEW = 4;

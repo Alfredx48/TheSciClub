@@ -1,5 +1,5 @@
-import { Find } from './find';
-import { MAKER_COUNT } from './organizations';
+import { Find } from './lazy-find';
+import { MAKER_COUNT } from './organization';
 import { LINK, PageLink, SUGGEST, WIDTH } from './shell';
 import { HANDCYCLING_ONLY } from './sports';
 

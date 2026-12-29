@@ -14,7 +14,7 @@ import {
   stackedWith,
   stateOf,
 } from './grants';
-import { EVERY_ORGANIZATION } from './organizations';
+import { LINKED } from './linked';
 import { HEADING, LINK, PageLink, suggestForGrants, WIDTH } from './shell';
 
 const NOT_SAID = 'They do not say';
@@ -186,7 +186,7 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
     campaign,
     grants,
   } = funder;
-  const organization = EVERY_ORGANIZATION.find((one) => one.id === funder.org);
+  const organization = LINKED[funder.org ?? ''];
   const camps = CAMPS.filter(({ by, to }) => by === id && to >= day);
   const campsBefore = CAMPS_BEFORE.filter(({ by }) => by === id);
   return (
