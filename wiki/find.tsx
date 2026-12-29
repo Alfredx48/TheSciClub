@@ -1,5 +1,6 @@
 import { HandCoins, SlidersHorizontal, Wrench, X } from 'lucide-react';
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ACTIVITIES } from './activities';
 import { FilterSheet, filtersInWords } from './filter-sheet';
 import { askedFor, type Filters, howMany, NO_FILTERS } from './filters';
 import { GuideLinks } from './guide-links';
@@ -500,11 +501,21 @@ export function Find({ kind: always, first = always }: FindProps) {
     setOnly(null);
   };
   const example = `For example, ${always === 'makers' ? 'Bowhead' : always ? 'Colorado' : 'Colorado or kayak'}`;
+  // "Tennis", and not all of the team and court sports it is one of.
+  const lookedFor =
+    meant &&
+    (ACTIVITIES.find(({ id }) => id === meant.activity)?.name ??
+      sportName(meant.sport).toLowerCase());
   const foundLine =
     (words.trim() !== '' || filtering > 0) &&
-    (found.length === 0
-      ? nothing
-      : `Found: ${foundWords}${meant ? ` for ${sportName(meant.sport).toLowerCase()}` : ''}`);
+    (found.length === 0 ? nothing : `Found: ${foundWords}${lookedFor ? ` for ${lookedFor}` : ''}`);
+
+  // Under the map where it shows places: over it they looked like all that was found (2026-12-29).
+  const guidesFound = guides.length > 0 && (
+    <nav aria-label="Guides and equipment for this search" className="mt-3">
+      <GuideLinks key={words} found={guides} few={GUIDES} />
+    </nav>
+  );
 
   return (
     <section ref={section} id="map" aria-label="Map of places" className="scroll-mt-4">
@@ -520,17 +531,16 @@ export function Find({ kind: always, first = always }: FindProps) {
         placeholder={example}
         className="rounded-xl border-grey"
       />
-      {/* With no list under the map on a phone, this says there what the search found. */}
-      {!failed && !listOnPhone && foundLine && (
-        <p aria-live="polite" className="mt-3 font-bold sm:hidden">
+      {/* What the search found, wherever the map is: with no list under it on a phone, only this says so. */}
+      {!failed && foundLine && (words.trim() !== '' || !listOnPhone) && (
+        <p
+          aria-live="polite"
+          className={`mt-3 font-bold ${words.trim() === '' ? 'sm:hidden' : ''}`}
+        >
           {foundLine}
         </p>
       )}
-      {guides.length > 0 && (
-        <nav aria-label="Guides and equipment for this search" className="mt-3">
-          <GuideLinks key={words} found={guides} few={GUIDES} />
-        </nav>
-      )}
+      {found.length === 0 && guidesFound}
 
       <SkipTo id="after-map">Skip the map</SkipTo>
       <div className="mt-4 overflow-hidden rounded-2xl border border-line bg-paper lg:grid lg:h-[35rem] lg:grid-cols-[1fr_23rem]">
@@ -729,6 +739,7 @@ export function Find({ kind: always, first = always }: FindProps) {
         />
       )}
       {summary && <div className="mt-3">{summary}</div>}
+      {found.length > 0 && guidesFound}
       {!failed && (
         <div className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-1">
           {(makersToo || grantsToo) && kind !== 'grants' && (

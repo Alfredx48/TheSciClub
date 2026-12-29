@@ -48,6 +48,11 @@ it('finds a maker in its sport and by its models, and shows only sports that hav
   expect(new Set(found(null, 'kayaks')).size).toBeGreaterThan(100);
   expect(found(null, 'Monoski Colorado').length).toBeGreaterThan(5);
   expect(matching(null, 'monoski colorado').filter(({ region }) => region !== 'CO')).toEqual([]);
+  // "Tennis" showed every team and court sport, and then each table tennis club, by its name.
+  expect(new Set(found(null, 'tennis'))).toContain('bay-area-wheelchair-tennis');
+  expect(found(null, 'tennis')).not.toContain('gloucester-wheelchair-rugby-team');
+  expect(found(null, 'tennis')).not.toContain('4s-tours-tennis-de-table');
+  expect(found(null, 'Wheelchair tennis clubs near me')).toEqual(found(null, 'wheelchair tennis'));
   // A town with a sport in its name is still that town.
   expect(matching(null, 'long beach').every(({ city }) => city?.startsWith('Long'))).toBe(true);
   expect(guidesFor('monoski').map(({ page }) => page)).toEqual(

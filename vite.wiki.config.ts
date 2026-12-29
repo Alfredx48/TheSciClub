@@ -1,8 +1,9 @@
-import { cpSync } from 'node:fs';
+import { cpSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import { saidIn } from './wiki/activities.ts';
 
 /**
  * The public wiki (wiki/README.md): its own build into dist-wiki/, apart from the app, as the
@@ -25,6 +26,26 @@ function sharedFiles(): Plugin {
     },
     closeBundle() {
       cpSync(path.join(root, 'public/fonts'), path.join(outDir, 'fonts'), { recursive: true });
+    },
+  };
+}
+
+/** Which places have tennis, and so on, worked out now: wiki/said.ts would bring every page's text along. */
+function saidFile(): Plugin {
+  const read = (name: string): unknown =>
+    JSON.parse(readFileSync(path.join(root, `wiki/data/${name}.json`), 'utf8'));
+  return {
+    name: 'wiki-said',
+    enforce: 'pre',
+    load(id) {
+      if (id.split('?')[0] !== path.join(root, 'wiki/said.ts')) return null;
+      const pages = Object.assign(
+        {},
+        read('organization-pages'),
+        read('organization-pages-europe'),
+      ) as Parameters<typeof saidIn>[1];
+      const organizations = read('organizations') as Parameters<typeof saidIn>[0];
+      return `export const SAID = ${JSON.stringify(saidIn(organizations, pages))};`;
     },
   };
 }
@@ -84,7 +105,13 @@ export default defineConfig({
   root: path.join(root, 'wiki'),
   publicDir: path.join(root, 'wiki/public'),
   // Texts are put in the language of the page as they are drawn (wiki/languages/jsx-runtime.ts).
-  plugins: [react({ jsxImportSource: 'wiki-words' }), tailwindcss(), sharedFiles(), headersFile()],
+  plugins: [
+    react({ jsxImportSource: 'wiki-words' }),
+    tailwindcss(),
+    saidFile(),
+    sharedFiles(),
+    headersFile(),
+  ],
   resolve: {
     alias: { '@': path.join(root, 'src'), 'wiki-words': path.join(root, 'wiki/languages') },
   },
