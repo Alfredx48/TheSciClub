@@ -1,8 +1,11 @@
 -- Store identical SQL labels once. Preserve the report columns, privileges,
 -- daily label refresh, 15-minute cadence and 30-day retention.
 -- Apply atomically. Undo with supabase/undo/20261228001000.sql.
-set local lock_timeout = '2s';
-lock table public.query_stats in access exclusive mode;
+-- Keep the lock and the conversion in one transaction on a fresh CLI install.
+do $convert_labels$
+begin
+  set local lock_timeout = '2s';
+  lock table public.query_stats in access exclusive mode;
 
 create table private.query_labels (
   id integer generated always as identity primary key,
@@ -160,3 +163,5 @@ end;
 $$;
 
 revoke all on function private.tidy_request_logs() from public, anon, authenticated;
+end;
+$convert_labels$;
