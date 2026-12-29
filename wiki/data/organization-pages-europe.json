@@ -57641,7 +57641,11 @@
     }
   },
   "ORG-6045": {
-    "about": ["Therapeutic riding for people with disabilities."],
+    "about": [
+      "Therapeutic riding for children and adults with disabilities, in Newcastle near Auburn.",
+      "It began in 1997, when two friends used riding to help a sister with multiple sclerosis. Volunteers run it.",
+      "A covered ramp helps riders with limited mobility get on the horse. You ride alone, or with someone leading the horse and people walking beside you."
+    ],
     "email": "info@horsesforhealing.org",
     "phone": "530-887-9573",
     "contact": "https://horsesforhealing.org/contact-us",
@@ -57672,6 +57676,22 @@
           {
             "name": "Who",
             "value": "Children to older adults"
+          },
+          {
+            "name": "Cost",
+            "value": "$60 a lesson, $360 for six weeks"
+          },
+          {
+            "name": "Trial",
+            "value": "Up to 2 rides, at $60 each"
+          },
+          {
+            "name": "Days",
+            "value": "Tuesday afternoons and Friday mornings"
+          },
+          {
+            "name": "New riders",
+            "value": "There is a long waitlist"
           }
         ]
       }
@@ -57804,15 +57824,32 @@
     ]
   },
   "ORG-6053": {
-    "about": ["Women's wheelchair basketball team in Los Angeles."],
+    "about": [
+      "Women's wheelchair basketball team in Los Angeles.",
+      "The team is a nonprofit in Culver City. Besides playing, it teaches people about wheelchair basketball."
+    ],
     "address": "4156 Baldwin Avenue, Culver City, CA",
     "email": "info@lashieldmaidens.com",
     "contact": "https://www.lashieldmaidens.com/contact"
   },
   "ORG-6054": {
-    "about": ["Swim lessons for children and adults with disabilities."],
+    "about": [
+      "Swim lessons for children and adults with disabilities.",
+      "Lessons are for beginners to advanced swimmers, including adaptive athletes and disabled veterans. Classes have no more than three students.",
+      "Scholarships are for people with disabilities and low-income families, based on need. More than 1,000 have been given."
+    ],
     "address": "4175 Overland Ave, Culver City, CA",
-    "phone": "916-654-1987"
+    "phone": "916-654-1987",
+    "sports": {
+      "swimming": {
+        "note": "The Dolphin Swim Program for children and adults with disabilities starts with an assessment and goes step by step.",
+        "link": "https://onewiththewater.org/la/special-needs-swim-lessons-los-angeles-ca/",
+        "about": [
+          "The Dolphin Swim Program for children and adults with disabilities starts with an assessment and goes step by step."
+        ]
+      }
+    },
+    "cost": "Paid lessons, with scholarships"
   },
   "ORG-6056": {
     "about": [
@@ -57889,7 +57926,11 @@
     ]
   },
   "ORG-6059": {
-    "about": ["Swim school with adaptive lessons at its locations."],
+    "about": [
+      "Swim school with adaptive lessons for children with disabilities.",
+      "The school matches your child with a teacher who has experience with children with similar needs, such as autism.",
+      "You can start and stop at any time."
+    ],
     "email": "info@waterworksswim.com",
     "phone": "949-450-0777",
     "contact": "https://www.waterworksswim.com/contact",
@@ -57902,7 +57943,24 @@
         "name": "Instagram",
         "link": "https://www.instagram.com/waterworksaquatics"
       }
-    ]
+    ],
+    "sports": {
+      "swimming": {
+        "note": "Adaptive swim lessons for children.",
+        "link": "https://www.waterworksswim.com/lesson-detail/adaptive-swimming-lessons",
+        "about": ["Adaptive swim lessons for children."],
+        "facts": [
+          {
+            "name": "Lessons",
+            "value": "Private lessons are 20 minutes. The school recommends two a week."
+          },
+          {
+            "name": "Sign up",
+            "value": "Online. Describe what your child needs when you register."
+          }
+        ]
+      }
+    }
   },
   "ORG-6060": {
     "about": [
@@ -58007,7 +58065,10 @@
     }
   },
   "ORG-6062": {
-    "about": ["Therapeutic horsemanship for people with special needs in Lakeside, since 2004."],
+    "about": [
+      "Riding and time with horses for people with disabilities in Lakeside, since 2004.",
+      "Students must be at least 3 years old and able to hold up their head in a helmet. There is no upper age limit."
+    ],
     "address": "8590 Sunrise Lane, La Mesa, CA",
     "email": "info@partnersth.org",
     "phone": "619-729-3853",
@@ -58024,28 +58085,86 @@
     ],
     "sports": {
       "horses": {
-        "note": "Therapeutic horsemanship.",
+        "note": "Weekly lessons on or off the horse, in sessions of five to nine weeks.",
         "link": "https://www.partnersth.org/",
-        "about": ["Therapeutic horsemanship."]
+        "about": ["Weekly lessons on or off the horse, in sessions of five to nine weeks."],
+        "facts": [
+          {
+            "name": "Lessons",
+            "value": "30 minutes, or 45 for some students"
+          },
+          {
+            "name": "Days",
+            "value": "Tuesday to Thursday, 2 to 5 pm, and Saturday, 9 am to 12 pm"
+          },
+          {
+            "name": "Weight limit",
+            "value": "120 lb to ride"
+          },
+          {
+            "name": "New riders",
+            "value": "Lessons are full. Apply to join the waitlist."
+          },
+          {
+            "name": "Where",
+            "value": "15665 El Monte Road, Lakeside"
+          }
+        ]
       }
     }
   },
   "ORG-6063": {
-    "about": ["Soccer for children with disabilities."]
+    "about": [
+      "Soccer for children and adults with disabilities.",
+      "Players with physical, intellectual or emotional disabilities are welcome. Family and friends can help as buddies on the field."
+    ],
+    "sports": {
+      "court": {
+        "note": "One practice a week, and games on Sundays.",
+        "link": "https://www.lamiradasoccer.org/Default.aspx?tabid=1452619",
+        "about": ["One practice a week, and games on Sundays."],
+        "facts": [
+          {
+            "name": "Spring 2027",
+            "value": "Practices start the week of February 15, games on February 28"
+          },
+          {
+            "name": "Sign up",
+            "value": "December 1, 2026 to January 18, 2027"
+          },
+          {
+            "name": "Cost",
+            "value": "$100, and $15 more if you live outside La Mirada"
+          },
+          {
+            "name": "Ages",
+            "value": "About 4 to 66"
+          }
+        ]
+      }
+    }
   },
   "ORG-6064": {
-    "about": ["Therapeutic riding for people with disabilities."],
+    "about": [
+      "Therapeutic riding in Lakeside, east of San Diego, for people with disabilities and their families.",
+      "The center opened in 2004. It matches each student with a horse and sets goals after a first evaluation."
+    ],
     "phone": "619-672-6935",
     "sports": {
       "horses": {
-        "note": "Weekly riding lessons of an hour.",
+        "note": "Weekly riding lessons of an hour. Students also learn to groom, lead, saddle and feed the horse.",
         "link": "https://magichorse.org/pages/get-involved.html",
-        "about": ["Weekly riding lessons of an hour."]
+        "about": [
+          "Weekly riding lessons of an hour. Students also learn to groom, lead, saddle and feed the horse."
+        ]
       }
     }
   },
   "ORG-6065": {
-    "about": ["Therapeutic riding for people with disabilities."],
+    "about": [
+      "Therapeutic riding in Loomis for children with disabilities.",
+      "Each rider has the instructor to themselves, in a session planned for them. The program began in 2004 as Lakeside Therapeutic Riding Center."
+    ],
     "address": "6100 Horseshoe Bar Road, A #233, Loomis, CA",
     "email": "luckyhorsetherapy@gmail.com",
     "phone": "916-704-3311",
@@ -58068,6 +58187,14 @@
           {
             "name": "Who",
             "value": "Children"
+          },
+          {
+            "name": "New riders",
+            "value": "Ask to join the waitlist"
+          },
+          {
+            "name": "Where",
+            "value": "An equestrian center in Loomis. Call for directions."
           }
         ]
       }
@@ -58079,7 +58206,11 @@
     ]
   },
   "ORG-6067": {
-    "about": ["Adaptive sports and outings for people with physical disabilities."],
+    "about": [
+      "Volunteer doctors and medical students who give first aid at adaptive sports events in Southern California.",
+      "Thrive Adaptive does not run sports itself. It works at the events of groups such as Angel City Sports, the Triumph Foundation and Life Rolls On.",
+      "It has about 400 volunteers, who also learn to care for people with disabilities."
+    ],
     "email": "thriveadaptive@gmail.com",
     "photos": [
       {
@@ -58175,7 +58306,9 @@
   },
   "ORG-6071": {
     "about": [
-      "Water exercise and swimming in Monterey for people with disabilities, whatever their ability to pay."
+      "Exercise and swimming in a warm indoor pool in Monterey for people with disabilities, whatever they can pay.",
+      "The pool is 92 degrees. An instructor plans a program for you and stays with you. You do not need to know how to swim.",
+      "It opened in 1973 to teach people with disabilities to swim. About 100 people use it each year, from toddlers to older adults."
     ],
     "address": "15 Portola Avenue, Monterey, CA",
     "email": "office@kernespool.org",
@@ -58192,7 +58325,8 @@
           }
         ]
       }
-    }
+    },
+    "cost": "Paid lessons, with scholarships. Nobody is turned away for lack of money."
   },
   "ORG-6072": {
     "about": [
@@ -58377,7 +58511,10 @@
     ]
   },
   "ORG-6079": {
-    "about": ["Dance for people with and without disabilities, in groups or one to one."],
+    "about": [
+      "Dance for people with and without disabilities, in groups or one to one.",
+      "The program is a nonprofit near Sacramento for children and adults with disabilities, led by a former professional dancer."
+    ],
     "email": "accessdanceprogram@gmail.com",
     "social": [
       {
@@ -58391,15 +58528,19 @@
     ],
     "sports": {
       "fitness": {
-        "note": "Group classes, and one-to-one or semi-private dance lessons.",
+        "note": "Group classes, and one-to-one or semi-private lessons, in hip hop, jazz, contemporary and ballet, with conditioning and meditation. Ask for days and prices.",
         "link": "https://sites.google.com/view/accessdance/home",
-        "about": ["Group classes, and one-to-one or semi-private dance lessons."]
+        "about": [
+          "Group classes, and one-to-one or semi-private lessons, in hip hop, jazz, contemporary and ballet, with conditioning and meditation. Ask for days and prices."
+        ]
       }
     }
   },
   "ORG-6080": {
     "about": [
-      "Baseball for children and adults with disabilities on an accessible field, with buddies to help."
+      "Baseball for children and adults with disabilities on an accessible field, with buddies to help.",
+      "Each player has a buddy who stays with them and helps as much as they want.",
+      "The field and an accessible playground are in Lucchesi Park in Petaluma."
     ],
     "address": "320 N McDowell Blvd, Petaluma, CA",
     "social": [
@@ -58422,9 +58563,21 @@
     ],
     "sports": {
       "court": {
-        "note": "Baseball on a rubberized field for wheelchairs and other devices.",
+        "note": "Baseball without competition, on a rubber field made for wheelchairs and walkers.",
         "link": "https://miracleleaguenorthbay.org/",
-        "about": ["Baseball on a rubberized field for wheelchairs and other devices."]
+        "about": [
+          "Baseball without competition, on a rubber field made for wheelchairs and walkers."
+        ],
+        "facts": [
+          {
+            "name": "Games",
+            "value": "About an hour, two innings. Everybody bats and scores."
+          },
+          {
+            "name": "Dates",
+            "value": "Ask for the next season"
+          }
+        ]
       }
     }
   },
@@ -58435,7 +58588,8 @@
   },
   "ORG-6082": {
     "about": [
-      "Occupational therapy with horses for children with disabilities and other patients in Rancho Santa Fe."
+      "Occupational therapy with horses for children with disabilities and other patients in Rancho Santa Fe.",
+      "Two friends started it after one of their daughters, who was expected to need a wheelchair, began to walk after a few weeks of riding."
     ],
     "photos": [
       {
@@ -58526,7 +58680,11 @@
     }
   },
   "ORG-6085": {
-    "about": ["Therapeutic riding for people with disabilities."],
+    "about": [
+      "Horsemanship lessons for children and adults with disabilities at Ridgewood Ranch in Willits.",
+      "Three young 4-H members started the program in 1993.",
+      "Therapy with a licensed therapist on the horse (hippotherapy) is on hold."
+    ],
     "email": "info@seabiscuitridingcenter.org",
     "phone": "707-391-3873",
     "contact": "https://www.seabiscuitridingcenter.org/contact",
@@ -58542,7 +58700,24 @@
         "from": "seabiscuitridingcenter.org",
         "page": "https://www.seabiscuitridingcenter.org/gallery"
       }
-    ]
+    ],
+    "sports": {
+      "horses": {
+        "note": "Adaptive riding and horsemanship, taught by a certified instructor.",
+        "link": "https://www.seabiscuitridingcenter.org",
+        "about": ["Adaptive riding and horsemanship, taught by a certified instructor."],
+        "facts": [
+          {
+            "name": "Where",
+            "value": "16200 N. Highway 101, Willits"
+          },
+          {
+            "name": "Cost",
+            "value": "Redwood Coast Regional Center can pay for its clients. Others should ask."
+          }
+        ]
+      }
+    }
   },
   "ORG-6086": {
     "about": ["A sled hockey team for the Los Angeles area that practices in Riverside."],
@@ -58596,7 +58771,10 @@
     }
   },
   "ORG-6087": {
-    "about": ["Therapeutic riding for people with disabilities."],
+    "about": [
+      "Therapeutic riding in Riverside for children and adults with disabilities, on rescued horses.",
+      "The center takes in horses, trains them for riders and keeps the ones that can no longer work. New students have an assessment first, to match them with a horse and an instructor."
+    ],
     "address": "14870 El Sobrante Rd, Riverside, CA",
     "email": "trinityridingcenter@gmail.com",
     "phone": "951-850-2956",
@@ -58622,7 +58800,17 @@
       "horses": {
         "note": "Sessions of 30 to 60 minutes with grooming, saddling and riding.",
         "link": "https://www.trinityridingcenter.com/post/therapeutic-horseback-riding-for-special-needs-individuals",
-        "about": ["Sessions of 30 to 60 minutes with grooming, saddling and riding."]
+        "about": ["Sessions of 30 to 60 minutes with grooming, saddling and riding."],
+        "facts": [
+          {
+            "name": "Hours",
+            "value": "Tuesday to Saturday, 7:30 am to 2 pm and 3:30 to 7:30 pm"
+          },
+          {
+            "name": "To start",
+            "value": "A doctor has to sign a form"
+          }
+        ]
       }
     }
   },
@@ -59086,7 +59274,9 @@
   },
   "ORG-6098": {
     "about": [
-      "A foundation started by Paralympic champion Matt Scott that supports people with disabilities through sport."
+      "A foundation started by Paralympic champion Matt Scott that supports people with disabilities through sport.",
+      "It wants to help with adaptive sports equipment, accessible transportation, housing and jobs.",
+      "In 2024 its Camp for Champs contest sent young players, ages 8 to 18, to wheelchair basketball camps. Ask about the next one."
     ],
     "email": "flywithoutlimitsfoundation@gmail.com",
     "social": [
@@ -59193,7 +59383,11 @@
     }
   },
   "ORG-6102": {
-    "about": ["A power soccer club in San Jose for all physical disabilities and ages."],
+    "about": [
+      "A power soccer club in San Jose for all physical disabilities and ages.",
+      "The club has three teams: the Rockets for beginners, and the Flash and the Steamrollers, who compete. It is part of the City of San Jose parks department.",
+      "Power soccer is played four on four on a basketball court, with a large ball and guards on the wheelchairs. Players include people with quadriplegia, muscular dystrophy and cerebral palsy."
+    ],
     "address": "1000 S. Bascom Ave, San Jose, CA",
     "photos": [
       {
@@ -59224,13 +59418,36 @@
           {
             "name": "Who",
             "value": "All physical disabilities and ages"
+          },
+          {
+            "name": "Beginners",
+            "value": "Saturdays, 10 to 11 am"
+          },
+          {
+            "name": "Flash",
+            "value": "Saturdays, 11 am to 1 pm"
+          },
+          {
+            "name": "Steamrollers",
+            "value": "Saturdays, 1 to 3 pm"
+          },
+          {
+            "name": "Season",
+            "value": "September through June"
+          },
+          {
+            "name": "Next tournament at home",
+            "value": "March 20 and 21, 2027"
           }
         ]
       }
     }
   },
   "ORG-6103": {
-    "about": ["A co-ed high school wheelchair basketball team for the San Francisco Bay Area."],
+    "about": [
+      "A co-ed high school wheelchair basketball team for the San Francisco Bay Area.",
+      "The team is a nonprofit and travels to play teams from other states. Its games are shown live in its Facebook group."
+    ],
     "email": "info@jrroadwarriors.org",
     "phone": "510-407-0014",
     "social": [
@@ -59262,7 +59479,10 @@
     }
   },
   "ORG-6104": {
-    "about": ["Riding and therapy with horses for people with disabilities."],
+    "about": [
+      "Riding and therapy with horses for people with disabilities.",
+      "It serves people with physical, cognitive and emotional disabilities. Ask for days and prices."
+    ],
     "email": "mwinterkorn@centaurequitherapy.org",
     "photos": [
       {
@@ -59283,7 +59503,10 @@
     ]
   },
   "ORG-6106": {
-    "about": ["Therapeutic riding for people with disabilities."],
+    "about": [
+      "Therapeutic riding and horsemanship for children and adults with disabilities in Santa Ynez.",
+      "The program began in 1990 with one horse in a backyard. Since 2000 it has been at the Santa Ynez Valley Equestrian Center."
+    ],
     "address": "195 North Refugio Road, Santa Ynez, CA",
     "email": "info@syvtherapeuticriding.org",
     "phone": "805-350-2229",
@@ -59319,19 +59542,31 @@
         "about": ["Riding and horsemanship lessons."],
         "facts": [
           {
-            "name": "Cost",
-            "value": "$50 a lesson; scholarships available"
-          },
-          {
             "name": "Who",
             "value": "Children and adults, with a doctor's release"
+          },
+          {
+            "name": "Cost",
+            "value": "$50 a lesson, with scholarships when there is money for them"
+          },
+          {
+            "name": "To start",
+            "value": "A doctor has to agree"
+          },
+          {
+            "name": "New riders",
+            "value": "Not taking new riders now. Ask about the waitlist."
           }
         ]
       }
     }
   },
   "ORG-6107": {
-    "about": ["Free adaptive court sports for injured veterans and service members."],
+    "about": [
+      "Free pickleball, racquetball, badminton, padel and table tennis for veterans and service members with injuries.",
+      "It is now called Military Adaptive Court Sports (MACS). It holds clinics around the country, with rec centers, YMCAs and military bases.",
+      "Injuries do not have to be visible, and families can join."
+    ],
     "contact": "https://www.militaryadaptivecourtsports.org/contact-us",
     "photos": [
       {
@@ -59344,7 +59579,22 @@
         "from": "militaryadaptivecourtsports.org",
         "page": "https://www.militaryadaptivecourtsports.org/"
       }
-    ]
+    ],
+    "sports": {
+      "court": {
+        "note": "Clinics often last six weeks, and people who finish can go on with the next group.",
+        "link": "https://militaryadaptivecourtsports.org",
+        "about": [
+          "Clinics often last six weeks, and people who finish can go on with the next group."
+        ],
+        "facts": [
+          {
+            "name": "Dates",
+            "value": "See the calendar on MACS's website"
+          }
+        ]
+      }
+    }
   },
   "ORG-6108": {
     "about": ["Horse-based therapy and vaulting for children with disabilities."],
@@ -59440,7 +59690,11 @@
     }
   },
   "ORG-6111": {
-    "about": ["Adaptive sports, social programs and veterans' programs in the Temecula area."],
+    "about": [
+      "Adaptive sports, social programs and veterans' programs in the Temecula area.",
+      "A mother started it because her autistic son had no park where he could play. It hopes to build a sports center for people with disabilities.",
+      "Its social program meets once a week for a month in spring, at Friendship Park in Temecula, and for a month in summer at the Eagle Soar splash pad. In summer it lends wheelchairs that can get wet."
+    ],
     "email": "info@disabilitysportsfoundation.org",
     "contact": "https://www.disabilitysportsfoundation.org/contact-1",
     "social": [
@@ -59469,8 +59723,44 @@
     ]
   },
   "ORG-6113": {
-    "about": ["Therapeutic riding for people with disabilities."],
-    "phone": "707-447-8733"
+    "about": [
+      "Riding all year for children and adults with disabilities, in Dixon near Vacaville.",
+      "Riders come from Solano, Napa and Yolo counties. You can ride every week or every other week."
+    ],
+    "phone": "707-447-8733",
+    "sports": {
+      "horses": {
+        "note": "Therapeutic riding with certified instructors.",
+        "link": "https://horseplayriding.org",
+        "about": ["Therapeutic riding with certified instructors."],
+        "facts": [
+          {
+            "name": "Lessons",
+            "value": "Tuesdays, 9:15 and 10:15 am, and Saturdays, 9, 10 and 11 am"
+          },
+          {
+            "name": "Cost",
+            "value": "$60 for 45 minutes, and $60 to register"
+          },
+          {
+            "name": "Ages",
+            "value": "4 and up"
+          },
+          {
+            "name": "Weight limit",
+            "value": "200 lb"
+          },
+          {
+            "name": "To start",
+            "value": "Call first. A doctor fills in a form."
+          },
+          {
+            "name": "Where",
+            "value": "5949 Silveyville Road, Dixon"
+          }
+        ]
+      }
+    }
   },
   "ORG-6114": {
     "about": ["Therapeutic riding for people with disabilities and for veterans."],
@@ -82220,7 +82510,9 @@
   },
   "ORG-5048": {
     "about": [
-      "Runs two-hour tours to see the elephant seals for people who cannot walk the 3 miles. An accessible van takes you to a boardwalk."
+      "Runs two-hour tours to see the elephant seals for people who cannot walk the 3 miles. An accessible van takes you to a boardwalk.",
+      "The van stops 0.25 mile from the place where you see the seals, and an accessible boardwalk leads there.",
+      "The Marine Education Center is in old barns with exhibits and a theater. You may need help on the side ramp. Accessible parking and restrooms are at the main lot."
     ],
     "season": "December to March",
     "phone": "650-879-2025",
@@ -82297,7 +82589,9 @@
   },
   "ORG-5050": {
     "about": [
-      "Volunteers drive visitors around by golf cart if you can transfer and arrange it ahead. The museum has a wheelchair lift."
+      "Volunteers drive visitors around by golf cart if you can transfer and arrange it ahead. The museum has a wheelchair lift.",
+      "The museum is in the House of Happy Walls, 400 feet from the parking lot on a paved, sloping path. Some wheelchair users will need help.",
+      "You may also need help on the path to the cottage where London wrote. Accessible portable restrooms are at the ranch parking lot and on the road to Wolf House."
     ],
     "offers": ["Equipment to borrow or rent"],
     "phone": "707-938-5216",
@@ -82320,7 +82614,10 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5051": {
-    "about": ["The swimming pool has a lift and is open in summer."],
+    "about": [
+      "Napa Valley park with a swimming pool lift, an accessible trail and accessible campsites.",
+      "Campsites 9, 37 and 42 are accessible, with accessible showers nearby. So are nine picnic sites, the campfire center and the visitor center."
+    ],
     "season": "Summer",
     "phone": "707-942-4575",
     "places": {
@@ -82344,9 +82641,11 @@
         ]
       },
       "trails": {
-        "note": "The Cemetery Loop of the History Trail is a 0.3-mile accessible loop.",
+        "note": "The Cemetery Loop of the History Trail is a 0.3-mile accessible loop of packed gravel, open all year.",
         "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/477",
-        "about": ["The Cemetery Loop of the History Trail is a 0.3-mile accessible loop."]
+        "about": [
+          "The Cemetery Loop of the History Trail is a 0.3-mile accessible loop of packed gravel, open all year."
+        ]
       }
     },
     "contact": "https://www.parks.ca.gov/Contact-Us"
@@ -82380,7 +82679,10 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5053": {
-    "about": ["Has an accessible fishing platform by the main parking lot."],
+    "about": [
+      "Has an accessible fishing platform by the main parking lot.",
+      "Three accessible picnic tables in the shade, accessible parking and an accessible restroom are by the main parking lot, near the boat launch."
+    ],
     "phone": "925-447-2867",
     "places": {
       "ORG-5053": {
@@ -82513,7 +82815,10 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5057": {
-    "about": ["Lends free beach wheelchairs."],
+    "about": [
+      "Lends free beach wheelchairs.",
+      "Campsites 27, 55, 77, 80, 95 and 107 are accessible, and 55 has electricity and water. Each campground loop has accessible restrooms and showers."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free to borrow",
     "phone": "831-464-6329",
@@ -82546,7 +82851,10 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5058": {
-    "about": ["Lends free beach wheelchairs."],
+    "about": [
+      "Lends free beach wheelchairs.",
+      "Storms in 2023 destroyed part of the pier, the campground and more than half of the Promenade Trail. Ask what is open."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free to borrow",
     "phone": "831-685-6500",
@@ -82579,7 +82887,10 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5059": {
-    "about": ["Lends free beach wheelchairs."],
+    "about": [
+      "Lends free beach wheelchairs.",
+      "The beach has wide views of Monterey Bay, below bluffs."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free to borrow",
     "phone": "831-724-3750",
@@ -82652,7 +82963,8 @@
   },
   "ORG-5061": {
     "about": [
-      "Lends a beach wheelchair from the lifeguard headquarters, first come, first served."
+      "Lends a beach wheelchair from the lifeguard headquarters, first come, first served.",
+      "The beach is a mile long and fairly flat. Both parking lots have accessible parking and accessible portable toilets."
     ],
     "offers": ["Equipment to borrow or rent"],
     "phone": "831-649-2808",
@@ -82730,7 +83042,8 @@
   },
   "ORG-5063": {
     "about": [
-      "Accessible trails lead to views of coves, sea lions and otters. The longest is about 0.4 mile."
+      "Accessible trails lead to views of coves, sea lions and otters. The longest is about 0.4 mile.",
+      "Easy Access Adventures are days when guides with telescopes stand along the accessible trails. A screen shows what the telescope sees."
     ],
     "phone": "831-624-4909",
     "places": {
@@ -82747,6 +83060,24 @@
         "link": "https://www.parks.ca.gov/AccessibleFeatures/Details/571",
         "about": [
           "Accessible trails lead to views of coves, sea lions and otters. The longest is about 0.4 mile."
+        ],
+        "facts": [
+          {
+            "name": "Carmelo Meadow Trail",
+            "value": "0.25 mile each way, from the entrance to Whalers Cove"
+          },
+          {
+            "name": "Lace Lichen Trail",
+            "value": "0.75 mile each way, through pine forest"
+          },
+          {
+            "name": "Other accessible trails",
+            "value": "Granite Point and Bird Island"
+          },
+          {
+            "name": "Surface",
+            "value": "Mostly packed soil, with slopes under 6%"
+          }
         ]
       }
     },
@@ -82762,7 +83093,8 @@
   },
   "ORG-5064": {
     "about": [
-      "If you can transfer to a car, staff can drive you to a point above the lighthouse during a tour."
+      "If you can transfer to a car, staff can drive you to a point above the lighthouse during a tour.",
+      "Tours take about three hours. From the drop-off point you can see some of the restored buildings. Stairs lead down to the lighthouse, and you can see it from the landing above them."
     ],
     "phone": "831-667-2315",
     "places": {
@@ -82859,7 +83191,10 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5067": {
-    "about": ["Lends a beach wheelchair at the campground kiosk."],
+    "about": [
+      "Lends a beach wheelchair at the campground kiosk.",
+      "Campsites 47 and 67 are accessible, with electricity, water and sewer. The campground restrooms are not wheelchair accessible."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "phone": "805-772-7434",
     "places": {
@@ -83010,7 +83345,11 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5071": {
-    "about": ["Lends free beach wheelchairs."],
+    "about": [
+      "Lends free beach wheelchairs.",
+      "Campsites 1, 8, 38, 52 and 62 and two group sites are accessible, with an accessible restroom and shower. So are four picnic areas and the beach store.",
+      "Parts of the bluff-top trail are fairly level and may suit strong wheelchair users. Erosion has closed the way to El Capitán."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free to borrow",
     "phone": "805-968-3834",
@@ -83042,7 +83381,11 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5072": {
-    "about": ["Lends free beach wheelchairs. Ask at the entrance station or the camp host."],
+    "about": [
+      "Lends free beach wheelchairs. Ask at the entrance station or the camp host.",
+      "Ten campsites, two group camps and picnic sites by the beach are accessible.",
+      "The Nature Trail is 0.6 mile, through sycamores and oaks. Parts of the bluff-top trail are fairly level and may suit strong wheelchair users."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "cost": "Free to borrow",
     "phone": "805-968-1033",
@@ -83073,7 +83416,11 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5073": {
-    "about": ["Lends a beach wheelchair. Call or ask at the entrance station."],
+    "about": [
+      "Lends a beach wheelchair. Call or ask at the entrance station.",
+      "A boardwalk from the parking lot leads to several accessible ways onto the beach.",
+      "The Tomol play area is an accessible playground about a Chumash village, on a 0.2-mile path from the visitor center."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "phone": "805-585-4589",
     "places": {
@@ -83134,7 +83481,10 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5075": {
-    "about": ["Lends a beach wheelchair."],
+    "about": [
+      "Lends a beach wheelchair.",
+      "More than a dozen picnic sites are accessible, with accessible paths and parking. The beach is two miles long."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "phone": "805-585-4589",
     "places": {
@@ -83637,7 +83987,11 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5088": {
-    "about": ["Lends beach wheelchairs at the entry station and puts mats on the sand."],
+    "about": [
+      "Lends beach wheelchairs at the entry station and puts mats on the sand.",
+      "The park has beaches on the ocean and on San Diego Bay. Paved tunnels join them. Tunnel 3 has some 10% slopes.",
+      "The bay side has shaded accessible picnic tables, restrooms and an outdoor shower. With permission from staff, you can be dropped off there."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "phone": "619-435-5184",
     "places": {
@@ -83717,7 +84071,11 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5090": {
-    "about": ["Has an accessible platform for getting on your own horse, at Rolling M Ranch."],
+    "about": [
+      "Has an accessible platform for getting on your own horse, at Rolling M Ranch.",
+      "Campsites 15 and 16 at Rolling M Ranch are accessible, with an accessible restroom and shower.",
+      "The Native Plant Trail is accessible, about 200 feet long. So are the Discovery Center in Brea and two shaded picnic areas beside it."
+    ],
     "phone": "951-780-6222",
     "places": {
       "ORG-5090": {
@@ -83762,7 +84120,11 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5092": {
-    "about": ["Lends an all-terrain wheelchair for the grounds, where the ground is sand."],
+    "about": [
+      "Lends an all-terrain wheelchair for the grounds, where the ground is sand.",
+      "Ramps and outside walkways lead to most of the museum. All of it can also be seen on its website.",
+      "The parking lot is hard-packed gravel, and some people will need help from there. The picnic area and nature trail are sandy and not accessible."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "phone": "661-946-3055",
     "places": {
@@ -83901,7 +84263,11 @@
     "contact": "https://www.parks.ca.gov/Contact-Us"
   },
   "ORG-5096": {
-    "about": ["Lends a manual all-terrain wheelchair for the historic grounds."],
+    "about": [
+      "Lends a manual all-terrain wheelchair for the historic grounds.",
+      "The visitor center and its exhibits are accessible to many visitors. The closest parking is on the south side of Empire Street.",
+      "The mine yard has some paved paths, but also slopes and loose gravel. Wheelchair users can arrange a ride or another way in for the tour of the Empire Cottage. Call ahead."
+    ],
     "offers": ["Equipment to borrow or rent"],
     "phone": "530-273-8522",
     "places": {
@@ -84032,7 +84398,9 @@
   },
   "ORG-5099": {
     "about": [
-      "Lends a wheelchair with balloon tires for the dirt streets of this gold-mining ghost town."
+      "Lends a wheelchair with balloon tires for the dirt streets of this gold-mining ghost town.",
+      "The first 0.18 mile of the Cemetery Trail is accessible. After that the path is steep and rough.",
+      "The last three miles of road are dirt. Snow closes the road in winter. The town is high up, and the altitude may affect you."
     ],
     "offers": ["Equipment to borrow or rent"],
     "phone": "760-616-5040",
@@ -84062,7 +84430,8 @@
         ]
       }
     },
-    "contact": "https://www.parks.ca.gov/Contact-Us"
+    "contact": "https://www.parks.ca.gov/Contact-Us",
+    "hours": ["Summer: 9 am to 6 pm", "Winter: 9 am to 4 pm"]
   },
   "ORG-5100": {
     "about": [
