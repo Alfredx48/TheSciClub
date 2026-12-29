@@ -1,7 +1,6 @@
 {
   "Is anything missing? Help us fill it in.": "Fehlt etwas? Hilf uns, es zu ergänzen.",
   "Add photos or details": "Fotos oder Infos hinzufügen",
-  "Cycling guide": "Ratgeber Handbike und Radfahren",
   "All sport guides": "Ratgeber zu allen Sportarten",
   "About Able Bodied": "Über Able Bodied",
   "Able Bodied Inc. is a nonprofit, tax-exempt charitable organization (tax ID number 99-3439521) under Section 501(c)(3) of the Internal Revenue Code. Donations are tax-deductible as allowed by law.": "Able Bodied Inc. ist eine gemeinnützige, steuerbefreite Organisation (US-Steuernummer 99-3439521) nach Section 501(c)(3) des US-Steuergesetzes. Spenden sind im Rahmen der US-Gesetze steuerlich absetzbar.",
@@ -21,6 +20,7 @@
   "Sports": "Sport",
   "Equipment": "Ausrüstung",
   "Handcycles": "Handbikes",
+  "Handcycles:": "Handbikes:",
   "Camps": "Camps",
   "Grants": "Zuschüsse",
   "Loading…": "Wird geladen…",
@@ -471,7 +471,6 @@
   "Sources ({n})": "Quellen ({n})",
   "Other sports": "Andere Sportarten",
   "All sports": "Alle Sportarten",
-  "All equipment": "Alle Ausrüstung",
   "All {x}": "{x}: alles ansehen",
   "All": "Alle",
   "Other {x} equipment": "Weitere Ausrüstung: {x}",
@@ -481,12 +480,11 @@
   "New, before options": "Neu, ohne Extras",
   "What there is, what it is good for, and what it costs.": "Was es gibt, wofür es gut ist und was es kostet.",
   "Sport, equipment or model": "Sportart, Ausrüstung oder Modell",
-  "{n} more types": {
-    "one": "{n} weitere Art",
-    "other": "{n} weitere Arten"
+  "{n} types": {
+    "one": "{n} Art",
+    "other": "{n} Arten"
   },
   "Who makes it": "Wer es herstellt",
-  "Equipment for other sports": "Ausrüstung für andere Sportarten",
   "See all {n} equipment makers": "Alle {n} Hersteller ansehen",
   "See the equipment makers": "Hersteller ansehen",
   "Equipment makers": "Hersteller von Ausrüstung",

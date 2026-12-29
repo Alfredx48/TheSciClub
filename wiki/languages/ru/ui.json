@@ -1,7 +1,6 @@
 {
   "Is anything missing? Help us fill it in.": "Чего-то не хватает? Помогите нам дополнить.",
   "Add photos or details": "Добавьте фото или подробности",
-  "Cycling guide": "Путеводитель по велоспорту",
   "All sport guides": "Путеводители по всем видам спорта",
   "About Able Bodied": "Об Able Bodied",
   "Able Bodied Inc. is a nonprofit, tax-exempt charitable organization (tax ID number 99-3439521) under Section 501(c)(3) of the Internal Revenue Code. Donations are tax-deductible as allowed by law.": "Able Bodied Inc. является некоммерческой благотворительной организацией, освобождённой от налогов (налоговый номер в США 99-3439521) по Section 501(c)(3) Налогового кодекса США. Пожертвования можно вычесть из налогов в пределах, установленных законом США.",
@@ -21,6 +20,7 @@
   "Sports": "Спорт",
   "Equipment": "Снаряжение",
   "Handcycles": "Хендбайки",
+  "Handcycles:": "Хендбайки:",
   "Camps": "Лагеря",
   "Grants": "Гранты",
   "Loading…": "Загрузка…",
@@ -483,7 +483,6 @@
   "Sources ({n})": "Источники ({n})",
   "Other sports": "Другие виды спорта",
   "All sports": "Все виды спорта",
-  "All equipment": "Всё снаряжение",
   "All {x}": "Всё: {x}",
   "All": "Всё",
   "Other {x} equipment": "Другое снаряжение: {x}",
@@ -493,13 +492,12 @@
   "New, before options": "Новое, без опций",
   "What there is, what it is good for, and what it costs.": "Что бывает, для чего и сколько стоит.",
   "Sport, equipment or model": "Спорт, снаряжение или модель",
-  "{n} more types": {
-    "one": "ещё {n} тип",
-    "few": "ещё {n} типа",
-    "many": "ещё {n} типов"
+  "{n} types": {
+    "one": "{n} тип",
+    "few": "{n} типа",
+    "many": "{n} типов"
   },
   "Who makes it": "Кто производит",
-  "Equipment for other sports": "Снаряжение для других видов спорта",
   "See all {n} equipment makers": "Все производители снаряжения ({n})",
   "See the equipment makers": "Все производители снаряжения",
   "Equipment makers": "Производители снаряжения",

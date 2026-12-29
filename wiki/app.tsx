@@ -107,7 +107,7 @@ function pageFor(
       body: later(<TypePage key={value} sport={type.sport} type={type.id} day={day} />),
       suggest: suggestForItem(type.name),
     };
-  if (kind === 'equipment') return { title: 'Equipment', body: <EquipmentPage /> };
+  if (kind === 'equipment') return { title: 'Sports equipment', body: <EquipmentPage /> };
   const item = kind === 'item' && itemName(value);
   if (item)
     return {

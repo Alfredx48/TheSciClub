@@ -1,7 +1,6 @@
 {
   "Is anything missing? Help us fill it in.": "Ontbreekt er iets? Help ons het aan te vullen.",
   "Add photos or details": "Voeg foto’s of details toe",
-  "Cycling guide": "Gids voor handbiken",
   "All sport guides": "Gidsen voor alle sporten",
   "About Able Bodied": "Over Able Bodied",
   "Able Bodied Inc. is a nonprofit, tax-exempt charitable organization (tax ID number 99-3439521) under Section 501(c)(3) of the Internal Revenue Code. Donations are tax-deductible as allowed by law.": "Able Bodied Inc. is een liefdadigheidsorganisatie zonder winstoogmerk, vrijgesteld van belasting (Amerikaans belastingnummer 99-3439521) volgens Section 501(c)(3) van de Amerikaanse belastingwet. Giften zijn aftrekbaar voor zover de Amerikaanse wet dat toestaat.",
@@ -21,6 +20,7 @@
   "Sports": "Sporten",
   "Equipment": "Materiaal",
   "Handcycles": "Handbikes",
+  "Handcycles:": "Handbikes:",
   "Camps": "Kampen",
   "Grants": "Subsidies",
   "Loading…": "Laden…",
@@ -471,7 +471,6 @@
   "Sources ({n})": "Bronnen ({n})",
   "Other sports": "Andere sporten",
   "All sports": "Alle sporten",
-  "All equipment": "Al het materiaal",
   "All {x}": "Alle {x}",
   "All": "Alle",
   "Other {x} equipment": "{x}: ander materiaal",
@@ -481,12 +480,11 @@
   "New, before options": "Nieuw, zonder opties",
   "What there is, what it is good for, and what it costs.": "Wat er is, waar het goed voor is en wat het kost.",
   "Sport, equipment or model": "Sport, materiaal of model",
-  "{n} more types": {
-    "one": "nog {n} soort",
-    "other": "nog {n} soorten"
+  "{n} types": {
+    "one": "{n} soort",
+    "other": "{n} soorten"
   },
   "Who makes it": "Wie het maakt",
-  "Equipment for other sports": "Materiaal voor andere sporten",
   "See all {n} equipment makers": "Bekijk alle {n} fabrikanten",
   "See the equipment makers": "Bekijk de fabrikanten",
   "Equipment makers": "Fabrikanten",
