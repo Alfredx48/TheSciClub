@@ -102,11 +102,9 @@ export function hubPage(html, url) {
   };
 }
 
-/** Cards whose host matches `hosts`, each read with its own page. */
-export async function hubEvents(load, { hosts }) {
-  const cards = hubCards(await load(HUB_LIST, HUB_LIST_REQUEST)).filter((card) =>
-    hosts.test(card.host_name ?? ''),
-  );
+/** Every card but those `skip` says to leave, each read with its own page. */
+export async function hubEvents(load, { skip = () => false } = {}) {
+  const cards = hubCards(await load(HUB_LIST, HUB_LIST_REQUEST)).filter((card) => !skip(card));
   const out = [];
   for (const { list_date, ...card } of cards) {
     const { dates, ...page } = hubPage(await load(card.url), card.url);

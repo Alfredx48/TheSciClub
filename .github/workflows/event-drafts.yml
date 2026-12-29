@@ -1,6 +1,7 @@
-# Starts the event drafts check: a Claude Code scheduled task that reads BORP's and Shared
-# Adventures' own calendars, checks new and changed events and saves them as drafts in the test
-# database (jobs/event-ingest/drafts). Members see none of it.
+# Starts the event drafts check: a Claude Code scheduled task that reads BORP's, Shared
+# Adventures' and ParaCliffHangers' own calendars and Adaptive Rec Hub, checks new and changed
+# events and saves them as drafts in the test database (jobs/event-ingest/drafts). Members see
+# none of it.
 #
 # This only starts it. The answer is a link to the session, not its result, so a green run here
 # means "started": what it found is in that session and on Admin > New events.

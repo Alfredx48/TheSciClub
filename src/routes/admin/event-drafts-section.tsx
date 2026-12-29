@@ -22,6 +22,7 @@ const ZONE = 'America/Los_Angeles';
 const SOURCE: Record<string, string> = {
   borp: 'BORP’s calendar',
   'shared-adventures': 'Shared Adventures’ calendar',
+  paracliffhangers: 'ParaCliffHangers’ page',
   hub: 'Adaptive Rec Hub',
 };
 const PARTS: readonly (readonly [DraftPart, string, string])[] = [
@@ -315,7 +316,7 @@ function DraftCard({
 }
 
 /**
- * Admin → New events: what the new import read from BORP's and Shared Adventures' own calendars,
+ * Admin → New events: what the new import read from the organizers' own calendars,
  * and the hub's copies of them, for a person to compare. Members see none of it.
  */
 export function EventDraftsSection() {
@@ -364,7 +365,7 @@ export function EventDraftsSection() {
         New events
       </h2>
       <p className="mt-1 text-[0.8125rem] text-grey leading-[1.45]">
-        Read from BORP’s and Shared Adventures’ own calendars. Members don’t see these yet.
+        Read from the organizers’ own calendars and Adaptive Rec Hub. Members don’t see these yet.
       </p>
       <SegmentPills
         segments={PARTS.map(
