@@ -26,13 +26,20 @@ site is: a change here never makes an installed app reload.
   A place names the programs that meet there, and what to know before going,
   such as that a chair is kept somewhere else. No people. It stands in
   for a public, read-only view in the database, which replaces it when the
-  organizations move there. `organizations.ts` is the only file that reads it.
+  organizations move there. `organizations.ts` reads it.
 - Every organization has a page (`/org/`, by its `slug`), which the map and the list
   open. What it says beyond the map is in `data/organization-pages.json`: what they
-  offer, addresses and days, equipment, contact, photos. It is loaded with the first
-  such page. Only an organization's own email is in it, never a person's, and what is
+  offer, addresses and days, equipment, contact, photos. Only an organization's own email is in it, never a person's, and what is
   not known is left out: the page asks its readers for it. The photos that
   were on the old wiki are in `public/org-photos/`.
+- **A page loads only what it shows.** All organizations together are several megabytes, so
+  `organizations.ts` comes with the map (`lazy-find.tsx`) and `every-details.ts` with the map's
+  filters, and nothing else may import them: the build stops if every page would. An
+  organization's page has its own data in its HTML, or, when it is opened from another page,
+  gets it from one of the files in `/organizations/` (`known.ts`, `bring.ts`). What other pages
+  need of all organizations, such as how many there are or who has a handcycle, is worked out by
+  the build: `counts.ts`, `equipped.ts`, `linked.ts` and `said.ts` (`workedOut` in
+  `vite.wiki.config.ts`).
 - A sport's page is at `/sport/`.
   Only the sports that are open (`sports.ts`) have one, and only their places and
   makers are listed: the others stay in the data until their guide is written.

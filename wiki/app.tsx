@@ -2,6 +2,7 @@ import {
   lazy,
   type ReactNode,
   Suspense,
+  startTransition,
   useCallback,
   useEffect,
   useLayoutEffect,
@@ -9,6 +10,7 @@ import {
   useState,
 } from 'react';
 import { type Page, pageInAddress, putInAddress } from './address';
+import { bring } from './bring';
 import { CampPage } from './camp-page';
 import { campOf } from './camps';
 import { CampsPage } from './camps-page';
@@ -19,11 +21,12 @@ import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
 import { itemName, typeNamed } from './guides';
 import { handcycleOf, isStyle, styleOf } from './handcycles';
+import { organizationOf } from './known';
 import { LandingPage } from './landing-page';
 import { wordsFor } from './languages/load';
 import { translate } from './languages/words';
 import { MakersPage } from './makers-page';
-import { makerOf, organizationOf } from './organizations';
+import { makerOf } from './organization';
 import { startRemembering } from './remembered';
 import {
   type Open,
@@ -195,25 +198,35 @@ export function App({ page, part = '', written }: AppProps) {
   const [shown, setShown] = useState<Shown>({ page, part, back: !part });
   const [day, setDay] = useState(written);
   useEffect(() => {
-    setDay(today());
+    // Not at once: what is still on its way would be taken off the screen.
+    startTransition(() => {
+      setDay(today());
+    });
     startRemembering();
   }, []);
   const { body, suggest } = pageFor(shown.page, day);
   const title = titleOf(shown.page, day);
 
-  // In another language a page's words come first. Only the page asked for last is shown.
+  // An organization's page, and in another language a page's words, come first. Only the page asked for last is shown.
   const asked = useRef(0);
   const show = useCallback((next: Shown) => {
     asked.current += 1;
     const turn = asked.current;
     const words = wordsFor(next.page);
-    if (!words) {
+    const organization = bring(next.page);
+    if (!words && !organization) {
       setShown(next);
       return;
     }
-    void words.then(() => {
-      if (turn === asked.current) setShown(next);
-    });
+    Promise.all([words, organization]).then(
+      () => {
+        if (turn === asked.current) setShown(next);
+      },
+      () => {
+        // The address is already the new one, whose HTML has it all.
+        if (turn === asked.current) window.location.reload();
+      },
+    );
   }, []);
   const open = useCallback<Open>(
     (page, part) => {

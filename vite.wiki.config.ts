@@ -1,9 +1,8 @@
-import { cpSync, readFileSync } from 'node:fs';
+import { cpSync } from 'node:fs';
 import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import { defineConfig, type Plugin } from 'vite';
-import { saidIn } from './wiki/activities.ts';
+import { defineConfig, type Plugin, runnerImport } from 'vite';
 
 /**
  * The public wiki (wiki/README.md): its own build into dist-wiki/, apart from the app, as the
@@ -30,22 +29,48 @@ function sharedFiles(): Plugin {
   };
 }
 
-/** Which places have tennis, and so on, worked out now: wiki/said.ts would bring every page's text along. */
-function saidFile(): Plugin {
-  const read = (name: string): unknown =>
-    JSON.parse(readFileSync(path.join(root, `wiki/data/${name}.json`), 'utf8'));
+const ALIAS = { '@': path.join(root, 'src'), 'wiki-words': path.join(root, 'wiki/languages') };
+
+/**
+ * What these files say is read from the data of every organization, which is several megabytes: it
+ * is worked out now, and only what comes out is in the build.
+ */
+function workedOut(): Plugin {
+  const files = ['said', 'counts', 'linked', 'equipped'].map((name) =>
+    path.join(root, `wiki/${name}.ts`),
+  );
   return {
-    name: 'wiki-said',
+    name: 'wiki-worked-out',
+    apply: 'build',
     enforce: 'pre',
-    load(id) {
-      if (id.split('?')[0] !== path.join(root, 'wiki/said.ts')) return null;
-      const pages = Object.assign(
-        {},
-        read('organization-pages'),
-        read('organization-pages-europe'),
-      ) as Parameters<typeof saidIn>[1];
-      const organizations = read('organizations') as Parameters<typeof saidIn>[0];
-      return `export const SAID = ${JSON.stringify(saidIn(organizations, pages))};`;
+    async load(id) {
+      const file = files.find((one) => one === id.split('?')[0]);
+      if (!file) return null;
+      const { module } = await runnerImport<Record<string, unknown>>(file, {
+        root,
+        configFile: false,
+        logLevel: 'error',
+        resolve: { alias: ALIAS },
+      });
+      return Object.entries(module)
+        .map(([name, value]) => `export const ${name} = ${JSON.stringify(value)};`)
+        .join('\n');
+    },
+    generateBundle({ dir }, bundle) {
+      if (!dir?.endsWith('dist-wiki')) return;
+      // What every page loads: one import too many here once made each wait for all organizations.
+      const always = new Set<string>();
+      const add = (name: string) => {
+        const chunk = bundle[name];
+        if (chunk?.type !== 'chunk' || always.has(name)) return;
+        always.add(name);
+        for (const id of chunk.moduleIds)
+          if (/wiki\/data\/(?:organization|items|events)/.test(id))
+            this.error(`${path.relative(root, id)} would load with every page (wiki/README.md)`);
+        for (const next of chunk.imports) add(next);
+      };
+      for (const chunk of Object.values(bundle))
+        if (chunk.type === 'chunk' && chunk.isEntry) add(chunk.fileName);
     },
   };
 }
@@ -108,12 +133,12 @@ export default defineConfig({
   plugins: [
     react({ jsxImportSource: 'wiki-words' }),
     tailwindcss(),
-    saidFile(),
+    workedOut(),
     sharedFiles(),
     headersFile(),
   ],
   resolve: {
-    alias: { '@': path.join(root, 'src'), 'wiki-words': path.join(root, 'wiki/languages') },
+    alias: ALIAS,
   },
   build: {
     outDir: path.join(root, 'dist-wiki'),

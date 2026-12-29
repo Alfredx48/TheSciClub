@@ -1,6 +1,7 @@
 import { HandCoins, SlidersHorizontal, Wrench, X } from 'lucide-react';
 import { Fragment, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ACTIVITIES } from './activities';
+import { COUNTED_SPORTS } from './counted-sports';
 import { FilterSheet, filtersInWords } from './filter-sheet';
 import { askedFor, type Filters, howMany, NO_FILTERS } from './filters';
 import { GuideLinks } from './guide-links';
@@ -10,23 +11,20 @@ import { WikiMap } from './lazy-map';
 import type { Camera } from './map';
 import { MapCredit } from './map-credit';
 import { apart, aroundSpot, useNear } from './near';
-import type * as Known from './organization-filters';
 import {
   byOrganization,
-  COUNTED_SPORTS,
   isPlaced,
   type Kind,
   MAKERS,
-  matching,
-  ONLY_FUNDERS,
-  ORGANIZATIONS,
   type Organization,
   type Place,
   type Placed,
   pageOf,
   shownPlaces,
   townOf,
-} from './organizations';
+} from './organization';
+import type * as Known from './organization-filters';
+import { matching, ONLY_FUNDERS, ORGANIZATIONS } from './organizations';
 import { GREEN } from './pins';
 import { type Region, remember, remembered } from './remembered';
 import { SearchField } from './search-field';
@@ -215,7 +213,7 @@ interface View {
   camera: Camera;
 }
 
-interface FindProps {
+export interface FindProps {
   /** Null to offer them all. */
   kind: Kind;
   /** Of all of them, the one to begin with. */

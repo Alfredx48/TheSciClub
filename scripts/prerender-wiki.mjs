@@ -39,6 +39,7 @@ const {
   report,
   ROBOTS_TXT,
   sitemaps,
+  toldShares,
   write,
 } = await import(pathToFileURL(path.join(BUNDLE, 'written-pages.js')).href);
 const shell = isMainThread
@@ -78,6 +79,9 @@ async function writeIn(language) {
 if (isMainThread) {
   // An address that names no page: the front page, for the browser to fill in.
   await writeFile(path.join(OUT, '404.html'), shell);
+  const shares = toldShares();
+  await mkdir(path.join(OUT, path.dirname(shares[0][0])), { recursive: true });
+  for (const [name, share] of shares) await writeFile(path.join(OUT, name), share);
   // Each language takes most of a minute, so they are shared out.
   const waiting = [...LANGUAGE_IDS];
   const help = async () => {

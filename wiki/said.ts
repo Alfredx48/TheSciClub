@@ -5,7 +5,7 @@ import organizations from './data/organizations.json';
 
 /**
  * Which places have tennis, and so on. Those pages are far too much to load with the map, so the
- * build puts what comes out here in this file's place (`saidFile` in vite.wiki.config.ts).
+ * build puts what comes out here in this file's place (`workedOut` in vite.wiki.config.ts).
  */
 export const SAID: Said = saidIn(organizations, { ...pages, ...europe } as Parameters<
   typeof saidIn

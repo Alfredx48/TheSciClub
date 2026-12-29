@@ -9,19 +9,14 @@ import { Fact } from './facts';
 import { GrantBrief } from './grant-cards';
 import { funderBehind } from './grants';
 import { HANDCYCLES, styleOf } from './handcycles';
+import { detailsOf } from './known';
 import { LatestNews } from './latest-news';
 import { WikiMap } from './lazy-map';
 import { MapCredit } from './map-credit';
 import { postsOf } from './news';
 import { together } from './order';
-import {
-  type Details,
-  detailsOf,
-  type Equipment,
-  isForCycling,
-  withExample,
-} from './organization-pages';
-import { isPlaced, type Organization, type Place, townOf } from './organizations';
+import { isPlaced, type Organization, type Place, townOf } from './organization';
+import { type Details, type Equipment, isForCycling, withExample } from './organization-pages';
 import { type Photo, Photos } from './photos';
 import { dial, directions, Note, noteOf, PHONE } from './place-facts';
 import { PlaceSheet } from './place-sheet';

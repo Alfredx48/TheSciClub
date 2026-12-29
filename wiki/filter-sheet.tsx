@@ -1,14 +1,10 @@
 import { HandCoins, Search, Wrench } from 'lucide-react';
 import { type ComponentType, type ReactNode, useId, useMemo, useState } from 'react';
+import { COUNTED_SPORTS } from './counted-sports';
 import { type Cost, type Filters, howMany, type List, NO_FILTERS, type Offer } from './filters';
+import { byOrganization, type Kind, type Organization } from './organization';
 import type * as Known from './organization-filters';
-import {
-  byOrganization,
-  COUNTED_SPORTS,
-  type Kind,
-  matching,
-  type Organization,
-} from './organizations';
+import { matching } from './organizations';
 import { Sheet } from './sheet';
 import { HANDCYCLING_ONLY } from './sports';
 

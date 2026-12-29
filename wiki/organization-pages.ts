@@ -1,7 +1,5 @@
-import data from './data/organization-pages.json';
-import europe from './data/organization-pages-europe.json';
 import { HANDCYCLES, styleOf } from './handcycles';
-import { makerOf, type Organization } from './organizations';
+import { makerOf } from './organization';
 import type { SportId } from './sports';
 import type { VideoLink } from './video';
 
@@ -103,12 +101,6 @@ export interface Details {
   equipment?: readonly Equipment[];
   places?: Readonly<Record<string, PlaceDetails>>;
 }
-
-/** In two files, since one is too large for the tools that check it. */
-const PAGES = { ...data, ...europe } as unknown as Readonly<Record<string, Details>>;
-
-/** The only reader of data/organization-pages*.json, which are loaded with the first page that needs it. */
-export const detailsOf = ({ id }: Organization): Details => PAGES[id] ?? {};
 
 /** Where only its maker is known, one that the maker sells stands for it, of the same style if there is one. */
 export function withExample(item: Equipment): Equipment {

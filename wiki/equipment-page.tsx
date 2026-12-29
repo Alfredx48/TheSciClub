@@ -1,10 +1,11 @@
 import { Search } from 'lucide-react';
 import { useMemo, useState } from 'react';
+import { COUNTED_SPORTS } from './counted-sports';
 import { GuideLinks } from './guide-links';
 import { guidesFor } from './guide-search';
 import { inUse, typesOf } from './guides';
 import { StyleCards } from './handcycle-cards';
-import { COUNTED_SPORTS, MAKER_COUNT } from './organizations';
+import { MAKER_COUNT } from './organization';
 import { HEADING, LINK, PageLink, WIDTH } from './shell';
 
 const FOUND = 9;

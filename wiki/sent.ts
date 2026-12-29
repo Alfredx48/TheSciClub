@@ -1,5 +1,5 @@
 import data from './data/sent.json';
-import type { Organization } from './organizations';
+import type { Organization } from './organization';
 import type { Photo } from './photos';
 import type { SportId } from './sports';
 

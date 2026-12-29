@@ -1,6 +1,6 @@
 import type { Filters } from './filters';
 import type { Camera } from './map';
-import type { Kind } from './organizations';
+import type { Kind } from './organization';
 
 /** The part of the world the map shows, where nothing is searched for. */
 export type Region = 'near' | 'usa' | 'world';

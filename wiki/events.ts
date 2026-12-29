@@ -1,5 +1,5 @@
-import data from './data/events.json';
-import type { Organization } from './organizations';
+import { toldOf } from './known';
+import type { Organization } from './organization';
 
 export interface CalendarEvent {
   title: string;
@@ -15,7 +15,8 @@ export interface CalendarEvent {
   link?: string;
 }
 
-interface Calendar {
+/** As data/events.json has it, which events/read.mjs writes from the organizations' own websites. */
+export interface Calendar {
   /** Their own calendar. */
   link: string;
   /** The day it was read. */
@@ -23,12 +24,9 @@ interface Calendar {
   events: readonly CalendarEvent[];
 }
 
-/** Written by events/read.mjs from the organizations' own websites. */
-const CALENDARS = data as unknown as Readonly<Record<string, Calendar>>;
-
 /** What is still to come on their calendar, the next first, or null where nothing is known. */
-export function calendarOf({ id }: Organization, day: string): Calendar | null {
-  const known = CALENDARS[id];
+export function calendarOf(organization: Organization, day: string): Calendar | null {
+  const known = toldOf(organization)?.calendar;
   if (!known) return null;
   const events = known.events
     .map((event) => ({
