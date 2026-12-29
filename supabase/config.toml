@@ -536,3 +536,8 @@ enabled = true
 # (number_claim_may_send) and Twilio Verify's stand in. 20261204010000.
 [functions.claim-number]
 verify_jwt = false
+
+# The event import's one way in: a script in a Claude Code scheduled task, which has no Supabase
+# session. EVENT_DRAFTS_KEY is checked instead (20261229230000).
+[functions.event-drafts]
+verify_jwt = false
