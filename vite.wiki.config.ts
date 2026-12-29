@@ -4,6 +4,8 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
 import { saidIn } from './wiki/activities.ts';
+import { formFiles } from './wiki/form-data.ts';
+import type { Read } from './wiki/form-data-types.ts';
 
 /**
  * The public wiki (wiki/README.md): its own build into dist-wiki/, apart from the app, as the
@@ -46,6 +48,33 @@ function saidFile(): Plugin {
       ) as Parameters<typeof saidIn>[1];
       const organizations = read('organizations') as Parameters<typeof saidIn>[0];
       return `export const SAID = ${JSON.stringify(saidIn(organizations, pages))};`;
+    },
+  };
+}
+
+/** What the form for updates fills in (wiki/form-data.ts). */
+function formData(): Plugin {
+  const read = ((name: string) =>
+    JSON.parse(
+      readFileSync(
+        path.join(
+          root,
+          name === 'camps' ? 'jobs/event-ingest/camps.json' : `wiki/data/${name}.json`,
+        ),
+        'utf8',
+      ),
+    )) as Read;
+  return {
+    name: 'wiki-form-data',
+    // Not for the build that only writes the pages.
+    apply: (config, { command }) => command === 'build' && !config.build?.ssr,
+    generateBundle() {
+      for (const [name, data] of formFiles(read))
+        this.emitFile({
+          type: 'asset',
+          fileName: `form/${name}.json`,
+          source: JSON.stringify(data),
+        });
     },
   };
 }
@@ -109,6 +138,7 @@ export default defineConfig({
     react({ jsxImportSource: 'wiki-words' }),
     tailwindcss(),
     saidFile(),
+    formData(),
     sharedFiles(),
     headersFile(),
   ],
