@@ -639,6 +639,27 @@
         "page": "https://www.ozasa.org",
         "alt": "A bowler in a wheelchair.",
         "fills": true
+      },
+      "game-badminton": {
+        "src": "/org-photos/rsc-berlin-e-v-6b.webp",
+        "from": "rscberlin.de",
+        "page": "https://rscberlin.de/abteilungen/badminton/",
+        "alt": "A player in a wheelchair reaches up for the shuttle.",
+        "fills": true
+      },
+      "game-handball": {
+        "src": "/org-photos/vsg-darmstadt-6b.webp",
+        "from": "vsg-darmstadt.de",
+        "page": "https://www.vsg-darmstadt.de/rollstuhl-handball/termine-1",
+        "alt": "A wheelchair handball player throws between two defenders.",
+        "fills": true
+      },
+      "game-power-hockey": {
+        "src": "/org-photos/philadelphia-powerplay-a.webp",
+        "from": "philadelphiapowerplay.com",
+        "page": "https://philadelphiapowerplay.com/powerhockey/",
+        "alt": "Power hockey players in power chairs reach for the ball.",
+        "fills": true
       }
     },
     "fishing": {
@@ -1727,6 +1748,13 @@
     "trekinetic-k2-mk3": "Trekinetic K2 MK3",
     "trekinetic-k2-plus-one": "Trekinetic K2 Plus One",
     "triride-t-rocks": "Triride T-Rocks",
-    "whirlwind-wheelchair-international-roughrider": "Whirlwind Wheelchair International RoughRider"
+    "whirlwind-wheelchair-international-roughrider": "Whirlwind Wheelchair International RoughRider",
+    "decathlon-fw500": "Decathlon FW500",
+    "offcarr-zodiac": "Offcarr Zodiac",
+    "british-fencing-swordseat": "British Fencing SwordSeat",
+    "ikan-bowler": "IKAN Bowler",
+    "volt-hockey-chair": "Volt Hockey Chair",
+    "invacare-tdx2-sprint": "Invacare TDX2 Sprint",
+    "silver-spring-ez-bowler": "Silver Spring EZ-Bowler"
   }
 }

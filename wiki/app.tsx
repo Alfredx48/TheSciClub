@@ -17,6 +17,7 @@ import { CampsPage } from './camps-page';
 import { today } from './dates';
 import { EquipmentPage } from './equipment-page';
 import { FunderPage } from './funder-page';
+import { gameOf } from './games';
 import { funderOf, isNeed } from './grants';
 import { GrantsPage } from './grants-page';
 import { itemName, typeNamed } from './guides';
@@ -59,6 +60,7 @@ const HandcyclePage = lazy(() =>
 const GuidePage = lazy(() =>
   import('./guide-pages').then(({ GuidePage }) => ({ default: GuidePage })),
 );
+const GamePage = lazy(() => import('./game-page').then(({ GamePage }) => ({ default: GamePage })));
 const TypePage = lazy(() =>
   import('./guide-pages').then(({ TypePage }) => ({ default: TypePage })),
 );
@@ -99,6 +101,12 @@ function pageFor(
         ) : (
           later(<GuidePage key={value} sport={value} day={day} />)
         ),
+    };
+  const game = kind === 'sport' && gameOf(value);
+  if (game)
+    return {
+      title: game.name,
+      body: later(<GamePage key={value} sport={game.sport} game={game} day={day} />),
     };
   const type = kind === 'equipment' && typeNamed(value);
   if (type)

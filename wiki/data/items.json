@@ -11454,5 +11454,187 @@
         "poster": "/photos/video-KAv5Q2SSw_g.webp"
       }
     ]
+  },
+  {
+    "slug": "decathlon-fw500",
+    "name": "Decathlon FW500",
+    "sport": "court",
+    "madeBy": "Decathlon",
+    "about": "Adjustable fencing chair, for beginners and competitions.",
+    "price": "£2,499.99",
+    "checked": "December 2026",
+    "link": "https://www.decathlon.co.uk/p/fencing-adjustable-wheelchair-fw500/_/R-p-341875",
+    "pictures": [
+      {
+        "src": "/guide/075db4a0ed30d4bf.webp",
+        "from": "decathlon.co.uk",
+        "page": "https://www.decathlon.co.uk/p/fencing-adjustable-wheelchair-fw500/_/R-p-341875"
+      },
+      {
+        "src": "/guide/6659311a2f3b093b.webp",
+        "from": "decathlon.co.uk",
+        "page": "https://www.decathlon.co.uk/p/fencing-adjustable-wheelchair-fw500/_/R-p-341875"
+      }
+    ],
+    "specs": {
+      "Weight": "31.5 to 33.1 lb (14.3 to 15 kg)",
+      "Max rider weight": "265 lb (120 kg)",
+      "Seat width": "15.7 or 18.1 in (40 or 46 cm)",
+      "Back height": "9.8 to 15.4 in (25 to 39 cm)",
+      "Wheels": "25 in",
+      "Frame": "7020 aluminum"
+    },
+    "sources": ["https://www.decathlon.co.uk/p/fencing-adjustable-wheelchair-fw500/_/R-p-341875"]
+  },
+  {
+    "slug": "offcarr-zodiac",
+    "name": "Offcarr Zodiac",
+    "maker": "offcarr",
+    "sport": "court",
+    "about": "Made-to-measure fencing chair.",
+    "checked": "December 2026",
+    "link": "https://medicalexpo.com/prod/off-carr/product-113230-1110389.html",
+    "pictures": [
+      {
+        "src": "/guide/a6b241c9dbab795c.webp",
+        "from": "medicalexpo.com",
+        "page": "https://medicalexpo.com/prod/off-carr/product-113230-1110389.html"
+      }
+    ],
+    "specs": {
+      "Seat width": "13.4 to 19.7 in (34 to 50 cm)",
+      "Wheels": "24, 25 or 26 in",
+      "Frame": "Aluminum"
+    },
+    "sources": ["https://medicalexpo.com/prod/off-carr/product-113230-1110389.html"]
+  },
+  {
+    "slug": "british-fencing-swordseat",
+    "name": "British Fencing SwordSeat",
+    "sport": "court",
+    "madeBy": "British Fencing",
+    "about": "A plywood seat that clubs cut and slot together.",
+    "price": "About £150 of plywood",
+    "checked": "December 2026",
+    "link": "https://www.britishfencing.com/fencing-101/disability-fencing-101/swordseat/",
+    "pictures": [
+      {
+        "src": "/guide/376a95cf303bc16b.webp",
+        "from": "britishfencing.com",
+        "page": "https://www.britishfencing.com/fencing-101/disability-fencing-101/swordseat/"
+      }
+    ],
+    "sources": [
+      "https://www.britishfencing.com/fencing-101/disability-fencing-101/swordseat/",
+      "https://www.bath.ac.uk/announcements/bath-designed-swordseattm-fencing-chair-launched-by-british-fencing/"
+    ],
+    "note": "Only for practice in a club, with a coach trained for it."
+  },
+  {
+    "slug": "ikan-bowler",
+    "name": "IKAN Bowler",
+    "sport": "court",
+    "madeBy": "Manufacturing Genuine Thrills",
+    "about": "A bowling ramp fixed to a power chair. Drive, brake, and the ball rolls.",
+    "price": "$795 in 2019",
+    "usd": 795,
+    "quad": true,
+    "checked": "December 2026",
+    "link": "https://ikanbowler.com/",
+    "pictures": [
+      {
+        "src": "/guide/00e934babfb09d9c.webp",
+        "from": "ikanbowler.com",
+        "page": "https://ikanbowler.com/",
+        "fills": true
+      },
+      {
+        "src": "/guide/49532052e455fae7.webp",
+        "from": "ikanbowler.com",
+        "page": "https://ikanbowler.com/",
+        "fills": true
+      }
+    ],
+    "specs": {
+      "Fits": "Most straight or sport-style legrests"
+    },
+    "sources": ["https://ikanbowler.com/", "https://newmobility.com/opening-up-the-lanes/"]
+  },
+  {
+    "slug": "silver-spring-ez-bowler",
+    "name": "Silver Spring EZ-Bowler",
+    "sport": "court",
+    "madeBy": "Silver Spring",
+    "about": "A steel ramp that stands on the lane in front of your chair.",
+    "price": "$44.99",
+    "usd": 45,
+    "checked": "December 2026",
+    "link": "https://www.discountramps.com/bowling-ramp/p/BWL-RAMP",
+    "pictures": [
+      {
+        "src": "/guide/31e1911a3ee2a8c9.webp",
+        "from": "discountramps.com",
+        "page": "https://www.discountramps.com/bowling-ramp/p/BWL-RAMP"
+      }
+    ],
+    "specs": {
+      "Weight": "13 lb",
+      "Length": "58 in",
+      "Width": "26.25 in",
+      "Height": "24.5 in",
+      "Heaviest ball": "20 lb"
+    },
+    "sources": ["https://www.discountramps.com/bowling-ramp/p/BWL-RAMP"]
+  },
+  {
+    "slug": "volt-hockey-chair",
+    "name": "Volt Hockey Chair",
+    "sport": "court",
+    "madeBy": "Volt Hockey",
+    "about": "A low electric cart with the stick on the front, for volt hockey: three on each side.",
+    "price": "Price on request",
+    "quad": true,
+    "checked": "December 2026",
+    "link": "https://www.johnpreston.ie/volt-hockey-chair",
+    "pictures": [
+      {
+        "src": "/guide/6ae366d46ade8ae4.webp",
+        "from": "johnpreston.ie",
+        "page": "https://www.johnpreston.ie/volt-hockey-chair"
+      }
+    ],
+    "specs": {
+      "Weight": "88 lb",
+      "Length": "55.1, 57.1 or 59.1 in by size",
+      "Width": "27.6 in",
+      "Top speed": "9 mph (15 km/h)",
+      "Max rider weight": "240 lb (109 kg)",
+      "Battery": "Up to 1.5 hours of play"
+    },
+    "sources": ["https://www.johnpreston.ie/volt-hockey-chair"]
+  },
+  {
+    "slug": "invacare-tdx2-sprint",
+    "name": "Invacare TDX2 Sprint",
+    "sport": "court",
+    "madeBy": "Invacare",
+    "about": "A mid-wheel power chair with a bumper for power soccer.",
+    "price": "From £4,914",
+    "quad": true,
+    "checked": "December 2026",
+    "link": "https://livingmadeeasy.org.uk/product/tdx2-sprint-football-powerchair",
+    "pictures": [
+      {
+        "src": "/guide/c04e8d377212438e.webp",
+        "from": "livingmadeeasy.org.uk",
+        "page": "https://livingmadeeasy.org.uk/product/tdx2-sprint-football-powerchair"
+      }
+    ],
+    "specs": {
+      "Range": "24 miles (39 km)",
+      "Drive": "Mid-wheel, six wheels"
+    },
+    "sources": ["https://livingmadeeasy.org.uk/product/tdx2-sprint-football-powerchair"],
+    "type": "power-soccer"
   }
 ]

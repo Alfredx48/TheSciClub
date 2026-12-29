@@ -44,6 +44,11 @@ site is: a change here never makes an installed app reload.
   Only the sports that are open (`sports.ts`) have one, and only their places and
   makers are listed: the others stay in the data until their guide is written.
   Cycling's begins with the types of handcycles (`handcycles.ts`).
+- A single sport out of a bigger group, such as `/sport/wheelchair-basketball`, has a page too
+  (`games.ts`, `game-page.tsx`): its own map, the chair made for it, models, how to play and how
+  to begin. For another one, add a line to `games.ts`, its text to `data/games.json`, and its
+  entry under `sports` and photo (`game-<id>`) to the guide it belongs to. The map shows who has
+  the activity named there (`activities.ts`).
 - The pictures are Able Bodied's own or already on its website.
 - Every organization that gives grants has a page (`/grant/`), with each of its
   grants on it: when to apply, how long the money waits, who can and who can't, what to

@@ -1,12 +1,21 @@
 import type { ReactNode } from 'react';
-import { inUse } from './guides';
+import { inUse, type Picture } from './guides';
 import { Credit } from './rich-text';
 import { SPORTS, type SportId } from './sports';
 
 /** What a sport's page begins with: its name, a few words, and somebody at it where there is a photo. */
-export function SportTop({ sport, children }: { sport: SportId; children: ReactNode }) {
-  const { name, icon: Icon } = SPORTS.find(({ id }) => id === sport) ?? SPORTS[0];
-  const photo = inUse(sport);
+export function SportTop({
+  sport,
+  game,
+  children,
+}: {
+  sport: SportId;
+  /** One of the sports it is made of, such as wheelchair basketball. */
+  game?: { name: string; photo: Picture | undefined };
+  children: ReactNode;
+}) {
+  const { name: whole, icon: Icon } = SPORTS.find(({ id }) => id === sport) ?? SPORTS[0];
+  const { name, photo } = game ?? { name: whole, photo: inUse(sport) };
   return (
     <div
       className={`mt-1 overflow-hidden rounded-3xl bg-navy text-white ${photo ? 'lg:grid lg:min-h-80 lg:grid-cols-2' : ''}`}
@@ -16,7 +25,7 @@ export function SportTop({ sport, children }: { sport: SportId; children: ReactN
           <span className="grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-white text-navy sm:h-16 sm:w-16">
             <Icon aria-hidden="true" className="h-8 w-8 sm:h-9 sm:w-9" />
           </span>
-          <h1 className="font-bold font-display text-[2rem] leading-[1.1] sm:text-[2.625rem]">
+          <h1 className="min-w-0 hyphens-auto font-bold [overflow-wrap:anywhere] font-display text-[2rem] leading-[1.1] sm:text-[2.625rem]">
             {name}
           </h1>
         </div>

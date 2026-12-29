@@ -1,3 +1,4 @@
+import type { ActivityId } from './activities';
 import data from './data/organizations.json';
 import { GIVERS } from './grants';
 import { HANDCYCLES } from './handcycles';
@@ -113,8 +114,8 @@ const searched = new Map(
 
 const HAVE = new Map(Object.entries(SAID).map(([activity, ids]) => [activity, new Set(ids)]));
 
-/** What is shown and has every one of these words, or offers the sport they name where they say. */
-export function matching(kind: Kind, words: string): Place[] {
+/** What is shown and has every one of these words, or offers the sport they name where they say. With an activity, only those that say they have it, and not who makes chairs for it. */
+export function matching(kind: Kind, words: string, activity?: ActivityId): Place[] {
   // Each word from its beginning, so that "co" finds Colorado and not Moscow.
   const has = (id: string, each: readonly string[]) => {
     const text = ` ${searched.get(id) ?? ''}`;
@@ -129,7 +130,10 @@ export function matching(kind: Kind, words: string): Place[] {
   const only = meant?.activity === 'tennis' && meant.rest === '';
   const otherTennis = (id: string) =>
     only && HAVE.get('table-tennis')?.has(id) === true && !HAVE.get('tennis')?.has(id);
-  return offering(kind).filter(
+  const those = activity
+    ? offering(kind).filter(({ id, maker }) => !maker && HAVE.get(activity)?.has(id) === true)
+    : offering(kind);
+  return those.filter(
     ({ id, maker, organization, sports }) =>
       ((has(id, each) || has(id, english)) && !otherTennis(id)) ||
       (meant !== null &&

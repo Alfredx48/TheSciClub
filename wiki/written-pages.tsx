@@ -3,9 +3,11 @@ import { prerender } from 'react-dom/static.edge';
 import { hrefOf, type Page } from './address';
 import { App, titleOf } from './app';
 import { CAMPS, campOf } from './camps';
-import { COUNTED_SPORTS } from './counted-sports';
+import { COUNTED_SPORTS, countsOfActivity } from './counted-sports';
+import GAME_PAGES from './data/games.json';
 import { today } from './dates';
 import { EVERYTHING_TOLD } from './everything-told';
+import { GAMES, gameOf } from './games';
 import { FUNDERS, funderOf, NEEDS } from './grants';
 import { type Guide, ITEM_NAMES, typeNamed, typesOf } from './guides';
 import { HANDCYCLES, handcycleOf, STYLES } from './handcycles';
@@ -25,7 +27,7 @@ import { EVERY_MAKER, MAKERS } from './organization';
 import { EVERY_ORGANIZATION, ORGANIZATIONS } from './organizations';
 import { robotsTxt } from './robots';
 import { SUGGEST } from './shell';
-import { HANDCYCLING_ONLY, SPORTS } from './sports';
+import { HANDCYCLING_ONLY, isOpen, SPORTS } from './sports';
 
 /**
  * Every page of the wiki as HTML with its words in it, for search engines and for whoever
@@ -74,6 +76,12 @@ export const PAGES: readonly Written[] = [
     },
     { page: `map=${id}`, about: `${name}: adaptive programs on a map.` },
   ]),
+  ...GAMES.filter(({ sport }) => isOpen(sport)).map(
+    ({ slug, name, activity }): Written => ({
+      page: `sport=${slug}`,
+      about: `${name}: ${countsOfActivity(activity).organizations} organizations on a map, equipment and how to start.`,
+    }),
+  ),
   ...SPORTS.map(
     ({ id, name }): Written => ({
       page: `camps=${id}`,
@@ -146,7 +154,12 @@ function dataOf(page: Page): unknown {
       organization && [detailsOf(organization), CAMPS.filter(({ org }) => org === organization.id)]
     );
   }
-  if (kind === 'sport') return guide(value);
+  if (kind === 'sport') {
+    const game = gameOf(value);
+    if (!game) return guide(value);
+    const { sports, accessories } = guide(game.sport) ?? {};
+    return [GAME_PAGES[game.slug], sports?.find(({ id }) => id === game.id), accessories];
+  }
   if (kind === 'equipment') {
     const type = typeNamed(value);
     return type && guide(type.sport)?.types.find(({ id }) => id === type.id);

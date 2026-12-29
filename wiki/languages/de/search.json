@@ -81,5 +81,13 @@
   "münchen": "Munich",
   "köln": "Cologne",
   "zürich": "Zurich",
-  "genf": "Geneva"
+  "genf": "Geneva",
+  "rollstuhl-pickleball": "wheelchair pickleball",
+  "e-rollstuhl-fußball": "power soccer",
+  "rollstuhl-softball": "wheelchair softball",
+  "rollstuhl-lacrosse": "wheelchair lacrosse",
+  "rollstuhl-football": "wheelchair football",
+  "rollstuhl-badminton": "wheelchair badminton",
+  "rollstuhlhandball": "wheelchair handball",
+  "e-rollstuhl-hockey": "power hockey"
 }

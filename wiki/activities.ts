@@ -48,6 +48,13 @@ export const ACTIVITIES = [
     said: /power(?:ed)?[- ]?(?:chair|wheelchair)?[- ](?:soccer|football)|foot[- ]?fauteuil/i,
   },
   {
+    id: 'wheelchair-football',
+    sport: 'court',
+    name: 'wheelchair football',
+    // Not Britain's association of that name, which is for power soccer.
+    said: /wheelchair football(?! association)|USAWFL/i,
+  },
+  {
     id: 'soccer',
     sport: 'court',
     name: 'soccer and football',
@@ -62,11 +69,17 @@ export const ACTIVITIES = [
     said: /volley/i,
   },
   {
+    id: 'softball',
+    sport: 'court',
+    name: 'softball',
+    said: /softball/i,
+  },
+  {
     id: 'baseball',
     sport: 'court',
-    name: 'baseball and softball',
-    words: ['baseball', 'softball', 'beep baseball'],
-    said: /baseball|softball|miracle league/i,
+    name: 'baseball',
+    words: ['beep baseball'],
+    said: /baseball|miracle league/i,
   },
   {
     id: 'badminton',

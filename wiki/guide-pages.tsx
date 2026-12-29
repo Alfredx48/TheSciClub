@@ -1,8 +1,9 @@
 import { ArrowRight } from 'lucide-react';
-import { COUNTED_SPORTS, countsOf } from './counted-sports';
+import { COUNTED_SPORTS, countsOf, countsOfActivity } from './counted-sports';
 import { Dealers, Sources } from './dealers';
 import { Examples } from './examples';
 import { TagNote } from './facts';
+import { GAMES } from './games';
 import {
   ItemCards,
   KEY_FACTS,
@@ -63,9 +64,32 @@ function Games({ guide: { id: sport, sports = [] } }: { guide: Guide }) {
   return (
     <section id="games" className="mt-9 sm:mt-10">
       <h2 className={HEADING}>{sport === 'court' ? 'What you can play' : 'What you can do'}</h2>
-      <ul className="mt-5 grid items-start gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      <ul
+        className={`mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 ${sport === 'court' ? '' : 'items-start'}`}
+      >
         {sports.map(({ id, name, about, who, how, start }) => {
           const photo = inUse(sport, `game-${id}`);
+          const game = GAMES.find((one) => one.sport === sport && one.id === id);
+          if (game)
+            return (
+              <li key={id}>
+                <PageLink
+                  page={`sport=${game.slug}`}
+                  className="flex h-full flex-col overflow-hidden rounded-2xl border border-line bg-paper hover:border-emphasis"
+                >
+                  {photo && <Shown picture={photo} sport={sport} className="h-48 w-full" />}
+                  <span className="flex grow flex-col p-4 sm:p-5">
+                    <span className="font-bold text-[1.1875rem] text-emphasis leading-snug underline underline-offset-4">
+                      {name}
+                    </span>
+                    <span className="mt-1">{about}</span>
+                    <span className="mt-auto pt-3 text-ink2">
+                      {countsOfActivity(game.activity).organizations} organizations
+                    </span>
+                  </span>
+                </PageLink>
+              </li>
+            );
           return (
             <li key={id} className="overflow-hidden rounded-2xl border border-line bg-paper">
               {photo && <Shown picture={photo} sport={sport} className="h-48 w-full" />}
@@ -232,6 +256,7 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
   const { id, name, about, price, suits, quad, detail, examples = [], sources = [] } = type;
   const items = itemsOf(sport, id);
   const picture = pictureOf(type, sport);
+  const games = GAMES.filter((one) => one.sport === sport && one.types.some((is) => is === id));
   const makers = [...new Set(items.map(({ maker }) => maker))].flatMap(
     (slug) => makerOf(slug) ?? [],
   );
@@ -345,11 +370,22 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
       {makers.length > 0 && (
         <Where title={`${type.name}: makers`} riding={[]} makers={makers} makersOnly />
       )}
-      <p className="mt-8">
-        <PageLink page={`sport=${sport}`} part="#map" className={LINK}>
-          See where to try {sportName(sport).toLowerCase()}
-        </PageLink>
-      </p>
+      <ul className="mt-8 grid gap-2">
+        {games.map((game) => (
+          <li key={game.slug}>
+            <PageLink page={`sport=${game.slug}`} part="#map" className={LINK}>
+              See where to try {game.name.toLowerCase()}
+            </PageLink>
+          </li>
+        ))}
+        {games.length === 0 && (
+          <li>
+            <PageLink page={`sport=${sport}`} part="#map" className={LINK}>
+              See where to try {sportName(sport).toLowerCase()}
+            </PageLink>
+          </li>
+        )}
+      </ul>
       <Paying day={day} />
       {from.length > 0 && (
         <section className={SECTION}>

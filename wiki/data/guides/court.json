@@ -39,8 +39,8 @@
         "how": "Straps for the waist, chest and legs, a higher back, and rim covers for grip."
       },
       "price": {
-        "from": 4299,
-        "to": 4595,
+        "from": 3445,
+        "to": 5499,
         "currency": "USD",
         "note": "new, before options.",
         "sources": ["p4", "te"]
@@ -107,11 +107,11 @@
         "how": "Players with less trunk control sit in a “bucket”, with knees higher than hips. Hands need to push, pass and shoot."
       },
       "price": {
-        "from": 3895,
-        "to": 7745,
+        "from": 3656,
+        "to": 11499,
         "currency": "USD",
-        "note": "new. The high end is titanium.",
-        "sources": ["p4"]
+        "note": "new, before options.",
+        "sources": ["p4", "te"]
       },
       "examples": [
         {
@@ -171,11 +171,11 @@
         "how": "Quad tennis is a class of its own. You may tape the racket to your hand, and use a power wheelchair."
       },
       "price": {
-        "from": 3895,
-        "to": null,
+        "from": 2695,
+        "to": 5199,
         "currency": "USD",
-        "note": "new. A USTA guide says $2,000 to $3,000, which looks old.",
-        "sources": ["p4"]
+        "note": "new, before options.",
+        "sources": ["p4", "te"]
       },
       "examples": [
         {
@@ -1093,9 +1093,33 @@
       "name": "Bowling",
       "about": "A ramp, a ball with a handle, or a friend’s help.",
       "who": "Everybody.",
-      "how": "Most centers have something for it: ask when you book.",
+      "how": "Ten turns, with up to two balls each to knock down ten pins. The rules are the same from a chair.",
       "start": "Any bowling center.",
       "sources": ["bw"]
+    },
+    {
+      "id": "badminton",
+      "name": "Wheelchair badminton",
+      "about": "Badminton on half the court in singles. A shuttle that lands close to the net is out.",
+      "who": "Wheelchair users in two classes, by how much their trunk moves. Standing players have classes of their own.",
+      "how": "Doubles use the whole court. The best of three games wins, each to 21 points.",
+      "start": "Any gym with a net will do. Ask a badminton club whether it has a para group."
+    },
+    {
+      "id": "handball",
+      "name": "Wheelchair handball",
+      "about": "Indoor handball in manual wheelchairs, with a lower goal.",
+      "who": "People with a physical disability. Women and men play on one team.",
+      "how": "Six against six or four against four. Players are classed from 1 to 4 points by function.",
+      "start": "Look for a club on the map. Basketball players can try it in the chairs they have."
+    },
+    {
+      "id": "power-hockey",
+      "name": "Power hockey",
+      "about": "Floor hockey in power chairs, with a light plastic ball. Also called powerchair hockey.",
+      "who": "Power wheelchair users, also with very little strength.",
+      "how": "Five against five on a gym floor. Hold the stick, or have it fixed to your chair.",
+      "start": "Write to the nearest team, and go to a practice."
     }
   ]
 }
