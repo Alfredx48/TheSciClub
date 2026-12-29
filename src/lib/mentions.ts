@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { organizationHandles } from '@/lib/organization-handles';
 import { readInBatches, readPages } from '@/lib/read-pages';
 import { matchesSearch } from '@/lib/search';
 import { onForgetSharedReads } from '@/lib/shared-reads';
@@ -58,27 +59,31 @@ export interface MentionOrganization {
 const MENTION = /(?<![A-Za-z0-9_.@])@([A-Za-z0-9._]+)/g;
 
 type Names = { id: string; name: string; length: number }[];
+/** What cannot come next: a longer word, or somebody's longer @name, as in "@norcal.maya". */
+const GOES_ON = /^[._]*[A-Za-z0-9]/;
 const namesRead = new WeakMap<readonly MentionOrganization[], Names>();
 
-/** The organizations' names in small letters, longest first: worked out once for each list. */
+/** The organizations' names and @names in small letters, longest first: worked out once for each list. */
 function namesOf(organizations: readonly MentionOrganization[]): Names {
-  const read =
-    namesRead.get(organizations) ??
-    [...organizations]
-      .sort((a, b) => b.name.length - a.name.length)
-      .map(({ id, name }) => ({
-        id,
-        name: name.trim().toLowerCase(),
-        length: name.trim().length,
-      }))
-      .filter(({ name }) => name !== '');
+  const known = namesRead.get(organizations);
+  if (known) return known;
+  const handles = organizationHandles(organizations);
+  const read = organizations
+    .flatMap(({ id, name }) => [
+      { id, name: name.trim().toLowerCase() },
+      { id, name: handles.get(id) ?? '' },
+    ])
+    .map((one) => ({ ...one, length: one.name.length }))
+    .filter(({ name }) => name !== '')
+    .sort((a, b) => b.length - a.length);
   namesRead.set(organizations, read);
   return read;
 }
 
 /**
- * The text's @mentions: an organization by its full name ("@NorCal SCI"),
- * longest name first, case aside, not inside a word; then @usernames.
+ * The text's @mentions: an organization by its @name ("@norcalsci") or its
+ * full name ("@NorCal SCI"), longest first, case aside, not inside a word;
+ * then @usernames.
  */
 export function splitMentions(
   text: string,
@@ -91,9 +96,9 @@ export function splitMentions(
   let from = 0;
   for (let at = text.indexOf('@'); at !== -1; at = text.indexOf('@', at + 1)) {
     if (at < from || /[A-Za-z0-9_.@]/.test(text[at - 1] ?? '')) continue;
-    const rest = text.slice(at + 1, at + longest + 2).toLowerCase();
+    const rest = text.slice(at + 1, at + longest + 4).toLowerCase();
     const found = names.find(
-      ({ name }) => rest.startsWith(name) && !/[A-Za-z0-9]/.test(rest[name.length] ?? ''),
+      ({ name }) => rest.startsWith(name) && !GOES_ON.test(rest.slice(name.length)),
     );
     if (!found) continue;
     const end = at + 1 + found.length;

@@ -5,6 +5,7 @@ import {
   useEffect,
   useId,
   useLayoutEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
@@ -17,6 +18,7 @@ import {
   mentionAt,
   suggestMentions,
 } from '@/lib/mentions';
+import { organizationHandles } from '@/lib/organization-handles';
 import { useOrganizations } from '@/lib/organizations';
 import { cn } from '@/lib/utils';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
@@ -146,16 +148,19 @@ export function useMentionSuggestions({
   }, [wanted, members]);
 
   // Up to 20, in a list that scrolls (the owner, 2026-10-29).
-  // Organizations by full name too, everywhere members are (the owner, 2026-11-17).
+  // Organizations too, everywhere members are: found by @name or full name, put in as the @name.
   const { organizations } = useOrganizations(wanted && query.text !== '');
+  const handles = useMemo(() => organizationHandles(organizations), [organizations]);
   const orgs: Organization[] =
     wanted && query.text !== ''
       ? organizations
-          .filter((org) =>
-            org.name
-              .toLowerCase()
-              .split(/\s+/)
-              .some((word) => word.startsWith(query.text)),
+          .filter(
+            (org) =>
+              (handles.get(org.id) ?? '').startsWith(query.text) ||
+              org.name
+                .toLowerCase()
+                .split(/\s+/)
+                .some((word) => word.startsWith(query.text)),
           )
           .slice(0, 5)
       : [];
@@ -178,7 +183,10 @@ export function useMentionSuggestions({
   const pick = (offer: Offer) => {
     const at = read();
     if (!at || !query) return;
-    const words = offer.kind === 'member' ? offer.member.username : offer.organization.name.trim();
+    const words =
+      offer.kind === 'member'
+        ? offer.member.username
+        : (handles.get(offer.organization.id) ?? offer.organization.name.trim());
     setQuery(null);
     setActive(-1);
     setClosedAt(null);
@@ -254,7 +262,7 @@ export function useMentionSuggestions({
                 aria-label={
                   offer.kind === 'member'
                     ? `${offer.member.displayName}, @${offer.member.username}`
-                    : `${offer.organization.name}, organization`
+                    : `${offer.organization.name}, organization, @${handles.get(offer.organization.id) ?? ''}`
                 }
                 tabIndex={-1}
                 className={cn(
@@ -295,7 +303,9 @@ export function useMentionSuggestions({
                     </span>
                     <span className="min-w-0">
                       <span className="block font-bold">{offer.organization.name}</span>
-                      <span className="block text-[0.8125rem] text-grey">Organization</span>
+                      <span className="block text-[0.8125rem] text-grey">
+                        @{handles.get(offer.organization.id)} · Organization
+                      </span>
                     </span>
                   </>
                 )}

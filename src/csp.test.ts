@@ -78,6 +78,8 @@ describe('the Content-Security-Policy', () => {
       'data:',
       'blob:',
       'https://erijdvqnxavwezsbbojv.supabase.co',
+      // The organizations' photos, from Able Bodied's own wiki.
+      'https://wiki.ablebodied.org',
     ]);
     expect(directive('font-src')).toEqual(["'self'"]);
   });

@@ -69,9 +69,20 @@ describe('an @organization in some words', () => {
       { kind: 'text', text: '.' },
     ]);
   });
+  it('finds it by its @name too, and leaves a member whose @name goes on', () => {
+    expect(
+      splitMentions('@NorCalSCI. and @norcal.maya, @norcalsci_bo', orgs).filter(
+        (p) => p.kind !== 'text',
+      ),
+    ).toEqual([
+      { kind: 'organization', text: '@NorCalSCI', id: 'o1' },
+      { kind: 'mention', text: '@norcal.maya', username: 'norcal.maya' },
+      { kind: 'mention', text: '@norcalsci_bo', username: 'norcalsci_bo' },
+    ]);
+  });
   it('not inside a word, an address, or a longer word', () => {
     expect(
-      splitMentions('me@NorCal SCI and @NorCalSCI', orgs).filter((p) => p.kind === 'organization'),
+      splitMentions('me@NorCal SCI and @NorCalSCIs', orgs).filter((p) => p.kind === 'organization'),
     ).toEqual([]);
   });
 });

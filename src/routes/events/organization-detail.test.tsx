@@ -22,6 +22,7 @@ const formatted = makeOrganization({
 // Every read stubbed: `.env.local` points at the hosted project.
 vi.mock('@/lib/organizations', () => ({
   useOrganizations: () => ({
+    organizations: [organization, formatted],
     byId: new Map([
       ['nt', organization],
       ['md', formatted],
@@ -198,5 +199,29 @@ describe('an organization’s grants', () => {
     page();
     expect(screen.getByText('Apply any time.')).toBeInTheDocument();
     expect(screen.queryByText(/we’ll notify you/)).toBeNull();
+  });
+});
+
+// What the wiki says of it comes in a file by its name; the site answers with its own HTML without one.
+describe('what the public wiki says of it', () => {
+  it('is on its page, with no link that is not a web address', async () => {
+    const page = {
+      wiki: 'https://wiki.ablebodied.org/org/naturetrack',
+      lead: 'Free beach wheelchairs.',
+      website: 'javascript:alert(1)',
+      sports: [
+        { id: 'beach', name: 'Beach access', facts: [{ name: 'Cost', value: 'Free' }] },
+        { id: 'golf', name: 'Golf' },
+      ],
+    };
+    const fetched = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(page));
+    renderOrganization();
+    expect(await screen.findByText('Free beach wheelchairs.')).toBeInTheDocument();
+    expect(fetched).toHaveBeenCalledWith('/organization-pages/naturetrack.json');
+    const beach = screen.getByRole('region', { name: 'Beach access' });
+    expect(within(beach).getByText('Free')).toBeInTheDocument();
+    expect(screen.queryByRole('region', { name: 'Golf' })).toBeNull();
+    expect(screen.queryByRole('link', { name: /Their website/ })).toBeNull();
+    fetched.mockRestore();
   });
 });

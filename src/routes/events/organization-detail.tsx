@@ -8,6 +8,7 @@ import { useEvents } from '@/lib/events';
 import { useOrganizationGrants } from '@/lib/grants';
 import { useWithDescriptions } from '@/lib/organization-descriptions';
 import { useOrganizationFollows } from '@/lib/organization-follows';
+import { organizationHandles } from '@/lib/organization-handles';
 import {
   fetchOrganizationMembers,
   JOINED_VIA_LABEL,
@@ -16,6 +17,7 @@ import {
   useOrganizationChat,
   useOrganizationMemberCount,
 } from '@/lib/organization-members';
+import { useOrganizationPage } from '@/lib/organization-page';
 import { useRecordOrganizationView } from '@/lib/organization-page-stats';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
@@ -24,9 +26,21 @@ import { backLabel, backToEvents } from '@/routes/events/back';
 import { isPastEvent } from '@/routes/events/filters';
 import { FollowButton } from '@/routes/events/follow-button';
 import { dateTileParts } from '@/routes/events/format';
+import {
+  KnowMore,
+  LeadPhoto,
+  OrganizationContact,
+  OrganizationEquipment,
+  OrganizationGallery,
+  OrganizationGoodToKnow,
+  OrganizationVideos,
+  OrganizationWhere,
+  ReachThem,
+} from '@/routes/events/organization-about';
 import { OrganizationAddMembers } from '@/routes/events/organization-add-members';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { OrganizationGrants } from '@/routes/events/organization-grants';
+import { ORGANIZATION_HEADING } from '@/routes/events/organization-heading';
 import { OrganizationJoinSetting } from '@/routes/events/organization-join-setting';
 import { OrganizationMemberRemove } from '@/routes/events/organization-member-remove';
 import { OrganizationPageStatsCard } from '@/routes/events/organization-page-stats';
@@ -34,13 +48,14 @@ import { organizationTown, placesOf } from '@/routes/events/organization-places'
 import { OrganizationReviewSetting } from '@/routes/events/organization-review-setting';
 import { OrganizationReviews } from '@/routes/events/organization-reviews';
 import { OrganizationRsvpSetting } from '@/routes/events/organization-rsvp-setting';
+import { OrganizationSports, SportBox } from '@/routes/events/organization-sports';
 import { OrganizationSummarySetting } from '@/routes/events/organization-summary-setting';
 import { PlaceContact } from '@/routes/events/place-contact';
 import { EventDescription } from '@/routes/events/rich-text';
 import { ShareOrganizationButton } from '@/routes/events/share-event';
 import { ReviewsList } from '@/routes/reviews/reviews-section';
 import { Stars } from '@/routes/reviews/stars';
-import type { ClubEvent } from '@/types/domain';
+import type { ClubEvent, Organization } from '@/types/domain';
 
 const UPCOMING_SHOWN = 5;
 /** Past events: the latest 3 (the owner, 2026-11-17), then 10 more, then all. */
@@ -61,10 +76,12 @@ export default function OrganizationDetailPage() {
   const navigate = useNavigate();
   const location = useLocation();
   const back = backToEvents(location);
-  const { byId, loading } = useOrganizations();
+  const { byId, loading, organizations } = useOrganizations();
   const listed = id ? byId.get(id) : undefined;
   const alone = useMemo(() => (listed ? [listed] : []), [listed]);
   const [described] = useWithDescriptions(alone);
+  const page = useOrganizationPage(listed?.name);
+  const handles = useMemo(() => organizationHandles(organizations), [organizations]);
   const follows = useOrganizationFollows();
   const { events } = useEvents({ organizationId: id ?? '00000000-0000-0000-0000-000000000000' });
   const { grants } = useOrganizationGrants(id);
@@ -161,6 +178,22 @@ export default function OrganizationDetailPage() {
     void navigate(`/events/${eventId}`);
   };
 
+  const words = page?.about ?? described?.description;
+  // After what they do there, as on the wiki; first where there is no more than this.
+  const about = words ? (
+    <section aria-labelledby="org-about-heading">
+      <h2 id="org-about-heading" className={ORGANIZATION_HEADING}>
+        About
+      </h2>
+      {/* The small Markdown events use: paragraphs, bold, lists, links. */}
+      <EventDescription
+        html=""
+        text={words}
+        className="text-[1.0625rem] text-ink leading-[1.5] [&_a]:font-semibold [&_a]:text-emphasis [&_a]:underline [&_a]:[overflow-wrap:anywhere] [&_li]:mt-1 [&_li]:ml-5 [&_ol]:mt-2 [&_ol]:list-decimal [&_p:first-child]:mt-0 [&_p]:mt-3 [&_strong]:font-bold [&_ul]:mt-2 [&_ul]:list-disc"
+      />
+    </section>
+  ) : null;
+
   return (
     <div className="flex-1 overflow-y-auto">
       {follows.error && (
@@ -202,22 +235,27 @@ export default function OrganizationDetailPage() {
 
           <div className="flex items-center gap-[13px]">
             <OrganizationBadge organization={organization} size="lg" />
-            <span>
-              <span className="block font-extrabold font-head text-[1.3125rem] leading-[1.2] tracking-[-0.01em]">
+            <span className="min-w-0">
+              <h1 className="font-bold font-display text-[1.75rem] leading-[1.1] [overflow-wrap:anywhere] sm:text-[2.25rem]">
                 {organization.name}
-              </span>
-              <span className="mt-[3px] block text-[#B9CADF] text-[0.8125rem]">
+              </h1>
+              <span className="mt-1.5 block text-[0.9375rem] text-white/85 [overflow-wrap:anywhere]">
                 {[
                   organizationTown(organization),
                   placesOf(organization).length > 1
                     ? `${placesOf(organization).length} locations`
                     : null,
+                  handles.has(organization.id) ? `@${handles.get(organization.id) ?? ''}` : null,
                 ]
                   .filter(Boolean)
                   .join(' · ')}
               </span>
             </span>
           </div>
+
+          {page?.lead ? <p className="mt-4 text-[1.125rem] leading-[1.45]">{page.lead}</p> : null}
+          {page ? <SportBox page={page} /> : null}
+          {page ? <ReachThem page={page} /> : null}
 
           {/* Under the name rather than beside it. At 430px a button on the
               same row as a 21px organization name leaves the name about nine
@@ -231,7 +269,7 @@ export default function OrganizationDetailPage() {
               onToggle={() => {
                 follows.toggle(organization.id);
               }}
-              className="mt-3"
+              className="mt-4 min-h-12 px-6 text-[1rem]"
             />
           ) : null}
 
@@ -257,7 +295,7 @@ export default function OrganizationDetailPage() {
           ) : null}
 
           <div className="mt-2.5 flex flex-wrap gap-1.5">
-            {organization.tags.map((tag) => (
+            {(page?.sports ? [] : organization.tags).map((tag) => (
               <span
                 key={tag}
                 className="rounded-full bg-plate-chip px-2.5 py-[5px] font-semibold text-[#DDE7F3] text-[0.7375rem]"
@@ -271,46 +309,24 @@ export default function OrganizationDetailPage() {
               </span>
             ) : null}
           </div>
+          {page?.photos ? (
+            <div className="-mx-4 mt-5 -mb-5 overflow-hidden sm:mx-0 sm:mb-0 sm:rounded-2xl">
+              <LeadPhoto page={page} />
+            </div>
+          ) : null}
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[var(--events-measure)] px-4 pb-5">
-        {/* The small Markdown events use: paragraphs, bold, lists, links. */}
-        <EventDescription
-          html=""
-          text={described?.description ?? ''}
-          className="mt-2.5 text-[0.8875rem] text-ink leading-[1.52] [&_a]:font-semibold [&_a]:text-emphasis [&_a]:underline [&_a]:[overflow-wrap:anywhere] [&_li]:ml-5 [&_li]:mt-1 [&_ol]:mt-2 [&_ol]:list-decimal [&_p:first-child]:mt-0 [&_p]:mt-2.5 [&_strong]:font-bold [&_ul]:mt-2 [&_ul]:list-disc"
-        />
-
-        {(organization.places ?? []).some((place) => Boolean(place.note ?? place.url)) ? (
-          <section aria-labelledby="org-locations-heading" className="mt-5">
-            <h2
-              id="org-locations-heading"
-              className="mb-2 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
-            >
-              Locations and who to contact
-            </h2>
-            <div className="space-y-2">
-              {(organization.places ?? [])
-                .filter((place) => Boolean(place.note ?? place.url))
-                .map((place) => (
-                  <PlaceContact key={place.id} place={place} />
-                ))}
-            </div>
-          </section>
-        ) : null}
-
-        <OrganizationGrants
-          grants={grants}
-          organizationName={organization.name}
-          following={follows.following.has(organization.id)}
-        />
+      <div className="mx-auto w-full max-w-[calc(var(--events-measure)+2rem)] px-4 pb-5">
+        {page ? null : about}
+        {page ? <OrganizationGallery page={page} /> : null}
+        {page ? <OrganizationVideos page={page} /> : null}
+        {page ? <OrganizationSports page={page} /> : null}
+        {page ? <OrganizationGoodToKnow page={page} /> : null}
 
         {upcoming.length > 0 ? (
           <>
-            <h2 className="mt-5 mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]">
-              Upcoming
-            </h2>
+            <h2 className={ORGANIZATION_HEADING}>Upcoming</h2>
             {upcoming.slice(0, upcoming.length - hiddenUpcoming).map((event) => (
               <EventRow key={event.id} event={event} onOpen={openEvent} />
             ))}
@@ -328,12 +344,37 @@ export default function OrganizationDetailPage() {
           </>
         ) : null}
 
+        <OrganizationGrants
+          grants={grants}
+          organizationName={organization.name}
+          following={follows.following.has(organization.id)}
+        />
+
+        <OrganizationWhere page={{ ...page, places: page?.places ?? ownPlaces(organization) }} />
+
+        {(organization.places ?? []).some((place) => Boolean(place.note ?? place.url)) ? (
+          <section aria-labelledby="org-locations-heading">
+            <h2 id="org-locations-heading" className={ORGANIZATION_HEADING}>
+              Who to contact at each location
+            </h2>
+            <div className="space-y-2">
+              {(organization.places ?? [])
+                .filter((place) => Boolean(place.note ?? place.url))
+                .map((place) => (
+                  <PlaceContact key={place.id} place={place} />
+                ))}
+            </div>
+          </section>
+        ) : null}
+
+        {page ? <OrganizationEquipment page={page} /> : null}
+        {page ? about : null}
+        {page ? <OrganizationContact page={page} /> : null}
+        {page ? <KnowMore page={page} /> : null}
+
         {past.length > 0 ? (
           <section aria-labelledby="org-past-heading">
-            <h2
-              id="org-past-heading"
-              className="mt-5 mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]"
-            >
+            <h2 id="org-past-heading" className={ORGANIZATION_HEADING}>
               Past events
             </h2>
             {past.slice(0, pastShown).map((event) => (
@@ -417,9 +458,7 @@ export default function OrganizationDetailPage() {
 
         {roster && roster.length > 0 ? (
           <>
-            <h2 className="mt-5 mb-2.5 font-extrabold font-head text-[0.75rem] text-grey uppercase tracking-[0.13em]">
-              Members
-            </h2>
+            <h2 className={ORGANIZATION_HEADING}>Members</h2>
             <ul className="rounded-[14px] border border-line bg-paper px-3.5">
               {roster.map((member) => (
                 <li key={member.id} className="border-line border-b last:border-b-0">
@@ -476,6 +515,16 @@ export default function OrganizationDetailPage() {
     </div>
   );
 }
+
+/** The directory's own places, for an organization with none from the wiki. */
+const ownPlaces = (organization: Organization) =>
+  (organization.places ?? [])
+    .filter(({ address, note, url }) => address && !(note ?? url))
+    .map(({ label, address, city, state }) => ({
+      ...(label ? { name: label } : {}),
+      town: [city, state].filter(Boolean).join(', '),
+      address: address ?? '',
+    }));
 
 function EventRow({
   event,
