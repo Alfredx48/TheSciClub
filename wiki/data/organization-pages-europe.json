@@ -58627,7 +58627,13 @@
     }
   },
   "ORG-6088": {
-    "about": ["Adaptive sports, mentoring and help with adaptive equipment in Sacramento."],
+    "about": [
+      "Wheelchair basketball for youth and adults, equipment loans and repairs, and mentoring for people with disabilities in the Sacramento area.",
+      "HEAL was founded in 2018. It grew out of the Sacramento Royals, a wheelchair basketball team that has played in the national league (NWBA) since 2013.",
+      "Equipment: HEAL gives, lends, restores and repairs mobility equipment, for members and non-members who qualify. It is meant for people whose insurance does not cover what they need. Staff also teach members to maintain and repair their own.",
+      "Mentoring and life skills: help with daily routines, appointments, wound care and getting around, for people newly disabled and people born with a disability.",
+      "HEAL also works with schools, hospitals and rehab centers, and advises organizations and venues on access."
+    ],
     "email": "info@oneheal.org",
     "phone": "916-228-1755",
     "social": [
@@ -58638,15 +58644,64 @@
       {
         "name": "Instagram",
         "link": "https://www.instagram.com/onehealorg"
+      },
+      {
+        "name": "YouTube",
+        "link": "https://www.youtube.com/onehealorg"
       }
     ],
     "sports": {
       "court": {
-        "note": "Wheelchair basketball and other adaptive sports.",
+        "note": "Wheelchair basketball for youth and adults.",
         "link": "https://www.oneheal.org/",
-        "about": ["Wheelchair basketball and other adaptive sports."]
+        "about": [
+          "Wheelchair basketball with the Sacramento Royals, from first practices to national tournaments. The adult team plays in Division 3 of the NWBA and qualified for the 2026 national tournament. The youth team plays junior varsity."
+        ],
+        "facts": [
+          {
+            "name": "Adults and teens (13 and up)",
+            "value": "Saturdays, 7 to 10 pm"
+          },
+          {
+            "name": "Youth (7 to 18)",
+            "value": "Sundays, 8 am to 12 pm. Check with HEAL first."
+          },
+          {
+            "name": "Where",
+            "value": "Andy Morin Sports Complex, Folsom"
+          },
+          {
+            "name": "Tournament",
+            "value": "The Royal Bash, each year. The 5th was on December 5 and 6, 2026."
+          }
+        ]
       }
-    }
+    },
+    "places": {
+      "ORG-6088": {
+        "address": "66 Clarksville Road"
+      }
+    },
+    "offers": ["Equipment to borrow or rent", "Events"],
+    "cost": "HEAL raises money to keep its events, clinics and tournaments free or low-cost. Ask about the current price.",
+    "season": "Basketball year-round, except holiday weekends",
+    "photos": [
+      {
+        "src": "/photos/helping-empower-adaptive-lives-heal-street.webp",
+        "from": "oneheal.org",
+        "page": "https://www.oneheal.org/history_achievements",
+        "description": "Two people in basketball wheelchairs on a sidewalk, seen from behind"
+      }
+    ],
+    "videos": [
+      {
+        "title": "HEAL Annual Royal Bash Over The Years",
+        "by": "HEAL",
+        "url": "https://www.youtube.com/watch?v=RJnRR37X7bU",
+        "poster": "/photos/video-RJnRR37X7bU.webp",
+        "page": "https://www.oneheal.org/"
+      }
+    ]
   },
   "ORG-6089": {
     "about": [
@@ -84090,7 +84145,11 @@
   "ORG-6867": {
     "about": [
       "Support groups, peer mentors and outings for people living with paralysis in the Sacramento area, from bowling nights to hiking, handcycling and kayaking.",
-      "Online: a weekly Zoom meeting on Wednesdays, 3 to 4:30 pm, and a women's group on the 2nd Thursday, 3 to 4 pm."
+      "The Lionheart Community (TLC) began in early 2020 as an online group, when hospital support meetings shut down. It has met every week since. It became a nonprofit in 2023, with a volunteer board. Most of the board lives with paralysis.",
+      "Members range from high quad to low para, and from newly injured to almost 50 years after injury. Some walk. Most of the first members were around Sacramento; now people join from across the country.",
+      "Peer mentors: more than 20 people with training and a background check. Ask on their website for a visit in the hospital, at home, at a support group or over coffee. Family and friends can ask for a mentor too. TLC tries to answer within 48 hours.",
+      "Also from TLC: care packages for people newly paralyzed, a medical equipment exchange, a shared SCI directory and a newsletter. Nights out include comedy clubs and concerts.",
+      "Online: a weekly Zoom meeting on Wednesdays, 3 to 4:30 pm, and Queens of SCI, a women's group, on the 2nd Thursday, 3 to 4 pm. The Sonoma Marin group also meets on Zoom on the 3rd Monday, 5 to 6:30 pm."
     ],
     "offers": ["Equipment to borrow or rent", "Events"],
     "season": "Support groups year-round; ask for outing dates",
