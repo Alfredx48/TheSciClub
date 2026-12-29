@@ -1,8 +1,52 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { resendEmailChange, type SignInState } from '@/lib/account-email';
 import { useAnnounce } from '@/lib/announce';
 import { describeThrown } from '@/lib/describe-error';
 import { AddEmailForm } from '@/routes/me/add-email-form';
+
+function remaining(sentAt: number) {
+  return Math.max(0, Math.min(60, Math.ceil((sentAt + 60_000 - Date.now()) / 1000)));
+}
+
+function ResendButton({
+  sentAt,
+  busy,
+  onClick,
+}: {
+  sentAt: number;
+  busy: boolean;
+  onClick: () => void;
+}) {
+  const [seconds, setSeconds] = useState(() => remaining(sentAt));
+  const counting = seconds > 0;
+  useEffect(() => {
+    if (!counting) return;
+    const tick = () => {
+      setSeconds(remaining(sentAt));
+    };
+    const timer = window.setInterval(tick, 1000);
+    document.addEventListener('visibilitychange', tick);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener('visibilitychange', tick);
+    };
+  }, [sentAt, counting]);
+
+  return (
+    <button
+      type="button"
+      disabled={busy || counting}
+      onClick={onClick}
+      className="min-h-[44px] rounded-[11px] border-[1.6px] border-emphasis px-4 font-bold font-head text-[0.875rem] text-emphasis hover:bg-tint disabled:border-line disabled:bg-transparent disabled:text-ink2 tabular-nums"
+    >
+      {busy
+        ? 'One moment…'
+        : seconds
+          ? `Send again in ${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+          : 'Send the link again'}
+    </button>
+  );
+}
 
 /**
  * Adding an email, for accounts that began with a phone number and have no
@@ -18,19 +62,28 @@ import { AddEmailForm } from '@/routes/me/add-email-form';
 export function AddEmail({ state, reload }: { state: SignInState; reload: () => void }) {
   const announce = useAnnounce();
   const [again, setAgain] = useState(false);
+  const [resent, setResent] = useState<{ address: string; at: number } | null>(null);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   if (state.status !== 'ready' || state.details.email) return null;
   const { pendingEmail, googleAddress } = state.details;
 
+  const sentAt = Math.max(
+    state.details.pendingEmailSentAt ?? 0,
+    resent?.address === pendingEmail ? resent.at : 0,
+  );
+
   async function resend(address: string) {
     setBusy(true);
     setError(null);
     try {
       const result = await resendEmailChange(address);
-      if (result.ok) announce(`We sent the link to ${address} again.`);
-      else setError(result.error);
+      if (result.ok) {
+        setResent({ address, at: Date.now() });
+        announce(`We sent the link to ${address} again.`);
+        reload();
+      } else setError(result.error);
     } catch (e: unknown) {
       setError(describeThrown(e, 'The email was not sent. Try again in a minute.'));
     } finally {
@@ -47,16 +100,14 @@ export function AddEmail({ state, reload }: { state: SignInState; reload: () => 
             folder if it is not there in a minute.
           </p>
           <div className="mt-3 flex flex-wrap gap-2.5">
-            <button
-              type="button"
-              disabled={busy}
+            <ResendButton
+              key={sentAt}
+              sentAt={sentAt}
+              busy={busy}
               onClick={() => {
                 void resend(pendingEmail);
               }}
-              className="min-h-[44px] rounded-[11px] border-[1.6px] border-emphasis px-4 font-bold font-head text-[0.875rem] text-emphasis hover:bg-tint disabled:opacity-50"
-            >
-              {busy ? 'One moment…' : 'Send the link again'}
-            </button>
+            />
             <button
               type="button"
               onClick={() => {

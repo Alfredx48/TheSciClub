@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as AccountEmail from '@/lib/account-email';
@@ -119,6 +119,28 @@ describe('adding an email', () => {
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Send the link again' }));
     expect(calls.list).toEqual(['resend:dana@gmail.com']);
+  });
+
+  it('keeps the remaining wait on return and restarts it after a successful resend', async () => {
+    vi.useFakeTimers();
+    try {
+      const state = details({ pendingEmail: 'member@example.com', pendingEmailSentAt: Date.now() });
+      const first = renderBanner(state);
+      expect(screen.getByRole('button', { name: 'Send again in 1:00' })).toBeDisabled();
+      first.unmount();
+      vi.advanceTimersByTime(58_000);
+      renderBanner(state);
+      expect(screen.getByRole('button', { name: 'Send again in 0:02' })).toBeDisabled();
+      await act(() => vi.advanceTimersByTimeAsync(2000));
+      await act(async () => {
+        fireEvent.click(screen.getByRole('button', { name: 'Send the link again' }));
+        await vi.advanceTimersByTimeAsync(0);
+      });
+      expect(calls.list).toEqual(['resend:member@example.com']);
+      expect(screen.getByRole('button', { name: 'Send again in 1:00' })).toBeDisabled();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('lets somebody who mistyped start again with a different address', async () => {
