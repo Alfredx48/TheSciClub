@@ -28,6 +28,7 @@ import { ruleName, type StrikeRule } from '@/lib/strike-rules';
 import { cn } from '@/lib/utils';
 import { ReasonField, SmallButton } from '@/routes/admin/controls';
 import { EventContactsSection } from '@/routes/admin/event-contacts-section';
+import { EventDraftsSection } from '@/routes/admin/event-drafts-section';
 import { InviteForm } from '@/routes/admin/invite-form';
 import { JoinTally } from '@/routes/admin/join-tally';
 import { JoiningSection } from '@/routes/admin/joining-section';
@@ -99,6 +100,7 @@ const ADMIN_TAB_VALUES = [
   'reports',
   'going',
   'rooms',
+  'new-events',
 ] as const;
 
 /**
@@ -574,6 +576,7 @@ export default function AdminPage() {
           { value: 'reports', label: 'Reports', count: reports.openCount, countLabel: 'waiting' },
           { value: 'going', label: 'Going' },
           { value: 'rooms', label: 'Rooms' },
+          { value: 'new-events', label: 'New events' },
         ]}
       />
 
@@ -685,6 +688,7 @@ export default function AdminPage() {
 
             {tab === 'going' ? <EventContactsSection /> : null}
             {tab === 'rooms' ? <RoomsSection /> : null}
+            {tab === 'new-events' ? <EventDraftsSection /> : null}
 
             {tab === 'organizations' ? (
               // The directory is long and linking a member was below all of it:

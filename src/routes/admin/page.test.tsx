@@ -1798,6 +1798,7 @@ describe('the tabs', () => {
       'Reports',
       'Going',
       'Rooms',
+      'New events',
     ]);
   });
 });

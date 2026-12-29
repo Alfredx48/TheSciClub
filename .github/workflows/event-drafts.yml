@@ -1,0 +1,52 @@
+# Starts the event drafts check: a Claude Code scheduled task that reads BORP's and Shared
+# Adventures' own calendars, checks new and changed events and saves them as drafts in the test
+# database (jobs/event-ingest/drafts). Members see none of it.
+#
+# This only starts it. The answer is a link to the session, not its result, so a green run here
+# means "started": what it found is in that session and on Admin > New events.
+#
+# Needs two repository secrets, from the task's API trigger: ROUTINE_FIRE_URL and
+# ROUTINE_FIRE_TOKEN. Without them it says so and stops, not as a failure.
+
+name: Event drafts
+
+on:
+  push:
+    branches: [tests]
+    paths:
+      - 'jobs/event-ingest/drafts/**'
+      - 'jobs/event-ingest/scrapers/borp-calendar.js'
+      - 'jobs/event-ingest/scrapers/ics.js'
+      - 'jobs/event-ingest/scrapers/ics-events.js'
+      - '.github/workflows/event-drafts.yml'
+
+concurrency:
+  group: event-drafts
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  start:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Start the scheduled task
+        env:
+          FIRE_URL: ${{ secrets.ROUTINE_FIRE_URL }}
+          FIRE_TOKEN: ${{ secrets.ROUTINE_FIRE_TOKEN }}
+        # Not retried: every accepted request starts another session.
+        run: |
+          if [ -z "$FIRE_URL" ] || [ -z "$FIRE_TOKEN" ]; then
+            echo "::warning title=Event drafts::ROUTINE_FIRE_URL or ROUTINE_FIRE_TOKEN is not set, so nothing was started."
+            exit 0
+          fi
+          status=$(curl -sS --max-time 60 -o answer.json -w '%{http_code}' -X POST "$FIRE_URL" \
+            -H "Authorization: Bearer $FIRE_TOKEN" \
+            -H 'anthropic-version: 2023-06-01' \
+            -H 'anthropic-beta: experimental-cc-routine-2026-04-01')
+          if [ "$status" != 200 ]; then
+            echo "::error title=Event drafts::The scheduled task did not start (HTTP $status): $(jq -r '.error.type // "no reason given"' answer.json)"
+            exit 1
+          fi
+          echo "Started." >> "$GITHUB_STEP_SUMMARY"
