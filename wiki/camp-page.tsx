@@ -3,7 +3,7 @@ import { CAMPS_CHECKED, type Camp, signUpWords } from './camps';
 import { dayWords, rangeWords } from './dates';
 import { Fact, List } from './facts';
 import { EVERY_ORGANIZATION } from './organizations';
-import { LINK, PageLink, SUGGEST, WIDTH } from './shell';
+import { LINK, PageLink, suggestForCamp, WIDTH } from './shell';
 import { sportName } from './sports';
 
 /** One camp: when, where, who it is for, what it costs and how to sign up. */
@@ -74,7 +74,7 @@ export function CampPage({ camp, day }: { camp: Camp; day: string }) {
       </section>
       <p className="mt-5 text-ink2">
         Checked on their website, {dayWords(CAMPS_CHECKED)}.{' '}
-        <a href={SUGGEST} className={LINK}>
+        <a href={suggestForCamp(camp.id)} className={LINK}>
           Add photos or details
         </a>
       </p>
