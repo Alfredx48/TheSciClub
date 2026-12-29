@@ -15,6 +15,7 @@ import {
   stateOf,
 } from './grants';
 import { LINKED } from './linked';
+import { About } from './rich-text';
 import { HEADING, LINK, PageLink, suggestForGrants, WIDTH } from './shell';
 
 const NOT_SAID = 'They do not say';
@@ -197,7 +198,7 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
       <h1 className="mt-2 font-bold font-display text-[2.125rem] text-emphasis leading-[1.1] sm:text-[2.875rem]">
         {name}
       </h1>
-      <p className="mt-3 max-w-[42rem] text-[1.125rem]">{about}</p>
+      <About of={`GRANT-${id}`} words={about} className="mt-3 max-w-[42rem] text-[1.125rem]" />
       {place && <p className="mt-1.5 text-ink2">{place}</p>}
       <p className="mt-2 flex flex-wrap gap-x-6">
         <a href={website} className={`${LINK} inline-flex min-h-11 items-center`}>

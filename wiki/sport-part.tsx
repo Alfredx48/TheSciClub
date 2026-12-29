@@ -5,8 +5,8 @@ import { timeWords } from './dates';
 import { Fact } from './facts';
 import type { SportDetails, SportFact, SportProgram } from './organization-pages';
 import { AddPhotos, type Photo, Photos } from './photos';
-import { isWebAddress } from './rich-text';
-import type { Sent } from './sent';
+import { isWebAddress, RichText } from './rich-text';
+import type { Sent, SentPhoto } from './sent';
 import { LINK, PageLink } from './shell';
 import { SPORTS, type SportId } from './sports';
 
@@ -74,6 +74,8 @@ interface SportPartProps {
   details: SportDetails | undefined;
   /** What somebody sent through the form. */
   sent: NonNullable<Sent['bySport']>[SportId] | undefined;
+  /** Those its notes can have in them. */
+  sentPhotos: readonly SentPhoto[];
   photos: readonly Photo[];
   /** The photo at the top of the page, which is not shown again. */
   besides?: string | undefined;
@@ -88,6 +90,7 @@ export function SportPart({
   sport,
   details,
   sent,
+  sentPhotos,
   photos,
   besides,
   add,
@@ -110,12 +113,16 @@ export function SportPart({
           {name}
         </PageLink>
       </h3>
-      {about.map((words) => (
-        <p key={words} className="mt-3 max-w-[44rem] text-[1.0625rem]">
-          {words}
-        </p>
-      ))}
-      {sent?.notes && <p className="mt-3 text-[1.0625rem]">{sent.notes}</p>}
+      {/* Written over the wiki's own words, which the form had filled in. */}
+      {sent?.notes ? (
+        <RichText text={sent.notes} photos={sentPhotos} />
+      ) : (
+        about.map((words) => (
+          <p key={words} className="mt-3 max-w-[44rem] text-[1.0625rem]">
+            {words}
+          </p>
+        ))
+      )}
       {sent?.equipment && (
         <p className="mt-3 text-[1.0625rem]">
           <span className="font-bold">Equipment:</span> {sent.equipment}
