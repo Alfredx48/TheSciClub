@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { calendarChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
@@ -87,11 +87,13 @@ export function useOrganizationMemberCount(organizationId: string | undefined, r
 }
 
 /** The organizations on somebody's profile. */
-export function useMemberOrganizations(memberId: string | undefined, revision = 0) {
+export function useMemberOrganizations(memberId: string | undefined, revision = 0, visit = 0) {
   const [ids, setIds] = useState<string[]>([]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `revision` is only a trigger to read again.
-  useEffect(() => {
+  useLayoutEffect(() => {
+    setIds([]);
+    if (visit > 0 && document.visibilityState === 'hidden') return;
     if (!memberId) return;
     let live = true;
     void Promise.resolve(getSupabase().rpc('member_organizations', { p_member: memberId })).then(
@@ -103,7 +105,7 @@ export function useMemberOrganizations(memberId: string | undefined, revision = 
     return () => {
       live = false;
     };
-  }, [memberId, revision]);
+  }, [memberId, revision, visit]);
 
   return ids;
 }

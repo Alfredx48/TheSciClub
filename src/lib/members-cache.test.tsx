@@ -377,3 +377,34 @@ describe('the shared directory', () => {
     expect(db.reads).toHaveLength(2);
   });
 });
+
+it('withholds the Peers list on return until access is confirmed for that viewer', async () => {
+  const open = () =>
+    renderHook(() => useBrowseMembers('deck', { probeOnReturn: true }), {
+      wrapper: ({ children }) => (
+        <AccountContext.Provider
+          value={{ userId: 'member-a', status: 'member', displayName: null, isAdmin: false }}
+        >
+          {children}
+        </AccountContext.Provider>
+      ),
+    });
+  const first = open();
+  await waitFor(() => {
+    expect(first.result.current.members).toHaveLength(2);
+  });
+  first.unmount();
+  db.rows['member-a'] = [row('c', 'Cal')];
+  const back = open();
+  expect(back.result.current.members).toEqual([]);
+  await waitFor(() => {
+    expect(names(back.result.current.members)).toEqual(['Cal']);
+  });
+  back.unmount();
+  db.fail = true;
+  const offline = open();
+  await waitFor(() => {
+    expect(offline.result.current.error).toBeTruthy();
+  });
+  expect(offline.result.current.members).toEqual([]);
+});

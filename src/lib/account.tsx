@@ -216,6 +216,8 @@ export function useOwnAccount({
           displayName: next.displayName,
         });
       } else if (next.status !== 'error') {
+        if (next.status === 'suspended' || next.status === 'signed-up')
+          forgetSharedReads({ keepOwnRow: true });
         forgetLastSeen();
         // Signed out or not an active member: no conversation stays on the device.
         void forgetKeptConversations();

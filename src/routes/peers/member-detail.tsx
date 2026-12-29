@@ -1,5 +1,5 @@
 import { Check, ChevronLeft, Copy } from 'lucide-react';
-import { useEffect, useId, useRef, useState } from 'react';
+import { Activity, useEffect, useId, useRef, useState } from 'react';
 import { Link, type Location, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { OwnBack } from '@/components/back-line';
 import { CardsShown } from '@/components/cards-shown';
@@ -426,7 +426,7 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
   const location = useLocation();
-  const { member: loaded, loading, error, signedOut, notFound } = useBrowseMember(id);
+  const { member: loaded, loading, error, signedOut, notFound, retry, visit } = useBrowseMember(id);
   // Changed here by an org admin (mentor-controls.tsx), ahead of the next read.
   const [mentorOf, setMentorOf] = useState<{
     memberId: string;
@@ -450,8 +450,8 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
   const [changingOrganizations, setChangingOrganizations] = useState(false);
   const [organizationsRead, setOrganizationsRead] = useState(0);
   // By the address's id, so it is read with the profile rather than after it.
-  const { family, reload: reloadFamily } = useMemberFamily(id);
-  const memberOrganizations = useMemberOrganizations(id, organizationsRead);
+  const { family, reload: reloadFamily } = useMemberFamily(id, visit);
+  const memberOrganizations = useMemberOrganizations(id, organizationsRead, visit);
   const me = useOwnMember(account.userId).member;
   const canConnect = useICanConnect(account.userId);
   const reports = useMyReports();
@@ -496,7 +496,7 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
     wasIntroducing.current = introducing;
   }, [introducing]);
 
-  if (loading) {
+  if (loading && !member) {
     return <Centered role="status">Loading…</Centered>;
   }
   if (signedOut) {
@@ -505,7 +505,7 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
   if (notFound) {
     return <Centered>That member is not in the club.</Centered>;
   }
-  if (error || !member) {
+  if (!member) {
     return <Centered>{error ?? 'Could not load this member.'}</Centered>;
   }
 
@@ -517,11 +517,22 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
   const mayLink = me !== null && mayLinkFamily(me, member);
 
   return (
-    <div className="flex-1 overflow-y-auto">
-      {/* The profile is on screen: page speed times it. */}
+    <>
+      {loading ? <Centered role="status">Loading…</Centered> : null}
+      {error ? (
+        <Centered>
+          <button type="button" onClick={retry}>
+            Try again
+          </button>
+        </Centered>
+      ) : null}
       {held ? null : <CardsShown />}
-      <div className="relative mx-auto w-full max-w-[62rem] lg:px-4 lg:pt-3">
-        {/* The way back on the left and, for a mentor, a gold chip on the
+      <Activity mode={loading || error ? 'hidden' : 'visible'}>
+        <div className="flex-1 overflow-y-auto">
+          {/* The profile is on screen: page speed times it. */}
+
+          <div className="relative mx-auto w-full max-w-[62rem] lg:px-4 lg:pt-3">
+            {/* The way back on the left and, for a mentor, a gold chip on the
             right — the deck's own colour for the word.
 
             On a phone the row lies over the top of the photograph (owner,
@@ -530,540 +541,544 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
             picture is the point of this screen. White, over a scrim, so it
             reads on a bright sky. From `lg` the picture is a floated card and
             the row goes back above everything, in navy on the canvas. */}
-        <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 pt-3 lg:static lg:px-0 lg:pt-0 lg:pb-2.5">
-          {/* On a dark pill over the photograph, so it reads on any picture
+            <div className="absolute inset-x-0 top-0 z-10 flex items-center justify-between px-4 pt-3 lg:static lg:px-0 lg:pt-0 lg:pb-2.5">
+              {/* On a dark pill over the photograph, so it reads on any picture
               (the owner, 2026-11-21: gold text was lost on a bright one). */}
-          <OwnBack
-            to={backToMembers(location)}
-            label={backFrom(location.state)}
-            className="max-lg:ml-0 max-lg:rounded-full max-lg:bg-[rgba(10,29,54,0.72)] max-lg:pr-3.5 max-lg:pl-2 max-lg:text-white max-lg:backdrop-blur-sm"
-            spacer
-          >
-            <button
-              type="button"
-              onClick={() => {
-                void navigate(backToMembers(location), { replace: true });
-              }}
-              className="-ml-1.5 inline-flex min-h-[36px] items-center gap-0.5 py-1.5 font-semibold text-[0.875rem] text-white drop-shadow-[0_1px_2px_rgba(10,29,54,0.6)] lg:text-emphasis lg:drop-shadow-none"
-              data-target="small"
-            >
-              <ChevronLeft className="h-4 w-4" />
-              {backFrom(location.state)}
-            </button>
-          </OwnBack>
-          {/* An administrator's profile is their own, with an Admin chip
-              beside Peer mentor (the owner, 2026-10-01); it was the club's
-              "official account" page until administrators were people. */}
-          <span className="flex items-center gap-1.5">
-            {isMentor(member) || isAdminOfAny(member) || member.type === 'organization' ? (
-              <span className="flex flex-wrap justify-end gap-1.5">
-                {isMentor(member) ? (
-                  <RolePill
-                    kind="mentor"
-                    organizations={member.mentorOrganizations}
-                    expanded={openRole === 'mentor'}
-                    controls={rolesId}
-                    onToggle={() => {
-                      toggleRole('mentor');
-                    }}
-                  />
-                ) : null}
-                {member.type === 'organization' ? (
-                  <span className="inline-flex items-center rounded-full bg-white px-2.5 py-[5px] font-bold text-[0.6875rem] text-navy uppercase">
-                    Organization account
-                  </span>
-                ) : null}
-                {isAdminOfAny(member) ? (
-                  <RolePill
-                    kind="admin"
-                    organizations={member.representedOrganizations}
-                    className="lg:bg-action lg:text-white"
-                    expanded={openRole === 'admin'}
-                    controls={rolesId}
-                    onToggle={() => {
-                      toggleRole('admin');
-                    }}
-                  />
-                ) : null}
-              </span>
-            ) : null}
-            {canMessage ? (
-              <ItemActions
-                what={member.displayName}
-                title="Member actions"
-                buttonClassName={ACTIONS_BUTTON}
-                buttonRef={menuButton}
+              <OwnBack
+                to={backToMembers(location)}
+                label={backFrom(location.state)}
+                className="max-lg:ml-0 max-lg:rounded-full max-lg:bg-[rgba(10,29,54,0.72)] max-lg:pr-3.5 max-lg:pl-2 max-lg:text-white max-lg:backdrop-blur-sm"
+                spacer
               >
-                {mentoring.actions.length > 1 ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setChoosingMentor(true);
-                    }}
-                  >
-                    Make {member.displayName} a mentor…
-                  </button>
-                ) : (
-                  mentoring.actions.map((action) => (
-                    <button
-                      key={action.organization.id}
-                      type="button"
-                      onClick={() => {
-                        mentoring.run(action);
-                      }}
-                    >
-                      {mentorActionLabel(action)}
-                    </button>
-                  ))
-                )}
-                {/* The club's administrators (20261212000000). */}
-                {account.isAdmin && !member.isSeed && member.type !== 'organization' ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setChangingOrganizations(true);
-                    }}
-                  >
-                    Change {member.displayName}’s organizations…
-                  </button>
-                ) : null}
-                {/* An org admin's or a professional's (20261031110000). */}
-                {canConnect ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIntroducing(true);
-                    }}
-                  >
-                    Introduce {member.displayName}…
-                  </button>
-                ) : null}
-                {/* Asked of the reader: answered on the page, not here. */}
-                {!ours && mayLink ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setLinkingFamily(true);
-                    }}
-                  >
-                    Link {member.displayName} as family…
-                  </button>
-                ) : ours && ours.state !== 'asked_of_me' ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void removeFamilyLink(ours.linkId).then((result) => {
-                        announce(
-                          result.ok
-                            ? ours.state === 'linked'
-                              ? `${member.displayName} is no longer linked as family.`
-                              : 'Request cancelled.'
-                            : result.error,
-                        );
-                        reloadFamily();
-                      });
-                    }}
-                  >
-                    {ours.state === 'linked' ? 'Remove family link' : 'Cancel family request'}
-                  </button>
-                ) : null}
-                {reports.memberIds.has(member.id) ? (
-                  <p className="flex min-h-11 items-center px-3 text-grey text-sm">
-                    You reported {member.displayName}
-                  </p>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setReporting(true);
-                    }}
-                  >
-                    Report {member.displayName}
-                  </button>
-                )}
                 <button
                   type="button"
                   onClick={() => {
-                    setBlocking(true);
+                    void navigate(backToMembers(location), { replace: true });
                   }}
+                  className="-ml-1.5 inline-flex min-h-[36px] items-center gap-0.5 py-1.5 font-semibold text-[0.875rem] text-white drop-shadow-[0_1px_2px_rgba(10,29,54,0.6)] lg:text-emphasis lg:drop-shadow-none"
+                  data-target="small"
                 >
-                  Block {member.displayName}
+                  <ChevronLeft className="h-4 w-4" />
+                  {backFrom(location.state)}
                 </button>
-              </ItemActions>
-            ) : null}
-          </span>
-        </div>
-        {reporting ? (
-          <ReportSheet
-            kind="profile"
-            overPage
-            onCancel={() => {
-              setReporting(false);
-            }}
-            onSend={async (note) => {
-              const result = await reportMember(member.id, note);
-              if (!result.ok) return result.error;
-              // Read back what the database holds rather than assuming it took.
-              reports.reload();
-              announce(`You reported ${member.displayName}. They have not been told.`);
-              setReporting(false);
-              return null;
-            }}
-          />
-        ) : null}
-        {linkingFamily ? (
-          <FamilySheet
-            memberId={member.id}
-            name={member.displayName}
-            onCancel={() => {
-              setLinkingFamily(false);
-            }}
-            onSent={() => {
-              setLinkingFamily(false);
-              announce(`Asked ${member.displayName}. You are linked once they say yes.`);
-              reloadFamily();
-            }}
-          />
-        ) : null}
-        {introducing ? (
-          <IntroduceSheet
-            member={member}
-            onCancel={() => {
-              setIntroducing(false);
-            }}
-            onSent={() => {
-              setIntroducing(false);
-            }}
-          />
-        ) : null}
-        {changingOrganizations ? (
-          <OrganizationsSheet
-            memberId={member.id}
-            displayName={member.displayName}
-            onChanged={() => {
-              setOrganizationsRead((n) => n + 1);
-            }}
-            onClose={() => {
-              setChangingOrganizations(false);
-            }}
-          />
-        ) : null}
-        {choosingMentor ? (
-          <MentorSheet
-            displayName={member.displayName}
-            actions={mentoring.actions}
-            run={mentoring.run}
-            error={mentoring.error}
-            onClose={() => {
-              setChoosingMentor(false);
-            }}
-          />
-        ) : null}
-        {blocking ? (
-          <BlockMemberSheet
-            memberId={member.id}
-            name={member.displayName}
-            onCancel={() => {
-              setBlocking(false);
-            }}
-            onBlocked={onBlocked}
-          />
-        ) : null}
-        {/*
-         * From `lg` the picture is floated, not a column: the profile runs
-         * beside it and then takes the whole width once it is past the bottom
-         * of the photograph.
-         *
-         * It was a two-column grid, which fixed the picture's column at 20rem
-         * and gave the rest of the page the other one. That kept every profile
-         * the same shape — the reason it was built that way, and still worth
-         * having — but the left column ended with the photograph and the page
-         * carried on for another 776 measured pixels beside an empty strip.
-         *
-         * The float keeps the fixed 20rem so the shape is still constant, and
-         * spends the space underneath on the profile instead of on nothing.
-         */}
-        <div className="lg:block">
-          <div className="lg:float-left lg:mr-8 lg:mb-3 lg:w-[20rem] lg:overflow-hidden lg:rounded-[26px] lg:shadow-[0_10px_26px_rgba(10,20,35,.18)]">
-            {/* The mock's `phero`: the photograph as a 300px hero with the
-             * name over its foot, edge to edge on a phone. The mock also puts
-             * the back button and a badge with an organization mark on the
-             * picture; the owner moved both above it and dropped the mark. */}
-            {/*
-             *
-             * It used to be the whole photograph, uncropped, with the name
-             * underneath, on the argument that a profile is where somebody
-             * actually looks at the person. The owner asked for the mock's
-             * shape instead (2026-09-21), and the deck already crops these to a
-             * tall card, so a crop is nothing a member has not already seen.
-             * The face is kept by `object-position` at 26% from the top — the
-             * deck uses 28% — which is where a portrait's face sits.
-             *
-             * 350px and not a share of the viewport. Most members open this in
-             * a browser, where the URL bar takes its cut of the height before
-             * the page gets any; a `vh` hero is either too tall there or too
-             * short in the installed app. A fixed height leaves the name and
-             * the button on the first screen in both. It was 300 with a 58px
-             * row above it; the row now lies on the picture, and the picture
-             * has the room it took.
-             *
-             * From `lg` it is the 20rem picture the float always had, 4:5
-             * rather than 300px, with the same overlay — one DOM for every
-             * width rather than a hidden twin of the name. */}
-            <div
-              className="relative h-[350px] overflow-hidden lg:aspect-[4/5] lg:h-auto"
-              style={{ background: `linear-gradient(150deg, ${from}, ${to})` }}
-            >
-              <span
-                aria-hidden="true"
-                className="absolute inset-0 grid place-items-center font-extrabold font-display text-[6.5rem] text-white opacity-[0.13]"
-              >
-                {initialsOf(member.displayName)}
-              </span>
-              {photo ? (
-                <img
-                  src={photo}
-                  alt=""
-                  fetchPriority="high"
-                  decoding="async"
-                  className="absolute inset-0 h-full w-full object-cover object-[50%_26%]"
-                  onError={photoFailed}
-                />
-              ) : null}
-              {/* A short scrim at the top for the back button and the chip
-                  that lie on the picture on a phone; gone from `lg`, where
-                  they are above it. */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[90px] bg-gradient-to-b from-black/50 to-transparent lg:hidden"
-              />
-              {/* Clear at the top, a neutral shade at the foot (the owner,
-                  2026-10-13: not navy, so the photo keeps its colours), so the
-                  name reads on a light photograph and on the gradient alike. */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-[190px] bg-gradient-to-b from-transparent via-black/55 via-60% to-black/75"
-              />
-              {/* The hero crops the photograph to a banner. Pressing it shows
-                  the whole of it, and zooms (src/components/photo-viewer.tsx).
-                  A layer over the picture rather than round it, so the name
-                  over its foot is pressed through, not in the way. */}
-              {photo ? (
-                <button
-                  ref={photoButton}
-                  type="button"
-                  aria-label={`Open ${member.displayName}’s photograph`}
-                  onClick={(event) => {
-                    photoButton.current = event.currentTarget;
-                    setPhotoOpen(true);
-                  }}
-                  className="absolute inset-0 cursor-zoom-in"
-                />
-              ) : null}
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 px-[18px] pb-3.5">
-                <h1 className="font-extrabold font-display text-[1.875rem] text-white leading-tight tracking-[-0.01em]">
-                  {member.displayName}
-                </h1>
-                {member.username ? (
-                  <p className="mt-0.5 font-semibold text-[0.9375rem] text-white">
-                    @{member.username}
-                  </p>
+              </OwnBack>
+              {/* An administrator's profile is their own, with an Admin chip
+              beside Peer mentor (the owner, 2026-10-01); it was the club's
+              "official account" page until administrators were people. */}
+              <span className="flex items-center gap-1.5">
+                {isMentor(member) || isAdminOfAny(member) || member.type === 'organization' ? (
+                  <span className="flex flex-wrap justify-end gap-1.5">
+                    {isMentor(member) ? (
+                      <RolePill
+                        kind="mentor"
+                        organizations={member.mentorOrganizations}
+                        expanded={openRole === 'mentor'}
+                        controls={rolesId}
+                        onToggle={() => {
+                          toggleRole('mentor');
+                        }}
+                      />
+                    ) : null}
+                    {member.type === 'organization' ? (
+                      <span className="inline-flex items-center rounded-full bg-white px-2.5 py-[5px] font-bold text-[0.6875rem] text-navy uppercase">
+                        Organization account
+                      </span>
+                    ) : null}
+                    {isAdminOfAny(member) ? (
+                      <RolePill
+                        kind="admin"
+                        organizations={member.representedOrganizations}
+                        className="lg:bg-action lg:text-white"
+                        expanded={openRole === 'admin'}
+                        controls={rolesId}
+                        onToggle={() => {
+                          toggleRole('admin');
+                        }}
+                      />
+                    ) : null}
+                  </span>
                 ) : null}
-                <PartnerLabel memberId={member.id} variant="pill" className="mt-1.5" />
-                <p className="mt-1 text-[0.875rem] text-white">
-                  <SummaryLine member={member} />
-                </p>
-                <InjuryStageNote member={member} className="mt-1.5" />
-                {injury ? <p className="mt-1 text-[0.78125rem] text-white/90">{injury}</p> : null}
-              </div>
+                {canMessage ? (
+                  <ItemActions
+                    what={member.displayName}
+                    title="Member actions"
+                    buttonClassName={ACTIONS_BUTTON}
+                    buttonRef={menuButton}
+                  >
+                    {mentoring.actions.length > 1 ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setChoosingMentor(true);
+                        }}
+                      >
+                        Make {member.displayName} a mentor…
+                      </button>
+                    ) : (
+                      mentoring.actions.map((action) => (
+                        <button
+                          key={action.organization.id}
+                          type="button"
+                          onClick={() => {
+                            mentoring.run(action);
+                          }}
+                        >
+                          {mentorActionLabel(action)}
+                        </button>
+                      ))
+                    )}
+                    {/* The club's administrators (20261212000000). */}
+                    {account.isAdmin && !member.isSeed && member.type !== 'organization' ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setChangingOrganizations(true);
+                        }}
+                      >
+                        Change {member.displayName}’s organizations…
+                      </button>
+                    ) : null}
+                    {/* An org admin's or a professional's (20261031110000). */}
+                    {canConnect ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIntroducing(true);
+                        }}
+                      >
+                        Introduce {member.displayName}…
+                      </button>
+                    ) : null}
+                    {/* Asked of the reader: answered on the page, not here. */}
+                    {!ours && mayLink ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setLinkingFamily(true);
+                        }}
+                      >
+                        Link {member.displayName} as family…
+                      </button>
+                    ) : ours && ours.state !== 'asked_of_me' ? (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          void removeFamilyLink(ours.linkId).then((result) => {
+                            announce(
+                              result.ok
+                                ? ours.state === 'linked'
+                                  ? `${member.displayName} is no longer linked as family.`
+                                  : 'Request cancelled.'
+                                : result.error,
+                            );
+                            reloadFamily();
+                          });
+                        }}
+                      >
+                        {ours.state === 'linked' ? 'Remove family link' : 'Cancel family request'}
+                      </button>
+                    ) : null}
+                    {reports.memberIds.has(member.id) ? (
+                      <p className="flex min-h-11 items-center px-3 text-grey text-sm">
+                        You reported {member.displayName}
+                      </p>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setReporting(true);
+                        }}
+                      >
+                        Report {member.displayName}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setBlocking(true);
+                      }}
+                    >
+                      Block {member.displayName}
+                    </button>
+                  </ItemActions>
+                ) : null}
+              </span>
             </div>
-
-            {photoOpen && photo ? (
-              <PhotoViewer
-                url={photo}
-                // Their own description, when they wrote one.
-                label={
-                  member.photoAlt?.trim()
-                    ? member.photoAlt.trim()
-                    : `Photograph of ${member.displayName}`
-                }
-                title={`${member.displayName}’s photograph`}
-                index={0}
-                count={1}
-                onStep={() => undefined}
-                onClose={() => {
-                  setPhotoOpen(false);
-                  photoButton.current?.focus();
+            {reporting ? (
+              <ReportSheet
+                kind="profile"
+                overPage
+                onCancel={() => {
+                  setReporting(false);
+                }}
+                onSend={async (note) => {
+                  const result = await reportMember(member.id, note);
+                  if (!result.ok) return result.error;
+                  // Read back what the database holds rather than assuming it took.
+                  reports.reload();
+                  announce(`You reported ${member.displayName}. They have not been told.`);
+                  setReporting(false);
+                  return null;
                 }}
               />
             ) : null}
+            {linkingFamily ? (
+              <FamilySheet
+                memberId={member.id}
+                name={member.displayName}
+                onCancel={() => {
+                  setLinkingFamily(false);
+                }}
+                onSent={() => {
+                  setLinkingFamily(false);
+                  announce(`Asked ${member.displayName}. You are linked once they say yes.`);
+                  reloadFamily();
+                }}
+              />
+            ) : null}
+            {introducing ? (
+              <IntroduceSheet
+                member={member}
+                onCancel={() => {
+                  setIntroducing(false);
+                }}
+                onSent={() => {
+                  setIntroducing(false);
+                }}
+              />
+            ) : null}
+            {changingOrganizations ? (
+              <OrganizationsSheet
+                memberId={member.id}
+                displayName={member.displayName}
+                onChanged={() => {
+                  setOrganizationsRead((n) => n + 1);
+                }}
+                onClose={() => {
+                  setChangingOrganizations(false);
+                }}
+              />
+            ) : null}
+            {choosingMentor ? (
+              <MentorSheet
+                displayName={member.displayName}
+                actions={mentoring.actions}
+                run={mentoring.run}
+                error={mentoring.error}
+                onClose={() => {
+                  setChoosingMentor(false);
+                }}
+              />
+            ) : null}
+            {blocking ? (
+              <BlockMemberSheet
+                memberId={member.id}
+                name={member.displayName}
+                onCancel={() => {
+                  setBlocking(false);
+                }}
+                onBlocked={onBlocked}
+              />
+            ) : null}
+            {/*
+             * From `lg` the picture is floated, not a column: the profile runs
+             * beside it and then takes the whole width once it is past the bottom
+             * of the photograph.
+             *
+             * It was a two-column grid, which fixed the picture's column at 20rem
+             * and gave the rest of the page the other one. That kept every profile
+             * the same shape — the reason it was built that way, and still worth
+             * having — but the left column ended with the photograph and the page
+             * carried on for another 776 measured pixels beside an empty strip.
+             *
+             * The float keeps the fixed 20rem so the shape is still constant, and
+             * spends the space underneath on the profile instead of on nothing.
+             */}
+            <div className="lg:block">
+              <div className="lg:float-left lg:mr-8 lg:mb-3 lg:w-[20rem] lg:overflow-hidden lg:rounded-[26px] lg:shadow-[0_10px_26px_rgba(10,20,35,.18)]">
+                {/* The mock's `phero`: the photograph as a 300px hero with the
+                 * name over its foot, edge to edge on a phone. The mock also puts
+                 * the back button and a badge with an organization mark on the
+                 * picture; the owner moved both above it and dropped the mark. */}
+                {/*
+                 *
+                 * It used to be the whole photograph, uncropped, with the name
+                 * underneath, on the argument that a profile is where somebody
+                 * actually looks at the person. The owner asked for the mock's
+                 * shape instead (2026-09-21), and the deck already crops these to a
+                 * tall card, so a crop is nothing a member has not already seen.
+                 * The face is kept by `object-position` at 26% from the top — the
+                 * deck uses 28% — which is where a portrait's face sits.
+                 *
+                 * 350px and not a share of the viewport. Most members open this in
+                 * a browser, where the URL bar takes its cut of the height before
+                 * the page gets any; a `vh` hero is either too tall there or too
+                 * short in the installed app. A fixed height leaves the name and
+                 * the button on the first screen in both. It was 300 with a 58px
+                 * row above it; the row now lies on the picture, and the picture
+                 * has the room it took.
+                 *
+                 * From `lg` it is the 20rem picture the float always had, 4:5
+                 * rather than 300px, with the same overlay — one DOM for every
+                 * width rather than a hidden twin of the name. */}
+                <div
+                  className="relative h-[350px] overflow-hidden lg:aspect-[4/5] lg:h-auto"
+                  style={{ background: `linear-gradient(150deg, ${from}, ${to})` }}
+                >
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-0 grid place-items-center font-extrabold font-display text-[6.5rem] text-white opacity-[0.13]"
+                  >
+                    {initialsOf(member.displayName)}
+                  </span>
+                  {photo ? (
+                    <img
+                      src={photo}
+                      alt=""
+                      fetchPriority="high"
+                      decoding="async"
+                      className="absolute inset-0 h-full w-full object-cover object-[50%_26%]"
+                      onError={photoFailed}
+                    />
+                  ) : null}
+                  {/* A short scrim at the top for the back button and the chip
+                  that lie on the picture on a phone; gone from `lg`, where
+                  they are above it. */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 top-0 h-[90px] bg-gradient-to-b from-black/50 to-transparent lg:hidden"
+                  />
+                  {/* Clear at the top, a neutral shade at the foot (the owner,
+                  2026-10-13: not navy, so the photo keeps its colours), so the
+                  name reads on a light photograph and on the gradient alike. */}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-[190px] bg-gradient-to-b from-transparent via-black/55 via-60% to-black/75"
+                  />
+                  {/* The hero crops the photograph to a banner. Pressing it shows
+                  the whole of it, and zooms (src/components/photo-viewer.tsx).
+                  A layer over the picture rather than round it, so the name
+                  over its foot is pressed through, not in the way. */}
+                  {photo ? (
+                    <button
+                      ref={photoButton}
+                      type="button"
+                      aria-label={`Open ${member.displayName}’s photograph`}
+                      onClick={(event) => {
+                        photoButton.current = event.currentTarget;
+                        setPhotoOpen(true);
+                      }}
+                      className="absolute inset-0 cursor-zoom-in"
+                    />
+                  ) : null}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 px-[18px] pb-3.5">
+                    <h1 className="font-extrabold font-display text-[1.875rem] text-white leading-tight tracking-[-0.01em]">
+                      {member.displayName}
+                    </h1>
+                    {member.username ? (
+                      <p className="mt-0.5 font-semibold text-[0.9375rem] text-white">
+                        @{member.username}
+                      </p>
+                    ) : null}
+                    <PartnerLabel memberId={member.id} variant="pill" className="mt-1.5" />
+                    <p className="mt-1 text-[0.875rem] text-white">
+                      <SummaryLine member={member} />
+                    </p>
+                    <InjuryStageNote member={member} className="mt-1.5" />
+                    {injury ? (
+                      <p className="mt-1 text-[0.78125rem] text-white/90">{injury}</p>
+                    ) : null}
+                  </div>
+                </div>
 
-            {/* One gold button straight under the photograph, on the page
+                {photoOpen && photo ? (
+                  <PhotoViewer
+                    url={photo}
+                    // Their own description, when they wrote one.
+                    label={
+                      member.photoAlt?.trim()
+                        ? member.photoAlt.trim()
+                        : `Photograph of ${member.displayName}`
+                    }
+                    title={`${member.displayName}’s photograph`}
+                    index={0}
+                    count={1}
+                    onStep={() => undefined}
+                    onClose={() => {
+                      setPhotoOpen(false);
+                      photoButton.current?.focus();
+                    }}
+                  />
+                ) : null}
+
+                {/* One gold button straight under the photograph, on the page
                 (the owner, 2026-10-13: no band behind it). Full width; from
                 `lg` it closes the floated card on paper. Not drawn on your
                 own profile, where there is nothing to press. */}
-            {canMessage ? (
-              <div className="px-[18px] pt-4 lg:bg-paper lg:pb-4">
-                <MessageButton memberId={member.id} name={member.displayName} />
+                {canMessage ? (
+                  <div className="px-[18px] pt-4 lg:bg-paper lg:pb-4">
+                    <MessageButton memberId={member.id} name={member.displayName} />
+                  </div>
+                ) : null}
               </div>
-            ) : null}
-          </div>
 
-          {/* `contents` at lg so the sections below become siblings of the
+              {/* `contents` at lg so the sections below become siblings of the
               floated picture and flow past it one at a time. Wrapped in a box
               of their own they would all sit beside it or all below it, which
               is the grid this replaced. */}
-          <div className="min-w-0 px-4 lg:contents">
-            {openRole ? (
-              <RoleOrganizations
-                id={rolesId}
-                role={openRole}
-                organizations={
-                  openRole === 'mentor'
-                    ? member.mentorOrganizations
-                    : member.representedOrganizations
-                }
-              />
-            ) : null}
-            {mentoring.error ? (
-              <p role="alert" className="mt-3 text-[0.8125rem] text-destructive leading-[1.45]">
-                {mentoring.error}
-              </p>
-            ) : null}
-            {/* The owner's order, 2026-10-10: who they are in their own words,
+              <div className="min-w-0 px-4 lg:contents">
+                {openRole ? (
+                  <RoleOrganizations
+                    id={rolesId}
+                    role={openRole}
+                    organizations={
+                      openRole === 'mentor'
+                        ? member.mentorOrganizations
+                        : member.representedOrganizations
+                    }
+                  />
+                ) : null}
+                {mentoring.error ? (
+                  <p role="alert" className="mt-3 text-[0.8125rem] text-destructive leading-[1.45]">
+                    {mentoring.error}
+                  </p>
+                ) : null}
+                {/* The owner's order, 2026-10-10: who they are in their own words,
                 then how it happened, then what they will talk about and do,
                 then the flatter details card. "Bio" because that is what the
                 survey now asks for ("Brief bio"). */}
-            {/* Above Bio, to copy for an @mention (the owner, 2026-10-29): the
+                {/* Above Bio, to copy for an @mention (the owner, 2026-10-29): the
                 one over the photograph cannot be selected. */}
-            {member.username ? <UsernameRow username={member.username} /> : null}
-            {member.bio ? (
-              <Section title="Bio">
-                <p className="text-[0.8875rem] text-ink2 leading-[1.52]">
-                  <LinkedText text={member.bio} />
-                </p>
-              </Section>
-            ) : null}
+                {member.username ? <UsernameRow username={member.username} /> : null}
+                {member.bio ? (
+                  <Section title="Bio">
+                    <p className="text-[0.8875rem] text-ink2 leading-[1.52]">
+                      <LinkedText text={member.bio} />
+                    </p>
+                  </Section>
+                ) : null}
 
-            <FamilySection
-              member={member}
-              readerId={account.userId}
-              family={family}
-              onChanged={reloadFamily}
-            />
+                <FamilySection
+                  member={member}
+                  readerId={account.userId}
+                  family={family}
+                  onChanged={reloadFamily}
+                />
 
-            {member.howInjured ? (
-              <Section title="How it happened">
-                <p className="text-[0.8875rem] text-ink2 leading-[1.52]">{member.howInjured}</p>
-              </Section>
-            ) : null}
+                {member.howInjured ? (
+                  <Section title="How it happened">
+                    <p className="text-[0.8875rem] text-ink2 leading-[1.52]">{member.howInjured}</p>
+                  </Section>
+                ) : null}
 
-            {member.topics.length ? (
-              <Section title="Happy to talk about">
-                <p className="-mt-1 mb-2.5 text-[0.78125rem] text-grey leading-[1.45]">
-                  What {member.displayName} offered to be asked about.
-                </p>
-                <Chips items={member.topics} tone="solid" />
-              </Section>
-            ) : null}
+                {member.topics.length ? (
+                  <Section title="Happy to talk about">
+                    <p className="-mt-1 mb-2.5 text-[0.78125rem] text-grey leading-[1.45]">
+                      What {member.displayName} offered to be asked about.
+                    </p>
+                    <Chips items={member.topics} tone="solid" />
+                  </Section>
+                ) : null}
 
-            {member.interests.length ? (
-              <Section title="Interests">
-                <Chips items={member.interests} tone="outline" />
-              </Section>
-            ) : null}
+                {member.interests.length ? (
+                  <Section title="Interests">
+                    <Chips items={member.interests} tone="outline" />
+                  </Section>
+                ) : null}
 
-            {/* "The specifics" from the survey, under the self-care answers it
+                {/* "The specifics" from the survey, under the self-care answers it
                 spells out — which program, which modifications, which device.
                 It was collected and never shown, though the survey tells the
                 member it is what people message them about. */}
-            {member.selfCare.length || member.detail ? (
-              <Section title="Uses day to day">
-                {member.selfCare.length ? <Chips items={member.selfCare} tone="gold" /> : null}
-                {member.detail ? (
-                  <p
-                    className={`${member.selfCare.length ? 'mt-2.5 ' : ''}text-[0.8875rem] text-ink2 leading-[1.52]`}
-                  >
-                    <LinkedText text={member.detail} />
-                  </p>
+                {member.selfCare.length || member.detail ? (
+                  <Section title="Uses day to day">
+                    {member.selfCare.length ? <Chips items={member.selfCare} tone="gold" /> : null}
+                    {member.detail ? (
+                      <p
+                        className={`${member.selfCare.length ? 'mt-2.5 ' : ''}text-[0.8875rem] text-ink2 leading-[1.52]`}
+                      >
+                        <LinkedText text={member.detail} />
+                      </p>
+                    ) : null}
+                  </Section>
                 ) : null}
-              </Section>
-            ) : null}
 
-            {/* Above the equipment (the owner, 2026-10-31). */}
-            <MemberOf ids={memberOrganizations} affiliations={member.affiliations} />
+                {/* Above the equipment (the owner, 2026-10-31). */}
+                <MemberOf ids={memberOrganizations} affiliations={member.affiliations} />
 
-            {member.sportsEquipment ? (
-              <Section title="Adaptive sports equipment">
-                <p className="text-[0.8875rem] text-ink2 leading-[1.52]">
-                  <LinkedText text={member.sportsEquipment} />
-                </p>
-              </Section>
-            ) : null}
+                {member.sportsEquipment ? (
+                  <Section title="Adaptive sports equipment">
+                    <p className="text-[0.8875rem] text-ink2 leading-[1.52]">
+                      <LinkedText text={member.sportsEquipment} />
+                    </p>
+                  </Section>
+                ) : null}
 
-            {member.grants ? (
-              <Section title="Grants">
-                <p className="text-[0.8875rem] text-ink2 leading-[1.52]">
-                  <LinkedText text={member.grants} />
-                </p>
-              </Section>
-            ) : null}
+                {member.grants ? (
+                  <Section title="Grants">
+                    <p className="text-[0.8875rem] text-ink2 leading-[1.52]">
+                      <LinkedText text={member.grants} />
+                    </p>
+                  </Section>
+                ) : null}
 
-            <Section title="Details">
-              {/* `flow-root` so the card sits beside the floated picture and
+                <Section title="Details">
+                  {/* `flow-root` so the card sits beside the floated picture and
                   narrows, instead of sliding its border underneath it. A plain
                   block only wraps its text around a float; a bordered box has
                   to be told to keep out of the way. */}
-              <div className="flow-root rounded-[17px] border border-line bg-paper px-3.5 py-1">
-                <DetailRow label="Independence" value={member.independence} />
-                <DetailRow label="Work" value={member.employment} />
-                <DetailRow label="Field" value={member.fieldOfWork} />
-                <DetailRow label="Education" value={member.education} />
-                <DetailRow
-                  label="Children"
-                  value={childrenLabel(member.hasChildren, member.childrenWhen)}
-                />
-                <DetailRow
-                  label="Languages"
-                  value={member.languages.length ? member.languages.join(', ') : null}
-                />
-                <DetailRow label="Where" value={cityAndState(member)} />
-              </div>
-            </Section>
+                  <div className="flow-root rounded-[17px] border border-line bg-paper px-3.5 py-1">
+                    <DetailRow label="Independence" value={member.independence} />
+                    <DetailRow label="Work" value={member.employment} />
+                    <DetailRow label="Field" value={member.fieldOfWork} />
+                    <DetailRow label="Education" value={member.education} />
+                    <DetailRow
+                      label="Children"
+                      value={childrenLabel(member.hasChildren, member.childrenWhen)}
+                    />
+                    <DetailRow
+                      label="Languages"
+                      value={member.languages.length ? member.languages.join(', ') : null}
+                    />
+                    <DetailRow label="Where" value={cityAndState(member)} />
+                  </div>
+                </Section>
 
-            {/* The rooms this member's topics reach, after everything about
+                {/* The rooms this member's topics reach, after everything about
                 the member: the page is for reading the person, and these were
                 taking the first screen of it on a phone (owner, 2026-10-07).
                 Draws nothing — heading included — unless a topic reaches a
                 room that is open, which for most of this club's life is
                 nothing. */}
-            <ContinueInRooms
-              topics={member.topics}
-              wrap={(links) => <Section title="Talk about it in the club">{links}</Section>}
-            />
+                <ContinueInRooms
+                  topics={member.topics}
+                  wrap={(links) => <Section title="Talk about it in the club">{links}</Section>}
+                />
 
-            {/* The provenance sentence is only true of the seeded directory rows.
+                {/* The provenance sentence is only true of the seeded directory rows.
             Somebody who signed up never published anything in a directory, and
             telling them they did is a small lie that undermines every other
             claim on the page, so for them there is no box at all. (It used to
             carry a second sentence about contact details, removed 2026-10-10.) */}
-            {member.isSeed ? (
-              <div className="mt-5 rounded-r-[11px] border-gold border-l-[3px] bg-gold-lt px-3.5 py-3 text-[0.7875rem] text-gold-ink leading-[1.5]">
-                Everything here is what {member.displayName} chose to publish in the NorCal SCI
-                mentor directory.
-              </div>
-            ) : null}
+                {member.isSeed ? (
+                  <div className="mt-5 rounded-r-[11px] border-gold border-l-[3px] bg-gold-lt px-3.5 py-3 text-[0.7875rem] text-gold-ink leading-[1.5]">
+                    Everything here is what {member.displayName} chose to publish in the NorCal SCI
+                    mentor directory.
+                  </div>
+                ) : null}
 
-            {/* Last of all, for the club's administrators only (the owner,
+                {/* Last of all, for the club's administrators only (the owner,
                 2026-11-18); the database refuses anybody else. */}
-            {account.isAdmin && member.type !== 'organization' && !member.isSeed ? (
-              <AdminMemberStory memberId={member.id} name={member.displayName} />
-            ) : null}
+                {account.isAdmin && member.type !== 'organization' && !member.isSeed ? (
+                  <AdminMemberStory memberId={member.id} name={member.displayName} />
+                ) : null}
+              </div>
+            </div>
+            <div className="h-6" />
           </div>
         </div>
-        <div className="h-6" />
-      </div>
-    </div>
+      </Activity>
+    </>
   );
 }
 

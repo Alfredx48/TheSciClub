@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { CardsShown } from '@/components/cards-shown';
 import { FilterButton } from '@/components/filter-button';
@@ -89,6 +89,19 @@ export default function PeersPage() {
   const showingMap = view === 'map' && !mapProblem;
 
   const deckRef = useRef<HTMLDivElement>(null);
+  const savedScroll = useRef(0);
+  useLayoutEffect(() => {
+    const deck = deckRef.current;
+    if (!deck || loading || error || signedOut) return;
+    deck.scrollTop = savedScroll.current;
+    const remember = () => {
+      savedScroll.current = deck.scrollTop;
+    };
+    deck.addEventListener('scroll', remember);
+    return () => {
+      deck.removeEventListener('scroll', remember);
+    };
+  }, [loading, error, signedOut]);
   const dragStart = useRef<{ x: number; y: number; target: Element | null } | null>(null);
 
   // No viewer yet — the signed-in member's own row arrives with onboarding.

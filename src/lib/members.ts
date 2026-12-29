@@ -1,4 +1,4 @@
-import { useContext, useEffect, useRef, useState } from 'react';
+import { useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { AccountContext } from '@/lib/account-context';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { toInjuryBand } from '@/lib/injury';
@@ -212,13 +212,10 @@ interface HeldDirectory {
 }
 let heldDirectory: HeldDirectory | null = null;
 
-// Only the most recent full profile, in memory for a quick return.
-// Never seed a profile from a partial picker row.
-let profile: { viewer: string; member: BrowseMember; at: number } | null = null;
 let directoryEpoch = 0;
 function forgetDirectory() {
   directoryEpoch++;
-  profile = null;
+
   heldDirectory = null;
 }
 onForgetSharedReads(forgetDirectory);
@@ -258,15 +255,23 @@ async function probePhotos(): Promise<void> {
         .range(from, to),
     );
     const members = held.value;
-    if (error || !data || !current()) return;
+    if (!current()) return;
+    if (error?.code === '42501' || error?.code === 'PGRST301') {
+      forgetDirectory();
+      tellWatchers();
+      return;
+    }
+    if (error || !data) return;
     const now = new Map(data.map((row) => [row.id, row]));
-    const next = members.map((member) => {
-      const row = now.get(member.id);
-      return !row || (row.photo_path === member.photoPath && row.photo_alt === member.photoAlt)
-        ? member
-        : { ...member, photoPath: row.photo_path, photoAlt: row.photo_alt };
-    });
-    if (next.every((member, i) => member === members[i])) return;
+    const next = members
+      .filter((member) => now.has(member.id))
+      .map((member) => {
+        const row = now.get(member.id);
+        return !row || (row.photo_path === member.photoPath && row.photo_alt === member.photoAlt)
+          ? member
+          : { ...member, photoPath: row.photo_path, photoAlt: row.photo_alt };
+      });
+    if (next.length === members.length && next.every((member, i) => member === members[i])) return;
     held.value = next;
     held.read = Promise.resolve({ members: next, error: null });
     // Redrawn, not read: a stale deck is not read again for a photo.
@@ -309,6 +314,22 @@ async function fetchDirectory(use: DirectoryUse): Promise<DirectoryRead> {
   } catch (e) {
     return { members: null, error: describeThrown(e, 'Could not load members.') };
   }
+}
+
+// Even two visibility events in one React batch must invalidate the read.
+function useVisit(enabled: boolean) {
+  const [visit, setVisit] = useState(0);
+  useLayoutEffect(() => {
+    if (!enabled) return;
+    function changed() {
+      setVisit((n) => n + 1);
+    }
+    document.addEventListener('visibilitychange', changed);
+    return () => {
+      document.removeEventListener('visibilitychange', changed);
+    };
+  }, [enabled]);
+  return visit;
 }
 
 /** `again`: a fresh read, the last answer kept until it lands. */
@@ -357,20 +378,36 @@ export function useBrowseMembers(
   use: DirectoryUse = 'deck',
   { probeOnReturn = false }: { probeOnReturn?: boolean } = {},
 ): MembersState {
-  const knownUser = useContext(AccountContext)?.userId ?? null;
+  const account = useContext(AccountContext);
+  const knownUser = account?.userId ?? null;
+  const check = probeOnReturn && account !== null;
+  const visit = useVisit(check);
+  const restricted =
+    check &&
+    (account.status !== 'member' ||
+      account.provisional === true ||
+      document.visibilityState === 'hidden');
   const tabVersion = useTabReadVersion();
   const readTabVersion = useRef(0);
-  const [state, setState] = useState<MembersState>(() => keptFor(knownUser, use) ?? LOADING);
+  const [state, setState] = useState<MembersState>(() =>
+    check ? LOADING : (keptFor(knownUser, use) ?? LOADING),
+  );
   // Bumped when the kept read is let go or goes stale, so this screen reads again.
   const [round, setRound] = useState(0);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const watcher = () => {
       setRound((n) => n + 1);
     };
     const redraw = () => {
       setState((now) => {
         const held = heldDirectory;
-        if (now.signedOut || !held?.value || now.members === held.value || !covers(held, use)) {
+        if (
+          (check && (now.loading || now.error || held?.userId !== knownUser)) ||
+          now.signedOut ||
+          !held?.value ||
+          now.members === held.value ||
+          !covers(held, use)
+        ) {
           return now;
         }
         return { members: held.value, loading: false, error: null, signedOut: false };
@@ -386,12 +423,16 @@ export function useBrowseMembers(
       if (probeOnReturn) peersPhotoProbes -= 1;
       release?.();
     };
-  }, [use, probeOnReturn]);
+  }, [use, probeOnReturn, check, knownUser]);
 
-  useEffect(() => {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: recheck every visit before paint
+  useLayoutEffect(() => {
+    if (check) setState(LOADING);
+    if (restricted) return;
+    const epoch = directoryEpoch;
     let cancelled = false;
     // A call, so the type checker does not narrow it to false after an await.
-    const gone = () => cancelled;
+    const gone = () => cancelled || epoch !== directoryEpoch;
     const settle = (next: MembersState) => {
       setState((now) =>
         now.members === next.members &&
@@ -410,11 +451,33 @@ export function useBrowseMembers(
         const { data: sessionData } = await getSupabase().auth.getSession();
         if (gone()) return;
         const session = sessionData.session;
-        if (!session) {
+        if (!session || (check && session.user.id !== knownUser)) {
           settle({ members: [], loading: false, error: null, signedOut: true });
           return;
         }
         const userId = session.user.id;
+        // An earlier in-flight response can predate a remote block. Never
+        // reuse it for Peers. A visible id alone also cannot confirm whether
+        // age, injury date or organization details can still be shown.
+        if (check) {
+          const result = await fetchDirectory(use);
+          if (gone()) return;
+          if (result.error !== null) {
+            heldDirectory = null;
+            settle({ members: [], loading: false, error: result.error, signedOut: false });
+            return;
+          }
+          heldDirectory = {
+            userId,
+            use,
+            reading: false,
+            value: result.members,
+            at: Date.now(),
+            read: Promise.resolve(result),
+          };
+          settle({ members: result.members, loading: false, error: null, signedOut: false });
+          return;
+        }
         const kept = keptFor(userId, use);
         if (kept) settle(kept);
         if (kept && isFresh(userId) && readTabVersion.current === tabVersion) return;
@@ -442,7 +505,7 @@ export function useBrowseMembers(
     return () => {
       cancelled = true;
     };
-  }, [use, round, tabVersion]);
+  }, [use, round, tabVersion, check, knownUser, restricted, visit]);
 
   return state;
 }
@@ -471,25 +534,20 @@ const tellMemberWatchers = () => {
 onPhotoBroke(tellMemberWatchers);
 onFacesStale(tellMemberWatchers);
 
-export function useBrowseMember(id: string | undefined): MemberState {
+export function useBrowseMember(
+  id: string | undefined,
+): MemberState & { retry: () => void; visit: number } {
   const account = useContext(AccountContext);
   const viewer = account?.status === 'member' && !account.provisional ? account.userId : null;
-  const [state, setState] = useState<MemberState>(() => {
-    const recent =
-      profile?.viewer === viewer &&
-      profile.member.id === id &&
-      Date.now() >= profile.at &&
-      Date.now() - profile.at < 60_000 &&
-      navigator.onLine
-        ? profile.member
-        : null;
-    return {
-      member: recent,
-      loading: !recent,
-      error: null,
-      signedOut: false,
-      notFound: false,
-    };
+  const [retryRound, retryNow] = useState(0);
+  const visit = useVisit(true) + retryRound;
+  const restricted = account !== null && !viewer;
+  const [state, setState] = useState<MemberState>({
+    member: null,
+    loading: true,
+    error: null,
+    signedOut: false,
+    notFound: false,
   });
   const [identity, setIdentity] = useState({ viewer, id });
   if (identity.viewer !== viewer || identity.id !== id) {
@@ -500,14 +558,15 @@ export function useBrowseMember(id: string | undefined): MemberState {
   const [round, setRound] = useState(0);
   // The id whose row is drawn: a re-read of it changes only a found row.
   const shown = useRef<typeof identity | null>(null);
-  useEffect(() => {
+  useLayoutEffect(() => {
     const watcher = () => {
       setRound((n) => n + 1);
     };
     const reset = () => {
       shown.current = null;
       setState({ member: null, loading: true, error: null, signedOut: false, notFound: false });
-      setRound((n) => n + 1);
+      // A block can hide a relative even if the profile itself remains visible.
+      retryNow((n) => n + 1);
     };
     directoryWatchers.add(reset);
     memberWatchers.add(watcher);
@@ -519,11 +578,19 @@ export function useBrowseMember(id: string | undefined): MemberState {
     };
   }, []);
 
-  useEffect(() => {
+  // Preserve the mounted form, hidden, until the current viewer is verified.
+  // biome-ignore lint/correctness/useExhaustiveDependencies: reset before paint on foreground and Activity return
+  useLayoutEffect(() => {
+    shown.current = null;
+    setState((now) => ({ ...now, error: null, loading: true }));
+  }, [visit, restricted]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a new visit needs a new request
+  useLayoutEffect(() => {
+    if (restricted || document.visibilityState === 'hidden') return;
     const epoch = directoryEpoch;
     const controller = new AbortController();
     const { signal } = controller;
-    const aborted = () => signal.aborted;
+    const aborted = () => signal.aborted || epoch !== directoryEpoch;
     if (round < 0) return;
     const again = id !== undefined && shown.current === identity;
 
@@ -536,7 +603,13 @@ export function useBrowseMember(id: string | undefined): MemberState {
         .abortSignal(signal)
         .maybeSingle();
       const row = result.data as Pick<BrowseMemberRow, 'photo_path' | 'photo_alt'> | null;
-      if (signal.aborted || result.error || !row) return;
+      if (aborted()) return;
+      if (result.error && result.error.code !== '42501' && result.error.code !== 'PGRST301') return;
+      if (result.error || !row) {
+        shown.current = null;
+        setState({ member: null, loading: false, error: null, signedOut: false, notFound: true });
+        return;
+      }
       setState((now) =>
         now.member?.id === memberId &&
         (now.member.photoPath !== row.photo_path || now.member.photoAlt !== row.photo_alt)
@@ -558,7 +631,6 @@ export function useBrowseMember(id: string | undefined): MemberState {
         const { data: sessionData } = await supabase.auth.getSession();
         if (aborted()) return;
         if (!sessionData.session || (viewer && sessionData.session.user.id !== viewer)) {
-          profile = null;
           setState({
             member: null,
             loading: false,
@@ -584,20 +656,20 @@ export function useBrowseMember(id: string | undefined): MemberState {
           .maybeSingle();
         if (aborted()) return;
         if (result.error) {
-          if (profile?.viewer === viewer && profile.member.id === id) profile = null;
-          setState({
-            member: null,
+          const denied = result.error.code === '42501' || result.error.code === 'PGRST301';
+          setState((now) => ({
+            member: denied ? null : now.member,
             loading: false,
             error: describeError(result.error, 'Could not load this member.'),
             signedOut: false,
             notFound: false,
-          });
+          }));
           return;
         }
         const row = result.data as BrowseMemberRow | null;
         const member = row ? toMember(row) : null;
         if (epoch !== directoryEpoch) return;
-        profile = member && viewer ? { viewer, member, at: Date.now() } : null;
+
         shown.current = row ? identity : null;
         setState({
           member,
@@ -608,13 +680,13 @@ export function useBrowseMember(id: string | undefined): MemberState {
         });
       } catch (e) {
         if (aborted() || again) return;
-        setState({
-          member: null,
+        setState((now) => ({
+          member: now.member,
           loading: false,
           error: describeThrown(e, 'Could not load this member.'),
           signedOut: false,
           notFound: false,
-        });
+        }));
       }
     }
 
@@ -622,9 +694,15 @@ export function useBrowseMember(id: string | undefined): MemberState {
     return () => {
       controller.abort();
     };
-  }, [id, round, viewer, identity]);
+  }, [id, round, viewer, identity, restricted, visit]);
 
-  return state;
+  return {
+    ...state,
+    visit,
+    retry: () => {
+      retryNow((n) => n + 1);
+    },
+  };
 }
 
 /* -------------------------------------------------------------- own profile */

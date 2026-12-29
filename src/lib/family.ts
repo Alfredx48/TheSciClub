@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useLayoutEffect, useState } from 'react';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { getSupabase } from '@/lib/supabase';
 
@@ -100,14 +100,19 @@ function toLink(row: Row): FamilyLink | null {
 }
 
 /** A member's family as the reader may see it; empty while read or on a failure. */
-export function useMemberFamily(memberId: string | undefined): {
+export function useMemberFamily(
+  memberId: string | undefined,
+  visit = 0,
+): {
   family: FamilyLink[];
   reload: () => void;
 } {
   const [family, setFamily] = useState<FamilyLink[]>([]);
   const [round, setRound] = useState(0);
   // biome-ignore lint/correctness/useExhaustiveDependencies: `round` is only a trigger to read again.
-  useEffect(() => {
+  useLayoutEffect(() => {
+    setFamily([]);
+    if (visit > 0 && document.visibilityState === 'hidden') return;
     if (!memberId) return;
     let live = true;
     void getSupabase()
@@ -119,7 +124,7 @@ export function useMemberFamily(memberId: string | undefined): {
     return () => {
       live = false;
     };
-  }, [memberId, round]);
+  }, [memberId, round, visit]);
   const reload = useCallback(() => {
     setRound((n) => n + 1);
   }, []);
