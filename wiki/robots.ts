@@ -44,6 +44,8 @@ export const robotsTxt = (site: string): string =>
   [
     'User-agent: *',
     'Allow: /',
+    '# The one form, which every page links to with itself filled in. Each opening runs code.',
+    'Disallow: /update?',
     '',
     '# Not for these to train AI models on.',
     ...AI_TRAINING.map((name) => `User-agent: ${name}`),
