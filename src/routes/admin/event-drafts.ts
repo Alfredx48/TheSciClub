@@ -129,6 +129,36 @@ export async function fetchEventDrafts(): Promise<
   return { ok: true, drafts: data ?? [] };
 }
 
+export interface Finding {
+  what: string;
+  when: string;
+  why: string;
+}
+
+/** What the agent found when it last compared a source with all that was read from it. */
+export interface ListCheck {
+  source: string;
+  checked_at: string;
+  /** On the source, and not read. */
+  missing: Finding[];
+  /** Read, and not on the source. */
+  extra: Finding[];
+}
+
+export async function fetchListChecks(): Promise<
+  { ok: true; checks: ListCheck[] } | { ok: false; error: string }
+> {
+  const { data, error } = (await getSupabase().rpc('admin_event_list_checks')) as {
+    data: ListCheck[] | null;
+    error: Failure | null;
+  };
+  if (error) {
+    const attempt = 'What the import may have missed could not be read.';
+    return { ok: false, error: describeError(error, { attempt }) };
+  }
+  return { ok: true, checks: data ?? [] };
+}
+
 export const approveDrafts = (drafts: string[], approved: boolean) =>
   run(
     getSupabase().rpc('admin_approve_event_drafts', { drafts, approved }),

@@ -4,7 +4,8 @@
  *
  * Different from that one: the date comes from the event's own page. For a repeating event the
  * list gives a later date than the page does (4 of 7 read on 2026-12-29, and the page agreed with
- * the organizer's calendar). The list's date is kept in `raw` for the agent.
+ * the organizer's calendar). `raw` is what the hub itself says, for the agent: the event's card on
+ * the list and its whole page, not what was read of them.
  *
  * `load(url, init)` answers with a page's text, so a run can use saved samples and a night's
  * pages are asked for once.
@@ -13,6 +14,7 @@
 import * as cheerio from 'cheerio';
 import { convertRichText } from '../scrapers/rich-text.js';
 import { zonedPartsToUtc } from '../scrapers/timezone.js';
+import { pageWords } from './borp-pages.js';
 
 const ORIGIN = 'https://adaptiverechub.org';
 export const HUB_LIST = `${ORIGIN}/wp-json/kbf/v2/events`;
@@ -61,7 +63,7 @@ export function hubCards(answer) {
         url: card.find('.title a').attr('href')?.trim(),
         title: card.find('.title a').text().trim(),
         start_time: listDate(said),
-        list_date: said,
+        card: pageWords($.html(card)),
         location: card.find('.location span').text().trim(),
         host_name:
           (card.find('.program p a').text() || card.find('.program p').text()).trim() || null,
@@ -102,12 +104,19 @@ export function hubPage(html, url) {
   };
 }
 
+/** The list's own words: every event on it, whether or not it could be read. */
+export const hubListWords = (answer) => pageWords(JSON.parse(answer)?.data?.content ?? '');
+
+/** An event page's own words, without the other events the hub puts under it. */
+const eventWords = (html) => pageWords(html).split(/\nOur Other Events\n/)[0];
+
 /** Every card but those `skip` says to leave, each read with its own page. */
 export async function hubEvents(load, { skip = () => false } = {}) {
   const cards = hubCards(await load(HUB_LIST, HUB_LIST_REQUEST)).filter((card) => !skip(card));
   const out = [];
-  for (const { list_date, ...card } of cards) {
-    const { dates, ...page } = hubPage(await load(card.url), card.url);
+  for (const { card: listed, ...card } of cards) {
+    const html = await load(card.url);
+    const { dates, ...page } = hubPage(html, card.url);
     const starts = dates.map(pageDate).filter(Boolean).sort();
     out.push({
       external_id: card.url,
@@ -119,12 +128,9 @@ export async function hubEvents(load, { skip = () => false } = {}) {
       timezone: card.location ? ZONE : null,
       status: 'on',
       raw: {
-        title: card.title,
-        page_dates: dates,
-        last_date_of_series: list_date,
-        place: card.location,
-        host: card.host_name,
-        sign_up: page.registration_url,
+        source_page: { from: card.url, text: eventWords(html) },
+        card_on_the_list: listed,
+        sign_up_button: page.registration_url,
       },
     });
   }

@@ -17,6 +17,7 @@ const deps = (key = KEY) =>
     key,
     toCheck: vi.fn(() => Promise.resolve('none')),
     save: vi.fn(() => Promise.resolve(1)),
+    saveLists: vi.fn(() => Promise.resolve(1)),
   }) satisfies Deps;
 const send = (body: unknown, to: Deps, key = KEY) =>
   handle(
@@ -64,7 +65,16 @@ describe('the event import’s one way in', () => {
     expect(to.save).not.toHaveBeenCalled();
   });
 
-  it('refuses anything but its two actions', async () => {
+  it('takes what was missed, and nothing else with it', async () => {
+    const list = { source: 'borp', read: 3, missing: [{ what: 'Chess', when: 'Jan 9', why: 'x' }] };
+    const to = deps();
+    await send({ action: 'lists', lists: [{ ...list, extra: [] }] }, to);
+    expect(to.saveLists).toHaveBeenCalledWith([{ ...list, extra: [] }]);
+    const more = { ...list, extra: [{ what: 'Chess', when: 'Jan 9', why: 'x', by: 'person' }] };
+    expect((await send({ action: 'lists', lists: [more] }, to)).status).toBe(400);
+  });
+
+  it('refuses anything but its three actions', async () => {
     expect((await send({ action: 'approve', drafts: [draft] }, deps())).status).toBe(400);
   });
 });

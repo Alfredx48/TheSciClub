@@ -11,6 +11,20 @@ export interface Deps {
   key: string;
   toCheck(sources: string[], seen: string): Promise<string>;
   save(drafts: Draft[]): Promise<number>;
+  saveLists(lists: List[]): Promise<number>;
+}
+
+interface Finding {
+  what: string;
+  when: string;
+  why: string;
+}
+/** What the agent found missing from a source's list, or on it and not on the source. */
+export interface List {
+  source: string;
+  read: number;
+  missing: Finding[];
+  extra: Finding[];
 }
 
 export interface Draft {
@@ -172,6 +186,31 @@ function draftOf(value: unknown, at: number): Draft {
   };
 }
 
+function findings(value: unknown, name: string): Finding[] {
+  if (!Array.isArray(value) || value.length > 20) throw new Refused(`${name} is not a short list`);
+  return value.map((one) => {
+    const { what, when: dates, why } = fields(one, name, ['what', 'when', 'why']);
+    return {
+      what: text(200)(what, `${name}.what`),
+      when: text(300)(dates, `${name}.when`),
+      why: text(500)(why, `${name}.why`),
+    };
+  });
+}
+
+function listOf(value: unknown, at: number): List {
+  const name = `lists[${at}]`;
+  const given = fields(value, name, ['source', 'read', 'missing', 'extra']);
+  if (!Number.isInteger(given.read) || Number(given.read) < 0 || Number(given.read) > 10_000)
+    throw new Refused(`${name}.read is not a count`);
+  return {
+    source: source(given.source, `${name}.source`),
+    read: Number(given.read),
+    missing: findings(given.missing, `${name}.missing`),
+    extra: findings(given.extra, `${name}.extra`),
+  };
+}
+
 const digest = async (words: string) =>
   new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(words)));
 
@@ -217,7 +256,13 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
         throw new Refused(`drafts is not a list of 1 to ${MAX_DRAFTS}`);
       return reply(200, { saved: await deps.save(drafts.map(draftOf)) });
     }
-    throw new Refused('action is not check or save');
+    if (action === 'lists') {
+      const { lists } = fields(parsed, 'The request', ['action', 'lists']);
+      if (!Array.isArray(lists) || lists.length === 0 || lists.length > SOURCES.size)
+        throw new Refused(`lists is not a list of 1 to ${SOURCES.size}`);
+      return reply(200, { saved: await deps.saveLists(lists.map(listOf)) });
+    }
+    throw new Refused('action is not check, save or lists');
   } catch (error) {
     if (error instanceof Refused) return reply(400, { error: error.message });
     console.error('event-drafts:', error instanceof Error ? error.message : error);

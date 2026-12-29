@@ -1,4 +1,4 @@
--- Run after 20261229230000. Everything is rolled back.
+-- Run after 20261230000000. Everything is rolled back.
 -- Event drafts are for administrators: nobody else reads or changes one, nobody reaches the
 -- table itself, a correction is put over the source's words, and an approval ends when the
 -- draft changes after it.
@@ -17,6 +17,12 @@ begin
      or not (select relrowsecurity from pg_class where oid = 'public.event_drafts'::regclass) then
     raise exception 'The table can be reached without the functions';
   end if;
+  if has_table_privilege('anon', 'public.event_list_checks', 'select, insert, update, delete')
+     or has_table_privilege('authenticated', 'public.event_list_checks', 'select, insert, update, delete')
+     or not (select relrowsecurity from pg_class where oid = 'public.event_list_checks'::regclass)
+     or has_function_privilege('anon', 'public.admin_event_list_checks()', 'execute') then
+    raise exception 'What the agent found missing can be reached without the functions';
+  end if;
   if has_function_privilege('anon', 'public.admin_event_drafts()', 'execute')
      or has_function_privilege('anon', 'public.admin_approve_event_drafts(uuid[], boolean)', 'execute')
      or has_function_privilege('anon', 'public.admin_correct_event_draft(uuid, text, text, text)', 'execute')
@@ -24,7 +30,8 @@ begin
     raise exception 'Anonymous clients can reach the drafts';
   end if;
   foreach call in array array['public.event_drafts_to_check(text[], text)',
-                              'public.save_event_drafts(jsonb)'] loop
+                              'public.save_event_drafts(jsonb)',
+                              'public.save_event_list_checks(jsonb)'] loop
     if has_function_privilege('anon', call, 'execute')
        or has_function_privilege('authenticated', call, 'execute')
        or not has_function_privilege('service_role', call, 'execute') then
@@ -45,6 +52,7 @@ begin
   perform set_config('request.jwt.claims', json_build_object('sub', member)::text, true);
   foreach call in array array[
     'select public.admin_event_drafts()',
+    'select public.admin_event_list_checks()',
     format('select public.admin_approve_event_drafts(array[%L]::uuid[], true)', draft),
     format('select public.admin_correct_event_draft(%L, ''title'', ''x'', null)', draft),
     format('select public.admin_match_event_draft(%L, true)', draft)
