@@ -1,6 +1,7 @@
 import { useSyncExternalStore } from 'react';
 import { type Answer, answer, askAgain, onQuestion, type Question, question } from './analytics';
 import { usePicked } from './compare';
+import { PRIVACY } from './privacy';
 
 /** The page as it was written out has no question: whether to ask is known only on the device. */
 const useQuestion = () => useSyncExternalStore<Question>(onQuestion, question, () => 'none');
@@ -38,6 +39,12 @@ export function CountQuestion() {
               className="text-emphasis underline underline-offset-4 hover:decoration-2"
             >
               How Google uses this data
+            </a>{' '}
+            <a
+              href={PRIVACY}
+              className="text-emphasis underline underline-offset-4 hover:decoration-2"
+            >
+              Privacy policy
             </a>
           </p>
         </div>
