@@ -1,7 +1,8 @@
 /**
- * An organization's @name, made from its name: "NorCal SCI" is @norcalsci.
- * Until the database keeps them, so that an administrator can choose another
- * and no member can take one, they are worked out here for the whole list.
+ * An organization's @name: "NorCal SCI" is @norcalsci. The database keeps them
+ * (20261229213000), so that an editor can choose another and no member can
+ * take one. Where it does not have them yet, they are worked out here for the
+ * whole list, by the rule of private.handle_from_name.
  */
 
 const LONGEST = 24;
@@ -46,11 +47,17 @@ function shortNameOf(name: string, words: readonly string[]): string | undefined
 
 /** One for each, no two the same: a name that is taken gets more of its words, then a number. */
 export function organizationHandles(
-  organizations: readonly { id: string; name: string }[],
+  organizations: readonly { id: string; name: string; handle?: string }[],
 ): Map<string, string> {
   const taken = new Set<string>();
   const handles = new Map<string, string>();
+  for (const { id, handle } of organizations) {
+    if (handle === undefined) continue;
+    taken.add(handle);
+    handles.set(id, handle);
+  }
   for (const { id, name } of organizations.toSorted((a, b) => a.name.localeCompare(b.name))) {
+    if (handles.has(id)) continue;
     const words = wordsOf(name);
     let handle = shortNameOf(name, words) ?? fitted(words, LONGEST);
     if (taken.has(handle)) handle = fitted(words, LONGEST * 2);

@@ -53,6 +53,8 @@ export type MentionPiece =
 export interface MentionOrganization {
   id: string;
   name: string;
+  handle?: string;
+  earlierHandles?: string[];
 }
 
 /** As the database reads them: not inside a word or an address, a trailing "." or "_" left off. */
@@ -69,10 +71,12 @@ function namesOf(organizations: readonly MentionOrganization[]): Names {
   if (known) return known;
   const handles = organizationHandles(organizations);
   const read = organizations
-    .flatMap(({ id, name }) => [
-      { id, name: name.trim().toLowerCase() },
-      { id, name: handles.get(id) ?? '' },
-    ])
+    .flatMap(({ id, name, earlierHandles = [] }) =>
+      [name.trim().toLowerCase(), handles.get(id) ?? '', ...earlierHandles].map((one) => ({
+        id,
+        name: one,
+      })),
+    )
     .map((one) => ({ ...one, length: one.name.length }))
     .filter(({ name }) => name !== '')
     .sort((a, b) => b.length - a.length);

@@ -11,6 +11,8 @@ const directory = vi.hoisted(() => ({
 vi.mock('@/lib/supabase', () => ({
   getSupabase: () => ({
     from: (table: string) => {
+      // Read beside the directory; none here.
+      if (table === 'organization_handles') throw new Error('no such table');
       directory.tables.push(table);
       let columns = '';
       const query = {

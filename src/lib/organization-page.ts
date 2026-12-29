@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react';
+import { onForgetSharedReads } from '@/lib/shared-reads';
+import { getSupabase } from '@/lib/supabase';
 
 /**
  * What an organization's page says besides its row in the directory: how to
  * reach it, what it offers for each sport, its equipment, photos and places,
  * as the public wiki (wiki.ablebodied.org) has it.
  *
- * For now each organization's is a small file in public/organization-pages/,
- * written from the wiki's data. The plan is a table that the app and the wiki
- * both read, and that org admins edit; its rows will have this shape.
+ * The table organization_pages has it, in this shape. Until a database has
+ * that table and its content, a small file in public/organization-pages/,
+ * written from the wiki's data, stands in.
  */
 
 export interface PagePhoto {
@@ -123,37 +125,56 @@ export const organizationPageKey = (name: string): string =>
     .replace(/^-|-$/g, '');
 
 const read = new Map<string, Promise<OrganizationPage | null>>();
+onForgetSharedReads(() => {
+  read.clear();
+});
 
-/** Null where there is none: the site answers with the app's own HTML then. */
-async function readPage(key: string): Promise<OrganizationPage | null> {
-  const response = await fetch(`/organization-pages/${key}.json`);
+/** The one its editors save (20261229213000); null where there is none, or no table yet. */
+async function readSaved(id: string): Promise<OrganizationPage | null> {
+  const { data } = await getSupabase()
+    .from('organization_pages')
+    .select('page')
+    .eq('organization_id', id)
+    .maybeSingle<{ page: OrganizationPage }>();
+  return data?.page ?? null;
+}
+
+/** The one made from the wiki. Where there is none, the site answers with the app's own HTML. */
+async function readMade(name: string): Promise<OrganizationPage | null> {
+  const response = await fetch(`/organization-pages/${organizationPageKey(name)}.json`);
   if (!response.headers.get('content-type')?.includes('json')) return null;
   const page = (await response.json()) as OrganizationPage;
   return page.wiki ? page : null;
 }
 
 /** Null while it loads, and for an organization the wiki does not have. */
-export function useOrganizationPage(name: string | undefined): OrganizationPage | null {
-  const key = name === undefined ? '' : organizationPageKey(name);
-  const [found, setFound] = useState<{ key: string; page: OrganizationPage | null } | null>(null);
+export function useOrganizationPage(
+  organization: { id: string; name: string } | undefined,
+): OrganizationPage | null {
+  const id = organization?.id;
+  const name = organization?.name;
+  const [found, setFound] = useState<{ id: string; page: OrganizationPage | null } | null>(null);
   useEffect(() => {
-    if (!key) return;
+    if (id === undefined || name === undefined) return;
     let live = true;
-    let reading = read.get(key);
+    let reading = read.get(id);
     if (!reading) {
-      reading = readPage(key).catch(() => {
-        // Asked again the next time it is opened.
-        read.delete(key);
-        return null;
-      });
-      read.set(key, reading);
+      reading = readSaved(id)
+        .catch(() => null)
+        .then((saved) => saved ?? readMade(name))
+        .catch(() => {
+          // Asked again the next time it is opened.
+          read.delete(id);
+          return null;
+        });
+      read.set(id, reading);
     }
     void reading.then((page) => {
-      if (live) setFound({ key, page });
+      if (live) setFound({ id, page });
     });
     return () => {
       live = false;
     };
-  }, [key]);
-  return found?.key === key ? found.page : null;
+  }, [id, name]);
+  return found !== null && found.id === id ? found.page : null;
 }

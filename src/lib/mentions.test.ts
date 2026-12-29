@@ -58,7 +58,7 @@ describe('the @names in some words', () => {
 describe('an @organization in some words', () => {
   const orgs = [
     { id: 'o1', name: 'NorCal SCI' },
-    { id: 'o2', name: 'NorCal' },
+    { id: 'o2', name: 'NorCal', handle: 'norcalrides', earlierHandles: ['norcalold'] },
   ];
   it('finds the longest name, any case, and the @usernames around it', () => {
     expect(splitMentions('Ask @norcal sci, or @maya.', orgs)).toEqual([
@@ -71,10 +71,13 @@ describe('an @organization in some words', () => {
   });
   it('finds it by its @name too, and leaves a member whose @name goes on', () => {
     expect(
-      splitMentions('@NorCalSCI. and @norcal.maya, @norcalsci_bo', orgs).filter(
-        (p) => p.kind !== 'text',
-      ),
+      splitMentions(
+        '@norcalrides @norcalold @NorCalSCI. and @norcal.maya, @norcalsci_bo',
+        orgs,
+      ).filter((p) => p.kind !== 'text'),
     ).toEqual([
+      { kind: 'organization', text: '@norcalrides', id: 'o2' },
+      { kind: 'organization', text: '@norcalold', id: 'o2' },
       { kind: 'organization', text: '@NorCalSCI', id: 'o1' },
       { kind: 'mention', text: '@norcal.maya', username: 'norcal.maya' },
       { kind: 'mention', text: '@norcalsci_bo', username: 'norcalsci_bo' },

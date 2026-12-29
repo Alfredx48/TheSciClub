@@ -80,7 +80,7 @@ export default function OrganizationDetailPage() {
   const listed = id ? byId.get(id) : undefined;
   const alone = useMemo(() => (listed ? [listed] : []), [listed]);
   const [described] = useWithDescriptions(alone);
-  const page = useOrganizationPage(listed?.name);
+  const page = useOrganizationPage(listed);
   const handles = useMemo(() => organizationHandles(organizations), [organizations]);
   const follows = useOrganizationFollows();
   const { events } = useEvents({ organizationId: id ?? '00000000-0000-0000-0000-000000000000' });

@@ -670,6 +670,9 @@ export interface Organization {
   /** Two or three letters, for the badge on a mentor's card. */
   shortCode: string;
   name: string;
+  /** Its @name, and earlier ones, which still lead to it. Absent before 20261229213000. */
+  handle?: string;
+  earlierHandles?: string[];
   city: string;
   /**
    * Empty in the shared list: a screen that shows or searches it asks for it

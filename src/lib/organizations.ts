@@ -225,11 +225,52 @@ function readDirectory(columns: string, table = 'organizations') {
   );
 }
 
+interface HandleRow {
+  handle: string;
+  organization_id: string;
+  is_current: boolean;
+}
+
+/** Every organization's @names. None until 20261229213000 is there, nor for somebody signed out. */
+async function readHandles(): Promise<HandleRow[]> {
+  try {
+    const { data } = await getSupabase()
+      .from('organization_handles')
+      .select('handle, organization_id, is_current')
+      // The current ones first, should there ever be more than one read gives.
+      .order('is_current', { ascending: false })
+      .order('handle')
+      .range(0, 999)
+      .overrideTypes<HandleRow[], { merge: false }>();
+    return data ?? [];
+  } catch {
+    // The directory shows without them; they are worked out from the names.
+    return [];
+  }
+}
+
+function withHandles(organizations: Organization[], rows: readonly HandleRow[]): Organization[] {
+  if (rows.length === 0) return organizations;
+  const current = new Map<string, string>();
+  const earlier = new Map<string, string[]>();
+  for (const { handle, organization_id: id, is_current } of rows) {
+    if (is_current) current.set(id, handle);
+    else earlier.set(id, [...(earlier.get(id) ?? []), handle]);
+  }
+  return organizations.map((one) => {
+    const handle = current.get(one.id);
+    return handle === undefined
+      ? one
+      : { ...one, handle, earlierHandles: earlier.get(one.id) ?? [] };
+  });
+}
+
 function readOrganizations(): Promise<OrganizationsRead> {
   if (inFlight) return inFlight;
   const started = generation;
   const read = (async (): Promise<OrganizationsRead> => {
     try {
+      const handles = readHandles();
       let { data, error } = await readDirectory(DIRECTORY_VIEW, 'organization_directory');
       // Until 20261105100000 is live: the embedded places.
       if (error?.code === 'PGRST205' || error?.code === '42P01')
@@ -244,7 +285,7 @@ function readOrganizations(): Promise<OrganizationsRead> {
           error: describeError(error, 'Could not load organizations.'),
         };
       }
-      const organizations = (data ?? []).map(toOrganization);
+      const organizations = withHandles((data ?? []).map(toOrganization), await handles);
       const result = {
         organizations,
         byId: new Map(organizations.map((o) => [o.id, o])),

@@ -202,9 +202,9 @@ describe('an organization’s grants', () => {
   });
 });
 
-// What the wiki says of it comes in a file by its name; the site answers with its own HTML without one.
-describe('what the public wiki says of it', () => {
-  it('is on its page, with no link that is not a web address', async () => {
+// Any org admin writes it, so a link in it is drawn only if it is a web address.
+describe('its page', () => {
+  it('says what it does there, with no link that is not a web address', async () => {
     const page = {
       wiki: 'https://wiki.ablebodied.org/org/naturetrack',
       lead: 'Free beach wheelchairs.',
@@ -214,10 +214,19 @@ describe('what the public wiki says of it', () => {
         { id: 'golf', name: 'Golf' },
       ],
     };
-    const fetched = vi.spyOn(globalThis, 'fetch').mockResolvedValue(Response.json(page));
+    const fetched = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation((input) =>
+        Promise.resolve(
+          Response.json(
+            (input instanceof Request ? input.url : input.toString()).includes('organization_pages')
+              ? [{ page }]
+              : [],
+          ),
+        ),
+      );
     renderOrganization();
     expect(await screen.findByText('Free beach wheelchairs.')).toBeInTheDocument();
-    expect(fetched).toHaveBeenCalledWith('/organization-pages/naturetrack.json');
     const beach = screen.getByRole('region', { name: 'Beach access' });
     expect(within(beach).getByText('Free')).toBeInTheDocument();
     expect(screen.queryByRole('region', { name: 'Golf' })).toBeNull();

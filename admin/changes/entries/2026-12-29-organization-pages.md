@@ -7,7 +7,7 @@ ux: large
 An organization's page looks like its page on wiki.ablebodied.org: its sports on top, then photos and videos, what you can do there with days, cost and equipment, a map of its places, and how to reach it. Every organization also has an @name, such as @norcalsci, that links to its page in chat.
 Before, the page had its description, events and members, and an organization could only be mentioned by its full name.
 
-A first look, on the test site only. 202 of its 292 organizations are on the wiki; the others keep their own words in the new layout. What the wiki says comes from files made from it (`public/organization-pages/`), so nobody can edit it in the app yet, and an @name is worked out from the organization's name. Both are to move to the database.
+A first look, on the test site only. 202 of its 292 organizations are on the wiki; the others keep their own words in the new layout. What the wiki says and the @names come from the database once it has them (migration 20261229213000); until then from files made from the wiki (`public/organization-pages/`) and from the organizations' names. Nobody can edit them in the app yet.
 
 ![Before: Organization](shots/2026-12-29-organization-pages-before.jpg)
 ![After: Organization](shots/2026-12-29-organization-pages-after.jpg)
