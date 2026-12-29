@@ -65,6 +65,10 @@ site is: a change here never makes an installed app reload.
   sports, a wrench for a maker, a hand with coins for who gives grants. A map about one sport has that sport's icon in every pin.
 - Lists of equipment are ordered by `order.ts`: by maker, each model's versions side by side,
   from the cheapest. The order in the data does not matter.
+- A search for tennis finds the places that say they have tennis, not every team and court sport:
+  `activities.ts` lists what each sport is made of, how people ask for it and how the pages say it.
+  The build works out who has what (`said.ts`), so it follows the data by itself. A new activity
+  needs its name in each `languages/<language>/ui.json` too.
 - An organization's page lists what is next on the calendar of its own website, as `data/events.json`
   has it. `node wiki/events/read.mjs` writes that file: it asks each calendar of `events/feeds.json`
   (Google, Squarespace, WordPress, .ics, or what a page tells search engines) once. `only` there marks

@@ -4,6 +4,7 @@ import data from './data/organizations.json';
 import { type FunderId, funderBehind, GIVERS } from './grants';
 import { HANDCYCLES } from './handcycles';
 import { inEnglish } from './languages/words';
+import { SAID } from './said';
 import { plain, sportIn } from './sport-words';
 import { isOpen, SPORTS, type SportId } from './sports';
 
@@ -262,6 +263,8 @@ const searched = new Map(
   ]),
 );
 
+const HAVE = new Map(Object.entries(SAID).map(([activity, ids]) => [activity, new Set(ids)]));
+
 /** What is shown and has every one of these words, or offers the sport they name where they say. */
 export function matching(kind: Kind, words: string): Place[] {
   // Each word from its beginning, so that "co" finds Colorado and not Moscow.
@@ -274,12 +277,18 @@ export function matching(kind: Kind, words: string): Place[] {
   // "Kayak Colorado" is not only what has kayak in its name.
   const meant = kind === 'makers' || kind === 'grants' ? null : sportIn(words);
   const others = meant?.rest.split(' ').filter(Boolean) ?? [];
+  // "Tennis" is in the name of each table tennis club too.
+  const only = meant?.activity === 'tennis' && meant.rest === '';
+  const otherTennis = (id: string) =>
+    only && HAVE.get('table-tennis')?.has(id) === true && !HAVE.get('tennis')?.has(id);
   return offering(kind).filter(
     ({ id, maker, organization, sports }) =>
-      has(id, each) ||
-      has(id, english) ||
+      ((has(id, each) || has(id, english)) && !otherTennis(id)) ||
       (meant !== null &&
-        (maker ? madeFor(organization) : sports).includes(meant.sport) &&
+        (meant.activity
+          ? // Only clubs that say they have tennis, not whoever has a ball game. Nor who makes chairs for one.
+            !maker && HAVE.get(meant.activity)?.has(id) === true
+          : (maker ? madeFor(organization) : sports).includes(meant.sport)) &&
         has(id, others)),
   );
 }
