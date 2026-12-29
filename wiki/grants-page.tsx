@@ -63,7 +63,7 @@ export function GrantsPage({ day, need }: { day: string; need: NeedId | null }) 
       })}
       <p className="mt-8 text-ink2">
         Checked {dayWords(GRANTS_CHECKED)}. Dates change, so look on their website too.{' '}
-        <a href={SUGGEST} className={LINK}>
+        <a href={`${SUGGEST}?grant`} className={LINK}>
           Add a missing grant
         </a>
       </p>

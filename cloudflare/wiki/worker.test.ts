@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { LANGUAGE_IDS } from '../../wiki/languages/languages';
 import { packed, packOf } from '../../wiki/languages/packs';
 import worker from './worker';
@@ -42,6 +42,22 @@ it('turns away crawlers that train AI models, and no search engine', async () =>
   expect(await from('Bytespider')).toBe(403);
   for (const agent of ['Googlebot', 'Applebot', 'GPTBot', 'ClaudeBot', 'facebookexternalhit'])
     expect([agent, await from(agent)]).toEqual([agent, 200]);
+});
+
+it('has the update form at /update, with its files from the site it is part of', async () => {
+  const fetched = vi.fn(() =>
+    Promise.resolve(new Response('<a href="/x" class="a"><img src="/y.webp"><a href="#main">')),
+  );
+  vi.stubGlobal('fetch', fetched);
+  const form = await ask('/update?org=ORG-012');
+  expect(await form.text()).toBe(
+    '<a href="https://ablebodied.org/x" class="a"><img src="https://ablebodied.org/y.webp"><a href="#main">',
+  );
+  expect((await ask('/update/?org=ORG-012')).headers.get('Location')).toBe('/update?org=ORG-012');
+  fetched.mockResolvedValueOnce(new Response('gone', { status: 500 }));
+  expect((await ask('/update')).status).toBe(503);
+  vi.unstubAllGlobals();
+  expect(toml).toContain('"/update", "/update/"');
 });
 
 it('is asked for the pages of every language but English', () => {

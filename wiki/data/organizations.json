@@ -79165,12 +79165,13 @@
     "places": [
       {
         "id": "ORG-6088",
-        "city": "Sacramento",
+        "city": "Folsom",
         "region": "CA",
         "country": "USA",
-        "latitude": 38.5677,
-        "longitude": -121.4682,
-        "sports": ["court"]
+        "latitude": 38.6546,
+        "longitude": -121.1299,
+        "sports": ["court"],
+        "name": "Andy Morin Sports Complex"
       }
     ]
   },
@@ -79585,7 +79586,7 @@
     "id": "ORG-6113",
     "slug": "horseplay-therapeutic-riding-center",
     "name": "Horseplay Therapeutic Riding Center",
-    "website": "https://horseplayriding. org",
+    "website": "https://horseplayriding.org",
     "places": [
       {
         "id": "ORG-6113",
@@ -79602,7 +79603,7 @@
     "id": "ORG-6114",
     "slug": "spirithorse-therapeutic-riding-center",
     "name": "Spirithorse Therapeutic Riding Center",
-    "website": "https://www.spirithorsebayarea. org",
+    "website": "https://www.spirithorsebayarea.org",
     "places": [
       {
         "id": "ORG-6114",
@@ -80282,7 +80283,7 @@
     "id": "ORG-6156",
     "slug": "ability-to-include",
     "name": "Ability to Include",
-    "website": "https://abilitytoinclude. org",
+    "website": "https://abilitytoinclude.org",
     "places": [
       {
         "id": "ORG-6156",
@@ -83302,7 +83303,7 @@
     "id": "ORG-6360",
     "slug": "webster-waterski-collective",
     "name": "Webster Waterski Collective",
-    "website": "https://websterwaterski. org",
+    "website": "https://websterwaterski.org",
     "places": [
       {
         "id": "ORG-6360",
@@ -91097,7 +91098,7 @@
     "id": "ORG-6778",
     "slug": "miracle-league-of-southlake",
     "name": "Miracle League of Southlake",
-    "website": "https://www. miracleleagueofsouthlake.com",
+    "website": "https://www.miracleleagueofsouthlake.com",
     "places": [
       {
         "id": "ORG-6778",

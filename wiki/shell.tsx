@@ -5,12 +5,14 @@ import { CompareBar } from './compare-bar';
 import { CountAgain, CountQuestion } from './count-question';
 import { LanguageMenu } from './languages/language-menu';
 import { languageNow } from './languages/words';
+import { PRIVACY } from './privacy';
 import { HANDCYCLING_ONLY } from './sports';
 
 export const WIDTH = 'mx-auto w-full max-w-[76rem] px-4 sm:px-6';
 export const HEADING = 'font-bold font-display text-[1.75rem] leading-tight sm:text-[2rem]';
 export const LINK = 'font-bold text-emphasis underline underline-offset-4 hover:decoration-2';
-export const SUGGEST = 'https://ablebodied.org/update/';
+/** worker.ts in cloudflare/wiki/ brings it from ablebodied.org. */
+export const SUGGEST = 'https://wiki.ablebodied.org/update';
 /** In the form these ids open another organization's name, so only the name is sent. */
 const NAMED_OTHERWISE = ['ORG-083', 'ORG-511'];
 /** The form with an organization filled in, by name too: it does not know every id. */
@@ -24,6 +26,9 @@ export const suggestForHandcycle = ({ slug, name }: { slug: string; name: string
 export const suggestForMaker = (name: string) => `${SUGGEST}?maker=${encodeURIComponent(name)}`;
 /** The form with a piece of equipment filled in, whoever has one. */
 export const suggestForItem = (name: string) => `${SUGGEST}?item=${encodeURIComponent(name)}`;
+/** The form with a camp, or with an organization's grants, filled in. */
+export const suggestForCamp = (id: string) => `${SUGGEST}?camp=${id}`;
+export const suggestForGrants = (id: string) => `${SUGGEST}?grant=${id}`;
 /** The form about a page's translation: what to correct goes in its own words. */
 const suggestForWords = (page: Page) =>
   `${SUGGEST}?name=${encodeURIComponent(`Translation of ${hrefOf(page)}`)}`;
@@ -131,6 +136,59 @@ export function SkipTo({ id, children }: { id: string; children: ReactNode }) {
   );
 }
 
+const SOCIAL = [
+  { name: 'YouTube', href: 'https://www.youtube.com/@AbleBodiedOrg' },
+  { name: 'Facebook', href: 'https://www.facebook.com/AbleBodiedOrg/' },
+  { name: 'Instagram', href: 'https://www.instagram.com/ablebodiedorg/' },
+  { name: 'TikTok', href: 'https://www.tiktok.com/@ablebodiedorg' },
+];
+
+/** Who is behind the wiki, as at the foot of ablebodied.org (src/lib/site.ts there): change both. */
+function AboutUs() {
+  return (
+    <div className={`${WIDTH} pb-6 text-[0.9375rem] text-ink2`}>
+      <div className="border-line border-t pt-4">
+        <p className="max-w-[60rem]">
+          Able Bodied Inc. is a nonprofit, tax-exempt charitable organization (tax ID number
+          99-3439521) under Section 501(c)(3) of the Internal Revenue Code. Donations are
+          tax-deductible as allowed by law.
+        </p>
+        <p className="mt-2">
+          Mailing address:{' '}
+          <span translate="no">
+            Able Bodied Inc., 1968 S. Coast Hwy #3742, Laguna Beach, CA 92651
+          </span>
+        </p>
+        <p className="mt-2">Lessons in San Jose and Sebastopol, California, by appointment only</p>
+        <div className="mt-1 flex flex-wrap gap-x-6">
+          <a href={PRIVACY} className={`${LINK} flex min-h-11 items-center`}>
+            Privacy policy
+          </a>
+          <a
+            href="mailto:info@ablebodied.org"
+            translate="no"
+            className={`${LINK} flex min-h-11 items-center`}
+          >
+            info@ablebodied.org
+          </a>
+          <div className="flex flex-wrap gap-x-6">
+            {SOCIAL.map(({ name, href }) => (
+              <a
+                key={name}
+                href={href}
+                translate="no"
+                className={`${LINK} flex min-h-11 items-center`}
+              >
+                {name}
+              </a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 /** What every page has around it. */
 export function Shell({
   page,
@@ -171,6 +229,7 @@ export function Shell({
             </p>
           )}
         </div>
+        <AboutUs />
       </footer>
       <CompareBar />
       <CountQuestion />

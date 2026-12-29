@@ -53,12 +53,35 @@ async function translated(request: Request, env: Env): Promise<Response> {
   return new Response(request.method === 'HEAD' ? null : page, answer);
 }
 
+/** The site that the update form is part of. It sends whoever opens the form there to /update here. */
+const FORM_SITE = 'https://ablebodied.org';
+
+/** /update: the form, its files from the site it is part of. */
+async function updateForm(request: Request): Promise<Response> {
+  const { pathname, search } = new URL(request.url);
+  if (pathname !== '/update')
+    return new Response(null, { status: 307, headers: { Location: `/update${search}` } });
+  const form = await fetch(`${FORM_SITE}/update/`, { cf: { cacheTtl: 60 } } as RequestInit).catch(
+    () => null,
+  );
+  if (!form?.ok)
+    return new Response('The form cannot be reached right now. Please try again in a minute.\n', {
+      status: 503,
+      headers: { 'Cache-Control': 'no-store', 'Retry-After': '60' },
+    });
+  const page = (await form.text()).replace(/ (src|href)="\/(?!\/)/g, ` $1="${FORM_SITE}/`);
+  return new Response(request.method === 'HEAD' ? null : page, {
+    headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'public, max-age=60' },
+  });
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const { pathname } = new URL(request.url);
     if (pathname === '/near') return near(request);
     if (REFUSED.test(request.headers.get('User-Agent') ?? ''))
       return new Response('This crawler may not read the wiki.\n', { status: 403 });
+    if (/^\/update\/?$/.test(pathname)) return updateForm(request);
     return languageIn(pathname).language === 'en'
       ? env.ASSETS.fetch(request)
       : translated(request, env);
