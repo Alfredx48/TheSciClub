@@ -383,7 +383,7 @@
   "accessories": [
     {
       "id": "outriggers",
-      "name": "Outriggers",
+      "name": "Outrigger floats",
       "about": "Floats on arms behind you that make it very hard to tip over.",
       "quad": true,
       "url": "https://www.angleoar.com/outriggers",
@@ -783,6 +783,43 @@
       "by": "Challenged Athletes Foundation",
       "url": "https://www.challengedathletes.org/adaptive-sports/kayaking/",
       "read": "2026-12-23"
+    }
+  ],
+  "sports": [
+    {
+      "id": "kayaking",
+      "name": "Kayaking",
+      "about": "Low, steady boats for one or two, on lakes, rivers and the sea.",
+      "who": "Almost everybody. With a mounted paddle, one arm or a weak grip is enough.",
+      "how": "You sit low and paddle left and right by turns. In a tandem, the person behind steers and can do all the paddling."
+    },
+    {
+      "id": "canoeing",
+      "name": "Canoeing",
+      "about": "Open boats for two or more, with room for a helper, bags and even a wheelchair.",
+      "who": "Anybody who wants to share a boat. You can ride in the middle, with support, and not paddle at all.",
+      "how": "Each person paddles on one side with a single blade. The one in back steers."
+    },
+    {
+      "id": "paddleboarding",
+      "name": "Paddleboarding",
+      "about": "A wide, flat board for calm water. Sit, kneel, or roll on in a wheelchair.",
+      "who": "People with good arms on their own, and everybody else with a helper on a big board.",
+      "how": "Sit on a seat with a back and use a kayak paddle, or ride while a helper stands behind you and paddles."
+    },
+    {
+      "id": "rafting",
+      "name": "Rafting",
+      "about": "River trips in a large rubber boat, with a guide at the oars.",
+      "who": "Everybody, with a company or program that has experience. You don’t need to hold a paddle.",
+      "how": "The guide steers. You ride, or help paddle. Trips last from a few hours to several days."
+    },
+    {
+      "id": "rowing",
+      "name": "Rowing",
+      "about": "A long, slim boat and two oars. A race sport up to the Paralympics, and hard exercise.",
+      "who": "People with good arms. With no trunk control, you row in a seat with a back and a chest strap.",
+      "how": "You sit facing backward and pull both oars together. The seat does not slide if you can’t use your legs, and floats on the sides keep the boat up."
     }
   ]
 }

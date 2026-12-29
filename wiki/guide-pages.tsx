@@ -59,11 +59,17 @@ function OtherSports({ sport }: { sport: SportId }) {
   );
 }
 
+/** Skiing itself is what that page is about. */
+const GAMES_HEADING: Readonly<Partial<Record<SportId, string>>> = {
+  court: 'What you can play',
+  snow: 'Also on snow',
+};
+
 /** The sports a page is about, where it is about several, such as those played on a court. */
 function Games({ guide: { id: sport, sports = [] } }: { guide: Guide }) {
   return (
     <section id="games" className="mt-9 sm:mt-10">
-      <h2 className={HEADING}>{sport === 'court' ? 'What you can play' : 'What you can do'}</h2>
+      <h2 className={HEADING}>{GAMES_HEADING[sport] ?? 'What you can do'}</h2>
       <ul
         className={`mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 ${sport === 'court' ? '' : 'items-start'}`}
       >

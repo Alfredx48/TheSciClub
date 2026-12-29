@@ -105,5 +105,11 @@
   "боулинг": "bowling",
   "бадминтон на колясках": "wheelchair badminton",
   "гандбол на колясках": "wheelchair handball",
-  "хоккей на электроколясках": "power hockey"
+  "хоккей на электроколясках": "power hockey",
+  "бокс": "boxing",
+  "сапбординг": "paddleboarding",
+  "сап": "paddleboarding",
+  "единоборства": "martial arts",
+  "катание на коньках": "ice skating",
+  "вейкбординг": "wakeboarding"
 }

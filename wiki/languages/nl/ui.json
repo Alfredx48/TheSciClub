@@ -1236,5 +1236,17 @@
   },
   "softball": "softbal",
   "baseball": "honkbal",
-  "Not every group here plays seated. Ask before you go.": "Niet elke groep speelt zittend. Vraag het voordat je gaat."
+  "Not every group here plays seated. Ask before you go.": "Niet elke groep speelt zittend. Vraag het voordat je gaat.",
+  "More in {x}": "Meer: {x}",
+  "Also on snow": "Ook in de sneeuw",
+  "What you do": "Wat je doet",
+  "Who can do it": "Wie het kan doen",
+  "Not every group here does it seated. Ask before you go.": "Niet elke groep hier doet het zittend. Vraag het voordat je gaat.",
+  "paddleboarding": "suppen",
+  "boxing": "boksen",
+  "cross-country skiing": "langlaufen",
+  "{x} Offered by {n} organizations worldwide.": {
+    "one": "{x} Aangeboden door {n} organisatie wereldwijd.",
+    "other": "{x} Aangeboden door {n} organisaties wereldwijd."
+  }
 }

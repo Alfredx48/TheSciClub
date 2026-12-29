@@ -93,5 +93,10 @@
   "bowlen": "bowling",
   "rolstoelbadminton": "wheelchair badminton",
   "rolstoelhandbal": "wheelchair handball",
-  "e-hockey": "power hockey"
+  "e-hockey": "power hockey",
+  "boksen": "boxing",
+  "suppen": "paddleboarding",
+  "vechtsport": "martial arts",
+  "vechtsporten": "martial arts",
+  "wakeboarden": "wakeboarding"
 }

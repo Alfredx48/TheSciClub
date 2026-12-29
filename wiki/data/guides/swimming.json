@@ -633,5 +633,21 @@
       "url": "https://www.scubadiving.com/helpful-resources-for-disabled-divers",
       "read": "2026-12-23"
     }
+  ],
+  "sports": [
+    {
+      "id": "swimming",
+      "name": "Swimming",
+      "about": "For fitness, freedom or racing. In the water you can move in ways you can’t on land.",
+      "who": "Everybody, with the right way in and a helper at first. Some people with C5 and C6 injuries swim laps, after months of lessons.",
+      "how": "You learn to float, then to roll face up, and then your own strokes. Many start on their back. Races have ten classes for physical disabilities."
+    },
+    {
+      "id": "scuba",
+      "name": "Scuba diving",
+      "about": "Breathe from a tank under water, where you weigh nothing.",
+      "who": "Many people with a spinal cord injury, some with one or two trained buddies. A doctor has to agree.",
+      "how": "You start in a pool. A certificate has three parts: reading, pool skills, and dives in open water."
+    }
   ]
 }
