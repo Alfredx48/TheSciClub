@@ -1,8 +1,10 @@
-import { cpSync } from 'node:fs';
+import { cpSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin, runnerImport } from 'vite';
+import { formFiles } from './wiki/form-data.ts';
+import type { Read } from './wiki/form-data-types.ts';
 
 /**
  * The public wiki (wiki/README.md): its own build into dist-wiki/, apart from the app, as the
@@ -75,6 +77,27 @@ function workedOut(): Plugin {
   };
 }
 
+/** What the form for updates fills in (wiki/form-data.ts). */
+function formData(): Plugin {
+  const read: Read = (name) => {
+    const file = name === 'camps' ? 'jobs/event-ingest/camps.json' : `wiki/data/${name}.json`;
+    return JSON.parse(readFileSync(path.join(root, file), 'utf8')) as never;
+  };
+  return {
+    name: 'wiki-form-data',
+    // Not for the build that only writes the pages.
+    apply: (config, { command }) => command === 'build' && !config.build?.ssr,
+    generateBundle() {
+      for (const [name, data] of formFiles(read))
+        this.emitFile({
+          type: 'asset',
+          fileName: `form/${name}.json`,
+          source: JSON.stringify(data),
+        });
+    },
+  };
+}
+
 /** Google Analytics (wiki/analytics.ts). */
 const COUNTED = 'https://*.google-analytics.com https://*.analytics.google.com';
 
@@ -134,6 +157,7 @@ export default defineConfig({
     react({ jsxImportSource: 'wiki-words' }),
     tailwindcss(),
     workedOut(),
+    formData(),
     sharedFiles(),
     headersFile(),
   ],
