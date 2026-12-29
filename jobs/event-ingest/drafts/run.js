@@ -1,6 +1,7 @@
 /**
- * The event drafts: BORP's and Shared Adventures' own calendars and Adaptive Rec Hub's copies of
- * them, read, matched and checked, for public.event_drafts. Nothing members see changes.
+ * The event drafts: BORP's and Shared Adventures' own calendars, ParaCliffHangers' own page and
+ * every event Adaptive Rec Hub has nearby, read, matched and checked, for public.event_drafts.
+ * Nothing members see changes.
  *
  *   node drafts/run.js read                 reads the calendars, writes ask.sql
  *   node drafts/run.js check --keys=<...>   checks those events, writes save-01.sql and so on
@@ -19,6 +20,7 @@ import { join } from 'node:path';
 import { borpEvents } from '../scrapers/borp-calendar.js';
 import { addDays, dayIn, fetchText } from '../scrapers/http.js';
 import { icsEvents } from '../scrapers/ics-events.js';
+import { meetupEvents, PAGE_URL, readMeetups } from '../scrapers/paracliffhangers-meetups.js';
 import { caseOf, checkEvents } from './agent.js';
 import { borpPageFor, pageWords } from './borp-pages.js';
 import { hubEvents } from './hub.js';
@@ -55,8 +57,17 @@ export function pageLoader(pages, { offline = false } = {}) {
 /** The file a saved page is in. */
 export const sampleName = (url) => createHash('sha256').update(url).digest('hex').slice(0, 16);
 
-/** Every source's events. `own` is the organizer's calendar, which its hub copies are held to. */
-async function readSources(load, today) {
+/** Whose own calendar a hub event is held to, by its host. Any other host is only on the hub. */
+const OWNERS = [
+  [/^BORP\b/i, 'borp'],
+  [/^Shared Adventures\b/i, 'shared-adventures'],
+  [/^ParaCliffHangers\b/i, 'paracliffhangers'],
+];
+export const ownerOf = (host) => OWNERS.find(([name]) => name.test(host ?? ''))?.[1] ?? null;
+
+/** Every source's events. */
+async function readSources(load, now) {
+  const today = dayIn('America/Los_Angeles', now);
   const window = { fromDay: today, untilDay: addDays(today, AHEAD) };
   const borp = borpEvents(JSON.parse(await load(BORP_CALENDAR)), {
     ...window,
@@ -68,10 +79,23 @@ async function readSources(load, today) {
   const shared = icsEvents(ics, { ...window, options: { host_name: 'Shared Adventures' } }).map(
     (event) => ({ ...event, registration_url: event.url, status: 'on' }),
   );
-  const hub = (await hubEvents(load, { hosts: /^(BORP|Shared Adventures)\b/i })).filter(
-    (event) => !(/^BORP\b/i.test(event.host_name) && /climb/i.test(event.title)),
+  // The chapters the hub's list reaches; its other ones are in today's import only.
+  const nearby = readMeetups(await load(PAGE_URL)).filter(
+    (m) => m.region === 'Northern California',
   );
-  return { borp, 'shared-adventures': shared, hub };
+  const { events, warnings } = meetupEvents(nearby, { now });
+  for (const warning of warnings) log(`  ! ParaCliffHangers: ${warning}, no dates made`);
+  if (events.length === 0)
+    throw new Error('ParaCliffHangers’ page has no meetup that can be read.');
+  const climbing = events.map((event) => ({
+    ...event,
+    status: 'on',
+    raw: { page_says: event.description },
+  }));
+  const hub = await hubEvents(load, {
+    skip: ({ host_name, title }) => ownerOf(host_name) === 'borp' && /climb/i.test(title),
+  });
+  return { borp, 'shared-adventures': shared, paracliffhangers: climbing, hub };
 }
 
 /** The second source for an event without a description: BORP's page, else the hub's copy. */
@@ -98,13 +122,13 @@ const sameProgram = (copy, event) =>
 
 /** Every event still to come, with its source, its key and what it is another copy of. */
 async function readAll(load, now) {
-  const read = await readSources(load, dayIn('America/Los_Angeles', now));
+  const read = await readSources(load, now);
   const items = Object.entries(read).flatMap(([source, events]) =>
     events
       .filter((event) => Date.parse(event.start_time) > now.getTime())
       .map((event) => {
-        const owner = /^BORP\b/i.test(event.host_name) ? 'borp' : 'shared-adventures';
-        const found = source === 'hub' ? findOriginal(event, read[owner]) : null;
+        const owner = source === 'hub' ? ownerOf(event.host_name) : null;
+        const found = owner ? findOriginal(event, read[owner]) : null;
         const copy = found
           ? { source: owner, id: found.event.external_id, match: found.match }
           : undefined;
