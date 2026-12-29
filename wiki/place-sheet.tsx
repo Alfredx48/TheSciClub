@@ -1,7 +1,7 @@
 import { ChevronLeft, ChevronRight, MapPin, Phone } from 'lucide-react';
 import { useState } from 'react';
-import { detailsOf } from './organization-pages';
-import { type Place, townOf } from './organizations';
+import { detailsOf } from './known';
+import { type Place, townOf } from './organization';
 import { dial, directions, Note, noteOf } from './place-facts';
 import { Sheet } from './sheet';
 import { LINK } from './shell';

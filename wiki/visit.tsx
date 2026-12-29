@@ -1,6 +1,6 @@
 import { ChevronRight } from 'lucide-react';
 import { type ReactNode, use, useState } from 'react';
-import { type Place, pageOf } from './organizations';
+import { type Place, pageOf } from './organization';
 import { Sheet } from './sheet';
 import { OpenContext, PageLink } from './shell';
 

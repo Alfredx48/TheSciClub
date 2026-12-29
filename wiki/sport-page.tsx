@@ -1,7 +1,8 @@
+import { COUNTED_SPORTS, countsOf } from './counted-sports';
 import more from './data/cycling-more.json';
-import { Find } from './find';
 import { StyleGuide } from './handcycle-cards';
-import { byOrganization, COUNTED_SPORTS, isPlaced, MAKER_COUNT, matching } from './organizations';
+import { Find } from './lazy-find';
+import { MAKER_COUNT } from './organization';
 import { Camps, Join, Paying } from './sections';
 import { HEADING, LINK, PageLink, WIDTH } from './shell';
 import { SportTop } from './sport-top';
@@ -53,15 +54,14 @@ function Handcycles() {
 /** One sport: for cycling the types of handcycles, then its camps, and where to do it. */
 export function SportPage({ sport, day }: { sport: SportId; day: string }) {
   const { about } = SPORTS.find(({ id }) => id === sport) ?? SPORTS[0];
-  const all = matching(sport, '').filter(({ maker }) => !maker);
+  const { places, organizations } = countsOf(sport);
   return (
     <main className={`${WIDTH} pt-4 pb-14`}>
       <PageLink page="" part="#sports" className={`${LINK} inline-flex min-h-11 items-center`}>
         All sports
       </PageLink>
       <SportTop sport={sport}>
-        {about}. {all.filter(isPlaced).length} places, from {byOrganization(all).length}{' '}
-        organizations.
+        {about}. {places} places, from {organizations} organizations.
       </SportTop>
       <section id="map" className="mt-9 sm:mt-10">
         <h2 className={`${HEADING} mb-4`}>Where to go</h2>

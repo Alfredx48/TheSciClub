@@ -3,11 +3,14 @@ import { prerender } from 'react-dom/static.edge';
 import { hrefOf, type Page, SITE } from './address';
 import { App, titleOf } from './app';
 import { CAMPS, campOf } from './camps';
+import { COUNTED_SPORTS } from './counted-sports';
 import { today } from './dates';
+import { EVERYTHING_TOLD } from './everything-told';
 import { FUNDERS, funderOf, NEEDS } from './grants';
 import { type Guide, ITEM_NAMES, typeNamed, typesOf } from './guides';
 import { HANDCYCLES, handcycleOf, STYLES } from './handcycles';
 import { ITEMS } from './items';
+import { detailsOf, know, organizationOf, type ToldShare, toldIn, toldOf } from './known';
 import { isApart, type Own, PAGE, rewrites, shareOf } from './languages/apart';
 import { LANGUAGE_IDS, type LanguageId } from './languages/languages';
 import {
@@ -18,15 +21,8 @@ import {
   type Words,
   watching,
 } from './languages/words';
-import { detailsOf } from './organization-pages';
-import {
-  COUNTED_SPORTS,
-  EVERY_MAKER,
-  EVERY_ORGANIZATION,
-  MAKERS,
-  ORGANIZATIONS,
-  organizationOf,
-} from './organizations';
+import { EVERY_MAKER, MAKERS } from './organization';
+import { EVERY_ORGANIZATION, ORGANIZATIONS } from './organizations';
 import { robotsTxt } from './robots';
 import { SUGGEST } from './shell';
 import { HANDCYCLING_ONLY, SPORTS } from './sports';
@@ -35,6 +31,8 @@ import { HANDCYCLING_ONLY, SPORTS } from './sports';
  * Every page of the wiki as HTML with its words in it, for search engines and for whoever
  * waits on a slow connection. scripts/prerender-wiki.mjs writes them at build time.
  */
+for (const told of EVERYTHING_TOLD) know(told);
+
 const DAY = today();
 const TITLE = /<title>[^<]*<\/title>/;
 const ABOUT = /<meta\s+name="description"[^>]*>/;
@@ -224,6 +222,21 @@ export async function ownOf(written: Written): Promise<Own> {
   return { words, about, ...(written.hidden && { hidden: true }) };
 }
 
+/** What the organizations' pages need, in files that each have some of them (bring.ts). */
+export function toldShares(): [file: string, json: string][] {
+  const shares: Record<string, Record<string, ToldShare[string]>> = {};
+  for (const told of EVERYTHING_TOLD) {
+    const file = toldIn(told.row.slug);
+    shares[file] ??= {};
+    shares[file][told.row.slug] = told;
+  }
+  return Object.entries(shares).map(([file, share]) => [file, JSON.stringify(share)]);
+}
+
+/** Data in a page's HTML. Not a script that runs, so the site's rules allow it. */
+const dataIn = (id: string, data: unknown) =>
+  `<script type="application/json" id="${id}">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`;
+
 const PAGE_IN = '<html lang="en">';
 /** The file those pages share: nothing in it but that the page is coming. */
 export function writeShared(shell: string, live: boolean): [file: string, html: string] {
@@ -248,11 +261,10 @@ export async function write(shell: string, written: Written, live: boolean) {
   const title = escaped(titleOf(page, DAY));
   const words = escaped(drawn.about);
   const language = languageNow();
-  // Read by languages/load.ts. Not a script that runs, so the site's rules allow it.
-  const ownWords =
-    language === 'en'
-      ? ''
-      : `<script type="application/json" id="words">${JSON.stringify(drawn.words).replace(/</g, '\\u003c')}</script>`;
+  // Read by languages/load.ts and by bring.ts.
+  const ownWords = language === 'en' ? '' : dataIn('words', drawn.words);
+  const organization = page.startsWith('org=') && organizationOf(page.slice('org='.length));
+  const told = organization ? dataIn('organization', toldOf(organization)) : '';
   const others = LANGUAGE_IDS.map(
     (id) => `<link rel="alternate" hreflang="${id}" href="${SITE}${hrefOf(page, '', id)}" />`,
   );
@@ -267,7 +279,8 @@ export async function write(shell: string, written: Written, live: boolean) {
     .replace(PAGE_IN, () => `<html lang="${language}">`)
     .replace(
       ROOT,
-      () => `<div id="root" data-page="${page}" data-day="${DAY}">${drawn.markup}</div>${ownWords}`,
+      () =>
+        `<div id="root" data-page="${page}" data-day="${DAY}">${drawn.markup}</div>${ownWords}${told}`,
     );
   if (!html.includes('data-page=') || !html.includes(words))
     throw new Error('wiki/index.html no longer has the title, description and root this expects');

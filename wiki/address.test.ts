@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { hrefOf, type Page, pageInAddress } from './address';
 import { isApart, rewrites } from './languages/apart';
 import { LANGUAGE_IDS } from './languages/languages';
+import { EVERY_ORGANIZATION } from './organizations';
 import redirects from './public/_redirects?raw';
 
 const at = (address: string) => pageInAddress(new URL(address, 'https://wiki.example'));
@@ -12,7 +13,6 @@ it('opens a page by its address, also one of the first kind, and the front page 
   expect(at(hrefOf('camps='))).toBe('camps=');
   expect(at('/handcycle/bowhead-rx')).toBe('handcycle=bowhead-rx');
   expect(at('/maker/nobody')).toBe('makers=');
-  expect(at('/org/nobody')).toBe('');
 });
 
 it("sends each of the old wiki's addresses once, to a page there is", () => {
@@ -29,6 +29,8 @@ it("sends each of the old wiki's addresses once, to a page there is", () => {
     .filter((to) => to.startsWith('/'));
   expect(here.length).toBeGreaterThan(200);
   expect(here.filter((to) => hrefOf(at(to)) !== to)).toEqual([]);
+  const slugs = new Set(EVERY_ORGANIZATION.map(({ slug }) => `/org/${slug}`));
+  expect(here.filter((to) => to.startsWith('/org/') && !slugs.has(to))).toEqual([]);
 });
 
 it('opens an organization in every other language, from the one file they share', () => {

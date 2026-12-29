@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react';
+import { COUNTED_SPORTS, countsOf } from './counted-sports';
 import { Dealers, Sources } from './dealers';
 import { Examples } from './examples';
 import { TagNote } from './facts';
-import { Find } from './find';
 import {
   ItemCards,
   KEY_FACTS,
@@ -18,16 +18,11 @@ import { type EquipmentType, type Guide, inUse, priceText, typeNamed, typeSlug }
 import { ProsAndCons } from './handcycle-cards';
 import { FromMaker, Where } from './handcycle-pages';
 import { ITEMS, itemsOf } from './items';
+import { Find } from './lazy-find';
+import { LINKED } from './linked';
 import { withGuide } from './load-guide';
 import { othersNear } from './order';
-import {
-  byOrganization,
-  COUNTED_SPORTS,
-  makerOf,
-  matching,
-  ORGANIZATIONS,
-  pageOf,
-} from './organizations';
+import { makerOf } from './organization';
 import { Photos } from './photos';
 import { Credit, RichText } from './rich-text';
 import { Camps, Join, Paying } from './sections';
@@ -165,7 +160,6 @@ interface SportGuideProps {
 /** One sport: its types of equipment, how to begin, camps, and where to go. */
 function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
   const { lead, typesHeading, typesIntro, start, safety } = guide.page;
-  const all = matching(sport, '').filter(({ maker }) => !maker);
   const others = itemsOf(sport, null);
   const priced = guide.types.some(({ price }) => price);
   return (
@@ -174,7 +168,7 @@ function SportGuide({ sport, day, guide }: SportGuideProps & { guide: Guide }) {
         All sports
       </PageLink>
       <SportTop sport={sport}>
-        {lead} Offered by {byOrganization(all).length} organizations.
+        {lead} Offered by {countsOf(sport).organizations} organizations.
       </SportTop>
       <section id="map" className="mt-9 sm:mt-10">
         <h2 className={`${HEADING} mb-4`}>Where to go</h2>
@@ -241,7 +235,7 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
   const makers = [...new Set(items.map(({ maker }) => maker))].flatMap(
     (slug) => makerOf(slug) ?? [],
   );
-  const all = ORGANIZATIONS.find((one) => one.id === type.at);
+  const all = LINKED[type.at ?? ''];
   const photos = [
     ...photosSentOf(`item-${typeSlug(sport, id)}`),
     ...(type.photos ?? []).map(({ src, from, page, alt }) => ({
@@ -319,8 +313,8 @@ function TypeGuide({ sport, type: wanted, guide, day }: TypeProps & { guide: Gui
         <section className={SECTION}>
           <h2 className={HEADING}>Where to try one</h2>
           <p className="mt-3">
-            <PageLink page={pageOf(all)} className={LINK}>
-              {all.name}: a map of {all.places.length} places that have one
+            <PageLink page={`org=${all.slug}`} className={LINK}>
+              {all.name}: a map of {all.places} places that have one
             </PageLink>
           </p>
         </section>

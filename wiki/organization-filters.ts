@@ -1,7 +1,9 @@
+import { everyDetailsOf as detailsOf } from './every-details';
 import type { Cost, Filters, Offer } from './filters';
 import { handcycleOf, type StyleId } from './handcycles';
-import { detailsOf, type SportFact } from './organization-pages';
-import { type Kind, makerOf, ORGANIZATIONS, type Organization } from './organizations';
+import { type Kind, makerOf, type Organization } from './organization';
+import type { SportFact } from './organization-pages';
+import { ORGANIZATIONS } from './organizations';
 import { isSport, SPORTS, type SportId } from './sports';
 
 /*

@@ -1,8 +1,8 @@
 import type { Page } from './address';
+import { COUNTED_SPORTS } from './counted-sports';
 import { ITEM_NAMES, typesOf } from './guides';
 import { HANDCYCLES, STYLES } from './handcycles';
 import { inEnglish } from './languages/words';
-import { COUNTED_SPORTS } from './organizations';
 import { plain, sportIn } from './sport-words';
 import { HANDCYCLING_ONLY, type SportId, sportName } from './sports';
 

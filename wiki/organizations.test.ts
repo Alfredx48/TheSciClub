@@ -1,10 +1,12 @@
 import { expect, it } from 'vitest';
 import pages from './data/organization-pages.json';
 import europe from './data/organization-pages-europe.json';
+import { everyDetailsOf as detailsOf } from './every-details';
 import { guidesFor } from './guide-search';
 import { HANDCYCLES, handcycleOf, isStyle } from './handcycles';
-import { detailsOf, withExample } from './organization-pages';
-import { EVERY_MAKER, EVERY_ORGANIZATION, makerOf, matching } from './organizations';
+import { EVERY_MAKER, makerOf } from './organization';
+import { withExample } from './organization-pages';
+import { EVERY_ORGANIZATION, matching } from './organizations';
 import { isOpen } from './sports';
 
 it('gives every organization a page of its own, about places it really has', () => {
