@@ -3,15 +3,17 @@
  * every event Adaptive Rec Hub has nearby, read, matched and checked, for public.event_drafts.
  * Nothing members see changes.
  *
- *   node drafts/run.js read                 reads the calendars, writes ask.sql
- *   node drafts/run.js check --keys=<...>   checks those events, writes save-01.sql and so on
+ *   node drafts/run.js
  *
- * Between the two and after, a Claude session runs the files on the test database through its
- * Supabase connector (./save.js says why). Pages are kept in the folder until the next `read`,
- * so none is asked for twice.
+ * Reads the calendars, asks which events are new or changed, has the agent check those and saves
+ * them. EVENT_DRAFTS_URL is the event-drafts function's address, which also says which database:
+ * the only way this reaches one (./save.js). Pages are kept in the folder for the run, so none is
+ * asked for twice.
  *
- *   --folder=<path>  default /tmp/event-drafts
+ *   --folder=<path>  default /tmp/event-drafts, emptied first
  *   --samples=<path> saved pages in place of the sites
+ *   --now=<time>     as if it were then
+ *   --read-only      stops after reading, and reaches no database
  */
 
 import { createHash } from 'node:crypto';
@@ -25,7 +27,7 @@ import { caseOf, checkEvents } from './agent.js';
 import { borpPageFor, pageWords } from './borp-pages.js';
 import { hubEvents } from './hub.js';
 import { findOriginal } from './match.js';
-import { askedKeys, askSql, readKey, saveFiles } from './save.js';
+import { readKey, saveDrafts, toCheck } from './save.js';
 
 const BORP_CALENDAR = 'https://youthsports-pixel.github.io/borp-calendar/calendar-data.json';
 const SHARED_ADVENTURES_CALENDAR =
@@ -168,43 +170,30 @@ const countBy = (items, of) => {
 async function main() {
   const option = (name) =>
     process.argv.find((arg) => arg.startsWith(`--${name}=`))?.slice(name.length + 3) ?? null;
-  const step = process.argv[2];
+  const readOnly = process.argv.includes('--read-only');
+  const url = process.env.EVENT_DRAFTS_URL;
+  if (!url && !readOnly) throw new Error('EVENT_DRAFTS_URL is not set: there is nowhere to save.');
   const folder = option('folder') ?? '/tmp/event-drafts';
   const samples = option('samples');
-  const pages = samples ?? join(folder, 'pages');
-  const startedAt = join(folder, 'started');
-  if (step === 'read') {
-    rmSync(folder, { recursive: true, force: true });
-    mkdirSync(join(folder, 'pages'), { recursive: true });
-    writeFileSync(startedAt, option('now') ?? new Date().toISOString());
-  } else if (step !== 'check') {
-    throw new Error('Say read, or check --keys=<the line ask.sql answered with>.');
-  }
-  // Both steps at one moment, so an event that starts between them is not read two ways.
-  const now = new Date(readFileSync(startedAt, 'utf8'));
-  const load = pageLoader(pages, { offline: Boolean(samples) });
-  const { items, hub, names } = await readAll(load, now);
+  rmSync(folder, { recursive: true, force: true });
+  mkdirSync(join(folder, 'pages'), { recursive: true });
+  const load = pageLoader(samples ?? join(folder, 'pages'), { offline: Boolean(samples) });
 
-  if (step === 'read') {
-    const keys = items.map(({ source, event }) => readKey(source, event));
-    writeFileSync(join(folder, 'ask.sql'), askSql(names, keys));
-    log(`Read: ${countBy(items, ({ source }) => source)}`);
-    log(`Next: run ${join(folder, 'ask.sql')}`);
-    return;
-  }
-  const wanted = askedKeys(option('keys'));
-  const chosen = items.filter(({ source, event }) => wanted.has(readKey(source, event).key));
+  const { items, hub, names } = await readAll(load, new Date(option('now') ?? Date.now()));
+  log(`Read: ${countBy(items, ({ source }) => source)}`);
+  if (readOnly) return;
+
+  const keyed = items.map((item) => ({ item, ...readKey(item.source, item.event) }));
+  const wanted = await toCheck(url, names, keyed);
+  const chosen = keyed.filter(({ key }) => wanted.has(key)).map(({ item }) => item);
   if (chosen.length === 0) {
-    log('Nothing new or changed: nothing to save.');
+    log('Checked: nothing new or changed');
     return;
   }
+  log(`New or changed: ${chosen.length}`);
   const checked = await check(load, chosen, hub);
-  const files = saveFiles(checked);
-  files.forEach((sql, i) => {
-    writeFileSync(join(folder, `save-${String(i + 1).padStart(2, '0')}.sql`), sql);
-  });
   log(`Checked: ${countBy(checked, ({ result }) => result?.verdict ?? 'not checked')}`);
-  log(`Next: run ${files.length} files, ${join(folder, 'save-01.sql')} onward`);
+  log(`Saved: ${await saveDrafts(url, checked)}`);
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) await main();
