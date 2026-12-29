@@ -332,8 +332,14 @@ export function OutsideTheAudience({
   if (hint === null) return <>{missing}</>;
 
   const organization = hint.organization;
+
   return (
     <div className="mx-auto w-full max-w-[420px] px-6 py-10 text-center">
+      {follows.error && organization && (
+        <p className="px-4 py-2 text-sm text-danger-ink" role="alert">
+          {follows.error}
+        </p>
+      )}
       {hint.audience === 'people' ? (
         <>
           <Lock aria-hidden="true" className="mx-auto h-7 w-7 text-grey" />
@@ -357,20 +363,25 @@ export function OutsideTheAudience({
           <h1 className="mt-3 font-extrabold font-head text-[1.25rem] text-ink">
             For {organization.name}'s members
           </h1>
-          <p className="mt-2 text-[0.875rem] text-ink2 leading-[1.5]">
-            This event is for people who have joined {organization.name}. Join to see it and say
-            you're going.
-          </p>
-          <FollowButton
-            following={follows.following.has(organization.id)}
-            requested={follows.requested.has(organization.id)}
-            onToggle={() => {
-              follows.toggle(organization.id);
-              // Seen once the follow is saved: the page reads the event again.
-              window.setTimeout(onFollowed, 800);
-            }}
-            className="mx-auto mt-4"
-          />
+          {!follows.unavailable && (
+            <>
+              {' '}
+              <p className="mt-2 text-[0.875rem] text-ink2 leading-[1.5]">
+                This event is for people who have joined {organization.name}. Join to see it and say
+                you're going.
+              </p>
+              <FollowButton
+                following={follows.following.has(organization.id)}
+                requested={follows.requested.has(organization.id)}
+                onToggle={() => {
+                  follows.toggle(organization.id);
+                  // Seen once the follow is saved: the page reads the event again.
+                  window.setTimeout(onFollowed, 800);
+                }}
+                className="mx-auto mt-4"
+              />
+            </>
+          )}
         </>
       ) : (
         <>

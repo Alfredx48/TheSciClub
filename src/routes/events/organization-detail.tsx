@@ -163,6 +163,11 @@ export default function OrganizationDetailPage() {
 
   return (
     <div className="flex-1 overflow-y-auto">
+      {follows.error && (
+        <p className="px-4 py-2 text-sm text-danger-ink" role="alert">
+          {follows.error}
+        </p>
+      )}
       <div className="bg-plate px-4 pt-2 pb-5 text-white">
         <div className="mx-auto w-full max-w-[var(--events-measure)]">
           {/* Share across from Back, as on an event (the owner, 2026-11-03). */}
@@ -218,7 +223,7 @@ export default function OrganizationDetailPage() {
               same row as a 21px organization name leaves the name about nine
               characters, and "Christopher & Dana Reeve Foundation" is one of
               six rows here. */}
-          {denial === null ? (
+          {denial === null && !follows.unavailable ? (
             <FollowButton
               onNavy
               following={follows.following.has(organization.id)}

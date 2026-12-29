@@ -112,6 +112,11 @@ function renderTab() {
 /** Kept by their own module cache (2–15 minutes), not by the 60 s tab cache. */
 const ELSEWHERE = new Set(['tags', 'data_feeds', 'events', 'chat_rooms', 'event_rsvps']);
 
+// Membership has a separate 30-second lifetime across screens.
+function notMembership(name: string) {
+  return name !== 'organization_follows' && name !== 'organization_join_requests';
+}
+
 async function readsAgain(tab: ReturnType<typeof renderTab>, first: string[]) {
   await tab.showAgain();
   expect(tab.names()).toEqual(first.filter((name) => !ELSEWHERE.has(name)));
@@ -137,7 +142,7 @@ describe('a kept tab shown again', () => {
     await settle();
     const first = tab.names();
     keptReadsStale();
-    await readsAgain(tab, first);
+    await readsAgain(tab, first.filter(notMembership));
   });
 
   it('reads again after a minute', async () => {
@@ -155,7 +160,7 @@ describe('a kept tab shown again', () => {
     const first = tab.names();
     const fetched = noticeWrites(() => Promise.resolve(new Response('{}')));
     await fetched('https://x.supabase.co/rest/v1/event_rsvps', { method: 'POST' });
-    await readsAgain(tab, first);
+    await readsAgain(tab, first.filter(notMembership));
   });
 
   it('keeps reads across read-only and telemetry RPCs, and clears them on a real write RPC', async () => {
@@ -174,7 +179,7 @@ describe('a kept tab shown again', () => {
 
     // A mutating RPC (including one that updates a row a tab shows) still clears kept reads.
     await fetched('https://x.supabase.co/rest/v1/rpc/save_event', { method: 'POST' });
-    await readsAgain(tab, first);
+    await readsAgain(tab, first.filter(notMembership));
   });
 });
 

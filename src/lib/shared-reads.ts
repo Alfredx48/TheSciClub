@@ -151,3 +151,12 @@ onForgetSharedReads(() => {
   trailingRecheck = null;
   lastFacesLook = null;
 });
+
+// A check-in or a claimed registration may also join the host organization.
+const membershipListeners = new Set<() => void>();
+export function onMembershipChanged(listener: () => void): void {
+  membershipListeners.add(listener);
+}
+export function membershipChanged(): void {
+  for (const listener of membershipListeners) listener();
+}

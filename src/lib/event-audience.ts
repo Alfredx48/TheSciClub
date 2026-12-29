@@ -1,6 +1,7 @@
 import { describeError, describeThrown } from '@/lib/describe-error';
 import type { Registration } from '@/lib/pending-registration';
 import { sendInvite } from '@/lib/send-invite';
+import { membershipChanged } from '@/lib/shared-reads';
 import { shareOrigin } from '@/lib/site-origin';
 import { getSupabase } from '@/lib/supabase';
 import type { EventAudience, RsvpStatus } from '@/types/domain';
@@ -409,6 +410,7 @@ export async function claimEventRegistrations(): Promise<string[]> {
     {},
     'Could not finish the registration.',
   );
+  if (result.ok && result.value?.length) membershipChanged();
   return result.ok ? (result.value ?? []) : [];
 }
 

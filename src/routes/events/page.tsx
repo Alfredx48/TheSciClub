@@ -550,6 +550,11 @@ export default function EventsPage() {
     <div className="relative flex flex-1 flex-col overflow-hidden">
       <header className="flex-none border-line border-b bg-paper px-[18px] pt-2.5">
         <h1 className="sr-only">Events</h1>
+        {follows.error && (
+          <p className="px-4 py-2 text-sm text-danger-ink" role="alert">
+            {follows.error}
+          </p>
+        )}
         {/* Wraps rather than cutting List and Map off a small phone at a larger
             text size; they keep to the right (the owner, 2026-11-06). */}
         <div className="mx-auto flex w-full max-w-[var(--events-measure)] flex-wrap items-center justify-between gap-2">
@@ -686,7 +691,7 @@ export default function EventsPage() {
               events={events}
               following={follows.following}
               requested={follows.requested}
-              onToggleFollow={follows.toggle}
+              onToggleFollow={follows.unavailable ? undefined : follows.toggle}
               filters={directory}
               onFiltersChange={changeDirectory}
               milesAway={milesAway}

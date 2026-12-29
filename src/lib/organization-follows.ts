@@ -1,8 +1,10 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react';
 import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
+
 import { describeError, describeThrown } from '@/lib/describe-error';
-import { useKeptRead } from '@/lib/kept-reads';
+import { useKeptRead, useTabReadVersion } from '@/lib/kept-reads';
+import { onCalendarChanged, onForgetSharedReads, onMembershipChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -40,172 +42,243 @@ export interface FollowsState {
   /** Those the viewer has asked to join, which approve first (20261031010000). */
   requested: Set<string>;
   loading: boolean;
+  unavailable?: boolean;
   error: string | null;
   /** Follow or unfollow, whichever the current state is not; or take back a request. */
   toggle: (organizationId: string) => void;
 }
 
+type Snapshot = Omit<FollowsState, 'toggle'>;
+const empty: Snapshot = { following: new Set(), requested: new Set(), loading: true, error: null };
+const listeners = new Set<() => void>();
+function subscribe(listener: () => void) {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+function notify() {
+  for (const listener of listeners) listener();
+}
+
+// One session for all screens. Identity, not just user id, fences late answers
+// even if the same person signs back in.
+function createSession(id: string) {
+  return {
+    id,
+    value: empty,
+    until: 0,
+    loaded: false,
+    revision: 0,
+    read: null as AbortController | null,
+    saving: new Set<string>(),
+    changedDuringRead: new Set<string>(),
+  };
+}
+type Session = ReturnType<typeof createSession>;
+let current: Session | undefined;
+let reset = 0;
+function clear() {
+  current?.read?.abort();
+  current = undefined;
+  reset++;
+  notify();
+}
+onForgetSharedReads(clear);
+
+function invalidate() {
+  if (!current) return;
+  current.until = 0;
+  if (current.read) {
+    current.read.abort();
+    current.read = null;
+    if (listeners.size) void load(current);
+  }
+}
+onCalendarChanged(invalidate);
+onMembershipChanged(invalidate);
+
+async function load(s: Session, landed?: () => void, force = false) {
+  if (s.read && !force) return;
+  s.read?.abort();
+  const controller = new AbortController();
+  s.read = controller;
+  s.changedDuringRead = new Set(s.saving);
+  const started = Date.now();
+  async function ids(table: 'organization_follows' | 'organization_join_requests') {
+    const { data, error } = await getSupabase()
+      .from(table)
+      .select('organization_id')
+      .eq('member_id', s.id)
+      .abortSignal(controller.signal);
+    if (error) throw error;
+    return new Set(data.map((row) => row.organization_id as string));
+  }
+  try {
+    const [following, requested] = await Promise.all([
+      ids('organization_follows'),
+      ids('organization_join_requests'),
+    ]);
+    if (current !== s || s.read !== controller) return;
+    // The read may have started before a local write committed. Merge the
+    // affected rows from the optimistic state (or its rollback).
+    for (const id of s.changedDuringRead) {
+      if (s.value.following.has(id)) following.add(id);
+      else following.delete(id);
+      if (s.value.requested.has(id)) requested.add(id);
+      else requested.delete(id);
+    }
+    s.value = { following, requested, loading: false, error: null };
+    s.revision++;
+    s.loaded = true;
+    s.until = started + 30_000;
+    landed?.();
+  } catch {
+    if (current !== s || s.read !== controller) return;
+    controller.abort();
+    s.until = 0;
+    s.value = {
+      ...s.value,
+      loading: false,
+      error: 'Could not check your organizations. Reopen this screen to try again.',
+    };
+  } finally {
+    if (s.read === controller) {
+      s.read = null;
+      if (current === s) notify();
+    }
+  }
+}
+
+function change(s: Session, id: string, joined: boolean, asked: boolean) {
+  const following = new Set(s.value.following);
+  const requested = new Set(s.value.requested);
+  if (joined) following.add(id);
+  else following.delete(id);
+  if (asked) requested.add(id);
+  else requested.delete(id);
+  s.value = { ...s.value, following, requested };
+  notify();
+}
+
+async function toggle(
+  s: Session,
+  id: string,
+  announce: (message: string) => void,
+  report: (message: string | null) => void,
+) {
+  if (current !== s || s.saving.has(id)) return;
+  if (!s.loaded) {
+    announce('Checking your organizations. Please try again.');
+    void load(s);
+    return;
+  }
+  const joined = s.value.following.has(id);
+  const asked = s.value.requested.has(id);
+  const leave = joined || asked;
+  if (s.read) s.changedDuringRead.add(id);
+  s.saving.add(id);
+  report(null);
+  change(s, id, !leave, false);
+  const fallback = asked
+    ? 'Your request still stands.'
+    : joined
+      ? 'You are still a member.'
+      : 'You did not join.';
+  function rollback(message: string) {
+    change(s, id, joined, asked);
+    report(message);
+    announce(message);
+  }
+  try {
+    const result = await getSupabase().rpc(leave ? 'leave_organization' : 'join_organization', {
+      p_organization: id,
+    });
+    if (current !== s) return;
+    if (result.error) {
+      rollback(describeError(result.error, fallback));
+      return;
+    }
+    const pending = !leave && result.data === 'requested';
+    if (pending) change(s, id, false, true);
+    announce(
+      asked
+        ? 'You took back your request.'
+        : joined
+          ? 'You left the organization.'
+          : pending
+            ? 'You asked to join. Its org admins will decide.'
+            : 'You joined the organization.',
+    );
+  } catch (e) {
+    if (current !== s) return;
+    rollback(describeThrown(e, fallback));
+  } finally {
+    s.saving.delete(id);
+  }
+}
+
+function reconnect() {
+  if (!current) return;
+  current.until = -1;
+  if (listeners.size && document.visibilityState === 'visible') void load(current, undefined, true);
+}
+if (typeof window !== 'undefined') window.addEventListener('online', reconnect);
+
 export function useOrganizationFollows(): FollowsState {
   const account = useAccount();
   const announce = useAnnounce();
-  const memberId = account.status === 'member' ? account.userId : null;
-
-  const [following, setFollowing] = useState<Set<string>>(new Set());
-  const [requested, setRequested] = useState<Set<string>>(new Set());
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const id = account.status === 'member' ? account.userId : null;
+  const [failure, setFailure] = useState<{
+    session: Session;
+    revision: number;
+    message: string;
+  } | null>(null);
+  const generation = useSyncExternalStore(subscribe, () => reset);
+  const snapshot = useSyncExternalStore(subscribe, () =>
+    current?.id === id ? current.value : empty,
+  );
+  const session = current?.id === id ? current : undefined;
   const kept = useKeptRead();
-
+  const version = useTabReadVersion();
+  const visibleVersion = useRef<number | null>(null);
+  useEffect(
+    () => () => {
+      visibleVersion.current = null;
+    },
+    [],
+  );
   useEffect(() => {
-    if (!memberId) {
-      setFollowing(new Set());
-      setRequested(new Set());
-      setLoading(false);
+    const refresh = visibleVersion.current !== null && visibleVersion.current !== version;
+    visibleVersion.current = version;
+    if (!id) {
+      if (current) clear();
       return;
     }
-    // A kept tab shown again within the minute (lib/kept-reads.ts).
-    if (kept.fresh(memberId)) return;
-    const landed = kept.start(memberId);
-    const controller = new AbortController();
-    const { signal } = controller;
-
-    async function load(id: string): Promise<boolean> {
-      const { data, error: failure } = await getSupabase()
-        .from('organization_follows')
-        .select('organization_id')
-        .eq('member_id', id)
-        .abortSignal(signal);
-      if (signal.aborted) return false;
-      if (failure) {
-        // A database that predates 20260917020000 has no such table, and the
-        // screens that read this should lose a button rather than a page.
-        setFollowing(new Set());
-        setError(describeError(failure, 'Could not load who you follow.'));
-        setLoading(false);
-        return false;
-      }
-      setFollowing(new Set((data as { organization_id: string }[]).map((r) => r.organization_id)));
-      setError(null);
-      setLoading(false);
-      return true;
+    if (generation !== reset) return;
+    if (current?.id !== id) {
+      current?.read?.abort();
+      current = createSession(id);
+      notify();
     }
-
-    // Apart, and allowed to fail: a database before 20261031010000 has none.
-    async function loadRequests(id: string): Promise<boolean> {
-      const { data } = await getSupabase()
-        .from('organization_join_requests')
-        .select('organization_id')
-        .eq('member_id', id)
-        .abortSignal(signal);
-      if (signal.aborted) return false;
-      setRequested(
-        new Set(((data ?? []) as { organization_id: string }[]).map((r) => r.organization_id)),
-      );
-      return true;
-    }
-
-    void Promise.all([load(memberId), loadRequests(memberId)])
-      .then(([follows, requests]) => {
-        if (follows && requests) landed();
-      })
-      .catch(() => undefined);
-    return () => {
-      controller.abort();
-    };
-  }, [memberId, kept]);
-
-  const toggle = useCallback(
-    (organizationId: string) => {
-      if (!memberId) return;
-      if (requested.has(organizationId)) {
-        const wrote = (taken: boolean) => {
-          setRequested((current) => {
-            const next = new Set(current);
-            if (taken) next.delete(organizationId);
-            else next.add(organizationId);
-            return next;
-          });
-        };
-        wrote(true);
-        const refused = 'Your request still stands.';
-        void Promise.resolve(
-          getSupabase().rpc('leave_organization', { p_organization: organizationId }),
-        )
-          .then(({ error: failure }) => {
-            if (!failure) {
-              setError(null);
-              announce('You took back your request.');
-              return;
-            }
-            wrote(false);
-            setError(describeError(failure, refused));
-          })
-          .catch((e: unknown) => {
-            wrote(false);
-            setError(describeThrown(e, refused));
-          });
-        return;
-      }
-
-      // Moved on screen before the write lands, and put back if it fails.
-      // Following is a one-tap opinion about a calendar; making somebody watch
-      // a spinner for it would cost more than the thing is worth, and the
-      // failure case is a button that returns to where it was.
-      const wasFollowing = following.has(organizationId);
-      setFollowing((current) => {
-        const next = new Set(current);
-        if (wasFollowing) next.delete(organizationId);
-        else next.add(organizationId);
-        return next;
-      });
-
-      const undo = () => {
-        setFollowing((current) => {
-          const next = new Set(current);
-          if (wasFollowing) next.add(organizationId);
-          else next.delete(organizationId);
-          return next;
-        });
-      };
-
-      // Join replaces Follow (the owner, 2026-10-30): the database keeps this
-      // table to the members (20261030000000).
-      const write = getSupabase().rpc(wasFollowing ? 'leave_organization' : 'join_organization', {
-        p_organization: organizationId,
-      });
-
-      void Promise.resolve(write)
-        .then(({ data, error: failure }) => {
-          if (!failure) {
-            setError(null);
-            // It approves first, which only the database knows for certain.
-            if (!wasFollowing && data === 'requested') {
-              undo();
-              setRequested((current) => new Set(current).add(organizationId));
-              announce('You asked to join. Its org admins will decide.');
-              return;
-            }
-            // The button moved before the write; this says the write held.
-            announce(wasFollowing ? 'You left the organization.' : 'You joined the organization.');
-            return;
-          }
-          undo();
-          const said = describeError(
-            failure,
-            wasFollowing ? 'You are still a member.' : 'You did not join.',
-          );
-          setError(said);
-          announce(said);
-        })
-        .catch((e: unknown) => {
-          undo();
-          setError(
-            describeThrown(e, wasFollowing ? 'You are still a member.' : 'You did not join.'),
-          );
+    if (!refresh && current.until > 0 && (Date.now() < current.until || kept.fresh(id))) return;
+    // The online event also bumps the tab version. Share the restart
+    // already made by reconnect in that case.
+    void load(current, kept.start(id), refresh && current.until !== -1);
+  }, [id, kept, version, generation]);
+  return {
+    ...snapshot,
+    unavailable: !session?.loaded,
+    error:
+      snapshot.error ??
+      (failure && failure.session === session && failure.revision === session.revision
+        ? failure.message
+        : null),
+    toggle: (org) => {
+      if (session)
+        void toggle(session, org, announce, (message) => {
+          setFailure(message ? { session, revision: session.revision, message } : null);
         });
     },
-    [memberId, following, requested, announce],
-  );
-
-  return { following, requested, loading, error, toggle };
+  };
 }

@@ -75,7 +75,7 @@ export function searchOrganizations(
  */
 export function OrganizationsPicker() {
   const { organizations, loading } = useOrganizations();
-  const { following, requested, error, toggle } = useOrganizationFollows();
+  const { following, requested, error, toggle, unavailable } = useOrganizationFollows();
   const [place, setPlace] = useState<OwnPlace | null>(null);
   const [query, setQuery] = useState('');
   const searchId = useId();
@@ -100,7 +100,13 @@ export function OrganizationsPicker() {
   ];
   const matches = useMemo(() => searchOrganizations(organizations, query), [organizations, query]);
 
-  if (loading) {
+  if (unavailable && error)
+    return (
+      <p role="alert" className="mt-2 text-sm text-danger-ink">
+        {error}
+      </p>
+    );
+  if (loading || unavailable) {
     return (
       <p role="status" className="mt-6 text-[0.875rem] text-grey">
         Loading…

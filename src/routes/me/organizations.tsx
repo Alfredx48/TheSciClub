@@ -21,6 +21,12 @@ export function MyOrganizations() {
     .map((id) => byId.get(id))
     .filter((organization) => organization !== undefined)
     .sort((a, b) => a.name.localeCompare(b.name));
+  if (memberships.error && !memberOf.length)
+    return (
+      <p className="px-4 py-2 text-sm text-danger-ink" role="status">
+        {memberships.error}
+      </p>
+    );
   if (memberOf.length === 0) return null;
 
   return (

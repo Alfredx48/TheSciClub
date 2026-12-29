@@ -133,7 +133,7 @@ export function OrganizationRow({
   grantOpen: boolean;
   following: boolean;
   requested?: boolean;
-  onToggleFollow: (id: string) => void;
+  onToggleFollow: ((id: string) => void) | undefined;
   onOpen: (id: string) => void;
   /** Its places, when more than one is worth saying. */
   locations?: number;
@@ -173,14 +173,16 @@ export function OrganizationRow({
             </span>
           </span>
         </button>
-        <FollowButton
-          following={following}
-          requested={requested}
-          onToggle={() => {
-            onToggleFollow(organization.id);
-          }}
-          className="flex-none"
-        />
+        {onToggleFollow && (
+          <FollowButton
+            following={following}
+            requested={requested}
+            onToggle={() => {
+              onToggleFollow(organization.id);
+            }}
+            className="flex-none"
+          />
+        )}
       </div>
       {organization.canInvite || grants > 0 ? (
         <div className="mt-2.5 flex flex-wrap gap-1.5">
@@ -283,7 +285,7 @@ export function OrganizationList({
   events: ClubEvent[];
   following: Set<string>;
   requested?: ReadonlySet<string>;
-  onToggleFollow: (id: string) => void;
+  onToggleFollow: ((id: string) => void) | undefined;
   onOpen: (id: string) => void;
   /** Held by the screen, so its map shows what the list does; else its own. */
   filters?: DirectoryFilters;

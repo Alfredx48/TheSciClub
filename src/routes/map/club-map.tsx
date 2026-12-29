@@ -1530,11 +1530,16 @@ function OrganizationRows({
       counts.set(event.organizationId, (counts.get(event.organizationId) ?? 0) + 1);
     }
   }
-  return organizations.map((organization) => {
+  return organizations.map((organization, index) => {
     const theirs = places.filter((place) => place.id === organization.id);
     const others = here ? theirs.filter((place) => !here.has(place.placeId)) : [];
     return (
       <div key={organization.id}>
+        {index === 0 && follows.error && (
+          <p className="px-4 py-2 text-sm text-danger-ink" role="alert">
+            {follows.error}
+          </p>
+        )}
         <OrganizationRow
           organization={organization}
           eventCount={counts.get(organization.id) ?? 0}
@@ -1542,7 +1547,7 @@ function OrganizationRows({
           grantOpen={hasOpenGrant(grants.get(organization.id), today)}
           following={follows.following.has(organization.id)}
           requested={follows.requested.has(organization.id)}
-          onToggleFollow={follows.toggle}
+          onToggleFollow={follows.unavailable ? undefined : follows.toggle}
           locations={theirs.length}
           onOpen={(id) => {
             void navigate(`/events/organizations/${id}`, { state: backState });
