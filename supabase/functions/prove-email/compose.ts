@@ -56,13 +56,15 @@ export function proveLinks(siteUrl: string, account: string, token: string): Pro
  * "This was not me" for the address's owner when somebody else joined with
  * it, as the email for adding an address has.
  */
-export function confirmLinkEmail(links: ProveLinks): ProofEmail {
+export function confirmLinkEmail(links: ProveLinks, code: string): ProofEmail {
   const subject = 'Confirm your email for The SCI Club';
   const about = 'Somebody joined The SCI Club with this email address.';
-  const ask = 'If it was you, tap to confirm. The link lasts an hour.';
+  const ask =
+    'Enter the code in the app within 10 minutes, or tap to confirm within an hour. Once you confirm, the code and link both stop working. Never share your code.';
   const warning =
     'If it was not you, tap This was not me, and do not open the confirm link. We will not use this address, and no more emails go to it.';
   const text = [
+    `Your verification code is ${code}.`,
     about,
     '',
     ask,
@@ -77,14 +79,19 @@ export function confirmLinkEmail(links: ProveLinks): ProofEmail {
 <html lang="en">
   <body style="margin:0;padding:24px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
     ${emailPreview('Confirm your email address to finish setting up your account.')}
-    <p style="margin:0 0 24px;font-size:22px;font-weight:bold;">The SCI Club</p>
-    <p style="margin:0 0 20px;">${about}</p>
-    <p style="margin:0 0 20px;">${ask}</p>
+    <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+      <tr>
+        <td style="padding:0 10px 24px 0;vertical-align:middle;">
+          <img src="https://thesciclub.com/favicon-192x192.png" width="52" height="52" alt="" style="display:block;border:0;border-radius:12px;">
+        </td>
+        <td style="padding:0 0 24px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:bold;color:#112b4c;">The SCI Club</td>
+      </tr>
+    </table>
+    <p style="margin:0 0 16px;">Your verification code is <strong style="display:block;font-family:monospace;font-size:34px;letter-spacing:4px;">${code}</strong></p>
+    <p style="margin:0 0 20px;">${about} ${ask}</p>
     <p style="margin:0 0 32px;">
       <a href="${links.confirm}" style="display:inline-block;padding:16px 28px;background:#111111;color:#ffffff;font-size:20px;font-weight:bold;text-decoration:none;border-radius:8px;">Tap to confirm</a>
     </p>
-    <p style="margin:0 0 8px;">If Tap to confirm does not work, open this link:</p>
-    <p style="margin:0 0 32px;word-break:break-all;"><a href="${links.confirm}" style="color:#0b3d91;">${links.confirm}</a></p>
     <p style="margin:0 0 20px;font-size:18px;color:#333333;">If it was not you, tap <strong>This was not me</strong>, and do not open the confirm link. We will not use this address, and no more emails go to it.</p>
     <p style="margin:0;">
       <a href="${links.notMe}" style="display:inline-block;padding:14px 26px;background:#ffffff;color:#111111;font-size:20px;font-weight:bold;text-decoration:none;border-radius:8px;border:2px solid #111111;">This was not me</a>

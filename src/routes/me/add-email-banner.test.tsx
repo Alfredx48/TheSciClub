@@ -115,7 +115,7 @@ describe('adding an email', () => {
   it('stays, with the link offered again, until the address is confirmed', async () => {
     renderBanner(details({ pendingEmail: 'dana@gmail.com' }));
     expect(
-      screen.getByText(/We sent an email to dana@gmail.com. Tap its confirm button/),
+      screen.getByText(/We sent an email to dana@gmail.com. Enter the six-digit code/),
     ).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Send the link again' }));
     expect(calls.list).toEqual(['resend:dana@gmail.com']);

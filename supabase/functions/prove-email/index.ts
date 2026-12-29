@@ -66,7 +66,15 @@ const deps: Deps = {
     if (!response.ok) return null;
     return ((await response.json()) as { id?: string }).id ?? null;
   },
-  async start(account, codeHash, link) {
+  async start(account, codeHash, link, shortHash) {
+    if (shortHash) {
+      const address = await rpc('start_paired_email_proof', {
+        p_account: account,
+        p_link_hash: codeHash,
+        p_short_hash: shortHash,
+      });
+      return typeof address === 'string' ? address : null;
+    }
     const address = await rpc('start_email_proof', {
       p_account: account,
       p_code_hash: codeHash,
@@ -80,7 +88,8 @@ const deps: Deps = {
   },
   async finish(account, codeHash) {
     return (
-      (await rpc('finish_email_proof', { p_account: account, p_code_hash: codeHash })) === true
+      (await rpc('finish_paired_email_proof', { p_account: account, p_short_hash: codeHash })) ===
+      true
     );
   },
   async sendEmail(to, email) {

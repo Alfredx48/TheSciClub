@@ -738,8 +738,8 @@ export function ForgotStep({ data, set, sent }: FieldsProps & { sent: boolean })
       <>
         <Question>Check your email</Question>
         <Sub>
-          If {data.email.trim()} has an account, a link to choose a new password is on its way. Look
-          in spam if it does not arrive in a minute.
+          If {data.email.trim()} has an account, we sent a six-digit code and a link to choose a new
+          password. Look in spam if it does not arrive in a minute.
         </Sub>
       </>
     );

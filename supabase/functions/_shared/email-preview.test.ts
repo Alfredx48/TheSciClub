@@ -18,7 +18,7 @@ it('explains proof requests without disclosing a requester or a private link', (
   for (const mail of [confirmEmail('012345'), proofEmail('012345')]) {
     expect(preview(mail.html)).toMatch(/^Your verification code is 012345\./);
   }
-  const link = confirmLinkEmail({ confirm: 'private', notMe: 'private' });
+  const link = confirmLinkEmail({ confirm: 'private', notMe: 'private' }, '012345');
   expect(preview(link.html)).toMatch(/^Confirm your email address/);
   expect(preview(link.html)).not.toContain('private');
 });

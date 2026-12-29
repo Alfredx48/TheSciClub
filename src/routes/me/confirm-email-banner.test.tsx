@@ -21,6 +21,7 @@ vi.mock('@/lib/announce', () => ({ useAnnounce: () => state.announce }));
 const { ConfirmEmailBanner } = await import('@/routes/me/confirm-email-banner');
 
 beforeEach(() => {
+  sessionStorage.clear();
   state.address = 'sam@example.com';
   state.send.mockReset().mockResolvedValue('sent');
   state.recheck.mockReset();
@@ -30,17 +31,19 @@ beforeEach(() => {
 // The owner, 2026-11-04: in now, confirm the email from Me. A link since
 // 2026-12-08: "With e-mails let's use links".
 describe('confirm your email', () => {
-  it('emails a link, with nothing to type', async () => {
+  it('offers a code as well as the link', async () => {
     render(<ConfirmEmailBanner />);
     expect(screen.getByRole('heading', { name: 'Confirm your email' })).toBeInTheDocument();
     expect(screen.getByText(/sam@example\.com is yours/)).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
     expect(state.send).toHaveBeenCalledTimes(1);
-    expect(state.announce).toHaveBeenCalledWith('We emailed a link to sam@example.com.');
+    expect(state.announce).toHaveBeenCalledWith('We emailed a code and a link to sam@example.com.');
     expect(
-      screen.getByText(/We emailed a link to sam@example\.com\. Tap its confirm button/),
+      screen.getByText(
+        /We emailed a code and a link to sam@example\.com\. Enter the six-digit code/,
+      ),
     ).toBeInTheDocument();
-    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'one-time-code');
   });
 
   it('asks again on coming back from the email', async () => {
@@ -51,10 +54,10 @@ describe('confirm your email', () => {
   });
 
   it('says to wait before another', async () => {
-    state.send.mockResolvedValueOnce('sent').mockResolvedValueOnce('wait');
+    state.send.mockResolvedValueOnce('wait');
     render(<ConfirmEmailBanner />);
     await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
-    await userEvent.click(screen.getByRole('button', { name: 'Resend email' }));
+    expect(screen.getByRole('button', { name: /Send again in/ })).toBeDisabled();
     expect(await screen.findByRole('alert')).toHaveTextContent('Wait a minute');
   });
 

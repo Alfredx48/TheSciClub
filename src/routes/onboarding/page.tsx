@@ -2,6 +2,7 @@ import { Loader2 } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { Navigate, useLocation, useNavigate, useSearchParams } from 'react-router-dom';
 import { AccountProblem } from '@/components/account-problem';
+import { ResetCode } from '@/components/email-verification';
 import { signOut, useAccount } from '@/lib/account';
 import { changeEmail } from '@/lib/account-email';
 import { markIntroPending } from '@/lib/app-intro';
@@ -24,6 +25,7 @@ import { useBrowserSignIn } from '@/lib/browser-sign-in';
 import { describeError } from '@/lib/describe-error';
 import { platformWords, surface } from '@/lib/device-check';
 import { type EmailProof, emailProofNow, sendEmailLink } from '@/lib/email-proof';
+import { lastEmail, rememberEmail, useEmailWait, waitLabel } from '@/lib/email-wait';
 import {
   keepPendingRegistration,
   pendingRegistration,
@@ -217,7 +219,16 @@ export default function OnboardingPage() {
     }
     return null;
   });
-  const resumedEmail = resumed?.way === 'email' ? resumed.to : null;
+  const [forgot] = useState(() => {
+    const kept = lastEmail('forgot');
+    return !resumed &&
+      !door &&
+      kept?.open &&
+      ![INVITE_PARAM, QR_PARAM, TEXT_INVITE_PARAM].some((key) => params.has(key))
+      ? kept
+      : null;
+  });
+  const resumedEmail = resumed?.way === 'email' ? resumed.to : (forgot?.address ?? null);
   const resumedPhone = resumed?.way === 'phone' ? resumed : null;
   // Just registered for a public event (src/lib/event-audience.ts): the
   // welcome page says so, and joining starts from what they typed.
@@ -237,7 +248,8 @@ export default function OnboardingPage() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
-  const [forgotSent, setForgotSent] = useState(false);
+  const [forgotSent, setForgotSent] = useState(!!forgot);
+  const resetWait = useEmailWait('forgot', data.email);
   const [resendLeft, setResendLeft] = useState(() => (resumed ? resendWaitLeft(resumed.at) : 0));
   const [codeSentAt, setCodeSentAt] = useState(resumed?.at ?? null);
   // "Check your email" serves joining and signing in by a code (the owner,
@@ -337,17 +349,19 @@ export default function OnboardingPage() {
   // A texted invitation opens on the first screen, as an emailed one does:
   // Join the club there goes straight in (the owner, 2026-12-07).
   const [step, setStep] = useState<Step>(() =>
-    resumed
-      ? resumed.way === 'email'
-        ? 'check-email'
-        : 'check-phone'
-      : door === 'join'
-        ? 'join'
-        : cameByCode || cameByText
-          ? 'welcome'
-          : door === 'signin' || (!onTheList && signedInHereBefore())
-            ? 'signin'
-            : 'welcome',
+    forgot
+      ? 'forgot'
+      : resumed
+        ? resumed.way === 'email'
+          ? 'check-email'
+          : 'check-phone'
+        : door === 'join'
+          ? 'join'
+          : cameByCode || cameByText
+            ? 'welcome'
+            : door === 'signin' || (!onTheList && signedInHereBefore())
+              ? 'signin'
+              : 'welcome',
   );
   // Whether to come back to that screen after a reload; nothing once signed in.
   useEffect(() => {
@@ -1034,7 +1048,9 @@ export default function OnboardingPage() {
       set({ password: '' });
       // Ahead of time, so it is waiting by the last screen. Nothing is sent
       // for an address the link proved already.
-      void sendEmailLink();
+      void sendEmailLink().then((result) => {
+        if (result === 'sent') rememberEmail('proof', data.email);
+      });
       return;
     }
     setAwaiting({ email: data.email, password });
@@ -1209,6 +1225,11 @@ export default function OnboardingPage() {
       : null;
 
   async function submitForgot() {
+    if (resetWait.seconds > 0) {
+      setForgotSent(true);
+      rememberEmail('forgot', data.email, resetWait.at);
+      return;
+    }
     setBusy(true);
     setError(null);
     const result = await sendPasswordReset(data.email);
@@ -1217,6 +1238,7 @@ export default function OnboardingPage() {
       setError(result.error);
       return;
     }
+    resetWait.sent();
     setForgotSent(true);
   }
 
@@ -1604,6 +1626,7 @@ export default function OnboardingPage() {
             ? () => {
                 setError(null);
                 setNotice(null);
+                if (forgotSent) rememberEmail('forgot', data.email, resetWait.at, false);
                 setForgotSent(false);
                 setStep(previous);
               }
@@ -1766,6 +1789,7 @@ export default function OnboardingPage() {
           {step === 'forgot' && forgotSent ? (
             <LinkButton
               onClick={() => {
+                rememberEmail('forgot', data.email, resetWait.at, false);
                 setForgotSent(false);
                 setStep('signin');
               }}
@@ -1807,6 +1831,21 @@ export default function OnboardingPage() {
         />
       ) : null}
       {step === 'forgot' ? <ForgotStep data={data} set={set} sent={forgotSent} /> : null}
+      {step === 'forgot' && forgotSent ? (
+        <>
+          <ResetCode email={data.email} />
+          <button
+            type="button"
+            disabled={busy || resetWait.seconds > 0}
+            className="min-h-[44px] font-bold text-emphasis disabled:text-grey"
+            onClick={() => {
+              void submitForgot();
+            }}
+          >
+            {resetWait.seconds ? waitLabel(resetWait.seconds) : 'Resend email'}
+          </button>
+        </>
+      ) : null}
       {step === 'join' ? (
         <JoinStep
           data={data}

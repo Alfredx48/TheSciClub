@@ -166,6 +166,19 @@ describe('changing the address', () => {
     ]);
   });
 
+  it('resends a pending replacement through the current inbox without starting a change', async () => {
+    auth.user = user({
+      email: 'current@example.com',
+      email_confirmed_at: '2026-01-01',
+      new_email: 'new@example.com',
+    });
+    expect(await resendEmailChange('new@example.com')).toEqual({ ok: true });
+    expect(auth.calls[1]).toMatchObject({
+      fn: 'resend',
+      args: [{ type: 'email_change', email: 'current@example.com' }],
+    });
+  });
+
   it('resends signup confirmation when the address is already on the account', async () => {
     auth.user = user({ email: 'dana@example.com' });
     await resendEmailChange('dana@example.com');

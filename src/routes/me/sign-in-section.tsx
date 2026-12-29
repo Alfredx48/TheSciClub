@@ -1,6 +1,7 @@
 import type { UserIdentity } from '@supabase/supabase-js';
 import { useEffect, useId, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
+import { ResetCode } from '@/components/email-verification';
 import {
   EMAIL_RETURN_PARAM,
   type SignInDetails,
@@ -16,6 +17,7 @@ import {
 } from '@/lib/apple-sign-in';
 import { sendPasswordReset } from '@/lib/auth-email';
 import { describeThrown } from '@/lib/describe-error';
+import { useEmailWait, waitLabel } from '@/lib/email-wait';
 import { displayPhone, useOwnPhone } from '@/lib/event-phone';
 import { linkAppleNatively, nativeWaysIn } from '@/lib/native-sign-in';
 import {
@@ -177,9 +179,11 @@ function EmailCard({
         You sign in with <strong className="text-ink">{email}</strong>.
       </p>
       <p className="mt-1 text-[0.78125rem] text-grey leading-[1.45]">
-        Your account belongs to this address, so it can&apos;t be changed here. If you lose access
-        to it, ask an administrator.
+        {details.pendingEmail
+          ? 'If you did not request this change, use “This was not me” in the email or ask an administrator.'
+          : "Your account belongs to this address, so it can't be changed here. If you lose access to it, ask an administrator."}
       </p>
+      {details.pendingEmail ? <AddEmail state={state} reload={reload} /> : null}
     </SignInCard>
   );
 }
@@ -189,7 +193,8 @@ function EmailCard({
 function PasswordCard({ email }: { email: string | null }) {
   const announce = useAnnounce();
   const [busy, setBusy] = useState(false);
-  const [sent, setSent] = useState(false);
+  const wait = useEmailWait('reset', email ?? '');
+  const sent = !!wait.at;
   const [error, setError] = useState<string | null>(null);
 
   if (!email) return null;
@@ -200,7 +205,7 @@ function PasswordCard({ email }: { email: string | null }) {
     try {
       const result = await sendPasswordReset(address);
       if (result.ok) {
-        setSent(true);
+        wait.sent();
         announce(`We sent a link to ${address}.`);
       } else setError(result.error);
     } catch (e: unknown) {
@@ -213,22 +218,29 @@ function PasswordCard({ email }: { email: string | null }) {
   return (
     <SignInCard title="Password">
       <p className="text-[0.875rem] text-ink2 leading-[1.45]">
-        Add a password, or change the one you have. We email a link to {email}.
+        Add a password, or change the one you have. We email a code and a link to {email}.
       </p>
       {sent ? (
         <p role="status" className="mt-2 text-[0.875rem] text-ink leading-[1.45]">
-          Check your email for the link.
+          Enter the six-digit code or use the link in the email.
         </p>
       ) : null}
+      {sent ? <ResetCode key={email} email={email} /> : null}
       <button
         type="button"
-        disabled={busy}
+        disabled={busy || wait.seconds > 0}
         onClick={() => {
           void send(email);
         }}
         className={CARD_BUTTON}
       >
-        {busy ? 'One moment…' : sent ? 'Send the link again' : 'Email me a link'}
+        {busy
+          ? 'One moment…'
+          : wait.seconds
+            ? waitLabel(wait.seconds)
+            : sent
+              ? 'Send the link again'
+              : 'Email me a link'}
       </button>
       {error ? <CardError>{error}</CardError> : null}
     </SignInCard>

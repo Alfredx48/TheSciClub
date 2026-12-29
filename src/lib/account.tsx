@@ -7,6 +7,7 @@ import { forgetKeptConversations, keptDrawEpoch, memberConfirmed } from '@/lib/c
 import { forgetDrafts } from '@/lib/chat/drafts';
 import { describeError, describeThrown, NO_ANSWER_FAILURE } from '@/lib/describe-error';
 import { takeEarlyStart } from '@/lib/early-start';
+import { clearEmailWaits } from '@/lib/email-wait';
 import { type InitialFeed, readHomeFeed } from '@/lib/home/feed-read';
 import {
   forgetLastSeen,
@@ -410,6 +411,7 @@ export function useOwnAccount({
       // refresh TOKEN_REFRESHED, for the same person: their row has not
       // changed, so only another person, a sign-out, or their own account
       // changing reads again.
+      if (event === 'SIGNED_OUT' || event === 'PASSWORD_RECOVERY') clearEmailWaits();
       if (event === 'SIGNED_OUT') {
         resetAttachmentUrls();
         void forgetDrafts();

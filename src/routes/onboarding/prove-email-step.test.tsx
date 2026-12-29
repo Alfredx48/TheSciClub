@@ -2,8 +2,10 @@ import { act, render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { EmailProof } from '@/lib/email-proof';
+import { rememberEmail } from '@/lib/email-wait';
 
 const state = vi.hoisted(() => ({
+  confirm: vi.fn(),
   now: vi.fn<() => Promise<EmailProof | null | 'failed'>>(),
   send: vi.fn<() => Promise<string>>(),
   change: vi.fn<(address: string) => Promise<string>>(),
@@ -11,6 +13,7 @@ const state = vi.hoisted(() => ({
 
 vi.mock('@/lib/email-proof', () => ({
   emailProofNow: () => state.now(),
+  confirmEmailCode: state.confirm,
   sendEmailLink: () => state.send(),
   changeUnprovenEmail: (address: string) => state.change(address),
 }));
@@ -20,6 +23,7 @@ const { ProveEmailStep, PROOF_POLL_MS } = await import('@/routes/onboarding/prov
 const WAITING: EmailProof = { address: 'sam@example.com', declined: false };
 
 beforeEach(() => {
+  rememberEmail('proof', WAITING.address);
   state.now.mockReset().mockResolvedValue(WAITING);
   state.send.mockReset().mockResolvedValue('sent');
   state.change.mockReset().mockResolvedValue('sent');
@@ -32,15 +36,30 @@ afterEach(() => {
 // a blocking message in the app, verify e-mail by clicking link in e-mail.
 // With a resend e-mail button or change e-mail button".
 describe("joining's last screen: confirm your email by its link", () => {
-  it('has nothing to type, and Resend email after a minute', () => {
+  it('offers a code and Resend email after a minute', () => {
     render(<ProveEmailStep initial={WAITING} onProved={vi.fn()} />);
     expect(screen.getByRole('heading', { name: 'Confirm your email' })).toBeInTheDocument();
-    expect(screen.getByText(/We emailed a link to/)).toHaveTextContent(
-      'We emailed a link to sam@example.com. Tap its confirm button, on any device, to finish joining. This screen moves on once you confirm.',
+    expect(screen.getByText(/We emailed a code and a link to/)).toHaveTextContent(
+      'We emailed a code and a link to sam@example.com.',
     );
-    expect(screen.queryByRole('textbox')).toBeNull();
-    expect(screen.getByRole('button', { name: /^Resend email in \d+s$/ })).toBeDisabled();
+    expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'one-time-code');
+    expect(screen.getByRole('button', { name: /^Send again in \d:\d\d$/ })).toBeDisabled();
     expect(screen.getByRole('button', { name: 'Change email' })).toBeInTheDocument();
+  });
+
+  it('keeps a leading zero when pasting and advances only after proof', async () => {
+    const user = userEvent.setup();
+    const onProved = vi.fn();
+    state.confirm.mockResolvedValueOnce('refused').mockResolvedValueOnce('proved');
+    render(<ProveEmailStep initial={WAITING} onProved={onProved} />);
+    await navigator.clipboard.writeText('012345');
+    await user.click(screen.getByRole('button', { name: 'Paste code' }));
+    await user.click(screen.getByRole('button', { name: 'Verify code' }));
+    expect(state.confirm).toHaveBeenCalledWith('012345');
+    expect(onProved).not.toHaveBeenCalled();
+    await user.type(screen.getByRole('textbox'), '123456');
+    await user.click(screen.getByRole('button', { name: 'Verify code' }));
+    expect(onProved).toHaveBeenCalledTimes(1);
   });
 
   it('goes on by itself once the link is tapped, on any device', async () => {
@@ -75,8 +94,8 @@ describe("joining's last screen: confirm your email by its link", () => {
     await userEvent.type(screen.getByLabelText('Your email'), 'Sam.New@Example.com');
     await userEvent.click(screen.getByRole('button', { name: 'Email me a link' }));
     expect(state.change).toHaveBeenCalledWith('Sam.New@Example.com');
-    expect(await screen.findByText(/We emailed a link to/)).toHaveTextContent(
-      'We emailed a link to sam.new@example.com.',
+    expect(await screen.findByText(/We emailed a code and a link to/)).toHaveTextContent(
+      'We emailed a code and a link to sam.new@example.com.',
     );
   });
 

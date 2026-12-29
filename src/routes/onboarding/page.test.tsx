@@ -3056,8 +3056,9 @@ describe('the emailed link as the last screen', () => {
     expect(await screen.findByText('Confirm your email')).toBeInTheDocument();
     expect(calls.submitted?.displayName).toBe('Dana');
     expect(screen.getByText('dana@example.com')).toBeInTheDocument();
-    expect(screen.queryByRole('textbox')).toBeNull();
-    expect(screen.getByRole('button', { name: /Resend email in \d+s/ })).toBeDisabled();
+    expect(screen.getByRole('textbox')).toHaveAttribute('autocomplete', 'one-time-code');
+
+    expect(screen.getByRole('button', { name: /Resend email|Send again in/ })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Change email' })).toBeInTheDocument();
 
     // Still waiting: the screen asks again, and holds.

@@ -1,17 +1,24 @@
 <!doctype html>
 <html lang="en">
   <body style="margin:0;padding:24px;background:#ffffff;color:#111111;font-family:Arial,Helvetica,sans-serif;font-size:20px;line-height:1.5;">
-    <div aria-hidden="true" style="display:none;visibility:hidden;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:0;line-height:0;">{{ with or .Data.first_name .Data.given_name .Data.display_name .Data.full_name .Data.name }}Hi {{ . }}, you{{ else }}You{{ end }} can reset your password using the link in this email.
+    <div aria-hidden="true" style="display:none;visibility:hidden;max-height:0;max-width:0;overflow:hidden;opacity:0;font-size:0;line-height:0;">{{ with or .Data.first_name .Data.given_name .Data.display_name .Data.full_name .Data.name }}Hi {{ . }}, you{{ else }}You{{ end }} can reset your password with this code or the button below.
       <!-- Keep the logo heading out of longer inbox previews. -->
       &zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;
     </div>
-    <p style="margin:0 0 24px;font-size:22px;font-weight:bold;">The SCI Club</p>
-    <p style="margin:0 0 20px;">Someone asked to reset the password for your SCI Club account. If that was you, choose a new one.</p>
+    <table role="presentation" align="center" cellpadding="0" cellspacing="0" border="0" style="margin:0 auto;">
+      <tr>
+        <td style="padding:0 10px 24px 0;vertical-align:middle;">
+          <img src="https://thesciclub.com/favicon-192x192.png" width="52" height="52" alt="" style="display:block;border:0;border-radius:12px;">
+        </td>
+        <td style="padding:0 0 24px;vertical-align:middle;font-family:Arial,Helvetica,sans-serif;font-size:24px;font-weight:bold;color:#112b4c;">The SCI Club</td>
+      </tr>
+    </table>
+    <p style="margin:0 0 8px;">{{ with or .Data.first_name .Data.given_name .Data.display_name .Data.full_name .Data.name }}Hi {{ . }}, your verification code is{{ else }}Your verification code is{{ end }} <span style="display:block;padding-top:8px;font-size:34px;font-weight:bold;letter-spacing:4px;font-family:'Courier New',Courier,monospace;">{{ .Token }}</span></p>
+    <p style="margin:0 0 20px;">Enter this code where you asked to reset your password, or use the button below. Press and hold the code to copy it.</p>
+    <p style="margin:0 0 20px;">The code and button work once and last an hour. Never share your code.</p>
     <p style="margin:0 0 28px;">
       <a href="{{ .SiteURL }}/auth/confirm.html?type=recovery&token_hash={{ .TokenHash }}&next={{ .RedirectTo }}" style="display:inline-block;padding:16px 28px;background:#111111;color:#ffffff;font-size:20px;font-weight:bold;text-decoration:none;border-radius:8px;">Choose a new password</a>
     </p>
-    <p style="margin:0 0 8px;">Or open this link:</p>
-    <p style="margin:0 0 28px;word-break:break-all;"><a href="{{ .SiteURL }}/auth/confirm.html?type=recovery&token_hash={{ .TokenHash }}" style="color:#0b3d91;">{{ .SiteURL }}/auth/confirm.html?type=recovery&token_hash={{ .TokenHash }}</a></p>
     <p style="margin:0;font-size:18px;color:#333333;">If you did not ask for this, you can ignore this email. Your password stays as it is.</p>
   </body>
 </html>

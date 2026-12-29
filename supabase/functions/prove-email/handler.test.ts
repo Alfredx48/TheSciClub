@@ -80,10 +80,15 @@ describe("confirming a new member's email with a link (the owner, 2026-12-08)", 
       status: 200,
       body: { sent: true },
     });
-    expect(start).toHaveBeenCalledWith('account', await sha256Hex(`account:${TOKEN}`), true);
+    expect(start).toHaveBeenCalledWith(
+      'account',
+      await sha256Hex(`account:${TOKEN}`),
+      true,
+      await sha256Hex('account:012345'),
+    );
     expect(sent[0]).toContain(`Tap to confirm: ${PAGE}`);
     expect(sent[0]).toContain(`This was not me: ${PAGE}&answer=not-me`);
-    expect(sent[0]).not.toContain('012345');
+    expect(sent[0]).toContain('012345');
   });
 
   it('sends nothing when the database says not to', async () => {
