@@ -15,7 +15,7 @@ import { useShownError } from '@/lib/use-shown-error';
  * photographs the same way: a button that opens the phone's picker, a strip of
  * what has been chosen with a way to take each one back, and a sentence when
  * something cannot be attached. Written once so the limits are applied once —
- * `attachmentProblem` is the one place that says how many, images only, 10MB.
+ * `attachmentProblem` is the one place that says how many, images only, 50MB.
  *
  * ---------------------------------------------------------------------------
  * The strip shows the file, not the upload
@@ -202,7 +202,7 @@ export function PhotoStrip({
               }}
               aria-label={`Take back ${file.name}`}
               data-target="small"
-              className="-top-1.5 -right-1.5 absolute grid h-6 w-6 place-items-center rounded-full bg-action text-white shadow-[0_2px_6px_rgba(10,20,35,.3)]"
+              className="-top-1.5 -right-1.5 absolute grid h-6 w-6 place-items-center rounded-full bg-action text-white shadow-[0_2px_6px_rgba(10,20,35,.3)] disabled:hidden"
             >
               <X className="h-3.5 w-3.5" aria-hidden="true" />
             </button>

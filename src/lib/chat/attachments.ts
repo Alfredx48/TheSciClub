@@ -32,7 +32,9 @@ import { getSupabase } from '@/lib/supabase';
  *                        which members met (the owner, 2026-11-22: "Let people post as many
  *                        pictures as they want"); fifty is only a stop for a runaway client
  *   images only          here (`image/*`), and the bucket's allowed types
- *   10MB before reading  here, before `createImageBitmap` stalls a phone; bucket limit 2MB
+ *   50MB before reading  here: a runaway file only. Every photograph is shrunk before it goes
+ *                        (bucket limit 2MB), so it was wrong to refuse a phone's 12MB one at
+ *                        10MB, before shrinking it (app feedback, 2026-12-25)
  *   1,600px webp         `preparePhoto`: detail matters (a wound, a set-up). JPEG on iPhone,
  *                        which cannot write webp (image.ts); the old fallback broke phone uploads
  *
@@ -46,7 +48,7 @@ import { getSupabase } from '@/lib/supabase';
 export const CHAT_BUCKET: SignedBucket = 'chat';
 export const MAX_ATTACHMENTS = 50;
 export const MAX_ATTACHMENT_EDGE = 1600;
-export const MAX_SOURCE_BYTES = 10 * 1024 * 1024;
+export const MAX_SOURCE_BYTES = 50 * 1024 * 1024;
 /** A chat photograph's small copy: a tile in a topic or on Home, not the viewer. */
 export const CHAT_THUMB_EDGE = 800;
 
@@ -81,7 +83,7 @@ export function attachmentProblem(files: File[], alreadyAttached: number): strin
       return `${file.name || 'That file'} is not a photograph. Photographs only — a video can be linked.`;
     }
     if (file.size > MAX_SOURCE_BYTES) {
-      return `${file.name || 'That photograph'} is over 10MB. Try a smaller one.`;
+      return `${file.name || 'That photograph'} is over 50MB. Try a smaller one.`;
     }
   }
   return null;
@@ -107,6 +109,12 @@ const UPLOAD_REFUSAL = {
   refused: 'You cannot add a photograph here.',
 };
 
+/** How far a send's photographs are: the one going up now, from 1, and how many there are. */
+export interface UploadProgress {
+  current: number;
+  total: number;
+}
+
 /**
  * Shrink and upload each file, in order. All or nothing: a failure part-way
  * removes what has already gone up and reports the failure.
@@ -116,10 +124,17 @@ export async function uploadAttachments(
   folder: string,
   /** The longest side to keep. A group's picture is only ever a small tile. */
   maxEdge: number = MAX_ATTACHMENT_EDGE,
+  /** Told as each one starts, for the screen to say (sending-photos.tsx). */
+  onProgress?: (progress: UploadProgress) => void,
 ): Promise<AttachmentResult<string[]>> {
   const storage = getSupabase().storage.from(CHAT_BUCKET);
   const uploaded: string[] = [];
-  for (const file of files) {
+  for (const [index, file] of files.entries()) {
+    if (onProgress) {
+      onProgress({ current: index + 1, total: files.length });
+      // Shrinking a large photograph can hold the screen still for a second: let it say so first.
+      if (index === 0) await new Promise((resolve) => setTimeout(resolve, 50));
+    }
     // Not for a group's picture (a smaller edge), which is drawn as a still.
     const moving =
       maxEdge === MAX_ATTACHMENT_EDGE && file.type === 'image/gif' ? await gifToVideo(file) : null;

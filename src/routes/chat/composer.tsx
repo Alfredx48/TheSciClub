@@ -2,7 +2,7 @@ import { Maximize2, Minimize2, SendHorizontal, X } from 'lucide-react';
 import { type MouseEvent, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useAnnounce } from '@/lib/announce';
 import { noteError } from '@/lib/app-errors';
-import { MAX_ATTACHMENTS } from '@/lib/chat/attachments';
+import { MAX_ATTACHMENTS, type UploadProgress } from '@/lib/chat/attachments';
 import { forgetHandedPhotos, handedPhotos, readKeptDraft, writeDraft } from '@/lib/chat/drafts';
 import { discardIdentity } from '@/lib/chat/pending-send';
 import type { MentionScope } from '@/lib/mentions';
@@ -14,6 +14,7 @@ import { useShownError } from '@/lib/use-shown-error';
 import { DraftStatus, type DraftStorage } from '@/routes/chat/draft-status';
 import { useMentionSuggestions } from '@/routes/chat/mention-suggestions';
 import { PhotoPicker, PhotoStrip } from '@/routes/chat/photo-picker';
+import { SendingPhotos } from '@/routes/chat/sending-photos';
 
 /** When a send throws rather than saying what went wrong. */
 export const NOT_SENT = 'It was not sent: something went wrong.';
@@ -181,7 +182,13 @@ export function Composer({
   /** What the send button says to a screen reader. */
   sendLabel: string;
   /** Resolves to null on success, or to a sentence to show. */
-  onSend: (body: string, files: File[], replyTo?: string) => Promise<string | null>;
+  onSend: (
+    body: string,
+    files: File[],
+    replyTo?: string,
+    /** Given with photographs: told as each starts to go up. */
+    onProgress?: (progress: UploadProgress) => void,
+  ) => Promise<string | null>;
   sendOnEnter?: boolean;
   maxLength?: number;
   /** A reply in progress, drawn over the box. */
@@ -234,6 +241,7 @@ export function Composer({
   // Null while editing, which keeps the photographs it had.
   const photos = useRef<PhotoTarget | null>(null);
   const [sending, setSending] = useState(false);
+  const [progress, setProgress] = useState<UploadProgress | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [photoProblem, setPhotoProblem] = useState<string | null>(null);
   useShownError('send', failure);
@@ -496,7 +504,15 @@ export function Composer({
     setSending(true);
     setFailure(null);
     setPhotoProblem(null);
-    void (replyId ? onSend(body, files, replyId) : onSend(body, files))
+    // From the tap: reading the photographs comes before the first one goes up.
+    if (files.length > 0) setProgress({ current: 1, total: files.length });
+    void (
+      files.length > 0
+        ? onSend(body, files, replyId, setProgress)
+        : replyId
+          ? onSend(body, files, replyId)
+          : onSend(body, files)
+    )
       .then((problem) => {
         if (problem) {
           setFailure(problem);
@@ -525,6 +541,7 @@ export function Composer({
       })
       .finally(() => {
         setSending(false);
+        setProgress(null);
       });
   }
 
@@ -727,6 +744,7 @@ export function Composer({
       ) : null}
       {editing && !editing.addPhotos ? null : (
         <div className="mx-auto w-full max-w-[720px]">
+          {editing ? null : <SendingPhotos progress={progress} className="mb-2.5" />}
           <PhotoStrip
             files={editing ? editFiles : files}
             disabled={sending}

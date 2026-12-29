@@ -31,7 +31,9 @@ const fileInput = (): HTMLInputElement => {
   return element;
 };
 
-type OnSend = (body: string, files: File[]) => Promise<string | null>;
+type OnSend = (
+  ...args: Parameters<Parameters<typeof Composer>[0]['onSend']>
+) => Promise<string | null>;
 
 function renderComposer(onSend = vi.fn<OnSend>(() => Promise.resolve(null))) {
   render(
@@ -124,10 +126,11 @@ describe('the composer', () => {
     expect(send).toBeEnabled();
     await user.click(send);
     await waitFor(() => {
-      expect(onSend).toHaveBeenCalledWith('', [file]);
+      expect(onSend).toHaveBeenCalledWith('', [file], undefined, expect.any(Function));
     });
     await waitFor(() => {
       expect(screen.queryByRole('button', { name: /Take back/ })).toBeNull();
+      expect(screen.queryByText(/Sending/)).toBeNull();
     });
   });
 
@@ -503,7 +506,12 @@ describe('pasting a picture', () => {
     expect(screen.getByRole('button', { name: 'Take back image.png' })).toBeInTheDocument();
     await userEvent.click(screen.getByRole('button', { name: 'Send this message' }));
     await waitFor(() => {
-      expect(onSend).toHaveBeenCalledWith('', [expect.objectContaining({ name: 'image.png' })]);
+      expect(onSend).toHaveBeenCalledWith(
+        '',
+        [expect.objectContaining({ name: 'image.png' })],
+        undefined,
+        expect.any(Function),
+      );
     });
   });
 
