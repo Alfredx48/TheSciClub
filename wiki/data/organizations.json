@@ -79165,12 +79165,13 @@
     "places": [
       {
         "id": "ORG-6088",
-        "city": "Sacramento",
+        "city": "Folsom",
         "region": "CA",
         "country": "USA",
-        "latitude": 38.5677,
-        "longitude": -121.4682,
-        "sports": ["court"]
+        "latitude": 38.6546,
+        "longitude": -121.1299,
+        "sports": ["court"],
+        "name": "Andy Morin Sports Complex"
       }
     ]
   },
