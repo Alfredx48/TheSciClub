@@ -2,7 +2,7 @@ import type { User } from '@supabase/supabase-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const auth = vi.hoisted(() => ({
-  user: {} as Partial<User>,
+  user: {},
   calls: [] as { fn: string; args: unknown[] }[],
   error: null as { message: string } | null,
 }));
