@@ -24,7 +24,7 @@ import { withGuide } from './load-guide';
 import { othersNear } from './order';
 import { makerOf } from './organization';
 import { Photos } from './photos';
-import { Credit, RichText } from './rich-text';
+import { About, Credit, RichText } from './rich-text';
 import { Camps, Join, Paying } from './sections';
 import { photosSentOf } from './sent';
 import { HEADING, LINK, PageLink, photosIn, suggestForItem, WIDTH } from './shell';
@@ -427,7 +427,7 @@ export function ItemPage({ slug, day }: { slug: string; day: string }) {
             <QuadTag quad={quad} explain />
           </div>
           {note && <p className="mt-4 rounded-xl bg-tint px-4 py-3">{note}</p>}
-          {about && <p className="mt-4">{about}</p>}
+          <About of={`item-${item.slug}`} words={about} className="mt-4" />
           <div className="mt-5 flex flex-wrap gap-3">
             {link && (
               <a

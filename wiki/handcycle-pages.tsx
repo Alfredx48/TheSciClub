@@ -43,6 +43,7 @@ import {
 } from './organization';
 import { type Photo, Photos } from './photos';
 import { directions } from './place-facts';
+import { About } from './rich-text';
 import { Join, Paying } from './sections';
 import { photosSentOf } from './sent';
 import {
@@ -340,7 +341,7 @@ export function HandcyclePage({ handcycle }: { handcycle: Handcycle }) {
             <Tags handcycle={handcycle} explain />
           </div>
           {note && <p className="mt-4 rounded-xl bg-tint px-4 py-3">{note}</p>}
-          {about && <p className="mt-4">{about}</p>}
+          <About of={`handcycle-${slug}`} words={about} className="mt-4" />
           <div className="mt-5 flex flex-wrap gap-3">
             {link && (
               <a
