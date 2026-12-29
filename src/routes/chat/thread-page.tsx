@@ -968,7 +968,7 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
                 }
               : null
           }
-          onSend={async (body, files, replyTo) => {
+          onSend={async (body, files, replyTo, onProgress) => {
             // Files first, under this thread's folder, which is what the read
             // policy checks. The send hook handles confirmed refusals.
             let paths: string[] = [];
@@ -993,7 +993,12 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
               if (!previous) return UNCONFIRMED_SEND;
               paths = previous;
             } else if (files.length > 0) {
-              const up = await uploadAttachments(files, attachmentFolder('thread', thread.id));
+              const up = await uploadAttachments(
+                files,
+                attachmentFolder('thread', thread.id),
+                undefined,
+                onProgress,
+              );
               if (!up.ok) return up.error;
               paths = up.value;
               draft?.write(JSON.stringify(paths));

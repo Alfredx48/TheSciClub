@@ -40,11 +40,11 @@ describe('attachmentProblem', () => {
     );
   });
 
-  // Before the file is read, not after: decoding a 40MB photograph on a phone
-  // takes long enough that the refusal has to come first.
-  it('refuses a file over 10MB before anything looks inside it', () => {
-    expect(attachmentProblem([photo('huge.jpg', MAX_SOURCE_BYTES + 1)], 0)).toMatch(/over 10MB/);
-    expect(attachmentProblem([photo('fine.jpg', MAX_SOURCE_BYTES)], 0)).toBeNull();
+  // It is shrunk before it goes, so a phone's own large photograph is no reason to refuse it
+  // (app feedback, 2026-12-25: over 10MB was). Only a runaway file is refused unread.
+  it('takes a large phone photograph, and refuses only a runaway file', () => {
+    expect(attachmentProblem([photo('phone.jpg', 24 * 1024 * 1024)], 0)).toBeNull();
+    expect(attachmentProblem([photo('huge.jpg', MAX_SOURCE_BYTES + 1)], 0)).toMatch(/over 50MB/);
   });
 
   it('names the file in the sentence, or says "that file" when it has no name', () => {

@@ -17,6 +17,7 @@ import {
   attachmentProblem,
   deleteAttachments,
   MAX_ATTACHMENTS,
+  type UploadProgress,
   uploadAttachments,
   useSmallCopies,
 } from '@/lib/chat/attachments';
@@ -44,6 +45,7 @@ import { useMentionSuggestions } from '@/routes/chat/mention-suggestions';
 import { POST_TEXT, PostBody } from '@/routes/chat/post-body';
 import { PostOptions } from '@/routes/chat/post-options';
 import { type Format, RichEditor, type RichEditorHandle } from '@/routes/chat/rich-editor';
+import { SendingPhotos } from '@/routes/chat/sending-photos';
 import { insertLink, prefixLines, wrap } from '@/routes/events/description-editor';
 import { readLink } from '@/routes/events/event-draft';
 
@@ -188,6 +190,7 @@ export function PostComposer({
   const [mode, setMode] = useState(readMode);
   const [preview, setPreview] = useState(false);
   const [sending, setSending] = useState(false);
+  const [progress, setProgress] = useState<UploadProgress | null>(null);
   const [failure, setFailure] = useState<string | null>(null);
   const [photoProblem, setPhotoProblem] = useState<string | null>(null);
   useShownError('send', failure);
@@ -480,7 +483,7 @@ export function PostComposer({
       const photo = local.current.get(name);
       return photo ? [photo.file] : [];
     });
-    const up = await uploadAttachments(files, folder);
+    const up = await uploadAttachments(files, folder, undefined, setProgress);
     if (!up.ok) return up;
     names.forEach((name, i) => {
       text = text.split(`](${name})`).join(`](${up.value[i] ?? ''})`);
@@ -551,6 +554,7 @@ export function PostComposer({
       })
       .finally(() => {
         setSending(false);
+        setProgress(null);
       });
   }
 
@@ -900,6 +904,7 @@ export function PostComposer({
           {photoProblem}
         </p>
       ) : null}
+      <SendingPhotos progress={progress} className="mx-3.5 mb-2" />
       <div className="flex items-center gap-1 border-line border-t py-2 pr-3 pl-2">
         <button
           type="button"
