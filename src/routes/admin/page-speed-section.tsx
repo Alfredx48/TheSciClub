@@ -153,6 +153,9 @@ function why(failure: string): string {
 /** One release's times (20261122030000): typical / slow end, opening, moving, requests. */
 export interface ReleaseRow {
   release: string;
+  /** From Cloudflare only: which store's app this was, and its version, as "1.9.4 (73)". */
+  store: 'ios' | 'android' | null;
+  version: string;
   firstSeen: string;
   visits: number;
   openingP50: number | null;
@@ -177,6 +180,8 @@ export async function fetchPageSpeedByRelease(
     ok: true,
     value: read.value.map((row) => ({
       release: text(row.release),
+      store: row.store === 'ios' || row.store === 'android' ? row.store : null,
+      version: text(row.version),
       firstSeen: text(row.first_seen),
       visits: Number(row.visits ?? 0),
       openingP50: msOrNull(row.opening_p50_ms),
@@ -212,14 +217,25 @@ const pair = (p50: number | null, p90: number | null) =>
  * made the app slower stands out beside the one before it. Each release is
  * tagged in git as release-<its build minute>.
  */
-function ReleaseTable({ releases }: { releases: ReleaseRow[] }) {
+function ReleaseTable({
+  releases,
+  first = 'Release',
+  aligned = false,
+}: {
+  releases: ReleaseRow[];
+  first?: 'Release' | 'Version';
+  /** The same columns in each of several tables, where the screen is wide enough. */
+  aligned?: boolean;
+}) {
   return (
     <div className="mt-1.5 overflow-x-auto rounded-[12px] border border-line bg-paper">
-      <table className="w-full text-[0.8125rem] text-ink">
+      <table className={`w-full text-[0.8125rem] text-ink ${aligned ? 'sm:table-fixed' : ''}`}>
         <thead className="text-grey">
           <tr>
-            <th className="px-2 py-1.5 text-left font-semibold">Release</th>
-            <th className={HEAD}>Visits</th>
+            <th className={`px-2 py-1.5 text-left font-semibold ${aligned ? 'sm:w-[27%]' : ''}`}>
+              {first}
+            </th>
+            <th className={`${HEAD} ${aligned ? 'sm:w-[14%]' : ''}`}>Visits</th>
             <th className={HEAD}>Opening</th>
             <th className={HEAD}>Moving between screens</th>
             <th className={HEAD}>Requests</th>
@@ -227,12 +243,27 @@ function ReleaseTable({ releases }: { releases: ReleaseRow[] }) {
         </thead>
         <tbody>
           {releases.map((r) => (
-            <tr key={r.release} className="border-line border-t">
+            <tr key={`${r.version}|${r.release}`} className="border-line border-t">
               <td className="px-2 py-1.5 text-left">
-                <span className="block font-bold">{releaseName(r.release)}</span>
-                <span className="block font-mono text-[0.6875rem] text-grey">
-                  release-{r.release.replace(':', '')}
-                </span>
+                {first === 'Version' ? (
+                  <>
+                    <span className="block whitespace-nowrap font-bold">
+                      {r.version || 'Not known'}
+                    </span>
+                    {r.release ? (
+                      <span className="block text-[0.6875rem] text-grey">
+                        built {releaseName(r.release)}
+                      </span>
+                    ) : null}
+                  </>
+                ) : (
+                  <>
+                    <span className="block font-bold">{releaseName(r.release)}</span>
+                    <span className="block font-mono text-[0.6875rem] text-grey">
+                      release-{r.release.replace(':', '')}
+                    </span>
+                  </>
+                )}
               </td>
               <td className={CELL}>{r.visits}</td>
               <td className={CELL}>{pair(r.openingP50, r.openingP90)}</td>
@@ -249,6 +280,37 @@ function ReleaseTable({ releases }: { releases: ReleaseRow[] }) {
       </table>
     </div>
   );
+}
+
+/**
+ * The store apps have versions of their own, not the website's releases (asked for, 2026-12-29:
+ * "We should have iOS app and Android app versions in there as well"), so at Cloudflare, where
+ * each visit says which app it was, each has its own table.
+ */
+const APPS = [
+  [null, 'Website and Home Screen app', 'No release has been measured in this time.'],
+  [
+    'ios',
+    'iPhone and iPad app (App Store)',
+    'No visits in this time. The app sends its times from version 1.9.4 on.',
+  ],
+  ['android', 'Android app (Google Play)', 'No visits in this time.'],
+] as const;
+
+function ReleasesByApp({ releases }: { releases: ReleaseRow[] }) {
+  return APPS.map(([store, name, none]) => {
+    const rows = releases.filter((r) => r.store === store);
+    return (
+      <section key={name} aria-label={name} className="mt-2.5">
+        <h4 className="font-bold text-[0.8125rem] text-ink">{name}</h4>
+        {rows.length > 0 ? (
+          <ReleaseTable releases={rows} first={store ? 'Version' : 'Release'} aligned />
+        ) : (
+          <p className="py-1 text-[0.8125rem] text-ink2">{none}</p>
+        )}
+      </section>
+    );
+  });
 }
 
 const PERIODS = [
@@ -539,12 +601,14 @@ export function PhoneSpeed({
         <p className="py-4 text-[0.8125rem] text-ink2">Nothing measured in this period yet.</p>
       ) : (
         <>
-          <Subheading>By release</Subheading>
+          <Subheading>{everyVisit ? 'By release and app version' : 'By release'}</Subheading>
           <p className="mt-0.5 text-[0.75rem] text-ink2 leading-[1.45]">
-            Newest first, so a release that made the app slower stands out beside the one before it.
-            Typical (p50) / slow end (p90).
+            Newest first, so {everyVisit ? 'one' : 'a release'} that made the app slower stands out
+            beside the one before it. Typical (p50) / slow end (p90).
           </p>
-          {releases && releases.length > 0 ? (
+          {everyVisit ? (
+            <ReleasesByApp releases={releases ?? []} />
+          ) : releases && releases.length > 0 ? (
             <ReleaseTable releases={releases} />
           ) : (
             <p className="py-2 text-[0.8125rem] text-ink2">No release has been measured yet.</p>

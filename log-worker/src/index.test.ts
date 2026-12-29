@@ -179,6 +179,34 @@ describe('the numbers', () => {
     expect(new Reader(sql, NOW).appSpeed('7d', { device: 'android' }).versions).toHaveLength(4);
   });
 
+  it('by release keep each store app’s versions apart from the website, the newest first', () => {
+    const sql = database();
+    const at = NOW - 30 * HOUR;
+    const open = (visit: string, app: string, version: string | null, release: string) => {
+      keep(sql, clean(sent({ visit, app, version, release }, [{}]), at).pages, [], at);
+    };
+    // One build on an iPhone, and on an iPad that calls itself a computer.
+    open('visit-0001', 'iphone-store-app', '1.9.4 (73)', '2026-12-19T06:11');
+    open('visit-0002', 'computer-store-app', '1.9.4 (73)', '2026-12-19T06:11');
+    open('visit-0003', 'iphone-store-app', '1.10.0 (74)', '2026-12-20T06:11');
+    open('visit-0004', 'android-store-app', '1.0.0 (4)', '2026-12-20T18:00');
+    open('visit-0005', 'android-app', null, '2026-12-20T18:00');
+    open('visit-0006', 'computer', null, '2026-12-20T18:00');
+    const rows = () =>
+      new Reader(sql, NOW)
+        .byRelease(7)
+        .map((r) => [r.store, r.version ?? r.release, r.visits, r.requests]);
+    const expected = [
+      ['ios', '1.10.0 (74)', 1, 1],
+      ['ios', '1.9.4 (73)', 2, 2],
+      ['android', '1.0.0 (4)', 1, 1],
+      [null, '2026-12-20T18:00', 2, 2],
+    ];
+    expect(rows()).toEqual(expected);
+    settle(sql, NOW);
+    expect(rows()).toEqual(expected);
+  });
+
   it('cuts days at midnight in Los Angeles, across a clock change', () => {
     expect(new Date(dayStart('2026-12-21')).toISOString()).toBe('2026-12-21T08:00:00.000Z');
     expect(dayStart('2026-11-02') - dayStart('2026-11-01')).toBe(25 * HOUR);
