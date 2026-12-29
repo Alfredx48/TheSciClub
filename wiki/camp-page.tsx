@@ -3,6 +3,7 @@ import { CAMPS_CHECKED, type Camp, signUpWords } from './camps';
 import { dayWords, rangeWords } from './dates';
 import { Fact, List } from './facts';
 import { LINKED } from './linked';
+import { About } from './rich-text';
 import { LINK, PageLink, suggestForCamp, WIDTH } from './shell';
 import { sportName } from './sports';
 
@@ -20,7 +21,7 @@ export function CampPage({ camp, day }: { camp: Camp; day: string }) {
       <h1 className="mt-2 font-bold font-display text-[2.125rem] text-emphasis leading-[1.1] sm:text-[2.875rem]">
         {name}
       </h1>
-      <p className="mt-3 max-w-[42rem] text-[1.125rem]">{about}</p>
+      <About of={`CAMP-${camp.id}`} words={about} className="mt-3 max-w-[42rem] text-[1.125rem]" />
       {only && <p className="mt-2 font-bold text-[1.125rem]">{only}</p>}
       <section className="mt-6 rounded-2xl border border-line bg-paper p-5 sm:p-7">
         <p className="flex items-start gap-2.5 rounded-xl bg-tint px-4 py-3 font-bold text-[1.0625rem] text-emphasis">

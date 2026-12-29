@@ -252,7 +252,9 @@ export function OrganizationPage({ organization, day }: PageProps) {
   const photoOf = (item: Equipment) => sentPhotos.find((one) => one.item === item.name);
   const { lead, more } = introOf(details.about ?? []);
   // Written over what was here, so it often begins with the words that lead the page.
-  const about = sent.about?.replace(lead ?? '', '').trim() ?? '';
+  const about = (
+    lead && sent.about?.startsWith(lead) ? sent.about.slice(lead.length) : (sent.about ?? '')
+  ).trim();
   // "Lessons" beside "Handcycling lessons" says it twice.
   const offers = (details.offers ?? []).filter(
     (offer, _, all) => !all.includes(SAYS_MORE[offer] ?? ''),
@@ -441,6 +443,7 @@ export function OrganizationPage({ organization, day }: PageProps) {
                   sport={sport}
                   details={details.sports?.[sport]}
                   sent={bySport[sport]}
+                  sentPhotos={sentPhotos}
                   photos={photosOf(sport)}
                   besides={photo?.src}
                   add={photosIn(`${form}&sport=${sport}`)}
