@@ -32,7 +32,13 @@ export interface Page {
   sports?: Readonly<
     Record<string, { note?: string; link?: string; about?: readonly string[] } | undefined>
   >;
-  equipment?: readonly { name: string; cycle?: string; unsure?: true }[];
+  equipment?: readonly {
+    name: string;
+    cycle?: string;
+    style?: string;
+    maker?: string;
+    unsure?: true;
+  }[];
 }
 
 interface Grant {
