@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { SegmentPills } from '@/components/segment-pills';
 import { useAnnounce } from '@/lib/announce';
 import { cn } from '@/lib/utils';
@@ -66,6 +67,9 @@ const placeOf = ({ location }: DraftFields) =>
   location === undefined || location === null || location === '' ? 'Online' : location;
 const INPUT =
   'mt-1 min-h-[44px] w-full rounded-[10px] border-[1.6px] border-line bg-paper px-2.5 py-1.5 font-normal text-[0.875rem] text-ink outline-none focus:border-emphasis';
+
+const LINK =
+  'inline-flex min-h-[44px] items-center px-1 font-semibold text-[0.8125rem] text-emphasis underline';
 
 /** Another version of the same event beside this one, what differs in bold. */
 function Beside({ label, event, than }: { label: string; event: DraftFields; than: DraftFields }) {
@@ -212,11 +216,13 @@ function CorrectForm({
 function DraftCard({
   group,
   original,
+  anyPublished,
   busy,
   act,
 }: {
   group: EventDraft[];
   original: EventDraft | null;
+  anyPublished: boolean;
   busy: boolean;
   act: (
     work: () => Promise<{ ok: true } | { ok: false; error: string }>,
@@ -228,7 +234,17 @@ function DraftCard({
   const [first] = group;
   if (!first) return null;
   const { now, corrections, check_result: check } = first;
-  const link = now.registration_url ?? now.url;
+  const links = [
+    [now.program_page, 'Program page'],
+    [now.url, first.source === 'hub' ? 'Hub page' : 'Event page'],
+    [now.registration_url, 'Sign-up page'],
+  ] as const;
+  const { event } = first;
+  const differs =
+    event &&
+    (event.title !== now.title ||
+      Date.parse(event.start_time) !== Date.parse(now.start_time) ||
+      !samePlace(event.location, now.location));
   const ids = group.map((draft) => draft.id);
   const kept = Object.entries(corrections);
   const labels = [
@@ -237,6 +253,9 @@ function DraftCard({
     now.status === 'cancelled' ? 'Cancelled' : null,
     now.status === 'closed' ? 'Closed to sign-ups' : null,
     first.checked_at ? null : 'Not checked',
+    anyPublished && !event && !original && now.status !== 'cancelled'
+      ? 'Not on the calendar'
+      : null,
     first.source === 'hub' && !first.same_as ? 'Only on the hub' : null,
   ].filter(Boolean);
 
@@ -278,8 +297,8 @@ function DraftCard({
           event={original.now}
           than={now}
         />
-      ) : first.event ? (
-        <Beside label="Members see today" event={first.event} than={now} />
+      ) : differs ? (
+        <Beside label="Members see today" event={event} than={now} />
       ) : null}
 
       <div className="mt-2.5 flex flex-wrap items-center gap-2">
@@ -328,16 +347,20 @@ function DraftCard({
             </SmallButton>
           </>
         ) : null}
-        {link ? (
-          <a
-            href={link}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center px-1 font-semibold text-[0.8125rem] text-emphasis underline"
-          >
-            Open its page
-          </a>
-        ) : null}
+        <div className="flex flex-wrap gap-x-2">
+          {event ? (
+            <Link to={`/events/${event.id}`} className={LINK}>
+              View event
+            </Link>
+          ) : null}
+          {links.map(([href, label]) =>
+            href ? (
+              <a key={label} href={href} target="_blank" rel="noopener noreferrer" className={LINK}>
+                {label}
+              </a>
+            ) : null,
+          )}
+        </div>
       </div>
       {wrong ? (
         <CorrectForm
@@ -356,7 +379,8 @@ function DraftCard({
 
 /**
  * Admin → New events: what the new import read from the organizers' own calendars,
- * and the hub's copies of them, for a person to compare. Members see none of it.
+ * and the hub's copies of them, for a person to compare. Members see none of it until its
+ * source is switched on (20261230020000); then the checked ones are on the calendar.
  */
 export function EventDraftsSection() {
   const announce = useAnnounce();
@@ -397,6 +421,7 @@ export function EventDraftsSection() {
     return result.ok;
   }
 
+  const anyPublished = (drafts ?? []).some((draft) => draft.published);
   const groups = groupDrafts(parts.get(part) ?? []);
   return (
     <section aria-labelledby="event-drafts-title">
@@ -404,7 +429,8 @@ export function EventDraftsSection() {
         New events
       </h2>
       <p className="mt-1 text-[0.8125rem] text-grey leading-[1.45]">
-        Read from the organizers’ own calendars and Adaptive Rec Hub. Members don’t see these yet.
+        Read from the organizers’ own calendars and Adaptive Rec Hub.{' '}
+        {anyPublished ? 'Once checked, they go on the calendar.' : 'Members don’t see these yet.'}
       </p>
       <MissedNote checks={checks} />
       <SegmentPills
@@ -436,6 +462,7 @@ export function EventDraftsSection() {
             key={group[0]?.id}
             group={group}
             original={byId.get(group[0]?.same_as ?? '') ?? null}
+            anyPublished={anyPublished}
             busy={busy}
             act={act}
           />

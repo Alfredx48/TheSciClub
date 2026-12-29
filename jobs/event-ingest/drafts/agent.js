@@ -30,7 +30,7 @@ For each event you get:
 For each event answer:
 - "verdict": "right" when "read" says what the record says; "corrected" when our code misread the record, or the record's own words plainly give a different value for this date; "unsure" when the sources disagree with each other or you cannot tell.
 - "corrections": only with "corrected". "field", the right "value", and "quote": the exact words in the record that show it. Write start_time and end_time as YYYY-MM-DD HH:MM in Pacific time. "status" is on, closed or cancelled.
-- "description": only when "read" has no description and the page has words about this very program: one or a few whole sentences copied exactly from the page, saying what it is and who it is for. Leave out names of staff, email addresses, phone numbers, prices and dates. Otherwise an empty string.
+- "description": only when "read" has no description and the page has words about this very program: one or a few whole sentences copied exactly from the page, saying what it is and who it is for. A teacher's name in such a sentence stays. Leave out email addresses, phone numbers, prices and dates. Otherwise an empty string.
 - "same": only with "copy_of": "yes" if both are one event, "no" if they are two, "unsure" if you cannot tell.
 - "note": with "unsure", one plain sentence for the person who decides, naming what each source says. Otherwise an empty string.
 

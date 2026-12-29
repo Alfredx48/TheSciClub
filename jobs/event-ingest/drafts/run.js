@@ -1,12 +1,13 @@
 /**
  * The event drafts: BORP's and Shared Adventures' own calendars, ParaCliffHangers' own page and
- * every event Adaptive Rec Hub has nearby, read, matched and checked, for public.event_drafts.
- * Nothing members see changes.
+ * every event Adaptive Rec Hub has nearby, read, matched and checked, for public.event_drafts, and
+ * from there on the calendar for the sources switched on in the database.
  *
  *   node drafts/run.js
  *
- * Reads the calendars, asks which events are new or changed, has the agent check those and saves
- * them, then has it look for events the reading passed over (./lists.js). EVENT_DRAFTS_URL is the event-drafts function's address, which also says which database:
+ * Reads the calendars, asks which events are new or changed, has the agent check those, saves them
+ * and puts them on the calendar, then has it look for events the reading passed over (./lists.js).
+ * EVENT_DRAFTS_URL is the event-drafts function's address, which also says which database:
  * the only way this reaches one (./save.js). Pages are kept in the folder for the run, so none is
  * asked for twice.
  *
@@ -27,8 +28,8 @@ import { caseOf, checkEvents } from './agent.js';
 import { borpPageFor, pageWords } from './borp-pages.js';
 import { HUB_LIST, HUB_LIST_REQUEST, hubEvents, hubListWords } from './hub.js';
 import { borpWords, calendarWords, checkLists } from './lists.js';
-import { findOriginal } from './match.js';
-import { readKey, saveDrafts, saveLists, toCheck } from './save.js';
+import { findOriginal, heldTo } from './match.js';
+import { publishDrafts, readKey, saveDrafts, saveLists, toCheck } from './save.js';
 
 const BORP_CALENDAR = 'https://youthsports-pixel.github.io/borp-calendar/calendar-data.json';
 const SHARED_ADVENTURES_CALENDAR =
@@ -68,6 +69,10 @@ const OWNERS = [
 ];
 export const ownerOf = (host) => OWNERS.find(([name]) => name.test(host ?? ''))?.[1] ?? null;
 
+/** BORP's class on another organizer's calendar: its sign-up link is BORP's. */
+const borpSignUp = ({ registration_url: link }) =>
+  /^https:\/\/(www\.borp\.org|borp\.app\.neoncrm\.com)\//.test(link ?? '');
+
 /** Every source's events, and its own words with what of them the events are meant to cover. */
 async function readSources(load, now) {
   const today = dayIn('America/Los_Angeles', now);
@@ -96,9 +101,15 @@ async function readSources(load, now) {
   const hub = await hubEvents(load, {
     skip: ({ host_name, title }) => ownerOf(host_name) === 'borp' && /climb/i.test(title),
   });
+  // BORP's file has no descriptions. The hub's come first; the program page's are the fallback.
+  const described = borp.map((event) => ({
+    ...event,
+    program_page: borpPageFor(event),
+    description: hubCopyOf(event, hub)?.description ?? '',
+  }));
   const lastClimb = events.reduce((last, { start_time: at }) => (at > last ? at : last), '');
   return {
-    read: { borp, 'shared-adventures': shared, paracliffhangers: climbing, hub },
+    read: { borp: described, 'shared-adventures': shared, paracliffhangers: climbing, hub },
     lists: {
       borp: [
         borpWords(borpFile, today),
@@ -120,25 +131,28 @@ async function readSources(load, now) {
   };
 }
 
-/** The second source for an event without a description: BORP's page, else the hub's copy. */
-async function pageFor(load, event, copies) {
-  const url = borpPageFor(event);
-  if (url) {
-    try {
-      return { from: url, text: pageWords(await load(url)) };
-    } catch (error) {
-      log(`  ! ${url} was not read: ${error.message}`);
-    }
+/** BORP's page about the program: the second source for its times, and for its words if need be. */
+async function pageFor(load, { program_page: url }) {
+  if (!url) return null;
+  try {
+    return { from: url, text: pageWords(await load(url)) };
+  } catch (error) {
+    log(`  ! ${url} was not read: ${error.message}`);
+    return null;
   }
-  if (event.description) return null;
-  const copy = copies.find((one) => one.description && findOriginal(one, [event]));
-  const alike = copy ?? copies.find((one) => one.description && sameProgram(one, event));
-  return alike ? { from: alike.external_id, text: alike.description } : null;
 }
+
+/** The hub's listing of an event: of that date, else of the same program. */
+const hubCopyOf = (event, hub) => {
+  const described = hub.filter((copy) => copy.description && ownerOf(copy.host_name) === 'borp');
+  return (
+    described.find((copy) => findOriginal(copy, [event])?.match === 'copy') ??
+    described.find((copy) => sameProgram(copy, event))
+  );
+};
 
 /** The hub lists one date of a repeating program: its words are for every date of it. */
 const sameProgram = (copy, event) =>
-  /^BORP\b/i.test(copy.host_name) &&
   findOriginal({ ...copy, start_time: event.start_time, registration_url: null }, [event])
     ?.match === 'copy';
 
@@ -149,12 +163,19 @@ async function readAll(load, now) {
     events
       .filter((event) => Date.parse(event.start_time) > now.getTime())
       .map((event) => {
-        const owner = source === 'hub' ? ownerOf(event.host_name) : null;
-        const found = owner ? findOriginal(event, read[owner]) : null;
+        const passedOn = source === 'shared-adventures' && borpSignUp(event);
+        const owner = passedOn ? 'borp' : source === 'hub' ? ownerOf(event.host_name) : null;
+        const found = owner ? heldTo(event, read[owner], { passedOn }) : null;
         const copy = found
           ? { source: owner, id: found.event.external_id, match: found.match }
           : undefined;
-        return { source, event, copy, original: found?.event ?? null };
+        return {
+          source,
+          event,
+          copy,
+          note: found?.note,
+          original: found?.ask ? found.event : null,
+        };
       }),
   );
   const sources = Object.entries(lists).map(([source, [words, covers]]) => ({
@@ -163,13 +184,13 @@ async function readAll(load, now) {
     covers: `${covers} Events that have already started are left out.`,
     events: items.filter((item) => item.source === source).map(({ event }) => event),
   }));
-  return { items, hub: read.hub, names: Object.keys(read), sources };
+  return { items, names: Object.keys(read), sources };
 }
 
-async function check(load, items, hub) {
+async function check(load, items) {
   const cases = [];
-  for (const { source, event, original } of items) {
-    const page = await pageFor(load, event, source === 'borp' ? hub : []);
+  for (const { event, original } of items) {
+    const page = await pageFor(load, event);
     cases.push(caseOf(event.external_id, event, { page, original }));
   }
   const events = new Map(items.map(({ event }) => [event.external_id, event]));
@@ -181,7 +202,9 @@ async function check(load, items, hub) {
     const copy = item.copy && { ...item.copy };
     if (copy?.match === 'maybe' && result?.same === 'yes') copy.match = 'copy';
     if (copy?.match === 'maybe' && result?.same === 'no') copy.match = 'different';
-    return { ...item, copy, result, page: pages.get(id) };
+    // Said by the code, over an answer that did not know it.
+    const noted = item.note && result ? { ...result, verdict: 'unsure', note: item.note } : result;
+    return { ...item, copy, result: noted, page: pages.get(id) };
   });
 }
 
@@ -206,7 +229,7 @@ async function main() {
   const load = pageLoader(samples ?? join(folder, 'pages'), { offline: Boolean(samples) });
 
   const now = new Date(option('now') ?? Date.now());
-  const { items, hub, names, sources } = await readAll(load, now);
+  const { items, names, sources } = await readAll(load, now);
   log(`Read: ${countBy(items, ({ source }) => source)}`);
   if (readOnly) return;
 
@@ -215,10 +238,14 @@ async function main() {
   const chosen = keyed.filter(({ key }) => wanted.has(key)).map(({ item }) => item);
   log(`New or changed: ${chosen.length}`);
   if (chosen.length > 0) {
-    const checked = await check(load, chosen, hub);
+    const checked = await check(load, chosen);
     log(`Checked: ${countBy(checked, ({ result }) => result?.verdict ?? 'not checked')}`);
     log(`Saved: ${await saveDrafts(url, checked)}`);
   }
+
+  // Every time: an event may have been held since, or its source only now switched on.
+  const { added, changed, cancelled } = await publishDrafts(url);
+  log(`Calendar: ${added} added, ${changed} changed, ${cancelled} cancelled`);
 
   // Every time: an event the reading passed over is not among the new or changed ones.
   const lists = await checkLists(sources, dayIn('America/Los_Angeles', now), { log });

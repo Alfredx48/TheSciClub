@@ -5,6 +5,8 @@
  */
 
 import { createHash } from 'node:crypto';
+import { classifyFormat, classifyTags, containsContactDetails } from '../classify.js';
+import { normalizeTitle } from '../series.js';
 
 /** Drafts in one request: what the function takes at most (MAX_DRAFTS, handler.ts). */
 const AT_ONCE = 100;
@@ -27,11 +29,23 @@ export function saidBy({
   return said;
 }
 
+/** What the calendar shows beyond the event's own words, by the same rules as today's import. */
+export function calendarOf(event) {
+  const words = { ...event, location: event.location ?? '', description: event.description ?? '' };
+  return {
+    format: classifyFormat(words),
+    tags: classifyTags(words),
+    series: normalizeTitle(event.title),
+    contact: containsContactDetails(words.description),
+  };
+}
+
 /** An event's name and what was read of it, in the letters the database compares. */
 export function readKey(source, event) {
+  const read = [saidBy(event), event.description ?? '', event.raw, calendarOf(event)];
   return {
     key: short(`${source} ${event.external_id}`, 8),
-    hash: short(JSON.stringify([saidBy(event), event.description ?? '', event.raw]), 6),
+    hash: short(JSON.stringify(read), 6),
   };
 }
 
@@ -62,6 +76,7 @@ export async function toCheck(url, sources, keys, send = fetch) {
 export function draftOf({ source, event, result, page, copy }) {
   const corrections = { ...(result?.corrections ?? {}) };
   if (result?.description) corrections.description = { value: result.description, why: page };
+  const right = Object.fromEntries(Object.entries(corrections).map(([f, c]) => [f, c.value]));
   return {
     source,
     id: event.external_id,
@@ -75,13 +90,14 @@ export function draftOf({ source, event, result, page, copy }) {
       refused: result.refused,
     },
     copy: copy ?? null,
+    calendar: calendarOf({ ...event, ...right }),
   };
 }
 
-/** Saves `items`, the organizers' first: a copy is tied to one that is already there. */
+/** Saves `items`, copies last: each is tied to one that is already there. */
 export async function saveDrafts(url, items, send = fetch) {
   const drafts = [...items]
-    .sort((a, b) => Number(a.source === 'hub') - Number(b.source === 'hub'))
+    .sort((a, b) => Number(Boolean(a.copy)) - Number(Boolean(b.copy)))
     .map(draftOf);
   let saved = 0;
   for (let i = 0; i < drafts.length; i += AT_ONCE)
@@ -91,3 +107,17 @@ export async function saveDrafts(url, items, send = fetch) {
 
 /** Saves what is missing from each source's list, or not on it, in place of the last answer. */
 export const saveLists = (url, lists, send = fetch) => ask(url, { action: 'lists', lists }, send);
+
+/**
+ * Puts the checked events on the calendar and brings those on it up to date, for the sources
+ * switched on in the database (20261230020000). A few at a time, so asked until none is left.
+ */
+export async function publishDrafts(url, send = fetch) {
+  const total = { added: 0, changed: 0, cancelled: 0 };
+  for (let round = 0; round < 30; round += 1) {
+    const { published } = await ask(url, { action: 'publish' }, send);
+    for (const name of Object.keys(total)) total[name] += published[name];
+    if (published.left === 0) return total;
+  }
+  throw new Error('The calendar was still not up to date after 30 rounds.');
+}
