@@ -1,7 +1,6 @@
 {
   "Know a place or a product?": "¿Conoces un lugar o un producto?",
   "Add photos or details": "Añade fotos o detalles",
-  "Cycling guide": "Guía de ciclismo",
   "About Able Bodied": "Sobre Able Bodied",
   "Able Bodied Inc. is a nonprofit, tax-exempt charitable organization (tax ID number 99-3439521) under Section 501(c)(3) of the Internal Revenue Code. Donations are tax-deductible as allowed by law.": "Able Bodied Inc. es una organización benéfica sin ánimo de lucro, exenta de impuestos (número fiscal de EE. UU.: 99-3439521) según la Section 501(c)(3) del código fiscal de Estados Unidos. Los donativos son deducibles en la medida en que lo permite la ley de EE. UU.",
   "Mailing address:": "Dirección postal:",
@@ -469,7 +468,6 @@
   "Sources ({n})": "Fuentes ({n})",
   "Other sports": "Otros deportes",
   "All sports": "Todos los deportes",
-  "All equipment": "Todo el material",
   "All {x}": "Todo: {x}",
   "All": "Todo",
   "Other {x} equipment": "Otro material: {x}",
@@ -479,12 +477,7 @@
   "New, before options": "Nuevo, sin opciones",
   "What there is, what it is good for, and what it costs.": "Qué hay, para qué sirve y cuánto cuesta.",
   "Sport, equipment or model": "Deporte, material o modelo",
-  "{n} more types": {
-    "one": "{n} tipo más",
-    "other": "{n} tipos más"
-  },
   "Who makes it": "Quién lo fabrica",
-  "Equipment for other sports": "Material para otros deportes",
   "See all {n} equipment makers": "Ver los {n} fabricantes de material",
   "See the equipment makers": "Ver los fabricantes de material",
   "Equipment makers": "Fabricantes de material",
@@ -1222,5 +1215,10 @@
   "water skiing": "esquí acuático",
   "wakeboarding": "wakeboard",
   "List": "Lista",
-  "Show as": "Mostrar como"
+  "Show as": "Mostrar como",
+  "{n} types": {
+    "one": "{n} tipo",
+    "other": "{n} tipos"
+  },
+  "Handcycles:": "Handbikes:"
 }

@@ -70,13 +70,19 @@ export function PageLink({ page, part, current, className, children }: PageLinkP
   );
 }
 
-const NAV: readonly { page?: Page; part?: string; label: string }[] = [
+const NAV: readonly {
+  page?: Page;
+  part?: string;
+  label: string;
+  /** On a phone, where the whole name would push the menu onto one more row. */
+  short?: string;
+}[] = [
   { part: '#map', label: 'Map' },
   ...(HANDCYCLING_ONLY
     ? [{ page: 'sport=cycling' as const, label: 'Handcycles' }]
     : [
         { part: '#sports', label: 'Sports' },
-        { page: 'equipment=' as const, label: 'Equipment' },
+        { page: 'equipment=' as const, label: 'Sports equipment', short: 'Equipment' },
       ]),
   { page: 'camps=', label: 'Camps' },
   { page: 'grants=', label: 'Grants' },
@@ -104,9 +110,10 @@ function Header({ page }: { page: Page }) {
           <LanguageMenu page={page} />
         </div>
         <nav aria-label="Main" className="-mx-1.5 flex flex-wrap sm:-mx-2 lg:ml-auto">
-          {NAV.map(({ page = '', part = '', label }) => (
+          {NAV.map(({ page = '', part = '', label, short }) => (
             <PageLink key={label} page={page} part={part} className={ENTRY}>
-              {label}
+              {short && <span className="md:hidden">{short}</span>}
+              <span className={short && 'max-md:hidden'}>{label}</span>
             </PageLink>
           ))}
           <PageLink page="" part="#join" className={`${ENTRY} max-lg:hidden`}>
