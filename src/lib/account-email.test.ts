@@ -2,6 +2,7 @@ import type { User } from '@supabase/supabase-js';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const auth = vi.hoisted(() => ({
+  user: {} as Partial<User>,
   calls: [] as { fn: string; args: unknown[] }[],
   error: null as { message: string } | null,
 }));
@@ -15,7 +16,7 @@ vi.mock('@/lib/supabase', () => ({
           (_target, fn: string) =>
           (...args: unknown[]) => {
             auth.calls.push({ fn, args });
-            return Promise.resolve({ error: auth.error });
+            return Promise.resolve({ data: { user: auth.user }, error: auth.error });
           },
       },
     ),
@@ -46,6 +47,7 @@ const google = {
 const phone = { identity_id: 'i2', id: 'p1', user_id: 'u1', provider: 'phone' };
 
 beforeEach(() => {
+  auth.user = {};
   auth.calls = [];
   auth.error = null;
   window.history.replaceState(null, '', '/me');
@@ -149,10 +151,33 @@ describe('changing the address', () => {
     expect(result.ok).toBe(false);
   });
 
-  it('can send the link for a waiting address again', async () => {
+  it('requests the pending first email again on the signed-in phone account', async () => {
+    auth.user = user({ phone: '123', new_email: 'dana@example.com' });
+    expect(await resendEmailChange('dana@example.com')).toEqual({ ok: true });
+    expect(auth.calls).toEqual([
+      { fn: 'getUser', args: [] },
+      {
+        fn: 'updateUser',
+        args: [
+          { email: 'dana@example.com' },
+          { emailRedirectTo: `${window.location.origin}/me?email=changed` },
+        ],
+      },
+    ]);
+  });
+
+  it('resends signup confirmation when the address is already on the account', async () => {
+    auth.user = user({ email: 'dana@example.com' });
     await resendEmailChange('dana@example.com');
-    const { fn, args } = auth.calls[0] ?? { fn: '', args: [] as unknown[] };
-    expect(fn).toBe('resend');
-    expect(args[0]).toMatchObject({ type: 'email_change' });
+    expect(auth.calls[1]).toMatchObject({
+      fn: 'resend',
+      args: [{ type: 'signup', email: 'dana@example.com' }],
+    });
+  });
+
+  it('does not restore an old address if the pending email changed elsewhere', async () => {
+    auth.user = user({ new_email: 'new@example.com' });
+    expect((await resendEmailChange('old@example.com')).ok).toBe(false);
+    expect(auth.calls.map(({ fn }) => fn)).toEqual(['getUser']);
   });
 });
