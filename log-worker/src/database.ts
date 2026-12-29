@@ -397,6 +397,13 @@ function whose({ device, app, version }: Only): [where: string, bindings: string
   return [where.join(' and '), bindings];
 }
 
+/**
+ * Which store's app sent it, or null: the website and its Home Screen app. An iPad can call
+ * itself a computer, and only Apple's and Google's phones and tablets have a store app.
+ */
+const STORE = `case when app like 'android-store%' then 'android'
+                    when app like '%-store%' then 'ios' end`;
+
 const time = (band: Value | undefined) => (band == null ? null : Math.round(1.05 ** Number(band)));
 
 export class Reader {
@@ -455,7 +462,7 @@ export class Reader {
     return this.sql
       .exec(
         `
-        with f as (${this.facts(kind, buckets)}),
+        with f as (select *, ${STORE} as store from (${this.facts(kind, buckets)})),
         g as (select ${keys}, band, sum(n) as n, sum(failed) as failed, sum(ms_sum) as ms_sum,
                      max(ms_max) as ms_max, sum(extra) as extra, min(first_at) as first_at,
                      max(last_at) as last_at
@@ -619,6 +626,7 @@ export class Reader {
       const key = id(r);
       return {
         app: r.app ?? null,
+        store: r.store ?? null,
         version: r.version ?? null,
         release: r.release ?? null,
         first_seen: new Date(Number(r.first_at)).toISOString(),
@@ -637,11 +645,16 @@ export class Reader {
     });
   }
 
-  /** public.admin_page_speed_by_release's rows. */
+  /**
+   * public.admin_page_speed_by_release's rows, with the store apps' versions apart from the
+   * website's releases (`store`), the newest first: 1.10 after 1.9.
+   */
   byRelease(days: number) {
-    return this.versionsBy(days, 'release')
-      .filter((r) => r.release !== null)
-      .sort((a, b) => String(b.release).localeCompare(String(a.release)));
+    const newest = (r: { version: Value; release: Value }) =>
+      `${String(r.version ?? '')} ${String(r.release ?? '')}`;
+    return this.versionsBy(days, 'store, version, release')
+      .filter((r) => r.release !== null || r.version !== null)
+      .sort((a, b) => newest(b).localeCompare(newest(a), 'en', { numeric: true }));
   }
 
   /** Each kind of app and its version (a store app's, else the web release). */
