@@ -13,7 +13,7 @@
 
 import { addDays, dayIn, fetchText, patternOption } from './http.js';
 import { expandIcs, parseIcs } from './ics.js';
-import { convertRichText } from './rich-text.js';
+import { cleanHref, convertRichText } from './rich-text.js';
 import { ianaZone } from './tribe-events.js';
 
 const ONLINE = /zoom|virtual|online|webinar|teams|^https?:\/\//i;
@@ -57,6 +57,24 @@ const withoutCodes = (text) =>
  */
 const untilZip = (place) => place.replace(/, ([A-Z]{2}), (\d{5}(?:-\d{4})?)(?:,.*)?$/, ', $1 $2');
 
+/** Google Calendar keeps a description written in its own editor as HTML. */
+const HTML = /<\/?(?:a|b|br|div|em|i|li|ol|p|span|strong|u|ul)\b[^>]*>/i;
+
+/** A description as { text, html, link }: its words, its cleaned HTML and its first web link. */
+function readDescription(description, baseUrl) {
+  if (!HTML.test(description)) {
+    const text = withoutCodes(description);
+    return { text, html: asHtml(text, baseUrl), link: text.match(ADDRESS)?.[0] ?? null };
+  }
+  // In a div: the cleaning reads elements, and these start with bare words.
+  const { html, text } = convertRichText(
+    `<div>${description.replace(/\n/g, '<br>')}</div>`,
+    baseUrl,
+  );
+  const href = /<a\b[^>]*\bhref="(https?:[^"]+)"/i.exec(html)?.[1].replace(/&amp;/g, '&');
+  return { text, html, link: cleanHref(href, baseUrl) };
+}
+
 export function icsEvents(text, { fromDay, untilDay, options = {}, onUnsupported } = {}) {
   const include = patternOption(options, 'include');
   const exclude = patternOption(options, 'exclude');
@@ -67,20 +85,23 @@ export function icsEvents(text, { fromDay, untilDay, options = {}, onUnsupported
     if (!title || (include && !include.test(title)) || exclude?.test(title)) continue;
     const location = untilZip((event.location ?? '').trim());
     const inPerson = location !== '' && !ONLINE.test(location);
-    const description = options.description ?? withoutCodes(event.description ?? '');
+    const base = event.url ?? 'https://www.thesciclub.com/';
+    const own = readDescription(event.description ?? '', base);
+    const said = options.description ? readDescription(options.description, base) : own;
     out.push({
       external_id: `ics:${event.uid ?? title}:${day}`,
       title,
-      description,
-      description_html: asHtml(description, event.url ?? 'https://www.thesciclub.com/'),
+      description: said.text,
+      description_html: said.html,
       location: inPerson ? location : '',
       start_time: start.toISOString(),
       end_time: end ? end.toISOString() : null,
       all_day: event.start.dateOnly,
       timezone: inPerson || event.start.dateOnly ? ianaZone(event.start.zone) : null,
-      url: event.url ?? (event.description ?? '').match(/https?:\/\/\S+/)?.[0] ?? null,
+      url: event.url ?? own.link,
       registration_url: null,
       host_name: options.host_name ?? null,
+      raw: { this_date: day, entry: event.written },
     });
   }
   return options.group_days ? groupDays(out) : out;

@@ -23,6 +23,30 @@ describe('expanding repeat rules', () => {
     expect(days(text)).toEqual(['2026-10-20', '2026-11-03', '2026-11-17', '2026-12-01']);
   });
 
+  // A changed series: the old one ends the night before the new one starts (2026-12-29).
+  it('reads a rule’s end in UTC as the day before in the event’s own zone', () => {
+    const text = calendar(
+      vevent([
+        'UID:old',
+        'SUMMARY:Fitness',
+        'DTSTART;TZID=America/Los_Angeles:20261223T150000',
+        'RRULE:FREQ=WEEKLY;UNTIL=20270106T075959Z;BYDAY=WE',
+      ]),
+      vevent([
+        'UID:new',
+        'SUMMARY:Fitness',
+        'DTSTART;TZID=America/Los_Angeles:20270106T150000',
+        'RRULE:FREQ=WEEKLY;BYDAY=WE',
+      ]),
+    );
+    const all = expandIcs(parseIcs(text), '2026-12-23', '2027-01-06');
+    expect(all.map((o) => `${o.event.uid} ${o.day}`)).toEqual([
+      'old 2026-12-23',
+      'old 2026-12-30',
+      'new 2027-01-06',
+    ]);
+  });
+
   it('finds the nth and the last weekday of a month', () => {
     const text = calendar(
       vevent([
@@ -180,6 +204,23 @@ describe('icsEvents', () => {
 });
 
 describe('a calendar description', () => {
+  it('reads one written in HTML: every word, no tags, and Google’s redirect undone', () => {
+    const text = calendar(
+      vevent([
+        'UID:h',
+        'SUMMARY:Climbing',
+        'DTSTART;TZID=America/Los_Angeles:20261021T130000',
+        'DESCRIPTION:Come try it.<br><b>Who:</b> You &amp\\; friends<br><a href="https://www.google.com/url?q=https://example.org/e/1?aff%3Dx&amp\\;sa=D">Sign up</a>',
+      ]),
+    );
+    const [event] = icsEvents(text, { fromDay: '2026-10-20', untilDay: '2026-12-31' });
+    expect(event.description).toBe(
+      'Come try it.\nWho: You & friends\nSign up (https://example.org/e/1?aff=x)',
+    );
+    expect(event.description_html).toContain('<b>Who:</b> You &amp; friends');
+    expect(event.url).toBe('https://example.org/e/1?aff=x');
+  });
+
   it('makes its web addresses links, leaving a closing full stop out', () => {
     const html = asHtml(
       'Zoom link:https://us02web.zoom.us/j/823?pwd=ab&x=1\nSee https://unitedspinal.org/events.',

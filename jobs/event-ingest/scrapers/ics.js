@@ -70,6 +70,11 @@ export function instantOf(when) {
   return zonedPartsToUtc(parts, when.zone);
 }
 
+/** The lines that say when, where and whether: kept as written, for checking the reading. */
+const AS_WRITTEN = new Set(
+  'SUMMARY DTSTART DTEND RRULE EXDATE RECURRENCE-ID STATUS LOCATION URL'.split(' '),
+);
+
 /** Every VEVENT in an .ics text, unexpanded. */
 export function parseIcs(text, defaultZone = 'America/Los_Angeles') {
   const lines = text
@@ -82,7 +87,7 @@ export function parseIcs(text, defaultZone = 'America/Los_Angeles') {
   let current = null;
   for (const raw of lines) {
     if (raw === 'BEGIN:VEVENT') {
-      current = { exdates: [] };
+      current = { exdates: [], written: [] };
       continue;
     }
     if (raw === 'END:VEVENT') {
@@ -92,6 +97,7 @@ export function parseIcs(text, defaultZone = 'America/Los_Angeles') {
     }
     if (!current || !raw.includes(':')) continue;
     const prop = parseLine(raw);
+    if (AS_WRITTEN.has(prop.name)) current.written.push(raw);
     switch (prop.name) {
       case 'UID':
         current.uid = prop.value.trim();
@@ -162,6 +168,21 @@ function nthWeekdays(year, month, byday) {
 }
 
 /**
+ * The last day a rule's UNTIL allows, in the event's own zone. Google writes the end of the day
+ * before in UTC ("20270106T075959Z" is 11:59 PM on January 5 in California): read as January 6,
+ * a series that was changed kept one session too many beside the new one's first (2026-12-29).
+ */
+function lastDay(until, start) {
+  const when = parseWhen({ params: {}, value: until }, start.zone);
+  if (!when) return null;
+  if (when.zone !== 'UTC' || when.dateOnly || start.dateOnly) return when.day;
+  const local = zonedParts(instantOf(when), start.zone);
+  const day = new Date(Date.UTC(local.year, local.month - 1, local.day)).toISOString().slice(0, 10);
+  const minutes = local.hour * 60 + local.minute;
+  return minutes < start.minutes ? toDay(dayMs(day) - DAY_MS) : day;
+}
+
+/**
  * The days a repeating event falls on, from its first through `untilDay`.
  * Null when the rule uses something this does not read.
  */
@@ -172,9 +193,7 @@ export function occurrenceDays(event, untilDay) {
   const freq = rule.FREQ;
   const interval = Math.max(1, Number(rule.INTERVAL ?? 1));
   const count = rule.COUNT ? Number(rule.COUNT) : Infinity;
-  const ruleEnd = rule.UNTIL
-    ? `${rule.UNTIL.slice(0, 4)}-${rule.UNTIL.slice(4, 6)}-${rule.UNTIL.slice(6, 8)}`
-    : null;
+  const ruleEnd = rule.UNTIL ? lastDay(rule.UNTIL, event.start) : null;
   const stop = ruleEnd && ruleEnd < untilDay ? ruleEnd : untilDay;
   const byday = rule.BYDAY ? rule.BYDAY.split(',') : null;
   const supported = new Set(['FREQ', 'INTERVAL', 'UNTIL', 'COUNT', 'BYDAY', 'BYMONTHDAY', 'WKST']);
