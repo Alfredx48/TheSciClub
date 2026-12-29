@@ -56,7 +56,7 @@ import { stateOfPlace } from './scrapers/us-zones.js';
 import { UsaHockeySledScraper } from './scrapers/usahockey-sled.js';
 import { UspsaEventsScraper } from './scrapers/uspsa-events.js';
 import { UstaWheelchairScraper } from './scrapers/usta-wheelchair.js';
-import { seriesAssignments, syncSeries } from './series.js';
+import { normalizeTitle, seriesAssignments, seriesKeyFor, syncSeries } from './series.js';
 import { placeStaleEvents } from './stale-places.js';
 
 const SCRAPERS = {
@@ -85,7 +85,7 @@ const PRIOR_COLUMNS =
   'id, external_id, title, description, description_html, start_time, end_time, location, url, ' +
   'registration_url, city, postal_code, latitude, longitude, location_precision, ' +
   'source_last_modified, detail_fetched_at, admin_override, timezone, all_day, state, ' +
-  'geocoded_location';
+  'geocoded_location, organization_id';
 
 function log(message) {
   console.log(message);
@@ -150,6 +150,33 @@ export function cohostIds(event, payload, organizations) {
   return (event.cohost_names ?? [])
     .map((name) => matchOrganization(name, organizations))
     .filter((id) => id && id !== host);
+}
+
+/**
+ * Whose co-hosts an event takes, so that what people chose stays (the owner,
+ * 2026-12-29: a co-host taken off by hand came back every night):
+ *
+ *   - 'reader': the reader's own. A first date, or one the reader has just
+ *     given another host.
+ *   - an event's id: a new date takes them only while the date before it has
+ *     them, as a date the app adds does (20261105170000).
+ *   - null: none. The event had this host already, so its co-hosts are
+ *     whatever people have left there.
+ */
+export function cohostsFrom(payload, priorRows) {
+  const prior = priorRows.find((row) => row.external_id === payload.external_id);
+  if (prior) return prior.organization_id === payload.organization_id ? null : 'reader';
+  const start = Date.parse(payload.start_time);
+  const title = normalizeTitle(payload.title);
+  const before = priorRows
+    .filter(
+      (row) =>
+        row.organization_id === payload.organization_id &&
+        Date.parse(row.start_time) < start &&
+        seriesKeyFor(row.title, [title]) === title,
+    )
+    .sort((a, b) => Date.parse(b.start_time) - Date.parse(a.start_time))[0];
+  return before?.id ?? 'reader';
 }
 
 /**
@@ -567,12 +594,28 @@ async function ingestFeed(supabase, feed, organizations, tagIdsBySlug, { dryRun 
   }
 
   // Added, never taken away: an organizer may have added others by hand.
-  const cohosts = usable.flatMap((event, i) =>
-    cohostIds(event, payloads[i], organizations).map((organization_id) => ({
-      event_id: idByExternalId.get(event.external_id),
-      organization_id,
-    })),
-  );
+  const goneIds = new Set(gone);
+  const kept = priorRows.filter((row) => !goneIds.has(row.id));
+  const wanted = usable.flatMap((event, i) => {
+    const ids = cohostIds(event, payloads[i], organizations);
+    const from = ids.length > 0 ? cohostsFrom(payloads[i], kept) : null;
+    if (!from) return [];
+    const event_id = idByExternalId.get(event.external_id);
+    return ids.map((organization_id) => ({ event_id, organization_id, from }));
+  });
+  const datesBefore = [...new Set(wanted.map((row) => row.from))].filter((id) => id !== 'reader');
+  const theirs = new Set();
+  if (datesBefore.length > 0) {
+    const { data, error } = await supabase
+      .from('event_cohosts')
+      .select('event_id, organization_id')
+      .in('event_id', datesBefore);
+    if (error) throw new Error(`Could not read co-hosts: ${error.message}`);
+    for (const row of data) theirs.add(`${row.event_id} ${row.organization_id}`);
+  }
+  const cohosts = wanted
+    .filter((row) => row.from === 'reader' || theirs.has(`${row.from} ${row.organization_id}`))
+    .map(({ event_id, organization_id }) => ({ event_id, organization_id }));
   if (cohosts.length > 0) {
     const { error: cohostError } = await supabase
       .from('event_cohosts')
