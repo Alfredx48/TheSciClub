@@ -1,5 +1,5 @@
-import { ChevronRight, Pencil } from 'lucide-react';
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { ChevronRight, MessagesSquare, Pencil } from 'lucide-react';
+import { type ReactNode, useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { OwnBack } from '@/components/back-line';
 import { MemberAvatar } from '@/components/member-avatar';
@@ -168,12 +168,52 @@ export default function OrganizationDetailPage() {
     .sort((a, b) => b.startTime.localeCompare(a.startTime));
   const hiddenPast = Math.max(0, past.length - pastShown);
   const rated = averageRating(reviews.reviews);
-  const toReviews = () => {
-    const section = document.getElementById('org-reviews');
+  const goTo = (part: string) => {
+    const section = document.getElementById(part);
     const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     section?.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'start' });
     section?.focus({ preventScroll: true });
   };
+  const jumps: { to: string; label: ReactNode }[] = [
+    ...(upcoming.length > 0
+      ? [{ to: 'org-upcoming-heading', label: `${upcoming.length} upcoming` }]
+      : []),
+    ...(past.length > 0
+      ? [
+          {
+            to: 'org-past-heading',
+            label: `${past.length} past ${past.length === 1 ? 'event' : 'events'}`,
+          },
+        ]
+      : []),
+    ...(memberId && (rated.count > 0 || reviews.options?.canReview)
+      ? [
+          {
+            to: 'org-reviews',
+            label:
+              rated.count > 0 ? (
+                <>
+                  <Stars value={rated.average} />
+                  <span>
+                    <b>{rated.average}</b> · {rated.count}{' '}
+                    {rated.count === 1 ? 'review' : 'reviews'}
+                  </span>
+                </>
+              ) : (
+                'Reviews'
+              ),
+          },
+        ]
+      : []),
+    ...(roster && roster.length > 0
+      ? [
+          {
+            to: 'org-members-heading',
+            label: `${count ?? roster.length} ${(count ?? roster.length) === 1 ? 'member' : 'members'}`,
+          },
+        ]
+      : []),
+  ];
   const openEvent = (eventId: string) => {
     void navigate(`/events/${eventId}`);
   };
@@ -253,46 +293,56 @@ export default function OrganizationDetailPage() {
             </span>
           </div>
 
-          {page?.lead ? <p className="mt-4 text-[1.125rem] leading-[1.45]">{page.lead}</p> : null}
-          {page ? <SportBox page={page} /> : null}
-          {page ? <ReachThem page={page} /> : null}
-
-          {/* Under the name rather than beside it. At 430px a button on the
-              same row as a 21px organization name leaves the name about nine
-              characters, and "Christopher & Dana Reeve Foundation" is one of
-              six rows here. */}
-          {denial === null && !follows.unavailable ? (
-            <FollowButton
-              onNavy
-              following={follows.following.has(organization.id)}
-              requested={follows.requested.has(organization.id)}
-              onToggle={() => {
-                follows.toggle(organization.id);
-              }}
-              className="mt-4 min-h-12 px-6 text-[1rem]"
-            />
+          {/* What a member does here first: join it, talk with its members, and
+              get to its events, reviews and people further down. */}
+          <div className="mt-4 flex flex-wrap items-center gap-2.5">
+            {denial === null && !follows.unavailable ? (
+              <FollowButton
+                onNavy
+                following={follows.following.has(organization.id)}
+                requested={follows.requested.has(organization.id)}
+                onToggle={() => {
+                  follows.toggle(organization.id);
+                }}
+                className="min-h-12 px-6 text-[1rem]"
+              />
+            ) : null}
+            {chat ? (
+              <Link
+                to={`/chat/t/${chat}`}
+                className="inline-flex min-h-12 items-center gap-2 rounded-full bg-white/15 px-5 font-bold font-head text-[1rem] text-white hover:bg-white/25"
+              >
+                <MessagesSquare aria-hidden="true" className="h-[1.1em] w-[1.1em] flex-none" />
+                Group chat
+              </Link>
+            ) : null}
+          </div>
+          {jumps.length > 0 ? (
+            <ul className="mt-2 flex flex-wrap items-center gap-x-4">
+              {jumps.map(({ to, label }) => (
+                <li key={to}>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      goTo(to);
+                    }}
+                    className="inline-flex min-h-11 items-center gap-2 text-[0.9375rem] text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                  >
+                    {label}
+                  </button>
+                </li>
+              ))}
+            </ul>
           ) : null}
-
-          {count !== null ? (
-            <p className="mt-2.5 text-[#DDE7F3] text-[0.8125rem]">
+          {count !== null && !roster?.length ? (
+            <p className="mt-1 text-[0.9375rem] text-white/85">
               <b className="text-white">{count}</b> {count === 1 ? 'member' : 'members'}
             </p>
           ) : null}
 
-          {memberId && rated.count > 0 ? (
-            <div className="mt-2.5">
-              <button
-                type="button"
-                onClick={toReviews}
-                className="inline-flex min-h-[40px] items-center gap-2 text-[0.875rem] text-white underline-offset-2 hover:underline"
-              >
-                <Stars value={rated.average} />
-                <span>
-                  <b>{rated.average}</b> · {rated.count} {rated.count === 1 ? 'review' : 'reviews'}
-                </span>
-              </button>
-            </div>
-          ) : null}
+          {page?.lead ? <p className="mt-4 text-[1.125rem] leading-[1.45]">{page.lead}</p> : null}
+          {page ? <SportBox page={page} /> : null}
+          {page ? <ReachThem page={page} /> : null}
 
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {(page?.sports ? [] : organization.tags).map((tag) => (
@@ -318,6 +368,15 @@ export default function OrganizationDetailPage() {
       </div>
 
       <div className="mx-auto w-full max-w-[calc(var(--events-measure)+2rem)] px-4 pb-5">
+        {denial !== null ? (
+          <div role="status" className="mt-4 rounded-[14px] border border-line bg-paper p-3.5">
+            <p className="font-bold text-[0.9375rem] text-ink">
+              {organization.name} declined your membership
+            </p>
+            <p className="mt-1 text-[0.875rem] text-ink2 leading-[1.5]">{denial}</p>
+          </div>
+        ) : null}
+
         {page ? null : about}
         {page ? <OrganizationGallery page={page} /> : null}
         {page ? <OrganizationVideos page={page} /> : null}
@@ -325,8 +384,10 @@ export default function OrganizationDetailPage() {
         {page ? <OrganizationGoodToKnow page={page} /> : null}
 
         {upcoming.length > 0 ? (
-          <>
-            <h2 className={ORGANIZATION_HEADING}>Upcoming</h2>
+          <section aria-labelledby="org-upcoming-heading">
+            <h2 id="org-upcoming-heading" tabIndex={-1} className={ORGANIZATION_HEADING}>
+              Upcoming events
+            </h2>
             {upcoming.slice(0, upcoming.length - hiddenUpcoming).map((event) => (
               <EventRow key={event.id} event={event} onOpen={openEvent} />
             ))}
@@ -341,7 +402,7 @@ export default function OrganizationDetailPage() {
                 {hiddenUpcoming} more
               </button>
             ) : null}
-          </>
+          </section>
         ) : null}
 
         <OrganizationGrants
@@ -374,7 +435,7 @@ export default function OrganizationDetailPage() {
 
         {past.length > 0 ? (
           <section aria-labelledby="org-past-heading">
-            <h2 id="org-past-heading" className={ORGANIZATION_HEADING}>
+            <h2 id="org-past-heading" tabIndex={-1} className={ORGANIZATION_HEADING}>
               Past events
             </h2>
             {past.slice(0, pastShown).map((event) => (
@@ -402,30 +463,13 @@ export default function OrganizationDetailPage() {
         {memberId ? (
           <ReviewsList
             id="org-reviews"
+            heading={ORGANIZATION_HEADING}
             target={{ kind: 'organization', id: organization.id }}
             pageName={organization.name}
             state={reviews}
             stars={stars}
             onStars={setStars}
           />
-        ) : null}
-
-        {denial !== null ? (
-          <div role="status" className="mt-4 rounded-[14px] border border-line bg-paper p-3.5">
-            <p className="font-bold text-[0.9375rem] text-ink">
-              {organization.name} declined your membership
-            </p>
-            <p className="mt-1 text-[0.875rem] text-ink2 leading-[1.5]">{denial}</p>
-          </div>
-        ) : null}
-
-        {chat ? (
-          <Link
-            to={`/chat/t/${chat}`}
-            className="mt-4 flex min-h-[46px] items-center justify-center rounded-[13px] border-[1.6px] border-emphasis bg-paper font-bold font-head text-[0.875rem] text-emphasis"
-          >
-            Members' group chat
-          </Link>
         ) : null}
 
         {seesMembers ? (
@@ -458,7 +502,9 @@ export default function OrganizationDetailPage() {
 
         {roster && roster.length > 0 ? (
           <>
-            <h2 className={ORGANIZATION_HEADING}>Members</h2>
+            <h2 id="org-members-heading" tabIndex={-1} className={ORGANIZATION_HEADING}>
+              Members
+            </h2>
             <ul className="rounded-[14px] border border-line bg-paper px-3.5">
               {roster.map((member) => (
                 <li key={member.id} className="border-line border-b last:border-b-0">
