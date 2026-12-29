@@ -5,7 +5,7 @@ import { pageInAddress } from './address';
 import { startAnalytics } from './analytics';
 import { App } from './app';
 import { today } from './dates';
-import { elsewhere, startLanguage } from './languages/load';
+import { elsewhere, introduce, startLanguage } from './languages/load';
 
 // A part that is gone because a newer version is out: load that, once.
 const RELOADED = 'wiki-reloaded';
@@ -25,7 +25,7 @@ async function start(root: HTMLElement) {
   const page = pageInAddress();
   await startLanguage(page);
   // Written out at build time (scripts/prerender-wiki.mjs), and for which page.
-  const { page: ready, day = today() } = root.dataset;
+  const { page: ready, day = today(), apart } = root.dataset;
   const app = (
     <StrictMode>
       <App page={page} part={window.location.hash} written={day} />
@@ -33,6 +33,7 @@ async function start(root: HTMLElement) {
   );
   if (ready === page) hydrateRoot(root, app);
   else createRoot(root).render(app);
+  if (apart !== undefined) void introduce(page);
   startAnalytics();
 }
 

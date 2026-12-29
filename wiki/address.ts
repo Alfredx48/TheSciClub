@@ -42,6 +42,9 @@ const KEYS = [
   'maker',
 ] as const;
 
+/** Its real address, which search engines are told. */
+export const SITE = 'https://wiki.ablebodied.org';
+
 const pathOf = (page: Page): string => `/${page.replace('=', '/').replace(/\/$/, '')}`;
 
 /** Its address in the language being read, or in another: /org/borp, /fr/org/borp. */

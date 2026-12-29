@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { prerender } from 'react-dom/static.edge';
-import { hrefOf, type Page } from './address';
+import { hrefOf, type Page, SITE } from './address';
 import { App, titleOf } from './app';
 import { CAMPS, campOf } from './camps';
 import { today } from './dates';
@@ -8,8 +8,8 @@ import { FUNDERS, funderOf, NEEDS } from './grants';
 import { type Guide, ITEM_NAMES, typeNamed, typesOf } from './guides';
 import { HANDCYCLES, handcycleOf, STYLES } from './handcycles';
 import { ITEMS } from './items';
+import { isApart, type Own, PAGE, rewrites, shareOf } from './languages/apart';
 import { LANGUAGE_IDS, type LanguageId } from './languages/languages';
-import { packed, packOf } from './languages/packs';
 import {
   addWords,
   languageNow,
@@ -34,7 +34,6 @@ import { HANDCYCLING_ONLY, SPORTS } from './sports';
  * Every page of the wiki as HTML with its words in it, for search engines and for whoever
  * waits on a slow connection. scripts/prerender-wiki.mjs writes them at build time.
  */
-const SITE = 'https://wiki.ablebodied.org';
 const DAY = today();
 const TITLE = /<title>[^<]*<\/title>/;
 const ABOUT = /<meta\s+name="description"[^>]*>/;
@@ -189,13 +188,13 @@ export const report = () => ({
   missed: [...missed],
   unused: Object.keys(own).filter((key) => !used.has(key)),
 });
-export { hrefOf, LANGUAGE_IDS, packed, packOf };
+export { isApart, LANGUAGE_IDS, rewrites, shareOf };
 
 const escaped = (words: string) =>
   words.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
-/** Its HTML, in the built index.html, whose scripts then take over. */
-export async function write(shell: string, { page, about, hidden }: Written, live: boolean) {
+/** A page as it is drawn, with the words it needs in this language. */
+async function draw({ page, about }: Written) {
   const seen = { used: new Set<string>(), missed: new Set<string>() };
   watching(seen);
   const { prelude } = await prerender(
@@ -206,26 +205,57 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
     { progressiveChunkSize: Number.POSITIVE_INFINITY },
   );
   const markup = await new Response(prelude).text();
-  const title = escaped(titleOf(page, DAY));
   const said = translate(about);
-  const words = escaped(said.length > 160 ? `${said.slice(0, 157).trimEnd()}…` : said);
+  const short = said.length > 160 ? `${said.slice(0, 157).trimEnd()}…` : said;
   for (const text of textsIn(dataOf(page))) if (Object.hasOwn(own, text)) seen.used.add(text);
   watching(null);
   for (const text of seen.used) used.add(text);
   for (const text of seen.missed) if (!missed.has(text)) missed.set(text, page);
-  const language = languageNow();
-  const itsOwn = Object.fromEntries(
+  const words: Words = Object.fromEntries(
     [...seen.used].flatMap((key) => (own[key] === undefined ? [] : [[key, own[key]]])),
   );
+  return { markup, about: short, words };
+}
+
+/** What a page without a file of its own needs (languages/apart.ts). */
+export async function ownOf(written: Written): Promise<Own> {
+  const { about, words } = await draw(written);
+  return { words, about, ...(written.hidden && { hidden: true }) };
+}
+
+const PAGE_IN = '<html lang="en">';
+/** The file those pages share: nothing in it but that the page is coming. */
+export function writeShared(shell: string, live: boolean): [file: string, html: string] {
+  const language = languageNow();
+  const html = shell
+    .replace(PAGE_IN, () => `<html lang="${language}">`)
+    .replace(TITLE, () => '<title>Able Bodied Wiki</title>')
+    .replace(ROBOTS, (meta) => (live ? '' : meta))
+    .replace(
+      ROOT,
+      () =>
+        `<div id="root" data-apart><p class="p-6 text-ink2">${escaped(translate('Loading…'))}</p></div>`,
+    );
+  if (!html.includes('data-apart')) throw new Error('wiki/index.html no longer has its root');
+  return [`${language}/${PAGE}.html`, html];
+}
+
+/** Its HTML, in the built index.html, whose scripts then take over. */
+export async function write(shell: string, written: Written, live: boolean) {
+  const { page, hidden } = written;
+  const drawn = await draw(written);
+  const title = escaped(titleOf(page, DAY));
+  const words = escaped(drawn.about);
+  const language = languageNow();
   // Read by languages/load.ts. Not a script that runs, so the site's rules allow it.
   const ownWords =
     language === 'en'
       ? ''
-      : `<script type="application/json" id="words">${JSON.stringify(itsOwn).replace(/</g, '\\u003c')}</script>`;
+      : `<script type="application/json" id="words">${JSON.stringify(drawn.words).replace(/</g, '\\u003c')}</script>`;
   const others = LANGUAGE_IDS.map(
     (id) => `<link rel="alternate" hreflang="${id}" href="${SITE}${hrefOf(page, '', id)}" />`,
   );
-  const written = shell
+  const html = shell
     .replace(TITLE, () => `<title>${title}</title>`)
     .replace(ABOUT, () => `<meta name="description" content="${words}" />`)
     .replace(ROBOTS, (meta) =>
@@ -233,14 +263,14 @@ export async function write(shell: string, { page, about, hidden }: Written, liv
         ? [`<link rel="canonical" href="${SITE}${hrefOf(page)}" />`, ...others].join('')
         : meta,
     )
-    .replace('<html lang="en">', () => `<html lang="${language}">`)
+    .replace(PAGE_IN, () => `<html lang="${language}">`)
     .replace(
       ROOT,
-      () => `<div id="root" data-page="${page}" data-day="${DAY}">${markup}</div>${ownWords}`,
+      () => `<div id="root" data-page="${page}" data-day="${DAY}">${drawn.markup}</div>${ownWords}`,
     );
-  if (!written.includes('data-page=') || !written.includes(words))
+  if (!html.includes('data-page=') || !html.includes(words))
     throw new Error('wiki/index.html no longer has the title, description and root this expects');
-  return written;
+  return html;
 }
 
 const NAMESPACE = 'xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"';

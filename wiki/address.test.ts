@@ -1,5 +1,7 @@
 import { expect, it } from 'vitest';
-import { hrefOf, pageInAddress } from './address';
+import { hrefOf, type Page, pageInAddress } from './address';
+import { isApart, rewrites } from './languages/apart';
+import { LANGUAGE_IDS } from './languages/languages';
 import redirects from './public/_redirects?raw';
 
 const at = (address: string) => pageInAddress(new URL(address, 'https://wiki.example'));
@@ -27,4 +29,22 @@ it("sends each of the old wiki's addresses once, to a page there is", () => {
     .filter((to) => to.startsWith('/'));
   expect(here.length).toBeGreaterThan(200);
   expect(here.filter((to) => hrefOf(at(to)) !== to)).toEqual([]);
+});
+
+it('opens an organization in every other language, from the one file they share', () => {
+  const rules = rewrites()
+    .trim()
+    .split('\n')
+    .map((rule) => rule.split(' '));
+  // Cloudflare reads 100 rules with a * at most.
+  expect(rules.length).toBeLessThan(60);
+  const page: Page = 'org=borp-adaptive-sports';
+  expect(isApart(page)).toBe(true);
+  expect(isApart('makers=')).toBe(false);
+  for (const id of LANGUAGE_IDS.filter((one) => one !== 'en')) {
+    const pathname = hrefOf(page, '', id);
+    const rule = rules.find(([from = '']) => pathname.startsWith(from.replace('*', '')));
+    expect(rule?.slice(1)).toEqual([`/${id}/page`, '200']);
+    expect(pageInAddress({ pathname, search: '' })).toBe(page);
+  }
 });
