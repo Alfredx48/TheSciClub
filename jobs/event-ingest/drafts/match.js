@@ -10,6 +10,8 @@ import { dayIn } from '../scrapers/http.js';
 import { normalizeTitle, similarity } from '../series.js';
 
 const ZONE = 'America/Los_Angeles';
+const apartFrom = (one) => (event) =>
+  Math.abs(Date.parse(event.start_time) - Date.parse(one.start_time));
 const day = (event) => dayIn(ZONE, new Date(event.start_time));
 
 /** What a sign-up link is for: BORP's event number, or Eventbrite's. */
@@ -41,11 +43,19 @@ export function similarNames(a, b) {
   return similarity(x, y) >= 0.8 || (few.size > 0 && shared / few.size >= 0.6);
 }
 
+/** The date of the same program in `own` nearest to an event's, whatever day that is. */
+export function nearestDate(event, own) {
+  const near = own
+    .filter((one) => similarNames(one.title, event.title))
+    .sort((a, b) => apartFrom(event)(a) - apartFrom(event)(b));
+  return near[0] ?? null;
+}
+
 /** The organizer's event an aggregator's event copies: { event, match } or null. */
 export function findOriginal(copy, own) {
   const sameDay = own.filter((event) => day(event) === day(copy));
   const key = signUpKey(copy.registration_url);
-  const apart = (event) => Math.abs(Date.parse(event.start_time) - Date.parse(copy.start_time));
+  const apart = apartFrom(copy);
   const near = [...sameDay].sort((a, b) => apart(a) - apart(b));
   const sure =
     near.find((event) => key && signUpKey(event.registration_url ?? event.url) === key) ??
@@ -55,4 +65,25 @@ export function findOriginal(copy, own) {
     near.find((event) => similarNames(event.title, copy.title)) ??
     near.find((event) => apart(event) === 0);
   return maybe ? { event: maybe, match: 'maybe' } : null;
+}
+
+/**
+ * The organizer's event another source's event is held to: { event, match, note, ask } or null.
+ *
+ * `passedOn`: the organizer's class on somebody else's calendar, known by its sign-up link. It is
+ * the organizer's whatever the day: a calendar passing it on may not know it moved.
+ *
+ * Otherwise a date the organizer's own calendar does not have, of a program it does, is a maybe
+ * for a person (2026-12-29: the hub listed a date the organizer had taken off). `ask` is false
+ * when the agent is not asked whether the two are one: what it reads cannot settle it.
+ */
+export function heldTo(event, own, { passedOn = false } = {}) {
+  const nearest = nearestDate(event, own);
+  if (passedOn) return nearest && { event: nearest, match: 'copy', ask: false };
+  const found = findOriginal(event, own);
+  // Another program at the same hour is no reason to miss that this one is not on that day.
+  const same = found?.match === 'copy' || similarNames(found?.event.title, event.title);
+  if (found && (same || !nearest)) return { ...found, ask: true };
+  const note = 'The organizer’s own calendar does not have this date.';
+  return nearest && { event: nearest, match: 'maybe', ask: false, note };
 }

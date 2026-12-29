@@ -15,6 +15,8 @@ export interface DraftFields {
   location?: string | null;
   registration_url?: string | null;
   url?: string | null;
+  /** The organizer's own page about the program. */
+  program_page?: string | null;
   host_name?: string | null;
   status?: 'on' | 'closed' | 'cancelled';
   members_only?: boolean;
@@ -43,6 +45,8 @@ export interface EventDraft {
   first_seen_at: string;
   changed_at: string;
   approved: boolean;
+  /** The import put it on the calendar. */
+  published?: boolean;
   /** The event members see today, when there is one. */
   event: (DraftFields & { id: string }) | null;
 }

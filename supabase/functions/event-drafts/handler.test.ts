@@ -11,6 +11,7 @@ const draft = {
   corrections: { location: { value: 'New gym', why: 'at the New Gym' } },
   check: { verdict: 'corrected', sources: 1, note: null, refused: [] },
   copy: null,
+  calendar: { format: 'in_person', tags: ['adaptive-sport'], series: 'practice', contact: false },
 };
 const deps = (key = KEY) =>
   ({
@@ -18,6 +19,7 @@ const deps = (key = KEY) =>
     toCheck: vi.fn(() => Promise.resolve('none')),
     save: vi.fn(() => Promise.resolve(1)),
     saveLists: vi.fn(() => Promise.resolve(1)),
+    publish: vi.fn(() => Promise.resolve({ added: 0, changed: 0, cancelled: 0, left: 0 })),
   }) satisfies Deps;
 const send = (body: unknown, to: Deps, key = KEY) =>
   handle(
@@ -74,7 +76,10 @@ describe('the event import’s one way in', () => {
     expect((await send({ action: 'lists', lists: [more] }, to)).status).toBe(400);
   });
 
-  it('refuses anything but its three actions', async () => {
-    expect((await send({ action: 'approve', drafts: [draft] }, deps())).status).toBe(400);
+  it('refuses anything but its four actions, and an event sent along to publish', async () => {
+    const to = deps();
+    expect((await send({ action: 'approve', drafts: [draft] }, to)).status).toBe(400);
+    expect((await send({ action: 'publish', drafts: [draft] }, to)).status).toBe(400);
+    expect(to.publish).not.toHaveBeenCalled();
   });
 });

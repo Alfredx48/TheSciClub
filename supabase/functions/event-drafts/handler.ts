@@ -3,7 +3,8 @@
  *
  * The caller is a script in a cloud session that also reads other people's web pages, so its key
  * opens this and nothing else, and every field is held to what a draft can have. It cannot read a
- * draft back, approve one, or say a person made a correction.
+ * draft back, approve one, or say a person made a correction. Publishing takes no event from it:
+ * the database puts the checked drafts on the calendar, for the sources switched on there.
  */
 
 export interface Deps {
@@ -12,6 +13,7 @@ export interface Deps {
   toCheck(sources: string[], seen: string): Promise<string>;
   save(drafts: Draft[]): Promise<number>;
   saveLists(lists: List[]): Promise<number>;
+  publish(): Promise<unknown>;
 }
 
 interface Finding {
@@ -36,6 +38,7 @@ export interface Draft {
   corrections: Record<string, { value: string | null; why: string | null }>;
   check: { verdict: string; sources: number; note: string | null; refused: string[] } | null;
   copy: { source: string; id: string; match: string } | null;
+  calendar: { format: string | null; tags: string[]; series: string; contact: boolean } | null;
 }
 
 const SOURCES = new Set(['borp', 'shared-adventures', 'paracliffhangers', 'hub']);
@@ -85,6 +88,7 @@ const SAID: Record<string, Check<string | boolean>> = {
   stated_city: text(100),
   url: link,
   registration_url: link,
+  program_page: link,
   host_name: text(200),
   status,
   members_only: yes,
@@ -129,6 +133,7 @@ function draftOf(value: unknown, at: number): Draft {
     'corrections',
     'check',
     'copy',
+    'calendar',
   ]);
 
   const said: Draft['said'] = {};
@@ -174,6 +179,20 @@ function draftOf(value: unknown, at: number): Draft {
     };
   }
 
+  let calendar: Draft['calendar'] = null;
+  if (given.calendar !== undefined && given.calendar !== null) {
+    const label = `${name}.calendar`;
+    const shown = fields(given.calendar, label, ['format', 'tags', 'series', 'contact']);
+    if (!Array.isArray(shown.tags) || shown.tags.length > 10)
+      throw new Refused(`${label}.tags is not a short list`);
+    calendar = {
+      format: optional(oneOf('in_person', 'online', 'hybrid'), shown.format, `${label}.format`),
+      tags: shown.tags.map((tag) => text(40, /^[a-z0-9-]+$/)(tag, `${label}.tags`)),
+      series: text(300, /^[a-z0-9 ]+$/)(shown.series, `${label}.series`),
+      contact: shown.contact === true,
+    };
+  }
+
   return {
     source: source(given.source, `${name}.source`),
     id: text(1000)(given.id, `${name}.id`),
@@ -183,6 +202,7 @@ function draftOf(value: unknown, at: number): Draft {
     corrections,
     check,
     copy,
+    calendar,
   };
 }
 
@@ -262,7 +282,11 @@ export async function handle(request: Request, deps: Deps): Promise<Response> {
         throw new Refused(`lists is not a list of 1 to ${SOURCES.size}`);
       return reply(200, { saved: await deps.saveLists(lists.map(listOf)) });
     }
-    throw new Refused('action is not check, save or lists');
+    if (action === 'publish') {
+      fields(parsed, 'The request', ['action']);
+      return reply(200, { published: await deps.publish() });
+    }
+    throw new Refused('action is not check, save, publish or lists');
   } catch (error) {
     if (error instanceof Refused) return reply(400, { error: error.message });
     console.error('event-drafts:', error instanceof Error ? error.message : error);

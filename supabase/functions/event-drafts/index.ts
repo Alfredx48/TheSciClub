@@ -1,8 +1,9 @@
 /**
  * event-drafts: the one way in for the event import that runs in a Claude Code scheduled task
  * (jobs/event-ingest/drafts). That task has no database key and no connector: it can ask which
- * events are new or changed, save drafts, and say what was missed (20261230000000), and nothing
- * else (20261229230000). handler.ts has what is taken and what is refused.
+ * events are new or changed, save drafts, have the checked ones put on the calendar
+ * (20261230020000) and say what was missed (20261230000000), and nothing else (20261229230000).
+ * handler.ts has what is taken and what is refused.
  *
  * Deployed with verify_jwt = false: the task has no Supabase session. It sends
  * EVENT_DRAFTS_KEY as x-event-drafts-key, which its cloud environment adds to the request, so
@@ -47,6 +48,7 @@ Deno.serve((request) =>
     toCheck: async (sources, seen) =>
       (await call('event_drafts_to_check', { p_sources: sources, p_seen: seen })) as string,
     save: async (drafts) => (await call('save_event_drafts', { p_drafts: drafts })) as number,
+    publish: () => call('publish_event_drafts', {}),
     saveLists: async (lists) =>
       (await call('save_event_list_checks', { p_lists: lists })) as number,
   }),
