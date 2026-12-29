@@ -54,16 +54,10 @@ function saidFile(): Plugin {
 
 /** What the form for updates fills in (wiki/form-data.ts). */
 function formData(): Plugin {
-  const read = ((name: string) =>
-    JSON.parse(
-      readFileSync(
-        path.join(
-          root,
-          name === 'camps' ? 'jobs/event-ingest/camps.json' : `wiki/data/${name}.json`,
-        ),
-        'utf8',
-      ),
-    )) as Read;
+  const read: Read = (name) => {
+    const file = name === 'camps' ? 'jobs/event-ingest/camps.json' : `wiki/data/${name}.json`;
+    return JSON.parse(readFileSync(path.join(root, file), 'utf8')) as never;
+  };
   return {
     name: 'wiki-form-data',
     // Not for the build that only writes the pages.
