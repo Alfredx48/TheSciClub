@@ -51,12 +51,18 @@ interface CampBefore {
   other?: boolean;
 }
 
+/** A cost that is only a number in the sheet, such as 1495.0, as a price. */
+const priceIn = (cost: string) =>
+  /^\d+(?:\.0)?$/.test(cost) ? `$${Number(cost).toLocaleString('en-US')}` : cost;
+
 /**
  * Multi-day camps, from each organizer's own page, checked on CAMPS_CHECKED. The list is
  * jobs/event-ingest/camps.json, which the club's calendar is filled from too.
  */
 export const CAMPS_CHECKED = list.checked;
-export const CAMPS = list.camps as readonly Camp[];
+export const CAMPS: readonly Camp[] = (list.camps as readonly Camp[]).map((camp) =>
+  camp.cost ? { ...camp, cost: priceIn(camp.cost) } : camp,
+);
 /** Held in 2026, with no 2027 dates on the organizer's page yet. */
 export const CAMPS_BEFORE: readonly CampBefore[] = list.before;
 

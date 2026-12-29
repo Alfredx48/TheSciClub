@@ -24,6 +24,9 @@ export const suggestForHandcycle = ({ slug, name }: { slug: string; name: string
 export const suggestForMaker = (name: string) => `${SUGGEST}?maker=${encodeURIComponent(name)}`;
 /** The form with a piece of equipment filled in, whoever has one. */
 export const suggestForItem = (name: string) => `${SUGGEST}?item=${encodeURIComponent(name)}`;
+/** The form with a camp, or with an organization's grants, filled in. */
+export const suggestForCamp = (id: string) => `${SUGGEST}?camp=${id}`;
+export const suggestForGrants = (id: string) => `${SUGGEST}?grant=${id}`;
 /** The form about a page's translation: what to correct goes in its own words. */
 const suggestForWords = (page: Page) =>
   `${SUGGEST}?name=${encodeURIComponent(`Translation of ${hrefOf(page)}`)}`;

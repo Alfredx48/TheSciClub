@@ -15,7 +15,7 @@ import {
   stateOf,
 } from './grants';
 import { EVERY_ORGANIZATION } from './organizations';
-import { HEADING, LINK, PageLink, SUGGEST, WIDTH } from './shell';
+import { HEADING, LINK, PageLink, suggestForGrants, WIDTH } from './shell';
 
 const NOT_SAID = 'They do not say';
 
@@ -257,7 +257,7 @@ export function FunderPage({ funder, day }: { funder: Funder; day: string }) {
           </p>
         </div>
         <a
-          href={`${SUGGEST}?grant=${id}`}
+          href={suggestForGrants(id)}
           className="mt-4 flex min-h-13 items-center justify-center rounded-full border-2 border-emphasis px-7 font-bold text-[1.0625rem] text-emphasis hover:bg-tint lg:mt-0"
         >
           Add or update details

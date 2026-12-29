@@ -25,7 +25,17 @@ import { translate } from './languages/words';
 import { MakersPage } from './makers-page';
 import { makerOf, organizationOf } from './organizations';
 import { startRemembering } from './remembered';
-import { type Open, OpenContext, Shell, suggestFor, suggestForHandcycle, WIDTH } from './shell';
+import {
+  type Open,
+  OpenContext,
+  Shell,
+  suggestFor,
+  suggestForCamp,
+  suggestForGrants,
+  suggestForHandcycle,
+  suggestForItem,
+  WIDTH,
+} from './shell';
 import { SportPage } from './sport-page';
 import { HANDCYCLING_ONLY, isSport, sportName } from './sports';
 
@@ -92,10 +102,16 @@ function pageFor(
     return {
       title: type.name,
       body: later(<TypePage key={value} sport={type.sport} type={type.id} day={day} />),
+      suggest: suggestForItem(type.name),
     };
   if (kind === 'equipment') return { title: 'Equipment', body: <EquipmentPage /> };
   const item = kind === 'item' && itemName(value);
-  if (item) return { title: item, body: later(<ItemPage key={value} slug={value} day={day} />) };
+  if (item)
+    return {
+      title: item,
+      body: later(<ItemPage key={value} slug={value} day={day} />),
+      suggest: suggestForItem(item),
+    };
   if (kind === 'map' && (isSport(value) || value === 'makers' || value === 'grants')) {
     const names = { makers: MAKERS_TITLE, grants: 'Grant organizations' };
     return {
@@ -114,7 +130,12 @@ function pageFor(
     };
   if (kind === 'camp') {
     const camp = campOf(value);
-    if (camp) return { title: camp.name, body: <CampPage key={value} camp={camp} day={day} /> };
+    if (camp)
+      return {
+        title: camp.name,
+        body: <CampPage key={value} camp={camp} day={day} />,
+        suggest: suggestForCamp(camp.id),
+      };
   }
   if (kind === 'org') {
     const organization = organizationOf(value);
@@ -151,6 +172,7 @@ function pageFor(
     return {
       title: `${funder.name} grants`,
       body: <FunderPage key={value} funder={funder} day={day} />,
+      suggest: suggestForGrants(funder.id),
     };
   return { title: null, body: <LandingPage day={day} kind={null} /> };
 }

@@ -57,7 +57,7 @@ export function CampsPage({ day, sport }: { day: string; sport: SportId | null }
       <p className="mt-8 text-ink2">
         Checked on {dayWords(CAMPS_CHECKED)} on each organizer’s website. Look there before you make
         plans, since dates change.{' '}
-        <a href={SUGGEST} className={LINK}>
+        <a href={`${SUGGEST}?camp`} className={LINK}>
           Tell us about a camp that’s missing
         </a>
       </p>
