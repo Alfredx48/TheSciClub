@@ -27,7 +27,7 @@ export interface SignInDetails {
   email: string | null;
   /** An address waiting for its link to be opened. */
   pendingEmail: string | null;
-  pendingEmailSentAt?: number;
+  pendingEmailSentAt?: number | null;
   /** Google's address, when Google is linked and has given one. */
   googleAddress: string | null;
   providers: { google: UserIdentity | null; apple: UserIdentity | null; email: boolean };
@@ -61,7 +61,7 @@ export function readSignInDetails(user: User): SignInDetails {
     pendingEmail: pendingAddress(user, confirmed),
     pendingEmailSentAt:
       Date.parse((user.new_email ? user.email_change_sent_at : user.confirmation_sent_at) ?? '') ||
-      undefined,
+      null,
     googleAddress: identityEmail(google),
     providers: { google, apple, email: identities.some((i) => i.provider === 'email') },
   };
