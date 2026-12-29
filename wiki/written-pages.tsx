@@ -28,6 +28,7 @@ import {
   organizationOf,
 } from './organizations';
 import { robotsTxt } from './robots';
+import { SUGGEST } from './shell';
 import { HANDCYCLING_ONLY, SPORTS } from './sports';
 
 /**
@@ -259,9 +260,13 @@ export const sitemaps = (): [name: string, xml: string][] => [
     `sitemap-${language}.xml`,
     xml(
       'urlset',
-      PAGES.filter(({ hidden }) => !hidden).map(
-        ({ page }) => `<url><loc>${SITE}${hrefOf(page, '', language)}</loc></url>`,
-      ),
+      [
+        ...PAGES.filter(({ hidden }) => !hidden).map(
+          ({ page }) => `${SITE}${hrefOf(page, '', language)}`,
+        ),
+        // The form for updates, in English only: cloudflare/wiki/worker.ts answers it.
+        ...(language === 'en' ? [SUGGEST] : []),
+      ].map((address) => `<url><loc>${address}</loc></url>`),
     ),
   ]),
   [
