@@ -17,6 +17,7 @@ import { GOOGLE_RETURN_PARAM } from '@/lib/google-sign-in';
 import { useKeptRead } from '@/lib/kept-reads';
 import { useMeSummary } from '@/lib/me-summary';
 import { useOwnMember } from '@/lib/members';
+import { TrialSettingsSection } from '@/lib/posthog/mount';
 import { isNative } from '@/lib/standalone';
 import { appFeedbackRoom } from '@/routes/home/feedback-card';
 import { MENTOR_ALLOWANCE } from '@/routes/invites/mentor-invites';
@@ -542,6 +543,7 @@ export default function MePage() {
                     <DebugMode />
                   </section>
                 ) : null}
+                <TrialSettingsSection />
               </div>
             </div>
           </TabPanel>

@@ -1,0 +1,255 @@
+import { useLayoutEffect, useSyncExternalStore } from 'react';
+import { getTrialAuthSession, subscribeTrialAuth } from '@/lib/posthog/auth-bridge';
+import {
+  getTrialConsent,
+  setAnalyticsConsent,
+  setReplayConsent,
+  subscribeTrialConsent,
+} from '@/lib/posthog/consent';
+import { getTrialRuntime, type TrialUiStatus } from '@/lib/posthog/runtime';
+import { isBannerEligiblePath } from '@/lib/posthog/screens';
+import { cn } from '@/lib/utils';
+
+function isSignedOut(): boolean {
+  return getTrialAuthSession() === null;
+}
+
+function subscribeUiStatus(listener: () => void): () => void {
+  return getTrialRuntime().subscribeUiStatus(listener);
+}
+
+function getUiStatusSnapshot(): TrialUiStatus {
+  return getTrialRuntime().getUiStatus();
+}
+
+/**
+ * Voluntary, no-credential consent banner shown on safe entry screens
+ * (including pre-login /join and signed-in tabs) until the tester chooses.
+ */
+export function TrialConsentBanner({ pathname }: { pathname: string }) {
+  const consent = useSyncExternalStore(subscribeTrialConsent, getTrialConsent, getTrialConsent);
+  const status = useSyncExternalStore(subscribeUiStatus, getUiStatusSnapshot, getUiStatusSnapshot);
+  const cleanPath = pathname.replace(/\/+$/, '') || '/';
+
+  // The Join screens have no Settings link, so keep withdrawal in the form.
+  const signedOut = useSyncExternalStore(subscribeTrialAuth, isSignedOut, isSignedOut);
+  if (!consent.privacySignal && cleanPath === '/join' && consent.analyticsChoice === 'granted') {
+    return (
+      <aside
+        aria-label="Test site analytics choice"
+        data-trial-sensitive=""
+        className="mx-auto my-3 flex flex-wrap max-w-[460px] items-center justify-between gap-2 rounded-[12px] border border-line bg-paper/95 px-3 py-1.5 shadow-sm backdrop-blur-sm"
+      >
+        <span className="min-w-0 flex-1 text-[0.78125rem] text-ink2 leading-snug">
+          {status.killSwitch
+            ? 'Test analytics is paused by the test server.'
+            : signedOut
+              ? 'Test analytics is on until you sign in.'
+              : 'Test analytics is on for this account.'}
+        </span>
+        <button
+          type="button"
+          onClick={() => {
+            setAnalyticsConsent('declined');
+          }}
+          className="min-h-[32px] flex-none whitespace-nowrap rounded-[8px] border border-line bg-canvas px-2.5 py-1 font-bold text-[0.75rem] text-ink hover:bg-tint"
+        >
+          Turn off test analytics
+        </button>
+      </aside>
+    );
+  }
+
+  if (
+    consent.privacySignal ||
+    consent.analyticsChoice !== 'unset' ||
+    status.killSwitch ||
+    !isBannerEligiblePath(pathname)
+  ) {
+    return null;
+  }
+
+  const positionClass =
+    cleanPath === '/join'
+      ? 'my-3 max-w-[460px]'
+      : 'fixed inset-x-3 z-40 bottom-[calc(4.5rem_+_env(safe-area-inset-bottom))] max-w-[520px] md:bottom-4';
+
+  return (
+    <aside
+      aria-label="Test site analytics choice"
+      data-trial-sensitive=""
+      className={cn(
+        'mx-auto rounded-[16px] border border-line bg-paper p-3.5 shadow-lg',
+        positionClass,
+      )}
+    >
+      <p className="font-extrabold font-head text-[0.9375rem] text-ink">
+        Help test how this site works?
+      </p>
+      <p className="mt-1 text-[0.8125rem] text-ink2 leading-[1.45]">
+        With your permission, PostHog counts screens, button taps, time spent, scrolling and errors.{' '}
+        {signedOut
+          ? 'This choice covers signed-out activity. We’ll ask again after you sign in.'
+          : 'A coded ID connects your visits across devices. You can turn this off in Settings.'}
+      </p>
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          onClick={() => {
+            setAnalyticsConsent('granted');
+          }}
+          className="min-h-[40px] rounded-[10px] bg-action px-3.5 py-2 font-bold text-[0.875rem] text-white hover:bg-action-hi"
+        >
+          Allow test analytics
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            setAnalyticsConsent('declined');
+          }}
+          className="min-h-[40px] rounded-[10px] border border-line bg-canvas px-3.5 py-2 font-bold text-[0.875rem] text-ink hover:bg-tint"
+        >
+          No thanks
+        </button>
+      </div>
+    </aside>
+  );
+}
+
+/** Persistent visible indicator with immediate Stop whenever masked playback is running. */
+export function TrialRecordingIndicator() {
+  const status = useSyncExternalStore(subscribeUiStatus, getUiStatusSnapshot, getUiStatusSnapshot);
+  useLayoutEffect(() => {
+    const runtime = getTrialRuntime();
+    runtime.setRecordingControlMounted(true);
+    return () => {
+      runtime.setRecordingControlMounted(false);
+    };
+  }, []);
+  if (!status.recordingActive) return null;
+
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex flex-none items-center justify-center gap-2 border-line border-t bg-paper px-3 py-1.5"
+    >
+      <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-red-600" />
+      <span className="font-bold text-[0.78125rem] text-ink">Masked test recording</span>
+      <button
+        type="button"
+        onClick={() => {
+          getTrialRuntime().stopReplayByUser();
+        }}
+        className="min-h-[44px] rounded-full bg-action px-2.5 py-1 font-bold text-[0.75rem] text-white hover:bg-action-hi"
+      >
+        Stop
+      </button>
+    </div>
+  );
+}
+
+/**
+ * Signed-in Settings card (Me -> Settings) with separate voluntary switches
+ * for test analytics and geometry-only masked playback.
+ */
+export function TrialSettingsCard() {
+  const consent = useSyncExternalStore(subscribeTrialConsent, getTrialConsent, getTrialConsent);
+  const status = useSyncExternalStore(subscribeUiStatus, getUiStatusSnapshot, getUiStatusSnapshot);
+  // Always allow withdrawing an existing opt-in even if flags failed or kill_switch is on.
+  const analyticsDisabled =
+    consent.privacySignal || (!consent.analyticsAllowed && status.killSwitch);
+  const replayDisabled =
+    consent.privacySignal ||
+    !consent.analyticsAllowed ||
+    (!consent.replayAllowed && status.killSwitch);
+
+  return (
+    <div className="space-y-2.5">
+      <div className="rounded-[17px] border border-line bg-paper p-3.5">
+        <div className="flex items-center gap-3.5">
+          <div className="min-w-0 flex-1">
+            <p className="font-extrabold font-head text-[0.96875rem] text-ink">
+              Test site analytics
+            </p>
+            <p className="mt-0.5 text-[0.8125rem] text-ink2 leading-[1.45]">
+              {consent.privacySignal
+                ? 'Off because your browser sends Do Not Track or Global Privacy Control.'
+                : consent.analyticsAllowed
+                  ? status.killSwitch
+                    ? 'On for this account, currently paused by the test server. You can turn it off anytime.'
+                    : 'On for this account. Sends broad screen counts, fixed actions, and timings to PostHog (US) using a coded ID.'
+                  : 'Off. Turn on to help evaluate PostHog on this test site. Never sends names, messages, or private pages.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={consent.analyticsAllowed}
+            aria-label="Test site analytics"
+            disabled={analyticsDisabled}
+            data-target="small"
+            onClick={() => {
+              setAnalyticsConsent(consent.analyticsAllowed ? 'declined' : 'granted');
+            }}
+            className={cn(
+              'relative h-[30px] w-[52px] flex-none rounded-full transition-colors disabled:opacity-50',
+              consent.analyticsAllowed ? 'bg-action hover:bg-action-hi' : 'bg-line hover:bg-grey',
+            )}
+          >
+            <span
+              className={cn(
+                'absolute top-[3px] h-6 w-6 rounded-full bg-paper transition-[left]',
+                consent.analyticsAllowed ? 'left-[25px]' : 'left-[3px]',
+              )}
+            />
+          </button>
+        </div>
+      </div>
+
+      <div className="rounded-[17px] border border-line bg-paper p-3.5">
+        <div className="flex items-center gap-3.5">
+          <div className="min-w-0 flex-1">
+            <p className="font-extrabold font-head text-[0.96875rem] text-ink">
+              Masked test recording
+            </p>
+            <p className="mt-0.5 text-[0.8125rem] text-ink2 leading-[1.45]">
+              {consent.privacySignal
+                ? 'Off while Do Not Track or Global Privacy Control is enabled.'
+                : !consent.analyticsAllowed
+                  ? 'Requires test site analytics above. Sends masked layout boxes only on Home and Events, never Chat or private screens.'
+                  : consent.replayAllowed
+                    ? status.replayServerAllowed
+                      ? 'On for this session on Home and Events. Text and images are hidden. Recording stops on private screens and resets on sign-out.'
+                      : 'You opted in for this session. The test server has paused recording.'
+                    : 'Off. Record layout and interactions on Home and Events for this session. Text and images stay hidden. Tap Stop at any time.'}
+            </p>
+          </div>
+          <button
+            type="button"
+            role="switch"
+            aria-checked={consent.replayAllowed}
+            aria-label="Masked test recording"
+            disabled={replayDisabled}
+            data-target="small"
+            onClick={() => {
+              const userId = getTrialAuthSession()?.userId ?? null;
+              setReplayConsent(!consent.replayAllowed, userId);
+            }}
+            className={cn(
+              'relative h-[30px] w-[52px] flex-none rounded-full transition-colors disabled:opacity-50',
+              consent.replayAllowed ? 'bg-action hover:bg-action-hi' : 'bg-line hover:bg-grey',
+            )}
+          >
+            <span
+              className={cn(
+                'absolute top-[3px] h-6 w-6 rounded-full bg-paper transition-[left]',
+                consent.replayAllowed ? 'left-[25px]' : 'left-[3px]',
+              )}
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}

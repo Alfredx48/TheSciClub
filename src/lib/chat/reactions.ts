@@ -4,6 +4,7 @@ import { useRealtimeRows } from '@/lib/chat/realtime';
 import { announcePostViewsChanged } from '@/lib/chat/views';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { onReturnSettled, pageHidden } from '@/lib/page-return';
+import { trackAction } from '@/lib/posthog';
 import { readInBatches } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
 
@@ -421,6 +422,7 @@ export function useReactions(
           return { scope, byTarget: next };
         });
         announce(emoji ? 'Reaction saved.' : 'Reaction removed.');
+        if (emoji) trackAction('reaction_added');
         // A reaction to a post is a view (20261019000000).
         if (kind === 'post') announcePostViewsChanged([target]);
         void read([target]);

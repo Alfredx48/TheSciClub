@@ -2,6 +2,7 @@ import { Capacitor } from '@capacitor/core';
 import { useCallback, useEffect, useState } from 'react';
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { appVersion, RELEASE, thisDevice } from '@/lib/installed-app';
+import { trackAction } from '@/lib/posthog';
 import { onForgetSharedReads } from '@/lib/shared-reads';
 import { sessionIdOf } from '@/lib/sign-in-record';
 import { isNative, isStandalone } from '@/lib/standalone';
@@ -832,6 +833,7 @@ export function useNotificationKinds(userId: string | null) {
             setError(describeError(writeError, 'That setting was not changed.'));
             return;
           }
+          trackAction('notification_preferences_saved');
           setMuted((current) => {
             const next = new Set(current);
             if (turningOff) next.add(kind);

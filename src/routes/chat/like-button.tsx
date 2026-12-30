@@ -155,6 +155,7 @@ export function PostLikes({
               if (myVote !== 1) setPulse((n) => n + 1);
               onToggle();
             }}
+            data-trial-control="react"
             aria-pressed={unknown ? undefined : myVote === 1}
             aria-label={
               unknown

@@ -1,5 +1,6 @@
 import { useEffect, useId, useState } from 'react';
 import { describeError } from '@/lib/describe-error';
+import { trackAction } from '@/lib/posthog';
 import { getSupabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
 
@@ -74,6 +75,7 @@ export function NotificationVolume() {
       setError(describeError(failed, 'It was not changed.'));
       return;
     }
+    trackAction('notification_preferences_saved');
     if (isLevel(data)) setLevel(data);
   }
 

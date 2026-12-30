@@ -16,8 +16,10 @@ import { describeError, describeThrown, type Failure } from '@/lib/describe-erro
 import { missingFunction } from '@/lib/device';
 import { forgetHomeFeeds } from '@/lib/home/last-seen';
 import { holdReturn } from '@/lib/page-return';
+import { trackAction } from '@/lib/posthog';
 import { readPages } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
+import { trialOutcome } from '@/lib/trial-outcome';
 import { earnedForTopic, earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 
 /**
@@ -1131,12 +1133,27 @@ export function useTopicRealtime(
 export type ChatWriteResult<T> = { ok: true; value: T } | { ok: false; error: string };
 
 /**
+ * A post or reply sent, for the tests-only analytics trial. Nothing at all for
+ * an anonymous one: the moment it went out, beside the moment it appeared,
+ * would say who wrote it.
+ */
+function countPost<T extends { ok: boolean }>(work: Promise<T>, anonymous: boolean): Promise<T> {
+  if (anonymous) return work;
+  trackAction('post_started');
+  return trialOutcome(work, 'post_published', 'post_failed');
+}
+
+/**
  * Start a topic: the title and the first post, in one transaction.
  *
  * Returns the new topic's id so the caller can go straight to it, which is also
  * what marks it read — see the unread note in 20260918050000.
  */
-export async function createTopic(
+export function createTopic(...post: Parameters<typeof writeTopic>): ReturnType<typeof writeTopic> {
+  return countPost(writeTopic(...post), post[5] === true);
+}
+
+async function writeTopic(
   roomId: string,
   title: string,
   body: string,
@@ -1204,7 +1221,11 @@ const POST_REFUSALS = {
 };
 
 /** Post a reply. The insert policy is what decides; this only asks. */
-export async function sendPost(
+export function sendPost(...post: Parameters<typeof writePost>): ReturnType<typeof writePost> {
+  return countPost(writePost(...post), post[5] === true);
+}
+
+async function writePost(
   topicId: string,
   authorId: string,
   body: string,

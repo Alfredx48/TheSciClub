@@ -41,11 +41,12 @@ import { cn } from '@/lib/utils';
  */
 
 const TABS = [
-  { to: '/home', label: 'Home', Icon: HomeIcon },
-  { to: '/peers', label: 'Peers', Icon: PeersIcon },
-  { to: '/chat', label: 'Chat', Icon: ChatIcon },
-  { to: '/events', label: 'Events', Icon: EventsIcon },
-  { to: '/me', label: 'Me', Icon: MeIcon },
+  { to: '/home', label: 'Home', Icon: HomeIcon, control: 'home' },
+  { to: '/peers', label: 'Peers', Icon: PeersIcon, control: 'peers' },
+  // Chat has no control name in the analytics trial (trial-contract.ts).
+  { to: '/chat', label: 'Chat', Icon: ChatIcon, control: undefined },
+  { to: '/events', label: 'Events', Icon: EventsIcon, control: 'events' },
+  { to: '/me', label: 'Me', Icon: MeIcon, control: 'me' },
 ] as const;
 
 // Which tab a screen lights is lit-tab.ts, shared with the line back.
@@ -248,7 +249,7 @@ export function AppNav() {
           'md:tablet:justify-between md:tablet:px-2',
         )}
       >
-        {TABS.map(({ to, label, Icon }) => {
+        {TABS.map(({ to, label, Icon, control }) => {
           const isActive = lit === to;
           // Every tab opens on its first screen (the owner, 2026-11-19: "When
           // I tap on home it should take me to home, not the last page I was
@@ -264,6 +265,7 @@ export function AppNav() {
             <Link
               key={to}
               to={points ? '/me/journey' : destination}
+              data-trial-control={control}
               onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
                 if (points) {

@@ -20,6 +20,7 @@ import { injuryDateLabel, timeSinceLabel } from '@/lib/injury';
 import { useBrowseMember, useOwnMember } from '@/lib/members';
 import { useMemberOrganizations } from '@/lib/organization-members';
 import { organizationByName, useOrganizations } from '@/lib/organizations';
+import { trackAction } from '@/lib/posthog';
 import { usePhoto } from '@/lib/use-photo';
 import { ContinueInRooms } from '@/routes/chat/continue-in-room';
 import { ItemActions } from '@/routes/chat/item-actions';
@@ -436,6 +437,10 @@ function MemberProfile({ onBlocked, held }: { onBlocked: () => void; held: boole
     loaded && mentorOf?.memberId === loaded.id
       ? withMentorOf(loaded, mentorOf.organizations)
       : loaded;
+  const openedId = held ? undefined : member?.id;
+  useEffect(() => {
+    if (openedId) trackAction('peer_opened');
+  }, [openedId]);
   // Before the early returns: hooks cannot run conditionally, and every
   // branch below this either renders the profile or does not need the list.
   const account = useAccount();

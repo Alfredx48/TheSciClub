@@ -6,7 +6,7 @@ import { TILES_ORIGIN } from '@/lib/map/tiles';
 import { VISIT_LOG } from '@/lib/visit-log';
 import { COUNT_HOME } from '@/lib/web-analytics';
 import SHELL from '../index.html?raw';
-import { APP_FRAMES, nativeCsp, webCsp } from '../native-csp';
+import { APP_FRAMES, nativeCsp, TRIAL_API_ORIGIN, webCsp } from '../native-csp';
 import NETLIFY from '../netlify.toml?raw';
 
 /**
@@ -228,5 +228,18 @@ describe("the store app's Content-Security-Policy", () => {
     expect(appDirective('frame-ancestors')).toEqual([]);
     expect(appDirective('worker-src')).toEqual([]);
     expect(appDirective('manifest-src')).toEqual([]);
+  });
+
+  it('adds only the test analytics gateway to native connect-src when explicitly requested', () => {
+    expect(app).not.toContain('tests.thesciclub.com');
+    const trial = nativeCsp(webCsp(NETLIFY), TRIAL_API_ORIGIN);
+    const trialConnect =
+      trial
+        .split(';')
+        .map((part) => part.trim().split(/\s+/))
+        .find(([key]) => key === 'connect-src')
+        ?.slice(1) ?? [];
+    expect(trialConnect).toContain(TRIAL_API_ORIGIN);
+    expect(trialConnect.slice(0, -1)).toEqual(appDirective('connect-src'));
   });
 });

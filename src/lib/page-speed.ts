@@ -1,6 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 import { matchPath } from 'react-router-dom';
 import { debugCards, debugRequest, debugScreen } from '@/lib/debug-log';
+import { notifyTrialScreenReady } from '@/lib/posthog/auth-bridge';
 import { isStandalone } from '@/lib/standalone';
 import {
   logBack,
@@ -609,12 +610,14 @@ export function cardsShown(): void {
     debugCards(visit.path, performance.now() - visit.at);
     if (visit.opened) openedContentAt = performance.now();
     if (visit.hidden || document.visibilityState === 'hidden') return;
+    const readyMs = performance.now() - visit.at;
+    notifyTrialScreenReady(visit.path, readyMs);
     if (visit === current) logContent(performance.now());
     push({
       kind: 'load',
       screen: screenOf(visit.path),
       metric: visit.opened ? 'cards-after-open' : 'cards-after-tap',
-      ms: performance.now() - visit.at,
+      ms: readyMs,
       ok: true,
     });
   };

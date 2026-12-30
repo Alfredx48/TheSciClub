@@ -12,12 +12,10 @@
 import eventPreview from '../netlify/edge-functions/event-preview.ts';
 import topicPreview from '../netlify/edge-functions/topic-preview.ts';
 import youtubeEmbed from '../netlify/edge-functions/youtube-embed.ts';
-import { sections } from '../src/lib/count-sections.ts';
 import { homeFirst } from './home-first.ts';
 
 export interface Env {
   ASSETS: { fetch(request: Request): Promise<Response> };
-  POSTHOG_PROJECT_TOKEN?: string;
   VITE_SUPABASE_URL?: string;
   VITE_SUPABASE_ANON_KEY?: string;
 }
@@ -44,7 +42,6 @@ export default {
       env: { get: (name: string) => settings[name] },
     };
     const url = new URL(request.url);
-    if (url.pathname === '/page-count') return countPage(request, env.POSTHOG_PROJECT_TOKEN);
     if (url.pathname === '/near') {
       return near(request);
     }
@@ -114,39 +111,4 @@ export function near({ cf }: FromCloudflare): Response {
     { latitude: rounded(cf?.latitude), longitude: rounded(cf?.longitude) },
     { headers: { 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex' } },
   );
-}
-
-// Use only broad categories, never a supplied address or a stable visitor ID.
-async function countPage(request: Request, token?: string): Promise<Response> {
-  const origin = 'https://tests.thesciclub.com';
-  const section = request.headers.get('X-Section');
-  if (
-    !token ||
-    request.method !== 'POST' ||
-    request.headers.get('Origin') !== origin ||
-    !section ||
-    !sections.has(section) ||
-    request.headers.get('Sec-GPC') === '1' ||
-    request.headers.get('DNT') === '1'
-  ) {
-    return notFound();
-  }
-  const result = await fetch('https://us.i.posthog.com/i/v0/e/', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({
-      api_key: token,
-      event: '$pageview',
-      distinct_id: crypto.randomUUID(),
-      properties: {
-        $current_url: origin + '/' + section,
-        $pathname: '/' + section,
-        $host: 'tests.thesciclub.com',
-        $process_person_profile: false,
-        $geoip_disable: true,
-        $ip: '127.0.0.1',
-      },
-    }),
-  });
-  return new Response(null, { status: result.ok ? 204 : 502 });
 }

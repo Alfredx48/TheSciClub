@@ -37,6 +37,7 @@ import {
 import { useKeyboardScroll } from '@/lib/keyboard-scroll';
 import { prefetchMap } from '@/lib/map';
 import { afterFirstContent, noteScreen } from '@/lib/page-speed';
+import { TrialAnalyticsMount, TrialRecordingRow } from '@/lib/posthog/mount';
 import { FollowNotification } from '@/lib/push/follow-notification';
 import { OpenedNotification } from '@/lib/push/opened-notification';
 import { openedWithRef, takeRef } from '@/lib/share-refs';
@@ -585,6 +586,7 @@ function ShellContent() {
           </Routes>
         </Suspense>
       </main>
+      <TrialRecordingRow />
       {/* After the screen and before the tab bar on a phone (the nav is
           ordered last there): it pushes the screen up rather than covering
           it. Phones' browsers only; see install-nudge.tsx. */}
@@ -626,7 +628,9 @@ export default function App() {
         <CountVisit />
         <ShareRefCapture />
         <FollowNotification />
-        <AppRoutes />
+        <TrialAnalyticsMount>
+          <AppRoutes />
+        </TrialAnalyticsMount>
         {/* Over every screen, onboarding included: the database has moved on
             from this copy of the app (src/lib/out-of-step.ts). */}
         <OutOfStepNotice />

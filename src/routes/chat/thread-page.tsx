@@ -43,6 +43,7 @@ import { describeThrown } from '@/lib/describe-error';
 import { useHoldScroll } from '@/lib/hold-scroll';
 import { MediaReady } from '@/lib/media-ready';
 import { announceNotificationsChanged } from '@/lib/notifications';
+import { trackAction } from '@/lib/posthog';
 import { Composer } from '@/routes/chat/composer';
 import { DeleteConversation } from '@/routes/chat/delete-conversation';
 import { ImportantBanner, ImportantPeopleSheet } from '@/routes/chat/important';
@@ -94,6 +95,9 @@ function ThreadScreen({ threadId }: { threadId: string | undefined }) {
   // (which comes with the conversation's own read) and the blocks are known.
   const peerReads = useRef(false);
   const largeGroup = useRef(false);
+  useEffect(() => {
+    trackAction('chat_opened');
+  }, []);
   const {
     thread,
     messages,

@@ -23,6 +23,7 @@ import {
 } from '@/lib/injury';
 import { MEMBER_TEXT_MAX } from '@/lib/member-limits';
 import { usePhotoUrl } from '@/lib/photos';
+import { trackAction } from '@/lib/posthog';
 import { signInDoor } from '@/lib/sign-in-destination';
 import { getSupabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
@@ -77,6 +78,9 @@ export default function ProfileDetailsPage() {
   const [survey, setSurvey] = useState<{ answers: Answers; declined: Set<string> } | null>(null);
   const [details, setDetails] = useState<MemberDetails | null>(null);
   const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    trackAction('profile_opened');
+  }, []);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // What is typed in the date boxes, kept apart from `details` because a

@@ -19,4 +19,8 @@ interface ImportMetaEnv {
   readonly VITE_PHONE_SIGN_IN?: string;
   /** Live updates transport: defaults to per-member Broadcast; set "postgres_changes" to fall back. */
   readonly VITE_LIVE_UPDATES?: string;
+  /** Tests-only PostHog comparison trial (src/lib/posthog/index.ts); off when unset. */
+  readonly VITE_POSTHOG_TRIAL?: string;
+  /** Expected test Supabase URL for native trial builds (no fallback; fail closed when unset). */
+  readonly VITE_TRIAL_TEST_URL?: string;
 }

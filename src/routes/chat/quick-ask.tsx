@@ -6,6 +6,7 @@ import { roomsByCategory } from '@/lib/chat/rooms';
 import { createTopic } from '@/lib/chat/topics';
 import type { ChatRoom } from '@/lib/chat/types';
 import { describeThrown } from '@/lib/describe-error';
+import { usePauseTrialReplay } from '@/lib/posthog';
 import { noteSent } from '@/lib/push/notifications';
 import { DraftStatus, type DraftStorage } from '@/routes/chat/draft-status';
 import { useMentionSuggestions } from '@/routes/chat/mention-suggestions';
@@ -114,6 +115,9 @@ export function QuickAsk({
   const words = text.trim();
   const started = text.length > 0;
   const expanded = started || focused || held;
+  const isIdleCollapsed = !expanded && !saving && failure === null;
+
+  usePauseTrialReplay(!isIdleCollapsed);
 
   useEffect(() => {
     if (expanded) onOpen?.();
@@ -153,6 +157,7 @@ export function QuickAsk({
   return (
     <form
       ref={form}
+      data-trial-no-capture="true"
       onPointerDown={() => {
         setHeld(true);
       }}
@@ -207,6 +212,7 @@ export function QuickAsk({
       <textarea
         id={`${id}-text`}
         ref={box}
+        data-trial-idle-editor={isIdleCollapsed ? 'true' : undefined}
         rows={expanded ? 3 : 1}
         maxLength={LIMIT}
         value={text}
@@ -287,6 +293,8 @@ export function QuickAsk({
           <div className="mt-2.5 flex flex-wrap items-center gap-2">
             <button
               type="submit"
+              // An anonymous post's press is not counted: its moment would say whose it is.
+              data-trial-control={anonymous ? undefined : 'new_post'}
               disabled={!words || !room || saving}
               className="min-h-[44px] flex-1 rounded-[12px] bg-gold px-5 font-bold font-head text-[0.9375rem] text-on-gold transition-colors hover:bg-gold-hi disabled:opacity-40"
             >

@@ -1,5 +1,6 @@
 import { describeError, describeThrown } from '@/lib/describe-error';
 import { formatPhoneInput, toE164 } from '@/lib/phone';
+import { trackAction } from '@/lib/posthog';
 import { hintSignIn } from '@/lib/sign-in-record';
 import { siteOrigin } from '@/lib/site-origin';
 import { getSupabase } from '@/lib/supabase';
@@ -181,6 +182,7 @@ export async function createTextInvite(input: {
     if (typeof row?.invite_id !== 'string' || typeof row.token !== 'string') {
       return { ok: false, error: 'The invite was not added.' };
     }
+    trackAction('invite_created');
     return { ok: true, value: { inviteId: row.invite_id, token: row.token } };
   } catch (e) {
     return { ok: false, error: describeThrown(e, 'The invite was not added.') };

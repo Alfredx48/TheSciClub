@@ -31,6 +31,7 @@ import { tellOtherTabs } from '@/lib/read-elsewhere';
 import { pacedDelay } from '@/lib/read-pacing';
 import { readPages } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
+import { trialOutcome } from '@/lib/trial-outcome';
 import { draftIdentity, pendingSend, UNCONFIRMED_SEND } from './pending-send';
 import { retrySend } from './send-retry';
 
@@ -2280,7 +2281,13 @@ function unconfirmedSend() {
 }
 
 /** Say something. The insert policy is what decides; this only asks. */
-export async function sendMessage(
+export function sendMessage(
+  ...message: Parameters<typeof writeMessage>
+): ReturnType<typeof writeMessage> {
+  return trialOutcome(writeMessage(...message), 'message_sent', 'message_failed');
+}
+
+async function writeMessage(
   threadId: string,
   authorId: string,
   body: string,

@@ -1,9 +1,11 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
+import { Activity } from 'react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import type * as Topics from '@/lib/chat/topics';
 import type { ChatRoom } from '@/lib/chat/types';
+import { hasSensitiveOverlay } from '@/lib/posthog/replay';
 import { QuickAsk } from '@/routes/chat/quick-ask';
 import { makeRoom } from '@/test/factory';
 
@@ -251,5 +253,60 @@ describe('questions already asked', () => {
       'Something new',
     );
     expect(screen.queryByText('Already asked')).toBeNull();
+  });
+
+  it('marks collapsed empty QuickAsk safe for trial capture, pauses on focus/draft, and does not block hidden Activity tabs', async () => {
+    const user = userEvent.setup();
+    const { rerender } = render(
+      <MemoryRouter initialEntries={['/home']}>
+        <Activity mode="visible">
+          <div>
+            <QuickAsk rooms={rooms} memberId="member-one" />
+          </div>
+        </Activity>
+      </MemoryRouter>,
+    );
+
+    const box = screen.getByRole('textbox', { name: 'Ask or post to the club' });
+    expect(box.closest('form')).toHaveAttribute('data-trial-no-capture', 'true');
+    expect(box).toHaveAttribute('data-trial-idle-editor', 'true');
+    expect(hasSensitiveOverlay()).toBe(false);
+
+    // Focusing/typing immediately removes idle marker and pauses capture.
+    await user.click(box);
+    expect(box).not.toHaveAttribute('data-trial-idle-editor');
+    expect(hasSensitiveOverlay()).toBe(true);
+
+    await user.type(box, 'Private question draft');
+    expect(hasSensitiveOverlay()).toBe(true);
+
+    // Hiding the Home tab with React <Activity mode="hidden"> (e.g. navigating to Events)
+    // must NOT keep blocking capture on the newly visible tab.
+    rerender(
+      <MemoryRouter initialEntries={['/events']}>
+        <Activity mode="hidden">
+          <div>
+            <QuickAsk rooms={rooms} memberId="member-one" />
+          </div>
+        </Activity>
+      </MemoryRouter>,
+    );
+    expect(hasSensitiveOverlay()).toBe(false);
+
+    // Showing Home again with the draft still present keeps Home paused until cleared.
+    rerender(
+      <MemoryRouter initialEntries={['/home']}>
+        <Activity mode="visible">
+          <div>
+            <QuickAsk rooms={rooms} memberId="member-one" />
+          </div>
+        </Activity>
+      </MemoryRouter>,
+    );
+    expect(hasSensitiveOverlay()).toBe(true);
+
+    await user.click(screen.getByRole('button', { name: 'Close without posting' }));
+    expect(box).toHaveAttribute('data-trial-idle-editor', 'true');
+    expect(hasSensitiveOverlay()).toBe(false);
   });
 });

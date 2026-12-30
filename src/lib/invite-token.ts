@@ -1,3 +1,4 @@
+import { trackAction } from '@/lib/posthog';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -119,5 +120,7 @@ export async function claimHeldInvite(): Promise<'none' | 'claimed' | 'refused' 
   const result = await getSupabase().rpc('claim_invite', { token });
   if (result.error) return 'failed';
   forgetInviteToken();
-  return (result.data as unknown) === true ? 'claimed' : 'refused';
+  if ((result.data as unknown) !== true) return 'refused';
+  trackAction('invite_accepted');
+  return 'claimed';
 }

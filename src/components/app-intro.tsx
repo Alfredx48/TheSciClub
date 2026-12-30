@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation, useSearchParams } from 'react-router-dom';
 import { useAccount } from '@/lib/account';
 import { markIntroPending, markTabSeen, tabTipsDue, tipsFor } from '@/lib/app-intro';
+import { usePauseTrialReplay } from '@/lib/posthog';
 
 /** How long a step waits for what it circles before showing its words alone. */
 const WAIT_MS = 6000;
@@ -142,6 +143,8 @@ export function AppIntro() {
       delete document.documentElement.dataset.intro;
     };
   }, [running]);
+
+  usePauseTrialReplay(running);
 
   if (!current || !showing || !memberId) return null;
 

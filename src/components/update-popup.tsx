@@ -1,4 +1,5 @@
 import { type ReactNode, useEffect, useId, useRef } from 'react';
+import { usePauseTrialReplay } from '@/lib/posthog';
 
 const BUTTON =
   'flex min-h-[44px] w-full items-center justify-center rounded-[12px] px-4 font-bold font-head text-[0.9375rem]';
@@ -22,6 +23,7 @@ export function UpdatePopup({
   onNotNow: () => void;
   children: ReactNode;
 }) {
+  usePauseTrialReplay(true);
   const titleId = useId();
   const textId = useId();
   const heading = useRef<HTMLHeadingElement>(null);

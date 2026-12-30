@@ -43,6 +43,7 @@ function ShareButton({
     <>
       <button
         type="button"
+        data-trial-control="share"
         aria-haspopup="dialog"
         aria-label={label}
         onClick={() => {

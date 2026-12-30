@@ -4,6 +4,9 @@ import { Search, X } from 'lucide-react';
  * A search box in a screen's header, filling the row beside Filter (the owner,
  * 2026-11-01). Each letter filters what is below; there is no
  * button to press. 16px text, or Safari zooms the page when it is tapped.
+ *
+ * It is always on Events, so the trial's recording runs past it while it is
+ * empty and not being typed in (src/lib/posthog/replay.ts), and never draws it.
  */
 export function HeaderSearch({
   label,
@@ -17,7 +20,7 @@ export function HeaderSearch({
   onChange: (next: string) => void;
 }) {
   return (
-    <div className="relative min-w-0 flex-1">
+    <div data-trial-no-capture="true" className="relative min-w-0 flex-1">
       <Search
         className="-translate-y-1/2 pointer-events-none absolute top-1/2 left-3 h-[16px] w-[16px] text-grey"
         strokeWidth={2}
@@ -25,6 +28,7 @@ export function HeaderSearch({
       />
       <input
         type="search"
+        data-trial-idle-editor={value === '' ? 'true' : undefined}
         value={value}
         onChange={(event) => {
           onChange(event.target.value);

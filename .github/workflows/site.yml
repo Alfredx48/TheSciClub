@@ -56,6 +56,21 @@ jobs:
       - name: Install
         run: pnpm install --frozen-lockfile
 
+      - name: Check test analytics configuration
+        id: trial
+        if: github.ref == 'refs/heads/tests' && vars.TRIAL_ENABLED == '1'
+        env:
+          POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
+          TRIAL_MEMBER_SECRET: ${{ secrets.TRIAL_MEMBER_SECRET }}
+          TRIAL_TEST_JWKS: ${{ vars.TRIAL_TEST_JWKS }}
+        run: |
+          set -euo pipefail
+          if [[ -n "$POSTHOG_PROJECT_TOKEN" && -n "$TRIAL_TEST_JWKS" && "$TRIAL_MEMBER_SECRET" =~ ^[a-f0-9]{64}$ ]]; then
+            echo 'enabled=1' >> "$GITHUB_OUTPUT"
+          else
+            echo '::warning::Test analytics disabled for this build. Check the project token, test signing keys and member secret.'
+          fi
+
       - name: Build
         env:
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
@@ -65,6 +80,7 @@ jobs:
           VITE_APPLE_SIGN_IN: ${{ vars.VITE_APPLE_SIGN_IN }}
           VITE_PHONE_SIGN_IN: ${{ vars.VITE_PHONE_SIGN_IN }}
           TEST_SUPABASE_REF: ${{ vars.TEST_SUPABASE_REF }}
+          TRIAL_ENABLED: ${{ steps.trial.outputs.enabled }}
         run: |
           set -euo pipefail
           for name in VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY; do
@@ -78,6 +94,9 @@ jobs:
               || { echo "::error::site-tests must name its test project in both variables"; exit 1; }
             # A green icon, so the test site and its notifications cannot be taken for the club's.
             cp tests-site/icons/* public/
+          fi
+          if [[ "$GITHUB_REF" == refs/heads/tests && "$TRIAL_ENABLED" == 1 ]]; then
+            export VITE_POSTHOG_TRIAL=1
           fi
           pnpm build
           node scripts/cloudflare-site.mjs
@@ -95,6 +114,15 @@ jobs:
       - name: Deploy
         env:
           POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
+          TRIAL_MEMBER_SECRET: ${{ secrets.TRIAL_MEMBER_SECRET }}
+          TRIAL_TEST_JWKS: ${{ vars.TRIAL_TEST_JWKS }}
+          TRIAL_RECORDERS: ${{ secrets.TRIAL_RECORDERS }}
+          TRIAL_TESTERS: ${{ secrets.TRIAL_TESTERS }}
+          TRIAL_ENABLED: ${{ steps.trial.outputs.enabled }}
+          TRIAL_REPLAY: ${{ vars.TRIAL_REPLAY }}
+          TRIAL_NATIVE: ${{ vars.TRIAL_NATIVE }}
+          TRIAL_SURVEY_ID: ${{ vars.TRIAL_SURVEY_ID }}
+          TRIAL_QUESTION_ID: ${{ vars.TRIAL_QUESTION_ID }}
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           VITE_SUPABASE_URL: ${{ vars.VITE_SUPABASE_URL }}
@@ -103,9 +131,27 @@ jobs:
           set -euo pipefail
           site=()
           if [ "$GITHUB_REF" = refs/heads/tests ]; then
-            site=(--env tests)
-            if [ -n "$POSTHOG_PROJECT_TOKEN" ]; then
-              site+=(--var "POSTHOG_PROJECT_TOKEN:$POSTHOG_PROJECT_TOKEN")
+            trial=$(mktemp)
+            trap 'rm -f "$trial"' EXIT
+            node --input-type=module - "$trial" <<'JS'
+          import { readdirSync, writeFileSync } from 'node:fs';
+          // Wrangler retains omitted secrets. Overwrite missing values so a removed
+          // tester list or credential cannot survive the next deployment.
+          const keys = ['POSTHOG_PROJECT_TOKEN', 'TRIAL_MEMBER_SECRET', 'TRIAL_TEST_JWKS', 'TRIAL_TESTERS', 'TRIAL_RECORDERS'];
+          const settings = Object.fromEntries(keys.map(key => [key, process.env[key] || 'disabled']));
+          writeFileSync(process.argv[2], JSON.stringify(settings));
+          const scripts = readdirSync('dist/assets').filter(file => /^[a-zA-Z0-9_-]{1,96}\.js$/.test(file))
+            .map(file => 'assets/' + file);
+          writeFileSync('cloudflare/trial-scripts.ts', 'export const trialScripts = ' + JSON.stringify(scripts.join(',')) + ';\n');
+          JS
+            enabled=0
+            if [[ "$TRIAL_ENABLED" == 1 && -n "$POSTHOG_PROJECT_TOKEN" && -n "$TRIAL_TEST_JWKS" && "$TRIAL_MEMBER_SECRET" =~ ^[a-f0-9]{64}$ ]]; then
+              enabled=1
+            fi
+            site=(--env tests --secrets-file "$trial" --var "TRIAL_ENABLED:$enabled"
+                  --var "TRIAL_REPLAY:${TRIAL_REPLAY:-0}" --var "TRIAL_NATIVE:${TRIAL_NATIVE:-0}")
+            if [[ -n "$TRIAL_SURVEY_ID" && -n "$TRIAL_QUESTION_ID" ]]; then
+              site+=(--var "TRIAL_SURVEY_ID:$TRIAL_SURVEY_ID" --var "TRIAL_QUESTION_ID:$TRIAL_QUESTION_ID")
             fi
           fi
           pnpm dlx --allow-build=esbuild --allow-build=workerd wrangler@4.149.0 deploy \

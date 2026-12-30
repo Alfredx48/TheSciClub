@@ -18,6 +18,7 @@ import {
 } from '@/lib/home/last-seen';
 import { DEFAULT_HOME_VIEW } from '@/lib/home/types';
 import { ownRowChanged, readOwnRow, type SharedRow, seedOwnRow } from '@/lib/own-row';
+import { notifyTrialAuth } from '@/lib/posthog/auth-bridge';
 import { forgetThisDevice } from '@/lib/push/notifications';
 import { afterOnScreen, READ_WAIT_MS } from '@/lib/read-limit';
 import { forgetSharedReads } from '@/lib/shared-reads';
@@ -262,6 +263,9 @@ export function useOwnAccount({
       earlyFeed?.abort();
       earlyFeed = undefined;
       const userId = session?.user.id ?? null;
+      notifyTrialAuth(
+        session?.access_token && userId ? { userId, accessToken: session.access_token } : null,
+      );
       reading = userId;
       const request = ++revision;
       // Which return to the app this read vouches for (device-cache.ts).
@@ -415,10 +419,14 @@ export function useOwnAccount({
       // changing reads again.
       if (event === 'SIGNED_OUT' || event === 'PASSWORD_RECOVERY') clearEmailWaits();
       if (event === 'SIGNED_OUT') {
+        notifyTrialAuth(null);
         resetAttachmentUrls();
         void forgetDrafts();
         forgetSharedReads();
         forgetLastSeen();
+      }
+      if (event === 'TOKEN_REFRESHED' && session?.access_token && session.user.id) {
+        notifyTrialAuth({ userId: session.user.id, accessToken: session.access_token });
       }
       if (event === 'INITIAL_SESSION' || !answered) return;
       const userId = session?.user.id ?? null;
@@ -477,6 +485,7 @@ export async function signOut(): Promise<{ ok: boolean; error?: string }> {
   // and were signed under this member's session. The next person on this
   // phone signs their own.
   if (!error) {
+    notifyTrialAuth(null);
     resetAttachmentUrls();
     // Unsent words, which the next person on this device must not read.
     await forgetDrafts();

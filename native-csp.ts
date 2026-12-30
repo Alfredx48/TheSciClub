@@ -30,14 +30,20 @@ export const APP_UPDATE = 'https://thesciclub.com/app-update.json';
 /** Apple's App Store lookup: the store's newest version (src/lib/app-update.ts). */
 export const APP_STORE_LOOKUP = 'https://itunes.apple.com/lookup';
 
-export function nativeCsp(webPolicy: string): string {
+/** Tests-only analytics gateway, included in native CSP only when VITE_POSTHOG_TRIAL=1. */
+export const TRIAL_API_ORIGIN = 'https://tests.thesciclub.com/analytics/';
+
+export function nativeCsp(webPolicy: string, trialOrigin?: string): string {
   return webPolicy
     .split(';')
     .map((part) => part.trim().split(/\s+/))
     .filter(([name]) => name !== undefined && name !== '' && !DROPPED.has(name))
     .map(([name, ...sources]) => {
       if (name === 'frame-src') return `${name} ${APP_FRAMES}`;
-      if (name === 'connect-src') sources.push(APP_UPDATE, APP_STORE_LOOKUP);
+      if (name === 'connect-src') {
+        sources.push(APP_UPDATE, APP_STORE_LOOKUP);
+        if (trialOrigin) sources.push(trialOrigin);
+      }
       const kept = sources.filter(
         (source) => !NOT_IN_THE_APP.some((host) => source.includes(host)),
       );

@@ -1,5 +1,7 @@
 import { appVersion, RELEASE, thisDevice } from '@/lib/installed-app';
 import { screenOf } from '@/lib/page-speed';
+import { trackErrorCode } from '@/lib/posthog';
+import type { TrialErrorCode } from '@/lib/trial-contract';
 import { logError } from '@/lib/visit-log';
 
 /**
@@ -112,6 +114,15 @@ function add(kind: AppError['kind'], message: string, source: string | null): vo
   timer ??= setTimeout(() => void flush(), WAIT_MS);
 }
 
+/** A crash's fixed code for the tests-only analytics trial: never its words. */
+function trialCode(kind: AppError['kind'], message: string): TrialErrorCode {
+  // A part of the app that did not load, as Chrome, Firefox and Safari put it.
+  if (/dynamically imported module|importing a module script failed/i.test(message))
+    return 'resource';
+  if (kind === 'render') return 'render';
+  return kind === 'promise' ? 'rejection' : 'unhandled';
+}
+
 /** Keep one crash for sending, unless it is noise or already kept this load. */
 export function noteError(kind: AppError['kind'], thrown: unknown, filename?: string): void {
   if (!send || seen.size >= MAX_A_LOAD) return;
@@ -132,6 +143,7 @@ export function noteError(kind: AppError['kind'], thrown: unknown, filename?: st
   const key = `${kind}|${message}|${source ?? ''}`;
   if (!message || seen.has(key)) return;
   seen.add(key);
+  trackErrorCode(trialCode(kind, message), source ?? undefined);
   add(kind, message, source);
 }
 
@@ -214,6 +226,7 @@ export function noteDatabase(
   const key = `database|${message}`;
   if (!message || seen.has(key)) return;
   seen.add(key);
+  trackErrorCode('action_failed');
   add('database', message, why);
 }
 

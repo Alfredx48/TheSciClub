@@ -46,6 +46,7 @@ import {
   type WaitingNotification,
   waitingFor,
 } from '@/lib/notifications';
+import { trackAction } from '@/lib/posthog';
 import { NOTIFICATION_PARAM } from '@/lib/push/opened-notification';
 import { cn } from '@/lib/utils';
 import { importantWords } from '@/routes/chat/important';
@@ -167,6 +168,7 @@ export default function NotificationsPage() {
   }
 
   function open(item: AppNotification) {
+    trackAction('notification_opened');
     if (!item.read) {
       setItems((current) => current.map((n) => (n.id === item.id ? { ...n, read: true } : n)));
       setNeeds((current) => current.map((n) => (n.id === item.id ? { ...n, read: true } : n)));

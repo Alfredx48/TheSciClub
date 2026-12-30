@@ -1,6 +1,7 @@
 import { ChevronLeft } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { revealAboveKeyboard } from '@/components/address-field';
+import { TrialJoinChoice } from '@/lib/posthog/mount';
 import { takesTyping } from '@/lib/takes-typing';
 import { cn } from '@/lib/utils';
 
@@ -108,6 +109,7 @@ export function StepFrame({
             {children}
           </div>
           <footer className="pt-6 pb-[max(22px,env(safe-area-inset-bottom))]">{footer}</footer>
+          <TrialJoinChoice />
           {/* Room to scroll the footer up above a keyboard laid over the screen. */}
           {keyboardRoom > 0 ? <div aria-hidden="true" style={{ height: keyboardRoom }} /> : null}
         </div>

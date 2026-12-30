@@ -12,6 +12,7 @@ import {
 } from '@/lib/kept-reads';
 import type { MapData } from '@/lib/map-data';
 import type { NearHome } from '@/lib/near-home';
+import { captureGeometryBlocks, hasSensitiveOverlay } from '@/lib/posthog/replay';
 import type { ClubMapProps } from '@/routes/map/club-map';
 import { makeEvent, makeOrganization, makeTag } from '@/test/factory';
 import type { ClubEvent, Organization, RsvpStatus } from '@/types/domain';
@@ -616,6 +617,34 @@ describe('a repeating event is one row until you open it', () => {
     expect(screen.getAllByText('Weekly Wednesdays')).toHaveLength(2);
     expect(screen.queryByText(/more dates/)).not.toBeInTheDocument();
   });
+});
+
+// The search box is always in the header, so counting it as private kept the
+// trial from ever recording Events (2026-12-30).
+it('is recorded past its empty search box, and never while there is a search in it', async () => {
+  const user = userEvent.setup();
+  renderPage();
+  const box = screen.getByRole('searchbox', { name: 'Search events' });
+  expect(hasSensitiveOverlay()).toBe(false);
+  // Every element has a size here, so only leaving the box out keeps it out.
+  const sizes = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function (
+    this: Element,
+  ) {
+    return new DOMRect(0, 0, box.parentElement?.contains(this) ? 77 : 40, 40);
+  });
+  const widths = captureGeometryBlocks(document.body).map(({ width }) => width);
+  sizes.mockRestore();
+  expect(widths).toContain(40);
+  expect(widths).not.toContain(77);
+
+  await user.click(box);
+  expect(hasSensitiveOverlay()).toBe(true);
+  await user.type(box, 'rugby');
+  await user.tab();
+  box.blur();
+  expect(hasSensitiveOverlay()).toBe(true);
+  await user.click(screen.getByRole('button', { name: 'Clear the search' }));
+  expect(hasSensitiveOverlay()).toBe(false);
 });
 
 describe('Your RSVP, in Filters', () => {

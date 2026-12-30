@@ -75,6 +75,7 @@ import {
   sendSignInCode,
   verifySignInCode,
 } from '@/lib/phone-sign-in';
+import { trackAction } from '@/lib/posthog';
 import {
   askQrCode,
   captureQrCode,
@@ -116,6 +117,7 @@ import {
   rememberAwaiting,
   useSignInOnceConfirmed,
 } from '@/routes/onboarding/confirm-elsewhere';
+import { useCountSignIn, useCountWelcome } from '@/routes/onboarding/count-sign-in';
 import { NoAccountStep } from '@/routes/onboarding/no-account-step';
 import { nameFromMetadata } from '@/routes/onboarding/prefill';
 import {
@@ -590,8 +592,12 @@ export default function OnboardingPage() {
   const questions: Step[] = joinedByText
     ? COUNTED_STEPS.filter((s) => s !== 'phone')
     : COUNTED_STEPS;
+  /** At the first question and not yet past it, for the count alone. */
+  const [starting, setStarting] = useState(false);
+  useCountWelcome(starting && step === 'name');
   /** Into the questions, at the first or where this account left off. */
   const enterWizard = useCallback((resume: Step) => {
+    setStarting(resume === 'name');
     setStep(resume);
     if (resume !== 'name') setNotice('Welcome back. You are where you left off.');
   }, []);
@@ -740,6 +746,7 @@ export default function OnboardingPage() {
     if (data.birthYear === yearOnArrival.current) return;
     if (data.birthYear.length !== 4 || !canAdvance('birthday', data)) return;
     const timer = window.setTimeout(() => {
+      trackAction('onboarding_step_completed');
       setNotice(null);
       setStep('injury');
     }, BIRTHDAY_PAUSE_MS);
@@ -775,16 +782,28 @@ export default function OnboardingPage() {
     };
   }, [resendLeft, step, emailCodeFor, codeSentAt]);
 
+  const count = useCountSignIn(step, account.status === 'signed-out' && phase === 'wizard');
+  /** Which of the two this screen is for, for the count alone. */
+  function doorNow(): 'login' | 'join' {
+    if (step === 'check-email') return emailCodeFor === 'signin' ? 'login' : 'join';
+    if (step === 'check-phone') return phoneDoor === 'signin' ? 'login' : 'join';
+    return step === 'join' ? 'join' : 'login';
+  }
+
   /** Google's widget picked an account; a session follows and the gate takes over. */
   async function signInWithToken(token: string, nonce: string) {
     setBusy(true);
     setError(null);
+    count.started(doorNow());
     const result = await signInWithGoogleToken(token, nonce).catch(() => ({
       ok: false as const,
       error: GOOGLE_NOT_SIGNED_IN,
     }));
     setBusy(false);
-    if (!result.ok) setError(result.error);
+    if (!result.ok) {
+      count.failed();
+      setError(result.error);
+    }
   }
 
   // Not `busy`: the buttons must still work if Google's or Apple's page is closed.
@@ -793,9 +812,13 @@ export default function OnboardingPage() {
   async function continueWithGoogle() {
     if (!goesOut()) return;
     setError(null);
+    count.started(doorNow());
     const result = await signInWithGoogle();
     // On success the page is already on its way to Google.
-    if (!result.ok) setError(result.error);
+    if (!result.ok) {
+      count.failed();
+      setError(result.error);
+    }
   }
 
   // Each tap that leaves for Apple, for the button's circle (OpeningIcon).
@@ -806,14 +829,19 @@ export default function OnboardingPage() {
     if (!goesOut()) return;
     setAppleTaps((n) => n + 1);
     setError(null);
+    count.started(doorNow());
     const result = await signInWithApple();
-    if (!result.ok) setError(result.error);
+    if (!result.ok) {
+      count.failed();
+      setError(result.error);
+    }
   }
 
   /** The store app's own sheet; a session follows and the gate takes over. */
   async function continueNatively(signIn: () => Promise<NativeResult>) {
     setBusy(true);
     setError(null);
+    count.started(doorNow());
     const result = await signIn().catch(() => ({
       ok: false as const,
       error: 'You were not signed in. Try again, or use your email.',
@@ -821,7 +849,10 @@ export default function OnboardingPage() {
     setBusy(false);
     if (!result.ok) {
       // A closed sheet says nothing.
-      if (result.error) setError(result.error);
+      if (result.error) {
+        count.failed();
+        setError(result.error);
+      }
       return;
     }
     // Apple's name, given once, into an empty box.
@@ -893,9 +924,13 @@ export default function OnboardingPage() {
   async function continueWithPasskey() {
     setBusy(true);
     setError(null);
+    count.started(doorNow());
     const result = await signInWithPasskey();
     setBusy(false);
-    if (!result.ok && result.error) setError(result.error);
+    if (!result.ok && result.error) {
+      count.failed();
+      setError(result.error);
+    }
   }
 
   // On an iPhone's Home Screen, Google goes by way of Chrome or Safari. Here
@@ -945,6 +980,7 @@ export default function OnboardingPage() {
     setBusy(true);
     setError(null);
     setNotice(null);
+    count.started('login');
     // Signed in is announced before this resolves; held so the member
     // check waits for the passkey question.
     const suggest = passkeysAvailable() && !passkeyOfferSnoozed();
@@ -965,6 +1001,7 @@ export default function OnboardingPage() {
       setNotice(result.error);
       return;
     }
+    count.failed();
     setError(result.error);
   }
 
@@ -984,6 +1021,7 @@ export default function OnboardingPage() {
    * sent: Resend there is the way to another (the owner, 2026-12-22).
    */
   async function submitSignIn() {
+    count.started('login');
     const kept = keptCodeSent('email');
     if (kept?.to === cleanEmail(data.email)) {
       setError(null);
@@ -997,6 +1035,7 @@ export default function OnboardingPage() {
     const result = await sendEmailSignInCode(data.email);
     setBusy(false);
     if (!result.ok && result.sentAlready === undefined) {
+      count.failed();
       setError(result.error);
       return;
     }
@@ -1014,6 +1053,7 @@ export default function OnboardingPage() {
     setBusy(true);
     setError(null);
     setEmailCodeFor('join');
+    count.started('join');
     const password = randomPassword();
     const result = await signUpWithEmail(data.email, password);
     setBusy(false);
@@ -1075,6 +1115,7 @@ export default function OnboardingPage() {
    * and texts nothing, as an email's does.
    */
   async function submitPhone(door: 'signin' | 'join') {
+    count.started(door === 'join' ? 'join' : 'login');
     const kept = keptCodeSent('phone');
     if (kept?.door === door && toE164(kept.to) === toE164(signInPhone)) {
       setError(null);
@@ -1088,6 +1129,7 @@ export default function OnboardingPage() {
     const result = await sendSignInCode(signInPhone, door);
     setBusy(false);
     if (!result.ok && result.notInvited) {
+      count.failed();
       setBlockedEmail(null);
       setBlockedPhone(signInPhone);
       setBlockedAtSignUp(true);
@@ -1095,6 +1137,7 @@ export default function OnboardingPage() {
       return;
     }
     if (!result.ok && result.sentAlready === undefined) {
+      count.failed();
       setError(result.error);
       return;
     }
@@ -1121,6 +1164,7 @@ export default function OnboardingPage() {
       }
       if (inviteAddress !== null && heldInviteToken() !== null) {
         setBusy(true);
+        count.started('join');
         const joined = await joinWithInviteLink(inviteAddress);
         setBusy(false);
         if (joined) return;
@@ -1142,6 +1186,7 @@ export default function OnboardingPage() {
     setBusy(true);
     setError(null);
     setNotice(null);
+    count.started('join');
     const result = await joinWithTextInvite(signInPhone);
     setBusy(false);
     if (result.ok) return true;
@@ -1159,9 +1204,11 @@ export default function OnboardingPage() {
     setBusy(true);
     setError(null);
     setNotice(null);
+    count.started(doorNow());
     const result = await verifySignInCode(signInPhone, code);
     setBusy(false);
     if (result.ok) return;
+    count.failed();
     // Asked for again, a new one is texted.
     if (result.spent) forgetCodeSent('phone');
     setError(result.error);
@@ -1172,9 +1219,13 @@ export default function OnboardingPage() {
     setBusy(true);
     setError(null);
     setNotice(null);
+    count.started(doorNow());
     const result = await verifySignUpCode(cleanEmail(data.email), code);
     setBusy(false);
-    if (!result.ok) setError(result.error);
+    if (!result.ok) {
+      count.failed();
+      setError(result.error);
+    }
   }
 
   async function resendPhone() {
@@ -1317,6 +1368,7 @@ export default function OnboardingPage() {
       setError(result.error ?? 'Could not finish signing up.');
       return;
     }
+    trackAction('onboarding_completed');
     if (account.userId) {
       forgetOnDevice(account.userId);
       // Each tab then shows its tips the first time it opens (the owner, 2026-12-03).
@@ -1557,6 +1609,8 @@ export default function OnboardingPage() {
     if (step === 'photo') return void finish();
     const next = questions[questions.indexOf(step) + 1];
     if (next) {
+      setStarting(false);
+      trackAction('onboarding_step_completed');
       setNotice(null);
       setStep(next);
     }
