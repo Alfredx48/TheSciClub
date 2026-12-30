@@ -7,6 +7,7 @@ import { useAccount } from '@/lib/account';
 import { useAnnounce } from '@/lib/announce';
 import { describeThrown } from '@/lib/describe-error';
 import { MEMBER_LIST_ITEM_MAX, memberTextMax } from '@/lib/member-limits';
+import { trackAction } from '@/lib/posthog';
 import { signInDoor } from '@/lib/sign-in-destination';
 import { cn } from '@/lib/utils';
 import { loadDetails, type MemberDetails } from '@/routes/profile/details-api';
@@ -68,6 +69,9 @@ export default function ProfileSurveyPage() {
   // test and the array is only the shape the database stores.
   const [declined, setDeclined] = useState<Set<string>>(new Set());
   const [loading, setLoading] = useState(true);
+  useEffect(() => {
+    trackAction('profile_opened');
+  }, []);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
   // For the one percentage and the way back to the details.

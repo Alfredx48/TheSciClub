@@ -18,12 +18,17 @@ import type { HomeTopic } from '@/lib/home/types';
 import { markdownToPlain } from '@/lib/markdown';
 import { splitMentions } from '@/lib/mentions';
 import { useOrganizations } from '@/lib/organizations';
+import { trackAction } from '@/lib/posthog';
 import { AttachmentGrid } from '@/routes/chat/attachment-grid';
 import { PostLikes } from '@/routes/chat/like-button';
 import { LinkPreviewCard } from '@/routes/chat/link-preview-card';
 import { ViewCount } from '@/routes/chat/view-count';
 import { OrganizationBadge } from '@/routes/events/organization-badge';
 import { byline, type CardLikes, RoomTag } from '@/routes/home/topic-card';
+
+function countOpened() {
+  trackAction('post_opened');
+}
 
 /**
  * A photograph on Home, from the mock's `postCard`: a topic whose first post carries one.
@@ -156,6 +161,8 @@ export function PhotoCard({
         <>
           <Link
             to={to}
+            data-trial-control="open_post"
+            onClick={countOpened}
             state={linkState}
             aria-label="Open the post"
             className="block h-0 after:absolute after:inset-0 after:rounded-[17px]"
@@ -167,6 +174,8 @@ export function PhotoCard({
       ) : (
         <Link
           to={to}
+          data-trial-control="open_post"
+          onClick={countOpened}
           state={linkState}
           data-target="small"
           className="mt-2.5 block font-extrabold font-head text-[1rem] text-ink leading-[1.32] [overflow-wrap:anywhere] underline-offset-2 hover:underline after:absolute after:inset-0 after:rounded-[17px]"
@@ -182,6 +191,7 @@ export function PhotoCard({
             fill
             eager={first ? 'first' : 'near'}
             onOpen={() => {
+              countOpened();
               void navigate(to, { state: linkState });
             }}
             openLabel="Open the topic."
@@ -212,6 +222,8 @@ export function PhotoCard({
         {topic.replyCount > 0 ? (
           <Link
             to={to}
+            data-trial-control="open_post"
+            onClick={countOpened}
             state={linkState}
             aria-label={`${topic.replyCount} ${topic.replyCount === 1 ? 'reply' : 'replies'} to ${topic.title}`}
             data-target="small"
@@ -224,6 +236,8 @@ export function PhotoCard({
             starts the name for voice control. */}
         <Link
           to={to}
+          data-trial-control="open_post"
+          onClick={countOpened}
           state={linkState}
           aria-label={`Reply to ${topic.title}`}
           data-target="small"

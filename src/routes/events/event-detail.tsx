@@ -23,6 +23,7 @@ import {
 } from '@/lib/events';
 import { useMyOrganizations } from '@/lib/organization-representatives';
 import { useOrganizations } from '@/lib/organizations';
+import { trackAction } from '@/lib/posthog';
 import { useSession } from '@/lib/session';
 import { cn } from '@/lib/utils';
 import { AttendeeList } from '@/routes/events/attendee-list';
@@ -105,6 +106,10 @@ export default function EventDetailPage() {
   );
   // A view in the app (20261103070000).
   useRecordEventView(memberId && event ? event.id : null, false);
+  const openedId = event?.id;
+  useEffect(() => {
+    if (openedId) trackAction('event_opened');
+  }, [openedId]);
 
   const { saved: rsvpSheetFor, sheet: rsvpSheet } = useRsvpSheet(memberId);
   // Can't go (20261114080000): the member's own, read apart from the RSVPs,
@@ -513,6 +518,7 @@ export default function EventDetailPage() {
                     onClick={() => {
                       onRsvp(going ? null : 'going');
                     }}
+                    data-trial-control="rsvp"
                     aria-pressed={going}
                     aria-describedby={reachesHost ? undefined : goingNote}
                     className={cn(

@@ -1,3 +1,4 @@
+import { trackAction } from '@/lib/posthog';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -35,7 +36,10 @@ export async function sendInvite(inviteId: string): Promise<SendInviteResult> {
     body: { invite_id: inviteId },
   });
   const failure: unknown = result.error;
-  if (!failure) return { ok: true };
+  if (!failure) {
+    trackAction('invite_shared');
+    return { ok: true };
+  }
   // A non-2xx carries the Response as `context`; a network failure has none.
   const context = (failure as { context?: unknown }).context;
   const status =

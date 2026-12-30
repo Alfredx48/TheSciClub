@@ -5,6 +5,7 @@ import type { ChatWriteResult } from '@/lib/chat/topics';
 import { announcePostViewsChanged } from '@/lib/chat/views';
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
 import { useKeptRead } from '@/lib/kept-reads';
+import { trackAction } from '@/lib/posthog';
 import { readInBatches, readPages } from '@/lib/read-pages';
 import { getSupabase } from '@/lib/supabase';
 
@@ -135,6 +136,7 @@ export async function likePost(postId: string, memberId: string): Promise<ChatWr
   if (error) return { ok: false, error: describeError(error, LIKE_FAILED) };
   // A like is a view (20261019000000): only this post's count can have moved.
   announcePostViewsChanged([postId]);
+  trackAction('reaction_added');
   return { ok: true, value: null };
 }
 

@@ -8,6 +8,7 @@ import { discardIdentity } from '@/lib/chat/pending-send';
 import type { MentionScope } from '@/lib/mentions';
 import { linkedPaste, pasteInto } from '@/lib/paste-links';
 import { type PhotoTarget, pastePhotos } from '@/lib/paste-photos';
+import { trackAction } from '@/lib/posthog';
 import { noteSent } from '@/lib/push/notifications';
 import { useDraftFiles } from '@/lib/use-draft-media';
 import { useShownError } from '@/lib/use-shown-error';
@@ -209,6 +210,8 @@ export function Composer({
   const announce = useAnnounce();
   const [recovered] = useState(() => readKeptDraft(draftKey));
   const [draft, setDraft] = useState(recovered?.text ?? '');
+  /** Counted once for each message, by the first letter typed. */
+  const startedMessage = useRef(false);
   const [storage, setStorage] = useState<DraftStorage>(null);
   const [recoveredReply, setRecoveredReply] = useState(recovered?.replyTo);
   const reply =
@@ -526,6 +529,7 @@ export function Composer({
         ) {
           discardIdentity(draftKey);
           if (draftKey && readKeptDraft(draftKey)?.text === draft) writeDraft(draftKey, '');
+          startedMessage.current = false;
           if (draftVersion.current === submittedVersion) setDraft('');
           else if (setAside.current) setAside.current.text = '';
         }
@@ -568,6 +572,10 @@ export function Composer({
         draftVersion.current += 1;
         if (!editing) discardIdentity(draftKey);
         setDraft(event.target.value);
+        if (!editing && !startedMessage.current && event.target.value.trim() !== '') {
+          startedMessage.current = true;
+          trackAction('message_started');
+        }
         if (!editing) onTyping?.(event.target.value.trim() !== '');
         resize();
       }}

@@ -1,5 +1,6 @@
 import { describeError } from '@/lib/describe-error';
 import { readOwnRow } from '@/lib/own-row';
+import { trackAction } from '@/lib/posthog';
 import { directoryChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import {
@@ -206,6 +207,7 @@ export async function saveAnswers(
   if (Object.keys(patch).length === 0) return { ok: true };
 
   const { error } = await getSupabase().from('members').update(patch).eq('id', userId);
+  trackAction(error ? 'profile_save_failed' : 'profile_saved');
   if (!error) directoryChanged();
   return error ? { ok: false, error: describeError(error, ANSWER_REFUSAL) } : { ok: true };
 }

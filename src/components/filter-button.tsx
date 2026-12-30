@@ -9,6 +9,7 @@ export function FilterButton({ count, onClick }: { count: number; onClick: () =>
   return (
     <button
       type="button"
+      data-trial-control="filter"
       onClick={onClick}
       aria-label={count ? `Filters, ${count} active` : 'Filters'}
       className="relative flex h-11 flex-none items-center gap-1.5 rounded-full bg-tint px-3.5 font-bold text-[0.84375rem] text-emphasis transition-colors hover:bg-line"

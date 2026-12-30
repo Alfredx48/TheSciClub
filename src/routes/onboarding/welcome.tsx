@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ClubMark } from '@/components/club-mark';
+import { TrialJoinChoice } from '@/lib/posthog/mount';
 import { NewTabLink } from '@/routes/onboarding/steps';
 
 /**
@@ -11,8 +12,8 @@ import { NewTabLink } from '@/routes/onboarding/steps';
  *
  * The badge and gaps shrink with window height (badge 96-196px; 96px is the brand README minimum)
  * to fit a 550px laptop window; on phones 740px tall or less, 64-120px (the owner, 2026-11-03).
- * Text never shrinks: legibility over looks. When it still overflows, the scrollbar is hidden,
- * safe only because the box holds no controls and both buttons sit in the footer.
+ * Text never shrinks: legibility over looks. When it still overflows, the test version keeps
+ * scrolling visible so the optional analytics controls are reachable.
  */
 export function WelcomeScreen({
   onJoin,
@@ -70,7 +71,13 @@ export function WelcomeScreen({
           coming and join the group chat.
         </div>
       ) : null}
-      <div className="scrollbar-hidden flex flex-1 flex-col overflow-y-auto px-[22px] py-[clamp(12px,4dvh,32px)] [@media(max-height:740px)]:py-2.5">
+      <div
+        className={
+          import.meta.env.VITE_POSTHOG_TRIAL === '1'
+            ? 'flex flex-1 flex-col overflow-y-auto px-[22px] py-3'
+            : 'scrollbar-hidden flex flex-1 flex-col overflow-y-auto px-[22px] py-[clamp(12px,4dvh,32px)] [@media(max-height:740px)]:py-2.5'
+        }
+      >
         <div className="my-auto">
           {/* The club's name above everything, SCI in gold (the owner,
               2026-11-03). */}
@@ -81,7 +88,11 @@ export function WelcomeScreen({
           <div className="flex justify-center">
             <ClubMark
               size={126}
-              className="h-[clamp(96px,22dvh,196px)] w-auto [@media(max-height:740px)]:h-[clamp(64px,12dvh,120px)]"
+              className={
+                import.meta.env.VITE_POSTHOG_TRIAL === '1'
+                  ? 'h-[clamp(48px,8dvh,96px)] w-auto'
+                  : 'h-[clamp(96px,22dvh,196px)] w-auto [@media(max-height:740px)]:h-[clamp(64px,12dvh,120px)]'
+              }
             />
           </div>
 
@@ -90,6 +101,7 @@ export function WelcomeScreen({
             <br />
             and find <em className="text-gold-dp not-italic">SCI events</em>.
           </h2>
+          <TrialJoinChoice />
 
           <p className="mt-4 [@media(max-height:740px)]:mt-2 text-center font-bold text-[0.9375rem] text-emphasis leading-[1.45]">
             An app built{' '}

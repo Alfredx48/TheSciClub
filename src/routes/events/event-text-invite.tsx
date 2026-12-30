@@ -2,6 +2,7 @@ import { Send } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { eventTextBody, eventTextInviteUrl, makeEventLinkInvite } from '@/lib/event-invite';
+import { usePauseTrialReplay } from '@/lib/posthog';
 import { canShareElsewhere, copyLink } from '@/lib/share-link';
 import type { ClubEvent } from '@/types/domain';
 
@@ -50,6 +51,8 @@ export function ShareInviteButton({ event }: { event: ClubEvent }) {
   // No share panel here (most computers): the words, to text or copy.
   const [byHand, setByHand] = useState<string | null>(null);
   const [copied, setCopied] = useState<boolean | null>(null);
+  // The words hold an invitation link: never in a recording.
+  usePauseTrialReplay(byHand !== null);
 
   useEffect(() => {
     if (!said) return;
@@ -102,6 +105,7 @@ export function ShareInviteButton({ event }: { event: ClubEvent }) {
     <>
       <button
         type="button"
+        data-trial-control="share"
         aria-label="Share this event"
         aria-busy={making}
         disabled={making}

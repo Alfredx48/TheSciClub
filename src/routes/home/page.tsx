@@ -46,6 +46,13 @@ const HomeFilterSheet = lazy(() =>
 const HomeSearchReading = lazy(() =>
   import('@/routes/home/home-search').then((m) => ({ default: m.HomeSearchReading })),
 );
+// Only a build with the analytics trial in it has these. The setting is read here, not
+// through src/lib/posthog, or the build keeps their file for everybody.
+const TrialCard =
+  import.meta.env.VITE_POSTHOG_TRIAL === '1'
+    ? // Blocked or offline, Home goes on without them.
+      lazy(() => import('@/routes/home/trial-cards').catch(() => ({ default: () => null })))
+    : null;
 const ProfileCard = lazy(() =>
   import('@/routes/home/profile-card').then((m) => ({ default: m.ProfileCard })),
 );
@@ -406,6 +413,7 @@ export default function HomePage() {
         <div className="mx-auto flex w-full max-w-[var(--events-measure)] items-center gap-2">
           <button
             type="button"
+            data-trial-control="search"
             onClick={() => {
               setSearching(true);
             }}
@@ -474,6 +482,16 @@ export default function HomePage() {
                         index === Math.min(2, shown.length - 1) ? (
                           <SurveyCard key={memberId} memberId={memberId} className="mb-[11px]" />
                         ) : null}
+                        {TrialCard && index === Math.min(1, shown.length - 1) ? (
+                          <Suspense fallback={null}>
+                            <TrialCard kind="shortcut" />
+                          </Suspense>
+                        ) : null}
+                        {TrialCard && index === Math.min(3, shown.length - 1) ? (
+                          <Suspense fallback={null}>
+                            <TrialCard kind="survey" />
+                          </Suspense>
+                        ) : null}
                         {/* Sixth (the owner, 2026-11-01), or last in a shorter feed. */}
                         {!waitingForCounts &&
                         profile.ask &&
@@ -493,6 +511,11 @@ export default function HomePage() {
                     <div ref={end} className="h-px" />
                   ) : null}
                   <SeeMore segment={segment} />
+                  {TrialCard ? (
+                    <Suspense fallback={null}>
+                      <TrialCard kind="top" />
+                    </Suspense>
+                  ) : null}
                 </>
               ) : failures.length > 0 ? null : items.length > 0 ? (
                 // The pill has cards and the filter kept none.

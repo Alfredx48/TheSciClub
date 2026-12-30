@@ -39,6 +39,7 @@ export function NotificationBell({
     return (
       <Link
         to="/notifications"
+        data-trial-control="notifications"
         aria-label={label}
         className={cn(
           'relative grid h-[44px] w-[44px] flex-none place-items-center rounded-full transition-colors',

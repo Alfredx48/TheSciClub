@@ -1,5 +1,6 @@
 import { describeError, type Failure } from '@/lib/describe-error';
 import { setInvitesMentor } from '@/lib/organization-mentors';
+import { trackAction } from '@/lib/posthog';
 import { readPages } from '@/lib/read-pages';
 import { addedButNotSent, SEND_FAILED, sendInvite } from '@/lib/send-invite';
 import { getSupabase } from '@/lib/supabase';
@@ -153,6 +154,7 @@ export async function createMyInvite(input: {
       // Already on the list: the screen offers to send that invite again.
       ...(result.error.code === '23505' ? { duplicate: true } : {}),
     };
+  trackAction('invite_created');
   const created: unknown = result.data;
   const id = (created as { id?: unknown } | null)?.id;
   if (typeof id !== 'string') return { ok: true, sendError: SEND_FAILED };

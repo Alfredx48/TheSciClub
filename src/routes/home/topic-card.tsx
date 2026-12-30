@@ -20,6 +20,7 @@ import type { HomeReply, HomeReplyKind, HomeTopic } from '@/lib/home/types';
 import { markdownToPlain } from '@/lib/markdown';
 import { splitMentions } from '@/lib/mentions';
 import { useOrganizations } from '@/lib/organizations';
+import { trackAction } from '@/lib/posthog';
 import { ROOM_ICON_COLOUR } from '@/routes/chat/continue-in-room';
 import { PostLikes } from '@/routes/chat/like-button';
 import { LinkPreviewCard } from '@/routes/chat/link-preview-card';
@@ -30,6 +31,10 @@ import { AnswerBox } from '@/routes/home/answer-box';
 const ClubLinkCard = lazy(() =>
   import('@/routes/chat/club-link-card').then((m) => ({ default: m.ClubLinkCard })),
 );
+
+function countOpened() {
+  trackAction('post_opened');
+}
 
 /**
  * A topic on Home (the mock's `qCard`): room, title, byline and first reply. Opens the topic page.
@@ -126,6 +131,8 @@ export function TopicCard({
         >
           <Link
             to={`/chat/rooms/${topic.roomId}/topics/${topic.id}`}
+            data-trial-control="open_post"
+            onClick={countOpened}
             state={linkState}
             aria-label={topic.isQuestion ? 'Open the question' : 'Open the post'}
             className={
@@ -151,6 +158,8 @@ export function TopicCard({
            owner's pick). The text size is the member's, never shrunk to fit. */
         <Link
           to={`/chat/rooms/${topic.roomId}/topics/${topic.id}`}
+          data-trial-control="open_post"
+          onClick={countOpened}
           state={linkState}
           // The outline is for dark, where the band is close to the card.
           className="mt-2.5 block rounded-[14px] bg-gradient-to-br from-plate to-plate-hover px-4 pt-3 pb-4 text-center text-white ring-1 ring-plate-edge/50 ring-inset after:absolute after:inset-0 after:rounded-[17px]"
@@ -165,6 +174,8 @@ export function TopicCard({
       ) : (
         <Link
           to={`/chat/rooms/${topic.roomId}/topics/${topic.id}`}
+          data-trial-control="open_post"
+          onClick={countOpened}
           state={linkState}
           className="mt-2 block font-extrabold font-head text-[1rem] text-ink leading-[1.32] [overflow-wrap:anywhere] after:absolute after:inset-0 after:rounded-[17px]"
         >

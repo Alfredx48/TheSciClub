@@ -1,4 +1,5 @@
 import { describeError, describeThrown, type Failure } from '@/lib/describe-error';
+import { trackAction } from '@/lib/posthog';
 import { getSupabase } from '@/lib/supabase';
 
 /**
@@ -81,6 +82,7 @@ export async function makeIntroduction(
       };
     }
     if (!data) return { ok: false, error: 'Could not connect them. Try again.' };
+    trackAction('introduction_requested');
     return { ok: true, value: data };
   } catch (error) {
     return { ok: false, error: describeThrown(error, 'Could not connect them.') };
@@ -124,6 +126,7 @@ export async function connectMembers(input: {
       };
     }
     if (!data) return { ok: false, error: 'Could not connect them. Try again.' };
+    trackAction('introduction_requested');
     return { ok: true, value: data };
   } catch (error) {
     return { ok: false, error: describeThrown(error, 'Could not connect them.') };

@@ -1,0 +1,109 @@
+import { createLocalJWKSet, type JSONWebKeySet, jwtVerify, SignJWT } from 'jose';
+import type { TrialIdentity } from '../src/lib/trial-contract.ts';
+
+export interface IdentitySettings {
+  VITE_SUPABASE_URL?: string;
+  TRIAL_TEST_JWKS?: string;
+  TRIAL_MEMBER_SECRET?: string;
+}
+
+// This endpoint cannot grant access to the club. It only returns a label for
+// a token already issued by the test project. Never send the token upstream.
+export async function trialIdentity(
+  authorization: string | null,
+  settings: IdentitySettings,
+): Promise<TrialIdentity | null> {
+  const {
+    TRIAL_TEST_JWKS: keys,
+    TRIAL_MEMBER_SECRET: secret,
+    VITE_SUPABASE_URL: issuer,
+  } = settings;
+  if (
+    !keys ||
+    !secret ||
+    !/^[a-f0-9]{64}$/.test(secret) ||
+    !issuer ||
+    !/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(issuer) ||
+    !authorization?.startsWith('Bearer ') ||
+    authorization.length > 8192
+  )
+    return null;
+  try {
+    const jwks = JSON.parse(keys) as JSONWebKeySet;
+    if (
+      !Array.isArray(jwks.keys) ||
+      !jwks.keys.length ||
+      !jwks.keys.every((k) => k.kty === 'EC' && k.crv === 'P-256' && !('d' in k))
+    )
+      return null;
+    const { payload } = await jwtVerify(authorization.slice(7), createLocalJWKSet(jwks), {
+      algorithms: ['ES256'],
+      issuer: `${issuer}/auth/v1`,
+      audience: 'authenticated',
+      requiredClaims: ['iat', 'exp', 'session_id', 'sub'],
+    });
+    if (
+      payload.role !== 'authenticated' ||
+      typeof payload.exp !== 'number' ||
+      payload.is_anonymous === true ||
+      typeof payload.session_id !== 'string' ||
+      !payload.session_id ||
+      !payload.sub ||
+      !/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/.test(payload.sub)
+    )
+      return null;
+    const enc = new TextEncoder();
+    const key = await crypto.subtle.importKey(
+      'raw',
+      enc.encode(secret),
+      { name: 'HMAC', hash: 'SHA-256' },
+      false,
+      ['sign'],
+    );
+    const digest = await crypto.subtle.sign(
+      'HMAC',
+      key,
+      enc.encode(`trial-v1/${issuer}/${payload.sub}`),
+    );
+    const id: TrialIdentity['id'] = `m_${Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')}`;
+    const proof = await new SignJWT({})
+      .setProtectedHeader({ alg: 'HS256', typ: 'trial+jwt' })
+      .setIssuer('club-test-analytics')
+      .setAudience('trial-ingestion')
+      .setSubject(id)
+      .setIssuedAt()
+      .setExpirationTime(Math.min(payload.exp, Math.floor(Date.now() / 1000) + 3600))
+      .sign(enc.encode(secret));
+    return { id, proof };
+  } catch {
+    // Invalid, expired or rotated signing key. Never refresh a session for analytics.
+    return null;
+  }
+}
+
+// The analytics label is visible to report readers. A label alone must not
+// authorize attributing another visit to that member. Never forward proof.
+export async function authorizedTrialId(
+  id: string,
+  proof: string | null,
+  settings: IdentitySettings,
+): Promise<boolean> {
+  // The JSON validator already checked the UUID format.
+  if (!id.startsWith('m_')) return proof === null;
+  const secret = settings.TRIAL_MEMBER_SECRET;
+  if (!proof || proof.length > 1024 || !secret || !/^[a-f0-9]{64}$/.test(secret)) return false;
+  try {
+    await jwtVerify(proof, new TextEncoder().encode(secret), {
+      algorithms: ['HS256'],
+      typ: 'trial+jwt',
+      issuer: 'club-test-analytics',
+      audience: 'trial-ingestion',
+      subject: id,
+      requiredClaims: ['iat', 'exp', 'sub'],
+      maxTokenAge: 3600,
+    });
+    return true;
+  } catch {
+    return false;
+  }
+}

@@ -232,6 +232,9 @@ importers:
       emoji-picker-element-data:
         specifier: 1.8.0
         version: 1.8.0
+      jose:
+        specifier: 6.2.12
+        version: 6.2.12
       lucide-react:
         specifier: ^1.31.0
         version: 1.43.0(react@19.3.0)

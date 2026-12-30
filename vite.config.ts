@@ -5,7 +5,7 @@ import react from '@vitejs/plugin-react';
 import type { Plugin } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { configDefaults, defineConfig } from 'vitest/config';
-import { nativeCsp, webCsp } from './native-csp.ts';
+import { nativeCsp, TRIAL_API_ORIGIN, webCsp } from './native-csp.ts';
 import { isPacked, packRelease } from './release-pack.ts';
 
 /** The policy as a <meta> right after the charset, before the inline scripts it allows. */
@@ -14,7 +14,8 @@ function nativeCspPlugin(): Plugin {
   return {
     name: 'native-csp',
     transformIndexHtml(html) {
-      const policy = nativeCsp(webCsp(readFileSync('netlify.toml', 'utf8')));
+      const trialOrigin = process.env.VITE_POSTHOG_TRIAL === '1' ? TRIAL_API_ORIGIN : undefined;
+      const policy = nativeCsp(webCsp(readFileSync('netlify.toml', 'utf8')), trialOrigin);
       if (!policy || !html.includes(charset)) throw new Error('native-csp: nothing to write');
       return html.replace(
         charset,
@@ -23,6 +24,12 @@ function nativeCspPlugin(): Plugin {
     },
   };
 }
+
+// Tests-only analytics trial runtime and UI: grouped out of the SW precache and
+// release pack, and dead-code-eliminated entirely when VITE_POSTHOG_TRIAL !== '1'.
+const TRIAL_MODULES =
+  /[\\/]src[\\/]lib[\\/]posthog[\\/](?!index\.ts$|auth-bridge\.ts$|mount\.tsx$)|[\\/]src[\\/]routes[\\/]home[\\/]trial-cards\.tsx$/;
+const TRIAL_FILES = ['assets/trial-analytics-*'];
 
 // The map's modules (src/lib/map/ but its index.ts, which the app imports) and
 // files: big, for two screens, so cached when used (src/sw.ts), not installed.
@@ -121,6 +128,7 @@ export default defineConfig(({ mode }) => ({
           '351f1d05184f1216b6844862231b8fbc.html',
           'embed/**',
           ...MAP_FILES,
+          ...TRIAL_FILES,
         ],
         // The scripts and styles again in one file, for the worker to download at once
         // (src/lib/release-pack.ts). On the list only to tell the worker its name.
@@ -255,6 +263,12 @@ export default defineConfig(({ mode }) => ({
               test: MAP_MODULES,
               includeDependenciesRecursively: false,
               priority: 25,
+            },
+            {
+              name: 'trial-analytics',
+              test: TRIAL_MODULES,
+              includeDependenciesRecursively: false,
+              priority: 24,
             },
             // Collapse the ~60 tiny per-icon chunks used by lazy screens into one.
             {

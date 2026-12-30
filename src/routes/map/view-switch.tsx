@@ -84,6 +84,7 @@ export function ViewSwitch({
   const option = (value: ListOrMap, label: string, Icon: typeof List) => (
     <button
       type="button"
+      data-trial-control={value === 'map' ? 'map' : undefined}
       aria-pressed={view === value}
       aria-label={label}
       data-intro={value === 'map' ? intro : undefined}

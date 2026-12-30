@@ -1,4 +1,4 @@
-import { render, screen, within } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
@@ -595,3 +595,29 @@ vi.mock('@/lib/chat/reactions', async (importOriginal) => ({
     reload: vi.fn(),
   }),
 }));
+
+it('opens without the trial cards when their file cannot be loaded', async () => {
+  vi.stubEnv('VITE_POSTHOG_TRIAL', '1');
+  vi.resetModules();
+  const blocked = vi.fn(() => {
+    throw new Error('blocked');
+  });
+  vi.doMock('@/routes/home/trial-cards', blocked);
+  try {
+    const { default: TrialHome } = await import('@/routes/home/page');
+    render(
+      <MemoryRouter initialEntries={['/home']}>
+        <TrialHome />
+      </MemoryRouter>,
+    );
+    await vi.waitFor(() => {
+      expect(blocked).toHaveBeenCalled();
+    });
+    // Long enough for the failure to reach the page.
+    await act(() => new Promise((done) => setTimeout(done, 50)));
+    expect(screen.getByText('Morning or evening routine?')).toBeInTheDocument();
+  } finally {
+    vi.doUnmock('@/routes/home/trial-cards');
+    vi.unstubAllEnvs();
+  }
+});

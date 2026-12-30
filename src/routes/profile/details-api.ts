@@ -2,6 +2,7 @@ import { describeError } from '@/lib/describe-error';
 import { preparePhoto } from '@/lib/image';
 import { columnsOf, readOwnRow } from '@/lib/own-row';
 import { thumbPath, tinyPath, uploadPhoto } from '@/lib/photos';
+import { trackAction } from '@/lib/posthog';
 import { directoryChanged } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
 import {
@@ -277,6 +278,7 @@ export async function saveDetails(
       // `MemberDetails` because Me reads it through `loadDetails`.
     })
     .eq('id', userId);
+  trackAction(error ? 'profile_save_failed' : 'profile_saved');
   if (!error) directoryChanged();
   return error ? { ok: false, error: describeError(error, DETAILS_REFUSAL) } : { ok: true };
 }

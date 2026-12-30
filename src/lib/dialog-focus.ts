@@ -1,4 +1,5 @@
 import { type RefObject, useEffect, useSyncExternalStore } from 'react';
+import { usePauseTrialReplay } from '@/lib/posthog';
 
 /**
  * Where focus goes while a sheet is open: in, round, and back.
@@ -51,6 +52,8 @@ export function useDialogFocus(
   title: RefObject<HTMLElement | null>,
   onClose: () => void,
 ): void {
+  // A sheet can hold typed words or somebody's details: never in a recording.
+  usePauseTrialReplay(true);
   useEffect(() => {
     // Read before anything moves it: this is what opened the sheet.
     const opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;

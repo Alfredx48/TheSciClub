@@ -4,6 +4,7 @@ import type { EventWhen } from '@/lib/event-over';
 import { preparePhoto } from '@/lib/image';
 import { keptReadsStale, useKeptRead, useTabReadVersion } from '@/lib/kept-reads';
 import { PHOTOS_BUCKET } from '@/lib/photos';
+import { trackAction } from '@/lib/posthog';
 import { noteSent } from '@/lib/push/notifications';
 import { readInBatches, readPages } from '@/lib/read-pages';
 import {
@@ -15,6 +16,7 @@ import {
   rsvpChanged,
 } from '@/lib/shared-reads';
 import { getSupabase } from '@/lib/supabase';
+import { trialOutcome } from '@/lib/trial-outcome';
 import { earnedWheelies, WHEELIE_POINTS } from '@/lib/wheelie-toast';
 import type {
   ClubEvent,
@@ -949,7 +951,20 @@ const RSVP_REFUSAL = {
   missing: 'That event is not there any more.',
 };
 
-export async function setRsvp(
+export function setRsvp(
+  eventId: string,
+  memberId: string,
+  status: RsvpStatus | null,
+): Promise<WriteResult> {
+  if (status !== null) trackAction('rsvp_started');
+  return trialOutcome(
+    writeRsvp(eventId, memberId, status),
+    status === null ? 'rsvp_cancelled' : 'rsvp_confirmed',
+    'rsvp_failed',
+  );
+}
+
+async function writeRsvp(
   eventId: string,
   memberId: string,
   status: RsvpStatus | null,
@@ -1030,7 +1045,13 @@ const SAVE_EVENT_REFUSAL = {
 };
 
 /** Adds or changes a hand-added event, through `save_event` (20261005020000). Resolves to its id. */
-export async function saveEvent(
+export function saveEvent(
+  draft: EventDraftPayload,
+): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
+  return trialOutcome(writeEvent(draft), draft.id === null ? 'event_created' : null);
+}
+
+async function writeEvent(
   draft: EventDraftPayload,
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
   try {
@@ -1301,7 +1322,14 @@ export interface RepeatRule {
  * by save_event, with all its checks, and the dates up to three months ahead
  * are made from it. Resolves to the first date's id.
  */
-export async function saveEventSeries(
+export function saveEventSeries(
+  draft: Omit<EventDraftPayload, 'id'>,
+  repeat: RepeatRule,
+): Promise<{ ok: true; id: string } | { ok: false; error: string }> {
+  return trialOutcome(writeEventSeries(draft, repeat), 'event_created');
+}
+
+async function writeEventSeries(
   draft: Omit<EventDraftPayload, 'id'>,
   repeat: RepeatRule,
 ): Promise<{ ok: true; id: string } | { ok: false; error: string }> {

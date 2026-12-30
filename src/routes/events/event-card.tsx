@@ -269,6 +269,7 @@ export function EventCard({
     >
       <button
         type="button"
+        data-trial-control="event_detail"
         onClick={onOpen}
         className={cn('flex w-full items-start gap-[13px] text-left', inMessage && 'flex-wrap')}
       >
