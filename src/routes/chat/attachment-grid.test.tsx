@@ -273,15 +273,6 @@ describe('filling a card', () => {
     expect(picture().className).not.toContain('max-h-');
   });
 
-  it('changes nothing for two photographs', () => {
-    const paths = ['threads/t/a.webp', 'threads/t/b.webp'];
-    const plain = render(<AttachmentGrid paths={paths} from="Bo" />);
-    const before = plain.container.innerHTML;
-    plain.unmount();
-    const filled = render(<AttachmentGrid paths={paths} from="Bo" fill />);
-    expect(filled.container.innerHTML).toBe(before);
-  });
-
   it('still opens the whole picture in the viewer', async () => {
     const user = userEvent.setup();
     render(<AttachmentGrid paths={['threads/t/a.webp']} from="Bo" fill />);

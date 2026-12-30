@@ -13,6 +13,7 @@ import { useSeenOnHome } from '@/lib/chat/home-views';
 import { chatTime } from '@/lib/chat/time';
 import type { ChatAuthor } from '@/lib/chat/types';
 import { useMinute } from '@/lib/chat/use-minute';
+import { repeatsTitle } from '@/lib/home/repeats-title';
 import type { HomeTopic } from '@/lib/home/types';
 import { markdownToPlain } from '@/lib/markdown';
 import { splitMentions } from '@/lib/mentions';
@@ -29,6 +30,8 @@ import { byline, type CardLikes, RoomTag } from '@/routes/home/topic-card';
  *
  * - Not one link: the photos are buttons, and a button inside a link fights over the tap. The
  *   title link stretches over the card; other controls sit above it.
+ * - The headline is above the photographs and everything is kept short, so the next post's
+ *   headline shows under a card (2026-12-30). The whole post is a tap away.
  * - `fill`: Chat's grid sizes one photo for a bubble, which leaves half a card blank.
  * - No city: `ChatAuthor` leaves it out so a member hidden from Peers is not placed on a map.
  *   Do not add one.
@@ -142,12 +145,35 @@ export function PhotoCard({
             {chatTime(topic.createdAt)}
           </span>
         </span>
+        {/* Beside the byline rather than on a line of its own: the card is shorter by it. */}
+        <div className="min-w-0 max-w-[45%] self-start">
+          <RoomTag room={topic.room} linkState={linkState} />
+        </div>
       </div>
 
-      <div className="mt-2.5">
-        <RoomTag room={topic.room} linkState={linkState} />
-      </div>
-
+      {/* A title's @people and @Organizations open their pages (the owner, 2026-11-17). */}
+      {splitMentions(topic.title, organizations).some((part) => part.kind !== 'text') ? (
+        <>
+          <Link
+            to={to}
+            state={linkState}
+            aria-label="Open the post"
+            className="block h-0 after:absolute after:inset-0 after:rounded-[17px]"
+          />
+          <p className="mt-2.5 line-clamp-2 font-extrabold font-head text-[1rem] text-ink leading-[1.32] [overflow-wrap:anywhere] [&_a]:relative [&_a]:z-[1]">
+            <LinkedText text={topic.title} />
+          </p>
+        </>
+      ) : (
+        <Link
+          to={to}
+          state={linkState}
+          data-target="small"
+          className="mt-2.5 block font-extrabold font-head text-[1rem] text-ink leading-[1.32] [overflow-wrap:anywhere] underline-offset-2 hover:underline after:absolute after:inset-0 after:rounded-[17px]"
+        >
+          <span className="line-clamp-2">{topic.title}</span>
+        </Link>
+      )}
       {opening ? (
         <div className="relative z-[1]">
           <AttachmentGrid
@@ -162,37 +188,15 @@ export function PhotoCard({
           />
         </div>
       ) : null}
-
-      {/* A title's @people and @Organizations open their pages (the owner, 2026-11-17). */}
-      {splitMentions(topic.title, organizations).some((part) => part.kind !== 'text') ? (
-        <>
-          <Link
-            to={to}
-            state={linkState}
-            aria-label="Open the post"
-            className="block h-0 after:absolute after:inset-0 after:rounded-[17px]"
-          />
-          <p className="mt-2.5 font-extrabold font-head text-[1rem] text-ink leading-[1.32] [overflow-wrap:anywhere] [&_a]:relative [&_a]:z-[1]">
-            <LinkedText text={topic.title} />
-          </p>
-        </>
-      ) : (
-        <Link
-          to={to}
-          state={linkState}
-          data-target="small"
-          className="mt-2.5 block font-extrabold font-head text-[1rem] text-ink leading-[1.32] [overflow-wrap:anywhere] underline-offset-2 hover:underline after:absolute after:inset-0 after:rounded-[17px]"
+      {opening?.body && !repeatsTitle(topic.title, opening.body) ? (
+        <p
+          className={`mt-1.5 whitespace-pre-line ${opening.linkPreview ? 'line-clamp-1 min-[30rem]:line-clamp-2' : 'line-clamp-2'} text-[0.875rem] text-ink leading-[1.52] [&_a]:relative [&_a]:z-[1]`}
         >
-          {topic.title}
-        </Link>
-      )}
-      {opening?.body ? (
-        <p className="mt-1.5 line-clamp-4 whitespace-pre-line text-[0.875rem] text-ink leading-[1.52] [&_a]:relative [&_a]:z-[1]">
           <LinkedText text={markdownToPlain(opening.body)} />
         </p>
       ) : null}
       {opening?.linkPreview ? (
-        <LinkPreviewCard preview={opening.linkPreview} className="relative" />
+        <LinkPreviewCard preview={opening.linkPreview} compact className="relative" />
       ) : null}
 
       <div className="mt-2.5 flex flex-wrap items-center gap-x-4 gap-y-1 border-line border-t pt-2">
